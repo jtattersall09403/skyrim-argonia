@@ -123,6 +123,12 @@ visit them in. It visits each item, captures it and judges it, and writes one ro
 
 An item that only the owner can judge, such as how something sounds, gets the verdict "owner only" and the reason.
 
+The stills of a room or a place go to an `inspector` agent before the lead sees them (its brief: the stills, one line
+naming the kind of place, the path for its reading). It cuts each still into enlarged tiles
+(`python -m tools.places look tiles <still>`), opens every tile and writes a table per tile: thing, what it rests on
+or hangs from, fault. Its tables go with the walk sheet, one file per room, beside the capture column's paths; a
+room with no tables is not handed over.
+
 ## What breaks
 
 - Loading any save makes the game refuse every engine save for the rest of the session. A walk does not need

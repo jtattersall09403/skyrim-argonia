@@ -210,11 +210,37 @@ sealed class ForeignCopy : IDisposable
     /// must never be given the human mesh of a hood whose beast addon comes second.
     static readonly FormKey ArgonianRace = FormKey.Factory("013740:Skyrim.esm"), KhajiitRace = FormKey.Factory("013745:Skyrim.esm");
 
+    /// An armour addon a copied armour lists, wherever it lies: a copy made this run, a record our own file already
+    /// holds (a Linked copy such as the world's ladder items, never read from a plugin on disk: ours is being
+    /// written), or the source's plugin.
+    internal IArmorAddonGetter? Addon(FormKey fk, string file)
+    {
+        if (Copies.TryGetValue(fk, out var c)) return c as IArmorAddonGetter;
+        if (fk.ModKey == mod.ModKey) return mod.ArmorAddons.TryGetValue(fk);
+        return Find(fk, file) as IArmorAddonGetter;
+    }
+
+    /// `newworld addon-selftest`: an addon our own file already holds (a Linked copy) is read from the file being
+    /// written, never looked for as a plugin on disk (ArgoniaNewWorld.esm is not there while it is written).
+    public static int AddonSelfTest()
+    {
+        var mod = new SkyrimMod(ModKey.FromNameAndExtension("ArgoniaNewWorld.esm"), SkyrimRelease.SkyrimSE);
+        var addon = mod.ArmorAddons.AddNew("ANW_TestAddon");
+        addon.Race.SetTo(ArgonianRace);
+        var empty = Directory.CreateTempSubdirectory("addon-selftest").FullName;
+        var fc = new ForeignCopy(mod, [], empty, 0x800);
+        var ok = fc.Addon(addon.FormKey, "Skyrim.esm")?.Race.FormKey == ArgonianRace
+                 && fc.Addon(new FormKey(mod.ModKey, 0xFFF), "Skyrim.esm") is null;
+        Directory.Delete(empty);
+        Console.WriteLine($"addon selftest: {(ok ? "PASS" : "FAIL")}");
+        return ok ? 0 : 1;
+    }
+
     void BeastAddonFirst(Armor armour, string file)
     {
         bool Beast(FormKey fk)
         {
-            var a = (Copies.TryGetValue(fk, out var c) ? c : Find(fk, file)) as IArmorAddonGetter;
+            var a = Addon(fk, file);
             if (a is null) return false;
             bool Is(FormKey k) => k == ArgonianRace || k == KhajiitRace;
             return Is(a.Race.FormKey) || a.AdditionalRaces.Any(r => Is(r.FormKey));

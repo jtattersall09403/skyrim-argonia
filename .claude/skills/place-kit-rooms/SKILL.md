@@ -150,8 +150,8 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
 
 `look <place> in <room> overview` (from above and from the way in), `in <room> walk door <far piece>` (a frame at
 each station, on the room's floor, the last a pace short of its end), `in <room> at <piece> --stand x,y` from each
-room's doorway and from its far end looking back (the eye stands at a person's height over the floor there), the
-finished rooms also `--own-light` (the welkynd and candle light as the player sees it, never brighter: a room too
+room's doorway and from its far end looking back (the eye stands at a person's height over the floor there), each
+still in the room's own light (the welkynd and candle light as the player sees it, never brighter: a room too
 dark to read its shape and its way on takes more of the kit's fixtures by hand); an eye in a room that sees the void
 fails its capture, so move it or close the hole, `in <room> probe --all` (nothing
 floating), `interiors <place> check --space <room>` (floaters, bleeders, lone things; a kit hall is measured by its

@@ -340,7 +340,10 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
   small` (it reads the main tree's build and writes `out/newworld-small/`; it needs no link), and a tool told to
   write to another folder (`--out`, `--plugin`).
 - A test never reads the tree's `out/`: it builds its own inputs under its tmp path (`tools/tests/conftest.py`
-  points every module's `out/` path at a tmp folder).
+  points every module's `out/` path at a tmp folder). A test that compiles the C# tools builds them into its
+  tree's `build/tests/`, never `out/tools/`: a worktree's `out` may be a link to the main tree's, and `out/tools` is
+  the `tools` stage's own output. That stage keeps its binaries' digests in its record, so binaries another build
+  wrote over make it stale and it builds them again before any stage uses them.
 - A lane's scratch is a folder of its own, deleted by name when the lane ends; a shared scratch folder is never
   cleared with a glob. A tracked file a rehearsal rewrote is restored or committed before the lane returns.
 - A lane ends committed and clean: `git commit -m "<message>" -- <paths>` on its branch, no uncommitted or

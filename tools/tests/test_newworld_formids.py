@@ -65,7 +65,7 @@ def _env():
 def tool():
     if not DOTNET.exists():
         pytest.skip("~/.dotnet is absent")
-    out = REPO / "out" / "tools" / "ArgoniaPlugin"
+    out = REPO / "build" / "tests" / "ArgoniaPlugin"
     b = subprocess.run(["dotnet", "build", "-c", "Release", "-o", str(out), "tools/ArgoniaPlugin"], cwd=REPO, env=_env(),
                        capture_output=True, text=True)
     assert b.returncode == 0, b.stdout[-2000:]

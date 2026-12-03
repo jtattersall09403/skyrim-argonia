@@ -323,7 +323,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             if len(pt) not in (2, 3):
                 raise ValueError("--stand takes x,y or x,y,z")
             c = framing.stand_camera(drawn(sc, bool(o.get("no-plants"))), None if inside else sc.ground, pt, th["lo"], th["hi"], w, h,
-                                     face=float(o["face"]) if o.get("face") is not None else None)
+                                     face=float(o["face"]) if o.get("face") is not None else None, eye_over=bool(o.get("eye")))
             c |= {"grass": not o.get("no-grass"), "space": space}
             img, r = shot(c, th)
             sco = r.get("score") or {"capture": "good"}
@@ -624,10 +624,10 @@ def room_shells(sc) -> set:
 
 
 def lit_fill(inside: bool, o: dict) -> bool:
-    """Whether a view adds the neutral fill light: always with --lit; inside a room by default, so a room's layout
-    and furnishing are judged in a readable picture (the game lights the room otherwise; light is never judged
-    here), unless --own-light asks for the room's own lighting."""
-    return bool(o.get("lit")) or (inside and not o.get("own-light"))
+    """Whether a view adds the neutral fill light: only with --lit (for judging shape). Without it a view is lit as
+    the game lights it: a room by its cell's own ambient and lights (`--own-light` says the same, kept for old
+    calls), the outside by day."""
+    return bool(o.get("lit"))
 
 
 PLANT_KINDS = {"tree", "plant", "groundcover"}   # what --no-plants leaves out, as the studio's hide-plants switch
@@ -917,7 +917,8 @@ def room_overview(sc, w, h, o) -> tuple[dict, dict]:
     lo, hi = [x1, y1, f], [x2, y2, f + 200]
     top = geom.frame(lo, hi, "s", "top", w, h, fill=0.95)
     clip = _ceiling(sc, o) if "ceiling" in o else [0.0, 0.0, -1.0, f + low_ceiling(sc)]
-    top |= {"clip": [clip], "ceiling": clip[3] - f, "box": [lo, hi], "space": sc.space, "nofog": True,
+    # the plan from above is a layout drawing: lit by the neutral fill (its own light leaves a floor seen from above dark)
+    top |= {"clip": [clip], "ceiling": clip[3] - f, "box": [lo, hi], "space": sc.space, "nofog": True, "fill": True,
             "hide": sorted({sc.by_id[i]["base"] for i in room_shells(sc) if covers_room(sc, sc.by_id[i], clip[3])})}
     door = None
     try:

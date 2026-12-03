@@ -2,10 +2,13 @@
 # Land a lane: its branch onto origin/main, then its worktree and branch gone. The lead's one command per lane.
 #   tooling/lane_land.sh <worktree>
 # Steps, each skipped when already done, so a rerun after an interrupt carries on from where it stopped:
-#   1. refuse a dirty lane worktree (uncommitted or untracked files: the lane commits or deletes them first)
+#   1. refuse a dirty lane worktree (uncommitted or untracked files: the lane commits or deletes them first); then
+#      ruff on the Python files the branch changed (seconds: a lint fault refuses before any long step)
 #   2. rebase the lane's branch on origin/main (a conflict stops here, the rebase undone: resolve it in the lane)
 #   3. the gate in the lane's worktree (`make check GATE_BASE=origin/main`, scoped to what the
-#      branch changed; LANE_GATE overrides the command); red refuses
+#      branch changed; LANE_GATE overrides the command); red refuses. Skipped when a green run of this very tree and
+#      scope is stamped (`tooling/gate.py green`: the rebased tree's content, its base and the built outputs the
+#      stages read, keyed as the gate keys a green run); anything else runs it
 #   4. push to origin/main (main moved meanwhile: back to 2, up to three times)
 #   5. level the main tree (tooling/level_main.sh --auto): stale leftovers cleared, real work and the owner's edits kept,
 #      fast-forwarded; while a job runs from it (a job that only waits does not count), job_guard levels it at that job's end
@@ -26,6 +29,14 @@ PY=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || command -v python3)
 
 [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
   die "refused: $wt has uncommitted or untracked files; the lane commits its work and deletes its scratch first"; }
+
+# the cheap check first: ruff on the branch's changed Python files, before a rebase and a gate of many minutes
+git -C "$main" fetch -q origin || die "fetch failed"
+RUFF=$(ls "$HOME/.argonia/venv/bin/ruff" 2>/dev/null || command -v ruff || true)
+mapfile -t pyc < <(git -C "$wt" diff --name-only --diff-filter=d origin/main...HEAD -- '*.py')
+if [ -n "$RUFF" ] && [ ${#pyc[@]} -gt 0 ]; then
+  (cd "$wt" && "$RUFF" check -q "${pyc[@]}") || die "refused: ruff faults in the branch's changed files (above); fix them in the lane"
+fi
 
 landed=""
 for _ in 1 2 3; do
@@ -48,7 +59,12 @@ for _ in 1 2 3; do
     fi
     ln -s "$main/out" "$wt/out"; linked=1
   fi
-  grc=0; (cd "$wt" && ${LANE_GATE:-make check GATE_BASE=origin/main}) || grc=$?
+  grc=0
+  if [ -z "${LANE_GATE:-}" ] && (cd "$wt" && GATE_PY="$PY" "$PY" tooling/gate.py green --base origin/main); then
+    :   # this very tree and scope already ran green: the gate is not paid twice
+  else
+    (cd "$wt" && ${LANE_GATE:-make check GATE_BASE=origin/main}) || grc=$?
+  fi
   [ -n "$linked" ] && rm -f "$wt/out"
   [ $grc -eq 0 ] || die "refused: the gate is red in $wt; nothing pushed"
   if git -C "$wt" push -q origin HEAD:main 2>/dev/null; then

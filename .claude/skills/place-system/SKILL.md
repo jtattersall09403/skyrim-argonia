@@ -182,11 +182,15 @@ with builds and checks run beside his editing:
   `out/` through a link (`out` absent or a link to the main tree's `out/`, never a real directory).
 - **Commit the place files by path on the lane's branch**, in small steps, and leave the worktree clean.
 - **Land with one command**, `tooling/place_land.sh <worktree>` (it starts the job `place-land.<worktree>`; wait with
-  `tooling/job_guard.sh wait`). In one job it rebases the branch on `origin/main`, builds and checks every drafted
-  place whose built check does not stand for the worktree's files, runs the consistency stage and lands the lane
-  (`tooling/lane_land.sh`); a refused landing rebases and goes round again. A built check is judged by content
-  against the tree that asks: one built from identical files by another tree counts, and a build from a tree with
-  other files never makes yours stale.
+  `tooling/job_guard.sh wait`). In one job it rebases the branch on `origin/main`, builds and checks in one pass
+  (`python -m tools.places refresh`) every drafted place whose own files are not those its built check read, runs
+  the consistency stage and lands the lane (`tooling/lane_land.sh`); a refused landing rebases and goes round again.
+  A built check is judged by content against the tree that asks: one built from identical files by another tree
+  counts, and a build from a tree with other files never makes yours stale. A check stale only because code or
+  shared records changed is owed, not failed: the consistency stage lists it with its command.
+- **Before a places deploy, refresh once**: `python -m tools.places refresh` under `tooling/job_guard.sh` builds every
+  place once and checks every place once, so each check reads the plugin the deploy sends (the deploy refuses any
+  other); never a loop of build and check place by place, which rewrites the plugin at each build.
 - **The studio shows the latest by itself.** Every landing, every commit pushed from the main tree, the studio's
   start, every minute after and every opened place level the main tree with `origin/main`
   (`tooling/level_main.sh`), and the studio restarts itself for landed studio code once the owner has nothing in

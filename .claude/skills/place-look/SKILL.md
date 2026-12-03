@@ -28,8 +28,10 @@ one piece covers half the lens, or a near thing covers the lens; its image then 
 in a red banner and `at` tries again by itself (other sides, further, higher, the canopy cut) until one is good, or
 says no good capture is to be had and why. The banner is the tool's guess, never a
 verdict: look at the picture and decide by eye whether it shows its subject well enough to judge, say so in a
-line, and take another angle only when by your own eye it does not. A camera fault is never a fault of the place. Light is not judged from the
-viewer: the game lights the place differently. When something looks impossible, suspect the viewer first: read the
+line, and take another angle only when by your own eye it does not. A camera fault is never a fault of the place. A room is drawn in its cell's own
+ambient and lights as the game mixes them (no shadows, no flicker), its walls with their relief, lit fires with a
+simple flame and glazes with a sheen; a still shows each light's effect, never its mark (`--helpers` shows the
+marks). Outside, the view is lit by day. When something looks impossible, suspect the viewer first: read the
 view's `census` and `drew`, and run `look truth`; run `look truth` whenever the look tool or the studio's drawing
 code changes.
 
@@ -40,7 +42,7 @@ code changes.
 | Where each stair, bridge and walkway end meets its deck or the ground | `python -m tools.places units <place> --joints`, then a `section` through each end it names |
 | Heights at a glance; proof a piece is seated | `section <thing> --axis` or `section <x1,y1> <x2,y2>` |
 | Judge a structure from every side at once | `survey <place> [<structure or unit> ...]`, `survey <place> --changed`, `survey <place> --all` (every unit in one call); a sheet that runs past its time budget fails the tiles it did not reach, said so: the sheet is the index; read each tile in `survey/<structure>/tiles/` (1280x960, listed with its score in `table.txt`) for detail |
-| One more look at a structure | `at <thing> [--from n..nw] [--eye\|--high\|--top]` (1920x1440; `--grid` adds the ground grid, off by default), `orbit <thing>` (each panel its own file); `at <thing> --stand x,y[,z]` when the automatic camera lands in a roof: the eye at that point, over the deck under it |
+| One more look at a structure | `at <thing> [--from n..nw] [--eye\|--high\|--top]` (1920x1440; `--grid` adds the ground grid, off by default), `orbit <thing>` (each panel its own file); `at <thing> --stand x,y[,z]` when the automatic camera lands in a roof: the eye over the deck under x,y, or at z when given (with `--eye`, z is the floor and the eye stands over it) |
 | The numbers of every house, deck, door, tree and loose piece | `measure` |
 | See what stands under trees | any view with `--no-canopy` (from high or above it is cut by itself when the canopy hides most of the subject; the subject itself, a Hist looked at, keeps its crown, and a sap pool is never cut) |
 | Is the way open | `walk <from> <to>` |
@@ -66,7 +68,7 @@ still be plainly wrong.
 **Read it tile by tile.** A fault hides at whole-picture size: a basin on a chair seat, a plank through a barrel
 and a dish floating in an oven's mouth were all in one still that had been read whole and passed. Cut every still
 that is judged, from the studio or from the game, into six enlarged tiles (a 3 by 2 grid, 40 px of overlap,
-enlarged three times) and read each tile on its own. For each tile write the list of every thing in it, and for
+enlarged three times, `python -m tools.places look tiles <image>`) and read each tile on its own. For each tile write the list of every thing in it, and for
 each thing what it rests on and whether a person would have put it there. A thing on a seat, on the floor of a
 walkway, in the air, through another thing, or twice over is a fault until it is proven otherwise. The lists go
 with the stills at hand-over; a room or a view without them is not handed over. A room is read from at least three
@@ -143,8 +145,8 @@ A stage run rewrites the rows it owns: commit the look session first.
 ## Inside a room
 
 `look <place> in <room> <verb> ...` runs every verb inside a room, named by its space id or the name its door
-shows; `door` names its way out. The room is drawn with a neutral fill for judging layout and
-furnishing (`--own-light` draws it in its own light); its shell (walls, a cave dome round it) is the backdrop, never a
+shows; `door` names its way out. The room is drawn in its own light, as the game lights it (`--lit`
+adds a neutral fill for judging shape; the plan from above always has it); its shell (walls, a cave dome round it) is the backdrop, never a
 blocker, and its plan view is framed on its furnishing with what roofs it left out.
 
 1. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height,
@@ -177,7 +179,7 @@ cannot see them):
    under it and nothing of it hidden; soft things sag where they lie and show no untextured underside.
 5. Books shelved as if read; hangings one design or two; rugs with the furniture wholly on or off them.
 6. Light: every piece of furniture lit by one of the room's lights, nothing pressed to a flame, the room warm
-   if it is lived in and dark between lights if it is a ruin or a cave (`--own-light`).
+   if it is lived in and dark between lights if it is a ruin or a cave.
 7. The room fits its building outside and its door faces the way the outside door does (`place-rooms`, Fitting the
    building outside).
 8. It can be walked: from the door to every bed, seat and work spot, round every piece, up every stair.
@@ -197,7 +199,10 @@ Before a place goes to the owner (the bar in `place-system`):
    a door opens onto a wall, no boards under a bridge, the void in a room) is a fault: fix it. Every "cannot be
    walked to" is a fault for `place-streets`. Bare ground is not a fault (the viewer draws no grass).
    Read the tour at full size.
-4. Read every image. Match each sentence of the record's `look` to an image that shows it; name each line not yet
+4. Read every image. A room's or a place's stills go to an `inspector` agent first (the stills, one line naming the
+   kind of place, a path for its reading): it cuts each into tiles with `look tiles <image>` and writes a table per
+   tile of every thing, what it rests on and its fault. Its tables go with the hand-over; a room without them is
+   not handed over. Match each sentence of the record's `look` to an image that shows it; name each line not yet
    met in the hand-over.
 5. Judge the whole, by the cold look and then the reviewer's sheet's questions for a building, a street, a way in
    and a whole town: does it read as the record's place sitting naturally on our land? If not, go back to the skill

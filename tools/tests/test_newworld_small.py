@@ -64,7 +64,8 @@ def test_the_stages_are_the_rebuilds_own_under_the_small_world():
     st = {s.name: s for s in small.stages(Path("/real/out/newworld"))}
     assert list(st) == ["cut", *small.STAGES]
     for s in st.values():
-        specs = [*s.reads, *s.check_reads, *s.writes, *(x for a in s.agree for x in a[:2])]
+        # adds too: a patch stage (border) re-reads the file it patched, the block's, never the province's
+        specs = [*s.reads, *s.check_reads, *s.writes, *s.adds, *(x for a in s.agree for x in a[:2])]
         assert not [x for x in specs if x.startswith("out:newworld/")], s.name
         assert not [a for c in (*s.cmds, *s.checks) for a in c if isinstance(a, str) and "out/newworld/" in a], s.name
         assert not s.proof and set(s.after) <= set(st)
@@ -88,9 +89,12 @@ def test_reroot_points_a_tools_paths_and_province_wide_names_at_the_block(tmp_pa
     monkeypatch.setitem(sys.modules, mod.__name__, mod)
     monkeypatch.setitem(sys.modules, tele.__name__, tele)
     root = tmp_path / "small"
-    assert small.reroot(root, real, db) >= 3
-    assert (mod.OUT, mod.LC, mod.DB, mod.ELSE) == (root, root / "landcover", root / "db/place.jsonl", tmp_path / "other")
-    assert mod.START_PLACE == small.START_PLACE and mod.WALK == [1] and tele.WALK == []
+    monkeypatch.setattr(small, "MENU_DIR", tmp_path / "no-menu")      # keep the real tools' menu path out of this test
+    with small.rerooted(root, real, db) as n:
+        assert n >= 3
+        assert (mod.OUT, mod.LC, mod.DB, mod.ELSE) == (root, root / "landcover", root / "db/place.jsonl", tmp_path / "other")
+        assert mod.START_PLACE == small.START_PLACE and mod.WALK == [1] and tele.WALK == []
+    assert (mod.OUT, mod.START_PLACE, tele.WALK) == (real, "stormhold", [{"name": "ANWWalkSwamp"}])   # all put back
 
 
 def _wrld(edid: str) -> bytes:
@@ -159,3 +163,22 @@ def test_a_red_check_stops_a_run_but_not_the_small_worlds(tmp_path):
     done = R.Run(t, ["a", "b"], 4.0, echo=lambda *_: None, past_checks=True).go()
     assert (done["a"]["result"], done["b"]["result"]) == ("red", "green")
     assert not t.stamp(t.by_name["a"]).get("key")                        # red stays unproven
+
+
+def test_the_small_world_writes_the_travel_menu_under_its_own_tree_not_the_tracked_source(tmp_path, monkeypatch):
+    """A small run generates the menu under out/newworld-small/travel, without the proving ground's button (the block has
+    no such place), and the tracked newworld/sources/travel/menu.json is never the file it writes."""
+    from tools.newworld import travel_menu as T
+    assert small._spec("src:newworld/sources/travel/menu.json") == "out:newworld-small/travel/menu.json"
+    monkeypatch.setattr(small, "PATCHES", {"PROVING_GROUND": None})      # not the walk checks' or the start's patches: other tests read them
+    root = tmp_path / "small"
+    before = (T.MENU, T.PROVING_GROUND, T.DB)
+    with small.rerooted(root):      # every loaded tool's paths are put back after: later tests read the real ones
+        assert T.MENU == root / "travel/menu.json" and T.PROVING_GROUND is None and T.MENU != small.MENU_DIR / "menu.json"
+        T.DB.mkdir(parents=True)
+        for n in ("region", "place"):
+            (T.DB / f"{n}.jsonl").write_text("")
+        doc = T.generate(tmp_path, [])
+        assert not any(b.get("cell") == "ANWProvingGround" for b in doc["pages"]["root"]["buttons"])
+        assert not [f for f in T.faults(doc, {"ArgoniaNWStart"}) if "no cell" in f]
+    assert (T.MENU, T.PROVING_GROUND, T.DB) == before

@@ -68,6 +68,26 @@ export function colourOf(v) {
 export function lightFacts(ref, base) {
   const l = base?.light || {};
   const c = colourOf(l.colour), flags = String(l.flags || '');
-  return { radius: ref.radius || l.radius || 0, colour: c, hex: c ? '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('') : null,
+  return { radius: ref.radius > 0 ? ref.radius : l.radius || 0, colour: c, hex: c ? '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('') : null,
     shadow: /shadow/i.test(flags), flags };
 }
+
+// An effect (mist, fog, gas, glow): under effects\, or a model or record Bethesda names fx*.
+export const isEffect = (base) => /^effects[\\/]/i.test(base?.model || '') || /(^|[\\/])fx[^\\/]*\.nif$/i.test(base?.model || '') || /^fx/i.test(base?.edid || '');
+// A lit fire (FXfire*, a fire effect whose record is not an "Off" one): the game draws its flames and embers as an
+// effect, which the studio does not; it draws a simple flame in its place, and lights it (main.js lightSource) when
+// no placed light stands by it. An "Off" fire stays dead.
+export const isLitFire = (base) => isEffect(base) && /fire/i.test(`${base?.edid || ''} ${base?.model || ''}`) && !/off/i.test(base?.edid || '')
+  && !/smoke|ash|spark|torch/i.test(base?.edid || '');
+export const FIRE_LIGHT = { radius: 384, fade: 1, colour: [225, 121, 51] };   // the inn fires' own light (SolitudeInnFirePlaces)
+// The lights a view is lit by: the placed lights, and each lit fire with no placed light within FIRE_REACH of it
+// lighting its surroundings by a fire's own light (the game's fire comes with its light; a carried fire may not).
+export const FIRE_REACH = 256;
+export function withFires(lights, fires) {
+  const out = [...lights];
+  for (const f of fires) if (!lights.some((l) => dist(l.pos, f.pos) < FIRE_REACH)) out.push({ ...FIRE_LIGHT, ...f, fire: true });
+  return out;
+}
+// A ref's radius overrides its light's only when it is above nothing: a zero or negative one (King of the Murkmire's
+// fires carry -65) keeps the base's, never a light without an edge (which would light the whole room at full strength).
+export const refRadius = (ref, L) => { const r = Number(ref?.radius); return r > 0 ? r : Number(L?.radius) > 0 ? Number(L.radius) : 256; };

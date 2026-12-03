@@ -884,6 +884,10 @@ def test_at_stand_puts_the_eye_over_the_deck_under_the_point_not_the_roof_and_re
     e = framing.stand_camera(things, g, [600, 0, 100], *geom.aabb(door), 640, 480, face=90)
     assert e["target"][0] > e["pos"][0] + 3900 and e["target"][1] == pytest.approx(e["pos"][1], abs=1)
     assert e["target"][2] < e["pos"][2]
+    # --stand x,y,z --eye: z is the floor, the eye stands a person's eye height over it
+    c = framing.stand_camera(things, g, [600, 0, 0], *geom.aabb(door), 640, 480, eye_over=True)
+    assert c["pos"][2] == pytest.approx(framing.STAND_EYE)
+    assert framing.stand_camera(things, g, [600, 0, 50], *geom.aabb(door), 640, 480)["pos"][2] == 50
 
 
 def test_at_stand_on_a_raised_deck_stands_on_its_floor_not_on_a_beam_under_it():

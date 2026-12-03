@@ -832,7 +832,7 @@ def check(out: Path) -> int:
         density[cl] = {"expected": e, "placed": got, "ratio": round(got / e, 2) if e else None}
         if e >= 20 and not TOLERANCE[0] <= got / e <= TOLERANCE[1]:
             faults.append(f"density of {cl}: {got} placed against {e} by Skyrim's measure, outside {TOLERANCE}")
-    wildlife = check_wildlife(res, cells, by_place, carried, benign_at, benign_region, faults)
+    wildlife = check_wildlife(res, in_grid(cells, g), by_place, carried, benign_at, benign_region, faults)
     cres = check_critters(d, res, bind, seen, held, cells, arr, kinds, g, faults, carried, clear_pts)
     for f in sorted((d / "critters").glob("cy*.jsonl"), key=_frame.source_path_key):
         found += [(o["kind"], o["x"], o["y"]) for o in map(json.loads, filter(None, f.read_text().splitlines()))]
@@ -860,9 +860,15 @@ def clear_faults(o: dict, held: set, carried: set, clear_pts: dict) -> list:
     return [f"{o['id']}: {near / 70:.0f} m from a built thing or landing, under {CLEAR_M:.0f} m"] if near < (CLEAR_M - CLEAR_SLACK_M) * 70 else []
 
 
+def in_grid(cells: dict, g: dict) -> dict:
+    """The cells this build holds (its land manifest's grid: the whole province, or the small world's block)."""
+    return {k: c for k, c in cells.items()
+            if g["cx0"] <= k[0] < g["cx0"] + g["cells_x"] and g["cy_bottom"] <= k[1] <= g["cy_top"]}
+
+
 def check_wildlife(res: dict, cells: dict, by_place: dict, carried: set, benign_at: Counter, benign_region: Counter,
                    faults: list) -> dict:
-    """The benign wildlife a walker meets: every region holding banded land holds some, and the country of every
+    """The benign wildlife a walker meets: every region holding banded land in this build's cells holds some, and the country of every
     built place (its held cells off its carried ground) at least Skyrim's benign creatures for
     as many cells of the same classes (the build's place_benign_expected). -> {"by_region": n, "by_place": {place: {cells, benign, expected}}}."""
     expected = res.get("place_benign_expected", {})

@@ -2225,6 +2225,11 @@ def check_stamp(pdir: Path, shard: Path) -> dict:
     return {"plan_key": kp.read_text() if kp.exists() else None, "files": B.checked_files(pdir), "check_code": check_code_key()}
 
 
+CHECK_CODE_CHANGED = "the checks' code changed (tools/places/check.py)"
+PLAN_CODE_CHANGED = "the build's code, the place's stock or travel, or the world records it stands on changed"
+CODE_ONLY = (CHECK_CODE_CHANGED, PLAN_CODE_CHANGED)   # stale with the place's own files as checked: a refresh is owed
+
+
 def stamp_stale(stamp: dict | None, pdir: Path, shard: Path) -> list[str]:
     """Why a built check no longer stands for the place as it is: each file whose content differs (added, gone or
     changed), else the code or the records the plan reads; nothing when it is current. File times never count."""
@@ -2237,14 +2242,14 @@ def stamp_stale(stamp: dict | None, pdir: Path, shard: Path) -> list[str]:
     if why:
         return why
     if stamp.get("check_code") != check_code_key():
-        return ["the checks' code changed (tools/places/check.py)"]
+        return [CHECK_CODE_CHANGED]
     wj = shard / "world.json"
     if not wj.exists():
         return ["the built plan is gone"]
     was_cells = json.loads(wj.read_text())["cells"]
     key = B.place_key(pdir, B.world_stamp(pdir.name, was_cells)["key"])
     if stamp.get("plan_key") not in (key, key + ":nonav"):
-        return ["the build's code, the place's stock or travel, or the world records it stands on changed"]
+        return [PLAN_CODE_CHANGED]
     return []
 
 

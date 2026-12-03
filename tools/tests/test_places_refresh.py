@@ -1,0 +1,113 @@
+"""One pass for places (tools/places/refresh.py): the named places built once (one write of the plugin), then checked
+once, a rerun skipping what is current; a check stale only by code is owed, never failed, by the consistency stage;
+and the deploy still refuses any place whose check did not read the exact plugin it sends."""
+import copy
+import json
+from pathlib import Path
+
+from tools.newworld import consistency as CO
+from tools.places import build as B
+from tools.places import check as C
+from tools.places import handover
+from tools.places import refresh as R
+from tools.tests.test_newworld_consistency import causes, ctx
+from tools.tests.test_places_check_stamp import setup as stamped_place
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def fake_tree(tmp_path, monkeypatch, ids=("a", "b")):
+    pdir = tmp_path / "newworld/places"
+    out = tmp_path / "out/places"
+    (out / "plugin").mkdir(parents=True)
+    for p in ids:
+        (pdir / p).mkdir(parents=True)
+    from tools.places import variant
+    monkeypatch.setattr(variant, "game_places", lambda root: list(ids))
+    calls = []
+
+    def build(argv):
+        calls.append(("build", [x for x in argv if not x.startswith("--") and "/" not in x]))
+        (out / "plugin" / B.PLUGIN).write_bytes(b"esp-" + str(len(calls)).encode())
+        return 0
+
+    def check(argv):
+        names = [x for x in argv if not x.startswith("--") and "/" not in x]
+        calls.append(("check", names))
+        sha = R.esp_sha(out)
+        for p in names:
+            (out / "shards" / p).mkdir(parents=True, exist_ok=True)
+            (out / "shards" / p / "check.json").write_text(json.dumps({"esp_sha256": sha}))
+        return 0
+
+    monkeypatch.setattr(B, "main", build)
+    monkeypatch.setattr(C, "main", check)
+    monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, True, "current"))
+    return pdir, out, calls
+
+
+def test_one_build_then_one_check_of_every_place(tmp_path, monkeypatch):
+    pdir, out, calls = fake_tree(tmp_path, monkeypatch)
+    assert R.main(["--places-dir", str(pdir), "--out", str(out)]) == 0
+    assert calls == [("build", ["a", "b"]), ("check", ["a", "b"])]
+    sha = R.esp_sha(out)
+    assert all(R.check_of(out, p)["esp_sha256"] == sha for p in "ab")
+
+
+def test_a_rerun_skips_what_is_current(tmp_path, monkeypatch):
+    pdir, out, calls = fake_tree(tmp_path, monkeypatch)
+    R.main(["--places-dir", str(pdir), "--out", str(out)])
+    calls.clear()
+    monkeypatch.setattr(B, "main", lambda argv: calls.append(("build", argv)) or 0)   # the write unchanged
+    assert R.main(["--places-dir", str(pdir), "--out", str(out)]) == 0
+    assert [c[0] for c in calls] == ["build"]          # no check: every check reads this plugin and stands
+
+
+def test_named_places_list_the_others_left_on_an_earlier_plugin(tmp_path, monkeypatch, capsys):
+    pdir, out, calls = fake_tree(tmp_path, monkeypatch)
+    R.main(["--places-dir", str(pdir), "--out", str(out)])
+    R.main(["a", "--places-dir", str(pdir), "--out", str(out)])
+    assert "refresh b" in capsys.readouterr().out
+
+
+def test_deploy_refuses_any_check_not_of_this_exact_plugin(tmp_path):
+    out = tmp_path / "out/places"
+    (out / "plugin").mkdir(parents=True)
+    (out / "plugin/build.json").write_text(json.dumps({"esp_sha256": "NEW", "places": {"a": {}, "b": {}}}))
+    for p, sha in (("a", "NEW"), ("b", "OLD")):
+        (out / "shards" / p).mkdir(parents=True)
+        (out / "shards" / p / "check.json").write_text(json.dumps({"esp_sha256": sha, "stamp": {}}))
+    faults = R.deploy_faults(out)
+    assert len(faults) == 1 and faults[0].startswith("b: its check did not read this build")
+    # the places deploy reads this rule, and nothing lets an owed check through it
+    sh = (REPO / "infra/gpu-box/places_deploy.sh").read_text()
+    assert "refresh.deploy_faults(" in sh and "sys.exit(1 if bad else 0)" in sh
+
+
+def test_code_only_staleness_is_owed_and_a_place_file_change_is_not(tmp_path, monkeypatch):
+    root, pdir = stamped_place(tmp_path, monkeypatch)
+    out = root / "out"
+    rep = json.loads((out / "places/shards/fen/check.json").read_text())
+    assert not handover.code_only_stale(rep, root, out, "fen")                 # current: nothing owed
+    monkeypatch.setattr(C, "check_code_key", lambda: "other")                   # check.py edited
+    assert handover.code_only_stale(rep, root, out, "fen")
+    ok, line = handover.built_check_current(root, out, "fen")
+    assert not ok and "places refresh fen" in line
+    (pdir / "spaces/exterior/refs.jsonl").write_text('{"id":"fen.a","pos":[8,0,0]}\n')   # and a ref moved
+    assert not handover.code_only_stale(rep, root, out, "fen")
+
+
+def test_consistency_owes_a_code_only_stale_check_and_fails_a_file_change():
+    d = {"place": {"draft": {"plan": {"gives": [{"kind": "trader-general", "by": "the stall"}],
+                                      "look": [{"line": "posts", "by": "posts"}],
+                                      "structures": [{"structure": "walls", "what": "hall", "verdict": "kept",
+                                                      "why": "the record's hall"}]}}},
+         "rel": "newworld/places/a/place.json", "people": 20, "spaces": [], "spots": set(),
+         "check": {"results": {}}, "check_newer": False, "check_why": "the checks' code changed", "check_owed": True}
+    got, rep = causes(ctx(drafts={"a": d}), "draft")
+    assert "the built check is stale against the draft" not in got
+    assert any("places refresh" in f.what for f in rep.owed)
+    hard = copy.deepcopy(d)
+    hard["check_owed"] = False
+    assert "the built check is stale against the draft" in causes(ctx(drafts={"a": hard}), "draft")[0]
+    assert CO.code_only_stale is handover.code_only_stale

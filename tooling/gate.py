@@ -22,8 +22,10 @@ How a change picks its checks (the map is tooling/gate_map.toml, one comment per
   - the make stages adaptation, questtext, questform, reach, storyexplorer, atlas and consistency run the same way from their module;
   - the map's rules add stages and tests for path globs (story markdown -> the explorer and story tests, skse/** ->
     the C++ tests, and so on);
-  - a path of a map rule marked `only` (a place's edits/, the owner's saves; the place skills' text) picks that rule's
-    stages and nothing else;
+  - a path of a map rule marked `only` (a place's edits/, the owner's saves; the owner's rulings and items; the place
+    skills' text) picks that rule's stages and tests and nothing else;
+  - each file's parse is kept on disk by its content (~/.argonia/cache/gate-scan.pickle), so a run parses only the
+    files changed since an earlier run;
   - a folder of independent members (the map's `trees`: newworld/places) named by a tool is reached by a root file of
     it, never by a file inside one member: one place's files run that place's data checks, not the tools that read any
     place;
@@ -33,14 +35,19 @@ How a change picks its checks (the map is tooling/gate_map.toml, one comment per
     entries added, removed or altered count as changed (their stages, their tests, their named paths); an edit to the
     map's structural parts (`full`, `named_direct`, `trees`, `per_test_reach`, the `[stages]` table) runs the whole
     gate.
-It prints one line saying what it ran and what it skipped, and why.
+It prints one line saying what it ran and what it skipped, and why. A green run stamps its key (below: the tree's
+content, the scope, the built outputs read); `gate.py green [--base REF]` exits 0 when this very tree and scope is
+stamped, which is how a landing skips paying again for a green run of the same tree.
 """
 from __future__ import annotations
 
 import argparse
 import ast
 import fnmatch
+import hashlib
+import json
 import os
+import pickle
 import re
 import subprocess
 import sys
@@ -167,14 +174,73 @@ _SCANS: dict[tuple[str, int, frozenset[str]], tuple[Scope, dict[str, Scope]]] = 
 
 def scan(repo: Path, f: Path, tops: set[str]) -> tuple[Scope, dict[str, Scope]]:
     """One file in parts: what runs on import (`top`: everything outside a function body, class bodies included) and,
-    for each function or class defined at module level, what its body reaches. Kept per file and mtime."""
+    for each function or class defined at module level, what its body reaches. Kept per file and mtime in the process,
+    and on disk by the file's content (scan_cache), so a later gate run parses only the files that changed."""
     try:
         key = (str(f), f.stat().st_mtime_ns, frozenset(tops))
     except OSError:
         return Scope(), {}
     if key not in _SCANS:
-        _SCANS[key] = _scan(repo, f, tops)
+        disk = _scan_disk()
+        try:
+            ck = hashlib.sha1(f.relative_to(repo).as_posix().encode() + b"\0" + "\0".join(sorted(tops)).encode()
+                              + b"\0" + f.read_bytes()).hexdigest()
+        except (OSError, ValueError):
+            ck = None
+        if ck and ck in disk:
+            t, d = disk[ck]
+            _SCANS[key] = (Scope(*t), {k: Scope(*v) for k, v in d.items()})
+        else:
+            _SCANS[key] = _scan(repo, f, tops)
+            if ck:
+                top, defs = _SCANS[key]
+                disk[ck] = (_plain(top), {k: _plain(v) for k, v in defs.items()})
+                _SCAN_DIRTY.append(ck)
     return _SCANS[key]
+
+
+def _plain(s: Scope) -> tuple:
+    return (s.imports, s.paths, s.names, s.attrs)
+
+
+_SCAN_DISK: dict = {}
+_SCAN_DIRTY: list = []
+SCAN_CACHE_MAX = 8000   # entries kept on disk: a few trees' worth of every Python file
+
+
+def scan_cache_path() -> Path:
+    return Path(os.environ.get("GATE_SCAN_CACHE") or Path.home() / ".argonia" / "cache" / "gate-scan.pickle")
+
+
+def _scan_disk() -> dict:
+    """The scans of earlier gate runs, by file content (plain sets and tuples; a bad or missing file is empty)."""
+    if not _SCAN_DISK:
+        _SCAN_DISK["_loaded"] = True
+        try:
+            got = pickle.loads(scan_cache_path().read_bytes())
+            if isinstance(got, dict):
+                _SCAN_DISK.update(got)
+        except Exception:
+            pass
+    return _SCAN_DISK
+
+
+def save_scan_cache() -> None:
+    """Write this run's new scans beside the kept ones (atomically; never fails the gate)."""
+    if not _SCAN_DIRTY:
+        return
+    d = {k: v for k, v in _SCAN_DISK.items() if k != "_loaded"}
+    if len(d) > SCAN_CACHE_MAX:
+        d = {k: d[k] for k in _SCAN_DIRTY if k in d}
+    p = scan_cache_path()
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_name(f".{p.name}.{os.getpid()}")
+        tmp.write_bytes(pickle.dumps(d, protocol=pickle.HIGHEST_PROTOCOL))
+        tmp.replace(p)
+        _SCAN_DIRTY.clear()
+    except OSError:
+        pass
 
 
 def _scan(repo: Path, f: Path, tops: set[str]) -> tuple[Scope, dict[str, Scope]]:
@@ -441,6 +507,10 @@ def pick(changed: list[str], repo: Path = REPO, mapfile: Path = MAP, base_map: s
             if _glob(c, r["globs"]):
                 for st in r.get("stages", []):
                     plan.stages.add(st); plan.why.setdefault(st, c)
+                for t in r.get("tests", []):
+                    if not (repo / t).exists():
+                        raise FileNotFoundError(f"map names a missing test {t}")
+                    plan.tests.add(t); plan.why.setdefault(t, c)
     changed = [c for c in changed if c not in plan.inert]
     if not changed and not delta_rules:
         return plan
@@ -482,6 +552,7 @@ def pick(changed: list[str], repo: Path = REPO, mapfile: Path = MAP, base_map: s
         matched |= seen
         for t, c in hit.items():
             plan.tests.add(t); plan.why.setdefault(t, c)
+    save_scan_cache()
     unmatched = [c for c in changed if c not in matched and c not in extra]
     if unmatched:
         return Plan(full=True, reason=f"{unmatched[0]} matches no rule" + (f" (+{len(unmatched)-1})" if len(unmatched) > 1 else ""))
@@ -642,9 +713,80 @@ def _run(plan: Plan, all_tests: list[str]) -> int:
     return 0
 
 
+# ---- the green stamp ------------------------------------------------------------------------------------------
+# A green run writes a stamp keyed on everything it judged: the tree's content (`git rev-parse HEAD^{tree}`, which holds
+# the base's content too once rebased), the scope it was asked for (the base's tree, the paths, --all), the built
+# outputs under out/ the stages read (each place's built check and its plan key, the plugin's build record, the world
+# file by size and time) and the Python that ran it. A landing whose rebased tree has the same key skips the rerun
+# (tooling/lane_land.sh); any difference, a dirty tree or a missing stamp runs the gate. Only a green run writes one.
+
+OUT_INPUTS = ("places/shards/*/check.json", "places/shards/*/checks/*.json", "places/shards/*/key.txt",
+              "places/shards/*/world.json", "places/shards/*/files.json", "places/plugin/build.json",
+              "places/plugin/*.esp", "newworld/plugin/*.esm", "newworld/cell_region.json")
+BIG = 1 << 20   # a larger output counts by size and time, not content: rewriting it always moves its time
+
+
+def green_dir() -> Path:
+    return Path(os.environ.get("GATE_GREEN_DIR") or Path.home() / ".argonia" / "state" / "gate-green")
+
+
+def green_key(base: str | None, paths: list[str], full_why: str | None, repo: Path = REPO) -> str | None:
+    """The key a green run of this tree and scope earns; None when the tree has uncommitted or untracked files (the
+    tree id would not be what ran)."""
+    def git(*a):
+        return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, text=True).stdout.strip()
+    try:
+        # the link to the shared out/ a worktree's gate puts in place is not part of the tree
+        if [x for x in git("status", "--porcelain").splitlines() if x.strip() and x.strip() != "?? out"]:
+            return None
+        h = hashlib.sha256()
+        h.update(f"tree {git('rev-parse', 'HEAD^{tree}')}\n".encode())
+        if base:
+            h.update(f"base {git('rev-parse', git('merge-base', base, 'HEAD') + '^{tree}')}\n".encode())
+    except subprocess.CalledProcessError:
+        return None
+    h.update(json.dumps({"paths": sorted(paths), "all": full_why, "py": sys.version,
+                         "gate_py": os.path.realpath(os.environ.get("GATE_PY", sys.executable))}).encode())
+    out = repo / "out"
+    for g in OUT_INPUTS:
+        for f in sorted(out.glob(g)):
+            try:
+                st = f.stat()
+                body = f"{st.st_size}:{st.st_mtime_ns}".encode() if st.st_size > BIG else f.read_bytes()
+            except OSError:
+                continue
+            h.update(f"{f.relative_to(out).as_posix()}\0".encode() + hashlib.sha256(body).digest())
+    return h.hexdigest()[:32]
+
+
+def green_stamp(key: str | None) -> dict | None:
+    if not key:
+        return None
+    try:
+        return json.loads((green_dir() / key).read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def write_green(key: str, line: str) -> None:
+    import time
+    d = green_dir()
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+        tmp = d / f".{key}.{os.getpid()}"
+        tmp.write_text(json.dumps({"key": key, "scope": line, "at": time.strftime("%Y-%m-%d %H:%M:%S")}))
+        tmp.replace(d / key)
+        olds = sorted((f for f in d.iterdir() if not f.name.startswith(".")), key=lambda f: f.stat().st_mtime)
+        for f in olds[:-300]:   # the stamps are small; the oldest beyond a few hundred go
+            f.unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=("run", "plan"))
+    ap.add_argument("cmd", choices=("run", "plan", "green"),
+                    help="green: exit 0 when a green run of this very tree and scope is stamped (a landing skips its rerun)")
     ap.add_argument("--base", help="diff from this ref's merge base (a lane landing: origin/main)")
     ap.add_argument("--all", action="store_true", help="the whole gate: only with --why deploy|phase-close")
     ap.add_argument("--why", default="", help="why a full run: deploy or phase-close")
@@ -659,6 +801,15 @@ def main(argv=None) -> int:
     else:
         if not a.base and not a.paths and lane_branch():
             a.base = "origin/main"   # a lane's committed work is its change: a clean lane tree against HEAD is empty
+        if a.cmd == "green":
+            link = _shared_out()
+            try:
+                st = green_stamp(green_key(a.base, a.paths, None))
+            finally:
+                if link is not None and link.is_symlink():
+                    link.unlink()
+            print(f"gate: green stamp found ({st['at']}): {st['scope']}" if st else "gate: no green stamp for this tree")
+            return 0 if st else 1
         try:
             plan = pick(a.paths or changed_paths(a.base), base_map=base_map_text(a.base))
         except Exception as e:   # the picker never makes the gate weaker: any error runs everything
@@ -671,7 +822,15 @@ def main(argv=None) -> int:
         for s in sorted(plan.stages):
             print(f"  [{s}]  <- {plan.why.get(s, '')}")
         return 0
-    rc = run(plan, all_tests)
+    link = _shared_out()   # the key reads the shared outputs as the run does
+    try:
+        key = green_key(a.base, a.paths, a.why if a.all else None)
+        rc = run(plan, all_tests)
+        if rc == 0 and key and key == green_key(a.base, a.paths, a.why if a.all else None):
+            write_green(key, line)   # only this run, green on what it judged, writes its stamp
+    finally:
+        if link is not None and link.is_symlink():
+            link.unlink()
     print(("CHECK GREEN" if rc == 0 else "CHECK RED") + f" ({line.split(':')[1].strip()})")
     return rc
 

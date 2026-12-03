@@ -1,5 +1,5 @@
 """`python -m tools.places look materials [<place> ...]`: every placed piece's shapes resolved to the material the
-studio and the look tools draw, and each shape that would draw black or plain listed with its cause. No browser:
+studio and the look tools draw (a copied room's carried source pieces too: its shell and furniture), and each shape that would draw black or plain listed with its cause. No browser:
 the converter's own record of each model (its GLB sidecar: tools/places/assets/nifglb.py, `materials`) and the
 textures the profile holds.
 
@@ -29,13 +29,24 @@ def places() -> list[str]:
     return variant.game_places(PLACES)
 
 
-def pieces(place: str) -> list[dict]:
+def pieces(place: str, places_dir: Path | None = None, bundles: Path | None = None) -> list[dict]:
+    """Everything the place draws: each space's rows, and in a copied room the source cell's refs it carries (the
+    shell and furniture keep their source ids, with no row of their own), as the draft bundle composes the room."""
+    from tools.places import draft_bundle
+    places_dir = places_dir or PLACES
+    bundles = bundles or draft_bundle.BUNDLES
+    src = None
     out = []
-    for f in sorted((PLACES / place / "spaces").glob("*/refs.jsonl")):
-        for line in f.read_text().splitlines():
-            if line.strip():
-                r = json.loads(line)
-                out.append({"id": r.get("id"), "base": r.get("base"), "space": f.parent.name})
+    for f in sorted((places_dir / place / "spaces").glob("*/refs.jsonl")):
+        rows = draft_bundle.jsonl(f)
+        sp = f.parent / "space.json"
+        info = json.loads(sp.read_text()) if sp.exists() else {}
+        if f.parent.name != "exterior" and info.get("copy_of"):
+            if src is None:
+                src = bundles / f"src.{draft_bundle.place_json(place, places_dir)['source_id']}"
+            if (draft_bundle.copy_src(info, src) / "spaces" / info["copy_of"].split("/", 1)[1] / "refs.jsonl").exists():
+                rows = draft_bundle.copy_space(info, rows, src)
+        out += [{"id": r.get("id"), "base": r.get("base"), "space": f.parent.name} for r in rows if not r.get("removed")]
     return out
 
 
