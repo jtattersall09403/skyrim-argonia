@@ -1,0 +1,223 @@
+{
+ "save_id": "agent-20261203T224703",
+ "place_id": "helstrom",
+ "name": "settled: HR03ScaleGroomer",
+ "at": "2026-12-03T22:47:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR03ScaleGroomer",
+   "id": "Here There Be Monsters - Curse of Cipactli.esp:029E4B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62,
+     148,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.759587
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -62.0,
+     148.0,
+     18.46
+    ],
+    "rot": [
+     0,
+     0,
+     5.759587
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T22:47:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR03ScaleGroomer",
+   "id": "helstrom.RPHR03001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     97.3,
+     96.8,
+     8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05433
+    ],
+    "scale": 0.55,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     97.3,
+     96.8,
+     3.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05433
+    ],
+    "scale": 0.55,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T22:47:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR03ScaleGroomer",
+   "id": "helstrom.RPHR03002",
+   "call": "fault",
+   "before": {
+    "pos": [
+     154.0,
+     -77.4,
+     66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.00713
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     154.0,
+     -77.4,
+     78.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.00713
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T22:47:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR03ScaleGroomer",
+   "id": "helstrom.RPHR03003",
+   "call": "fault",
+   "before": {
+    "pos": [
+     174.2,
+     -62.6,
+     66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.00713
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     174.2,
+     -26.6,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.00713
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T22:47:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR03ScaleGroomer",
+   "id": "helstrom.RPHR03004",
+   "call": "fault",
+   "before": {
+    "pos": [
+     40.0,
+     68.4,
+     98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57793
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     17.83,
+     77.58,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57793
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T22:47:03Z"
+  }
+ ]
+}
