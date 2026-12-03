@@ -2102,7 +2102,8 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
           "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity}
 
 
-ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity")   # the checks a drafter may accept a finding of, after looking
+ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets")   # the checks a drafter may accept a finding of, after looking
+ACCEPT_ONLY = {"streets": re.compile(r"A\d ")}   # of these checks, only the findings this matches: the approach rows (approach.py)
 OWN_READER = ("spacing",)   # accepted rows another tool reads itself (tools/places/spacing.py): not this check's
 WHY_WORDS = 6                                           # an accepted finding's reason is at least a sentence
 
@@ -2141,7 +2142,8 @@ def apply_accepted(res: dict[str, list[str]], rows: list[dict]) -> tuple[dict[st
                 f"accepted entry {chk} {ids} is invalid: a check of {', '.join(ACCEPTABLE)}, the ref ids and a reason "
                 f"of at least a sentence ({WHY_WORDS} words) are required")
             continue
-        hit = [f for f in res.get(chk, []) if all(_names(f, i) for i in ids)]
+        hit = [f for f in res.get(chk, []) if all(_names(f, i) for i in ids)
+               and (chk not in ACCEPT_ONLY or ACCEPT_ONLY[chk].match(f))]
         if not hit:
             fails.setdefault(key, []).append(f"stale accepted entry {chk} {ids}: no finding names them now; delete it")
             continue
