@@ -1,0 +1,204 @@
+{
+ "save_id": "agent-20261203T030934",
+ "place_id": "outpost-m13-m65",
+ "name": "#118 item 5: the cook's reed mat banner hung on a rod on the hold's bulkhead where the Nordic banner hung",
+ "at": "2026-12-03T03:09:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "outpost-m13-m65.LOOK002PLACE",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.LOOK002PLACE",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "plant",
+    "pos": [
+     3143.0,
+     3372.0,
+     7479.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 5: in place of the hold's Nordic banner, Okeeh's own: a woven reed mat banner with the trader's mark, for the cook who sells dried fish and lamp oil in the barge's hold where she sleeps; reed, as the camp cuts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:09:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "outpost-m13-m65.LOOK003PLACE",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.LOOK003PLACE",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "plant",
+    "pos": [
+     2801.0,
+     5240.0,
+     7220.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 5: the cook's reed mat trader banner at the hold's other end, where the blue Nordic banner hung, so it is seen from her counter and from the hatch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:09:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01dock3to4",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.SIGNHOLDAROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     2804.19,
+     5240.0,
+     7265.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 5: in the Nordic banner's place, the cook Okeeh's own mark, for she sells dried fish and lamp oil in this hold and sleeps here: a woven reed mat banner with the trader's mark (reed, as the camp cuts), on a rod let into the hold's bulkhead with two ties, as a ship hangs cloth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T03:09:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01dock3to4",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.SIGNHOLDABANNER",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "clutter",
+    "pos": [
+     2796.14,
+     5240.0,
+     7264.14
+    ],
+    "rot": [
+     0.0,
+     0.47124,
+     0.0
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 5: in the Nordic banner's place, the cook Okeeh's own mark, for she sells dried fish and lamp oil in this hold and sleeps here: a woven reed mat banner with the trader's mark (reed, as the camp cuts), on a rod let into the hold's bulkhead with two ties, as a ship hangs cloth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-03T03:09:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01dock3to4",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.SIGNHOLDATIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     2797.05,
+     5205.41,
+     7270.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 5: in the Nordic banner's place, the cook Okeeh's own mark, for she sells dried fish and lamp oil in this hold and sleeps here: a woven reed mat banner with the trader's mark (reed, as the camp cuts), on a rod let into the hold's bulkhead with two ties, as a ship hangs cloth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-03T03:09:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01dock3to4",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.SIGNHOLDATIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     2797.05,
+     5274.59,
+     7270.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 5: in the Nordic banner's place, the cook Okeeh's own mark, for she sells dried fish and lamp oil in this hold and sleeps here: a woven reed mat banner with the trader's mark (reed, as the camp cuts), on a rod let into the hold's bulkhead with two ties, as a ship hangs cloth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 3,
+   "at": "2026-12-03T03:09:34Z"
+  }
+ ]
+}
