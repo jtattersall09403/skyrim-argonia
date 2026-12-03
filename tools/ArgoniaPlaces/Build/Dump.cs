@@ -178,6 +178,8 @@ static class Dump
             ["radius"] = p.Data.Values.OfType<IPackageDataLocationGetter>().Select(d => (int?)d.Location.Radius).FirstOrDefault(),
             ["target"] = p.Data.Values.OfType<IPackageDataTargetGetter>().Select(d => d.Target is IPackageTargetSpecificReferenceGetter s ? C.Key(s.Reference.FormKey) : null).FirstOrDefault(x => x != null),
             ["target_linked"] = p.Data.Values.OfType<IPackageDataTargetGetter>().Take(1).Any(d => d.Target is IPackageTargetLinkedReferenceGetter),
+            // the template's "Unlock On Arrival" input as set (People.cs): the keeper opens his door when he arrives
+            ["unlock_on_arrival"] = p.Data.Values.OfType<IPackageDataBoolGetter>().Any(d => (d.Name ?? "").Contains("Unlock", StringComparison.OrdinalIgnoreCase) && d.Data),
             ["link_keyword"] = p.Data.Values.OfType<IPackageDataTargetGetter>().Take(1).Select(d => d.Target as IPackageTargetLinkedReferenceGetter).Where(t => t != null && !t.Keyword.IsNull).Select(t => C.Key(t!.Keyword.FormKey)).FirstOrDefault(),
         }).ToList();
         var factions = mod.Factions.Select(f => new Dictionary<string, object?>

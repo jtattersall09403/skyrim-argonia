@@ -190,10 +190,18 @@ static class People
             var kind = p.GetProperty("kind").GetString();
             // a keeper or worker opens their own door when they arrive, as 91% of Skyrim's eat packages and every
             // shop-service package do (town-life.md rule 32): the template's "Unlock On Arrival" input set true
-            if (kind is "work" or "wander" or "eat" or "sandbox" && Cache.TryResolve<IPackageGetter>(k.PackageTemplate.FormKey, out var tpl))
+            // every shop's open door rests on it, so a template without the input stops the build
+            if (kind is "work" or "wander" or "eat" or "sandbox")
+            {
+                if (!Cache.TryResolve<IPackageGetter>(k.PackageTemplate.FormKey, out var tpl))
+                    throw new InvalidDataException($"package {k.EditorID} ({p.GetProperty("from").GetString()}): its template {C.Key(k.PackageTemplate.FormKey)} does not resolve, so its Unlock On Arrival cannot be set");
+                var set = 0;
                 foreach (var (key, d) in tpl.Data)
                     if ((d.Name ?? "").Contains("Unlock", StringComparison.OrdinalIgnoreCase) && k.Data.TryGetValue(key, out var mine) && mine is PackageDataBool ub)
-                        ub.Data = true;
+                    { ub.Data = true; set++; }
+                if (set == 0)
+                    throw new InvalidDataException($"package {k.EditorID} ({p.GetProperty("from").GetString()}): its template {tpl.EditorID ?? C.Key(tpl.FormKey)} has no Unlock On Arrival input, so the keeper's door would never open");
+            }
             if (p.TryGetProperty("location", out var loc))
             {
                 var at = C.Fk(loc.GetProperty("ref").GetString()!);

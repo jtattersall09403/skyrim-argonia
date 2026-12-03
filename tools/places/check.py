@@ -912,6 +912,20 @@ def check_doors(ctx) -> list[str]:
     return bad
 
 
+def unlock_problems(plan_packages: list[dict], built: dict, refs: dict) -> list[str]:
+    """A work, wander, eat or sandbox stop inside a room opens its keeper's door on arrival (the template's Unlock On
+    Arrival input set true in the read-back); without it a shop's door stays locked by day."""
+    bad = []
+    for p in plan_packages:
+        b = built.get(p["fk"])
+        if p.get("kind") not in ("work", "wander", "eat", "sandbox") or b is None or "unlock_on_arrival" not in b:
+            continue
+        space = (refs.get(b.get("location")) or {}).get("space", "exterior")
+        if space != "exterior" and not b["unlock_on_arrival"]:
+            bad.append(f"package {b.get('edid') or p['fk']}: a {p['kind']} stop in {space} that does not unlock its door on arrival")
+    return bad
+
+
 def check_people(ctx) -> list[str]:
     m = mine(ctx)
     ppl = ctx["plan"].get("people") or {}
@@ -920,7 +934,7 @@ def check_people(ctx) -> list[str]:
     comp = components(ctx["navs"], door_pairs(ctx))
     node = nav_index(ctx).at
     fac_edid = {f["fk"]: f.get("edid") for f in ctx["dump"].get("factions") or []}
-    bad = []
+    bad = unlock_problems(ppl.get("packages") or [], pk, allrefs)
 
     def where(fk):
         r = allrefs.get(fk)

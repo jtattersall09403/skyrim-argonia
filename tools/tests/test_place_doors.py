@@ -86,6 +86,18 @@ def test_a_shop_lists_its_workers_and_a_hands_door_owner_stands(monkeypatch):
     assert barracks["public"] is True and "lock_list" not in barracks
 
 
+def test_a_work_stop_in_a_room_must_unlock_on_arrival():
+    from tools.places.check import unlock_problems
+    refs = {"m:in": {"space": "Store"}, "m:out": {"space": "exterior"}}
+    plan_ = [{"fk": "K:1", "kind": "work"}, {"fk": "K:2", "kind": "work"}, {"fk": "K:3", "kind": "sleep"}]
+    built = {"K:1": {"edid": "Work", "location": "m:in", "unlock_on_arrival": False},
+             "K:2": {"edid": "Out", "location": "m:out", "unlock_on_arrival": False},
+             "K:3": {"edid": "Sleep", "location": "m:in", "unlock_on_arrival": False}}
+    assert unlock_problems(plan_, built, refs) == ["package Work: a work stop in Store that does not unlock its door on arrival"]
+    built["K:1"]["unlock_on_arrival"] = True
+    assert unlock_problems(plan_, built, refs) == []
+
+
 def test_the_doors_check_wants_a_lock_list_where_skyrim_has_one():
     from tools.places.check import lock_list_problems
     npcs = {"N:1": {"faction_keys": ["F:1"]}, "N:2": {"faction_keys": ["F:1"]}, "N:3": {"faction_keys": []}}
