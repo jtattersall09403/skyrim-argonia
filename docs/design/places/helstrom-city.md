@@ -69,30 +69,30 @@ A player who passes a gate sees roofs, light and work, and something to walk to 
 Hours are opening hours. "Open" means the door is unlocked and being inside is no trespass. A workplace is open
 while its people work in it. "Find" is what rewards going in.
 
-| No. | Name on the door | What it is | Who works it (all existing people) | Open | Find |
-|---|---|---|---|---|---|
-| 1 | The Pilgrims' Rest | Lodging hall: a mat for the night, cheaper than the lodge | Kuxeesh (host); Lumeexa cooks | All hours | A mat to rent; a stew pot; the mat-keepers' quarrel with the guides, heard indoors |
-| 2 | The Offering House | Shop: baskets, offerings for the Hist, reed goods | Meeja-Tsoi (guide), Opaxi and Epeela (baskets) | 8 to 20 | A trader; directions to every way in and to the Xanmeer; a lore book on the Root Talk |
-| 3 | The Scale-Groomer's Hut | A poor hut where scales are oiled and scraped | Paxu-Lei | 9 to 18 | Balms and combs for sale; city gossip (she grooms both elders) |
-| 6 | The Hide House | Tannery and leather shop | Xaleet-Ur, Naseeta-Bo, Ruzeel-Ai, Gojeel-Mur; Neeshal | 8 to 20 | Leather and hide goods; a tanning rack indoors; a Light Armour skill book |
-| 10 | The Feather Exchange | The feather trade's tower; fletcher | Beelum-Sah, Dru-Kaleel, Nuexa-Lei; Ishaxa (fletcher) | 8 to 20 | Arrows and bows; Ishaxa trains Archery; a locked chest of rare plumes upstairs (Adept) |
-| 8 | The Net Loft | Workplace: nets made and mended | Okaw-Neesa, Ohanga-Tsei, Ooleesha | 7 to 17 | The fishers' talk of the river fork; nothing sold |
-| 11 | The Singing House | The house of the dead: where the dead are sung and their stakes carved | Ekaneesh (grave-singer), Huzeel-Tan (carver) | All hours | A public hall, never locked; the grave stakes of Helstrom's dead with their marks; a Restoration skill book |
-| 12 | The Pottery | Workplace: sap jars thrown, fired and sealed | Yeelu, Soorka; Eleexa-Bur (Heart-Mud) | 7 to 17 | Heart-Mud and jars; Yeelu's order she cannot fill |
-| 14 | The Sap House | Where the city's sap is boiled and stored | Aleesh-Ta, Jaxuul-Em, Veexa-Oon, Heeshu | 7 to 18 | An alchemy bench indoors; the sap store behind an Adept lock (sap is dear: the tree-minders allow little) |
-| 17 | The Smokehouse | Food seller: smoked fish, pickled frog's eyes | Mulaxi-Re (smoker), Juxee-Meen (pickler) | 8 to 19 | A food trader; hidden from the lane, found by its smoke |
-| 20 | Zeexa-Num's Hut | A poor home by the water (the frog-catcher, an elder who moves out alone) | - | When he is in | Private; Novice lock; a Sneak skill book among the frog baskets |
-| 18 | The Stew Pot | Eating house on the Market Cave Square: the city's second hearth | Leeshaa (stew-pot keeper), Oomee-Tal (lumberry cakes), Bakheel-Ne (fruit) | 7 to 24 | Food and drink; rumours; where the north of the city spends its evenings |
-| 25 | The Balm House | Shop: Ajum-Teel's scale balm and fleshfly emollient, half the price of his father Wujeel's salve | Ajum-Teel | 8 to 20 | A second, cheaper potion seller; a son set up against his father, and the player chooses whom to buy from |
-| 23 | The Carvers' Hall | Shop: bone needles, depth-sticks, charms of bone and feather | Fuleeka, Oleeka-Tsun | 8 to 19 | Charms and trinkets (the jeweller's place in this city) |
-| 29 | The Root Talk House | The tribes' hall: where visiting elders lodge in the holy month, open the rest of the year | Hixee-Ra (elder of the assembly), from 13 to 19 | 8 to 20 | The marks of the tribes on its posts; Hixee-Ra, who vouches for outsiders, and trains Speech; a free mat for one she vouches for |
-| 30 | (no name on the door) | A hut at the lane's end by the water, kept for Sithis | Nobody | All hours, unlocked, empty | A quiet shrine; offerings; a note that says who comes. Nobody in the city gives directions to it |
-| 36 | The Raftwrights' Tower | Workplace: rafts built, poles whittled, rope twisted | Hameel-Jo, Xuhal-Teeus, Nobu-Seeth, Pessa-Kur, Rilsa-Wen, Teexu-Ri, Aweeta | 7 to 18 | A half-built raft; the rivalry of Rilsa-Wen and the child apprentice Teexu-Ri; the raft that did not come back from the fork |
-| 37 | The Weavers' Hall | Shop and dye works: reed mats, dyed cloth, thatch | Dasheel-Ko, Hurixa-Pen (dyer), Kuzuul-Se, Lassi-Oom | 8 to 19 | Clothing and mats (the clothier's place); dye vats |
-| 38 | Ajum-Teel's House | The home of Wujeel's son, who has left his father's crowded house (34, 60 m away) to trade against him | - | When he is in | Private; Novice lock; his recipe notes (an Alchemy skill book) |
-| 39 | The Trappers' Hut | Shop: snares, feathers, small game | Wahzeel (snare-maker), Nuxeeka (feather-trapper) | 8 to 19 | A hunter's trader |
-| 40 | The Egg House | Where gathered eggs are kept warm and watched before they go to the egg-pool at the Hist | Jeenaxi, Ziru-Neem, Kehluk-Aa, Weetsa | Shut to outsiders | The one door the city keeps from a stranger: Expert lock, a tender always inside. The communion deed is unchanged (the stolen clutch is laid in the egg-pool at the Hist); when it is done the tenders give the player the key, and a reward waits inside |
-| 42 | The Causeway Watch | The levy's post on the causeway | One of the day watch and one of the night watch, in turn (the two whose present posts lie nearest) | All hours | A guard post, never locked; weapon racks; who may pass and on whose word, written on the wall |
+| No. | Name on the door | What it is | Who works it (all existing people) | Open | Find | Ref | Door |
+|---|---|---|---|---|---|---|---|
+| 1 | The Pilgrims' Rest | Lodging hall: a mat for the night, cheaper than the lodge | Kuxeesh (host); Lumeexa cooks | All hours | A mat to rent; a stew pot; the mat-keepers' quarrel with the guides, heard indoors | `C5WWYN4F2Z79097WNBZABE3EVP` | `CXXX1XT5NDP6E76T932ZDN93N1` |
+| 2 | The Offering House | Shop: baskets, offerings for the Hist, reed goods | Meeja-Tsoi (guide), Opaxi and Epeela (baskets) | 8 to 20 | A trader; directions to every way in and to the Xanmeer; a lore book on the Root Talk | `YQ4VQ8QDT8V377ETEAPJ6P39G9` | `1Z5V73MWGV0Y3KDG5R2WM6QV5S` |
+| 3 | The Scale-Groomer's Hut | A poor hut where scales are oiled and scraped | Paxu-Lei | 9 to 18 | Balms and combs for sale; city gossip (she grooms both elders) | `SS1KFGWGFKR3KXP1FMPJR860KR` | `5JTQ5FPWGNNAYJ2TJ5XZNT5H26` |
+| 6 | The Hide House | Tannery and leather shop | Xaleet-Ur, Naseeta-Bo, Ruzeel-Ai, Gojeel-Mur; Neeshal | 8 to 20 | Leather and hide goods; a tanning rack indoors; a Light Armour skill book | `RGHRRBKJKQ0WKF0M4Z8FM9W11D` | `M5Z4A01FB2NX358B14XAJR4ZEB` |
+| 10 | The Feather Exchange | The feather trade's tower; fletcher | Beelum-Sah, Dru-Kaleel, Nuexa-Lei; Ishaxa (fletcher) | 8 to 20 | Arrows and bows; Ishaxa trains Archery; a locked chest of rare plumes upstairs (Adept) | `AMQA0G6QNRE38ZA62770J1CK24` | `7GVCZB56TBJC683HT92Z03T7RT` |
+| 8 | The Net Loft | Workplace: nets made and mended | Okaw-Neesa, Ohanga-Tsei, Ooleesha | 7 to 17 | The fishers' talk of the river fork; nothing sold | `7SMEQZM4CHWFQFKY2V8KQFA3DK` | `V5KWV2X7EAXHGH9ETVJ9HT6TY3` |
+| 11 | The Singing House | The house of the dead: where the dead are sung and their stakes carved | Ekaneesh (grave-singer), Huzeel-Tan (carver) | All hours | A public hall, never locked; the grave stakes of Helstrom's dead with their marks; a Restoration skill book | `WF93Y0XV5YST3AFDJZB1TY8EMQ` | `JMJN4SBHFB65J8HBCVPK9P5PC2` |
+| 12 | The Pottery | Workplace: sap jars thrown, fired and sealed | Yeelu, Soorka; Eleexa-Bur (Heart-Mud) | 7 to 17 | Heart-Mud and jars; Yeelu's order she cannot fill | `74HBCHK593YJEXTHC8W0RM2RFR` | `9BXBRRTP76A38FDH8AMHE5MJC2` |
+| 14 | The Sap House | Where the city's sap is boiled and stored | Aleesh-Ta, Jaxuul-Em, Veexa-Oon, Heeshu | 7 to 18 | An alchemy bench indoors; the sap store behind an Adept lock (sap is dear: the tree-minders allow little) | `V8C5N1RP6KG3RDKK2AV344DS1X` | `Y9TQ5C9ZZBRRM3HH0Z1PQ2A36D` |
+| 17 | The Smokehouse | Food seller: smoked fish, pickled frog's eyes | Mulaxi-Re (smoker), Juxee-Meen (pickler) | 8 to 19 | A food trader; hidden from the lane, found by its smoke | `FYBWE5666G7NAJDCAN5B2X7K1R` | `99QZN4EEVST75HMD6JRZ3X8B4T` |
+| 20 | Zeexa-Num's Hut | A poor home by the water (the frog-catcher, an elder who moves out alone) | - | When he is in | Private; Novice lock; a Sneak skill book among the frog baskets | `6EZ5AP3A3WKM2K7A3GNDGHA55Z` | `C5ERQGNG5JT9XZYQATVVRZ2QEY` |
+| 18 | The Stew Pot | Eating house on the Market Cave Square: the city's second hearth | Leeshaa (stew-pot keeper), Oomee-Tal (lumberry cakes), Bakheel-Ne (fruit) | 7 to 24 | Food and drink; rumours; where the north of the city spends its evenings | `HB02QFEQDTRGVS7ATGK2TN9E4K` | `RPOUTSTEWPOT` |
+| 25 | The Balm House | Shop: Ajum-Teel's scale balm and fleshfly emollient, half the price of his father Wujeel's salve | Ajum-Teel | 8 to 20 | A second, cheaper potion seller; a son set up against his father, and the player chooses whom to buy from | `LOOK791PLACE` | `RPOUTBALMHOUSE` |
+| 23 | The Carvers' Hall | Shop: bone needles, depth-sticks, charms of bone and feather | Fuleeka, Oleeka-Tsun | 8 to 19 | Charms and trinkets (the jeweller's place in this city) | `GAHGA55A8A818SRSA8G351BX69` | `RPOUTCARVERSHALL` |
+| 29 | The Root Talk House | The tribes' hall: where visiting elders lodge in the holy month, open the rest of the year | Hixee-Ra (elder of the assembly), from 13 to 19 | 8 to 20 | The marks of the tribes on its posts; Hixee-Ra, who vouches for outsiders, and trains Speech; a free mat for one she vouches for | `QA2WNJT0E0W20EB0W8SHYYE6ND` | `MVK3WWE2X046Y8B82GA7986EWG` |
+| 30 | (no name on the door) | A hut at the lane's end by the water, kept for Sithis | Nobody | All hours, unlocked, empty | A quiet shrine; offerings; a note that says who comes. Nobody in the city gives directions to it | `ZHQC0GM9R182NGG535M4HWPY90` | `RPOUTSITHISHUT` |
+| 36 | The Raftwrights' Tower | Workplace: rafts built, poles whittled, rope twisted | Hameel-Jo, Xuhal-Teeus, Nobu-Seeth, Pessa-Kur, Rilsa-Wen, Teexu-Ri, Aweeta | 7 to 18 | A half-built raft; the rivalry of Rilsa-Wen and the child apprentice Teexu-Ri; the raft that did not come back from the fork | `KJ4DW42808037NNRSSCCQS2JRW` | `9TYZ8CS88C0JHGPEF4SJDRJJCS` |
+| 37 | The Weavers' Hall | Shop and dye works: reed mats, dyed cloth, thatch | Dasheel-Ko, Hurixa-Pen (dyer), Kuzuul-Se, Lassi-Oom | 8 to 19 | Clothing and mats (the clothier's place); dye vats | `4SCDT2PHR2XAN65B5BHQSJ296K` | `CSQRG2ANC6DDW2S7SPG3EKJ4ZN` |
+| 38 | Ajum-Teel's House | The home of Wujeel's son, who has left his father's crowded house (34, 60 m away) to trade against him | - | When he is in | Private; Novice lock; his recipe notes (an Alchemy skill book) | `E8B99MX1CJD8QZ0TCWV8SW3WV4` | `TCX0KT533TTYPRVFM7WA3QN5CB` |
+| 39 | The Trappers' Hut | Shop: snares, feathers, small game | Wahzeel (snare-maker), Nuxeeka (feather-trapper) | 8 to 19 | A hunter's trader | `1S0MPNHKF9D8Z6079E75ED22E5` | `N1X3QZGZD9FMG8TAPZXVBBEKDZ` |
+| 40 | The Egg House | Where gathered eggs are kept warm and watched before they go to the egg-pool at the Hist | Jeenaxi, Ziru-Neem, Kehluk-Aa, Weetsa | Shut to outsiders | The one door the city keeps from a stranger: Expert lock, a tender always inside. The communion deed is unchanged (the stolen clutch is laid in the egg-pool at the Hist); when it is done the tenders give the player the key, and a reward waits inside | `EG6DAVGQNSVG5MV8C1MVHD9DPA` | `WWK4GDJY7NYS7DR716CP2GD2S4` |
+| 42 | The Causeway Watch | The levy's post on the causeway | One of the day watch and one of the night watch, in turn (the two whose present posts lie nearest) | All hours | A guard post, never locked; weapon racks; who may pass and on whose word, written on the wall | `60BWMK5FVCW8NSWAFMV341TESB` | `RPOUTCAUSEWAYWATCH` |
 
 ## The buildings that already work
 
@@ -118,29 +118,21 @@ Apprentice for the craft masters, Adept for the three rich households (the merch
 The door behaves as Skyrim's does: open while a member is inside and awake, locked when the last leaves or
 sleeps.
 
-### The shut houses and the gate streets' houses
+### The gate streets' houses and the sheds by the water
 
-Every building has a door into a room of its own (owner, #118). The carried houses that stood with a shut door and
-no room, and the houses added to the two gate streets, are settled as a town planner would settle them: a house
-the street does not need goes; one that can honestly be something that needs no room becomes it; the rest are homes.
+Every building has a door into a room of its own (owner, #118). Each of the 22 buildings above stands with its
+door; the table's Ref and Door columns name them, and `draft check` fails when one is removed or its door opens
+into a room of another name. The houses added to the two gate streets are homes, and two open sheds stand by the
+water.
 
-| Building | Where | Becomes | Why |
+| Building | Where | What it is | Why |
 |---|---|---|---|
-| SHUTDOOR01's doorway | north-east, by the north path | removed | a doorway piece alone in a bank, no house behind it |
-| SHUTDOOR04's doorway | west edge | removed | a doorway piece alone in a rock face, off every street |
-| 8CFQEX (SHUTDOOR18) | hilltop above the south-west road | removed | sits in the bank behind the road's own houses |
-| SHQY0Q (SHUTDOOR02) | west bank | removed | the bank's ground ran over its dome |
-| N87NY0 (SHUTDOOR09) | north-west river's edge | a boat house, open-fronted | its sill is at the water; no boat house on that bank |
-| 925JEW (SHUTDOOR11) | south-west water's edge | a fish-drying shed, open-fronted | by the water; no fishers' work place at that end |
-| 713XQE (SHUTDOOR05) | west road | home | faces the road |
-| J9NA4T (SHUTDOOR06) | south-west junction | home | every walk to the south-west passes it |
-| CSC3NF (SHUTDOOR10) | end of the north path | home | the path is laid to reach it |
-| 68RG4S (SHUTDOOR14) | east road | home | on the road among the eastern houses |
-| 6Z5VRP (SHUTDOOR19) | south road | home | on the road |
 | SG-E1, SG-W1, SG-E2 | the South Gate's street | homes | the first view inside the gate is a street of houses |
 | EC-N1, EC-N2 | the East Causeway's street | homes | the first view off the causeway is a street of houses |
+| the boat house | the east bank of the north-west water | an open hide canopy over a hauled-up boat, with nets and a basket | the fishers need a place at that water; Jeelixus and Taxeel-Wan work there by day |
+| the fish-drying racks | beside the Smokehouse (17), at the south-west water | open racks of fish and the gutter's basket | the smoker's fish dry beside his smokehouse; Hazeeka and Xeeko-Dul work there by day |
 
-Each new home's household is grown brothers and sisters of one crowded house (six to a house before), so no
+Each gate home's household is grown brothers and sisters of one crowded house (six to a house before), so no
 partner, head or youngest leaves, nobody is added to the city, and each house they leave keeps four or five.
 Checked against `story/design/world/people.md`: no quest, promise or "found at" names any of them by house; where
 the table above names their work building, they keep it.
@@ -152,14 +144,10 @@ the table above names their work building, they keep it.
 | SG-E2, Gojeel-Mur's House | Gojeel-Mur (leather-lacer), Ruzeel-Ai (hide-scraper) | Xaleet-Ur's |
 | EC-N1, the Raftwrights' House | Rilsa-Wen (raft-hand), Aweeta (pitch-boiler) | Hameel-Jo's |
 | EC-N2, the Trappers' House | Wahzeel (snare-maker), Ketsu-Lan (feather carrier) | Beelum-Sah's |
-| 713XQE, west road | Bakheel-Ne (fruit-picker, works at the Stew Pot), Chuxee (stall-hand) | Zhasa-Lok's |
-| J9NA4T, south-west junction | Taxeel-Wan (fisher, serves in the levy), Nuxeeka (feather-trapper) | Cheeval-Xu's |
-| CSC3NF, north path | Lieshu (herb-gatherer), Ruxa-Neel (water-carrier) | Wujeel's |
-| 68RG4S, east road | Kuzuul-Se (reed-cutter), Lassi-Oom (thatch-layer) | Dasheel-Ko's |
-| 6Z5VRP, south road | Huzeel-Tan (grave-stake carver), Eleexa-Bur (Heart-Mud digger) | Kuxeesh's |
 
-Homes, counted again: the 19 above and these 10, 29 in all; buildings, 46 less the four removed, with five added
-on the gate streets and two turned to open sheds: 47 buildings, 45 with a door.
+Rooms entered from the city, counted again: 52. They are 22 homes (17 carried, 5 on the gate streets), the 22
+buildings of the first table, and 8 others: the Tree-Minders' Hall, the Market Cave, Helstrom Xanmeer, the Levy's
+Post, the Market Smithy, the Council House, its Wardens' Quarters, and the Boatmen's Lodge on its ship.
 
 ## The room each building takes
 
@@ -175,7 +163,7 @@ is the trade's own, the nearest is dressed for it by hand.
 | 8 | LilmothFishery | 30 | Cipactli HutInterior07 |
 | 10 | LilmothPlantationStorehouse | 36 | LilmothShipwrightInt |
 | 11 | KeebaRoots (a root cave: the dead go back to the roots) | 37 | LilmothWindmillhouse, dressed with dye vats |
-| 12 | LilmothGlassFoundry | 38 | KeebaHouseTreeminder |
+| 12 | LilmothGlassFoundry | 38 | SeekhatTreeminderHut (KeebaHouseTreeminder is a home's already) |
 | 14 | LilmothDistilleryInt | 39 | Cipactli HutInteriorGreatHouse |
 | 17 | SeekhatFishersHut | 40 | HiddenNestPlayerhome if it reads as a nest house inside; else the next best looked at |
 | 18 | LilmothTaverna | 42 | LilmothOliisIronFoundryBunkhouse |
