@@ -66,7 +66,10 @@ id() {
     Name=instance-state-name,Values=pending,running,stopping,stopped \
     --query 'Reservations[0].Instances[0].InstanceId' --output text
 }
-SSH_OPTS=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=8 -o BatchMode=yes -o ServerAliveInterval=30)
+# one shared connection per machine, kept 10 minutes after its last use: a new SSH handshake cost 0.6 s, a command on
+# the shared one 0.3 s, and a hand action makes five
+SSH_OPTS=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=8 -o BatchMode=yes -o ServerAliveInterval=30
+  -o ControlMaster=auto -o "ControlPath=$HOME/.argonia/cache/cm-%C" -o ControlPersist=600)
 # Every command refreshes the machine's busy flag, so idle-stop.ps1 never stops it between an agent's commands;
 # ARGONIA_PEEK=1 (a read-only look: is anyone streaming, a log line) leaves it, so a status check never keeps an idle
 # machine up (1.8: each 20-min check held Paris busy for 15 min).
@@ -88,7 +91,7 @@ wait_ssh() {
 }
 
 case "${1:-}" in
-  start|stop|up) rm -f "$C/ip-$M" "$C/sg-ok-$M" ;;
+  start|stop|up) rm -f "$C/ip-$M" "$C/sg-ok-$M" "$C"/cm-* ;;
 esac
 case "${1:-}" in
   machine|stop|streaming) ;;

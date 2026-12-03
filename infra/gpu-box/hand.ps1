@@ -14,7 +14,8 @@
 #                                        'ref=selected' (the console's picked reference) or 'ref=<hex id>' reads that
 #                                        reference's lock and owner into every state line after; -Wait then waits until the
 #                                        plugin reports it applied and the game settled (no loading, every grid cell
-#                                        attached, the player still for a second); no fixed wait
+#                                        attached, the player still for a second); no fixed wait; -Wait after -Keys or
+#                                        -Console (a coc, a door) waits the same way for the load it starts
 #   the plugin is laid by `stack.ps1 on -Hand` (tools/ingame/walk_ready.sh starts the game so), never on the owner's cards
 #   every call ends with one JPEG still (-Width wide, 1280 by default; 1920 for detail) to -Out (Desktop Duplication,
 #   as the stream sees it) and the game's state line at that moment beside it (-Out with .json: the plugin's
@@ -98,6 +99,14 @@ if ($Cmd) {
       if ($s -and $s.done -ge $id -and $s.settled) { $waited = 'settled'; break }
       Start-Sleep -Milliseconds 250
     }
+  }
+} elseif ($Wait) {
+  # keys or console lines (a coc, a door's E): the same settled test, read once the load has had a second to begin
+  Start-Sleep 1; $t0 = Get-Date; $waited = 'not settled'
+  while (((Get-Date) - $t0).TotalSeconds -lt $WaitCap) {
+    $s = State
+    if ($s -and $s.settled -and -not $s.loading) { $waited = 'settled'; break }
+    Start-Sleep -Milliseconds 250
   }
 }
 Start-Sleep -Milliseconds ([int](1000 * $Settle))

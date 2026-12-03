@@ -49,7 +49,7 @@ clear_ui() {
   for _ in 1 2 3 4; do [ -n "$k" ] || return 0; k=$(which_open "$("$hand" bench-clear -Keys "$k" -Settle 0.8 2>/dev/null | tail -1)"); done
 }
 con() { clear_ui; "$hand" "$1" -Console "$2" -Settle "${3:-1}" >/dev/null; }
-enter_cell() { clear_ui "${1:-0.5}"; "$hand" bench-coc -Console "coc $coc" -Settle 3 >/dev/null; }
+enter_cell() { clear_ui "${1:-0.5}"; "$hand" bench-coc -Console "coc $coc" -Wait -Settle 1 >/dev/null; }
 # every still comes with six enlarged tiles beside it; a still of place files that are not a commit's says so on it
 look() {
   local note=""
