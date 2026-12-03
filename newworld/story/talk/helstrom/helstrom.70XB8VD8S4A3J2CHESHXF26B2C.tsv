@@ -1,8 +1,8 @@
 talk.greet-stranger	You are not known to us, traveller. I am Nesh-Deeka, and I record the goods landed at the river fork. Say what you ask of me.
-talk.greet-friend	Welcome, friend. We are pleased that you came back. Speak freely.
+talk.greet-friend	Back at my door, friend? Sit, and speak as you like.
 talk.self	I am Nesh-Deeka, and this household is mine to run. In the city I am known as a tally-keeper. Few can say where I live. A visitor finds me only when somebody has told them the way.
-talk.place	Helstrom is one of the great cities of Black Marsh. It stands in the middle of the province, where many think that nobody can live well. Many call it the immortal capital of our people. Our own people govern it, and no far-off ruler does. The city also meets the Root Talk, when the Hist, our sacred trees, speak to all the tribes. Ask Okaw-Neesa, the net-maker, about its history.
+talk.place	Helstrom is one of the great cities of Black Marsh. It stands in the middle of the province, where many think that nobody can live well. Many call it the immortal capital of our people. Our own people govern it, and no far-off ruler does. The city also meets the Root Talk, when the Hist, which are our sacred trees, speak with every tribe. Ask Okaw-Neesa, the net-maker, about its history.
 talk.work	Cargo comes ashore at the river fork. I write down each load and the name of the carrier. I do not leave any out. My tallies stay on my own table.
-talk.directions	If you want a raft, Poles-Upriver is the raft-master at the city landing. That is a long walk to the west-north-west.
-talk.directions	Cheeval-Xu calls the rootworm, the great worm that carries travellers under the marsh. That handler works a long walk to the west-north-west.
+talk.directions	For a raft, find Poles-Upriver, who is master of the rafts at the city landing. That is a long walk to the west-north-west.
+talk.directions	Cheeval-Xu is the handler of the rootworm, a huge worm that bears travellers beneath the marsh. That handler works a long walk to the west-north-west.
 talk.directions	For trade, go to Weighs-Every-Coin, who sells feathers, sap, eggs and river fish. It is a fair way to the south-south-east.

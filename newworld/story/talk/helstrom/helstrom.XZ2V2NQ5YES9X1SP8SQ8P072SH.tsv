@@ -1,11 +1,11 @@
-talk.greet-stranger	I do not know you, stranger. I am Jaxuul-Em, a sap-gatherer. Speak, if you have need.
-talk.greet-friend	We greet you as a friend. Sit with us and speak freely.
+talk.greet-stranger	No face of yours is known to me, stranger. I am Jaxuul-Em, a sap-gatherer. Speak, if you have need.
+talk.greet-friend	Share our hearth, friend, and tell us what you need.
 talk.self	I am Jaxuul-Em. I have gathered sap since I was a boy.
 talk.self	I am the head of our household. Soorka is my mother and Aleesh-Ta is my partner.
-talk.self	Veexa-Oon, Yeelu and Tsoonu-Ba are my children. We all live together.
+talk.self	My children are Veexa-Oon, Yeelu and Tsoonu-Ba. We all live together.
 talk.place	You are in Helstrom, in the Murkwood. The Murkwood is our great forest of Hist, the sacred trees.
 talk.place	Many here are quarrelling about outsiders. Some would let you in, if a naheesh spoke for you. A naheesh is a tribal elder.
-talk.place	Others would close the landing to all strangers until the tribes have gone home. They are coming for the Root Talk, a great gathering where the Hist speak.
+talk.place	Others would shut every stranger out of the landing until the tribes leave for home. They are coming for the Root Talk, a great gathering where the Hist speak.
 talk.place	I know sap better than I know the assembly. Ask Tzalun about the people here. Sleeps-Last can tell you how things stand now.
 talk.work	I tap the sap-trees of the Murkwood at dawn. Wujeel, the sap-seller, buys the best of my jars.
 talk.work	I have worked among these trees for most of my life, and I know them well.
@@ -14,4 +14,4 @@ talk.directions	My own kin are working just to the east. Go towards the waterfal
 talk.directions	From the place where I tap, you go just north-east for the stone tower, or north-west for the bridge. Both are close.
 talk.directions	There is also a hut, just south-south-east of the place where I work.
 talk.directions	Heeshu also gathers sap, a short way to the north-west.
-talk.directions	You will find Cheeval-Xu a fair way south-south-east. That handler calls the rootworm, the great burrowing beast that carries travellers.
+talk.directions	Cheeval-Xu is a fair way south-south-east of here. That handler calls the rootworm, the great burrowing beast that carries travellers.

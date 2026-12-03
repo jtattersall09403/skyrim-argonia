@@ -1,5 +1,5 @@
 talk.greet-stranger	You wish to ask us something, traveller? I am Weetsa, and I gather eggs. Speak.
-talk.greet-friend	We greet you again, friend. It is good to see you. What do you ask of me?
+talk.greet-friend	Friend, you return. What do you ask of me?
 talk.self	I am Weetsa, of the Root-Folk of this city. I am an egg-gatherer. My household has a stall at the market, and I bring the eggs for it.
 talk.place	You are in Helstrom. The Hist, our sacred trees, grow all round this city. I gather in that forest. Do not walk there uninvited, because strangers who do so do not come back.
 talk.place	That forest is the part which we know. Nesh-Deeka can tell you more of the city.
@@ -7,4 +7,4 @@ talk.work	I am a gatherer. I take the eggs of marsh birds, in the forest around 
 talk.work	I go out at first light. I am back before the market opens.
 talk.directions	Do you look for the market trader? Weighs-Every-Coin works a long walk to the south-east.
 talk.directions	Nuexa-Lei, who dresses feathers, works just to the east.
-talk.directions	There is a stepped ruin a short way to the east-north-east. A stone tower stands a short way to the south-east.
+talk.directions	A short way east-north-east you will see a stepped ruin. A stone tower stands a short way to the south-east.

@@ -1,8 +1,8 @@
-talk.greet-stranger	What do you seek, traveller? Go on and speak.
+talk.greet-stranger	Say what brings you to me, traveller.
 talk.greet-friend	We are pleased that you have come back. You are welcome.
 talk.self	I am Never-Writes-Twice. I am a raft-pilot from the rivers to the north. In this city I lodge in Nesh-Deeka's house.
 talk.place	I was not hatched in this city, so I am a lodger here. If you wish to know about Helstrom, ask Nesh-Deeka.
-talk.work	I pilot rafts. If you are looking for the raft-master at the city landing, her name is Poles-Upriver.
+talk.work	I pilot rafts. If you are after a raft, the raft-master of the city landing is called Poles-Upriver.
 talk.directions	The dock is a short way to the east. The Hist, the great tree of the city, is a short way to the north-north-east.
-talk.directions	Cheeval-Xu is just to the north-north-east. He handles the rootworm, the great worm that carries travellers under the marsh, at the root landing.
-talk.directions	Poles-Upriver, the raft-master, works a short way to the east-south-east. Nesh-Deeka works a long walk in that direction, tallying the goods landed at the river fork.
+talk.directions	Cheeval-Xu is just to the north-north-east. At the root landing he handles the rootworm, which carries travellers under the marsh.
+talk.directions	Poles-Upriver, the raft-master, is a short way to the east-south-east. Nesh-Deeka, who counts the cargo unloaded at the fork of the river, is a long walk in that direction.
