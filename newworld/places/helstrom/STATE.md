@@ -34,8 +34,7 @@
 - Tripod stands filled; dock goods and boats; straight earth banks by the causeway.
 - Xanmeer: canopy, stair braziers, marker at the first street's turn. Pale mounds at the square (13, 5, 21, 19?).
 - Gate dressing: 1, 2, 3, 6, 10; work markers; signs; people rows; stock; Ishaxa's Archery; locks; story list.
-- At hand-over: the last-100 m road check at the five small places (note for the lead).
-- Time log over the guard's 1 MB: commit without it until the lead's command.
+- At hand-over: the last-100 m road check at the five small places (note). Time log over 1 MB: held out.
 ## Stone rooms to cure (lead)
 - .11 re-carry; 01BlackRoseJail as a root cave (pointers moved, room agent told); Council House arch stone piece
   out; .7 a new plan.
