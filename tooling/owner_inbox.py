@@ -19,7 +19,7 @@ The rules the verbs enforce:
 - Commit docs/owner-items.jsonl with the work: the ledger is the record.
 
   owner_inbox.py --items [N]                              items with their states (all open issues, or issue N)
-  owner_inbox.py --item-add N --comment-id ID --item TEXT [--state open|doing|done] [--commit SHA] [--confirm-url U]
+  owner_inbox.py --item-add N --comment-id ID --item TEXT [--state open|doing|done] [--commit SHA] [--confirm-url U] [--one-off]
                                                           (an item from the text of an issue he opened: --comment-id 0)
   owner_inbox.py --item-state N --item K --state open|doing [--note TEXT]
   owner_inbox.py --ack N --body-file F                    "Acknowledged" + how each item will be actioned
@@ -151,13 +151,13 @@ def show(rows, issue=None):
         print(f"#{r['issue']} item {r['k']} [{r['state']}]{tail}: {r['item']}")
 
 
-def add_item(issue, comment_id, text, state="open", commit="", confirm=""):
+def add_item(issue, comment_id, text, state="open", commit="", confirm="", one_off=False):
     rows = load()
     date = (api(f"repos/{REPO}/issues/comments/{comment_id}") or {}).get("created_at", "")[:10] \
         if comment_id else ""
     k = max([r["k"] for r in items_of(rows, issue)] or [0]) + 1
     rows.append({"kind": "item", "issue": issue, "k": k, "comment": comment_id, "date": date, "item": text,
-                 "state": state, "commit": commit, "confirm": confirm})
+                 "state": state, "commit": commit, "confirm": confirm} | ({"one_off": True} if one_off else {}))
     save(rows)
     print(f"#{issue} item {k} [{state}]: {text}")
 
@@ -410,6 +410,8 @@ def main():
     p.add_argument("--state", choices=STATES, default=None)
     p.add_argument("--note", default="")
     p.add_argument("--confirm-url", default="")
+    p.add_argument("--one-off", action="store_true", help="with --item-add or --item-state: a fault with one fix, not a "
+                   "standing ruling of a place (tools/places/rulings.py --audit asks no rulings row for it)")
     p.add_argument("--peek", action="store_true", help="with --unread: do not mark as read")
     p.add_argument("--quiet", action="store_true")
     a = p.parse_args()
@@ -427,15 +429,15 @@ def main():
         if not a.item:
             src = api(f"repos/{REPO}/issues/comments/{a.comment_id}") if a.comment_id else api(f"repos/{REPO}/issues/{a.item_add}")
             for part in split_points(src.get("body") or ""):
-                add_item(a.item_add, a.comment_id, part, a.state or "open")
+                add_item(a.item_add, a.comment_id, part, a.state or "open", one_off=a.one_off)
             return
-        add_item(a.item_add, a.comment_id, a.item, a.state or "open", a.commit or "", a.confirm_url)
+        add_item(a.item_add, a.comment_id, a.item, a.state or "open", a.commit or "", a.confirm_url, a.one_off)
     elif a.item_state:
         if a.state not in ("open", "doing") or not a.item:
             p.error("--item-state N needs --item K and --state open|doing (done is reached by --confirm)")
         rows = load()
         r = find_item(rows, a.item_state, int(a.item))
-        r.update(state=a.state, note=a.note or r.get("note", ""))
+        r.update(state=a.state, note=a.note or r.get("note", ""), **({"one_off": True} if a.one_off else {}))
         save(rows)
         show(rows, a.item_state)
     elif a.confirm:

@@ -202,13 +202,14 @@ def audit(places: Path = PLACES, items: Path = ROOT / "docs" / "owner-items.json
     """An owner item marked done, or a dated ruling section, recorded on or after `since`, that names a drafted
     place by a whole name, and that no rulings row of that place or the shared file cites (`source` naming the issue
     and item or the section's date, or `covers` listing "#N.K" or "rulings <date>"). A one-off fault the owner
-    reported is not a standing ruling: its row says so with "covers" on a row whose id starts "not-standing"."""
+    reported is not a standing ruling: its ledger row is marked `one_off` (owner_inbox.py --item-add/--item-state
+    --one-off) and needs no rulings row."""
     names = place_names(places)
     shared = read(places / "rulings.jsonl")
     rx = {p: re.compile(r"\b(" + "|".join(re.escape(n) for n in ns) + r")\b", re.I) for p, ns in names.items()}
     bad = []
     for it in read(items):
-        if it.get("kind") != "item" or it.get("state") != "done" or str(it.get("date") or "") < since:
+        if it.get("kind") != "item" or it.get("state") != "done" or it.get("one_off") or str(it.get("date") or "") < since:
             continue
         for p, r in rx.items():
             if r.search(it.get("item") or "") and not _cites(read(places / p / "rulings.jsonl") + shared, it["issue"], it["k"]):

@@ -73,6 +73,8 @@ def test_audit_flags_an_uncited_item_and_section(tmp_path, monkeypatch):
     items = tmp_path / "items.jsonl"
     write(items, [{"kind": "item", "issue": 118, "k": 41, "date": "2026-12-03", "state": "done", "item": "Helstrom: no stone"},
                   {"kind": "item", "issue": 118, "k": 42, "date": "2026-12-03", "state": "done", "item": "Helstrom: the dock"},
+                  {"kind": "item", "issue": 118, "k": 44, "date": "2026-12-03", "state": "done", "one_off": True,
+                   "item": "Helstrom: a boat clips another"},
                   {"kind": "item", "issue": 118, "k": 43, "date": "2026-12-03", "state": "doing", "item": "Helstrom: signs"}])
     md = tmp_path / "r.md"
     md.write_text("## 2026-12-03: gates\n\nOn Helstrom's gate.\n\n## 2026-12-04: other\n\nnothing of a place\n")
