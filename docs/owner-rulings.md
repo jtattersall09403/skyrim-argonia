@@ -1939,3 +1939,27 @@ is it too buggy? If so you can stop it at some point and give me the remaining w
 - The lead judges at each session whether the walks are working (checks settled per hour, tool faults per session,
   stills that had to be retaken); when they bog down it stops them and posts the remaining checks to the owner.
 - A check only a person can judge (feel, sound balance, taste) still goes to him, said plainly as such.
+
+## 2026-12-03: a door out into the open world says "Argonia"
+
+The owner, in session, on the doors of Helstrom's rooms reading "Black Marsh (Argonia)": "Inner doors should just say
+Argonia (for situations where skyrim's say Skyrim)."
+
+- The mainland world's name is "Argonia" (`newworld/sources/worldspaces.json`, `NewWorld.cs`), so a door out of a room
+  in a place of the open world reads "Argonia", as a Riverwood door reads "Skyrim".
+- How Skyrim does it: a door out reads the name of the world it leads to. The five walled cities are worlds of their
+  own, so their doors read "Whiterun", "Solitude", "Markarth", "Riften", "Windhelm"; every town and village in the
+  open world reads "Skyrim". Our places stand in the open world, so they read "Argonia"; the isles read their own names.
+
+## 2026-12-03: a city's doors read the city's name; walks cover every place and every open check
+
+The owner, in session:
+
+- On the lead's claim that a Helstrom door could only read "Helstrom" if Helstrom were a walled world of its own:
+  "are you sure? Surely you can find some way to make it read Helstrom without this?" So a city's doors read the
+  city's name, by the cheapest sure way that is not a separate world; every other place's doors read "Argonia".
+- "Agents walks - have you done these for the other drafted places? Not just doing them for Helstrom right?" Agent
+  walks are done for every drafted place, not for the place in work alone.
+- The goal on #118 is the 55 points and also "the hand-driven agent walks for all of my outstanding checks as well
+  (and anything that needs checking as a result of the work you're doing on the 55 things), reporting any issues,
+  fixing, and looping until everything is complete."
