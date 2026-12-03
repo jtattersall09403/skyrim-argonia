@@ -311,7 +311,7 @@ def built_files(pdir: Path) -> dict[str, str]:
     out = {}
     for p in sorted(pdir.rglob("*")):
         rel = p.relative_to(pdir)
-        if p.is_file() and p.name not in NOT_BUILT and not formids_part(p.name) and "edits" not in rel.parts and p.suffix != ".md":
+        if p.is_file() and p.name not in NOT_BUILT and not p.name.startswith("timelog") and not formids_part(p.name) and "edits" not in rel.parts and p.suffix != ".md":
             out[str(rel)] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 

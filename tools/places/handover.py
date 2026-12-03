@@ -32,7 +32,7 @@ def _committed_at(root: Path, d: Path) -> float:
     import subprocess
     import time
     rel = str(d.relative_to(root))
-    only = [rel, f":(exclude){rel}/edits", f":(exclude){rel}/timelog.jsonl", f":(exclude){rel}/*.md"]
+    only = [rel, f":(exclude){rel}/edits", f":(exclude){rel}/timelog*.jsonl", f":(exclude){rel}/*.md"]
     try:
         ct = float(subprocess.run(["git", "-C", str(root), "log", "-1", "--format=%ct", "--", *only],
                                   capture_output=True, text=True, timeout=30).stdout.strip() or 0)
@@ -158,10 +158,9 @@ def notes_answered(pid: str, places: Path) -> tuple[bool, str]:
 def timelog_marked(d: Path) -> tuple[bool, str]:
     """(passes, a line saying so): a place whose time log has commands (tools/places/timelog.py) has phase markers too,
     one for each step of the order of work the draft did. A place with no log passes (drafted before the log)."""
-    import json
-    try:
-        rows = [json.loads(x) for x in (d / "timelog.jsonl").read_text().splitlines() if x.strip()]
-    except (OSError, ValueError):
+    from tools.places import timelog
+    rows = timelog.load_dir(d)
+    if not rows:
         return True, "time log: none (drafted before the log)"
     phases = {r["name"] for r in rows if r.get("t") == "phase"}
     if any(r.get("t") == "cmd" for r in rows) and not phases:
