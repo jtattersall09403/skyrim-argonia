@@ -4,7 +4,9 @@
     wornmesh.faults("helstrom")                      # [str]: one line per person and failing piece
     wornmesh.piece_verdict(gear, key, race, female)  # (faults, meshes) of one item for one wearer
 
-The audit is `tools.newworld.assets_audit.audit_worn` (skin bones the skeleton lacks, non-finite vertex data, human
+The audit is `tools.newworld.assets_audit.audit_worn` (skin bones the skeleton lacks, non-finite vertex data and
+vertices weighted to no bone, read from the skin partition where a skinned SSE shape keeps them, _0 and _1 meshes
+that differ, a physics config the stack lacks, human
 hands on a beast, skin-tinted hands of another skin, env-mapped shapes outside WORN_ENVMAP_OK, missing textures). A
 piece's meshes are read from the plugins: an armour's ArmorAddons that serve the wearer's race (male or female world
 model), a weapon's model. A person's pieces are what the stock table gives them (worn or carried) and the outfit
@@ -87,6 +89,13 @@ def _norm(path: str) -> str:
     return p if p.startswith("meshes\\") else "meshes\\" + p
 
 
+def _data_path(path: str) -> str:
+    """A path a mesh names, as a data path (an SMP config is named from the data folder or from meshes\\)."""
+    p = path.replace("/", "\\").lstrip("\\").lower()
+    i = p.find("meshes\\")
+    return p[i:] if i >= 0 else "meshes\\" + p
+
+
 def piece_verdict(gear: Gear, resolver, key: str, race: str, female: bool) -> tuple[list[str], list[str]]:
     """(faults, mesh paths) of one item worn or carried by one kind of person. No faults for what is not armour or a
     weapon, and for a mesh the machine does not hold (a gap other checks name)."""
@@ -98,10 +107,12 @@ def piece_verdict(gear: Gear, resolver, key: str, race: str, female: bool) -> tu
     skel = resolver.read(SKELETON[beast])
     if skel is None:
         return [], paths
-    # the _1 (heavy) mesh of a _0 piece is worn at the slider's other end: both are audited
+    # the _0 and _1 meshes of a weighted piece are blended by the wearer's weight: both are audited, whichever the
+    # addon names
     data = {}
     for p in paths:
-        for q in (p, p[:-6] + "_1.nif" if p.endswith("_0.nif") else None):
+        pair = p[:-6] + ("_1.nif" if p.endswith("_0.nif") else "_0.nif") if p[-6:] in ("_0.nif", "_1.nif") else None
+        for q in (p, pair):
             b = q and resolver.read(q)
             if b:
                 data[q] = b
@@ -111,6 +122,14 @@ def piece_verdict(gear: Gear, resolver, key: str, race: str, female: bool) -> tu
             # (a body or hand skin path under actors\character is the engine's placeholder, replaced by the wearer's skin)
             if t.startswith("textures\\") and not t.startswith("textures\\actors\\character\\") and resolver.read(t) is None:
                 faults.append(f"{label}: texture {t} is in no archive or mod of the stack")
+        # a cloth or cape meant for physics (an HDT-SMP config named in the mesh) hangs stiff or stretched without it
+        try:
+            strings = A.WornNif(b).strings
+        except (ValueError, struct.error, IndexError):
+            strings = []        # an unreadable mesh is the audit's fault already
+        for s in strings:
+            if s.lower().endswith(".xml") and resolver.read(_data_path(s)) is None:
+                faults.append(f"{label}: physics config {s} is in no archive or mod of the stack")
     if gear.sig(key) == "WEAP":
         # a weapon hangs from the weapon nodes: its bones against the body skeleton are no fault; and every metal
         # weapon of Skyrim is env-mapped (the vanilla iron sword fails the same way), so env-mapping is judged in
