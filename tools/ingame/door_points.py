@@ -7,16 +7,22 @@ import math
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.places import door_reach  # noqa: E402
+
 
 def points(spaces: Path, tail: str) -> str:
     for line in (spaces / "exterior" / "refs.jsonl").open():
         r = json.loads(line)
         if r["id"].endswith(tail) and r.get("door") and not r.get("removed"):
             d, p = r["door"], r["pos"]
+            # aim at the door's middle from its model's bounds: a carried door's origin may be mid-height (a thatch
+            # hut door spans -75..73), where a fixed lift over the origin aims over the door at its lintel
+            mid = door_reach.middle(r, door_reach.bases().get(r.get("base")))
             a = d["arrival"]
             rows = [json.loads(m) for m in (spaces / d["to_space"] / "refs.jsonl").open()]
-            inner = next(q["pos"] for q in rows if q["id"] == d["to_ref"])
-            return f"{a[0]:.0f},{a[1]:.0f},{a[2]:.0f} {p[0]:.0f},{p[1]:.0f},{p[2] + 90:.0f} {inner[0]:.0f},{inner[1]:.0f}"
+            inner = next(q["pos"] for q in rows if d["to_ref"] in (q["id"], q.get("src")))
+            return f"{a[0]:.0f},{a[1]:.0f},{a[2]:.0f} {p[0]:.0f},{p[1]:.0f},{mid:.0f} {inner[0]:.0f},{inner[1]:.0f}"
     raise SystemExit(f"no door ending {tail} in {spaces}/exterior")
 
 
