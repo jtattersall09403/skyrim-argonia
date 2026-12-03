@@ -26,8 +26,9 @@ the frame), `subject_fills` (its share of the frame), `occluders` (the three big
 while something else fills more, the camera stands on its subject, inside or under something, no ground is drawn,
 one piece covers half the lens, or a near thing covers the lens; its image then carries the reason
 in a red banner and `at` tries again by itself (other sides, further, higher, the canopy cut) until one is good, or
-says no good capture is to be had and why. A failed capture is a fault of the camera, never of the place: judge
-nothing from it. Of every capture you keep, ask whether it shows what it was meant to. Light is not judged from the
+says no good capture is to be had and why. The banner is the tool's guess, never a
+verdict: look at the picture and decide by eye whether it shows its subject well enough to judge, say so in a
+line, and take another angle only when by your own eye it does not. A camera fault is never a fault of the place. Light is not judged from the
 viewer: the game lights the place differently. When something looks impossible, suspect the viewer first: read the
 view's `census` and `drew`, and run `look truth`; run `look truth` whenever the look tool or the studio's drawing
 code changes.
