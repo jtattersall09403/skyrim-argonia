@@ -361,6 +361,9 @@
    {
     "base": "Black Marsh North.esp:07308C",
     "kind": "building",
+    "flags": [
+     "visible_when_distant"
+    ],
     "pos": [
      -89268.0,
      90936.0
@@ -1081,6 +1084,131 @@
     "tier": "AGENT_INVENTED",
     "why": "the kit's own wall (XanmeerIntWall02A) closing the stub behind the hall's locked west door where the cut ends: nothing behind the door opens onto the void",
     "key": "54"
+   },
+   {
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -77314.73,
+     56347.09
+    ],
+    "rot_z": 0.98201,
+    "on": "helstrom.C5WWYN4F2Z79097WNBZABE3EVP",
+    "dz": -101.25,
+    "scale": 0.7193,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
+     "door": "King of the Murkmire.esp:87451A",
+     "space": "HR01PilgrimsRest",
+     "arrival": [
+      -77123.5,
+      56474.8
+     ]
+    },
+    "name": "The Pilgrims' Rest",
+    "why": "the door of building 1 (it stood shut), into the Pilgrims' Rest, the city's lodging hall: King of the Murkmire's Lilmoth Lodging House (the city design, #118)",
+    "key": "HR01"
+   },
+   {
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -77174.95,
+     58095.67
+    ],
+    "rot_z": 1.4652,
+    "on": "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9",
+    "dz": -101.27,
+    "scale": 0.7708,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothBakeryInt",
+     "door": "King of the Murkmire.esp:2F015D",
+     "space": "HR02OfferingHouse",
+     "arrival": [
+      -76946.2,
+      58119.9
+     ]
+    },
+    "name": "The Offering House",
+    "why": "the door of building 2 (it stood shut), into the Offering House, a shop of baskets and offerings for the Hist: King of the Murkmire's Lilmoth bakery, its ovens and bread stripped (the city design, #118)",
+    "key": "HR02"
+   },
+   {
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -81789.85,
+     58204.2
+    ],
+    "rot_z": 6.26519,
+    "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+    "dz": -122.0,
+    "scale": 0.664,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior01",
+     "door": "Here There Be Monsters - Curse of Cipactli.esp:029E47",
+     "space": "HR03ScaleGroomer",
+     "arrival": [
+      -81794.0,
+      58434.2
+     ]
+    },
+    "name": "The Scale-Groomer's Hut",
+    "why": "the door of building 3 (it stood shut), into the Scale-Groomer's Hut, Paxu-Lei's poor hut: Curse of Cipactli's one-room hut (the city design, #118)",
+    "key": "HR03"
+   },
+   {
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -83903.83,
+     58534.6
+    ],
+    "rot_z": 1.4652,
+    "on": "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D",
+    "dz": -101.27,
+    "scale": 0.7708,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothCarpenters",
+     "door": "King of the Murkmire.esp:86A090",
+     "space": "HR06HideHouse",
+     "arrival": [
+      -83675.1,
+      58558.8
+     ]
+    },
+    "name": "The Hide House",
+    "why": "the door of building 6 (it stood shut), into the Hide House, the tannery and leather shop: King of the Murkmire's Lilmoth carpenter's, dressed as a tannery (the city design, #118)",
+    "key": "HR06"
+   },
+   {
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -84134.77,
+     56285.59
+    ],
+    "rot_z": 1.1414,
+    "on": "helstrom.AMQA0G6QNRE38ZA62770J1CK24",
+    "dz": -149.01,
+    "scale": 0.7199,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPlantationStorehouse",
+     "door": "King of the Murkmire.esp:8B271D",
+     "space": "HR10FeatherExchange",
+     "arrival": [
+      -83925.7,
+      56381.3
+     ]
+    },
+    "name": "The Feather Exchange",
+    "why": "the door of building 10 (it stood shut), into the Feather Exchange, the feather trade's tower and the fletcher: King of the Murkmire's Genoag plantation storehouse (the city design, #118)",
+    "key": "HR10"
    }
   ],
   "replace": {
@@ -2924,7 +3052,8 @@
   "agent-20261203T073814",
   "agent-20261203T081527",
   "agent-20261203T083644",
-  "agent-20261203T085241"
+  "agent-20261203T085241",
+  "agent-20261203T100606"
  ],
  "wholesale": {
   "offset": 180.0,

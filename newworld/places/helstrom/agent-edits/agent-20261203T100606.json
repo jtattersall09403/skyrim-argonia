@@ -1,0 +1,175 @@
+{
+ "save_id": "agent-20261203T100606",
+ "place_id": "helstrom",
+ "name": "the Gate quarter's five shut doors taken out: each building gets a load door into its room (#118 city design)",
+ "at": "2026-12-03T10:06:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR08",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR08",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -77314.73,
+     56347.09,
+     272.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.1236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.C5WWYN4F2Z79097WNBZABE3EVP: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T10:06:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR20",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR20",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -77174.95,
+     58095.67,
+     227.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T10:06:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR17",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR17",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -81789.85,
+     58204.2,
+     344.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.SS1KFGWGFKR3KXP1FMPJR860KR: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T10:06:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR16",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR16",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -83903.83,
+     58534.6,
+     154.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T10:06:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR07",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR07",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -84134.77,
+     56285.59,
+     141.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.28299
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.AMQA0G6QNRE38ZA62770J1CK24: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T10:06:06Z"
+  }
+ ]
+}
