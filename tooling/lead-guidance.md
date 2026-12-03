@@ -34,7 +34,10 @@ brief: the lead says to itself what is in the picture, thing by thing and surfac
 the place-look skill (would it be here, what holds it up, what is it made of, is it in use, the scale, the light,
 what the owner would say in the first three seconds), then by the questions of the
 [reviewer's sheet](../docs/design/reviewers-sheet.md) for what it shows, its first table first (what a studio still
-cannot show, and how to tell the viewer from a fault). Only then is it read against the brief. A lane's explanation
+cannot show, and how to tell the viewer from a fault). The lead reads it tile by tile as the skill says (six enlarged tiles, a list of every thing in each and what it
+rests on), never whole only, and never sends the owner a still it has not read that way with its faults already
+sent back to the lane. Only then is it read against the brief. A fault is never excused as a test's leftover or
+a tool's artefact without proof. A lane's explanation
 of an oddity ("the shell's own plaster") is a claim to be checked, never an answer. Praise is given for what was
 looked at, named; "reads well" with no particulars is not a judgement. Each still that will stand behind a report
 to the owner is also read by a `reader` agent that has seen neither the brief nor the lane's words, and the

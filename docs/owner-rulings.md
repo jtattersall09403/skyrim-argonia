@@ -1905,3 +1905,26 @@ by surface, before it is judged against anything; each thing is asked whether it
 what it is made of, whether it is in use, its scale and its light; an agent's explanation of an oddity is a claim
 to check; a reader that has seen no brief reads every still that stands behind a report; the same for captures
 from the game on the walks.
+
+## 2026-12-03: no plain single-colour walls
+
+Shown the Stew Pot in the real game (the first still from the bench), whose walls are orange glazed plaster between
+timber posts, the owner ruled: "I strongly do not like the plain orange, and would not like a plain single colour of
+any colour."
+
+The rule, for every room and building of every place: no wall, floor or ceiling shows an open field of one plain
+colour. A room takes a plan whose shell is boards, timber, cracked mud, reed or root; where the right plan has glazed
+or plastered panels, each is faced as a builder of the town would face it (plank walling, woven reed or mat panels,
+hides, nets, shelves, hangings), varied from room to room. It is a row of `newworld/places/rulings.jsonl`
+(`no-plain-single-colour-surfaces`).
+
+## 2026-12-03: the owner should not have to find each room's faults
+
+Of the same still the owner pointed out a large basin on a chair seat, which the lead had missed: "I cannot be
+constantly directing you and doing all these detailed checks on every room, I don't have the time, I need you to be
+better."
+
+The cause: the still was read whole. Read as six enlarged tiles it showed twelve faults. The rule, in the place-look
+skill ("The cold look") and tooling/lead-guidance.md: every judged still is read tile by tile, with a written list
+of each thing and what it rests on; a room is read from three views; the lists go with the stills at hand-over; the
+lead sends the owner no still it has not read that way; a fault is never excused as a leftover without proof.

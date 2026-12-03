@@ -63,6 +63,15 @@ Say in words what is in the picture, thing by thing and surface by surface, as i
 cannot see it; only then ask whether it is what was wanted. A room can hold everything its brief asked for and
 still be plainly wrong.
 
+**Read it tile by tile.** A fault hides at whole-picture size: a basin on a chair seat, a plank through a barrel
+and a dish floating in an oven's mouth were all in one still that had been read whole and passed. Cut every still
+that is judged, from the studio or from the game, into six enlarged tiles (a 3 by 2 grid, 40 px of overlap,
+enlarged three times) and read each tile on its own. For each tile write the list of every thing in it, and for
+each thing what it rests on and whether a person would have put it there. A thing on a seat, on the floor of a
+walkway, in the air, through another thing, or twice over is a fault until it is proven otherwise. The lists go
+with the stills at hand-over; a room or a view without them is not handed over. A room is read from at least three
+views: from its door, from the opposite corner, and close on its hearth, counter or other centre.
+
 Ask of every thing and every surface in view:
 - **Would it be here?** An outdoor campfire of logs and field stones does not burn on a timber floor; a house has
   a hearth built for it. A market stall does not stand in a bedroom. A thing made for outdoors, for another
@@ -70,10 +79,11 @@ Ask of every thing and every surface in view:
 - **What holds it up, and what does it stand on?** A pot hangs from a hook on a beam or a spit over the fire; a
   lantern from a bracket; a shelf from a wall. Nothing hangs from the air, and nothing rests a hand's width above
   or inside its surface.
-- **What is it made of?** Each wall, floor and roof reads as a material (plaster with its stains, wattle, planks,
-  mud). A flat field of one colour is a fault until it is proven to be what the game draws: run `look materials`,
-  and compare with a still of the same room in the source mod's own place. If the game draws it flat too, it is
-  still a fault of the room, to be cured by another plan or by covering.
+- **What is it made of?** Each wall, floor and roof reads as a material with its own grain (boards, timber,
+  cracked mud, wattle, reed, root). An open field of one plain colour, of any colour, is a fault of the room even
+  where the game draws it so (glazed or painted plaster panels): take a plan without such panels, or face each
+  panel as a builder of the town would (plank walling, woven reed or mat panels, hides, nets, shelves, hangings),
+  varied from room to room. `look materials` names what a surface is.
 - **Is it whole and in use?** A fire that is meant to burn is lit and lights the room; a fire ring that is "off"
   is a dead prop. A bed has its bedding, a table its settings, a counter its goods.
 - **Is the scale right** against the 1.8 m figure: doors, tables, seats, the room itself.
