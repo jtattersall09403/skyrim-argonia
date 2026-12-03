@@ -145,3 +145,12 @@ def test_a_still_after_a_wait_is_kept_only_when_two_stills_match():
     assert state.refusal({**base, "stable": None}) is None          # no wait asked: one still
     ps1 = (Path(__file__).resolve().parents[2] / "infra" / "gpu-box" / "hand.ps1").read_text()
     assert f"[double]$StillMatch = {state.STILL_MATCH:g}" in ps1 and "Start-Sleep 2; Grab $Out" in ps1
+
+
+def test_an_unsettled_still_is_kept_under_its_own_name_and_said_loudly(tmp_path):
+    run, _ = fake_run(tmp_path, answer={"state": GOOD, "wait": "settled", "stable": 8.5})
+    r = call(tmp_path, run, "rain", "-Cmd", "pos=1,2,3", "-Wait")
+    still = Path(r.stdout.strip())
+    assert r.returncode == 0 and still.name == "001-rain-unsettled.jpg" and still.exists()
+    assert "UNSETTLED STILL" in r.stderr and still.with_suffix(".json").exists()
+    assert not (still.parent / "001-rain.jpg").exists()

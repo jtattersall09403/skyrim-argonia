@@ -21,4 +21,11 @@ t=$(mktemp -d); "$run" get 'C:/argonia/logs/hand.*' "$t" >/dev/null || true
 mv "$t/hand.jpg" "$dir/$n-$label.jpg"; mv "$t/hand.json" "$dir/$n-$label.answer" 2>/dev/null || : > "$dir/$n-$label.answer"; rm -rf "$t"
 (cd "$here" && "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.state "$dir/$n-$label.jpg" "$dir/$n-$label.answer" >&2)
 rm -f "$dir/$n-$label.answer"
+# a scene still changing after its wait (things fading in, or rain and leaves past the match): the last frame is kept
+# under an -unsettled name, never lost, and said loudly
+if grep -q '"refused": "[^"]*still changing' "$dir/$n-$label.json" 2>/dev/null; then
+  mv "$dir/$n-$label.jpg" "$dir/$n-$label-unsettled.jpg"; mv "$dir/$n-$label.json" "$dir/$n-$label-unsettled.json"
+  echo "UNSETTLED STILL: the scene was still changing after the wait; the last frame is kept as $dir/$n-$label-unsettled.jpg: look at it, and take it again if things are see-through" >&2
+  echo "$dir/$n-$label-unsettled.jpg"; exit 0
+fi
 echo "$dir/$n-$label.jpg"
