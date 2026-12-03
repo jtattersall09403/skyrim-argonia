@@ -153,6 +153,7 @@
 {"base":"ArgoniaNewWorld.esm:0023B0","pos":[-79864.3,65178.9,359.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:2470AD"}
 {"base":"ArgoniaNewWorld.esm:0023B0","pos":[-78883.5,58340.1,365.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:624273"}
 {"base":"ArgoniaNewWorld.esm:0023B0","pos":[-75397.7,59219.3,340.5],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:23450B"}
+{"base":"ArgoniaNewWorld.esm:0023B0","pos":[-74441.8,55723.6,410.5],"by":"agent","why":"sightline: it stood in the line from the South Gate's road to the Hist's crown (helstrom-approaches way 1; A4 by the sight field)","ref":"ArgoniaNewWorld.esm:50C253"}
 {"base":"ArgoniaNewWorld.esm:0023B0","pos":[-72820,59562.3,373.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:5A2ACC"}
 {"base":"ArgoniaNewWorld.esm:0023B0","pos":[-72748.7,57797,350],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:3FE694"}
 {"base":"ArgoniaNewWorld.esm:0023B0","pos":[-69397,56674,370.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5C1C0A"}
