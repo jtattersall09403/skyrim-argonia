@@ -79,7 +79,7 @@ if [ $mode = live ]; then
   printf 'total %.1f\n%s\n' "$(echo "$(date +%s.%N) - $t0" | bc)" "$still"; exit 0
 fi
 # a bench plugin: built under the machine-wide build lock (bench.py takes it as the build does)
-if [ -z "${BENCH_NO_BUILD:-}" ]; then places bench "$place" "${rooms[@]}" "${treearg[@]}" | tail -1; fi; step build
+if [ -z "${BENCH_NO_BUILD:-}" ]; then places bench "$place" "${rooms[@]}" "${treearg[@]}" | grep -v "^write: \|^foreign copy: \|^items ladder"; fi; step build
 esp=out/places/bench/plugin/ArgoniaNWPlaces.esp
 "$py" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("bench") else 1)' "${esp%/*}/bench.json" \
   || { echo "bench: $esp carries no bench stamp" >&2; exit 1; }

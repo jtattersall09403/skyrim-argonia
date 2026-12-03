@@ -8,7 +8,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
 label=$1; shift
 # A person connected (Sunshine or DCV client), not the traffic test: this tool's own stills trip that.
-c=$(ARGONIA_PEEK=1 "$run" ps '. C:\argonia\infra\stream-activity.ps1; (Get-StreamActivity).clients -join ","' | tr -d '\r')
+c=$(ARGONIA_PEEK=1 "$run" ps '. C:\argonia\infra\stream-activity.ps1; (Get-StreamActivity -ClientsOnly).clients -join ","' | tr -d '\r')
 [ -n "$c" ] && { echo "owner is streaming ($c): refused" >&2; exit 3; }
 [ "${HAND_PUT:-0}" = 1 ] && "$run" put "$here/infra/gpu-box/hand.ps1" C:/argonia/infra/ >/dev/null
 dir=${HAND_DIR:-$HOME/.argonia/state/ingame-check}; mkdir -p "$dir"
