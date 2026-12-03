@@ -273,7 +273,8 @@ KIN_TIES = {"parent-of", "partner-of", "sibling-of", "kin-of"}
 def check_place_store(place_id: str, root: Path | None = None) -> int:
     """The place's talk store (talk-write loop step 7) against its people: each file is a person of the people source
     with a placed ref (`actor:<id>` in formids.json), each topic is in topics.json, a person who holds news tells it
-    (talk.news), and a person tied to someone outside their kin names them somewhere in their lines."""
+    (talk.news), and a person tied to someone outside their kin names them somewhere in their lines (a quest's cast excepted: what
+    they say of their ties is the quest's)."""
     import json as _json
     root = root or Path(__file__).resolve().parents[2]
     store = root / "newworld/story/talk" / place_id
@@ -301,7 +302,7 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
                 why.append("holds news but tells none (talk.news)")
             for r in p.get("relations", []):
                 other = people.get(r["to"], {}).get("name")
-                if r["kind"] not in KIN_TIES and other and other not in said:
+                if r["kind"] not in KIN_TIES and other and other not in said and not p.get("cast"):
                     why.append(f"never names {other}, whom they are {r['kind']}")
         if why:
             bad += 1
