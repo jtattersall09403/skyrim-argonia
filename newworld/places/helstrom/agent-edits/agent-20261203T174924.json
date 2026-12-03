@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T174924",
+ "place_id": "helstrom",
+ "name": "banner to the left road edge; porch out from the arch",
+ "at": "2026-12-03T17:49:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK797PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75787.0,
+     55538.0,
+     375.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75847.0,
+     55538.0,
+     375.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T17:49:24Z"
+  }
+ ]
+}
