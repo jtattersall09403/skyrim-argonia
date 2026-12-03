@@ -387,6 +387,7 @@ static class NewWorldWorldspaces
             (w.ObjectBoundsMin, w.ObjectBoundsMax) = CellBounds(isleCells[s.Index]);
             mod.Worldspaces.Add(w);
         }
+        Console.WriteLine($"  region areas: {RegionAreas.Lay(mod)} row runs of cells, the isles' copies drawn on their own cells");
         ids.Save();
         var lo = mod.ModHeader.MasterReferences.Select(r => r.Master).Append(mk).ToList();
         var dir = Path.GetDirectoryName(Path.GetFullPath(esm))!;

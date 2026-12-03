@@ -215,3 +215,19 @@ def test_a_place_cell_plays_its_music_only_when_the_cell_sets_it():
 
 def test_the_music_stage_sets_each_place_cell_s_own_music():
     assert re.search(r"foreach \(var c in touched\)\s*\{[^}]*c\.Music\.SetTo\(placeType\)", CS)
+
+
+def test_a_region_with_music_and_no_area_fails_the_read_back():
+    from tools.newworld.music import readback
+    H = {"regions": [{"edid": "ANW_Region_a", "music": "ANW_MUSExplore_a", "areas": 0}]}
+    cells = {(0, 0): {"regions": "ANW_Region_a"}}
+    assert not readback.area_row(H, cells)[2]
+    H["regions"][0]["areas"] = 1
+    assert readback.area_row(H, cells)[2]
+
+
+def test_the_builders_draw_every_region_s_area_from_its_cells():
+    cs = (REPO / "tools/ArgoniaPlugin/RegionAreas.cs").read_text()
+    assert "RegionPointListData" in cs and "BorderRegion" in cs
+    for f in ("NewWorld.cs", "NewWorldWorldspaces.cs"):
+        assert "RegionAreas.Lay(mod)" in (REPO / "tools/ArgoniaPlugin" / f).read_text()

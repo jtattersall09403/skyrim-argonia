@@ -191,7 +191,10 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
 - one MUST per slot, file `Data\Music\argonia\<slot>.wav`;
 - one exploration type per atmosphere class (a copy of Skyrim's marsh type): the class's day pieces (06:00-20:00),
   then explore-night and explore-hist (20:00-06:00), each followed by Skyrim's silent spacer;
-- each of the 24 regions names its class's type; the worldspace names blackwater-swamp's as the fallback;
+- each of the 24 regions names its class's type and, like every region of Skyrim.esm with music (28 of them, each
+  with 1 to 4 areas of 4 to 127 points; 11162 Tamriel cells rely on their regions, 24 set music themselves), has an
+  area drawn on the cells that list it (`RegionAreas.cs`: one rectangle per run of neighbouring cells along a row, about
+  1500 areas and 73 KB for the province); the worldspace names blackwater-swamp's as the fallback;
 - each city and town plays its piece outdoors as Skyrim's exterior cells hold a type: every cell drawn for it sets the
   place's type itself (CELL XCMO), since a region's music does not win over the world's in our world; it also has a
   region of its own (`ANW_RegionMus_<place>`, 0x0901C0 + k) added to the cells drawn

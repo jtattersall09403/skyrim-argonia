@@ -101,6 +101,7 @@ static class NewWorldVerify
                 music = r.Sounds is { } rs && !rs.Music.IsNull ? Ed(rs.Music.FormKey) : null,
                 sound_priority = r.Sounds is { } rp ? (int?)rp.Priority : null,
                 sounds = r.Sounds?.Sounds?.Count ?? 0,
+                areas = r.RegionAreas.Count,
                 // an isle's copy of a region and each worldspace's border region name their worldspace (verify.py atmosphere)
                 worldspace = r.Worldspace.IsNull ? null : Ed(r.Worldspace.FormKey),
                 border = r.MajorFlags.HasFlag(Region.MajorFlag.BorderRegion),

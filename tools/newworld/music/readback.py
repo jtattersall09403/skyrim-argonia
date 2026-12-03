@@ -134,7 +134,17 @@ def music_rows(H: dict, cells: dict, has) -> list[tuple]:
         theirs = [tr["edid"] for tr in tracks if tr.get("edid") and not tr["edid"].startswith("ANW_") and plays_in(tr, world, has)]
         rows.append((f"{t} plays our pieces in the new world, none of Skyrim's", f"{len(ours) - len(theirs)} ours, {len(theirs)} Skyrim's",
                      bool(ours) and not theirs, f"Skyrim's playing: {theirs[:3]}" if theirs else ""))
-    return rows + [soundscape_row(H, cells)]
+    return rows + [area_row(H, cells), soundscape_row(H, cells)]
+
+
+def area_row(H: dict, cells: dict) -> tuple:
+    """Every region with music that a cell lists has an area (RPLI/RPLD), as every Skyrim.esm region with music does
+    (WeatherPineForest, WeatherSnow, WeatherTundra ...: 4 to 127 points); the cells' lists alone left the world's type
+    playing over the regions' in game (Helstrom, 2026-12-03)."""
+    listed = {g for c in cells.values() for g in (c.get("regions") or "").split(";") if g}
+    bare = sorted(r["edid"] for r in H.get("regions") or [] if r.get("music") and r["edid"] in listed and not r.get("areas"))
+    return ("every region with music that a cell lists has an area drawn on its cells (Skyrim's regions all have one)",
+            f"{len(bare)} without", not bare, f"no area: {bare[:4]}" if bare else "")
 
 
 def soundscape_row(H: dict, cells: dict) -> tuple:
