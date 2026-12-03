@@ -97,6 +97,13 @@ sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
 "$hs_py" -m tools.newart.signs check >/dev/null || { echo "places deploy refused: tools.newart.signs check" >&2; exit 1; }
 "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-signs -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-signs | Out-Null' >/dev/null
 "$run" put "$sg_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-signs/ >/dev/null
+# the still copies (tools/newart/still.py: held models whose body the game drops at cell load, such as the woven sign
+# disc, copied here with every body fixed, decision 0014), laid the same way from ours\derived-NewWorld\argonia-still
+st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
+"$hs_py" -m tools.newart.still build >/dev/null || { echo "places deploy refused: tools.newart.still build" >&2; exit 1; }
+"$hs_py" -m tools.newart.still check >/dev/null || { echo "places deploy refused: tools.newart.still check" >&2; exit 1; }
+"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-still -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-still | Out-Null' >/dev/null
+"$run" put "$st_dir/meshes" C:/argonia/ours/derived-NewWorld/argonia-still/ >/dev/null
 send_faces() {
   "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-faces -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-faces | Out-Null' >/dev/null
   for d in meshes textures; do [ -d "$fc_dir/$d" ] && "$run" put "$fc_dir/$d" C:/argonia/ours/derived-NewWorld/argonia-faces/ >/dev/null; done

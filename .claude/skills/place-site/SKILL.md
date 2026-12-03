@@ -6,7 +6,7 @@ description: Put a place's source onto our ground - decide how much of the sourc
 # Ground, baseline and fit
 
 Step 3 of the place path ([place-system](../place-system/SKILL.md)). Before: the source pinned (`place-plan`).
-After: the adaptation (`place-adapt`).
+After: the settlement's design (`place-design`), then the adaptation (`place-adapt`).
 
 ## The first draft, in order
 
@@ -108,6 +108,9 @@ and walkway end against what it meets.
 - **A unit too high or too low**: sink or move it whole (`look sink <unit> [u | --until-feet-buried]`, `look move
   <unit> dx dy dz`); a house's body never moves without its deck. Seat by sinking: nothing is stretched to reach the
   ground.
+- **A building half in a bank**: judged at eye height from the street, never from a section alone (a section passes
+  a house the eye reads as buried). Raise it whole until its body and door read clear of the bank, with a yard
+  before the door, or remove it where the design does not need it (`place-design`).
 - After each change read `units --joints` again: every end that met before still meets.
 - A flag that faithfully copies the source's own arrangement and reads as built is accepted with what was seen, in
   `place.json` `draft.accepted` `[{unit, flag, why}]` (a probe fault in `draft.accepted_faults`, `place-look`).

@@ -16,12 +16,14 @@
 #                                  is replaced by this bench build (tools/places/bench.py, infra/gpu-box/bench_deploy.sh)
 #                                  and stack-state\bench says so; every `on` lays the checked plugin back and clears it, and
 #                                  a card that finds a bench game running closes it first, so the owner never plays one
+#   -BenchWorld <esm>              with -Bench: Data's world file is replaced by this one too (a bench plugin written
+#                                  against a world file newer than the deployed one); `on` lays the deployed one back
 #   -World Argonia|NewWorld        the profile on/verify/menu use (default: the one laid last, else Argonia). NewWorld
 #                                  is Argonia's stack plus the new-world rows, with ours\newworld\ArgoniaNewWorld.esm last
 #   stack.ps1 play-modded -Shaders on|off [-Wait]   the same with Community Shaders' DLL laid or set aside (the
 #                                  owner's on/off comparison, #16); the next `on` lays it again (exact undo)
 param([Parameter(Mandatory)][string]$Cmd, [switch]$Wait, [switch]$Full, [ValidateSet('', 'on', 'off')][string]$Shaders = '',
-      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand, [string]$Bench = '')
+      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand, [string]$Bench = '', [string]$BenchWorld = '')
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
@@ -269,6 +271,7 @@ switch ($Cmd) {
     New-Item -ItemType File -Force "$State\mode-on" | Out-Null
     # the checked places plugin was laid above (ours\newworld): no bench build is left in Data
     if (Test-Path "$State\bench") { Remove-Item "$State\bench" -Force; 'bench: the checked places plugin laid back' }
+    if (Test-Path "$State\bench-world") { Remove-Item "$State\bench-world" -Force; 'bench: the deployed world file laid back' }
     Set-Content "$State\world" $World -Encoding ASCII
     "$World profile on: $n files laid, $kept already laid, $removed removed, from $($order.Count) mods"
   }
@@ -400,6 +403,7 @@ public static class Wins {
     $t0 = Get-Date
     $sh = @{}; if ($Shaders) { $sh.Shaders = $Shaders }
     if ($Bench) { $sh.Bench = $Bench }
+    if ($BenchWorld) { $sh.BenchWorld = $BenchWorld }
     & $PSCommandPath $card -World $World -Hand:$Hand @sh | Out-Null
     $ok = $false; $popup = @()
     for ($i = 0; $i -lt 420; $i++) {
@@ -473,14 +477,24 @@ public static class Kb {
         if ((Get-Process SkyrimSE -EA SilentlyContinue) -and -not $pop2 -and $new2 -eq $new.Count) { "STANDING: $cmd, $([int]((Get-Date) - $w0).TotalSeconds) s, no popup or crash" }
         # The evidence that the world was entered: the console's `save`, which the game refuses at the main menu, and
         # the player's location the save's header names (stack.py reads it: start_proof_verdict). The save is
-        # deleted at once, its SKSE co-save with it. The console is still open after the coc, so the save is typed into
-        # it, and typed again into the open console when the first was not yet written (a save of a big world can take
-        # longer than the first wait); only a third try toggles the console with ~ first, as a ~ before an open
-        # console closes it and the letters then reach the game (P opens the Magic menu, and the save is refused).
+        # deleted at once, its SKSE co-save with it. A coc from the main menu always raises the "Enable Survival
+        # Mode?" box within the wait, the box closes the console, and the game refuses a save while it is open; letters
+        # typed then reach the box and the Enter answers its default, Yes. So the box is answered No first (Tab moves
+        # the choice to No, Enter takes it: the owner's setting is untouched), then the console opened by ~ and the save
+        # typed; a second try types into the console left open, a third closes and opens it again (~~).
         $saveDirs = @("$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Saves", "$Profile\saves")
         $ess = $null
-        if (Get-Process SkyrimSE -EA SilentlyContinue) {
-          foreach ($q in @("save ArgoniaStartProof`n", "save ArgoniaStartProof`n", "~save ArgoniaStartProof`n")) {
+        # With the hand plugin laid (a bench or a walk), its state says whether the coc took: at the main menu the
+        # player has no cell, and an Enter there is Continue, which loads the last save; nothing is typed then
+        $hs = Get-Item "$Root\logs\hand-state.json" -EA SilentlyContinue
+        $atMenu = $false
+        if ($hs -and ((Get-Date) - $hs.LastWriteTime).TotalSeconds -lt 10) {
+          $atMenu = -not ((Get-Content $hs.FullName -Raw | ConvertFrom-Json).cell) }
+        if ($atMenu) { "MAIN MENU still standing after coc $Coc (the hand plugin reports no cell): nothing typed" }
+        elseif (Get-Process SkyrimSE -EA SilentlyContinue) {
+          [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle); Start-Sleep 1
+          [Kb]::Key(0x0F, $false); Start-Sleep 1; Send-Text "`n"; Start-Sleep 2; 'survival box answered No (Tab, Enter)'
+          foreach ($q in @("~save ArgoniaStartProof`n", "save ArgoniaStartProof`n", "~~save ArgoniaStartProof`n")) {
             [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle); Start-Sleep 1
             Send-Text $q
             for ($i = 0; $i -lt 30 -and -not $ess; $i++) { Start-Sleep 1
@@ -616,6 +630,9 @@ public static class ParHash {
       if ($Bench -and $Cmd -eq 'play-newworld') {
         Copy-Item $Bench "$Data\ArgoniaNWPlaces.esp" -Force; Set-Content "$State\bench" $Bench -Encoding ASCII
         "bench: $Bench laid as ArgoniaNWPlaces.esp" }
+      if ($BenchWorld -and $Bench -and $Cmd -eq 'play-newworld') {
+        Copy-Item $BenchWorld "$Data\ArgoniaNewWorld.esm" -Force; Set-Content "$State\bench-world" $BenchWorld -Encoding ASCII
+        "bench: $BenchWorld laid as ArgoniaNewWorld.esm" }
       # our own plugin, its ini and scripts are laid by `on` itself (above), so Data is checkable before a launch
       # Shaders off: only CS's DLL leaves Data (a hard link: its mod file stays); its settings files stay ($Keep)
       $cs = "$Data\SKSE\Plugins\CommunityShaders.dll"

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# A door used as a player uses it, five stills: hand.sh door <place> <door id or its tail> [places dir] [label]
+#   1door       standing at the door's outside arrival, looking at the door (its prompt and the name it shows)
+#   2inside     E pressed: the room on arriving, facing in
+#   3turn       turned round in the room
+#   4innerdoor  facing the room's door back out (its prompt)
+#   5out        E pressed: outside again on arriving
+# The arrival, the room and the room's door are read from the place files (this tree's newworld/places unless a
+# places dir is given); nothing is written but the stills.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd)
+place=$1; id=$2; P=${3:-$repo/newworld/places}; L=${4:-door-$place-${id: -6}}
+py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
+read -r st at ip < <("$py" "$here/door_points.py" "$P/$place/spaces" "$id")
+H=$here/hand.sh
+shot() { "$@" 2>/dev/null | tail -1; }
+p=$(cd "$repo" && shot "$py" -m tools.ingame.look --label "$L-1door" -- "$place" "$st" "$at"); echo "$p"
+p=$(shot "$H" "$L-2inside" -Keys E -Wait); echo "$p"
+read -r h hd < <("$py" "$here/door_points.py" --turn "${p%.jpg}.json" "$ip")
+shot "$H" "$L-3turn" -Cmd "angle=0,$h" -Wait
+shot "$H" "$L-4innerdoor" -Cmd "angle=10,$hd" -Wait
+shot "$H" "$L-5out" -Keys E -Wait

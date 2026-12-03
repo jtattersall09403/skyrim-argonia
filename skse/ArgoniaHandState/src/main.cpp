@@ -145,7 +145,11 @@ void Tick() {
   s.menu = ui->GameIsPaused();
   s.has3d = p->Get3D() != nullptr;
   s.cells_attached = true;
-  if (auto* tes = RE::TES::GetSingleton(); tes && tes->gridCells) {
+  // the exterior grid only counts outdoors: indoors it keeps the last exterior's cells, detached, for good (an
+  // interior never settled and every wait in a room ran out at its cap); indoors the one cell is the player's own
+  auto* here = p->GetParentCell();
+  if (here && !here->IsExteriorCell()) s.cells_attached = here->IsAttached();
+  else if (auto* tes = RE::TES::GetSingleton(); tes && tes->gridCells) {
     auto* g = tes->gridCells;
     for (std::uint32_t i = 0; i < g->length * g->length; ++i)
       if (auto* cell = g->cells[i]; cell && !cell->IsAttached()) s.cells_attached = false;

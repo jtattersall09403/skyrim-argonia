@@ -4,7 +4,8 @@
 
 `from` and `at` are each a reference id of the place's files (`jal-veesa.KW6A8AR0...`, the id's tail alone is enough)
 or a point `x,y[,z]` in world units. The player is moved to `from` and seated on the first surface under it (a deck or
-a floor, else the ground: cast down from 160 units over the point's z, or from the top of the sky when no z is given),
+a floor, else the ground: cast down from 160 units over the point's z; with no z given, over the place's own ground
+there, or the water's top where that is higher, so the player is never dropped from the sky into cells not yet loaded),
 set to first person (`--third` for third), faced at `at` with the camera's pitch towards it, and the still is taken
 only when ArgoniaHandState reports the move applied and the game settled (no loading, every grid cell attached, the
 player still for a second), never after a fixed time. The still comes back with its state line (tools/ingame/state.py);
@@ -65,6 +66,20 @@ def facing(src: list[float], dst: list[float], eye: float = EYE) -> tuple[float,
     return round(pitch, 1), round(heading, 1)
 
 
+def ground_z(place: str, x: float, y: float) -> float | None:
+    """The place's ground (its bundle with its land patches) or the water's top over it, whichever is higher; None
+    off the place's ground."""
+    try:
+        from tools.places import seat
+        g = seat.ground_for(place)
+    except (ImportError, OSError, ValueError, KeyError):   # no numpy here: the sky, as before
+        return None
+    if not g.has(x, y):
+        return None
+    w = g.water(x, y)
+    return g.height(x, y) if w is None else max(g.height(x, y), w)
+
+
 def command(src: list[float], has_z: bool, dst: list[float], third: bool = False) -> str:
     start = src[2] + OVER if has_z else SKY
     pitch, heading = facing(src, dst)
@@ -84,6 +99,8 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     try:
         src, has_z = where(a.frm, a.place)
+        if not has_z and (z := ground_z(a.place, src[0], src[1])) is not None:
+            src, has_z = [src[0], src[1], z], True
         dst, _ = where(a.at, a.place)
     except ValueError as e:
         print(f"look: {e}", file=sys.stderr)

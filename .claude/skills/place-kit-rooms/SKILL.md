@@ -80,6 +80,10 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
   piece, or named to the lead as a gap.
 - One culture's kit and one wealth's furniture in a room (`place-dressing`, Furnishing a room); a second kit only
   where the place's story joins two (a cave dug into a ruin), at a doorway or a glue piece.
+- No surface shows an open field of one plain colour, of any colour, a backing seen through a gap included: a kit
+  with glazed or plastered panels has each faced as the place's builders would (planks, reed or mat panels, hides,
+  shelves). A wall piece that draws one face only is found from both sides (`in <room> at <piece> --eye` from inside
+  and from behind) and backed with the kit's own piece where the player can see its empty side.
 - Statics and rocks may be scaled within reason; a kit shell piece keeps the kit's scale, so its openings meet.
 - A room is as large as the ground outside can hold it: a cave into a hill or a ruin under a mound is laid over the
   exterior's own relief (`place-rooms`, Fitting the building outside), deeper where the hill rises, before anything

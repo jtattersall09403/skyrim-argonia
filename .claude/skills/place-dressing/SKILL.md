@@ -27,6 +27,10 @@ baseline carried from the source (its lights with fixtures, its lanterns, its co
   before its things are added.
 - A sconce, torch holder, shelf, sign or banner hangs on a wall: in the studio Hang on a wall and a tap on the face
   (or tap a wall when adding one) puts its back on the wall's real face, turned to face out, seated on that wall.
+- Every glow has a fixture in view and every fixture glows: a lit shell, a white streak on a post or a glow at a
+  wall's foot with no lamp or fire is a light to move onto its fixture or take out.
+- Daylight in a room comes through a window the player sees: a lit pane in the wall, with its window light; a room
+  with no opening (a mud dome, a root cave) is lit by its fixtures alone.
 - A guard's torch is stock (`place-stock`).
 
 ## Hanging lanterns
@@ -200,7 +204,19 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
     centre at z (about 1.6 m up), 71 cm across by default. Use it under a low eave, beside the door the walk comes to.
   To find `--at`, cast along the wall's outward line beside the door, off the door's line and the walk.
 - A sign hangs where a walker sees it from the way in, by Hang on a wall (Lights, above), and is looked at from the
-  street at eye level.
+  street at eye level. Every shop and hall carries, beside its sign, one thing of its trade at its door (a net on a
+  rack, a hide on a frame, jars on a bench).
+- A hung sign's model is a fixed body: a model with loose physics is dropped by the game at cell load and lies on the
+  ground. Choose a fixed piece, and see it hanging in the game on the walk (`place-walk`).
+
+## Things outdoors
+
+- Nothing stands on its rim or hangs in the air: a disc, a shield or a dish stands against something or lies flat;
+  a leaf grows from a stem; a cloth hangs from a bar and a line ends at a post.
+- No mirrored pairs: two of one piece either side of a way read as made by a tool; vary the pieces or their turns.
+- No even rows: plants, stakes and stacks set in a grid read as planted; scatter them as they would fall or grow.
+- A boat lies at water, afloat or drawn up on the bank's edge, never on dry grass.
+- A trough, a rack or a stack stands against a wall, never through it.
 
 ## Furnishing a room
 
@@ -218,7 +234,9 @@ the table moves, so the large pieces are settled before anything goes on them.
    table). The furniture says who sleeps here: one bed and two mats is a mother and her young; a double bed and a
    floor mat are a couple and their grown child; a chest of women's clothes beside a smaller one of men's tells a
    house of more women than men. Each household's rooms hold at least one thing of its own trade or story that no
-   other room of the place holds, read from its people rows and the place record's `idea` and `look` notes.
+   other room of the place holds, read from its people rows and the place record's `idea` and `look` notes; the
+   household's trade reads from the arrival view (a net loft's nets, a trapper's hides, a raftwright's tools), not
+   only from a corner the player must walk to.
 2. **One set, one band.** One culture's set and one wealth band per room, unless the household gives the reason (a
    trader's one foreign piece, a border family, a servant's cot in a rich house); a poor home may hold one or two
    better pieces, a gift or an heirloom, never a rich man's set. Sleeping follows the dwelling: a hut, a raft or a
@@ -261,7 +279,8 @@ the table moves, so the large pieces are settled before anything goes on them.
 7. **Lights in a room.** The room's own fixtures carry its light (Lights, above). Light many small sources rather
    than one strong one, so every piece of furniture is lit by at least one: a hanging lantern lights the room, a
    candle its table, a lamp the gaps between; a settled room is warm, a ruin or a cave is lit sparingly and left
-   dark between lights, for the player's torch. Keep a thing a hand's breadth off a flame or a lamp's glass (a pot
+   dark between lights, for the player's torch. A hearth has its fuel and its flame: logs or peat under a lit fire,
+   the pot on a hook or an arm over it, never a pot over a glow disc or kindling stacked above the flame. Keep a thing a hand's breadth off a flame or a lamp's glass (a pot
    pressed to a candle reads as burning). Skyrim's own rooms light sparingly: a median six lights in a room, two of
    them casting shadows, and never more than four shadow-casting lights or six lights in all reaching one spot (63
    vanilla interiors measured); a room of ours keeps within that, and `interiors check` names a spot past it. The room's ambient
@@ -324,7 +343,9 @@ The place record (`look`, `economy`) and its people's stations say where the pla
 rapids (`AMBWaterfallRapidsSmall`), the inn's bed at its door and inside (`AMBTavernExteriorLP`,
 `AMBTavernInteriorA2DLP`), embers at a fire (`FXFireEmbers02LP`). Skyrim's cities place 13 to 72, its towns 3 to 54;
 a camp needs two or three. A forge or a market is heard from its people at work, never from a marker. The region's
-bed and the music are the world's and the sound design's (`docs/design/soundscape.md`, `docs/design/music.md`).
+bed and the music are the world's and the sound design's (`docs/design/soundscape.md`, `docs/design/music.md`): a
+place's music cells set the place's music themselves, so a town plays its own music inside its streets; the walk
+listens for it (`place-walk`).
 
 ## Collision boxes and triggers
 

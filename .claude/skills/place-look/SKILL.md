@@ -197,7 +197,8 @@ Before a place goes to the owner (the bar in `place-system`):
 3. `playwalk` of the whole place (one tour past every door, stall, station, the Hist and quest spot; its plan's counts print first) and `playwalk --rooms`; read the forward filmstrip of the tour, then its strips.
    A red struck tile is the camera's: judge nothing from it. An orange PLACE tile (the way passes through a piece,
    a door opens onto a wall, no boards under a bridge, the void in a room) is a fault: fix it. Every "cannot be
-   walked to" is a fault for `place-streets`. Bare ground is not a fault (the viewer draws no grass).
+   walked to" is a fault for `place-streets`. Grass on a street or at a door is judged on the `strip` sheets, which
+   draw it, and in the game (`place-walk`).
    Read the tour at full size.
 4. Read every image. A room's or a place's stills go to an `inspector` agent first (the stills, one line naming the
    kind of place, a path for its reading): it cuts each into tiles with `look tiles <image>` and writes a table per
@@ -207,7 +208,9 @@ Before a place goes to the owner (the bar in `place-system`):
 5. Judge the whole, by the cold look and then the reviewer's sheet's questions for a building, a street, a way in
    and a whole town: does it read as the record's place sitting naturally on our land? If not, go back to the skill
    that owns what is wrong.
-6. The owner captures: each side at eye level, each structure the record names, each room a story needs, saved in
+6. Then the walk in the game (`place-walk`): what the studio cannot show (fade-in, physics, light, music, door
+   text) is judged there, before the owner sees the place.
+7. The owner captures: each side at eye level, each structure the record names, each room a story needs, saved in
    one folder the hand-over names. A view you compose yourself is `at <thing> --stand x,y,z --plain`: the eye where
    you put it, nothing drawn over the image; its verdict stays in the JSON, and you judge the picture.
 

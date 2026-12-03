@@ -1,6 +1,6 @@
 ---
 name: place-plan
-description: Start a place draft of the new world - read the place record as the brief, make the promise list (everything the record, its people and its quests promise of the place, each quest state among them), choose the source place by looking at candidates as places and testing them against the list, pin it, and write draft.plan (look, gives, structures kept, relabelled or pruned). Use before a place's first draft, and again when its source or plan changes.
+description: Start a place draft of the new world - read the place record as the brief, make the promise list (everything the record, its people and its quests promise of the place, each quest state among them), choose the source place by looking at candidates as places, grading each (good, fair, poor) and sizing the adaptation to the grade, testing them against the list, pin it, and write draft.plan (look, gives, structures kept, relabelled or pruned). Use before a place's first draft, and again when its source or plan changes.
 ---
 
 # The record and the source
@@ -70,30 +70,37 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
 1. Get each candidate's bundle (`python3 -m tools.places extract <source_id>`) and **look at it as a place**:
    `python -m tools.places look --source <source_id> survey --ring <radius_m>` (the whole-place sheet), `section`
    through its relief and `units --ring <radius_m>` for what it holds inside the ring. Name what stands inside the ring: its structures, its water, its ground, its rooms.
-2. Test each against the promise list: **within the footprint, over half of the source's pieces would be kept as
+2. **Grade it as a place, before anything else is weighed.** Look at its buildings, not its count of pieces: does a
+   room stand behind each door, and is each room the size and the material its outside promises; does each door fit
+   a person; are its materials one culture's; is there a street plan with fronts on streets; how many shells are shut
+   or stand alone, half in a bank or facing nothing. Grade it **good** (a light adaptation: swaps, a few prunes, the
+   rooms furnished for our people), **fair** (some buildings re-planned, rooms added to shut shells) or **poor**
+   (the settlement designed again before any building is touched: `place-design` in full). The grade and the
+   adaptation it implies go in the plan's `source` line, so the size of the work is known before it starts.
+3. Test each against the promise list: **within the footprint, over half of the source's pieces would be kept as
    built** against the record's look and the list's rows, its quest states shown cheaply, and **the quests' rooms are present or come cheaply from one other
-   source**. A place the main quest uses gets its closest match.
-3. A source another place already uses is allowed and never counted against a candidate. The place laid later
+   source**. Between two that pass, the better grade wins over the closer look. A place the main quest uses gets its closest match.
+4. A source another place already uses is allowed and never counted against a candidate. The place laid later
    (by `place.json` `wholesale.laid`, which `draft wholesale` stamps; a baseline with no stamp counts as earliest)
    writes, first, a `differs` entry in `draft.plan` for each earlier place: `{place, takes, turn_and_approach,
    landmark, prunes, adds, dressing_and_people}`, a sentence each, after looking at the other place (`look <other> at
    <middle> --top` and eye-level views) and at the source (`look --source`). The baseline is laid to it (`pivot` and
    turn chosen by it): `draft wholesale` refuses without it, and `draft check` and the build's `promises` check fail a
    missing entry or the same part of the source at the same turn (`tools/places/draft/differs.py`).
-4. Where too little of every candidate is useful, build from the asset pool round the nearest thing: carry the closest
+5. Where too little of every candidate is useful, build from the asset pool round the nearest thing: carry the closest
    source with `--carry-radius` round the one structure or layout worth keeping, prune the rest, and add everything
    else (`place-adapt`). Say so in the plan.
-5. When something must change to fit, change the cheapest thing with the fewest knock-on effects: a source note,
+6. When something must change to fit, change the cheapest thing with the fewest knock-on effects: a source note,
    then a minor record, before a main-quest text or a drafted place. Where the record clashes with the ground, the
    record changes; the place is not moved.
-6. Pin it: add the place to the JUDGED table in `tools/places/sources_match.py` with the reason, then
+7. Pin it: add the place to the JUDGED table in `tools/places/sources_match.py` with the reason, then
    `python -m tools.places sources-match --pin <place_id>`; set `place.json` `source_id` to it. Never edit the match
    files by hand.
    The first `draft wholesale` of a new place seeds `draft.replace` from the easy-swap table
    (`newworld/sources/dressing/swaps.json`: tents, lamp posts, braziers, doors and the Talos shrine swapped for held native
    pieces of like size, each passing `keeps_function`); a drafted place is never re-seeded, and its own rows stand.
    Each seeded swap is looked at in place by the swap pass (`place-adapt`) and kept or reverted.
-7. **New art owed here.** Once the source is pinned, run `python3 -m tools.newart.at_draft <place_id>`. It lists the
+8. **New art owed here.** Once the source is pinned, run `python3 -m tools.newart.at_draft <place_id>`. It lists the
    new art this place is the moment for (`newworld/sources/art/at-draft.json`, keyed on the record: a Xanmeer's
    overgrown ruin pieces, a chamber or a carving the record names). For each row it lists, stop here: make the pieces
    by the new-art recipe (`docs/research/new-art/PROPOSAL.md`, sections 9 and 10, inside the budget of
@@ -102,7 +109,7 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    (the art approval, `tooling/owner_inbox.py --items`), for the lead to post there the same hour. Carry on drafting with the held pieces meanwhile; his answer is written to the row
    (`ruling`, or `made` with the asset id) and the place takes the made pieces then. Nothing listed means nothing is
    owed.
-8. A place whose `place.json` carries a `redraft` mark (its source was re-chosen after it was drafted) is redrafted
+9. A place whose `place.json` carries a `redraft` mark (its source was re-chosen after it was drafted) is redrafted
    fresh from the new source: `source_id` set to the mark's, the mark removed, then this skill and `place-site` from
    the start; nothing of the old draft is carried over. Its `differs` duty is reckoned from the new source.
 
@@ -116,7 +123,8 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
  hostiles: [{id, what, where, unseen?, reasoning}]}
 ```
 
-- `source`: which source, why, and how this place differs from others on it.
+- `source`: which source, why, its grade and the adaptation that grade implies (section 3, step 2), and how this place
+  differs from others on it.
 - `look`: a row for each thing the record's look names, with the source or added pieces that deliver it. Weigh,
   with the record's holder, factions, traders and inn in view, what the place needs to say whose it is and what is
   plied where, at every scale; the signs and banners chosen for it (or that it needs none) are a look row
@@ -128,8 +136,8 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
   `dropped` (pruned). What is added is a `draft.add` row or a hand placement; `look` names it.
 - `indoors`: the place's kind and its indoor targets (`place-routines`, Indoors by kind of place): which buildings
   hold which services, how much of the day its people spend indoors, and what gives each enterable building a reason
-  to go in. Choose the source with these in view: a city whose source has no buildings to hold its trades is the
-  wrong source.
+  to go in, carried from the settlement's design (`place-design`, made once the baseline stands). Choose the source
+  with these in view: a city whose source has no buildings to hold its trades is the wrong source.
 - `hostiles`: a row for each hostile and each thing the story needs unfound at or by the place, with its spot and
   the reasoning in words that put it there (`place-story`, Who sees what): who lives here, what they see from where
   they stand and work, what they would do about it, and why this spot is far enough and unseen.
