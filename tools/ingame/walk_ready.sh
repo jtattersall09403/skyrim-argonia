@@ -27,9 +27,10 @@ if [ $new = 0 ]; then
   ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand --coc "$coc" | grep -E "OK|FAILED|STANDING|IN-WORLD|POPUP|CRASH" || true
 else
   ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand | grep -E "OK|FAILED|POPUP|CRASH" || true
-  # the main menu: New (one below Continue when saves exist, else the first entry), "Start a new game?" yes; the race
-  # menu opens at once (no cart ride); Argonian is six entries up from the default; the name box takes key codes
-  hand ng-menu -Keys "${WALK_NEW_KEYS:-DOWN,ENTER}" -Settle 3
+  # the main menu: NEW clicked where the 1920 by 1080 menu draws it (a key press can land on Continue, which loads the
+  # last save, and a loaded save refuses every engine save after it), "Start a new game?" yes; the race menu opens at
+  # once (no cart ride); Argonian is six entries up from the default; the name box takes key codes
+  hand ng-menu -Mouse "pick,${WALK_NEW_AT:-1798,790}" -Settle 3
   hand ng-yes -Keys ENTER -Settle 20
   hand ng-race -Keys 'UP,UP,UP,UP,UP,UP' -Settle 2
   hand ng-done -Keys ENTER -Settle 2
