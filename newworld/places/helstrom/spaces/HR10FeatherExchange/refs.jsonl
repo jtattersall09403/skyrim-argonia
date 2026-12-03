@@ -11,3 +11,4 @@
 {"id":"helstrom.S6WE3CKKKQ15MB7791TABP3ZFQ","src":"King of the Murkmire.esp:8B275F","removed":true}
 {"id":"helstrom.V0DYPWNMTXQ0M92S2ZGSDWXWPX","src":"King of the Murkmire.esp:8B276D","removed":true}
 {"id":"helstrom.WJE1301X0SFECMAM854G1WWPFX","src":"King of the Murkmire.esp:8B2761","removed":true}
+{"id":"helstrom.SC8B272A","edid":null,"base":"King of the Murkmire.esp:08EADB","kind":"container","pos":[7018.0776,-5476.011,5696.529],"rot":[0,0,0.9],"scale":1.35,"layer":"place","flags":[],"src":"King of the Murkmire.esp:8B272A","why":"scaled into the range a container may take"}
