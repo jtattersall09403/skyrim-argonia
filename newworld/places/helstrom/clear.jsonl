@@ -1353,3 +1353,4 @@
 {"base":"Update.esm:003082","pos":[-83215.1,66156.4,173.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2679C3"}
 {"base":"Update.esm:003082","pos":[-82178.9,62739.5,173.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2AF019"}
 {"base":"Update.esm:003082","pos":[-81330.9,66316.5,159],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:37D1BB"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-71940.9,53418.1,338.3],"by":"agent","why":"sightline: it stood in the line from the South Gate's road to the Hist's crown (helstrom-approaches way 1; A4 by the sight field)","ref":"ArgoniaNewWorld.esm:55F317"}
