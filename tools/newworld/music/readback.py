@@ -144,7 +144,14 @@ def soundscape_row(H: dict, cells: dict) -> tuple:
             bool(inside) and not bare, f"silent e.g. {bare[:4]}" if bare else "")
 
 
-def location_rows(H: dict, cells: dict) -> list[tuple]:
+PLACE_LOC = "ANW_Loc_Place_"
+
+
+def location_rows(H: dict, cells: dict, places: list | None = None) -> list[tuple]:
+    """Where the player is, Skyrim's way: every cell's location (XLCN) names its region, or is a built place's location
+    whose parent names the region; each region's location has the world's as parent. With the place locations planned
+    (map/locations.json): every built place has its location, named as its record names it, its parent its region's
+    location, its kind's keywords, on every cell it covers (docs/design/blocks.md, "A place's location")."""
     locs = {l["edid"]: l for l in H.get("locations") or []}
     names = {r["edid"]: r.get("map_name") for r in H.get("regions") or []}
     wrong = []
@@ -152,12 +159,30 @@ def location_rows(H: dict, cells: dict) -> list[tuple]:
         loc = locs.get(c.get("location") or "")
         if not c.get("region"):
             continue
+        if loc is not None and loc["edid"].startswith(PLACE_LOC):
+            loc = locs.get(loc.get("parent") or "")
         if loc is None or not loc.get("name") or loc["name"] != names.get(c["region"]):
             wrong.append(k)
-    top = {l["parent"] for l in locs.values() if l["edid"] != "ANW_Loc_World"}
-    rows = [("every cell's location (XLCN) is named for its region", f"{len(cells) - len(wrong)}/{len(cells)}",
-             bool(cells) and not wrong, f"e.g. {sorted(wrong)[:4]}" if wrong else ""),
+    top = {l["parent"] for l in locs.values() if l["edid"] != "ANW_Loc_World" and not l["edid"].startswith(PLACE_LOC)}
+    rows = [("every cell's location (XLCN) is named for its region, itself or as a place's parent",
+             f"{len(cells) - len(wrong)}/{len(cells)}", bool(cells) and not wrong, f"e.g. {sorted(wrong)[:4]}" if wrong else ""),
             ("each region's location has the world's location as parent", sorted(top, key=str), top == {"ANW_Loc_World"}, "")]
+    if places is None:
+        return rows
+    bad, off = [], []
+    for p in places:
+        edid = PLACE_LOC + p["place"].replace("-", "_")
+        loc = locs.get(edid)
+        if loc is None or loc.get("name") != p["name"] or loc.get("parent") != "ANW_Loc_" + p["region"].replace("-", "_") \
+                or sorted(loc.get("keywords") or []) != sorted(p["keywords"]):
+            bad.append(p["place"])
+        miss = [tuple(c) for c in p["cells"] if tuple(c) in cells and cells[tuple(c)].get("location") != edid]
+        if miss or not p["cells"]:
+            off.append(f"{p['place']} {miss[:3]}")
+    rows += [("every built place has its location: its record's name, its region's location as parent, its kind's keywords",
+              f"{len(places) - len(bad)}/{len(places)}", not bad, f"wrong: {bad[:4]}" if bad else ""),
+             ("every built place's location is on each exterior cell it covers", f"{len(places) - len(off)}/{len(places)}",
+              not off, f"off: {off[:3]}" if off else "")]
     return rows
 
 

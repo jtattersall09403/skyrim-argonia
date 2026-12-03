@@ -484,7 +484,9 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
     @section(rep, "location", want)
     def _location():
         from tools.newworld.music import readback  # the region's name where the player is told it (walk 2 L29)
-        for req, v, ok, det in readback.location_rows(H, cells):
+        lp = plugin / "map/locations.json"
+        places = json.loads(lp.read_text())["locations"] if lp.exists() else None
+        for req, v, ok, det in readback.location_rows(H, cells, places):
             rep.row("location", req, v, ok, det)
 
     @section(rep, "worldspaces", want)

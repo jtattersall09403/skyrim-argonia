@@ -38,6 +38,7 @@ RANGES = (
     ("travel-give", 0x090000, 0x09000F, "the travel power's give quest, by formula: 0x090000 (NewWorldTravel.cs GiveId; ARG_QF_MQ101.psc NWGiveId)", 1),
     ("music", 0x090100, 0x0901FF, "music records by formula: track slot i 0x090100 + i, its night copy 0x090140 + i, explore type of class j 0x090180 + j then each city or town track's type, a city or town's region 0x0901C0 + k, the dungeon type 0x0901E0, the start type 0x0901E1 (NewWorldMusic.cs)", 55),
     ("soundscape", 0x090200, 0x0903FF, "our soundscape descriptors by span 0x090200.. (soundscape.py PIECE_BASE, ids kept in sound_beds.json), the alarm calls' records 0x090380 + i (NewWorldAlarm.cs)", 40),
+    ("place-locations", 0x091000, 0x091FFF, "a built place's location (LCTN): a slot by its place id's digest (mapdata.py loc_fid; NewWorldMap.cs PlaceLocations)", 7),
     ("dressing", 0x0A0000, 0x0FFFFF, "a small signature thing: a slot by its identity's digest (dressing/place.py fid_of)", 0),
     ("cells", 0x100000, 0x1FFFFF, "cell k of the grid 0x100000 + 2k, its LAND + 1 (NewWorld.cs)", 2 * SCOPE[0] * SCOPE[1]),
     ("placed", 0x200000, 0x5FFFFF, "a reference placed by rule: a slot by its identity's digest (place.py form_ids)", 514240),
@@ -204,6 +205,11 @@ def faults(plugin: Path | None = None, producers: list[Path] | None = None, skip
                 doc = json.loads(p.read_text())
                 rows = doc.get(key, doc) if isinstance(doc, dict) else doc
                 span_ids(name, len(rows), name.replace("-", " "))
+        p = plugin / "map/locations.json"
+        if p.exists():
+            ids = [int(r["fid"], 16) for r in json.loads(p.read_text())["locations"]]
+            counts["place locations"] = len(ids)
+            take(ids, "place locations", ("place-locations",))
     atm = plugin / "atmosphere.json"
     if "atmosphere" not in skip and atm.exists():
         ids = _ids_in(json.loads(atm.read_text()))
