@@ -1826,3 +1826,12 @@ Later the same morning, on the still of the South Gate from 20 m: "Don't overcor
 this image does look quite cool with the stockade if we can get a better arch." So Helstrom's South Gate keeps its
 stockade, banners and braziers; only the arch changes, for one that is not Nordic stone. The stockade's ends meet
 something (water, a bank, roots, a building), so that it is a barrier and the gate is a way through it.
+
+## 2026-12-03: the studio draws the game's grass and ground cover (owner, in session, #118)
+
+"The studio is still clearly not drawing grass or ground cover btw. You will need this for the agent's stills
+judging appearance on walks, otherwise what you're looking at will be very different from what I see in game."
+
+The rule: the studio's scene and the stills agents judge by draw grass and ground cover as the game does, with the
+game's own models, densities and colours. A still that stands in for the game is checked against a real in-game
+still of the same spot.
