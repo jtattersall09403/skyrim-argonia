@@ -2467,3 +2467,4 @@
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "at", "kind": "looking", "start": 1796250417.67, "end": 1796250531.67, "secs": 114.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796241823", "args": "helstrom at GATEPOLE083 --stand=-76030,54200 --once", "counts": {}}
 {"t": "phase", "at": 1796253377.04, "name": "waiting on lead", "note": "", "pass": "p1796241823"}
 {"t": "pass", "at": 1796253377.21, "edge": "end", "what": "#118 walk fixes: doors, banners, skull, stone/Xanmeer, docks, services+signs, locks table, way-in marker", "pass": "p1796241823"}
+{"t": "pass", "at": 1796261756.39, "edge": "start", "what": "integration landed: rebase, build and checks (parity, life), skull proof, people hand work, ways in by the design", "id": "p1796261756", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/agent-a27dd905b93ea3da7", "branch": "worktree-agent-a27dd905b93ea3da7"}
