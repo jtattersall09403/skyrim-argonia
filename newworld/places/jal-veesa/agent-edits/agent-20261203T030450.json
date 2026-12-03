@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261203T030450",
+ "place_id": "jal-veesa",
+ "name": "R33: the Hist kneel taken out (no spot a person can kneel clear of the root flare and the bank rock); the standing prayer on the platform stays",
+ "at": "2026-12-03T03:04:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK088PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK088PLACE",
+    "base": "Skyrim.esm:0E8E4E",
+    "kind": "furniture",
+    "pos": [
+     -89040.0,
+     174040.0,
+     1217.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75959
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a kneel on the Hist's platform deck facing the sick tree, beside the standing prayer, where the treeminder and the anxious ask after it (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:04:50Z"
+  }
+ ]
+}
