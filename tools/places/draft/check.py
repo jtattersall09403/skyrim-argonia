@@ -430,6 +430,8 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
         if str(b.get("type")) in LEVELLED:
             bad.append(f"{r['id']} places a levelled base {r['base']}")
     bad += nordic_in_copies(pdir, src, bases, bundles)
+    from tools.places import rulings     # the place's standing rulings a machine can test (rulings.jsonl)
+    bad += rulings.check_place(place_id, places)
     bad += light_checks(pdir, place, src, bases, refs)
 
     # 14. no world plant left standing in what we placed or on a street (the build's clear check)

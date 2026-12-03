@@ -25,7 +25,9 @@ the lead asks each lane about its approach and about the quality of what is comi
 evidence, and guides it. The design note and the tick are one practice, not two.
 
 **Later points.** The lead reads again when a lane sends a draft table or a change of shape, and reads the
-finished output critically before landing it; a shortfall goes straight back to the same agent.
+finished output critically before landing it; a shortfall goes straight back to the same agent. For a place lane
+that read starts from `python -m tools.places rulings <place>`: each structure the hand-back names is judged against
+the rows it touches, the still included, before any praise; a brief to a place lane quotes the rows its work touches.
 
 **The owner's items.** A lane working on something the owner wrote is told the issue and the items
 (`owner_inbox.py --items N`); it returns the text for him and the issue it belongs on, and never posts. When the lane

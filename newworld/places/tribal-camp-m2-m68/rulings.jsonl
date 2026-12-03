@@ -1,0 +1,4 @@
+{"id": "no-mine", "words": "The record does not mention a mine, so place none.", "source": "#80 item 11, 2026-11-19", "touches": ["mine", "ore"], "names": ["Karsh-Naal Camp", "Karsh-Naal"]}
+{"id": "yard-joined-up", "words": "The yard's streets and patrols must be joined up.", "source": "#80 item 12, 2026-11-19", "touches": ["path", "patrol", "street"]}
+{"id": "naga-make-is-theirs", "words": "The Naga's own make is the Naga's alone, weapons and armour as well as clothes; Karsh-Naal's own hide kit stays Karsh-Naal's.", "source": "#108, 2026-11-29 (lead's call); owner-rulings 2026-12-02", "touches": ["armour", "weapon", "outfit"]}
+{"id": "rocks-to-the-ground", "words": "Rocks at the north edge and by the water reach the ground with no hollow edges; the fire, the cage and its door sit on the ground, the door in its doorway.", "source": "#118 items 26, 28, 29, 2026-12-02", "touches": ["rock", "fire", "cage", "door"]}

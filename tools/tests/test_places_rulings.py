@@ -1,0 +1,96 @@
+"""A place's standing rulings: the rows, the machine rule by material, the look verbs' lines, the coverage audit."""
+import json
+from pathlib import Path
+
+from tools.places import rulings
+
+ARCH = {"id": "helstrom.SOUTHGATEARCH", "base": "HTBM:3CFF71", "kind": "rock", "space": "exterior",
+        "model": "here there be monsters - curse of cipactli/architecture/villages/argonian/stonewallarch01.nif",
+        "edid": "CIPHTBMVillageStoneArch"}
+TEX = {ARCH["model"]: ["textures/architecture/farmhouse/stonewall01.dds", "textures/architecture/farmhouse/stonewall01_n.dds"],
+       "argonia/xanmeer/exterior/wallpillar01.nif": ["textures/argonia/xanmeer/stoneblock01.dds"],
+       "rocks/boulder.nif": ["textures/landscape/rocks01.dds"],
+       "mud/hut.nif": ["textures/landscape/plants/sheomud01.dds"]}
+
+
+def tex(model, key=None):
+    return [t for t in TEX.get(model, []) if not rulings.MAPS.search(t)] if model in TEX else None
+
+
+STONE = {"id": "no-stone", "words": "No stone but the Xanmeer.", "source": "#118 item 41", "touches": ["arch"],
+         "rule": {"ban": {"material": "built-stone", "kinds": ["building", "static", "rock"]}, "except": ["xanmeer"],
+                  "space": "exterior"}}
+
+
+def piece(model, kind="building", pid="p", space="exterior"):
+    return {"id": pid, "base": pid, "model": model, "edid": "", "kind": kind, "space": space}
+
+
+def test_the_arch_breaks_the_stone_rule_by_its_textures():
+    bad = rulings.faults([STONE], [ARCH], tex)
+    assert len(bad) == 1 and "SOUTHGATEARCH" in bad[0] and "no-stone" in bad[0]
+
+
+def test_xanmeer_natural_rock_mud_and_interiors_pass():
+    pieces = [piece("argonia/xanmeer/exterior/wallpillar01.nif", pid="x"), piece("rocks/boulder.nif", "rock", "r"),
+              piece("mud/hut.nif", pid="m"), dict(ARCH, space="hall")]
+    assert rulings.faults([STONE], pieces, tex) == []
+
+
+def test_name_decides_only_without_textures():
+    assert rulings.materials("x/stonewall02.nif", tex=lambda m, k: None) == {"built-stone"}
+    assert rulings.materials("x/stonewall02.nif", tex=lambda m, k: ["textures/wood/plank.dds"]) == set()
+
+
+def test_require_finds_a_missing_thing():
+    req = {"id": "xan", "words": "", "source": "#80", "rule": {"require": {"words": ["xanmeer"]}, "space": "exterior"}}
+    assert rulings.faults([req], [piece("mud/hut.nif")], tex)
+    assert not rulings.faults([req], [piece("argonia/xanmeer/exterior/wallpillar01.nif")], tex)
+
+
+def test_touching_puts_a_broken_rule_first():
+    gate = {"id": "gate", "words": "gates in walls", "source": "x", "touches": ["arch"]}
+    got = rulings.touching([gate, STONE], ARCH, tex)
+    assert [r["id"] for r in got] == ["no-stone", "gate"] and got[0]["breaks"]
+
+
+def write(p: Path, rows):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
+def test_check_place_reads_the_place_files(tmp_path):
+    write(tmp_path / "helstrom" / "rulings.jsonl", [STONE])
+    write(tmp_path / "rulings.jsonl", [{"id": "s", "words": "w", "source": "x"}])
+    rows = rulings.load("helstrom", tmp_path)
+    assert [r["place"] for r in rows] == ["helstrom", "*"]
+    assert rulings.check_place("helstrom", tmp_path, [ARCH], tex)
+
+
+def test_audit_flags_an_uncited_item_and_section(tmp_path, monkeypatch):
+    monkeypatch.setattr(rulings, "place_names", lambda places: {"helstrom": ["helstrom", "Helstrom"]})
+    write(tmp_path / "helstrom" / "rulings.jsonl", [dict(STONE, source="#118 item 41")])
+    items = tmp_path / "items.jsonl"
+    write(items, [{"kind": "item", "issue": 118, "k": 41, "date": "2026-12-03", "state": "done", "item": "Helstrom: no stone"},
+                  {"kind": "item", "issue": 118, "k": 42, "date": "2026-12-03", "state": "done", "item": "Helstrom: the dock"},
+                  {"kind": "item", "issue": 118, "k": 43, "date": "2026-12-03", "state": "doing", "item": "Helstrom: signs"}])
+    md = tmp_path / "r.md"
+    md.write_text("## 2026-12-03: gates\n\nOn Helstrom's gate.\n\n## 2026-12-04: other\n\nnothing of a place\n")
+    bad = rulings.audit(tmp_path, items, md, since="2026-12-03")
+    assert len(bad) == 2 and any("item 42" in b for b in bad) and any("2026-12-03" in b for b in bad)
+
+
+def test_the_built_check_fails_the_arch():
+    from tools.places import check
+    ctx = {"place_dir": "/nowhere/helstrom", "rulings": [STONE], "textures": tex,
+           "plan": {"refs": [{"fk": 1, "id": ARCH["id"], "base": ARCH["base"], "kind": "building", "space": "exterior"}]},
+           "dump": {"refs": [{"fk": 1, "model": ARCH["model"], "base_edid": ARCH["edid"]}], "actors": [], "npcs": []}}
+    got = check.CHECKS["rulings"](ctx)
+    assert len(got) == 1 and "SOUTHGATEARCH" in got[0]
+
+
+def test_the_seeded_files_parse_and_the_audit_passes():
+    for p in [rulings.SHARED, *rulings.PLACES.glob("*/rulings.jsonl")]:
+        for r in rulings.read(p):
+            assert r["id"] and r["words"] and r["source"]
+    assert rulings.audit() == []
