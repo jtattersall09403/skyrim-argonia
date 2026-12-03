@@ -35,7 +35,15 @@ s=$("$run" streaming)
 case "$s" in idle|stopped) ;; *) echo "bench: the play machine is $s: refused (only idle or stopped)" >&2; exit 3 ;; esac
 treearg=(); [ -n "$tree" ] && treearg=(--tree "$tree")
 # the timelog of a place verb is never written for a bench (the place files may be another tree's, read only)
-places() { ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@"; }
+# A lane's place files are planned and written by that lane's own tools (its bases of our own, its writer), never by
+# this tree's against them: the place verbs run in the tree. Every worktree's out/ is the one shared out/, so the plugin
+# lands where this script reads it.
+places() {
+  if [ -n "$tree" ]; then
+    [ "$(readlink -f "$tree/out")" = "$(readlink -f "$repo/out")" ] || { echo "bench: $tree/out is not the shared out/" >&2; return 1; }
+    (cd "$tree" && ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@")
+  else ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@"; fi
+}
 game_cell() {   # the cell the player stands in, by editor id, from the last still's state line
   local j; j=$(ls -t "$HOME"/.argonia/state/ingame-check/*.json 2>/dev/null | head -1) || return 0
   [ -n "$j" ] && "$py" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; c=(s.get("cell") or "").split(" ")[0]; print(c if s.get("inside") else "")' "$j"
@@ -107,11 +115,16 @@ else
   "$run" put "$here/stack.ps1" "$here/hand.ps1" C:/argonia/infra/ >/dev/null
   "$run" ps 'Remove-Item C:\argonia\logs\hand-cmd.txt, C:\argonia\logs\hand-state.json -EA SilentlyContinue' >/dev/null
   step stage
-  out=$(DESKTOP_WAIT=600 "$run" desktop '$env:ARGONIA_KEEP = "1"; & C:\argonia\infra\stack.ps1 menu -World NewWorld -Hand -Bench C:\argonia\bench\ArgoniaNWPlaces.esp' | tr -d '\r')
-  echo "$out" | grep -E "bench:|MAIN-MENU OK|data loaded|POPUP|CRASH" || true
+  # the start enters the cell itself, as the deploy's start proof does (the console typed once the main menu has
+  # settled, the Survival Mode box answered No, the world proved by a save): a console line the hand plugin sends at
+  # the main menu is not taken, and the game stood at the menu through two three-minute waits
+  out=$(DESKTOP_WAIT=600 "$run" desktop '$env:ARGONIA_KEEP = "1"; & C:\argonia\infra\stack.ps1 menu -World NewWorld -Hand -Bench C:\argonia\bench\ArgoniaNWPlaces.esp -Coc '"$coc" | tr -d '\r')
+  echo "$out" | grep -E "bench:|MAIN-MENU OK|STANDING|survival|data loaded|POPUP|CRASH" || true
   echo "$out" | grep -q "MAIN-MENU OK" || { echo "bench: the game did not reach the main menu" >&2; exit 1; }
+  echo "$out" | grep -q "SAVE HEADER" || echo "bench: the start made no save in the world (see the start proof's still)" >&2
   step launch
-  enter_cell 20   # the main menu takes the console once it has faded in
+  # god mode, once per started game (tgm toggles): a fall or a creature never ends the session in a reload
+  con bench-god 'tgm'
 fi
 still=$("$hand" bench-ready -Cmd 'view=first' -Wait | tail -1); step enter-and-still
 places bench "$place" "${treearg[@]}" --snapshot "out/places/bench/shards/$place/plan.json" >/dev/null
