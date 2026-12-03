@@ -1,0 +1,29 @@
+{
+ "idea": "A market town of the Sedge-Wardens, raised on boardwalks over the creek's mud: a traveller comes up the road past the smokers' racks and the landing, onto the walks, and is led along them to the old Hist and its egg-pool, the town's heart.",
+ "heart": [-88700, 174300],
+ "landmarks": [{"id": "hist", "name": "the town's Hist", "refs": ["jal-veesa.7SWK29SQSJ276Q5JVM1M6FCTK4"]}],
+ "ways": [
+  {"id": "north", "name": "the walks off the north road", "kind": "road", "road": "350",
+   "why": "the major roads from Reed-Sill Weir (350) and Stormhold (362) meet at the town's north edge; the arrival stands there facing south onto the walks",
+   "threshold": [-85631, 174203],
+   "route": [[-90000, 177700], [-88000, 177050], [-86500, 176400], [-85900, 176000], [-85500, 175300], [-85631, 174203]],
+   "streets": ["jal-veesa.B9A3BNYNCH9JGB65M4VP4H13M0"],
+   "landmark": "hist", "seen_from": [60]},
+  {"id": "stormhold", "name": "the north road from Stormhold", "kind": "road", "road": "362",
+   "why": "the Stormhold road joins the north road at the junction and comes onto the same walks",
+   "threshold": [-85631, 174203],
+   "route": [[-81533, 175290], [-83000, 175500], [-84500, 175700], [-85500, 175300], [-85631, 174203]],
+   "streets": ["jal-veesa.B9A3BNYNCH9JGB65M4VP4H13M0"],
+   "landmark": "hist", "seen_from": [60]},
+  {"id": "south", "name": "the market lane off the south road", "kind": "road", "road": "341",
+   "why": "the minor roads from Mirasel (341) and Ushaan Camp (342) join south of the town and come in by the smokers' racks and the landing on the market lane",
+   "threshold": [-84465, 168898],
+   "route": [[-84300, 163000], [-84000, 165000], [-83900, 167000], [-84100, 168500], [-84465, 168898]],
+   "streets": ["jal-veesa.path.10", "jal-veesa.path.add.MFSTZXD2ETFP05RGHR25KX19F5", "jal-veesa.V78BN7A385Z0T8RMW4P593DNQB"],
+   "landmark": "hist", "seen_from": [60]},
+  {"id": "rootworm", "name": "the rootworm at the Hist's sap pool", "kind": "rootworm",
+   "threshold": [-88854, 174498], "facing_deg": 120,
+   "streets": ["jal-veesa.B9A3BNYNCH9JGB65M4VP4H13M0"],
+   "landmark": "hist", "seen_from": []}
+ ]
+}
