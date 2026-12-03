@@ -125,26 +125,27 @@ CELL = 32
 
 
 def _samples(T: np.ndarray):
-    """Points spread over each triangle about STEP apart, with the triangle's unit normal."""
+    """Points spread over each triangle about STEP apart, each with the triangle's unit normal and its share of the
+    triangle's area."""
     for t in T:
         n = np.cross(t[1] - t[0], t[2] - t[0])
         ln = np.linalg.norm(n)
         if ln < 1e-6:
             continue
         k = max(1, int(max(np.linalg.norm(t[1] - t[0]), np.linalg.norm(t[2] - t[0]), np.linalg.norm(t[2] - t[1])) // STEP))
-        for i in range(k + 1):
-            for j in range(k + 1 - i):
-                a, b = (i + 1 / 3) / (k + 1), (j + 1 / 3) / (k + 1)
-                if a + b < 1:
-                    yield t[0] + a * (t[1] - t[0]) + b * (t[2] - t[0]), n / ln
+        pts = [(a, b) for a, b in (((i + 1 / 3) / (k + 1), (j + 1 / 3) / (k + 1)) for i in range(k + 1)
+                                   for j in range(k + 1 - i)) if a + b < 1]
+        for a, b in pts:
+            yield t[0] + a * (t[1] - t[0]) + b * (t[2] - t[0]), n / ln, ln / 2 / len(pts)
 
 
 def _hits(o: np.ndarray, d: np.ndarray, T: np.ndarray, reach: float) -> bool:
-    """Whether the segment o + s d (0.5 < s <= reach) meets any of triangles T (Moller-Trumbore)."""
+    """Whether the segment o + s d (0.5 < s <= reach) meets the drawn face of any of triangles T (Moller-Trumbore): a
+    face is drawn on its front side only, so a triangle turned toward the wall hides nothing from the room."""
     e1, e2 = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
     p = np.cross(d, e2)
     det = (e1 * p).sum(1)
-    ok = np.abs(det) > 1e-9
+    ok = det < -1e-9                     # the front (counter-clockwise) face looks back along d, at the room
     inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
     s = o - T[:, 0]
     u = (s * p).sum(1) * inv
@@ -177,13 +178,13 @@ def open_glaze(pieces: list[dict], cat: dict) -> list[dict]:
                 for z in range(a[2], b[2] + 1):
                     grid[(x, y, z)].append(i)
     groups = defaultdict(list)
-    for o, n in _samples(np.concatenate(glazed)):
+    for o, n, w in _samples(np.concatenate(glazed)):
         cells = {tuple(np.floor((o + n * s) / CELL).astype(int)) for s in range(0, REACH + 1, CELL // 2)}
         idx = sorted({i for c in cells for i in grid.get(c, ())})
         if idx and _hits(o, n, C[idx], REACH):
             continue
         a = int(np.argmax(np.abs(n)))
-        groups[(a, 1 if n[a] > 0 else -1, int(round(o[a] / 16)))].append(o)
+        groups[(a, 1 if n[a] > 0 else -1, int(round(o[a] / 16)))].append([*o, w])
     out = []
     for (a, side, _), pts in groups.items():
         u, v = [k for k in range(3) if k != a]
@@ -193,7 +194,7 @@ def open_glaze(pieces: list[dict], cat: dict) -> list[dict]:
             out.append({"faces": ("+" if side > 0 else "-") + "xyz"[a], "at": round(float(P[:, a].mean())),
                         "xyz"[u]: [round(float(P[:, u].min())), round(float(P[:, u].max()))],
                         "xyz"[v]: [round(float(P[:, v].min())), round(float(P[:, v].max()))],
-                        "m2": round(len({(int(q[u] // STEP), int(q[v] // STEP)) for q in P}) * STEP * STEP / 1e4, 2)})
+                        "m2": round(float(P[:, 3].sum()) / 1e4, 2)})
     return sorted(out, key=lambda r: -r["m2"])
 
 

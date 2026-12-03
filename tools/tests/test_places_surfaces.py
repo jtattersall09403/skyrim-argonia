@@ -47,4 +47,12 @@ def test_open_glaze_is_what_nothing_stands_in_front_of(monkeypatch):
     op = surfaces.open_glaze(pieces, {})
     assert len(op) == 1 and op[0]["faces"] == "+x" and op[0]["at"] == 0
     assert op[0]["y"][0] >= 200 and op[0]["y"][1] <= 400
-    assert 5.0 <= op[0]["m2"] <= 7.0                       # the north half, 200 by 300, counted in 24-unit cells
+    assert 5.5 <= op[0]["m2"] <= 6.5                       # the north half, 200 by 300
+
+
+def test_a_facing_turned_to_the_wall_hides_nothing(monkeypatch):
+    shapes = {"shell": [("ceramic01teal_d.dds", _wall(0, 0, 400, 0, 300))],
+              "boards": [("plank.dds", _wall(10, 0, 400, 0, 300, facing=-1))]}     # drawn on its far side only
+    monkeypatch.setattr(surfaces, "_shapes", lambda p, cat: iter(shapes[p["id"]]))
+    pieces = [{"id": k, "model": "m", "lo": [0, 0, 0], "hi": [10, 400, 300]} for k in shapes]
+    assert surfaces.open_glaze(pieces, {})[0]["m2"] >= 11
