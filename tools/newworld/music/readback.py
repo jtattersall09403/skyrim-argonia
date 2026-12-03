@@ -154,13 +154,18 @@ def location_rows(H: dict, cells: dict, places: list | None = None) -> list[tupl
     location, its kind's keywords, on every cell it covers (docs/design/blocks.md, "A place's location")."""
     locs = {l["edid"]: l for l in H.get("locations") or []}
     names = {r["edid"]: r.get("map_name") for r in H.get("regions") or []}
+    home = {PLACE_LOC + p["place"].replace("-", "_"): "ANW_Loc_" + p["region"].replace("-", "_") for p in places or []}
     wrong = []
     for k, c in cells.items():
         loc = locs.get(c.get("location") or "")
         if not c.get("region"):
             continue
         if loc is not None and loc["edid"].startswith(PLACE_LOC):
-            loc = locs.get(loc.get("parent") or "")
+            # a place's location sits under its own record region's, whatever region the cell is in (an outpost over a border)
+            par = locs.get(loc.get("parent") or "")
+            if loc["edid"] in home and par is not None and par["edid"] == home[loc["edid"]] and par.get("name"):
+                continue
+            loc = par
         if loc is None or not loc.get("name") or loc["name"] != names.get(c["region"]):
             wrong.append(k)
     top = {l["parent"] for l in locs.values() if l["edid"] != "ANW_Loc_World" and not l["edid"].startswith(PLACE_LOC)}

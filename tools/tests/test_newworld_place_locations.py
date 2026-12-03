@@ -77,3 +77,14 @@ def test_readback_fails_a_cell_left_on_the_region_and_a_wrong_name():
     h["locations"][2]["name"] = "Black Marsh"
     assert not R.location_rows(h, cells, PLAN)[2][2]
 
+
+def test_readback_accepts_a_place_over_a_border_under_its_own_region_only():
+    h = header()
+    h["regions"].append({"edid": "ANW_Region_other", "map_name": "Other"})
+    h["locations"].append({"edid": "ANW_Loc_other", "name": "Other", "parent": "ANW_Loc_World"})
+    cells = {(0, 0): {"region": "ANW_Region_other", "location": "ANW_Loc_Place_town_a"}}
+    assert R.location_rows(h, cells, PLAN)[0][2]
+    assert not R.location_rows(h, cells, [])[0][2]
+    h["locations"][2]["parent"] = "ANW_Loc_other"  # parented to a region not its record's: the place row fails it
+    assert not R.location_rows(h, cells, PLAN)[2][2]
+
