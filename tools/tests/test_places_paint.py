@@ -112,3 +112,17 @@ def test_seven_painted_textures_in_one_quadrant_fail_clearly():
     build.PROBLEMS.clear()
     build.plan_paths([], facts(("forest_floor",)), None, [dict(rows[0], texture="Nowhere.esp:000001")])
     assert any("no plugin" in p for p in build.PROBLEMS)
+
+
+def test_a_world_texture_painted_only_elsewhere_is_no_loss_where_it_is_not_painted():
+    """A quadrant full of paint drops the world's own moss under it: that is the world's, not a lost brush stroke,
+    though moss is painted in another cell; only a texture painted in that quadrant and dropped there is a problem."""
+    build.PROBLEMS.clear()
+    names = ["gravel_track", "mud_track", "verge", "swamp_mud", "rock"]
+    rows = [{"id": f"paint.{i + 1:04d}", "texture": KEY[n], "brush": "hard", "size": 340,
+             "points": [[-3700, -3700 + i * 300, 1.0], [-2450, -3700 + i * 300, 1.0]]} for i, n in enumerate(names)]
+    rows.append({"id": "paint.0009", "texture": MOSS, "brush": "hard", "size": 300, "points": [[2048, 2048, 1.0]]})
+    out = build.plan_paths([], facts(("forest_floor", "moss")), None, rows)
+    assert not any("cannot keep painted" in p for p in build.PROBLEMS), build.PROBLEMS
+    q0 = next(q for q in out[(-1, -1)] if q["quadrant"] == 0)
+    assert all(KEY[n] in composite(q0) for n in names)

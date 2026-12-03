@@ -714,7 +714,11 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             rest = sorted(tot, key=lambda k: -tot[k])
             keep = list(dict.fromkeys(corners + mine + rest))[:tx.MAXL]
             gone = [k for k in tot if k not in keep]
-            lost = [k for k in gone if k in paint_keys and float(w[k].max()) > 0.25]
+            # lost: a texture brushed in this quadrant and dropped here (the world's own texture under the paint,
+            # though brushed in another cell, is the world's to drop like any path's)
+            brushed = (painted.get(c) or (None, {}))[1]
+            lost = [k for k in gone if k in brushed
+                    and float(brushed[k][y0:y0 + 17, x0:x0 + 17].max()) > 0.25]
             if lost:
                 problem(f"paint: cell {c} quadrant {q} cannot keep painted {', '.join(lost)} (six land textures a "
                         "quadrant): paint fewer textures there")
