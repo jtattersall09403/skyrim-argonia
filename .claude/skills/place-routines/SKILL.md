@@ -19,7 +19,8 @@ The carried place already holds its people's furniture: beds, the trader's count
 idle and sit markers. Put each person there by hand, by trade and household: their `bed` on a carried bed, their
 `work` stop on the source's own marker or furniture of that trade, a day spot where the source's people stood. A
 person whose role the source has no furniture for gets it added beside the place's own (`place-adapt`). Look at
-each spot (`look at <person>`); every spot stands on the walking mesh.
+each spot (`look at <person>`): every stop, and the whole circle a wander stop's radius sweeps, stands on the walking
+mesh over dry ground or a deck; only a trade worked in the water (a fisher at a weir) stands in it.
 
 The place record's `arrival` note names the two people of the arrival moment, their spot in sight of a way in and
 their hours. Give each of them a work or day stop there for those hours, a few metres apart, so the player who arrives

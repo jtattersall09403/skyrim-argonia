@@ -77,8 +77,9 @@ was seen.
   fishing markers over mud, a mine, a smelter where the record has no smith, a lived camp's traps, a quest dungeon's
   scripted things, a piece standing inside something we add, and a piece that only makes sense with one the
   footprint or a prune left out (a gate with no fence or wall either side, a gatepost, a hitching rail with no road,
-  a sign for a pruned shop). `look delete <thing>`; a whole structure goes with its doors, rooms and what hangs on it.
-  After each prune, look at what stood with it for such orphans.
+  a sign for a pruned shop, a marker that served the source's own guards, patrols or quests and that no person,
+  patrol, door or quest of ours uses). `look delete <thing>`; a whole structure goes with its doors, rooms and what
+  hangs on it. After each prune, look at what stood with it for such orphans.
 - **Swap**: done first, by the swap pass above; a boat stop's boats are the travel network's native ones
   (`io.stop_boats <place>`: reed-covered plank river boats, the 25 m barge for a ferry or freight stop).
 - **Move**: what belongs on our ground somewhere else in the place: boats, jetty and weirs to our creek; a shell that
