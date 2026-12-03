@@ -12,7 +12,7 @@ one call on one warm scene), each sheet within its time budget.
 Playwalk: playwalk [<from> <to>] [--plan] [--changed] [--stride u] [--again] [--rooms]: the place walked as a player,
 on its built walkable mesh: strips of every station's looks, faults of the capture and of the place told apart.
 Every view says what it shows (subject seen, frame filled, occluders, capture good|failed and why) and retries a
-failed capture by itself; [--helpers] shows what the game never draws, labelled; [--once] no retries; `at` [--distance k] stands k times as far; `at` [--stand x,y[,z]] stands at that point (the eye over the deck or ground under it) [--face deg] looking level along a compass heading (as the game's setangle z). Every view grows the grass the game grows [--no-grass], drawn at half size over the picture (about 20 to 30 s a still); its known fault: dark specks of blades over rock and trunk faces near their feet, where the game shows clean rock.
+failed capture by itself; [--helpers] shows what the game never draws, labelled; [--once] no retries; `at` [--distance k] stands k times as far; `at` [--stand x,y[,z]] stands at that point (the eye over the deck or ground under it) [--face deg] looking level along a compass heading (as the game's setangle z); a stand x,y inside a mesh or over nothing moves to the nearest free stand, said in the caption and as moved_stand ([--stand-report]: refused, the free stand named). stand --for <ref|x,y[,z]> [--from x,y[,z]]: the nearest free stand with the subject in the open, as position and heading. Every view grows the grass the game grows [--no-grass], drawn at half size over the picture (about 20 to 30 s a still); its known fault: dark specks of blades over rock and trunk faces near their feet, where the game shows clean rock.
 Sources: look --source <source id> <view verb> [--ring <metres>] [--centre x,y] | units: a candidate source seen
 as a place in its own ground, before a draft (srcview.py).
 Audit: truth [<place> --sample N]: the golden scene's known answers (or a real draft sampled) held against the pictures.
@@ -25,7 +25,9 @@ there, then behind).
 Hands (a scratch session, never the place files): move <thing> dx dy dz; turn <thing> deg; tilt|roll <piece> deg (about its own X: front end down | own Y); scale <piece> s (refused for what a player picks up, a
 standard container, furniture under 0.9, a basket outside 0.9 to 1.1, a sack under 0.75); sink <thing> [units |
 --until-feet-buried [--depth 8] [--force]]; delete <thing>; duplicate <thing> [dx dy] --why "<why>"; steps <deck|door> <point|thing>;
-each takes --view <view verb...> for a before/after.
+flush <base> <target ref> <heading deg | x,y[,z]> [--height h | --roof [--along d]] [--scale s] [--sink d] [--roll deg]
+[--face +y|-y|+x|-x] --why "<why>" (a piece set into the target's surface by its real triangles; refused on no hit or
+when another ref is struck first); each takes --view <view verb...> for a before/after.
 Paint (a stroke of the session like the hands): paint textures | paint <texture> (--circle x,y,r | --polygon
 x,y;x,y;... | --stroke x,y[,pressure];...) [--brush soft|hard|scatter] [--size u] [--softness f] [--strength f]
 [--seed n] --why "<why>" | paint --erase (--circle|--polygon|--stroke) ... --why "<why>" (tools/places/look/paintverb.py).

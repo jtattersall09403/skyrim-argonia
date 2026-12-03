@@ -282,3 +282,99 @@ def cuts_into(sc, r: dict, nr: dict, margin: float = 6.0) -> list[dict]:
     return sorted(got, key=lambda x: -x["depth"])[:8]
 
 
+
+
+FACES = {"+y": (0.0, 1.0, 0.0), "-y": (0.0, -1.0, 0.0), "+x": (1.0, 0.0, 0.0), "-x": (-1.0, 0.0, 0.0)}
+ROOF_FOOT = 8.0   # `flush --roof`: the piece's underside band (model units over its lowest point) its footprint is read from
+
+
+def _about(axis, a: float):
+    """The rotation by a (radians) about a unit axis (Rodrigues)."""
+    import numpy as np
+    k = np.asarray(axis, float)
+    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    return np.eye(3) + math.sin(a) * K + (1 - math.cos(a)) * K @ K
+
+
+def _struck(h, target: dict) -> None:
+    from tools.places.look import rays
+    if h is None:
+        raise ValueError(f"no hit: the ray struck nothing; aim at {rays.label(target)} from another heading or height")
+    if h["piece"]["id"] != target["id"]:
+        raise ValueError(f"the ray struck {rays.label(h['piece'])} before {rays.label(target)}, at "
+                         f"{','.join(f'{v:.0f}' for v in h['point'])}: aim past it, or set the piece on that one")
+
+
+def flush(target: dict, pieces: list[dict], base_tris, where, height: float | None = None, roof: bool = False,
+          scale: float = 1.0, sink: float = 0.0, roll: float = 0.0, face: str = "+y", along: float = 0.0) -> dict:
+    """A piece set into the target's surface, by the target's real triangles (tools/places/look/rays.py).
+
+    `where`: ("heading", compass degrees from the target's centre) or ("point", (x, y[, z])). On a wall, a ray
+    level at the target's floor + `height` (or the point's z) comes in from outside toward the centre; the piece's
+    `face` axis (its model +y unless told) is turned along the face's normal at the hit, its up kept as near upright
+    as the face allows (a wall leaning in tilts it back with it), turned `roll` degrees about the normal, and its back
+    (its own triangles' least depth along the normal) set `sink` units into the surface. With `roof`, a ray straight
+    down onto the target's top at the point (or `along` units out from its centre on the heading): the piece stands
+    upright, turned `roll` degrees, its underside at the lowest roof under its footprint less `sink` (a chimney's
+    uphill side goes into the pitch, never its downhill side in the air). Refused when nothing is struck, or the
+    first thing struck is another piece (named)."""
+    import numpy as np
+    from tools.places import xform
+    from tools.places.look import rays
+    TT = rays.world_tris(target)
+    if not len(TT):
+        raise ValueError(f"{rays.label(target)} has no triangles to set a piece into")
+    V = TT.reshape(-1, 3)
+    c = (V.min(0) + V.max(0)) / 2
+    floor, top = float(V[:, 2].min()), float(V[:, 2].max())
+    reach = float(np.linalg.norm(V[:, :2] - c[:2], axis=1).max()) + 64.0
+    kind, w = where
+    B = np.asarray(base_tris, float).reshape(-1, 3) * float(scale)
+    if not len(B):
+        raise ValueError("the base has no triangles to set")
+    if kind == "heading":
+        a = math.radians(float(w))
+        out = np.array([math.sin(a), math.cos(a), 0.0])
+    else:
+        off = np.array([float(w[0]) - c[0], float(w[1]) - c[1], 0.0])
+        out = off / max(float(np.linalg.norm(off)), 1e-9)
+    if roof:
+        xy = np.array([float(w[0]), float(w[1])]) if kind == "point" else c[:2] + out[:2] * float(along)
+        down = np.array([0.0, 0.0, -1.0])
+        h = rays.first_hit(pieces, [xy[0], xy[1], top + 64.0], down, top - floor + 128.0)
+        _struck(h, target)
+        R = _about((0, 0, 1), -math.radians(float(roll)))   # clockwise from above, as the game's yaw
+        Bw = B @ R.T
+        foot = Bw[Bw[:, 2] <= Bw[:, 2].min() + ROOF_FOOT * float(scale)]
+        zs = [float(h["point"][2])]
+        for fx, fy in foot[:, :2][:: max(1, len(foot) // 64)]:
+            g = rays.hit_tris(TT, [xy[0] + fx, xy[1] + fy, top + 64.0], down)
+            if g:
+                zs.append(top + 64.0 - g[0])
+        z = min(zs) - float(sink) - float(Bw[:, 2].min())
+        pos = np.array([xy[0], xy[1], z])
+    else:
+        if kind == "point" and len(w) > 2 and height is None:
+            z = float(w[2])
+        else:
+            z = floor + (float(height) if height is not None else (top - floor) / 2)
+        o = np.array([c[0], c[1], z]) + out * reach
+        h = rays.first_hit(pieces, o, -out, 2 * reach)
+        _struck(h, target)
+        n = h["normal"]
+        u = np.array([0.0, 0.0, 1.0]) - n * n[2]
+        if np.linalg.norm(u) < 0.1:
+            raise ValueError(f"the face struck on {rays.label(target)} is level (a top, not a wall): use --roof")
+        u /= np.linalg.norm(u)
+        f = np.asarray(FACES[face], float)
+        ez = np.array([0.0, 0.0, 1.0])
+        W = np.column_stack([n, u, np.cross(n, u)])
+        Mf = np.column_stack([f, ez, np.cross(f, ez)])
+        R = _about(n, -math.radians(float(roll))) @ W @ Mf.T
+        Bw = B @ R.T
+        pos = h["point"] + n * (-float(sink) - float((Bw @ n).min()))
+    m = [list(R[i]) + [float(pos[i])] for i in range(3)] + [[0.0, 0.0, 0.0, 1.0]]
+    rot = [round(v % (2 * math.pi), 5) for v in xform.decompose(m)[1]]
+    return {"pos": [round(float(v), 2) for v in pos], "rot": rot, "scale": float(scale),
+            "hit": [round(float(v), 1) for v in h["point"]], "normal": [round(float(v), 3) for v in h["normal"]],
+            "struck": rays.label(h["piece"])}
