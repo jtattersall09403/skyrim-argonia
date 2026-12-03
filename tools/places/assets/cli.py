@@ -27,6 +27,7 @@ def main(argv: list[str]) -> int:
     r.add_argument("model")
     r.add_argument("png")
     r.add_argument("--level", type=int, default=0)
+    sub.add_parser("drop-emissive", help="drop the cached models with an emissive material; each is made again when next asked for")
     e = sub.add_parser("evict")
     e.add_argument("--cap-mb", type=float)
     a = ap.parse_args(argv)
@@ -53,6 +54,9 @@ def main(argv: list[str]) -> int:
     elif a.verb == "evict":
         from tools.places.assets import cache
         print(json.dumps(cache.evict(int(a.cap_mb * 1024 * 1024) if a.cap_mb else None)))
+    elif a.verb == "drop-emissive":
+        from tools.places.assets import cache
+        print(json.dumps(A.drop_emissive(cache.root())))
     return 0
 
 

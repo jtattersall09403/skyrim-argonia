@@ -40,6 +40,28 @@ def test_glb_round_trip_keeps_matrix_material_and_uri():
     assert meta["bounds"] == [[5.0, 6.0, 7.0], [15.0, 16.0, 12.0]]
 
 
+def test_own_emit_is_a_tint_of_the_diffuse_in_linear_light():
+    """The dragon skull's own-emit colour (0, 0.0623, 0.1383), multiple 1: sRGB-decoded and multiplied by the bone's
+    own diffuse (the emissive texture), never a blue glow over it."""
+    s = shape()
+    s["shader"].update(flags1=nifglb.OWN_EMIT, emissive_color=[0, 0.0623452, 0.138345], emissive_mult=1)
+    j, _ = glb.read(nifglb.build({"shapes": [s]})[0])
+    mat = j["materials"][0]
+    assert mat["emissiveFactor"] == [0.0, 0.0051, 0.017]
+    assert mat["emissiveTexture"] == mat["pbrMetallicRoughness"]["baseColorTexture"]
+
+
+def test_drop_emissive_removes_only_the_glowing_models(tmp_path):
+    from tools.places import assets as A
+    d = tmp_path / "mesh" / "ab"
+    d.mkdir(parents=True)
+    for n, e in (("glow", True), ("plain", False)):
+        (d / f"{n}.json").write_text(json.dumps({"model": n, "materials": [{"emissive": e}]}))
+        (d / f"{n}.glb").write_bytes(b"x")
+    assert A.drop_emissive(tmp_path) == {"dropped": 1, "models": 1}
+    assert not (d / "glow.glb").exists() and (d / "plain.glb").exists()
+
+
 def test_tree_vertex_alpha_is_wind_not_opacity():
     C = np.array([[0.5, 0.5, 0.5, 0.0]] * 4, np.float32)
     s = shape(C=C)

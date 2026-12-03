@@ -73,6 +73,24 @@ def swap_of(base_key: str | None) -> list[dict] | None:
                                  if a.get("textures") else None)} for a in alt), key=lambda a: (a["shape"], a["index"] or 0))
 
 
+def drop_emissive(root: Path) -> dict:
+    """Remove each cached model (its GLB and side file) that has an emissive material, so that only those are made
+    again, from the converter as it now stands, when next asked for; every other cached model is kept."""
+    files, models = 0, set()
+    for side in (Path(root) / "mesh").rglob("*.json"):
+        try:
+            m = json.loads(side.read_text())
+        except (OSError, ValueError):
+            continue
+        if not any(x.get("emissive") for x in m.get("materials") or []):
+            continue
+        models.add(m.get("model"))
+        for f in (side, side.with_suffix(".glb")):
+            f.unlink(missing_ok=True)
+        files += 1
+    return {"dropped": files, "models": len(models)}
+
+
 def mesh_info(model: str, level: int = 0, bounds=None, alt: str | None = None) -> dict:
     """`alt`: a base key whose alternate textures (swap_of) make its own variant of the model, kept under the swap's
     identity (the model's bytes and the swap), so bases sharing a model and a swap share one file and bases sharing

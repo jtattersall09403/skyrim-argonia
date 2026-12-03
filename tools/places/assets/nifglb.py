@@ -171,6 +171,15 @@ def _rgb(c, mult: float = 1.0) -> list[float]:
     return [round(min(1.0, max(0.0, float(v) * mult)), 4) for v in (list(c or [0, 0, 0]) + [0, 0, 0])[:3]]
 
 
+def _lin(c, mult: float = 1.0) -> list[float]:
+    """A shader colour as glTF wants it: Skyrim's colours are authored and blended in gamma (sRGB) space, glTF's
+    factors are linear, so each is decoded from sRGB before the multiple."""
+    def dec(v: float) -> float:
+        return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+    return [round(min(1.0, max(0.0, dec(min(1.0, max(0.0, float(v)))) * mult)), 4)
+            for v in (list(c or [0, 0, 0]) + [0, 0, 0])[:3]]
+
+
 def drawable(head: dict) -> list[dict]:
     """The shapes drawn: not hidden, not empty, with a shader where any has one (a shape with none is an emitter's or a
     water current's geometry the game never draws; a marker's model may have nothing else), and not an effect shader's (a campfire's flames, a torch's glow: the
@@ -254,10 +263,15 @@ def build(head: dict, level: int = 0, swap: list[dict] | None = None, held=None)
             mat["pbrMetallicRoughness"]["baseColorFactor"] = _rgb(sh.get("emissive_color", [1, 1, 1]), sh.get("emissive_mult", 1) or 1) + [1.0]
         elif glow and s["UV"] is not None:
             mat["emissiveTexture"] = {"index": g.texture(image_uri(glow, 256))}
-            mat["emissiveFactor"] = _rgb(sh.get("emissive_color", [1, 1, 1]), sh.get("emissive_mult", 1) or 1)
+            mat["emissiveFactor"] = _lin(sh.get("emissive_color", [1, 1, 1]), sh.get("emissive_mult", 1) or 1)
             textures.add(glow)
         elif sh.get("flags1", 0) & OWN_EMIT and any(sh.get("emissive_color") or []):
-            mat["emissiveFactor"] = _rgb(sh.get("emissive_color"), sh.get("emissive_mult", 1) or 1)
+            # the lighting shader adds the own-emit colour (times its multiple) to the light falling on the surface,
+            # which the diffuse texture then multiplies: a tint of the surface's own colour, never a glow over it.
+            # glTF adds emission after the albedo, so the diffuse texture is the emissive texture too.
+            mat["emissiveFactor"] = _lin(sh.get("emissive_color"), sh.get("emissive_mult", 1) or 1)
+            if "baseColorTexture" in mat["pbrMetallicRoughness"]:
+                mat["emissiveTexture"] = dict(mat["pbrMetallicRoughness"]["baseColorTexture"])
         al = s.get("alpha")
         if al and al["flags"] & ALPHA_TEST:
             mat["alphaMode"], mat["alphaCutoff"] = "MASK", round(al["threshold"] / 255, 4)
