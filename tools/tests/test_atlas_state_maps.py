@@ -48,3 +48,13 @@ def test_a_committed_place_or_map_code_change_moves_it(tmp_path):
     (root / "tools/places/studio/web/js/placemap.js").write_text("j2")
     git(root, "commit", "-qam", "code")
     assert atlas_state.sources_hash(root) != h2
+
+
+def test_a_places_time_log_parts_never_move_it(tmp_path):
+    root = repo(tmp_path)
+    h = atlas_state.sources_hash(root)
+    for name in ("timelog.jsonl", "timelog-0001.jsonl"):
+        (root / "newworld/places/tp" / name).write_text('{"t":"cmd"}\n')
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "log")
+    assert atlas_state.sources_hash(root) == h
