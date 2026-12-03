@@ -137,9 +137,8 @@
    ],
    "landmark": "hist",
    "seen_from": [
-    300,
-    150,
-    60
+    100,
+    40
    ]
   },
   {
@@ -303,7 +302,7 @@
    ],
    "landmark": "xanmeer",
    "seen_from": [
-    150
+    40
    ]
   },
   {
@@ -566,7 +565,7 @@
    ],
    "landmark": "hist",
    "seen_from": [
-    150
+    50
    ]
   },
   {

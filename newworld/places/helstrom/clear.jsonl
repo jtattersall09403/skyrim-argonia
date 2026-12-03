@@ -580,6 +580,7 @@
 {"base":"ArgoniaNewWorld.esm:0024A8","pos":[-78445.3,57107,271.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:254491"}
 {"base":"ArgoniaNewWorld.esm:0024A8","pos":[-77509,56601.1,266.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:3BB1D6"}
 {"base":"ArgoniaNewWorld.esm:0024A8","pos":[-74209,56901,306.6],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:6DF135"}
+{"base":"ArgoniaNewWorld.esm:0024A8","pos":[-72569.5,51537.4,325.3],"by":"agent","why":"sightline: it stood in the line from the South Gate's road to the Hist's crown (helstrom-approaches way 1; A4 by the sight field)","ref":"ArgoniaNewWorld.esm:584A7F"}
 {"base":"ArgoniaNewWorld.esm:0024A8","pos":[-69560.8,47640.2,133.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:66BDA6"}
 {"base":"ArgoniaNewWorld.esm:0024A8","pos":[-69322,55676.9,270.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4FE21F"}
 {"base":"ArgoniaNewWorld.esm:0024A8","pos":[-69129,55913.7,286.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:42A74B"}
@@ -1163,6 +1164,7 @@
 {"base":"Black Marsh.esm:04901E","pos":[-84082.5,55262.2,183.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:2C408B"}
 {"base":"Black Marsh.esm:04901E","pos":[-84021.9,71394.4,203],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:383AFE"}
 {"base":"Black Marsh.esm:04901E","pos":[-83993.6,55180.7,183.6],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:446001"}
+{"base":"Black Marsh.esm:04901E","pos":[-78946.6,51422.8,183.9],"by":"agent","why":"sightline: it stood in the line from the South Gate's road to the Hist's crown (helstrom-approaches way 1; A4 by the sight field)","ref":"ArgoniaNewWorld.esm:5DD195"}
 {"base":"Black Marsh.esm:04901E","pos":[-78125.2,53300.8,108.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2CCC85"}
 {"base":"Black Marsh.esm:04901E","pos":[-76623.3,58640.1,199.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2F711C"}
 {"base":"Black Marsh.esm:04901E","pos":[-72259,52716,212],"why":"street (the world's plant where it now stands)","ref":"ArgoniaNewWorld.esm:5C441F","by":"agent"}
