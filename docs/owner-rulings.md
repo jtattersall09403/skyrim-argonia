@@ -1821,3 +1821,8 @@ decide."
 The rule for every place: a gate is built only where a real barrier runs from one natural barrier to the next, so
 that nobody can walk round it. A place with no wall gets no gate and no stretch of stockade standing for one. Its
 way in may be marked by a ceremonial or symbolic arch, if the piece fits the people who raised it.
+
+Later the same morning, on the still of the South Gate from 20 m: "Don't overcorrect on the arch for Helstrom btw,
+this image does look quite cool with the stockade if we can get a better arch." So Helstrom's South Gate keeps its
+stockade, banners and braziers; only the arch changes, for one that is not Nordic stone. The stockade's ends meet
+something (water, a bank, roots, a building), so that it is a barrier and the gate is a way through it.
