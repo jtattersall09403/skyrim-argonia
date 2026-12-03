@@ -130,7 +130,9 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   breakfast (6 to 8) and dinner (18 to 20, before an early bed) at their own hours, all by a hash of their id.
   People sharing a bed share their hours. No more than a quarter of a place's sleepers lie down in any one hour
   (`people.rest_plan`): the sleepers with the fewest hours open to them (a hand-set day, a worker who must eat
-  before opening) choose first, and each takes the hour nearest their own that has room.
+  before opening) choose first, and each takes the hour nearest their own that has room. A hand-set day whose rest
+  moves earlier sleeps longer, so its breakfast still falls from 6; a hand-held row the stage gives back whole is
+  counted at the hour it keeps.
 - Trade hours are the building's, never hashed (above): a worker sleeps at least six hours, eats the hour before
   opening and after closing, and lies down after closing; a keeper with a shop room is in it for every hour of the
   trade, with no outdoor stop inside those hours; work and eat packages open the keeper's own door on arrival
