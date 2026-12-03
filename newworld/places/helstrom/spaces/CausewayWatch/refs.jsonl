@@ -1,23 +1,7 @@
-{"id":"helstrom.00R66K2QD3Q50FNXBKRJNP7HX4","src":"King of the Murkmire.esp:78C3D0","removed":true}
-{"id":"helstrom.0J4R1MWXTA3KHR0NTQ598AYWQX","src":"King of the Murkmire.esp:78C42D","removed":true}
-{"id":"helstrom.484WMPHK3EX9CZCZWR7TTC1QPV","src":"King of the Murkmire.esp:78C42B","removed":true}
-{"id":"helstrom.4DNY3A3E2N8HE3N5VZSNX1V9NP","src":"King of the Murkmire.esp:78C424","removed":true}
-{"id":"helstrom.5VJX20MT3GAVYH3M6T4NT1ANEX","src":"King of the Murkmire.esp:78C3CF","removed":true}
-{"id":"helstrom.66GBN9MR6SZCBE3D1W3658HQ2S","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[9184,-5904,5648],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:78C310","door":{"to_space":"exterior","to_ref":"helstrom.RPOUTCAUSEWAYWATCH","to_pos":[-73754.0,72678.0,200.0],"to_rot":[0.0,0.0,0.0],"flags":"0"},"seat":{"mode":"free"}}
-{"id":"helstrom.6ABY2619X8K54VF175ZW6BPWV0","src":"King of the Murkmire.esp:78C42C","removed":true}
-{"id":"helstrom.7EKMHC5C10P01T7SB6SN8Q1PYS","src":"King of the Murkmire.esp:78C3E8","removed":true}
-{"id":"helstrom.8FEKZJV0KVHZES10M0QXDJZEXQ","src":"King of the Murkmire.esp:78C416","removed":true}
-{"id":"helstrom.8HPQBK8Q15S40ZMVVQ4H14YCVG","src":"King of the Murkmire.esp:78C412","removed":true}
-{"id":"helstrom.9A3PTJS9JPD5RG85C2EQ3EGG84","src":"King of the Murkmire.esp:78C3E7","removed":true}
-{"id":"helstrom.BJSRCF53RNP3M7G6DE2XPQ0ZED","src":"King of the Murkmire.esp:78C425","removed":true}
-{"id":"helstrom.BWVD2QFPSYP0WSX1JAWTTVK57J","src":"King of the Murkmire.esp:78C42A","removed":true}
-{"id":"helstrom.G26VMNBXZ055C5QQ0SMA3AXMX0","src":"King of the Murkmire.esp:78C429","removed":true}
-{"id":"helstrom.JCT1J34RSVNMHHNJ68PZYSP3ES","src":"King of the Murkmire.esp:78C3E9","removed":true}
-{"id":"helstrom.KFFTKPJ30GJBKY7T2KNA8DMP28","src":"King of the Murkmire.esp:78C3C0","removed":true}
-{"id":"helstrom.KN0BW99ZHF3C3FJ3KS34DY9Y2S","src":"King of the Murkmire.esp:78C428","removed":true}
-{"id":"helstrom.QBE7GS76AWX429J2K76A6D0Q9X","src":"King of the Murkmire.esp:78C421","removed":true}
-{"id":"helstrom.RP42146","base":"Skyrim.esm:052FF5","kind":"furniture","pos":[9060.0,-6250.0,5648.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the day guard's place: leaning on the wall by the racks, facing the door","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RP42147","base":"Skyrim.esm:0CF2C3","kind":"building","pos":[9036.0,-6020.0,5770.0],"rot":[1.5708,4.71239,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the list of who may pass and on whose word, pinned on the wall inside the door","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RP42161","base":"Black Marsh.esm:2076F7","kind":"clutter","pos":[9075.0,-6100.0,5648.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the watch's weapon rack by the door: plain iron blades and a spear, the day guard's to hand","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RP42162","base":"Black Marsh.esm:2076F8","kind":"clutter","pos":[9075.0,-6185.0,5648.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the watch's armour rack, the night guard's mail hung on it by day","tier":"AGENT_INVENTED"}
-{"id":"helstrom.VYJ0PC6YVGR82X8A2SH11J01XM","src":"King of the Murkmire.esp:78C422","removed":true}
+{"id":"helstrom.3DWYHARC9WSHFT13R1JRKMJ8WZ","src":"King of the Murkmire.esp:0FCE26","removed":true}
+{"id":"helstrom.5321XQQKAJT78RS93P4MTM307Z","src":"King of the Murkmire.esp:0FCE29","removed":true}
+{"id":"helstrom.C990NZQA38GY3RPBBKE9SXQY69","src":"King of the Murkmire.esp:0FCE03","removed":true}
+{"id":"helstrom.R05H15BZ0DWBZPQAKKSZP19R8A","src":"King of the Murkmire.esp:0FCE27","removed":true}
+{"id":"helstrom.X4Y9MGS2XB7HQ2JCBCXKHNWS5H","src":"King of the Murkmire.esp:0FCE12","removed":true}
+{"id":"helstrom.X97RQSVH15DCY6ME1JGBHXXSZS","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[7845.091,-4732.8706,5836.063],"rot":[0,0,3.1415925],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:0FCDE5","door":{"to_space":"exterior","to_ref":"helstrom.RPOUTCAUSEWAYWATCH","to_pos":[-73754.0,72678.0,200.0],"to_rot":[0.0,0.0,0.0],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"helstrom.Y5GF719FJFRJGZAZYFD0TPCDXQ","src":"King of the Murkmire.esp:0FCDFC","removed":true}
