@@ -192,3 +192,13 @@ def test_music_cells_hold_every_threshold_and_the_middle():
     c = set(MC.from_thresholds(f))
     assert {MC.cell_of(-20000, 0), MC.cell_of(20000, 0), MC.cell_of(0, 20000), (0, 1)} <= c
     assert (0, -3) not in c
+
+
+def test_the_check_brings_the_draft_bundle_level_before_reading_the_map(monkeypatch):
+    """A committed lamp or move must count at once: the check rebuilds a stale draft bundle before the map."""
+    from tools.places import draft_bundle, placemap
+    calls = []
+    monkeypatch.setattr(placemap, "BUNDLES", A.ROOT / "out" / "bundles")
+    monkeypatch.setattr(draft_bundle, "build", lambda pid, places, bundles: calls.append(("bundle", pid)))
+    A.level_bundle("x")
+    assert calls == [("bundle", "x")]
