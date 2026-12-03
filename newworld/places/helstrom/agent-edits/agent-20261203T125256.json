@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261203T125256",
+ "place_id": "helstrom",
+ "name": "Hist Road totems",
+ "at": "2026-12-03T12:52:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK050PLACE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -75854.0,
+     57259.0,
+     193.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57792
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a carved totem flanking the Hist Road where it tops the bank inside the South Gate: the gate's first view inside meets it and reads where the road goes on (lead's ruling, #118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T12:52:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK051PLACE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -76253.0,
+     57444.0,
+     266.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57792
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a carved totem flanking the Hist Road where it tops the bank inside the South Gate: the gate's first view inside meets it and reads where the road goes on (lead's ruling, #118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T12:52:56Z"
+  }
+ ]
+}
