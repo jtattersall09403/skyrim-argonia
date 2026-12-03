@@ -1,0 +1,104 @@
+{
+ "save_id": "agent-20261203T072755",
+ "place_id": "helstrom",
+ "name": "the east palisade run ends in a root of the Hist",
+ "at": "2026-12-03T07:27:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEROOTEAST",
+    "base": "King of the Murkmire.esp:03B040",
+    "kind": "static",
+    "pos": [
+     -75080.0,
+     54470.0,
+     180.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": -40.0
+    },
+    "why": "a root of the Hist breaking out of the ground where the South Gate's east palisade run ends, so the run meets the tree's own roots and nobody walks round it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T07:27:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATEROOTEAST",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHGATEROOTEAST",
+    "base": "King of the Murkmire.esp:03B040",
+    "kind": "static",
+    "pos": [
+     -75080.0,
+     54470.0,
+     180.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": -40.0
+    },
+    "why": "a root of the Hist breaking out of the ground where the South Gate's east palisade run ends, so the run meets the tree's own roots and nobody walks round it"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T07:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEROOTEAST",
+    "base": "King of the Murkmire.esp:03B040",
+    "kind": "static",
+    "pos": [
+     -75130.0,
+     54480.0,
+     180.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.27327
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": -40.0
+    },
+    "why": "a root of the Hist breaking out of the ground where the South Gate's east palisade run ends, so the run meets the tree's own roots and nobody walks round it"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T07:27:55Z"
+  }
+ ]
+}
