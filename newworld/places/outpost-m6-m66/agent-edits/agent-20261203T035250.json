@@ -1,0 +1,642 @@
+{
+ "save_id": "agent-20261203T035250",
+ "place_id": "outpost-m6-m66",
+ "name": "Heem-Jasa works at the young Hist's kneel by day; Paa-shei brings the minder's food at noon; the family fire's crouch, warm hands and three seats; Paa-shei's pause at the tanning rack (#118, R33)",
+ "at": "2026-12-03T03:52:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
+    "name": "Heem-Jasa",
+    "base_from": "King of the Murkmire.esp:9AD9DA",
+    "role": "apothecary",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.LOOK022PLACE",
+     "radius": 256
+    },
+    "services": [
+     {
+      "seq": 3,
+      "kind": "trader-apothecary",
+      "detail": "Heem-Jasa, the tree's minder, selling swamp fungus and remedies"
+     },
+     {
+      "seq": 4,
+      "kind": "trainer",
+      "detail": "Adept Alchemy trainer, Heem-Jasa"
+     },
+     {
+      "seq": 7,
+      "kind": "communion",
+      "detail": "the Hist's communion: Wall of Trees (trees rise where you point and block the way for 30 seconds), given once by the young tree when the player tells Heem-Jasa the truth about her tree or a comfort (main quest 3)"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m6-m66.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m6-m66.town",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m6-m66.vendor.01",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "outpost-m6-m66.LOOK022PLACE"
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5",
+       "radius": 256
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m6-m66.household.exterior-f",
+     "relation": "head"
+    }
+   },
+   "before": {
+    "id": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
+    "name": "Heem-Jasa",
+    "base_from": "King of the Murkmire.esp:9AD9DA",
+    "role": "apothecary",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -76968.0,
+      141186.0,
+      137.0
+     ],
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 3,
+      "kind": "trader-apothecary",
+      "detail": "Heem-Jasa, the tree's minder, selling swamp fungus and remedies"
+     },
+     {
+      "seq": 4,
+      "kind": "trainer",
+      "detail": "Adept Alchemy trainer, Heem-Jasa"
+     },
+     {
+      "seq": 7,
+      "kind": "communion",
+      "detail": "the Hist's communion: Wall of Trees (trees rise where you point and block the way for 30 seconds), given once by the young tree when the player tells Heem-Jasa the truth about her tree or a comfort (main quest 3)"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m6-m66.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m6-m66.town",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m6-m66.vendor.01",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -76968.0,
+        141186.0,
+        137.0
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5",
+       "radius": 256
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m6-m66.household.exterior-f",
+     "relation": "head"
+    }
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:52:50Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82",
+    "name": "Paa-shei",
+    "base_from": "King of the Murkmire.esp:1D12C8",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.TF22BED",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.TF33TANNING",
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m6-m66.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m6-m66.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "outpost-m6-m66.LOOK022PLACE"
+      }
+     },
+     {
+      "start": 13,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m6-m66.household.exterior-b",
+     "relation": "grown child"
+    }
+   },
+   "before": {
+    "id": "outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82",
+    "name": "Paa-shei",
+    "base_from": "King of the Murkmire.esp:1D12C8",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.TF22BED",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.TF33TANNING",
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m6-m66.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m6-m66.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m6-m66.household.exterior-b",
+     "relation": "grown child"
+    }
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T03:52:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK030PLACE",
+    "base": "Skyrim.esm:0E8645",
+    "kind": "marker",
+    "pos": [
+     -76305.0,
+     142431.0,
+     58.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a crouch at the family's fire to turn the fish over the embers (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-03T03:52:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK031PLACE",
+    "base": "Skyrim.esm:04240B",
+    "kind": "marker",
+    "pos": [
+     -76172.0,
+     142480.0,
+     50.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "warm hands at the fire on the way in from the weir (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-03T03:52:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK032PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -76415.0,
+     142509.0,
+     63.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a seat at the family's fire, facing the pot (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-03T03:52:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK033PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -76397.0,
+     142610.0,
+     63.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a second seat at the fire, by the fish rack (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-03T03:52:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK034PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -76216.0,
+     142394.0,
+     52.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.93412
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a third seat at the fire, its back to the creek (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 6,
+   "at": "2026-12-03T03:52:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK035PLACE",
+    "base": "Skyrim.esm:0B81FA",
+    "kind": "marker",
+    "pos": [
+     -74748.0,
+     141796.0,
+     87.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Paa-shei's pause at the tanning rack on the wardens' deck, wiping the brow over a hide (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 7,
+   "at": "2026-12-03T03:52:50Z"
+  }
+ ]
+}

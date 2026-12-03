@@ -1,0 +1,44 @@
+{
+ "save_id": "agent-20261202T210455",
+ "place_id": "jal-veesa",
+ "name": "Jal-Veesa: an arrival marker at the town's way in from the world's roads (#118)",
+ "at": "2026-12-02T21:04:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.ARRIVAL",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     -85560.0,
+     175700.0,
+     499.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.2987
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the arrival at Jal-Veesa: where the major roads from Reed-Sill Weir and Stormhold meet north of the town and the landing boardwalk begins, on open ground, facing south down the boardwalk under the bridges into the town (the travel power's arrival, #118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:04:55Z"
+  }
+ ]
+}

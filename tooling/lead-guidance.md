@@ -29,6 +29,20 @@ finished output critically before landing it; a shortfall goes straight back to 
 that read starts from `python -m tools.places rulings <place>`: each structure the hand-back names is judged against
 the rows it touches, the still included, before any praise; a brief to a place lane quotes the rows its work touches.
 
+**Looking at a picture.** A still a lane sends is read cold, before the lane's account of it and before the
+brief: the lead says to itself what is in the picture, thing by thing and surface by surface, by the cold look of
+the place-look skill (would it be here, what holds it up, what is it made of, is it in use, the scale, the light,
+what the owner would say in the first three seconds), then by the questions of the
+[reviewer's sheet](../docs/design/reviewers-sheet.md) for what it shows, its first table first (what a studio still
+cannot show, and how to tell the viewer from a fault). The lead reads it tile by tile as the skill says (six enlarged tiles, a list of every thing in each and what it
+rests on), never whole only, and never sends the owner a still it has not read that way with its faults already
+sent back to the lane. Only then is it read against the brief. A fault is never excused as a test's leftover or
+a tool's artefact without proof. A lane's explanation
+of an oddity ("the shell's own plaster") is a claim to be checked, never an answer. Praise is given for what was
+looked at, named; "reads well" with no particulars is not a judgement. Each still that will stand behind a report
+to the owner is also read by a `reader` agent that has seen neither the brief nor the lane's words, and the
+lead's report says what both found.
+
 **The owner's items.** A lane working on something the owner wrote is told the issue and the items
 (`owner_inbox.py --items N`); it returns the text for him and the issue it belongs on, and never posts. When the lane
 lands, the lead confirms each of its items on that issue the same hour (`--confirm`).

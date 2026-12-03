@@ -65,6 +65,41 @@ def test_dark_stretch_unsigned_service_and_unguarded_gate_fail():
     assert any(g.startswith("A7 guards") for g in got)
 
 
+def test_a_threshold_on_a_wardens_patrol_is_guarded():
+    """Skyrim's guards patrol out from inside (Riften alone posts one at its gate): a patrol stop at the threshold,
+    at a point or at a placed ref, guards it as a post does."""
+    paths = [street("s1", [[0, 0], [0, 100 * M]])]
+    by_pos = {"role": "guard", "work": {"space": "Barracks"},
+              "routine": [{"kind": "patrol", "at": {"space": "exterior", "pos": [200, 100, 0]}}]}
+    by_ref = {"role": "guard", "routine": [{"kind": "patrol", "at": {"space": "exterior", "ref": "stop1"}}]}
+    far = {"role": "guard", "routine": [{"kind": "patrol", "at": {"space": "exterior", "pos": [0, 90 * M, 0]}}]}
+    for people, refs, ok in (([by_pos], [], True), ([by_ref], [{"id": "stop1", "pos": [100, 0, 0]}], True), ([far], [], False)):
+        got = A.faults("t", base_ctx(file=designed(), paths=paths, refs=lamps(20, 100) + refs, people=people), sight=False)
+        assert any(g.startswith("A7 guards") for g in got) is not ok
+
+
+def test_a_raised_walk_meets_the_main_street_width_on_a_deck_as_wide_as_morthals():
+    """A walk line drawn narrow on a boardwalk: the deck under it counts, at Morthal's measured 256."""
+    paths = [dict(street("s1", [[0, 0], [0, 100 * M]], width=128.0), kind="walkway")]
+    guard = [{"role": "guard", "work": {"pos": [100, 100]}}]
+    for deck, ok in ((256.0, True), (300.0, True), (160.0, False), (None, False)):
+        got = A.faults("t", base_ctx(file=designed(), paths=paths, refs=lamps(20, 100), people=guard,
+                                     deck_w={"s1": deck} if deck else {}), sight=False)
+        assert any(g.startswith("A3 street") and "128.0 wide" in g for g in got) is not ok
+
+
+def test_deck_width_reads_the_walked_surface_of_a_real_mesh():
+    """deck_width measures the walked run across the line on the pieces' meshes (a 300-wide plank here)."""
+    import numpy as np
+    from tools.places import shape
+    v = np.array([[-2000, -150, 0], [2000, -150, 0], [2000, 150, 0], [-2000, 150, 0]], float)
+    shape.register("test/deck300.nif", v, np.array([[0, 1, 2], [0, 2, 3]]))
+    refs = [{"id": "d", "model": "test/deck300.nif", "pos": [0, 0, 100], "rot": [0, 0, 0], "scale": 1.0}]
+    w = A.deck_width([[-1500, 0], [1500, 0]], refs)
+    assert w is not None and 270 <= w <= 330
+    assert A.deck_width([[-1500, 5000], [1500, 5000]], refs) is None
+
+
 def test_broken_streets_and_a_road_left_undesigned_fail():
     f = designed(streets=["s1", "s2"])
     ctx = base_ctx(file=f, paths=[street("s1", [[0, 0], [0, 50 * M]]), street("s2", [[0, 70 * M], [0, 100 * M]])],
@@ -112,6 +147,17 @@ def test_landmark_hidden_from_every_station_and_inside_fails_a4_but_one_station_
     ctx["field"] = flat_field(wall_at=20 * M)                                     # a wall inside hides it within
     ctx["landmark_points"] = {"pyramid": [[0, 60 * M, 600]]}
     assert any("first view inside" in g for g in A.faults("t", ctx, sight=True))
+
+
+def test_the_first_view_inside_a_raised_walk_stands_on_its_deck():
+    """A walk line carrying its deck's height puts the first view's eye on the deck, over a wall that hides the
+    landmark from the ground under it."""
+    ctx = base_ctx(file=designed(), refs=lamps(20, 100), people=[{"role": "guard", "work": {"pos": [0, 0]}}],
+                   field=flat_field(wall_at=20 * M), landmark_points={"pyramid": [[0, 60 * M, 600]]},
+                   paths=[street("s1", [[0, 0], [0, 100 * M]])])
+    assert any("first view inside" in g for g in A.faults("t", ctx, sight=True))
+    ctx["paths"] = [street("s1", [[0, 0, 1000], [0, 100 * M, 1000]])]
+    assert not any("first view inside" in g for g in A.faults("t", ctx, sight=True))
 
 
 def test_a_glimpse_of_the_landmark_is_not_a_reveal_a_fifth_of_it_is():
@@ -222,3 +268,22 @@ def test_a_gate_needs_a_wall_and_a_way_with_no_wall_has_no_stockade():
     assert any("called a gate" in f for f in A.gate_faults([gate], []))
     walled = dict(gate, wall={"left": "the river", "right": "the cliff"})
     assert A.gate_faults([walled], [stub]) == []
+
+
+def test_a_quest_states_switched_off_ref_stands_in_no_line_and_the_landmark_in_any_state_never_hides_itself(tmp_path, monkeypatch):
+    """The dead Hist waiting on its ending is off at the start: it is no blocker. The sick Hist the game starts with
+    stands where the landmark's healed Hist stands: it is the landmark, not a blocker of it."""
+    import json
+    from tools.places import placemap
+    d = tmp_path / "p"
+    d.mkdir()
+    (d / "states.jsonl").write_text(json.dumps({"id": "sick", "default": True, "parents": {"p.DEAD": False, "p.HEALED": False}})
+                                    + "\n" + json.dumps({"id": "dead", "parents": {"p.DEAD": True, "p.SICK": False}}) + "\n")
+    monkeypatch.setattr(placemap, "PLACES", tmp_path)
+    hist = [1.0, 2.0, 3.0]
+    refs = [{"id": "p.HIST", "pos": hist, "enable_parent": {"ref": "p.HEALED", "flags": "0"}},
+            {"id": "p.DEADHIST", "pos": hist, "enable_parent": {"ref": "p.DEAD", "flags": "0"}},
+            {"id": "p.SICKHIST", "pos": hist, "enable_parent": {"ref": "p.SICK", "flags": "0"}},
+            {"id": "p.HUT", "pos": [500.0, 0.0, 0.0]}]
+    assert {r["id"] for r in A.at_start("p", refs)} == {"p.SICKHIST", "p.HUT"}
+    assert A.landmark_own({"landmarks": [{"id": "hist", "refs": ["p.HIST"]}]}, refs) == {"p.HIST", "p.DEADHIST", "p.SICKHIST"}

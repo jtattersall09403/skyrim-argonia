@@ -12,7 +12,8 @@ out to its threshold, the streets from the threshold to the heart, its landmark 
                   its threshold faces it, one at it faces along the way's first street (within FACING degrees);
                   one within HEART_R of the heart faces its landmark
   A3 street       a way's streets run unbroken from its threshold to the heart, at least STREET_W wide for a road's
-                  way into a city or town, and painted (a `trodden` street paints nothing and grass grows on it,
+                  way into a city or town (a raised walk: the deck it runs on, measured from the meshes, as
+                  Morthal's boardwalks walk 256 wide), and painted (a `trodden` street paints nothing and grass grows on it,
                   unless the world's road paint already lies under it)
   A4 landmark     the way's landmark is in sight at eye height (SEEN_SHARE of its upper part unoccluded), through
                   the real meshes and the canopy, from at
@@ -21,7 +22,8 @@ out to its threshold, the streets from the threshold to the heart, its landmark 
   A5 lights       no stretch of a way's streets longer than LIGHT_GAP without a light within LIGHT_REACH of its line
   A6 signs        every trader, smith, inn and healer whose door is within SIGN_STREET of a way's street has its
                   sign or banner within SIGN_DOOR of the door
-  A7 guards       a road's or a water way's threshold into a city or town has a guard whose post is within GUARD_R
+  A7 guards       a road's or a water way's threshold into a city or town has a guard's post or a stop on a guard's
+                  patrol within GUARD_R (Skyrim's guards patrol out from inside; Riften alone posts one at its gate)
   A8 music       walking in along each way, the place's own music region (music/place_cells.json) begins within
                   MUSIC_R of the threshold, not out on the road (Skyrim changes a town's music at its gate)
   A9 gates       a gate is a way through a wall: a way called a gate names the natural barrier its wall reaches on
@@ -127,9 +129,69 @@ def street_runs(way: dict, paths: dict) -> list[list]:
     return [paths[i]["points"] for i in way.get("streets") or [] if i in paths]
 
 
+def walk_floor(pts: list, at) -> float | None:
+    """The floor a walk's line stands on at a point (its nearest point's own height, where the line carries one): a raised
+    walk's deck, so the eye of its first view inside stands on the deck, not on the ground under it."""
+    q = min(pts, key=lambda p: math.dist(p[:2], at[:2])) if pts else None
+    return float(q[2]) if q is not None and len(q) > 2 else None
+
+
 def street_from(pts: list, at) -> list:
     """A street's points running away from `at` (its nearer end first)."""
     return pts if math.dist(pts[0][:2], at[:2]) <= math.dist(pts[-1][:2], at[:2]) else pts[::-1]
+
+
+DECK_AT = (5 * M, 10 * M, 15 * M)   # where a raised walk's deck is measured: along its first 15 m from the threshold
+DECK_STEP = 16.0
+
+
+def deck_width(pts: list, refs: list[dict]) -> float | None:
+    """The width of the deck a raised walk runs on, from the walked surface of the pieces' real meshes under it: at
+    each of DECK_AT along the line, the unbroken walked run across it at the deck's height; the narrowest of them.
+    Morthal's boardwalks (WalkwayFull02 and 03, measured 2026-12-03) walk 256 units wide: a raised walk that wide
+    meets a main street's width though the walk line drawn on it is narrower. None where no deck lies under the line."""
+    from tools.places import shape, xform
+    from tools.places import sightfield as SF
+    if len(pts) < 2:
+        return None
+    posed = {}
+    widths = []
+    for s in DECK_AT:
+        if s > SF.length(pts):
+            break
+        x, y = SF.along(pts, s)
+        a, b = SF.along(pts, max(0.0, s - 64)), SF.along(pts, s + 64)
+        L = math.dist(a, b) or 1.0
+        nx, ny = -(b[1] - a[1]) / L, (b[0] - a[0]) / L
+        near = [r for r in refs if r.get("pos") and r.get("model") and math.dist(r["pos"][:2], (x, y)) < 1200]
+
+        def walked(px, py):
+            zs = []
+            for r in near:
+                if r["id"] not in posed:
+                    try:
+                        posed[r["id"]] = shape.posed({"model": r["model"], "m": xform.matrix(
+                            r["pos"], r.get("rot") or [0, 0, 0], float(r.get("scale") or 1.0))})
+                    except Exception:   # a model the shapes cannot read stands for no deck
+                        posed[r["id"]] = None
+                P = posed[r["id"]]
+                z = P.at(px, py, "walk") if P is not None else None
+                if z is not None:
+                    zs.append(z)
+            return zs
+        mid = walked(x, y)
+        if not mid:
+            continue
+        z0 = max(mid)
+        run = 0
+        for sgn in (1, -1):
+            k = 1
+            while k * DECK_STEP <= 600 and any(abs(z - z0) <= 24 for z in walked(x + sgn * nx * k * DECK_STEP,
+                                                                                  y + sgn * ny * k * DECK_STEP)):
+                k += 1
+            run += k - 1
+        widths.append((run + 1) * DECK_STEP)
+    return min(widths) if widths else None
 
 
 def gaps_without(points_line: list, lights: list, gap: float, reach: float) -> list[tuple[float, float]]:
@@ -151,6 +213,39 @@ def gaps_without(points_line: list, lights: list, gap: float, reach: float) -> l
     if s - last > gap:
         out.append((last, s - last))
     return out
+
+
+def patrol_stops(guards: list[dict], refs: list[dict]) -> list:
+    """Every outdoor stop on a guard's patrol (a routine `patrol` at a point or at a placed ref): Skyrim's guards walk
+    out from inside past their gates (Riften alone posts one there), so a threshold on a patrol is a guarded one."""
+    where = {r.get("id"): r.get("pos") for r in refs if r.get("pos")}
+    out = []
+    for g in guards:
+        for s in g.get("routine") or []:
+            at = s.get("at") or {}
+            if s.get("kind") != "patrol" or at.get("space") not in (None, "exterior"):
+                continue
+            p = at.get("pos") or where.get(at.get("ref"))
+            if p:
+                out.append(p)
+    return out
+
+
+def at_start(pid: str, refs: list[dict]) -> list[dict]:
+    """The place's refs a new game starts with: a ref a quest state switches off at the start (a dead Hist waiting on
+    its ending) stands in no line of sight (states.jsonl, the default state)."""
+    from tools.places import placemap, states as ST
+    sts = ST.load(placemap.PLACES / pid)
+    st, named = ST.default(sts), ST.named_parents(sts)
+    return [r for r in refs if ST.enabled(r, st, named)]
+
+
+def landmark_own(A: dict, refs: list[dict]) -> set:
+    """A landmark's own refs and every ref standing where one of them stands (the same Hist sick, healed or dead in
+    its quest states): a landmark never hides itself, in whichever state it is shown."""
+    own = {rid for l in A.get("landmarks") or [] for rid in l.get("refs") or []}
+    at = [r["pos"] for r in refs if r["id"] in own and r.get("pos")]
+    return own | {r["id"] for r in refs if r.get("pos") and any(math.dist(r["pos"], p) < 1.0 for p in at)}
 
 
 def landmark_at(A: dict, ctx: dict, lid: str | None):
@@ -277,9 +372,11 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
                        "the heart")
         if kind in ROAD_KINDS and w.get("kind") in ("road", "travel-power"):
             first = paths.get((w.get("streets") or [None])[0])
-            if first and float(first.get("width") or 0) < STREET_W:
+            deck = (ctx.get("deck_w") or {}).get(first["id"]) if first and first.get("kind") == "walkway" else None
+            if first and float(first.get("width") or 0) < STREET_W and not (deck and deck >= STREET_W):
                 out.append(f"A3 street: way {w['id']}'s first street {first.get('name') or first['id']} is "
-                           f"{first.get('width')} wide: a main street is at least {STREET_W:.0f}")
+                           f"{first.get('width')} wide" + (f" on a deck {deck:.0f} wide" if deck else "") +
+                           f": a main street, or the deck a raised walk runs on, is at least {STREET_W:.0f}")
         paint_faults([paths[i] for i in w.get("streets") or [] if i in paths])
     # A4
     F = ctx.get("field")
@@ -300,8 +397,8 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
             stations = w.get("seen_from") if w.get("seen_from") is not None else STATIONS
             name = lm.get("name", lm["id"])
 
-            def look(x, y):
-                eye = (x, y, F.ground(x, y) + SF.EYE)
+            def look(x, y, floor=None):
+                eye = (x, y, max(F.ground(x, y), floor if floor is not None else -math.inf) + SF.EYE)
                 share = F.seen_share(eye, pts)
                 if share >= SEEN_SHARE:
                     return None
@@ -328,7 +425,7 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
                            "one sightline (clear or move what stands in it) or name the station it is seen from")
             run = street_runs(w, paths)
             inside = SF.along(street_from(run[0], w["threshold"]), INSIDE) if run else tuple(w["threshold"][:2])
-            why = look(*inside)
+            why = look(*inside, floor=walk_floor(run[0], inside) if run else None)
             if why is not None:
                 out.append(f"A4 landmark: from the first view inside way {w['id']} ({round(inside[0])},{round(inside[1])}) "
                            f"{name} is hidden at eye height{why}: the walker must see where the street leads")
@@ -360,12 +457,13 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
     if kind in ROAD_KINDS:
         guards = [p for p in ctx.get("people") or [] if p.get("role") == "guard"]
         posts = [g["work"]["pos"] for g in guards if (g.get("work") or {}).get("pos")]
+        posts += patrol_stops(guards, ctx.get("refs") or [])
         posts += [(s.get("at") or {})["pos"] for g in guards for s in g.get("routine") or []   # a post kept part of the day
                   if s.get("kind") == "work" and (s.get("at") or {}).get("pos")]
         for w in ways:
             if w.get("kind") in ("road", "water") and w.get("threshold"):
                 if not any(math.dist(w["threshold"][:2], q[:2]) <= GUARD_R for q in posts):
-                    out.append(f"A7 guards: way {w['id']}'s threshold has no guard posted within {GUARD_R / M:.0f} m")
+                    out.append(f"A7 guards: way {w['id']}'s threshold has no guard's post or patrol stop within {GUARD_R / M:.0f} m")
     # A8
     cells = ctx.get("music_cells")
     if kind in ROAD_KINDS and cells:
@@ -452,6 +550,9 @@ def context(place: str, sight: bool = True) -> dict:
         b = bases.get(r["base"]) or {}
         refs.append(dict(r, model=b.get("model"), edid=b.get("edid"), kind=r.get("kind") or b.get("kind")))
     ctx["refs"] = refs
+    firsts = {(w.get("streets") or [None])[0]: w for w in (ctx["file"] or {}).get("ways") or []}
+    ctx["deck_w"] = {p["id"]: deck_width(street_from(p["points"], firsts[p["id"]]["threshold"]), refs)
+                     for p in ctx["paths"] if p["id"] in firsts and p.get("kind") == "walkway" and firsts[p["id"]].get("threshold")}
     from tools.places import music_cells as MC
     ctx["music_cells"] = (json.loads(MC.OUT.read_text())["places"].get(pid) or {}).get("cells") if MC.OUT.exists() else None
     A = ctx["file"]
@@ -468,14 +569,14 @@ def context(place: str, sight: bool = True) -> dict:
         gone = cleared_ids(wrefs, clears)   # the world's plants and rocks the place clears, as the scene draws it
         world = [dict(r, model=(g.bases.get(r["base"]) or {}).get("model")) for r in wrefs
                  if r.get("kind") in ("tree", "rock", "building", "static") and r["id"] not in gone]
-        pieces = [r for r in refs if r.get("kind") not in ("marker", "actor", "light", "plant")] + world
+        pieces = [r for r in at_start(pid, refs) if r.get("kind") not in ("marker", "actor", "light", "plant")] + world
         for p in pieces:
             p["m"] = xform.matrix(p["pos"], p.get("rot") or [0, 0, 0], p.get("scale", 1))
         pts = [q for w in A.get("ways") or [] for q in (w.get("route") or [])] + [A.get("heart") or Mp["centre"]]
         xs, ys = [q[0] for q in pts], [q[1] for q in pts]
         box = (min(xs) - 3000, min(ys) - 3000, max(xs) + 3000, max(ys) + 3000)
         near = [p for p in pieces if box[0] <= p["pos"][0] <= box[2] and box[1] <= p["pos"][1] <= box[3]]
-        own = {rid for l in A.get("landmarks") or [] for rid in l.get("refs") or []}
+        own = landmark_own(A, refs)
         ctx["field"] = SF.Field.build(near, T, box, skip=lambda p: p["id"] in own)   # a landmark never hides itself
         lp = {}
         byid = {r["id"]: r for r in refs}

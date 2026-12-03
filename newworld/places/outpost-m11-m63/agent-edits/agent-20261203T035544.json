@@ -1,0 +1,442 @@
+{
+ "save_id": "agent-20261203T035544",
+ "place_id": "outpost-m11-m63",
+ "name": "the dusk count at the trap line's lantern post: Dee-kai 18 to 20, Nur-daro 19 to 20; Dee-kai's day at the landing (living towns, #118)",
+ "at": "2026-12-03T03:55:44Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T",
+    "name": "Dee-kai",
+    "base_from": "Black Marsh.esm:045E50",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m11-m63.LOOK039PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -114778.0,
+      165796.0,
+      168.0
+     ],
+     "radius": 384
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m11-m63.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m11-m63.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -115089.88,
+        165845.53,
+        11.85
+       ],
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 384,
+       "ref": "outpost-m11-m63.LOOK013PLACE"
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 192,
+       "ref": "outpost-m11-m63.LOOK068PLACE"
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -114778.0,
+        165796.0,
+        168.0
+       ],
+       "radius": 1024
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m11-m63.household.exterior",
+     "relation": "lodger"
+    }
+   },
+   "before": {
+    "id": "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T",
+    "name": "Dee-kai",
+    "base_from": "Black Marsh.esm:045E50",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m11-m63.LOOK039PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -114778.0,
+      165796.0,
+      168.0
+     ],
+     "radius": 384
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m11-m63.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m11-m63.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 13,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -115089.88,
+        165845.53,
+        11.85
+       ],
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -114778.0,
+        165796.0,
+        168.0
+       ],
+       "radius": 1024
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m11-m63.household.exterior",
+     "relation": "lodger"
+    }
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:55:44Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD",
+    "name": "Nur-daro",
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m11-m63.LOOK045PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -115742.0,
+      165876.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m11-m63.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m11-m63.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK045PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK045PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK045PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK013PLACE",
+       "radius": 512
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK045PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 192,
+       "ref": "outpost-m11-m63.LOOK068PLACE"
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK045PLACE",
+       "radius": 256
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m11-m63.household.exterior",
+     "relation": "lodger"
+    }
+   },
+   "before": {
+    "id": "outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD",
+    "name": "Nur-daro",
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m11-m63.LOOK045PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -115742.0,
+      165876.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m11-m63.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m11-m63.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK045PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK045PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK045PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK013PLACE",
+       "radius": 512
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK045PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK045PLACE",
+       "radius": 256
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m11-m63.household.exterior",
+     "relation": "lodger"
+    }
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T03:55:44Z"
+  }
+ ]
+}

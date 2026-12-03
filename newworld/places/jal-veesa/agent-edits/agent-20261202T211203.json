@@ -1,0 +1,56 @@
+{
+ "save_id": "agent-20261202T211203",
+ "place_id": "jal-veesa",
+ "name": "Jal-Veesa: the last of the ritual remains (a bloody ribcage) taken away (#118)",
+ "at": "2026-12-02T21:12:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.02F244QXPRSNS3CEBNS3VSF4NC",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.02F244QXPRSNS3CEBNS3VSF4NC",
+    "base": "Skyrim.esm:03E69D",
+    "kind": "clutter",
+    "pos": [
+     -92416.54,
+     172057.52,
+     615.76
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:45DF01",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "enable_parent": {
+     "ref": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+     "flags": "0"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:12:03Z",
+   "answers": "lead-agent-20261202T211203"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261202T211203",
+   "text": "the lead's ruling on #118: carried source things the source kept hidden are looked at and removed where they should not stand; this ribcage is one of Seekhat Yol's ritual remains (the owner's only ops on it were a move and its exact undo)",
+   "at": "2026-12-02T21:12:03Z",
+   "by": "lead"
+  }
+ ]
+}

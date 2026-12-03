@@ -1,0 +1,234 @@
+{
+ "save_id": "agent-20261203T023021",
+ "place_id": "jal-veesa",
+ "name": "one thing per household: Taxhu-Neel's rope coils, Tsemeena's mat stack and Tikaasi's trap baskets, Luxeela's mats, Dazhul-Tei's boat planks",
+ "at": "2026-12-03T02:30:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "SeekhatSmithyHut",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK079PLACE",
+    "base": "ArgoniaOwn.esp:00C007",
+    "kind": "clutter",
+    "pos": [
+     8440.0,
+     -3440.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "Taxhu-Neel's rope: a laid coil waiting for the next Stormhold buyer (one thing per household)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T02:30:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SeekhatSmithyHut",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK080PLACE",
+    "base": "ArgoniaOwn.esp:00C006",
+    "kind": "clutter",
+    "pos": [
+     8495.0,
+     -3470.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a second, finer coil of Taxhu-Neel's on the floor beside the first (one thing per household)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T02:30:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SeekhatEggTendersQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK081PLACE",
+    "base": "King of the Murkmire.esp:0F2664",
+    "kind": "clutter",
+    "pos": [
+     8160.0,
+     -3990.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "Tsemeena's stack of plaited mats, the top one half done, for Sells-Dry-Fish's stall (one thing per household)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T02:30:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SeekhatEggTendersQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK082PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     7760.0,
+     -4210.0,
+     6745.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fish-trap basket Tikaasi is mending, its split reeds bound fresh (one thing per household)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T02:30:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SeekhatEggTendersQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK083PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     7795.0,
+     -4245.0,
+     6745.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a second trap basket waiting for Tikaasi's hands (one thing per household)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T02:30:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SeekhatAccommodationHut",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK084PLACE",
+    "base": "King of the Murkmire.esp:0F2664",
+    "kind": "clutter",
+    "pos": [
+     7790.0,
+     -4470.0,
+     6745.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "Luxeela's mats stacked to carry to her mother's stall at the jetty (one thing per household)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T02:30:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SeekhatCarpenterHut",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK085PLACE",
+    "base": "ArgoniaOwn.esp:00C005",
+    "kind": "clutter",
+    "pos": [
+     8300.0,
+     -2690.0,
+     6799.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.2618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "Dazhul-Tei's shaped planks for the next reed boat's ribs, stacked by the workbench (one thing per household)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T02:30:21Z"
+  }
+ ]
+}

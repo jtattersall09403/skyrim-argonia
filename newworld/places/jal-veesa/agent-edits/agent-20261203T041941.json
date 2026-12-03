@@ -1,0 +1,641 @@
+{
+ "save_id": "agent-20261203T041941",
+ "place_id": "jal-veesa",
+ "name": "the ways in (approaches.json): lantern posts with their lights along the walks and the market lane, every 25 m (A5); the post for the market stall's mark",
+ "at": "2026-12-03T04:19:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK090PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -88863.0,
+     174052.0,
+     1067.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK091PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -85591.0,
+     174112.0,
+     479.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK092PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -85423.0,
+     172026.0,
+     424.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK093PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -86366.0,
+     173122.0,
+     460.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK094PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -85816.0,
+     168996.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK095PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -87041.0,
+     169870.0,
+     366.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK096PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -87504.0,
+     171701.0,
+     436.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK097PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -88863.0,
+     174052.0,
+     1300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK090PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK098PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -85591.0,
+     174112.0,
+     710.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK091PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK099PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -85423.0,
+     172026.0,
+     655.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK092PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK100PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -86366.0,
+     173122.0,
+     690.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK093PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK101PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -85816.0,
+     168996.0,
+     582.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK094PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK102PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -87041.0,
+     169870.0,
+     597.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK095PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK103PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -87504.0,
+     171701.0,
+     666.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK096PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK104PLACE",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "static",
+    "pos": [
+     -84480.0,
+     169840.0,
+     385.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the market stall's mark (#118, people-in-places R35): the trader's disc on its post at Mizeera's fish-smoking stall on the jetty lane, facing the lane in, so a stranger walking up from the landing sees where food is sold (approach A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK104PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK104PLACE",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "static",
+    "pos": [
+     -84480.0,
+     169840.0,
+     385.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the market stall's mark (#118, people-in-places R35): the trader's disc on its post at Mizeera's fish-smoking stall on the jetty lane, facing the lane in, so a stranger walking up from the landing sees where food is sold (approach A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK105PLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -84480.0,
+     169840.0,
+     385.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the post the market stall's trader disc hangs from, set in the mud at the stall's lane side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK105PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84480.0,
+     169840.0,
+     385.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84480.0,
+     169840.0,
+     385.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-03T04:19:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK105PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84480.0,
+     169840.0,
+     385.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84480.0,
+     169840.0,
+     355.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": -30.0
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-03T04:19:41Z"
+  }
+ ]
+}

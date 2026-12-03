@@ -1,0 +1,378 @@
+{
+ "save_id": "agent-20261202T215020",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Karsh-Naal: Sesk's cage stands on levelled ground, held free at the ground plus its 115-unit floor height, its door spot and Sesk raised with it; the longhouse fire pit's ground levelled and the fire and its light lowered onto it (#118)",
+ "at": "2026-12-02T21:50:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -12,
+    31
+   ],
+   "verts": [
+    [
+     4,
+     27,
+     36.8,
+     36.9
+    ],
+    [
+     4,
+     28,
+     41.1,
+     18.8
+    ],
+    [
+     4,
+     29,
+     44.7,
+     43.1
+    ],
+    [
+     5,
+     26,
+     30.7,
+     38.9
+    ],
+    [
+     5,
+     27,
+     35.4,
+     45.0
+    ],
+    [
+     5,
+     28,
+     39.7,
+     21.0
+    ],
+    [
+     5,
+     29,
+     43.5,
+     1.0
+    ],
+    [
+     6,
+     26,
+     29.0,
+     37.2
+    ],
+    [
+     6,
+     27,
+     33.7,
+     45.0
+    ],
+    [
+     6,
+     28,
+     38.1,
+     21.0
+    ],
+    [
+     6,
+     29,
+     42.0,
+     3.7
+    ],
+    [
+     7,
+     27,
+     26.6,
+     35.2
+    ],
+    [
+     7,
+     28,
+     30.3,
+     25.2
+    ]
+   ],
+   "call": "fault",
+   "note": "Sesk's cage stands on a bank that falls 60 units across it; the ground under it made level at the bank's middle height so the cage's floor rests on the ground all round (owner #118: the cage raised to stand on the ground)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:50:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "tribal-camp-m2-m68.LOOK017PLACE",
+   "before": {
+    "pos": [
+     -45518.0,
+     127636.0,
+     156.309
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "above",
+     "dz": -6.0
+    }
+   },
+   "after": {
+    "pos": [
+     -45518.0,
+     127636.0,
+     248.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "why": "Sesk's cage stands with its floor on the levelled ground: MetalCage01's origin is 115 units above its floor, so the cage is held free at the ground plus 115, not seated by its origin (owner #118)",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-02T21:50:20Z"
+  },
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "quest": {
+    "id": "quest.main.mn04/thing.mn04.cage",
+    "quest": "quest.main.mn04",
+    "ref": "thing.mn04.cage",
+    "space": "exterior",
+    "pos": [
+     -45518,
+     127636,
+     248.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "drafted": false,
+    "why": "the cage's own door at the cage's origin and turn, as Skyrim sets MetalCageDoor01 on MetalCage01 (by hand)"
+   },
+   "before": {
+    "id": "quest.main.mn04/thing.mn04.cage",
+    "quest": "quest.main.mn04",
+    "ref": "thing.mn04.cage",
+    "space": "exterior",
+    "pos": [
+     -45518,
+     127636,
+     156.31
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "drafted": false,
+    "why": "the cage's own door at the cage's origin and turn, as Skyrim sets MetalCageDoor01 on MetalCage01 (by hand)"
+   },
+   "call": "fault",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-02T21:50:20Z"
+  },
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "quest": {
+    "id": "quest.main.mn04/npc.mn.sesk",
+    "quest": "quest.main.mn04",
+    "ref": "npc.mn.sesk",
+    "space": "exterior",
+    "pos": [
+     -45648,
+     127671,
+     155.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.57
+    ],
+    "drafted": false,
+    "why": "inside Sesk's Cage, on its floor, in its west half (the side farthest from the fire, toward the creek), the cage standing on the levelled ground (by hand)"
+   },
+   "before": {
+    "id": "quest.main.mn04/npc.mn.sesk",
+    "quest": "quest.main.mn04",
+    "ref": "npc.mn.sesk",
+    "space": "exterior",
+    "pos": [
+     -45648,
+     127671,
+     162.31
+    ],
+    "rot": [
+     0,
+     0,
+     1.57
+    ],
+    "drafted": false,
+    "why": "inside Sesk's Cage, on its floor, in its west half (the side farthest from the fire, toward the creek): the cage's origin is its east corner, where she stood half outside the bars (by hand)"
+   },
+   "call": "fault",
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-02T21:50:20Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     5,
+     10,
+     -119.6,
+     -123.9
+    ],
+    [
+     5,
+     11,
+     -136.5,
+     -140.0
+    ],
+    [
+     5,
+     12,
+     -132.0,
+     -142.3
+    ],
+    [
+     6,
+     10,
+     -127.6,
+     -132.0
+    ],
+    [
+     6,
+     11,
+     -138.7,
+     -140.0
+    ],
+    [
+     6,
+     12,
+     -132.0,
+     -144.5
+    ],
+    [
+     7,
+     11,
+     -144.5,
+     -144.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the longhouse fire pit's ground made level, so its logs and embers lie on the ground all round (owner #118: the fire seated on the ground)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-02T21:50:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK008PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43668.0,
+     127686.0,
+     275.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43668.0,
+     127686.0,
+     255.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-02T21:50:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK009PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43668.0,
+     127686.0,
+     337.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43668.0,
+     127686.0,
+     317.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 6,
+   "at": "2026-12-02T21:50:20Z"
+  }
+ ]
+}

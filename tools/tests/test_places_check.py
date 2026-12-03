@@ -765,6 +765,18 @@ def test_an_accepted_spacing_row_is_left_to_the_spacing_check():
     assert fails == {"overlap": []} and acc == {"overlap": []}
 
 
+def test_the_streets_check_accepts_an_approach_row_and_never_a_walk_blocker():
+    """An approach finding (A1 to A8) that stays true is accepted like an overlap; a thing standing in a walk is not."""
+    from tools.places import check as CK
+    why = "the town's warden walks out past this threshold at night; looked at from the road"
+    a7 = "A7 guards: way east's threshold has no guard's post or patrol stop within 20 m"
+    walk = "way p.W1: p.LOOK1 (Post) stands in the walk at [0, 0], 3 units from its middle: move it off the way"
+    fails, acc = CK.apply_accepted({"streets": [a7, walk]}, [{"check": "streets", "ids": ["A7", "east"], "why": why},
+                                                             {"check": "streets", "ids": ["p.LOOK1"], "why": why}])
+    assert acc["streets"] == [f"accepted: {why} ({a7})"]
+    assert walk in fails["streets"] and any("stale accepted entry streets ['p.LOOK1']" in f for f in fails["streets"])
+
+
 def test_an_accepted_door_is_matched_when_its_id_ends_a_clause():
     """The doors check names a door as "door <id>: ..."; the colon ending the clause is not part of the id."""
     from tools.places import check as CK

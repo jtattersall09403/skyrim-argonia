@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T071451",
+ "place_id": "jal-veesa",
+ "name": "the rootworm stop's marker turned to face the Hist, 265 (#118)",
+ "at": "2026-12-03T07:14:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.XP3JHQY8EH33EMN1R36V8AC8RG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88854.07,
+     174498.15,
+     1222.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.88319
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88854.07,
+     174498.15,
+     1222.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.62488
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T07:14:51Z"
+  }
+ ]
+}

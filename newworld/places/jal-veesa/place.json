@@ -346,7 +346,8 @@
     "tier": "AGENT_INVENTED",
     "why": "free-bed: the guest mat in the elders' hut (place record: 'a mat in the elders' hut'), unowned",
     "key": "21",
-    "scale": 1
+    "scale": 1,
+    "dropped": true
    },
    {
     "base": "King of the Murkmire.esp:11684E",
@@ -626,6 +627,9 @@
     "services": "indoors: the jetty market's trader (Jetty Market), the archery trainer (Keeshu-Ra's House), the weir-warden's spells (Jeshun-Tal's House); outdoors as Skyrim keeps them: the fish-smoker's stall, the rootworm at the Hist, the Hist's blessing and its communion",
     "day": "the trades that are done sitting (mats, rope, the elders' business, the guest mat's keeping) at home all day; the fishers, the boat-wright, the carrier, the stall and the tree-minder out at their work, home at midday and for the evening meal",
     "buildings": "every room holds its household by day; the levy's bunkhouse its day watch's leader in the morning and the law's stolen goods chest"
+   },
+   "people": {
+    "why": "Jal-Veesa is the Sedge-Wardens' market town: the catch of every weir in their creeks comes here to be sold and smoked, so it holds the market's traders, smokers, plaiters and haulers beside the households of the elders and the Hist-minder, and the wardens' families who rotate out to the weirs live here between turns (record people, economy). Twenty-two is two over Skyrim's largest town and stays below a hold capital."
    }
   },
   "drop": {
@@ -879,6 +883,125 @@
      "jal-veesa.XPDDR8F7G980AESEA45TFEVJXM"
     ],
     "why": "Seekhat Yol's own arrangement, carried whole at the place's one transform and never moved: the ground walkway passes under the raised platform's west edge, its deck some 4.5 m below the platform's (section along y 173034, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK071PLACE",
+     "jal-veesa.BQ9Y1J3FTEFP47WNH15WP1ZTMQ"
+    ],
+    "why": "a sit marker on the short walkway's deck beside the carriers' fire: it stands on the deck, inside the walkway's outline only because the outline runs from the deck down its posts (section along YX6J, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK100PLACE",
+     "jal-veesa.LOOK093PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK101PLACE",
+     "jal-veesa.LOOK094PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK102PLACE",
+     "jal-veesa.LOOK095PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK114PLACE",
+     "jal-veesa.LOOK113PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK116PLACE",
+     "jal-veesa.LOOK115PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK118PLACE",
+     "jal-veesa.LOOK117PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A3",
+     "north",
+     "deck"
+    ],
+    "why": "Jal-Veesa is a boardwalk town carried whole from King of the Murkmire; its walks are the source's own decks and stairs and are not widened (lead ruling A3, 2026-12-03); the north way's first walk climbs the source's narrow stair before the high deck opens to 272 wide at 30 m."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A3",
+     "stormhold",
+     "deck"
+    ],
+    "why": "Jal-Veesa is a boardwalk town carried whole from King of the Murkmire; its walks are the source's own decks and stairs and are not widened (lead ruling A3, 2026-12-03); the east way comes up the source's own stair onto the east platform, which opens to 304 wide at 30 m."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A3",
+     "stormhold",
+     "short"
+    ],
+    "why": "the east walk ends on the east platforms, which join the town's walk network to the Hist deck through the source's own walks; no walk is laid fresh across the source's decks to make one line."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A3",
+     "south",
+     "jal-veesa.path.10"
+    ],
+    "why": "Jal-Veesa is a boardwalk town carried whole from King of the Murkmire; its walks are the source's own decks and stairs and are not widened (lead ruling A3, 2026-12-03); the south way's first street is the source's mud lane to the jetty at its own width."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A4",
+     "stormhold",
+     "inside"
+    ],
+    "why": "from the east platform the walk turns under the town's own huts; the Hist and the great tree are first seen on the north walk; one composed first view inside is enough (lead ruling A4)."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A4",
+     "south",
+     "inside"
+    ],
+    "why": "the great swamp tree is seen at eye height along the whole south road and from 5 and 10 m inside; at 15 m the jetty lane runs under the fish racks' roofs; one composed first view inside is enough (lead ruling A4)."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A4",
+     "stormhold",
+     "station"
+    ],
+    "why": "the east road climbs to the town along the rise; what blocks the line is the town's own east platforms and woven fences on the rise at 1050 (not a world tree to clear), so the far landmark on this way is the town itself: its east platforms and lantern-lit stair over the road."
    }
   ],
   "sap": {
@@ -1846,7 +1969,7 @@
  },
  "ground": {
   "bundle": "ground.jal-veesa",
-  "sha": "dbd8a3d131f28743a790142a29604f24f79b923bc3675130d19d1eb500c5b297",
+  "sha": "6edba6f050b18ed6645affa2735d84c56d915a31f6990da83558bb1c3fb0084f",
   "stamp": "b567c944dceaf9d5"
  },
  "source": {
@@ -1927,7 +2050,40 @@
   "agent-20261201T213046",
   "agent-20261201T213551",
   "agent-20261201T214317",
-  "agent-20261201T215253"
+  "agent-20261201T215253",
+  "agent-20261202T205828",
+  "agent-20261202T210002",
+  "agent-20261202T210455",
+  "agent-20261202T211158",
+  "agent-20261202T211203",
+  "agent-20261202T211639",
+  "agent-20261202T211651",
+  "agent-20261202T212142",
+  "agent-20261202T212557",
+  "agent-20261202T213556",
+  "agent-20261203T015902",
+  "agent-20261203T015933",
+  "agent-20261203T021048",
+  "agent-20261203T021338",
+  "agent-20261203T021849",
+  "agent-20261203T023021",
+  "agent-20261203T024326",
+  "agent-20261203T024839",
+  "agent-20261203T025032",
+  "agent-20261203T025509",
+  "agent-20261203T030007",
+  "agent-20261203T030450",
+  "agent-20261203T040750",
+  "agent-20261203T040935",
+  "agent-20261203T041941",
+  "agent-20261203T042113",
+  "agent-20261203T042935",
+  "agent-20261203T045855",
+  "agent-20261203T051636",
+  "agent-20261203T052644",
+  "agent-20261203T054741",
+  "agent-20261203T060321",
+  "agent-20261203T071451"
  ],
  "wholesale": {
   "offset": 470.0,
@@ -2224,6 +2380,16 @@
    "owner_save": "open session",
    "rows": [
     "King of the Murkmire.esp:198CEB"
+   ]
+  },
+  {
+   "save": "agent-20261202T211203",
+   "stroke": 1,
+   "answers": "lead-agent-20261202T211203",
+   "note": "the lead's ruling on #118: carried source things the source kept hidden are looked at and removed where they should not stand; this ribcage is one of Seekhat Yol's ritual remains (the owner's only ops on it were a move and its exact undo)",
+   "owner_save": "open session",
+   "rows": [
+    "jal-veesa.02F244QXPRSNS3CEBNS3VSF4NC"
    ]
   }
  ],

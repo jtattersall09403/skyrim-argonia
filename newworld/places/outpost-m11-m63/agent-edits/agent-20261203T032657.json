@@ -1,0 +1,225 @@
+{
+ "save_id": "agent-20261203T032657",
+ "place_id": "outpost-m11-m63",
+ "name": "the way-in pole and banner 1.5 m north, clear of the arrival's view, facing the north road",
+ "at": "2026-12-03T03:26:57Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK002PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114862.0,
+     167158.0,
+     73.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": -30.0
+    }
+   },
+   "after": {
+    "pos": [
+     -114822.0,
+     167308.0,
+     73.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": -30.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:26:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWAYINROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114862.0,
+     167179.26,
+     375.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -114822.0,
+     167329.26,
+     375.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:26:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWAYINBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114862.0,
+     167186.75,
+     374.29
+    ],
+    "rot": [
+     0.47124,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -114822.0,
+     167336.75,
+     374.29
+    ],
+    "rot": [
+     0.47124,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T03:26:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWAYINTIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114889.87,
+     167186.18,
+     380.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -114849.87,
+     167336.18,
+     380.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T03:26:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWAYINTIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114834.13,
+     167186.18,
+     380.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -114794.13,
+     167336.18,
+     380.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T03:26:57Z"
+  }
+ ]
+}

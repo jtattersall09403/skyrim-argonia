@@ -880,6 +880,10 @@ def test_at_stand_puts_the_eye_over_the_deck_under_the_point_not_the_roof_and_re
         framing.stand_camera(things, g, [1000, 0, 400], *geom.aabb(door), 640, 480)
     with pytest.raises(ValueError, match="inside the mesh of"):
         framing.stand_camera(things, g, [0, 0, 530], *geom.aabb(door), 640, 480)  # in the roof itself
+    # --face: looking level along a compass heading (the game's setangle z: 0 north, 90 east), as a player stands there
+    e = framing.stand_camera(things, g, [600, 0, 100], *geom.aabb(door), 640, 480, face=90)
+    assert e["target"][0] > e["pos"][0] + 3900 and e["target"][1] == pytest.approx(e["pos"][1], abs=1)
+    assert e["target"][2] < e["pos"][2]
 
 
 def test_at_stand_on_a_raised_deck_stands_on_its_floor_not_on_a_beam_under_it():

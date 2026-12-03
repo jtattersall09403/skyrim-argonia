@@ -1,0 +1,190 @@
+{
+ "save_id": "agent-20261203T060321",
+ "place_id": "jal-veesa",
+ "name": "each lantern post and its light one unit (#118)",
+ "at": "2026-12-03T06:03:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK093PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.a"
+   },
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK100PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.a"
+   },
+   "call": "fault",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK094PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.b"
+   },
+   "call": "fault",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK101PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.b"
+   },
+   "call": "fault",
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK095PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.c"
+   },
+   "call": "fault",
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK102PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.c"
+   },
+   "call": "fault",
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK113PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.d"
+   },
+   "call": "fault",
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK114PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.d"
+   },
+   "call": "fault",
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK115PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.e"
+   },
+   "call": "fault",
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK116PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.e"
+   },
+   "call": "fault",
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK117PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.f"
+   },
+   "call": "fault",
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK118PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.f"
+   },
+   "call": "fault",
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:21Z"
+  }
+ ]
+}

@@ -227,6 +227,32 @@ def test_worn_textures_root_and_physics_notes(tmp_path):
     assert A.audit_worn(SKEL, {"r_0.nif": mesh}, textures_root=tmp_path)[0] == []
 
 
+def _partitioned(nverts, weights=(1.0, 0, 0, 0), index=0, x=0.0):
+    """A skinned SSE mesh: bone node (0), skin (1) naming its partition (3), the shape (2) with no vertex data of
+    its own, and the partition holding the vertices (position, bitangent X, 4 half weights, 4 byte indices)."""
+    desc = 7 | (4 << 28) | ((1 | 0x40) << 44)
+
+    def vert(v):
+        return (struct.pack("<4f", x if v == 0 else 1.0, 0, 0, 0) + struct.pack("<4e", *weights)
+                + bytes([index, 0, 0, 0]))
+    data = b"".join(vert(v) for v in range(nverts))
+    skin = ("BSDismemberSkinInstance", struct.pack("<iiiI", -1, 3, -1, 1) + struct.pack("<i", 0))
+    shape = _av(1) + b"\0" * 16 + struct.pack("<iii", 1, -1, -1) + struct.pack("<QHHI", desc, 0, 0, 0)
+    part = ("NiSkinPartition", struct.pack("<IIIQ", 1, len(data), 28, desc) + data)
+    return _nif(["NPC Head [Head]", "Robe"], [_node(0), skin, ("BSTriShape", shape), part])
+
+
+def test_worn_skinned_vertices_read_from_the_partition():
+    good = _partitioned(3)
+    assert A.WornNif(good).shapes()[0]["verts"] == 3
+    assert A.audit_worn(SKEL, {"r_0.nif": good})[0] == []
+    for bad in (_partitioned(3, weights=(0, 0, 0, 0)), _partitioned(3, index=5)):
+        assert any("weighted to no bone" in f for f in A.audit_worn(SKEL, {"r_0.nif": bad})[0])
+    assert any("not finite" in f for f in A.audit_worn(SKEL, {"r_0.nif": _partitioned(3, x=float("nan"))})[0])
+    f, _ = A.audit_worn(SKEL, {"r_0.nif": good, "r_1.nif": _partitioned(4)})
+    assert any("differ" in x for x in f)
+
+
 def test_distr_scan(tmp_path):
     (tmp_path / "Argonia_DISTR.ini").write_text("; Guard comment\nOutfit = 0x1|IsGuardFaction\nSpell = 0x2|Bandit\n")
     (tmp_path / "x_KID.ini").write_text("Keyword = K|ANP_Guard,Foo\nKeyword = K|NPCBard\n")

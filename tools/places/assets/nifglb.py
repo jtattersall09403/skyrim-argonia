@@ -40,6 +40,8 @@ NIFDUMP = Path(os.environ.get("ARGONIA_NIFDUMP", Path.home() / ".argonia" / "bin
 VERSION = 11  # bump when the GLB this writes changes; it is part of every cache key
 LIGHT_TRIS = 1500
 LIGHT_VERSION = 2  # bump when only the light (level 1) model changes: part of its file name, so level 0 is kept
+EMIT_VERSION = 2  # bump when only how an emissive material is written changes: a cached model with an emissive
+#                   material and another stamp is made again when next asked for (assets.mesh_info), every other kept
 ALPHA_BLEND, ALPHA_TEST = 0x1, 0x200
 TREE_ANIM = 1 << 29
 
@@ -302,7 +304,7 @@ def build(head: dict, level: int = 0, swap: list[dict] | None = None, held=None)
                {"block": s["block"], "tris": s["tris"]} | ({"moves": True} if s.get("moves") else {}))
     tris = sum(s["tris"] for s in shapes)
     meta = {"level": level, "tris": tris, "tris_full": full, "shapes": len(shapes), "textures": sorted(textures),
-            "bounds": bounds(shapes), "materials": materials}
+            "bounds": bounds(shapes), "materials": materials, "emit": EMIT_VERSION}
     if missing:
         meta["swap_missing"] = missing
     return g.glb({"argonia": meta}), meta

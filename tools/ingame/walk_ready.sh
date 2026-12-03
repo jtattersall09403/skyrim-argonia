@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# The play machine from stopped (or idle) to a loaded game ready for an agent's walk by hand (docs/design/agent-walks.md).
+#   walk_ready.sh [--coc ANWHelstrom]     into the world by the console from the main menu, as the deploy's start proof
+#   walk_ready.sh --new-game [--name Walker]   a real new game instead: New, yes, the race menu (Argonian), a name
+# Refuses unless `run.sh streaming` says idle or stopped. It chains existing hand actions only: start the machine, stage
+# the hand plugin (hand_plugin.sh), start the New World card with the hand plugin laid (stack.py menu --hand, the game
+# kept running), into the world, then one still whose caption (tools/ingame/state.py) is printed. It drives no route
+# and judges nothing. The machine stops itself when idle; stop it yourself when the walk is done (run.sh stop).
+set -euo pipefail
+here=$(cd "$(dirname "$0")/../.." && pwd); gpu="$here/infra/gpu-box"; run="${HAND_RUN:-$gpu/run.sh}"
+coc=ANWHelstrom; new=0; name=Walker
+while [ $# -gt 0 ]; do case "$1" in
+  --coc) coc=$2; shift 2 ;; --new-game) new=1; shift ;; --name) name=$2; shift 2 ;;
+  *) sed -n '2,4p' "$0"; exit 2 ;; esac; done
+s=$("$run" streaming)
+case "$s" in idle|stopped) ;; *) echo "walk_ready: the play machine is $s: refused (only idle or stopped)" >&2; exit 3 ;; esac
+"$run" up >/dev/null
+# a running game holds the staged plugin (laid by hard link): it is closed first; the start below restarts it anyway
+"$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null
+"$gpu/hand_plugin.sh"
+# the machine-side scripts as this tree has them (the -Hand switch, the hand actions), and no command left from a past
+# walk for the plugin to apply at the start
+"$run" put "$gpu/stack.ps1" "$gpu/hand.ps1" C:/argonia/infra/ >/dev/null
+"$run" ps 'Remove-Item C:\argonia\logs\hand-cmd.txt, C:\argonia\logs\hand-state.json -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\logs | Out-Null' >/dev/null
+hand() { "$here/tools/ingame/hand.sh" "$@" >/dev/null; }
+if [ $new = 0 ]; then
+  ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand --coc "$coc" | grep -E "OK|FAILED|STANDING|IN-WORLD|POPUP|CRASH" || true
+else
+  ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand | grep -E "OK|FAILED|POPUP|CRASH" || true
+  # the main menu takes letter keys, never the arrows or the mouse: S moves from Continue to New (Enter on Continue
+  # loads the last save, and a loaded save refuses every engine save after it); Enter, then Enter for "Start a new
+  # game?"; the race menu opens at once (no cart ride) on Nord, and Argonian is six entries up (W); R is Done, Enter
+  # is Ok on "Finish and name your character?"; the name box takes key codes; Enter accepts and the game starts
+  hand ng-new -Keys S -Settle 2
+  hand ng-enter -Keys ENTER -Settle 2
+  hand ng-yes -Keys ENTER -Settle 25
+  hand ng-race -Keys 'W,W,W,W,W,W' -Settle 2
+  hand ng-done -Keys R -Settle 2
+  hand ng-ok -Keys ENTER -Settle 2
+  hand ng-name -Type "$name" -Settle 1
+  hand ng-accept -Keys ENTER -Settle 10
+fi
+# the start leaves the console or a menu open (the start proof's typing): the console closed by its own key, a menu by
+# Tab (Escape would open the pause menu), until the plugin reports neither
+which_open() { "$HOME/.argonia/venv/bin/python" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; print("TILDE" if s.get("console") else "TAB" if s.get("menu") else "")' "$1"; }
+key=$(which_open "$("$here/tools/ingame/hand.sh" clear -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/')")
+for i in 1 2 3 4 5 6; do
+  [ -n "$key" ] || break
+  key=$(which_open "$("$here/tools/ingame/hand.sh" clear -Keys "$key" -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/')")
+done
+# the game's state now: the caption names the cell, hour and weather, or why the still cannot be trusted
+"$here/tools/ingame/hand.sh" ready -Cmd 'view=first' -Wait

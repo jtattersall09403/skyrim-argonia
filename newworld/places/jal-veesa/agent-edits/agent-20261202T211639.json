@@ -1,0 +1,84 @@
+{
+ "save_id": "agent-20261202T211639",
+ "place_id": "jal-veesa",
+ "name": "Jal-Veesa: the food cupboard in Sells-Dry-Fish's house to 1.35 (a chest's sane scale); a banner pole at the way in (#118)",
+ "at": "2026-12-02T21:16:39Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "SeekhatAccommodationHut",
+   "call": "fault",
+   "id": "King of the Murkmire.esp:1C1D25",
+   "before": {
+    "pos": [
+     8311.509,
+     -4072.9216,
+     6832.1157
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.39,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8311.509,
+     -4072.9216,
+     6829.5
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.35,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "why": "a food cupboard the player opens, at 1.35 (the game's sane range for a chest, 0.75 to 1.35), its feet kept on the floor",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:16:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNWAYINPOST",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "static",
+    "pos": [
+     -85400.0,
+     175380.0,
+     458.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the town's banner pole at its way in: Alten Meerhleel's own mud-hut pole, 30 units into the ground beside the head of the landing boardwalk where the roads from Reed-Sill Weir and Stormhold arrive, to carry the elders' hide banner, which says whose town this is, for a traveller coming in (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-02T21:16:39Z"
+  }
+ ]
+}

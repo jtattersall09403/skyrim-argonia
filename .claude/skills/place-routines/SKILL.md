@@ -134,7 +134,8 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
 - Trade hours are the building's, never hashed (above): a worker sleeps at least six hours, eats the hour before
   opening and after closing, and lies down after closing; a keeper with a shop room is in it for every hour of the
   trade, with no outdoor stop inside those hours; work and eat packages open the keeper's own door on arrival
-  (Unlock On Arrival), so the shop is open whenever its keeper is in.
+  (Unlock On Arrival), and the room's Lock List locks it when the last keeper leaves or sleeps, so the shop is open
+  whenever its keeper is in and awake.
 - A hand-set day (`routine_hand`, or a routine a studio or agent save holds) keeps its stops and places; only its
   rest moves, and only where every hour it spends away from home (a scene's spot, a bench, another room) stays
   where it was: the hours at home beside the rest give way. A keeper's outdoor work stop inside shop hours moves

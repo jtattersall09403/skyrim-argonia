@@ -1,0 +1,44 @@
+{
+ "save_id": "agent-20261203T063652",
+ "place_id": "outpost-m6-m66",
+ "name": "the flight running into the mud at the low walkway's end removed (#118 item 19)",
+ "at": "2026-12-03T06:36:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m6-m66.XQHV8ZGBCBVSH9FZ48DNQHJZFG",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m6-m66.XQHV8ZGBCBVSH9FZ48DNQHJZFG",
+    "base": "King of the Murkmire.esp:025C36",
+    "kind": "building",
+    "pos": [
+     -77512.95,
+     140260.45,
+     83.28
+    ],
+    "rot": [
+     0,
+     0,
+     2.10713
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:66DDBB",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b01",
+    "walk": -4.8
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T06:36:52Z"
+  }
+ ]
+}

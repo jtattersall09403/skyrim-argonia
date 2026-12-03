@@ -823,6 +823,32 @@ def door_pairs(ctx) -> dict[str, str]:
     return {r["fk"]: r["door"]["to_ref"] for r in mine(ctx)["refs"].values() if r.get("door")}
 
 
+def lock_list_problems(cell: dict, refs: dict, npcs: dict) -> list[str]:
+    """A room's Lock List as Skyrim keeps it (docs/research/skyrim/routines-and-locks.md): a public room has none; a
+    private room with an owner, a locked way-in door and people of the owner (its household or its shop's workers) has
+    one holding each of them, and its way-in doors are owned by the room's owner. A lock with no people is lock-only."""
+    name = cell.get("edid") or cell["fk"]
+    members = set(cell.get("lock_members") or [])
+    if cell.get("public"):
+        return [f"room {name}: public, yet it carries a Lock List {cell['lock_list']}"] if cell.get("lock_list") else []
+    owner = cell.get("owner")
+    if not owner:
+        return []
+    ways = [r for r in refs.values() if r.get("space") == cell["space"] and r.get("door")
+            and (refs.get(r["door"]["to_ref"]) or {}).get("space") == "exterior" and not (r.get("base_edid") or "").endswith("Marker")]
+    people = {fk for fk, n in npcs.items() if fk == owner or owner in (n.get("faction_keys") or [])}
+    bad = []
+    if any(r.get("lock") is not None for r in ways) and people and not cell.get("lock_list"):
+        bad.append(f"room {name}: locked and owned by {owner} with people of its own, but no Lock List: its door never relocks")
+    if cell.get("lock_list"):
+        if missing := sorted(people - members):
+            bad.append(f"room {name}: its Lock List lacks {', '.join(missing)} of its owner {owner}")
+        for r in ways:
+            if r.get("owner") != owner:
+                bad.append(f"room {name}: way-in door {r['fk']} owned by {r.get('owner') or 'nobody'}, not the room's owner {owner}")
+    return bad
+
+
 def check_doors(ctx) -> list[str]:
     m = mine(ctx)
     refs = {**{r["fk"]: r for r in ctx["dump"]["refs"]}}
@@ -845,6 +871,8 @@ def check_doors(ctx) -> list[str]:
         # a room is in the location of the ground it is entered from (Write.cs RoomLocations), as Skyrim's are
         if linked and c["fk"] in rooms and not c.get("location"):
             bad.append(f"room {c.get('edid') or c['fk']}: no location (no door from the ground leads to it)")
+        if c["fk"] in rooms and "public" in c:
+            bad += lock_list_problems(c, refs, m["npcs"])
     for r in m["refs"].values():
         d = r.get("door")
         if not d:
@@ -884,6 +912,20 @@ def check_doors(ctx) -> list[str]:
     return bad
 
 
+def unlock_problems(plan_packages: list[dict], built: dict, refs: dict) -> list[str]:
+    """A work, wander, eat or sandbox stop inside a room opens its keeper's door on arrival (the template's Unlock On
+    Arrival input set true in the read-back); without it a shop's door stays locked by day."""
+    bad = []
+    for p in plan_packages:
+        b = built.get(p["fk"])
+        if p.get("kind") not in ("work", "wander", "eat", "sandbox") or b is None or "unlock_on_arrival" not in b:
+            continue
+        space = (refs.get(b.get("location")) or {}).get("space", "exterior")
+        if space != "exterior" and not b["unlock_on_arrival"]:
+            bad.append(f"package {b.get('edid') or p['fk']}: a {p['kind']} stop in {space} that does not unlock its door on arrival")
+    return bad
+
+
 def check_people(ctx) -> list[str]:
     m = mine(ctx)
     ppl = ctx["plan"].get("people") or {}
@@ -892,7 +934,7 @@ def check_people(ctx) -> list[str]:
     comp = components(ctx["navs"], door_pairs(ctx))
     node = nav_index(ctx).at
     fac_edid = {f["fk"]: f.get("edid") for f in ctx["dump"].get("factions") or []}
-    bad = []
+    bad = unlock_problems(ppl.get("packages") or [], pk, allrefs)
 
     def where(fk):
         r = allrefs.get(fk)
@@ -2120,7 +2162,8 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
           "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity}
 
 
-ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity")   # the checks a drafter may accept a finding of, after looking
+ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets")   # the checks a drafter may accept a finding of, after looking
+ACCEPT_ONLY = {"streets": re.compile(r"A\d ")}   # of these checks, only the findings this matches: the approach rows (approach.py)
 OWN_READER = ("spacing",)   # accepted rows another tool reads itself (tools/places/spacing.py): not this check's
 WHY_WORDS = 6                                           # an accepted finding's reason is at least a sentence
 
@@ -2159,7 +2202,8 @@ def apply_accepted(res: dict[str, list[str]], rows: list[dict]) -> tuple[dict[st
                 f"accepted entry {chk} {ids} is invalid: a check of {', '.join(ACCEPTABLE)}, the ref ids and a reason "
                 f"of at least a sentence ({WHY_WORDS} words) are required")
             continue
-        hit = [f for f in res.get(chk, []) if all(_names(f, i) for i in ids)]
+        hit = [f for f in res.get(chk, []) if all(_names(f, i) for i in ids)
+               and (chk not in ACCEPT_ONLY or ACCEPT_ONLY[chk].match(f))]
         if not hit:
             fails.setdefault(key, []).append(f"stale accepted entry {chk} {ids}: no finding names them now; delete it")
             continue

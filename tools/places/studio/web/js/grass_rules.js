@@ -1,7 +1,14 @@
 // The game's grass record rules, pure so node can test them (grass.js draws with them).
 const DEG = Math.PI / 180;
-// Spots in one 150-unit cell for a grass record's density (0 to 100): a whole number plus a hashed chance of one more.
-export function spotsFor(density, u) { const n = Math.max(0, density ?? 40) / 40; return Math.floor(n) + (u < n - Math.floor(n) ? 1 : 0); }
+// The engine lays grass points on a grid MIN_GRASS_SIZE units apart (Skyrim.ini [Grass] iMinGrassSize; our stack sets
+// none, so the game's default, 20) and grows each grass of a texture's list at a point with chance density / 100,
+// each grass on its own. So one STEP-unit cell holds (STEP / 20)^2 * density / 100 blades of a grass, times `scale`
+// (the browser's lighter density). A whole number plus a hashed chance of one more.
+export const MIN_GRASS_SIZE = 20, STEP = 150;
+export function spotsFor(density, u, scale = 1) {
+  const n = (STEP / MIN_GRASS_SIZE) ** 2 * (Math.max(0, density ?? 40) / 100) * scale;
+  return Math.floor(n) + (u < n - Math.floor(n) ? 1 : 0);
+}
 // A record's slope limits (degrees) against the ground's slope (radians); rows without them allow up to 46 degrees.
 export function slopeOk(g, slope) { const d = slope / DEG; return d >= (g.min_slope ?? 0) && d <= (g.max_slope ?? 46); }
 // The record's water rule: d is how far the ground stands above the water (negative: below). The type is the
@@ -55,19 +62,14 @@ export function shotPin(pos, target) {
   return { x: pos[0] + (dx / L) * a, y: pos[1] + (dy / L) * a, d: PIN_DIST };
 }
 
-// Which land textures grow their grass at a vertex of a quadrant, as the engine does: the quadrant's base grows its
-// grass over the whole quadrant, and an alpha layer grows its grass where it is the heaviest texture at the vertex.
-// The build writes a quadrant a road reaches (a grassless layer at ROAD_QUADRANT somewhere) on a grassless base, the
-// grassy ground kept as a layer of its own weight (tools/newworld/world/groundtex.py choose_base), so here too: the
-// grassy base then grows only where it leads. grassy(tex): the texture grows grass.
-export const ROAD_QUADRANT = 0.5;
-export function growingTextures(q, row, col, grassy = () => true) {
+// Which land textures grow their grass at a vertex of a quadrant, as the engine does (seen in game on our ground,
+// Helstrom's south road, December 2026): the quadrant's base grows its grass over the whole quadrant, whatever is
+// painted over it, and an alpha layer grows its grass where it is the heaviest texture at the vertex. Grass comes from
+// the textures alone: a road is bare only where neither its quadrant's base nor its leading layer grows any.
+export function growingTextures(q, row, col) {
   if (!q) return [];
-  const layers = q.layers || [];
   let best = q.base, sum = 0, top = 0;
-  for (const l of layers) { const a = l.alpha ? l.alpha[row * 17 + col] : 0; sum += a; if (a > top) { top = a; best = l.tex; } }
-  const rebased = grassy(q.base) && layers.some((l) => !grassy(l.tex) && l.alpha && Math.max(...l.alpha) >= ROAD_QUADRANT);
+  for (const l of q.layers || []) { const a = l.alpha ? l.alpha[row * 17 + col] : 0; sum += a; if (a > top) { top = a; best = l.tex; } }
   const lead = top > 1 - sum ? best : q.base;
-  if (rebased) return lead === q.base ? [q.base] : grassy(lead) ? [lead] : [];
   return lead === q.base ? [q.base] : [q.base, lead];
 }

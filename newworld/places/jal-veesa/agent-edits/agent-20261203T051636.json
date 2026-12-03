@@ -1,0 +1,337 @@
+{
+ "save_id": "agent-20261203T051636",
+ "place_id": "jal-veesa",
+ "name": "Vaxu-Teel's day patrol takes in the east way's threshold at the head of its stair, 15 to 17 (A7)",
+ "at": "2026-12-03T05:16:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK119PLACE",
+    "base": "Skyrim.esm:101995",
+    "kind": "marker",
+    "pos": [
+     -83450.0,
+     174700.0,
+     1194.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.XXDVTR4MCJF81WFKT12P62T04W",
+     "dz": 89.39
+    },
+    "why": "a stop on Vaxu-Teel's day patrol where the Stormhold road comes onto the east walk: the warden walks out to it from his post at the north way (approach A7: Skyrim's guards patrol out from inside)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T05:16:36Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E",
+    "name": "Vaxu-Teel",
+    "base_from": "Black Marsh.esm:069B09",
+    "role": "guard",
+    "shift": "day",
+    "home": "AltenBunkhouse",
+    "bed": {
+     "space": "AltenBunkhouse",
+     "ref": "King of the Murkmire.esp:0F2775",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85450.0,
+      174617.0,
+      492.0
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.guard",
+      "rank": 0
+     }
+    ],
+    "patrol": {
+     "points": [
+      [
+       -82289.9,
+       174559.6,
+       1050.3
+      ],
+      [
+       -84718.4,
+       174975.5,
+       1194.4
+      ],
+      [
+       -85613.3,
+       174395.1,
+       1155.4
+      ],
+      [
+       -88665.2,
+       174373.3,
+       1222.0
+      ],
+      [
+       -89375.2,
+       171644.3,
+       1194.8
+      ],
+      [
+       -91183.9,
+       173318.4,
+       793.5
+      ],
+      [
+       -88396.0,
+       173104.8,
+       1188.7
+      ],
+      [
+       -86917.1,
+       172762.6,
+       518.1
+      ],
+      [
+       -85737.5,
+       174358.1,
+       1155.5
+      ],
+      [
+       -84771.1,
+       173477.6,
+       1034.0
+      ]
+     ],
+     "loop": true
+    },
+    "routine": [
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "work",
+      "at": {
+       "space": "AltenBunkhouse",
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 3,
+      "kind": "patrol",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.LOOK107PLACE"
+      }
+     },
+     {
+      "start": 15,
+      "hours": 2,
+      "kind": "patrol",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.LOOK119PLACE"
+      }
+     },
+     {
+      "start": 17,
+      "hours": 4,
+      "kind": "patrol",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.LOOK107PLACE"
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "AltenBunkhouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 22,
+      "hours": 11,
+      "kind": "sleep",
+      "at": {
+       "space": "AltenBunkhouse",
+       "ref": "King of the Murkmire.esp:0F2775",
+       "radius": 128
+      }
+     }
+    ],
+    "household": {
+     "id": "jal-veesa.household.CormarisBarracks",
+     "relation": "head"
+    },
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E",
+    "name": "Vaxu-Teel",
+    "base_from": "Black Marsh.esm:069B09",
+    "role": "guard",
+    "shift": "day",
+    "home": "AltenBunkhouse",
+    "bed": {
+     "space": "AltenBunkhouse",
+     "ref": "King of the Murkmire.esp:0F2775",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85450.0,
+      174617.0,
+      492.0
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.guard",
+      "rank": 0
+     }
+    ],
+    "patrol": {
+     "points": [
+      [
+       -82289.9,
+       174559.6,
+       1050.3
+      ],
+      [
+       -84718.4,
+       174975.5,
+       1194.4
+      ],
+      [
+       -85613.3,
+       174395.1,
+       1155.4
+      ],
+      [
+       -88665.2,
+       174373.3,
+       1222.0
+      ],
+      [
+       -89375.2,
+       171644.3,
+       1194.8
+      ],
+      [
+       -91183.9,
+       173318.4,
+       793.5
+      ],
+      [
+       -88396.0,
+       173104.8,
+       1188.7
+      ],
+      [
+       -86917.1,
+       172762.6,
+       518.1
+      ],
+      [
+       -85737.5,
+       174358.1,
+       1155.5
+      ],
+      [
+       -84771.1,
+       173477.6,
+       1034.0
+      ]
+     ],
+     "loop": true
+    },
+    "routine": [
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "work",
+      "at": {
+       "space": "AltenBunkhouse",
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 9,
+      "kind": "patrol",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.LOOK107PLACE"
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "AltenBunkhouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 22,
+      "hours": 11,
+      "kind": "sleep",
+      "at": {
+       "space": "AltenBunkhouse",
+       "ref": "King of the Murkmire.esp:0F2775",
+       "radius": 128
+      }
+     }
+    ],
+    "household": {
+     "id": "jal-veesa.household.CormarisBarracks",
+     "relation": "head"
+    },
+    "routine_hand": true
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T05:16:36Z"
+  }
+ ]
+}

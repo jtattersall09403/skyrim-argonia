@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261203T032349",
+ "place_id": "outpost-m11-m63",
+ "name": "the way-in pole at scale 2.4, 30 into the ground",
+ "at": "2026-12-03T03:23:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK002PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114862.0,
+     167158.0,
+     103.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -114862.0,
+     167158.0,
+     103.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:23:49Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK002PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114862.0,
+     167158.0,
+     103.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -114862.0,
+     167158.0,
+     73.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": -30.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:23:49Z"
+  }
+ ]
+}

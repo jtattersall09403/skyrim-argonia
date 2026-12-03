@@ -1,0 +1,70 @@
+{
+ "save_id": "agent-20261203T060320",
+ "place_id": "outpost-m11-m63",
+ "name": "each lantern post and its light one unit (#118)",
+ "at": "2026-12-03T06:03:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK068PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.landend"
+   },
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK069PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.landend"
+   },
+   "call": "fault",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK083PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.farend"
+   },
+   "call": "fault",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK084PLACE",
+   "before": {
+    "unit": null
+   },
+   "after": {
+    "unit": "lantern.farend"
+   },
+   "call": "fault",
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T06:03:20Z"
+  }
+ ]
+}

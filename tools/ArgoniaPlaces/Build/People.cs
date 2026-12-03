@@ -95,6 +95,32 @@ static class People
         topic.Responses.Insert(0, info);
     }
 
+    /// A templated package's "Unlock On Arrival": its inputs carry no names (the template holds them), so the input is
+    /// found by the template's name for its key and read in the package's own data. Null when it has no such input.
+    public static bool? UnlockOnArrival(IPackageGetter p, Mutagen.Bethesda.Plugins.Cache.ILinkCache cache)
+    {
+        var names = p.Data.Where(kv => !string.IsNullOrEmpty(kv.Value.Name)).ToDictionary(kv => kv.Key, kv => kv.Value.Name!);
+        if (!p.PackageTemplate.IsNull && cache.TryResolve<IPackageGetter>(p.PackageTemplate.FormKey, out var tpl))
+            foreach (var (key, d) in tpl.Data) if (!string.IsNullOrEmpty(d.Name)) names.TryAdd(key, d.Name!);
+        bool? got = null;
+        foreach (var (key, d) in p.Data)
+            if (d is IPackageDataBoolGetter b && names.TryGetValue(key, out var n) && n.Contains("Unlock", StringComparison.OrdinalIgnoreCase))
+                got = (got ?? false) || b.Data;
+        return got;
+    }
+
+    /// unlockread <plugin> <key...>: each package's Unlock On Arrival as the read-back reads it (the tests read vanilla's).
+    public static int UnlockRead(string plugin, string[] keys)
+    {
+        var mod = C.Open(plugin);
+        foreach (var k in keys)
+        {
+            var p = mod.Packages.RecordCache.TryGetValue(C.Fk(k), out var own) ? own : Cache.Resolve<IPackageGetter>(C.Fk(k));
+            Console.WriteLine($"{k} {p.EditorID} unlock_on_arrival={UnlockOnArrival(p, Cache)?.ToString().ToLowerInvariant() ?? "none"}");
+        }
+        return 0;
+    }
+
     public static void Build(Write.Ctx ctx, string pid, JsonElement people, Dictionary<string, PlacedObject> refs, Dictionary<string, Cell> interiors)
     {
         var mod = ctx.Mod;
@@ -190,10 +216,18 @@ static class People
             var kind = p.GetProperty("kind").GetString();
             // a keeper or worker opens their own door when they arrive, as 91% of Skyrim's eat packages and every
             // shop-service package do (town-life.md rule 32): the template's "Unlock On Arrival" input set true
-            if (kind is "work" or "wander" or "eat" or "sandbox" && Cache.TryResolve<IPackageGetter>(k.PackageTemplate.FormKey, out var tpl))
+            // every shop's open door rests on it, so a template without the input stops the build
+            if (kind is "work" or "wander" or "eat" or "sandbox")
+            {
+                if (!Cache.TryResolve<IPackageGetter>(k.PackageTemplate.FormKey, out var tpl))
+                    throw new InvalidDataException($"package {k.EditorID} ({p.GetProperty("from").GetString()}): its template {C.Key(k.PackageTemplate.FormKey)} does not resolve, so its Unlock On Arrival cannot be set");
+                var set = 0;
                 foreach (var (key, d) in tpl.Data)
                     if ((d.Name ?? "").Contains("Unlock", StringComparison.OrdinalIgnoreCase) && k.Data.TryGetValue(key, out var mine) && mine is PackageDataBool ub)
-                        ub.Data = true;
+                    { ub.Data = true; set++; }
+                if (set == 0)
+                    throw new InvalidDataException($"package {k.EditorID} ({p.GetProperty("from").GetString()}): its template {tpl.EditorID ?? C.Key(tpl.FormKey)} has no Unlock On Arrival input, so the keeper's door would never open");
+            }
             if (p.TryGetProperty("location", out var loc))
             {
                 var at = C.Fk(loc.GetProperty("ref").GetString()!);

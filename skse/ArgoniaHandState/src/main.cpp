@@ -1,8 +1,9 @@
 // ArgoniaHandState: the game side of the in-game hand check (tools/ingame/hand.sh, look.py). Four times a second a
 // task on the main thread applies the hand command file (C:/argonia/logs/hand-cmd.txt: move, seat on the surface
-// under a point, face, first or third person) once per id, reads the state (position, facing, cell, worldspace, hour,
+// under a point, face, first or third person, set the hour, choose a reference to read) once per id, reads the state (position, facing, cell, worldspace, hour,
 // weather, first person, menus and loading, whether every grid cell is attached, the camera against geometry and
-// against the player's own head) and writes it as one JSON line to C:/argonia/logs/hand-state.json. Loaded only for a
+// against the player's own head; the cell's owner, music type and acoustic space, the music playing; a chosen
+// reference's lock and owner) and writes it as one JSON line to C:/argonia/logs/hand-state.json. Loaded only for a
 // hand check, never in a player's build. The decisions are core/handstate.h's, tested on Linux.
 #include "pch.h"
 
@@ -22,6 +23,8 @@ namespace {
 const fs::path DIR = "C:/argonia/logs";
 long applied = 0;
 Settle settle;
+std::string query;          // the ref= asked for, as written
+RE::FormID queryId = 0;     // what it resolved to (0: nothing)
 
 std::string Key(const RE::TESForm* f) {
   if (!f) return "";
@@ -44,6 +47,14 @@ std::optional<float> Ray(const RE::NiPoint3& a, const RE::NiPoint3& b) {
   return pick.rayOutput.hitFraction;
 }
 
+// The music the engine is playing: the top of BSMusicManager's stack, a BGSMusicType (its editor id), else "none".
+std::string Music() {
+  auto* mm = RE::BSMusicManager::GetSingleton();
+  if (!mm || !mm->current) return "none";
+  auto* t = skyrim_cast<RE::BGSMusicType*>(mm->current);
+  return t ? Key(t) : "playing (not a music type)";
+}
+
 void Apply(const Command& c) {
   auto* p = RE::PlayerCharacter::GetSingleton();
   if (!p) return;
@@ -58,6 +69,13 @@ void Apply(const Command& c) {
   if (c.angle) {
     constexpr float R = std::numbers::pi_v<float> / 180.f;
     p->SetAngle(RE::NiPoint3((float)(*c.angle)[0] * R, 0.f, (float)(*c.angle)[1] * R));
+  }
+  if (c.hour)
+    if (auto* cal = RE::Calendar::GetSingleton(); cal && cal->gameHour) cal->gameHour->value = (float)*c.hour;
+  if (!c.ref.empty()) {
+    query = c.ref; queryId = 0;
+    if (c.ref == "selected") { if (auto r = RE::Console::GetSelectedRef()) queryId = r->GetFormID(); }
+    else queryId = (RE::FormID)std::stoul(c.ref, nullptr, 16);
   }
   if (auto* cam = RE::PlayerCamera::GetSingleton()) {
     if (c.view == "first") cam->ForceFirstPerson();
@@ -105,6 +123,21 @@ void Tick() {
     if (!s.first_person && Ray(eye, c)) s.eye_to_cam_blocked = true;
     const RE::NiPoint3 dirs[6] = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
     for (auto& d : dirs) if (Ray(c, c + d * (float)CLOSE)) ++s.close_hits;
+  }
+  if (auto* cell = p->GetParentCell()) {
+    s.cell_owner = Key(cell->GetOwner());
+    if (auto* m = cell->extraList.GetByType<RE::ExtraCellMusicType>()) s.cell_music = Key(m->type);
+    if (auto* a = cell->extraList.GetByType<RE::ExtraCellAcousticSpace>()) s.acoustic = Key(a->space);
+  }
+  s.music = Music();
+  if (!query.empty()) {
+    s.ref = query + (queryId ? " " + Key(RE::TESForm::LookupByID(queryId)) : "");
+    if (auto* r = queryId ? RE::TESForm::LookupByID<RE::TESObjectREFR>(queryId) : nullptr) {
+      s.ref_found = true;
+      if (auto* lk = r->GetLock()) { s.ref_locked = lk->IsLocked(); s.ref_lock = s.ref_locked ? (int)r->GetLockLevel() : -1; }
+      s.ref_owner = Key(r->GetOwner());
+      if (auto* rc = r->GetParentCell()) s.ref_cell_owner = Key(rc->GetOwner());
+    }
   }
   s.done = applied;
   bool ok = settle.feed(s, applied);

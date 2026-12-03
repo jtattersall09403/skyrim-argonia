@@ -1,0 +1,76 @@
+{
+ "save_id": "agent-20261203T040750",
+ "place_id": "jal-veesa",
+ "name": "R29: the elders' guest mat becomes the Murkmire's low rustic bed in the same spot (the free bed p07, not Nordic)",
+ "at": "2026-12-03T04:07:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "SeekhatEldersHut",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK089PLACE",
+    "base": "King of the Murkmire.esp:08EADA",
+    "kind": "furniture",
+    "pos": [
+     8270.5,
+     -3130.3,
+     6800.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' guest bed, Ixheela's free bed for travellers (p07): the Murkmire's own low rustic bed in the hut, where the hut's sleepers have beds (R29); in the place of the cloth mat, not a Nordic piece (his note n2)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:07:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SeekhatEldersHut",
+   "id": "jal-veesa.1C08XYCB9Z9FGDH2W0ETQFC017",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.1C08XYCB9Z9FGDH2W0ETQFC017",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8270.53,
+     -3130.28,
+     6801.543
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the elders' guest mat as a plain cloth sleeping mat, not a Nordic fur bedroll",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T04:07:50Z"
+  }
+ ]
+}

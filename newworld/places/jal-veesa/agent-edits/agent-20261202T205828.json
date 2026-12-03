@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261202T205828",
+ "place_id": "jal-veesa",
+ "name": "Mizeera's fish-smoker's stall: a sign post at its north-west corner (owner #118)",
+ "at": "2026-12-02T20:58:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSTALLPOST",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "static",
+    "pos": [
+     -84550.0,
+     170270.0,
+     368.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign post of Mizeera's fish-smoker's stall: Alten Meerhleel's own mud-hut pole, set 30 units into the ground at the stall's north-west corner beside the lane down from the town, to carry the stall's woven disc mark (owner #118: the market stall trader has a sign)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T20:58:28Z"
+  }
+ ]
+}

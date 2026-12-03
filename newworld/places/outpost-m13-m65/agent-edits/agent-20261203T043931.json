@@ -1,0 +1,142 @@
+{
+ "save_id": "agent-20261203T043931",
+ "place_id": "outpost-m13-m65",
+ "name": "point sounds by use: embers at the fires, water lapping at the landing or boat, water through the weir, the barge's tavern bed (#118)",
+ "at": "2026-12-03T04:39:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK063PLACE",
+    "base": "Skyrim.esm:0355A4",
+    "kind": "sound",
+    "pos": [
+     -132746.0,
+     151594.0,
+     285.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "embers of the cook's fire by the hut, where the gang eats",
+    "tier": "AGENT_INVENTED",
+    "radius": 450.0
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:39:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK064PLACE",
+    "base": "Skyrim.esm:0DCE8A",
+    "kind": "sound",
+    "pos": [
+     -134600.0,
+     152650.0,
+     40.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the river lapping at the landing and the barge's hull, where every gang comes up the plank",
+    "tier": "AGENT_INVENTED",
+    "radius": 1200.0
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T04:39:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK065PLACE",
+    "base": "Skyrim.esm:0355A4",
+    "kind": "sound",
+    "pos": [
+     -133012.0,
+     151981.0,
+     245.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "embers of the small fire before the cutters' tent",
+    "tier": "AGENT_INVENTED",
+    "radius": 380.0
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T04:39:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01dock3to4",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK066PLACE",
+    "base": "Skyrim.esm:100F8E",
+    "kind": "sound",
+    "pos": [
+     3167.0,
+     3640.0,
+     7080.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hold's tavern bed where Okeeh keeps her stall in the barge: talk and cups below deck (living-towns handwork)",
+    "tier": "AGENT_INVENTED",
+    "radius": 700.0
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T04:39:31Z"
+  }
+ ]
+}

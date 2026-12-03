@@ -1,0 +1,202 @@
+{
+ "save_id": "agent-20261203T042113",
+ "place_id": "jal-veesa",
+ "name": "the trader's disc on its post at Mizeera's fish-smoking stall, facing the lane up from the landing (#118, R35, A6)",
+ "at": "2026-12-03T04:21:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSIGNSTALLBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -84499.15,
+     169793.37,
+     644.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market stall's mark (#118, people-in-places R35): the trader's disc at Mizeera's fish-smoking stall on the jetty lane, facing the lane up from the landing, so a stranger sees where food is sold (approach A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:21:13Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSIGNSTALLDISCA",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -84460.45,
+     169765.29,
+     602.75
+    ],
+    "rot": [
+     1.5708,
+     1.22173,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market stall's mark (#118, people-in-places R35): the trader's disc at Mizeera's fish-smoking stall on the jetty lane, facing the lane up from the landing, so a stranger sees where food is sold (approach A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T04:21:13Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSIGNSTALLDISCB",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -84546.84,
+     169796.74,
+     602.75
+    ],
+    "rot": [
+     4.71239,
+     5.06145,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market stall's mark (#118, people-in-places R35): the trader's disc at Mizeera's fish-smoking stall on the jetty lane, facing the lane up from the landing, so a stranger sees where food is sold (approach A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T04:21:13Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSIGNSTALLTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84498.38,
+     169795.48,
+     640.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market stall's mark (#118, people-in-places R35): the trader's disc at Mizeera's fish-smoking stall on the jetty lane, facing the lane up from the landing, so a stranger sees where food is sold (approach A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T04:21:13Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSIGNSTALLTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84508.91,
+     169766.54,
+     640.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market stall's mark (#118, people-in-places R35): the trader's disc at Mizeera's fish-smoking stall on the jetty lane, facing the lane up from the landing, so a stranger sees where food is sold (approach A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T04:21:13Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSIGNSTALLCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -84490.5,
+     169819.54,
+     627.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market stall's mark (#118, people-in-places R35): the trader's disc at Mizeera's fish-smoking stall on the jetty lane, facing the lane up from the landing, so a stranger sees where food is sold (approach A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T04:21:13Z"
+  }
+ ]
+}

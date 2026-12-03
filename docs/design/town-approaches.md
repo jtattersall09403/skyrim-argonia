@@ -42,7 +42,7 @@ fast travel from the map land. Each is designed, built and checked the same way.
    cleared sightline, not a clearing; at least a fifth of its upper part, since a glimpse through a gap is not a reveal) and from the first view inside, 15 m along the first street. (A4.)
 4. **The road is a made thing all the way to the threshold.** Skyrim's road texture runs to the gate; its last
    stretch is stone, a bridge, a causeway or a drawbridge, never grass. A street is painted, wide enough to read as
-   the main way (256 units, about 3.7 m, for a road's way into a town or city), unbroken from threshold to heart.
+   the main way (256 units, about 3.7 m, for a road's way into a town or city; over a marsh the way may be a raised walk, whose deck is that wide as Morthal's boardwalks are), unbroken from threshold to heart.
    A street left `trodden` paints nothing and the world's grass covers it. (A3.)
 5. **The outskirts announce the town before it is reached.** Farms, a stable, a mill, a shrine, fences and people at
    work line the last 150 to 300 m of every Skyrim city's road; the first building fronts the road 0 to 70 m from the
@@ -121,12 +121,16 @@ world's map marker is placed there (`tools/newworld/world/mapdata.py`), so both 
 |---|---|
 | A1 designed | a town with no `approaches.json`; a world road or travel stop that is no way's |
 | A2 arrival | no `arrival.json`; the map marker, the arrival or a stop more than 170 m from every threshold; an arrival outside its threshold not facing it, or one at its threshold facing more than 45 degrees off its first street (an arrival within 30 m of the heart, more than 45 degrees off its landmark) |
-| A3 street | a way with no streets, a break of more than 6 m between them, a first street starting away from the threshold or ending short of the heart, a road's first street narrower than 256, a `trodden` street over unpainted ground |
+| A3 street | a way with no streets, a break of more than 6 m between them, a first street starting away from the threshold or ending short of the heart, a road's first street narrower than 256 (a raised walk counts the deck it runs on, measured from the pieces' walked surfaces: Morthal's boardwalks walk 256 wide), a `trodden` street over unpainted ground |
 | A4 landmark | the way's landmark hidden at eye height (less than a fifth of its upper part in sight), through the real meshes and the canopy, from every station the way names, or from the first view inside (15 m along the first street) |
 | A5 lights | more than 30 m of a way's street with no light within 8 m |
 | A6 signs | a trader, smith, inn or healer by a way's street with no sign or banner within 10 m of its door |
-| A7 guards | a road's or water way's threshold into a city or town with no guard posted within 20 m |
+| A7 guards | a road's or water way's threshold into a city or town with no guard's post and no stop on a guard's patrol within 20 m |
 | A9 gates | a way named a gate with no `wall` naming the natural barrier each side reaches; a stockade piece within 20 m of the threshold of a way that has no wall |
+
+A finding that stays true after looking is accepted in `place.json` `draft.accepted_checks` as any check's is
+(`{check: "streets", ids: ["A7", "<way id>"], why}`); the streets check takes acceptances for its approach rows
+alone, never for a thing standing in a walk.
 
 The study tool (`python -m tools.places approach-study extract|measure`) measures the same things on Skyrim's
 settlements; every rule above is held by Bethesda's settlements in the study's tables, or the study says why the rule

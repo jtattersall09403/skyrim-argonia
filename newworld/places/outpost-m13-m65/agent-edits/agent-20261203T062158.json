@@ -1,0 +1,44 @@
+{
+ "save_id": "agent-20261203T062158",
+ "place_id": "outpost-m13-m65",
+ "name": "the spare mat lying in the open by the barrels removed (the owner's note g10, #118)",
+ "at": "2026-12-03T06:21:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK018PLACE",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.LOOK018PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     -133170.43,
+     150999.28,
+     286.975
+    ],
+    "rot": [
+     0,
+     0,
+     1.39626
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T06:21:58Z"
+  }
+ ]
+}

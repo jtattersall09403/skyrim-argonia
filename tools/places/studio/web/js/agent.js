@@ -91,11 +91,47 @@ function readIds(r, sc, c, w, h) {
   return buf;
 }
 const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+// The grass of a shot at half the size, over the full-size picture `pix` (RGBA rows from the bottom, as read back):
+// the scene's depth drawn first at half size with no colour, then the grass alone tested against it on a clear
+// ground, then laid over each pixel of the picture by its coverage (the half-size pixels under it, bilinear).
+function grassOver(r, scene, root, c, w, h, pix) {
+  const hw = Math.ceil(w / 2), hh = Math.ceil(h / 2);
+  const rt = new THREE.WebGLRenderTarget(hw, hh, { samples: 0, colorSpace: THREE.SRGBColorSpace });
+  const clear = r.getClearColor(new THREE.Color()), alpha = r.getClearAlpha();
+  r.setRenderTarget(rt); r.setClearColor(0x000000, 0); r.clear();
+  root.visible = false;
+  r.state.buffers.color.setMask(false); r.state.buffers.color.setLocked(true);
+  r.render(scene, c);
+  r.state.buffers.color.setLocked(false); r.state.buffers.color.setMask(true);
+  root.visible = true;
+  const auto = r.autoClear; r.autoClear = false; r.render(root, c); r.autoClear = auto;
+  const g = new Uint8Array(hw * hh * 4); r.readRenderTargetPixels(rt, 0, 0, hw, hh, g);
+  r.setRenderTarget(null); rt.dispose(); r.setClearColor(clear, alpha);
+  // a blade's pixel is drawn or not (the cut): coverage 1 where any grass was drawn, so a blade's colour is never thinned
+  for (let i = 3; i < g.length; i += 4) g[i] = g[i] ? 1 : 0;
+  for (let y = 0; y < h; y++) {
+    const fy = Math.min(hh - 1, Math.max(0, (y + 0.5) / 2 - 0.5)), y0 = Math.floor(fy), y1 = Math.min(hh - 1, y0 + 1), ty = fy - y0;
+    for (let x = 0; x < w; x++) {
+      const fx = Math.min(hw - 1, Math.max(0, (x + 0.5) / 2 - 0.5)), x0 = Math.floor(fx), x1 = Math.min(hw - 1, x0 + 1), tx = fx - x0;
+      const i00 = (y0 * hw + x0) * 4, i10 = (y0 * hw + x1) * 4, i01 = (y1 * hw + x0) * 4, i11 = (y1 * hw + x1) * 4;
+      const k00 = (1 - tx) * (1 - ty) * g[i00 + 3], k10 = tx * (1 - ty) * g[i10 + 3], k01 = (1 - tx) * ty * g[i01 + 3], k11 = tx * ty * g[i11 + 3];
+      const a = k00 + k10 + k01 + k11;
+      if (a <= 0) continue;
+      const o = (y * w + x) * 4;
+      for (let ch = 0; ch < 3; ch++) {
+        const v = (g[i00 + ch] * k00 + g[i10 + ch] * k10 + g[i01 + ch] * k01 + g[i11 + ch] * k11) / a;
+        pix[o + ch] = Math.round(pix[o + ch] * (1 - a) + v * a);
+      }
+    }
+  }
+}
 function idPass(view, studio, c, w, h, subject, refW) {
   const sc = view.scene, r = view.renderer, table = [], swap = [];
   const land = studio.ours.terrainMesh?.group, water = studio.ours.terrainMesh?.water;
   const groupIds = new Map();
-  for (const lay of view.objects || []) for (const g of lay.groups?.values() || []) {
+  // grass is drawn in the picture but kept out of the ids (a still's blades are thousands of pieces no judgement
+  // names; its meshes fall to the stand-in rule below and are left out of the pass)
+  for (const lay of view.objects || []) for (const g of lay.isGrass ? [] : lay.groups?.values() || []) {
     const n = g.full?.[0]?.visible ? g.full[0].count : 0;
     if (!n) continue;
     groupIds.set(g, table.length + ID0);
@@ -307,7 +343,7 @@ export function install(studio) {
       if (grass) {   // the grass grown round where this shot stands, not round the studio's view; unpinned after the shot
         grass.root.visible = !!cam.grass;
         // an agent's page grows no grass by default (it costs every other shot); a shot that asks for it switches it on
-        if (cam.grass && !cam.ortho) { grass.wasOn = grass.on; grass.on = true; grass.pin = shotPin(cam.pos, cam.target); grass.invalidate(); }
+        if (cam.grass && !cam.ortho) { grass.wasOn = grass.on; grass.on = true; grass.pin = { ...shotPin(cam.pos, cam.target), eye: cam.pos }; grass.invalidate(); }
       }
       // --no-plants: the studio's hide-plants switch for this shot (trees, plants and ground cover neither drawn nor
       // picked), so a street in the forest shows the built town; put back as it was after the shot
@@ -362,9 +398,14 @@ export function install(studio) {
       // drawn into a target without the canvas's multisampling (in software it costs most of a large shot), then read back
       // cam.nofog: a room's plan view from far above, without the room's fog washing it out
       const fogOff = cam.nofog ? view.scene.fog : null; if (fogOff) view.scene.fog = null;
+      // grass is drawn at half the size and laid over (grassOver): a meadow is blades drawn over each other many times,
+      // and the software renderer pays for each pixel each time
+      const half = cam.grass && !cam.ortho && grass?.root.visible && grass.refs.length;
+      if (half) grass.root.visible = false;
       const rt = new THREE.WebGLRenderTarget(w, h, { samples: 0, colorSpace: THREE.SRGBColorSpace });
       r.setRenderTarget(rt); r.clear(); r.render(view.scene, c);
       const pix = new Uint8Array(w * h * 4); r.readRenderTargetPixels(rt, 0, 0, w, h, pix); r.setRenderTarget(null); rt.dispose();
+      if (half) { grass.root.visible = true; grassOver(r, view.scene, grass.root, c, w, h, pix); }
       if (fogOff) view.scene.fog = fogOff;
       if (keep) [hemi.color, hemi.groundColor, hemi.intensity] = keep;
       if (keepSun) [sun.color, sun.intensity] = keepSun;
