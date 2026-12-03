@@ -765,7 +765,7 @@ def stations(st: Standing, log=print) -> None:
             for a in [a for a in added if a["station"] == kind]:   # the stage's own copy is no longer needed
                 added.remove(a)
                 for sp in st.files["spaces"].values():
-                    sp["refs"][:] = [r for r in sp["refs"] if r["id"] != a["id"]]
+                    sp["refs"][:] = [r for r in sp["refs"] if r["id"] != a["id"] and r["id"] not in (a.get("set") or ())]
                 log(f"draft stations {st.place_id}: {kind} stands in the place ({hand[0]}); the added {a['id']} taken out")
     folk = st.files["people"]
     for kind in need:   # the place's own station outdoors is worked before one added in a room
@@ -803,6 +803,7 @@ def stations(st: Standing, log=print) -> None:
                 continue
             st.ext.append(row)
             space = "exterior"
+            fire_set = cook_fire_under(st, row, owner) if kind == "cooking-pot" else []
             if kind == "forge":
                 w.pop("pos", None)
                 w["ref"] = row["id"]
@@ -818,7 +819,8 @@ def stations(st: Standing, log=print) -> None:
                          if r["id"] == info.get("door_from")), None)
             row = R.room_station(st.place_id, kind, b, st.bases, src_refs, sp["refs"], pts, into, k, owner)
             sp["refs"].append(row)
-        added.append({"station": kind, "id": row["id"], "base": b["key"], "space": space, "by": owner["id"]})
+        added.append({"station": kind, "id": row["id"], "base": b["key"], "space": space, "by": owner["id"],
+                      **({"set": fire_set} if space == "exterior" and fire_set else {})})
         found.setdefault(kind, []).append(row["id"])
         log(f"draft stations {st.place_id}: {kind} added in {space} for {owner['id']}")
     dec = st.place.get("draft") or {}
@@ -837,6 +839,36 @@ def stations(st: Standing, log=print) -> None:
     if not stn["found"].get("shrine"):
         stn["found"].pop("shrine", None)
     reseat(st.ext, st.G)
+    from tools.places.draft import fires
+    for f in fires.faults(st.ext, st.bases, st.G):
+        log(f"draft stations {st.place_id}: {f}")
+
+
+def cook_fire_under(st: Standing, pot: dict, owner: dict) -> list[str]:
+    """An added cook pot outdoors goes on the hook of a cooking stand over a fire (tools/places/draft/fires.py): the
+    nearest fire within FIRE_NEAR when one stands, else a whole cook fire laid where the pot was put. Returns the ids
+    of the rows laid beside the pot."""
+    from tools.places.draft import fires
+    st.bases.update(io.catalogue_bases({fires.BURNER, fires.FIRE, fires.EMBERS, fires.STAND} - set(st.bases)))
+    live = [r for r in st.ext if r.get("pos") and r["id"] != pot["id"] and not r.get("removed")]
+    flames = [r for r in live if fires.is_flame(r, st.bases)]
+    near = min(flames, key=lambda r: math.dist(r["pos"][:2], pot["pos"][:2]), default=None)
+    heading = float((pot.get("rot") or [0, 0, 0])[2])
+    if near is not None and math.dist(near["pos"][:2], pot["pos"][:2]) <= FIRE_NEAR:
+        rows = fires.cook_fire(st.place_id, owner["id"].split(".")[-1].upper(), near["pos"], near["pos"][2] - fires.FLAME_UP,
+                               heading, st.bases, pot["base"])
+        rows = [r for r in rows if r["id"].endswith(("STAND", "POT"))]
+    else:
+        g = st.G.height(pot["pos"][0], pot["pos"][1])
+        rows = fires.cook_fire(st.place_id, owner["id"].split(".")[-1].upper(), pot["pos"],
+                               pot["pos"][2] if g is None else g, heading, st.bases, pot["base"])
+    put = rows.pop()                                   # the pot on the hook: the station row keeps its own id
+    pot["pos"], pot["rot"], pot["seat"] = put["pos"], put["rot"], put["seat"]
+    st.ext.extend(rows)
+    return [r["id"] for r in rows]
+
+
+FIRE_NEAR = 400.0   # an added cook pot goes over a standing fire this near the spot it was given
 
 
 def shrine_carrier(st: Standing, dec: dict, had: list[str], added: set[str], every: set[str], log=print) -> list[str]:
