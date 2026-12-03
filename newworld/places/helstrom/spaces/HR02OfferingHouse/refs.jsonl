@@ -1,3 +1,6 @@
+{"id":"King of the Murkmire.esp:2F0192","edid":null,"base":"King of the Murkmire.esp:864E2E","kind":"building","pos":[7312,-5344,5648],"rot":[0,0,0],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F0192","why":"MurkmireHouse07BeigeInt02: the wood in its own colour or a mud-beige wash, not a bright paint"}
+{"id":"King of the Murkmire.esp:2F01C1","edid":null,"base":"King of the Murkmire.esp:036071","kind":"building","pos":[6973.47,-5439.142,6016],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F01C1","why":"MurkmireHousePartionIntWall03Door: the wood in its own colour or a mud-beige wash, not a bright paint"}
+{"id":"King of the Murkmire.esp:2F01C2","edid":null,"base":"King of the Murkmire.esp:036070","kind":"building","pos":[6973.47,-5183.142,6016],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F01C2","why":"MurkmireHousePartionIntWall03: the wood in its own colour or a mud-beige wash, not a bright paint"}
 {"id":"helstrom.0VK7Z7GQV2X7B29XH8PMDDC1S9","src":"King of the Murkmire.esp:2F0207","removed":true}
 {"id":"helstrom.28R949SS4VBH7AGMB4MHTPA9DK","src":"King of the Murkmire.esp:2F01F7","removed":true}
 {"id":"helstrom.2BBSKT0VDRCW78V82W691TN5J9","src":"King of the Murkmire.esp:2F020C","removed":true}
@@ -32,11 +35,22 @@
 {"id":"helstrom.KRP79DSP27M7ZSYYZ1GS9QJY8P","src":"King of the Murkmire.esp:2F0232","removed":true}
 {"id":"helstrom.MAC6JS71X596Y0AKS8NGRVXJH0","src":"King of the Murkmire.esp:2F020D","removed":true}
 {"id":"helstrom.MHB5Q6N964B2S6WWTQ6P6SYJHE","src":"King of the Murkmire.esp:2F01E7","removed":true}
+{"id":"helstrom.MV2F0243","edid":null,"base":"King of the Murkmire.esp:0A3263","kind":"clutter","pos":[7102.4,-5366.6,5649.55],"rot":[0,0,3],"scale":1.33,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F0243","why":"a jar moved off the way in to beside the counter","seat":{"mode":"free"}}
 {"id":"helstrom.NX3BW2B0ETTJBEHYDQW218KSWV","src":"King of the Murkmire.esp:2F01BB","removed":true}
 {"id":"helstrom.PT41YZE0JE6G9N56FJMCP0MG6B","src":"King of the Murkmire.esp:2F01DE","removed":true}
 {"id":"helstrom.Q15N64PH0NKDMZ7FZ0P8V4KPD3","src":"King of the Murkmire.esp:2F0239","removed":true}
 {"id":"helstrom.Q2TFEB2R10ZZJ12P00D3A1Q9FE","src":"King of the Murkmire.esp:2F0200","removed":true}
 {"id":"helstrom.QCJWV33PMCXTE19MJRV6X670TT","src":"King of the Murkmire.esp:2F0233","removed":true}
+{"id":"helstrom.RM2F0244","src":"King of the Murkmire.esp:2F0244","removed":true}
+{"id":"helstrom.RM2F0246","src":"King of the Murkmire.esp:2F0246","removed":true}
+{"id":"helstrom.RPHR02001","base":"King of the Murkmire.esp:0259F8","kind":"furniture","pos":[7082.4,-5226.6,5648.7],"rot":[0.0,0.0,4.71239],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the display table of baskets that greets a buyer","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR02002","base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[7055.4,-5188.6,5729.7],"rot":[0.0,0.0,1.91987],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a basket of Opaxi's weave for sale","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR02003","base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[7112.4,-5264.6,5728.18],"rot":[0.0,0.0,1.0472],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"another, Epeela's tighter weave","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR02004","base":"King of the Murkmire.esp:1655F6","kind":"clutter","pos":[7099.4,-5208.6,5728.87],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a woven offering nest for the Hist's roots","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR02005","base":"Skyrim.esm:02D847","kind":"clutter","pos":[7055.4,-5256.6,5704.25],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern on the display table, the shop's light","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR02005L","base":"Skyrim.esm:0B735D","kind":"light","pos":[7058.0,-5255.8,5695.1],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
+{"id":"helstrom.RPHR02006","base":"King of the Murkmire.esp:0F2664","kind":"clutter","pos":[7202.4,-5181.6,5648.7],"rot":[0.0,0.0,2.79253],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"reed mats rolled for sale beside the table","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR02007","base":"King of the Murkmire.esp:1AD5D3","kind":"clutter","pos":[7017.4,-5161.6,5650.73],"rot":[0.0,0.0,2.96706],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"cut reeds waiting to be woven","tier":"AGENT_INVENTED"}
 {"id":"helstrom.S7G8A8D3PS0R0M6GBYRBRJ5V1Z","src":"King of the Murkmire.esp:2F01F5","removed":true}
 {"id":"helstrom.TF9R5KEE3Q1A3FJHJ83G0PN6XC","src":"King of the Murkmire.esp:2F01F9","removed":true}
 {"id":"helstrom.THR8ZP36EEAMA7B23J5WYXW00E","src":"King of the Murkmire.esp:2F0205","removed":true}
@@ -49,17 +63,3 @@
 {"id":"helstrom.XMASGAHBSMR8NJC1AVXEAJ49T1","src":"King of the Murkmire.esp:2F01F6","removed":true}
 {"id":"helstrom.XQ3CD13Y89FM04WNAE7M78YAQ4","src":"King of the Murkmire.esp:2F023A","removed":true}
 {"id":"helstrom.ZCX9R0KY65D5RHT3E4EQ4PQH8G","src":"King of the Murkmire.esp:2F01FD","removed":true}
-{"id":"King of the Murkmire.esp:2F0192","edid":null,"base":"King of the Murkmire.esp:864E2E","kind":"building","pos":[7312,-5344,5648],"rot":[0,0,0],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F0192","why":"MurkmireHouse07BeigeInt02: the wood in its own colour or a mud-beige wash, not a bright paint"}
-{"id":"King of the Murkmire.esp:2F01C1","edid":null,"base":"King of the Murkmire.esp:036071","kind":"building","pos":[6973.47,-5439.142,6016],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F01C1","why":"MurkmireHousePartionIntWall03Door: the wood in its own colour or a mud-beige wash, not a bright paint"}
-{"id":"King of the Murkmire.esp:2F01C2","edid":null,"base":"King of the Murkmire.esp:036070","kind":"building","pos":[6973.47,-5183.142,6016],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F01C2","why":"MurkmireHousePartionIntWall03: the wood in its own colour or a mud-beige wash, not a bright paint"}
-{"id":"helstrom.MV2F0243","edid":null,"base":"King of the Murkmire.esp:0A3263","kind":"clutter","pos":[7102.4,-5366.6,5648.7],"rot":[0,0,3],"scale":1.33,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F0243","why":"a jar moved off the way in to beside the counter"}
-{"id":"helstrom.RM2F0244","src":"King of the Murkmire.esp:2F0244","removed":true}
-{"id":"helstrom.RM2F0246","src":"King of the Murkmire.esp:2F0246","removed":true}
-{"id":"helstrom.RPHR02001","base":"King of the Murkmire.esp:0259F8","kind":"furniture","pos":[7082.4,-5226.6,5648.7],"rot":[0.0,0.0,4.71239],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the display table of baskets that greets a buyer","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR02002","base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[7055.4,-5188.6,5729.7],"rot":[0.0,0.0,1.91987],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a basket of Opaxi's weave for sale","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR02003","base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[7112.4,-5264.6,5729.7],"rot":[0.0,0.0,1.0472],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"another, Epeela's tighter weave","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR02004","base":"King of the Murkmire.esp:1655F6","kind":"clutter","pos":[7099.4,-5208.6,5730.7],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a woven offering nest for the Hist's roots","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR02005","base":"Skyrim.esm:02D847","kind":"clutter","pos":[7055.4,-5256.6,5711.7],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern on the display table, the shop's light","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR02005L","base":"Skyrim.esm:0B735D","kind":"light","pos":[7058.0,-5255.8,5695.1],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
-{"id":"helstrom.RPHR02006","base":"King of the Murkmire.esp:0F2664","kind":"clutter","pos":[7202.4,-5181.6,5648.7],"rot":[0.0,0.0,2.79253],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"reed mats rolled for sale beside the table","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR02007","base":"King of the Murkmire.esp:1AD5D3","kind":"clutter","pos":[7017.4,-5161.6,5648.7],"rot":[0.0,0.0,2.96706],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"cut reeds waiting to be woven","tier":"AGENT_INVENTED"}
