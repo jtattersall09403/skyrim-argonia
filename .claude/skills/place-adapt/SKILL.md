@@ -134,7 +134,8 @@ A place's landmarks are what a traveller sees of it before arriving: its namesak
 (`newworld/story/data/db/place.jsonl` `summary`, and the place's promises). Every living Hist of the place is one,
 with each of its quest-state variants (sick, dead). So are a Xanmeer or council house, a gate or tower the record
 names, the largest structure of a place that has no Hist, and a ship or barge moored at a landing. Mark each such row
-in the place's exterior `refs.jsonl` by adding `visible_when_distant` to its `flags`. It is the reference flag
+in the place's exterior `refs.jsonl` by adding `visible_when_distant` to its `flags` (a thing we added: in its
+`draft.add` row's own `flags`, so the add stage keeps it). It is the reference flag
 Skyrim sets on its own landmarks. The build writes it to the reference, the parity check holds the plugin to it, the
 studio's unit list shows it, and the LOD plan (skill `world-lod`) gives the reference its far levels. Mark only what
 the approaches show, a handful a place, never clutter. A landmark inside a room fails the parity check.
