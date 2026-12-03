@@ -39,7 +39,11 @@ treearg=(); [ -n "$tree" ] && treearg=(--tree "$tree")
 # this tree's against them: the place verbs run in the tree. Every worktree's out/ is the one shared out/, so the plugin
 # lands where this script reads it.
 places() {
-  if [ -n "$tree" ]; then
+  # a tree older than the bench (no tools/places/bench.py) is built by this tree's tools, said once
+  if [ -n "$tree" ] && [ ! -f "$tree/tools/places/bench.py" ]; then
+    [ -n "${told_old:-}" ] || { echo "bench: $tree has no bench of its own (older than it): built by this tree's tools" >&2; told_old=1; }
+    ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@"
+  elif [ -n "$tree" ]; then
     [ "$(readlink -f "$tree/out")" = "$(readlink -f "$repo/out")" ] || { echo "bench: $tree/out is not the shared out/" >&2; return 1; }
     (cd "$tree" && ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@")
   else ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@"; fi

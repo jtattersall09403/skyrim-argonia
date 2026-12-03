@@ -22,7 +22,7 @@
 #   hand-state.json, or {"state": null} when the plugin is not loaded)
 param([string]$Keys = '', [string]$Console = '', [string]$Mouse = '', [string]$Type = '', [string]$Cmd = '',
       [string]$Out = 'C:\argonia\logs\hand.jpg', [double]$Settle = 0.6, [int]$Width = 1280, [switch]$KeepConsole,
-      [switch]$Wait, [int]$WaitCap = 180)
+      [switch]$Wait, [int]$WaitCap = 180, [double]$StillMatch = 3)
 $Logs = 'C:\argonia\logs'
 Add-Type @'
 using System; using System.Runtime.InteropServices;
@@ -111,8 +111,29 @@ if ($Cmd) {
 }
 Start-Sleep -Milliseconds ([int](1000 * $Settle))
 $ff = 'C:\argonia\tools\ffmpeg\bin\ffmpeg.exe'
-& $ff -hide_banner -loglevel error -y -f lavfi -i 'ddagrab=output_idx=0:framerate=10,hwdownload,format=bgra' -vf "scale=${Width}:-2" -frames:v 1 -q:v 3 $Out
+function Grab($path) { & $ff -hide_banner -loglevel error -y -f lavfi -i 'ddagrab=output_idx=0:framerate=10,hwdownload,format=bgra' -vf "scale=${Width}:-2" -frames:v 1 -q:v 3 $path }
+# The mean difference of two stills, 0..255, on a 160 by 90 grey copy: a thing still fading in after a move is drawn
+# dithered and changes between frames; rain and leaves move a little everywhere
+Add-Type -AssemblyName System.Drawing
+function Grey($path) { $b = New-Object System.Drawing.Bitmap 160, 90; $g = [System.Drawing.Graphics]::FromImage($b)
+  $i = [System.Drawing.Image]::FromFile($path); $g.DrawImage($i, 0, 0, 160, 90); $i.Dispose(); $g.Dispose()
+  $v = New-Object int[] (160 * 90); for ($y = 0; $y -lt 90; $y++) { for ($x = 0; $x -lt 160; $x++) { $c = $b.GetPixel($x, $y); $v[$y * 160 + $x] = [int](($c.R + $c.G + $c.B) / 3) } }
+  $b.Dispose(); , $v }
+function Differ($a, $b) { $t = 0; for ($k = 0; $k -lt $a.Length; $k++) { $t += [math]::Abs($a[$k] - $b[$k]) }; $t / $a.Length }
+# After a wait, the still is kept only when the scene has settled to the eye: two stills two seconds apart that match
+# (refs loaded by a move fade in for a few seconds after the plugin calls the game settled); up to five tries
+$stable = $null
+Grab $Out
+if ($Wait) {
+  $prev = "$Out.prev.jpg"
+  for ($k = 0; $k -lt 5; $k++) {
+    Move-Item $Out $prev -Force; Start-Sleep 2; Grab $Out
+    $stable = [math]::Round((Differ (Grey $prev) (Grey $Out)), 2)
+    if ($stable -le $StillMatch) { break }
+  }
+  Remove-Item $prev -EA SilentlyContinue
+}
 $st = State
 $side = [IO.Path]::ChangeExtension($Out, '.json')
-@{ state = $st; wait = $waited; taken = (Get-Date).ToUniversalTime().ToString('o') } | ConvertTo-Json -Depth 5 -Compress | Set-Content $side
+@{ state = $st; wait = $waited; stable = $stable; taken = (Get-Date).ToUniversalTime().ToString('o') } | ConvertTo-Json -Depth 5 -Compress | Set-Content $side
 "alive=$([bool]$g) grabbed=$(Test-Path $Out) wait=$waited"

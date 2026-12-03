@@ -13,6 +13,7 @@ def test_a_tree_is_built_by_its_own_tools(tmp_path):
     (tree / "tools" / "places").mkdir(parents=True)
     (tree / "tools" / "__init__.py").write_text("")
     (tree / "tools" / "places" / "__init__.py").write_text("")
+    (tree / "tools" / "places" / "bench.py").write_text("")
     (tree / "tools" / "places" / "__main__.py").write_text("import os, sys; print('LANE TOOLS', os.getcwd(), *sys.argv[1:])\n")
     (tree / "out").symlink_to((REPO / "out").resolve() if (REPO / "out").exists() else tmp_path / "shared")
     run = tmp_path / "run.sh"
@@ -32,3 +33,9 @@ def test_a_started_game_is_entered_by_the_start_with_god_mode():
     assert "-Coc " in s[start:start + 200]
     assert s.index("con bench-god 'tgm'") > start
     assert "enter_cell 20" not in s
+
+
+def test_a_tree_older_than_the_bench_is_built_by_this_trees_tools():
+    s = SCRIPT.read_text()
+    old = s.index('[ ! -f "$tree/tools/places/bench.py" ]')
+    assert old < s.index('(cd "$tree" &&') and "built by this tree's tools" in s[old:old + 300]

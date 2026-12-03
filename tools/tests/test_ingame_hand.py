@@ -135,3 +135,13 @@ def test_look_refuses_a_still_from_inside_something(tmp_path, monkeypatch):
     desktop = [l for l in log.read_text().splitlines() if l.startswith("desktop")][0]
     assert "-Cmd 'pos=0.0,0.0,160.0|drop=1|angle=" in desktop and "-Wait" in desktop
     assert look.main(["p", "a", "b", "--dry"]) == 0
+
+
+def test_a_still_after_a_wait_is_kept_only_when_two_stills_match():
+    from tools.ingame import state
+    base = {"state": {"cell": "ANWHelstrom"}, "wait": "settled"}
+    assert state.refusal({**base, "stable": 1.2}) is None
+    assert "still changing" in state.refusal({**base, "stable": 9.0})
+    assert state.refusal({**base, "stable": None}) is None          # no wait asked: one still
+    ps1 = (Path(__file__).resolve().parents[2] / "infra" / "gpu-box" / "hand.ps1").read_text()
+    assert f"[double]$StillMatch = {state.STILL_MATCH:g}" in ps1 and "Start-Sleep 2; Grab $Out" in ps1
