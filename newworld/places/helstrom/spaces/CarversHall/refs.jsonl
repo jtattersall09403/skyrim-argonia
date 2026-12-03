@@ -3,6 +3,7 @@
 {"id":"helstrom.D0JK39CP6B3XC462H2VJRNNJTX","src":"King of the Murkmire.esp:768307","removed":true}
 {"id":"helstrom.H19KC7BRQ2Q3GQFE0VG23PFBX2","src":"King of the Murkmire.esp:768302","removed":true}
 {"id":"helstrom.JJN1JVQSTJAP5AF8Q3TTCCKE1F","src":"King of the Murkmire.esp:76830E","removed":true}
+{"id":"helstrom.RP23064","base":"ArgonianLakeHouse.esl:000013","kind":"static","pos":[7150.0,-5260.0,5679.0],"rot":[0.0,0.0,4.71239],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a carved bone-and-feather totem stood at the counter's end: the carvers' best piece, shown to say what the hall makes","tier":"AGENT_INVENTED"}
 {"id":"helstrom.NZVZ0A0RJ5J0QFRP9ANQBVRWMJ","src":"King of the Murkmire.esp:76831F","removed":true}
 {"id":"helstrom.RP23051","base":"King of the Murkmire.esp:0259F5","kind":"static","pos":[7150.0,-5400.0,5679.03],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the carvers' counter across from the door, where charms, needles and depth-sticks are sold","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP23052","base":"Skyrim.esm:0F507A","kind":"furniture","pos":[7215.0,-5400.0,5679.05],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"where the seller of the day stands behind the counter (Fuleeka or Oleeka-Tsun)","tier":"AGENT_INVENTED"}
