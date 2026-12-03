@@ -1269,14 +1269,14 @@
    },
    {
     "key": "RPOUTSGE1",
-    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
      -75632.65,
      55533.21
     ],
     "rot_z": 1.51184,
-    "scale": 1.0,
+    "scale": 1.2,
     "on": "helstrom.LOOK758PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1293,14 +1293,14 @@
    },
    {
     "key": "RPOUTSGW1",
-    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
      -76347.35,
      55716.79
     ],
     "rot_z": 4.65344,
-    "scale": 1.0,
+    "scale": 1.2,
     "on": "helstrom.LOOK761PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1320,14 +1320,14 @@
    },
    {
     "key": "RPOUTSGE2",
-    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
      -75705.65,
      56483.21
     ],
     "rot_z": 1.51184,
-    "scale": 1.0,
+    "scale": 1.2,
     "on": "helstrom.LOOK764PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1344,14 +1344,14 @@
    },
    {
     "key": "RPOUTECN1",
-    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
      -66333.21,
      74287.35
     ],
     "rot_z": 6.22424,
-    "scale": 1.0,
+    "scale": 1.2,
     "on": "helstrom.LOOK781PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1368,14 +1368,14 @@
    },
    {
     "key": "RPOUTECN2",
-    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
      -67033.21,
      74287.35
     ],
     "rot_z": 6.22424,
-    "scale": 1.0,
+    "scale": 1.2,
     "on": "helstrom.LOOK784PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
