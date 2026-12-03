@@ -39,3 +39,14 @@ def test_a_tree_older_than_the_bench_is_built_by_this_trees_tools():
     s = SCRIPT.read_text()
     old = s.index('[ ! -f "$tree/tools/places/bench.py" ]')
     assert old < s.index('(cd "$tree" &&') and "built by this tree's tools" in s[old:old + 300]
+
+
+def test_a_newer_world_file_is_laid_with_the_bench_and_the_deployed_pair_restored():
+    ps1 = (REPO / "infra" / "gpu-box" / "stack.ps1").read_text()
+    lay = ps1.index('Copy-Item $BenchWorld "$Data\\ArgoniaNewWorld.esm"')
+    assert ps1.index("if ($BenchWorld -and $Bench -and $Cmd -eq 'play-newworld')") < lay
+    assert "'bench: the deployed world file laid back'" in ps1          # every `on` lays ours back
+    s = SCRIPT.read_text()
+    assert "-BenchWorld C:\\argonia\\bench\\ArgoniaNewWorld.esm" in s
+    restore = s[s.index("if [ $mode = restore ]"):]
+    assert "DIFFERS" in restore and "exit 1" in restore

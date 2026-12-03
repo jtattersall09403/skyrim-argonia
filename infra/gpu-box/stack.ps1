@@ -16,12 +16,14 @@
 #                                  is replaced by this bench build (tools/places/bench.py, infra/gpu-box/bench_deploy.sh)
 #                                  and stack-state\bench says so; every `on` lays the checked plugin back and clears it, and
 #                                  a card that finds a bench game running closes it first, so the owner never plays one
+#   -BenchWorld <esm>              with -Bench: Data's world file is replaced by this one too (a bench plugin written
+#                                  against a world file newer than the deployed one); `on` lays the deployed one back
 #   -World Argonia|NewWorld        the profile on/verify/menu use (default: the one laid last, else Argonia). NewWorld
 #                                  is Argonia's stack plus the new-world rows, with ours\newworld\ArgoniaNewWorld.esm last
 #   stack.ps1 play-modded -Shaders on|off [-Wait]   the same with Community Shaders' DLL laid or set aside (the
 #                                  owner's on/off comparison, #16); the next `on` lays it again (exact undo)
 param([Parameter(Mandatory)][string]$Cmd, [switch]$Wait, [switch]$Full, [ValidateSet('', 'on', 'off')][string]$Shaders = '',
-      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand, [string]$Bench = '')
+      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand, [string]$Bench = '', [string]$BenchWorld = '')
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
@@ -269,6 +271,7 @@ switch ($Cmd) {
     New-Item -ItemType File -Force "$State\mode-on" | Out-Null
     # the checked places plugin was laid above (ours\newworld): no bench build is left in Data
     if (Test-Path "$State\bench") { Remove-Item "$State\bench" -Force; 'bench: the checked places plugin laid back' }
+    if (Test-Path "$State\bench-world") { Remove-Item "$State\bench-world" -Force; 'bench: the deployed world file laid back' }
     Set-Content "$State\world" $World -Encoding ASCII
     "$World profile on: $n files laid, $kept already laid, $removed removed, from $($order.Count) mods"
   }
@@ -400,6 +403,7 @@ public static class Wins {
     $t0 = Get-Date
     $sh = @{}; if ($Shaders) { $sh.Shaders = $Shaders }
     if ($Bench) { $sh.Bench = $Bench }
+    if ($BenchWorld) { $sh.BenchWorld = $BenchWorld }
     & $PSCommandPath $card -World $World -Hand:$Hand @sh | Out-Null
     $ok = $false; $popup = @()
     for ($i = 0; $i -lt 420; $i++) {
@@ -619,6 +623,9 @@ public static class ParHash {
       if ($Bench -and $Cmd -eq 'play-newworld') {
         Copy-Item $Bench "$Data\ArgoniaNWPlaces.esp" -Force; Set-Content "$State\bench" $Bench -Encoding ASCII
         "bench: $Bench laid as ArgoniaNWPlaces.esp" }
+      if ($BenchWorld -and $Bench -and $Cmd -eq 'play-newworld') {
+        Copy-Item $BenchWorld "$Data\ArgoniaNewWorld.esm" -Force; Set-Content "$State\bench-world" $BenchWorld -Encoding ASCII
+        "bench: $BenchWorld laid as ArgoniaNewWorld.esm" }
       # our own plugin, its ini and scripts are laid by `on` itself (above), so Data is checkable before a launch
       # Shaders off: only CS's DLL leaves Data (a hard link: its mod file stays); its settings files stay ($Keep)
       $cs = "$Data\SKSE\Plugins\CommunityShaders.dll"
