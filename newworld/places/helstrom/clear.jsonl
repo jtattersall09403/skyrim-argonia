@@ -1093,6 +1093,7 @@
 {"base":"ArgoniaNewWorld.esm:002519","pos":[-84064.4,80553.1,12.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:288FB0"}
 {"base":"ArgoniaNewWorld.esm:002519","pos":[-83594.4,74140.9,260.4],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:39F1A8"}
 {"base":"ArgoniaNewWorld.esm:002519","pos":[-80123.9,62948.9,261.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:2024E6"}
+{"base":"ArgoniaNewWorld.esm:002519","pos":[-75216.6,56805.4,256.8],"by":"agent","why":"the first view inside the South Gate: it hid the Gate quarter's houses","ref":"ArgoniaNewWorld.esm:2363C2"}
 {"base":"ArgoniaNewWorld.esm:002519","pos":[-73486.3,55456.1,253.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:39A4D7"}
 {"base":"ArgoniaNewWorld.esm:002519","pos":[-73289.4,58480.5,249],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:67FCDB"}
 {"base":"ArgoniaNewWorld.esm:002519","pos":[-72937.7,52259.8,280],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:3F699F"}
