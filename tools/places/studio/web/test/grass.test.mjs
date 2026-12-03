@@ -55,3 +55,11 @@ test('a quadrant grows its base grass everywhere and a leading layer its own: th
   assert.deepEqual(growingTextures({ base: 'track', layers: [{ tex: 'reeds', alpha: alpha(0.8) }] }, 0, 0), ['track', 'reeds']);
   assert.deepEqual(growingTextures(null, 0, 0), []);
 });
+test('a painted texture that leads grows its own grass, and the ground under it none (texesAt asks paintLeadAt first)', async () => {
+  const { paintLeadAt } = await import('../js/paint_rule.js');
+  const mud = { id: 'paint.0001', texture: 'mud', brush: 'hard', size: 200, strength: 1, points: [[0, 0, 1]] };
+  assert.equal(paintLeadAt([mud], 0, 0), 'mud');
+  assert.equal(paintLeadAt([mud], 500, 0), null, 'beyond the stroke the ground leads');
+  assert.equal(paintLeadAt([{ ...mud, strength: 0.3 }], 0, 0), null, 'a light stroke leaves the ground leading');
+  assert.equal(paintLeadAt([mud, { ...mud, id: 'paint.0002', erase: true }], 0, 0), null, 'an eraser gives the ground back');
+});
