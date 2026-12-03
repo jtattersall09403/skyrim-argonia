@@ -168,11 +168,14 @@ def zero_bounds(b: dict) -> bool:
 
 def real_bounds(bases: dict[str, dict]) -> dict[str, dict]:
     """The same bases, each with no extent of its own given its mesh's real one (seat.model_bounds), so every reader
-    of `bounds` (seating, footprints, the checks) sees the thing."""
+    of `bounds` (seating, footprints, the checks) sees the thing; a marker and an effect, which the game never shows
+    as a body, keep none."""
     from tools.places.seat import model_bounds
     out = {}
     for k, b in bases.items():
-        if b.get("model") and zero_bounds(b):
+        m = str(b.get("model") or "").lower().replace("\\", "/")
+        if m and zero_bounds(b) and "marker" not in m and "marker" not in str(b.get("edid") or "").lower() \
+                and not m.startswith("effects/"):
             mb = model_bounds(b)
             if mb and not zero_bounds({"bounds": mb}):
                 b = {**b, "bounds": [[round(float(v), 1) for v in c] for c in mb]}
