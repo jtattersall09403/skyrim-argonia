@@ -89,3 +89,13 @@ def test_survival_box_answered_no_before_the_save():
     box = src.index("[Kb]::Key(0x0F, $false)")             # Tab: the choice moved to No
     assert src.index('"~save ArgoniaStartProof`n"') > box
     assert src.index('Send-Text "`n"', box) < src.index('"~save ArgoniaStartProof`n"')
+
+
+def test_nothing_is_typed_at_a_main_menu_the_hand_plugin_reports():
+    # an Enter at the main menu is Continue, which loads the last save: with the hand plugin's state saying the player
+    # has no cell, the box is not answered and no save is typed
+    src = (Path(stack.__file__).with_name("stack.ps1")).read_text(encoding="utf-8")
+    gate = src.index("if ($atMenu) {")
+    assert src.index("$atMenu = -not") < gate < src.index("[Kb]::Key(0x0F, $false)")
+    bench = (Path(stack.__file__).with_name("bench_deploy.sh")).read_text()
+    assert "MAIN MENU still standing" in bench

@@ -484,7 +484,14 @@ public static class Kb {
         # typed; a second try types into the console left open, a third closes and opens it again (~~).
         $saveDirs = @("$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Saves", "$Profile\saves")
         $ess = $null
-        if (Get-Process SkyrimSE -EA SilentlyContinue) {
+        # With the hand plugin laid (a bench or a walk), its state says whether the coc took: at the main menu the
+        # player has no cell, and an Enter there is Continue, which loads the last save; nothing is typed then
+        $hs = Get-Item "$Root\logs\hand-state.json" -EA SilentlyContinue
+        $atMenu = $false
+        if ($hs -and ((Get-Date) - $hs.LastWriteTime).TotalSeconds -lt 10) {
+          $atMenu = -not ((Get-Content $hs.FullName -Raw | ConvertFrom-Json).cell) }
+        if ($atMenu) { "MAIN MENU still standing after coc $Coc (the hand plugin reports no cell): nothing typed" }
+        elseif (Get-Process SkyrimSE -EA SilentlyContinue) {
           [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle); Start-Sleep 1
           [Kb]::Key(0x0F, $false); Start-Sleep 1; Send-Text "`n"; Start-Sleep 2; 'survival box answered No (Tab, Enter)'
           foreach ($q in @("~save ArgoniaStartProof`n", "save ArgoniaStartProof`n", "~~save ArgoniaStartProof`n")) {

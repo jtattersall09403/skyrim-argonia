@@ -72,7 +72,7 @@ def ground_z(place: str, x: float, y: float) -> float | None:
     try:
         from tools.places import seat
         g = seat.ground_for(place)
-    except (OSError, ValueError, KeyError):
+    except (ImportError, OSError, ValueError, KeyError):   # no numpy here: the sky, as before
         return None
     if not g.has(x, y):
         return None
