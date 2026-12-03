@@ -284,8 +284,12 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
                     return None
                 mid = min(pts, key=lambda q: math.dist(q[:2], (x, y)))
                 blk = F.first_block(eye, mid)
+                if not blk:
+                    return ""
+                who = F.at(int((blk[0] - F.x0) // SF.CELL), int((blk[1] - F.y0) // SF.CELL), blk[2])
                 return (f"; the nearest line to it is first stopped at {round(blk[0])},{round(blk[1])} at "
-                        f"{blk[2] - F.ground(blk[0], blk[1]):.0f} units over the ground") if blk else ""
+                        f"{blk[2] - F.ground(blk[0], blk[1]):.0f} units over the ground"
+                        + (f" by {', '.join(str(w) for w in who)}" if who else " by the land"))
             far = [(st, SF.along(route, st * M)) for st in stations if st * M <= SF.length(route) + 1]
             if stations and not far:
                 out.append(f"A4 landmark: way {w['id']}'s route is shorter than its stations {list(stations)}")
