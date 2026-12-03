@@ -823,6 +823,32 @@ def door_pairs(ctx) -> dict[str, str]:
     return {r["fk"]: r["door"]["to_ref"] for r in mine(ctx)["refs"].values() if r.get("door")}
 
 
+def lock_list_problems(cell: dict, refs: dict, npcs: dict) -> list[str]:
+    """A room's Lock List as Skyrim keeps it (docs/research/skyrim/routines-and-locks.md): a public room has none; a
+    private room with an owner, a locked way-in door and people of the owner (its household or its shop's workers) has
+    one holding each of them, and its way-in doors are owned by the room's owner. A lock with no people is lock-only."""
+    name = cell.get("edid") or cell["fk"]
+    members = set(cell.get("lock_members") or [])
+    if cell.get("public"):
+        return [f"room {name}: public, yet it carries a Lock List {cell['lock_list']}"] if cell.get("lock_list") else []
+    owner = cell.get("owner")
+    if not owner:
+        return []
+    ways = [r for r in refs.values() if r.get("space") == cell["space"] and r.get("door")
+            and (refs.get(r["door"]["to_ref"]) or {}).get("space") == "exterior" and not (r.get("base_edid") or "").endswith("Marker")]
+    people = {fk for fk, n in npcs.items() if fk == owner or owner in (n.get("faction_keys") or [])}
+    bad = []
+    if any(r.get("lock") is not None for r in ways) and people and not cell.get("lock_list"):
+        bad.append(f"room {name}: locked and owned by {owner} with people of its own, but no Lock List: its door never relocks")
+    if cell.get("lock_list"):
+        if missing := sorted(people - members):
+            bad.append(f"room {name}: its Lock List lacks {', '.join(missing)} of its owner {owner}")
+        for r in ways:
+            if r.get("owner") != owner:
+                bad.append(f"room {name}: way-in door {r['fk']} owned by {r.get('owner') or 'nobody'}, not the room's owner {owner}")
+    return bad
+
+
 def check_doors(ctx) -> list[str]:
     m = mine(ctx)
     refs = {**{r["fk"]: r for r in ctx["dump"]["refs"]}}
@@ -845,6 +871,8 @@ def check_doors(ctx) -> list[str]:
         # a room is in the location of the ground it is entered from (Write.cs RoomLocations), as Skyrim's are
         if linked and c["fk"] in rooms and not c.get("location"):
             bad.append(f"room {c.get('edid') or c['fk']}: no location (no door from the ground leads to it)")
+        if c["fk"] in rooms and "public" in c:
+            bad += lock_list_problems(c, refs, m["npcs"])
     for r in m["refs"].values():
         d = r.get("door")
         if not d:

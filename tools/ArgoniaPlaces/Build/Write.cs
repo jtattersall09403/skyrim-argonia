@@ -241,6 +241,18 @@ static class Write
                 // a room's public flag as the plan sets it (a home or shop private, an inn or barracks public), as Skyrim's towns
                 if (I.TryGetProperty("public", out var pub) && pub.ValueKind is JsonValueKind.True or JsonValueKind.False)
                     cell.Flags = pub.GetBoolean() ? cell.Flags | Cell.Flag.PublicArea : cell.Flags & ~Cell.Flag.PublicArea;
+                // its Lock List (XILL) as the plan sets it: a form list of the actor bases whose leaving or sleeping relocks
+                // the room's owned doors (Skyrim.esm's WhiterunBelethorsGoodsFormList, RiverwoodAlvorsHouseLockList);
+                // a copied room keeps no source list
+                cell.LockList.Clear();
+                if (I.TryGetProperty("lock_list", out var ll) && ll.ValueKind == JsonValueKind.Object)
+                {
+                    var fl = new FormList(C.Fk(ll.GetProperty("fk").GetString()!), C.Rel) { EditorID = ll.GetProperty("edid").GetString() };
+                    foreach (var m in ll.GetProperty("members").EnumerateArray())
+                        fl.Items.Add(new FormLink<ISkyrimMajorRecordGetter>(ctx.Link(m.GetString()!)));
+                    mod.FormLists.Add(fl);
+                    cell.LockList.SetTo(fl.FormKey);
+                }
                 interiors[I.GetProperty("space").GetString()!] = cell;
                 AddInterior(mod, cell);
             }

@@ -409,6 +409,19 @@ def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict,
         I["public"] = room["kind"] == "public"
         lvl = None if I["space"] in unlocked else doors.level(room)
         holders = [h for h in room["holders"] if h in npc_of]
+        # a private room with people: its Lock List (every holder's actor base: the household of a home, the workers of
+        # a shop) and its way-in doors owned by the room's owner, as Skyrim.esm's (WhiterunBelethorsGoodsFormList on
+        # Belethor's shop, the inner door owned by WhiterunBelethorsGoodsFaction): the owner's work or eat package
+        # unlocks the owned doors, and they relock when the last one on the list leaves or sleeps. A public room has none.
+        I.pop("lock_list", None)
+        if room["kind"] != "public" and holders and I.get("owner"):
+            n = sum(1 for J in S.get("interiors") or [] if J.get("lock_list")) + 1
+            I["lock_list"] = {"fk": ids(f"flst:lock:{I['space']}"), "edid": f"ANP_{pid}_LockList{n:03d}",
+                              "members": [npc_of[h]["fk"] for h in holders]}
+            for d in doors.way_in(S["refs"], I["space"]):
+                if not d.get("owner"):
+                    d["owner"] = I["owner"]
+                d["persistent"] = True
         if lvl is None or not holders:
             continue
         for d in doors.way_in(S["refs"], I["space"]):

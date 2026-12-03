@@ -76,7 +76,11 @@ static class Dump
                 });
             }
             cellsOut.Add(new Dictionary<string, object?> { ["fk"] = C.Key(c.FormKey), ["edid"] = c.EditorID, ["space"] = space, ["grid"] = grid, ["override"] = c.FormKey.ModKey != me, ["navm"] = c.NavigationMeshes.Select(n => C.Key(n.FormKey)).ToList(),
-                ["location"] = c.Location.IsNull ? null : C.Key(c.Location.FormKey) });
+                ["location"] = c.Location.IsNull ? null : C.Key(c.Location.FormKey),
+                ["owner"] = c.Owner.IsNull ? null : C.Key(c.Owner.FormKey), ["public"] = (c.Flags & Cell.Flag.PublicArea) != 0,
+                ["lock_list"] = c.LockList.IsNull ? null : C.Key(c.LockList.FormKey),
+                ["lock_members"] = c.LockList.IsNull ? null : (mod.FormLists.FirstOrDefault(f => f.FormKey == c.LockList.FormKey)?.Items
+                    ?? (cache.TryResolve<IFormListGetter>(c.LockList.FormKey, out var lfl) ? lfl.Items : null))?.Select(i => C.Key(i.FormKey)).ToList() });
         }
         foreach (var ws in mod.Worldspaces)
         {
