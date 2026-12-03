@@ -2016,3 +2016,9 @@ The owner, in session: "with interiors and exteriors don't forget about windows!
   window is a lit pane in the wall, not the sky let in.
 - A house without a single opening is judged: a dwelling wants a window or a smoke hole unless its kind (a mud dome,
   a root cave) honestly has none.
+
+## 2026-12-03: hanging signs, the swaying option too
+
+"Yes please try that option too and compare" (the owner, in the session, on a sign that hangs from a fixing and
+sways as Skyrim's own signs do). Both are built: the still copy (on main) and a hinged copy made the way Skyrim's
+hanging signs are made; one sign of each stands at Jal-Veesa for a walk to capture, and he compares the two.

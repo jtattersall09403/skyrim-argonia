@@ -1,6 +1,10 @@
 {
- "_about": "Held models that a static of ours places and whose rigid body the game drops at cell load (a moving body on the clutter layer that no constraint holds): each is placed as its still copy, made on the machine with every body fixed (tools/newart/still.py; derived folder argonia-still, meshes/argonia/still/<held path>), never committed. `python -m tools.newart.still measure` lists any base of ours still missing here.",
+ "_about": "Held models that a static of ours places and whose rigid body the game drops at cell load (a moving body on the clutter layer that no constraint holds): each is placed as its still copy, made on the machine with every body fixed (tools/newart/still.py; derived folder argonia-still, meshes/argonia/still/<held path>), never committed. `python -m tools.newart.still measure` lists any base of ours still missing here. `replaces`: another plugin's base, set to stay, whose placed copies the place check finds hung inside one another (falls.py): every place's ref of it takes the static of ours (a pack static over its still copy, pack_statics.json) at the build.",
  "models": [
+  "argonia/argonianeggs/dragoneggs1.nif",
+  "argonia/argonianeggs/dragoneggs2.nif",
+  "argonia/argonianeggs/dragoneggs3.nif",
+  "argonia/argonianeggs/dragoneggs4.nif",
   "armor/argonianmercenary/bootsgo.nif",
   "armor/argonianmercenary/cuirassgo.nif",
   "armor/argonianmercenary/gauntletsgo.nif",
@@ -23,5 +27,44 @@
   "Stroti/Stilthouse/Meatloaf.nif",
   "Stroti/Stilthouse/PorkFillet.nif",
   "Stroti/Stilthouse/Steak.nif"
+ ],
+ "replaces": {
+  "King of the Murkmire.esp:1655EB": "ArgoniaOwn.esp:00C3DE",
+  "King of the Murkmire.esp:1655EC": "ArgoniaOwn.esp:00C3DF",
+  "King of the Murkmire.esp:1655ED": "ArgoniaOwn.esp:00C3E0",
+  "King of the Murkmire.esp:1655EF": "ArgoniaOwn.esp:00C3E1"
+ },
+ "_sway": "A held model listed in \"sway\" also gets a swaying copy (derived folder argonia-sway, meshes/argonia/sway/<held path>): its moving body hinged to a small fixed body as Skyrim's shop signs hang (tools/newart/still.py swaying). The rig is in the model's space and game units: pivot, axis (the hinge line), hang (from the pivot down the sign), wall (from the sign's back into what it hangs on, where the hidden fixing sits), limits (degrees about the axis; the turn towards the wall is left out, so a sign flat on a wall or back to back with its twin swings only outwards). A base of ours listed in \"sway_bases\" places the swaying copy; every other base the still one.",
+ "sway": {
+  "GV_Meshes/ArgonianNest/WallHanging01.nif": {
+   "pivot": [
+    0.0,
+    16.6,
+    27.2
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "hang": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "wall": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limits": [
+    -80.0,
+    0.0
+   ],
+   "radius": 1.0
+  }
+ },
+ "sway_bases": [
+  "ArgoniaOwn.esp:00D214"
  ]
 }

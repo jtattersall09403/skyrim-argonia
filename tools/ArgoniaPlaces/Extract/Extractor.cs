@@ -518,6 +518,7 @@ static class Extractor
             if ((raw & 0x800) != 0) flags.Add("initially_disabled");
             if ((raw & 0x8000) != 0) flags.Add("visible_when_distant");
             if ((raw & 0x10000) != 0) flags.Add("high_priority_lod");
+            if ((raw & 0x20000000) != 0) flags.Add("dont_havok_settle");
             if ((raw & 0x40000000) != 0) flags.Add("no_respawn");
             if ((raw & unchecked((int)0x80000000)) != 0) flags.Add("multibound");
             var row = new Dictionary<string, object?>

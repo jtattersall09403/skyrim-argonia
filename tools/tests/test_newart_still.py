@@ -33,8 +33,9 @@ def test_bethesdas_hinged_sign_and_statics_stay():
 
 
 def test_every_disc_sign_places_the_still_copy():
-    discs = [s for s in own_bases.SIGNS.values() if "WallHanging01" in s["model"] or "wallhanging01" in s["model"]]
-    assert discs and all(s["model"] == "argonia/still/" + DISC.lower() for s in discs)
+    discs = {k: s for k, s in own_bases.SIGNS.items() if "wallhanging01" in s["model"].lower()}
+    assert discs and all(s["model"] == ("argonia/sway/" if k in own_bases.SWAY_BASES else "argonia/still/") + DISC.lower()
+                         for k, s in discs.items())
 
 
 def test_no_base_of_ours_set_to_stay_falls():
@@ -46,14 +47,49 @@ def test_no_base_of_ours_set_to_stay_falls():
     assert [f"{r['edid']} {r['model']}" for r in rows if falls.moving(r["model"])] == []
 
 
-def test_a_place_check_names_a_falling_sign():
+SIGN = "clutter/signage/whiterun/signwralchemyshop01.nif"
+
+
+def test_bethesdas_sign_hangs_its_board_on_a_limited_hinge():
+    """The values the swaying copy follows, read from Skyrim's own sign."""
+    held = _held(SIGN)
+    board, bracket = sorted(still.bodies(held), key=lambda b: b.motion)
+    assert (board.layer, board.motion, board.quality, board.mass) == (4, 3, 4, 5.0)
+    assert (bracket.layer, bracket.motion, bracket.mass) == (1, still.FIXED, 0.0)
+    (c,) = still.constraints(held)
+    assert c["type"] == "bhkLimitedHingeConstraint" and c["bodies"] == [board.block, bracket.block]
+    assert [round(x, 4) for x in c["limits"]] == [-1.3963, 1.3963] and round(c["friction"], 3) == 0.01 and c["motor"] == 0
+    assert round(c["b"]["pivot"][1] * still.HAVOK, 1) == 59.8                 # the board's node, on the bracket's end
+
+
+def test_the_swaying_disc_is_hinged_to_a_hidden_fixing():
     held = _held(DISC)
-    bases = {"X:1": {"edid": "Disc", "type": "STAT", "model": "held.nif"},
-             "X:2": {"edid": "Copy", "type": "STAT", "model": "copy.nif"},
-             "X:3": {"edid": "Loose", "type": "MISC", "model": "held.nif"}}
-    files = {"held.nif": held, "copy.nif": still.fixed(held)}
-    falls._memo.clear()
-    refs = [{"id": "a", "base": "X:1"}, {"id": "b", "base": "X:2"}, {"id": "c", "base": "X:3"}]
-    got = falls.faults(refs, bases, files.get)
-    falls._memo.clear()
-    assert len(got) == 1 and got[0].startswith("a (Disc, STAT")
+    rig = still.rigs()[DISC]
+    copy = still.swaying(held, rig)
+    assert still.falls(copy) == []
+    sign, fixing = sorted(still.bodies(copy), key=lambda b: b.motion)
+    assert (sign.layer, sign.motion, sign.quality, sign.mass) == (4, 3, 4, 5.0)
+    assert (fixing.layer, fixing.motion, fixing.mass) == (1, still.FIXED, 0.0)
+    (c,) = still.constraints(copy)
+    assert c["type"] == "bhkLimitedHingeConstraint" and c["bodies"] == [sign.block, fixing.block]
+    assert c["a"] == c["b"] and [round(x * still.HAVOK, 1) for x in c["a"]["pivot"]] == rig["pivot"]
+    assert c["a"]["axis"] == tuple(rig["axis"]) and c["a"]["perp1"] == tuple(rig["hang"])
+    assert [round(x, 4) for x in c["limits"]] == [-1.3963, 0.0]               # never turns into the wall
+    # what is seen is unchanged; the sign's collision is the hull of what is seen, so it does not reach into the wall
+    from tools.navmesh.nif import Nif, collision
+    from tools.places.assets import nifglb
+    assert [s["name"] for s in nifglb.dump(copy)["shapes"]] == [s["name"] for s in nifglb.dump(held)["shapes"]]
+    n = Nif(copy)
+    assert n.types[0] == "BSFadeNode" and "NiNode" in n.types
+    v = collision(copy).tris.reshape(-1, 3)
+    behind = v[v[:, 2] < rig["pivot"][2] - 1]
+    assert len(behind) and behind[:, 2].max() < rig["pivot"][2] - 7            # only the fixing sits behind the disc
+    assert v[:, 2].min() > rig["pivot"][2] - 14
+
+
+def test_a_swaying_base_places_the_swaying_copy(monkeypatch):
+    key = next(k for k, s in own_bases.SIGNS.items() if "wallhanging01" in s["model"].lower())
+    monkeypatch.setattr(own_bases, "SWAY_BASES", {key})
+    assert own_bases.still_model(DISC, key) == "argonia/sway/" + DISC.lower()
+    assert own_bases.still_model(DISC, "ArgoniaOwn.esp:FFFFFF") == "argonia/still/" + DISC.lower()
+    assert still.sway_bases() == {"ArgoniaOwn.esp:00D214"}                   # the spell-seller's disc, for the comparison

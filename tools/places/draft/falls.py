@@ -1,12 +1,22 @@
-"""Nothing a place sets to stay put falls when its cell loads: a placed static, moveable static, furniture, container,
-door, light or plant whose model carries a moving body that no constraint ties to a fixed one (tools/newart/still.py)
-is dropped by the game at cell load, as Mud Mother Grove's woven disc fell under our trade signs. Loose things a player
-picks up (MISC, ingredients, potions, books, weapons) fall and settle by design and are not judged. `draft check` calls
-`own_faults` (the bases of ours, cured by their still copies); `python -m tools.places.draft.falls` counts every
-place's every placed base, another plugin's among them.
+"""Nothing a place sets to stay put falls when its cell loads.
 
-A base of ours with such a model is a fault in the base, whatever place sets it (the art tool's still copy is the
-cure, tools/newart/still.py); another plugin's base is the place's fault, cured by a still copy or another piece.
+The rule, from what the game showed (stills 584, 630, 631, 634 of 2026-12-03) and Bethesda's own placing: a moving
+body (tools/newart/still.py reads them) is simulated once its cell loads, whatever record places it, and so falls
+unless something holds it: a surface under it (King of the Murkmire's eggs, laid inside one another in their nests,
+stayed; a scroll on a table) or a model the engine drives itself, its BSXFlags Animated with controllers, whose body
+follows the animation (the torchbug lantern, an MSTT whose bugs fly: 147 hung in Helstrom, all hanging). The woven disc
+is neither: hung alone on a hut's wall (Jal-Veesa's spell seller) or back to back on a beam, it lay on the floor.
+A body hinged to a fixed one (Bethesda's swinging shop boards) or on a layer of fixed things is held (still.falls).
+
+A place's fault: a ref of a kind set to stay (STAYS) whose model carries a free moving body, not animated, with no
+piece and no ground within reach under its lowest point. Loose things a player picks up are not judged; whether they
+rest on something is the floater check's (`obvious`). `draft check` judges each space; `python -m
+tools.places.draft.falls` counts every place.
+
+The cure is the still copy (tools/newart/still.py): a static of ours over the held model with every body fixed
+(newworld/sources/own/still_models.json, tools/places/own_bases.py `still_model`); another plugin's base so placed is
+listed under the file's `replaces`, and the build sets a pack static of ours over its still copy in every ref of it
+(own_bases `STILL_REPLACES`).
 """
 from __future__ import annotations
 
@@ -15,8 +25,11 @@ from collections import Counter
 from pathlib import Path
 
 STAYS = {"STAT", "MSTT", "FURN", "CONT", "DOOR", "LIGH", "FLOR", "TREE"}
-FALLS = "carries a moving body that the game drops at cell load"
+FALLS = "carries a moving body with nothing under it, which the game drops at cell load"
+REACH = 8.0          # game units between a body's lowest point and what it rests on
+ANIMATED = 0x1       # BSXFlags: the model's own controllers move it
 _memo: dict[str, list] = {}
+_anim: dict[str, bool] = {}
 
 
 def _reader():
@@ -26,33 +39,78 @@ def _reader():
 
 
 def moving(model: str, read=None) -> list:
-    """The model's falling bodies ([] when it stays put, is unread, or is not of the SE layout)."""
+    """The model's free moving bodies that nothing in the model holds ([] when every body is held, the model is
+    animated, unread, or not of the SE layout)."""
     if model not in _memo:
         from tools.newart import still
         data = (read or _reader())(model)
         try:
-            _memo[model] = still.falls(data) if data else []
+            _memo[model] = still.falls(data) if data and not animated(data) else []
         except (ValueError, IndexError, KeyError, AttributeError):
             _memo[model] = []
     return _memo[model]
 
 
-def faults(refs: list[dict], bases: dict, read=None) -> list[str]:
-    out = []
-    for r in refs:
-        b = bases.get(r.get("base")) or {}
-        if r.get("removed") or b.get("type") not in STAYS or not b.get("model"):
+def animated(data: bytes) -> bool:
+    """BSXFlags says Animated and the model carries a controller: the engine drives its body."""
+    from tools.newart import still
+    import struct
+    n = still._nif(data)
+    bsx = [struct.unpack_from("<I", data, n.offsets[i] + 4)[0] for i, t in enumerate(n.types) if t == "BSXFlags"]
+    return bool(bsx and bsx[0] & ANIMATED) and any(t.endswith("Controller") for t in n.types)
+
+
+def _rests(pieces: list[dict], x: float, y: float, z: float, skip: str) -> bool:
+    """A surface of another piece within reach of z, at (x, y): a mesh top at the body's foot, not a wall rising past
+    it (a disc hung on a hut's wall has the wall's top far above it and nothing under it)."""
+    from tools.places import shape
+    from tools.places.look import geom as lg
+    for q in pieces:
+        if q["id"] == skip:
             continue
-        if moving(b["model"], read):
-            out.append(f"{r['id']} ({b.get('edid')}, {b['type']}, {b['model']}) {FALLS}")
+        lo, hi = lg.aabb(q)
+        if not (lo[0] - 1 <= x <= hi[0] + 1 and lo[1] - 1 <= y <= hi[1] + 1 and lo[2] - REACH <= z <= hi[2] + REACH):
+            continue
+        S = shape.posed(q)
+        for dx in (-shape.CELL, 0.0, shape.CELL):
+            for dy in (-shape.CELL, 0.0, shape.CELL):
+                for t in [S.at(x + dx, y + dy, "top")]:
+                    if t is not None and z - REACH <= t <= z + REACH:
+                        return True
+    return False
+
+
+def faults(refs: list[dict], bases: dict, read=None, ground=None) -> list[str]:
+    """Each ref set to stay whose free moving body has nothing under it. `ground`: the place's Ground (None indoors)."""
+    from tools.places.draft import obvious
+    from tools.places.look import geom as lg
+    from tools.places.own_bases import STILL_REPLACES
+    rows = [(r, bases.get(STILL_REPLACES.get(r.get("base"), r.get("base"))) or {}) for r in refs
+            if not r.get("removed") and "pos" in r]
+    pieces = [obvious.piece({**r, "base": "_"}, {"_": b}) for r, b in rows if b.get("model")]
+    pieces = [p for p in pieces if p.get("resolved")]
+    out = []
+    for r, b in rows:
+        if b.get("type") not in STAYS or not b.get("model") or not moving(b["model"], read):
+            continue
+        p = obvious.piece({**r, "base": "_"}, {"_": b})
+        lo, hi = lg.aabb(p)
+        x, y, z = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]
+        h = ground.height(x, y) if ground is not None else None
+        if (h is not None and h >= z - REACH) or _rests(pieces, x, y, z, r["id"]):
+            continue
+        out.append(f"{r['id']} ({b.get('edid')}, {b['type']}, {b['model']}) {FALLS}")
     return out
 
 
-def own_faults(refs: list[dict], read=None) -> list[str]:
-    """`faults` over the refs that set a base of ours, each judged as the code has it now (its still model)."""
+def bases_of(refs: list[dict]) -> dict:
     from tools.places import own_bases
-    mine = {b["key"]: b for b in own_bases.own_rows()}
-    return faults([r for r in refs if r.get("base") in mine], mine, read)
+    from tools.places.draft import io
+    keys = {r["base"] for r in refs if r.get("base")}
+    keys |= {own_bases.STILL_REPLACES[k] for k in keys if k in own_bases.STILL_REPLACES}
+    bases = io.catalogue_bases(keys)
+    bases.update({b["key"]: b for b in own_bases.own_rows() if b["key"] in keys})
+    return bases
 
 
 def place_refs(pdir: Path) -> list[dict]:
@@ -61,18 +119,24 @@ def place_refs(pdir: Path) -> list[dict]:
 
 
 def tally(places: Path | None = None) -> dict[str, Counter]:
-    """{place: Counter(model -> placed refs that fall)} over every place's every space."""
+    """{place: Counter(model -> placed refs that fall)} over every place's every space (a space's refs judged
+    against that space's own)."""
     from tools.places.draft import io
     places = places or io.PLACES
     out = {}
     for pdir in sorted(p for p in places.iterdir() if (p / "place.json").exists()):
-        refs = place_refs(pdir)
-        from tools.places import own_bases
-        bases = io.catalogue_bases({r["base"] for r in refs if r.get("base")})
-        bases.update({b["key"]: b for b in own_bases.own_rows() if b["key"] in bases})
         c = Counter()
-        for f in faults(refs, bases):
-            c[f.split(" (", 1)[1].rsplit(") ", 1)[0]] += 1
+        for f in sorted((pdir / "spaces").glob("*/refs.jsonl")):
+            refs = io.read_jsonl(f)
+            G = None
+            if f.parent.name == "exterior":
+                from tools.places.seat import ground_for
+                try:
+                    G = ground_for(pdir.name.split("@")[0])
+                except Exception:   # no ground built here: judged on the pieces alone
+                    G = None
+            for x in faults(refs, bases_of(refs), ground=G):
+                c[x.split(" (", 1)[1].split(") ", 1)[0]] += 1
         out[pdir.name] = c
     return out
 

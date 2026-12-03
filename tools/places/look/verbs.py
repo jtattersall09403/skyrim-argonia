@@ -18,7 +18,7 @@ from tools.places.look.scene import LOOK_OUT
 
 VIEWS = ("at", "orbit", "walk", "section", "overview", "along", "strip")
 PACE = 160.0   # a walk in a room ends this far short of its end, so its last frame shows where it arrived
-HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "op", "land", "paint")
+HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "flush", "op", "land", "paint")
 
 
 def _opts(args: list[str], flags: dict) -> tuple[list[str], dict]:
@@ -128,6 +128,8 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
     if verb == "playwalk":
         from tools.places.look import playwalk
         return playwalk.run(d, place, sess["strokes"], args, space)
+    if verb == "stand":
+        return stand(d.scene(place, sess["strokes"], space), args, space != "exterior")
     if verb == "measure":
         from tools.places.look import measure
         return measure.run(d.scene(place, sess["strokes"], space), place)
@@ -245,7 +247,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
     pos, o = _opts(args, {"from": True, "eye": False, "high": False, "top": False, "plain": False, "size": True,
                           "slab": True, "axis": False, "grass": False, "n": True, "helpers": False,
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
-                          "once": False, "grid": False, "distance": True, "stand": True, "face": True, "own-light": False,
+                          "once": False, "grid": False, "distance": True, "stand": True, "face": True, "own-light": False, "stand-report": False,
                           "no-plants": False, "stations": True, "no-grass": False, "no-inside": False,
                           "arrival": True})
     d.helpers = bool(o.get("helpers"))
@@ -323,18 +325,41 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             pt = [float(v) for v in str(o["stand"]).split(",")]
             if len(pt) not in (2, 3):
                 raise ValueError("--stand takes x,y or x,y,z")
-            c = framing.stand_camera(drawn(sc, bool(o.get("no-plants"))), None if inside else sc.ground, pt, th["lo"], th["hi"], w, h,
-                                     face=float(o["face"]) if o.get("face") is not None else None, eye_over=bool(o.get("eye")))
+            ps_, gr_ = drawn(sc, bool(o.get("no-plants"))), None if inside else sc.ground
+            moved = None
+            try:
+                c = framing.stand_camera(ps_, gr_, pt, th["lo"], th["hi"], w, h,
+                                         face=float(o["face"]) if o.get("face") is not None else None, eye_over=bool(o.get("eye")))
+            except ValueError as e:   # a blocked stand: the nearest free one offered, taken unless --stand-report
+                if len(pt) > 2:
+                    raise
+                got = framing.free_stand(ps_, gr_, (np.asarray(th["lo"], float) + np.asarray(th["hi"], float)) / 2, pt,
+                                         skip={p_["id"] for p_ in th["pieces"]})
+                if got is None:
+                    raise ValueError(f"{e}; no free stand within {framing.STAND_REACH:.0f} of it") from None
+                moved = {"from": pt, "to": got["stand"], "heading": got["heading"], "why": str(e)}
+                if o.get("stand-report"):
+                    raise ValueError(f"{e}; the nearest free stand is {','.join(f'{v:.0f}' for v in got['stand'][:2])} "
+                                     f"(eye {got['stand'][2]:.0f}), heading {got['heading']:.0f}: "
+                                     f"--stand {got['stand'][0]:.0f},{got['stand'][1]:.0f}") from None
+                c = framing.stand_camera(ps_, gr_, got["stand"][:2], th["lo"], th["hi"], w, h,
+                                         face=float(o["face"]) if o.get("face") is not None else None)
+                c["moved_stand"] = moved
             c |= {"grass": not o.get("no-grass"), "space": space}
             img, r = shot(c, th)
             sco = r.get("score") or {"capture": "good"}
             if not plain:
-                img, _ = draw.annotate(img, c, sc, th, faults, f"{th['name']} from {','.join(f'{v:.0f}' for v in c['pos'])}",
+                cap = f"{th['name']} from {','.join(f'{v:.0f}' for v in c['pos'])}"
+                if moved:
+                    cap += f" (STAND MOVED from {','.join(f'{v:.0f}' for v in moved['from'])}: {moved['why']})"
+                img, _ = draw.annotate(img, c, sc, th, faults, cap,
                                        grid=bool(o.get("grid")))
                 img = mark(img, sco)   # --plain: the stood view as the eye sees it; its verdict is in the JSON
             res = {"cam": c, "img": img}
             if not keep:
                 res = {"thing": th["name"], "kind": th["kind"], "stand": c["pos"], "stood_on": c["stood"]["on"], **sco}
+                if moved:
+                    res["moved_stand"] = moved
                 res["png"] = _save(img, _out(place, f"at-{_slug(th['name'])}-stand"), c)
                 if "ids_arr" in r:
                     save_ids(res["png"], [{"ids": r["ids_arr"], "table": r["table"], "id0": r["id0"]}])
@@ -1405,6 +1430,34 @@ def release(place: str, args: list[str], places=None) -> dict:
     return {"released": rid, "space": space}
 
 
+def stand(sc, args, inside: bool = False) -> dict:
+    """`stand --for <ref id, thing or x,y[,z]> [--from x,y[,z]]`: the nearest free stand (framing.free_stand) from
+    which the subject is in the open, searched out from --from (else from the subject's centre; its z the floor a
+    person walks at there, a deck's): position and heading."""
+    pos, o = _opts(args, {"for": True, "from": True, "no-plants": False})
+    want = o.get("for") or (pos[0] if pos else None)
+    if not want:
+        raise ValueError("stand --for <ref id, thing or x,y[,z]> [--from x,y]")
+    ps, gr = drawn(sc, bool(o.get("no-plants"))), None if inside else sc.ground
+    if "," in str(want):
+        v = [float(t) for t in str(want).split(",")]
+        if len(v) < 3:
+            z, _ = framing.stand_surface(ps, gr, v[0], v[1])
+            v.append((z or 0.0) + framing.STAND_EYE / 2)
+        subject, skip, name = np.asarray(v, float), set(), want
+    else:
+        th = sc.resolve(want)
+        subject = (np.asarray(th["lo"], float) + np.asarray(th["hi"], float)) / 2
+        skip, name = {p["id"] for p in th["pieces"]}, th["name"]
+    start = [float(t) for t in str(o["from"]).split(",")][:3] if o.get("from") else list(subject[:2])
+    got = framing.free_stand(ps, gr, subject, start, skip=skip)
+    if got is None:
+        raise ValueError(f"no free stand within {framing.STAND_REACH:.0f} of {','.join(f'{v:.0f}' for v in start)} "
+                         f"with {name} in the open")
+    return {"for": name, "subject": [round(float(v), 1) for v in subject], "from": start, **got,
+            "line": f"stand {got['stand'][0]:.0f},{got['stand'][1]:.0f} eye {got['stand'][2]:.0f} heading {got['heading']:.0f}"}
+
+
 # ---------- hands ----------
 def _rows(sc, th):
     rows = {r["id"]: r for r in sc.files["spaces"]["exterior"]["refs"]} if sc.space == "exterior" else sc.refs
@@ -1460,7 +1513,10 @@ def hand(sc, verb, args, sess) -> list[dict]:
 def _hand(sc, verb, args, sess) -> list[dict]:
     pos, o = _opts(args, {"until-feet-buried": False, "why": True, "piece": False, "rot": True, "above": True,
                           "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False, "level": True,
-                          "grade": False, "width": True, "shoulder": True, "ends": True, "on": True, "radius": True})
+                          "grade": False, "width": True, "shoulder": True, "ends": True, "on": True, "radius": True,
+                          "height": True, "roof": False, "sink": True, "roll": True, "face": True, "along": True})
+    if verb == "flush":
+        return _flush(sc, pos, o, sess)
     if verb == "steps":
         return _steps(sc, pos, o, sess)
     if verb == "place":
@@ -1859,6 +1915,51 @@ def _raw_ops(pos) -> list[dict]:
         if "op" not in op:
             raise ValueError(f"an op needs its kind: {op}")
         op.setdefault("call", "fault")
+    return ops
+
+
+def _flush(sc, pos, o, sess) -> list[dict]:
+    """`flush <base> <target> <heading deg | x,y[,z]> [--height h | --roof [--along d]] [--scale s] [--sink d]
+    [--roll deg] [--face +y|-y|+x|-x] --why "<why>"`: one piece set into the target's surface by its real triangles
+    (hands.flush), as one ref.add; the answer gives the hit point, the normal and what was struck."""
+    why = str(o.get("why") or "").strip()
+    if len(pos) < 3 or not why:
+        raise ValueError('flush <base> <target> <heading deg | x,y[,z]> [--height h | --roof] [--scale s] [--sink d] '
+                         '[--roll deg] [--face +y|-y|+x|-x] --why "<why it is here>"')
+    base, target, at = pos[0], pos[1], pos[2]
+    th = sc.resolve(target)
+    if len(th["pieces"]) != 1:
+        raise ValueError(f"{target} is {len(th['pieces'])} pieces: name the one ref the piece goes on")
+    face = str(o.get("face") or "+y")
+    if face not in hands.FACES:
+        raise ValueError(f"--face {face}: one of {', '.join(hands.FACES)}")
+    where = ("point", [float(v) for v in at.split(",")]) if "," in at else ("heading", float(at))
+    bases = getattr(sc, "bases", None)
+    if isinstance(bases, dict) and base not in bases:
+        from tools.places.look.scene import fill_from_catalogue
+        try:
+            fill_from_catalogue(bases, [base])
+        except Exception:  # noqa: BLE001 - no catalogue here: refused below
+            pass
+    b = ((bases or {}).get(base) or {}) if isinstance(bases, dict) else {}
+    from tools.places.look import rays
+    bt = rays.model_tris(b.get("model"))
+    if not len(bt):
+        raise ValueError(f"{base} has no model triangles to set (not in the catalogue, or its model unread)")
+    pieces = sc.everything() if hasattr(sc, "everything") else sc.pieces
+    got = hands.flush(th["pieces"][0], pieces, bt, where, height=None if o.get("height") is None else float(o["height"]),
+                      roof=bool(o.get("roof")), scale=float(o.get("scale") or 1), sink=float(o.get("sink") or 0),
+                      roll=float(o.get("roll") or 0), face=face, along=float(o.get("along") or 0))
+    model = str(b.get("model") or "").replace("\\", "/").lower()
+    own = "other" if model.startswith("effects/") or model.rsplit("/", 1)[-1].startswith("fx") else b.get("kind")
+    next_n(sc, sess, "FLUSH")
+    row = {"id": f"{sc.place_id}.LOOK{sess['n']:03d}FLUSH", "base": base, "kind": own or "static",
+           "pos": got["pos"], "rot": got["rot"], "scale": got["scale"], "layer": "place", "flags": [],
+           "seat": {"mode": "free", "dz": 0.0}, "why": why, "tier": "AGENT_INVENTED"}
+    from tools.places.light_pairs import light_row
+    lit = light_row(row, f"{row['id']}L", sc.space == "exterior")
+    ops = [{"op": "ref.add", "space": sc.space, "call": "fault", "ref": r} for r in [row] + ([lit] if lit else [])]
+    ops[0]["_flush"] = {k: got[k] for k in ("hit", "normal", "struck")}
     return ops
 
 

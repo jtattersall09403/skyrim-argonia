@@ -119,3 +119,49 @@ def test_settles_moves_go_into_the_look_session_numbered_after_the_hands_ops():
     sess = {"strokes": [[{"op": "ref.move", "id": "x", "n": 1}]], "n_op": 1}
     interiors.add_stroke(sess, [{"op": "ref.move", "id": "a"}, {"op": "ref.move", "id": "b"}])
     assert [o["n"] for s in sess["strokes"] for o in s] == [1, 2, 3] and sess["n_op"] == 3
+
+
+def test_a_mat_hung_on_a_wall_stays_and_the_same_mat_laid_flat_drops():
+    """Matkeepers' round mat and runner, hung on the back wall 130 up: a flat piece with its face upright against a
+    wall is hung there, never dropped; lying flat over the floor it drops."""
+    shape.register("test/st_mat_up.nif", *_solid(2, 40, 60))
+    shape.register("test/st_mat_flat.nif", *_solid(40, 40, 2))
+    room = [hall(), piece("hung", "mat_up", "static", S - 3, 0, 130, (2, 40), 60, "ALPAFurnRug02"),
+            piece("free", "mat_up", "static", 0, 0, 130, (2, 40), 60, "ALPAFurnRug01"),
+            piece("flat", "mat_flat", "static", 0, 150, 20, (40, 40), 2, "ALPAFurnRug01")]
+    got = settle.settle(room, ["hung", "free", "flat"])
+    assert one(got, "hung")["left"] and "wall" in one(got, "hung")["did"]
+    assert one(got, "free")["left"] and one(got, "free")["dz"] == 0     # upright and nothing under: hung all the same
+    assert one(got, "flat")["dz"] == pytest.approx(-20, abs=1.5)
+
+
+def test_a_pot_over_its_fire_is_left_and_the_fire_is_no_obstacle_to_it():
+    """Matkeepers' pot on its stand over the cooking fire, Raftwright's cauldron over the pitch fire: the fire bears
+    the pot, the pot is left as the hand set it, and the fire is never pushed out of its own pot."""
+    shape.register("test/st_fire.nif", *_solid(30, 30, 10))
+    shape.register("test/st_pot.nif", *_solid(15, 15, 40))
+    room = [hall(), piece("fire", "fire", "static", 0, 0, 0, (30, 30), 10, "Campfire01Burning"),
+            piece("pot", "pot", "furniture", 0, 0, 4, (15, 15), 40, "CraftingCookingPotSmArgonian")]
+    got = settle.settle(room, ["fire", "pot"])
+    assert one(got, "pot")["left"] and "cooks over fire" in one(got, "pot")["did"]
+    f = one(got, "fire")
+    assert (f["dx"], f["dy"]) == (0, 0) and not f["left"]
+    assert settle.bears(room[1], room[2])
+
+
+def test_a_lantern_on_a_table_stands_and_one_on_its_hook_hangs():
+    """Matkeepers' candle lantern on the sorting table is seated on it (and the table is never pushed out from under
+    it); the same lantern with no surface under its foot hangs and is left."""
+    shape.register("test/st_lantern.nif", *_solid(6, 6, 20))
+    room = [hall(), piece("table", "table", "furniture", 0, 0, 0, (60, 40), 75, "ALPAFurnTable03"),
+            piece("lamp", "lantern", "clutter", 0, 0, 80, (6, 6), 20, "CandleLanternwithCandle01"),
+            piece("hook", "lantern", "clutter", 150, 0, 200, (6, 6), 20, "CandleLanternwithCandle01")]
+    got = settle.settle(room, ["table", "lamp", "hook"])
+    assert one(got, "lamp")["on"] == "table" and one(got, "lamp")["dz"] == pytest.approx(-5, abs=1.5)
+    assert one(got, "hook")["left"] and "hangs" in one(got, "hook")["did"]
+    assert (one(got, "table")["dx"], one(got, "table")["dy"]) == (0, 0)
+
+
+def test_a_stroke_the_look_cannot_read_is_never_written():
+    from tools.places import interiors
+    assert "numbered" in interiors.unreadable("helstrom", [[{"op": "ref.move", "id": "x"}]])

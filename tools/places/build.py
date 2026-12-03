@@ -894,6 +894,14 @@ def collision_box(r: dict) -> list[float] | None:
     return [max(abs(float(v)), 0.5) for v in p["bounds"]]
 
 
+def dont_havok_settle(r: dict, flags) -> bool:
+    """The source ref's Don't Havok Settle, carried while the row keeps the source's base (a swapped-in piece is placed
+    as its own kind is): a flag list of the extractor's, or a copied cell's raw record flags."""
+    if isinstance(flags, int) or (isinstance(flags, str) and flags.isdigit()):
+        return bool(int(flags) & 0x20000000)
+    return "dont_havok_settle" in (flags or []) and not r.get("swapped_from")
+
+
 def norm_ref(r: dict) -> dict:
     r = dict(r)
     r.setdefault("rot", [0.0, 0.0, 0.0])
@@ -929,8 +937,8 @@ def source_cell(plugin: str, cell: str, tmp: Path) -> dict | None:
 
 
 def source_light_fields(source_id: str | None) -> dict[str, dict]:
-    """The source bundle's exterior refs' own light fields (a light's `light_data`, a window's `emittance`), by source
-    ref key with its base: an exterior row whose base is still the source's carries them into the build as a copied
+    """The source bundle's exterior refs' own light fields (a light's `light_data`, a window's `emittance`) and Don't
+    Havok Settle, by source ref key with its base: an exterior row whose base is still the source's carries them into the build as a copied
     interior ref does (the writer reads a row's own fields)."""
     if not source_id:
         return {}
@@ -939,8 +947,10 @@ def source_light_fields(source_id: str | None) -> dict[str, dict]:
     if not rows and (d / "refs.jsonl.gz").exists():
         import gzip
         rows = [json.loads(ln) for ln in gzip.open(d / "refs.jsonl.gz", "rt") if ln.strip()]
-    return {r["id"]: {"base": r.get("base"), **{k: r[k] for k in ("light_data", "emittance") if r.get(k) is not None}}
-            for r in rows if r.get("light_data") is not None or r.get("emittance") is not None}
+    return {r["id"]: {"base": r.get("base"), **{k: r[k] for k in ("light_data", "emittance") if r.get(k) is not None},
+                      **({"dont_havok_settle": True} if "dont_havok_settle" in (r.get("flags") or []) else {})}
+            for r in rows if r.get("light_data") is not None or r.get("emittance") is not None
+            or "dont_havok_settle" in (r.get("flags") or [])}
 
 
 def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: dict | None = None) -> dict:
@@ -964,7 +974,8 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
                 row = {**r, "fk": ids(f"ref:{r['id']}"), "space": "exterior", "cell": list(cell_of(*r["pos"][:2])),
                        "persistent": "persistent" in (r.get("flags") or []) or bool(r.get("persistent")),
                        "disabled": is_disabled(r),
-                       "visible_when_distant": "visible_when_distant" in (r.get("flags") or [])}  # a landmark: LOD from afar
+                       "visible_when_distant": "visible_when_distant" in (r.get("flags") or []),  # a landmark: LOD from afar
+                       "dont_havok_settle": r.get("dont_havok_settle") is True or dont_havok_settle(r, r.get("flags"))}
                 row.pop("flags", None)
                 refs.append(row)
                 by_our[r["id"]] = row
@@ -1031,7 +1042,8 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
                    "primitive": ch.get("primitive", r.get("primitive")),
                    "src_enable_parent": r.get("enable_parent"), "lock": ch.get("lock", r.get("lock")),
                    "owner": ch.get("owner"), "door": ch.get("door"), "seat": ch.get("seat"), "persistent": bool(r.get("persistent")),
-                   "disabled": is_disabled(ch) if "flags" in ch or "disabled" in ch else bool(int(r.get("flags") or 0) & 0x800)}
+                   "disabled": is_disabled(ch) if "flags" in ch or "disabled" in ch else bool(int(r.get("flags") or 0) & 0x800),
+                   "dont_havok_settle": "base" not in ch and dont_havok_settle(r, r.get("flags"))}
             row.update({"fk": ids(f"ref:{our_id}"), "space": sid})
             refs.append(row)
             by_our[our_id] = row

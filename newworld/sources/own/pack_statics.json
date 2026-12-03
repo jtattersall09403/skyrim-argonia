@@ -16599,5 +16599,77 @@
    ]
   ],
   "name": "Inn sign"
+ },
+ "ArgoniaOwn.esp:00C3DE": {
+  "edid": "ArgoniaStillEggBlack01",
+  "model": "argonia/argonianeggs/dragoneggs1.nif",
+  "pack": "king-of-the-murkmire",
+  "bounds": [
+   [
+    -12,
+    -15,
+    -12
+   ],
+   [
+    12,
+    16,
+    12
+   ]
+  ],
+  "name": null
+ },
+ "ArgoniaOwn.esp:00C3DF": {
+  "edid": "ArgoniaStillEggBlue01",
+  "model": "argonia/argonianeggs/dragoneggs4.nif",
+  "pack": "king-of-the-murkmire",
+  "bounds": [
+   [
+    -12,
+    -15,
+    -12
+   ],
+   [
+    12,
+    16,
+    12
+   ]
+  ],
+  "name": null
+ },
+ "ArgoniaOwn.esp:00C3E0": {
+  "edid": "ArgoniaStillEggBronze01",
+  "model": "argonia/argonianeggs/dragoneggs2.nif",
+  "pack": "king-of-the-murkmire",
+  "bounds": [
+   [
+    -12,
+    -15,
+    -12
+   ],
+   [
+    12,
+    16,
+    12
+   ]
+  ],
+  "name": null
+ },
+ "ArgoniaOwn.esp:00C3E1": {
+  "edid": "ArgoniaStillEggPale01",
+  "model": "argonia/argonianeggs/dragoneggs3.nif",
+  "pack": "king-of-the-murkmire",
+  "bounds": [
+   [
+    -12,
+    -15,
+    -12
+   ],
+   [
+    12,
+    16,
+    12
+   ]
+  ],
+  "name": null
  }
 }
