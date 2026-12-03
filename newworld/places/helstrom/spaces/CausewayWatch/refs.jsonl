@@ -15,5 +15,9 @@
 {"id":"helstrom.JCT1J34RSVNMHHNJ68PZYSP3ES","src":"King of the Murkmire.esp:78C3E9","removed":true}
 {"id":"helstrom.KFFTKPJ30GJBKY7T2KNA8DMP28","src":"King of the Murkmire.esp:78C3C0","removed":true}
 {"id":"helstrom.KN0BW99ZHF3C3FJ3KS34DY9Y2S","src":"King of the Murkmire.esp:78C428","removed":true}
+{"id":"helstrom.RP42144","base":"Valenwood.esp:227525","kind":"clutter","pos":[9056.0,-6100.0,5648.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a rack of the watch's spears and blades against the wall inside the door","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RP42145","base":"Valenwood.esp:227528","kind":"clutter","pos":[9060.0,-6175.0,5648.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a second rack, the night watch's arms","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RP42146","base":"Skyrim.esm:052FF5","kind":"furniture","pos":[9060.0,-6250.0,5648.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the day guard's place: leaning on the wall by the racks, facing the door","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RP42147","base":"Skyrim.esm:0CF2C3","kind":"building","pos":[9036.0,-6020.0,5770.0],"rot":[1.5708,4.71239,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the list of who may pass and on whose word, pinned on the wall inside the door","tier":"AGENT_INVENTED"}
 {"id":"helstrom.QBE7GS76AWX429J2K76A6D0Q9X","src":"King of the Murkmire.esp:78C421","removed":true}
 {"id":"helstrom.VYJ0PC6YVGR82X8A2SH11J01XM","src":"King of the Murkmire.esp:78C422","removed":true}
