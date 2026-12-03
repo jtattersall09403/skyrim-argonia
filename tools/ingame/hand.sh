@@ -5,6 +5,7 @@
 # game's state line beside it (<NNN>-<label>.json) and burnt into a caption strip under it (tools/ingame/state.py) (never
 # in the repo: decision 0003). HAND_PUT=1 sends hand.ps1 to the machine first (once per session).
 set -euo pipefail
+[ "${1:-}" = door ] && [ $# -ge 3 ] && [ "${2#-}" = "$2" ] && { shift; exec "$(dirname "$0")/door.sh" "$@"; }   # hand.sh door: a door used as a player does
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
 label=$1; shift
 # A person connected (Sunshine or DCV client), not the traffic test: this tool's own stills trip that.
