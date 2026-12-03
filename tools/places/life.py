@@ -66,14 +66,39 @@ def load(place_id: str, places: Path = PLACES, bases: dict | None = None) -> dic
                 r.setdefault("space", f.parent.name)
                 refs.append(r)
     from tools.places.draft import io
+    src = None
+    try:
+        src = io.load(f"src.{place['source_id']}")
+    except (OSError, KeyError, ValueError):          # no bundle on this machine: the place's own rows alone
+        pass
+    refs = _with_copied_rooms(pdir, refs, src)
     if bases is None:
         bases = {}
         try:
-            bases = io.place_bases(io.load(f"src.{place['source_id']}"), io.load(f"ground.{place_id}"), place)
-        except (OSError, KeyError, ValueError):      # no bundle on this machine: the catalogue alone
+            bases = io.place_bases(src, io.load(f"ground.{place_id}"), place)
+        except (OSError, KeyError, ValueError, AttributeError):   # no bundle on this machine: the catalogue alone
             pass
     bases = {**io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)), **bases}
     return {"id": place_id, "dir": pdir, "place": place, "folk": folk, "refs": refs, "bases": bases}
+
+
+def _with_copied_rooms(pdir: Path, refs: list[dict], src) -> list[dict]:
+    """The place's rows with each copied room's source pieces under them, as the build makes the room: a row of ours
+    names the source piece it replaces by `src` (or keeps its id), `removed` takes it out; people aside."""
+    if src is None:
+        return refs
+    from tools.places.draft import io
+    out = list(refs)
+    for sj in sorted((pdir / "spaces").glob("*/space.json")):
+        sid = sj.parent.name
+        if sid == "exterior":
+            continue
+        sp = io.copied_space(json.loads(sj.read_text()).get("copy_of") or "", src)
+        if sp is None:
+            continue
+        own = {r.get("src") or r["id"] for r in refs if r["space"] == sid}
+        out += [{**r, "space": sid} for r in sp.refs if r["id"] not in own and r.get("kind") != "actor"]
+    return out
 
 
 def _live(refs):

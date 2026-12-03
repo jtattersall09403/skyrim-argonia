@@ -124,6 +124,23 @@ def test_open_homes_by_kind():
     assert len(doors.open_homes(rooms, "town")) == 8
 
 
+def test_a_copied_room_counts_its_source_pieces(tmp_path):
+    """A copied room's chairs come from the source cell, not the place's rows: they count, less what a row removes."""
+    from types import SimpleNamespace
+    d = tmp_path / "x"
+    (d / "spaces" / "Hut").mkdir(parents=True)
+    (d / "spaces" / "Hut" / "space.json").write_text(json.dumps({"space_id": "Hut", "copy_of": "s/Hut"}))
+    (d / "spaces" / "Hut" / "refs.jsonl").write_text(json.dumps({"id": "x.1", "src": "s:2", "base": "b:bench",
+                                                                  "removed": True}) + "\n")
+    cell = SimpleNamespace(refs=[{"id": "s:1", "base": "b:bench", "kind": "furniture"},
+                                 {"id": "s:2", "base": "b:bench", "kind": "furniture"},
+                                 {"id": "s:3", "base": "b:roll", "kind": "actor"}])
+    src = SimpleNamespace(meta={"source_id": "s"}, spaces={"Hut": cell})
+    own = [{"id": "x.1", "src": "s:2", "base": "b:bench", "removed": True, "space": "Hut"}]
+    got = life._with_copied_rooms(d, own, src)
+    assert [r["id"] for r in life._live(got)] == ["s:1"] and got[-1]["space"] == "Hut"
+
+
 def test_check_runs_on_place_files(tmp_path):
     d = tmp_path / "x"
     (d / "spaces" / "exterior").mkdir(parents=True)
