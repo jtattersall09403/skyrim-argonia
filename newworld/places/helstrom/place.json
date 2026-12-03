@@ -1389,6 +1389,126 @@
     },
     "why": "the door of Wahzeel's and Nuxeeka's house on the East Causeway's street, on its building's own doorway, into its own room (#118)",
     "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "key": "RPOUTSD05",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -85530.25,
+     63660.92
+    ],
+    "rot_z": 4.60718,
+    "scale": 1.0,
+    "on": "helstrom.74HBCHK593YJEXTHC8W0RM2RFR",
+    "dz": -101.27,
+    "name": "Bakheel-Ne's House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior01",
+     "space": "HS05BakheelNe",
+     "arrival": [
+      -85420.9,
+      63672.5
+     ]
+    },
+    "why": "the door of Bakheel-Ne's House (Bakheel-Ne and Chuxee, from the design's shut houses), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD06",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -83233.92,
+     63430.83
+    ],
+    "rot_z": 4.60718,
+    "scale": 1.0,
+    "on": "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK",
+    "dz": -101.27,
+    "name": "Taxeel-Wan's House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior11",
+     "space": "HS06TaxeelWan",
+     "arrival": [
+      -83124.5,
+      63442.4
+     ]
+    },
+    "why": "the door of Taxeel-Wan's House (Taxeel-Wan and Nuxeeka, from the design's shut houses), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD10",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -75966.35,
+     76835.57
+    ],
+    "rot_z": 4.46559,
+    "scale": 0.9998,
+    "on": "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA",
+    "dz": -101.25,
+    "name": "Lieshu's House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior12",
+     "space": "HS10Lieshu",
+     "arrival": [
+      -75859.7,
+      76862.5
+     ]
+    },
+    "why": "the door of Lieshu's House (Lieshu and Ruxa-Neel, from the design's shut houses), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD14",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -79144.54,
+     73781.5
+    ],
+    "rot_z": 4.6068,
+    "scale": 1.0,
+    "on": "helstrom.KJ4DW42808037NNRSSCCQS2JRW",
+    "dz": -146.54,
+    "name": "Kuzuul-Se's House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior07",
+     "space": "HS14KuzuulSe",
+     "arrival": [
+      -79028.3,
+      73813.1
+     ]
+    },
+    "why": "the door of Kuzuul-Se's House (Kuzuul-Se and Lassi-Oom, from the design's shut houses), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD19",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -81805.52,
+     62213.83
+    ],
+    "rot_z": 2.72361,
+    "scale": 1.0,
+    "on": "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ",
+    "dz": -146.54,
+    "name": "Huzeel-Tan's House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior09",
+     "space": "HS19HuzeelTan",
+     "arrival": [
+      -81871.3,
+      62314.8
+     ]
+    },
+    "why": "the door of Huzeel-Tan's House (Huzeel-Tan and Eleexa-Bur, from the design's shut houses), in its building's own doorway, into its own room (#118)"
    }
   ],
   "replace": {
@@ -2267,32 +2387,8 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.SHUTDOOR14",
-     "helstrom.KJ4DW42808037NNRSSCCQS2JRW"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.SHUTDOOR03",
      "helstrom.60BWMK5FVCW8NSWAFMV341TESB"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR10",
-     "helstrom.CSC3NFXP3HAVHZ2ZA16D2RS0XT"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR10",
-     "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA"
     ],
     "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
    },
@@ -2347,34 +2443,10 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.SHUTDOOR05",
-     "helstrom.74HBCHK593YJEXTHC8W0RM2RFR"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR06",
-     "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.SHUTDOOR17",
      "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR"
     ],
     "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR19",
-     "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design"
    },
    {
     "check": "overlap",
