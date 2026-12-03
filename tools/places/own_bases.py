@@ -157,8 +157,8 @@ STATICS = {
 # alpha tested, so a mud texture whose alpha channel holds anything (the river muds) would cut the wall away: only
 # textures without alpha serve. Places use our key directly.
 MUD_CRACKED, MUD_WET = f"{PLUGIN}:000A20", f"{PLUGIN}:000A21"
-TEXTURE_SETS[MUD_CRACKED] = {"edid": "ArgoniaMudCracked", "diffuse": "textures/_resourcepack/landscape/desertcracked01_d.dds",
-                             "normal": "textures/_resourcepack/landscape/desertcracked01_n.dds"}
+TEXTURE_SETS[MUD_CRACKED] = {"edid": "ArgoniaMudCracked", "diffuse": "textures/_resourcepack/landscape/desertcracked02_d.dds",
+                             "normal": "textures/_resourcepack/landscape/desertcracked02_n.dds"}
 TEXTURE_SETS[MUD_WET] = {"edid": "ArgoniaMudWet", "diffuse": "textures/_resourcepack/landscape/marshmud01_d.dds",
                          "normal": "textures/_resourcepack/landscape/marshmud01_n.dds"}
 MUD_TOWER, MUD_TOWER_ENTRANCE = f"{PLUGIN}:000A22", f"{PLUGIN}:000A23"

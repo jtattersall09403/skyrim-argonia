@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261203T142521",
+ "place_id": "helstrom",
+ "name": "tower hangings",
+ "at": "2026-12-03T14:25:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK104PLACE",
+    "base": "King of the Murkmire.esp:0157EC",
+    "kind": "clutter",
+    "pos": [
+     -66418.0,
+     73653.0,
+     490.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61087
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: a Saxhleel tapestry hung on the drum by the door, toward the street",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T14:25:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK105PLACE",
+    "base": "King of the Murkmire.esp:0C1E5C",
+    "kind": "clutter",
+    "pos": [
+     -66213.0,
+     73408.0,
+     460.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.25664
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: a wall basket hung with feathers on the drum",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T14:25:21Z"
+  }
+ ]
+}
