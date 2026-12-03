@@ -1963,3 +1963,17 @@ The owner, in session:
 - The goal on #118 is the 55 points and also "the hand-driven agent walks for all of my outstanding checks as well
   (and anything that needs checking as a result of the work you're doing on the 55 things), reporting any issues,
   fixing, and looping until everything is complete."
+
+## 2026-12-03: what the walks teach goes into the place skills
+
+The owner, in session: "all of the feedback and improvements and fixes you figure out from doing all these walks
+should be used to improve the network/system of places building skills (can add more to it as well if sensible to
+do so) such that we maximise our chances of building future cities (and other place types) to a high standard first
+time, without having to go through tonnes of iterations like Helstrom has. Bear in mind that different cities may
+require different amounts of adaptation from the source place, Helstrom has required a *lot* as the source place
+wasn't very high quality, others may require relatively little."
+
+- Every fault class a walk finds, and its cure, is written into the place skill that owns it, as the clean recipe.
+- A new skill is added where no skill owns the work (the design of a city as a city in a game; the agent's walk of a
+  place in the game).
+- The recipes scale with the source: a place's plan judges its source's quality first and sizes the adaptation to it.
