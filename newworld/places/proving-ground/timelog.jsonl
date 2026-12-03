@@ -393,3 +393,4 @@
 {"t": "cmd", "place": "proving-ground", "verb": "ground-check", "sub": "", "kind": "other", "start": 1796319530.31, "end": 1796319530.34, "secs": 0.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796319313", "args": "proving-ground", "counts": {}}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796319581.11, "end": 1796319581.12, "secs": 0.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796319313", "args": "clearance proving-ground", "counts": {}}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796319610.77, "end": 1796319614.86, "secs": 4.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796319313", "args": "clearance proving-ground", "counts": {}}
+{"t": "pass", "at": 1796322730.02, "edge": "end", "what": "bring level after the 3 Dec world rebuild; refresh until green", "pass": "p1796319313"}

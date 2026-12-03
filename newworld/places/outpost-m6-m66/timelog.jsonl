@@ -377,3 +377,4 @@
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "ground-check", "sub": "", "kind": "other", "start": 1796319507.22, "end": 1796319507.27, "secs": 0.1, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796319313", "args": "outpost-m6-m66", "counts": {}}
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "draft", "sub": "", "kind": "editing", "start": 1796319580.95, "end": 1796319580.96, "secs": 0.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796319313", "args": "clearance outpost-m6-m66", "counts": {}}
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "draft", "sub": "", "kind": "editing", "start": 1796319604.96, "end": 1796319610.4, "secs": 5.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796319313", "args": "clearance outpost-m6-m66", "counts": {}}
+{"t": "pass", "at": 1796322729.97, "edge": "end", "what": "bring level after the 3 Dec world rebuild; refresh until green", "pass": "p1796319313"}
