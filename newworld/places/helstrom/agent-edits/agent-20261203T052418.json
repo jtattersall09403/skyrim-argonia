@@ -1,0 +1,510 @@
+{
+ "save_id": "agent-20261203T052418",
+ "place_id": "helstrom",
+ "name": "the Xanmeer Gate: braziers at its banner poles, the Xanmeer's ruined arch beside the road 60 m out; the East Causeway widened to 256",
+ "at": "2026-12-03T05:24:18Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "path.edit",
+   "path": {
+    "id": "helstrom.XRWZ1P8ET40TC4NQH6DAF7XYPB",
+    "kind": "street",
+    "name": "The East Causeway",
+    "width": 256.0,
+    "style": "street",
+    "points": [
+     [
+      -65615.9,
+      75087.9,
+      149.0
+     ],
+     [
+      -65018,
+      74436,
+      100.6
+     ],
+     [
+      -65068,
+      73986,
+      77.5
+     ],
+     [
+      -71040.0,
+      73996.7,
+      160.0
+     ],
+     [
+      -71296.0,
+      74059.6,
+      161.8
+     ],
+     [
+      -71808.0,
+      74287.6,
+      201.4
+     ],
+     [
+      -72512.0,
+      74819.6,
+      318.7
+     ],
+     [
+      -72832.0,
+      74918.6,
+      341.7
+     ],
+     [
+      -73022.8,
+      74891.2,
+      334.7
+     ],
+     [
+      -73544.4,
+      74701.0,
+      172.4
+     ],
+     [
+      -75200.0,
+      74585.3,
+      156.7
+     ],
+     [
+      -75391.5,
+      74499.8,
+      190.3
+     ],
+     [
+      -75577.4,
+      74356.8,
+      164.3
+     ],
+     [
+      -75918.0,
+      73936.0,
+      110.3
+     ],
+     [
+      -75918,
+      73936,
+      110.3
+     ],
+     [
+      -77618,
+      73936,
+      153.1
+     ],
+     [
+      -77618,
+      73936,
+      153.1
+     ],
+     [
+      -78528.0,
+      74437.1,
+      149.2
+     ],
+     [
+      -79360.0,
+      74559.1,
+      150.7
+     ],
+     [
+      -80128.0,
+      74969.7,
+      200.9
+     ],
+     [
+      -80640.0,
+      75001.1,
+      301.6
+     ],
+     [
+      -80959.1,
+      74921.2,
+      298.0
+     ],
+     [
+      -81524.9,
+      74421.8,
+      359.2
+     ],
+     [
+      -81984.0,
+      73792.0,
+      451.4
+     ],
+     [
+      -82072.0,
+      73904.0,
+      447.0
+     ]
+    ],
+    "laid": "laid by hand for owner #108 (2026-11-29): from the world road where it reaches the hub's markers, through Helstrom's road hub (roads 264, 265 and 271) west over the north-east domes' ground, over the rope bridge across the channel's arm, past house 53 to the Xanmeer Road at the Market Cave; routed over our ground off every footprint; widened to 256 as the East Causeway's way in from the road hub (helstrom-approaches way 3)"
+   },
+   "before": {
+    "id": "helstrom.XRWZ1P8ET40TC4NQH6DAF7XYPB",
+    "kind": "street",
+    "name": "The East Causeway",
+    "width": 160.0,
+    "style": "street",
+    "points": [
+     [
+      -65615.9,
+      75087.9,
+      149.0
+     ],
+     [
+      -65018,
+      74436,
+      100.6
+     ],
+     [
+      -65068,
+      73986,
+      77.5
+     ],
+     [
+      -71040.0,
+      73996.7,
+      160.0
+     ],
+     [
+      -71296.0,
+      74059.6,
+      161.8
+     ],
+     [
+      -71808.0,
+      74287.6,
+      201.4
+     ],
+     [
+      -72512.0,
+      74819.6,
+      318.7
+     ],
+     [
+      -72832.0,
+      74918.6,
+      341.7
+     ],
+     [
+      -73022.8,
+      74891.2,
+      334.7
+     ],
+     [
+      -73544.4,
+      74701.0,
+      172.4
+     ],
+     [
+      -75200.0,
+      74585.3,
+      156.7
+     ],
+     [
+      -75391.5,
+      74499.8,
+      190.3
+     ],
+     [
+      -75577.4,
+      74356.8,
+      164.3
+     ],
+     [
+      -75918.0,
+      73936.0,
+      110.3
+     ],
+     [
+      -75918,
+      73936,
+      110.3
+     ],
+     [
+      -77618,
+      73936,
+      153.1
+     ],
+     [
+      -77618,
+      73936,
+      153.1
+     ],
+     [
+      -78528.0,
+      74437.1,
+      149.2
+     ],
+     [
+      -79360.0,
+      74559.1,
+      150.7
+     ],
+     [
+      -80128.0,
+      74969.7,
+      200.9
+     ],
+     [
+      -80640.0,
+      75001.1,
+      301.6
+     ],
+     [
+      -80959.1,
+      74921.2,
+      298.0
+     ],
+     [
+      -81524.9,
+      74421.8,
+      359.2
+     ],
+     [
+      -81984.0,
+      73792.0,
+      451.4
+     ],
+     [
+      -82072.0,
+      73904.0,
+      447.0
+     ]
+    ],
+    "laid": "laid by hand for owner #108 (2026-11-29): from the world road where it reaches the hub's markers, through Helstrom's road hub (roads 264, 265 and 271) west over the north-east domes' ground, over the rope bridge across the channel's arm, past house 53 to the Xanmeer Road at the Market Cave; routed over our ground off every footprint"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T05:24:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANMEERGATEBRAZIERN",
+    "base": "XanmeerResources.esp:00002C",
+    "kind": "static",
+    "pos": [
+     -83432.7,
+     88912.9,
+     190.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a brazier at the Xanmeer Gate's banner pole, as at the South Gate: the gate is lit and marked (helstrom-approaches way 2)"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T05:24:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANMEERGATEBRAZIERS",
+    "base": "XanmeerResources.esp:00002C",
+    "kind": "static",
+    "pos": [
+     -83222.5,
+     88389.2,
+     184.7
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a brazier at the Xanmeer Gate's banner pole, as at the South Gate: the gate is lit and marked (helstrom-approaches way 2)"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-03T05:24:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANMEERRUINARCH",
+    "base": "King of the Murkmire.esp:04B5E6",
+    "kind": "static",
+    "pos": [
+     -78676.7,
+     89260.9,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.04359
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": -20.0
+    },
+    "why": "the Xanmeer's ruined arch beside the road 60 m out from the Xanmeer Gate: the road runs between the old city's fallen pieces before the gate (helstrom-approaches way 2)"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-03T05:24:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XANMEERRUINARCH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -78676.7,
+     89260.9,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.04359
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -79726.7,
+     89110.9,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.04359
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -20.0
+    }
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-03T05:24:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XANMEERRUINARCH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -79726.7,
+     89110.9,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.04359
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -79726.7,
+     89110.9,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.61439
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -20.0
+    }
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-03T05:24:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XANMEERRUINARCH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -79726.7,
+     89110.9,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.61439
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -79726.7,
+     88730.9,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.61439
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -20.0
+    }
+   },
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-03T05:24:18Z"
+  }
+ ]
+}

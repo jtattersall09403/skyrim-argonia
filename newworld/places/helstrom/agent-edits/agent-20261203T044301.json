@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T044301",
+ "place_id": "helstrom",
+ "name": "the forecourt cypress moved further off the line to the Hist",
+ "at": "2026-12-03T04:43:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.X0HQK8VJN8ZP37TG9SJGJ7S9VY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77377.9,
+     52155.73,
+     -256.7
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77677.9,
+     52855.73,
+     -256.7
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:43:01Z"
+  }
+ ]
+}
