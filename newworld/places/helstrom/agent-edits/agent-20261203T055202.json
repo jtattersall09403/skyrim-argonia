@@ -1,0 +1,7035 @@
+{
+ "save_id": "agent-20261203T055202",
+ "place_id": "helstrom",
+ "name": "the town scenes: each pair of speakers brought to the scene's spot at an hour they share; Wujeel's three at her yard",
+ "at": "2026-12-03T05:52:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B",
+    "name": "Jeelixus",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh North.esp:03E3F3",
+    "role": "resident",
+    "home": "01ArgonianHouseinside",
+    "bed": {
+     "space": "01ArgonianHouseinside",
+     "ref": "helstrom.LOOK654PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93014.8,
+      80250.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 23,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "ref": "helstrom.LOOK654PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64711.4,
+        56553.9
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-19 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64689.5,
+        56484.4
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-01 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 13,
+      "hours": 7,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B",
+    "name": "Jeelixus",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh North.esp:03E3F3",
+    "role": "resident",
+    "home": "01ArgonianHouseinside",
+    "bed": {
+     "space": "01ArgonianHouseinside",
+     "ref": "helstrom.LOOK654PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93014.8,
+      80250.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 23,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "ref": "helstrom.LOOK654PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.NJMSPRDE0S07463DPEQBAYTKY4",
+    "name": "Tsiraxi",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.6",
+     "relation": "partner"
+    },
+    "base_from": "King of the Murkmire.esp:85F91F",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.6",
+    "bed": {
+     "space": "01ArgonianHouseinside.6",
+     "ref": "helstrom.LOOK628SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -73282.2,
+      52843.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 2,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "ref": "helstrom.LOOK628SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -65086.5,
+        56435.6
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-01 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 13,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64720.3,
+        56568.9
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-08 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 14,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK211SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 15,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -65074.7,
+        56531.7
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-45 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 16,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK211SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 7,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.NJMSPRDE0S07463DPEQBAYTKY4",
+    "name": "Tsiraxi",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.6",
+     "relation": "partner"
+    },
+    "base_from": "King of the Murkmire.esp:85F91F",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.6",
+    "bed": {
+     "space": "01ArgonianHouseinside.6",
+     "ref": "helstrom.LOOK628SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -73282.2,
+      52843.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 2,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "ref": "helstrom.LOOK628SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 12,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK211SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 7,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT",
+    "name": "Neeshal",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh North.esp:03E3F6",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK510SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93938.8,
+      76182.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK510SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -67768.0,
+        53836.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-02 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68813.0,
+        51884.0,
+        178.0
+       ],
+       "radius": 256
+      },
+      "start": 10,
+      "hours": 1
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -67696.3,
+        53822.7
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-20 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 12,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK001PLACE",
+       "radius": 512
+      },
+      "start": 21,
+      "hours": 3
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT",
+    "name": "Neeshal",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh North.esp:03E3F6",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK510SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93938.8,
+      76182.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK510SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68813.0,
+        51884.0,
+        178.0
+       ],
+       "radius": 256
+      },
+      "start": 9,
+      "hours": 2
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK001PLACE",
+       "radius": 512
+      },
+      "start": 21,
+      "hours": 3
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+    "name": "Fuleeka",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.16",
+     "relation": "kin"
+    },
+    "base_from": "Here There Be Monsters - Curse of Cipactli.esp:1B0F91",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.16",
+    "bed": {
+     "space": "01ArgonianHouseinside.16",
+     "ref": "helstrom.LOOK647SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -86550.5,
+      73353.1
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "ref": "helstrom.LOOK647SWAP",
+       "radius": 128
+      },
+      "start": 23,
+      "hours": 6
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 5,
+      "hours": 3
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -67768.0,
+        53436.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-02 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -67479.0,
+        52497.0,
+        149.0
+       ],
+       "radius": 256
+      },
+      "start": 10,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES",
+       "radius": 512
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 21,
+      "hours": 2
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+    "name": "Fuleeka",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.16",
+     "relation": "kin"
+    },
+    "base_from": "Here There Be Monsters - Curse of Cipactli.esp:1B0F91",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.16",
+    "bed": {
+     "space": "01ArgonianHouseinside.16",
+     "ref": "helstrom.LOOK647SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -86550.5,
+      73353.1
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "ref": "helstrom.LOOK647SWAP",
+       "radius": 128
+      },
+      "start": 23,
+      "hours": 6
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 5,
+      "hours": 3
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -67479.0,
+        52497.0,
+        149.0
+       ],
+       "radius": 256
+      },
+      "start": 9,
+      "hours": 2
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES",
+       "radius": 512
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 21,
+      "hours": 2
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.GXND23X5N514GARXRSWJ4Y7QJ5",
+    "name": "Hazeeka",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.10",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D12EF",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.10",
+    "bed": {
+     "space": "01ArgonianHouseinside.10",
+     "ref": "helstrom.LOOK679PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74306.5,
+      64328.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 22,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "ref": "helstrom.LOOK679PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 5,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.2VKQBH026KFJQAYMM8MSN7GQKT",
+       "radius": 512
+      }
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68476.5,
+        52677.3
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-06 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68511.9,
+        52309.4
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-25 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 12,
+      "hours": 8,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.2VKQBH026KFJQAYMM8MSN7GQKT",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.GXND23X5N514GARXRSWJ4Y7QJ5",
+    "name": "Hazeeka",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.10",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D12EF",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.10",
+    "bed": {
+     "space": "01ArgonianHouseinside.10",
+     "ref": "helstrom.LOOK679PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74306.5,
+      64328.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 22,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "ref": "helstrom.LOOK679PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 5,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.2VKQBH026KFJQAYMM8MSN7GQKT",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.VT71KAR18C85YJV38BTMS9WE2X",
+    "name": "Xeeko-Dul",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.10",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:0A0878",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.10",
+    "bed": {
+     "space": "01ArgonianHouseinside.10",
+     "ref": "helstrom.LOOK677PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74306.5,
+      64328.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "ref": "helstrom.LOOK677PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68359.5,
+        52294.7
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-06 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 11,
+      "hours": 8,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK001PLACE",
+       "radius": 512
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.VT71KAR18C85YJV38BTMS9WE2X",
+    "name": "Xeeko-Dul",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.10",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:0A0878",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.10",
+    "bed": {
+     "space": "01ArgonianHouseinside.10",
+     "ref": "helstrom.LOOK677PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74306.5,
+      64328.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "ref": "helstrom.LOOK677PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK001PLACE",
+       "radius": 512
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.10",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.8MD2K0ANCPP0G310Z34MEHHEBM",
+    "name": "Veexa-Oon",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.12",
+     "relation": "kin"
+    },
+    "base_from": "Here There Be Monsters - Curse of Cipactli.esp:1B0F94",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.12",
+    "bed": {
+     "space": "01ArgonianHouseinside.12",
+     "ref": "helstrom.LOOK640SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -75106.2,
+      68761.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "ref": "helstrom.LOOK640SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68218.1,
+        52493.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-07 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68324.1,
+        52662.6
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-25 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68281.6,
+        52632.3
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-37 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 13,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.8MD2K0ANCPP0G310Z34MEHHEBM",
+    "name": "Veexa-Oon",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.12",
+     "relation": "kin"
+    },
+    "base_from": "Here There Be Monsters - Curse of Cipactli.esp:1B0F94",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.12",
+    "bed": {
+     "space": "01ArgonianHouseinside.12",
+     "ref": "helstrom.LOOK640SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -75106.2,
+      68761.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "ref": "helstrom.LOOK640SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1",
+    "name": "Yeelu",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.12",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:78C2C4",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.12",
+    "bed": {
+     "space": "01ArgonianHouseinside.12",
+     "ref": "helstrom.LOOK639SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -75106.2,
+      68761.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 22,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "ref": "helstrom.LOOK639SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -65055.7,
+        56351.1
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-08 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 14,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64969.3,
+        56642.7
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-44 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 15,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1",
+    "name": "Yeelu",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.12",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:78C2C4",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.12",
+    "bed": {
+     "space": "01ArgonianHouseinside.12",
+     "ref": "helstrom.LOOK639SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -75106.2,
+      68761.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 22,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "ref": "helstrom.LOOK639SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.C96468PJHSE2DMV1HV8BR6P8D1",
+    "name": "Opaxi",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.13",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:12746B",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.13",
+    "bed": {
+     "space": "01ArgonianHouseinside.13",
+     "ref": "helstrom.LOOK535SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -79832.3,
+      69960.8
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 1,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "ref": "helstrom.LOOK535SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK001PLACE",
+       "radius": 512
+      }
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -67967.5,
+        53622.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-11 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -67839.7,
+        53449.3
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-20 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 12,
+      "hours": 7,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK001PLACE",
+       "radius": 512
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.C96468PJHSE2DMV1HV8BR6P8D1",
+    "name": "Opaxi",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.13",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:12746B",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.13",
+    "bed": {
+     "space": "01ArgonianHouseinside.13",
+     "ref": "helstrom.LOOK535SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -79832.3,
+      69960.8
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 1,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "ref": "helstrom.LOOK535SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK001PLACE",
+       "radius": 512
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D",
+    "name": "Chuxee",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.15",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:4C5396",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.15",
+    "bed": {
+     "space": "01ArgonianHouseinside.15",
+     "ref": "helstrom.LOOK577SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85288.7,
+      72596.7
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 22,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "ref": "helstrom.LOOK577SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -67568.5,
+        53650.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-11 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 11,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68466.4,
+        52680.1
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-46 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 14,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D",
+    "name": "Chuxee",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.15",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:4C5396",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.15",
+    "bed": {
+     "space": "01ArgonianHouseinside.15",
+     "ref": "helstrom.LOOK577SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85288.7,
+      72596.7
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 22,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "ref": "helstrom.LOOK577SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD",
+    "name": "Teexu-Ri",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.14",
+     "relation": "kin"
+    },
+    "base_from": "Skyrim.esm:0B878C",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.14",
+    "bed": {
+     "space": "01ArgonianHouseinside.14",
+     "ref": "helstrom.LOOK685PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -83332.3,
+      73320.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 23,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "ref": "helstrom.LOOK685PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69739.1,
+        51553.5
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-12 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69954.1,
+        51704.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-30 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 12,
+      "hours": 7,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK218SWAP",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD",
+    "name": "Teexu-Ri",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.14",
+     "relation": "kin"
+    },
+    "base_from": "Skyrim.esm:0B878C",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.14",
+    "bed": {
+     "space": "01ArgonianHouseinside.14",
+     "ref": "helstrom.LOOK685PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -83332.3,
+      73320.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 23,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "ref": "helstrom.LOOK685PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK218SWAP",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD",
+    "name": "Rilsa-Wen",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.14",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:86F2D5",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.14",
+    "bed": {
+     "space": "01ArgonianHouseinside.14",
+     "ref": "helstrom.LOOK687PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -83332.3,
+      73320.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "ref": "helstrom.LOOK687PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69780.9,
+        51951.3
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-12 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 10,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK074PLACE",
+       "radius": 256
+      }
+     },
+     {
+      "start": 13,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68369.6,
+        52291.9
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-46 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 14,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK074PLACE",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK074PLACE",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD",
+    "name": "Rilsa-Wen",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.14",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:86F2D5",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.14",
+    "bed": {
+     "space": "01ArgonianHouseinside.14",
+     "ref": "helstrom.LOOK687PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -83332.3,
+      73320.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "ref": "helstrom.LOOK687PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK074PLACE",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.14",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK074PLACE",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.HD30TDCTDY5CBQWW164SXD9DA4",
+    "name": "Bakheel-Ne",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.15",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:127478",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.15",
+    "bed": {
+     "space": "01ArgonianHouseinside.15",
+     "ref": "helstrom.LOOK693PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85288.7,
+      72596.7
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 22,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "ref": "helstrom.LOOK693PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK219SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -65079.3,
+        56518.5
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-13 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 10,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK219SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 14,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64806.7,
+        56277.3
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-44 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 15,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64701.3,
+        56388.3
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-45 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 16,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK219SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.HD30TDCTDY5CBQWW164SXD9DA4",
+    "name": "Bakheel-Ne",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.15",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:127478",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.15",
+    "bed": {
+     "space": "01ArgonianHouseinside.15",
+     "ref": "helstrom.LOOK693PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85288.7,
+      72596.7
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 22,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "ref": "helstrom.LOOK693PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 12,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK219SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
+    "name": "Kuxeesh",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.9",
+     "relation": "head"
+    },
+    "base_from": "King of the Murkmire.esp:095FE1",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.9",
+    "bed": {
+     "space": "01ArgonianHouseinside.9",
+     "ref": "helstrom.LOOK633SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74216.2,
+      65751.6
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "ref": "helstrom.LOOK633SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 6
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 6,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z",
+       "radius": 512
+      },
+      "start": 7,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.JWKBZB6MTR6PR03S9HX0VHAKMW",
+       "radius": 256
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64696.7,
+        56401.5
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-13 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.JWKBZB6MTR6PR03S9HX0VHAKMW",
+       "radius": 256
+      },
+      "start": 10,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z",
+       "radius": 512
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 21,
+      "hours": 3
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
+    "name": "Kuxeesh",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.9",
+     "relation": "head"
+    },
+    "base_from": "King of the Murkmire.esp:095FE1",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.9",
+    "bed": {
+     "space": "01ArgonianHouseinside.9",
+     "ref": "helstrom.LOOK633SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74216.2,
+      65751.6
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "ref": "helstrom.LOOK633SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 6
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 6,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z",
+       "radius": 512
+      },
+      "start": 7,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.JWKBZB6MTR6PR03S9HX0VHAKMW",
+       "radius": 256
+      },
+      "start": 8,
+      "hours": 3
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z",
+       "radius": 512
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 21,
+      "hours": 3
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.D7F5JD4W07GZEZDYM8XD4CW34H",
+    "name": "Ruzeel-Ai",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.16",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:127473",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.16",
+    "bed": {
+     "space": "01ArgonianHouseinside.16",
+     "ref": "helstrom.LOOK646SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -86550.5,
+      73353.1
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "ref": "helstrom.LOOK646SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64762.1,
+        56508.4
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-15 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64526.4,
+        56655.6
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-38 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 13,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64739.4,
+        56357.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-41 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 14,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK210SWAP",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.D7F5JD4W07GZEZDYM8XD4CW34H",
+    "name": "Ruzeel-Ai",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.16",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:127473",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.16",
+    "bed": {
+     "space": "01ArgonianHouseinside.16",
+     "ref": "helstrom.LOOK646SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -86550.5,
+      73353.1
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "ref": "helstrom.LOOK646SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK210SWAP",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.2XGAS6151RPSP9V039WAPCAVWE",
+    "name": "Lieshu",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.4",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:1454F7",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.4",
+    "bed": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "helstrom.LOOK669PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -83219.9,
+      76742.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 1,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "helstrom.LOOK669PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64373.9,
+        56411.6
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-15 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 11,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.2XGAS6151RPSP9V039WAPCAVWE",
+    "name": "Lieshu",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.4",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:1454F7",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.4",
+    "bed": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "helstrom.LOOK669PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -83219.9,
+      76742.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 1,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "helstrom.LOOK669PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.YZJDRDTCVBY1H416H6H5M1WW9T",
+    "name": "Wethu-Zan",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.17",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:0CC278",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.17",
+    "bed": {
+     "space": "01ArgonianHouseinside.17",
+     "ref": "helstrom.LOOK690PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85889.7,
+      76745.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "ref": "helstrom.LOOK690PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64368.1,
+        56467.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-17 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64400.3,
+        56568.9
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-33 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 12,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK212SWAP",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.YZJDRDTCVBY1H416H6H5M1WW9T",
+    "name": "Wethu-Zan",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.17",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:0CC278",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.17",
+    "bed": {
+     "space": "01ArgonianHouseinside.17",
+     "ref": "helstrom.LOOK690PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85889.7,
+      76745.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "ref": "helstrom.LOOK690PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK212SWAP",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K",
+    "name": "Kuzuul-Se",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.17",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1274EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.17",
+    "bed": {
+     "space": "01ArgonianHouseinside.17",
+     "ref": "helstrom.LOOK651SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85889.7,
+      76745.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "ref": "helstrom.LOOK651SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64767.9,
+        56453.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-17 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 10,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K",
+    "name": "Kuzuul-Se",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.17",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1274EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.17",
+    "bed": {
+     "space": "01ArgonianHouseinside.17",
+     "ref": "helstrom.LOOK651SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85889.7,
+      76745.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "ref": "helstrom.LOOK651SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ",
+    "name": "Kehluk-Aa",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.13",
+     "relation": "head"
+    },
+    "base_from": "Black Marsh North.esp:03E3E9",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.13",
+    "bed": {
+     "space": "01ArgonianHouseinside.13",
+     "ref": "helstrom.LOOK534SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -79832.3,
+      69960.8
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "ref": "helstrom.LOOK534SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -65064.6,
+        56366.1
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-19 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -65016.6,
+        56306.8
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-23 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 12,
+      "hours": 8,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ",
+    "name": "Kehluk-Aa",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.13",
+     "relation": "head"
+    },
+    "base_from": "Black Marsh North.esp:03E3E9",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.13",
+    "bed": {
+     "space": "01ArgonianHouseinside.13",
+     "ref": "helstrom.LOOK534SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -79832.3,
+      69960.8
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "ref": "helstrom.LOOK534SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.13",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
+    "name": "Ekaneesh",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1CC150",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK510SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93938.8,
+      76182.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK510SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64629.8,
+        56429.8
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-22 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.2VKQBH026KFJQAYMM8MSN7GQKT",
+       "radius": 384
+      },
+      "start": 10,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ",
+       "radius": 512
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ",
+       "radius": 512
+      },
+      "start": 21,
+      "hours": 3
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
+    "name": "Ekaneesh",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1CC150",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK510SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93938.8,
+      76182.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK510SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.2VKQBH026KFJQAYMM8MSN7GQKT",
+       "radius": 384
+      },
+      "start": 9,
+      "hours": 2
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ",
+       "radius": 512
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ",
+       "radius": 512
+      },
+      "start": 21,
+      "hours": 3
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q",
+    "name": "Dasheel-Ko",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.17",
+     "relation": "head"
+    },
+    "base_from": "King of the Murkmire.esp:0A087C",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.17",
+    "bed": {
+     "space": "01ArgonianHouseinside.17",
+     "ref": "helstrom.LOOK649SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85889.7,
+      76745.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "ref": "helstrom.LOOK649SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK213SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64506.2,
+        56810.2
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-22 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 10,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK213SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q",
+    "name": "Dasheel-Ko",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.17",
+     "relation": "head"
+    },
+    "base_from": "King of the Murkmire.esp:0A087C",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.17",
+    "bed": {
+     "space": "01ArgonianHouseinside.17",
+     "ref": "helstrom.LOOK649SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85889.7,
+      76745.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "ref": "helstrom.LOOK649SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK213SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.TQRTJ0F942RQNR31D17MBB4J60",
+    "name": "Tsaxi-Rei",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.2",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1274EB",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.2",
+    "bed": {
+     "space": "01ArgonianHouseinside.2",
+     "ref": "helstrom.LOOK659PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -94789.9,
+      86298.3
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "ref": "helstrom.LOOK659PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK215SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64759.4,
+        56613.2
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-23 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 12,
+      "hours": 8,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK215SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.TQRTJ0F942RQNR31D17MBB4J60",
+    "name": "Tsaxi-Rei",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.2",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1274EB",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.2",
+    "bed": {
+     "space": "01ArgonianHouseinside.2",
+     "ref": "helstrom.LOOK659PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -94789.9,
+      86298.3
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "ref": "helstrom.LOOK659PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK215SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.70XB8VD8S4A3J2CHESHXF26B2C",
+    "name": "Nesh-Deeka",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.8",
+     "relation": "head"
+    },
+    "base_from": "Black Marsh.esm:1454E2",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.8",
+    "bed": {
+     "space": "01ArgonianHouseinside.8",
+     "ref": "helstrom.LOOK547SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "01ArgonianHouseinside.8",
+     "pos": [
+      -5900.0,
+      20380.0,
+      14765.0
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 23,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "ref": "helstrom.LOOK547SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69566.0,
+        51800.8
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-30 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69580.3,
+        51840.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-35 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK034PLACE",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.70XB8VD8S4A3J2CHESHXF26B2C",
+    "name": "Nesh-Deeka",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.8",
+     "relation": "head"
+    },
+    "base_from": "Black Marsh.esm:1454E2",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.8",
+    "bed": {
+     "space": "01ArgonianHouseinside.8",
+     "ref": "helstrom.LOOK547SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "01ArgonianHouseinside.8",
+     "pos": [
+      -5900.0,
+      20380.0,
+      14765.0
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 23,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "ref": "helstrom.LOOK547SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.8",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK034PLACE",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF",
+    "name": "Oleeka-Tsun",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.7",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:0A087A",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.7",
+    "bed": {
+     "space": "01ArgonianHouseinside.7",
+     "ref": "helstrom.LOOK517SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -70959.1,
+      54982.8
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "ref": "helstrom.LOOK517SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 11,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64735.7,
+        56351.1
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-33 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64609.6,
+        56264.4
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-38 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 13,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF",
+    "name": "Oleeka-Tsun",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.7",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:0A087A",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.7",
+    "bed": {
+     "space": "01ArgonianHouseinside.7",
+     "ref": "helstrom.LOOK517SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -70959.1,
+      54982.8
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "ref": "helstrom.LOOK517SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.1X5VCA76VVSKZ77C7XSYFY05YG",
+    "name": "Epeela",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.17",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.17",
+    "bed": {
+     "space": "01ArgonianHouseinside.17",
+     "ref": "helstrom.LOOK652SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85889.7,
+      76745.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "ref": "helstrom.LOOK652SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64560.3,
+        56601.2
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-34 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 10,
+      "hours": 8,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.1X5VCA76VVSKZ77C7XSYFY05YG",
+    "name": "Epeela",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.17",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.17",
+    "bed": {
+     "space": "01ArgonianHouseinside.17",
+     "ref": "helstrom.LOOK652SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85889.7,
+      76745.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "ref": "helstrom.LOOK652SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.17",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.27HEYZ8JQ16G29JJ49V6PW551Z",
+    "name": "Nuexa-Lei",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.2",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh North.esp:03E3E7",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.2",
+    "bed": {
+     "space": "01ArgonianHouseinside.2",
+     "ref": "helstrom.LOOK695SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -94789.9,
+      86298.3
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "ref": "helstrom.LOOK695SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64167.7,
+        56524.8
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-34 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 10,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.WY5Z0Z38ZC52P6PFFY7EBQ29JJ",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.27HEYZ8JQ16G29JJ49V6PW551Z",
+    "name": "Nuexa-Lei",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.2",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh North.esp:03E3E7",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.2",
+    "bed": {
+     "space": "01ArgonianHouseinside.2",
+     "ref": "helstrom.LOOK695SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -94789.9,
+      86298.3
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "ref": "helstrom.LOOK695SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.WY5Z0Z38ZC52P6PFFY7EBQ29JJ",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.BW3NCY7HAY3B814SESJG6NG0ZW",
+    "name": "Huzeel-Tan",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.9",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1E8",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.9",
+    "bed": {
+     "space": "01ArgonianHouseinside.9",
+     "ref": "helstrom.LOOK522SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74216.2,
+      65751.6
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "ref": "helstrom.LOOK522SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.2VKQBH026KFJQAYMM8MSN7GQKT",
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68554.4,
+        52339.7
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-37 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.2VKQBH026KFJQAYMM8MSN7GQKT",
+       "radius": 512
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.BW3NCY7HAY3B814SESJG6NG0ZW",
+    "name": "Huzeel-Tan",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.9",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1E8",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.9",
+    "bed": {
+     "space": "01ArgonianHouseinside.9",
+     "ref": "helstrom.LOOK522SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74216.2,
+      65751.6
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "ref": "helstrom.LOOK522SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.2VKQBH026KFJQAYMM8MSN7GQKT",
+       "radius": 512
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW",
+    "name": "Kassa-Weel",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.6",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:8A2FDD",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.6",
+    "bed": {
+     "space": "01ArgonianHouseinside.6",
+     "ref": "helstrom.LOOK675PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -73282.2,
+      52843.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 1,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "ref": "helstrom.LOOK675PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64396.6,
+        56563.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-41 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 14,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW",
+    "name": "Kassa-Weel",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.6",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:8A2FDD",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.6",
+    "bed": {
+     "space": "01ArgonianHouseinside.6",
+     "ref": "helstrom.LOOK675PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -73282.2,
+      52843.2
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 1,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "ref": "helstrom.LOOK675PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.6",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
+    "name": "Wujeel",
+    "base_from": "Black Marsh.esm:045E50",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.4",
+     "relation": "head"
+    },
+    "role": "apothecary",
+    "home": "01ArgonianHouseinside.4",
+    "bed": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "helstrom.LOOK512SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "King of the Murkmire.esp:4161B7",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 4,
+      "kind": "trader-apothecary",
+      "detail": "sap and herb seller"
+     },
+     {
+      "seq": 18,
+      "kind": "trainer",
+      "detail": "Journeyman Alchemy (the sap-seller)"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.vendor.04",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 5,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "helstrom.LOOK512SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 5,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69760.0,
+        51752.0
+       ],
+       "radius": 256
+      },
+      "why": "her yard station before the shop opens"
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "King of the Murkmire.esp:4161B7",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69760.0,
+        51752.0
+       ],
+       "radius": 256
+      },
+      "why": "her yard station after the shop shuts"
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 22,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
+    "name": "Wujeel",
+    "base_from": "Black Marsh.esm:045E50",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.4",
+     "relation": "head"
+    },
+    "role": "apothecary",
+    "home": "01ArgonianHouseinside.4",
+    "bed": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "helstrom.LOOK512SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "King of the Murkmire.esp:4161B7",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 4,
+      "kind": "trader-apothecary",
+      "detail": "sap and herb seller"
+     },
+     {
+      "seq": 18,
+      "kind": "trainer",
+      "detail": "Journeyman Alchemy (the sap-seller)"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.vendor.04",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "helstrom.LOOK512SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS",
+       "radius": 384
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "King of the Murkmire.esp:4161B7",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC",
+    "name": "Lumeexa",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.9",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:02A1EB",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.9",
+    "bed": {
+     "space": "01ArgonianHouseinside.9",
+     "ref": "helstrom.LOOK635SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74216.2,
+      65751.6
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 5,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "ref": "helstrom.LOOK635SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 5,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69660.0,
+        51832.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-21 plays at Wujeel's yard (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 7,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -68617.9,
+        52479.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-07 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69560.5,
+        51766.3
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-27 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 11,
+      "hours": 8,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK035PLACE",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC",
+    "name": "Lumeexa",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.9",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:02A1EB",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.9",
+    "bed": {
+     "space": "01ArgonianHouseinside.9",
+     "ref": "helstrom.LOOK635SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74216.2,
+      65751.6
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "ref": "helstrom.LOOK635SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK035PLACE",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.S0DK76G100XS52WQZDVVYBTVE2",
+    "name": "Tsoonu-Ba",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.12",
+     "relation": "kin"
+    },
+    "base_from": "Journey to Baan Malur.esp:0F2EDB",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.12",
+    "bed": {
+     "space": "01ArgonianHouseinside.12",
+     "ref": "helstrom.LOOK638SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -75106.2,
+      68761.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "ref": "helstrom.LOOK638SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69860.0,
+        51672.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-09 plays at Wujeel's yard (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69959.5,
+        51738.4
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-27 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 11,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK214SWAP",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.S0DK76G100XS52WQZDVVYBTVE2",
+    "name": "Tsoonu-Ba",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.12",
+     "relation": "kin"
+    },
+    "base_from": "Journey to Baan Malur.esp:0F2EDB",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.12",
+    "bed": {
+     "space": "01ArgonianHouseinside.12",
+     "ref": "helstrom.LOOK638SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -75106.2,
+      68761.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "ref": "helstrom.LOOK638SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.12",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK214SWAP",
+       "radius": 256
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.P47W625FPEBNNT468NCZNW8Q41",
+    "name": "Ajum-Teel",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.4",
+     "relation": "kin"
+    },
+    "base_from": "Here There Be Monsters - Curse of Cipactli.esp:1B0F90",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.4",
+    "bed": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "helstrom.LOOK666PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -83219.9,
+      76742.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "helstrom.LOOK666PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK217SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69939.8,
+        51664.7
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-35 plays here (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK217SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -69680.0,
+        51662.0
+       ],
+       "radius": 128
+      },
+      "why": "the town scene town-03 plays at Wujeel's yard (newworld/story/scenes/helstrom.yaml)"
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.P47W625FPEBNNT468NCZNW8Q41",
+    "name": "Ajum-Teel",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.4",
+     "relation": "kin"
+    },
+    "base_from": "Here There Be Monsters - Curse of Cipactli.esp:1B0F90",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.4",
+    "bed": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "helstrom.LOOK666PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -83219.9,
+      76742.0
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "helstrom.LOOK666PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK217SWAP",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-03T05:52:02Z"
+  }
+ ]
+}
