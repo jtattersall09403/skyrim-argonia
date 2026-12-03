@@ -27,16 +27,18 @@ if [ $new = 0 ]; then
   ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand --coc "$coc" | grep -E "OK|FAILED|STANDING|IN-WORLD|POPUP|CRASH" || true
 else
   ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand | grep -E "OK|FAILED|POPUP|CRASH" || true
-  # the main menu: NEW clicked where the 1920 by 1080 menu draws it (a key press can land on Continue, which loads the
-  # last save, and a loaded save refuses every engine save after it), "Start a new game?" yes; the race menu opens at
-  # once (no cart ride); Argonian is six entries up from the default; the name box takes key codes
-  hand ng-menu -Mouse "pick,${WALK_NEW_AT:-1798,790}" -Settle 3
-  hand ng-yes -Keys ENTER -Settle 20
-  hand ng-race -Keys 'UP,UP,UP,UP,UP,UP' -Settle 2
-  hand ng-done -Keys ENTER -Settle 2
+  # the main menu takes letter keys, never the arrows or the mouse: S moves from Continue to New (Enter on Continue
+  # loads the last save, and a loaded save refuses every engine save after it); Enter, then Enter for "Start a new
+  # game?"; the race menu opens at once (no cart ride) on Nord, and Argonian is six entries up (W); R is Done, Enter
+  # is Ok on "Finish and name your character?"; the name box takes key codes; Enter accepts and the game starts
+  hand ng-new -Keys S -Settle 2
+  hand ng-enter -Keys ENTER -Settle 2
+  hand ng-yes -Keys ENTER -Settle 25
+  hand ng-race -Keys 'W,W,W,W,W,W' -Settle 2
+  hand ng-done -Keys R -Settle 2
+  hand ng-ok -Keys ENTER -Settle 2
   hand ng-name -Type "$name" -Settle 1
-  hand ng-accept -Keys ENTER -Settle 2
-  hand ng-sure -Keys ENTER -Settle 30
+  hand ng-accept -Keys ENTER -Settle 10
 fi
 # the start leaves the console or a menu open (the start proof's typing): the console closed by its own key, a menu by
 # Tab (Escape would open the pause menu), until the plugin reports neither

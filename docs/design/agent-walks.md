@@ -33,14 +33,13 @@ The command refuses unless `infra/gpu-box/run.sh streaming` says `idle` or `stop
 3. It starts the New World card with the hand plugin laid (`stack.py menu --hand`) and keeps the game running.
 4. It enters the world. By default it types `coc <cell>` at the main menu, as the deploy's start check does. With
    `--new-game` it starts a real new game instead: New, then yes, then the race menu with Argonian chosen, then the
-   name. A new game starts at Ashgate Landing.
+   name. A new game starts at the start place, in the cell ArgoniaNWStart.
 5. It closes the console and any menu the start left open.
 6. It takes one still and prints its caption.
 
 The command only chains these existing actions. It drives no route and judges nothing.
 
-A walk needs a new game only when an item is about the start of the game. Otherwise `coc` is faster: about 6
-minutes from a stopped machine.
+A walk needs a new game only when an item is about the start of the game. Otherwise `coc` is faster.
 
 When the walk is done, stop the machine with `infra/gpu-box/run.sh stop`. It also stops itself when idle. Never
 switch off the idle-stop alarm.
@@ -82,7 +81,13 @@ game's state is written beside the still and burnt into a caption strip under it
   another point and takes a still. Take each look twice, from two angles.
 - **Set the hour**: `-Cmd 'hour=22' -Wait` sets the game's hour. Wait about 20 seconds and take the still again,
   because the sky changes slowly.
-- **Read a lock and an owner**: open the console, pick the door or chest with `-Mouse 'pick,x,y'`, then send
+- **Try a door, a person, a sign or a bed as a player would**: walk up to it with short steps (`-Keys 'W:0.3'`), and
+  turn by a small angle to aim the crosshair at it (`-Mouse '40,0'` turns a little right, `'-40,0'` a little left,
+  `'0,30'` a little down). The still is a grab of the screen, so it shows the game's prompt under the crosshair.
+  Read the prompt's words, for example "Open", "Locked (Expert)", "Requires Key", "Talk", the sign's name or
+  "Sleep". Then press the activate key (`-Keys E`) and take the still again. Say what happened: you went in (the
+  caption's cell changed), a conversation or a menu opened, or nothing changed.
+- **Read a lock and an owner**: this is a second source beside the try above, never a replacement for it. Open the console, pick the door or chest with `-Mouse 'pick,x,y'`, then send
   `-Cmd 'ref=selected' -Wait`. To read a thing whose form id you know, send `-Cmd 'ref=<hex id>'` instead. From then
   on every caption shows that thing's lock (unlocked, novice, apprentice, adept, expert, or "master or needs a key"),
   its owner, and the owner of the cell it stands in.
