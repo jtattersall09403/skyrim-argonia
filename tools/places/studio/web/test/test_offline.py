@@ -22,6 +22,8 @@ from pathlib import Path
 
 import pytest
 
+from tools.browser_slots import browser_slot
+
 pw = pytest.importorskip("playwright.sync_api")
 WEB = Path(__file__).resolve().parents[1]
 REPO = WEB.parents[3]
@@ -107,7 +109,7 @@ def server():
 
 @pytest.fixture(scope="module")
 def browser():
-    with pw.sync_playwright() as p:
+    with browser_slot("studio browser test"), pw.sync_playwright() as p:
         try:
             b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         except Exception as e:  # noqa: BLE001

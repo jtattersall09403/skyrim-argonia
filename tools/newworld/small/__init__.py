@@ -20,6 +20,7 @@ province's connectivity, and every rule on ground the block does not hold.
 from __future__ import annotations
 
 import builtins
+import contextlib
 import dataclasses
 import hashlib
 import importlib
@@ -34,6 +35,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 REAL = REPO / "out" / "newworld"
 REAL_DB = REPO / "newworld/story/data/db"
+MENU_DIR = REPO / "newworld/sources/travel"      # the travel menu a rehearsal writes under out/newworld-small/travel, never here
 ROOT = REPO / "out" / "newworld-small"
 PLUGIN = "out/newworld-small/plugin"
 from tools.newworld import frame as _frame  # noqa: E402
@@ -51,7 +53,7 @@ PLAN_HOLDS = {"tree": 50, "own": 5, "object": 3, "lodmodel": 1, "none": 50}
 START_PLACE = "tenmal"           # the block's place: the start marker's anchor here (the world's own is far outside)
 # what a tool holds of the whole province, set to the block's while it runs here: the start marker's place, and the
 # walk checks' anchors (each a spot of the province: none lies in the block)
-PATCHES = {"START_PLACE": START_PLACE, "WALK": []}
+PATCHES = {"START_PLACE": START_PLACE, "WALK": [], "PROVING_GROUND": None}
 PLAY_ESM, PLAY_WORLD = "ArgoniaSmallWorld.esm", "ArgoniaSmallWorld"     # the world's name, letter for letter as long
 REAL_ESM, REAL_WORLD = "ArgoniaNewWorld.esm", "ArgoniaBlackMarsh"
 # the rebuild's stages that run on the block, and the read-back's groups that judge a block's file
@@ -174,24 +176,41 @@ def cut(src: Path, dst: Path = ROOT, block=BLOCK) -> dict:
 
 # ---- a stage tool on the block ------------------------------------------------------------------------------------
 
-def reroot(root: Path = ROOT, real: Path = REAL, db: Path = REAL_DB) -> int:
+def reroot(root: Path = ROOT, real: Path = REAL, db: Path = REAL_DB, undo: list | None = None) -> int:
     """Every path a loaded tool keeps under out/newworld, pointed at the same place under the small world; the
-    world's tables at the small world's own (the block's places); the start place at the block's."""
+    world's tables at the small world's own (the block's places); the start place at the block's. `undo`, when
+    given, collects (module, name, old value) of each change so `rerooted` can put it back."""
     n = 0
+
+    def put(mod, attr, v):
+        if undo is not None:
+            undo.append((mod, attr, getattr(mod, attr)))
+        setattr(mod, attr, v)
     for name, mod in list(sys.modules.items()):
         if mod is None or not name.startswith("tools.") or name.startswith("tools.newworld.small"):
             continue
         for attr, v in PATCHES.items():
             if attr in vars(mod) and (attr != "WALK" or name == "tools.newworld.teleports"):
-                setattr(mod, attr, v)
+                put(mod, attr, v)
         for attr, v in list(vars(mod).items()):
             if not isinstance(v, Path):
                 continue
-            for old, new in ((real, root), (db, root / "db")):
+            for old, new in ((real, root), (db, root / "db"), (MENU_DIR, root / "travel")):
                 if v == old or old in v.parents:
-                    setattr(mod, attr, new / v.relative_to(old))
+                    put(mod, attr, new / v.relative_to(old))
                     n += 1
     return n
+
+
+@contextlib.contextmanager
+def rerooted(root: Path = ROOT, real: Path = REAL, db: Path = REAL_DB):
+    """`reroot` for the length of a with-block (a test, a caller in the same process): every change is put back after."""
+    undo: list = []
+    try:
+        yield reroot(root, real, db, undo)
+    finally:
+        for mod, attr, v in reversed(undo):
+            setattr(mod, attr, v)
 
 
 def hook(root: Path = ROOT) -> None:
@@ -358,7 +377,7 @@ def plan_holds(root: Path = ROOT) -> int:
 
 def _spec(s: str) -> str:
     return (s.replace(f"src:{_rb().EDITS_FILE}", f"out:{EDITS[4:]}").replace(f"src:{_rb().GROUND_PATCHES}", f"out:{GROUND_PATCHES[4:]}")
-            .replace("out:newworld/", "out:newworld-small/"))
+            .replace("src:newworld/sources/travel/", "out:newworld-small/travel/").replace("out:newworld/", "out:newworld-small/"))
 
 
 def stages(src: Path) -> tuple:
@@ -406,7 +425,7 @@ def stages(src: Path) -> tuple:
             s, cmds=tuple(cmd(c) for c in cmds), checks=tuple(cmd(c) for c in checks),
             reads=tuple(_spec(r) for r in reads),
             check_reads=tuple(_spec(r) for r in s.check_reads), writes=tuple(_spec(w) for w in s.writes),
-            agree=tuple((_spec(a), _spec(b), how) for a, b, how in s.agree),
+            adds=tuple(_spec(a) for a in s.adds),            agree=tuple((_spec(a), _spec(b), how) for a, b, how in s.agree),
             after=tuple(a for a in s.after if a in STAGES), proof=(), base=False))
     return tuple(out)
 

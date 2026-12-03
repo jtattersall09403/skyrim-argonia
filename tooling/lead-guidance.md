@@ -36,7 +36,10 @@ what the owner would say in the first three seconds), then by the questions of t
 [reviewer's sheet](../docs/design/reviewers-sheet.md) for what it shows, its first table first (what a studio still
 cannot show, and how to tell the viewer from a fault). The lead reads it tile by tile as the skill says (six enlarged tiles, a list of every thing in each and what it
 rests on), never whole only, and never sends the owner a still it has not read that way with its faults already
-sent back to the lane. Only then is it read against the brief. A fault is never excused as a test's leftover or
+sent back to the lane. The stills of a room or a place first go to an `inspector` agent, whose table per tile (thing, what it rests on,
+fault) comes back with them; the lead checks those tables against the tiles themselves, opening the tiles where a
+table says a support was not seen or a row looks too easy, and sends the owner nothing that has not passed through
+the inspector and this check. Only then is it read against the brief. A fault is never excused as a test's leftover or
 a tool's artefact without proof. A lane's explanation
 of an oddity ("the shell's own plaster") is a claim to be checked, never an answer. Praise is given for what was
 looked at, named; "reads well" with no particulars is not a judgement. Each still that will stand behind a report

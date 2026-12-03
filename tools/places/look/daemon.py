@@ -252,8 +252,10 @@ class Daemon:
             if self.place == place:
                 self.place = None
             self.stamps = {**getattr(self, "stamps", {}), place: stamp}
+        from tools.browser_slots import browser_slot
         from tools.places.look import verbs
-        out = verbs.run(self, place, sess, verb, args)
+        with browser_slot(f"look {place} {verb}"):   # at most a few software-rendered browsers work at once
+            out = verbs.run(self, place, sess, verb, args)
         out["ms"] = round((time.time() - t0) * 1000)
         if uncommitted(place):
             out["warning"] = ("the place files differ from the committed ones: the pictures draw what is committed, the "

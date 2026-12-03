@@ -112,6 +112,7 @@ static class NewWorld
         "worldspaces" => NewWorldWorldspaces.Run(a[1..]),
         "travel" => NewWorldTravel.Try(a[1], a[2], a.Length > 3 ? a[3] : null),
         "pluginpath" => PrintPath(ForeignCopy.PluginPath(a[1], a[2])),
+        "addon-selftest" => ForeignCopy.AddonSelfTest(),
         _ => throw new ArgumentException("newworld write|check"),
     };
 

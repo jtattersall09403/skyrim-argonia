@@ -19,7 +19,7 @@ def test_questcheck_selftest():
         "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
         "DOTNET_NOLOGO": "1",
     }
-    out = REPO / "out" / "tools" / "ArgoniaPlugin"
+    out = REPO / "build" / "tests" / "ArgoniaPlugin"
     build = subprocess.run(
         ["dotnet", "build", "-c", "Release", "-o", str(out), "tools/ArgoniaPlugin"],
         cwd=REPO,

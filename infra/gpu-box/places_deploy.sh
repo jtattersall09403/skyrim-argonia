@@ -25,15 +25,13 @@ sys.path.insert(0, "")
 from pathlib import Path
 esm, esp = Path(sys.argv[1]), Path(sys.argv[2])
 b = json.loads((esp.parent / "build.json").read_text())
-bad = []
-from tools.places import worldparts
+from tools.places import refresh, worldparts
+bad = refresh.deploy_faults(esp.parent.parent)   # a check of exactly this plugin, nothing else (owed or not)
 for pid in sorted(b.get("places") or {}):
     bad += [f"{pid}: {w}" for w in worldparts.stale(pid, esm.resolve())]
     c = Path("out/places/shards") / pid / "check.json"
     r = json.loads(c.read_text()) if c.exists() else {}
-    if r.get("esp_sha256") != b.get("esp_sha256"):
-        bad.append(f"{pid}: its check did not read this build: python -m tools.places check {pid}")
-    else:
+    if r.get("esp_sha256") == b.get("esp_sha256"):
         red = [f"{k} {v['n']}" for k, v in sorted(r["results"].items()) if not v["ok"]]
         print(f"{pid}: {len(r['results']) - len(red)}/{len(r['results'])} checks green" + (f" (red: {', '.join(red)})" if red else ""))
 if bad:

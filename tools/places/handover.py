@@ -101,7 +101,19 @@ def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, s
             return k, True, ("built check current: a check built from these same files (by content) stands, though "
                              "another tree built the place since")
     return report, False, (f"built check NOT CURRENT: {'; '.join(why[:8])}{f' (and {len(why) - 8} more)' if len(why) > 8 else ''}: "
-                           f"build and check again, or the consistency stage refuses the landing")
+                           f"build and check again (`python -m tools.places refresh {pid}`)")
+
+
+def code_only_stale(report: dict | None, root: Path, out: Path, pid: str) -> bool:
+    """True when the built check is stale only because code or shared records changed (check.CODE_ONLY): every file of
+    the place itself is as it was checked. Such a check is owed a refresh (`python -m tools.places refresh`), not
+    failed; the deploy still refuses any check that did not read the exact plugin it sends."""
+    from tools.places import check as C
+    stamp = (report or {}).get("stamp")
+    if not stamp:
+        return False
+    why = C.stamp_stale(stamp, root / "newworld/places" / pid, out / "places/shards" / pid)
+    return bool(why) and all(w in C.CODE_ONLY for w in why)
 
 
 def built_check_current(root: Path, out: Path, pid: str) -> tuple[bool, str]:

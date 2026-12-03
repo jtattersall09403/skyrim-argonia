@@ -40,7 +40,8 @@ ROW_CHARS = 96        # characters of one page's row of buttons, BUTTON_COST add
 BUTTON_COST = 4
 TEXT_LINES = 10       # lines of a page's text (its name and the descriptions)
 MORE, BACK = "More...", "Back"
-PROVING_GROUND = "ANWProvingGround"   # the proving ground's cell (place proving-ground), a root button of its own
+PROVING_GROUND = "ANWProvingGround"   # the proving ground's cell (place proving-ground), a root button of its own;
+#                                       None on the small test world, whose block has no such place (tools/newworld/small)
 # the walk checks' own short labels, by teleport (tools/newworld/teleports.py WALK and SPOTS); others are cut by short()
 SHORT = {
     "ANWSpotD1CapePercar": "D1 Cape Percar", "ANWSpotD5Murkwood": "D5 Murkwood", "ANWSpotFreshWater": "Fresh water",
@@ -153,13 +154,14 @@ def generate(plugin: Path, tele: list[dict] | None = None) -> dict:
             *isle_root,
             {"label": "Waters", "page": "walk"},
             {"label": "Walk spots", "page": "spots"},
-            {"label": "Proving ground", "cell": PROVING_GROUND}]
+            *([{"label": "Proving ground", "cell": PROVING_GROUND}] if PROVING_GROUND else [])]
     pages["root"] = {"title": "Argonia Travel\nThe start: where a new game of the new world begins\n"
                               "Places: every place, by region\n"
                               + "".join(f"{b['label']}: its own worldspace, by boat in the game\n" for b in isle_root)
                               + "Waters: the walk checks' waters\n"
-                              "Walk spots: the walk checks' spots\n"
-                              "Proving ground: the quest blocks' stations (docs/design/block-test.md)", "buttons": root}
+                              "Walk spots: the walk checks' spots"
+                              + ("\nProving ground: the quest blocks' stations (docs/design/block-test.md)" if PROVING_GROUND else ""),
+                     "buttons": root}
     return {"root": "root", "pages": dict(sorted(pages.items(), key=lambda kv: (kv[0] != "root", kv[0])))}
 
 
@@ -211,8 +213,9 @@ def main(argv: list[str]) -> int:
     tj = a.plugin / "map/teleports.json"
     if a.cmd == "generate":
         doc = generate(a.plugin)
+        MENU.parent.mkdir(parents=True, exist_ok=True)
         MENU.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
-        print(f"travel menu: {len(doc['pages'])} pages written to {MENU.relative_to(REPO)}")
+        print(f"travel menu: {len(doc['pages'])} pages written to {MENU.relative_to(REPO) if MENU.is_relative_to(REPO) else MENU}")
     else:
         doc = json.loads(MENU.read_text())
     cells = None

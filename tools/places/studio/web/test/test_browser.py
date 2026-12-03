@@ -17,6 +17,8 @@ from pathlib import Path
 
 import pytest
 
+from tools.browser_slots import browser_slot
+
 pw = pytest.importorskip("playwright.sync_api")
 WEB = Path(__file__).resolve().parents[1]
 SHOTS = Path(os.environ["SHOTS"]) if os.environ.get("SHOTS") else None   # screenshots only when asked for: software GL draws them slowly
@@ -90,7 +92,7 @@ def server(one_run_at_a_time):
 
 @pytest.fixture(scope="module")
 def browser():
-    with pw.sync_playwright() as p:
+    with browser_slot("studio browser test"), pw.sync_playwright() as p:
         b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         yield b
         b.close()

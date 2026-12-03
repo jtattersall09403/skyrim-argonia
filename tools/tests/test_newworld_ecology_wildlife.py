@@ -52,6 +52,14 @@ def test_a_region_with_no_benign_wildlife_fails():
     assert faults == ["coast: no benign wildlife placed"]
 
 
+def test_only_the_builds_cells_are_judged():
+    """The small world's block judges only the regions it holds; the province's other regions are not its faults."""
+    g = {"cx0": 0, "cells_x": 2, "cy_bottom": 0, "cy_top": 1}
+    faults = []
+    P.check_wildlife({}, P.in_grid(_cells(), g), {}, set(), Counter(), Counter({"marsh": 1}), faults)
+    assert faults == []
+
+
 def test_an_older_build_without_the_expectation_fails():
     faults = []
     P.check_wildlife({}, _cells(), {"camp": {(0, 0)}}, set(), Counter(), Counter({"marsh": 1, "coast": 1}), faults)

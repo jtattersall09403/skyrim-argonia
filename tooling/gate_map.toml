@@ -8,8 +8,8 @@
 # An edit to this file is scoped like any other change: only the rules added, removed or altered count as changed
 # (their stages, their tests and the paths they name run); an edit to a structural part (`full`, `named_direct`, the
 # `[stages]` table, each of which applies to every change) runs the whole gate.
-# A path of a rule marked `only` (a place's edits/: the owner's saves and notes, read by no build or check) picks that
-# rule's stages and nothing else: a save's commit costs seconds, whatever else the gate would reach.
+# A path of a rule marked `only` (a place's edits/, the owner's rulings and items) picks that rule's stages and tests and
+# nothing else (no closure is followed): a save's or a ruling's commit costs seconds, whatever else the gate would reach.
 # THE LINE for a place's own files (newworld/places/<id>/...): a change reaches the checks that read that place's data
 # (the consistency stage and the tests that assert facts about the committed place files), and the quest stages and
 # the story explorer only when a file they read from a place folder changes (quests.jsonl, ledger.jsonl). A tool that
@@ -53,15 +53,17 @@ storyexplorer = "tools.newworld.story_explorer"
 atlas = "tools.newworld.atlas_state"
 consistency = "tools.newworld.consistency"
 
-# The owner's items ledger: read by the inbox tool alone, so an item's change costs one test file.
+# The owner's items ledger and his rulings: read by the inbox tool, the rulings audit (tools/places/rulings.py --audit:
+# an item or ruling section naming a drafted place needs a row citing it) and the AI clause check, so a change to
+# either costs only the tests of those readers (code that merely imports the rulings module never reads them).
 [[rule]]
-globs = ["docs/owner-items.jsonl"]
-tests = ["tooling/tests/test_owner_inbox.py"]
+globs = ["docs/owner-items.jsonl", "docs/owner-rulings.md"]
+only = true
+tests = ["tooling/tests/test_owner_inbox.py", "tools/tests/test_places_rulings.py", "tooling/tests/test_ai_clause.py"]
 
-# The owner's rulings and items against the places' standing rulings rows (tools/places/rulings.py --audit): an item
-# or ruling section naming a drafted place needs a row citing it.
+# The places' standing rulings rows against the owner's rulings and items.
 [[rule]]
-globs = ["docs/owner-items.jsonl", "docs/owner-rulings.md", "newworld/places/rulings.jsonl", "newworld/places/*/rulings.jsonl"]
+globs = ["newworld/places/rulings.jsonl", "newworld/places/*/rulings.jsonl"]
 tests = ["tools/tests/test_places_rulings.py"]
 
 # Story design and the docs: the explorer and the story tests read them.

@@ -54,7 +54,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from tools.places import variant
-from tools.places.handover import built_check_current, current_check, out_root  # noqa: F401  the draft rule's home
+from tools.places.handover import built_check_current, code_only_stale, current_check, out_root  # noqa: F401  the draft rule's home
 
 REPO = Path(__file__).resolve().parents[2]
 DBREL = Path("newworld/story/data/db")
@@ -184,7 +184,8 @@ def load_drafts(root: Path, out: Path) -> dict:
                   "spots": ({json.loads(x)["id"] for x in (pj.parent / "quests.jsonl").read_text().splitlines()
                              if x.strip()} if (pj.parent / "quests.jsonl").exists() else set())
                            | cast_spots(root, pid),
-                  "check": chk, "check_newer": chk_ok, "check_why": chk_why}
+                  "check": chk, "check_newer": chk_ok, "check_why": chk_why,
+                  "check_owed": not chk_ok and code_only_stale(chk, root, out, pid)}
     return d
 
 
@@ -782,7 +783,11 @@ def check_drafts(ctx, R: Report, only=None):
         if not ck:
             R.add("draft", "a draft with no built check", pid, "no out/places/shards/<id>/check.json", rel)
             continue
-        if not d["check_newer"]:
+        if not d["check_newer"] and d.get("check_owed"):
+            # the place's own files are as checked; only code or shared records moved: owed, cleared by one command
+            R.owe("draft", "the built check is owed a refresh", pid,
+                  f"{d.get('check_why')}; clear it with `python -m tools.places refresh`", f"out/places/shards/{pid}/check.json")
+        elif not d["check_newer"]:
             R.add("draft", "the built check is stale against the draft", pid, d.get("check_why") or "a file the build or checks read changed",
                   f"out/places/shards/{pid}/check.json")
         for k, cause in (("nordic", "a Nordic piece in the draft"), ("seat", "a floating or sunk piece in the draft"),

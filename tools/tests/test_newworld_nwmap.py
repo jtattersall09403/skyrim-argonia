@@ -20,7 +20,7 @@ def _env():
 def test_apply_writes_the_same_file_from_its_first_run(tmp_path):
     if not DOTNET.exists():
         pytest.skip("~/.dotnet is absent")
-    out = REPO / "out" / "tools" / "ArgoniaPlugin"
+    out = REPO / "build" / "tests" / "ArgoniaPlugin"
     b = subprocess.run(["dotnet", "build", "-c", "Release", "-o", str(out), "tools/ArgoniaPlugin"], cwd=REPO, env=_env(),
                        capture_output=True, text=True)
     assert b.returncode == 0, b.stdout[-2000:]

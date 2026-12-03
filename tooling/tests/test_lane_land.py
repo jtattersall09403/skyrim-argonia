@@ -131,3 +131,48 @@ def test_a_hold_job_does_not_block_the_fast_forward_and_a_working_job_does(repo,
     assert r.returncode == 0 and "job nw-rebuild runs from it" in r.stdout, r.stdout + r.stderr
     assert (repo / "a.txt").read_text() == "a1\n"
     assert (jobs / "level-pending").read_text().strip() == str(repo)   # job_guard levels it when the job ends
+
+
+def _home_with_venv(main):
+    """The lane_land's $HOME: a venv whose python and ruff are this run's."""
+    import sys
+    b = main.parent / ".argonia/venv/bin"
+    b.mkdir(parents=True, exist_ok=True)
+    for name, real in (("python", sys.executable), ("ruff", shutil.which("ruff") or str(Path(sys.executable).with_name("ruff")))):
+        if not (b / name).exists():
+            (b / name).symlink_to(real)
+
+
+def test_ruff_refuses_a_changed_python_file_before_the_gate(repo):
+    _home_with_venv(repo)
+    wt = lane(repo, "x")
+    (wt / "m.py").write_text("print(undefined_name)\n")
+    g(wt, "add", "m.py")
+    g(wt, "commit", "-qm", "lane x")
+    r = land(repo, wt, gate="echo GATE-RAN")
+    assert r.returncode != 0 and "ruff faults" in r.stderr and "GATE-RAN" not in r.stdout
+
+
+def test_a_green_stamp_of_the_rebased_tree_skips_the_gate_and_nothing_else_does(repo, tmp_path):
+    import sys
+    _home_with_venv(repo)
+    shutil.copy(TOOLING / "gate.py", repo / "tooling/gate.py")
+    g(repo, "add", "tooling/gate.py")
+    g(repo, "commit", "-qm", "gate")
+    g(repo, "push", "-q", "origin", "main")
+    wt = lane(repo, "x")
+    (wt / "a.txt").write_text("a from lane x\n")
+    g(wt, "commit", "-qam", "lane x")
+    stamps = tmp_path / "stamps"
+    env = {**ENV, "LANE_GATE": "", "HOME": str(repo.parent), "GATE_GREEN_DIR": str(stamps)}
+    run = lambda: subprocess.run([str(repo / "tooling/lane_land.sh"), str(wt)], capture_output=True, text=True, env=env)
+    r = run()          # no stamp: the gate runs (`make check` with no Makefile: red, refused)
+    assert r.returncode != 0 and "gate is red" in r.stderr, r.stdout + r.stderr
+    key = subprocess.run([sys.executable, "-B", "-c", "import sys; sys.path.insert(0, 'tooling'); import gate; "
+                          "print(gate.green_key('origin/main', [], None))"], cwd=wt, capture_output=True, text=True,
+                         env={**env, "GATE_PY": str(repo.parent / ".argonia/venv/bin/python")}).stdout.strip()
+    assert key and key != "None", g(wt, 'status', '--porcelain')
+    stamps.mkdir()
+    (stamps / key).write_text('{"key": "%s", "scope": "gate: scoped", "at": "now"}' % key)
+    r = run()          # the same tree and scope ran green: landed without rerunning
+    assert r.returncode == 0 and "green stamp found" in r.stdout, r.stdout + r.stderr

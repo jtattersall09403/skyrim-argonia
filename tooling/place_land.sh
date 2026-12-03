@@ -5,10 +5,12 @@
 #   tooling/place_land.sh <worktree>     starts the job place-land.<worktree name> under job_guard and says how to wait
 # Inside the job, in order:
 #   1. refuse a dirty lane worktree; rebase its branch on origin/main (a conflict stops here, the rebase undone)
-#   2. the drafted places whose built check does not stand for this worktree's files (tools.places.handover's rule,
-#      by content: a check another tree built from identical files counts)
-#   3. each built and checked (python -m tools.places build, then check): the build takes the machine-wide heavy lock,
-#      so no two place builds ever run at once, from any tree
+#   2. the drafted places whose own files are not those their built check read (tools.places.handover's rule, by
+#      content: a check another tree built from identical files counts); a check stale only because code or shared
+#      records changed is owed, not failed (the consistency stage lists it; `python -m tools.places refresh` clears it
+#      before a deploy), so it is not rebuilt here
+#   3. those built once and checked once (python -m tools.places refresh <places>: one write of the plugin); the build
+#      takes the machine-wide heavy lock, so no two place builds ever run at once, from any tree
 #   4. the consistency stage (python -m tools.newworld.consistency); red stops
 #   5. tooling/lane_land.sh: gate, push, the main tree levelled (the studio serves it), worktree and branch removed
 # Env (tests): PLACE_LAND_STALE, PLACE_LAND_BUILD (with {pid}), PLACE_LAND_CONSISTENCY override steps 2 to 4.
@@ -35,13 +37,17 @@ stale() {
 from pathlib import Path
 from tools.places import handover, variant
 root = Path.cwd()
+out = handover.out_root(root)
 for pid in variant.game_places(root / "newworld/places"):
-    if not handover.built_check_current(root, handover.out_root(root), pid)[0]:
+    chk, ok, _ = handover.current_check(root, out, pid)
+    if not ok and not handover.code_only_stale(chk, root, out, pid):
         print(pid)')
 }
 build() {
-  if [ -n "${PLACE_LAND_BUILD:-}" ]; then (cd "$wt" && bash -c "${PLACE_LAND_BUILD//\{pid\}/$1}"); return; fi
-  (cd "$wt" && "$PY" -m tools.places build "$1" && "$PY" -m tools.places check "$1")
+  if [ -n "${PLACE_LAND_BUILD:-}" ]; then
+    for pid in "$@"; do (cd "$wt" && bash -c "${PLACE_LAND_BUILD//\{pid\}/$pid}") || return; done; return
+  fi
+  (cd "$wt" && "$PY" -m tools.places refresh "$@")
 }
 consistent() {
   (cd "$wt" && bash -c "${PLACE_LAND_CONSISTENCY:-$PY -m tools.newworld.consistency --summary}")
@@ -73,11 +79,10 @@ for round in 1 2 3; do
   if [ ! -e "$wt/out" ] && [ ! -L "$wt/out" ]; then ln -s "$main/out" "$wt/out"; linked=1; fi
   [ -L "$wt/out" ] || die "refused: $wt/out is a real directory; delete it (generated) so the shared out/ is used"
   rc=0; todo=$(stale) || rc=$?
-  for pid in $todo; do
-    [ $rc -eq 0 ] || break
-    echo "round $round: $pid's built check is stale against this worktree: building and checking it"
-    build "$pid" || rc=$?
-  done
+  if [ $rc -eq 0 ] && [ -n "$todo" ]; then
+    echo "round $round: built checks stale against this worktree's place files: building and checking" $todo
+    build $todo || rc=$?
+  fi
   [ $rc -eq 0 ] && { consistent || rc=$?; }
   [ -n "$linked" ] && rm -f "$wt/out"
   [ $rc -eq 0 ] || die "refused: a build, check or the consistency stage failed in $wt (round $round); nothing pushed"
