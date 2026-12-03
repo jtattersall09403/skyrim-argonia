@@ -1,0 +1,887 @@
+{
+ "save_id": "agent-20261203T162031",
+ "place_id": "helstrom",
+ "name": "south gate street",
+ "at": "2026-12-03T16:20:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0003",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's street: rough marsh grass along the Hist Road's east edge, so the road inside the gate has an edge",
+    "texture": "ArgoniaNewWorld.esm:01008D",
+    "size": 220.0,
+    "softness": 0.6,
+    "points": [
+     [
+      -75778.0,
+      54620.0,
+      1.0
+     ],
+     [
+      -75698.0,
+      54864.0,
+      1.0
+     ],
+     [
+      -75665.0,
+      55474.0,
+      1.0
+     ],
+     [
+      -75690.0,
+      56082.0,
+      1.0
+     ],
+     [
+      -75837.0,
+      56674.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's street: rough marsh grass along the Hist Road's east edge, so the road inside the gate has an edge",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0004",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's street: rough marsh grass along the Hist Road's west edge",
+    "texture": "ArgoniaNewWorld.esm:01008D",
+    "size": 220.0,
+    "softness": 0.6,
+    "points": [
+     [
+      -76418.0,
+      54620.0,
+      1.0
+     ],
+     [
+      -76338.0,
+      54864.0,
+      1.0
+     ],
+     [
+      -76305.0,
+      55474.0,
+      1.0
+     ],
+     [
+      -76330.0,
+      56082.0,
+      1.0
+     ],
+     [
+      -76477.0,
+      56674.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's street: rough marsh grass along the Hist Road's west edge",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0005",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's street: the Hist Road inside the gate, a trodden mud track between its edges",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 150.0,
+    "softness": 0.25,
+    "points": [
+     [
+      -76098.0,
+      54560.0,
+      1.0
+     ],
+     [
+      -76018.0,
+      54864.0,
+      1.0
+     ],
+     [
+      -75985.0,
+      55474.0,
+      1.0
+     ],
+     [
+      -76010.0,
+      56082.0,
+      1.0
+     ],
+     [
+      -76157.0,
+      56674.0,
+      1.0
+     ],
+     [
+      -76318.0,
+      57036.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's street: the Hist Road inside the gate, a trodden mud track between its edges",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK757PLACE",
+    "base": "ArgoniaOwn.esp:000A26",
+    "kind": "building",
+    "pos": [
+     -75480.0,
+     55150.0,
+     213.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8893,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a small mud house east of the Hist Road inside the gate (E1)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK758PLACE",
+    "base": "ArgoniaOwn.esp:000A27",
+    "kind": "building",
+    "pos": [
+     -75744.0,
+     55138.0,
+     217.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22384
+    ],
+    "scale": 0.8301,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a small mud house east of the Hist Road inside the gate (E1): its entrance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK759PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "building",
+    "pos": [
+     -75853.0,
+     55134.0,
+     116.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51146
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a small mud house east of the Hist Road inside the gate (E1): its shut door (the house has no room)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK760PLACE",
+    "base": "ArgoniaOwn.esp:000A26",
+    "kind": "building",
+    "pos": [
+     -76500.0,
+     55150.0,
+     189.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8893,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a small mud house west of the Hist Road inside the gate (W1)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK761PLACE",
+    "base": "ArgoniaOwn.esp:000A27",
+    "kind": "building",
+    "pos": [
+     -76236.0,
+     55162.0,
+     193.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08225
+    ],
+    "scale": 0.8301,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a small mud house west of the Hist Road inside the gate (W1): its entrance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK762PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "building",
+    "pos": [
+     -76127.0,
+     55166.0,
+     92.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65305
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a small mud house west of the Hist Road inside the gate (W1): its shut door (the house has no room)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK763PLACE",
+    "base": "ArgoniaOwn.esp:000A26",
+    "kind": "building",
+    "pos": [
+     -75450.0,
+     56500.0,
+     218.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8893,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a small mud house east of the Hist Road inside the gate (E2)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK764PLACE",
+    "base": "ArgoniaOwn.esp:000A27",
+    "kind": "building",
+    "pos": [
+     -75714.0,
+     56488.0,
+     222.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22384
+    ],
+    "scale": 0.8301,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a small mud house east of the Hist Road inside the gate (E2): its entrance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK765PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "building",
+    "pos": [
+     -75823.0,
+     56484.0,
+     121.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51146
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a small mud house east of the Hist Road inside the gate (E2): its shut door (the house has no room)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7660000",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -76180.0,
+     54930.0,
+     166.75
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a lamp post at the door of the small house west of the road (W1)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7670000",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -76261.0,
+     54930.0,
+     449.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the South Gate's street: a lamp post at the door of the small house west of the road (W1)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7680000",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -76274.0,
+     54945.0,
+     381.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the South Gate's street: a lamp post at the door of the small house west of the road (W1)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMPSGATEE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75760.0,
+     55300.0,
+     175.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75857.0,
+     55362.0,
+     176.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 1.0
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMPSGATEELANTERN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75841.0,
+     55300.0,
+     449.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75938.0,
+     55362.0,
+     450.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMPSGATEELIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75854.0,
+     55315.0,
+     381.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75951.0,
+     55377.0,
+     382.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP274717",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76255.8,
+     56056.5,
+     194.015
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75826.8,
+     56712.5,
+     186.015
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -8.0
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP274717LANTERN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76174.8,
+     56059.8,
+     468.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75745.8,
+     56715.8,
+     460.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP274717LIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76161.2,
+     56045.3,
+     400.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75732.2,
+     56701.3,
+     392.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK7390000",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK7390000",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -76759.8,
+     57050.5,
+     340.432
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp up the terrace inside the South Gate, leading the eye from the gate to the Gate quarter's houses",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK7400000",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK7400000",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -76678.8,
+     57053.8,
+     614.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a lamp up the terrace inside the South Gate, leading the eye from the gate to the Gate quarter's houses",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-03T16:20:31Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK7410000",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK7410000",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -76665.2,
+     57039.3,
+     546.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a lamp up the terrace inside the South Gate, leading the eye from the gate to the Gate quarter's houses",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-03T16:20:31Z"
+  }
+ ]
+}

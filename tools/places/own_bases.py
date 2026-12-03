@@ -161,14 +161,36 @@ TEXTURE_SETS[MUD_CRACKED] = {"edid": "ArgoniaMudCracked", "diffuse": "textures/_
                              "normal": "textures/_resourcepack/landscape/desertcracked02_n.dds"}
 TEXTURE_SETS[MUD_WET] = {"edid": "ArgoniaMudWet", "diffuse": "textures/_resourcepack/landscape/marshmud01_d.dds",
                          "normal": "textures/_resourcepack/landscape/marshmud01_n.dds"}
+TIMBER, PLANKS = f"{PLUGIN}:000A24", f"{PLUGIN}:000A25"
+TEXTURE_SETS[TIMBER] = {"edid": "ArgoniaTimberBand", "diffuse": "textures/architecture/riften/riftencanalwood01.dds",
+                        "normal": "textures/architecture/riften/riftencanalwood01_n.dds"}
+TEXTURE_SETS[PLANKS] = {"edid": "ArgoniaPlankSkirt", "diffuse": "textures/architecture/riften/riftencanalplanks01.dds",
+                        "normal": "textures/architecture/riften/riftencanalplanks01_n.dds"}
+# The tower: its drum in cracked mud, its two trim rings in timber, its foot a plank skirt (a lit, grained foot where
+# the stone's dark band read as a gap under the house).
 MUD_TOWER, MUD_TOWER_ENTRANCE = f"{PLUGIN}:000A22", f"{PLUGIN}:000A23"
 STATICS[MUD_TOWER] = {"edid": "ArgoniaMudDomeTower", "copy": "Black Marsh.esm:1CE8D8", "own": True,
                       "model": "architecture/phitt/velothi/exttower.nif", "bounds": [[-667, -833, -513], [667, 833, 518]],
-                      "swaps": [["Objekt01:4", 2, MUD_WET], ["Objekt01:3", 3, MUD_CRACKED]]}
+                      "swaps": [["Objekt02", 0, TIMBER], ["Objekt01:4", 2, PLANKS], ["Objekt01:3", 3, MUD_CRACKED],
+                                ["Objekt01:2", 4, TIMBER]]}
+# The small stronghold dwelling: its stone walls in cracked mud and its moulding in timber; posts and ragged roof
+# keep their own.
+MUD_DWELLING = f"{PLUGIN}:000A26"
+STATICS[MUD_DWELLING] = {"edid": "ArgoniaMudDwelling", "copy": "Black Marsh.esm:1CE8D5", "own": True,
+                         "model": "architecture/phitt/stronghold/dwelling.nif", "bounds": [[-295, -295, -128], [295, 295, 229]],
+                         "swaps": [["Objekt02:2", 1, TIMBER], ["Objekt02:0", 3, MUD_CRACKED]]}
 STATICS[MUD_TOWER_ENTRANCE] = {"edid": "ArgoniaMudDomeTowerEntrance", "copy": "Black Marsh.esm:1CE8D9", "own": True,
                                "model": "architecture/phitt/velothi/extentrance.nif",
                                "bounds": [[-262, -351, -233], [262, 350, 221]],
-                               "swaps": [["Objekt01:0", 2, MUD_CRACKED]]}
+                               "swaps": [["Objekt01:2", 0, TIMBER], ["Objekt01:1", 1, TIMBER],
+                                         ["Objekt01:0", 2, MUD_CRACKED]]}
+# The small stronghold entrance that goes with the dwelling: walls in cracked mud, its trim in timber.
+MUD_DWELLING_ENTRANCE = f"{PLUGIN}:000A27"
+STATICS[MUD_DWELLING_ENTRANCE] = {"edid": "ArgoniaMudDwellingEntrance", "copy": "Black Marsh.esm:1CE8D6", "own": True,
+                                  "model": "architecture/phitt/stronghold/entrance.nif",
+                                  "bounds": [[-176, -207, -128], [142, 207, 169]],
+                                  "swaps": [["Objekt01:4", 0, TIMBER], ["Objekt01:3", 1, MUD_CRACKED],
+                                            ["Objekt01:0", 4, MUD_CRACKED]]}
 REPLACES = {s["copy"]: k for k, s in STATICS.items() if not s.get("own")}
 
 
