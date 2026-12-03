@@ -263,3 +263,26 @@ What should come next, cheapest first:
    depth. A sky drawn over near objects points at the sky settings rather than at the place.
 2. In game, one short session: stand where the sky flips, and switch off one thing at a time (sky, LOD, water, fog,
    Community Shaders' features from its menu), one look after each, until the flip and the dark shapes stop.
+
+## Fourth check: the sky over the player at Jal-Veesa (3 December)
+
+I stood at Jal-Veesa's second door with the game's hour and weather left as they were. The game had set 8.19 in the morning and an overcast sky. Looking up, I saw no day-to-night flip and nothing drawn over the trees or the roof. Stills are kept on the work machine, not in git: `~/.argonia/state/ingame-check/sky/`.
+
+| Still | What was set | What it showed |
+|---|---|---|
+| 007, 008 | untouched (8.19, overcast) | plain grey sky; the player is solid |
+| 010 | hour 22 | night sky; the player is solid |
+| 013, 016 | vanilla clear weather (81a); our Althii Fair (0A080B00) | stars; the player is solid |
+| 021 | after a respawn, open ground | the player is solid |
+| 024 | moved by console back to the door, under the eave, camera pushed into the body | the player is a dark shape with stars showing through it: the fault as seen before |
+| 025, 027, 029 | sky off; fog off; LOD off, each restored after | the dark shape stays in each |
+| 032, 036, 043 | vanilla weather; Community Shaders height fog off; Sky Sync off | the dark shape stays in each |
+| 052 | one step out from under the eave | the player is half see-through |
+| 055 | three steps into the open | the player is solid; the fault is gone |
+| 057 | hour 13 | plain noon sky with clouds and the sun |
+
+**Cause.** The see-through player is the game's own fade. When the camera is pressed against the player's body, the game fades the body out so it does not fill the screen. Here the camera was jammed in by the low eave and by being moved by console. The fade changed only when the camera moved away from the body. It did not change when the sky, the fog, the far landscape (LOD), the weather or the two Community Shaders sky features were turned off. This is how the camera works under a low roof, not a fault of our sky. I made it worse in my earlier checks by moving the player by console against walls.
+
+**What remains open.** I did not see the dark brown slab at about 1400 high this time, so its cause is still unknown. The day-to-night flip seen in the second check did not come back without the hour being set by console. Most likely it was the hour change I made just before. Reed-Sill Weir and Hulzeeth were not reached in the time. Hulzeeth's base form is 1B028092; reaching her needs her placed reference.
+
+**The new lighting branch.** It replaces our weather records. It would not change this fade, which belongs to the camera. It may change the slab if the slab is a weather layer.
