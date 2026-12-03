@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261203T054741",
+ "place_id": "jal-veesa",
+ "name": "the moved lantern post seated on its new ground, its light with it (#118)",
+ "at": "2026-12-03T05:47:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK117PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87882.0,
+     171990.0,
+     460.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87882.0,
+     171990.0,
+     470.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 10.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T05:47:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK118PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87882.0,
+     171990.0,
+     690.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87882.0,
+     171990.0,
+     700.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T05:47:41Z"
+  }
+ ]
+}
