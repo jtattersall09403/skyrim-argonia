@@ -10,7 +10,7 @@ out to its threshold, the streets from the threshold to the heart, its landmark 
   A2 arrival      the place's arrival (arrival.json, where the travel power and the map marker both land), the map
                   marker and every travel stop's arrival stand within ARRIVAL of a way's threshold; an arrival outside
                   its threshold faces it, one at it faces along the way's first street (within FACING degrees);
-                  one at the heart itself faces its landmark
+                  one within HEART_R of the heart faces its landmark
   A3 street       a way's streets run unbroken from its threshold to the heart, at least STREET_W wide for a road's
                   way into a city or town (a raised walk: the deck it runs on, measured from the meshes, as
                   Morthal's boardwalks walk 256 wide), and painted (a `trodden` street paints nothing and grass grows on it,
@@ -53,6 +53,7 @@ SIGN_STREET = 25 * M
 SIGN_DOOR = 10 * M
 GUARD_R = 20 * M
 MUSIC_R = 4096 / M + 1   # one cell, in metres
+HEART_R = 30 * M           # within this of the heart a way has reached it (A3), and an arrival there faces the landmark (A2)
 JOIN = 6 * M              # two streets of a way meet when their ends are this close
 STATIONS = (300, 150, 60)   # the reveal: the landmark seen from at least one of a way's stations out
 INSIDE = 15 * M             # the first view inside: this far along the first street from the threshold
@@ -318,7 +319,7 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
                 ahead = run[0][-1] if math.dist(run[0][0][:2], p0[:2]) < math.dist(run[0][-1][:2], p0[:2]) else run[0][0]
                 want = bearing(w["threshold"], ahead)
                 lm = landmark_at(A, ctx, w.get("landmark"))
-                if heart and lm and math.dist(w["threshold"][:2], heart[:2]) <= INSIDE:
+                if heart and lm and math.dist(w["threshold"][:2], heart[:2]) <= HEART_R:
                     want = bearing(w["threshold"], lm)   # an arrival at the heart itself looks at its landmark
                 if ang_diff(want, w["facing_deg"]) > FACING:
                     out.append(f"A2 arrival: way {w['id']} faces {w['facing_deg']:.0f} degrees but its first street runs "
@@ -340,7 +341,7 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
             d = min(d, min(line_dist(q, a) for q in (b[0], b[-1])))
             if d > JOIN:
                 out.append(f"A3 street: way {w['id']}'s streets break: {d / M:.0f} m between one and the next")
-        if heart and min(line_dist(heart, r) for r in run) > 30 * M:
+        if heart and min(line_dist(heart, r) for r in run) > HEART_R:
             out.append(f"A3 street: way {w['id']}'s streets end {min(line_dist(heart, r) for r in run) / M:.0f} m short of "
                        "the heart")
         if kind in ROAD_KINDS and w.get("kind") in ("road", "travel-power"):
