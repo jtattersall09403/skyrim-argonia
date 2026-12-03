@@ -16,6 +16,11 @@ small details with PIL.
 2. **Open judgement**: against the brief's intent and reference, name each shortfall, where and what is wrong;
    worst first when asked.
 
+A cold pass (no brief) is exactly that: what is in each image and what is odd, wrong or unfinished, as a player.
+When the brief adds the reviewer's sheet (`docs/design/reviewers-sheet.md`), finish the cold pass first and write
+it down, then answer the sheet's questions for what each image shows, marking each finding still or game by its
+first table.
+
 An image that won't open: convert to PNG with PIL, retry once, else report unreadable. In a sequence open every
 frame itself, one Read each, never several images in one turn (the media request limit drops frames and scrambles
 their order: 48 scan frames in batches, 2026-11-05 04:2x, left no stop judged); a read is at most ~24 images, the

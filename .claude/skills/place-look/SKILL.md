@@ -89,6 +89,11 @@ A second pair of eyes that has not seen the brief finds what the maker cannot: b
 over, a `reader` agent is given only the stills and asked what is odd, wrong or unfinished in each, as a player.
 Its list is answered item by item: cured, or shown to be the viewer and not the place.
 
+After the cold look, the [reviewer's sheet](../../../docs/design/reviewers-sheet.md) is read over the same stills:
+its questions are what Project Tamriel's reviewers and Bethesda's own rooms and towns teach to look for. Its first
+table says what a still cannot show (fire, glows drawn as bulbs, light, the backdrop past an open side, people) and
+how to tell the viewer from a real fault in one step; a question marked for the game goes on the walk sheet.
+
 ## Working a fault
 
 1. `overview`, `probe --all` and `measure`; the measure table's flags are the fault list to start from. A probe
@@ -148,7 +153,8 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
 ### The hand-over look: a room
 
 Each furnished room is judged by eye from its way in, from the far side and close to each surface, before and
-after the pass, on these lines (the tools cannot see them):
+after the pass: first the cold look, then the reviewer's sheet's questions for a room, then these lines (the tools
+cannot see them):
 
 1. Who lives here reads at once: their trade, how many, their wealth and their culture, and one or two things that
    tell their story.
@@ -182,7 +188,8 @@ Before a place goes to the owner (the bar in `place-system`):
    Read the tour at full size.
 4. Read every image. Match each sentence of the record's `look` to an image that shows it; name each line not yet
    met in the hand-over.
-5. Judge the whole: does it read as the record's place sitting naturally on our land? If not, go back to the skill
+5. Judge the whole, by the cold look and then the reviewer's sheet's questions for a building, a street, a way in
+   and a whole town: does it read as the record's place sitting naturally on our land? If not, go back to the skill
    that owns what is wrong.
 6. The owner captures: each side at eye level, each structure the record names, each room a story needs, saved in
    one folder the hand-over names. A view you compose yourself is `at <thing> --stand x,y,z --plain`: the eye where
