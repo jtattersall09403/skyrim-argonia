@@ -117,6 +117,11 @@ def test_ashgate_as_built_passes_both_checks():
     if not shard.exists() or dump is None:
         pytest.skip("the built Ashgate Landing is not on this machine")
     plan = json.loads(shard.read_text())
+    # `out` is shared by every tree: the built plan is this branch's only when it holds this branch's people
+    rows = [json.loads(x) for x in (REPO / "newworld/places/outpost-m13-m65/people.jsonl").read_text().splitlines() if x.strip()]
+    mine = {r["id"] for r in rows}
+    built = {n["id"] for n in plan["people"]["npcs"]}
+    assert built == mine, "the shared built plan is another tree's: rebuild outpost-m13-m65"
     outfits = {o["fk"]: o["items"] for o in plan["stock"]["outfits"]}
     npcs = plan["people"]["npcs"]
     d = {n["fk"]: {"face_from": n["fk"], "outfit_items": outfits.get(n.get("outfit"))} for n in npcs}
