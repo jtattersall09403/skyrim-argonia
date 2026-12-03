@@ -34,11 +34,13 @@ SACRED_REACH = 700.0      # 10 m: a bedroll this near a Hist, shrine or altar, w
 FIRE = re.compile(r"campfire|firepit|fire(?!wood)|spit|brazier|cookingpot", re.I)
 SACRED = re.compile(r"hist|shrine|altar|wayshrine", re.I)
 SEAT = re.compile(r"chair|bench|stool|throne|seat|sit|lean", re.I)
+WORK = re.compile(r"workbench|crafting", re.I)      # a smith's or alchemist's bench is work furniture, never a seat
 PATROL = re.compile(r"patrol", re.I)
 # Rule 33: an idle marker plays an animation aimed at a thing; with no such thing drawn within reach it is played at
 # nothing (a person warming their hands with their arms out over bare ground). (marker edid, the thing, reach)
 NEEDS = [(re.compile(r"warmhands", re.I), FIRE, 260.0, "a fire, spit or brazier"),
-         (re.compile(r"browse", re.I), re.compile(r"stall|counter|table|shelf|market|cart", re.I), 200.0, "a stall, counter or table"),
+         (re.compile(r"browse", re.I), re.compile(r"stall|counter|table|shelf|market|cart|display|crate|barrel", re.I), 200.0,
+          "a stall, counter, table, display case or a shop's crate or barrel of goods"),
          (re.compile(r"woodchop|choppingmarker", re.I), re.compile(r"chopping|woodpile|block", re.I), 150.0, "a chopping block"),
          (re.compile(r"lean(?!.*counter)|wall", re.I), re.compile(r"wall|house|hut|building|tent|fence|post", re.I), 150.0, "a wall")]
 
@@ -60,18 +62,12 @@ def load(place_id: str, places: Path = PLACES, bases: dict | None = None) -> dic
     folk = [json.loads(ln) for ln in (pdir / "people.jsonl").read_text().splitlines() if ln.strip()]
     refs = []
     for f in sorted((pdir / "spaces").glob("*/refs.jsonl")):
-        for ln in f.read_text().splitlines():
-            if ln.strip():
-                r = json.loads(ln)
-                r.setdefault("space", f.parent.name)
-                refs.append(r)
+        rows = [json.loads(ln) for ln in f.read_text().splitlines() if ln.strip()]
+        rows = _composed(place, f.parent, rows)
+        for r in rows:
+            r.setdefault("space", f.parent.name)
+            refs.append(r)
     from tools.places.draft import io
-    src = None
-    try:
-        src = io.load(f"src.{place['source_id']}")
-    except (OSError, KeyError, ValueError):          # no bundle on this machine: the place's own rows alone
-        pass
-    refs = _with_copied_rooms(pdir, refs, src)
     if bases is None:
         bases = {}
         try:
@@ -82,23 +78,18 @@ def load(place_id: str, places: Path = PLACES, bases: dict | None = None) -> dic
     return {"id": place_id, "dir": pdir, "place": place, "folk": folk, "refs": refs, "bases": bases}
 
 
-def _with_copied_rooms(pdir: Path, refs: list[dict], src) -> list[dict]:
-    """The place's rows with each copied room's source pieces under them, as the build makes the room: a row of ours
-    names the source piece it replaces by `src` (or keeps its id), `removed` takes it out; people aside."""
-    if src is None:
-        return refs
-    from tools.places.draft import io
-    out = list(refs)
-    for sj in sorted((pdir / "spaces").glob("*/space.json")):
-        sid = sj.parent.name
-        if sid == "exterior":
-            continue
-        sp = io.copied_space(json.loads(sj.read_text()).get("copy_of") or "", src)
-        if sp is None:
-            continue
-        own = {r.get("src") or r["id"] for r in refs if r["space"] == sid}
-        out += [{**r, "space": sid} for r in sp.refs if r["id"] not in own and r.get("kind") != "actor"]
-    return out
+def _composed(place: dict, sdir: Path, rows: list[dict]) -> list[dict]:
+    """A room copied from a source cell (`copy_of` in its space.json) as the build composes it: the source cell's own
+    refs with our rows over them (draft_bundle.copy_space), so a copied room's carried beds, seats and markers count.
+    The rows alone when the source's bundle is not on this machine."""
+    info = json.loads((sdir / "space.json").read_text()) if (sdir / "space.json").exists() else {}
+    if not info.get("copy_of") or not place.get("source_id"):
+        return rows
+    from tools.places import draft_bundle
+    try:
+        return draft_bundle.copy_space(info, rows, draft_bundle.read_bundles() / f"src.{place['source_id']}")
+    except (OSError, KeyError, ValueError):
+        return rows
 
 
 def _live(refs):
@@ -119,7 +110,7 @@ def is_idle(P, r) -> bool:
 
 def is_seat(P, r) -> bool:
     e = edid(P, r)
-    return btype(P, r) in ("Furniture", "FURN") and bool(SEAT.search(e)) and "bed" not in e.lower()
+    return btype(P, r) in ("Furniture", "FURN") and bool(SEAT.search(e)) and "bed" not in e.lower() and not WORK.search(e)
 
 
 def is_bedroll(P, r) -> bool:

@@ -124,21 +124,19 @@ def test_open_homes_by_kind():
     assert len(doors.open_homes(rooms, "town")) == 8
 
 
-def test_a_copied_room_counts_its_source_pieces(tmp_path):
+def test_a_copied_room_counts_its_source_pieces(tmp_path, monkeypatch):
     """A copied room's chairs come from the source cell, not the place's rows: they count, less what a row removes."""
-    from types import SimpleNamespace
+    from tools.places import draft_bundle
     d = tmp_path / "x"
     (d / "spaces" / "Hut").mkdir(parents=True)
     (d / "spaces" / "Hut" / "space.json").write_text(json.dumps({"space_id": "Hut", "copy_of": "s/Hut"}))
-    (d / "spaces" / "Hut" / "refs.jsonl").write_text(json.dumps({"id": "x.1", "src": "s:2", "base": "b:bench",
-                                                                  "removed": True}) + "\n")
-    cell = SimpleNamespace(refs=[{"id": "s:1", "base": "b:bench", "kind": "furniture"},
-                                 {"id": "s:2", "base": "b:bench", "kind": "furniture"},
-                                 {"id": "s:3", "base": "b:roll", "kind": "actor"}])
-    src = SimpleNamespace(meta={"source_id": "s"}, spaces={"Hut": cell})
-    own = [{"id": "x.1", "src": "s:2", "base": "b:bench", "removed": True, "space": "Hut"}]
-    got = life._with_copied_rooms(d, own, src)
-    assert [r["id"] for r in life._live(got)] == ["s:1"] and got[-1]["space"] == "Hut"
+    own = [{"id": "x.1", "src": "s:2", "base": "b:bench", "removed": True}]
+    carried = [{"id": "s:1", "base": "b:bench", "kind": "furniture"}]
+    monkeypatch.setattr(draft_bundle, "read_bundles", lambda: tmp_path)
+    monkeypatch.setattr(draft_bundle, "copy_space", lambda info, rows, src: carried + rows)
+    got = life._composed({"source_id": "s"}, d / "spaces" / "Hut", own)
+    assert [r["id"] for r in life._live(got)] == ["s:1"]
+    assert life._composed({"source_id": "s"}, tmp_path / "none", own) == own   # not a copied room: its rows alone
 
 
 def test_check_runs_on_place_files(tmp_path):
@@ -194,3 +192,35 @@ def test_point_sounds_are_counted_and_placed_with_their_radius():
     Sc.bases = dict(bases)
     (op,) = verbs._hand(Sc(), "place", ["s:embers", "5,5", "--above", "20", "--radius", "600", "--why", "embers at the fire"], {})
     assert op["ref"]["kind"] == "sound" and op["ref"]["radius"] == 600 and op["ref"]["pos"][2] == 30
+
+
+def test_a_copied_room_counts_its_carried_seats_and_a_workbench_is_no_seat(tmp_path, monkeypatch):
+    from tools.places import draft_bundle
+    d = tmp_path / "x"
+    room = d / "spaces" / "House.2"
+    room.mkdir(parents=True)
+    (d / "spaces" / "exterior").mkdir()
+    (d / "spaces" / "exterior" / "refs.jsonl").write_text("")
+    (d / "place.json").write_text(json.dumps({"source_id": "s", "radius_m": 50}))
+    (d / "people.jsonl").write_text("")
+    (room / "space.json").write_text(json.dumps({"copy_of": "s/House", "room": None}))
+    (room / "refs.jsonl").write_text(json.dumps({"id": "added", "base": "b:bench", "pos": [0, 0, 0]}) + "\n")
+    carried = [{"id": "src:1", "base": "b:bench", "pos": [50, 0, 0]},
+               {"id": "src:2", "base": "b:work", "pos": [90, 0, 0]}]
+    monkeypatch.setattr(draft_bundle, "read_bundles", lambda: tmp_path)
+    monkeypatch.setattr(draft_bundle, "copy_space", lambda info, rows, src: carried + rows)
+    bases = dict(BASES, **{"b:work": {"edid": "CraftingBlacksmithArmorWorkbench", "type": "Furniture"}})
+    got = life.load("x", tmp_path, bases=bases)
+    assert {r["id"] for r in got["refs"]} == {"src:1", "src:2", "added"}
+    assert [r["id"] for r in got["refs"] if life.is_seat(got, r)] == ["src:1", "added"]
+
+
+def test_a_browse_marker_at_a_shops_crate_of_goods_plays_at_it():
+    bases = dict(BASES, **{"b:browse": {"edid": "BrowseIdleMarker", "type": "IdleMarker"},
+                           "b:crate": {"edid": "ALPAClutterCrate01", "type": "Static"}})
+    refs = [{"id": "m", "base": "b:browse", "space": "Shop", "pos": [0, 0, 0]},
+            {"id": "c", "base": "b:crate", "space": "Shop", "pos": [140, 0, 0]}]
+    x = dict(P([], refs), bases=bases)
+    assert not life.marker_faults(x)
+    refs[1]["pos"] = [400, 0, 0]
+    assert life.marker_faults(x)
