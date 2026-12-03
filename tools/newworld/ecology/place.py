@@ -60,6 +60,10 @@ REPO = Path(__file__).resolve().parents[3]
 LC = REPO / "out/newworld/landcover"
 DB = REPO / "newworld/story/data/db"
 SRC = REPO / "newworld/sources/ecology"
+# the shy prey that run from the player as Skyrim's deer, goats, hares and foxes do (built with Skyrim.esm's EncDeer AI
+# data, docs/design/ecology.md "Benign kinds"); every other benign kind ignores the player
+FLEES = frozenset({"marsh-deer", "mountain-goat", "fellrunner", "mudrunner", "hummingbird", "marsh-bird", "river-otter",
+                   "sea-otter", "tuna", "spitting-lizard"})
 HELD = REPO / "newworld/sources/terrain_held.json"
 PLUGIN = REPO / "out/newworld/plugin"
 MAGIC = REPO / "newworld/sources/magic/magic.json"
@@ -422,6 +426,7 @@ def build(out: Path) -> dict:
         gear = p.pop("gear", None)
         actors[name] = {"name": name, "src": src, "band": band, "level": lvl, "edid_suffix": edid_suffix(name, band),
                         "health_mult": BAND_HEALTH[band], "kind": p["kind"], "size": p["size"], "hostile": p["hostile"],
+                        **({"flees": True} if p["kind"] in FLEES and not p["hostile"] else {}),
                         "damage_bonus": 0 if p["people"] else toughness.bonus(src, p["size"], band, tough)}
         if gear:
             actors[name]["gear"] = gear

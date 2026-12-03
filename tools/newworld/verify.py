@@ -800,15 +800,16 @@ def ecology_rows(rep: Report, plugin: Path, d: Path) -> None:
     eco_npcs = [r for r in npcs.values() if r["level_kind"] != "fixed" or r["stats_template"] == "True"]
     rep.row("ecology", "no NPC_ of our file has a player-level multiplier or a stats template (band copies of mod actors included)",
             len(eco_npcs), not eco_npcs, ", ".join(r["edid"] for r in eco_npcs[:3]))
-    # the benign list stays benign: a kind actors.json marks not hostile is built Unaggressive with no aggro radius and
-    # its own AI data, so the game never counts it hostile to the player (a source's warn-then-attack ring did)
+    # the benign list stays benign: a kind actors.json marks not hostile is built Unaggressive with its own AI data and
+    # no aggro radius, but for shy prey, whose ring with Cowardly makes them flee as Skyrim's deer
     calm = {a["name"] for a in actors if not a.get("hostile", True)}
     angry = sorted({r["base_edid"] for f in sorted(eco.glob("cy*.jsonl")) for ln in f.read_text(encoding="utf-8").splitlines()
                     if ln for o in [json.loads(ln)] if o["actor"] in calm
                     for r in [got.get(o["fid"].upper())] if r is not None
                     for b in [base_level.get(r["base"])] if b is not None and "aggression" in b and (
-                        b["aggression"] != "Unaggressive" or b["aggro_radius"] == "True" or b["ai_template"] == "True")})
-    rep.row("ecology", "every benign kind's actor is built Unaggressive with no aggro radius and its own AI data",
+                        b["aggression"] != "Unaggressive" or b["ai_template"] == "True" or (
+                        b["aggro_radius"] == "True" and b.get("confidence") != "Cowardly"))})
+    rep.row("ecology", "every benign kind's actor is built Unaggressive, its own AI data, an aggro radius only when Cowardly (it flees)",
             len(angry), not angry, ", ".join(angry[:4]))
     band = [r for r in npcs.values() if r["edid"].startswith("ANW_Eco_")]
     rep.row("ecology", "ANW_Eco_ NPC_ records = actors of actors.json", len(band), len(band) == len(actors), f"{len(actors)} actors")

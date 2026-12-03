@@ -185,6 +185,18 @@ Murkmire's giant snakes (a snake skeleton under the ice wraith's behaviour, so t
 Cipactli's serpent; Black Marsh's swamp wyvern and centipede (body meshes no laid mod holds); Curse of Cipactli's shine
 (an unskinned body) for Skyrim's wisp.
 
+## Benign kinds
+
+A benign kind never starts a fight and fights back when struck. The world writer gives its copy one of two tempers,
+each Skyrim.esm's own for the like animal (`FLEES` in `place.py`):
+
+| Temper | Kinds | As Skyrim's | AI data |
+|---|---|---|---|
+| Flees as the player nears | marsh-deer, mountain-goat, fellrunner, mudrunner, hummingbird, marsh-bird, river-otter, sea-otter, tuna, spitting-lizard | deer, goat, hare, fox | Unaggressive, Cowardly, aggro radius on at 0 / 0 / 1500 (EncDeer) |
+| Ignores the player | spike-ox, marsh-turtle, sea-turtle, great-sea-turtle, haj-mota, elder-haj-mota, mudcrab, burglar-crab, giant-spider-crab, dragon-frog, hist-frog, death-hopper, marsh-rat, wild-boar, marsh-giant, guar, netch, swamp-jelly, giant-snail, lizard-steed-wild and every other benign kind | chicken, cow | Unaggressive, the source's confidence, no aggro radius |
+
+The game's hostile reading counts a fleeing kind's ring as hostile; a walk tells the two apart by what the animal does.
+
 ## Checks
 
 The stage's check (fails the stage): every walk spot's promised kinds within its distance; every actor on ground or water of its kind; none in a margin cell or on a place's
@@ -196,8 +208,7 @@ where 20 or more are expected. For critters: every spawner on ground or water of
 binds, a night or day kind on a spawner of that time, 20 m clear of what a place built, ids once and in range, at most 8 a cell,
 no class over 1.6 times its rate, every region expected to hold critters holding some. The readback (`verify.py`, part `ecology`) proves each actor is in the written file
 at its id, place and cell, and each band actor's level is fixed and its band's; each actor of a benign kind is built
-Unaggressive, with no aggro radius and its own AI data (the world writer clears a source's warn-then-attack ring, which
-the game counts as hostile to the player, as Skyrim's chickens and cows carry none); and each critter a REFR of its
+Unaggressive with its own AI data and an aggro radius only when Cowardly (below); and each critter a REFR of its
 base at its id, place and cell.
 
 Measured on the small world (16 x 16 cells; arnesian-jungle, chixathe-mesa, valley-of-storms): 106 actors (D1 6,

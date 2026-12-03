@@ -501,6 +501,13 @@ static class NewWorld
                 cfg.TemplateFlags &= ~NpcConfiguration.TemplateFlag.AIData;
                 n.AIData.Aggression = Aggression.Unaggressive;
                 n.AIData.AggroRadiusBehavior = false;
+                // shy prey run from the player as Skyrim's deer do: EncDeer's own AI data (Cowardly, its ring at 0/0/1500)
+                if (a.TryGetProperty("flees", out var fl) && fl.GetBoolean())
+                {
+                    n.AIData.Confidence = Confidence.Cowardly;
+                    n.AIData.AggroRadiusBehavior = true;
+                    n.AIData.Warn = 0; n.AIData.WarnOrAttack = 0; n.AIData.Attack = 1500;
+                }
             }
             var hm = a.GetProperty("health_mult").GetDouble();
             if (n.PlayerSkills is { } ps) ps.Health = (ushort)Math.Clamp(Math.Max((int)ps.Health, 20) * hm, 1, 65535);

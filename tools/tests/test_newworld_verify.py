@@ -192,9 +192,10 @@ def test_a_benign_kinds_actor_built_with_an_aggro_radius_fails(tmp_path):
                                       '{"actor":"gava","fid":"F00002","x":4100.0,"y":10.0,"z":5.0}\n')
     (d / "ecology.tsv").write_text("cx\tcy\tfid\tx\ty\tz\trz\tbase\tbase_edid\tsig\n"
                                    "1\t0\tF00001\t4100\t10\t5\t0\tK\tANW_Eco_ox\tNpc\n1\t0\tF00002\t4100\t10\t5\t0\tG\tANW_Eco_gava\tNpc\n")
-    head = "edid\tkey\tlevel_kind\tlevel\tstats_template\tautocalc\taggression\taggro_radius\tai_template\n"
-    gava = "ANW_Eco_gava\tG\tfixed\t7\tFalse\tFalse\tAggressive\tTrue\tFalse\n"   # a predator stays dangerous
-    for ox, ok in (("Unaggressive\tFalse\tFalse", True), ("Unaggressive\tTrue\tFalse", False), ("Aggressive\tFalse\tFalse", False)):
+    head = "edid\tkey\tlevel_kind\tlevel\tstats_template\tautocalc\taggression\taggro_radius\tai_template\tconfidence\n"
+    gava = "ANW_Eco_gava\tG\tfixed\t7\tFalse\tFalse\tAggressive\tTrue\tFalse\tBrave\n"   # a predator stays dangerous
+    for ox, ok in (("Unaggressive\tFalse\tFalse\tBrave", True), ("Unaggressive\tTrue\tFalse\tCowardly", True),
+                   ("Unaggressive\tTrue\tFalse\tBrave", False), ("Aggressive\tFalse\tFalse\tBrave", False)):
         (d / "eco_npcs.tsv").write_text(head + f"ANW_Eco_ox\tK\tfixed\t7\tFalse\tFalse\t{ox}\n" + gava)
         rep = v.Report()
         v.ecology_rows(rep, tmp_path / "plugin", d)
