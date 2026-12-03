@@ -160,6 +160,10 @@ class Field:
     def seen_any(self, eye, targets) -> bool:
         return any(self.seen(eye, t) for t in targets)
 
+    def seen_share(self, eye, targets) -> float:
+        """The share of the target points in sight from eye (0 with no targets)."""
+        return sum(self.seen(eye, t) for t in targets) / len(targets) if targets else 0.0
+
 
 def along(route: list, s: float) -> tuple[float, float]:
     """The point s units along a polyline [[x, y, ...], ...]."""
