@@ -45,6 +45,12 @@ enter_cell() {
   if [ -n "$(console_open "$s")" ]; then "$hand" bench-coc -Type "coc $coc" -Settle 0.5 >/dev/null; "$hand" bench-enter -Keys ENTER -Settle 3 >/dev/null
   else "$hand" bench-coc -Console "coc $coc" -Settle 3 >/dev/null; fi
 }
+# every still comes with six enlarged tiles beside it; a still of place files that are not a commit's says so on it
+look() {
+  local note=""
+  if [ -n "$tree" ] && [ -n "$(git -C "$tree" status --porcelain -- . 2>&1 | head -1)" ]; then note="TEST CHANGES IN THIS STILL: place files not committed ($tree)"; fi
+  "$py" -m tools.ingame.tiles "$1" ${note:+--note "$note"} >/dev/null
+}
 load_order() {   # the game's load order as it numbers forms: {plugin: [index, light]}, from Plugins.txt and headers
   "$run" ps '$g="C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data"; $names=@("Skyrim.esm","Update.esm","Dawnguard.esm","HearthFires.esm","Dragonborn.esm"); if (Test-Path "$g\..\Skyrim.ccc") { $names += @(Get-Content "$g\..\Skyrim.ccc" | ? { Test-Path "$g\$_" }) }; $names += @(Get-Content "$env:LOCALAPPDATA\Skyrim Special Edition\Plugins.txt" | ? { $_ -like "[*]*" } | % { $_.Substring(1) }); $seen=@{}; $rows=@(); foreach ($n in $names) { if ($seen[$n.ToLower()] -or -not (Test-Path "$g\$n")) { continue }; $seen[$n.ToLower()]=1; $fs=[IO.File]::OpenRead("$g\$n"); $b=New-Object byte[] 12; [void]$fs.Read($b,0,12); $fs.Close(); $f=[BitConverter]::ToUInt32($b, 8); $rows += ,@($n, (($f -band 1) -or $n -match "\.es[ml]$"), (($f -band 0x200) -or $n -match "\.esl$")) }; $o=[ordered]@{}; $i=0; $l=0; foreach ($r in @($rows | ? { $_[1] }) + @($rows | ? { -not $_[1] })) { if ($r[2]) { $o[$r[0]]=@($l,$true); $l++ } else { $o[$r[0]]=@($i,$false); $i++ } }; $o | ConvertTo-Json -Compress' \
     | tr -d '\r' > "$state/loadorder.json"
@@ -61,9 +67,10 @@ if [ $mode = live ]; then
   step diff
   "$run" put out/places/bench/live/hand-edit.txt C:/argonia/logs/hand-edit.txt >/dev/null; step send
   # one hand action: the plugin applies the edit file on the game's main thread, then the still once it has settled
-  still=$("$hand" bench-live -Cmd 'edits=1' -Wait | tail -1); step edit-and-still
+  still=$("$hand" bench-live -Cmd 'edits=1' -Wait -Settle 2 | tail -1); step edit-and-still   # past the refs' fade-in
   "$run" ps 'Get-Content C:\argonia\logs\hand-edit-result.txt -Tail 1' | tr -d '\r'
   places bench "$place" "${treearg[@]}" --live --applied >/dev/null
+  look "$still"
   printf 'total %.1f\n%s\n' "$(echo "$(date +%s.%N) - $t0" | bc)" "$still"; exit 0
 fi
 # a bench plugin: built under the machine-wide build lock (bench.py takes it as the build does)
@@ -97,4 +104,5 @@ fi
 still=$("$hand" bench-ready -Cmd 'view=first' -Wait | tail -1); step enter-and-still
 places bench "$place" "${treearg[@]}" --snapshot "out/places/bench/shards/$place/plan.json" >/dev/null
 load_order; step load-order
+look "$still"
 printf 'total %.1f\n%s\n' "$(echo "$(date +%s.%N) - $t0" | bc)" "$still"
