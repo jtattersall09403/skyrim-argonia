@@ -1,0 +1,276 @@
+{
+ "save_id": "agent-20261203T070528",
+ "place_id": "helstrom",
+ "name": "the South Gate a timber gate: a cypress lintel on its two posts, the stone arch gone, the stockade ends at the posts",
+ "at": "2026-12-03T07:05:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATELINTEL1",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76266.4,
+     54471.0,
+     467.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70251
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's lintel: a cypress beam across the tops of the gate's two posts, so the road passes under a timber gate in the city's own wood (owner #118: no stone in Helstrom but the Xanmeer)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T07:05:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATELINTEL2",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -75969.0,
+     54431.6,
+     467.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70251
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's lintel: a cypress beam across the tops of the gate's two posts, so the road passes under a timber gate in the city's own wood (owner #118: no stone in Helstrom but the Xanmeer)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T07:05:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATEARCH",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHGATEARCH",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:3CFF71",
+    "kind": "building",
+    "pos": [
+     -76098.0,
+     54600.0,
+     161.625
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.35,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": -6.0
+    },
+    "why": "the South Gate: the Argonian village stone arch over road 266 at the city's threshold, the only way through the stockade (docs/design/places/helstrom-approaches.md, way 1; owner #118: the city had no made way in); 1.35 times its size, so the opening takes the street's full width and the gate reads from 60 m"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-03T07:05:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATESTOCKADEE1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75669.2,
+     54543.2,
+     272.65
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75669.2,
+     54413.2,
+     272.65
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    }
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-03T07:05:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATESTOCKADEE2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75314.8,
+     54496.3,
+     279.65
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75314.8,
+     54366.3,
+     279.65
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    }
+   },
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-03T07:05:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATESTOCKADEW1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76526.8,
+     54656.8,
+     254.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76526.8,
+     54526.8,
+     254.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    }
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-03T07:05:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATESTOCKADEW2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76881.2,
+     54703.7,
+     256.038
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76881.2,
+     54573.7,
+     256.038
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    }
+   },
+   "n": 7,
+   "stroke": 6,
+   "at": "2026-12-03T07:05:28Z"
+  }
+ ]
+}
