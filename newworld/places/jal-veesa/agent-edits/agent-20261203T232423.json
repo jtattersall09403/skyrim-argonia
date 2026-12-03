@@ -1,0 +1,979 @@
+{
+ "save_id": "agent-20261203T232423",
+ "place_id": "jal-veesa",
+ "name": "walk 1 groups 1-2: braziers seated inboard on their decks; smoker's fire in a stone ring with fish on its racks and the place's one smoke; carriers' cook fire in a clay burner on its walkway, its black smoke gone",
+ "at": "2026-12-03T23:24:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.49MCZFVEM5ASWX15MV5PJMKK7R",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88316.35,
+     172339.91,
+     1261.05
+    ],
+    "rot": [
+     0,
+     0,
+     5.38319
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88426.35,
+     172449.91,
+     1261.05
+    ],
+    "rot": [
+     0,
+     0,
+     5.38319
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.C3H45S7D7E4D8PAXR0CAVT3517",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88316.45,
+     172336.91,
+     1309.96
+    ],
+    "rot": [
+     0,
+     0,
+     4.28319
+    ],
+    "scale": 0.79,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88426.45,
+     172446.91,
+     1309.96
+    ],
+    "rot": [
+     0,
+     0,
+     4.28319
+    ],
+    "scale": 0.79,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.4P7TXPT5QS57DDC770X54MFEJS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88332.5,
+     172337.32,
+     1317.95
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88442.5,
+     172447.32,
+     1317.95
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.5V57GZ6H4R17TN8N9CD1BD7C09",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -91278.99,
+     172125.12,
+     967.05
+    ],
+    "rot": [
+     0,
+     0,
+     2.1
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -91208.99,
+     172125.12,
+     967.05
+    ],
+    "rot": [
+     0,
+     0,
+     2.1
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.J17MYCT6CTP83A2XF8NHFSGPEW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -91279.33,
+     172128.1,
+     1097.73
+    ],
+    "rot": [
+     0,
+     0,
+     1.0
+    ],
+    "scale": 0.79,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -91209.33,
+     172128.1,
+     1097.73
+    ],
+    "rot": [
+     0,
+     0,
+     1.0
+    ],
+    "scale": 0.79,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.GG8ZVWV2V0X4GSJS8T9FNK9F5G",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -91301.29,
+     172100.26,
+     1126.45
+    ],
+    "rot": [
+     0,
+     0,
+     1.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -91231.29,
+     172100.26,
+     1126.45
+    ],
+    "rot": [
+     0,
+     0,
+     1.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.5HZ5AX00N2VYBD8K8DXRQB8MWR",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84842.92,
+     174977.54,
+     1268.94
+    ],
+    "rot": [
+     0,
+     0,
+     1.5
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84772.92,
+     174977.54,
+     1268.94
+    ],
+    "rot": [
+     0,
+     0,
+     1.5
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SS1J3QP1N6GMWTXE14ZGF0421R",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84844.84,
+     174979.82,
+     1317.85
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "scale": 0.79,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84774.84,
+     174979.82,
+     1317.85
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "scale": 0.79,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.QMQS3WPYEXM1G77HYKD5KAEHF7",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84832.74,
+     174990.37,
+     1325.84
+    ],
+    "rot": [
+     0,
+     0,
+     2.4
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84762.74,
+     174990.37,
+     1325.84
+    ],
+    "rot": [
+     0,
+     0,
+     2.4
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK120PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84788.0,
+     169260.0,
+     500.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "smoked fish hung on the smoker's rack",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK120PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK120PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84788.0,
+     169260.0,
+     500.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "smoked fish hung on the smoker's rack",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK121PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84789.0,
+     169228.0,
+     532.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK029PLACE"
+    },
+    "why": "fish smoking on the smoker's rack over her fire (walk 1 F006)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK122PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84787.0,
+     169281.0,
+     530.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.96706
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK029PLACE"
+    },
+    "why": "fish smoking on the smoker's rack over her fire (walk 1 F006)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK123PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84790.0,
+     169352.0,
+     532.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK029PLACE"
+    },
+    "why": "fish smoking on the smoker's rack over her fire (walk 1 F006)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK124PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84788.0,
+     169398.0,
+     529.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK029PLACE"
+    },
+    "why": "fish smoking on the smoker's rack over her fire (walk 1 F006)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK125PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84468.0,
+     169246.0,
+     533.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK030PLACE"
+    },
+    "why": "fish smoking on the smoker's rack over her fire (walk 1 F006)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK126PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84467.0,
+     169318.0,
+     530.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01426
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK030PLACE"
+    },
+    "why": "fish smoking on the smoker's rack over her fire (walk 1 F006)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK127PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84469.0,
+     169381.0,
+     532.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK030PLACE"
+    },
+    "why": "fish smoking on the smoker's rack over her fire (walk 1 F006)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK031PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:04318B",
+    "pos": [
+     -84628.0,
+     169316.0,
+     358.25
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the smoke fire under the fish racks (look: 'fish racks smoking along the lane')",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:10A5F5",
+    "pos": [
+     -84628.0,
+     169316.0,
+     344.307
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -13.943
+    },
+    "why": "an open fire laid in a ring of stones on its own mud, as a smoker's fire is (walk 1 F006, F008)",
+    "swapped_from": "Skyrim.esm:04318B"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.MA66EHG33TJ56JQA2RB3YMAMBF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84633.3,
+     169312.2,
+     403.25
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.LOOK031PLACE",
+     "dz": 45.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84633.3,
+     169312.2,
+     403.25
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.LOOK031PLACE",
+     "dz": 58.943
+    }
+   },
+   "n": 20,
+   "stroke": 19,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK032PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK032PLACE",
+    "base": "King of the Murkmire.esp:03B737",
+    "kind": "other",
+    "pos": [
+     -84628.0,
+     169316.0,
+     358.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the smoke rising from the fish-smoking fire, as Seekhat Yol's smoke rises from its fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 20,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK128PLACE",
+    "base": "King of the Murkmire.esp:1AD5CF",
+    "kind": "clutter",
+    "pos": [
+     -87331.0,
+     172598.0,
+     457.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.44,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the carriers' cook fire burns in a wood burner on the walkway, never on bare planks (walk 1 F007)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 21,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK128PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87331.0,
+     172598.0,
+     457.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.44,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87331.0,
+     172598.0,
+     565.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.44,
+    "seat": {
+     "mode": "above",
+     "dz": 107.5
+    }
+   },
+   "n": 23,
+   "stroke": 22,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.YX6JNMBCWQBA07207SZQ8XVHKB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87331.17,
+     172597.76,
+     614.54
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87331.17,
+     172597.76,
+     621.04
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 24,
+   "stroke": 23,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.3AKNP5XT4HTRJMXMAPV0Z379N6",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.3AKNP5XT4HTRJMXMAPV0Z379N6",
+    "base": "King of the Murkmire.esp:03B737",
+    "kind": "other",
+    "pos": [
+     -87324.24,
+     172598.35,
+     769.26
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 0.71,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1B78DB",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b04"
+   },
+   "n": 25,
+   "stroke": 24,
+   "at": "2026-12-03T23:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK129PLACE",
+    "base": "King of the Murkmire.esp:03B737",
+    "kind": "other",
+    "pos": [
+     -84628.0,
+     169316.0,
+     358.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the one smoke of the place: fish smoking over the smoker's fire, as the record's look says",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 25,
+   "at": "2026-12-03T23:24:23Z"
+  }
+ ]
+}
