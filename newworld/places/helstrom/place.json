@@ -1405,7 +1405,7 @@
     "name": "The Pottery",
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior01",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothGlassFoundry",
      "space": "HR12Pottery",
      "arrival": [
       -85420.9,
@@ -1429,7 +1429,7 @@
     "name": "The Net Loft",
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior11",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothFishery",
      "space": "HR08NetLoft",
      "arrival": [
       -83124.5,
@@ -1453,7 +1453,7 @@
     "name": "The Egg House",
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior12",
+     "copy_of": "kingofthemurkmire.hiddennestplayerhomeextlocation/HiddenNestPlayerhome",
      "space": "HR40EggHouse",
      "arrival": [
       -75859.7,
@@ -1477,7 +1477,7 @@
     "name": "The Raftwrights' Tower",
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior07",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothShipwrightInt",
      "space": "HR36RaftwrightsTower",
      "arrival": [
       -79028.3,
@@ -1501,7 +1501,7 @@
     "name": "The Singing House",
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior09",
+     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaRoots",
      "space": "HR11SingingHouse",
      "arrival": [
       -81871.3,
@@ -1579,7 +1579,8 @@
      "arrival": [
       -89923.3,
       74832.9
-     ]
+     ],
+     "door": "King of the Murkmire.esp:864CB9"
     },
     "why": "the door of The Weavers' Hall, building 37 of the city design (the shop and dye works of reed mats, dyed cloth and thatch), in its building's own doorway, into its own room (#118)"
    },
@@ -1622,7 +1623,7 @@
     "name": "The Trappers' Hut",
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatEldersHut",
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInteriorGreatHouse",
      "space": "HR39TrappersHut",
      "arrival": [
       -74813.1,
@@ -1670,7 +1671,7 @@
     "name": "Zeexa-Num's Hut",
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior13",
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior04",
      "space": "HR20ZeexaNumHut",
      "arrival": [
       -88655.4,

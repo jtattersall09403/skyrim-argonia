@@ -1,1 +1,7 @@
-{"id":"helstrom.91090GB8PR48V84CNKGDRJQHHM","edid":null,"base":"Here There Be Monsters - Curse of Cipactli.esp:029DC6","kind":"door","pos":[-172,100,4],"rot":[0,0,5.2359877],"scale":1,"layer":"place","flags":["persistent"],"src":"Here There Be Monsters - Curse of Cipactli.esp:256DDC","door":{"to_space":"exterior","to_ref":"helstrom.WWK4GDJY7NYS7DR716CP2GD2S4","to_pos":[-75859.7,76862.5,164.37],"to_rot":[0.0,0.0,4.46559],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"helstrom.1F3K8WG2EYDYVR29XW270NVTKE","src":"King of the Murkmire.esp:B9DC72","removed":true}
+{"id":"helstrom.3F0FK3KN4CT3RXM9WZJKHF1GBA","src":"King of the Murkmire.esp:B9DC5B","removed":true}
+{"id":"helstrom.FPW3NWW2KZFAMKDRP88YNQ40P2","src":"King of the Murkmire.esp:B9DCD3","removed":true}
+{"id":"helstrom.SAHMH2K65Z4ZXQZXQEG73V92GK","src":"King of the Murkmire.esp:B9DD38","removed":true}
+{"id":"helstrom.V2EATNPESVDZ365FYMV919JDBY","src":"King of the Murkmire.esp:B9DCBC","removed":true}
+{"id":"helstrom.WA4SXGT5M73DP0NSRFBQ6Q7J3A","edid":null,"base":"King of the Murkmire.esp:089921","kind":"door","pos":[8901.153,-4432.6855,6065.1313],"rot":[0,0,0.20000266],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:B9DC12","door":{"to_space":"exterior","to_ref":"helstrom.WWK4GDJY7NYS7DR716CP2GD2S4","to_pos":[-75859.7,76862.5,164.37],"to_rot":[0.0,0.0,4.46559],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"helstrom.Y7296F3K2BCTBJN11W0VKY0V2J","src":"King of the Murkmire.esp:B9DBBE","removed":true}
