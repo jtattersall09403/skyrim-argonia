@@ -31,6 +31,8 @@ baseline carried from the source (its lights with fixtures, its lanterns, its co
   wall's foot with no lamp or fire is a light to move onto its fixture or take out.
 - Daylight in a room comes through a window the player sees: a lit pane in the wall, with its window light; a room
   with no opening (a mud dome, a root cave) is lit by its fixtures alone.
+- The mud hut's amber panes (`MudHutWindow01`, `MudHutWindow02`) carry a back-light map and glow by day as by night:
+  use them small and sparingly, in a wall, never as a roof dome.
 - A guard's torch is stock (`place-stock`).
 
 ## Hanging lanterns
@@ -51,6 +53,40 @@ Hist's sap pool, its clutch and its lanterns go on the living tree's enable pare
 so a dead ending takes them with the tree (`place-story`, Quest states). A sick Hist's pool is fouled: our
 `ArgoniaHistSapPoolFoul` (black sap scummed yellow-green) at the amber pool's spot and scale, on the sick state's
 parent, the amber pool on the healthy tree's.
+
+## A camp fire
+
+A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
+
+- **The hearth.** A base that reads as a hearth: a ring of stones, the burner `ALPAFurnWoodBurner01`, or Bethesda's
+  `Campfire01LandBurning`, which carries its own rocks, logs and flame.
+- **The flame.** On a base with no flame of its own, the flame effect `FXfireWithEmbersLogs01` 46 units over the
+  base, at its middle.
+- **The light and the embers.** The light at the flame's measured pair offset (`light_pairs.json`), the embers'
+  sound at the flame. A fire pit's light or embers with nothing burning is no fire.
+- **A cook fire.** The cooking stand with its stones (`CookingStand01WithStoneArgonian`) on the hearth's rim, its
+  hook within 40 units of the fire's middle at the flame's height + 20, the pot on the hook: the pot and the stand
+  share their origin and turn. The `stations` stage lays exactly this for a cook pot it adds outdoors (on the stand
+  over the nearest standing fire, or a whole cook fire where none stands).
+- **Under it.** Bare ground (Bare ground, below), never deck planks: a fire on a deck stands on a clay or stone
+  hearth piece.
+
+`draft check` fails a flame with no hearth base within 64 units, a flame on planks with no hearth piece under it, a
+pot or spit more than 60 units from its fire's middle, a fire with nothing under it (its base more than 24 units
+over the ground or a deck), and a camp fire's light or embers with no flame beside it. A lamp's own flame is the
+lamp's, not a fire.
+
+## Bare ground
+
+The game grows grass from the land texture, not from placed plants, so clearing plants never keeps it from growing up
+through a deck's planks, a stair's treads, a fire or a bedroll. `python3 -m tools.places draft bare <place>` paints
+the place's streets' grassless texture (`paint.jsonl`, rows `stage: bare`, `under: <ref id>`) under every deck,
+platform, floor, stair or step run, fire set, hearth, bedroll and sap pool, from the piece's real triangles projected
+to the ground, 1 m beyond them, out to every land vertex that footprint reaches. A deck whose lowest floor stands
+higher than the tallest grass the place's land grows (measured from the grass models and their height range) shades
+nothing a player sees growing through it and gets none; nor does a piece under paint a hand laid there. Run it after
+such a piece is added, moved or swapped; it adds a row for a new piece and keeps every row that stands. Judge it with
+grass drawn as the game draws it (the studio and `strip` grow no grass where grassless paint holds the ground).
 
 ## Hist sap
 
@@ -182,8 +218,16 @@ held place's placed signs and banners by kind and space from its references (Riv
 camp; any `src.*` bundle). It shows how one comparable place did it; it is a reference, never a number to meet.
 
 **Practical facts.**
-- Incaendo's banner model, and every faction banner and trade banner on it, leans 27 degrees at rest. `signhang`
-  turns it upright (`--lean`, 27 by default), and a swap of one is turned upright by hand. A Morrowind shop banner (the Whiterun hall banner model) is turned 37 degrees to hang straight.
+- Each banner model carries its own lean at rest, taken out to hang it plumb: Incaendo's model, and every faction
+  and trade banner on it, leans 27 degrees; the hide banner `00GV_Banner01` hangs plumb as it is and takes none; a
+  Morrowind shop banner (the Whiterun hall banner model) is turned 37 degrees. `signhang` takes the model's own lean
+  by default (`--lean` to set another).
+- A banner hangs plumb and clear of the post or wall it hangs by through its whole swing: a swaying cloth (an MSTT,
+  as the hide banner) swings about 39 degrees either way about its top edge, its lower end over half a metre.
+  `python -m tools.places signhang rehang <place> [--only <ids>]` hangs a place's banners again so, as one agent
+  edit; `draft check` fails a cloth that at rest or at its swing crosses its post or wall.
+- A place's banners are one family of cloth (all hide, all woven reed, all one faction's dyed cloth), and a crest
+  that reads near-black or mostly see-through at a distance (Incaendo's 01, 03, 05 and 11) is not used.
 - Every sign and banner is hung by `python -m tools.places signhang <place> <key> --kind
   disc|banner|flat|walldisc [--rod] --on <post or wall> --at x,y,z --facing deg --tag <T> --why "<why>" --out
   ops.json`, then `look <place> op ops.json`, looked at and committed. `--on` names the piece it hangs from; `--at`

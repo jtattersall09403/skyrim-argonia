@@ -850,7 +850,7 @@ is grown as the game grows it, from each land texture's grass list (`grass.js`, 
 game's own grass models and textures. Where: the quadrant's base texture grows its grass over the whole quadrant and an
 alpha layer grows its own where it leads; the textures alone decide, so a road is bare only where its quadrant stands on
 a grassless base (the world build and the place build both put a road's quadrant on one: `groundtex.choose_base`, the
-way Bethesda lays its own roads on a dirt base), and a path the place paints is kept bare as its build makes it. How
+way Bethesda lays its own roads on a dirt base), and a path the place paints, and its grassless paint (the `bare` stage's under what stands on the ground, and any stroke of a texture that grows no grass, where it holds half the ground or more: `paint_rule.js bareCover`), are kept bare as its build makes them. How
 much: the engine's 20-unit grid (iMinGrassSize, which our stack leaves at the game's default), each grass of the list
 grown on its own with chance density / 100 a point, within the record's slope and water limits, sized by its height
 range, never under a building. The blades' positions are hashed from the ground (the same ground grows the same blades);

@@ -89,7 +89,10 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    path). Lanes are 192, painted as paths, each serving several houses; a door's or an outlier's own walk is 128,
    painted as a path. Every street, lane and walk on the ground, every door's step and its yard, is grassless ground:
    the game grows grass and reeds from the ground's own texture, so the cure is the paint under the street, to 2 m
-   beyond its edge, never a cleared plant. Judge it in a look with grass drawn as the game draws it (`strip`,
+   beyond its edge, never a cleared plant. What stands low on the ground (a deck, a stair, a fire, a bedroll, a sap
+   pool) gets the same paint under it from the `bare` stage (`place-dressing`, Bare ground). A road's way in
+   (`approaches.json`, kind road) is kept clear of the world's plants by the `clearance` stage like a street, from its
+   route through its threshold to the nearest street. Judge it in a look with grass drawn as the game draws it (`strip`,
    which draws the grass the land grows) and on the walk (`place-walk`); a walk that runs out of texture slots beside a square takes the square's own
    texture (its `style` the land texture's key). Where two streets meet, make the
    junction deliberate (a widening, a lamp post, a sign). Lay a street a stretch at a time on the plan, then
