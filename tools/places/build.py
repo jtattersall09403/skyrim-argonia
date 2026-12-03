@@ -297,7 +297,7 @@ def place_key(pdir: Path, world_key: str) -> str:
 # the place's files no build step reads: the time log, the promise list (the checks read it: checked_files), the
 # owner's saves and notes (edits/), prose; and its form ids, which the build writes. The quest states are read: an
 # enable parent no state names is dropped (plan_spaces)
-NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "formids.json", "rulings.jsonl"}   # rulings.jsonl: read by the checks, never built
+NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "formids.json", "rulings.jsonl", "walk-faults.jsonl"}   # rulings.jsonl: read by the checks, never built; walk-faults.jsonl: the in-game walk's fault rows (tools/ingame/faults.py)
 
 
 def formids_part(name: str) -> bool:

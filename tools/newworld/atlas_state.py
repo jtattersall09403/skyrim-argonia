@@ -55,9 +55,9 @@ def committed_maps(root: Path = ROOT, skip=()) -> str:
             continue
         meta, path = ln.split(chr(9), 1)
         parts = path.split("/")
-        if path.startswith(PLACES + "/") and ("@" in parts[2] or "edits" in parts[3:4] or parts[-1] == "rulings.jsonl"
+        if path.startswith(PLACES + "/") and ("@" in parts[2] or "edits" in parts[3:4] or parts[-1] in ("rulings.jsonl", "walk-faults.jsonl")
                                                 or parts[-1].startswith("timelog")):
-            continue   # a variant draft's folder, the owner's saves and notes, the rulings rows or the time log's parts (no map draws them)
+            continue   # a variant draft's folder, the owner's saves and notes, the rulings rows, the walk faults or the time log's parts (no map draws them)
         if path.startswith(PLACES + "/") and parts[2] in skip:
             continue   # a place whose page is owed (owe)
         rows.append(f"{meta.split()[2]} {path}")
