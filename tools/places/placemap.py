@@ -37,7 +37,8 @@ except ImportError:   # the Atlas's check reads only the keys (tools/newworld/at
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = "placemap v1"
-FP_VERSION = 1                 # the footprint tracing: a change rebuilds every model's outline
+FP_VERSION = 2                 # the footprint tracing: a change rebuilds every model's outline
+FOOT_CLEAR = 200.0             # a model's column beginning this far above its base is overhead (a walker passes under)
 NEAR_ROAD = 6000.0             # world roads drawn this far beyond the place's built extent
 REACH = 900.0                  # a road this near a structure has come into the place
 WAY_GAP = 1600.0               # two ways in nearer than this are one
@@ -184,6 +185,11 @@ def footprint(model: str) -> dict | None:
     rings = trace(occ, i0 * cell, j0 * cell, cell, tol)
     out = {"rings": rings, "area": r1(occ.sum() * cell * cell),
            "z": [r1(np.nanmin(C[:, 2])), r1(np.nanmax(C[:, 3]))]}
+    low = foot_columns(C)
+    if not low.all():    # an arch, a bridge, an awning: the plan of what stands on the ground is its feet alone
+        fo = np.zeros_like(occ)
+        fo[I[low] - i0, J[low] - j0] = True
+        out["feet"] = trace(close(fo), i0 * cell, j0 * cell, cell, tol)
     try:
         cache.mkdir(parents=True, exist_ok=True)
         tmp = cache / f".{key}.{os.getpid()}.tmp"
@@ -192,6 +198,13 @@ def footprint(model: str) -> dict | None:
     except OSError:
         pass
     return out
+
+
+def foot_columns(C: np.ndarray, clear: float = FOOT_CLEAR) -> np.ndarray:
+    """Which of a model's columns [x, y, low, high] stand on the ground: those whose lowest triangle is within `clear`
+    of the model's base. A column whose mesh begins higher (an arch's span, a bridge's deck over water, an awning) is
+    overhead, and what lies under it (a road through a gate) is clear of it."""
+    return C[:, 2] <= float(np.nanmin(C[:, 2])) + clear
 
 
 def close(occ: np.ndarray) -> np.ndarray:
@@ -357,7 +370,8 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
         if fp["area"] * sc * sc < MIN_AREA.get(kind, 1e12):
             continue
         mk = b["model"].lower()
-        models[mk] = {"rings": fp["rings"], "area": fp["area"], "z": fp["z"]}
+        models[mk] = {"rings": fp["rings"], "area": fp["area"], "z": fp["z"],
+                      **({"feet": fp["feet"]} if fp.get("feet") else {})}
         rings = [to_world(g, r["pos"], (r.get("rot") or [0, 0, 0])[2], sc) for g in fp["rings"]]
         posed.append((r, Outline(rings), fp["area"] * sc * sc))
     buildings = [(r, g, a) for r, g, a in posed if r["kind"] == "building"]
