@@ -150,6 +150,25 @@ STATICS = {
                        "model": "argonia/trees/hist trees/histtree02b.nif", "bounds": [[-254, -278, -24], [333, 296, 593]],
                        "swaps": _swaps((TREE04_BARK, SICK_BARK), (TREE04_CROWN, SICK_LEAVES))},
 }
+# Mud domes: the Black Marsh mod's dome houses are Phitt's Sheogorad Velothi and stronghold models, drawn in grey
+# Velothi and stronghold stone. Ours are copies with the stone shapes' alternate textures pointed at King of the
+# Murkmire's own mud (its mud huts' cracked dried mud) and, for the lower drum, the resource pack's marsh mud, darker
+# and wet, each with its held normal map; the trim rings keep their own textures and read as bands. The shapes are
+# alpha tested, so a mud texture whose alpha channel holds anything (the river muds) would cut the wall away: only
+# textures without alpha serve. Places use our key directly.
+MUD_CRACKED, MUD_WET = f"{PLUGIN}:000A20", f"{PLUGIN}:000A21"
+TEXTURE_SETS[MUD_CRACKED] = {"edid": "ArgoniaMudCracked", "diffuse": "textures/_resourcepack/landscape/desertcracked01_d.dds",
+                             "normal": "textures/_resourcepack/landscape/desertcracked01_n.dds"}
+TEXTURE_SETS[MUD_WET] = {"edid": "ArgoniaMudWet", "diffuse": "textures/_resourcepack/landscape/marshmud01_d.dds",
+                         "normal": "textures/_resourcepack/landscape/marshmud01_n.dds"}
+MUD_TOWER, MUD_TOWER_ENTRANCE = f"{PLUGIN}:000A22", f"{PLUGIN}:000A23"
+STATICS[MUD_TOWER] = {"edid": "ArgoniaMudDomeTower", "copy": "Black Marsh.esm:1CE8D8", "own": True,
+                      "model": "architecture/phitt/velothi/exttower.nif", "bounds": [[-667, -833, -513], [667, 833, 518]],
+                      "swaps": [["Objekt01:4", 2, MUD_WET], ["Objekt01:3", 3, MUD_CRACKED]]}
+STATICS[MUD_TOWER_ENTRANCE] = {"edid": "ArgoniaMudDomeTowerEntrance", "copy": "Black Marsh.esm:1CE8D9", "own": True,
+                               "model": "architecture/phitt/velothi/extentrance.nif",
+                               "bounds": [[-262, -351, -233], [262, 350, 221]],
+                               "swaps": [["Objekt01:0", 2, MUD_CRACKED]]}
 REPLACES = {s["copy"]: k for k, s in STATICS.items() if not s.get("own")}
 
 

@@ -1,0 +1,84 @@
+{
+ "save_id": "agent-20261203T133605",
+ "place_id": "helstrom",
+ "name": "the Causeway Watch tower in built mud (trial)",
+ "at": "2026-12-03T13:36:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YM57V05MN4ETB01SFX3RPVZ2S1",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D8",
+    "pos": [
+     -66699.966,
+     73249.961,
+     325.735
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A22",
+    "pos": [
+     -66699.966,
+     73249.961,
+     325.735
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower in built mud: the dome house model with its stone shapes in King of the Murkmire's own mud (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D8"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T13:36:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.60BWMK5FVCW8NSWAFMV341TESB",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -66693.405,
+     73777.203,
+     262.519
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -66693.405,
+     73777.203,
+     262.519
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower's entrance in built mud, as its tower",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T13:36:05Z"
+  }
+ ]
+}
