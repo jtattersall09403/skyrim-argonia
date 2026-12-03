@@ -259,6 +259,17 @@ def test_every_position_the_field_lists_name_is_inside_the_world(tmp_path):
     assert o.field_extent_check(rt) == []
 
 
+def test_a_studio_frame_stamp_is_not_a_position_in_the_world(tmp_path):
+    """A save's `frame.pos` is the origin's shift (4096 a cell, frames.py): far outside the world, never a fault."""
+    d = tmp_path / "newworld/places/p1/edits"
+    d.mkdir(parents=True)
+    (d / "s.json").write_text(json.dumps({"save_id": "s", "frame": {"space": "exterior", "pos": [-32768, 679936]},
+                                          "ops": [{"op": "ref.move", "frame": {"space": "exterior", "pos": [-32768, 679936]}}]}))
+    rt = {"out": tmp_path / "none", "repo": tmp_path, "autosave": None}
+    assert o.field_extent_check(rt) == []
+    assert o.is_frame_stamp("s.frame.pos") and o.is_frame_stamp("s.ops[].frame.pos") and not o.is_frame_stamp("s.pos")
+
+
 def test_database_rows_move_by_their_kinds():
     row = '{"id":"outpost-m13-m65","cell_x":-13,"cell_y":-65,"px":1,"py":2,"world_x":-102202.3,"world_y":-527470.0}\n'
     got = json.loads(moved("db place", row))

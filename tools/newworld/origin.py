@@ -865,6 +865,11 @@ MADE_DIRS = ("placed", "refs", "ecology", "dressing", "navmesh", "patch", "smith
 UNMOVED = {"timelog.jsonl"}
 
 
+def is_frame_stamp(path: str) -> bool:
+    """A field path naming a studio frame stamp's vector (`...frame.pos`, tools/places/studio/frames.py)."""
+    return path.endswith(".frame.pos") or ".frame.pos[" in path
+
+
 def field_extent_check(rt: dict, made: bool = True) -> list[str]:
     """What can still be checked at any origin: every position the stores' field lists name (kinds x and y, read as
     the stores hold them) lies inside the world's present extent, the map's image with a cell of margin."""
@@ -880,7 +885,10 @@ def field_extent_check(rt: dict, made: bool = True) -> list[str]:
             continue
         text = u.path.read_text(encoding="utf-8")
         e = edits_of(st, text, zero, u.rel.split(":", 1)[1])
-        out = [(s, old, k) for s, _, old, _, k, _ in e.items if k in ("x", "y") and not lim[k][0] <= float(old) <= lim[k][1]]
+        # a studio frame stamp (`frame.pos`, frames.py) is the origin's shift written as a vector: moved with the
+        # positions it stamps, but never a place in the world
+        out = [(s, old, k) for s, _, old, _, k, p in e.items if k in ("x", "y") and not is_frame_stamp(p)
+               and not lim[k][0] <= float(old) <= lim[k][1]]
         for s, old, k in sorted(out)[:3]:
             bad.append(f"{u.rel}: {old} at {s} is a {k} outside the world")
     return bad
