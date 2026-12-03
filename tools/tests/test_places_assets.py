@@ -51,15 +51,20 @@ def test_own_emit_is_a_tint_of_the_diffuse_in_linear_light():
     assert mat["emissiveTexture"] == mat["pbrMetallicRoughness"]["baseColorTexture"]
 
 
-def test_drop_emissive_removes_only_the_glowing_models(tmp_path):
+def test_a_cached_tree_crown_with_the_old_flat_glow_is_made_again():
+    """King of the Murkmire's Erut tree crown (ErutTree03Tall:Leaves): own-emit grey 0.474, vertex colours, alpha test
+    128. Cached before the emissive change it carries a flat grey glow (drawn white); the converter now writes the
+    glow sRGB-decoded and tinted by the leaves' own texture, and the cached file is stale until made again."""
     from tools.places import assets as A
-    d = tmp_path / "mesh" / "ab"
-    d.mkdir(parents=True)
-    for n, e in (("glow", True), ("plain", False)):
-        (d / f"{n}.json").write_text(json.dumps({"model": n, "materials": [{"emissive": e}]}))
-        (d / f"{n}.glb").write_bytes(b"x")
-    assert A.drop_emissive(tmp_path) == {"dropped": 1, "models": 1}
-    assert not (d / "glow.glb").exists() and (d / "plain.glb").exists()
+    s = shape("ErutTree03Tall:Leaves", alpha={"flags": 4844, "threshold": 128})
+    s["shader"].update(flags1=2185233161, flags2=536870961, vertex_colors=True, vertex_alpha=True,
+                       emissive_color=[0.474, 0.474, 0.474], emissive_mult=1)
+    data, meta = nifglb.build({"shapes": [s]})
+    mat = glb.read(data)[0]["materials"][0]
+    assert mat["emissiveFactor"] == [0.1908] * 3 and mat["emissiveTexture"] == mat["pbrMetallicRoughness"]["baseColorTexture"]
+    assert mat["alphaMode"] == "MASK" and not A.stale(meta)
+    old = {"materials": [{"shape": "ErutTree03Tall:Leaves", "emissive": True}]}         # as cached on 30 November
+    assert A.stale(old) and not A.stale({"materials": [{"emissive": False}]})
 
 
 def test_tree_vertex_alpha_is_wind_not_opacity():

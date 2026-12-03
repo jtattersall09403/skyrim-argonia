@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261203T021338",
+ "place_id": "jal-veesa",
+ "name": "R33: benches on the market lane and at the boardwalk head; a look up the roads from the boardwalk head",
+ "at": "2026-12-03T02:13:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK074PLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -84710.0,
+     169910.0,
+     382.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a bench on the market lane between the fish racks and the stall, where buyers wait their turn (R33 seats)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T02:13:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK075PLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -84110.0,
+     169910.0,
+     406.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a bench on the market lane's east side, facing the stall and the racks (R33 seats)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T02:13:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK076PLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -85160.0,
+     170070.0,
+     376.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a bench at the west end of the market lane (R33 seats)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T02:13:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK077PLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -85519.0,
+     175813.0,
+     496.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a bench at the head of the landing boardwalk where the roads meet, for those waiting on a boat or a carrier (R33 seats)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T02:13:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK078PLACE",
+    "base": "Skyrim.esm:016C95",
+    "kind": "marker",
+    "pos": [
+     -85483.0,
+     175792.0,
+     496.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a levy's look up the two roads from the head of the landing boardwalk (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T02:13:38Z"
+  }
+ ]
+}

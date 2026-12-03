@@ -1,0 +1,41 @@
+{
+ "idea": "A reed-cutters' landing on the river: the barge and its reed stacks are what a traveller sees first, the cook's fire and the gang-master's stone hut behind them, the gang at work on the bank.",
+ "heart": [
+  -132746,
+  151594
+ ],
+ "landmarks": [
+  {
+   "id": "barge",
+   "name": "the work barge moored at the landing",
+   "refs": [
+    "outpost-m13-m65.LOOK006PLACE"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "road",
+   "name": "the road from Reed-Sill Weir",
+   "kind": "road",
+   "road": "reed-sill",
+   "threshold": [
+    -131700,
+    151350
+   ],
+   "why": "the major road from Reed-Sill Weir comes in past the gang-master's hut; the travel power and the map marker land here",
+   "landmark": "barge"
+  },
+  {
+   "id": "landing",
+   "name": "the landing off the barge",
+   "kind": "water",
+   "threshold": [
+    -134495,
+    152490
+   ],
+   "why": "every gang comes up the barge's plank onto the landing jetty (main quest 1)",
+   "landmark": "barge"
+  }
+ ]
+}

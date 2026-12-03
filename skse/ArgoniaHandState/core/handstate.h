@@ -14,11 +14,13 @@ namespace argonia::handstate {
 // A command, one key=value a line, written by tools/ingame/hand.ps1 (-Cmd): the plugin applies each id once.
 //   id=7  pos=x,y,z  drop=1 (seat the player on the first surface under pos, cast down from pos's z)
 //   angle=ax,az (degrees: x pitch, positive looks down; z heading, 0 north, clockwise)  view=first|third
+//   hour=22.5 (set the game's hour)  ref=selected|<hex form id> (read that reference's lock and owner from now on)
 struct Command {
   long id = 0;
   std::optional<std::vector<double>> pos, angle;
+  std::optional<double> hour;
   bool drop = false;
-  std::string view;
+  std::string view, ref;
 };
 
 inline std::vector<double> numbers(const std::string& s) {
@@ -45,6 +47,15 @@ inline std::optional<Command> parse(const std::string& text) {
     else if (k == "angle") { auto n = numbers(v); if (n.size() != 2) return std::nullopt; c.angle = n; }
     else if (k == "drop") c.drop = v == "1";
     else if (k == "view") { if (v != "first" && v != "third") return std::nullopt; c.view = v; }
+    else if (k == "hour") {
+      try { c.hour = std::stod(v); } catch (...) { return std::nullopt; }
+      if (*c.hour < 0 || *c.hour >= 24) return std::nullopt;
+    }
+    else if (k == "ref") {
+      if (v != "selected" && (v.empty() || v.size() > 8 || v.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos))
+        return std::nullopt;
+      c.ref = v;
+    }
   }
   if (c.id <= 0) return std::nullopt;
   return c;
@@ -60,6 +71,11 @@ struct Sample {
   int close_hits = 0;                // of six short rays out from the camera, how many hit within CLOSE
   std::string cell, worldspace, weather;
   double hour = 0;
+  // the reference asked for by ref= (empty when none): its lock (level -1 unlocked or no lock; 0 novice .. 4 needs a
+  // key) and owner, and its cell's owner; the player's cell's owner, music type and acoustic space; the music playing
+  std::string ref, ref_owner, ref_cell_owner, cell_owner, cell_music, acoustic, music;
+  bool ref_found = false, ref_locked = false;
+  int ref_lock = -1;
   long done = 0;                     // the last command id applied
 };
 
@@ -119,7 +135,12 @@ inline std::string json(const Sample& s, bool settled) {
     s.cells_attached ? "true" : "false", settled ? "true" : "false", s.close_hits, v.inside ? "true" : "false",
     v.pressed ? "true" : "false", s.done);
   return std::string(b) + "\"cell\":\"" + esc(s.cell) + "\",\"worldspace\":\"" + esc(s.worldspace) + "\",\"weather\":\"" +
-         esc(s.weather) + "\",\"why\":\"" + esc(v.why) + "\"}";
+         esc(s.weather) + "\",\"why\":\"" + esc(v.why) + "\",\"cell_owner\":\"" + esc(s.cell_owner) +
+         "\",\"cell_music\":\"" + esc(s.cell_music) + "\",\"acoustic\":\"" + esc(s.acoustic) + "\",\"music\":\"" + esc(s.music) +
+         "\",\"ref\":" + (s.ref.empty() ? std::string("null") :
+           "{\"id\":\"" + esc(s.ref) + "\",\"found\":" + (s.ref_found ? "true" : "false") + ",\"locked\":" +
+           (s.ref_locked ? "true" : "false") + ",\"lock_level\":" + std::to_string(s.ref_lock) + ",\"owner\":\"" +
+           esc(s.ref_owner) + "\",\"cell_owner\":\"" + esc(s.ref_cell_owner) + "\"}") + "}";
 }
 
 }  // namespace argonia::handstate

@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261203T034612",
+ "place_id": "outpost-m11-m63",
+ "name": "the weir head's pole at 2.4, 30 into the bank",
+ "at": "2026-12-03T03:46:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK076PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106935.0,
+     165732.0,
+     -34.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106935.0,
+     165732.0,
+     -34.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:46:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK076PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106935.0,
+     165732.0,
+     -34.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106935.0,
+     165732.0,
+     -64.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": -30.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:46:12Z"
+  }
+ ]
+}

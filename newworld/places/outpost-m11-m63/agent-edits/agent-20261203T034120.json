@@ -1,0 +1,202 @@
+{
+ "save_id": "agent-20261203T034120",
+ "place_id": "outpost-m11-m63",
+ "name": "the wardens' trap fence in the creek before the camp, a lantern post at its land end, a net basket and a basket of eels on the bank (#118: the weir's work in the first view)",
+ "at": "2026-12-03T03:41:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK065PLACE",
+    "base": "King of the Murkmire.esp:1AD5F1",
+    "kind": "clutter",
+    "pos": [
+     -113979.0,
+     165603.0,
+     -50.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' trap fence out from the camp's bank: woven panels staked into the creek bed, the same weave as the weir beyond the bend, where the eel traps are set within sight of the decks (the place's name, seen from the way in; #118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:41:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK066PLACE",
+    "base": "King of the Murkmire.esp:1AD5F1",
+    "kind": "clutter",
+    "pos": [
+     -113885.0,
+     165344.0,
+     -88.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the trap fence's second panel, out into the pool (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:41:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK067PLACE",
+    "base": "King of the Murkmire.esp:1AD5F1",
+    "kind": "clutter",
+    "pos": [
+     -113791.0,
+     165084.0,
+     -85.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the trap fence's far panel, its top a hand above the water (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T03:41:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK068PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -114075.0,
+     165815.0,
+     20.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post at the trap fence's land end, for the dusk count of the traps (living towns handwork: the dusk count at the landing, #118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T03:41:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK069PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -114120.0,
+     165850.0,
+     26.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a net basket at the fence's foot, waiting to be set (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T03:41:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK070PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -114010.0,
+     165840.0,
+     30.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the morning's eels in a basket on the bank, for Jal-Veesa's market (the record's economy, #118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T03:41:20Z"
+  }
+ ]
+}

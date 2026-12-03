@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261203T015902",
+ "place_id": "jal-veesa",
+ "name": "R33: idle markers and seats by hand at the town's fires and the fish-smoker's stall, varied by who works there (warm hands standing, crouched or plain, a brow wipe, cross-legged seats one to three a fire, a browse and a counter lean at the stall); the tree ZJKR.. deleted: buried 4.7 m under the hill it showed nothing",
+ "at": "2026-12-03T01:59:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.ZJKR9WV4FFKQBB5CQW60WZV2Y9",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.ZJKR9WV4FFKQBB5CQW60WZV2Y9",
+    "base": "King of the Murkmire.esp:15B1EA",
+    "kind": "tree",
+    "pos": [
+     -84561.38,
+     176935.82,
+     274.07
+    ],
+    "rot": [
+     0,
+     0,
+     2.0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:16A866",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T01:59:02Z"
+  }
+ ]
+}

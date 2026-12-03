@@ -12,7 +12,8 @@ import { isHelper } from './markers.js';
 import { View, drawState, onRendererEvent } from './view.js';
 import { TerrainMesh, LandTex } from './terrain_mesh.js';
 import { ObjectLayer, releaseModels } from './objects.js';
-import { GrassLayer } from './grass.js';
+import { isLitFire, withFires } from './lights.js';
+import { GrassLayer, DENSITY } from './grass.js';
 import { pathLtexes, roadSetName } from './path_paint.js';
 import { bounds as paintBounds } from './paint_rule.js';
 import { setupAtlas } from './atlas.js';
@@ -491,15 +492,30 @@ class Studio {
   makeGrass(side, origin, terrain, refs) {
     const g = new GrassLayer(origin, {
       terrain, blocked: (x, y) => side === this.ours && this.underPath({ pos: [x, y] }),
-      buildings: () => refs().filter((r) => r.kind === 'building').map((r) => {
+      // no grass inside a building's walls nor up through the middle of a rock (a rock's footprint taken at half its
+      // reach, so blades still stand round its foot, as in game)
+      buildings: () => refs().filter((r) => r.kind === 'building' || r.kind === 'rock').map((r) => {
         const b = (this.bases.get(r.base) || this.srcBases?.get(r.base))?.bounds;
         const s = b ? Math.hypot(b[1][0] - b[0][0], b[1][1] - b[0][1]) / 2 : 200;
-        return { pos: r.pos, r: s * (r.scale ?? 1) * 0.8 };
+        return { pos: r.pos, r: s * (r.scale ?? 1) * (r.kind === 'rock' ? 0.5 : 0.8) };
       }),
     });
-    g.on = this.grassOn() && this.floraOn(); return g;
+    g.on = this.grassOn() && this.floraOn(); g.densityScale = DENSITY[this.grassDensity()]; return g;
   }
   grassOn() { return !AGENT && store.get('studio.grass.v1') !== 'off'; }
+  // Grass density: light (the default, smooth on a tablet) or full (every blade the game grows near the eye)
+  grassDensity() { return store.get('studio.grass.density.v1') === 'full' ? 'full' : 'light'; }
+  // The view bar's Grass button steps off, light, full; the Detail panel says the same
+  stepGrass() {
+    const now = !this.grassOn() ? 'off' : this.grassDensity(), next = { off: 'light', light: 'full', full: 'off' }[now];
+    if (next !== 'off') { store.set('studio.grass.density.v1', next); for (const s of [this.ours, this.src]) s.grass?.setDensity(DENSITY[next]); }
+    this.setGrass(next !== 'off');
+  }
+  showGrassBtn() {
+    const b = $('#grass-btn'); if (!b) return;
+    const now = !this.grassOn() ? 'off' : this.grassDensity();
+    b.querySelector('span').textContent = `Grass: ${now}`; b.setAttribute('aria-pressed', String(now !== 'off'));
+  }
   // The helpers the game never shows in play (markers.js): drawn and picked while Markers is on (on by default).
   markersOn() { return store.get('studio.markers.v1') !== 'off'; }
   setMarkers(on) {
@@ -511,6 +527,7 @@ class Studio {
   setGrass(on) {
     store.set('studio.grass.v1', on ? 'on' : 'off');
     for (const s of [this.ours, this.src]) s.grass?.setOn(on && this.floraOn());
+    this.showGrassBtn();
   }
   // Trees and plants (the world's and the place's trees, plants, ground cover and grass): hidden, they are neither
   // drawn nor picked, so the built things can be seen and worked; kept for this browser session.
@@ -551,12 +568,14 @@ class Studio {
   lightSource(side) {
     const ours = side === this.ours, sid = side.space, interior = sid !== 'exterior';
     if (ours ? !this.model : !this.srcBundle) return null;
-    const bases = ours ? this.bases : this.srcBases, lights = [];
+    const bases = ours ? this.bases : this.srcBases, placed = [], fires = [];
     for (const r of this.refsOf(side)) {
-      if (r.kind !== 'light') continue;
-      const l = lightOf(r, bases?.get(r.base) || this.srcBases?.get(r.base));
-      if (l) lights.push({ ...l, pos: ours ? this.seated(r).pos : r.pos, id: r.id });
+      const b = bases?.get(r.base) || this.srcBases?.get(r.base), pos = ours ? this.seated(r).pos : r.pos;
+      if (r.kind !== 'light') { if (!r.removed && isLitFire(b)) fires.push({ pos: [pos[0], pos[1], pos[2] + 40], id: r.id }); continue; }
+      const l = lightOf(r, b);
+      if (l) placed.push({ ...l, pos, id: r.id });
     }
+    const lights = withFires(placed, fires);   // a lit fire lights its surroundings, by its own light or a fire's
     const sky = (ours ? this.ground?.spaces.exterior?.info : this.srcBundle?.spaces.exterior?.info)?.sky;
     const night = interior ? lightInside(this.roomInfo(side, sid)) : nightOutside(sky, this.weatherKey());
     const terr = interior ? null : ours ? this.terrain : side.terrain;
@@ -764,6 +783,7 @@ class Studio {
     if (store.get('studio.src.v1') === 'hidden') srcShown(false);
     $('#swap').onclick = () => { const v = $('#views'); v.dataset.swapped = v.dataset.swapped === 'true' ? 'false' : 'true'; };
     $('#frame-sel').onclick = () => this.frameSelection();
+    $('#grass-btn').onclick = () => this.stepGrass(); this.showGrassBtn();
     $('#markers-btn').onclick = () => this.setMarkers(!this.markersOn()); $('#markers-btn').setAttribute('aria-pressed', String(this.markersOn()));
     // A small dot in the middle of each view: the point a turn goes about. On by default; the choice is kept.
     const centreDot = (on) => { store.set('studio.centredot.v1', on ? 'on' : 'off'); $('#views').classList.toggle('no-centre-dot', !on); $('#centre-dot-btn').setAttribute('aria-pressed', String(on)); };

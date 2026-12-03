@@ -1,0 +1,130 @@
+{
+ "save_id": "agent-20261203T031533",
+ "place_id": "outpost-m13-m65",
+ "name": "parity: the hold's hidden Whiterun quest ale taken out (built initially disabled, a Nordic quest's bottle); two sacks brought to the containers' least scale 0.75",
+ "at": "2026-12-03T03:15:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC6E",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEC6E",
+    "edid": null,
+    "base": "Skyrim.esm:09380D",
+    "kind": "clutter",
+    "pos": [
+     2617.711,
+     4263.0864,
+     7073.8687
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "initially_disabled"
+    ],
+    "src": "Black Marsh.esm:1BEC6E",
+    "owner": {
+     "owner": "Skyrim.esm:013BA3",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:15:33Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BECAE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     3110.0125,
+     4102.7446,
+     7085.967
+    ],
+    "rot": [
+     0,
+     0,
+     1.4000022
+    ],
+    "scale": 0.74,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     3110.0125,
+     4102.7446,
+     7085.967
+    ],
+    "rot": [
+     0,
+     0,
+     1.4000022
+    ],
+    "scale": 0.75,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:15:33Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEB4D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     3110.977,
+     4121.585,
+     7180.594
+    ],
+    "rot": [
+     0.29259935,
+     0.067191646,
+     4.4930954
+    ],
+    "scale": 0.69,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     3110.977,
+     4121.585,
+     7180.594
+    ],
+    "rot": [
+     0.29259935,
+     0.067191646,
+     4.4930954
+    ],
+    "scale": 0.75,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T03:15:33Z"
+  }
+ ]
+}

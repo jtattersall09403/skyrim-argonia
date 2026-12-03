@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261203T025032",
+ "place_id": "jal-veesa",
+ "name": "R33: the Hist's kneel and prayer lifted from the mound under the platform onto its deck",
+ "at": "2026-12-03T02:50:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK086PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88960.0,
+     174300.0,
+     1117.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88960.0,
+     174300.0,
+     1217.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 100.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T02:50:32Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK087PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88990.0,
+     174130.0,
+     1101.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88990.0,
+     174130.0,
+     1217.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 116.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T02:50:32Z"
+  }
+ ]
+}

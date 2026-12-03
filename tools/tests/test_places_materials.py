@@ -75,3 +75,27 @@ def test_a_shape_with_no_shader_is_not_drawn_beside_one_that_has():
     emitter = shape("SparksEmitGeo:0", tex=["", ""], shader=None)
     assert nifglb.build({"shapes": [shape("wheel"), emitter]})[1]["shapes"] == 1
     assert nifglb.build({"shapes": [emitter]})[1]["shapes"] == 1   # a marker's model of nothing else is kept
+
+
+def test_the_materials_check_reads_a_copied_rooms_carried_pieces(tmp_path):
+    """A copied room draws its source cell's refs (the shell, the furniture) under their source ids, with no row of
+    their own: the check reads them as the studio draws them, our rows over them."""
+    import json
+    places, bundles = tmp_path / "places", tmp_path / "bundles"
+    room = places / "p" / "spaces" / "Hall"
+    room.mkdir(parents=True)
+    (places / "p" / "place.json").write_text(json.dumps({"source_id": "home"}))
+    (room / "space.json").write_text(json.dumps({"space_id": "Hall", "copy_of": "other/SrcHall"}))
+    (room / "refs.jsonl").write_text("\n".join(json.dumps(r) for r in [
+        {"id": "ours1", "base": "B:chair"}, {"id": "src:3", "src": "src:3", "removed": True}]))
+    ext = places / "p" / "spaces" / "exterior"
+    ext.mkdir()
+    (ext / "refs.jsonl").write_text(json.dumps({"id": "x1", "base": "B:hut"}))
+    cell = bundles / "src.other" / "spaces" / "SrcHall"
+    cell.mkdir(parents=True)
+    (cell / "refs.jsonl").write_text("\n".join(json.dumps(r) for r in [
+        {"id": "src:1", "base": "B:shell", "pos": [0, 0, 0]}, {"id": "src:2", "base": "B:table", "pos": [1, 0, 0]},
+        {"id": "src:3", "base": "B:gone", "pos": [2, 0, 0]}, {"id": "src:4", "base": "B:npc", "kind": "actor", "pos": [0, 0, 0]}]))
+    got = {(p["space"], p["id"], p["base"]) for p in materials.pieces("p", places, bundles)}
+    assert got == {("exterior", "x1", "B:hut"), ("Hall", "ours1", "B:chair"), ("Hall", "src:1", "B:shell"),
+                   ("Hall", "src:2", "B:table")}

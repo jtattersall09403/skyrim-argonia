@@ -1,0 +1,386 @@
+{
+ "save_id": "agent-20261202T211158",
+ "place_id": "jal-veesa",
+ "name": "Jal-Veesa: Seekhat Yol's ritual remains (bloody human bones and blood sprays on the west rock pile, hidden in the source until its quest) taken away with their switch: the town is quiet and no story of ours puts a killing there (#118)",
+ "at": "2026-12-02T21:11:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.37TGRRFJ68EHASESKMM5C02235",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.37TGRRFJ68EHASESKMM5C02235",
+    "base": "Skyrim.esm:03E6A0",
+    "kind": "clutter",
+    "pos": [
+     -92397.53,
+     172005.12,
+     613.21
+    ],
+    "rot": [
+     3.1415927,
+     4.7415886,
+     3.24631
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:45DF04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "enable_parent": {
+     "ref": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+     "flags": "0"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:11:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.3A3HABEKF7AYMD6YQZG6DSY60T",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.3A3HABEKF7AYMD6YQZG6DSY60T",
+    "base": "Skyrim.esm:03E6A1",
+    "kind": "clutter",
+    "pos": [
+     -92341.35,
+     172019.7,
+     592.62
+    ],
+    "rot": [
+     0,
+     1,
+     2.0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:45DF06",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "enable_parent": {
+     "ref": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+     "flags": "0"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-02T21:11:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.9HZV1X8W5ASHTVWJE6FQG63HHR",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.9HZV1X8W5ASHTVWJE6FQG63HHR",
+    "base": "Skyrim.esm:08B1F6",
+    "kind": "marker",
+    "pos": [
+     -92352.73,
+     171911.55,
+     728.14
+    ],
+    "rot": [
+     1.6061755,
+     -0.59970844,
+     6.26321
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "King of the Murkmire.esp:45DEF9",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "enable_parent": {
+     "ref": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+     "flags": "0"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-02T21:11:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.CE3JQRNF0EYGNF8XCH3RYST3YJ",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.CE3JQRNF0EYGNF8XCH3RYST3YJ",
+    "base": "Skyrim.esm:03E69E",
+    "kind": "clutter",
+    "pos": [
+     -92464.7,
+     172043.65,
+     610.84
+    ],
+    "rot": [
+     0,
+     0,
+     4.28319
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:45DF02",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "enable_parent": {
+     "ref": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+     "flags": "0"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-02T21:11:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.CGPEE7TAKTDW9AV3T08RVTT0HN",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.CGPEE7TAKTDW9AV3T08RVTT0HN",
+    "base": "Skyrim.esm:03E6A0",
+    "kind": "clutter",
+    "pos": [
+     -92360.81,
+     172061.13,
+     597.48
+    ],
+    "rot": [
+     -1.6035582,
+     -0.47057942,
+     1.69037
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:45DF05",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "enable_parent": {
+     "ref": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+     "flags": "0"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-02T21:11:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.CHKWKX6J5B8Z5EBJMC2QKBCKFC",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.CHKWKX6J5B8Z5EBJMC2QKBCKFC",
+    "base": "Skyrim.esm:03E69E",
+    "kind": "clutter",
+    "pos": [
+     -92417.55,
+     172110.88,
+     602.35
+    ],
+    "rot": [
+     0.17453292,
+     0,
+     3.18319
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:45DF03",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "enable_parent": {
+     "ref": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+     "flags": "0"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-02T21:11:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.D1B1E1SKFYBYMGJ32BNX6NNEC7",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.D1B1E1SKFYBYMGJ32BNX6NNEC7",
+    "base": "Skyrim.esm:08B1F6",
+    "kind": "marker",
+    "pos": [
+     -92329.95,
+     172116.7,
+     728.14
+    ],
+    "rot": [
+     1.7410017,
+     -1.3975458,
+     6.11548
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "King of the Murkmire.esp:45DEFD",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "enable_parent": {
+     "ref": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+     "flags": "0"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-02T21:11:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.G2BGGWMCEQ25DSNYQA6HWBFQBC",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.G2BGGWMCEQ25DSNYQA6HWBFQBC",
+    "base": "Skyrim.esm:03E69F",
+    "kind": "clutter",
+    "pos": [
+     -92449.96,
+     172080.22,
+     616.16
+    ],
+    "rot": [
+     0,
+     0,
+     5.28319
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:45DF07",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "enable_parent": {
+     "ref": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+     "flags": "0"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-02T21:11:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.M68PRKMNN9AGB2564SCB2ZYSS7",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.M68PRKMNN9AGB2564SCB2ZYSS7",
+    "base": "Skyrim.esm:08B1F6",
+    "kind": "marker",
+    "pos": [
+     -92488.66,
+     172045.41,
+     728.14
+    ],
+    "rot": [
+     1.6795682,
+     1.2984662,
+     0.10479
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "King of the Murkmire.esp:45DEFE",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "enable_parent": {
+     "ref": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+     "flags": "0"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-02T21:11:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.X4H9KT1T2H9D6H5QAGWT6DYTWA",
+    "base": "Skyrim.esm:00003B",
+    "kind": "marker",
+    "pos": [
+     -92294.78,
+     171940.54,
+     611.95
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent",
+     "initially_disabled"
+    ],
+    "src": "King of the Murkmire.esp:45DF08",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s09",
+    "edid": "SeekhatRitualMarker"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-02T21:11:58Z"
+  }
+ ]
+}

@@ -1,0 +1,602 @@
+{
+ "save_id": "agent-20261203T042935",
+ "place_id": "jal-veesa",
+ "name": "the town's point sounds (boats lapping at the jetty, water through the weirs, embers at the smoke fire and the carriers' fire); Vaxu-Teel's day post where the north road comes onto the walks (A7)",
+ "at": "2026-12-03T04:29:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK106PLACE",
+    "base": "Skyrim.esm:101995",
+    "kind": "marker",
+    "pos": [
+     -84590.0,
+     174485.0,
+     890.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.R1STG52VH1SRPQ9BV7CB3CXXFW",
+     "dz": 195.33
+    },
+    "why": "the warden's post where the north and Stormhold roads come onto the walks: Vaxu-Teel stands it by day (town-approaches rule 6, A7), arms crossed, facing the road north",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:29:35Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK106PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84590.0,
+     174485.0,
+     890.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.R1STG52VH1SRPQ9BV7CB3CXXFW",
+     "dz": 195.33
+    }
+   },
+   "after": {
+    "pos": [
+     -85450.0,
+     174600.0,
+     890.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.R1STG52VH1SRPQ9BV7CB3CXXFW",
+     "dz": 195.33
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T04:29:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK106PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK106PLACE",
+    "base": "Skyrim.esm:101995",
+    "kind": "marker",
+    "pos": [
+     -85450.0,
+     174600.0,
+     890.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.R1STG52VH1SRPQ9BV7CB3CXXFW",
+     "dz": 195.33
+    },
+    "why": "the warden's post where the north and Stormhold roads come onto the walks: Vaxu-Teel stands it by day (town-approaches rule 6, A7), arms crossed, facing the road north",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T04:29:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK107PLACE",
+    "base": "Skyrim.esm:101995",
+    "kind": "marker",
+    "pos": [
+     -85450.0,
+     174600.0,
+     485.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the warden's post where the north road comes onto the walks: Vaxu-Teel stands it by day (town-approaches rule 6, A7), arms crossed, facing the road north",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T04:29:35Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E",
+    "name": "Vaxu-Teel",
+    "base_from": "Black Marsh.esm:069B09",
+    "role": "guard",
+    "shift": "day",
+    "home": "AltenBunkhouse",
+    "bed": {
+     "space": "AltenBunkhouse",
+     "ref": "King of the Murkmire.esp:0F2775",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85450.0,
+      174617.0,
+      492.0
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.guard",
+      "rank": 0
+     }
+    ],
+    "patrol": {
+     "points": [
+      [
+       -82289.9,
+       174559.6,
+       1050.3
+      ],
+      [
+       -84718.4,
+       174975.5,
+       1194.4
+      ],
+      [
+       -85613.3,
+       174395.1,
+       1155.4
+      ],
+      [
+       -88665.2,
+       174373.3,
+       1222.0
+      ],
+      [
+       -89375.2,
+       171644.3,
+       1194.8
+      ],
+      [
+       -91183.9,
+       173318.4,
+       793.5
+      ],
+      [
+       -88396.0,
+       173104.8,
+       1188.7
+      ],
+      [
+       -86917.1,
+       172762.6,
+       518.1
+      ],
+      [
+       -85737.5,
+       174358.1,
+       1155.5
+      ],
+      [
+       -84771.1,
+       173477.6,
+       1034.0
+      ]
+     ],
+     "loop": true
+    },
+    "routine": [
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "work",
+      "at": {
+       "space": "AltenBunkhouse",
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 9,
+      "kind": "patrol",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.LOOK107PLACE"
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "AltenBunkhouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 22,
+      "hours": 11,
+      "kind": "sleep",
+      "at": {
+       "space": "AltenBunkhouse",
+       "ref": "King of the Murkmire.esp:0F2775",
+       "radius": 128
+      }
+     }
+    ],
+    "household": {
+     "id": "jal-veesa.household.CormarisBarracks",
+     "relation": "head"
+    },
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E",
+    "name": "Vaxu-Teel",
+    "base_from": "Black Marsh.esm:069B09",
+    "role": "guard",
+    "shift": "day",
+    "home": "AltenBunkhouse",
+    "bed": {
+     "space": "AltenBunkhouse",
+     "ref": "King of the Murkmire.esp:0F2775",
+     "radius": 128
+    },
+    "work": {
+     "space": "AltenBunkhouse",
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.guard",
+      "rank": 0
+     }
+    ],
+    "patrol": {
+     "points": [
+      [
+       -82289.9,
+       174559.6,
+       1050.3
+      ],
+      [
+       -84718.4,
+       174975.5,
+       1194.4
+      ],
+      [
+       -85613.3,
+       174395.1,
+       1155.4
+      ],
+      [
+       -88665.2,
+       174373.3,
+       1222.0
+      ],
+      [
+       -89375.2,
+       171644.3,
+       1194.8
+      ],
+      [
+       -91183.9,
+       173318.4,
+       793.5
+      ],
+      [
+       -88396.0,
+       173104.8,
+       1188.7
+      ],
+      [
+       -86917.1,
+       172762.6,
+       518.1
+      ],
+      [
+       -85737.5,
+       174358.1,
+       1155.5
+      ],
+      [
+       -84771.1,
+       173477.6,
+       1034.0
+      ]
+     ],
+     "loop": true
+    },
+    "routine": [
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "work",
+      "at": {
+       "space": "AltenBunkhouse",
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 9,
+      "kind": "patrol",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -89587.4,
+        173072.7,
+        829.3
+       ],
+       "radius": 256
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "AltenBunkhouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 22,
+      "hours": 11,
+      "kind": "sleep",
+      "at": {
+       "space": "AltenBunkhouse",
+       "ref": "King of the Murkmire.esp:0F2775",
+       "radius": 128
+      }
+     }
+    ],
+    "household": {
+     "id": "jal-veesa.household.CormarisBarracks",
+     "relation": "head"
+    },
+    "routine_hand": true
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T04:29:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK108PLACE",
+    "base": "Skyrim.esm:0DCE8A",
+    "kind": "marker",
+    "pos": [
+     -83100.0,
+     161950.0,
+     10.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "boats lapping at the jetty below the market, where the boat-lane meets the stream (living-towns handwork, town-approaches rule 10)",
+    "tier": "AGENT_INVENTED",
+    "radius": 1200.0
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T04:29:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK109PLACE",
+    "base": "Skyrim.esm:0B73EB",
+    "kind": "sound",
+    "pos": [
+     -82428.0,
+     160760.0,
+     -20.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water through the weirs across the stream below the jetty (the record's weir channels)",
+    "tier": "AGENT_INVENTED",
+    "radius": 1500.0
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T04:29:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK110PLACE",
+    "base": "Skyrim.esm:0355A4",
+    "kind": "sound",
+    "pos": [
+     -84628.0,
+     169316.0,
+     380.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "embers of Mizeera's smoke fire under the fish racks, heard on the market lane as the way in comes up it",
+    "tier": "AGENT_INVENTED",
+    "radius": 500.0
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T04:29:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK111PLACE",
+    "base": "Skyrim.esm:0355A4",
+    "kind": "sound",
+    "pos": [
+     -87260.0,
+     172513.0,
+     640.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "embers of the carriers' fire on the walkway by the rope store",
+    "tier": "AGENT_INVENTED",
+    "radius": 450.0
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T04:29:35Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK108PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83100.0,
+     161950.0,
+     10.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82750.0,
+     161650.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T04:29:35Z"
+  }
+ ]
+}

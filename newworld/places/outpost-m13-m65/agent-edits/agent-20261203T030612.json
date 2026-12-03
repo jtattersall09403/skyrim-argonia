@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261203T030612",
+ "place_id": "outpost-m13-m65",
+ "name": "#118 item 5: the cook's reed mat trader banners where the hold's Nordic banners hung",
+ "at": "2026-12-03T03:06:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "01dock3to4",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK002PLACE",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "plant",
+    "pos": [
+     3143.0,
+     3372.0,
+     7479.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 5: in place of the hold's Nordic banner, Okeeh's own: a woven reed mat banner with the trader's mark, for the cook who sells dried fish and lamp oil in the barge's hold where she sleeps; reed, as the camp cuts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:06:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01dock3to4",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK003PLACE",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "plant",
+    "pos": [
+     2801.0,
+     5240.0,
+     7220.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 5: the cook's reed mat trader banner at the hold's other end, where the blue Nordic banner hung, so it is seen from her counter and from the hatch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:06:12Z"
+  }
+ ]
+}

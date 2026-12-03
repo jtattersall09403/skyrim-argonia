@@ -22,5 +22,24 @@ reed hide, about 180 m west over the rise.
 read back: ArgoniaSignDiscSap_OutpostM6M66 (STAT 0304B8) swaps shape `drum` for TXST 0304B7 (argonia\signs\
 disc-sap.dds); both disc refs (0304AF, 0304B0) name it. Captures: out/places/signs/outpost-m6-m66/.
 
+**Pass 2026-12-02 (#118).** Vasha-Ree's bedroll TF24BEDROLL lay across the waterside tent's west side: moved
+(+173, +44) to the tent's middle, its length along the tent (sections: clear of both slopes). The Owing bedroll
+YTSF.. (place.json `owing.bed`, nobody's own bed) moved from the Hist's ring to the north tent LOOK002, under its
+cloth on the deck (the lead's decision: the ring stays the minder's). The "bits of stair in the ground": 18KF.., a
+source flight standing alone in the mud south of the camp with no deck within 3 m, deleted; the other six flights
+each meet a deck or walkway (looked at). arrival.json: on the road from Ushaan Camp, facing the Hist and the sap
+disc. Banner: the wardens' hide banner stands (no authored Veesa-Teeleel banner: a gap in our set).
+Parity: TF89SPIGOT is a tap in the Hist's trunk (section), held by the tree: accept once the check lands.
+Checks: probe --all 0 (2 accepted), draft check fast PASS; build after the integration lands.
+People hand work (after the integration): warm-hands markers and seats by the fire TF26 and the pot TF29.
+
 **Decisions.** The "other water to the west" is the pool beyond the rise. My jail-stage fix was withdrawn for the
 Reed-Sill lane's (2431c5cfa).
+
+**Pass 2026-12-03 (#118 living towns).** Heem-Jasa, the Hist-minder, works 8 to 20 at a kneel (LOOK022) on the
+young Hist's west side, clear of the nests; Paa-shei brings her food at noon (12 to 13 at the kneel, a bowl of stew
+beside it). The family fire TF26: a crouch, warm hands, three seats; Paa-shei's pause at the tanning rack on the
+deck. Life R33 0 faults. The last built check had no parity finding (TF89 needs no acceptance).
+**Later 2026-12-03.** Point sounds by use; the Owing's mat moved to within 256 of the work spot (place.json
+owing.bed); approaches.json (light: the young Hist, the road from Ushaan Camp).
+**Last verdicts (jvkn-build3 2026-12-03, rebased on the third round).** 18/18. Nothing open.

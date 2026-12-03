@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T044312",
+ "place_id": "outpost-m6-m66",
+ "name": "the creek's lap moved off the platform onto the water by the landing",
+ "at": "2026-12-03T04:43:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK038PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75000.0,
+     141600.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75250.0,
+     141380.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:43:12Z"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261202T211651",
+ "place_id": "jal-veesa",
+ "name": "Jal-Veesa: the elders' hide banner hung at the town's way in (#118)",
+ "at": "2026-12-02T21:16:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNWAYINROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -85400.0,
+     175401.26,
+     760.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hide banner with its claw at the town's way in, the same mark their hut carries: Jal-Veesa is its elders' own, and a traveller off the roads from Reed-Sill Weir and Stormhold sees whose town this is (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:16:51Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNWAYINBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -85400.0,
+     175408.75,
+     759.29
+    ],
+    "rot": [
+     0.47124,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.7,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hide banner with its claw at the town's way in, the same mark their hut carries: Jal-Veesa is its elders' own, and a traveller off the roads from Reed-Sill Weir and Stormhold sees whose town this is (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-02T21:16:51Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNWAYINTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -85427.87,
+     175408.18,
+     765.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hide banner with its claw at the town's way in, the same mark their hut carries: Jal-Veesa is its elders' own, and a traveller off the roads from Reed-Sill Weir and Stormhold sees whose town this is (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-02T21:16:51Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNWAYINTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -85372.13,
+     175408.18,
+     765.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hide banner with its claw at the town's way in, the same mark their hut carries: Jal-Veesa is its elders' own, and a traveller off the roads from Reed-Sill Weir and Stormhold sees whose town this is (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-02T21:16:51Z"
+  }
+ ]
+}

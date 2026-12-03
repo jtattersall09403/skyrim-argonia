@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261203T031246",
+ "place_id": "outpost-m13-m65",
+ "name": "a small fire for the tent's warm-hands spot",
+ "at": "2026-12-03T03:12:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK004PLACE",
+    "base": "Skyrim.esm:035F49",
+    "kind": "clutter",
+    "pos": [
+     -133012.0,
+     151981.0,
+     226.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#118: a small fire before the cutters' small tent, for the warm-hands spot the owner's tent unit carries (W4EP..., moved with his tent): a person there now warms at a fire",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:12:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK004PLACEL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -133010.9,
+     151983.4,
+     311.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK004PLACE",
+     "dz": 85.5
+    },
+    "why": "the light Skyrim.esm:035F49 carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T03:12:46Z"
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "save_id": "agent-20261203T025509",
+ "place_id": "jal-veesa",
+ "name": "R33: two walkway seats out of the walk; the Hist kneel beside the prayer on the deck, clear of the root flare",
+ "at": "2026-12-03T02:55:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK086PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88960.0,
+     174300.0,
+     1217.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 100.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88890.0,
+     174100.0,
+     1217.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 100.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T02:55:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK069PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK069PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -87479.0,
+     172624.0,
+     621.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a carrier's seat on the walkway at the fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T02:55:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK070PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK070PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -87280.0,
+     172739.0,
+     621.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second carrier's seat at the fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T02:55:09Z"
+  }
+ ]
+}

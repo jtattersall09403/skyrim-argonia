@@ -1156,7 +1156,7 @@ def own_day(p: dict, start: int | None = None) -> list[dict] | None:
     eve_at = next((s["at"] for s in sorted(wanders, key=lambda s: -s["start"]) if s["start"] >= 18), day_at)
     win = work_windows(p)
     if win:
-        o, c = win[0][0], win[-1][1]
+        o = win[0][0]
         if start not in rest_allowed(p):
             start = rest_allowed(p)[0]
         hours = min(hours, (o - 1 - start) % 24)

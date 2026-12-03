@@ -1,0 +1,864 @@
+{
+ "save_id": "agent-20261203T021849",
+ "place_id": "jal-veesa",
+ "name": "R33 arrival moments: carriers, the matron's helper and a fisher stop at the market and the south weir in their hours",
+ "at": "2026-12-03T02:18:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.66SDMA56E38FGAF0NT42B0GGE7",
+    "name": "Walks-To-Stormhold",
+    "household": {
+     "id": "jal-veesa.household.CormarisCornerclub.2",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "SeekhatSmithyHut",
+    "bed": {
+     "space": "SeekhatSmithyHut",
+     "ref": "King of the Murkmire.esp:1A845F",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "ref": "King of the Murkmire.esp:1A845F",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     },
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST"
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.66SDMA56E38FGAF0NT42B0GGE7",
+    "name": "Walks-To-Stormhold",
+    "household": {
+     "id": "jal-veesa.household.CormarisCornerclub.2",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "SeekhatSmithyHut",
+    "bed": {
+     "space": "SeekhatSmithyHut",
+     "ref": "King of the Murkmire.esp:1A845F",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "ref": "King of the Murkmire.esp:1A845F",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T02:18:49Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ",
+    "name": "Tsemeena",
+    "household": {
+     "id": "jal-veesa.household.CormarisFarmhouse",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "resident",
+    "home": "SeekhatEggTendersQuarters",
+    "bed": {
+     "space": "SeekhatEggTendersQuarters",
+     "ref": "King of the Murkmire.esp:19DF98",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.5G1E0AG2T46NT3MC7RNZH75Y0Y",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 7,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 15,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.CYP072KDHBFAHD6WP245H3CTG7"
+      }
+     },
+     {
+      "start": 17,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 22,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "ref": "King of the Murkmire.esp:19DF98",
+       "radius": 128
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ",
+    "name": "Tsemeena",
+    "household": {
+     "id": "jal-veesa.household.CormarisFarmhouse",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "resident",
+    "home": "SeekhatEggTendersQuarters",
+    "bed": {
+     "space": "SeekhatEggTendersQuarters",
+     "ref": "King of the Murkmire.esp:19DF98",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.5G1E0AG2T46NT3MC7RNZH75Y0Y",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 22,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "ref": "King of the Murkmire.esp:19DF98",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatEggTendersQuarters",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T02:18:49Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC",
+    "name": "Luxeela",
+    "household": {
+     "id": "jal-veesa.household.CormarisBlacksmithHouse",
+     "relation": "grown child"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "resident",
+    "home": "SeekhatAccommodationHut",
+    "bed": {
+     "space": "SeekhatAccommodationHut",
+     "ref": "King of the Murkmire.esp:1C1D1B",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.CYP072KDHBFAHD6WP245H3CTG7",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "ref": "King of the Murkmire.esp:1C1D1B",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST"
+      }
+     },
+     {
+      "start": 12,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 15,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CYP072KDHBFAHD6WP245H3CTG7",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC",
+    "name": "Luxeela",
+    "household": {
+     "id": "jal-veesa.household.CormarisBlacksmithHouse",
+     "relation": "grown child"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "resident",
+    "home": "SeekhatAccommodationHut",
+    "bed": {
+     "space": "SeekhatAccommodationHut",
+     "ref": "King of the Murkmire.esp:1C1D1B",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.CYP072KDHBFAHD6WP245H3CTG7",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "ref": "King of the Murkmire.esp:1C1D1B",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 7,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 15,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CYP072KDHBFAHD6WP245H3CTG7",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T02:18:49Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV",
+    "name": "Mizeera",
+    "household": {
+     "id": "jal-veesa.household.CormarisMareinFarmhouse",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "merchant",
+    "home": "SeekhatFishersHut",
+    "bed": {
+     "space": "SeekhatFishersHut",
+     "ref": "King of the Murkmire.esp:1BCAE8",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST",
+     "radius": 256
+    },
+    "services": [
+     {
+      "seq": 2,
+      "kind": "trader-innkeeper",
+      "detail": "a fish-smoker's stall by the fish racks on the lane to the jetty"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "ref": "King of the Murkmire.esp:1BCAE8",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST",
+       "radius": 256
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 3,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST",
+       "radius": 256
+      }
+     },
+     {
+      "start": 16,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.CRR8HGXCH3JQV9N12T8HFD7JJ7"
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST",
+       "radius": 256
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV",
+    "name": "Mizeera",
+    "household": {
+     "id": "jal-veesa.household.CormarisMareinFarmhouse",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "merchant",
+    "home": "SeekhatFishersHut",
+    "bed": {
+     "space": "SeekhatFishersHut",
+     "ref": "King of the Murkmire.esp:1BCAE8",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST",
+     "radius": 256
+    },
+    "services": [
+     {
+      "seq": 2,
+      "kind": "trader-innkeeper",
+      "detail": "a fish-smoker's stall by the fish racks on the lane to the jetty"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "ref": "King of the Murkmire.esp:1BCAE8",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST",
+       "radius": 256
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST",
+       "radius": 256
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T02:18:49Z"
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "save_id": "agent-20261202T215356",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Karsh-Naal: every rock whose underside edge stood out of the ground sunk until its whole rim is in it (the north edge's big moss cliff stood 141 to 201 over the ground, the creek-side cliff 138; four more at the south and west edges by 37 to 87) (#118)",
+ "at": "2026-12-02T21:53:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.Y4RBE8EGEQXYWJ8AVEYS6YZDNG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44917.36,
+     129251.95,
+     444.74
+    ],
+    "rot": [
+     0,
+     0,
+     5.75399
+    ],
+    "scale": 2.09,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44917.36,
+     129251.95,
+     115.115
+    ],
+    "rot": [
+     0,
+     0,
+     5.75399
+    ],
+    "scale": 2.09,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:53:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK021PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -45568.0,
+     128586.0,
+     141.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -120.0
+    }
+   },
+   "after": {
+    "pos": [
+     -45568.0,
+     128586.0,
+     -17.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -278.6
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-02T21:53:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.GW05W7XSFN7EWFYHF2XHFRQ76E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -45242.89,
+     124791.15,
+     3.74
+    ],
+    "rot": [
+     0,
+     0,
+     2.954
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -45242.89,
+     124791.15,
+     -81.16
+    ],
+    "rot": [
+     0,
+     0,
+     2.954
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-02T21:53:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.3FRCMMZ748NN1B7AGZ3GW8F3JG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43565.29,
+     124587.5,
+     136.09
+    ],
+    "rot": [
+     6.19559,
+     6.19625,
+     4.26161
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43565.29,
+     124587.5,
+     136.09
+    ],
+    "rot": [
+     6.19559,
+     6.19625,
+     4.26161
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-02T21:53:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.6AXFWC42B9EC2GKRMQTV59TQZH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44402.26,
+     124462.86,
+     0.66
+    ],
+    "rot": [
+     0,
+     0,
+     3.054
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44402.26,
+     124462.86,
+     -77.511
+    ],
+    "rot": [
+     0,
+     0,
+     3.054
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-02T21:53:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.XC80WV130S27MXYRTHYXZ9MGFB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44329.14,
+     123923.88,
+     110.37
+    ],
+    "rot": [
+     6.21299,
+     6.17872,
+     0.67813
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44329.14,
+     123923.88,
+     60.97
+    ],
+    "rot": [
+     6.21299,
+     6.17872,
+     0.67813
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-02T21:53:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.Y4RBE8EGEQXYWJ8AVEYS6YZDNG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44917.36,
+     129251.95,
+     115.115
+    ],
+    "rot": [
+     0,
+     0,
+     5.75399
+    ],
+    "scale": 2.09,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44917.36,
+     129251.95,
+     229.715
+    ],
+    "rot": [
+     0,
+     0,
+     5.75399
+    ],
+    "scale": 2.09,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-02T21:53:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.3FRCMMZ748NN1B7AGZ3GW8F3JG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43565.29,
+     124587.5,
+     136.09
+    ],
+    "rot": [
+     6.19559,
+     6.19625,
+     4.26161
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43565.29,
+     124587.5,
+     76.09
+    ],
+    "rot": [
+     6.19559,
+     6.19625,
+     4.26161
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-02T21:53:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.XC80WV130S27MXYRTHYXZ9MGFB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44329.14,
+     123923.88,
+     60.97
+    ],
+    "rot": [
+     6.21299,
+     6.17872,
+     0.67813
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44329.14,
+     123923.88,
+     13.97
+    ],
+    "rot": [
+     6.21299,
+     6.17872,
+     0.67813
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-02T21:53:56Z"
+  }
+ ]
+}

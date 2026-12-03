@@ -1862,3 +1862,69 @@ He added: the design will touch other things, place records and cosmetic or mino
 (never the story's key shape or functional points; things like where in the city a person is found may change).
 "Thoroughly figure out everything this work touches and do whatever is necessary to leave the whole in a 100%
 consistent state."
+
+## 2026-12-03 (#118, in session): the session ends by a loop of deploy and agent walks, hand-driven
+
+The agent's in-game walk experiment succeeded, so the owner replaced "one build at the end": "1. Get to the point
+where you think you've delivered everything 2. Build & deploy such that everything is in the game on the play
+machine 3. Do the agent hand-driven walks to check it all and record issues/things that are incomplete/not
+delivered fully/etc 4. Loop back to 1. Continue the loop until everything is verifiably delivered (to the extent
+that you and agents can do that - some things may only be possible for me to check, but I think you can also
+include 'feel' and vibe checks)". "Do it as efficiently as possible, e.g. one 'walk' could test multiple things
+... you definitely shouldn't have to shut down the machine or start a new game or whatever for every walk."
+
+On the tick: "keep that up during that loop as well, as I can imagine it could very easily become inefficient or
+low quality by accident so you'll need to be really on it."
+
+On how the walks check: "don't drift into any blind script stuff as part of the checks, we want it to be
+hand-driven by agents throughout, the blind script checks have almost always been useless. Even the things ruling
+about what's visible in a capture, agents can do a lot of that themselves by judging the image."
+
+The rule, for this session's work on #118:
+- An item counts as delivered when an agent has walked to it in the deployed game and judged it by eye, with a
+  capture, on a walk sheet; feel is judged too and marked as the walker's impression.
+- A walk is a route that checks many items in one loaded game; the walker moves and sets the hour by console.
+- No scripted route, no automatic verdict on a capture, no pass computed from state where an eye can look. The
+  console reads only what the eye cannot see (a lock, an owner).
+- Build-time records checks stay a gate on the build and are never evidence of delivery in the game.
+- The play machine is used only when the owner is not streaming.
+
+## 2026-12-03 (#118, in session): the lead missed what was obvious in agents' stills
+
+The lead reported two new Helstrom rooms as reading well. The owner looked at the same stills: "use your judgment
+more effectively on all of these. I mean look at it. There is an outdoor campfire in the middle of an indoor room,
+and a cook pot floating in the air I think? And look at the walls - what are these weird flat green or red
+textures/paint? These are just two small examples of types of things that are immediately obvious to me and that
+you missed. There are likely many others. What can you change in your process or our rules or whatever so that you
+will always notice things that would be obvious to me, including but also far beyond these two sorts of examples?"
+
+The cause: the lead read each still against its brief (is the hearth there, is the counter stocked) and against
+the agent's account, and never read it as a stranger would. The rule, in the place-look skill ("The cold look")
+and in tooling/lead-guidance.md ("Looking at a picture"): a picture is described cold, thing by thing and surface
+by surface, before it is judged against anything; each thing is asked whether it would be here, what holds it up,
+what it is made of, whether it is in use, its scale and its light; an agent's explanation of an oddity is a claim
+to check; a reader that has seen no brief reads every still that stands behind a report; the same for captures
+from the game on the walks.
+
+## 2026-12-03: no plain single-colour walls
+
+Shown the Stew Pot in the real game (the first still from the bench), whose walls are orange glazed plaster between
+timber posts, the owner ruled: "I strongly do not like the plain orange, and would not like a plain single colour of
+any colour."
+
+The rule, for every room and building of every place: no wall, floor or ceiling shows an open field of one plain
+colour. A room takes a plan whose shell is boards, timber, cracked mud, reed or root; where the right plan has glazed
+or plastered panels, each is faced as a builder of the town would face it (plank walling, woven reed or mat panels,
+hides, nets, shelves, hangings), varied from room to room. It is a row of `newworld/places/rulings.jsonl`
+(`no-plain-single-colour-surfaces`).
+
+## 2026-12-03: the owner should not have to find each room's faults
+
+Of the same still the owner pointed out a large basin on a chair seat, which the lead had missed: "I cannot be
+constantly directing you and doing all these detailed checks on every room, I don't have the time, I need you to be
+better."
+
+The cause: the still was read whole. Read as six enlarged tiles it showed twelve faults. The rule, in the place-look
+skill ("The cold look") and tooling/lead-guidance.md: every judged still is read tile by tile, with a written list
+of each thing and what it rests on; a room is read from three views; the lists go with the stills at hand-over; the
+lead sends the owner no still it has not read that way; a fault is never excused as a leftover without proof.

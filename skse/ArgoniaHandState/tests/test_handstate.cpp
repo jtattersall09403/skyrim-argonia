@@ -12,6 +12,10 @@ int main() {
   assert(!parse("pos=1,2,3\n"));                 // no id: nothing to apply
   assert(!parse("id=2\npos=1,2\n"));             // a short position is refused, never half applied
   assert(!parse("id=2\nview=sideways\n"));
+  auto h = parse("id=3\nhour=22.5\nref=0001A2B3\n");
+  assert(h && *h->hour == 22.5 && h->ref == "0001A2B3");
+  assert(parse("id=3\nref=selected\n")->ref == "selected");
+  assert(!parse("id=3\nhour=24\n") && !parse("id=3\nref=xyz\n") && !parse("id=3\nref=123456789\n"));
 
   Sample s;
   s.first_person = true; s.eye[2] = 120; s.cam[2] = 120;
@@ -36,6 +40,11 @@ int main() {
 
   s.cell = "Jal\"Veesa"; auto j = json(s, true);
   assert(j.find("\"cell\":\"Jal\\\"Veesa\"") != std::string::npos && j.find("\"settled\":true") != std::string::npos);
+  assert(j.find("\"ref\":null") != std::string::npos);
+  s.ref = "0001A2B3"; s.ref_found = true; s.ref_locked = true; s.ref_lock = 4; s.ref_owner = "Hulzeeth 1B028092";
+  j = json(s, false);
+  assert(j.find("\"lock_level\":4") != std::string::npos && j.find("\"owner\":\"Hulzeeth 1B028092\"") != std::string::npos);
+  assert(j.back() == '}');
   std::puts("handstate ok");
   return 0;
 }

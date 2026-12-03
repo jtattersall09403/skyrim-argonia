@@ -305,9 +305,39 @@ class WornNif:
         if size and vsize and attrs & 1:
             for v in range(nv):
                 ok = ok and self._floats_ok(o + v * vsize, 4 if attrs & 0x10 else 3)
+        bones = self._bones(skin)
+        unweighted = 0
+        if not size and bones:
+            # a skinned shape of Skyrim SE keeps its vertices in its skin partition, not in the shape
+            nv, ok, unweighted = self._partition_verts(skin, len(bones))
         stype, texs = self._shader(shader)
-        return {"name": self.name(i), "verts": nv, "bones": self._bones(skin), "finite": ok, "stype": stype,
-                "texs": texs}
+        return {"name": self.name(i), "verts": nv, "bones": bones, "finite": ok, "stype": stype,
+                "texs": texs, "unweighted": unweighted}
+
+    def _partition_verts(self, skin: int, nbones: int) -> tuple[int, bool, int]:
+        """(vertex count, all positions finite, vertices whose skin weights sum to nothing or name a bone index past
+        the skin's bone list) of a skinned BSTriShape's NiSkinPartition (SSE: data size, vertex size, vertex
+        descriptor, then the vertex array; the descriptor's nibble 7 is the skin data's offset in dwords)."""
+        part = struct.unpack_from("<i", self.b, self.offsets[skin] + 4)[0]
+        if part < 0 or part >= len(self.types) or self.types[part] != "NiSkinPartition":
+            return 0, True, 0
+        p = self.offsets[part]
+        _n, dsize, vsize, desc = struct.unpack_from("<IIIQ", self.b, p)
+        p += 20
+        attrs, sk = (desc >> 44) & 0xFFF, ((desc >> 28) & 0xF) * 4
+        if not vsize:
+            return 0, True, 0
+        nv, ok, bad = dsize // vsize, True, 0
+        for v in range(nv):
+            at = p + v * vsize
+            if attrs & 1:
+                ok = ok and self._floats_ok(at, 3)
+            if attrs & 0x40:
+                w = struct.unpack_from("<4e", self.b, at + sk)
+                ix = self.b[at + sk + 8:at + sk + 12]
+                if not sum(x for x in w if math.isfinite(x)) > 0.5 or any(x > 0 and j >= nbones for x, j in zip(w, ix)):
+                    bad += 1
+        return nv, ok, bad
 
     def _shader(self, ref: int) -> tuple[int | None, list[str]]:
         """(shader type, texture paths) of a BSLightingShaderProperty: the type is its first field; after the
@@ -389,6 +419,9 @@ def audit_worn(skeleton: bytes, meshes: dict[str, bytes], beast: bool = True,
                 faults.append(f"{label}: shape {s['name']!r} skins bone {bone!r} the skeleton lacks")
             if not s["finite"]:
                 faults.append(f"{label}: shape {s['name']!r} has a vertex, normal or tangent that is not finite")
+            if s.get("unweighted"):
+                faults.append(f"{label}: shape {s['name']!r} has {s['unweighted']} vertices weighted to no bone of its "
+                              "skin (they fly to the actor's root)")
         key = label.lower().replace("\\", "/")
         ok_envs = [e.lower().replace("\\", "/") for e in envmap_ok]
         for s in sh:

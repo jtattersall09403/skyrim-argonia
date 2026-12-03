@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261203T034618",
+ "place_id": "outpost-m11-m63",
+ "name": "the wardens' woven banner at the weir head",
+ "at": "2026-12-03T03:46:18Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.SIGNWEIRHEADROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -106950.03,
+     165747.03,
+     237.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' woven banner at the weir head, where the log walk comes ashore: the weir is theirs, kept from Jal-Veesa (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:46:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.SIGNWEIRHEADBANNER",
+    "base": "ArgoniaOwn.esp:00C057",
+    "kind": "clutter",
+    "pos": [
+     -106955.33,
+     165752.33,
+     236.29
+    ],
+    "rot": [
+     0.34581,
+     0.32681,
+     0.84297
+    ],
+    "scale": 0.7,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' woven banner at the weir head, where the log walk comes ashore: the weir is theirs, kept from Jal-Veesa (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T03:46:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.SIGNWEIRHEADTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -106974.63,
+     165732.22,
+     242.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' woven banner at the weir head, where the log walk comes ashore: the weir is theirs, kept from Jal-Veesa (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T03:46:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.SIGNWEIRHEADTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -106935.22,
+     165771.63,
+     242.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' woven banner at the weir head, where the log walk comes ashore: the weir is theirs, kept from Jal-Veesa (#118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T03:46:18Z"
+  }
+ ]
+}

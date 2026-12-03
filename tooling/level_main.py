@@ -115,6 +115,36 @@ def who_wrote(tree: Path, path: str) -> str:
     return f"last written {when} by {', '.join(by) if by else 'an agent session working in the main tree (no job)'}"
 
 
+GRACE_S = float(os.environ.get("LEVEL_MAIN_GRACE_S", 300))   # a commit in flight (a lane_commit's gate, a finalise's commit) finishes well inside this
+
+
+def in_flight(tree: Path, path: str, now: float | None = None) -> bool:
+    """Whether the file is being committed right now: written by a job from the main tree that is still running or
+    ended under GRACE_S ago, or written under GRACE_S ago at all (a lane_commit runs its gate between writing and
+    committing). Such a collision clears itself; the next level (the job's end, the commit's own level) judges it."""
+    now = time.time() if now is None else now
+    try:
+        mt = (tree / path).stat().st_mtime
+    except OSError:
+        return False
+    if now - mt < GRACE_S:
+        return True
+    for cwd in JOBS.glob("*.cwd"):
+        try:
+            c = Path(cwd.read_text().strip())
+        except OSError:
+            continue
+        if not (c == tree or tree in c.parents) or (tree / ".claude/worktrees") in [c, *c.parents]:
+            continue
+        n = cwd.name[:-4]
+        start = (JOBS / f"{n}.cmd").stat().st_mtime if (JOBS / f"{n}.cmd").exists() else 0
+        rc = JOBS / f"{n}.rc"
+        end = rc.stat().st_mtime if rc.exists() else now
+        if start - 5 <= mt <= end + 5 and now - end < GRACE_S:
+            return True
+    return False
+
+
 def running_jobs(tree: Path) -> list[str]:
     sys.path.insert(0, str(HERE))
     sys.dont_write_bytecode = True
@@ -192,6 +222,8 @@ def notify(tree: Path, res: dict, real_lines: list[str]) -> None:
     key = "|".join(sorted(r["path"] for r in res["collide"])) + f"@{res['origin'][:12]}"
     if held.get("key") == key:
         return
+    if res["collide"] and all(in_flight(tree, r["path"]) for r in res["collide"]):
+        return   # a commit in flight owns every colliding file: no wake, and the state is not marked as told
     places = res["places_behind"]
     with open(STATE / "agent-wake-pending", "a") as w:
         w.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ} level_main: the studio's tree {tree} is behind "

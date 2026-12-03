@@ -59,6 +59,59 @@ def test_lock_doors_owns_locks_and_keys_and_keeps_a_hands_lock(monkeypatch):
     assert all({"item": _ids("keym:door:HouseA"), "count": 1} in npc_of[h]["inventory"] for h in ("p.a", "p.b"))
     assert refs[1]["lock"] == {"level": 75}                 # a lock a hand set stands
     assert inn["owner"] == "Hand.esp:000001" and inn["public"] is True and "lock" not in refs[2]
+    # the Lock List: the household's actor bases on the home, its way-in door owned by the household (Skyrim.esm's
+    # RiverwoodAlvorsHouseLockList); a public room has none, nor a room with no owner
+    assert house["lock_list"] == {"fk": _ids("flst:lock:HouseA"), "edid": "ANP_p_LockList001",
+                                  "members": [_ids("p.a"), _ids("p.b")]}
+    assert refs[0]["owner"] == house["owner"] and refs[0]["persistent"] is True
+    assert "lock_list" not in inn and "owner" not in refs[2]
+    assert "lock_list" not in store
+
+
+def test_a_shop_lists_its_workers_and_a_hands_door_owner_stands(monkeypatch):
+    from tools.places import life
+    monkeypatch.setattr(life, "place_kind", lambda pid: ("city", None))
+    st = NS(persons={k: NS(household_id=v["household_id"], person_wealth_band_id=v["wealth"]) for k, v in PERSONS.items()},
+            households={k: NS(home_space=v["home_space"]) for k, v in HOUSEHOLDS.items()},
+            locks={"Novice": 1, "Apprentice": 25, "Adept": 50, "Expert": 75})
+    refs = [{"id": "dS", "fk": "Ours.esp:000A02", "space": "Store", "door": {"to_space": "exterior"}, "owner": "Hand.esp:000009"},
+            {"id": "dB", "fk": "Ours.esp:000A04", "space": "Barracks", "door": {"to_space": "exterior"}}]
+    S = {"refs": refs, "interiors": [{"space": "Store", "name": "Store"}, {"space": "Barracks", "name": "Barracks"}]}
+    npc_of = {k: {"id": k, "fk": _ids(k), "factions": [{"faction": "Ours.esp:0000F1"}] if k == "p.c" else []} for k in PERSONS}
+    plan.lock_doors({"place": {"place_id": "p"}, "people": PEOPLE}, S, {"factions": [{"fk": "Ours.esp:0000F1", "vendor": True}]},
+                    st, _ids, {"keys": []}, npc_of, set())
+    store, barracks = S["interiors"]
+    assert store["owner"] == "Ours.esp:0000F1" and store["lock_list"]["members"] == [_ids("p.c")]
+    assert refs[0]["owner"] == "Hand.esp:000009" and refs[0]["lock"]["level"] == 50   # a hand's owner stands
+    assert barracks["public"] is True and "lock_list" not in barracks
+
+
+def test_a_work_stop_in_a_room_must_unlock_on_arrival():
+    from tools.places.check import unlock_problems
+    refs = {"m:in": {"space": "Store"}, "m:out": {"space": "exterior"}}
+    plan_ = [{"fk": "K:1", "kind": "work"}, {"fk": "K:2", "kind": "work"}, {"fk": "K:3", "kind": "sleep"}]
+    built = {"K:1": {"edid": "Work", "location": "m:in", "unlock_on_arrival": False},
+             "K:2": {"edid": "Out", "location": "m:out", "unlock_on_arrival": False},
+             "K:3": {"edid": "Sleep", "location": "m:in", "unlock_on_arrival": False}}
+    assert unlock_problems(plan_, built, refs) == ["package Work: a work stop in Store that does not unlock its door on arrival"]
+    built["K:1"]["unlock_on_arrival"] = True
+    assert unlock_problems(plan_, built, refs) == []
+
+
+def test_the_doors_check_wants_a_lock_list_where_skyrim_has_one():
+    from tools.places.check import lock_list_problems
+    npcs = {"N:1": {"faction_keys": ["F:1"]}, "N:2": {"faction_keys": ["F:1"]}, "N:3": {"faction_keys": []}}
+    refs = {"in": {"fk": "in", "space": "Home", "door": {"to_ref": "out"}, "lock": 25, "owner": "F:1"},
+            "out": {"fk": "out", "space": "exterior", "door": {"to_ref": "in"}}}
+    home = {"fk": "C:1", "edid": "Home", "space": "Home", "owner": "F:1", "public": False}
+    assert any("no Lock List" in p for p in lock_list_problems(home, refs, npcs))
+    assert lock_list_problems({**home, "lock_list": "L:1", "lock_members": ["N:1", "N:2"]}, refs, npcs) == []
+    assert any("lacks N:2" in p for p in lock_list_problems({**home, "lock_list": "L:1", "lock_members": ["N:1"]}, refs, npcs))
+    unowned = {**refs, "in": {**refs["in"], "owner": None}}
+    assert any("owned by nobody" in p for p in lock_list_problems({**home, "lock_list": "L:1", "lock_members": ["N:1", "N:2"]}, unowned, npcs))
+    assert any("public, yet" in p for p in lock_list_problems({**home, "public": True, "lock_list": "L:1"}, refs, npcs))
+    # a store with a lock and nobody of its owner: a lock-only door, no list wanted
+    assert lock_list_problems({**home, "owner": "F:9"}, refs, npcs) == []
 
 
 TOWN = {"space": "exterior", "pos": [0.0, 0.0], "radius": 1024}

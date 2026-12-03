@@ -10,7 +10,8 @@
 // surface adds in, by its position, times its own colour. Each light's fixture glows. The map is drawn again only
 // when a light changes or the view moves well away.
 import * as THREE from 'three';
-import { colourOf } from './lights.js';
+import { colourOf, refRadius } from './lights.js';
+export { refRadius } from './lights.js';
 
 export const REAL = 6;           // real point lights per view, always present (by day at nothing)
 const MAP = 1024;                // light map texels a side
@@ -46,6 +47,7 @@ uniform float gameFog; uniform float fogMax; uniform float fogPower;
 #endif`);
 }
 THREE.MeshLambertMaterial.prototype.onBeforeCompile = lambertPatch;
+THREE.MeshPhongMaterial.prototype.onBeforeCompile = lambertPatch;   // the glossy (environment-mapped) surfaces
 
 // ---------- the game's data ----------
 // A colour as the bundles write it: [r, g, b] bytes, or those bytes in base64 (the extractor's byte arrays).
@@ -54,10 +56,12 @@ const lin = (c, k = 1) => new THREE.Color().setRGB(...c.map((x) => Math.min(1, (
 const hhmm = (s, d) => { const m = /^(\d+):(\d+)/.exec(String(s || '')); return m ? Number(m[1]) + Number(m[2]) / 60 : d; };
 
 // A placed light: its base's light data with the ref's own radius and fade offset. Null for anything else, and for
-// a negative light (one that darkens: the studio leaves it out).
+// a negative light (one that darkens: the studio leaves it out). A ref's radius overrides the base's only when it is
+// above nothing: a zero or negative one (King of the Murkmire's fires carry -65) keeps the base's, never a light
+// without an edge (which would light the whole room at full strength).
 export function lightOf(ref, base) {
   const L = base?.light; if (!L || /Negative/.test(L.flags || '')) return null;
-  return { radius: Number(ref.radius ?? L.radius ?? 256) || 256, fade: Math.max(0, Number(L.fade ?? 1) + Number(ref.light_data?.fade ?? 0)),
+  return { radius: refRadius(ref, L), fade: Math.max(0, Number(L.fade ?? 1) + Number(ref.light_data?.fade ?? 0)),
     colour: rgb(L.colour) || [255, 255, 255] };
 }
 

@@ -48,10 +48,21 @@ DefaultSandboxHomeowner. Guards keep two 12-hour shifts and sleep in the guard h
 **Package flags.** Of 725 packages, 44 offer services (0x1), 8 carry "unlock doors at package start" (0x40: Lucan's
 trading and breakfast, Faendal's and Gerdur's home packages, Orgnar's inn day), and 13 an unnamed bit 0x10 (xEdit's
 "unknown"), all on home packages (DefaultSandboxHomeowner, Faendal's and Gerdur's home meals and sleep). Most
-shopkeepers' packages carry no door flag at all (Belethor's, Arcadia's: 0x0), so the records rely on the engine for
-opening a locked shop by day and closing it at night; what the engine needs from the records is the lock on the
-inner door, the room's owner and the room not being public. Trespass in a private room is the hold crime faction's
-trespass fine (5, CrimeFactionWhiterun CRVA, town-life section 5).
+shopkeepers' packages carry no door flag (Belethor's, Arcadia's: 0x0), because the door is opened another way.
+
+**What opens and shuts a door.** The owner's own package opens it: the Sandbox templates (Sandbox, SandboxWorking,
+SandboxAndKeepEyeOn and the rest) and the Eat template run an Unlock Doors step, which unlocks the doors the actor
+owns in the room. Belethor's trading package is SandboxAndKeepEyeOn at his shop from 8:00 to 20:00, so his door
+opens at 8:00. The room's Lock List shuts it again: a form list of actor bases set on the cell (XILL). When the last
+actor on the list leaves the room, the engine locks every owned load door, and while he is leaving he tells a player
+inside to go; a room with no one of its list inside is private, and being in it is trespass. The Sleep template runs
+a Lock Doors step, so a house also locks when its people go to bed. Of Skyrim.esm's interiors, 128 carry a Lock List:
+Belethor's shop holds Belethor (WhiterunBelethorsGoodsFormList), the Riverwood Trader holds Lucan and Camilla,
+Alvor's house holds Alvor, Sigrid and Dorthe. Every list holds actor bases (263 of 263), and the inner load door
+of the room is owned by the room's owner (123 of the 157 load doors in rooms with a list are owned and locked), while
+the street side carries neither owner nor lock. A lock on a room with no list, or with nobody on it, stays shut until
+it is picked or opened with its key. Trespass in a private room is the hold crime faction's trespass fine (5,
+CrimeFactionWhiterun CRVA, town-life section 5).
 
 ## Skyrim does / we do / verdict / fix
 
@@ -63,14 +74,15 @@ trespass fine (5, CrimeFactionWhiterun CRVA, town-life section 5).
 | Lock on a shop | Adept (13 of 15) | none | real difference | `doors.py`: Adept |
 | Inns, temples, barracks | public, unlocked | unlocked, flag as the source's | same once the flag is set | an innkeeper's room, a spell-trader's hall (Skyrim's temples) and a room only guards live in are public |
 | Keys | every member and worker carries the key | no door keys | real difference | `lock_doors`: one key of ours per room ("<room> Key"), in every holder's inventory; `stock/verify.py` counts door locks as locks the key opens |
-| Door ref owner | none | none | same | - |
+| Door ref owner | the inner load door owned by the room's owner (Belethor's by WhiterunBelethorsGoodsFaction) | none | real difference: an unowned door is never unlocked by the owner's package nor relocked | `lock_doors`: every way-in door of a private room with people owned by the room's owner |
+| Lock List | a form list on each private room with people: a home's household, a shop's workers (128 rooms in Skyrim.esm) | none | real difference: a door unlocked by its owner never locked again | `lock_doors` plans the list (`flst:lock:<room>`); `Build/Write.cs` writes the FLST and the cell's XILL; `check.py` doors fails a locked, owned, peopled room with no list and a public room with one |
 | Hand-set locks and owners | - | - | ours: a lock or owner a hand set stands | `lock_doors` skips a door with a lock and a room with an owner |
 | Sleep, meals, trade hours | 0:00 for 6-8 h; meals 6-9 and 18-20; trade 7/8 to 20 | sleep 0-7, meals 7 and 20, trade 8-20 | same | - |
 | Evenings | by kind of place, measured over every Skyrim settlement (town-life.md section 10): at the inn a quarter of a city's adults, four in ten of a town's, a fifth of a village's; none where there is no inn (then about half at home, the rest outdoors or at work) | everyone wanders outside 20/21-24 | real difference | `tools/places/draft/people.py` `days(folk, kind)`: each adult's evening at the inn, own home, another's home or outdoors by section 10's shares for the kind with and without an inn, and a tradeless adult's day at home or outdoors by section 7, each a stable hash of the id, called by the draft's people stage; a place with no inn sends nobody to one |
 | Innkeeper | one 24-hour package, no bed | the same | same | - |
 | Guards | two 12-hour shifts, sleep in the guard house | two 12-hour shifts, eat an hour, sleep 11 h in the barracks | same in effect | - |
 | Homeowner fallback | DefaultSandboxHomeowner, no hours | a home sandbox, hour -1 | same | - |
-| Package door flags | rare (8 of 725); the engine opens shops by day | flags as the copied vanilla template's | same as Skyrim's majority | - |
+| Package door flags | rare (8 of 725); the Unlock Doors step of the work and eat templates opens a shop by day | flags and steps as the copied vanilla template's | same | - |
 | Trespass fine | hold crime faction's CRVA | copied from vanilla's hold crime factions | same | - |
 
 ## On the six drafted places

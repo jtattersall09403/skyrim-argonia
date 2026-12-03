@@ -72,7 +72,7 @@ def load(place_id: str, places: Path = PLACES, bases: dict | None = None) -> dic
         bases = {}
         try:
             bases = io.place_bases(io.load(f"src.{place['source_id']}"), io.load(f"ground.{place_id}"), place)
-        except (OSError, KeyError, ValueError):      # no bundle on this machine: the catalogue alone
+        except (OSError, KeyError, ValueError, AttributeError):   # no bundle on this machine: the catalogue alone
             pass
     bases = {**io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)), **bases}
     return {"id": place_id, "dir": pdir, "place": place, "folk": folk, "refs": refs, "bases": bases}

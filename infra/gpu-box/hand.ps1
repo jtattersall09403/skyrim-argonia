@@ -10,24 +10,19 @@
 #   hand.ps1 -Type 'Check'               type text (a name box)
 #   hand.ps1 -Cmd 'pos=x,y,z|drop=1|angle=ax,az|view=first' -Wait
 #                                        a command to ArgoniaHandState (skse/ArgoniaHandState): move, seat on the surface
-#                                        under the point, face, first or third person; -Wait then waits until the
+#                                        under the point, face, first or third person; 'hour=22' sets the hour;
+#                                        'ref=selected' (the console's picked reference) or 'ref=<hex id>' reads that
+#                                        reference's lock and owner into every state line after; -Wait then waits until the
 #                                        plugin reports it applied and the game settled (no loading, every grid cell
 #                                        attached, the player still for a second); no fixed wait
-#   hand.ps1 -Install                    copy the built ArgoniaHandState.dll into Data\SKSE\Plugins (before the game
-#                                        starts; the next stack lay takes it off again, so it never reaches a player)
+#   the plugin is laid by `stack.ps1 on -Hand` (tools/ingame/walk_ready.sh starts the game so), never on the owner's cards
 #   every call ends with one JPEG still (-Width wide, 1280 by default; 1920 for detail) to -Out (Desktop Duplication,
 #   as the stream sees it) and the game's state line at that moment beside it (-Out with .json: the plugin's
 #   hand-state.json, or {"state": null} when the plugin is not loaded)
 param([string]$Keys = '', [string]$Console = '', [string]$Mouse = '', [string]$Type = '', [string]$Cmd = '',
       [string]$Out = 'C:\argonia\logs\hand.jpg', [double]$Settle = 0.6, [int]$Width = 1280, [switch]$KeepConsole,
-      [switch]$Wait, [switch]$Install, [int]$WaitCap = 180)
+      [switch]$Wait, [int]$WaitCap = 180)
 $Logs = 'C:\argonia\logs'
-if ($Install) {
-  $dll = 'C:\argonia\skse\out\windows-dev\hand\SKSE\Plugins\ArgoniaHandState.dll'
-  $to = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins'
-  if (-not (Test-Path $dll)) { "no $dll: build it first (infra/gpu-box/skse_build.sh build)"; exit 2 }
-  Copy-Item $dll $to -Force; "installed $dll"; exit 0
-}
 Add-Type @'
 using System; using System.Runtime.InteropServices;
 public static class Hand {

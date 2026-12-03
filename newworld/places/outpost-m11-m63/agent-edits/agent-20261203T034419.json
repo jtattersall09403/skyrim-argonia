@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261203T034419",
+ "place_id": "outpost-m11-m63",
+ "name": "the trap line's four stakes and a rack of drying eels on the bank (#118)",
+ "at": "2026-12-03T03:44:19Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK071PLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -113696.0,
+     165673.0,
+     -35.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a stake of the wardens' trap line at the bank, the fence panels lashed to it (#118: the weir's work seen from the way in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:44:19Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK072PLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -113602.0,
+     165413.0,
+     -85.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a stake of the trap line, a man's height above the water",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:44:19Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK073PLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -113508.0,
+     165154.0,
+     -95.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a stake of the trap line, a man's height above the water",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T03:44:19Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK074PLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -113414.0,
+     164894.0,
+     -90.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the trap line's end stake, out in the pool",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T03:44:19Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.LOOK075PLACE",
+    "base": "Skyrim.esm:01769A",
+    "kind": "clutter",
+    "pos": [
+     -113800.0,
+     165905.0,
+     58.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a rack of the wardens' eels drying on the bank above the trap line, on the way-in side (#118: the weir's catch in the first view)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T03:44:19Z"
+  }
+ ]
+}

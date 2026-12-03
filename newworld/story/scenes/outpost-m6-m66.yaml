@@ -2,7 +2,7 @@ place: outpost-m6-m66
 scenes:
 - id: arrival
   kind: arrival
-  near: ref:outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5
+  near: ref:outpost-m6-m66.LOOK022PLACE
   cites: place_note:outpost-m6-m66/arrival
   lines:
   - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "I brought you fish. My mother smoked it this morning, so eat it while it is warm, Heem-Jasa."]

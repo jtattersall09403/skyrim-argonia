@@ -238,7 +238,7 @@ class Daemon:
         # a state that only switches people is judged by them
         people = bool(getattr(self, "qstate", None) or getattr(self, "people", False))
         r = self.page.evaluate("(c) => agent.shot(c)", cam | {"helpers": getattr(self, "helpers", False),
-                                                               "fill": getattr(self, "fill", False), "people": people})
+                                                               "fill": bool(cam.get("fill") or getattr(self, "fill", False)), "people": people})
         return draw.from_data_url(r["png"]), r
 
     # ---------- requests ----------

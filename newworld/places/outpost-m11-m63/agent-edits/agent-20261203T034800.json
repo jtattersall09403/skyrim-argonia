@@ -1,0 +1,225 @@
+{
+ "save_id": "agent-20261203T034800",
+ "place_id": "outpost-m11-m63",
+ "name": "the weir head's banner pole up onto the dry bank, 30 into the ground",
+ "at": "2026-12-03T03:48:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK076PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106935.0,
+     165732.0,
+     -64.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": -30.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106935.0,
+     165962.0,
+     -4.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "above",
+     "dz": 30.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:48:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106950.03,
+     165747.03,
+     237.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106950.03,
+     165977.03,
+     297.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:48:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106955.33,
+     165752.33,
+     236.29
+    ],
+    "rot": [
+     0.34581,
+     0.32681,
+     0.84297
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106955.33,
+     165982.33,
+     296.29
+    ],
+    "rot": [
+     0.34581,
+     0.32681,
+     0.84297
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T03:48:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADTIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106974.63,
+     165732.22,
+     242.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106974.63,
+     165962.22,
+     302.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T03:48:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADTIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106935.22,
+     165771.63,
+     242.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106935.22,
+     166001.63,
+     302.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T03:48:00Z"
+  }
+ ]
+}

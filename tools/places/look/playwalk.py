@@ -1399,7 +1399,7 @@ def shoot_route(d, sc, M, r: dict, root: Path, inside: bool, fill: bool, tag: st
         lks = looks_of(st)
         cams = [cam_of(st, lk, w, h, inside=inside) for lk in lks]
         t1 = time.time()
-        got = d.page.evaluate("(cs) => agent.shots(cs)", [c | {"ids": True, "fill": fill, "grass": False} for c in cams])
+        got = d.page.evaluate("(cs) => agent.shots(cs)", [c | {"ids": True, "fill": fill, "grass": True} for c in cams])
         TIMES["page"] += time.time() - t1
         eye = cams[0]["pos"]
         ins0 = blocked(eye) or blocked([eye[0], eye[1], st["pos"][2] + 40])
@@ -1417,7 +1417,7 @@ def shoot_route(d, sc, M, r: dict, root: Path, inside: bool, fill: bool, tag: st
                 for q in free[:2]:
                     tries += 1
                     c2 = cam_of(st, lk, w, h, pos=q, inside=inside)
-                    rr2 = d.page.evaluate("(c) => agent.shot(c)", c2 | {"ids": True, "fill": fill, "grass": False})
+                    rr2 = d.page.evaluate("(c) => agent.shot(c)", c2 | {"ids": True, "fill": fill, "grass": True})
                     i2, ev2, v2, _ = _judge(sc, c2, rr2, by_id, lk, st, inside, None, None)
                     if v2["verdict"] == "good" or v2["fault"] == "place":
                         img, ev, verdict, c = i2, ev2, v2, c2
