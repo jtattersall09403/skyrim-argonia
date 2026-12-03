@@ -332,6 +332,22 @@ def repinned(old: dict | None, cur: dict | None) -> bool:
     return a == b and sa == sb and old.get("seat") != cur.get("seat")
 
 
+def rest_moved(old: dict | None, cur: dict | None) -> bool:
+    """A person whose day a hand set, changed by a stage only in when they lie down: the same stops at the same
+    places, every hour away from home where the hand left it (people.away_kept), the rest and the home hours beside
+    it retimed so no hour sends too many of the place to bed. The hand's day is held, not undone."""
+    if not old or not cur or not isinstance(old.get("routine"), list) or not isinstance(cur.get("routine"), list):
+        return False
+    a, b = dict(old), dict(cur)
+    ra, rb = a.pop("routine"), b.pop("routine")
+    if a != b or ra == rb or len(ra) != len(rb):
+        return False
+    if any(x["kind"] != y["kind"] or x.get("at") != y.get("at") for x, y in zip(ra, rb)):
+        return False
+    from tools.places.draft.people import away_kept
+    return away_kept(ra, rb, old.get("home"))
+
+
 def keep_placed(pdir: Path, before: dict[str, str], tag: str, log=print) -> list[str]:
     """After a stage: every row a hand placed (`placed`) stands as the standing files (`before`: rel -> text) had it,
     and a row carried `on` a row put back moves back with it. Logs and returns each row kept with what the stage
@@ -356,6 +372,8 @@ def keep_placed(pdir: Path, before: dict[str, str], tag: str, log=print) -> list
             fields = h["fields"]
             if repinned(old, cur):
                 continue                                     # the hand's pose kept on ground a stage changed
+            if rel == "people.jsonl" and rest_moved(old, cur):
+                continue                                     # the hand's day kept, only its bedtime spread
             if fields is None:
                 if old == cur:
                     continue

@@ -134,9 +134,9 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
         if r["status"] == "dropped" and not r.get("why"):
             bad.append(f"ledger {r['src']}: dropped without a reason")
 
-    # no venue sent more people at one hour than its seats and standing spots hold
+    # no hearth sent more people at one hour than its seats and standing spots hold
     from tools.places.draft import people as dpeople, stages as dstages
-    bad += dpeople.venue_faults(folk, *(lambda v: ((v or {}).get("space"), v))(dstages.venue(dstages.Standing(place_id, places, bundles))))
+    bad += dpeople.venue_faults(folk, dstages.venues(dstages.Standing(place_id, places, bundles)))
 
     # how people live there (town-life.md rules 28 to 34): counts, own days, open shops, spots, beds, markers
     from tools.places import life

@@ -501,11 +501,40 @@ def room_refs(st: Standing, sid: str) -> list[dict]:
     return [r for r in out if not r.get("removed")]
 
 
-def venue(st: Standing) -> dict | None:
-    """What the place's inn or lodge holds (`people.venue_holds`), counted round its way in; None with no venue."""
+def hearths(st: Standing) -> list[str]:
+    """The place's hearths for the evening: every room an innkeeper works in, then place.json `draft.hearths`."""
+    out = []
+    for p in st.files["people"]:
+        sp = (p.get("work") or {}).get("space")
+        if p.get("role") == "innkeeper" and sp not in (None, "exterior") and sp not in out:
+            out.append(sp)
+    for sp in (st.place.get("draft") or {}).get("hearths") or []:
+        if sp not in out:
+            out.append(sp)
+    return out
+
+
+def venues(st: Standing) -> dict[str, dict]:
+    """{space: what it holds} for every hearth that reads as one (`venue`)."""
+    return {sp: h for sp in hearths(st) for h in [venue(st, sp)] if h}
+
+
+def door_spots(st: Standing):
+    """space -> (x, y) of the outside side of its way in (the exterior door leading into it), or None."""
+    at = {}
+    for r in st.ext:
+        to = (r.get("door") or {}).get("to_space")
+        if to and to != "exterior" and r.get("pos") and not r.get("removed"):
+            at.setdefault(to, (float(r["pos"][0]), float(r["pos"][1])))
+    return lambda sp: at.get(sp)
+
+
+def venue(st: Standing, inn: str | None = None) -> dict | None:
+    """What the place's inn or lodge (or the hearth `inn`) holds (`people.venue_holds`), counted round its way in;
+    None with no venue."""
     from tools.places.draft import people
-    inn = next(((p.get("work") or {}).get("space") for p in st.files["people"]
-                if p.get("role") == "innkeeper" and (p.get("work") or {}).get("space") not in (None, "exterior")), None)
+    if inn is None:
+        inn = next(iter(hearths(st)), None)
     if inn is None:
         return None
     refs = room_refs(st, inn)
@@ -554,31 +583,41 @@ def people_stage(st: Standing, log=print) -> None:
     moved = people.work_at(st.files["people"], people.work_spots(st.place_id, st.place))
     if moved:
         log(f"draft people {st.place_id}: works where a placed thing names them: {', '.join(moved)}")
-    moved = people.work_stops(st.files["people"])
+    from tools.places import hands             # a day a hand set is a hand-set day: only its bedtime may move
+    held = {k for (rel, k), h in hands.placed(st.pdir).items()
+            if rel == "people.jsonl" and (h["fields"] is None or "routine" in h["fields"])}
+    lent = [p for p in st.files["people"] if p["id"] in held and not p.get("routine_hand")]
+    for p in lent:
+        p["routine_hand"] = True
+    moved = people.work_stops([p for p in st.files["people"] if p not in lent])
     if moved:
         log(f"draft people {st.place_id}: the work hours at the work stop for {', '.join(moved)}")
     spots, inside = people.public_spots(st.place, st.ext)
     kind = place_record(st.place_id)[0].get("place_kind_id")
-    hold = venue(st)
-    got = people.days(st.files["people"], kind, spots=spots, inside=inside, holds=hold)
+    holds = venues(st)
+    ages = {i: r.get("age_band") for i, r in who.items() if r.get("age_band")}
+    got = people.days(st.files["people"], kind, spots=spots, inside=inside, holds=holds, hearths=hearths(st),
+                      where=door_spots(st), ages=ages)
     log(f"draft people {st.place_id}: the day and the late evening by the kind of place ({kind}): "
         f"{len(got['set'])} set, {len(got['hand'])} kept as hand-set (routine_hand), {len(got['left'])} with no "
         f"wander to set; outdoors at {len(spots)} public spots; indoors at 13:00 {got['shares']['13']:.0%} "
         f"(measure {got['shares']['measure13']:.0%}), at 21:00 {got['shares']['21']:.0%} "
         f"(measure {got['shares']['measure21']:.0%})")
-    if got.get("venue") and hold:
-        v = got["venue"]
-        log(f"draft people {st.place_id}: the evening's guests at {v['space']}: {v['guests']} (the kind's share "
-            f"{v['wanted']}, the venue takes {v['cap']}: {hold['seats']} seats and {hold['idles']} standing spots, "
-            f"half of them, less its {v['staff']} own people)")
+    for v in got.get("venues") or []:
+        h = v.get("holds")
+        log(f"draft people {st.place_id}: the evening's guests at {v['space']}: {v['guests']} of the kind's share "
+            f"{v['wanted']}" + (f" (it takes {v['cap']}: {h['seats']} seats and {h['idles']} standing spots, half of "
+                                f"them, less its {v['staff']} own people)" if h else ""))
     days_guard(st, got["set"], inside)
     from tools.places import life                # each a day of their own and a spot of their own (rules 31, 32, 34)
-    retimed = people.stagger(st.files["people"])
+    retimed = people.stagger(st.files["people"], ages)
     P = {"place": st.place, "folk": st.files["people"], "bases": st.bases,
          "refs": [dict(r, space=r.get("space") or "exterior") for r in st.ext]}
     moved = people.spread(st.files["people"], life.spots(P))
+    for p in lent:
+        p.pop("routine_hand", None)
     log(f"draft people {st.place_id}: own hours for {len(retimed)}, a spot of their own for {len(moved)}")
-    bad = people.venue_faults(st.files["people"], (hold or {}).get("space"), hold)
+    bad = people.venue_faults(st.files["people"], holds)
     if bad:
         raise SystemExit("draft people " + st.place_id + ": " + "; ".join(bad))
     people.apply_identities(st.files["people"], who)
