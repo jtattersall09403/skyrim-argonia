@@ -284,6 +284,14 @@
      "outpost-m11-m63.LOOK083PLACE"
     ],
     "why": "the far lantern post's own light hangs at its lantern, inside the post's mesh box; a light has no body (as the land-end post's light)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.LOOK085PLACE",
+     "outpost-m11-m63.LOOK068PLACE"
+    ],
+    "why": "the land-end lantern post's own light hangs at its lantern, inside the post's mesh box; a light has no body (as the far-end one's)"
    }
   ],
   "owing_chest": {
@@ -495,7 +503,9 @@
   "agent-20261203T035544",
   "agent-20261203T043124",
   "agent-20261203T043518",
-  "agent-20261203T051547"
+  "agent-20261203T051547",
+  "agent-20261203T060320",
+  "agent-20261203T060446"
  ],
  "agent_answers": [
   {
