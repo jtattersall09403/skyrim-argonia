@@ -68,7 +68,7 @@ still be plainly wrong.
 **Read it tile by tile.** A fault hides at whole-picture size: a basin on a chair seat, a plank through a barrel
 and a dish floating in an oven's mouth were all in one still that had been read whole and passed. Cut every still
 that is judged, from the studio or from the game, into six enlarged tiles (a 3 by 2 grid, 40 px of overlap,
-enlarged three times) and read each tile on its own. For each tile write the list of every thing in it, and for
+enlarged three times, `python -m tools.places look tiles <image>`) and read each tile on its own. For each tile write the list of every thing in it, and for
 each thing what it rests on and whether a person would have put it there. A thing on a seat, on the floor of a
 walkway, in the air, through another thing, or twice over is a fault until it is proven otherwise. The lists go
 with the stills at hand-over; a room or a view without them is not handed over. A room is read from at least three
@@ -199,7 +199,10 @@ Before a place goes to the owner (the bar in `place-system`):
    a door opens onto a wall, no boards under a bridge, the void in a room) is a fault: fix it. Every "cannot be
    walked to" is a fault for `place-streets`. Bare ground is not a fault (the viewer draws no grass).
    Read the tour at full size.
-4. Read every image. Match each sentence of the record's `look` to an image that shows it; name each line not yet
+4. Read every image. A room's or a place's stills go to an `inspector` agent first (the stills, one line naming the
+   kind of place, a path for its reading): it cuts each into tiles with `look tiles <image>` and writes a table per
+   tile of every thing, what it rests on and its fault. Its tables go with the hand-over; a room without them is
+   not handed over. Match each sentence of the record's `look` to an image that shows it; name each line not yet
    met in the hand-over.
 5. Judge the whole, by the cold look and then the reviewer's sheet's questions for a building, a street, a way in
    and a whole town: does it read as the record's place sitting naturally on our land? If not, go back to the skill
