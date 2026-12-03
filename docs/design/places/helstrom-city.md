@@ -1,0 +1,159 @@
+# Helstrom as a city in a game
+
+The lead's design of what each of Helstrom's 46 buildings is for, to the player. It comes before any room is made
+(owner, #118, 2026-12-03: "It needs to be designed as a city in a game and be fun to explore and interact with").
+The plan drawing with the building numbers used here is made by `~/.argonia/scratch/helstrom-118/draw.py`; the
+numbers are those of the Helstrom agent's table of 3 December and are written into `STATE.md` with this design.
+
+## What the two games do
+
+Measured from Skyrim's records over 183 buildings in 11 settlements, and counted from building lists of six
+Morrowind towns (a German fan almanac; the English wiki refused our fetches).
+
+- **A city is mostly not homes.** Named homes are 22% of the buildings of Skyrim's five cities and 32% of its
+  towns'. Balmora has about 41 interiors and 21 are homes; Suran has one home in twelve.
+- **About 60% of a Skyrim settlement can be walked into at any hour** without picking a lock. That share comes
+  from inns, temples, halls, barracks, guild halls and shops. Homes are mostly shut by day (10 of 46 open at two
+  in the afternoon), because the owner is out at work and the house locks behind the last one to leave.
+- **The spread in a Skyrim city:** one inn per 18 buildings, one specialist shop per 6, one hall per 13, one
+  barracks or jail per 14, a temple, some craft workplaces, a public oddity or two (a hall of the dead, a college)
+  and a hideout or two.
+- **Morrowind crowds services into shared halls.** A tavern, guild hall or temple holds five to eight people who
+  each sell or train something. A third of Balmora's homes hold someone worth meeting.
+- **A home earns its door.** 82% of Skyrim's homes hold something for the player: a quest most often, then a
+  skill book, a trainer, a merchant, a locked chest, a way through to another room. 13 buildings of 183 hold
+  nothing.
+- **Locks follow wealth and the city's temper.** Whiterun's homes are nearly all Novice; Riften's run to Expert.
+  Shops are Adept. Inns, temples, halls and barracks carry no lock.
+- **Almost no plan is used twice** in a Skyrim city.
+- **Functions sit where a walker needs them:** an inn and a guard inside the gate, shops round a market, the poor
+  and the secret at the edges, the seat of power at the far end.
+
+## What Helstrom is
+
+The record's idea: a city that never needed a wall, whose dangers are its own: a levy that answers to no outsider,
+an assembly that quarrels over whom to let in, a city that watches whose word let the stranger in. It receives
+the river's goods and shares them out, and sends nothing away. Its 110 people all have trades, and until now the
+trades had no buildings: 17 homes, 7 working buildings and 22 empty shells.
+
+The design turns the 22 shells into the buildings of those trades and of the city's public life, staffed by day
+by the people who already live here. Nobody is added and nobody is renamed. After it, homes are 19 of 46
+(Wujeel's, 34, is a home whose owner trades from his stall outside).
+
+## The quarters
+
+Each quarter has one character, so a player learns the city as a few places and not as 46 doors. A quarter is a
+neighbourhood, not a street: 32 and 33 both stand on the West Road.
+
+| Quarter | Buildings | Character |
+|---|---|---|
+| The Gate | 1, 2, and Mound Lane 3, 6, 10 | What a pilgrim meets first: a bed, offerings, hides and feathers |
+| Mud Lane | 8, 11, 12, 14, 17, 20 | The working quarter: nets, jars, sap, smoke, and the house of the dead |
+| The Hist Square and the Landing | 5, 13, 16, 19, 21, 24, 28, 31 | The heart: the tree, the market stalls, the smithy, the council, the lodge |
+| Root Lane and Dome Lane | 4, 7, 9, 15, 23, 29, 30 | Old families, the carvers, the tribes' hall, and a hut nobody speaks of |
+| Market Street | 18, 22, 25, 26, 27, 32, 34, 41 | The second market: the cave, an eating house, two rival balm sellers |
+| The East Causeway | 36, 39, 40, 42 | The watch on the causeway, the raftwrights, the trappers, the egg pool |
+| The Heights | 33, 35, 37, 38, 43, 44, 46 | Better homes and the weavers; the road on to the Xanmeer (45) |
+
+## The 22 buildings that were empty
+
+Hours are opening hours. "Open" means the door is unlocked and being inside is no trespass. A workplace is open
+while its people work in it. "Find" is what rewards going in.
+
+| No. | Name on the door | What it is | Who works it (all existing people) | Open | Find |
+|---|---|---|---|---|---|
+| 1 | The Pilgrims' Rest | Lodging hall: a mat for the night, cheaper than the lodge | Kuxeesh (host); Lumeexa cooks | All hours | A mat to rent; a stew pot; the mat-keepers' quarrel with the guides, heard indoors |
+| 2 | The Offering House | Shop: baskets, offerings for the Hist, reed goods | Meeja-Tsoi (guide), Opaxi and Epeela (baskets) | 8 to 20 | A trader; directions to every way in and to the Xanmeer; a lore book on the Root Talk |
+| 3 | The Scale-Groomer's Hut | A poor hut where scales are oiled and scraped | Paxu-Lei | 9 to 18 | Balms and combs for sale; city gossip (she grooms both elders) |
+| 6 | The Hide House | Tannery and leather shop | Xaleet-Ur, Naseeta-Bo, Ruzeel-Ai, Gojeel-Mur; Neeshal | 8 to 20 | Leather and hide goods; a tanning rack indoors; a Light Armour skill book |
+| 10 | The Feather Exchange | The feather trade's tower; fletcher | Beelum-Sah, Dru-Kaleel, Nuexa-Lei; Ishaxa (fletcher) | 8 to 20 | Arrows and bows; Ishaxa trains Archery; a locked chest of rare plumes upstairs (Adept) |
+| 8 | The Net Loft | Workplace: nets made and mended | Okaw-Neesa, Ohanga-Tsei, Ooleesha | 7 to 17 | The fishers' talk of the river fork; nothing sold |
+| 11 | The Singing House | The house of the dead: where the dead are sung and their stakes carved | Ekaneesh (grave-singer), Huzeel-Tan (carver) | All hours | A public hall, never locked; the grave stakes of Helstrom's dead with their marks; a Restoration skill book |
+| 12 | The Pottery | Workplace: sap jars thrown, fired and sealed | Yeelu, Soorka; Eleexa-Bur (Heart-Mud) | 7 to 17 | Heart-Mud and jars; Yeelu's order she cannot fill |
+| 14 | The Sap House | Where the city's sap is boiled and stored | Aleesh-Ta, Jaxuul-Em, Veexa-Oon, Heeshu | 7 to 18 | An alchemy bench indoors; the sap store behind an Adept lock (sap is dear: the tree-minders allow little) |
+| 17 | The Smokehouse | Food seller: smoked fish, pickled frog's eyes | Mulaxi-Re (smoker), Juxee-Meen (pickler) | 8 to 19 | A food trader; hidden from the lane, found by its smoke |
+| 20 | Zeexa-Num's Hut | A poor home by the water (the frog-catcher, an elder who moves out alone) | - | When he is in | Private; Novice lock; a Sneak skill book among the frog baskets |
+| 18 | The Stew Pot | Eating house on the Market Cave Square: the city's second hearth | Leeshaa (stew-pot keeper), Oomee-Tal (lumberry cakes), Bakheel-Ne (fruit) | 7 to 24 | Food and drink; rumours; where the north of the city spends its evenings |
+| 25 | The Balm House | Shop: Ajum-Teel's scale balm and fleshfly emollient, half the price of his father Wujeel's salve | Ajum-Teel | 8 to 20 | A second, cheaper potion seller; a son set up against his father, and the player chooses whom to buy from |
+| 23 | The Carvers' Hall | Shop: bone needles, depth-sticks, charms of bone and feather | Fuleeka, Oleeka-Tsun | 8 to 19 | Charms and trinkets (the jeweller's place in this city) |
+| 29 | The Root Talk House | The tribes' hall: where visiting elders lodge in the holy month, open the rest of the year | Hixee-Ra (elder of the assembly), from 13 to 19 | 8 to 20 | The marks of the tribes on its posts; Hixee-Ra, who vouches for outsiders, and trains Speech; a free mat for one she vouches for |
+| 30 | (no name on the door) | A hut at the lane's end by the water, kept for Sithis | Nobody | All hours, unlocked, empty | A quiet shrine; offerings; a note that says who comes. Nobody in the city gives directions to it |
+| 36 | The Raftwrights' Tower | Workplace: rafts built, poles whittled, rope twisted | Hameel-Jo, Xuhal-Teeus, Nobu-Seeth, Pessa-Kur, Rilsa-Wen, Teexu-Ri, Aweeta | 7 to 18 | A half-built raft; the rivalry of Rilsa-Wen and the child apprentice Teexu-Ri; the raft that did not come back from the fork |
+| 37 | The Weavers' Hall | Shop and dye works: reed mats, dyed cloth, thatch | Dasheel-Ko, Hurixa-Pen (dyer), Kuzuul-Se, Lassi-Oom | 8 to 19 | Clothing and mats (the clothier's place); dye vats |
+| 38 | Ajum-Teel's House | The home of Wujeel's son, who has left his father's crowded house (34, 60 m away) to trade against him | - | When he is in | Private; Novice lock; his recipe notes (an Alchemy skill book) |
+| 39 | The Trappers' Hut | Shop: snares, feathers, small game | Wahzeel (snare-maker), Nuxeeka (feather-trapper) | 8 to 19 | A hunter's trader |
+| 40 | The Egg House | Where gathered eggs are kept warm and watched before they go to the egg-pool at the Hist | Jeenaxi, Ziru-Neem, Kehluk-Aa, Weetsa | Shut to outsiders | The one door the city keeps from a stranger: Expert lock, a tender always inside. The communion deed is unchanged (the stolen clutch is laid in the egg-pool at the Hist); when it is done the tenders give the player the key, and a reward waits inside |
+| 42 | The Causeway Watch | The levy's post on the causeway | One of the day watch and one of the night watch, in turn (the two whose present posts lie nearest) | All hours | A guard post, never locked; weapon racks; who may pass and on whose word, written on the wall |
+
+## The buildings that already work
+
+| No. | Building | Change |
+|---|---|---|
+| 13 | Tree-Minders' Hall | None to its use. It stays the temple of this city: spells, Restoration training, the communion, the enchanter, the order's urn |
+| 16 | The Levy's Post | Tzalun, who leads the levy, trains One-handed here from 15 to 19 (his outdoor watch is 9 to 15). Ooxa-Leet, the elder who would shut the landing, sits here from 13 to 19: the player meets the quarrel's other side indoors |
+| 22 | The Market Cave | None |
+| 24 | The Council House | Hall open 8 to 20 as the thieves' line needs; the rest as that line states |
+| 28 | The Market Smithy | Meshu-Ka trains Smithing |
+| 31 | The Boatmen's Lodge | None |
+| 34 | Wujeel's House | None: apothecary at his stall by day, Alchemy training |
+| 45 | The Xanmeer | The assembly sits here every morning, 9 to 12: Hixee-Ra and Ooxa-Leet on their benches, the guard at the door, and whoever has business that day. The hall is open 8 to 20. The stone door at the back stays locked |
+
+## Homes
+
+19 homes: the 17 that stand (4, 5, 7, 9, 15, 19, 21, 26, 27, 32, 33, 34, 35, 41, 43, 44, 46), and 20 and 38.
+Zeexa-Num leaves 41 for 20, and Ajum-Teel leaves 34 for 38; nobody else moves home. Each home holds one thing for the player, chosen for the household
+from this list and written into its stock rows with the reason: a skill book of the head's trade; a locked chest
+at the household's wealth; a person at home by day who knows something (an elder with a `news` or a quarrel); a
+thing of the trade worth taking or buying. Three homes at most hold nothing. Locks: Novice for the plain homes,
+Apprentice for the craft masters, Adept for the three rich households (the merchant, the smith, the apothecary).
+The door behaves as Skyrim's does: open while a member is inside and awake, locked when the last leaves or
+sleeps.
+
+## The room each building takes
+
+One held plan each, none used twice in the city, each looked at inside before it is carried. Where no held room
+is the trade's own, the nearest is dressed for it by hand.
+
+| No. | Plan | No. | Plan |
+|---|---|---|---|
+| 1 | LilmothLodgingHouse | 20 | Cipactli HutInterior04 |
+| 2 | LilmothBakeryInt, stripped | 23 | LilmothYusikAndYeisWorkshop |
+| 3 | Cipactli HutInterior01 | 25 | LilmothApothecary01 |
+| 6 | LilmothCarpenters, dressed as a tannery | 29 | KeebaHouseElder |
+| 8 | LilmothFishery | 30 | Cipactli HutInterior07 |
+| 10 | LilmothPlantationStorehouse | 36 | LilmothShipwrightInt |
+| 11 | KeebaRoots (a root cave: the dead go back to the roots) | 37 | LilmothWindmillhouse, dressed with dye vats |
+| 12 | LilmothGlassFoundry | 38 | KeebaHouseTreeminder |
+| 14 | LilmothDistilleryInt | 39 | Cipactli HutInteriorGreatHouse |
+| 17 | SeekhatFishersHut | 40 | HiddenNestPlayerhome if it reads as a nest house inside; else the next best looked at |
+| 18 | LilmothTaverna | 42 | LilmothOliisIronFoundryBunkhouse |
+
+## People's days
+
+Every trade in the table above gets its work hours in its building, at markers placed for the work (a net frame,
+a wheel, a vat, a scraping beam, a counter). Elders and children keep the homes by day with things to do there.
+Bedtimes are spread by household and by age, no more than a fifth of the city going to bed in the same hour.
+Evenings divide between the lodge (the south) and the Stew Pot (the north).
+
+## Access, counted
+
+| | Buildings | Open at 14:00 |
+|---|---|---|
+| Public, never locked (lodge, Pilgrims' Rest, Singing House, Tree-Minders' Hall, Levy's Post, Causeway Watch, the shrine hut) | 7 | 7 |
+| Open by day (Stew Pot, Council House, Xanmeer, Root Talk House) | 4 | 4 |
+| Shops and food sellers (2, 3, 6, 10, 17, 22, 23, 25, 28, 37, 39) | 11 | 11 |
+| Workplaces (8, 12, 14, 36) | 4 | 4 |
+| The Egg House | 1 | 0 |
+| Homes | 19 | those with someone in: about half |
+
+About 35 of 46 at two in the afternoon, against Skyrim's 60%. At night the seven public ones and the Stew Pot
+until midnight. The Wardens' Quarters, the strongroom and the safe house are inner rooms of 24 and 22, not
+buildings.
+
+## What this touches
+
+Rooms and doors for 22 buildings; signs on each new shop and hall; work markers; the people's work places, hours
+and a few homes; five new trainers and nine new traders with their goods; the Egg House in the communion deed's
+placement; the talk rows that say where someone works or how to find a place; the scenes' meeting spots; the
+place record's notes; the promises; the story database, the Atlas and the story explorer. The main quest's
+places and people are not moved: Nesh-Deeka's House, the lodge, the landing, the root landing, the tree.
