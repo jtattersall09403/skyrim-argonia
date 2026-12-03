@@ -163,7 +163,9 @@ def shop_faults(P: dict) -> list[str]:
         room = dpeople.shop_room(p)
         if not room:
             continue
-        out = [h for h in range(o, c) if ((dpeople.stop_at(p, h) or {}).get("at") or {}).get("space") != room]
+        win = [(a, b) for a, b, at in dpeople.work_windows(p) if at.get("space") == room] or [(o, c)]
+        out = [h for a, b in win for h in range(a, b)
+               if ((dpeople.stop_at(p, h % 24) or {}).get("at") or {}).get("space") != room]
         if out:
             bad.append(f"R34 shop: {p.get('name')} ({p['role']}) is out of {room} at {out[0]}:00"
                        f"{' to ' + str(out[-1] + 1) + ':00' if len(out) > 1 else ''}; the shop is locked then")
@@ -274,12 +276,25 @@ def sound_warnings(P: dict, kind: str | None) -> list[str]:
     return [f"point sounds: {n} placed (at least {want} for a {kind})"] if n < want else []
 
 
+def bedtime_warnings(P: dict) -> list[str]:
+    """Rule 31: no more than a fifth of the place's sleepers lie down in one hour (people.rest_plan); a place whose
+    days were set before the rule is warned until its people stage runs again."""
+    starts = Counter(s["start"] for p in P["folk"] for s in p.get("routine") or [] if s.get("kind") == "sleep")
+    n = sum(starts.values())
+    if n < 10:
+        return []
+    h, k = starts.most_common(1)[0]
+    limit = max(2, int(dpeople.REST_CAP * n))
+    return [f"R31 bedtimes: {k} of {n} sleepers lie down at {h}:00 (at most {limit}); run the people stage"] \
+        if k > limit else []
+
+
 def faults(P: dict, kind: str | None = None) -> tuple[list[str], list[str]]:
     """Every rule's faults for one place, and the warnings."""
     f, w = count_faults(P, kind)
     f += sync_faults(P) + shop_faults(P) + target_faults(P) + bed_faults(P, kind) + bedroll_faults(P) + marker_faults(P) \
         + floor_faults(P)
-    return f, w + sound_warnings(P, kind)
+    return f, w + sound_warnings(P, kind) + bedtime_warnings(P)
 
 
 # ---------------------------------------------------------------- the tool
