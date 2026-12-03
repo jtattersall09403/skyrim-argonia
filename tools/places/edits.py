@@ -1086,8 +1086,17 @@ def _jsonl(p: Path) -> list:
     return [json.loads(line) for line in p.read_text().splitlines() if line.strip()]
 
 
-def _write_jsonl(p: Path, rows: list) -> None:
+def _write_jsonl(p: Path, rows: list, keep_same: bool = False) -> None:
+    """Rows written; with keep_same, not when the file already holds the same rows (in any order), so a save that
+    never touched a file leaves it byte for byte as another hand left it."""
     from tools.places import hands
+    if keep_same and p.exists():
+        key = lambda r: json.dumps(r, sort_keys=True)
+        try:
+            if sorted(map(key, _jsonl(p))) == sorted(map(key, rows)):
+                return
+        except ValueError:
+            pass
     hands.write_rows(p, rows)
 
 
@@ -1151,7 +1160,9 @@ def write_sources(root: Path, files: dict, sources: Path | None = None) -> list[
     return written
 
 
-def write_place(root: Path, files: dict, sources: Path | None = None) -> None:
+def write_place(root: Path, files: dict, sources: Path | None = None, keep_same: bool = False) -> None:
+    """The place's files written from `files`. keep_same (an agent's save over a tree other lanes share): a file whose
+    rows the save left as they were keeps its bytes and order, so a room another lane keeps is never reordered."""
     from tools.places import hands
     root = Path(root)
     files = canonical(files)
@@ -1164,12 +1175,13 @@ def write_place(root: Path, files: dict, sources: Path | None = None) -> None:
         if old.is_dir() and old.name not in files["spaces"]:
             shutil.rmtree(old)
     for sid, sp in files["spaces"].items():
-        _write_jsonl(root / "spaces" / sid / "refs.jsonl", sp["refs"])
-        if sp.get("space") is not None:
-            hands.write_json(root / "spaces" / sid / "space.json", sp["space"])
+        _write_jsonl(root / "spaces" / sid / "refs.jsonl", sp["refs"], keep_same)
+        sj = root / "spaces" / sid / "space.json"
+        if sp.get("space") is not None and not (keep_same and sj.exists() and json.loads(sj.read_text()) == sp["space"]):
+            hands.write_json(sj, sp["space"])
     for k in ("clear", "land", "paths", "people", "quests", "walk", "paint"):
         if files.get(k) or (root / f"{k}.jsonl").exists():
-            _write_jsonl(root / f"{k}.jsonl", files.get(k) or [])
+            _write_jsonl(root / f"{k}.jsonl", files.get(k) or [], keep_same)
 
 
 def main(argv: list[str]) -> int:

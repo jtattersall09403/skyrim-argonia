@@ -28,3 +28,15 @@ def test_a_door_leading_nowhere_or_to_no_room_fails():
 
 def test_a_travel_door_outside_is_not_judged():
     assert door_reach.problems([door([9000, 0, 0], to="exterior")], HUT, ROOMS) == []
+
+
+def test_a_door_sunk_in_its_arch_is_used_from_the_ground_over_its_foot():
+    sunk = door([70, 0, 1260], pos=(0.0, 0.0, 1275.0))   # the model's foot at 1200, the ground at 1250
+    assert door_reach.problems([sunk], HUT, ROOMS)
+    assert door_reach.problems([sunk], HUT, ROOMS, ground=lambda x, y: 1250.0) == []
+
+
+def test_the_distance_is_from_the_leaf_not_an_origin_held_off_it():
+    off = {"K:OFF": {"type": "DOOR", "bounds": [[-50, 250, 0], [50, 300, 290]]}}
+    r = door([0, 400, 1275], pos=(0.0, 0.0, 1275.0)); r["base"] = "K:OFF"; r["scale"] = 1.0
+    assert door_reach.problems([r], off, ROOMS) == []      # 125 from the leaf, 400 from the origin

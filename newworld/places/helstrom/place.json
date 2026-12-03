@@ -505,22 +505,22 @@
     "dropped": true
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -73953.55,
-     64177.67
+     -74040.96,
+     64227.28
     ],
-    "rot_z": 0.5528,
-    "scale": 0.7708,
-    "dz": -98.24,
+    "rot_z": 2.12399,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
      "space": "01ArgonianHouseinside.10",
      "arrival": [
-      -74306.5,
-      64328.0
+      -74134.6,
+      64285.0
      ],
      "rehoused": {
       "from": "bmv.helstrom/01ArgonianHouseinside",
@@ -529,25 +529,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "27",
-    "on": "helstrom.5JNKD6HMXK9XW2R38QV1RJQ9N2"
+    "on": "helstrom.5JNKD6HMXK9XW2R38QV1RJQ9N2",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -74477.15,
-     62859.11
+     -74572.0,
+     62870.41
     ],
-    "rot_z": 0.1528,
-    "scale": 0.7708,
-    "dz": -106.72,
+    "rot_z": 1.80718,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
      "space": "01ArgonianHouseinside.11",
      "arrival": [
-      -74860.8,
-      62860.2
+      -74678.9,
+      62896.1
      ],
      "rehoused": {
       "from": "bmv.helstrom/01ArgonianHouseinside",
@@ -556,17 +557,18 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "28",
-    "on": "helstrom.QG6MPQM3Z6Q1R47VVM8CBMXD10"
+    "on": "helstrom.QG6MPQM3Z6Q1R47VVM8CBMXD10",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -74902.26,
-     69078.76
+     -74963.27,
+     69009.7
     ],
-    "rot_z": 5.436,
-    "scale": 0.7199,
+    "rot_z": 0.72361,
+    "scale": 1.0,
     "dz": -146.53,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -583,17 +585,18 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "29",
-    "on": "helstrom.ZKG0JC4H0WD76MF1Z234H4BA3B"
+    "on": "helstrom.ZKG0JC4H0WD76MF1Z234H4BA3B",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -79768.01,
-     70332.51
+     -79797.31,
+     70245.14
     ],
-    "rot_z": 5.03599,
-    "scale": 0.7199,
+    "rot_z": 0.3236,
+    "scale": 1.0,
     "dz": -153.46,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -610,25 +613,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "30",
-    "on": "helstrom.RS1TJTWT05WDJC8V1G4MPRJRE5"
+    "on": "helstrom.RS1TJTWT05WDJC8V1G4MPRJRE5",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -83015.08,
-     73535.71
+     -83105.5,
+     73492.1
     ],
-    "rot_z": 5.836,
-    "scale": 0.7708,
-    "dz": -92.91,
+    "rot_z": 1.124,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseFisher",
      "space": "01ArgonianHouseinside.14",
      "arrival": [
-      -83332.3,
-      73320.0
+      -83204.7,
+      73444.5
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothDrainingHouse",
@@ -637,25 +641,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "31",
-    "on": "helstrom.W2F6APG3NXX4P82FV76190HCYA"
+    "on": "helstrom.W2F6APG3NXX4P82FV76190HCYA",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85510.72,
-     72291.84
+     -85442.92,
+     72348.8
     ],
-    "rot_z": 2.35281,
-    "scale": 0.7193,
-    "dz": -69.61,
+    "rot_z": 3.92399,
+    "scale": 0.9998,
+    "dz": -101.25,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatCarpenterHut",
      "space": "01ArgonianHouseinside.15",
      "arrival": [
-      -85288.7,
-      72596.7
+      -85365.4,
+      72426.8
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
@@ -664,25 +669,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "32",
-    "on": "helstrom.DQCCBF05D73YG7H9J32W1RXP3C"
+    "on": "helstrom.DQCCBF05D73YG7H9J32W1RXP3C",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -86834.16,
-     73094.82
+     -86744.58,
+     73138.84
     ],
-    "rot_z": 2.5528,
-    "scale": 0.7708,
-    "dz": -109.39,
+    "rot_z": 4.12399,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLumberworksBarracksInt",
      "space": "01ArgonianHouseinside.16",
      "arrival": [
-      -86550.5,
-      73353.1
+      -86653.1,
+      73199.9
      ],
      "rehoused": {
       "from": "kingofthemurkmire.keebahollowlocation/KeebaHouseSnailMinder",
@@ -691,25 +697,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "33",
-    "on": "helstrom.1DS24VHR6937KRA5D95E3XFHTB"
+    "on": "helstrom.1DS24VHR6937KRA5D95E3XFHTB",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85542.27,
-     76892.01
+     -85633.35,
+     76867.26
     ],
-    "rot_z": 6.036,
-    "scale": 0.7193,
-    "dz": -107.23,
+    "rot_z": 1.32399,
+    "scale": 0.9998,
+    "dz": -101.25,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPusbottomBunkhouse01",
      "space": "01ArgonianHouseinside.17",
      "arrival": [
-      -85889.7,
-      76745.2
+      -85740.0,
+      76840.3
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothYusikAndYeisWorkshop",
@@ -718,7 +725,8 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "34",
-    "on": "helstrom.BBZ9QX0W54HFA1AXW56PF38YJT"
+    "on": "helstrom.BBZ9QX0W54HFA1AXW56PF38YJT",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
     "base": "King of the Murkmire.esp:056D53",
@@ -1086,51 +1094,52 @@
     "key": "54"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -77392.76,
-     56293.37
+     -77314.73,
+     56347.09
     ],
-    "rot_z": 2.5528,
+    "rot_z": 4.12399,
     "on": "helstrom.C5WWYN4F2Z79097WNBZABE3EVP",
-    "dz": -99.99,
-    "scale": 0.7192,
+    "dz": -101.25,
+    "scale": 0.9998,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
      "door": "King of the Murkmire.esp:87451A",
      "space": "HR01PilgrimsRest",
      "arrival": [
-      -77131.7,
-      56471.3
+      -77223.3,
+      56408.2
      ],
      "strip": {
       "LilmothLodgingHouseFlyer": "a handbill of Lilmoth's lodging house, another city's"
      }
     },
     "why": "the door of building 1 (it stood shut), into the Pilgrims' Rest, the city's lodging hall: King of the Murkmire's Lilmoth Lodging House (the city design, #118)",
-    "key": "HR01"
+    "key": "HR01",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -77269.02,
-     58084.35
+     -77174.95,
+     58095.67
     ],
-    "rot_z": 3.03599,
+    "rot_z": 4.60718,
     "on": "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9",
-    "dz": -100.01,
-    "scale": 0.7709,
+    "dz": -101.27,
+    "scale": 1.0,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothBakeryInt",
      "door": "King of the Murkmire.esp:2F015D",
      "space": "HR02OfferingHouse",
      "arrival": [
-      -76955.1,
-      58120.6
+      -77065.6,
+      58107.3
      ],
      "strip": {
       "BYOHFoodFlour": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
@@ -1153,19 +1162,20 @@
      }
     },
     "why": "the door of building 2 (it stood shut), into the Offering House, a shop of baskets and offerings for the Hist: King of the Murkmire's Lilmoth bakery, its ovens and bread stripped (the city design, #118)",
-    "key": "HR02"
+    "key": "HR02",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -81786.18,
-     58090.12
+     -81788.02,
+     58192.5
     ],
-    "rot_z": 1.5528,
+    "rot_z": 3.1236,
     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
     "dz": -120.48,
-    "scale": 0.8,
+    "scale": 1.1,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior01",
@@ -1177,27 +1187,28 @@
      ]
     },
     "why": "the door of building 3 (it stood shut), into the Scale-Groomer's Hut, Paxu-Lei's poor hut: Curse of Cipactli's one-room hut (the city design, #118)",
-    "key": "HR03"
+    "key": "HR03",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -83997.9,
-     58523.29
+     -83903.83,
+     58534.6
     ],
-    "rot_z": 3.03599,
+    "rot_z": 4.60718,
     "on": "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D",
-    "dz": -100.01,
-    "scale": 0.7709,
+    "dz": -101.27,
+    "scale": 1.0,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothCarpenters",
      "door": "King of the Murkmire.esp:86A090",
      "space": "HR06HideHouse",
      "arrival": [
-      -83683.9,
-      58559.6
+      -83794.4,
+      58546.2
      ],
      "strip": {
       "NPCCarpentersWorkbench": "a carpenter's trade; the Hide House is a tannery",
@@ -1222,19 +1233,20 @@
      }
     },
     "why": "the door of building 6 (it stood shut), into the Hide House, the tannery and leather shop: King of the Murkmire's Lilmoth carpenter's, dressed as a tannery (the city design, #118)",
-    "key": "HR06"
+    "key": "HR06",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -84216.94,
-     56245.82
+     -84131.68,
+     56280.77
     ],
-    "rot_z": 2.75262,
+    "rot_z": 4.32342,
     "on": "helstrom.AMQA0G6QNRE38ZA62770J1CK24",
     "dz": -153.0,
-    "scale": 0.7199,
+    "scale": 1.0,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPlantationStorehouse",
@@ -1252,18 +1264,19 @@
      }
     },
     "why": "the door of building 10 (it stood shut), into the Feather Exchange, the feather trade's tower and the fletcher: King of the Murkmire's Genoag plantation storehouse (the city design, #118)",
-    "key": "HR10"
+    "key": "HR10",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
     "key": "RPOUTSGE1",
-    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
      -75632.65,
      55533.21
     ],
     "rot_z": 1.51184,
-    "scale": 1.0,
+    "scale": 1.2,
     "on": "helstrom.LOOK758PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1280,14 +1293,14 @@
    },
    {
     "key": "RPOUTSGW1",
-    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
      -76347.35,
      55716.79
     ],
     "rot_z": 4.65344,
-    "scale": 1.0,
+    "scale": 1.2,
     "on": "helstrom.LOOK761PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1307,14 +1320,14 @@
    },
    {
     "key": "RPOUTSGE2",
-    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
      -75705.65,
      56483.21
     ],
     "rot_z": 1.51184,
-    "scale": 1.0,
+    "scale": 1.2,
     "on": "helstrom.LOOK764PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1331,14 +1344,14 @@
    },
    {
     "key": "RPOUTECN1",
-    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
      -66333.21,
      74287.35
     ],
     "rot_z": 6.22424,
-    "scale": 1.0,
+    "scale": 1.2,
     "on": "helstrom.LOOK781PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1355,14 +1368,14 @@
    },
    {
     "key": "RPOUTECN2",
-    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
      -67033.21,
      74287.35
     ],
     "rot_z": 6.22424,
-    "scale": 1.0,
+    "scale": 1.2,
     "on": "helstrom.LOOK784PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1376,6 +1389,295 @@
     },
     "why": "the door of Wahzeel's and Nuxeeka's house on the East Causeway's street, on its building's own doorway, into its own room (#118)",
     "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "key": "RPOUTSD05",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -85530.25,
+     63660.92
+    ],
+    "rot_z": 4.60718,
+    "scale": 1.0,
+    "on": "helstrom.74HBCHK593YJEXTHC8W0RM2RFR",
+    "dz": -101.27,
+    "name": "The Pottery",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior01",
+     "space": "HR12Pottery",
+     "arrival": [
+      -85420.9,
+      63672.5
+     ]
+    },
+    "why": "the door of building 12, the Pottery: sap jars thrown, fired and sealed (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD06",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -83233.92,
+     63430.83
+    ],
+    "rot_z": 4.60718,
+    "scale": 1.0,
+    "on": "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK",
+    "dz": -101.27,
+    "name": "The Net Loft",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior11",
+     "space": "HR08NetLoft",
+     "arrival": [
+      -83124.5,
+      63442.4
+     ]
+    },
+    "why": "the door of building 8, the Net Loft: nets made and mended (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD10",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -75966.35,
+     76835.57
+    ],
+    "rot_z": 4.46559,
+    "scale": 0.9998,
+    "on": "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA",
+    "dz": -101.25,
+    "name": "The Egg House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior12",
+     "space": "HR40EggHouse",
+     "arrival": [
+      -75859.7,
+      76862.5
+     ]
+    },
+    "why": "the door of building 40, the Egg House: gathered eggs kept warm and watched (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD14",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -79144.54,
+     73781.5
+    ],
+    "rot_z": 4.6068,
+    "scale": 1.0,
+    "on": "helstrom.KJ4DW42808037NNRSSCCQS2JRW",
+    "dz": -146.54,
+    "name": "The Raftwrights' Tower",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior07",
+     "space": "HR36RaftwrightsTower",
+     "arrival": [
+      -79028.3,
+      73813.1
+     ]
+    },
+    "why": "the door of building 36, the Raftwrights' Tower: rafts built, poles whittled, rope twisted (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD19",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -81805.52,
+     62213.83
+    ],
+    "rot_z": 2.72361,
+    "scale": 1.0,
+    "on": "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ",
+    "dz": -146.54,
+    "name": "The Singing House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior09",
+     "space": "HR11SingingHouse",
+     "arrival": [
+      -81871.3,
+      62314.8
+     ]
+    },
+    "why": "the door of building 11, the Singing House: the house of the dead (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTROOTTALKHOUSE",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -70594.82,
+     66764.89
+    ],
+    "rot_z": 2.89441,
+    "scale": 1.0,
+    "on": "helstrom.QA2WNJT0E0W20EB0W8SHYYE6ND",
+    "dz": -146.54,
+    "name": "The Root Talk House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseElder",
+     "space": "RootTalkHouse",
+     "arrival": [
+      -70642.5,
+      66875.5
+     ],
+     "door": "King of the Murkmire.esp:0CC274"
+    },
+    "why": "the door of The Root Talk House, building 29 of the city design (the tribes' hall), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSMOKEHOUSE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -86212.6,
+     60581.83
+    ],
+    "rot_z": 1.52399,
+    "scale": 1.0,
+    "on": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
+    "dz": -101.27,
+    "name": "The Smokehouse",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatFishersHut",
+     "space": "HR17Smokehouse",
+     "arrival": [
+      -86322.5,
+      60576.6
+     ]
+    },
+    "why": "the door of The Smokehouse, building 17 of the city design (the food seller of smoked fish and pickled frog's eyes), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTWEAVERSHALL",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -89972.61,
+     74734.63
+    ],
+    "rot_z": 3.60718,
+    "scale": 0.9998,
+    "on": "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K",
+    "dz": -101.25,
+    "name": "The Weavers' Hall",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothWindmillhouse",
+     "space": "HR37WeaversHall",
+     "arrival": [
+      -89923.3,
+      74832.9
+     ]
+    },
+    "why": "the door of The Weavers' Hall, building 37 of the city design (the shop and dye works of reed mats, dyed cloth and thatch), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTAJUMTEEL",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -87122.38,
+     78289.03
+    ],
+    "rot_z": 0.12399,
+    "scale": 1.0,
+    "on": "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4",
+    "dz": -101.27,
+    "name": "Ajum-Teel's House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatTreeminderHut",
+     "space": "HR38AjumTeelHouse",
+     "arrival": [
+      -87135.9,
+      78179.9
+     ]
+    },
+    "why": "the door of Ajum-Teel's House, building 38 of the city design (the home of Wujeel's son), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTTRAPPERSHUT",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -74740.28,
+     75093.9
+    ],
+    "rot_z": 0.724,
+    "scale": 0.9998,
+    "on": "helstrom.1S0MPNHKF9D8Z6079E75ED22E5",
+    "dz": -101.25,
+    "name": "The Trappers' Hut",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatEldersHut",
+     "space": "HR39TrappersHut",
+     "arrival": [
+      -74813.1,
+      75011.5
+     ]
+    },
+    "why": "the door of The Trappers' Hut, building 39 of the city design (the hunters' shop of snares, feathers and small game), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSAPHOUSE",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -84959.54,
+     64900.06
+    ],
+    "rot_z": 5.8068,
+    "scale": 1.0,
+    "on": "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X",
+    "dz": -146.54,
+    "name": "The Sap House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothDistilleryInt",
+     "space": "HR14SapHouse",
+     "arrival": [
+      -84888.0,
+      64803.1
+     ]
+    },
+    "why": "the door of The Sap House, building 14 of the city design (where the city's sap is boiled and stored), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTZEEXANUM",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -88672.87,
+     65095.74
+    ],
+    "rot_z": 6.12381,
+    "scale": 1.2047,
+    "on": "helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z",
+    "dz": -122.0,
+    "name": "Zeexa-Num's Hut",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior13",
+     "space": "HR20ZeexaNumHut",
+     "arrival": [
+      -88655.4,
+      64987.1
+     ]
+    },
+    "why": "the door of Zeexa-Num's Hut, building 20 of the city design (the frog-catcher's poor home by the water), in its building's own doorway, into its own room (#118)"
    }
   ],
   "replace": {
@@ -2238,22 +2540,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.SHUTDOOR02",
-     "helstrom.SHQY0QFQCCXXGVY6Q8GWVH81C6"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR02",
-     "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.SHUTDOOR09",
      "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4"
     ],
@@ -2270,40 +2556,8 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.SHUTDOOR14",
-     "helstrom.KJ4DW42808037NNRSSCCQS2JRW"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.SHUTDOOR03",
      "helstrom.60BWMK5FVCW8NSWAFMV341TESB"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR01",
-     "helstrom.1S0MPNHKF9D8Z6079E75ED22E5"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR10",
-     "helstrom.CSC3NFXP3HAVHZ2ZA16D2RS0XT"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR10",
-     "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA"
     ],
     "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
    },
@@ -2342,14 +2596,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.SHUTDOOR04",
-     "helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.SHUTDOOR07",
      "helstrom.AMQA0G6QNRE38ZA62770J1CK24"
     ],
@@ -2366,42 +2612,10 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.SHUTDOOR05",
-     "helstrom.74HBCHK593YJEXTHC8W0RM2RFR"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR06",
-     "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR18",
-     "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.SHUTDOOR17",
      "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR"
     ],
     "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR19",
-     "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design"
    },
    {
     "check": "overlap",
@@ -3261,12 +3475,26 @@
   "agent-20261203T175359",
   "agent-20261203T175535",
   "agent-20261203T180812",
+  "agent-20261203T182213",
+  "agent-20261203T182235",
+  "agent-20261203T183259",
+  "agent-20261203T183532",
+  "agent-20261203T185607",
+  "agent-20261203T185947",
+  "agent-20261203T190100",
+  "agent-20261203T190204",
   "agent-20261203T190850",
+  "agent-20261203T193547",
+  "agent-20261203T200442",
+  "agent-20261203T200514",
+  "agent-20261203T200645",
   "agent-20261203T214003",
   "agent-20261203T214013",
   "agent-20261203T214022",
   "agent-20261203T214030",
   "agent-20261203T214036",
+  "agent-20261203T214121",
+  "agent-20261203T214715",
   "agent-20261203T215425",
   "agent-20261203T215432",
   "agent-20261203T215702"

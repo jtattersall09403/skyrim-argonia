@@ -1,0 +1,45 @@
+{
+ "save_id": "agent-20261203T185947",
+ "place_id": "helstrom",
+ "name": "a trodden way to the fern-buried door",
+ "at": "2026-12-03T18:59:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0019",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the trodden way to GRGXT3's door, where the ferns grew over the doorway",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 200.0,
+    "softness": 0.4,
+    "points": [
+     [
+      -85600.0,
+      76870.0,
+      1.0
+     ],
+     [
+      -85780.0,
+      76800.0,
+      1.0
+     ],
+     [
+      -85961.0,
+      76727.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the trodden way to GRGXT3's door, where the ferns grew over the doorway",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T18:59:47Z"
+  }
+ ]
+}

@@ -118,6 +118,49 @@ Apprentice for the craft masters, Adept for the three rich households (the merch
 The door behaves as Skyrim's does: open while a member is inside and awake, locked when the last leaves or
 sleeps.
 
+### The shut houses and the gate streets' houses
+
+Every building has a door into a room of its own (owner, #118). The carried houses that stood with a shut door and
+no room, and the houses added to the two gate streets, are settled as a town planner would settle them: a house
+the street does not need goes; one that can honestly be something that needs no room becomes it; the rest are homes.
+
+| Building | Where | Becomes | Why |
+|---|---|---|---|
+| SHUTDOOR01's doorway | north-east, by the north path | removed | a doorway piece alone in a bank, no house behind it |
+| SHUTDOOR04's doorway | west edge | removed | a doorway piece alone in a rock face, off every street |
+| 8CFQEX (SHUTDOOR18) | hilltop above the south-west road | removed | sits in the bank behind the road's own houses |
+| SHQY0Q (SHUTDOOR02) | west bank | removed | the bank's ground ran over its dome |
+| N87NY0 (SHUTDOOR09) | north-west river's edge | a boat house, open-fronted | its sill is at the water; no boat house on that bank |
+| 925JEW (SHUTDOOR11) | south-west water's edge | a fish-drying shed, open-fronted | by the water; no fishers' work place at that end |
+| 713XQE (SHUTDOOR05) | west road | home | faces the road |
+| J9NA4T (SHUTDOOR06) | south-west junction | home | every walk to the south-west passes it |
+| CSC3NF (SHUTDOOR10) | end of the north path | home | the path is laid to reach it |
+| 68RG4S (SHUTDOOR14) | east road | home | on the road among the eastern houses |
+| 6Z5VRP (SHUTDOOR19) | south road | home | on the road |
+| SG-E1, SG-W1, SG-E2 | the South Gate's street | homes | the first view inside the gate is a street of houses |
+| EC-N1, EC-N2 | the East Causeway's street | homes | the first view off the causeway is a street of houses |
+
+Each new home's household is grown brothers and sisters of one crowded house (six to a house before), so no
+partner, head or youngest leaves, nobody is added to the city, and each house they leave keeps four or five.
+Checked against `story/design/world/people.md`: no quest, promise or "found at" names any of them by house; where
+the table above names their work building, they keep it.
+
+| Home | Household | From |
+|---|---|---|
+| SG-E1, the Mat-Keepers' House | Chaleeka (nest-finder), Opaxi (basket weaver, works at the Offering House) | Kehluk-Aa's |
+| SG-W1, Mulaxi-Re's House (the fenced yard with the fish rack) | Mulaxi-Re (fish-smoker, works at the Smokehouse) | Gaxeel-Oru's |
+| SG-E2, Gojeel-Mur's House | Gojeel-Mur (leather-lacer), Ruzeel-Ai (hide-scraper) | Xaleet-Ur's |
+| EC-N1, the Raftwrights' House | Rilsa-Wen (raft-hand), Aweeta (pitch-boiler) | Hameel-Jo's |
+| EC-N2, the Trappers' House | Wahzeel (snare-maker), Ketsu-Lan (feather carrier) | Beelum-Sah's |
+| 713XQE, west road | Bakheel-Ne (fruit-picker, works at the Stew Pot), Chuxee (stall-hand) | Zhasa-Lok's |
+| J9NA4T, south-west junction | Taxeel-Wan (fisher, serves in the levy), Nuxeeka (feather-trapper) | Cheeval-Xu's |
+| CSC3NF, north path | Lieshu (herb-gatherer), Ruxa-Neel (water-carrier) | Wujeel's |
+| 68RG4S, east road | Kuzuul-Se (reed-cutter), Lassi-Oom (thatch-layer) | Dasheel-Ko's |
+| 6Z5VRP, south road | Huzeel-Tan (grave-stake carver), Eleexa-Bur (Heart-Mud digger) | Kuxeesh's |
+
+Homes, counted again: the 19 above and these 10, 29 in all; buildings, 46 less the four removed, with five added
+on the gate streets and two turned to open sheds: 47 buildings, 45 with a door.
+
 ## The room each building takes
 
 One held plan each, none used twice in the city, each looked at inside before it is carried. Where no held room

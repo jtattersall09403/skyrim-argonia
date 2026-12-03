@@ -1,0 +1,49 @@
+{
+ "save_id": "agent-20261203T214715",
+ "place_id": "helstrom",
+ "name": "the Smokehouse door step raised out of the water",
+ "at": "2026-12-03T21:47:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    14
+   ],
+   "verts": [
+    [
+     25,
+     29,
+     -8.0,
+     54.0
+    ],
+    [
+     25,
+     30,
+     -4.6,
+     46.0
+    ],
+    [
+     26,
+     29,
+     -11.1,
+     46.3
+    ],
+    [
+     26,
+     30,
+     -4.4,
+     44.1
+    ]
+   ],
+   "call": "fault",
+   "note": "the Smokehouse door step: a landing of trodden earth at the water's edge so its door opens onto ground, not water",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T21:47:15Z"
+  }
+ ]
+}

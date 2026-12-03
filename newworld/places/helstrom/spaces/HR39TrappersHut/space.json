@@ -1,0 +1,9 @@
+{
+ "space_id": "HR39TrappersHut",
+ "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatEldersHut",
+ "name": "The Trappers' Hut",
+ "door_from": "helstrom.N1X3QZGZD9FMG8TAPZXVBBEKDZ",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}

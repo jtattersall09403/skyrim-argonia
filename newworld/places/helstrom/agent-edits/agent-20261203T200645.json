@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261203T200645",
+ "place_id": "helstrom",
+ "name": "the boat house mouth cleared",
+ "at": "2026-12-03T20:06:45Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.03N3P03NH75ZKJMFNCEG8HED3Z",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.03N3P03NH75ZKJMFNCEG8HED3Z",
+    "base": "Black Marsh.esm:17BD20",
+    "kind": "plant",
+    "pos": [
+     -86777.64,
+     78517.07,
+     -93.28
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D3DFF",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b24"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T20:06:45Z"
+  }
+ ]
+}

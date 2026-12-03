@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 import { ObjectLayer, loadModel } from './objects.js';
 import { spotsFor, slopeOk, waterOk, heightScale, grassKeep, ringRadius, GRASS_FAR, growCentre, growingTextures, STEP } from './grass_rules.js';
+import { paintLeadAt } from './paint_rule.js';
 
 const hash = (x, y, k) => { let h = (x * 374761393 + y * 668265263 + k * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 
@@ -22,11 +23,12 @@ export const DENSITY = { light: 0.08, full: 1 };
 // the blade), up to SHOT_MAX_SPOTS
 const SHOT_NEAR = 850, SHOT_FAR = 4000, SHOT_MAX_SPOTS = 30000;
 export class GrassLayer extends ObjectLayer {
-  // terrain: bundle.js Terrain (or a getter); blocked(x, y): a drawn path; buildings(): [{pos, r}]
-  constructor(origin, { terrain, blocked = () => false, buildings = () => [] }) {
+  // terrain: bundle.js Terrain (or a getter); blocked(x, y): a drawn path; buildings(): [{pos, r}]; paint(): the place's
+  // paint rows (a painted texture that leads at a point grows its own grass there, and the ground's none)
+  constructor(origin, { terrain, blocked = () => false, buildings = () => [], paint = () => [] }) {
     super(origin, new Map()); this.isGrass = true;
     this.always = true; // the ring does its own thinning by distance: the blades it grows are all drawn
-    this.terrain = terrain; this.blocked = blocked; this.buildings = buildings; this.view = null;
+    this.terrain = terrain; this.blocked = blocked; this.buildings = buildings; this.paint = paint; this.view = null;
     this.on = true; this.centre = null; this.stale = true; this.good = new Map(); // grass key -> model usable (true) or missing (false)
     this.lastKey = ''; this.tall = new Map(); this.densityScale = DENSITY.light;
   }
@@ -48,6 +50,7 @@ export class GrassLayer extends ObjectLayer {
   // The textures that grow grass at a point (growingTextures: the quadrant's base everywhere, a layer where it leads).
   texesAt(x, y) {
     const t = this.terrain(); if (!t) return [];
+    const painted = paintLeadAt(this.paint() || [], x, y); if (painted) return [painted];
     const cell = t.cellAt(x, y), c = t.cells.get(cell.join(',')); if (!c) return [];
     const lx = (x - cell[0] * t.size) / t.size, ly = (y - cell[1] * t.size) / t.size;
     const qi = (ly >= 0.5 ? 2 : 0) + (lx >= 0.5 ? 1 : 0), q = c.quadrants[qi];

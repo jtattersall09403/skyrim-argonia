@@ -76,6 +76,23 @@ export function cellPaint(rows, cell, size = 4096, grid = 33) {
   for (const [k, arr] of [...w]) if (!arr.some((v) => v > 1e-4)) w.delete(k);
   return { total, w };
 }
+// The painted texture that leads at one point, or null: the paint's weights there (every row over it in order, as
+// cellPaint), its heaviest texture when it outweighs both the ground left under the paint (1 - total) and every other
+// painted texture. The engine grows that texture's grass there, and no other.
+export function paintLeadAt(rows, x, y) {
+  const w = new Map(); let total = 0;
+  for (const r of ordered(rows)) {
+    const b = bounds(r);
+    if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) continue;
+    const a = cover(r, x, y); if (a <= 1e-4) continue;
+    for (const [k, v] of w) w.set(k, v * (1 - a));
+    if (r.erase) { total *= 1 - a; continue; }
+    w.set(r.texture, (w.get(r.texture) || 0) + a); total = total * (1 - a) + a;
+  }
+  let lead = null, top = 0;
+  for (const [k, v] of w) if (v > top) { top = v; lead = k; }
+  return lead && top > 1 - total ? lead : null;
+}
 export function nextId(rows) {
   let n = 0; for (const r of rows) { const t = String(r.id || '').split('.').pop(); if (/^\d+$/.test(t)) n = Math.max(n, +t); }
   return `paint.${String(n + 1).padStart(4, '0')}`;

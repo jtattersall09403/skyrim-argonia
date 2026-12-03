@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261203T182235",
+ "place_id": "helstrom",
+ "name": "the sunk house raised to the ground",
+ "at": "2026-12-03T18:22:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N87NY0E4YS74BKPDPCXF6RYJTE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87070.384,
+     78658.826,
+     48.419
+    ],
+    "rot": [
+     0,
+     0,
+     8.03599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87070.384,
+     78658.826,
+     106.419
+    ],
+    "rot": [
+     0,
+     0,
+     8.03599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T18:22:35Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87107.328,
+     78396.741,
+     52.782
+    ],
+    "rot": [
+     0,
+     0,
+     11.11918
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87107.328,
+     78396.741,
+     110.782
+    ],
+    "rot": [
+     0,
+     0,
+     11.11918
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T18:22:35Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR09",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87122.38,
+     78289.03,
+     -48.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12361
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87122.38,
+     78289.03,
+     9.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12361
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T18:22:35Z"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "space_id": "HR14SapHouse",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothDistilleryInt",
+ "name": "The Sap House",
+ "door_from": "helstrom.Y9TQ5C9ZZBRRM3HH0Z1PQ2A36D",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}

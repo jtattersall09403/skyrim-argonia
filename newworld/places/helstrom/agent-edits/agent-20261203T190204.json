@@ -1,0 +1,35 @@
+{
+ "save_id": "agent-20261203T190204",
+ "place_id": "helstrom",
+ "name": "door yard trodden",
+ "at": "2026-12-03T19:02:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0021",
+    "brush": "soft",
+    "by": "agent",
+    "why": "GRGXT3's door yard trodden bare, where the ferns grew over the doorway",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "softness": 0.4,
+    "size": 300.0,
+    "points": [
+     [
+      -85720.0,
+      76820.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "GRGXT3's door yard trodden bare, where the ferns grew over the doorway",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T19:02:04Z"
+  }
+ ]
+}
