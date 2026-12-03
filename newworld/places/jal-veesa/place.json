@@ -939,6 +939,87 @@
      "jal-veesa.LOOK117PLACE"
     ],
     "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A3",
+     "north",
+     "deck"
+    ],
+    "why": "Jal-Veesa is a boardwalk town carried whole from King of the Murkmire; its walks are the source's own decks and stairs and are not widened (lead ruling A3, 2026-12-03); the north way's first walk climbs the source's narrow stair before the high deck opens to 272 wide at 30 m."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A3",
+     "stormhold",
+     "deck"
+    ],
+    "why": "Jal-Veesa is a boardwalk town carried whole from King of the Murkmire; its walks are the source's own decks and stairs and are not widened (lead ruling A3, 2026-12-03); the east way comes up the source's own stair onto the east platform, which opens to 304 wide at 30 m."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A3",
+     "stormhold",
+     "short"
+    ],
+    "why": "the east walk ends on the east platforms, which join the town's walk network to the Hist deck through the source's own walks; no walk is laid fresh across the source's decks to make one line."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A3",
+     "south",
+     "jal-veesa.path.10"
+    ],
+    "why": "Jal-Veesa is a boardwalk town carried whole from King of the Murkmire; its walks are the source's own decks and stairs and are not widened (lead ruling A3, 2026-12-03); the south way's first street is the source's mud lane to the jetty at its own width."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A4",
+     "north",
+     "inside"
+    ],
+    "why": "the Hist is seen at the north walk's open stretch, the one composed first view inside (from -87534,174403 on the bridge, the roots and crown over the walk's head; still 052752276-0272); at 15 m the walk is still under the stair's own roof and ferns."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A4",
+     "rootworm",
+     "inside"
+    ],
+    "why": "the rootworm way comes in on the same north walk; its composed view of the Hist is the north walk's (from -87534,174403, still 052752276-0272); one composed first view inside is enough (lead ruling A4)."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A4",
+     "stormhold",
+     "inside"
+    ],
+    "why": "from the east platform the walk turns under the town's own huts; the Hist and the great tree are first seen on the north walk; one composed first view inside is enough (lead ruling A4)."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A4",
+     "south",
+     "inside"
+    ],
+    "why": "the great swamp tree is seen at eye height along the whole south road and from 5 and 10 m inside; at 15 m the jetty lane runs under the fish racks' roofs; one composed first view inside is enough (lead ruling A4)."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "A4",
+     "stormhold",
+     "station"
+    ],
+    "why": "the east road climbs to the town along the rise; what blocks the line is the town's own east platforms and woven fences on the rise at 1050 (not a world tree to clear), so the far landmark on this way is the town itself: its east platforms and lantern-lit stair over the road."
    }
   ],
   "sap": {
@@ -2016,7 +2097,8 @@
   "agent-20261203T042113",
   "agent-20261203T042935",
   "agent-20261203T045855",
-  "agent-20261203T051636"
+  "agent-20261203T051636",
+  "agent-20261203T052644"
  ],
  "wholesale": {
   "offset": 470.0,
