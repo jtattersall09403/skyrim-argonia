@@ -1,0 +1,642 @@
+{
+ "save_id": "agent-20261203T065835",
+ "place_id": "helstrom",
+ "name": "the South Gate: the mat-keepers' stall and its lodging sign inside, a lamp east, a waymarker 138 m out; the near palm off the first view",
+ "at": "2026-12-03T06:58:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATESTALL",
+    "base": "Black Marsh.esm:084B54",
+    "kind": "static",
+    "pos": [
+     -75640.0,
+     55900.0,
+     170.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the mat-keepers' stall just inside the South Gate, where Kuxeesh and Meeja-Tsoi call to pilgrims off the road (the arrival scene): a newcomer meets the city's life at the gate (helstrom-approaches way 1)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEMAT1",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "clutter",
+    "pos": [
+     -75790.0,
+     55810.0,
+     176.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the mat-keepers' stall just inside the South Gate, where Kuxeesh and Meeja-Tsoi call to pilgrims off the road (the arrival scene): a newcomer meets the city's life at the gate (helstrom-approaches way 1)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEMAT2",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "clutter",
+    "pos": [
+     -75790.0,
+     55990.0,
+     176.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.309
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the mat-keepers' stall just inside the South Gate, where Kuxeesh and Meeja-Tsoi call to pilgrims off the road (the arrival scene): a newcomer meets the city's life at the gate (helstrom-approaches way 1)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEMATSIGNPOST",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -75720.0,
+     55560.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.51487
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the lodging mark on its post before the mat-keepers' stall inside the South Gate: mats to let (the lodge's disc, as at the pier)"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEMATSIGNBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -75742.92,
+     55518.86,
+     672.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodging mark on its post before the mat-keepers' stall inside the South Gate: mats to let (the lodge's disc, as at the pier)"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEMATSIGNCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -75730.07,
+     55543.25,
+     654.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.08567
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodging mark on its post before the mat-keepers' stall inside the South Gate: mats to let (the lodge's disc, as at the pier)"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEMATSIGNDISCA",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -75709.39,
+     55484.78,
+     630.38
+    ],
+    "rot": [
+     1.5708,
+     1.05592,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodging mark on its post before the mat-keepers' stall inside the South Gate: mats to let (the lodge's disc, as at the pier)"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEMATSIGNDISCB",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -75789.4,
+     55530.05,
+     630.38
+    ],
+    "rot": [
+     4.71239,
+     5.22726,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodging mark on its post before the mat-keepers' stall inside the South Gate: mats to let (the lodge's disc, as at the pier)"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEMATSIGNTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -75741.81,
+     55520.82,
+     667.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodging mark on its post before the mat-keepers' stall inside the South Gate: mats to let (the lodge's disc, as at the pier)"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEMATSIGNTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -75756.98,
+     55494.02,
+     667.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodging mark on its post before the mat-keepers' stall inside the South Gate: mats to let (the lodge's disc, as at the pier)"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPSGATEE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -75760.0,
+     55300.0,
+     175.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on the Hist Road's east side inside the South Gate, opposite the west one (helstrom-approaches)"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPSGATEELANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -75841.0,
+     55300.0,
+     449.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on the Hist Road's east side inside the South Gate, opposite the west one (helstrom-approaches)"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPSGATEELIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -75854.0,
+     55315.0,
+     381.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on the Hist Road's east side inside the South Gate, opposite the west one (helstrom-approaches)"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.WAYMARKPOLE",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -82799.0,
+     51617.0,
+     277.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.WAYMARKBANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -82798.1,
+     51590.01,
+     410.68
+    ],
+    "rot": [
+     5.81219,
+     6.26734,
+     4.68128
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.WAYMARKROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -82798.42,
+     51599.35,
+     411.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.WAYMARKTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82747.91,
+     51593.46,
+     417.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.WAYMARKTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82848.4,
+     51589.95,
+     417.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.WAYMARKBRAZIER",
+    "base": "XanmeerResources.esp:00002C",
+    "kind": "static",
+    "pos": [
+     -82652.0,
+     51585.5,
+     133.56
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-03T06:58:35Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.JWKBZB6MTR6PR03S9HX0VHAKMW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75741.82,
+     56404.68,
+     -211.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75241.82,
+     56404.68,
+     -211.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 2,
+   "at": "2026-12-03T06:58:35Z"
+  }
+ ]
+}
