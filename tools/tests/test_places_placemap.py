@@ -112,4 +112,8 @@ def test_a_designed_threshold_on_the_road_is_its_way_in():
     w = [{"kind": "road", "road": "r1", "at": [2000.0, 0.0]}]
     placemap.at_thresholds(w, roads, [])
     assert w[0]["at"] == [2000.0, 0.0]
+    side = roads + [{"id": "r2", "pts": [[0.0, 0.0], [-3000.0, -4000.0]]}]   # a side road joining the gate road
+    w = [{"kind": "road", "road": "r2", "at": [-100.0, -100.0]}]
+    placemap.at_thresholds(w, side, [[7000.0, 300.0]])
+    assert w[0]["at"] == [7000.0, 300.0]
 
