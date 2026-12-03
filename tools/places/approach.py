@@ -345,6 +345,8 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
     if kind in ROAD_KINDS:
         guards = [p for p in ctx.get("people") or [] if p.get("role") == "guard"]
         posts = [g["work"]["pos"] for g in guards if (g.get("work") or {}).get("pos")]
+        posts += [(s.get("at") or {})["pos"] for g in guards for s in g.get("routine") or []   # a post kept part of the day
+                  if s.get("kind") == "work" and (s.get("at") or {}).get("pos")]
         for w in ways:
             if w.get("kind") in ("road", "water") and w.get("threshold"):
                 if not any(math.dist(w["threshold"][:2], q[:2]) <= GUARD_R for q in posts):
