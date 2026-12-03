@@ -202,3 +202,18 @@ def test_the_check_brings_the_draft_bundle_level_before_reading_the_map(monkeypa
     monkeypatch.setattr(draft_bundle, "build", lambda pid, places, bundles: calls.append(("bundle", pid)))
     A.level_bundle("x")
     assert calls == [("bundle", "x")]
+
+
+def test_sight_field_sees_between_a_rock_and_a_crown_over_the_same_square():
+    """Two pieces over one square keep their own spans: a line passing over a low rock and under a crown is open."""
+    F = flat_field()
+    j = int((-5000 - F.y0) // SF.CELL)
+    cells = np.arange(F.nx) * F.ny + j
+    F.under[:, j], F.top[:, j] = -50.0, 900.0            # the merged span: the quick reject only
+    c = np.concatenate([cells, cells])
+    u = np.concatenate([np.full(F.nx, -50.0), np.full(F.nx, 300.0)]).astype(np.float32)
+    t = np.concatenate([np.full(F.nx, 80.0), np.full(F.nx, 900.0)]).astype(np.float32)
+    o = np.argsort(c, kind="stable")
+    F.spans = (c[o], u[o], t[o])
+    assert F.seen((0, -20000, 120), (0, 1000, 120))       # over the rock (to 80), under the crown (from 300)
+    assert not F.seen((0, -20000, 120), (0, 1000, 1200))  # up into the crown

@@ -6,8 +6,9 @@ piece's `shape.Posed` underside and top, never its bounding box). A ray from an 
 at some square along it, the ray's height lies between a piece's underside and top, or under the land. A tree's
 crown is solid only from its underside up, so a walker sees under the canopy as in the game.
 
-Pieces that stand in the same square are merged by keeping the lowest underside and the highest top; at CELL = 32
-units (under half a metre) that errs only where two things share a square at different heights.
+Each piece keeps its own span over each square, so a line passing over a rock and under a crown in the same square
+is open; the merged span (lowest underside, highest top) is only the quick reject. `at` names the pieces whose span
+holds a point, so a blocked line says what stands in it.
 
     field = Field.build(pieces, height_at, box)        pieces: rows with "m" (4x4) and "model", as the scene's
     field.seen(eye, target) -> bool                    eye, target: world points
@@ -33,6 +34,8 @@ class Field:
         self.land = np.full((nx, ny), -1e9, np.float32)
         self.under = np.full((nx, ny), np.inf, np.float32)
         self.top = np.full((nx, ny), -np.inf, np.float32)
+        self.spans = None      # (cell, under, top) per piece and square, sorted by cell; None: the merged span is exact
+        self.owner, self.ids = None, []   # each span's piece (an index into ids): what stands in a line, by name
 
     @classmethod
     def build(cls, pieces: list[dict], height_at, box, skip=lambda p: False) -> "Field":
@@ -42,6 +45,8 @@ class Field:
         nx, ny = int(math.ceil((x1 - x0) / CELL)), int(math.ceil((y1 - y0) / CELL))
         F = cls(x0, y0, nx, ny)
         F.fill_land(height_at)
+        cells, unders, tops, owner = [], [], [], []
+        F.ids = []
         for p in pieces:
             if skip(p) or not p.get("model") or NOT_SOLID.search(p["model"]):
                 continue
@@ -57,7 +62,36 @@ class Field:
             u, t = S.under[ii[ok], jj[ok]], S.top[ii[ok], jj[ok]]
             np.minimum.at(F.under, (gi, gj), u.astype(np.float32))
             np.maximum.at(F.top, (gi, gj), t.astype(np.float32))
+            cells.append(gi * ny + gj)
+            unders.append(u.astype(np.float32))
+            tops.append(t.astype(np.float32))
+            owner.append(np.full(len(gi), len(F.ids), np.int32))
+            F.ids.append(p.get("id"))
+        if cells:   # each piece's own span per square, so a crown over a rock is not one solid column
+            c = np.concatenate(cells)
+            o = np.argsort(c, kind="stable")
+            F.spans = (c[o], np.concatenate(unders)[o], np.concatenate(tops)[o])
+            F.owner = np.concatenate(owner)[o]
         return F
+
+    def at(self, gi: int, gj: int, z: float) -> list:
+        """The ids of the pieces whose own span over the square holds z."""
+        if self.spans is None or self.owner is None:
+            return []
+        c, u, t = self.spans
+        k = gi * self.ny + gj
+        lo, hi = np.searchsorted(c, k, "left"), np.searchsorted(c, k, "right")
+        m = (u[lo:hi] <= z) & (z <= t[lo:hi])
+        return [self.ids[i] for i in self.owner[lo:hi][m]]
+
+    def solid(self, gi: int, gj: int, z: float) -> bool:
+        """Whether z lies inside one piece's span over the square (the merged span is only the quick reject)."""
+        if self.spans is None:
+            return True
+        c, u, t = self.spans
+        k = gi * self.ny + gj
+        lo, hi = np.searchsorted(c, k, "left"), np.searchsorted(c, k, "right")
+        return bool(np.any((u[lo:hi] <= z) & (z <= t[lo:hi])))
 
     def fill_land(self, height_at) -> None:
         """The land's height at every square's middle. height_at is a function of (x, y), or a bundle Terrain,
@@ -112,9 +146,12 @@ class Field:
         ok = (gi >= 0) & (gi < self.nx) & (gj >= 0) & (gj < self.ny)
         P, gi, gj = P[ok], gi[ok], gj[ok]
         z = P[:, 2]
-        hit = (z < self.land[gi, gj] - 4) | ((z >= self.under[gi, gj]) & (z <= self.top[gi, gj]))
-        k = np.flatnonzero(hit)
-        return None if not len(k) else tuple(float(v) for v in P[k[0]])
+        land = z < self.land[gi, gj] - 4
+        hit = land | ((z >= self.under[gi, gj]) & (z <= self.top[gi, gj]))
+        for k in np.flatnonzero(hit):
+            if land[k] or self.solid(int(gi[k]), int(gj[k]), float(z[k])):
+                return tuple(float(v) for v in P[k])
+        return None
 
     def seen(self, eye, target, near_target: float = 48.0) -> bool:
         """True when nothing solid stands between eye and target (the last near_target units are the target's own)."""
