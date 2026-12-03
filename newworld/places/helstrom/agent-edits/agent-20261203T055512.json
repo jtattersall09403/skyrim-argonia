@@ -1,0 +1,232 @@
+{
+ "save_id": "agent-20261203T055512",
+ "place_id": "helstrom",
+ "name": "lamps: the Hist Road's last gap lit",
+ "at": "2026-12-03T05:55:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ09",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -69075.2,
+     52905.8,
+     176.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T05:55:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ09LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -68994.5,
+     52912.4,
+     450.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T05:55:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ09LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -68980.3,
+     52898.5,
+     382.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T05:55:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -69075.2,
+     52905.8,
+     176.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -69335.2,
+     52865.8,
+     176.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-03T05:55:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09LANTERN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68994.5,
+     52912.4,
+     450.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -69254.5,
+     52872.4,
+     450.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-03T05:55:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09LIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68980.3,
+     52898.5,
+     382.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -69240.3,
+     52858.5,
+     382.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-03T05:55:12Z"
+  }
+ ]
+}

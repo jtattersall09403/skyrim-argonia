@@ -1,0 +1,493 @@
+{
+ "save_id": "agent-20261203T055656",
+ "place_id": "helstrom",
+ "name": "lamps clear of the walks at the square",
+ "at": "2026-12-03T05:56:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ05",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68516.9,
+     52185.8,
+     173.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.46365
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68362.3,
+     52301.2,
+     173.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.46365
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ05LANTERN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68480.7,
+     52258.3,
+     447.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.46365
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68326.1,
+     52373.7,
+     447.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.46365
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ05LIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68461.5,
+     52263.2,
+     379.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.46365
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68306.9,
+     52378.6,
+     379.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.46365
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -69335.2,
+     52865.8,
+     176.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -69270.2,
+     53023.4,
+     176.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09LANTERN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -69254.5,
+     52872.4,
+     450.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -69189.5,
+     53030.0,
+     450.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09LIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -69240.3,
+     52858.5,
+     382.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -69175.3,
+     53016.1,
+     382.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -69270.2,
+     53023.4,
+     176.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -69324.2,
+     52942.3,
+     176.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09LANTERN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -69189.5,
+     53030.0,
+     450.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -69243.5,
+     52948.9,
+     450.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09LIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -69175.3,
+     53016.1,
+     382.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -69229.3,
+     52935.0,
+     382.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LAMP4ZCZ09",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -69324.2,
+     52942.3,
+     176.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09LANTERN",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LAMP4ZCZ09LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -69243.5,
+     52948.9,
+     450.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T05:56:56Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LAMP4ZCZ09LIGHT",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LAMP4ZCZ09LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -69229.3,
+     52935.0,
+     382.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.48934
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-03T05:56:56Z"
+  }
+ ]
+}
