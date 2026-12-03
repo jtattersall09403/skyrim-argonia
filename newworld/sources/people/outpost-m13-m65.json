@@ -96,9 +96,27 @@
       "place_note:outpost-m13-m65/economy",
       "newworld/story/quests/main/mn01.yaml"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "The barge is back and its hold is locked again. There is a new one asleep down there, and I have the pot on for them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m13-m65/arrival",
+      "place_note:outpost-m13-m65/hooks"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+     "kind": "works-for"
+    },
+    {
+     "to": "outpost-m13-m65.NJA6RREMP6W43HAYM7DGSH47Z7",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "outpost-m13-m65.51TE0BP8XX6S4X5G1FTT56DCFF",
@@ -127,7 +145,16 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+     "kind": "works-for"
+    },
+    {
+     "to": "outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18",
@@ -157,7 +184,16 @@
      ]
     }
    ],
-   "relations": [],
+   "relations": [
+    {
+     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+     "kind": "works-for"
+    },
+    {
+     "to": "outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q",
+     "kind": "friend-of"
+    }
+   ],
    "cast": "npc.mn.hara-jeel"
   },
   {
@@ -185,9 +221,22 @@
       "place_note:outpost-m13-m65/present",
       "place_note:outpost-m13-m65/people"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "Dralin Uveran marked two bundles short on the roll last month, and the two who cut them owe a week more for it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m13-m65/conflict"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+     "kind": "works-for"
+    }
+   ]
   },
   {
    "id": "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
@@ -216,7 +265,16 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+     "kind": "works-for"
+    },
+    {
+     "to": "outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "outpost-m13-m65.NJA6RREMP6W43HAYM7DGSH47Z7",
@@ -245,7 +303,16 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+     "kind": "works-for"
+    },
+    {
+     "to": "outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST",
@@ -272,9 +339,26 @@
       "place_note:outpost-m13-m65/economy",
       "place_note:outpost-m13-m65/look"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "The barge goes downriver full at the month's end, and Mee-shei says the Stormhold mat-makers want more reed than the last load.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m13-m65/economy"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+     "kind": "works-for"
+    },
+    {
+     "to": "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
+     "kind": "friend-of"
+    }
+   ]
   }
  ]
 }
