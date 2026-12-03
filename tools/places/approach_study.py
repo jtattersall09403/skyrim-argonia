@@ -386,7 +386,6 @@ def inside(name: str, gate) -> dict:
         arr = next((p for p in doors if p["id"] == tgt), None)
     if arr is None:
         return {"found": False}
-    to = arr["door"]["to_pos"] if arr.get("door") else arr["pos"]
     # facing on arrival: the arrival door's own teleport target faces away from the gate into the city
     head = (arr.get("door") or {}).get("to_rot", [0, 0, 0])[2]
     gate_in = gate["door"]["to_pos"]
