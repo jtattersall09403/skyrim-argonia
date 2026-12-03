@@ -160,6 +160,26 @@ def is_nordic(key: str, base: dict, review: dict[str, dict]) -> bool:
     return v["verdict"] == "nordic" if v else bool(base.get("nordic"))
 
 
+def zero_bounds(b: dict) -> bool:
+    """A base whose record gives it no extent (an MSTT such as 00GV_Banner01 carries [[0, 0, 0], [0, 0, 0]])."""
+    bd = b.get("bounds")
+    return not bd or not any(any(float(v) for v in c) for c in bd)
+
+
+def real_bounds(bases: dict[str, dict]) -> dict[str, dict]:
+    """The same bases, each with no extent of its own given its mesh's real one (seat.model_bounds), so every reader
+    of `bounds` (seating, footprints, the checks) sees the thing."""
+    from tools.places.seat import model_bounds
+    out = {}
+    for k, b in bases.items():
+        if b.get("model") and zero_bounds(b):
+            mb = model_bounds(b)
+            if mb and not zero_bounds({"bounds": mb}):
+                b = {**b, "bounds": [[round(float(v), 1) for v in c] for c in mb]}
+        out[k] = b
+    return out
+
+
 def catalogue_bases(keys: set[str], path: Path | None = None) -> dict[str, dict]:
     """Base rows of the asset catalogue (every source we hold) for keys a bundle lacks (replacements, additions)."""
     path = path or CATALOGUE
@@ -183,7 +203,7 @@ def catalogue_bases(keys: set[str], path: Path | None = None) -> dict[str, dict]
         from tools.places.draft_bundle import WORLD_FORMIDS, world_copies
         srcs = catalogue_bases(_copy_sources(WORLD_FORMIDS), path)
         out.update({k: v for k, v in world_copies(srcs, WORLD_FORMIDS).items() if k in world})
-    return out
+    return real_bounds(out)
 
 
 def _copy_sources(registry: Path) -> set[str]:
@@ -242,7 +262,7 @@ def place_bases(src: "Bundle", grd: "Bundle", place: dict) -> dict[str, dict]:
         from tools.places.draft import lights
         bases.update({k: b for k, b in lights.light_bases().items() if k in want_lights and k not in bases})
     return {k: {**b, "nordic": is_nordic_sign(b) or (False if k in src.bases else is_nordic(k, b, review))}
-            for k, b in bases.items()}
+            for k, b in real_bounds(bases).items()}
 
 
 WALKED = re.compile(r"dock|step|stair|bridge|walkway|plank|pier|ramp|boardwalk", re.I)

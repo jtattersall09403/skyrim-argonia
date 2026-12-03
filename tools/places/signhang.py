@@ -1,4 +1,7 @@
-"""`python -m tools.places signhang <place> <sign key> [--kind disc|banner|flat|walldisc] [--rod] --on <ref id>
+"""`python -m tools.places signhang rehang <place> [--only <ids>] [--dry]`: every banner of a place hung again plumb
+and clear of its post through its swing (rehang_place).
+
+`python -m tools.places signhang <place> <sign key> [--kind disc|banner|flat|walldisc] [--rod] --on <ref id>
 --at x,y,z --facing deg --why "<why>" [--tag T] [--space S] [--scale s] [--out ops.json]`: a sign or banner hung as
 place-dressing hangs it, by the real triangles of what it hangs from, as the studio's own ref.add ops for
 `look <place> op <ops.json>`.
@@ -205,6 +208,225 @@ def flat(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, f
 
 
 GAP = 0.5
+# the lean at rest each banner model carries in its mesh, taken out to hang it plumb (degrees about model Y): Incaendo's
+# banner models (every faction and trade banner of ours is cut on one) lean 27; the hide banner 00GV_Banner01 (Argonian
+# Lake House, an MSTT whose cloth the game sways) hangs plumb as it stands and takes none
+LEAN = (("incaendo/", 27.0), ("argonia/banners/", 27.0), ("gv_meshes/", 0.0))
+LEAN_DEFAULT = 27.0
+SWING_DEG = 39.0      # a swaying (MSTT) cloth's swing either way about its top edge: its lower end 58 units off at rest
+                      # on the hide banner at 0.5 (93 units long), as the walk measured at Reed-Sill Weir
+SWING_CLEAR = 2.0     # the cloth's swept volume kept this clear of its post or wall (beyond SAMPLE)
+SAMPLE = 3.0          # cloth and post surfaces sampled this far apart: nearer than this, the cloth crosses
+BANNER_WORDS = ("banner",)
+WALL_REACH = 64.0     # a banner's post or wall: the nearest solid whose mesh comes this near its cloth's top
+WALL_KINDS = {"building", "static", "furniture", "container", "door", "activator", "rock", "tree"}
+MAX_PUSH = 160.0
+
+
+def lean_of(base: dict) -> float:
+    """The lean a banner model carries at rest (LEAN), by its model's folder."""
+    m = str(base.get("model") or "").replace("\\", "/").lower()
+    return next((v for k, v in LEAN if m.startswith(k) or f"/{k}" in m), LEAN_DEFAULT)
+
+
+def is_banner(base: dict) -> bool:
+    return any(w in f"{base.get('edid') or ''} {base.get('model') or ''}".lower() for w in BANNER_WORDS)
+
+
+def sways(base: dict) -> bool:
+    return str(base.get("type") or "").upper() == "MSTT"
+
+
+def _world(row: dict, T: np.ndarray, R: np.ndarray | None = None, pos=None) -> np.ndarray:
+    if R is None:
+        m = np.asarray(xform.matrix(row["pos"], row.get("rot") or [0, 0, 0], row.get("scale", 1.0)), float)
+        return T.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
+    return T.reshape(-1, 3) @ (R * row.get("scale", 1.0)).T + np.asarray(pos, float)
+
+
+def cloth_poses(row: dict, base: dict, T: np.ndarray, R: np.ndarray | None = None, pos=None) -> list[np.ndarray]:
+    """The cloth's points (over its whole faces, SAMPLE apart) at rest and, for a swaying banner, swung SWING_DEG
+    either way about its top edge."""
+    P = _cloud(_world(row, T, R, pos).reshape(-1, 3, 3), SAMPLE)
+    out = [P]
+    if sways(base):
+        Rm = np.asarray(xform.rotation(row.get("rot") or [0, 0, 0]), float) if R is None else R
+        axis = Rm[:, 1] / np.linalg.norm(Rm[:, 1])           # along the cloth's width (model Y)
+        top = P[P[:, 2] >= P[:, 2].max() - 1.0].mean(axis=0)
+        for sgn in (1, -1):
+            a = math.radians(SWING_DEG) * sgn
+            K = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+            Rs = np.eye(3) + math.sin(a) * K + (1 - math.cos(a)) * K @ K
+            out.append((P - top) @ Rs.T + top)
+    return out
+
+
+def _cloud(W: np.ndarray, step: float = 3.0) -> np.ndarray:
+    """Points over the triangles' faces about `step` apart (their corners, edges and insides)."""
+    pts = [W.reshape(-1, 3)]
+    for t in W:
+        n = int(min(120, max(1, max(np.linalg.norm(t[1] - t[0]), np.linalg.norm(t[2] - t[0])) // step)))
+        if n > 1:
+            u, v = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, n + 1))
+            k = (u + v) <= 1
+            pts.append(t[0] + np.outer(u[k], t[1] - t[0]) + np.outer(v[k], t[2] - t[0]))
+    return np.concatenate(pts)
+
+
+def _clearance(poses: list[np.ndarray], post: np.ndarray) -> float:
+    """The least distance from the cloth's points to the post's surface (both sampled SAMPLE apart: a sheet that
+    crosses the surface comes within SAMPLE of it). Only the post's triangles near the cloth are sampled."""
+    from scipy.spatial import cKDTree
+    allp = np.concatenate(poses)
+    lo, hi = allp.min(0) - 70.0, allp.max(0) + 70.0
+    V = post.reshape(-1, 3, 3)
+    near = V[((V.max(axis=1) >= lo) & (V.min(axis=1) <= hi)).all(axis=1)]
+    if not len(near):
+        return math.inf
+    tree = cKDTree(_cloud(near, SAMPLE))
+    return float(min(tree.query(p)[0].min() for p in poses))
+
+
+def post_of(row: dict, refs: list[dict], bases: dict, T: np.ndarray):
+    """The solid a banner hangs by: the nearest piece (not another hanging) whose mesh comes within WALL_REACH of the
+    cloth's top, never the banner's own rod, beam or ties (rows of its SIGN<tag> set). -> (row, its world triangles)
+    or None."""
+    from tools.places.look.outline import model_tris
+    P = _world(row, T)
+    top = P[P[:, 2] >= P[:, 2].max() - 1.0].mean(axis=0)
+    own = row["id"][:-len("BANNER")] if row["id"].endswith("BANNER") else None   # its own rod, beam and ties
+    best = None
+    for r in refs:
+        if r is row or r.get("removed") or not r.get("pos") or r.get("kind") not in WALL_KINDS:
+            continue
+        if own and r["id"].startswith(own):
+            continue
+        b = bases.get(r.get("base")) or {}
+        if is_banner(b) or math.dist(r["pos"][:2], top[:2]) > 1500:
+            continue
+        M = model_tris(b.get("model"))
+        if M is None or not len(M):
+            continue
+        W = _world(r, M).reshape(-1, 3, 3)
+        lo, hi = W.reshape(-1, 3).min(0) - WALL_REACH, W.reshape(-1, 3).max(0) + WALL_REACH
+        if not ((lo <= top) & (top <= hi)).all():
+            continue
+        d = _clearance([top[None, :]], W)
+        if d <= WALL_REACH and (best is None or d < best[0]):
+            best = (d, r, W)
+    return None if best is None else (best[1], best[2])
+
+
+def faults(refs: list[dict], bases: dict) -> list[str]:
+    """A banner whose cloth, at rest or at its swing, crosses the post or wall it hangs by."""
+    from tools.places.look.outline import model_tris
+    out = []
+    for r in refs:
+        b = bases.get(r.get("base")) or {}
+        if r.get("removed") or not r.get("pos") or not is_banner(b):
+            continue
+        T = model_tris(b.get("model"))
+        if T is None or not len(T):
+            continue
+        got = post_of(r, refs, bases, T)
+        if got is None:
+            continue
+        d = _clearance(cloth_poses(r, b, T), got[1])
+        if d < SAMPLE:
+            out.append(f"banner {r['id']}: its cloth {'at its swing ' if sways(b) else ''}crosses {got[0]['id']}, the "
+                       f"post or wall it hangs by")
+    return out
+
+
+def plumb(row: dict, base: dict, T: np.ndarray) -> np.ndarray:
+    """The banner's turn hung plumb: its present heading (the way its face looks) kept, its model's lean taken out."""
+    R = np.asarray(xform.rotation(row.get("rot") or [0, 0, 0]), float)
+    face = R[:, 0].copy()
+    face[2] = 0.0
+    if np.linalg.norm(face) < 1e-6:
+        face = np.array([1.0, 0.0, 0.0])
+    face /= np.linalg.norm(face)
+    h = math.atan2(face[1], face[0])
+    Rz = np.array([[math.cos(h), -math.sin(h), 0], [math.sin(h), math.cos(h), 0], [0, 0, 1]])
+    return Rz @ _upright(T, lean_of(base))
+
+
+def rehang(row: dict, base: dict, T: np.ndarray, refs: list[dict], bases: dict) -> dict | None:
+    """The row hung plumb from the same top point, then out from its post along its face until its cloth's whole
+    sweep (at rest and at its swing) stands SWING_CLEAR off the post. -> the new {pos, rot}, or None when it has no
+    post within reach."""
+    got = post_of(row, refs, bases, T)
+    P0 = _world(row, T)
+    top0 = P0[P0[:, 2] >= P0[:, 2].max() - 1.0].mean(axis=0)
+    R = plumb(row, base, T)
+    s = row.get("scale", 1.0)
+    L = T.reshape(-1, 3) @ (R * s).T
+    topL = L[L[:, 2] >= L[:, 2].max() - 1.0].mean(axis=0)
+    pos = top0 - topL
+    if got is not None:
+        post = got[1]
+        c = post.reshape(-1, 3).mean(axis=0)
+        n = R[:, 0].copy()
+        n[2] = 0.0
+        n /= max(np.linalg.norm(n), 1e-9)
+        if np.dot(top0[:2] - c[:2], n[:2]) < 0:
+            n = -n                                               # out, away from the post
+        step = 0.0
+        while step <= MAX_PUSH:
+            p = pos + n * step
+            if _clearance(cloth_poses(row, base, T, R, p), post) >= SAMPLE + SWING_CLEAR:
+                pos = p
+                break
+            step += 2.0
+        else:
+            return None
+    m = [[R[i][0] * s, R[i][1] * s, R[i][2] * s, float(pos[i])] for i in range(3)] + [[0, 0, 0, 1]]
+    p, rot, _ = xform.decompose(m)
+    return {"pos": [round(v, 2) for v in p], "rot": [round(a % (2 * math.pi), 5) for a in rot]}
+
+
+def rehang_place(place: str, only: set[str] | None = None, places=None, bundles=None, dry: bool = False,
+                 log=print) -> dict:
+    """`signhang rehang <place> [--only <id>,...] [--dry]`: each banner of the place (or those named) hung plumb (its
+    model's own lean taken out, LEAN) from the same top point and clear of its post through its whole swing (rehang),
+    written as one agent draft-edit save of ref.move strokes (look/verbs.py write_agent_save, the path `look commit`
+    takes), so the new hang is the hand's and no stage moves it back; a banner the owner's saves touched is left out
+    and reported by the save."""
+    from tools.places.draft import io
+    from tools.places.draft.stages import Standing
+    from tools.places.look.outline import model_tris
+    st = Standing(place, places or io.PLACES, bundles or io.BUNDLES)
+    strokes, seen = [], 0
+    for r in st.ext:
+        b = st.bases.get(r.get("base")) or {}
+        if r.get("removed") or not r.get("pos") or not is_banner(b):
+            continue
+        if only and not any(r["id"] == o or r["id"].endswith(o) for o in only):
+            continue
+        T = model_tris(b.get("model"))
+        if T is None or not len(T):
+            continue
+        seen += 1
+        got = rehang(r, b, T, st.ext, st.bases)
+        if got is None:
+            log(f"signhang rehang {place}: {r['id']}: no clear hang within {MAX_PUSH:.0f} of its post; left")
+            continue
+        before = {"pos": r["pos"], "rot": r.get("rot") or [0.0, 0.0, 0.0], "seat": r.get("seat")}
+        after = {"pos": got["pos"], "rot": got["rot"], "seat": {"mode": "free", "dz": 0.0}}
+        turn = [abs((a - b + math.pi) % (2 * math.pi) - math.pi) for a, b in zip(after["rot"], before["rot"])]
+        if max(abs(a - b) for a, b in zip(after["pos"], before["pos"])) < 0.05 and max(turn) < 1e-4 \
+                and after["seat"] == before["seat"]:
+            continue
+        strokes.append([{"op": "ref.move", "space": "exterior", "id": r["id"], "before": before, "after": after}])
+    log(f"signhang rehang {place}: {seen} banners, {len(strokes)} hung again plumb and clear of their posts")
+    if dry or not strokes:
+        return {"banners": seen, "moved": len(strokes), "strokes": strokes}
+    from tools.places.look.verbs import write_agent_save
+    got = write_agent_save(place, strokes, "banners hung plumb (each model's own lean taken out) and clear of the post "
+                                           "each hangs by through its whole swing (signhang rehang)", places, bundles)
+    return {"banners": seen, "moved": len(strokes), **got}
+
+
 WALL_DISC_SCALE = 1.5                             # a disc laid on a wall: 71 cm across, under a low eave
 ROD_SCALE = 0.4                                   # a flat hanging's rod: the beam's log at 57 units, 13 by 11 cm
 
@@ -303,14 +525,25 @@ def _load(place: str, space: str, ref_id: str) -> tuple[dict, dict]:
 
 
 def _bounds(keys, bases: dict) -> dict:
+    from tools.places.draft.io import real_bounds
     from tools.places.look.scene import fill_from_catalogue
     miss = [k for k in keys if k not in bases]
     if miss:
         fill_from_catalogue(bases, miss)
+    bases.update(real_bounds({k: bases[k] for k in keys}))   # a model with no extent in its record (an MSTT) by its mesh
     return {k: bases[k]["bounds"] for k in keys}
 
 
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["rehang"]:
+        rp = argparse.ArgumentParser(prog="signhang rehang", description=rehang_place.__doc__.split("\n\n")[0])
+        rp.add_argument("place")
+        rp.add_argument("--only", help="the banner rows to hang again, by id or its last characters, comma separated")
+        rp.add_argument("--dry", action="store_true", help="say what would move; write nothing")
+        a = rp.parse_args(argv[1:])
+        got = rehang_place(a.place, set(a.only.split(",")) if a.only else None, dry=a.dry)
+        print(json.dumps({k: v for k, v in got.items() if k != "strokes"}))
+        return 0
     ap = argparse.ArgumentParser(prog="signhang", description=__doc__.split("\n\n")[0])
     ap.add_argument("place")
     ap.add_argument("sign", help="the sign's or banner's base key (search palette)")
@@ -325,7 +558,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--tag", default="1", help="names the rows: <place>.SIGN<tag><PART>")
     ap.add_argument("--space", default="exterior")
     ap.add_argument("--out", help="write the ops here, for `look <place> op <file>`")
-    ap.add_argument("--lean", type=float, default=27.0, help="banner, flat: the Incaendo model's lean at rest, taken out")
+    ap.add_argument("--lean", type=float, default=None, help="banner, flat: the model's lean at rest, taken out (default: "
+                    "its model's own, LEAN)")
     ap.add_argument("--scale", type=float, help="the hung piece's scale (banner 0.55, flat 1.0, walldisc 1.5)")
     a = ap.parse_args(argv)
     from tools.places.look import outline
@@ -338,6 +572,8 @@ def main(argv: list[str]) -> int:
     Tw = T @ m[:3, :3].T + m[:3, 3]
     at = np.array([float(v) for v in a.at.split(",")])
     bounds = _bounds([BEAM, ROPE, CHIME, a.sign], bases)
+    if a.lean is None:
+        a.lean = lean_of(bases[a.sign])
     said = {}
     if a.kind == "walldisc":
         got = wall_disc(a.place, a.tag, a.sign, at, a.facing, Tw, bounds, a.why, a.scale or WALL_DISC_SCALE)
