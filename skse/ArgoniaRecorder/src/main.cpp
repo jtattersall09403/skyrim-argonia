@@ -48,6 +48,14 @@ std::string KeyOf(const RE::TESForm* f) {
 
 RE::TESQuest* QuestOf(const std::string& edid) { return RE::TESForm::LookupByEditorID<RE::TESQuest>(edid); }
 
+// a stage is done once the quest has run it: it stands in the quest's executed stages (the engine's GetStageDone)
+bool StageDone(RE::TESQuest* q, std::uint16_t stage) {
+  if (!q->executedStages) return false;
+  for (auto& s : *q->executedStages)
+    if (s.data.index == stage) return true;
+  return false;
+}
+
 std::string ReadState(const Check& c) {
   const auto& a = c.args;
   switch (c.kind) {
@@ -57,7 +65,7 @@ std::string ReadState(const Check& c) {
     }
     case Kind::Done: {
       auto* q = QuestOf(a[0]);
-      return q && q->IsStageDone(static_cast<std::uint16_t>(std::stoi(a[1]))) ? "done" : "not done";
+      return q && StageDone(q, static_cast<std::uint16_t>(std::stoi(a[1]))) ? "done" : "not done";
     }
     case Kind::Objective: {
       auto* q = QuestOf(a[0]);
@@ -160,7 +168,7 @@ struct Recorder {
       auto b = w.banner();
       if (shown[s.id] != b) {
         shown[s.id] = b;
-        RE::DebugNotification(b.c_str());
+        RE::SendHUDMessage::ShowHUDMessage(b.c_str());
         if (st == Status::Pass || st == Status::Fail) RE::DebugMessageBox(b.c_str());
       }
       // a station walked again (its keeper's "Again" line restarts the quest at its first stage) is a new walk
@@ -182,7 +190,7 @@ void OnMessage(SKSE::MessagingInterface::Message* m) {
   }
   if (m->type == SKSE::MessagingInterface::kPostLoadGame) {
     g.armed = false;  // a loaded save may hold old script instances: no proof is recorded on it
-    RE::DebugNotification("Proving ground: records only on a new game.");
+    RE::SendHUDMessage::ShowHUDMessage("Proving ground: records only on a new game.");
   }
 }
 

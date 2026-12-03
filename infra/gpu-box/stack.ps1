@@ -12,12 +12,16 @@
 #   -Hand                          on, menu and the play cards also lay the agents' hand plugin (ours\derived-hand:
 #                                  ArgoniaHandState, staged by deploy.sh; docs/design/agent-walks.md); never on the
 #                                  owner's cards, so his game never holds it
+#   -Bench <esp>                   play-newworld and menu only, never the owner's cards: after `on`, Data's places plugin
+#                                  is replaced by this bench build (tools/places/bench.py, infra/gpu-box/bench_deploy.sh)
+#                                  and stack-state\bench says so; every `on` lays the checked plugin back and clears it, and
+#                                  a card that finds a bench game running closes it first, so the owner never plays one
 #   -World Argonia|NewWorld        the profile on/verify/menu use (default: the one laid last, else Argonia). NewWorld
 #                                  is Argonia's stack plus the new-world rows, with ours\newworld\ArgoniaNewWorld.esm last
 #   stack.ps1 play-modded -Shaders on|off [-Wait]   the same with Community Shaders' DLL laid or set aside (the
 #                                  owner's on/off comparison, #16); the next `on` lays it again (exact undo)
 param([Parameter(Mandatory)][string]$Cmd, [switch]$Wait, [switch]$Full, [ValidateSet('', 'on', 'off')][string]$Shaders = '',
-      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand)
+      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand, [string]$Bench = '')
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
@@ -263,6 +267,8 @@ switch ($Cmd) {
     if ($pex) { New-Item -ItemType Directory -Force "$Data\Scripts" | Out-Null; $pex | Copy-Item -Destination "$Data\Scripts" -Force }
     "argonia: $((Get-Content "$Prefs\Plugins.txt" | ? { $_.TrimStart('*') -in $OursPlugins.name }) -join ', '); $($pex.Count) .pex"
     New-Item -ItemType File -Force "$State\mode-on" | Out-Null
+    # the checked places plugin was laid above (ours\newworld): no bench build is left in Data
+    if (Test-Path "$State\bench") { Remove-Item "$State\bench" -Force; 'bench: the checked places plugin laid back' }
     Set-Content "$State\world" $World -Encoding ASCII
     "$World profile on: $n files laid, $kept already laid, $removed removed, from $($order.Count) mods"
   }
@@ -393,6 +399,7 @@ public static class Wins {
     $card = if ($World -eq 'NewWorld') { 'play-newworld' } else { 'play-modded' }
     $t0 = Get-Date
     $sh = @{}; if ($Shaders) { $sh.Shaders = $Shaders }
+    if ($Bench) { $sh.Bench = $Bench }
     & $PSCommandPath $card -World $World -Hand:$Hand @sh | Out-Null
     $ok = $false; $popup = @()
     for ($i = 0; $i -lt 420; $i++) {
@@ -466,14 +473,17 @@ public static class Kb {
         if ((Get-Process SkyrimSE -EA SilentlyContinue) -and -not $pop2 -and $new2 -eq $new.Count) { "STANDING: $cmd, $([int]((Get-Date) - $w0).TotalSeconds) s, no popup or crash" }
         # The evidence that the world was entered: the console's `save`, which the game refuses at the main menu, and
         # the player's location the save's header names (stack.py reads it: start_proof_verdict). The save is
-        # deleted at once, its SKSE co-save with it. The console is still open after the coc; a second try opens it.
+        # deleted at once, its SKSE co-save with it. The console is still open after the coc, so the save is typed into
+        # it, and typed again into the open console when the first was not yet written (a save of a big world can take
+        # longer than the first wait); only a third try toggles the console with ~ first, as a ~ before an open
+        # console closes it and the letters then reach the game (P opens the Magic menu, and the save is refused).
         $saveDirs = @("$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Saves", "$Profile\saves")
         $ess = $null
         if (Get-Process SkyrimSE -EA SilentlyContinue) {
-          foreach ($q in @("save ArgoniaStartProof`n", "~save ArgoniaStartProof`n")) {
+          foreach ($q in @("save ArgoniaStartProof`n", "save ArgoniaStartProof`n", "~save ArgoniaStartProof`n")) {
             [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle); Start-Sleep 1
             Send-Text $q
-            for ($i = 0; $i -lt 20 -and -not $ess; $i++) { Start-Sleep 1
+            for ($i = 0; $i -lt 30 -and -not $ess; $i++) { Start-Sleep 1
               $ess = Get-ChildItem $saveDirs -Filter 'ArgoniaStartProof*.ess' -EA SilentlyContinue | ? { $_.LastWriteTime -ge $w0 } | Select -First 1 }
             if ($ess) { Start-Sleep 3; break }
           }
@@ -588,6 +598,9 @@ public static class ParHash {
     if ($bad -eq 0 -and $extra -eq 0) { 'VERIFY OK' }
   }
   { $_ -in 'play-vanilla', 'play-modded', 'play-newworld' } {
+    # A bench game (bench_deploy.sh) is never handed on: it is closed, and `on` below lays the checked plugin back.
+    if ((Test-Path "$State\bench") -and (Get-Process SkyrimSE -EA SilentlyContinue)) {
+      Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue; Start-Sleep 3; 'bench game closed' }
     # Already running (a reconnect, or the other card): bring it to the front; never start a second copy.
     if (Focus-Skyrim) {
       'Skyrim already running: brought to the front'
@@ -600,6 +613,9 @@ public static class ParHash {
     if ($Cmd -eq 'play-vanilla') { & $PSCommandPath off; Set-Progress done 0 0 -Force; Wait-Steam | Out-Null; Start-Process "$Game\SkyrimSE.exe" -WorkingDirectory $Game }
     else {
       & $PSCommandPath on -World $(if ($Cmd -eq 'play-newworld') { 'NewWorld' } else { 'Argonia' }) -Hand:$Hand
+      if ($Bench -and $Cmd -eq 'play-newworld') {
+        Copy-Item $Bench "$Data\ArgoniaNWPlaces.esp" -Force; Set-Content "$State\bench" $Bench -Encoding ASCII
+        "bench: $Bench laid as ArgoniaNWPlaces.esp" }
       # our own plugin, its ini and scripts are laid by `on` itself (above), so Data is checkable before a launch
       # Shaders off: only CS's DLL leaves Data (a hard link: its mod file stays); its settings files stay ($Keep)
       $cs = "$Data\SKSE\Plugins\CommunityShaders.dll"

@@ -17,6 +17,12 @@ int main() {
   assert(parse("id=3\nref=selected\n")->ref == "selected");
   assert(!parse("id=3\nhour=24\n") && !parse("id=3\nref=xyz\n") && !parse("id=3\nref=123456789\n"));
 
+  assert(parse("id=4\nedits=1\n")->edits);
+  auto e = parse_edit("set 1B014F93 7300 -3810 5901 0 0 1.5708 1\r");
+  assert(e && e->op == "set" && e->form == 0x1B014F93 && e->v[2] == 5901 && e->v[6] == 1);
+  assert(parse_edit("off 1B014F96")->op == "off" && !parse_edit("set 1B014F93 1 2 3") && !parse_edit("move 1B 1 2 3 0 0 0 1"));
+  assert(!parse_edit("place 1B0010A7 1 2 3 0 0 0 0") && parse_edit("place 1B0010A7 1 2 3 0 0 0 0.3")->v[6] == 0.3);
+
   Sample s;
   s.first_person = true; s.eye[2] = 120; s.cam[2] = 120;
   assert(!camera(s).inside && !camera(s).pressed);   // first person: the camera is the head
