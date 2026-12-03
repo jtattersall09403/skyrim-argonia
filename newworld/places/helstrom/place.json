@@ -505,22 +505,22 @@
     "dropped": true
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -73953.55,
-     64177.67
+     -74040.96,
+     64227.28
     ],
-    "rot_z": 0.5528,
-    "scale": 0.7708,
-    "dz": -98.24,
+    "rot_z": 2.12399,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
      "space": "01ArgonianHouseinside.10",
      "arrival": [
-      -74306.5,
-      64328.0
+      -74134.6,
+      64285.0
      ],
      "rehoused": {
       "from": "bmv.helstrom/01ArgonianHouseinside",
@@ -529,25 +529,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "27",
-    "on": "helstrom.5JNKD6HMXK9XW2R38QV1RJQ9N2"
+    "on": "helstrom.5JNKD6HMXK9XW2R38QV1RJQ9N2",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -74477.15,
-     62859.11
+     -74572.0,
+     62870.41
     ],
-    "rot_z": 0.1528,
-    "scale": 0.7708,
-    "dz": -106.72,
+    "rot_z": 1.80718,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
      "space": "01ArgonianHouseinside.11",
      "arrival": [
-      -74860.8,
-      62860.2
+      -74678.9,
+      62896.1
      ],
      "rehoused": {
       "from": "bmv.helstrom/01ArgonianHouseinside",
@@ -556,7 +557,8 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "28",
-    "on": "helstrom.QG6MPQM3Z6Q1R47VVM8CBMXD10"
+    "on": "helstrom.QG6MPQM3Z6Q1R47VVM8CBMXD10",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
     "base": "Black Marsh.esm:1DE5DF",
@@ -613,22 +615,22 @@
     "on": "helstrom.RS1TJTWT05WDJC8V1G4MPRJRE5"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -83015.08,
-     73535.71
+     -83105.5,
+     73492.1
     ],
-    "rot_z": 5.836,
-    "scale": 0.7708,
-    "dz": -92.91,
+    "rot_z": 1.124,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseFisher",
      "space": "01ArgonianHouseinside.14",
      "arrival": [
-      -83332.3,
-      73320.0
+      -83204.7,
+      73444.5
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothDrainingHouse",
@@ -637,25 +639,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "31",
-    "on": "helstrom.W2F6APG3NXX4P82FV76190HCYA"
+    "on": "helstrom.W2F6APG3NXX4P82FV76190HCYA",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85510.72,
-     72291.84
+     -85442.92,
+     72348.8
     ],
-    "rot_z": 2.35281,
-    "scale": 0.7193,
-    "dz": -69.61,
+    "rot_z": 3.92399,
+    "scale": 0.9998,
+    "dz": -101.25,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatCarpenterHut",
      "space": "01ArgonianHouseinside.15",
      "arrival": [
-      -85288.7,
-      72596.7
+      -85365.4,
+      72426.8
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
@@ -664,25 +667,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "32",
-    "on": "helstrom.DQCCBF05D73YG7H9J32W1RXP3C"
+    "on": "helstrom.DQCCBF05D73YG7H9J32W1RXP3C",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -86834.16,
-     73094.82
+     -86744.58,
+     73138.84
     ],
-    "rot_z": 2.5528,
-    "scale": 0.7708,
-    "dz": -109.39,
+    "rot_z": 4.12399,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLumberworksBarracksInt",
      "space": "01ArgonianHouseinside.16",
      "arrival": [
-      -86550.5,
-      73353.1
+      -86653.1,
+      73199.9
      ],
      "rehoused": {
       "from": "kingofthemurkmire.keebahollowlocation/KeebaHouseSnailMinder",
@@ -691,25 +695,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "33",
-    "on": "helstrom.1DS24VHR6937KRA5D95E3XFHTB"
+    "on": "helstrom.1DS24VHR6937KRA5D95E3XFHTB",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85542.27,
-     76892.01
+     -85633.35,
+     76867.26
     ],
-    "rot_z": 6.036,
-    "scale": 0.7193,
-    "dz": -107.23,
+    "rot_z": 1.32399,
+    "scale": 0.9998,
+    "dz": -101.25,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPusbottomBunkhouse01",
      "space": "01ArgonianHouseinside.17",
      "arrival": [
-      -85889.7,
-      76745.2
+      -85740.0,
+      76840.3
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothYusikAndYeisWorkshop",
@@ -718,7 +723,8 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "34",
-    "on": "helstrom.BBZ9QX0W54HFA1AXW56PF38YJT"
+    "on": "helstrom.BBZ9QX0W54HFA1AXW56PF38YJT",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
     "base": "King of the Murkmire.esp:056D53",
@@ -1086,51 +1092,52 @@
     "key": "54"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -77392.76,
-     56293.37
+     -77314.73,
+     56347.09
     ],
-    "rot_z": 2.5528,
+    "rot_z": 4.12399,
     "on": "helstrom.C5WWYN4F2Z79097WNBZABE3EVP",
-    "dz": -99.99,
-    "scale": 0.7192,
+    "dz": -101.25,
+    "scale": 0.9998,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
      "door": "King of the Murkmire.esp:87451A",
      "space": "HR01PilgrimsRest",
      "arrival": [
-      -77131.7,
-      56471.3
+      -77223.3,
+      56408.2
      ],
      "strip": {
       "LilmothLodgingHouseFlyer": "a handbill of Lilmoth's lodging house, another city's"
      }
     },
     "why": "the door of building 1 (it stood shut), into the Pilgrims' Rest, the city's lodging hall: King of the Murkmire's Lilmoth Lodging House (the city design, #118)",
-    "key": "HR01"
+    "key": "HR01",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -77269.02,
-     58084.35
+     -77174.95,
+     58095.67
     ],
-    "rot_z": 3.03599,
+    "rot_z": 4.60718,
     "on": "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9",
-    "dz": -100.01,
-    "scale": 0.7709,
+    "dz": -101.27,
+    "scale": 1.0,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothBakeryInt",
      "door": "King of the Murkmire.esp:2F015D",
      "space": "HR02OfferingHouse",
      "arrival": [
-      -76955.1,
-      58120.6
+      -77065.6,
+      58107.3
      ],
      "strip": {
       "BYOHFoodFlour": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
@@ -1153,7 +1160,8 @@
      }
     },
     "why": "the door of building 2 (it stood shut), into the Offering House, a shop of baskets and offerings for the Hist: King of the Murkmire's Lilmoth bakery, its ovens and bread stripped (the city design, #118)",
-    "key": "HR02"
+    "key": "HR02",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
     "base": "Black Marsh.esm:1DE5DF",
@@ -1180,24 +1188,24 @@
     "key": "HR03"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -83997.9,
-     58523.29
+     -83903.83,
+     58534.6
     ],
-    "rot_z": 3.03599,
+    "rot_z": 4.60718,
     "on": "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D",
-    "dz": -100.01,
-    "scale": 0.7709,
+    "dz": -101.27,
+    "scale": 1.0,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothCarpenters",
      "door": "King of the Murkmire.esp:86A090",
      "space": "HR06HideHouse",
      "arrival": [
-      -83683.9,
-      58559.6
+      -83794.4,
+      58546.2
      ],
      "strip": {
       "NPCCarpentersWorkbench": "a carpenter's trade; the Hide House is a tannery",
@@ -1222,7 +1230,8 @@
      }
     },
     "why": "the door of building 6 (it stood shut), into the Hide House, the tannery and leather shop: King of the Murkmire's Lilmoth carpenter's, dressed as a tannery (the city design, #118)",
-    "key": "HR06"
+    "key": "HR06",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
     "base": "Black Marsh.esm:1DE5DF",
@@ -3247,7 +3256,12 @@
   "agent-20261203T180812",
   "agent-20261203T182213",
   "agent-20261203T182235",
-  "agent-20261203T183259"
+  "agent-20261203T183259",
+  "agent-20261203T183532",
+  "agent-20261203T185607",
+  "agent-20261203T185947",
+  "agent-20261203T190100",
+  "agent-20261203T190204"
  ],
  "wholesale": {
   "offset": 180.0,

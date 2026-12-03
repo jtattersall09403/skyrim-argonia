@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T183532",
+ "place_id": "helstrom",
+ "name": "wall basket down to arm height",
+ "at": "2026-12-03T18:35:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK105PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66213.0,
+     73408.0,
+     460.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.25664
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66213.0,
+     73408.0,
+     260.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.25664
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T18:35:32Z"
+  }
+ ]
+}
