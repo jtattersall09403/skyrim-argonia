@@ -1858,6 +1858,16 @@
     "id": "Black Marsh.esm:1E443E",
     "fault": "floats",
     "why": "the source's ivy draped down the safe house's mud dome from its crown; seen from the east (at, 2026-11-29) it lies on the dome's face, high over the floor, as the source hangs it"
+   },
+   {
+    "id": "helstrom.9G2WFHRD8CBWXYDFA85M9G5CXB",
+    "fault": "floats",
+    "why": "the red lantern hangs from its ring on the mud entrance's arch as the source hangs it; looked at from the east (at, 2026-12-03): it hangs on the arch, with nothing under it by design"
+   },
+   {
+    "id": "helstrom.LOOK180SWAP",
+    "fault": "floats",
+    "why": "the torchbug lantern hangs from the rope tied to the mud rock over the Tree-Minders' Hall's mouth, as the source hangs it"
    }
   ],
   "squares": [
@@ -2522,7 +2532,8 @@
   "agent-20261202T214635",
   "agent-20261202T220122",
   "agent-20261202T220705",
-  "agent-20261202T220920"
+  "agent-20261202T220920",
+  "agent-20261203T015204"
  ],
  "wholesale": {
   "offset": 180.0,

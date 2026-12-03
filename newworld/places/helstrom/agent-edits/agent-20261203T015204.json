@@ -1,0 +1,1655 @@
+{
+ "save_id": "agent-20261203T015204",
+ "place_id": "helstrom",
+ "name": "the banners carry no name rows (a sign is named by its base, only containers by ours); the smith and the sap-seller work their yard stations 8 to 11 again; the South Gate arrival marker seated",
+ "at": "2026-12-03T01:52:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCIL1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -63483.92,
+     54549.0,
+     431.69
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -63483.92,
+     54549.0,
+     431.69
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL2BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCIL2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -63483.93,
+     54029.0,
+     431.69
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -63483.93,
+     54029.0,
+     431.69
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCILW1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65220.69,
+     53993.24,
+     431.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCILW1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65220.69,
+     53993.24,
+     431.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW2BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCILW2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65255.7,
+     54451.85,
+     431.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCILW2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65255.7,
+     54451.85,
+     431.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE076BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNGATE076BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -83273.72,
+     88267.16,
+     458.69
+    ],
+    "rot": [
+     0.18061,
+     5.84551,
+     2.7348
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE076BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -83273.72,
+     88267.16,
+     458.69
+    ],
+    "rot": [
+     0.18061,
+     5.84551,
+     2.7348
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE078BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNGATE078BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -83550.72,
+     88975.16,
+     470.89
+    ],
+    "rot": [
+     0.18061,
+     5.84551,
+     2.7348
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE078BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -83550.72,
+     88975.16,
+     470.89
+    ],
+    "rot": [
+     0.18061,
+     5.84551,
+     2.7348
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE083BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNGATE083BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -76359.1,
+     55311.01,
+     431.69
+    ],
+    "rot": [
+     5.81219,
+     6.26734,
+     4.68128
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE083BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -76359.1,
+     55311.01,
+     431.69
+    ],
+    "rot": [
+     5.81219,
+     6.26734,
+     4.68128
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE085BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNGATE085BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -75599.1,
+     55343.01,
+     454.39
+    ],
+    "rot": [
+     5.81219,
+     6.26734,
+     4.68128
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE085BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -75599.1,
+     55343.01,
+     454.39
+    ],
+    "rot": [
+     5.81219,
+     6.26734,
+     4.68128
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE090BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNGATE090BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65610.84,
+     73668.0,
+     389.79
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE090BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65610.84,
+     73668.0,
+     389.79
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE092BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNGATE092BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65610.84,
+     74308.0,
+     402.99
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE092BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65610.84,
+     74308.0,
+     402.99
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLSPELLS1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLSPELLS1BANNER",
+    "base": "ArgoniaOwn.esp:00D24C",
+    "kind": "clutter",
+    "pos": [
+     -70806.79,
+     53290.1,
+     467.79
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED",
+    "name": "Spells and healing"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLSPELLS1BANNER",
+    "base": "ArgoniaOwn.esp:00D24C",
+    "kind": "clutter",
+    "pos": [
+     -70806.79,
+     53290.1,
+     467.79
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLANDING1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLANDING1BANNER",
+    "base": "ArgoniaOwn.esp:00D24A",
+    "kind": "clutter",
+    "pos": [
+     -62851.05,
+     47598.95,
+     439.19
+    ],
+    "rot": [
+     0.15617,
+     0.44645,
+     0.34968
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the landing at the Landing Walk's foot: the boatmen's lodge banner, the raft-master's stop and the Boatmen's Lodge in the moored ship's hold",
+    "tier": "AGENT_INVENTED",
+    "name": "The Boatmen's Lodge"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLANDING1BANNER",
+    "base": "ArgoniaOwn.esp:00D24A",
+    "kind": "clutter",
+    "pos": [
+     -62851.05,
+     47598.95,
+     439.19
+    ],
+    "rot": [
+     0.15617,
+     0.44645,
+     0.34968
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the landing at the Landing Walk's foot: the boatmen's lodge banner, the raft-master's stop and the Boatmen's Lodge in the moored ship's hold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLEVY1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLEVY1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -68592.67,
+     58255.0,
+     431.89
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -68592.67,
+     58255.0,
+     431.89
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSQUARE1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSQUARE1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -68646.89,
+     52747.68,
+     438.79
+    ],
+    "rot": [
+     0.47068,
+     6.25942,
+     1.61746
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSQUARE1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -68646.89,
+     52747.68,
+     438.79
+    ],
+    "rot": [
+     0.47068,
+     6.25942,
+     1.61746
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSQUARE2BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSQUARE2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -68207.69,
+     52722.05,
+     438.79
+    ],
+    "rot": [
+     0.47068,
+     6.25942,
+     1.61746
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSQUARE2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -68207.69,
+     52722.05,
+     438.79
+    ],
+    "rot": [
+     0.47068,
+     6.25942,
+     1.61746
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNWARDENS1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNWARDENS1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65361.37,
+     54449.0,
+     434.39
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65361.37,
+     54449.0,
+     434.39
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNXANMEER1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNXANMEER1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -87572.92,
+     89759.66,
+     558.79
+    ],
+    "rot": [
+     5.9922,
+     5.9071,
+     3.82566
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -87572.92,
+     89759.66,
+     558.79
+    ],
+    "rot": [
+     5.9922,
+     5.9071,
+     3.82566
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNXANMEER2BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNXANMEER2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -87962.69,
+     89226.94,
+     558.79
+    ],
+    "rot": [
+     5.9922,
+     5.9071,
+     3.82566
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -87962.69,
+     89226.94,
+     558.79
+    ],
+    "rot": [
+     5.9922,
+     5.9071,
+     3.82566
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
+    "name": "Wujeel",
+    "base_from": "Black Marsh.esm:045E50",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.4",
+     "relation": "head"
+    },
+    "role": "apothecary",
+    "home": "01ArgonianHouseinside.4",
+    "bed": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "helstrom.LOOK512SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "King of the Murkmire.esp:4161B7",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 4,
+      "kind": "trader-apothecary",
+      "detail": "sap and herb seller"
+     },
+     {
+      "seq": 18,
+      "kind": "trainer",
+      "detail": "Journeyman Alchemy (the sap-seller)"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.vendor.04",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "helstrom.LOOK512SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 3,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS",
+       "radius": 384
+      }
+     },
+     {
+      "start": 11,
+      "hours": 9,
+      "kind": "work",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "King of the Murkmire.esp:4161B7",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
+    "name": "Wujeel",
+    "base_from": "Black Marsh.esm:045E50",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.4",
+     "relation": "head"
+    },
+    "role": "apothecary",
+    "home": "01ArgonianHouseinside.4",
+    "bed": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "helstrom.LOOK512SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "King of the Murkmire.esp:4161B7",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 4,
+      "kind": "trader-apothecary",
+      "detail": "sap and herb seller"
+     },
+     {
+      "seq": 18,
+      "kind": "trainer",
+      "detail": "Journeyman Alchemy (the sap-seller)"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.vendor.04",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "helstrom.LOOK512SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "King of the Murkmire.esp:4161B7",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 37,
+   "stroke": 2,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS",
+    "name": "Meshu-Ka",
+    "base_from": "Black Marsh.esm:069B09",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "head"
+    },
+    "role": "smith",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK511SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "MarketSmithy",
+     "ref": "King of the Murkmire.esp:0CE7B5",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 3,
+      "kind": "trader-blacksmith",
+      "detail": "Root-Folk smith"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.vendor.03",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK511SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 3,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T",
+       "radius": 384
+      }
+     },
+     {
+      "start": 11,
+      "hours": 9,
+      "kind": "work",
+      "at": {
+       "space": "MarketSmithy",
+       "ref": "King of the Murkmire.esp:0CE7B5",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS",
+    "name": "Meshu-Ka",
+    "base_from": "Black Marsh.esm:069B09",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "head"
+    },
+    "role": "smith",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK511SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "MarketSmithy",
+     "ref": "King of the Murkmire.esp:0CE7B5",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 3,
+      "kind": "trader-blacksmith",
+      "detail": "Root-Folk smith"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.vendor.03",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK511SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "MarketSmithy",
+       "ref": "King of the Murkmire.esp:0CE7B5",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 38,
+   "stroke": 2,
+   "at": "2026-12-03T01:52:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ARRIVALSOUTHGATE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76030.0,
+     54740.0,
+     0.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.0316
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76030.0,
+     54740.0,
+     160.2
+    ],
+    "rot": [
+     0,
+     0,
+     0.0316
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": 160.2
+    }
+   },
+   "n": 39,
+   "stroke": 3,
+   "at": "2026-12-03T01:52:04Z"
+  }
+ ]
+}
