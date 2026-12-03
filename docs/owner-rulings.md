@@ -1843,3 +1843,17 @@ rather than fixed". 24 of Helstrom's 46 buildings had a room; 20 had a shut door
 building now gets a door into a room of its own, and the 17 houses that share one copied plan are re-planned. No
 new people: existing people move, or a building becomes a store, workshop or guest house of a named household.
 Asked whether to deploy the rest first and the rooms after, he said: "Wait for one deploy".
+
+## 2026-12-03: a city is designed as a city in a game, by the lead (owner, in session, #118)
+
+On Helstrom's rooms the owner said (spoken, lightly tidied): because doors, buildings and interiors are being
+redone, the design check is applied again: what is the point of each building for the player. A player needs a
+reason to explore and go into places, and must be able to get into a decent proportion of them, at least for some
+of the day: not a city full of locked doors. Refer back to how Skyrim does this and how Morrowind does it: how
+those games spread different functions across the buildings of each of their cities, from more than one city.
+"This isn't just a city of people's houses in the real world. It's a game. It needs to be designed as a city in a
+game and be fun to explore and interact with." And: "I want you as the lead designer not to delegate that to
+Opus. I want you to do that overall holistic city design work."
+
+The rule: the lead designs each city's buildings as a whole (function, owner, access by hour, what is worth
+finding inside) before rooms are made; agents gather data and build to the design.
