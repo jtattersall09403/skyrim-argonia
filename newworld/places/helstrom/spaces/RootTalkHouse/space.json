@@ -4,6 +4,6 @@
  "name": "Elder's Hut",
  "door_from": "helstrom.RPOUTROOTTALKHOUSE",
  "parent": "exterior",
- "room": "King of the Murkmire.esp:0CC274",
+ "room": null,
  "added": true
 }

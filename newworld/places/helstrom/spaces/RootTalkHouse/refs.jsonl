@@ -1,2 +1,4 @@
 {"id": "helstrom.9B6CBWETV7ZYACEKGZNQ8TPD84", "edid": null, "base": "King of the Murkmire.esp:089921", "kind": "door", "pos": [7778.676, -3989.3792, 6490.9775], "rot": [0, 0, 2.4707963], "scale": 1, "layer": "place", "flags": ["persistent"], "src": "King of the Murkmire.esp:0CC274", "door": {"to_space": "exterior", "to_ref": "helstrom.RPOUTROOTTALKHOUSE", "to_pos": [-70519.0, 66411.0, 200.0], "to_rot": [0.0, 0.0, 0.0], "flags": "0"}, "seat": {"mode": "free"}}
 {"id": "helstrom.KPYRBP73BAGZ6B4GY21SV1A94H", "src": "King of the Murkmire.esp:01AAC5", "removed": true}
+{"id": "helstrom.QPVWNRF85AQ5P37PTRQBB82BCK", "src": "King of the Murkmire.esp:01AA8B", "removed": true}
+{"id": "helstrom.WTSFCC4KF20Z71ZFC6KTB8HWNQ", "src": "King of the Murkmire.esp:0CC275", "removed": true}
