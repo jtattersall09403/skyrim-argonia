@@ -1,7 +1,7 @@
 {
  "space_id": "RootTalkHouse",
  "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseElder",
- "name": "Elder's Hut",
+ "name": "The Root Talk House",
  "door_from": "helstrom.RPOUTROOTTALKHOUSE",
  "parent": "exterior",
  "room": null,

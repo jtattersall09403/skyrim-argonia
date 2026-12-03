@@ -12,6 +12,9 @@
 {"id":"helstrom.D3NRXX8PM952YV477VGJ1WWV25","src":"Here There Be Monsters - Curse of Cipactli.esp:029F53","removed":true}
 {"id":"helstrom.E1F1D5065JNMPHY77187EK2E3Q","src":"Here There Be Monsters - Curse of Cipactli.esp:029F58","removed":true}
 {"id":"helstrom.J1TYX7ZNYNSEA4796C2QSWS987","src":"Here There Be Monsters - Curse of Cipactli.esp:029F5F","removed":true}
+{"id":"helstrom.P1YVNSFEZJXMY806AM3TVJMSAS","src":"Here There Be Monsters - Curse of Cipactli.esp:029F4F","removed":true}
+{"id":"helstrom.PFHQ2TW6YK0WP3SG7R29M1A2A0","src":"Here There Be Monsters - Curse of Cipactli.esp:029F5C","removed":true}
+{"id":"helstrom.QVPV1ZAPY6A4P9FGX077M89EW9","src":"Here There Be Monsters - Curse of Cipactli.esp:029F55","removed":true}
 {"id":"helstrom.RP30038","base":"ArgonianLakeHouse.esl:000037","kind":"static","pos":[60.0,-36.0,2.03],"rot":[0.0,0.0,5.25344],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"above","dz":0.0},"why":"the shrine of the hut kept for Sithis, against the wall across from the door","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP30039","base":"Journey to Baan Malur.esp:2E4CB5","kind":"static","pos":[205.0,-25.0,2.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"on","on":"Here There Be Monsters - Curse of Cipactli.esp:029F4C","dz":2.0},"why":"a bowl of candles left burning beside the shrine: whoever comes lights one","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP30039L","base":"Dragonborn.esm:03CF1E","kind":"light","pos":[205.8,-23.1,57.8],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light Journey to Baan Malur.esp:2E4CB5 carries where the game places it"}
@@ -21,9 +24,6 @@
 {"id":"helstrom.RP30042","base":"CampNewZainab.esp:0000F9","kind":"clutter","pos":[140.0,-95.0,3.95],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"on","on":"Here There Be Monsters - Curse of Cipactli.esp:029F4C","dz":3.95},"why":"an offering dish set before the shrine","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP30043","base":"Skyrim.esm:106E1A","kind":"clutter","pos":[140.0,-95.0,9.0],"rot":[0.0,0.0,0.5236],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0,"carrier":"helstrom.RP30042"},"why":"a fish laid on the dish: an offering of the catch","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP30044","base":"King of the Murkmire.esp:9849AB","kind":"clutter","pos":[112.0,-130.0,4.0],"rot":[0.0,0.0,1.39626],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Poems of Sithis, left open before the shrine for whoever comes","tier":"AGENT_INVENTED"}
-{"id":"helstrom.P1YVNSFEZJXMY806AM3TVJMSAS","src":"Here There Be Monsters - Curse of Cipactli.esp:029F4F","removed":true}
-{"id":"helstrom.PFHQ2TW6YK0WP3SG7R29M1A2A0","src":"Here There Be Monsters - Curse of Cipactli.esp:029F5C","removed":true}
-{"id":"helstrom.QVPV1ZAPY6A4P9FGX077M89EW9","src":"Here There Be Monsters - Curse of Cipactli.esp:029F55","removed":true}
 {"id":"helstrom.SXEHXPVTFQE2VT4N0TQX9HWHF1","src":"Here There Be Monsters - Curse of Cipactli.esp:029F5B","removed":true}
 {"id":"helstrom.TRHW0303THW5NRA9JZB3ZWZGF2","src":"Here There Be Monsters - Curse of Cipactli.esp:029F4E","removed":true}
 {"id":"helstrom.V8ZK28YW4JC4FAZFVGY382E3XG","src":"Here There Be Monsters - Curse of Cipactli.esp:029F5D","removed":true}
