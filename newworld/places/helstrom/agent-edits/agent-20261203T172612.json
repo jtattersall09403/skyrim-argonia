@@ -1,0 +1,204 @@
+{
+ "save_id": "agent-20261203T172612",
+ "place_id": "helstrom",
+ "name": "E2 bigger, porch",
+ "at": "2026-12-03T17:26:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK796PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK796PLACE",
+    "base": "King of the Murkmire.esp:08EAC0",
+    "kind": "building",
+    "pos": [
+     -75770.0,
+     56488.0,
+     174.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a porch of poles and thatch over the third house's door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T17:26:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK763PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75300.0,
+     56500.0,
+     218.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75300.0,
+     56500.0,
+     218.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T17:26:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK764PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75564.0,
+     56488.0,
+     222.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22384
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75597.0,
+     56488.0,
+     222.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22384
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T17:26:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK765PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75673.0,
+     56484.0,
+     121.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51146
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75706.0,
+     56484.0,
+     121.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51146
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T17:26:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK797PLACE",
+    "base": "King of the Murkmire.esp:08EAC2",
+    "kind": "building",
+    "pos": [
+     -75790.0,
+     56488.0,
+     390.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a thatched porch roof on poles over the third house's door, the largest of the three houses",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T17:26:12Z"
+  }
+ ]
+}

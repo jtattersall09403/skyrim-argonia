@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261203T171831",
+ "place_id": "helstrom",
+ "name": "the three houses made different",
+ "at": "2026-12-03T17:18:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK792PLACE",
+    "base": "King of the Murkmire.esp:08EAC2",
+    "kind": "building",
+    "pos": [
+     -75260.0,
+     55214.0,
+     300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: the mat-keepers' lean-to of poles and thatch against their house's south wall, where the mats are kept dry",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T17:18:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK793PLACE",
+    "base": "King of the Murkmire.esp:0157FF",
+    "kind": "clutter",
+    "pos": [
+     -76805.0,
+     55150.0,
+     136.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: the net-mender's woven fence round his yard, where his fish dry",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T17:18:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK794PLACE",
+    "base": "King of the Murkmire.esp:0157FF",
+    "kind": "clutter",
+    "pos": [
+     -76960.0,
+     55293.0,
+     124.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: the net-mender's woven fence round his yard, its west side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T17:18:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK795PLACE",
+    "base": "King of the Murkmire.esp:0157FB",
+    "kind": "clutter",
+    "pos": [
+     -76580.0,
+     55150.0,
+     144.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: the net-mender's woven fence round his yard, short of the road so the yard can be walked into",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T17:18:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK796PLACE",
+    "base": "King of the Murkmire.esp:08EAC0",
+    "kind": "building",
+    "pos": [
+     -75770.0,
+     56488.0,
+     174.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate's street: a porch of poles and thatch over the third house's door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T17:18:31Z"
+  }
+ ]
+}
