@@ -720,8 +720,9 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             lost = [k for k in gone if k in brushed
                     and float(brushed[k][y0:y0 + 17, x0:x0 + 17].max()) > 0.25]
             if lost:
+                held = ", ".join(f"{k} {tot[k] / 289:.2f}" for k in keep)
                 problem(f"paint: cell {c} quadrant {q} cannot keep painted {', '.join(lost)} (six land textures a "
-                        "quadrant): paint fewer textures there")
+                        f"quadrant; it keeps {held}, by mean weight): paint fewer textures there")
             quads[gq] = {"cell": c, "quadrant": q, "w": w, "keep": keep, "gone": set(gone), "paths": sorted(cur["paths"]),
                          "dropped": float(np.max(sum(w[k] for k in gone))) if gone else 0.0}
     # a quadrant that could not keep a texture: its neighbours are repainted too (with what the world paints there),
