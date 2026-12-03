@@ -120,12 +120,12 @@ class Ground:
         cx, col = divmod(gx, 32)
         cy, row = divmod(gy, 32)
         h = self.cells.get((cx, cy))
-        if h is not None:
+        if h is not None and len(h) == 33 * 33:   # a cell with no land (a city world's cell under its buildings) reads as none
             return h[row * 33 + col]
         for dcx, dcy in ((-1, 0), (0, -1), (-1, -1)):
             h = self.cells.get((cx + dcx, cy + dcy))
             c2, r2 = col - 32 * dcx, row - 32 * dcy
-            if h is not None and c2 <= 32 and r2 <= 32:
+            if h is not None and len(h) == 33 * 33 and c2 <= 32 and r2 <= 32:
                 return h[r2 * 33 + c2]
         return None
 

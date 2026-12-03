@@ -31,9 +31,12 @@ fast travel from the map land. Each is designed, built and checked the same way.
    face and the first act is to walk through its gate. The arrival is a threshold experience, never the middle of the
    place and never its edge. Ours stand on the way, at most 170 m outside its threshold and in sight of it, facing it;
    a travel stop that lands inside (the rootworm under the Hist) faces along its first street. (A2.)
-3. **The landmark is seen from far out, then hidden, then revealed.** At Whiterun the landmark is first seen 383 to
-   386 m out along both roads, then lost behind the walls from 150 m in; Markarth and Windhelm give theirs at 60 m and
-   take it back at the gate; no measured city shows its landmark at its own gate. Seeing the goal tells the walker where
+3. **The landmark is seen from far out, then hidden, then revealed.** Whiterun's castle is first seen 343 to 359 m
+   out and lost behind the walls from 150 m in; Windhelm's palace is seen 313 to 345 m out and lost on the bridge;
+   Riften shows its temple once, at 156 m; Markarth alone keeps its Dwemer towers in sight to 20 m, because its
+   landmark is the cliff the city was taken from; no measured city shows its landmark at its own gate. A village gives
+   its own marks in the order a traveller needs them (Riverwood: the bridge at 340 m, smoke at 160 m, the mill at
+   70 m, the inn at 35 m). Seeing the goal tells the walker where
    they are going; losing it builds the wish to arrive; the first view inside gives it back. Under a canopy the far
    view is short, so ours keep the landmark in sight from at least one station a way names (300, 150 or 60 m out: a
    cleared sightline, not a clearing) and from the first view inside, 15 m along the first street. (A4.)
@@ -45,8 +48,9 @@ fast travel from the map land. Each is designed, built and checked the same way.
    work line the last 150 to 300 m of every Skyrim city's road; the first building fronts the road 0 to 70 m from the
    gate. The town begins before its gate, so the threshold confirms what the outskirts promised.
 6. **The threshold is a pause.** A gate, a bridge or a pair of posts narrows the way, carries the place's banners and
-   a light, and has someone standing there: a guard in a city or town (Riften: two within 40 m; Whiterun's stand on
-   the road and the drawbridge), a fisher or an elder in a village. The pause is where a player looks up and takes the
+   a light, and has someone standing there: a guard at a city's gate (Riften places one within 40 m; the other cities'
+   guards patrol out from inside), the carriage driver and stable hands on every city's main way (14 to 208 m out),
+   villagers at their work in a village. The pause is where a player looks up and takes the
    place in. (Guards: A7.)
 7. **The first view inside is composed.** Inside Skyrim's gates the first lamp stands within 1 to 15 m, the first
    doors within 15 to 20 m, a banner or a sign within 60 m, and the street runs on to something worth walking to. The
@@ -56,7 +60,13 @@ fast travel from the map land. Each is designed, built and checked the same way.
    (A5), denser at the threshold and at junctions, so the way reads at night and from far off.
 9. **Services say what they are from the street.** A trader's, smith's, inn's or healer's door near a way's street
    has its sign or banner within 10 m, facing the street, so a stranger can find them without asking. (A6.)
-10. **Water is a road.** Where a place is reached by water, its landing is a way in with its own threshold (a jetty's
+10. **Sound marks the threshold.** Skyrim's walled cities play their town music inside their own world and nothing
+    changes outside: the land's music and wind play up to the gate, so the change of music is the gate. A village's
+    threshold has its own placed sound within 60 m (Riverwood's mill wheel at 27 m, Falkreath's tavern at 34 m,
+    Morthal's boats lapping at 26 to 39 m). Ours: a town's music region begins within one cell (58 m) of its main
+    threshold, never hundreds of metres out on the road, and each threshold has a placed sound of the town's own (water
+    at a landing, a brazier, a market, a smithy).
+11. **Water is a road.** Where a place is reached by water, its landing is a way in with its own threshold (a jetty's
     head, a covered landing, a stair up from the water), its route the channel the boat comes up, and its landmark
     seen over the water, as Riften's docks and Kampong Ayer's landings are.
 

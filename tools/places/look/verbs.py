@@ -368,6 +368,9 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         tiles, caps, rms = [], [], []
         for k, (st0, ahead) in enumerate(stops_):
             th = sc.resolve(f"{ahead[0]:.0f},{ahead[1]:.0f}")
+            if len(ahead) > 2:   # a walked surface's height (a deck, a city world's paved street with no land under it)
+                z = float(ahead[2]) - framing.STAND_EYE
+                th = dict(th, lo=[th["lo"][0], th["lo"][1], z], hi=[th["hi"][0], th["hi"][1], z + framing.STAND_EYE])
             img = c = sco = None
             why = []
             for st in along_tries(st0, ahead, sc.ground):   # a crown or a leaf over the stop: a pace on or back, then lower
