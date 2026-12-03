@@ -135,6 +135,7 @@
 {"base":"ArgoniaNewWorld.esm:0023AE","pos":[-80824.7,75409.7,92.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:28B67A"}
 {"base":"ArgoniaNewWorld.esm:0023AE","pos":[-80402.5,74105.6,160.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:23F35C"}
 {"base":"ArgoniaNewWorld.esm:0023AE","pos":[-76819.6,54780.5,134.7],"why":"inside a placed footprint (the world's plant where it now stands)","ref":"ArgoniaNewWorld.esm:4158BC","by":"agent"}
+{"base":"ArgoniaNewWorld.esm:0023AE","pos":[-74857.3,55242.9,177],"by":"agent","why":"it stood in the line from the first view inside the South Gate to the Hist","ref":"ArgoniaNewWorld.esm:297BA9"}
 {"base":"ArgoniaNewWorld.esm:0023AE","pos":[-70343.4,52988.5,185],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:3BB97E"}
 {"base":"ArgoniaNewWorld.esm:0023AE","pos":[-70317.7,47580.4,83.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4BA48B"}
 {"base":"ArgoniaNewWorld.esm:0023AE","pos":[-68572.4,56009.5,139.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:345D7C"}
@@ -1287,6 +1288,7 @@
 {"base":"Black Marsh.esm:1B32DC","pos":[-74675.5,57306.4,329.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:5EB2D4"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-74393.8,56494.2,330],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:5CE25D"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-74315.6,58502.9,288.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:52DCA4"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-74189.4,55128.4,298],"by":"agent","why":"it stood in the line from the first view inside the South Gate to the Hist","ref":"ArgoniaNewWorld.esm:3D016D"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-72931.9,58300.3,286.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:3D79DE"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-72903.6,57045.6,281.7],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:610A73"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-72869.6,58538.6,298.6],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6850F3"}
