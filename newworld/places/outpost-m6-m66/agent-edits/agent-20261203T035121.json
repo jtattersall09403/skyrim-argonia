@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261203T035121",
+ "place_id": "outpost-m6-m66",
+ "name": "the Hist-minder's kneel at the young Hist and the noon bowl beside it",
+ "at": "2026-12-03T03:51:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK022PLACE",
+    "base": "Skyrim.esm:0E8E4E",
+    "kind": "furniture",
+    "pos": [
+     -77685.0,
+     141346.0,
+     34.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Hist-minder Heem-Jasa's kneel on the young Hist's west side, facing the tree and its sap pool, clear of the nests (living towns, #118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:51:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK023PLACE",
+    "base": "Skyrim.esm:0F4314",
+    "kind": "clutter",
+    "pos": [
+     -77655.0,
+     141300.0,
+     31.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the minder's noon food, a bowl of stew Paa-shei carries out and sets by the kneel (living towns, #118)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:51:21Z"
+  }
+ ]
+}
