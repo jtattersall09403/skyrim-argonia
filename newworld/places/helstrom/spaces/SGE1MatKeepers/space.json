@@ -1,0 +1,9 @@
+{
+ "space_id": "SGE1MatKeepers",
+ "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior05",
+ "name": "Abandoned Hut",
+ "door_from": "helstrom.KFCV3N0M262X54MC8ATTT3QNTJ",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}

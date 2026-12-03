@@ -1258,6 +1258,129 @@
     "name": "The Feather Exchange",
     "why": "the door of building 10 (it stood shut), into the Feather Exchange, the feather trade's tower and the fletcher: King of the Murkmire's Genoag plantation storehouse (the city design, #118)",
     "key": "HR10"
+   },
+   {
+    "key": "RPOUTSGE1",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -75538.28,
+     55540.48
+    ],
+    "rot_z": 6.22384,
+    "scale": 0.7712,
+    "on": "helstrom.LOOK758PLACE",
+    "dz": -99.61,
+    "name": "The Mat-Keepers' House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior05",
+     "space": "SGE1MatKeepers",
+     "arrival": [
+      -75766.6,
+      55526.9
+     ]
+    },
+    "why": "the door of the mat-keepers' house on the South Gate's street, Chaleeka's and Meesha-Rul's, on its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSGW1",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -76441.72,
+     55709.52
+    ],
+    "rot_z": 3.08225,
+    "scale": 0.7712,
+    "on": "helstrom.LOOK761PLACE",
+    "dz": -99.61,
+    "name": "Opaxi's House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior03",
+     "space": "SGW1NetMender",
+     "arrival": [
+      -76213.4,
+      55723.1
+     ],
+     "drop": {
+      "Here There Be Monsters - Curse of Cipactli.esp:056629": "the door on into the source hut's further room: Opaxi's house is the one room behind its own door"
+     }
+    },
+    "why": "the door of the net-mender Opaxi's house on the South Gate's street, on its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSGE2",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -75611.28,
+     56490.48
+    ],
+    "rot_z": 6.22384,
+    "scale": 0.7712,
+    "on": "helstrom.LOOK764PLACE",
+    "dz": -99.61,
+    "name": "Vexaa's House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior04",
+     "space": "SGE2Hut",
+     "arrival": [
+      -75839.6,
+      56476.9
+     ]
+    },
+    "why": "the door of Vexaa's and Gojeel-Mur's house, the largest on the South Gate's street, on its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTECN1",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -66340.48,
+     74381.72
+    ],
+    "rot_z": 4.65305,
+    "scale": 0.7712,
+    "on": "helstrom.LOOK781PLACE",
+    "dz": -99.61,
+    "name": "The Raftwrights' House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.altenmeerhleellocation/AltenDockmasterHouse",
+     "space": "ECN1Raftwright",
+     "arrival": [
+      -66326.9,
+      74153.4
+     ]
+    },
+    "why": "the door of Hameel-Jo's and Teexu-Ri's house on the East Causeway's street, on its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTECN2",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -67040.48,
+     74381.72
+    ],
+    "rot_z": 4.65305,
+    "scale": 0.7712,
+    "on": "helstrom.LOOK784PLACE",
+    "dz": -99.61,
+    "name": "The Trappers' House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior08",
+     "space": "ECN2Trappers",
+     "arrival": [
+      -67026.9,
+      74153.4
+     ]
+    },
+    "why": "the door of Wahzeel's and Nuxeeka's house on the East Causeway's street, on its building's own doorway, into its own room (#118)"
    }
   ],
   "replace": {
