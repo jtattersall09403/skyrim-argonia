@@ -187,11 +187,21 @@ People of one place look and sound like different people, as a Skyrim village's 
   race, sex and kind last; past that (a city), the least-used source, never the same one for two people of one
   household or one spot. A person whose source changes needs their face baked again (the build's FaceGen job on the
   play machine, laid by the final deploy).
-- Every person speaks with one of the voices of their race and sex, picked by a stable hash of their id so
-  neighbours differ: an Argonian with the Argonian or the even-toned voice of their sex (no mod's voice files: King
-  of the Murkmire's terms forbid any use of its voices), a Dunmer with MaleDarkElf, the two Dragonborn Dunmer voices or MaleEvenToned, and so on for each race (the build,
-  `People.cs` VoicePool). A row's own `voice` and an innkeeper's rent list stand; `check people` fails a built person
-  with no voice.
+- Every person's voice is dealt across the place by `tools/places/voices.py`, from vanilla voice types that carry the
+  full set of shared lines and read as neutral; the build writes it (`voice_type`). For an Argonian:
+  - age and standing first, from the row's trade, role, wealth and notes: a child the Child type; an elder an Old
+    type, the native voice or Condescending; a guard the native voice, Soldier, Brute or Orc, a captain Commander too;
+    Coward only for the timid or a beggar; Condescending for the wealthy and officials; Drunk only for an inn's regular;
+  - about a third of a place's Argonians of a sex speak with the native Argonian voice, one per household first; in a
+    place of eight or fewer each voice is heard once;
+  - the rest go to the least-used allowed type their household lacks, in an order seeded by place and person, so a
+    rebuild deals the same;
+  - never on an Argonian: the Nord types, MaleGuard, the Khajiit types, ElfHaughty, Bandit, Forsworn, Unique, Accented
+    or Dark Elf types, or any mod's voices (King of the Murkmire's terms forbid its voices).
+  Other races draw on their own race's vanilla voices the same way (a Dunmer: MaleDarkElf, the two Dragonborn Dunmer
+  voices, MaleEvenToned). A row's own `voice` and an innkeeper's rent list stand. The draft check fails a place where
+  one voice serves more than 35% of its Argonians of a sex (four or more) or a household of three shares one voice;
+  `check people` fails a built person with no voice.
 - No two people of a place wear the same clothes, and headgear that hides the crest and horns is on at most half of
   them (`place-stock`; `faces` reports `same_dress` and `hidden_face`).
 

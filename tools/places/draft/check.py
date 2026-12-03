@@ -138,6 +138,11 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     bad += [f for f in life.faults(life.load(place_id, places, bases=dict(bases)), kind)[0]
             if not f.startswith(("R33 idle markers", "R33 seats"))]
 
+    # voices dealt so no one voice serves over 35% of a sex's Argonians and no household of three shares one
+    from tools.places import voices
+    vrows = voices.rows_of(place_id)
+    bad += voices.faults(place_id, vrows, voices.deal(place_id, vrows))
+
     # no person wears or carries a mesh the worn audit fails (tools/places/wornmesh.py; cached by its inputs)
     if places == io.PLACES:
         from tools.places import wornmesh

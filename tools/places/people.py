@@ -129,6 +129,9 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
     shown = {i: identities.shown_name(pid, r) for i, r in identities.read(pid).items() if r.get("name")}
     # every face of the place drawn together, so no two read alike at walking distance (looks.place_looks)
     place_look = looks.place_looks(look_cfg, look_parts, [look_rows[p["id"]] for p in people if p["id"] in look_rows])
+    # every voice of the place dealt together, by age and standing, so neighbours and households differ (voices.deal)
+    from tools.places import voices
+    place_voice = voices.deal(pid, [look_rows[p["id"]] for p in people if p["id"] in look_rows])
     out = {"crime_faction": {"fk": ids("fact:crime"), "edid": f"ANP_{pid}_CrimeFaction", "name": f"{pid} crime"},
            "factions": [], "classes": [], "containers": [], "npcs": [], "packages": [], "actors": [], "markers": [],
            "owned_beds": [], "chest_cell": None}
@@ -467,7 +470,8 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
         out["npcs"].append({"fk": npc_fk, "edid": f"ANP_{pid}_{_edid(who)}", "name": shown.get(who) or p.get("name") or who, "from": p["base_from"],
                             "level": int(p.get("level", 10)), "factions": factions, "packages": packs,
                             "class": cls["fk"] if cls else None, "gives": gives, "role": p.get("role"), "id": who,
-                            **({"scripts": scripts} if scripts else {}), **({"voice_list": voice_list} if voice_list else {}),
+                            **({"scripts": scripts} if scripts else {}), **({"voice_list": voice_list} if voice_list else
+                               {"voice_type": place_voice[who]} if who in place_voice else {}),
                             **({"travel": travel} if travel else {}),
                             **({"aggression": p["aggression"]} if p.get("aggression") else {}),
                             **({"look": place_look[who]} if who in place_look else {})})

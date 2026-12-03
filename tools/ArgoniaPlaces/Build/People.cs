@@ -239,7 +239,7 @@ static class People
             o.VirtualMachineAdapter = n.TryGetProperty("scripts", out var scs) && scs.GetArrayLength() > 0 ? C.Vmad(scs) : null;
             if (S(n, "voice") is { } vk) o.Voice.SetTo(C.Fk(vk));
             else if (S(n, "voice_list") is { } vl) o.Voice.SetTo(RentVoice(src, C.Fk(vl)));
-            else o.Voice.SetTo(OwnVoice(src, n.GetProperty("id").GetString()!, mod.ModKey));
+            else o.Voice.SetTo(OwnVoice(src, n.GetProperty("id").GetString()!, S(n, "voice_type")));
             o.Configuration.Flags |= NpcConfiguration.Flag.Unique;
             // a person, never a character-creation preset: the Creation Kit bakes no face for a preset (the source's
             // presets, copied as people, came out with none)
@@ -312,12 +312,9 @@ static class People
         }
     }
 
-    /// A voice type that is a member of the form list: the base's own when it is in the list, else the list's voice of the
-    /// base's sex, an Argonian one for an Argonian base, else the Commoner one (the list holds Male/Female Commoner and Argonian).
-    /// A person's voice: one of the voices of their race and sex, picked by a stable hash of their id, so neighbours of
-    /// one race and sex speak with different voices, from the voices vanilla gives that race (an Argonian: the Argonian
-    /// voice or the even-toned one). No mod's voices: King of the Murkmire's terms forbid any use of its voice files.
-    /// The source's own voice is never kept: a copied source would give everyone built on it one voice.
+    /// A person's voice: the voice type the plan deals them (`voice_type`, tools/places/voices.py: by age and standing,
+    /// spread over the place so neighbours and households differ); a person with none dealt (no people-source row) one
+    /// of their race and sex's vanilla voices by a stable hash of their id. The source's own voice is never kept.
     static readonly Dictionary<string, string[]> VoicePool = new()
     {
         ["MaleArgonian"] = new[] { "MaleArgonian", "MaleEvenToned" },
@@ -333,7 +330,7 @@ static class People
         ["Female"] = new[] { "FemaleEvenToned", "FemaleCommoner", "FemaleYoungEager", "FemaleCondescending", "FemaleSultry" },
     };
 
-    public static FormKey OwnVoice(INpcGetter src, string personId, ModKey self)
+    public static FormKey OwnVoice(INpcGetter src, string personId, string? dealt)
     {
         if (_voices == null)
         {
@@ -341,6 +338,8 @@ static class People
             foreach (var v in Cache.PriorityOrder.WinningOverrides<IVoiceTypeGetter>())
                 if (v.EditorID is { } e) _voices.TryAdd(e, v.FormKey);
         }
+        if (dealt != null)
+            return _voices.TryGetValue(dealt, out var dk) ? dk : throw new InvalidDataException($"{personId}: no voice type {dealt} in the load order");
         var sex = src.Configuration.Flags.HasFlag(NpcConfiguration.Flag.Female) ? "Female" : "Male";
         var race = Cache.TryResolve<IRaceGetter>(src.Race.FormKey, out var r) ? (r.EditorID ?? "") : "";
         var word = race.Replace("RaceVampire", "").Replace("Race", "");

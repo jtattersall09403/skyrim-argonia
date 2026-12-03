@@ -368,3 +368,7 @@ people at any hour than it has seats and standing spots.
     nine baked faces (LCharGuardSons, LCharGuardImperial: nine each), so about 39 guards repeat nine faces, often under a
     full helmet; we go further: every person has a face of their own (looks.py, baked at the build), and each person is
     built on a source person of their own while the held sources last (owner, #118, 2026-12-02).
+40. No two neighbours sound alike. Bethesda gives every Argonian one voice per sex (35 men MaleArgonian, 9 women
+    FemaleArgonian); we deal each place's Argonians over thirteen or so vanilla voice types per sex with full shared
+    lines, by age and standing, about a third on the native voice, no household of three on one voice and no voice
+    over 35% of a sex (tools/places/voices.py; owner, #118, 2026-12-03).
