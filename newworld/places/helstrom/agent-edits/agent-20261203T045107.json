@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261203T045107",
+ "place_id": "helstrom",
+ "name": "the first view inside the South Gate opened to the Hist: a Reach moss tree removed",
+ "at": "2026-12-03T04:51:07Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.0MC11ND848G0SJ58X223SAJXYM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.0MC11ND848G0SJ58X223SAJXYM",
+    "base": "Skyrim.esm:0E9622",
+    "kind": "tree",
+    "pos": [
+     -73937.74,
+     55761.85,
+     449.03
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh North.esp:05460D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b17"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:51:07Z"
+  }
+ ]
+}

@@ -1286,6 +1286,7 @@
 {"base":"Black Marsh.esm:1B32DC","pos":[-72903.6,57045.6,281.7],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:610A73"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-72869.6,58538.6,298.6],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6850F3"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-72474.6,59818.4,283.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:684DDB"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-71940.9,53418.1,338.3],"by":"agent","why":"sightline: it stood in the line from the South Gate's road to the Hist's crown (helstrom-approaches way 1; A4 by the sight field)","ref":"ArgoniaNewWorld.esm:55F317"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-71288.7,54011.4,299.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3A8F1A"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-70647,50216.5,334],"why":"doorway (the world's plant where it now stands)","ref":"ArgoniaNewWorld.esm:3B0F4F","by":"agent"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-70316.7,56444.2,269.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:69CA99"}
@@ -1353,4 +1354,3 @@
 {"base":"Update.esm:003082","pos":[-83215.1,66156.4,173.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2679C3"}
 {"base":"Update.esm:003082","pos":[-82178.9,62739.5,173.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2AF019"}
 {"base":"Update.esm:003082","pos":[-81330.9,66316.5,159],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:37D1BB"}
-{"base":"Black Marsh.esm:1B32DC","pos":[-71940.9,53418.1,338.3],"by":"agent","why":"sightline: it stood in the line from the South Gate's road to the Hist's crown (helstrom-approaches way 1; A4 by the sight field)","ref":"ArgoniaNewWorld.esm:55F317"}

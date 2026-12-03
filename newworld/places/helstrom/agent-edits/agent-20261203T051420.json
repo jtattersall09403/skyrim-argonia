@@ -1,0 +1,578 @@
+{
+ "save_id": "agent-20261203T051420",
+ "place_id": "helstrom",
+ "name": "the boatmen's lodge's mark beside its door on the dock, as at the pier head",
+ "at": "2026-12-03T05:14:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LODGEDOORPOST",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -62380.0,
+     46980.0,
+     159.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.51487
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the boatmen's lodge's mark beside its door on the dock, as at the pier head: a sign within 10 m of the door (helstrom-approaches way 4; A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LODGEDOORBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -62402.92,
+     46938.86,
+     398.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the boatmen's lodge's mark beside its door on the dock, as at the pier head: a sign within 10 m of the door (helstrom-approaches way 4; A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LODGEDOORCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -62390.07,
+     46963.25,
+     381.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.08567
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the boatmen's lodge's mark beside its door on the dock, as at the pier head: a sign within 10 m of the door (helstrom-approaches way 4; A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LODGEDOORDISCA",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -62369.39,
+     46904.78,
+     356.75
+    ],
+    "rot": [
+     1.5708,
+     1.05592,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the boatmen's lodge's mark beside its door on the dock, as at the pier head: a sign within 10 m of the door (helstrom-approaches way 4; A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LODGEDOORDISCB",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -62449.4,
+     46950.05,
+     356.75
+    ],
+    "rot": [
+     4.71239,
+     5.22726,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the boatmen's lodge's mark beside its door on the dock, as at the pier head: a sign within 10 m of the door (helstrom-approaches way 4; A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LODGEDOORTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62401.81,
+     46940.82,
+     394.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the boatmen's lodge's mark beside its door on the dock, as at the pier head: a sign within 10 m of the door (helstrom-approaches way 4; A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LODGEDOORTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62416.98,
+     46914.02,
+     394.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the boatmen's lodge's mark beside its door on the dock, as at the pier head: a sign within 10 m of the door (helstrom-approaches way 4; A6)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LODGEDOORPOST",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62380.0,
+     46980.0,
+     159.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.51487
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62261.0,
+     47153.0,
+     159.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.51487
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LODGEDOORBEAM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62402.92,
+     46938.86,
+     398.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62283.92,
+     47111.86,
+     398.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 3,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LODGEDOORCHIME",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62390.07,
+     46963.25,
+     381.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.08567
+    ],
+    "scale": 0.15,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62271.07,
+     47136.25,
+     381.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.08567
+    ],
+    "scale": 0.15,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 4,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LODGEDOORDISCA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62369.39,
+     46904.78,
+     356.75
+    ],
+    "rot": [
+     1.5708,
+     1.05592,
+     3.14159
+    ],
+    "scale": 1.69,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62250.39,
+     47077.78,
+     356.75
+    ],
+    "rot": [
+     1.5708,
+     1.05592,
+     3.14159
+    ],
+    "scale": 1.69,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 5,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LODGEDOORDISCB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62449.4,
+     46950.05,
+     356.75
+    ],
+    "rot": [
+     4.71239,
+     5.22726,
+     0.0
+    ],
+    "scale": 1.69,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62330.4,
+     47123.05,
+     356.75
+    ],
+    "rot": [
+     4.71239,
+     5.22726,
+     0.0
+    ],
+    "scale": 1.69,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 6,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LODGEDOORTIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62401.81,
+     46940.82,
+     394.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62282.81,
+     47113.82,
+     394.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 7,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LODGEDOORTIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62416.98,
+     46914.02,
+     394.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62297.98,
+     47087.02,
+     394.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 8,
+   "at": "2026-12-03T05:14:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LODGEDOORPOST",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62261.0,
+     47153.0,
+     159.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.51487
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62261.0,
+     47153.0,
+     414.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.51487
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 255.0
+    }
+   },
+   "n": 15,
+   "stroke": 9,
+   "at": "2026-12-03T05:14:20Z"
+  }
+ ]
+}
