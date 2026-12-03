@@ -57,10 +57,10 @@ WATER[FOUL_WATER] = {
     "set": {**WATER[SAP_WATER]["set"],
             "ShallowColor": [88, 92, 30],        # yellow-green scum at the rim
             "DeepColor": [10, 10, 6],            # black in the middle
-            "ReflectionColor": [60, 62, 40],
+            "ReflectionColor": [44, 46, 26],     # a dark sheen: grey sky in it read as plain water in the game
             "Opacity": 100,
             "FogAboveWaterDistanceFarPlane": 24.0, "FogUnderWaterDistanceFarPlane": 24.0,
-            "WaterReflectivity": 0.3, "WaterReflectionMagnitude": 0.15,
+            "WaterReflectivity": 0.2, "WaterReflectionMagnitude": 0.15,
             "NoiseLayerOneWindSpeed": 0.002, "NoiseLayerTwoWindSpeed": 0.004, "NoiseLayerThreeWindSpeed": 0.006},
 }
 
