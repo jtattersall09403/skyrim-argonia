@@ -178,6 +178,13 @@ example the fall forest region -> MUSExploreForestPine); a separate world names 
 (MUSCombat, MUSSpecialDeath, MUSSpecialSuccess) and discovery the four MUSDiscovery types, none of which can be set
 per world.
 
+Measured on Skyrim.esm and Update.esm (2026-12-03, ArgoniaPlugin `musicstudy`): no town region carries music
+(AudioExtForestPineTownRegion, AudioExtTundraCity, WeatherWhiterun: sound data only, no RDMO), no LCTN names a town type,
+and Riverwood, Rorikstead and Ivarstead set no music of their own, so they play the hold's exploring music outdoors.
+Town music outdoors is a walled city's own world (WhiterunWorld, SolitudeWorld and the rest: ZNAM MUSTownTest, priority
+48, fade 6 s). Where an exterior cell of Tamriel must hold a type, the cell sets it itself (XCMO: FalkreathExterior01
+and 4,-13 MUSExploreForestPine, 14,-11 MUSExploreSnow).
+
 Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/records.json`, ids in the idspace row
 `music`):
 
@@ -185,8 +192,9 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
 - one exploration type per atmosphere class (a copy of Skyrim's marsh type): the class's day pieces (06:00-20:00),
   then explore-night and explore-hist (20:00-06:00), each followed by Skyrim's silent spacer;
 - each of the 24 regions names its class's type; the worldspace names blackwater-swamp's as the fallback;
-- each city and town plays its piece the way Skyrim's towns inside Tamriel do (WeatherFalkreath,
-  AudioExtTundraCity): a region of its own (`ANW_RegionMus_<place>`, 0x0901C0 + k) added to the cells drawn
+- each city and town plays its piece outdoors as Skyrim's exterior cells hold a type: every cell drawn for it sets the
+  place's type itself (CELL XCMO), since a region's music does not win over the world's in our world; it also has a
+  region of its own (`ANW_RegionMus_<place>`, 0x0901C0 + k) added to the cells drawn
   for it in `music/place_cells.json` (`python -m tools.places music-cells`: a drafted place's cells hold each way's
   threshold and the town inside them, from its `approaches.json`, and every cell that holds one of its own buildings
   or doors; so the piece starts within one cell of the threshold, as Skyrim's changes at a city's gate, plays
@@ -194,7 +202,7 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
   its music a type of the place's one track (`ANW_MUSPlace_<slot>`) that plays day and night; a piece still `pending`
   is left out until made. The place's type sits at priority 48 with a 6 s fade, one step over the land's exploring
   types (49), as Skyrim's MUSTownTest: a lower number wins, so the place's piece takes over as the player walks in
-  instead of waiting out the land's track and its spacer. The read-back's `music` rows check every city and town and
+  instead of waiting out the land's track and its spacer. The read-back's `music` rows check that every cell of every city and town sets its type, and
   that priority;
 - every room of a place (the place build, `Write.RoomMusic`) plays the place's own type (its music region's, else the
   land's), never its source cell's type: those carry Skyrim's tracks or King of the Murkmire's copy of them. A room

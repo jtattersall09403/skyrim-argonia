@@ -162,7 +162,7 @@ static class NewWorldVerify
             && ws.TopCell?.Persistent.Any(r => r.FormKey == smk.FormKey) == true;
         var smkCell = smk?.Placement is { } sp ? ((int)Math.Floor(sp.Position.X / CELL), (int)Math.Floor(sp.Position.Y / CELL)) : (int.MinValue, int.MinValue);
         using var cw = new StreamWriter(Path.Combine(outDir, "cells.tsv"));
-        cw.WriteLine("x\ty\tedid\tland\twater\twater_h\tregion\trefs\tnavm\tnavm_tris\tland_quads\tgrass_quads\th_min\th_max\th_mean\tlocation\tregions\tworldspace");
+        cw.WriteLine("x\ty\tedid\tland\twater\twater_h\tregion\trefs\tnavm\tnavm_tris\tland_quads\tgrass_quads\th_min\th_max\th_mean\tlocation\tregions\tworldspace\tmusic");
         using var gz = new GZipStream(File.Create(Path.Combine(outDir, "refs.tsv.gz")), CompressionLevel.Fastest);
         using var rw = new StreamWriter(gz);
         // placed actors (ecology): one row each, and every NPC_ record of our file with the level it carries
@@ -268,7 +268,7 @@ static class NewWorldVerify
                 var wn = c.Water.IsNull ? "" : Ed(c.Water.FormKey);
                 var reg = c.Regions?.FirstOrDefault(); var rn = reg is null ? "" : Rg(reg.FormKey);
                 string hs = dec is null ? "\t\t" : $"{dec.Min():F0}\t{dec.Max():F0}\t{dec.Average():F0}";
-                cw.WriteLine($"{x}\t{y}\t{c.EditorID}\t{(dec is null ? 0 : 1)}\t{wn}\t{(c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null)}\t{rn}\t{nref}\t{navs.Count}\t{tris}\t{landQ}\t{grassQ}\t{hs}\t{(c.Location.IsNull ? "" : Ed(c.Location.FormKey))}\t{string.Join(";", (c.Regions ?? []).Select(x => Rg(x.FormKey)))}\t{cws}");
+                cw.WriteLine($"{x}\t{y}\t{c.EditorID}\t{(dec is null ? 0 : 1)}\t{wn}\t{(c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null)}\t{rn}\t{nref}\t{navs.Count}\t{tris}\t{landQ}\t{grassQ}\t{hs}\t{(c.Location.IsNull ? "" : Ed(c.Location.FormKey))}\t{string.Join(";", (c.Regions ?? []).Select(x => Rg(x.FormKey)))}\t{cws}\t{(c.Music.IsNull ? "" : Ed(c.Music.FormKey))}");
             }
             catch (Exception e) { Err($"cell {c.FormKey}: {e.GetType().Name} {e.Message}"); }
         }

@@ -232,12 +232,18 @@ static class NewWorldMusic
                     Sounds = parent.Sounds?.Sounds is { } ps ? new ExtendedList<RegionSound>(ps.Select(s => s.DeepCopy())) : new(),
                 },
             };
-            reg.Sounds.Music.SetTo(TypeOf(slot));
+            reg.Sounds.Music.SetTo(TypeOf(slot));   // the map and the read-back name the place's type by its region
             mod.Regions.Add(reg);
+            // the cell's own music (XCMO) is what the engine plays outdoors: a region's music never wins over the world's
+            // in our world (Helstrom, measured in game 2026-12-03: the world's ZNAM played in cells listing the place's
+            // region and Murkwood's), and Skyrim.esm sets an exterior cell's music itself where it must hold
+            // (FalkreathExterior01 and Tamriel 4,-13 MUSExploreForestPine, 14,-11 MUSExploreSnow)
+            var placeType = TypeOf(slot);
             foreach (var c in touched)
             {
                 c.Regions ??= new();
                 c.Regions.Add(new FormLink<IRegionGetter>(reg.FormKey));
+                c.Music.SetTo(placeType);
             }
         }
         return k;

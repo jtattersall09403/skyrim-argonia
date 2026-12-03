@@ -194,3 +194,24 @@ def test_every_scripted_arrival_makes_a_region_weather_active():
         src = (root / name).read_text()
         after = src[src.index(move):]
         assert "Weather.FindWeather(0)" in after and "SetActive(False, False)" in after, name
+
+
+def test_a_place_cell_plays_its_music_only_when_the_cell_sets_it():
+    # the engine plays the world's type over a region's music outdoors (Helstrom, 2026-12-03): a cell listing the
+    # place's region but setting no music of its own (XCMO) fails; the same cell setting the place's type passes
+    from tools.newworld.music import readback
+    track = {"edid": "ANW_MUS_city_x", "type": "SingleTrack", "file": "Music/argonia/city-x.wav", "conds": []}
+    H = {"regions": [{"edid": "ANW_RegionMus_x", "music": "ANW_MUSPlace_x", "sound_priority": 60},
+                     {"edid": "ANW_Region_land", "music": "ANW_MUSExplore_a", "sound_priority": 50}],
+         "music_types": {"ANW_MUSPlace_x": {"priority": 48, "tracks": [track]}, "ANW_MUSExplore_a": {"priority": 49}},
+         "world": {"form_key": "000800:W", "music": "ANW_MUSExplore_a"}}
+    cell = {"regions": "ANW_Region_land;ANW_RegionMus_x"}
+    has = lambda key: True
+    assert not readback.place_rows(H, {(0, 0): cell}, has, {"ANW_RegionMus_x": "city-x"})[0][2]
+    cell["music"] = "ANW_MUSPlace_x"
+    assert readback.place_rows(H, {(0, 0): cell}, has, {"ANW_RegionMus_x": "city-x"})[0][2]
+    assert readback.cell_music(H, cell) == "ANW_MUSPlace_x"
+
+
+def test_the_music_stage_sets_each_place_cell_s_own_music():
+    assert re.search(r"foreach \(var c in touched\)\s*\{[^}]*c\.Music\.SetTo\(placeType\)", CS)

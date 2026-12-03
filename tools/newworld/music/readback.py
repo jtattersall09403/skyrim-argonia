@@ -43,8 +43,11 @@ def plays_in(track: dict, world: str, has) -> bool:
 
 
 def cell_music(H: dict, c: dict) -> str | None:
-    """The music type a cell plays: of its regions (cells.tsv `regions`, else `region`) the one whose sound data carries a
-    music type at the highest priority (a city's or town's region over its region's, as Skyrim's town regions)."""
+    """The music type a cell plays: its own (CELL XCMO, cells.tsv `music`) when it sets one, as Skyrim.esm's exterior
+    cells that must hold a type (FalkreathExterior01); else of its regions (cells.tsv `regions`, else `region`) the one
+    whose sound data carries a music type at the highest priority."""
+    if c.get("music"):
+        return c["music"]
     regs = {r["edid"]: r for r in H.get("regions") or []}
     names = [x for x in (c.get("regions") or c.get("region") or "").split(";") if x]
     withm = [regs[n] for n in names if n in regs and regs[n].get("music")]
@@ -63,12 +66,13 @@ def place_rows(H: dict, cells: dict, has, places: dict) -> list[tuple]:
         mine = [c for c in cells.values() if edid in (c.get("regions") or "").split(";")]
         t = (r or {}).get("music")
         tracks = (types.get(t) or {}).get("tracks") or []
-        ok = r is not None and mine and all(cell_music(H, c) == t for c in mine) \
+        # each cell sets the place's type itself (XCMO): the engine plays the world's type over a region's music outdoors
+        ok = r is not None and mine and all(c.get("music") == t for c in mine) \
             and any(plays_in(tr, world, has) and music_key(tr.get("file") or "").endswith(f"{slot}.wav") for tr in tracks)
         laid += len(mine)
         if not ok:
             bad.append(edid)
-    rows = [("every city and town plays its own piece in the cells its footprint touches (its region over the region's)",
+    rows = [("every city and town plays its own piece in its music cells (each cell sets the place's type itself)",
              f"{len(places) - len(bad)}/{len(places)}", bool(places) and not bad, f"wrong: {bad[:4]}" if bad else f"{laid} cells")]
     return rows + [priority_row(H, places), start_row(H)]
 
