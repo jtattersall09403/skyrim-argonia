@@ -145,9 +145,13 @@ a card that finds a bench game running closes it first.
    rescales, deletes, adds and swaps refs in the running game, then takes one still. It prints anything a live change
    cannot show: a new room, a door pair, a record's own fields such as a light's, land, navmesh, people, or a ref added
    live and changed again. Those need step 2 again (`--reload` keeps the game running when it works; see below).
-4. In each room, first the cold look: one still from the door, read as if you had never seen the room, saying what is
-   literally in it. Then the questions of [reviewers-sheet](reviewers-sheet.md) marked for the game, one still each.
-   Where a door or a bed is tried, the still shows the prompt the HUD gives.
+4. In each room, first the cold look from at least three views: the door, the opposite corner, and the hearth or
+   counter close up. Read each as if you had never seen the room and say what is literally in it. Read the six
+   enlarged tiles saved beside every still (`<still>-t1.jpg` to `-t6.jpg`), because small faults hide at the size of
+   the whole picture. Then answer the questions of [reviewers-sheet](reviewers-sheet.md) that are marked for the game,
+   one still each. Where a door or a bed is tried, the still shows the prompt the HUD gives.
+   A still of place files that are not committed carries a red "TEST CHANGES IN THIS STILL" line. A test change is
+   always undone before the session ends.
 5. End the session with `bench_deploy.sh --restore`, which lays the checked plugin back, then `run.sh stop`.
 
 ## What breaks
