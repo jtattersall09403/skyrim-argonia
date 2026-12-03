@@ -1,0 +1,246 @@
+{
+ "save_id": "agent-20261203T041036",
+ "place_id": "outpost-m6-m66",
+ "name": "Paa-shei brings the fish to Heem-Jasa's kneel by the Hist 10 to 13, the arrival scene's box (#118)",
+ "at": "2026-12-03T04:10:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82",
+    "name": "Paa-shei",
+    "base_from": "King of the Murkmire.esp:1D12C8",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.TF22BED",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.TF33TANNING",
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m6-m66.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m6-m66.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     },
+     {
+      "start": 10,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "outpost-m6-m66.LOOK022PLACE"
+      }
+     },
+     {
+      "start": 13,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m6-m66.household.exterior-b",
+     "relation": "grown child"
+    }
+   },
+   "before": {
+    "id": "outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82",
+    "name": "Paa-shei",
+    "base_from": "King of the Murkmire.esp:1D12C8",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.TF22BED",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "outpost-m6-m66.TF33TANNING",
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m6-m66.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m6-m66.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "outpost-m6-m66.LOOK022PLACE"
+      }
+     },
+     {
+      "start": 13,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF22BED",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m6-m66.TF33TANNING",
+       "radius": 512
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m6-m66.household.exterior-b",
+     "relation": "grown child"
+    }
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:10:36Z"
+  }
+ ]
+}

@@ -346,7 +346,8 @@
     "tier": "AGENT_INVENTED",
     "why": "free-bed: the guest mat in the elders' hut (place record: 'a mat in the elders' hut'), unowned",
     "key": "21",
-    "scale": 1
+    "scale": 1,
+    "dropped": true
    },
    {
     "base": "King of the Murkmire.esp:11684E",
@@ -626,6 +627,9 @@
     "services": "indoors: the jetty market's trader (Jetty Market), the archery trainer (Keeshu-Ra's House), the weir-warden's spells (Jeshun-Tal's House); outdoors as Skyrim keeps them: the fish-smoker's stall, the rootworm at the Hist, the Hist's blessing and its communion",
     "day": "the trades that are done sitting (mats, rope, the elders' business, the guest mat's keeping) at home all day; the fishers, the boat-wright, the carrier, the stall and the tree-minder out at their work, home at midday and for the evening meal",
     "buildings": "every room holds its household by day; the levy's bunkhouse its day watch's leader in the morning and the law's stolen goods chest"
+   },
+   "people": {
+    "why": "Jal-Veesa is the Sedge-Wardens' market town: the catch of every weir in their creeks comes here to be sold and smoked, so it holds the market's traders, smokers, plaiters and haulers beside the households of the elders and the Hist-minder, and the wardens' families who rotate out to the weirs live here between turns (record people, economy). Twenty-two is two over Skyrim's largest town and stays below a hold capital."
    }
   },
   "drop": {
@@ -2097,7 +2101,9 @@
   "agent-20261203T025032",
   "agent-20261203T025509",
   "agent-20261203T030007",
-  "agent-20261203T030450"
+  "agent-20261203T030450",
+  "agent-20261203T040750",
+  "agent-20261203T040935"
  ],
  "wholesale": {
   "offset": 470.0,
