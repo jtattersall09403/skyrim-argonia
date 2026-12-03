@@ -1,0 +1,25 @@
+{"id": "helstrom.00EEAS9D1THHVV7EZ3G0A3WJ7T", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F51", "removed": true}
+{"id": "helstrom.13RQEYBYHC70YSCNZWM5DFT4VH", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F62", "removed": true}
+{"id": "helstrom.47W7M4FKK7SBBY4QT3RCF2YKMQ", "src": "Here There Be Monsters - Curse of Cipactli.esp:05950C", "removed": true}
+{"id": "helstrom.4AF3BCVH2WKB504E0P5042THG1", "src": "Here There Be Monsters - Curse of Cipactli.esp:05950A", "removed": true}
+{"id": "helstrom.4FTGZN9CNQQD20VD0YVSB597XZ", "edid": null, "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6", "kind": "door", "pos": [-172, 100, 4], "rot": [0, 0, 5.2359877], "scale": 1, "layer": "place", "flags": ["persistent"], "src": "Here There Be Monsters - Curse of Cipactli.esp:029F4D", "door": {"to_space": "exterior", "to_ref": "helstrom.RPOUTSITHISHUT", "to_pos": [-68787.0, 68050.0, 200.0], "to_rot": [0.0, 0.0, 0.0], "flags": "0"}, "seat": {"mode": "free"}}
+{"id": "helstrom.4G8QH0G64D1Q15788V1S4TWH1B", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F52", "removed": true}
+{"id": "helstrom.5FK831PAQJEYR9P7FVKMPAQ3C1", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F56", "removed": true}
+{"id": "helstrom.7JDM2EGGVKBKNJEF1A8831XBR0", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F5E", "removed": true}
+{"id": "helstrom.9AYPTGHBP3BTVFP2CWNGKKP5PE", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F59", "removed": true}
+{"id": "helstrom.BZ8W3VV1E755900QFCD5BT7T9B", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F50", "removed": true}
+{"id": "helstrom.CTTE3C5CX1TG8P4T8PNPV24Z0Y", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F60", "removed": true}
+{"id": "helstrom.D3NRXX8PM952YV477VGJ1WWV25", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F53", "removed": true}
+{"id": "helstrom.E1F1D5065JNMPHY77187EK2E3Q", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F58", "removed": true}
+{"id": "helstrom.J1TYX7ZNYNSEA4796C2QSWS987", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F5F", "removed": true}
+{"id": "helstrom.P1YVNSFEZJXMY806AM3TVJMSAS", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F4F", "removed": true}
+{"id": "helstrom.PFHQ2TW6YK0WP3SG7R29M1A2A0", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F5C", "removed": true}
+{"id": "helstrom.QVPV1ZAPY6A4P9FGX077M89EW9", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F55", "removed": true}
+{"id": "helstrom.SXEHXPVTFQE2VT4N0TQX9HWHF1", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F5B", "removed": true}
+{"id": "helstrom.TRHW0303THW5NRA9JZB3ZWZGF2", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F4E", "removed": true}
+{"id": "helstrom.V8ZK28YW4JC4FAZFVGY382E3XG", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F5D", "removed": true}
+{"id": "helstrom.W0Q38A94R3BSF0QEKMEQGBQ1B3", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F57", "removed": true}
+{"id": "helstrom.XN7P0XJVBPY1F4CZYVRJQVTS3S", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F54", "removed": true}
+{"id": "helstrom.ZEGSYVBN1BJSMG7ZB3W13XFFQ9", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F61", "removed": true}
+{"id": "helstrom.ZF790RWHSXYECAAW1PTZR90XE2", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F64", "removed": true}
+{"id": "helstrom.ZFTPB32KVYXQ8SP1Z92KADWSM1", "src": "Here There Be Monsters - Curse of Cipactli.esp:029F63", "removed": true}
