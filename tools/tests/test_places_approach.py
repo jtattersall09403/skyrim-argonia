@@ -114,6 +114,25 @@ def test_landmark_hidden_from_every_station_and_inside_fails_a4_but_one_station_
     assert any("first view inside" in g for g in A.faults("t", ctx, sight=True))
 
 
+def test_a_glimpse_of_the_landmark_is_not_a_reveal_a_fifth_of_it_is():
+    F = flat_field()
+    j = int((-5000 - F.y0) // SF.CELL)
+    F.under[:, j] = 0.0       # a screen of trunks up to 700: only the landmark's points above it are in sight
+    F.top[:, j] = 700.0
+    eye = (0, -20000, 120)
+    glimpse = [[0, 1000, 2000]] + [[0, 1000, 400]] * 9                # one point of ten over the screen
+    assert F.seen_any(eye, glimpse) and F.seen_share(eye, glimpse) < A.SEEN_SHARE
+    ctx = base_ctx(file=designed(), paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(20, 100),
+                   people=[{"role": "guard", "work": {"pos": [0, 0]}}], field=flat_field(wall_at=-10 * M),
+                   landmark_points={"pyramid": [[0, 60 * M, 3000]] + [[0, 60 * M, 600]] * 9})
+    ctx["field"].under[:, int((-10 * M - ctx["field"].y0) // SF.CELL)] = 0.0
+    ctx["field"].top[:, int((-10 * M - ctx["field"].y0) // SF.CELL)] = 700.0
+    got = A.faults("t", ctx, sight=True)
+    assert any(g.startswith("A4 landmark") and "any station" in g and "10% of it is in sight" in g for g in got)
+    ctx["landmark_points"] = {"pyramid": [[0, 60 * M, 3000]] * 3 + [[0, 60 * M, 600]] * 7}   # three in ten: a reveal
+    assert not any("any station" in g for g in A.faults("t", ctx, sight=True))
+
+
 def test_first_seen_finds_the_far_sighting():
     F = flat_field()
     route = [[0, 0], [0, -25000]]
