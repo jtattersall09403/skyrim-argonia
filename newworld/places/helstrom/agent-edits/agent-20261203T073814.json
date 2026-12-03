@@ -1,0 +1,72 @@
+{
+ "save_id": "agent-20261203T073814",
+ "place_id": "helstrom",
+ "name": "totems at the landing and the root landing",
+ "at": "2026-12-03T07:38:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.ROOTLANDINGTOTEM",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -69130.0,
+     52790.0,
+     150.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.03
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a carved totem at the rootworm's drop-off, so this way in is marked as the others are (totems, banners, a lamp)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T07:38:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGTOTEM",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -62930.0,
+     47640.0,
+     157.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.059
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a carved totem on the landing's pier by its banner pole, so this way in is marked as the others are (totems, banners, a lamp)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T07:38:14Z"
+  }
+ ]
+}
