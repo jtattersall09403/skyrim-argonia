@@ -25,7 +25,6 @@ people, a ref added live and changed again, a copied source ref put back as the 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import os
@@ -90,6 +89,7 @@ def plan_rooms(pid: str, pdir: Path, rooms: list[str], base: dict, out: Path) ->
     mine = [m for m in B.PROBLEMS if any(s in m for s in rooms)]
     for m in mine:
         print(f"{pid}: {m}")
+    fresh = same_ids(fresh, base)
     door_fks = {r["fk"] for r in fresh["refs"] if r["space"] == "exterior"}
     keep = [r for r in base["refs"] if r["space"] not in rooms and r["fk"] not in door_fks]
     new = [r for r in fresh["refs"] if r["space"] in rooms or r["fk"] in door_fks]
@@ -105,6 +105,36 @@ def plan_rooms(pid: str, pdir: Path, rooms: list[str], base: dict, out: Path) ->
     plan["stock"] = st
     plan["notes"] = [f"bench: rooms {', '.join(rooms)} planned again and spliced"]
     return plan
+
+
+def same_ids(fresh: dict, base: dict) -> dict:
+    """The room plan's form ids made the base plan's: a ref or room the base holds keeps the base's id, and a key the
+    place's form ids do not list yet (a bench never writes them) takes an id above every id of the base, so no two
+    records of the spliced plan share one."""
+    import re
+    by_id = {r["id"]: r["fk"] for r in base["refs"] if r.get("id")}
+    by_space = {I["space"]: I["fk"] for I in base["interiors"]}
+    held = set(re.findall(r'"(ArgoniaNWPlaces\.esp:[0-9A-F]{6})"', json.dumps(base)))
+    top = max((int(k.rsplit(":", 1)[1], 16) for k in held), default=0)
+    m: dict[str, str] = {}
+    for r in fresh["refs"]:
+        if r.get("id") in by_id:
+            m[r["fk"]] = by_id[r["id"]]
+    for I in fresh["interiors"]:
+        if I["space"] in by_space:
+            m[I["fk"]] = by_space[I["space"]]
+    taken = held | set(m.values())
+    def fk(mt):
+        k = mt.group(1)
+        if k not in m:
+            if k in taken:   # the same id given to another record by the base: a new one
+                nonlocal top
+                top += 1
+                m[k] = f"{B.PLUGIN}:{top:06X}"
+            else:
+                m[k] = k
+        return f'"{m[k]}"'
+    return json.loads(re.sub(r'"(ArgoniaNWPlaces\.esp:[0-9A-F]{6})"', fk, json.dumps(fresh)))
 
 
 def build(pid: str, rooms: list[str], tree: str | None) -> int:
@@ -129,7 +159,8 @@ def build(pid: str, rooms: list[str], tree: str | None) -> int:
         for m in B.PROBLEMS:
             print(f"{pid}: {m}")
     t_plan = time.time() - t0
-    B.atomic_json(shard / "plan.json", plan)
+    nxt = shard / "plan.next.json"   # the plan the game will hold only once its plugin is written
+    B.atomic_json(nxt, plan)
     from tools.places import variant
     others = [str(B.OUT / "shards" / p / "plan.json") for p in variant.game_places(B.PLACES)
               if p != pid and (B.OUT / "shards" / p / "plan.json").exists()]
@@ -139,7 +170,8 @@ def build(pid: str, rooms: list[str], tree: str | None) -> int:
     B.atomic_json(esp.parent / "items.json", smithing.records())
     (esp.parent / "bench.json").unlink(missing_ok=True)   # the stamp is written only by the build that made the output
     t1 = time.time()
-    B.tool("write", str(esp), str(B.WORLD_ESM), *sorted(others + [str(shard / "plan.json")]))
+    B.tool("write", str(esp), str(B.WORLD_ESM), *sorted(others + [str(nxt)]))
+    os.replace(nxt, shard / "plan.json")
     stamp = {"bench": True, "place": pid, "rooms": rooms, "how": how, "tree": str(root), "commit": tree_commit(root),
              "esp_sha256": B.sha256(esp), "plan_s": round(t_plan, 1), "write_s": round(time.time() - t1, 1),
              "total_s": round(time.time() - t0, 1), "made": time.strftime("%Y-%m-%dT%H:%M:%S")}

@@ -37,6 +37,14 @@ game_cell() {   # the cell the player stands in, by editor id, from the last sti
   local j; j=$(ls -t "$HOME"/.argonia/state/ingame-check/*.json 2>/dev/null | head -1) || return 0
   [ -n "$j" ] && "$py" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; c=(s.get("cell") or "").split(" ")[0]; print(c if s.get("inside") else "")' "$j"
 }
+# the console is typed into as the game has it: open (a start leaves it so at the main menu) or closed (hand.ps1
+# -Console opens it itself; a ~ before an open console closes it and the letters reach the game as keys)
+console_open() { "$py" -c 'import json,sys; print(1 if (json.load(open(sys.argv[1])).get("state") or {}).get("console") else "")' "${1%.jpg}.json"; }
+enter_cell() {
+  local s; s=$("$hand" bench-look -Settle "${1:-1}" 2>/dev/null | tail -1)
+  if [ -n "$(console_open "$s")" ]; then "$hand" bench-coc -Type "coc $coc" -Settle 0.5 >/dev/null; "$hand" bench-enter -Keys ENTER -Settle 3 >/dev/null
+  else "$hand" bench-coc -Console "coc $coc" -Settle 3 >/dev/null; fi
+}
 load_order() {   # the game's load order as it numbers forms: {plugin: [index, light]}, from Plugins.txt and headers
   "$run" ps '$g="C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data"; $names=@("Skyrim.esm","Update.esm","Dawnguard.esm","HearthFires.esm","Dragonborn.esm"); if (Test-Path "$g\..\Skyrim.ccc") { $names += @(Get-Content "$g\..\Skyrim.ccc" | ? { Test-Path "$g\$_" }) }; $names += @(Get-Content "$env:LOCALAPPDATA\Skyrim Special Edition\Plugins.txt" | ? { $_ -like "[*]*" } | % { $_.Substring(1) }); $seen=@{}; $rows=@(); foreach ($n in $names) { if ($seen[$n.ToLower()] -or -not (Test-Path "$g\$n")) { continue }; $seen[$n.ToLower()]=1; $fs=[IO.File]::OpenRead("$g\$n"); $b=New-Object byte[] 12; [void]$fs.Read($b,0,12); $fs.Close(); $f=[BitConverter]::ToUInt32($b, 8); $rows += ,@($n, (($f -band 1) -or $n -match "\.es[ml]$"), (($f -band 0x200) -or $n -match "\.esl$")) }; $o=[ordered]@{}; $i=0; $l=0; foreach ($r in @($rows | ? { $_[1] }) + @($rows | ? { -not $_[1] })) { if ($r[2]) { $o[$r[0]]=@($l,$true); $l++ } else { $o[$r[0]]=@($i,$false); $i++ } }; $o | ConvertTo-Json -Compress' \
     | tr -d '\r' > "$state/loadorder.json"
@@ -73,7 +81,7 @@ if [ $mode = reload ]; then
   "$run" ps 'Copy-Item C:\argonia\bench\ArgoniaNWPlaces.esp "C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data\ArgoniaNWPlaces.esp" -Force; Set-Content C:\argonia\stack-state\bench C:\argonia\bench\ArgoniaNWPlaces.esp' >/dev/null
   step swap
   "$hand" bench-hlp -Console 'hlp ArgoniaNWPlaces' -Settle 5 >/dev/null; step hlp
-  "$hand" bench-coc -Console "coc $coc" -Settle 5 >/dev/null
+  enter_cell 1
 else
   "$run" ps 'Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue' >/dev/null
   "$here/hand_plugin.sh" >/dev/null
@@ -84,7 +92,7 @@ else
   echo "$out" | grep -E "bench:|MAIN-MENU OK|data loaded|POPUP|CRASH" || true
   echo "$out" | grep -q "MAIN-MENU OK" || { echo "bench: the game did not reach the main menu" >&2; exit 1; }
   step launch
-  "$hand" bench-coc -Console "coc $coc" -Settle 3 >/dev/null
+  enter_cell 20   # the main menu takes the console once it has faded in
 fi
 still=$("$hand" bench-ready -Cmd 'view=first' -Wait | tail -1); step enter-and-still
 places bench "$place" "${treearg[@]}" --snapshot "out/places/bench/shards/$place/plan.json" >/dev/null
