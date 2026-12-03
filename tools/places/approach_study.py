@@ -25,6 +25,7 @@ import argparse
 import base64
 import json
 import math
+import os
 import re
 import sys
 from collections import Counter
@@ -103,10 +104,10 @@ def extract(name: str) -> None:
     cx = (np.mean([c[0] for c in cells]) + 0.5) * CELL
     cy = (np.mean([c[1] for c in cells]) + 0.5) * CELL
     X.run(dict(first, bundle_id=f"study.{n}.ext", location="", areas=[{"x": cx, "y": cy, "r": AREA_R}],
-               terrain=True))
+               terrain=True, navmesh=True))
     if city:
         X.run(dict(first, bundle_id=f"study.{n}.city", worldspace=city, location="",
-                   areas=[{"x": cx, "y": cy, "r": AREA_R}], terrain=True), force=True)
+                   areas=[{"x": cx, "y": cy, "r": AREA_R}], terrain=True, navmesh=True), force=True)
 
 
 # ---------- the road raster ----------
@@ -207,6 +208,265 @@ def routes_out(G, frame, start, length_u: float, field=None, min_sep_deg: float 
     return out
 
 
+# ---------- the walk on the navmesh ----------
+
+RAISED = 64.0   # a navmesh triangle this far over the land is a made way: a bridge, a boardwalk, an arch, a stair
+
+
+def nav_graph(bundle: str, space: str, land) -> dict:
+    """The space's navmesh as one graph of triangles: each triangle's middle (x, y, z), whether it stands over the land
+    (a bridge or a deck), and its neighbours, within its mesh and across meshes by the mesh's edge links (a triangle's
+    flag bits 1, 2, 4 mark its edges 0-1, 1-2, 2-0 as links to another mesh)."""
+    f = Path(Bundle(bundle).dir) / "spaces" / space / "navmesh.jsonl"
+    mids, raised, nbr, index = [], [], [], {}
+    meshes = [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
+    for m in meshes:
+        V = np.asarray(m["verts"], float)
+        for t, tri in enumerate(m["tris"]):
+            index[(m["id"], t)] = len(mids)
+            c = V[list(tri[:3])].mean(0)
+            mids.append(c)
+            g = land(c[0], c[1])
+            raised.append(bool(g is not None and c[2] - g > RAISED))
+            nbr.append([])
+    for m in meshes:
+        for t, (tri, ed) in enumerate(zip(m["tris"], m["tri_edges"])):
+            a = index[(m["id"], t)]
+            for k in range(3):
+                e = ed[k]
+                if e is None or e < 0 or e == 0xFFFF:
+                    continue
+                if tri[3] & (1 << k):
+                    if e < len(m["edge_links"]):
+                        lk = m["edge_links"][e]
+                        b = index.get((lk["mesh"], lk["tri"]))
+                        if b is not None:
+                            nbr[a].append(b)
+                            nbr[b].append(a)
+                elif e < len(m["tris"]):
+                    nbr[a].append(index[(m["id"], e)])
+    return {"mid": np.asarray(mids, float).reshape(-1, 3), "raised": np.asarray(raised, bool), "nbr": nbr}
+
+
+def nav_routes(N: dict, G, frame, start, length_u: float, min_sep_deg: float = 50.0) -> list[list[list[float]]]:
+    """Each way leaving start walked on the navmesh, as a polyline of (x, y, z) from start outward: the cheapest walk
+    where painted road and raised walkways (bridges, boardwalks, the arch) are cheap and other ground dear, to each
+    road or walkway triangle about length_u out in a distinct direction."""
+    import heapq
+    mid, raised, nbr = N["mid"], N["raised"], N["nbr"]
+    if not len(mid):
+        return []
+    x0, y0, step = frame
+
+    def roadness(i):
+        if raised[i]:
+            return 1.0
+        a, b = int(round((mid[i][0] - x0) / step)), int(round((mid[i][1] - y0) / step))
+        return float(G[a, b]) if 0 <= a < G.shape[0] and 0 <= b < G.shape[1] else 0.0
+    d2 = np.hypot(mid[:, 0] - start[0], mid[:, 1] - start[1]) + np.abs(mid[:, 2] - (start[2] if len(start) > 2 else mid[:, 2])) * 0.5
+    s0 = int(np.argmin(d2))
+    dist, walked, prev = {s0: 0.0}, {s0: 0.0}, {}
+    h = [(0.0, s0)]
+    while h:
+        d, i = heapq.heappop(h)
+        if d > dist.get(i, 1e18) or walked[i] > length_u * 1.6:
+            continue
+        for j in nbr[i]:
+            run = float(np.linalg.norm(mid[j] - mid[i]))
+            nd = d + run * (1 + 5 * (1 - min(1.0, roadness(j) * 2)))
+            if nd < dist.get(j, 1e18):
+                dist[j], walked[j], prev[j] = nd, walked[i] + run, i
+                heapq.heappush(h, (nd, j))
+    far = sorted((dist[k], k) for k, w in walked.items() if abs(w - length_u) < 400 and roadness(k) >= 0.3)
+    picked, out = [], []
+    sx, sy = mid[s0][0], mid[s0][1]
+    for _, k in far:
+        ang = math.degrees(math.atan2(mid[k][1] - sy, mid[k][0] - sx))
+        if any(abs((ang - a + 180) % 360 - 180) < min_sep_deg for a in picked):
+            continue
+        picked.append(ang)
+        pts, c = [], k
+        while c in prev:
+            pts.append([round(float(v)) for v in mid[c]])
+            c = prev[c]
+        pts.append([round(float(v)) for v in mid[s0]])
+        pts.reverse()
+        thin = [pts[0]]
+        for q in pts[1:]:   # one point every few metres, so the line keeps its bends without every triangle
+            if math.dist(q[:2], thin[-1][:2]) >= 3 * M:
+                thin.append(q)
+        out.append(thin if thin[-1] == pts[-1] else thin + [pts[-1]])
+    return out
+
+
+# ---------- sound: the music a region, a location or a city's world plays, read from Skyrim.esm's bytes ----------
+
+def esm_sound(path: Path | None = None) -> dict:
+    """{"regions": {key: {edid, music, sounds: [descriptor keys]}}, "music": {key: edid}, "worlds": {edid: music edid},
+    "locations": {edid: music edid}, "edid": {key: edid}} read straight from Skyrim.esm's records (REGN's RDAT 7 with
+    RDMO and RDSA, MUSC, WRLD's ZNAM, LCTN's NAM1)."""
+    import struct
+    import zlib
+    if path is None:
+        path = Path(os.environ.get("ARGONIA_GAME_ROOT", Path.home() / "games/skyrimse")) / "Data" / "Skyrim.esm"
+    data = path.read_bytes()
+
+    def subs(body):
+        out, i, big = [], 0, None
+        while i + 6 <= len(body):
+            sg, n = body[i:i + 4].decode("ascii", "replace"), struct.unpack_from("<H", body, i + 4)[0]
+            if sg == "XXXX":
+                big = struct.unpack_from("<I", body, i + 6)[0]
+                i += 6 + n
+                continue
+            if big is not None:
+                n, big = big, None
+            out.append((sg, body[i + 6:i + 6 + n]))
+            i += 6 + n
+        return out
+    key = lambda v: f"Skyrim.esm:{v & 0xFFFFFF:06X}"
+    want = {b"REGN", b"MUSC", b"WRLD", b"LCTN", b"SOUN", b"SNDR"}
+    hs = struct.unpack_from("<I", data, 4)[0]
+    off, raw = 24 + hs, {}
+    while off < len(data):
+        sig, size = data[off:off + 4], struct.unpack_from("<I", data, off + 4)[0]
+        if sig == b"GRUP":
+            gt = struct.unpack_from("<i", data, off + 12)[0]
+            if gt == 0 and data[off + 8:off + 12] not in want:
+                off += size
+                continue
+            if gt != 0:   # a world's cells and its children: not read
+                off += size
+                continue
+            off += 24
+            continue
+        if sig in want:
+            flags, fid = struct.unpack_from("<II", data, off + 8)
+            body = data[off + 24:off + 24 + size]
+            if flags & 0x40000:
+                body = zlib.decompress(body[4:])
+            raw[fid] = (sig.decode(), subs(body))
+        off += 24 + size
+    out = {"regions": {}, "music": {}, "worlds": {}, "locations": {}, "edid": {}}
+    for fid, (sig, ss) in raw.items():
+        d = dict(ss)
+        e = d.get("EDID", b"").split(b"\0")[0].decode("latin-1")
+        out["edid"][key(fid)] = e
+        if sig == "MUSC":
+            out["music"][key(fid)] = e
+    for fid, (sig, ss) in raw.items():
+        d = dict(ss)
+        e = out["edid"][key(fid)]
+        if sig == "REGN":
+            mus, snd, cur = None, [], None
+            for a, b in ss:
+                if a == "RDAT":
+                    cur = struct.unpack_from("<I", b)[0]
+                elif a == "RDMO" and cur == 7:
+                    mus = out["edid"].get(key(struct.unpack_from("<I", b)[0]))
+                elif a == "RDSA" and cur == 7:
+                    snd += [out["edid"].get(key(struct.unpack_from("<I", b, i)[0])) for i in range(0, len(b), 12)]
+            out["regions"][key(fid)] = {"edid": e, "music": mus, "sounds": [x for x in snd if x]}
+        elif sig == "WRLD" and "ZNAM" in d:
+            out["worlds"][e] = out["edid"].get(key(struct.unpack_from("<I", d["ZNAM"])[0]))
+        elif sig == "LCTN" and "NAM1" in d:
+            out["locations"][e] = out["edid"].get(key(struct.unpack_from("<I", d["NAM1"])[0]))
+    return out
+
+
+def sound_at(name: str, res: dict, snd: dict) -> dict:
+    """What the walker hears on the way in: each station's regions with music or sound (the cell's own regions), where
+    the place's own music region begins, the location's and the city world's music, and the sound markers within 60 m
+    of the threshold."""
+    n, kind, ws, loc, city, _ = BY[name]
+    b = Bundle(f"study.{n}.ext")
+    T = b.space("exterior").terrain
+    regs = {k: c.get("regions") or [] for k, c in T.cells.items()}
+
+    def heard(x, y):
+        rs = [snd["regions"].get(k) or {} for k in regs.get((int(x // CELL), int(y // CELL)), [])]
+        return sorted({r["edid"] for r in rs if r.get("music") or r.get("sounds")})
+    thr = res["threshold"]
+    out = {"location_music": snd["locations"].get(loc), "city_world_music": snd["worlds"].get(city) if city else None,
+           "threshold_regions": heard(*thr[:2]), "ways": []}
+    for R in res["routes"]:
+        route = R["route"][::-1]   # threshold first
+        st = {}
+        for m in (400, 300, 150, 60, 20, 0):
+            if m * M <= SF.length(route) + 1:
+                st[m] = heard(*SF.along(route, m * M))
+        own = set(out["threshold_regions"]) - set(st.get(max(st), []))
+        begins = None
+        if own:
+            s = 0.0
+            while s <= SF.length(route):
+                if own & set(heard(*SF.along(route, s))):
+                    begins = round(s / M)
+                s += 10 * M
+        out["ways"].append({"regions_by_station": st, "own_regions": sorted(own), "own_heard_from_m": begins})
+    pieces, _ = rows(b, "exterior")
+    bases = b.bases
+    out["sound_markers_60m"] = sorted(
+        (round(math.dist(p["pos"][:2], thr[:2]) / M), (bases.get(p["base"]) or {}).get("edid"))
+        for p in pieces if live(p) and (bases.get(p["base"]) or {}).get("type") == "SoundMarker" and math.dist(p["pos"][:2], thr[:2]) < 60 * M)
+    return out
+
+
+# ---------- what a town gives the walker: chosen as a designer would, per town, then measured ----------
+
+SMOKE = ("chimney smoke", r"^FXSmokeChimney")
+TOWN_GIVEN = {   # (what the walker is given, its base edids): the town's own marks, not only its tallest roof
+    "riverwood": [("the mill and its wheel", r"^FarmLumbermill01"), ("the Sleeping Giant inn", r"^FarmInn01$"),
+                  ("the bridge over the White River", r"^Bridge01$"), SMOKE],
+    "falkreath": [("the graveyard", r"^RTGravestone"), ("the lumber mill", r"^FarmLumbermill01"),
+                  ("Dead Man's Drink inn", r"^FarmInn01$"), ("the Jarl's longhouse", r"^FarmLonghouse01$"), SMOKE],
+    "morthal": [("the burned house", r"Destroyed"), ("the mill", r"^FarmLumbermill01"), ("the bridge", r"^Bridge01$"), SMOKE],
+    "ivarstead": [("the lumber mill's wheel", r"^FarmLumbermill01"), ("the Vilemyr Inn", r"^FarmInn01$"),
+                  ("the bridge", r"^Bridge01"), ("the ruined house", r"Destroyed"), SMOKE],
+    "dawnstar": [("the mine", r"MineEntrance"), ("the ships and the wreck at the shore", r"^Ship(wreck|RowBoat|Wood)"),
+                 ("the Windpeak Inn", r"^FarmInn01"), SMOKE],
+    "rorikstead": [("the Frostfruit Inn", r"^FarmInn01$"), ("its sign", r"^SignFrostfruitInn"),
+                   ("the fields", r"^TreeFlora(Cabbage|Potato|Wheat)"), SMOKE],
+}
+
+
+def given_points(pieces, pat: str, centre, r: float) -> list:
+    """Points to sight on the things a town gives (their upper part from the real mesh, else a spot over their foot)."""
+    from tools.places import shape
+    pts = []
+    for p in pieces:
+        if not re.search(pat, p.get("bedid") or "") or math.dist(p["pos"][:2], centre[:2]) > r:
+            continue
+        S = shape.posed(p) if p.get("model") else None
+        if S is not None and S.occ.any():
+            ii, jj = np.nonzero(S.top >= S.lo[2] + 0.5 * (S.hi[2] - S.lo[2]))
+            wx, wy = S.cell_xy(ii, jj)
+            q = [[float(x), float(y), float(S.top[i, j]) - 8] for x, y, i, j in zip(wx, wy, ii, jj)]
+            pts += q[:: max(1, len(q) // 6)]
+        else:
+            pts.append([p["pos"][0], p["pos"][1], p["pos"][2] + (300 if "smoke" in pat.lower() else 60)])
+    return pts
+
+
+ROLES = [("guard", r"guard|soldier|imperial|stormcloak"), ("carriage driver", r"carriage|driver"),
+         ("stable hand", r"stable|horse"), ("farmer", r"farm|field|worker|miller|lumber"), ("child", r"child|kid")]
+
+
+def role_of(edid: str) -> str:
+    return next((r for r, pat in ROLES if re.search(pat, edid, re.I)), "person")
+
+
+def life_on(route, actors, ename) -> list:
+    """The approach's own life: each person placed within 25 m of the way, 0 to 400 m out: (metres out, role, who)."""
+    out = []
+    for p in actors:
+        d, s_ = dist_to_route(p["pos"], route[::-1])   # measured from the threshold out
+        if d < FLANK and s_ < ROUTE_M * M:
+            e = ename(p)
+            out.append((round(s_ / M), role_of(e), e))
+    return sorted(out)
+
+
 # ---------- measuring ----------
 
 def rows(b: Bundle, space: str) -> tuple[list[dict], dict]:
@@ -258,6 +518,12 @@ def landmark(pieces, centre, hint: str, r: float):
     return best, pts
 
 
+def live(p) -> bool:
+    """A reference there in an ordinary game: not initially disabled, not waiting on an enable parent (the civil war's
+    sieges, quests' later stages)."""
+    return "initially_disabled" not in (p.get("flags") or []) and not p.get("enable_parent")
+
+
 def measure(name: str) -> dict:
     n, kind, ws, loc, city, hint = BY[name]
     b = Bundle(f"study.{n}.ext")
@@ -284,7 +550,8 @@ def measure(name: str) -> dict:
     lm, lpts = landmark(pieces, start, hint, (300 if city else 150) * M)
     field = SF.Field.build([p for p in pieces if p["k"] not in ("actor", "marker", "door") and p.get("kind") not in ("plant", "marker", "actor")],
                            T, box, skip=lambda p: lm is not None and p["id"] == lm["id"])
-    routes = routes_out(G, frame, start, ROUTE_M * M, field)
+    N = nav_graph(f"study.{n}.ext", "exterior", lambda x, y: field.ground(x, y))
+    routes = nav_routes(N, G, frame, start, ROUTE_M * M) if len(N["mid"]) else routes_out(G, frame, start, ROUTE_M * M, field)
     out = {"name": n, "kind": kind, "walled": bool(city), "threshold": [round(v) for v in start[:3]], "routes": [], "landmark": lm and {"id": lm["id"], "model": lm["model"]}}
     if marker:
         rz = marker["rot"][2] if marker.get("rot") else 0
@@ -292,7 +559,7 @@ def measure(name: str) -> dict:
         face = (math.pi / 2 - rz)   # the game's heading is clockwise from north
         out["marker"] = {"edid": marker.get("edid"), "from_threshold_m": round(math.dist(marker["pos"][:2], start[:2]) / M, 1),
                          "faces_threshold_deg": round(abs((math.degrees(face - to) + 180) % 360 - 180))}
-    actors = [p for p in pieces if p.get("kind") == "actor"]
+    actors = [p for p in pieces if p.get("kind") == "actor" and live(p)]
     def ename(p):
         return (npcs.get(p["base"]) or {}).get("edid") or ""
     out["guards_within_40m"] = sum(1 for p in actors if "guard" in ename(p).lower() and math.dist(p["pos"][:2], start[:2]) < 40 * M)
@@ -308,7 +575,9 @@ def measure(name: str) -> dict:
                     edge = s_
             route = cut_from(route, edge)
         Lr = SF.length(route)
-        R = {"route": [[round(q[0]), round(q[1])] for q in route], "length_m": round(Lr / M), "stations": {}, "flank": {}, "first_building_m": None, "first_signpost_m": None}
+        R = {"route": [[round(v) for v in q[:3]] for q in route], "walked_on": "navmesh" if len(N["mid"]) else "land",
+             "raised_m": round(sum(math.dist(a[:2], b[:2]) for a, b in zip(route, route[1:])
+                                   if len(a) > 2 and a[2] - field.ground(a[0], a[1]) > RAISED) / M), "length_m": round(Lr / M), "stations": {}, "flank": {}, "first_building_m": None, "first_signpost_m": None}
         bands = [(0, 20), (20, 60), (60, 150), (150, 300), (300, 400)]
         for p in pieces:
             if p["k"] in ("marker", "plant", "tree", "rock", "clutter", "other") and p["k"] != "actor":
@@ -329,16 +598,26 @@ def measure(name: str) -> dict:
             if st * M > Lr:
                 continue
             x, y = SF.along(route, st * M)
-            eye = (x, y, field.ground(x, y) + SF.EYE)
+            near = min(route, key=lambda q: math.dist(q[:2], (x, y)))   # the walked surface (a bridge's deck) or the land
+            eye = (x, y, max(field.ground(x, y), near[2] if len(near) > 2 else -1e9) + SF.EYE)
             R["stations"][st] = {"landmark_seen": bool(lpts) and field.seen_any(eye, lpts),
                                  "rise_m": round((field.ground(x, y) - field.ground(start[0], start[1])) / M, 1)}
         R["landmark_first_seen_m"] = round(SF.first_seen(field, route, lpts) / M) if lpts else None
+        R["given_first_seen_m"] = {}
+        for label, pat in TOWN_GIVEN.get(n, []):
+            gp = given_points(pieces, pat, start, 250 * M)
+            R["given_first_seen_m"][label] = round(SF.first_seen(field, route, gp) / M) if gp else "absent"
+        R["life"] = life_on(route, actors, ename)
         # the last straight before the threshold: how far in from the threshold the route keeps within 15 degrees
         R["last_straight_m"] = round(last_straight(route) / M)
         R["flank"] = {k: dict(v) for k, v in R["flank"].items()}
         out["routes"].append(R)
     if city:
         out["inside"] = inside(name, gate)
+    try:
+        out["sound"] = sound_at(name, out, esm_sound())
+    except OSError as e:   # no game data on this machine: the rest stands
+        out["sound"] = {"error": str(e)}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{n}.json").write_text(json.dumps(out, indent=1, default=str))
     return out
@@ -349,11 +628,12 @@ def cut_from(route, s: float) -> list:
     if s <= 0:
         return route
     x, y = SF.along(route, s)
-    acc, out = 0.0, [[x, y]]
+    near = min(route, key=lambda q: math.dist(q[:2], (x, y)))
+    acc, out = 0.0, [[x, y] + list(near[2:3])]
     for a, b in zip(route, route[1:]):
         acc += math.dist(a[:2], b[:2])
         if acc > s:
-            out.append(list(b[:2]))
+            out.append(list(b))
     return out
 
 
