@@ -102,3 +102,17 @@ def test_a_source_view_draws_what_an_ordinary_game_starts_with():
             {"id": "peace", "enable_parent": {"ref": "siege", "flags": "SetEnableStateToOppositeOfParent"}},
             {"id": "wall", "flags": []}]
     assert [r["id"] for r in starts_enabled(refs)] == ["peace", "wall"]
+
+
+def test_a_water_route_stands_on_the_water_not_its_bed():
+    from tools.places.look import verbs
+
+    class G:
+        def water(self, x, y):
+            return 100.0
+
+        def height(self, x, y):
+            return -300.0 if x < 50 else 400.0
+    assert verbs.on_water(G(), [0.0, 0.0]) == [0.0, 0.0, 140.0]
+    assert verbs.on_water(G(), [80.0, 0.0]) == [80.0, 0.0]
+    assert verbs.on_water(None, [1.0, 2.0]) == [1.0, 2.0]
