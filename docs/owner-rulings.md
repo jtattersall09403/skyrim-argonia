@@ -2005,3 +2005,14 @@ The lead's decision, replacing the loop of deliver, deploy, walk, repeat:
   not be made to work by a walk, each named with the reason.
 - The tick asks of the loop itself: minutes of machine per fault found and per fault closed, what waited on what,
   and what was looked at twice.
+
+## 2026-12-03: windows, inside and out
+
+The owner, in session: "with interiors and exteriors don't forget about windows!"
+
+- A building's outside and its room agree on windows: where the outside shows a window or an opening, the room has
+  one on that wall, and a room's window has its opening outside.
+- A room's daylight has a cause the player can see: a window, a smoke hole, a door. As Skyrim does it, a room's
+  window is a lit pane in the wall, not the sky let in.
+- A house without a single opening is judged: a dwelling wants a window or a smoke hole unless its kind (a mud dome,
+  a root cave) honestly has none.

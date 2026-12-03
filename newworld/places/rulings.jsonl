@@ -13,3 +13,4 @@
 {"id": "bedrolls-by-intent", "words": "Bedrolls are placed intentionally, at a hut's side, never loose beside a Hist or clipping a tent.", "source": "#118 items 2, 17, 2026-12-02", "touches": ["bedroll", "bed"]}
 {"id": "no-plain-single-colour-surfaces", "words": "I strongly do not like the plain orange, and would not like a plain single colour of any colour.", "source": "owner in session on the Stew Pot seen in the game, 2026-12-03", "touches": ["wall", "glaze", "ceramic", "plaster", "shell", "room", "interior"]}
 {"id": "door-out-says-argonia", "words": "Inner doors should just say Argonia (for situations where skyrim's say Skyrim).", "source": "owner in session, 2026-12-03", "touches": ["door", "room", "world name"]}
+{"id": "windows-inside-and-out", "words": "with interiors and exteriors don't forget about windows!", "source": "owner in session, 2026-12-03", "touches": ["window", "room", "interior", "house", "shell", "light"]}
