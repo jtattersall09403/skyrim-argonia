@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T085241",
+ "place_id": "helstrom",
+ "name": "skull sunk",
+ "at": "2026-12-03T08:52:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SKULLSWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -72964.96,
+     68689.57,
+     630.0
+    ],
+    "rot": [
+     0,
+     0,
+     10.71918
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -72964.96,
+     68689.57,
+     527.638
+    ],
+    "rot": [
+     0,
+     0,
+     10.71918
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T08:52:41Z"
+  }
+ ]
+}
