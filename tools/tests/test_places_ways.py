@@ -112,9 +112,9 @@ def test_a_door_way_runs_from_its_arrival_to_the_nearest_walk():
     assert ids(ways.blockers(f, [piece("box", "test/ways/crate.nif", 500, 400)], Flat())) == ["box"]
 
 
-def test_the_time_log_is_not_a_change_the_pictures_miss(tmp_path):
-    """The look daemon warns when the place files differ from the committed ones its pictures draw; the time log
-    written by every verb during a pass is drawn by nothing, so it never raises the warning."""
+def test_the_time_log_is_not_a_change_of_the_place_files(tmp_path):
+    """A still's caption names working files when the place files differ from their commit; the time log written by
+    every verb during a pass is no place file, so it never does."""
     import subprocess
     from tools.places.look.daemon import uncommitted
     pdir = tmp_path / "pl"

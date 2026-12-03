@@ -217,7 +217,8 @@ Before a place goes to the owner (the bar in `place-system`):
 ## The machine
 
 The first call starts the daemon (its own studio server and a headless browser), which leaves after 15 minutes
-idle (`look stop`, with no place, ends it). The pictures draw the committed place files and the numbers the working
-tree: commit the place files by path before you look (a call says so when they differ); the daemon reloads by itself
-when the place files change. Each checkout has its own daemon, session and port. Every call is logged to
+idle (`look stop`, with no place, ends it). The pictures and the numbers both draw the place's working files with
+the session's strokes on them, so the loop is edit, look, and commit only what you keep; each still's caption and
+each answer's `drew_from` say which (`commit <sha>`, or `working files (uncommitted changes) on <sha>`). The daemon
+reloads by itself when the place files change. Each checkout has its own daemon, session and port. Every call is logged to
 `out/places/look/<tree>/session.log`.

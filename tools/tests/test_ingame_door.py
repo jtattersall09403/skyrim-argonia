@@ -19,3 +19,16 @@ def test_points_and_turn(tmp_path):
 
 def test_hand_sh_dispatches_door():
     assert 'exec "$(dirname "$0")/door.sh"' in Path(__file__).parents[1].joinpath("ingame/hand.sh").read_text()
+
+
+def test_aims_at_a_mid_origin_doors_middle(tmp_path, monkeypatch):
+    """A thatch hut door's origin is mid-height: the look point is its middle, not 90 over its origin (its lintel)."""
+    monkeypatch.setattr(door_points.door_reach, "bases", lambda: {"K:HUT": {"type": "DOOR", "bounds": [[-53, -14, -75], [56, 12, 73]]}})
+    sp = tmp_path / "spaces"
+    (sp / "exterior").mkdir(parents=True)
+    (sp / "Room").mkdir()
+    (sp / "exterior" / "refs.jsonl").write_text(json.dumps(
+        {"id": "X:HUTDOOR", "base": "K:HUT", "scale": 1.0, "pos": [0, 0, 1275],
+         "door": {"arrival": [70, 0, 1195], "to_space": "Room", "to_ref": "Src:1C1CE0"}}) + "\n")
+    (sp / "Room" / "refs.jsonl").write_text(json.dumps({"id": "R1", "src": "Src:1C1CE0", "pos": [5, 6, 0]}) + "\n")
+    assert door_points.points(sp, "HUTDOOR") == "70,0,1195 0,0,1274 5,6"

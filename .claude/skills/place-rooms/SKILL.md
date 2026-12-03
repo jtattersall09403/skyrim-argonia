@@ -153,7 +153,9 @@ A room that cannot be made to fit takes another carried room (Each household its
 A room is a cell, and its cell carries settings the player feels at once:
 
 - **Light.** The cell's lighting template and its own ambient, directional light and fog. A carried room keeps its
-  source's (the build copies the cell). A room added from another source keeps its own source's. A room grown new
+  source's (the build copies the cell), but never the sky: the build clears ShowSky, UseSkyLighting and the sky
+  region of every room, since a carried hut's thatch and gaps let the sun and a sky hole in, unless its `space.json` says
+  `"sky": true` (a roofless ruin, as the Labyrinthian maze). A room added from another source keeps its own source's. A room grown new
   takes the template of a source room of the same kind and light (a lit house, a dark cave, a ruin) from what we
   hold, never none and never one colour for ambient and fog alike: Skyrim's own interiors use one house template
   for most homes and a cave or a ruin template for dungeons, with directional light low (median 80 of 255 in the
@@ -171,7 +173,10 @@ A room is a cell, and its cell carries settings the player feels at once:
 
 ## Look inside
 
-Every room is looked at before hand-over (`place-look`, Inside a room): `look <place> in <room> overview`, `probe
+Every room is looked at before hand-over (`place-look`, Inside a room): `look <place> in <room> overview`, its
+arrival still `look <place> in <room> overview --arrival door` (or `--arrival <door id>` for another way in: stood
+on the arrival's point and heading, the eye 135 over the feet and pitched 8 degrees down, as a player first sees
+the room; every room's arrival is taken this one way), `probe
 --all` (an opening onto the void is closed with the kit's own piece), `interiors <place> check --space <room>`
 (its `outside` lists a thing laid past the room's own walls and floors, in the void), `playwalk --rooms`.
 

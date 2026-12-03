@@ -18,7 +18,10 @@ MIN_SEEN = 0.35       # under this share of its subject is seen (visible and in 
 MIN_FILL = 0.03       # the subject fills under this share of the frame and some other piece fills more than it
 LENS = 0.5            # one piece other than the subject covers over this share of the frame
 NEAR = 200.0          # a piece other than the subject within this many units of the camera ...
-NEAR_SHARE = 0.04     # ... covers over this share of the frame (a leaf, a sail, a post across the lens)
+NEAR_SHARE = 0.04     # ... covers over this share of the frame's centre (its middle third each way: a leaf, a sail,
+                      # a post across the lens), so furniture and a small room's side walls at the frame's edge pass
+CLOSE = 64.0          # a piece within this many units of the camera ...
+CLOSE_SHARE = 0.3     # ... covering over this share of the whole frame buries the lens wherever it lies
 ON_SUBJECT = 1.5      # the camera stands inside its subject's box or on it (up to this many eye heights over its top)
 # `seen` counts the subject's pixels at the id pass's own resolution (at most 768 wide) against the subject drawn
 # alone at that resolution in the same frame (plus its part outside the frame from a wider pass): occlusion by thin
@@ -276,6 +279,12 @@ def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict 
     n = float(w * h)
     vals, counts = np.unique(ids, return_counts=True)
     by: dict[str, int] = {}
+    mid: dict[str, int] = {}   # each piece's pixels in the frame's centre, its middle third each way
+    cv, cc = np.unique(ids[h // 3: h - h // 3, w // 3: w - w // 3], return_counts=True)
+    nm = float(max(1, (h - 2 * (h // 3)) * (w - 2 * (w // 3))))
+    for v, c in zip(cv.tolist(), cc.tolist()):
+        if v >= id0 and v - id0 < len(table):
+            mid[table[v - id0][0]] = c
     land = water = sky = helper = 0
     subj = 0
     for v, c in zip(vals.tolist(), counts.tolist()):
@@ -332,10 +341,15 @@ def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict 
         o = res["occluders"][0]
         why.append(f"{o['edid'] or o['piece']} ({o['kind']}) covers {o['share']:.0%} of the lens")
     elif near:
-        close = [(rid, c) for rid, c in by.items() if c / n > NEAR_SHARE and near.get(rid, 1e9) < NEAR]
+        close = [(rid, c) for rid, c in by.items() if near.get(rid, 1e9) < NEAR
+                 and (mid.get(rid, 0) / nm > NEAR_SHARE or (near[rid] < CLOSE and c / n > CLOSE_SHARE))]
         if close:
             rid, c = max(close, key=lambda kv: kv[1])
-            why.append(f"{(names.get(rid) or {}).get('edid') or rid} lies {near[rid]:.0f} u from the lens and covers {c / n:.0%} of it")
+            what = (names.get(rid) or {}).get('edid') or rid
+            if mid.get(rid, 0) / nm > NEAR_SHARE:
+                why.append(f"{what} lies {near[rid]:.0f} u from the lens and covers {mid[rid] / nm:.0%} of the frame's centre")
+            else:
+                why.append(f"{what} lies {near[rid]:.0f} u from the lens and covers {c / n:.0%} of it")
     if subject and total and subj / n < MIN_FILL and occ and occ[0][1] > subj:
         o = res["occluders"][0]
         why.append(f"the subject fills {subj / n:.1%} of the frame and {o['edid'] or o['piece']} fills more ({o['share']:.0%})")

@@ -241,6 +241,9 @@ static class Write
                 // a room's public flag as the plan sets it (a home or shop private, an inn or barracks public), as Skyrim's towns
                 if (I.TryGetProperty("public", out var pub) && pub.ValueKind is JsonValueKind.True or JsonValueKind.False)
                     cell.Flags = pub.GetBoolean() ? cell.Flags | Cell.Flag.PublicArea : cell.Flags & ~Cell.Flag.PublicArea;
+                // the room's sky as the plan sets it: false (every room unless its space says true) clears the source's
+                // ShowSky and UseSkyLighting and its sky region, so no sun, leaf shadow or sky hole comes into a room
+                Sky(cell, I.TryGetProperty("sky", out var sky) && sky.ValueKind == JsonValueKind.True);
                 // its Lock List (XILL) as the plan sets it: a form list of the actor bases whose leaving or sleeping relocks
                 // the room's owned doors (Skyrim.esm's WhiterunBelethorsGoodsFormList, RiverwoodAlvorsHouseLockList);
                 // a copied room keeps no source list
@@ -666,6 +669,32 @@ static class Write
         }
         navOf[navKey] = (pid, raw);
         return true;
+    }
+
+    /// A room's sky: without it the cell shows no sky and takes no light from it (Skyrim.esm: UseSkyLighting on one
+    /// interior of 590, the open-roofed Labyrinthian maze), and keeps no region's sky and weather.
+    public static void Sky(Cell cell, bool sky)
+    {
+        if (sky) return;
+        cell.Flags &= ~(Cell.Flag.ShowSky | Cell.Flag.UseSkyLighting);
+        cell.SkyAndWeatherFromRegion.Clear();
+    }
+
+    /// `skytest`: Sky on cells made in memory: false clears both flags and the sky region, true keeps them.
+    public static int SkyTest()
+    {
+        Cell Make()
+        {
+            var c = new Cell(new FormKey(ModKey.FromFileName("Places.esp"), 0x801), C.Rel)
+                { Flags = Cell.Flag.IsInteriorCell | Cell.Flag.PublicArea | Cell.Flag.ShowSky | Cell.Flag.UseSkyLighting };
+            c.SkyAndWeatherFromRegion.SetTo(new FormKey(ModKey.FromFileName("Skyrim.esm"), 0x123));
+            return c;
+        }
+        var off = Make(); Sky(off, false);
+        var on = Make(); Sky(on, true);
+        Console.WriteLine(JsonSerializer.Serialize(new { off = off.Flags.ToString(), off_region = off.SkyAndWeatherFromRegion.IsNull,
+                                                          on = on.Flags.ToString(), on_region = on.SkyAndWeatherFromRegion.IsNull }));
+        return 0;
     }
 
     /// `navtest`: ClaimNav on keys and bytes made up in memory.
