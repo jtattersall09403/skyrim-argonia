@@ -1,0 +1,9 @@
+{
+ "space_id": "HR37WeaversHall",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothWindmillhouse",
+ "name": "The Weavers' Hall",
+ "door_from": "helstrom.CSQRG2ANC6DDW2S7SPG3EKJ4ZN",
+ "parent": "exterior",
+ "room": "King of the Murkmire.esp:864CA2",
+ "added": true
+}
