@@ -276,6 +276,14 @@
      "outpost-m11-m63.LOOK021PLACE"
     ],
     "why": "the weir's two log walks meet end to end over the middle of the creek, the end of one laid over the end of the other as King of the Murkmire lays its log walks, so the walk along the weir top has no gap; seen from above beyond the bend (165021709-0028)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.LOOK084PLACE",
+     "outpost-m11-m63.LOOK083PLACE"
+    ],
+    "why": "the far lantern post's own light hangs at its lantern, inside the post's mesh box; a light has no body (as the land-end post's light)"
    }
   ],
   "owing_chest": {
