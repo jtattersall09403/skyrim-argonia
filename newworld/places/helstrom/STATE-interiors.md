@@ -21,6 +21,14 @@
 - Surfaces: glaze in 23 (22% teal), 25 (26% yellow), HR01 23, HR02 30, HR06 30, HR10 37, LevyPost 17, Council 29,
   Wardens 29, .4 17, .7 23, .9 20, .12 28, .16 27, .17 22; stone in .11 (25%) and the Council House (6%).
 
+- 18 again (studio inspection, 2026-12-03 15:30): candles off the fowl plate, the leaning plank, a chime, rings
+  left on the removed post, sack, barrel out of the side doorway; back room facing out; work spots RP18320/RP18321.
+  Handed to the bench at HEAD. The inner door is a load door to helstrom.RPOUTSTEWPOT, which the Helstrom agent owes.
+- 23 faced in blackwood plank walls; square panels by the alcove (its opening kept); two half-finished boards
+  leaning on the east wall. Looks and the inspector's reading still owed.
+- Loop per room (lead): studio views, checks, an inspector's reading, cures, then the bench. Facing by hand, wall
+  by wall; a script only measures planes.
+
 ## Next
 - Stew Pot: views from the bench's list, tiles, then tell the lead. Then 23 (carved boards and leaning panels),
   25 (reed and mat panels), each glazed room faced by its trade; then the Gate's five and on.
