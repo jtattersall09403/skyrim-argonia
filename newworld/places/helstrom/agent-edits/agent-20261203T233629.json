@@ -1,0 +1,770 @@
+{
+ "save_id": "agent-20261203T233629",
+ "place_id": "helstrom",
+ "name": "settled: StewPot",
+ "at": "2026-12-03T23:36:29Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:01AC3B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6456.268,
+     -3448.568,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6476.268,
+     -3448.568,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:01AC84",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6244.571,
+     -3073.284,
+     5823.927
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.63,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6244.571,
+     -3073.284,
+     5816.757
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.63,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:036052",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7971.936,
+     -3921.137,
+     5839.914
+    ],
+    "rot": [
+     0,
+     0,
+     0.7999996
+    ],
+    "scale": 0.8,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7970.406,
+     -3917.437,
+     5840.244
+    ],
+    "rot": [
+     0,
+     0,
+     0.7999996
+    ],
+    "scale": 0.8,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:0360AB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6916.869,
+     -4004.041,
+     5867.941
+    ],
+    "rot": [
+     0,
+     0,
+     4.7831883
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6916.869,
+     -4004.041,
+     5866.251
+    ],
+    "rot": [
+     0,
+     0,
+     4.7831883
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:0360AE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7108.085,
+     -4001.835,
+     5867.941
+    ],
+    "rot": [
+     0,
+     0,
+     0.9
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7108.085,
+     -4001.835,
+     5867.211
+    ],
+    "rot": [
+     0,
+     0,
+     0.9
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:03614C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6527.906,
+     -3089.959,
+     5909.399
+    ],
+    "rot": [
+     0,
+     0,
+     4.683188
+    ],
+    "scale": 0.94,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6527.906,
+     -3089.959,
+     5908.459
+    ],
+    "rot": [
+     0,
+     0,
+     4.683188
+    ],
+    "scale": 0.94,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:03614D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6599.573,
+     -3089.376,
+     5909.399
+    ],
+    "rot": [
+     0,
+     0,
+     3.2831912
+    ],
+    "scale": 0.94,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6599.573,
+     -3089.376,
+     5908.449
+    ],
+    "rot": [
+     0,
+     0,
+     3.2831912
+    ],
+    "scale": 0.94,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18150",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7714.0,
+     -3798.0,
+     5841.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7714.0,
+     -3798.0,
+     5839.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18154",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6683.0,
+     -3418.0,
+     5918.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6683.0,
+     -3418.0,
+     5917.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18155",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6683.0,
+     -3418.0,
+     5920.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61087
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6683.0,
+     -3418.0,
+     5921.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61087
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18156",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6690.0,
+     -3378.0,
+     5918.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6690.0,
+     -3378.0,
+     5840.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18157",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6676.0,
+     -3368.0,
+     5919.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6676.0,
+     -3368.0,
+     5840.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18195",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7455.0,
+     -3645.0,
+     5910.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7455.0,
+     -3645.0,
+     5909.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18196",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7455.0,
+     -3645.0,
+     5917.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7440.86,
+     -3630.86,
+     5909.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18197",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7455.0,
+     -3645.0,
+     5924.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7448.33,
+     -3654.98,
+     5909.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18198",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7428.0,
+     -3660.0,
+     5911.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7428.0,
+     -3660.0,
+     5907.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18267",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7120.0,
+     -4112.0,
+     5910.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7125.66,
+     -4106.34,
+     5902.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.RP18315",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6650.0,
+     -3950.0,
+     5868.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6650.0,
+     -3950.0,
+     5860.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-03T23:36:29Z"
+  }
+ ]
+}
