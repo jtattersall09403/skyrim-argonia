@@ -1,0 +1,75 @@
+{
+ "save_id": "agent-20261203T030007",
+ "place_id": "jal-veesa",
+ "name": "R33: the Hist kneel set on the platform deck by the prayer, off the ramp",
+ "at": "2026-12-03T03:00:07Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK086PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK086PLACE",
+    "base": "Skyrim.esm:0E8E4E",
+    "kind": "furniture",
+    "pos": [
+     -88890.0,
+     174100.0,
+     1217.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 100.0
+    },
+    "why": "a kneel on the Hist's platform facing the sick tree, where the treeminder and the anxious come to ask after it (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:00:07Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK088PLACE",
+    "base": "Skyrim.esm:0E8E4E",
+    "kind": "furniture",
+    "pos": [
+     -89040.0,
+     174040.0,
+     1217.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75959
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a kneel on the Hist's platform deck facing the sick tree, beside the standing prayer, where the treeminder and the anxious ask after it (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:00:07Z"
+  }
+ ]
+}
