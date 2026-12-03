@@ -322,6 +322,21 @@ its keywords (`GetInCurrentLoc`, `LocationHasKeyword`); the "cleared" state of a
 (Bethesda's `RiverwoodSleepingGiantInnLocation`, parent `RiverwoodLocation`, `LocTypeInn`) is the next step when a
 quest or a service needs one room told apart.
 
+### A door's name
+
+A load door's prompt names its destination. Into an interior it is the room's name. Into an exterior it is the
+destination worldspace's name: a door out of a Riverwood room reads "Skyrim" though Riverwood's cells carry
+`RiverwoodLocation`, so the engine does not read the location; a door out of a Whiterun room reads "Whiterun" because
+Whiterun is its own worldspace, `WhiterunWorld`. Skyrim.esm never sends a door into a named exterior cell (ArgoniaPlugin
+`doornamestudy`: 0 of 458 doors into Tamriel's exterior, 0 of every walled world's), so a cell name on the outside is not
+Bethesda's way and is unproven. Our cities are cells of the one mainland worldspace, so our SKSE plugin
+`ArgoniaDoorNames` gives the city's door its name: after the engine writes a door's text, a door into an exterior cell
+of our world (editor id `Argonia...`) whose location, or a parent of it, carries `LocTypeCity` reads that location's
+name in the world's place ("Open Helstrom"); every other door, a town's, a village's, reads the world's name, as
+Riverwood's reads "Skyrim". The rule is data: a place whose record's kind is city gets `LocTypeCity` (above), and only
+that. Proved by `skse/ArgoniaDoorNames/tests` (the rule) and one in-game reading per deploy; shipped in the stack's
+`argonia-skse` row (`infra/gpu-box/skse_build.sh pack`).
+
 ## How record terms map to blocks
 
 The compiler maps every record term to the form's blocks, and refuses each term outside them, in

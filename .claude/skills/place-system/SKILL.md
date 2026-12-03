@@ -30,7 +30,9 @@ record or asset content into a place file.
 - **The place's character is the brief for every layer**: the record's `idea`, `conflict` and `arrival` notes,
   written at `place-plan` step 1 (`docs/design/town-character.md`). People, routines, rooms, dressing, stock, story
   and talk are each made against them.
-- **The drafter** makes the judgement calls: the source, how much of its ground to bring, the transform, every
+- **The lead designs a city** as a place in a game (`place-design`): what each building is for, who works it, when
+  it is open. A town's or village's design is the drafter's, read by the lead before rooms are made.
+- **The drafter** makes the judgement calls: the source, its grade, how much of its ground to bring, the transform, every
   adaptation, where an added building stands, people's spots, quest spots, what is accepted after looking.
 - **The tools** lay the baseline, carry what works, measure and check. Their checks are the floor, never the finish.
 - **Hand placement is authoritative** for every later tool (`place-change`).
@@ -50,9 +52,10 @@ once, never handed back. The draft check and the build's `rulings` check fail on
 | Step | What | Skill |
 |---|---|---|
 | 1 | The place's record: what it is, what it promises, its danger | `place-research` |
-| 2 | Read the record as the brief; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); choose the source against it; pin it; write `draft.plan` | `place-plan` |
+| 2 | Read the record as the brief; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); choose the source against it and grade it (good, fair, poor), sizing the adaptation to the grade; pin it; write `draft.plan` | `place-plan` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
-| 4 | Adapt to the record: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
+| 3a | The settlement's design, sized to its kind and the source's grade: quarters, a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building | `place-design` |
+| 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
 | 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
 | 6 | A town's ways in (each road, landing, travel stop and the arrival designed as a sequence of views to the heart, by town-approaches.md), its streets, lanes and squares; the walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | People on the source's furniture: beds, work spots, sleep, guards, services, the law | `place-routines` |
@@ -61,6 +64,7 @@ once, never handed back. The draft check and the build's `rulings` check fail on
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the eighteen checks, the promises check green | `place-check` |
+| 11a | Walked in the game by an agent, the place's tree laid by the bench (no deploy in the loop): each way in, each front, each door and room, stills read by an inspector; each fault a row with the spot it was seen from, back to the drafter, re-checked by one still there; each fault class given an earlier check; the deploy last, then one whole walk of every place; only what an agent cannot judge goes to the owner | `place-walk` |
 | 12 | Who each person is (names, households), after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |
 | 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written as soon as the place's people and their spots are committed (a place is never silent while it waits on a finalise), and by the finalise chain's `talk` step for anyone still without lines | `talk-write` |
@@ -74,7 +78,9 @@ Which skill for a common job:
 
 | Job | Open |
 |---|---|
-| A first draft | `place-plan`, then 3 to 11 in order |
+| A first draft | `place-plan`, then 3 to 11a in order |
+| What each building is for; a shut shell; a trade with no building | `place-design` |
+| A fault seen in the game: grass on a street, a fallen sign, a dark room, a door's text | `place-walk` (where it goes back) |
 | Moving, sinking or deleting a structure | `place-look` (the hands, `look commit`); what counts as a structure is in `place-site` |
 | A post or leg short of our ground | `place-site` (mounds, sinks) |
 | A site that is unfit (margin band, too near a place, under water, steep) | `place-plan` (`site`), then `place-site` (`shift`) |
@@ -110,8 +116,9 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
 - **Question every capture.** Ask whether it shows its subject (out of frame, behind a crown, the camera inside a
   solid); a failed capture is retaken. Nothing is called missing or broken until a `look probe` agrees. When
   something looks impossible, suspect the viewer first (`look truth`).
-- **No grass, no light in the viewer.** Bare ground, flat ground paint and slab-like terrain are not faults; light
-  is not judged, added or removed from what the viewer shows: a doubt about light goes to the owner's in-game check.
+- **What the studio cannot show, the game walk does.** Grass is judged on the `strip` sheets that draw it; light,
+  physics settling, music and door text are judged in the game on the place's walk (`place-walk`), never from a
+  studio still.
 - **Heavy steps once.** `draft check`, the build and `check` take minutes each and share the machine-wide lock: run
   them at the end, under `tooling/job_guard.sh`, after committing the place files by path.
 - **Fix the class, not the case.** When a tool misleads, blocks or cannot show what is needed, mend it with its test
@@ -150,15 +157,16 @@ with builds and checks run beside his editing:
    place has a spot a player finds and recognises (`place-story`).
 6. A place sharing its source with a place laid earlier passes `look <place> versus <other>` read whole (the same
    views of both on one sheet), confirming what its plan's `differs` fixed.
-7. The owner captures taken (each side at eye level, each structure the record names, each room a story needs).
-8. The final build and check come after the LAST edit of any kind to the place's files; `python3 -m tools.places
+7. The place walked in the game and a walk clean (`place-walk`), its sheet and the inspector's tables kept.
+8. The owner captures taken (each side at eye level, each structure the record names, each room a story needs).
+9. The final build and check come after the LAST edit of any kind to the place's files; `python3 -m tools.places
    handover <place_id>` says "built check current" (the consistency stage's rule, `edits/` aside).
-9. Every note the owner submitted is answered and closed (`notes done`), its change landed on main over his open
+10. Every note the owner submitted is answered and closed (`notes done`), its change landed on main over his open
    session: `handover` fails while one stays open past its answer time. Nothing waits for his Save or finalise,
    which are his alone.
-10. The place's people are not given lines at hand-over: their general lines are written by the finalise chain's
+11. The place's people are not given lines at hand-over: their general lines are written by the finalise chain's
    `talk` step once the owner finalises (`talk-write`), and quest lines when each quest is built.
-11. The hand-back names each structure added or swapped in the pass and, for each, the rulings rows it was held to
+12. The hand-back names each structure added or swapped in the pass and, for each, the rulings rows it was held to
    (`rulings <place> <its words>`), with how it meets each.
 
 ## Planner sessions: how the lead runs place work

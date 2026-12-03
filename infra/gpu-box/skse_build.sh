@@ -21,12 +21,13 @@ preset=${2:-windows-dev}
 case "$stage" in tools|build|all|pack) ;; *) sed -n '2,4p' "$0"; exit 2 ;; esac
 run="$here/run.sh"
 
-# pack: the built DLL (and the ini from the tree) fetched back as the tar stack.py lays, ~/.argonia/mods/built-argonia-skse.tar
+# pack: the built player DLLs, ArgoniaDodgeBuffer and ArgoniaDoorNames (and the ini from the tree) fetched back as the tar stack.py lays, ~/.argonia/mods/built-argonia-skse.tar
 # (reproducible: sorted, mtime 0, owner 0). Then: stack.py fetch --record --only argonia-skse (writes the row's sha256).
 if [ "$stage" = pack ]; then
   work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
   mkdir -p "$work/SKSE/Plugins" ~/.argonia/mods
   "$run" get "C:/argonia/skse/out/$preset/dist/SKSE/Plugins/ArgoniaDodgeBuffer.dll" "$work/SKSE/Plugins/ArgoniaDodgeBuffer.dll"
+  "$run" get "C:/argonia/skse/out/$preset/dist/SKSE/Plugins/ArgoniaDoorNames.dll" "$work/SKSE/Plugins/ArgoniaDoorNames.dll"
   cp "$repo/skse/ArgoniaDodgeBuffer/ArgoniaDodgeBuffer.ini" "$work/SKSE/Plugins/"
   tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf ~/.argonia/mods/built-argonia-skse.tar -C "$work" SKSE
   sha256sum ~/.argonia/mods/built-argonia-skse.tar

@@ -1,0 +1,87 @@
+---
+name: place-walk
+description: The agent's walk of a drafted place in the game, loaded from the place's tree by the bench, the loop that cures what only the game shows before the owner sees it - what the game shows that the studio cannot, the route planned from the place's files, the stills to take on each way in, at each building and through each door, stills read tile by tile by an inspector with no brief, faults sent back to the place's agent in the order a player meets them, each fault kept as a row with the spot it was seen from and re-checked by one still there, and the walk's honest tally. Use once a place's checks are green, and for every round of its fixes, until a walk is clean; and once more, whole, after the deploy.
+---
+
+# The walk in the game
+
+Step 11a of the place path ([place-system](../place-system/SKILL.md)). Before: the place's checks green
+(`place-check`). After: the deploy, one whole walk of every place, then the owner's check of what only a person can
+judge.
+
+## The loop
+
+The loop is per place and runs from a tree, with no deploy in it: the place's agent cures faults in its worktree;
+the walk agent lays that tree in the running game by the bench (`infra/gpu-box/bench_deploy.sh <place> --tree
+<worktree>`, then `--live` for each later change; agent-walks.md, The bench) and looks; an inspector reads the
+stills; the faults go back. The play machine is the scarce thing, so its time is batched: one launch serves every
+place that tree holds, and the walk agent never waits on a reader; readers work while it walks the next place. The
+deploy is the last step, for what needs the whole build (the far view, the compiled plugins, a new game from the
+start), and is followed by one whole walk of every place. The recipe for driving the game by
+hand, its rules and its tools is [agent-walks](../../../docs/design/agent-walks.md), read whole before a walk.
+
+## What only the game shows
+
+The studio is the place to build and to judge shape. The game adds what a studio still cannot stand in for, and a
+walk looks at each:
+
+- things fading in as the player nears them, and grass and ground cover as the game grows them from the ground's
+  textures (reeds on a street, grass through a doorway);
+- physics settling at cell load: a loose thing on a slope rolls, a sign whose model is not a fixed body falls;
+- light: the cell's template, sun and leaf shadows, a glow with no fixture, a dark room, and windows: each room's
+  windows against the building's outside, wall by wall, and daylight with no window to cause it;
+- the music that plays and whether it changes at a threshold;
+- the text a door, a sign or a person shows under the crosshair, and a door's lock and owner.
+
+## Plan the route
+
+Write the route down before the machine starts, from the place's files: `approaches.json` (every way in and its
+stations), the design's table of buildings (`place-design`), the rooms and their doors, the open items of the
+walk sheet. One loaded game serves the whole route; set the hour by console where an item is about the day.
+
+## The stills
+
+Each still is taken standing where a player stands, with `python3 -m tools.ingame.look <place> <from> <at>` (it
+waits for the game to settle and refuses a still that did not), or by hand with `tools/ingame/hand.sh`:
+
+1. **Each way in**: from 60 m out, a still every 20 m to the threshold and two steps past it, looking on along the
+   way.
+2. **Each building**: a still facing it from the street at eye height, its door and front in frame.
+3. **Each door**: `tools/ingame/hand.sh door <place> <door>` takes the five stills of a door used as a player uses it
+   (the door and its prompt; inside on arriving; turned round; the room's door back out; outside again).
+4. **Each room**: the cold look from three views (the door, the far corner, the hearth or counter close up), as
+   `place-look` (The cold look) says.
+
+A place is walked whole once, and whole again only before the owner sees it; between, a re-check is one still.
+
+A still counts only once settled and only if it shows its subject; a refused or failed capture is never evidence of
+anything and is retaken.
+
+## Reading them
+
+Every still is cut into six enlarged tiles (`python -m tools.ingame.tiles <still>`) and handed, with one line naming
+the kind of place and nothing else, to an `inspector` agent, which writes a table per tile: each thing, what it rests
+on or hangs from, its fault. The lead reads the inspector's tables against the tiles themselves: a fault the table
+missed or invented is named. The walk sheet (agent-walks.md, The walk sheet) holds one row per item with its stills
+and tables.
+
+## Faults back to the place
+
+A fault is a row: the still and tile, the thing, where it stands, and the spot and heading it was seen from. The
+rows go to the place's agent ordered by how soon a player meets them: the way in first, then the fronts on the main
+street, then each door, then each room. The agent mends each at its cause, by the skill that owns it (`place-check`,
+A failure). Its cure is checked by standing at the row's spot and heading again for one still, never by walking the
+place again. A fault ledger that keeps these rows is being built; until it lands, the rows live on the walk sheet.
+
+Each fault class the game showed that a record or the studio could have shown gets a check there (a test, a place
+check, the studio drawing what the game draws), named in the hand-back, so the machine is kept for what only the
+game can show.
+
+## The tally
+
+Keep it honestly on the walk sheet: machine minutes, minutes per fault found and per fault closed, stills taken and
+retaken, tool faults, what waited on what, and what was looked at twice. A place's walk stops
+at 45 minutes of machine time; what is left goes to the next round or, where the tools are the fault, to a tool lane.
+When walks stop settling items, the lead stops them and hands the remaining checks to the owner, said plainly.
+What goes to the owner is only what an agent cannot judge (how it feels to play, sound balance) or could not make
+work on a walk, each named with its reason.

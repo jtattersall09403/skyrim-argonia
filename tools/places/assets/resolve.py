@@ -10,7 +10,8 @@ the game's own `Data/*.bsa`. Paths are matched case-insensitively, as the game d
 Our derived folders (`~/.argonia/derived/<name>`, `ARGONIA_DERIVED`; decision 0014: files made on the machine from the
 player's own, such as tools/places/hist_states.py's sick and dead Hist textures) lie over every mod, as stack.ps1 lays
 `ours/derived-NewWorld/<name>` over the profile in game. A path under `textures/argonia/hist/` that is not there yet
-is made on first ask."""
+is made on first ask, as are the banners' textures and the still copies of models whose body falls
+(`meshes/argonia/still/`, tools/newart/still.py)."""
 from __future__ import annotations
 
 import json
@@ -26,6 +27,7 @@ PROFILE = "NewWorld"
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", HOME / ".argonia" / "derived"))
 MADE_ON_ASK = "textures\\argonia\\hist\\"
 BANNERS_ON_ASK = "textures\\argonia\\banners\\"
+STILL_ON_ASK = "meshes\\argonia\\still\\"
 
 
 def norm(path: str, root: str) -> str:
@@ -106,6 +108,10 @@ class Resolver:
         if key.startswith(BANNERS_ON_ASK):
             from tools.newart import banners
             if banners.ensure():
+                self._dirs.clear()
+        if key.startswith(STILL_ON_ASK):
+            from tools.newart import still
+            if still.ensure():
                 self._dirs.clear()
         for d in sorted(self.derived.iterdir()) if self.derived.is_dir() else []:
             f = self._find(d, key) if d.is_dir() else None

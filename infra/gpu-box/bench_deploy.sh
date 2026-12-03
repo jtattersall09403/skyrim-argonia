@@ -35,7 +35,19 @@ s=$("$run" streaming)
 case "$s" in idle|stopped) ;; *) echo "bench: the play machine is $s: refused (only idle or stopped)" >&2; exit 3 ;; esac
 treearg=(); [ -n "$tree" ] && treearg=(--tree "$tree")
 # the timelog of a place verb is never written for a bench (the place files may be another tree's, read only)
-places() { ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@"; }
+# A lane's place files are planned and written by that lane's own tools (its bases of our own, its writer), never by
+# this tree's against them: the place verbs run in the tree. Every worktree's out/ is the one shared out/, so the plugin
+# lands where this script reads it.
+places() {
+  # a tree older than the bench (no tools/places/bench.py) is built by this tree's tools, said once
+  if [ -n "$tree" ] && [ ! -f "$tree/tools/places/bench.py" ]; then
+    [ -n "${told_old:-}" ] || { echo "bench: $tree has no bench of its own (older than it): built by this tree's tools" >&2; told_old=1; }
+    ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@"
+  elif [ -n "$tree" ]; then
+    [ "$(readlink -f "$tree/out")" = "$(readlink -f "$repo/out")" ] || { echo "bench: $tree/out is not the shared out/" >&2; return 1; }
+    (cd "$tree" && ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@")
+  else ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@"; fi
+}
 game_cell() {   # the cell the player stands in, by editor id, from the last still's state line
   local j; j=$(ls -t "$HOME"/.argonia/state/ingame-check/*.json 2>/dev/null | head -1) || return 0
   [ -n "$j" ] && "$py" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; c=(s.get("cell") or "").split(" ")[0]; print(c if s.get("inside") else "")' "$j"
@@ -54,6 +66,7 @@ enter_cell() { clear_ui "${1:-0.5}"; "$hand" bench-coc -Console "coc $coc" -Wait
 look() {
   local note=""
   if [ -n "$tree" ] && [ -n "$(git -C "$tree" status --porcelain -- . 2>&1 | head -1)" ]; then note="TEST CHANGES IN THIS STILL: place files not committed ($tree)"; fi
+  if [ -f "$state/bench-world" ]; then note="${note:+$note; }far views: the far terrain (LOD) is the deployed world's, older than this world file"; fi
   "$py" -m tools.ingame.tiles "$1" ${note:+--note "$note"} >/dev/null
 }
 load_order() {   # the game's load order as it numbers forms: {plugin: [index, light]}, from Plugins.txt and headers
@@ -62,8 +75,13 @@ load_order() {   # the game's load order as it numbers forms: {plugin: [index, l
 }
 if [ $mode = restore ]; then
   "$run" up >/dev/null
-  "$run" ps 'Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue; Start-Sleep 3; & C:\argonia\infra\stack.ps1 on -World NewWorld | Select -Last 2' | tr -d '\r'
+  "$run" ps 'Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue; Start-Sleep 3; & C:\argonia\infra\stack.ps1 on -World NewWorld | Select -Last 3' | tr -d '\r'
+  # the proof: Data holds the deployed pair again, byte for byte (the owner's card starts a consistent game)
+  pair=$("$run" ps '$d="C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data"; foreach ($n in "ArgoniaNewWorld.esm","ArgoniaNWPlaces.esp") { if ((Get-FileHash "$d\$n").Hash -eq (Get-FileHash "C:\argonia\ours\newworld\$n").Hash) { "same $n" } else { "DIFFERS $n" } }' | tr -d '\r')
+  echo "$pair"
+  echo "$pair" | grep -q DIFFERS && { echo "bench: --restore did not lay the deployed pair back" >&2; exit 1; }
   rm -f "$state"/loaded/*
+  rm -f "$state/bench-world"
   step restore; exit 0
 fi
 [ "$s" = idle ] || "$run" up >/dev/null; step up
@@ -107,11 +125,28 @@ else
   "$run" put "$here/stack.ps1" "$here/hand.ps1" C:/argonia/infra/ >/dev/null
   "$run" ps 'Remove-Item C:\argonia\logs\hand-cmd.txt, C:\argonia\logs\hand-state.json -EA SilentlyContinue' >/dev/null
   step stage
-  out=$(DESKTOP_WAIT=600 "$run" desktop '$env:ARGONIA_KEEP = "1"; & C:\argonia\infra\stack.ps1 menu -World NewWorld -Hand -Bench C:\argonia\bench\ArgoniaNWPlaces.esp' | tr -d '\r')
-  echo "$out" | grep -E "bench:|MAIN-MENU OK|data loaded|POPUP|CRASH" || true
+  # the start enters the cell itself, as the deploy's start proof does (the console typed once the main menu has
+  # settled, the Survival Mode box answered No, the world proved by a save): a console line the hand plugin sends at
+  # the main menu is not taken, and the game stood at the menu through two three-minute waits
+  # the bench plugin is written against this tree's world file: when the deployed one differs, today's is laid with it
+  # for the session (sent to C:\argonia\bench once per change), and `--restore` (any `on`) lays the deployed pair back
+  bw=""
+  wesm=out/newworld/plugin/ArgoniaNewWorld.esm; wsha=$(sha256sum "$wesm" | cut -c1-64)
+  msha() { "$run" ps "(Get-FileHash '$1' -Algorithm SHA256 -EA SilentlyContinue).Hash" | tr -d '\r' | tr 'A-F' 'a-f' | tail -1; }
+  if [ "$(msha 'C:\argonia\ours\newworld\ArgoniaNewWorld.esm')" != "$wsha" ]; then
+    [ "$(msha 'C:\argonia\bench\ArgoniaNewWorld.esm')" = "$wsha" ] || "$run" put "$wesm" C:/argonia/bench/ArgoniaNewWorld.esm >/dev/null
+    bw=' -BenchWorld C:\argonia\bench\ArgoniaNewWorld.esm'; echo "bench: today's world file laid with the plugin (the deployed one differs; far LOD stale)"
+    echo "world $wsha" > "$state/bench-world"
+  else rm -f "$state/bench-world"; fi
+  step world
+  out=$(DESKTOP_WAIT=600 "$run" desktop '$env:ARGONIA_KEEP = "1"; & C:\argonia\infra\stack.ps1 menu -World NewWorld -Hand -Bench C:\argonia\bench\ArgoniaNWPlaces.esp'"$bw"' -Coc '"$coc" | tr -d '\r')
+  echo "$out" | grep -E "bench:|MAIN-MENU OK|STANDING|survival|data loaded|POPUP|CRASH|SAVE" || true
   echo "$out" | grep -q "MAIN-MENU OK" || { echo "bench: the game did not reach the main menu" >&2; exit 1; }
+  echo "$out" | grep -q "MAIN MENU still standing" && { echo "bench: the start's coc did not take (the game stands at the main menu): run the bench again" >&2; exit 1; }
+  echo "$out" | grep -q "SAVE HEADER" || echo "bench: the start made no save in the world (see the start proof's still)" >&2
   step launch
-  enter_cell 20   # the main menu takes the console once it has faded in
+  # god mode, once per started game (tgm toggles): a fall or a creature never ends the session in a reload
+  con bench-god 'tgm'
 fi
 still=$("$hand" bench-ready -Cmd 'view=first' -Wait | tail -1); step enter-and-still
 places bench "$place" "${treearg[@]}" --snapshot "out/places/bench/shards/$place/plan.json" >/dev/null

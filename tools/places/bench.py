@@ -55,12 +55,14 @@ def tree_commit(root: Path) -> str:
 
 # ---- build ----------------------------------------------------------------------------------------------------------
 
-def base_plan(pid: str) -> Path | None:
-    """The plan the game holds for this place: the last bench plan, else the checked build's."""
-    for p in (BENCH / "shards" / pid / "plan.json", B.OUT / "shards" / pid / "plan.json"):
-        if p.exists():
-            return p
-    return None
+def base_plan(pid: str, root: Path) -> Path | None:
+    """The plan the game holds for this place: the last bench plan when this same tree made it (the bench folder is
+    shared by every lane, so another tree's rows must never be spliced into this one's), else the checked build's."""
+    mine = BENCH / "shards" / pid
+    if (mine / "plan.json").exists() and (mine / "tree.txt").exists() and (mine / "tree.txt").read_text() == str(root):
+        return mine / "plan.json"
+    p = B.OUT / "shards" / pid / "plan.json"
+    return p if p.exists() else None
 
 
 def plan_rooms(pid: str, pdir: Path, rooms: list[str], base: dict, out: Path) -> dict | None:
@@ -148,7 +150,7 @@ def build(pid: str, rooms: list[str], tree: str | None) -> int:
     shard = BENCH / "shards" / pid
     shard.mkdir(parents=True, exist_ok=True)
     plan, how = None, "whole place, no navmesh"
-    bp = base_plan(pid) if rooms else None
+    bp = base_plan(pid, root) if rooms else None
     if bp is not None:
         plan = plan_rooms(pid, pdir, rooms, json.loads(bp.read_text()), BENCH)
         if plan is not None:
@@ -172,6 +174,7 @@ def build(pid: str, rooms: list[str], tree: str | None) -> int:
     t1 = time.time()
     B.tool("write", str(esp), str(B.WORLD_ESM), *sorted(others + [str(nxt)]))
     os.replace(nxt, shard / "plan.json")
+    (shard / "tree.txt").write_text(str(root))
     stamp = {"bench": True, "place": pid, "rooms": rooms, "how": how, "tree": str(root), "commit": tree_commit(root),
              "esp_sha256": B.sha256(esp), "plan_s": round(t_plan, 1), "write_s": round(time.time() - t1, 1),
              "total_s": round(time.time() - t0, 1), "made": time.strftime("%Y-%m-%dT%H:%M:%S")}

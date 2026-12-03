@@ -1939,3 +1939,80 @@ is it too buggy? If so you can stop it at some point and give me the remaining w
 - The lead judges at each session whether the walks are working (checks settled per hour, tool faults per session,
   stills that had to be retaken); when they bog down it stops them and posts the remaining checks to the owner.
 - A check only a person can judge (feel, sound balance, taste) still goes to him, said plainly as such.
+
+## 2026-12-03: a door out into the open world says "Argonia"
+
+The owner, in session, on the doors of Helstrom's rooms reading "Black Marsh (Argonia)": "Inner doors should just say
+Argonia (for situations where skyrim's say Skyrim)."
+
+- The mainland world's name is "Argonia" (`newworld/sources/worldspaces.json`, `NewWorld.cs`), so a door out of a room
+  in a place of the open world reads "Argonia", as a Riverwood door reads "Skyrim".
+- How Skyrim does it: a door out reads the name of the world it leads to. The five walled cities are worlds of their
+  own, so their doors read "Whiterun", "Solitude", "Markarth", "Riften", "Windhelm"; every town and village in the
+  open world reads "Skyrim". Our places stand in the open world, so they read "Argonia"; the isles read their own names.
+
+## 2026-12-03: a city's doors read the city's name; walks cover every place and every open check
+
+The owner, in session:
+
+- On the lead's claim that a Helstrom door could only read "Helstrom" if Helstrom were a walled world of its own:
+  "are you sure? Surely you can find some way to make it read Helstrom without this?" So a city's doors read the
+  city's name, by the cheapest sure way that is not a separate world; every other place's doors read "Argonia".
+- "Agents walks - have you done these for the other drafted places? Not just doing them for Helstrom right?" Agent
+  walks are done for every drafted place, not for the place in work alone.
+- The goal on #118 is the 55 points and also "the hand-driven agent walks for all of my outstanding checks as well
+  (and anything that needs checking as a result of the work you're doing on the 55 things), reporting any issues,
+  fixing, and looping until everything is complete."
+
+## 2026-12-03: what the walks teach goes into the place skills
+
+The owner, in session: "all of the feedback and improvements and fixes you figure out from doing all these walks
+should be used to improve the network/system of places building skills (can add more to it as well if sensible to
+do so) such that we maximise our chances of building future cities (and other place types) to a high standard first
+time, without having to go through tonnes of iterations like Helstrom has. Bear in mind that different cities may
+require different amounts of adaptation from the source place, Helstrom has required a *lot* as the source place
+wasn't very high quality, others may require relatively little."
+
+- Every fault class a walk finds, and its cure, is written into the place skill that owns it, as the clean recipe.
+- A new skill is added where no skill owns the work (the design of a city as a city in a game; the agent's walk of a
+  place in the game).
+- The recipes scale with the source: a place's plan judges its source's quality first and sizes the adaptation to it.
+
+## 2026-12-03: the walk loop is per place and does not wait for a deploy
+
+The owner, in session: "maybe we don't need to wait for deploy before doing a bunch of other checks too. I will leave
+with you to decide the most efficient approach. What I want is loops that use agent hand driven walks to test and
+iterate/fix things that would otherwise be my in game walks, as much as possible, and as efficiently as possible at
+every level (from the big picture set of things you're working on down to the micro level within a specific check).
+You decide, and monitor & improve proactively through the ticks. You can also give me some calls or checks at the
+end if they genuinely require me or you couldn't make work with the hand driven agent approach".
+
+The lead's decision, replacing the loop of deliver, deploy, walk, repeat:
+
+- **The loop is per place and runs from a tree.** A place's agent cures faults; the walk agent loads that tree onto
+  the play machine by the bench and looks; an inspector reads the stills; faults go back. No deploy stands between.
+- **The play machine is the one scarce thing,** so its time is queued and batched: one launch serves every place
+  that one tree holds; the walk agent never waits on a reader; readers work while it walks the next place.
+- **A fault is a row, and a re-check is one still.** Each fault is kept with the spot and heading it was seen from,
+  so its cure is checked by standing there again, never by walking the place again. A place is walked whole once,
+  and again whole only before the owner sees it.
+- **Each fault class is caught earlier next time.** Whatever the game showed that a record or the studio could have
+  shown gets a check there (a test, a place check, the studio drawing what the game draws), so the machine is kept
+  for what only the game can show.
+- **The deploy is the last step, not a step of the loop:** it is for what needs the whole build (the far view, the
+  compiled plugins, a new game from the start) and is followed by one whole walk of every place.
+- **What goes to the owner at the end** is only what an agent cannot judge (how something feels to play) or could
+  not be made to work by a walk, each named with the reason.
+- The tick asks of the loop itself: minutes of machine per fault found and per fault closed, what waited on what,
+  and what was looked at twice.
+
+## 2026-12-03: windows, inside and out
+
+The owner, in session: "with interiors and exteriors don't forget about windows!"
+
+- A building's outside and its room agree on windows: where the outside shows a window or an opening, the room has
+  one on that wall, and a room's window has its opening outside.
+- A room's daylight has a cause the player can see: a window, a smoke hole, a door. As Skyrim does it, a room's
+  window is a lit pane in the wall, not the sky let in.
+- A house without a single opening is judged: a dwelling wants a window or a smoke hole unless its kind (a mud dome,
+  a root cave) honestly has none.

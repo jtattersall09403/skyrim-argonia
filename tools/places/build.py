@@ -297,7 +297,7 @@ def place_key(pdir: Path, world_key: str) -> str:
 # the place's files no build step reads: the time log, the promise list (the checks read it: checked_files), the
 # owner's saves and notes (edits/), prose; and its form ids, which the build writes. The quest states are read: an
 # enable parent no state names is dropped (plan_spaces)
-NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "formids.json", "rulings.jsonl"}   # rulings.jsonl: read by the checks, never built
+NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "formids.json", "rulings.jsonl", "walk-faults.jsonl"}   # rulings.jsonl: read by the checks, never built; walk-faults.jsonl: the in-game walk's fault rows (tools/ingame/faults.py)
 
 
 def formids_part(name: str) -> bool:
@@ -1055,7 +1055,7 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
         interiors.append({"space": sid, "fk": ids(f"space:{sid}"), "edid": f"ANP_{sid}",
                           "name": sp.get("name") or src.get("name") or sid, "copy": {"plugin": plugin, "cell": src.get("fk")} if plugin else None,
                           "copy_of": sp.get("copy_of"), "room": sp.get("room"),
-                          "light": sp.get("light"), "owner": sp.get("owner"), "room_mesh": room and room["mesh"],
+                          "light": sp.get("light"), "sky": sp.get("sky") is True, "owner": sp.get("owner"), "room_mesh": room and room["mesh"],
                           "src_navmesh": list(dict.fromkeys(n["fk"] for n in src.get("navmesh", []))),
                           "src_plugins": src_plugins, "fk_of_src": fk_of_src})
         if isinstance(sp.get("cut"), dict) and sp["cut"].get("empty"):

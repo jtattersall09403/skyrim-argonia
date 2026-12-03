@@ -34,7 +34,8 @@ The command refuses unless `infra/gpu-box/run.sh streaming` says `idle` or `stop
 4. It enters the world. By default it types `coc <cell>` at the main menu, as the deploy's start check does. With
    `--new-game` it starts a real new game instead: New, then yes, then the race menu with Argonian chosen, then the
    name. A new game starts at the start place, in the cell ArgoniaNWStart.
-5. It closes the console and any menu the start left open.
+5. It closes the console and any menu the start left open, and turns on god mode (`tgm`), so that a fall or a
+   creature never ends the walk in a reload.
 6. It takes one still and prints its caption.
 
 The command only chains these existing actions. It drives no route and judges nothing.
@@ -78,7 +79,9 @@ game's state is written beside the still and burnt into a caption strip under it
   point and turns them. `-Wait` returns only after the game has finished loading and the player has stood still for
   a second.
 - **Look**: `python3 -m tools.ingame.look <place> <from> <at>` stands the player at one point, turns them towards
-  another point and takes a still. Take each look twice, from two angles.
+  another point and takes a still. A point with no height is stood on the place's own ground there (or the water's
+  top), never dropped from the sky. Put `--` before points that start with a minus sign. Take each look twice, from
+  two angles.
 - **Set the hour**: `-Cmd 'hour=22' -Wait` sets the game's hour. Wait about 20 seconds and take the still again,
   because the sky changes slowly.
 - **Try a door, a person, a sign or a bed as a player would**: walk up to it with short steps (`-Keys 'W:0.3'`), and
@@ -140,7 +143,9 @@ a card that finds a bench game running closes it first.
 2. Lay a bench plugin once: `infra/gpu-box/bench_deploy.sh <place> [--room <space> ...] [--tree <worktree>]
    [--coc <cell>]`. It plans only the named rooms (the whole place, without navmesh, when a room is new), swaps the
    plugin, starts the game with the hand plugin and enters the cell. A room's cell is `ANP_<space>`; the place's
-   marker is `ANW<Place>`. Rooms on a lane's branch are benched with `--tree` set to that lane's worktree.
+   marker is `ANW<Place>`. Rooms on a lane's branch are benched with `--tree` set to that lane's worktree; the
+   plugin is then planned and written by that worktree's own tools, so a base only the lane has added is known. The
+   start enters the cell itself, as the deploy's start proof does, and turns on god mode.
 3. For each change after that, `bench_deploy.sh <place> --live [--tree <worktree>]`. The hand plugin moves, turns,
    rescales, deletes, adds and swaps refs in the running game, then takes one still. It prints anything a live change
    cannot show: a new room, a door pair, a record's own fields such as a light's, land, navmesh, people, or a ref added
@@ -164,6 +169,7 @@ a card that finds a bench game running closes it first.
 - A `coc` from an interior straight to an exterior can stop the world from loading. Go through a door instead.
 - Placing the player by command can put them inside a mesh. The REFUSED line says so. Step out and take the still
   again.
-- A "Survival Mode?" box can appear after the first travel. Answer no.
+- A "Survival Mode?" box appears after the first travel from the main menu, and it closes the console. Answer No:
+  Tab moves the choice to No, then Enter. Enter alone answers Yes. The start's own proof does this before its save.
 - Leave the crash-prone steps for last: Helstrom (heavy), travel to the island worldspaces, and `coc` into an
   interior.
