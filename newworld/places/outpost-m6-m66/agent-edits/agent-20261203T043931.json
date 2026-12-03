@@ -1,0 +1,109 @@
+{
+ "save_id": "agent-20261203T043931",
+ "place_id": "outpost-m6-m66",
+ "name": "point sounds by use: embers at the fires, water lapping at the landing or boat, water through the weir, the barge's tavern bed (#118)",
+ "at": "2026-12-03T04:39:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK036PLACE",
+    "base": "Skyrim.esm:0355A4",
+    "kind": "sound",
+    "pos": [
+     -76300.0,
+     142480.0,
+     75.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "embers of the family's fire on the way in from the weir, where the fish turn",
+    "tier": "AGENT_INVENTED",
+    "radius": 450.0
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:39:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK037PLACE",
+    "base": "Skyrim.esm:0B73EB",
+    "kind": "sound",
+    "pos": [
+     -73568.0,
+     138980.0,
+     -20.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water through the woven weir across the creek below the camp",
+    "tier": "AGENT_INVENTED",
+    "radius": 1400.0
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T04:39:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK038PLACE",
+    "base": "Skyrim.esm:0DCE8A",
+    "kind": "sound",
+    "pos": [
+     -75000.0,
+     141600.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the creek lapping at the landing's bank under the waterside platform",
+    "tier": "AGENT_INVENTED",
+    "radius": 900.0
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T04:39:31Z"
+  }
+ ]
+}
