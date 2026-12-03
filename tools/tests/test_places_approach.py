@@ -1,4 +1,5 @@
 """The approach check (tools/places/approach.py) and the sight field it reads (tools/places/sightfield.py)."""
+import json
 import numpy as np
 
 from tools.places import approach as A
@@ -203,6 +204,16 @@ def test_music_starting_out_on_the_road_fails_a8_and_at_the_threshold_holds():
     assert MC.starts_m(near, designed()["ways"][0]["route"], [0, 0]) <= A.MUSIC_R
     got = A.faults("t", base_ctx(file=designed(), music_cells=near), sight=False)
     assert not any(g.startswith("A8 music") for g in got)
+    # the place's own building out on the road: its cell plays the music, and A8 judges the outline's start alone
+    route = designed()["ways"][0]["route"]
+    out = MC.cell_of(*route[0][:2])
+    if list(out) not in near:
+        ctx = base_ctx(file=designed(), music_cells=near + [list(out)])
+        ctx["refs"] = (ctx.get("refs") or []) + [{"kind": "building", "pos": [route[0][0], route[0][1], 0]}]
+        got = A.faults("t", ctx, sight=False)
+        assert not any(g.startswith("A8 music") for g in got), got
+        ctx["refs"] = ctx["refs"][:-1]   # with no building there, the same cell is music out on the road
+        assert any(g.startswith("A8 music") for g in A.faults("t", ctx, sight=False))
 
 
 def test_music_cells_hold_every_threshold_and_the_middle():
@@ -211,6 +222,21 @@ def test_music_cells_hold_every_threshold_and_the_middle():
     c = set(MC.from_thresholds(f))
     assert {MC.cell_of(-20000, 0), MC.cell_of(20000, 0), MC.cell_of(0, 20000), (0, 1)} <= c
     assert (0, -3) not in c
+
+
+def test_music_cells_add_every_cell_of_the_places_own_buildings_and_doors(tmp_path):
+    from tools.places import music_cells as MC
+    f = {"heart": [0, 0], "ways": [{"threshold": [-20000, 0]}, {"threshold": [20000, 0]}, {"threshold": [0, 20000]}]}
+    (tmp_path / "p/spaces/exterior").mkdir(parents=True)
+    (tmp_path / "p/approaches.json").write_text(json.dumps(f))
+    rows = [{"kind": "building", "pos": [100, -30000, 0]}, {"kind": "door", "pos": [-60000, 100, 0]},
+            {"kind": "tree", "pos": [90000, 90000, 0]}]
+    (tmp_path / "p/spaces/exterior/refs.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    cells, src = MC.cells_for("p", tmp_path)
+    assert set(MC.from_thresholds(f)) <= set(cells) and {(0, -8), (-15, 0)} <= set(cells)
+    assert (21, 21) not in cells and src == "thresholds+buildings"
+    (tmp_path / "p/approaches.json").unlink()   # no ways designed yet: its buildings and doors alone
+    assert MC.cells_for("p", tmp_path) == ([(-15, 0), (0, -8)], "buildings")
 
 
 def test_the_check_brings_the_draft_bundle_level_before_reading_the_map(monkeypatch):
