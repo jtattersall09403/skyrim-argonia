@@ -346,6 +346,9 @@ def usable(npc: dict, npcs: dict | None = None, _seen: frozenset = frozenset()) 
         return False
     if npc.get("race_edid") and not PERSON_RACE.match(str(npc["race_edid"])):
         return False   # a beast of the source (King of the Murkmire's marsh fox and boar) is no person to build on
+    if re.search(r"(^|\s)CreatureFaction(\s|$)", blob) or \
+            str((npc.get("ai") or {}).get("Aggression") or "") in ("Aggressive", "VeryAggressive", "Frenzied"):
+        return False   # a creature on a person's race (King of the Murkmire's Bog Blight), or one that attacks on sight
     tpl = npc.get("template")
     if tpl and npc.get("template_flags"):
         up = (npcs or {}).get(tpl)

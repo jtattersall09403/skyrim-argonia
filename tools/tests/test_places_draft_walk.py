@@ -219,6 +219,12 @@ def test_a_beast_of_the_source_is_no_person_to_build_on():
     assert not people.usable({"edid": "EncMarshFox", "race_edid": "FoxRace"}, {})
     assert not people.usable({"edid": "EncMarshBoar", "race_edid": "DLC2BoarRace"}, {})
     assert people.usable({"edid": "ArgCitizen", "race_edid": "ArgonianRaceVampire"}, {})
+    blight = {"edid": "BogBlight01Ambush", "race_edid": "ArgonianRace", "ai": {"Aggression": "Aggressive"},
+              "factions": [{"edid": "CreatureFaction"}, {"edid": "BogBlightFaction"}]}
+    assert not people.usable(blight, {})                                   # a creature on the Argonian race
+    assert not people.usable({**blight, "ai": {"Aggression": "Unaggressive"}}, {})
+    assert not people.usable({**blight, "factions": []}, {})               # one that attacks on sight
+    assert people.usable({**blight, "edid": "ArgTownsman", "factions": [], "ai": {"Aggression": "Unaggressive"}}, {})
     assert people.usable({"edid": "OldImperial", "race_edid": "ElderRace"}, {})
 
 
