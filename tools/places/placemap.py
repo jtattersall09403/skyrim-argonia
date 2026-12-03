@@ -579,6 +579,9 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
     corners = [(x, y) for _, g, _ in posed for x in (g.box[0], g.box[2]) for y in (g.box[1], g.box[3])] or pts
     extent = max(1000.0, max((math.hypot(p[0] - centre[0], p[1] - centre[1]) for p in corners), default=2000.0))
     roads, ways = roads_near(centre, extent, posed, place_rows, rid)
+    from tools.places import approach as approach_mod
+    at_thresholds(ways, roads, [w["threshold"] for w in ((approach_mod.load_file(pid) or {}).get("ways") or [])
+                                if w.get("threshold")])
     streets = jsonl(bdir / "paths.jsonl")
     for w in ways:
         meet = None
@@ -712,6 +715,22 @@ def label_of(s, people, services) -> dict:
         title = " and ".join(names) + ("'s" if len(s["people"]) == 1 else "") + (" home" if len(s["people"]) == 1 else "")
     icons = sorted({services[i]["kind"] if services[i]["kind"] != "station" else "station" for i in s["services"]})
     return {"title": title, "icons": icons}
+
+
+def at_thresholds(ways: list[dict], roads: list[dict], thresholds: list) -> None:
+    """A place with designed ways in (approaches.json) is entered at their thresholds: a road's way in moves to the
+    designed threshold that stands on that road (within REACH of its line), the nearest one to where the road first
+    passes a structure, so the approach's own dressing outside the gate (an outskirts camp, a ruin by the road) is
+    never read as the town's edge."""
+    pts = {r["id"]: r["pts"] for r in roads}
+    for w in ways:
+        P = pts.get(w.get("road")) or []
+        if w.get("kind") != "road" or len(P) < 2:
+            continue
+        on = [t for t in thresholds if min(seg_dist(t, P[q - 1], P[q]) for q in range(1, len(P))) < REACH]
+        if on:
+            t = min(on, key=lambda t: math.hypot(t[0] - w["at"][0], t[1] - w["at"][1]))
+            w["at"] = [r1(t[0]), r1(t[1])]
 
 
 def roads_near(centre, extent, posed, place_rows, rid):

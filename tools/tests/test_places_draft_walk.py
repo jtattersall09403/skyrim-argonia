@@ -776,3 +776,9 @@ def test_a_point_off_the_network_says_what_it_is_laid_on():
     flat = lambda x, y: 10.0
     s = off_network_cause([0.0, 0.0, 20.0], flat, main)
     assert "on land of 0 degrees" in s and "above the ground" not in s
+
+
+def test_the_fast_phase_leaves_a_stale_acceptance_to_the_built_check():
+    from tools.places.draft.check import fast_overlap_fails
+    fails = ["a stands inside b", "stale accepted entry overlap ['x', 'y']: no finding names them now; delete it"]
+    assert fast_overlap_fails(fails) == ["a stands inside b"]

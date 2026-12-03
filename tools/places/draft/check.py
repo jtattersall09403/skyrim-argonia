@@ -44,6 +44,13 @@ def patch_bound(row: dict, place: dict, pmax: float) -> float:
     return pmax
 
 
+def fast_overlap_fails(fails: list[str]) -> list[str]:
+    """The fast phase's overlap failures: it measures from the place files alone, so it sees fewer overlaps than the
+    built check does; an accepted row it finds nothing for may still be needed by the build, and only the built check
+    (which sees every finding) calls a row stale."""
+    return [f for f in fails if not f.startswith("stale accepted entry ")]
+
+
 def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, gives: list | None = None) -> list[str]:
     pdir = places / place_id
     place = json.loads((pdir / "place.json").read_text())
@@ -106,7 +113,7 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     fails, _acc = build_check.apply_accepted({"overlap": found}, [a for a in build_check.accepted_checks({"place_dir": pdir})
                                                                   if a.get("check") == "overlap"   # the rows it reads
                                                                   and set(map(str, a.get("ids") or [])) <= {r["id"] for r in refs}])
-    bad += [f"overlap: {f}" for f in fails.get("overlap", [])]
+    bad += [f"overlap: {f}" for f in fast_overlap_fails(fails.get("overlap", []))]
     from tools.places.draft import companions              # a thing its source makes of two models stays one thing
     srcs = [src.exterior.refs if src.exterior else []]
     for sid in sorted({str((sp.get("space") or {}).get("copy_of") or "").split("/")[0] for sp in files["spaces"].values()} - {""}):
