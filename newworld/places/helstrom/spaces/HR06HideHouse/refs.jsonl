@@ -75,6 +75,18 @@
 {"id":"helstrom.QM9NTWDEN67V0K1NJG4HXEQQAT","src":"King of the Murkmire.esp:86A125","removed":true}
 {"id":"helstrom.R2A1B31ADWCY8GH0CVVV02MQX1","src":"King of the Murkmire.esp:86A145","removed":true}
 {"id":"helstrom.RKF9QYNJBBYM0XCS6W0GSNQ43J","src":"King of the Murkmire.esp:86A16E","removed":true}
+{"id":"helstrom.RM86A146","src":"King of the Murkmire.esp:86A146","removed":true}
+{"id":"helstrom.RM86A147","src":"King of the Murkmire.esp:86A147","removed":true}
+{"id":"helstrom.RM86A149","src":"King of the Murkmire.esp:86A149","removed":true}
+{"id":"helstrom.RPHR06001","base":"King of the Murkmire.esp:0AAE85","kind":"furniture","pos":[9263.8,-5649.3,5840.3],"rot":[0.0,0.0,4.65398],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the Hide House's tanning frame in the middle of the floor, a hide stretched on it","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR06002","base":"King of the Murkmire.esp:0AAE85","kind":"furniture","pos":[9276.1,-5518.4,5840.3],"rot":[0.0,0.0,2.03599],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a second frame, Naseeta-Bo's","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR06003","base":"King of the Murkmire.esp:000A09","kind":"clutter","pos":[9179.5,-5579.1,5840.3],"rot":[0.0,0.0,1.86146],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"crocodile hides from the hunters, waiting for the frame","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR06004","base":"King of the Murkmire.esp:000A09","kind":"clutter","pos":[9190.1,-5588.5,5840.6],"rot":[0.0,0.0,2.82139],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"another on the pile","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR06005","base":"King of the Murkmire.esp:1AD5D0","kind":"clutter","pos":[9359.2,-5738.9,5840.98],"rot":[0.0,0.0,5.00305],"scale":0.55,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a clay burner smoking the hides and lighting the floor","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR06005L","base":"King of the Murkmire.esp:025D3D","kind":"light","pos":[9359.2,-5738.9,5885.3],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light King of the Murkmire.esp:1AD5D0 carries"}
+{"id":"helstrom.RPHR06006","base":"Skyrim.esm:0DB5D2","kind":"clutter","pos":[9104.8,-5740.8,5889.67],"rot":[0.0,0.0,1.68693],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a cured hide folded on the bench, for sale","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR06007","base":"Skyrim.esm:0800E4","kind":"clutter","pos":[9112.2,-5763.4,5889.14],"rot":[0.0,0.0,2.55959],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"leather strips cut on the bench","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR06008","base":"Skyrim.esm:104B40","kind":"clutter","pos":[9124.4,-5749.7,5889.72],"rot":[0.0,0.0,2.03599],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the lacing knife","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RPMAFGKR572G7S2JMH20SS5NFV","src":"King of the Murkmire.esp:86A157","removed":true}
 {"id":"helstrom.RZY2BKZ8Q8CAR8M6R4YFGZ38MC","src":"King of the Murkmire.esp:86A15D","removed":true}
 {"id":"helstrom.S7TNB8F24BK4QFW0V90X9DXZTT","src":"King of the Murkmire.esp:86A14C","removed":true}
@@ -99,15 +111,3 @@
 {"id":"helstrom.ZCKGN5ZGAZCYQDHYCXTCBXTGAG","src":"King of the Murkmire.esp:86A168","removed":true}
 {"id":"helstrom.ZVD1CSEGYTWJR3C8EPB45H5DAT","src":"King of the Murkmire.esp:86A118","removed":true}
 {"id":"helstrom.ZYSPMWWKAPKBA0DAS9MGFP944K","src":"King of the Murkmire.esp:86A11E","removed":true}
-{"id":"helstrom.RM86A146","src":"King of the Murkmire.esp:86A146","removed":true}
-{"id":"helstrom.RM86A149","src":"King of the Murkmire.esp:86A149","removed":true}
-{"id":"helstrom.RM86A147","src":"King of the Murkmire.esp:86A147","removed":true}
-{"id":"helstrom.RPHR06001","base":"King of the Murkmire.esp:0AAE85","kind":"furniture","pos":[9263.8,-5649.3,5840.3],"rot":[0.0,0.0,4.65398],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the Hide House's tanning frame in the middle of the floor, a hide stretched on it","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR06002","base":"King of the Murkmire.esp:0AAE85","kind":"furniture","pos":[9276.1,-5518.4,5840.3],"rot":[0.0,0.0,2.03599],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a second frame, Naseeta-Bo's","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR06003","base":"King of the Murkmire.esp:000A09","kind":"clutter","pos":[9179.5,-5579.1,5840.3],"rot":[0.0,0.0,1.86146],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"crocodile hides from the hunters, waiting for the frame","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR06004","base":"King of the Murkmire.esp:000A09","kind":"clutter","pos":[9190.1,-5588.5,5840.6],"rot":[0.0,0.0,2.82139],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"another on the pile","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR06005","base":"King of the Murkmire.esp:1AD5D0","kind":"clutter","pos":[9359.2,-5738.9,5840.3],"rot":[0.0,0.0,5.00305],"scale":0.55,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a clay burner smoking the hides and lighting the floor","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR06005L","base":"King of the Murkmire.esp:025D3D","kind":"light","pos":[9359.2,-5738.9,5885.3],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light King of the Murkmire.esp:1AD5D0 carries"}
-{"id":"helstrom.RPHR06006","base":"Skyrim.esm:0DB5D2","kind":"clutter","pos":[9104.8,-5740.8,5890.3],"rot":[0.0,0.0,1.68693],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a cured hide folded on the bench, for sale","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR06007","base":"Skyrim.esm:0800E4","kind":"clutter","pos":[9112.2,-5763.4,5890.3],"rot":[0.0,0.0,2.55959],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"leather strips cut on the bench","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR06008","base":"Skyrim.esm:104B40","kind":"clutter","pos":[9097.6,-5719.2,5890.3],"rot":[0.0,0.0,2.03599],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the lacing knife","tier":"AGENT_INVENTED"}

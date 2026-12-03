@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261203T231511",
+ "place_id": "helstrom",
+ "name": "settled: HR10FeatherExchange",
+ "at": "2026-12-03T23:15:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR10FeatherExchange",
+   "id": "helstrom.RPHR10001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7114.0,
+     -5215.6,
+     5712.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7114.0,
+     -5215.6,
+     5713.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR10FeatherExchange",
+   "id": "helstrom.RPHR10003",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7129.0,
+     -5230.6,
+     5712.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7129.0,
+     -5230.6,
+     5712.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR10FeatherExchange",
+   "id": "helstrom.RPHR10006",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7072.0,
+     -5162.6,
+     5668.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7072.78,
+     -5158.68,
+     5677.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR10FeatherExchange",
+   "id": "helstrom.RPHR10007",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7107.0,
+     -5238.6,
+     5712.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7107.0,
+     -5238.6,
+     5712.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:11Z"
+  }
+ ]
+}

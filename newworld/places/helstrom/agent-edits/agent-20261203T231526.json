@@ -1,0 +1,137 @@
+{
+ "save_id": "agent-20261203T231526",
+ "place_id": "helstrom",
+ "name": "settled: HR01PilgrimsRest",
+ "at": "2026-12-03T23:15:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR01PilgrimsRest",
+   "id": "King of the Murkmire.esp:8745B3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9235.417,
+     -5437.335,
+     5874.792
+    ],
+    "rot": [
+     0,
+     0,
+     1.0728836e-06
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9247.127,
+     -5378.485,
+     5875.552
+    ],
+    "rot": [
+     0,
+     0,
+     1.0728836e-06
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR01PilgrimsRest",
+   "id": "helstrom.RPHR01001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9359.7,
+     -5592.0,
+     5840.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31613
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9359.7,
+     -5592.0,
+     5839.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31613
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR01PilgrimsRest",
+   "id": "helstrom.RPHR01003",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9276.3,
+     -5633.1,
+     5840
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9276.3,
+     -5633.1,
+     5838.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:26Z"
+  }
+ ]
+}

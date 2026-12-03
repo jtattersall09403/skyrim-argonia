@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261203T231506",
+ "place_id": "helstrom",
+ "name": "settled: HR06HideHouse",
+ "at": "2026-12-03T23:15:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR06HideHouse",
+   "id": "helstrom.RPHR06005",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9359.2,
+     -5738.9,
+     5840.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.00305
+    ],
+    "scale": 0.55,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9359.2,
+     -5738.9,
+     5840.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.00305
+    ],
+    "scale": 0.55,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR06HideHouse",
+   "id": "helstrom.RPHR06006",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9104.8,
+     -5740.8,
+     5890.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.68693
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9104.8,
+     -5740.8,
+     5889.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.68693
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR06HideHouse",
+   "id": "helstrom.RPHR06007",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9112.2,
+     -5763.4,
+     5890.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.55959
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9112.2,
+     -5763.4,
+     5889.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.55959
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR06HideHouse",
+   "id": "helstrom.RPHR06008",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9124.4,
+     -5749.7,
+     5890.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.03599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9124.4,
+     -5749.7,
+     5889.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.03599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T23:15:06Z"
+  }
+ ]
+}
