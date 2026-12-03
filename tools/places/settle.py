@@ -22,6 +22,7 @@ a stool run into a bed's head leaves the bed where the hand put it.
 from __future__ import annotations
 
 import math
+import re
 
 RISE = 24.0       # a piece sunk this far into the surface under it comes up onto it
 MAX_DROP = 256.0  # a piece this far over anything under it is left: something else should hold it (look at it)
@@ -63,6 +64,31 @@ def fixed_why(p: dict) -> str | None:
 
 
 _UP: dict = {}
+
+
+BEAR = re.compile(r"table|shelf|shelves|counter|desk|bar(?:counter)?\b|cupboard|dresser|cabinet|wardrobe|sideboard|"
+                  r"nightstand|chest|crate|barrel|trunk|bench|stand", re.I)
+NEVER_BEAR = re.compile(r"bed|chair|stool|throne|seat|rug|pelt|mat\b|bedroll", re.I)
+
+
+def bears(q: dict, p: dict) -> bool:
+    """Whether q is a surface meant to bear p. The room itself bears anything: its shell, its building and rock
+    pieces and a static that is no furnishing (a floor, a platform, a step). A piece of furnishing bears only small
+    things (clutter and containers, never furniture: no chair on a table, no bed on a bed), and only when it is made
+    to hold things (BEAR: a table, shelf, counter, desk, cupboard, chest, crate, barrel, bench) and is not a thing
+    to sit or lie on (NEVER_BEAR). A thing merely underneath, a bed under a bed, bears nothing."""
+    from tools.places import interiors
+    from tools.places.look import capture
+    if q.get("kind") in ("building", "rock") or capture.shell(q):
+        return True
+    if q.get("kind") == "static" and not interiors.furnishing([q]):
+        return True
+    if q.get("kind") not in ("furniture", "container", "clutter", "static"):
+        return False
+    if p.get("kind") == "furniture":
+        return False
+    w = _words(q)
+    return bool(BEAR.search(w)) and not NEVER_BEAR.search(w)
 
 
 def _up_faces(S):
@@ -192,7 +218,8 @@ def settle(pieces: list[dict], ids: list[str], held: dict[str, str] | None = Non
         if why:
             out.append(row | {"left": True, "did": f"left alone: {why}"})
             continue
-        stands = [q for q in now.values() if q["id"] != i and q.get("model") and q.get("kind") not in ("light", "marker")]
+        stands = [q for q in now.values() if q["id"] != i and q.get("model") and q.get("kind") not in ("light", "marker")
+                  and bears(q, p)]
         r = rest(p, stands)
         if r is None:
             out.append(row | {"left": True, "did": f"could not settle: nothing under it within {MAX_DROP:.0f}"})
@@ -202,7 +229,8 @@ def settle(pieces: list[dict], ids: list[str], held: dict[str, str] | None = Non
         said = [f"{'dropped' if dz < 0 else 'raised'} {abs(dz):.1f} onto {on}"] if abs(dz) > 0.5 else [f"on {on}"]
         if abs(dz) <= 0.5:
             dz, q = 0.0, p
-        blockers = [b for b in stands if not interiors.soft(b) and (b.get("kind") in interiors.HARD_KINDS
+        near = [q for q in now.values() if q["id"] != i and q.get("model") and q.get("kind") not in ("light", "marker")]
+        blockers = [b for b in near if not interiors.soft(b) and (b.get("kind") in interiors.HARD_KINDS
                     or b.get("kind") in ("building", "door", "rock"))]
         depth, by = (0.0, None) if interiors.soft(p) else cut(q, blockers)
         dx = dy = 0.0
@@ -225,10 +253,11 @@ def settle(pieces: list[dict], ids: list[str], held: dict[str, str] | None = Non
                 if got:
                     break
             if got is None:
-                out.append(row | {"dz": round(dz, 2), "on": on, "left": True,
-                                  "did": "; ".join(said) + f"; could not clear it: still cuts {by} by {depth:.1f} "
-                                         f"(no spot on its surface within {MAX_PUSH:.0f})"})
-                now[i] = q
+                out.append(row | {"on": on, "left": True,   # left exactly where the hand put it
+                                  "did": f"could not settle: {'dropping' if dz < 0 else 'raising'} it {abs(dz):.1f} onto "
+                                         f"{on} still leaves it cutting {by} by {depth:.1f}, and no spot on its surface "
+                                         f"within {MAX_PUSH:.0f} clears it; left where the hand put it"})
+                continue
                 continue
             dx, dy = got[0], got[1]
             dz += got[2]

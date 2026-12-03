@@ -91,10 +91,23 @@ def test_a_bowl_on_a_table_edge_is_never_pushed_off_it():
             piece("chest", "table", "container", 0, 0, 75, (60, 40), 75),
             piece("bowl", "bowl", "clutter", 0, 0, 75, (10, 10), 8)]
     b = one(settle.settle(room, ["bowl"]), "bowl")
-    assert b["left"] and "could not clear" in b["did"]
+    assert b["left"] and "could not settle" in b["did"] and (b["dx"], b["dy"], b["dz"]) == (0, 0, 0)   # where the hand put it
 
 
 def test_nothing_under_is_reported():
     room = [piece("bowl", "bowl", "clutter", 0, 0, 75, (10, 10), 8)]
     b = one(settle.settle(room, ["bowl"]), "bowl")
     assert b["left"] and "nothing under" in b["did"]
+
+
+def test_a_bed_is_never_seated_on_a_bed_nor_a_chair_on_a_table():
+    """Only a surface meant to bear a thing holds it up: a bed over a bed and a chair over a table go to the floor."""
+    room = [hall(), piece("bedA", "bed", "furniture", 0, 0, 0, (90, 50), 60, "RusticBedBare"),
+            piece("bedB", "bed", "furniture", 0, 0, 70, (90, 50), 60, "RusticBedBare"),
+            piece("table", "table", "furniture", 150, 0, 0, (60, 40), 75, "TableRound"),
+            piece("chair", "stool", "furniture", 150, 0, 80, (15, 15), 45, "ChairWood"),
+            piece("cup", "bowl", "clutter", 150, 0, 80, (10, 10), 8, "Cup")]
+    got = settle.settle(room, ["bedB", "chair", "cup"])
+    assert one(got, "bedB")["on"] == "hall" and one(got, "chair")["on"] == "hall"
+    assert one(got, "cup")["on"] == "table"
+    assert not settle.bears(room[1], room[2]) and settle.bears(room[3], room[5])
