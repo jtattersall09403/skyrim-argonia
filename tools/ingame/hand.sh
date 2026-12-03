@@ -5,6 +5,11 @@
 # game's state line beside it (<NNN>-<label>.json) and burnt into a caption strip under it (tools/ingame/state.py) (never
 # in the repo: decision 0003). HAND_PUT=1 sends hand.ps1 to the machine first (once per session).
 set -euo pipefail
+# hand.sh inv <label> <ref>: the console's inventory of a reference as a still, the console closed again after it
+if [ "${1:-}" = inv ] && [ $# -eq 3 ]; then
+  p=$("$0" "$2" -Console "prid $3|inv" -KeepConsole | tail -1); "$0" "$2-closed" -Keys TILDE >/dev/null
+  rm -f "${p%/*}"/*-"$2-closed".*; echo "$p"; exit 0
+fi
 [ "${1:-}" = door ] && [ $# -ge 3 ] && [ "${2#-}" = "$2" ] && { shift; exec "$(dirname "$0")/door.sh" "$@"; }   # hand.sh door: a door used as a player does
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
 label=$1; shift
@@ -13,7 +18,9 @@ c=$(ARGONIA_PEEK=1 "$run" ps '. C:\argonia\infra\stream-activity.ps1; (Get-Strea
 [ -n "$c" ] && { echo "owner is streaming ($c): refused" >&2; exit 3; }
 [ "${HAND_PUT:-0}" = 1 ] && "$run" put "$here/infra/gpu-box/hand.ps1" C:/argonia/infra/ >/dev/null
 dir=${HAND_DIR:-$HOME/.argonia/state/ingame-check}; mkdir -p "$dir"
-n=$(printf '%03d' $(( $(ls "$dir"/*.[pj][np]g 2>/dev/null | wc -l) + 1 )))
+# one past the highest number held, so a still deleted for a retake never has its number reused
+last=$(ls "$dir" 2>/dev/null | sed -n 's/^\([0-9][0-9]*\)-.*\.[pj][np]g$/\1/p' | sort -n | tail -1)
+n=$(printf '%03d' $(( 10#${last:-0} + 1 )))
 q=""; for a in "$@"; do case "$a" in -[A-Z]*) q+=" $a" ;; *) q+=" '${a//\'/\'\'}'" ;; esac; done
 DESKTOP_JOB=hand "$run" desktop "& C:\\argonia\\infra\\hand.ps1$q"
 # the still and the game's state at it (ArgoniaHandState), fetched in one copy; the state is written beside the still

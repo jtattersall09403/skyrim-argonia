@@ -17,6 +17,16 @@ def test_points_and_turn(tmp_path):
     assert door_points.turn({"pos": [0, 0, 0], "facing": {"z": 270}}, "0,50") == "90 0"
 
 
+def test_where_says_outside_or_the_room_and_what_was_aimed_at():
+    assert door_points.where({"worldspace": "ArgoniaBlackMarsh 0A0", "pointer": None}) == \
+        "outside | pointer none (the tool aimed at nothing)"
+    assert door_points.where({"worldspace": "", "cell": "ANP_Hut 1B0",
+                              "pointer": {"ref": "Black Marsh 1B01", "base": "Door"}}) == \
+        "inside ANP_Hut 1B0 | pointer Black Marsh 1B01"
+    src = Path(__file__).parents[1].joinpath("ingame/door.sh").read_text()
+    assert "STILL INSIDE AFTER THE INNER DOOR" in src and "DOOR DID NOT TAKE THE PLAYER IN" in src
+
+
 def test_hand_sh_dispatches_door():
     assert 'exec "$(dirname "$0")/door.sh"' in Path(__file__).parents[1].joinpath("ingame/hand.sh").read_text()
 

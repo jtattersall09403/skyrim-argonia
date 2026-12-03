@@ -73,17 +73,21 @@ function TypeText($t) {
     Start-Sleep -Milliseconds 25
   }
 }
+function State { try { Get-Content "$Logs\hand-state.json" -Raw -EA Stop | ConvertFrom-Json } catch { $null } }
 if ($Type) { TypeText $Type }
 if ($Console) {
   Press 'TILDE'; Start-Sleep -Milliseconds 400
   foreach ($line in $Console -split '\|') { TypeText $line.Trim(); Start-Sleep -Milliseconds 200; Press 'ENTER'; Start-Sleep -Milliseconds 500 }
-  if (-not $KeepConsole) { Press 'TILDE'; Start-Sleep -Milliseconds 300 }
+  # closed only when the plugin says it is still open: a coc's load closes it by itself, and a blind second press
+  # opened it again over every later still (the game paused under it)
+  if (-not $KeepConsole) {
+    Start-Sleep -Milliseconds 700; $st = State
+    if (-not $st -or $st.console) { Press 'TILDE'; Start-Sleep -Milliseconds 300 } }
 }
 if ($Mouse -eq 'click') { [Hand]::Click() }
 elseif ($Mouse -like 'pick,*') { $p = $Mouse -split ','; [Hand]::SetCursorPos([int]$p[1], [int]$p[2]) | Out-Null; Start-Sleep -Milliseconds 100; [Hand]::Click() }
 elseif ($Mouse -like 'wheel,*') { $n = [int]($Mouse -split ',')[1]; for ($i = 0; $i -lt [math]::Abs($n); $i++) { [Hand]::Wheel([math]::Sign($n) * 120); Start-Sleep -Milliseconds 40 } }
 elseif ($Mouse) { $dx, $dy = $Mouse -split ','; for ($i = 0; $i -lt 10; $i++) { [Hand]::Move([int]$dx / 10, [int]$dy / 10); Start-Sleep -Milliseconds 15 } }
-function State { try { Get-Content "$Logs\hand-state.json" -Raw -EA Stop | ConvertFrom-Json } catch { $null } }
 $waited = 'no'
 if ($Cmd) {
   $id = [int64]((Get-Date).ToUniversalTime() - [datetime]'2026-01-01').TotalSeconds

@@ -65,6 +65,21 @@ def base_plan(pid: str, root: Path) -> Path | None:
     return p if p.exists() else None
 
 
+def current_others(pid: str, plans: list[Path]) -> list[str]:
+    """The other places' built plans laid beside the benched one: only those made against today's world file (a plan
+    older than the world clears refs the world no longer holds where it said, and the plugin write refuses it)."""
+    world = B.WORLD_ESM.stat().st_mtime if B.WORLD_ESM.exists() else 0
+    out = []
+    for p in plans:
+        if p.parent.name == pid or not p.exists():
+            continue
+        if p.stat().st_mtime < world:
+            print(f"bench: {p.parent.name} left out (its built plan is older than the world file)")
+            continue
+        out.append(str(p))
+    return out
+
+
 def plan_rooms(pid: str, pdir: Path, rooms: list[str], base: dict, out: Path) -> dict | None:
     """Plan only the named rooms and the exterior doors into them, spliced into `base`; None when they cannot be."""
     have = {I["space"] for I in base["interiors"]}
@@ -164,8 +179,7 @@ def build(pid: str, rooms: list[str], tree: str | None) -> int:
     nxt = shard / "plan.next.json"   # the plan the game will hold only once its plugin is written
     B.atomic_json(nxt, plan)
     from tools.places import variant
-    others = [str(B.OUT / "shards" / p / "plan.json") for p in variant.game_places(B.PLACES)
-              if p != pid and (B.OUT / "shards" / p / "plan.json").exists()]
+    others = current_others(pid, [B.OUT / "shards" / p / "plan.json" for p in variant.game_places(B.PLACES)])
     esp = BENCH / "plugin" / B.PLUGIN
     esp.parent.mkdir(parents=True, exist_ok=True)
     from tools.newworld.world import smithing

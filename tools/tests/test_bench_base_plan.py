@@ -15,3 +15,16 @@ def test_base_plan_is_never_another_trees(tmp_path, monkeypatch):
     assert bench.base_plan("p", Path("/my/tree")) == built / "plan.json"
     (sh / "tree.txt").write_text("/my/tree")
     assert bench.base_plan("p", Path("/my/tree")) == sh / "plan.json"
+
+
+def test_other_places_older_than_the_world_are_left_out(tmp_path, monkeypatch):
+    import os
+    world = tmp_path / "w.esm"
+    world.write_text("")
+    monkeypatch.setattr(bench.B, "WORLD_ESM", world)
+    old, new, me = (tmp_path / n / "plan.json" for n in ("old", "new", "me"))
+    for p in (old, new, me):
+        p.parent.mkdir()
+        p.write_text("{}")
+    os.utime(old, (1, 1))
+    assert bench.current_others("me", [old, new, me]) == [str(new)]

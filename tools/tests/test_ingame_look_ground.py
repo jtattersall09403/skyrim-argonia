@@ -22,3 +22,11 @@ def test_main_casts_from_over_the_ground_not_the_sky(monkeypatch, capsys):
     assert look.main(["helstrom", "10,20", "30,40,50", "--dry"]) == 0
     out = capsys.readouterr().out
     assert f"pos=10.0,20.0,{100.0 + look.OVER:.1f}" in out and str(look.SKY) not in out
+
+
+def test_a_look_is_taken_at_midday_unless_asked():
+    import subprocess
+    import sys
+    run = lambda *a: subprocess.run([sys.executable, "-m", "tools.ingame.look", "--dry", *a, "--", "jal-veesa",  # noqa: E731
+                                     "0,0,0", "100,0,0"], capture_output=True, text=True).stdout
+    assert "|hour=12 " in run() and "hour=" not in run("--hour", "-1")

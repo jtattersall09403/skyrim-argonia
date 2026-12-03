@@ -32,8 +32,18 @@ def turn(state: dict, inner: str) -> str:
     return f"{round(state['facing']['z'] + 180) % 360} {round(math.degrees(math.atan2(ix - x, iy - y)) % 360)}"
 
 
+def where(state: dict) -> str:
+    """'outside' when the player stands in a world (an exterior cell), 'inside <cell>' in a room; with what the crosshair
+    rested on, so a door that took nobody anywhere says whether the tool aimed at it."""
+    p = state.get("pointer")
+    aim = f"pointer {p['ref']}" if p else "pointer none (the tool aimed at nothing)"
+    return ("outside" if state.get("worldspace") else f"inside {state.get('cell')}") + f" | {aim}"
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "--turn":
+    if sys.argv[1] == "--where":
+        print(where(json.load(open(sys.argv[2]))["state"] or {}))
+    elif sys.argv[1] == "--turn":
         print(turn(json.load(open(sys.argv[2]))["state"], sys.argv[3]))
     else:
         print(points(Path(sys.argv[1]), sys.argv[2]))

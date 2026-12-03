@@ -51,6 +51,17 @@ int main() {
   j = json(s, false);
   assert(j.find("\"lock_level\":4") != std::string::npos && j.find("\"owner\":\"Hulzeeth 1B028092\"") != std::string::npos);
   assert(j.back() == '}');
+  Sample q;
+  assert(json(q, true).find("\"pointer\":null,\"people\":[]}") != std::string::npos);
+  q.pointer = "Hesseth's House 0A0012AB"; q.pointer_base = "WRDoor 000123";
+  Sample::Person pr; pr.name = "Neeba"; pr.id = "0A00AB12"; pr.cell = "ANP_Longhouse"; pr.package = "ANW_Sleep22";
+  pr.pos[0] = 1; pr.sleeping = true; pr.furniture = "BedRoll 0001";
+  q.people = {pr, pr};
+  auto k = json(q, true);
+  assert(k.find("\"pointer\":{\"ref\":\"Hesseth's House 0A0012AB\",\"base\":\"WRDoor 000123\"}") != std::string::npos);
+  assert(k.find("{\"name\":\"Neeba\",\"id\":\"0A00AB12\",\"cell\":\"ANP_Longhouse\",\"package\":\"ANW_Sleep22\","
+                "\"furniture\":\"BedRoll 0001\",\"pos\":[1,0,0],\"sitting\":false,\"sleeping\":true") != std::string::npos);
+  assert(k.find("},{\"name\"") != std::string::npos && k.back() == '}');
   std::puts("handstate ok");
   return 0;
 }

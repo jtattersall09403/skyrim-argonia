@@ -94,6 +94,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("at")
     ap.add_argument("--label")
     ap.add_argument("--third", action="store_true")
+    ap.add_argument("--hour", type=float, default=12.0,
+                    help="the game hour the still is taken at (default midday, so it is lit); -1 leaves the clock")
     ap.add_argument("--width", type=int, default=1280)
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args(argv)
@@ -101,11 +103,14 @@ def main(argv: list[str]) -> int:
         src, has_z = where(a.frm, a.place)
         if not has_z and (z := ground_z(a.place, src[0], src[1])) is not None:
             src, has_z = [src[0], src[1], z], True
-        dst, _ = where(a.at, a.place)
+        dst, dst_z = where(a.at, a.place)
+        if not dst_z and (z := ground_z(a.place, dst[0], dst[1])) is not None:
+            dst = [dst[0], dst[1], z + EYE]   # a point given without a height is looked at level, at eye height
     except ValueError as e:
         print(f"look: {e}", file=sys.stderr)
         return 2
-    cmd = ["bash", str(HAND), a.label or f"look-{a.place}", "-Cmd", command(src, has_z, dst, a.third), "-Wait",
+    cmd = ["bash", str(HAND), a.label or f"look-{a.place}", "-Cmd", command(src, has_z, dst, a.third) + (f"|hour={a.hour:g}" if a.hour >= 0 else ""),
+           "-Wait",
            "-Width", str(a.width)]
     if a.dry:
         print(" ".join(cmd))

@@ -14,9 +14,16 @@ py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 read -r st at ip < <("$py" "$here/door_points.py" "$P/$place/spaces" "$id")
 H=$here/hand.sh
 shot() { "$@" 2>/dev/null | tail -1; }
+at_() { "$py" "$here/door_points.py" --where "${1%.jpg}.json"; }
 p=$(cd "$repo" && shot "$py" -m tools.ingame.look --label "$L-1door" -- "$place" "$st" "$at"); echo "$p"
+w=$(at_ "$p"); echo "  at the door: $w"
 p=$(shot "$H" "$L-2inside" -Keys E -Wait); echo "$p"
+w=$(at_ "$p")
+case $w in outside*) echo "DOOR DID NOT TAKE THE PLAYER IN: $w" >&2; exit 4 ;; esac
 read -r h hd < <("$py" "$here/door_points.py" --turn "${p%.jpg}.json" "$ip")
 shot "$H" "$L-3turn" -Cmd "angle=0,$h" -Wait
-shot "$H" "$L-4innerdoor" -Cmd "angle=10,$hd" -Wait
-shot "$H" "$L-5out" -Keys E -Wait
+p=$(shot "$H" "$L-4innerdoor" -Cmd "angle=10,$hd" -Wait); echo "$p"; echo "  at the inner door: $(at_ "$p")"
+p=$(shot "$H" "$L-5out" -Keys E -Wait); echo "$p"
+# left by the room's own door, as a player leaves: proven outside by the plugin's world, or said loudly
+w=$(at_ "$p")
+case $w in outside*) echo "  left the room: $w" ;; *) echo "STILL INSIDE AFTER THE INNER DOOR: $w" >&2; exit 5 ;; esac

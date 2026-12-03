@@ -107,6 +107,15 @@ struct Sample {
   bool ref_found = false, ref_locked = false;
   int ref_lock = -1;
   long done = 0;                     // the last command id applied
+  // what the crosshair rests on, as the game's own pick has it (empty when nothing): "<name> <id>" and its base
+  std::string pointer, pointer_base;
+  // the people of the loaded cells: who, where, what each is doing (filled every couple of seconds)
+  struct Person {
+    std::string name, id, cell, package, furniture;
+    double pos[3]{};
+    bool sitting = false, sleeping = false, combat = false, hostile = false, dead = false;
+  };
+  std::vector<Person> people;
 };
 
 constexpr double CLOSE = 48.0;       // a ray this short that hits: the camera is walled in on that side
@@ -153,6 +162,22 @@ inline std::string esc(const std::string& s) {
   return o;
 }
 
+// The people as a JSON array: one object per person, what each is doing as the engine's own states say it.
+inline std::string people_json(const std::vector<Sample::Person>& ps) {
+  std::string o = "[";
+  for (const auto& p : ps) {
+    char b[200];
+    std::snprintf(b, sizeof b,
+      "\"pos\":[%.0f,%.0f,%.0f],\"sitting\":%s,\"sleeping\":%s,\"combat\":%s,\"hostile\":%s,\"dead\":%s",
+      p.pos[0], p.pos[1], p.pos[2], p.sitting ? "true" : "false", p.sleeping ? "true" : "false",
+      p.combat ? "true" : "false", p.hostile ? "true" : "false", p.dead ? "true" : "false");
+    if (o.size() > 1) o += ",";
+    o += "{\"name\":\"" + esc(p.name) + "\",\"id\":\"" + esc(p.id) + "\",\"cell\":\"" + esc(p.cell) +
+         "\",\"package\":\"" + esc(p.package) + "\",\"furniture\":\"" + esc(p.furniture) + "\"," + b + "}";
+  }
+  return o + "]";
+}
+
 inline std::string json(const Sample& s, bool settled) {
   auto v = camera(s);
   char b[1024];
@@ -170,7 +195,10 @@ inline std::string json(const Sample& s, bool settled) {
          "\",\"ref\":" + (s.ref.empty() ? std::string("null") :
            "{\"id\":\"" + esc(s.ref) + "\",\"found\":" + (s.ref_found ? "true" : "false") + ",\"locked\":" +
            (s.ref_locked ? "true" : "false") + ",\"lock_level\":" + std::to_string(s.ref_lock) + ",\"owner\":\"" +
-           esc(s.ref_owner) + "\",\"cell_owner\":\"" + esc(s.ref_cell_owner) + "\"}") + "}";
+           esc(s.ref_owner) + "\",\"cell_owner\":\"" + esc(s.ref_cell_owner) + "\"}") +
+         ",\"pointer\":" + (s.pointer.empty() ? std::string("null") :
+           "{\"ref\":\"" + esc(s.pointer) + "\",\"base\":\"" + esc(s.pointer_base) + "\"}") +
+         ",\"people\":" + people_json(s.people) + "}";
 }
 
 }  // namespace argonia::handstate

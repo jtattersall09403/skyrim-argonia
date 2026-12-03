@@ -25,6 +25,17 @@ long applied = 0;
 Settle settle;
 std::string query;          // the ref= asked for, as written
 RE::FormID queryId = 0;     // what it resolved to (0: nothing)
+RE::ObjectRefHandle pointed;   // what the crosshair rests on (SKSE's crosshair event)
+int tick = 0;
+std::vector<Sample::Person> people;   // the last people reading, kept between readings
+
+struct Crosshair : RE::BSTEventSink<SKSE::CrosshairRefEvent> {
+  RE::BSEventNotifyControl ProcessEvent(const SKSE::CrosshairRefEvent* e,
+                                        RE::BSTEventSource<SKSE::CrosshairRefEvent>*) override {
+    pointed = e && e->crosshairRef ? e->crosshairRef->CreateRefHandle() : RE::ObjectRefHandle();
+    return RE::BSEventNotifyControl::kContinue;
+  }
+};
 
 std::string Key(const RE::TESForm* f) {
   if (!f) return "";
@@ -53,6 +64,36 @@ std::string Music() {
   if (!mm || !mm->current) return "none";
   auto* t = skyrim_cast<RE::BGSMusicType*>(mm->current);
   return t ? Key(t) : "playing (not a music type)";
+}
+
+// The people of the high process (the loaded cells round the player): who, where and what each is doing.
+std::vector<Sample::Person> People(RE::PlayerCharacter* p) {
+  std::vector<Sample::Person> out;
+  auto* pl = RE::ProcessLists::GetSingleton();
+  if (!pl) return out;
+  for (auto& h : pl->highActorHandles) {
+    auto a = h.get();
+    if (!a || a.get() == p || a->IsDisabled()) continue;
+    Sample::Person q;
+    const char* n = a->GetDisplayFullName();
+    q.name = n ? n : "";
+    q.id = Key(a.get());
+    q.cell = Key(a->GetParentCell());
+    auto at = a->GetPosition();
+    q.pos[0] = at.x; q.pos[1] = at.y; q.pos[2] = at.z;
+    q.package = Key(a->GetCurrentPackage());
+    if (auto f = a->GetOccupiedFurniture().get()) q.furniture = Key(f->GetBaseObject());
+    if (auto* st = a->AsActorState()) {
+      auto ss = st->GetSitSleepState();
+      q.sitting = ss == RE::SIT_SLEEP_STATE::kIsSitting;
+      q.sleeping = ss == RE::SIT_SLEEP_STATE::kIsSleeping;
+    }
+    q.combat = a->IsInCombat();
+    q.hostile = a->IsHostileToActor(p);
+    q.dead = a->IsDead();
+    out.push_back(q);
+  }
+  return out;
 }
 
 // The bench's live change: each line of hand-edit.txt applied to the running game, its result written beside it.
@@ -181,6 +222,12 @@ void Tick() {
       if (auto* rc = r->GetParentCell()) s.ref_cell_owner = Key(rc->GetOwner());
     }
   }
+  // the crosshair's reference; when its event names none (actors, skinned pieces), the console's selected reference
+  auto r = pointed.get();
+  if (!r) r = RE::Console::GetSelectedRef();
+  if (r) { s.pointer = Key(r.get()); s.pointer_base = Key(r->GetBaseObject()); }
+  if (tick++ % 8 == 0) people = People(p);   // every two seconds: a few dozen actors at most
+  s.people = people;
   s.done = applied;
   bool ok = settle.feed(s, applied);
   auto tmp = DIR / "hand-state.tmp";
@@ -193,6 +240,8 @@ void Tick() {
 
 SKSEPluginLoad(const SKSE::LoadInterface* skse) {
   SKSE::Init(skse);
+  static Crosshair crosshair;
+  if (auto* src = SKSE::GetCrosshairRefEventSource()) src->AddEventSink(&crosshair);
   std::thread([] {
     for (;;) {
       std::this_thread::sleep_for(std::chrono::milliseconds(250));

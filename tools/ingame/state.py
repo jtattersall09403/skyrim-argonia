@@ -47,7 +47,36 @@ def reads(answer: dict) -> str:
         else:
             lock = "locked, " + LOCKS.get(r.get("lock_level"), str(r.get("lock_level"))) if r.get("locked") else "unlocked"
             parts.append(f"ref {r.get('id')}: {lock}, owner {r.get('owner') or 'none'}, its cell's owner {r.get('cell_owner') or 'none'}")
+    p = s.get("pointer")
+    parts.append(f"pointer {p['ref']} ({p['base']})" if p else "pointer none")
+    if "people" in s:
+        parts.append(f"people {len(s['people'])}")
     return " | ".join(parts)
+
+
+def doing(person: dict) -> str:
+    """What one person of the people reading is doing, in words: dead, in combat, asleep, sitting, at a furniture, or
+    their package."""
+    if person.get("dead"):
+        return "dead"
+    bits = ["hostile to the player"] if person.get("hostile") else []
+    if person.get("combat"):
+        bits.append("in combat")
+    if person.get("sleeping"):
+        bits.append("asleep")
+    elif person.get("sitting"):
+        bits.append("sitting")
+    if person.get("furniture"):
+        bits.append(f"at {person['furniture']}")
+    bits.append(f"package {person.get('package') or 'none'}")
+    return ", ".join(bits)
+
+
+def people(answer: dict) -> list[str]:
+    """One line per person of a still's people reading: name, id, cell, position and what they are doing."""
+    s = answer.get("state") or {}
+    return [f"{p.get('name') or '?'} {p.get('id')} | {p.get('cell')} | "
+            f"{','.join(str(round(v)) for v in p.get('pos') or [])} | {doing(p)}" for p in s.get("people") or []]
 
 
 STILL_MATCH = 3.0   # hand.ps1 -StillMatch: the mean grey difference (0..255) under which two stills match

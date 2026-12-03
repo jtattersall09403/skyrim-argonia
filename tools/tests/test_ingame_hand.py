@@ -154,3 +154,30 @@ def test_an_unsettled_still_is_kept_under_its_own_name_and_said_loudly(tmp_path)
     assert r.returncode == 0 and still.name == "001-rain-unsettled.jpg" and still.exists()
     assert "UNSETTLED STILL" in r.stderr and still.with_suffix(".json").exists()
     assert not (still.parent / "001-rain.jpg").exists()
+
+
+def test_a_deleted_still_never_has_its_number_reused(tmp_path):
+    run, _ = fake_run(tmp_path)
+    first = Path(call(tmp_path, run, "a", "-Keys", "W").stdout.strip())
+    second = Path(call(tmp_path, run, "b", "-Keys", "W").stdout.strip())
+    first.unlink()
+    third = Path(call(tmp_path, run, "c", "-Keys", "W").stdout.strip())
+    assert second.name.startswith("002-") and third.name.startswith("003-")
+
+
+def test_console_closed_only_when_the_plugin_says_it_is_open():
+    # a coc's load closes the console by itself; a blind second press opened it again over every later still
+    src = Path(__file__).parents[2].joinpath("infra/gpu-box/hand.ps1").read_text(encoding="utf-8")
+    assert src.index("function State") < src.index("if ($Console)")
+    assert "if (-not $st -or $st.console) { Press 'TILDE'" in src
+
+
+def test_inv_closes_the_console_after_its_still():
+    src = Path(__file__).parents[1].joinpath("ingame/hand.sh").read_text()
+    a = src.index('if [ "${1:-}" = inv ]')
+    assert "-KeepConsole" in src[a:a + 400] and "-Keys TILDE" in src[a:a + 400]
+
+
+def test_pointer_falls_back_to_the_selected_ref():
+    src = Path(__file__).parents[2].joinpath("skse/ArgoniaHandState/src/main.cpp").read_text()
+    assert "if (!r) r = RE::Console::GetSelectedRef();" in src
