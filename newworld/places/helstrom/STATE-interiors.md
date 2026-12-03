@@ -1,29 +1,31 @@
-# Helstrom: re-planned interiors (current truth)
+# Helstrom: the interiors lane (current truth, 2026-12-03)
 
-- Lane: the rooms behind Helstrom's houses (01ArgonianHouseinside, .2 to .17) and the held plans for the 22
-  roomless buildings. Branch lane/helstrom-interiors from 50faa23a2. Ids of added rows start RP.
-- Exterior rows, streets and who people are belong to Helstrom's own agent.
-
-## What the files say (2026-12-03)
-- 16 of the 17 rooms already have their own King of the Murkmire plan (rehoused 2026-11-29, commits 66fb7bcbd and
-  62d3502bf, on main and in the built draft bundle). Only .8 (Nesh-Deeka's House) is still on the source's shared
-  plan.
-- Plans in use, by room: 01 SeekhatFishersHut; .2 AltenGeneralStore; .3 SeekhatSmithyHut; .4 LilmothHealerHutInt;
-  .5 KeebaHouseTreeminder; .6 AltenBunkhouse; .7 LilmothLodgingHouse; .8 bmv 01ArgonianHouseinside;
-  .9 LilmothPusbottomBunkhouse03; .10 KeebaHouseCrafter; .11 LilmothStablemasterHouseInt;
-  .12 LilmothMerchantManor02Barracks; .13 SeekhatAccommodationHut; .14 KeebaHouseFisher; .15 SeekhatCarpenterHut;
-  .16 LilmothLumberworksBarracksInt; .17 LilmothPusbottomBunkhouse01.
-- Other rooms: smithy LilmothIronworks; levy post LilmothGuardhouse01; council house LilmothMerchantManor01; wardens
-  LilmothMerchantManor01Barracks (the same layout as .12's plan); Xanmeer TeethofSithisInt03; strongroom
-  BaanWDWineCellar.
+- Lane: my rooms 18 Stew Pot, 23 Carvers' Hall, 25 Balm House, 29 Root Talk House, 30 Sithis hut, 36, 37, 38, 39,
+  40, 42 Causeway Watch; then the Gate's five (HR01, 02, 03, 06, 10), Mud Lane .8 .11 .12 .14 .17 .20, the cures.
+  Branch lane/helstrom-interiors; added rows are RP<room>NNN. Doors, people, signs and exterior: the Helstrom agent.
+- Plans: 18 LilmothTaverna; 23 LilmothYusikAndYeisWorkshop; 25 LilmothApothecaryHouse; 29 and 30 Cipactli huts;
+  42 AltenDockmasterHouse (not the Ironworkers' barracks: that is the teal shiveringhouse shell's 7th use).
 
 ## Done
-- Catalogue of held interior plans sent to the lead (scan of every built source bundle's interior cells: 286 cells,
-  by bed count, counter, work stations, navmesh area and islands, exits, stone and Nordic pieces).
+- 18 Stew Pot: hearth at the east end wall, the pot on its stand over its own small fire and logs, the oven's fire a
+  plain small fire on the oven's own logs (the logs-with-haze effect drew a grey dome in the game); 60 plank panels
+  over the glaze, broken by a food rack with fish, a net, a crockery shelf, feather baskets; wall things moved out of
+  the facing; crate off the oven barrel, barrels scaled 0.8 and unmirrored, the lone chair out, a lantern under the
+  shell, fish on the hall's rack. Back room (x 5652..6028) is sealed by the source: no way in.
+- 23 carving in plain sight; 25 and 42 re-carried; 29 banner; 30 shrine group.
+- Tools: build.py no longer caches a failed read as an absent cell (test); `interiors <place> surfaces` (stone and
+  glaze share and glazed planes, also `--plan` before carrying; test); place-rooms and place-dressing say so.
+
+## Checks
+- Plan-only build: every room resolves to a cell; 11 problems, all the Helstrom agent's outer doors and names.
+- Surfaces: glaze in 23 (22% teal), 25 (26% yellow), HR01 23, HR02 30, HR06 30, HR10 37, LevyPost 17, Council 29,
+  Wardens 29, .4 17, .7 23, .9 20, .12 28, .16 27, .17 22; stone in .11 (25%) and the Council House (6%).
 
 ## Next
-- Wait for the lead's city design (what each of the 31 buildings is for), then deal plans, carry with
-  `rehouse`, pair doors, furnish by hand, light and look.
+- Stew Pot: views from the bench's list, tiles, then tell the lead. Then 23 (carved boards and leaning panels),
+  25 (reed and mat panels), each glazed room faced by its trade; then the Gate's five and on.
 
 ## Decisions
-- No look scene until the lead says the machine has room (lead, 2026-12-03).
+- Facing differs room by room by trade (lead, 2026-12-03); the Stew Pot keeps planks, broken where a cook-house would.
+- The game's arrival lands at the doorway, facing a post: the outer door's to_pos is the Helstrom agent's; asked
+  for (7678,-3720) facing 260.
