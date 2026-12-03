@@ -2,6 +2,4 @@
 {"base":"ArgoniaNewWorld.esm:0023D6","pos":[-114854.3,167391.7,38.5],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:42FE5C"}
 {"base":"ArgoniaNewWorld.esm:0023F2","pos":[-107419.3,165734.3,64.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:23B8B6"}
 {"base":"ArgoniaNewWorld.esm:0023F8","pos":[-114739.7,167685.9,105.4],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5147CC"}
-{"base":"ArgoniaNewWorld.esm:002409","pos":[-114960.3,164618.5,-38.1],"by":"owner"}
-{"base":"ArgoniaNewWorld.esm:002409","pos":[-114921.4,164754.8,-52.2],"by":"owner"}
-{"base":"ArgoniaNewWorld.esm:00240D","pos":[-114151.2,163651.5,-7.8],"by":"owner"}
+{"base":"ArgoniaNewWorld.esm:00240E","pos":[-115084.5,164694.6,12.0],"by":"owner","why":"his clearing of 25 November (a giant log, ArgoniaTreeMegaLog02, gone since the plants were placed again) carried to the fallen cypress log the world now lays 2.1 m from it; his second clearing 2.5 m away names the same log; his third (a cut cypress log at -114151,163652) has no log there any more"}
