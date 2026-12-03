@@ -3,7 +3,7 @@
 {"id":"King of the Murkmire.esp:768312","edid":null,"base":"King of the Murkmire.esp:036161","kind":"furniture","pos":[7305.512,-5248.642,5679.261],"rot":[0,0,0],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:768312","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:768346","edid":null,"base":"King of the Murkmire.esp:00AF42","kind":"clutter","pos":[7495.044,-5477.716,5678.328],"rot":[0,0,1.6],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:768346","seat":{"mode":"free"}}
 {"id":"helstrom.1EREKFRFN45ABN4D7APSKY3E29","src":"King of the Murkmire.esp:768310","removed":true}
-{"id":"helstrom.7402K6GKX5X9P357P2VWT883NA","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[6867.0947,-5216.8057,5656.6475],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:768289","door":{"to_space":"exterior","to_ref":"helstrom.RPOUTCARVERSHALL","to_pos":[-71453.0,68867.0,200.0],"to_rot":[0.0,0.0,0.0],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"helstrom.7402K6GKX5X9P357P2VWT883NA","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[6867.0947,-5216.8057,5656.6475],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:768289","door":{"to_space":"exterior","to_ref":"helstrom.RPOUTCARVERSHALL","to_pos":[-71517.0,68321.0,170.0],"to_rot":[0.0,0.0,3.2526],"flags":"0"},"seat":{"mode":"free"}}
 {"id":"helstrom.969ASEGG2BV19JEEYYYSEF6GA1","src":"King of the Murkmire.esp:7682F7","removed":true}
 {"id":"helstrom.D0JK39CP6B3XC462H2VJRNNJTX","src":"King of the Murkmire.esp:768307","removed":true}
 {"id":"helstrom.H19KC7BRQ2Q3GQFE0VG23PFBX2","src":"King of the Murkmire.esp:768302","removed":true}
