@@ -18,8 +18,8 @@ from pathlib import Path
 
 import numpy as np
 
-STONE = re.compile(r"stone|brick|cobble|masonry|castle|imperial|impcity|oldimp|ruin|block|marble|flagst|dwemer",
-                   re.I)
+STONE = re.compile(r"stone|brick|cobble|masonry|castle|imperial|impcity|oldimp|ruins(?!.*lamp)|(?<!chopping)block|marble"
+                   r"|flagst|dwemer", re.I)
 GLAZE = re.compile(r"ceramic01", re.I)
 WALL_AREA = 40000          # a piece whose largest box face is under this is clutter, not structure
 MIN_PLANE = 15000          # 1.5 m2: smaller glazed planes are trim

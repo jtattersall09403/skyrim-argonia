@@ -14,6 +14,8 @@ def test_textures_sorted_into_glaze_stone_and_other():
     assert surfaces.kind_of("textures/argonia/ceramic01orange_d.dds") == "glaze"
     assert surfaces.kind_of("textures/architecture/whiterun/wrstonewall01.dds") == "stone"
     assert surfaces.kind_of("textures/argonia/blackwood/plankwall01.dds") == "other"
+    assert surfaces.kind_of("textures/clutter/choppingblock01.dds") == "other"
+    assert surfaces.kind_of("textures/dungeons/ruins/ruinsceilinglamp.dds") == "other"
 
 
 def test_glazed_triangles_group_into_wall_planes_by_side():
