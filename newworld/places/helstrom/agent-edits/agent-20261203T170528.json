@@ -1,0 +1,375 @@
+{
+ "save_id": "agent-20261203T170528",
+ "place_id": "helstrom",
+ "name": "doorsteps and clutter by the doors",
+ "at": "2026-12-03T17:05:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0009",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's street: the trodden ground before the west house's door, where its net-mender works",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "softness": 0.4,
+    "size": 260.0,
+    "points": [
+     [
+      -76240.0,
+      55716.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's street: the trodden ground before the west house's door, where its net-mender works",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T17:05:28Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0010",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's street: the trodden ground before the first east house's door",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "softness": 0.4,
+    "size": 230.0,
+    "points": [
+     [
+      -75760.0,
+      55538.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's street: the trodden ground before the first east house's door",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T17:05:28Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0011",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's street: the trodden ground before the third house's door",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "softness": 0.4,
+    "size": 230.0,
+    "points": [
+     [
+      -75790.0,
+      56488.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's street: the trodden ground before the third house's door",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T17:05:28Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0012",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's street: the trodden ground beside the first east house where its crates and boat stand",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "softness": 0.5,
+    "size": 220.0,
+    "points": [
+     [
+      -75420.0,
+      55230.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's street: the trodden ground beside the first east house where its crates and boat stand",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T17:05:28Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0013",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the East Causeway's street: the trodden ground before the first house's door",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "softness": 0.4,
+    "size": 230.0,
+    "points": [
+     [
+      -66338.0,
+      74230.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the East Causeway's street: the trodden ground before the first house's door",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T17:05:28Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0014",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the East Causeway's street: the trodden ground before the second house's door",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "softness": 0.4,
+    "size": 230.0,
+    "points": [
+     [
+      -67038.0,
+      74230.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the East Causeway's street: the trodden ground before the second house's door",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T17:05:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK084PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75665.0,
+     55487.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.03491
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75835.0,
+     54947.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.03491
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T17:05:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK082PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76305.0,
+     55461.0,
+     157.875
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.03491
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76205.0,
+     54951.0,
+     157.875
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.03491
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T17:05:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK770PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76420.0,
+     55450.0,
+     144.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76250.0,
+     55560.0,
+     144.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T17:05:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK771PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76400.0,
+     55930.0,
+     182.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76290.0,
+     55890.0,
+     182.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T17:05:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK772PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76430.0,
+     55990.0,
+     195.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76250.0,
+     55910.0,
+     195.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T17:05:28Z"
+  }
+ ]
+}
