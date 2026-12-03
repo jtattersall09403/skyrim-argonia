@@ -27,3 +27,6 @@
 {"id":"helstrom.RM8745A6","src":"King of the Murkmire.esp:8745A6","removed":true}
 {"id":"helstrom.RM8745A7","src":"King of the Murkmire.esp:8745A7","removed":true}
 {"id":"King of the Murkmire.esp:8745B3","edid":null,"base":"King of the Murkmire.esp:0F7AF5","kind":"container","pos":[9235.417,-5437.335,5874.792],"rot":[0,0,1.0728836e-06],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:8745B3"}
+{"id":"helstrom.RPHR01001","base":"King of the Murkmire.esp:03608A","kind":"clutter","pos":[9229.7,-5637.0,5840.5],"rot":[0.0,0.0,3.31613],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a sleeping mat laid out for a pilgrim, rented by the night","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR01002","base":"King of the Murkmire.esp:03608A","kind":"clutter","pos":[9217.5,-5705.9,5840.5],"rot":[0.0,0.0,3.31613],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"another mat, the next pilgrim's","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR01003","base":"King of the Murkmire.esp:0F2664","kind":"clutter","pos":[9146.3,-5678.1,5840],"rot":[0.0,0.0,1.74533],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"mats rolled and waiting for the holy month's crowds","tier":"AGENT_INVENTED"}
