@@ -714,6 +714,14 @@ def main(argv: list[str]) -> int:
     return 1 if copies else 0
 
 
+def add_stroke(sess: dict, stroke: list[dict]) -> None:
+    """A stroke appended to a look session, each op numbered as the look numbers a hand's ops (the session's edits
+    are read back by their numbers)."""
+    for op in stroke:
+        sess["n_op"] = op["n"] = sess.get("n_op", 0) + 1
+    sess["strokes"].append(stroke)
+
+
 def settle_main(a) -> int:
     """`settle`: the room as this tree's look session has it, its named pieces settled; one row per piece."""
     from tools.places import settle
@@ -735,7 +743,7 @@ def settle_main(a) -> int:
     elif a.commit:
         print(json.dumps({"settled": len(stroke)} | verbs.write_agent_save(a.place, [stroke], a.commit), default=str))
     else:
-        sess["strokes"].append(stroke)
+        add_stroke(sess, stroke)
         save_session(a.place, sess)
         print(json.dumps({"settled": len(stroke), "written": "the look session (look, then look commit -m ...)"}))
     return 1 if any(g["left"] and not g["did"].startswith("left alone") for g in got) else 0

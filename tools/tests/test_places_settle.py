@@ -111,3 +111,11 @@ def test_a_bed_is_never_seated_on_a_bed_nor_a_chair_on_a_table():
     assert one(got, "bedB")["on"] == "hall" and one(got, "chair")["on"] == "hall"
     assert one(got, "cup")["on"] == "table"
     assert not settle.bears(room[1], room[2]) and settle.bears(room[3], room[5])
+
+
+def test_settles_moves_go_into_the_look_session_numbered_after_the_hands_ops():
+    """The look reads a session's edits back by their numbers: settle's moves are numbered on from the hand's."""
+    from tools.places import interiors
+    sess = {"strokes": [[{"op": "ref.move", "id": "x", "n": 1}]], "n_op": 1}
+    interiors.add_stroke(sess, [{"op": "ref.move", "id": "a"}, {"op": "ref.move", "id": "b"}])
+    assert [o["n"] for s in sess["strokes"] for o in s] == [1, 2, 3] and sess["n_op"] == 3
