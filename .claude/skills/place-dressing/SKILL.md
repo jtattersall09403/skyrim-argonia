@@ -285,6 +285,19 @@ only as the household needs, judged by eye against Skyrim's comparable rooms, ne
 we lack out of others (chairs bled through a wall to make a shelf, a heap of small rocks for a stair): take another
 held piece that does the job, or name the gap to the lead.
 
+## Walls of one colour
+
+No wall, floor or ceiling a player sees is one plain colour. A carried plan whose shell has glazed plaster
+(`interiors <place> surfaces --space <room> --planes` lists every glazed wall plane: which way it faces, where it
+stands, its extent and area) has each field faced so that no open glaze wider than a hand shows from anywhere a
+player stands. Face it by the household's trade, so no two rooms of a place read alike: board or plank walling
+(Murkmire's plank panels) for a cook-house or a store; woven reed and mat panels for a healer; hides and feather
+strings for a hide or feather trader; carved boards and half-finished panels leaning for carvers; cloth and loom
+hangings for weavers; nets for a net loft. Inside one room break any long run of one facing where the household
+would: shelves with bowls and jars, hung strings of fish, peppers and herbs, a net, a hide, a banner. Each facing
+piece stands upright a hand off the wall on its glazed side, clear of every door and doorway, then is looked at
+from the door and the room's far corners.
+
 ## Point sounds
 
 The place record (`look`, `economy`) and its people's stations say where the place is heard. Lay Skyrim's own sound markers there

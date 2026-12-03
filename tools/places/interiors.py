@@ -665,6 +665,11 @@ def main(argv: list[str]) -> int:
     al = sub.add_parser("alike")
     al.add_argument("--session", action="store_true")
     al.add_argument("--with", dest="others", nargs="*", default=[])
+    su = sub.add_parser("surfaces", help="each room's share of stone and of plain glaze, and its glazed wall planes")
+    su.add_argument("--space")
+    su.add_argument("--planes", action="store_true")
+    su.add_argument("--plan", nargs="+", help="source cells (<source id>/<cell>) to read before one is carried")
+    su.add_argument("--session", action="store_true")
     a = ap.parse_args(argv)
     from tools.places.look.scene import Scene as _Scene
     ops, touched = [], set()
@@ -677,6 +682,16 @@ def main(argv: list[str]) -> int:
         return _Scene(place, ops if place == a.place else None, space=space)
     sc0 = Scene(a.place)
     spaces = [s for s in sc0.files["spaces"] if s != "exterior"]
+    if a.cmd == "surfaces":
+        from tools.places import draft_bundle, surfaces
+        cat = draft_bundle.catalogue()
+        for c in a.plan or []:
+            print(json.dumps({"plan": c} | surfaces.room(surfaces.source_pieces(c, cat), cat, a.planes)))
+        if a.plan:
+            return 0
+        for s in [a.space] if a.space else spaces:
+            print(json.dumps({"space": s} | surfaces.room(Scene(a.place, space=s).pieces, cat, a.planes)))
+        return 0
     if a.cmd == "check":
         todo = [a.space] if a.space else ["exterior"] + spaces
         bad = 0

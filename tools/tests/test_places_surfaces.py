@@ -1,0 +1,34 @@
+import numpy as np
+
+from tools.places import surfaces
+
+
+def _wall(x, y0, y1, z0, z1, facing=1):
+    """Two triangles of a wall in the plane x = x, its face looking along +x (facing 1) or -x."""
+    a, b, c, d = [x, y0, z0], [x, y1, z0], [x, y1, z1], [x, y0, z1]
+    t = [[a, b, c], [a, c, d]] if facing > 0 else [[a, c, b], [a, d, c]]
+    return np.array(t, float)
+
+
+def test_textures_sorted_into_glaze_stone_and_other():
+    assert surfaces.kind_of("textures/argonia/ceramic01orange_d.dds") == "glaze"
+    assert surfaces.kind_of("textures/architecture/whiterun/wrstonewall01.dds") == "stone"
+    assert surfaces.kind_of("textures/argonia/blackwood/plankwall01.dds") == "other"
+
+
+def test_glazed_triangles_group_into_wall_planes_by_side():
+    T = np.concatenate([_wall(100, 0, 400, 0, 300, 1), _wall(500, 0, 300, 0, 300, -1), _wall(900, 0, 50, 0, 50, 1)])
+    p = surfaces.planes(T)
+    assert [(r["faces"], r["at"], r["m2"]) for r in p] == [("+x", 100, 12.0), ("-x", 500, 9.0)]   # the trim left out
+    assert p[0]["along"] == [0, 400] and p[0]["z"] == [0, 300]
+
+
+def test_room_shares_count_true_triangle_area(monkeypatch):
+    shapes = {"shell": [("ceramic01orange_d.dds", _wall(0, 0, 400, 0, 300)), ("wood01.dds", _wall(10, 0, 1200, 0, 300))],
+              "jar": [("ceramic01orange_d.dds", _wall(0, 0, 4000, 0, 300))]}
+    monkeypatch.setattr(surfaces, "_shapes", lambda p, cat: iter(shapes[p["id"]]))
+    pieces = [{"id": "shell", "model": "m", "lo": [0, 0, 0], "hi": [10, 1200, 300]},
+              {"id": "jar", "model": "m", "lo": [0, 0, 0], "hi": [30, 30, 40]}]      # clutter, not structure
+    r = surfaces.room(pieces, {}, with_planes=True)
+    assert (r["glaze"], r["stone"]) == (25, 0)
+    assert r["glaze_tex"] == ["ceramic01orange_d.dds"] and r["planes"][0]["m2"] == 12.0
