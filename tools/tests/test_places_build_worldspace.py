@@ -56,3 +56,14 @@ def test_a_world_navmesh_two_places_carry_alike_is_written_once_and_unlike_fails
     got = json.loads(r.stdout.strip().splitlines()[-1])
     assert got["first"] is True and got["same"] is False and got["other"] is True
     assert "jal-veesa" in got["failed"] and "reed-sill" in got["failed"] and "W.esm:000A" in got["failed"]
+
+
+@pytest.mark.skipif(shutil.which("dotnet", path=str(PB.Path.home() / ".dotnet")) is None, reason="no dotnet here")
+def test_a_carried_creatures_levelled_death_item_becomes_fixed_loot():
+    """Decision 0035: a creature copied in with its own levelled death item (King of the Murkmire's bog blight) drops
+    fixed loot: its level-1 entries in a list of ours, never the level-12 one."""
+    PB.build_tool()
+    r = subprocess.run(["dotnet", str(PB.TOOL), "deathtest"], env=PB.DOTNET_ENV, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    got = json.loads(r.stdout.strip().splitlines()[-1])
+    assert got == {"fixed": True, "items": ["Places.esp:000900x2"]}

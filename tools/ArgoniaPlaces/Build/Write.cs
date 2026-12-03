@@ -410,6 +410,9 @@ static class Write
             mod.NavigationMeshInfoMaps.Add(NavigationMeshInfoMap.CreateFromBinary(Frame(Navi(nvmi), meta)));
         }
         Phase("blocks and NAVI");
+        // every actor base in the plugin, a creature copied in with a base or a hostile place's spawn included: its
+        // death item fixed loot (decision 0035), as our own people's are
+        foreach (var n in mod.Npcs.ToList()) People.FixDeathItem(mod, ctx.TakeFixed, n);
         LinkWorldCopies(mod, fc.Linked, ctx.Allowed, madeBy);
         WriteMod(mod, esp, world);
         Phase("write the plugin");

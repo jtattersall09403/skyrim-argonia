@@ -281,15 +281,7 @@ static class People
             if (o.Items != null) Flatten(o.Items);
             FixOutfit(ctx, o.DefaultOutfit, $"{o.EditorID}_Outfit", false);
             FixOutfit(ctx, o.SleepingOutfit, $"{o.EditorID}_SleepOutfit", true);
-            // what the body holds when it dies is a levelled list by its type: one of ours, every entry at level 1
-            if (!o.DeathItem.IsNull && Lvli(o.DeathItem.FormKey) is { } di && Levelled(di, Cache))
-            {
-                var own = new LeveledItem(ctx.TakeFixed(), C.Rel) { EditorID = $"{o.EditorID}_DeathItem", Flags = LeveledItem.Flag.UseAll, Entries = new() };
-                foreach (var (k, c) in Fixed(di))
-                    own.Entries.Add(new LeveledItemEntry { Data = new LeveledItemEntryData { Level = 1, Count = (short)c, Reference = new FormLink<IItemGetter>(k) } });
-                mod.LeveledItems.Add(own);
-                o.DeathItem.SetTo(own.FormKey);
-            }
+            FixDeathItem(mod, ctx.TakeFixed, o);
             // a levelled spell list among the actor's spells: the spells it gives at level 1
             for (var i = (o.ActorEffect?.Count ?? 0) - 1; i >= 0; i--)
                 if (Cache.TryResolve<ILeveledSpellGetter>(o.ActorEffect![i].FormKey, out var ls) && Levelled(ls))
@@ -377,8 +369,47 @@ static class People
         throw new InvalidDataException($"{src.EditorID}: no voice {want} in {C.Key(list)}");
     }
 
-    /// An outfit that holds a levelled list (its own entries or a nested list's): a copy of ours with the fixed items.
-    static void FixOutfit(Write.Ctx ctx, IFormLinkNullable<IOutfitGetter> link, string edid, bool fixedRun)
+    /// What the body holds when it dies, when its list is levelled (a master's, or one a copied creature brought with
+    /// it): one list of ours in its place, every entry at level 1 (decision 0035). Run for our people as they are made
+    /// and for every actor base in the plugin before it is written, so a carried creature's loot is fixed too.
+    /// `lvli` finds a list by key (Lvli: a master's, a copy's, a source plugin's).
+    public static void FixDeathItem(SkyrimMod mod, Func<FormKey> take, Npc o, Func<FormKey, ILeveledItemGetter?>? lvli = null)
+    {
+        lvli ??= Lvli;
+        if (o.DeathItem.IsNull || lvli(o.DeathItem.FormKey) is not { } di || !LevelledAny(di, lvli)) return;
+        var own = new LeveledItem(take(), C.Rel) { EditorID = $"{o.EditorID}_DeathItem", Flags = LeveledItem.Flag.UseAll, Entries = new() };
+        foreach (var (k, c) in Fixed(di, 0, lvli))
+            own.Entries.Add(new LeveledItemEntry { Data = new LeveledItemEntryData { Level = 1, Count = (short)c, Reference = new FormLink<IItemGetter>(k) } });
+        mod.LeveledItems.Add(own);
+        o.DeathItem.SetTo(own.FormKey);
+    }
+
+    static bool LevelledAny(ILeveledItemGetter li, Func<FormKey, ILeveledItemGetter?> lvli, int depth = 0) =>
+        li.Entries?.Any(e => (e.Data?.Level ?? 1) > 1
+            || depth < 8 && e.Data is { } d && lvli(d.Reference.FormKey) is { } inner && LevelledAny(inner, lvli, depth + 1)) == true;
+
+    /// A levelled death item replaced by fixed loot, on a creature whose list is its own copy: {"fixed", "items"}.
+    public static int DeathTest()
+    {
+        var m = new SkyrimMod(ModKey.FromFileName("Places.esp"), C.Rel);
+        var pelt = new FormKey(m.ModKey, 0x900); var tooth = new FormKey(m.ModKey, 0x901);
+        var li = new LeveledItem(new FormKey(m.ModKey, 0x800), C.Rel) { EditorID = "ANW_KotM_DeathItemBogBlight", Entries = new() };
+        li.Entries.Add(new LeveledItemEntry { Data = new LeveledItemEntryData { Level = 1, Count = 2, Reference = new FormLink<IItemGetter>(pelt) } });
+        li.Entries.Add(new LeveledItemEntry { Data = new LeveledItemEntryData { Level = 12, Count = 1, Reference = new FormLink<IItemGetter>(tooth) } });
+        m.LeveledItems.Add(li);
+        var n = new Npc(new FormKey(m.ModKey, 0x801), C.Rel) { EditorID = "ANW_KotM_BogBlight01" };
+        n.DeathItem.SetTo(li.FormKey);
+        m.Npcs.Add(n);
+        uint next = 0xA00;
+        ILeveledItemGetter? Find(FormKey k) => m.LeveledItems.FirstOrDefault(x => x.FormKey == k);
+        FixDeathItem(m, () => new FormKey(m.ModKey, next++), n, Find);
+        var got = Find(n.DeathItem.FormKey)!;
+        Console.WriteLine(JsonSerializer.Serialize(new { @fixed = got.Entries!.All(e => e.Data!.Level == 1) && !LevelledAny(got, Find),
+            items = got.Entries!.Select(e => $"{C.Key(e.Data!.Reference.FormKey)}x{e.Data.Count}").ToList() }));
+        return 0;
+    }
+
+    static void FixOutfit(Write.Ctx ctx,IFormLinkNullable<IOutfitGetter> link, string edid, bool fixedRun)
     {
         if (link.IsNull || !Cache.TryResolve<IOutfitGetter>(link.FormKey, out var outfit)
             || outfit.Items?.Any(i => Cache.TryResolve<ILeveledItemGetter>(i.FormKey, out var li) && Levelled(li, Cache)) != true) return;
@@ -502,7 +533,7 @@ static class People
 
     /// The fixed items an LVLI stands for, each with how many: every level-1 entry when it gives all, else its first
     /// level-1 entry (its lowest entry when none is level 1); nested lists the same way.
-    public static List<(FormKey Item, int Count)> Fixed(ILeveledItemGetter li, int depth = 0)
+    public static List<(FormKey Item, int Count)> Fixed(ILeveledItemGetter li, int depth = 0, Func<FormKey, ILeveledItemGetter?>? lvli = null)
     {
         var res = new List<(FormKey, int)>();
         if (depth > 8 || li.Entries == null) return res;
@@ -513,7 +544,7 @@ static class People
         {
             var k = e.Data!.Reference.FormKey;
             var n = Math.Max(1, (int)e.Data.Count);
-            if (Lvli(k) is { } inner) res.AddRange(Fixed(inner, depth + 1).Select(x => (x.Item, x.Count * n)));
+            if ((lvli ?? Lvli)(k) is { } inner) res.AddRange(Fixed(inner, depth + 1, lvli).Select(x => (x.Item, x.Count * n)));
             else res.Add((k, n));
         }
         return res;
