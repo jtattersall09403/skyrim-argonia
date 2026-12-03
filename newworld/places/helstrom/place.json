@@ -1821,6 +1821,292 @@
      "helstrom.G18WNFTP2A8JYK1HQZ0AMMA0E6"
     ],
     "why": "the source's own boardwalk over the north-west mud (Skyrim.esm 0B3A02 at 1.5x), its sections laid end to end with their ends lapped so the planks run on unbroken, as the source set them: one walk, seen whole from above"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.58A9FSWFKT7PG833QGNKH9A6AF"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.72YEQTBMVHZ08SMRWYTEEE6VWW"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.BV38VWG4CT14SYRVG42CHRYFP2"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.C9KJC9MNXATB4EYGRRW711GR3E"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.HQZ4KBZM0F9QCV0GW8Q4PKS7PW"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.JWD2FXF2XBHP13DNV5D2CT1DE1"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.KRFMGHRBE44WZEW2AACHM18WXD"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.PGD7Z5K8MH88AG3F491RZW76WX"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.PJAB81V6GANARBBQNZ6H23Y39G"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.SPXR35NGE7XF7BGVQ6BPPM306H"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.TJD70AZ04VHV29TM3BQ4MV1QST"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.VE03RAVKW4J54PQPFH4YHB5KVW"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.WE70CCQDKMX08WGEB3VTV01566"
+    ],
+    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.MT324MXKNWQTPDSJGTX1NYA46B"
+    ],
+    "why": "the tree-minders' hall is a cave mouth: this door is the source's cave-mouth door, scaled to fill the cave's mouth as the source set it; it reads as the hall's mouth, not as a house door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.BEYD4B38BPBT4FQSB7KS4W1SW4"
+    ],
+    "why": "the tree-minders' hall is a cave mouth: this door is the source's cave-mouth door, scaled to fill the cave's mouth as the source set it; it reads as the hall's mouth, not as a house door"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8"
+    ],
+    "why": "the Xanmeer's stone door stands against the pyramid's face, where the check's box test of a building misses the pyramid's sloping steps; looked at from the south-east (at, 2026-12-02)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR02",
+     "helstrom.SHQY0QFQCCXXGVY6Q8GWVH81C6"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR02",
+     "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR09",
+     "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR13",
+     "helstrom.HB02QFEQDTRGVS7ATGK2TN9E4K"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR14",
+     "helstrom.KJ4DW42808037NNRSSCCQS2JRW"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR03",
+     "helstrom.60BWMK5FVCW8NSWAFMV341TESB"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR01",
+     "helstrom.1S0MPNHKF9D8Z6079E75ED22E5"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR10",
+     "helstrom.CSC3NFXP3HAVHZ2ZA16D2RS0XT"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR10",
+     "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR12",
+     "helstrom.19P2E3MZWDVJZ0TD4Z3808B2CR"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR12",
+     "helstrom.GAHGA55A8A818SRSA8G351BX69"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR21",
+     "helstrom.ZHQC0GM9R182NGG535M4HWPY90"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR11",
+     "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR04",
+     "helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR07",
+     "helstrom.AMQA0G6QNRE38ZA62770J1CK24"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR16",
+     "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR05",
+     "helstrom.74HBCHK593YJEXTHC8W0RM2RFR"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR06",
+     "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR18",
+     "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR17",
+     "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
    }
   ],
   "accepted_faults": [
@@ -2533,7 +2819,10 @@
   "agent-20261202T220122",
   "agent-20261202T220705",
   "agent-20261202T220920",
-  "agent-20261203T015204"
+  "agent-20261203T015204",
+  "agent-20261203T020359",
+  "agent-20261203T020912",
+  "agent-20261203T021005"
  ],
  "wholesale": {
   "offset": 180.0,
