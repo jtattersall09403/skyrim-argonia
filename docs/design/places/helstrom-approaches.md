@@ -63,6 +63,24 @@ The plan as it stands: `python -m tools.places planview helstrom` (and `--workin
 | "Where is the Xanmeer anyway???" | It stands at the north-west edge, 600 m from the Hist Square, and is hidden from 150 m and 60 m out on its own road | A4 |
 | It "didn't feel like a city" | No way has a made threshold, a guard at it (the South Gate and the Landing have none within 20 m), a lit street or a landmark in sight: the Hist is hidden from every station of the South Gate and the East Causeway and from the South Gate's first view inside | A4, A7 |
 
+### The South Gate's grass, before and after the road rule
+
+Main's road rule (the build puts a quadrant a road reaches on a grassless base and keeps the grassy ground as a layer
+of its own weight) is now drawn by the studio's grass as well. Eye-height strips of the South Gate, standing on the
+road 150, 60 and 20 m out, at the threshold and 15 m in:
+
+| Station | Before the rule | With the rule |
+|---|---|---|
+| 150 m out | road under reeds to the knee | road bare, reeds on both verges |
+| 60 m out | road under reeds | road bare, reeds on the verges and under the trees |
+| 20 m out | road under reeds | road bare up to the threshold, reeds to the verges |
+| Threshold | reeds over the whole frame | road bare, reeds at the verges by the banners |
+| First view inside | reeds over the whole frame | bare ground with reeds at the left: the Hist Road does not yet reach the threshold (it starts 35 m north), so this stretch is not a road; extending the street, as the storyboard asks, paints it |
+
+Sheets (build machine): before `/home/ubuntu/wt-approaches/out/places/look/6246aa31/helstrom/013258114-0001-strip--86571-51972.png`,
+after `/home/ubuntu/wt-approaches/out/places/look/6246aa31/helstrom/024548979-0001-strip--86571-51972.png`. The
+station numbers of the storyboard are unchanged.
+
 ## The ways in
 
 Six ways, each a row of `approaches.json` and each built and checked the same way. Distances are along the way.

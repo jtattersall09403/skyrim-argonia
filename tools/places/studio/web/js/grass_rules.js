@@ -56,12 +56,18 @@ export function shotPin(pos, target) {
 }
 
 // Which land textures grow their grass at a vertex of a quadrant, as the engine does: the quadrant's base grows its
-// grass over the whole quadrant, whatever is painted over it (a road painted over a grassy base is grown over), and an
-// alpha layer grows its grass where it is the heaviest texture at the vertex.
-export function growingTextures(q, row, col) {
+// grass over the whole quadrant, and an alpha layer grows its grass where it is the heaviest texture at the vertex.
+// The build writes a quadrant a road reaches (a grassless layer at ROAD_QUADRANT somewhere) on a grassless base, the
+// grassy ground kept as a layer of its own weight (tools/newworld/world/groundtex.py choose_base), so here too: the
+// grassy base then grows only where it leads. grassy(tex): the texture grows grass.
+export const ROAD_QUADRANT = 0.5;
+export function growingTextures(q, row, col, grassy = () => true) {
   if (!q) return [];
+  const layers = q.layers || [];
   let best = q.base, sum = 0, top = 0;
-  for (const l of q.layers || []) { const a = l.alpha ? l.alpha[row * 17 + col] : 0; sum += a; if (a > top) { top = a; best = l.tex; } }
+  for (const l of layers) { const a = l.alpha ? l.alpha[row * 17 + col] : 0; sum += a; if (a > top) { top = a; best = l.tex; } }
+  const rebased = grassy(q.base) && layers.some((l) => !grassy(l.tex) && l.alpha && Math.max(...l.alpha) >= ROAD_QUADRANT);
   const lead = top > 1 - sum ? best : q.base;
+  if (rebased) return lead === q.base ? [q.base] : grassy(lead) ? [lead] : [];
   return lead === q.base ? [q.base] : [q.base, lead];
 }

@@ -36,11 +36,17 @@ test('a shot standing far from the studio view grows its grass round where it st
   assert.equal(c.cx, 50000);
   assert.ok(ringRadius(c.d) >= PIN_AHEAD + 1000, 'the ring reaches back under the eye');
 });
-test('a quadrant grows its base grass under a road painted over it, and a leading layer its own', async () => {
+test('a quadrant grows its base grass, a leading layer its own, and a road quadrant only where the grassy ground leads', async () => {
   const { growingTextures } = await import('../js/grass_rules.js');
   const alpha = (v) => new Array(289).fill(v);
   const q = { base: 'reeds', layers: [{ tex: 'road', alpha: alpha(1) }] };
   assert.deepEqual(growingTextures(q, 3, 3), ['reeds', 'road']);
   assert.deepEqual(growingTextures({ base: 'reeds', layers: [{ tex: 'moss', alpha: alpha(0.2) }] }, 0, 0), ['reeds']);
+  // a road reaching the quadrant: the build rebases it on the road, so the grassy ground grows only where it leads
+  const g = (t) => t !== 'road';
+  const road = { base: 'reeds', layers: [{ tex: 'road', alpha: alpha(0.9) }] };
+  assert.deepEqual(growingTextures(road, 0, 0, g), []);
+  const verge = { base: 'reeds', layers: [{ tex: 'road', alpha: Float32Array.from({ length: 289 }, (_, k) => (k === 0 ? 0.9 : 0)) }] };
+  assert.deepEqual(growingTextures(verge, 5, 5, g), ['reeds']);
   assert.deepEqual(growingTextures(null, 0, 0), []);
 });

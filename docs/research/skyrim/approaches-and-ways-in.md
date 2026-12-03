@@ -38,7 +38,7 @@ reason. The tables come after the reasoning, as its evidence.
 - **Published sources** were read where they could be fetched (listed at the end with what each gave).
 - **No one walked in game** (the owner's ruling): the strips stand in for the walk.
 
-Outputs: `out/places/approach-study/<settlement>.json`; the strips in [approach-strips](approach-strips/).
+Outputs: `out/places/approach-study/<settlement>.json`; the strips are listed under the tables.
 
 ## Seven approaches, as their designers meant them
 
@@ -226,9 +226,29 @@ street.
 ### The strips
 
 Each sheet holds the stills at 300, 150, 60 and 20 m out and at the threshold, standing on the navigation mesh, with
-the grass the land grows drawn as tufts at its real height and a legend of what is not drawn.
+the grass the land grows drawn as tufts at its real height and a legend of what is not drawn. Pieces an ordinary game starts disabled (a civil war siege's barricades, a quest's
+later stage) are not drawn.
 
-STRIPS
+Each sheet is a render made on the build machine from the game's own files, so it stays there and is not committed
+(decision 0003); `look --source study-<settlement> strip` makes it again. On the build machine:
+
+- whiterun, the way in: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-whiterun/021728315-0001-strip-28053--13205--4319.png`
+- riften, the way in: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-riften/022119922-0001-strip-164916--104637-10941.png`
+- riften, inside the gate: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-riften-city/022146487-0001-strip-174305--92389-11115.png`
+- solitude, the way in: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-solitude/022330150-0001-strip--78026-91108--13857.png`
+- solitude, inside the gate: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-solitude-city/022421701-0001-strip--65497-104524--8429.png`
+- markarth, the way in: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-markarth/022632069-0001-strip--157205-6144--4588.png`
+- markarth, inside the gate: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-markarth-city/022707927-0001-strip--173260-5417--3348.png`
+- windhelm, the way in: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-windhelm/022859631-0001-strip-134528-15403--11954.png`
+- windhelm, inside the gate: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-windhelm-city/022933420-0001-strip-135010-34873--12451.png`
+- riverwood, the way in: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-riverwood/023228069-0001-strip-9621--47232-1019.png`
+- morthal, the way in: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-morthal/023530039-0001-strip--29930-59538--12631.png`
+- falkreath, the way in: `/home/ubuntu/skyrim-argonia/out/places/look/6246aa31s/source.study-falkreath/023920723-0001-strip--29184--93355--109.png`
+- Helstrom's South Gate, before main's road rule (the road buried in reeds): `/home/ubuntu/wt-approaches/out/places/look/6246aa31/helstrom/013258114-0001-strip--86571-51972.png`
+- Helstrom's South Gate, with the rule (the road bare, the reeds to its verges): `/home/ubuntu/wt-approaches/out/places/look/6246aa31/helstrom/024548979-0001-strip--86571-51972.png`
+
+Whiterun's inside sheet is left out: its camera stood above the roofs (the gate door's arrival height in the city
+world is not the street's), so its inside is told from the measures alone.
 
 ### Limits
 
