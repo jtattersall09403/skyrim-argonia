@@ -261,14 +261,14 @@ def sound_warnings(P: dict, kind: str | None) -> list[str]:
 
 
 def bedtime_warnings(P: dict) -> list[str]:
-    """Rule 31: no more than a fifth of the place's sleepers lie down in one hour (people.rest_plan); a place whose
+    """Rule 31: no more than a quarter of the place's sleepers lie down in one hour (people.rest_plan); a place whose
     days were set before the rule is warned until its people stage runs again."""
     starts = Counter(s["start"] for p in P["folk"] for s in p.get("routine") or [] if s.get("kind") == "sleep")
     n = sum(starts.values())
     if n < 10:
         return []
     h, k = starts.most_common(1)[0]
-    limit = max(2, int(dpeople.REST_CAP * n))
+    limit = max(2, math.ceil(dpeople.REST_CAP * n))
     return [f"R31 bedtimes: {k} of {n} sleepers lie down at {h}:00 (at most {limit}); run the people stage"] \
         if k > limit else []
 

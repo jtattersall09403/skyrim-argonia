@@ -945,13 +945,14 @@ def fill_to_record(place_id: str, folk: list[dict], ext: list[dict], bases: dict
 
 
 # ---- A day of one's own (town-life.md rules 31 and 32) -------------------------------------------------------------
-# Night rest starts 21:00 to 2:00 and lasts 6 to 9 hours (8 the most); breakfast falls 6 to 8 and dinner 18 to 20.
+# Night rest starts 21:00 to midnight as Skyrim's towns sleep (22 to 0 the most; children from 20, a worker whose
+# trade closes at midnight after it) and lasts 6 to 9 hours (8 the most); breakfast falls 6 to 8 and dinner 18 to 20.
 # Skyrim breaks a town's step by giving each sleeper their own package and duration (people-in-places.md section 3);
-# we do the same by a hash of the person, and no more than a fifth of a place's sleepers lie down in any one hour
-# (REST_CAP): Whiterun's 22:00 and 0:00 packages each hold under a fifth of its sleepers.
-REST_START = ((21, 0.08), (22, 0.17), (23, 0.20), (0, 0.20), (1, 0.18), (2, 0.17))
+# we do the same by a hash of the person, and no more than a quarter of a place's sleepers lie down in any one hour
+# (REST_CAP).
+REST_START = ((21, 0.15), (22, 0.30), (23, 0.30), (0, 0.25))
 REST_HOURS = ((6, 0.20), (7, 0.25), (8, 0.40), (9, 0.15))
-REST_CAP = 0.2            # at most this share of a place's sleepers start their rest in one hour
+REST_CAP = 0.25           # at most this share of a place's sleepers start their rest in one hour
 REST_MIN = 6              # a worker sleeps at least this long and eats an hour before opening
 TARGET_CAP = 3            # no more than three people share one wander target (rule 32)
 KEEP_DAY = {"guard", "innkeeper"}
@@ -1003,28 +1004,31 @@ def work_windows(p: dict) -> list[tuple[int, int, dict]]:
 
 
 ALL_STARTS = tuple(h for h, _ in REST_START)
+CHILD_STARTS = (20,) + ALL_STARTS       # a child may lie down from 20
+LATE_STARTS = ALL_STARTS + (1,)         # a worker whose trade closes at midnight may lie down at 1
 
 
-def rest_allowed(p: dict) -> tuple[int, ...]:
-    """The hours a person may lie down: any of the night's (21 to 2); a worker's leave REST_MIN hours of rest and an
-    hour to eat before opening, and never fall before closing."""
+def rest_allowed(p: dict, band: str | None = None) -> tuple[int, ...]:
+    """The hours a person may lie down: the night's (21 to midnight; a child's from 20); a worker's leave REST_MIN
+    hours of rest and an hour to eat before opening, and never fall before closing (a trade closing at midnight
+    lies down at midnight or 1)."""
     win = work_windows(p)
     if not win:
-        return ALL_STARTS
+        return CHILD_STARTS if band == "child" else ALL_STARTS
     o, c = win[0][0], win[-1][1]
-    ok = tuple(s for s in ALL_STARTS if REST_MIN <= (o - 1 - s) % 24 <= 12 and (s - c % 24) % 24 < 12)
+    ok = tuple(s for s in (LATE_STARTS if c >= 24 else ALL_STARTS) if REST_MIN <= (o - 1 - s) % 24 <= 12 and (s - c % 24) % 24 < 12)
     return ok or (c % 24,)
 
 
-REST_START_AGE = {"child": ((21, 0.6), (22, 0.4)), "old": ((21, 0.4), (22, 0.4), (23, 0.2))}
+REST_START_AGE = {"child": ((20, 0.6), (21, 0.4)), "old": ((21, 0.5), (22, 0.5))}
 
 
 def rest_plan(folk: list[dict], cap: float = REST_CAP, ages: dict[str, str] | None = None) -> dict[str, int]:
     """{day key: rest start} for every person whose day the stage sets (not a guard's, the innkeeper's): each takes
     the start their hash picks (children and elders, `ages` {id: "child"|"old"}, early: REST_START_AGE; a shared
-    bed by its youngest sleeper) unless that hour already holds a fifth of the place's sleepers (`cap`, guards and
+    bed by its youngest sleeper) unless that hour already holds a quarter of the place's sleepers (`cap`, guards and
     the innkeeper counted where they lie), then the nearest allowed hour with room, so no one hour puts more than a
-    fifth of the place to bed."""
+    quarter of the place to bed."""
     ages = ages or {}
     fixed: Counter = Counter()
     keys: dict[str, list[dict]] = {}
@@ -1038,7 +1042,7 @@ def rest_plan(folk: list[dict], cap: float = REST_CAP, ages: dict[str, str] | No
             fixed[s["start"]] += 1
         else:
             keys.setdefault(day_key(p), []).append(p)
-    limit = max(2, int(cap * total))
+    limit = max(2, math.ceil(cap * total))
     count = Counter(fixed)
     out: dict[str, int] = {}
     # each sleeper's hours, nearest their own first; a hand-set day's rest moves only where its stops keep every hour
@@ -1046,11 +1050,11 @@ def rest_plan(folk: list[dict], cap: float = REST_CAP, ages: dict[str, str] | No
     # can and the freer days fit round them
     orders: dict[str, list[int]] = {}
     for k, ms in keys.items():
-        allowed = set(ALL_STARTS)
-        for p in ms:
-            allowed &= set(rest_allowed(p))
-        allowed = sorted(allowed) or sorted(rest_allowed(ms[0]))
         band = next((b for b in ("child", "old") if any(ages.get(p["id"]) == b for p in ms)), None)
+        allowed = set(CHILD_STARTS) | set(LATE_STARTS)
+        for p in ms:
+            allowed &= set(rest_allowed(p, band))
+        allowed = sorted(allowed) or sorted(rest_allowed(ms[0], band))
         pref = _pick(REST_START_AGE.get(band) or REST_START, _draw("rest-start", k))
         order = sorted(allowed, key=lambda h: (min((h - pref) % 24, (pref - h) % 24), _draw(f"rest-alt{h}", k)))
         if any(p.get("routine_hand") for p in ms):
@@ -1175,6 +1179,8 @@ def own_day(p: dict, start: int | None = None) -> list[dict] | None:
         wake = (start + hours) % 24
         breakfast = max(wake, 6 + int(_draw("breakfast", key) * 3))
         dinner = 18 + int(_draw("dinner", key) * 3)
+        if 18 <= start <= dinner:          # an early bed (a child's at 20): dinner the hour before it
+            dinner = start - 1
         out = [{"start": start, "hours": hours, "kind": "sleep", "at": sleep_at}]
         if breakfast > wake:           # up before breakfast: about the home
             out.append({"start": wake, "hours": breakfast - wake, "kind": "wander", "at": eat1})
@@ -1239,7 +1245,7 @@ def shift_rest(p: dict, start: int | None = None) -> bool:
 
 
 def stagger(folk: list[dict], ages: dict[str, str] | None = None) -> list[str]:
-    """Every person's own day (own_day) from the place's rest plan (rest_plan: no more than a fifth of the place to
+    """Every person's own day (own_day) from the place's rest plan (rest_plan: no more than a quarter of the place to
     bed in one hour); a hand-set day keeps its stops, with its rest moved to the planned hour and a keeper's shop kept
     open (shift_rest, shop_open). Returns the ids retimed."""
     plan = rest_plan(folk, ages=ages)
