@@ -95,10 +95,15 @@ The province's ground is a fixed base that no world rebuild regenerates (skill `
 place's ground as it stands; every change to a place's ground is the place's own patch (`land.jsonl`,
 `paint.jsonl`, its carried ground), made here and laid by its build. Bring a place level only when
 `python3 -m tools.places worldparts <place_id>` names world records that moved under it (a world patch in its
-cells, plants placed again, a navmesh rule), in the order of skill `world-build`. When the plants were placed again, the
-`clearance` stage remakes its own rows and lets go every other clear row (an agent's or another step's, never the
-owner's) whose plant the world no longer places within 64 units, naming each; the place's own carried copy of a
-moved plant stays where the hand put it. After edits of single placed
+cells, plants placed again, a navmesh rule), in the order of skill `world-build`. `python3 -m tools.places refresh
+<place_id> ...` (under the job guard) brings each named place level itself before it builds and checks: a place
+whose ground the world moved under has its ground bundle extracted again and its `clearance` stage run. The stage
+remakes its own rows and lets go every other clear row (an agent's or another step's, never the owner's) whose plant
+the world no longer places within 64 units, naming each; the place's own carried copy of a moved plant stays where
+the hand put it. Commit the clear rows it changed. Then read the checks: a plant the world now puts in a building, a
+walk or a doorway that the stage does not catch shows in the `clear`, `streets`, `doors` or `navmesh` check, and gets
+its clear row by hand. A built plan of a place the world moved under that the refresh did not name is left out of
+the plugin's write and named, until that place is refreshed. After edits of single placed
 things, `tools/newworld/rebuild.sh plan` names each place they reach.
 
 ## The owner's notes and edits
