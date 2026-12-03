@@ -14,3 +14,15 @@ def test_fills_only_what_the_bundles_lack():
 
 def test_nothing_wanted_reads_no_catalogue():
     assert fill_from_catalogue({"A:1": {}}, {"A:1"}, catalogue=None) == []
+
+
+def test_an_idle_marker_has_no_model_and_is_kept_as_a_marker(tmp_path):
+    import json
+    from tools.places.assets.catalogue import descriptor, kind
+    from tools.places.draft import io
+    b = {"key": "Skyrim.esm:0A0B0C", "edid": "WarmHandsIdleMarker", "type": "IDLM", "name": None, "model": None,
+         "bounds": None, "plugin": "Skyrim.esm", "keywords": []}
+    assert kind(b) == "marker" and "idle marker" in descriptor(b, "Skyrim")
+    (tmp_path / "bases.jsonl").write_text(json.dumps(dict(b, kind="marker", has_model=False)) + "\n")
+    got = io.catalogue_bases({b["key"]}, tmp_path / "bases.jsonl")
+    assert got[b["key"]]["edid"] == "WarmHandsIdleMarker" and got[b["key"]]["has_model"] is False

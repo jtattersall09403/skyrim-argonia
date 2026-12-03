@@ -1,6 +1,6 @@
 // The place studio's catalogue reader (docs/design/place-studio.md, tools/places/assets/catalogue.py).
 // Usage: Catalogue <out dir> <plugin path>... (load order, earliest first). Writes:
-//   bases.raw.jsonl  every base with a model, the last plugin's version winning: key (origin plugin:6-hex id),
+//   bases.raw.jsonl  every base with a model, and every idle marker (model null), the last plugin's version winning: key (origin plugin:6-hex id),
 //                    edid, type, name, model, bounds, plugin (the winner), keywords (editor ids), alt_tex (the
 //                    model's alternate textures: [{shape, index, txst, edid, textures}], txst null or edid null when
 //                    the set does not resolve)
@@ -74,9 +74,10 @@ foreach (var m in mods)
                     IModeledGetter md => md.Model?.File.DataRelativePath.Path,
                     _ => null,
                 };
-                if (string.IsNullOrWhiteSpace(model)) continue;
-                model = model.Replace('\\', '/').ToLowerInvariant();
-                if (model.StartsWith("meshes/")) model = model[7..];
+                // an idle marker has no model: kept with model null (the studio draws it as a marker glyph)
+                if (string.IsNullOrWhiteSpace(model) && code != "IDLM") continue;
+                model = string.IsNullOrWhiteSpace(model) ? null : model.Replace('\\', '/').ToLowerInvariant();
+                if (model != null && model.StartsWith("meshes/")) model = model[7..];
                 List<int[]>? bounds = null;
                 if (r is IObjectBoundedGetter ob && ob.ObjectBounds is { } b)
                     bounds = new() { new[] { (int)b.First.X, b.First.Y, b.First.Z }, new[] { (int)b.Second.X, b.Second.Y, b.Second.Z } };

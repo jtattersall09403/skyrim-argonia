@@ -277,6 +277,29 @@ def apply(P: dict) -> dict:
     return {"retimed": len(retimed), "moved": len(moved)}
 
 
+GROUND_REACH = 48.0   # a fire one warms one's hands at: its mesh comes down to within this of the ground
+
+
+def at_ground(P: dict, r: dict) -> bool:
+    """A fire within reach of the ground: its posed mesh's lowest point at most GROUND_REACH over the ground under it
+    (a flame in a lantern on a post is not). A fire with no mesh is none; without the place's ground, every fire is."""
+    from tools.places import shape, xform
+    model = (P["bases"].get(r["base"]) or {}).get("model")
+    if not model:
+        return False
+    if "ground" not in P:
+        try:
+            from tools.places.draft import io
+            P["ground"] = io.load(f"ground.{P['id']}").ground.height
+        except (OSError, KeyError, ValueError):
+            P["ground"] = None
+    g = P["ground"](*r["pos"][:2]) if P["ground"] else None
+    if g is None:
+        return True
+    low = shape.posed({"model": model, "m": xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], r.get("scale") or 1)}).low()
+    return low - g <= GROUND_REACH
+
+
 def handwork(P: dict, kind: str | None) -> list[str]:
     """What a place agent judges by eye: the faults the tool cannot mend, each with where to look, and the marker
     and seat spots it proposes (by every fire, stall and jetty), never placed by the tool."""
@@ -296,7 +319,7 @@ def handwork(P: dict, kind: str | None) -> list[str]:
         if re.search(r"dock|jetty|pier", edid(P, r), re.I):
             docks.append(r)
         e = edid(P, r)
-        if FIRE.search(e) and not is_idle(P, r) and not any(
+        if FIRE.search(e) and not is_idle(P, r) and at_ground(P, r) and not any(
                 re.search("warmhands", edid(P, m), re.I) and math.dist(_xy(m), _xy(r)) <= 260 for m in idles):
             out.append(f"propose: a WarmHandsIdleMarker and a seat by {e} {r['id']} at {[round(v) for v in r['pos'][:2]]}")
         if re.search(r"stall|counter|market", e, re.I) and not any(

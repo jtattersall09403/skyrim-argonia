@@ -306,11 +306,13 @@ class Group {
     // mist lives in dlc02\dungeons, not effects\)
     this.fx = isEffect(base);
     // a light with no model is a bulb (shown with the lights); any other thing with no model (a marker, a trigger
-    // volume, a sound) has nothing to show: it is neither drawn nor picked
+    // volume, a sound) has nothing to show: it is neither drawn nor picked, but an idle marker (an IDLM: where a person
+    // stands to warm hands, browse or look far) is drawn as a small marker box so it can be seen, picked and moved
     this.bulb = isBulb(base, kind) && !ghost;
     // refs with a primitive are a group of their own (setRefs), drawn as their boxes with the helpers
     this.prim = prim && !ghost;
-    this.unseen = !base?.model && !ghost && !this.bulb && !this.prim;
+    this.idle = base?.type === 'IDLM' && !base?.model && !ghost;
+    this.unseen = !base?.model && !ghost && !this.bulb && !this.prim && !this.idle;
     // a placed water: a liquid's surface over the ground under it (water.js), with the look of its water type
     this.surface = isPlacedWater(base) && !ghost && !this.prim ? new WaterSurface(base.water) : null;
     if (this.bulb) this.colour = lightColour(base);
@@ -388,7 +390,7 @@ class Group {
       nearest = Math.min(nearest, d);
       if ((always || mark || d < nearD) && this.full) { this.drawnIdx[nf] = i; this.full[0].setMatrixAt(nf++, m); }
       // no stand-in boxes: a model not yet here, or too far for its kind, shows nothing (cleared plants keep their ghost)
-      else if (this.ghost) { tmpM.multiplyMatrices(m, this.boxLocal); this.box.setMatrixAt(nb++, tmpM); }
+      else if (this.ghost || this.idle) { tmpM.multiplyMatrices(m, this.boxLocal); this.box.setMatrixAt(nb++, tmpM); }
     }
     // an empty instanced mesh still costs a draw setup: hide it
     this.box.count = nb; this.box.visible = nb > 0; if (nb) sendInstances(this.box, nb);

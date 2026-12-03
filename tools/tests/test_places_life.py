@@ -135,3 +135,24 @@ def test_check_runs_on_place_files(tmp_path):
     assert any(x.startswith("R31") for x in f)
     life.apply(got)
     assert not any(x.startswith("R31") for x in life.faults(life.load("x", tmp_path, bases=BASES), "outpost")[0])
+
+
+def test_warm_hands_is_proposed_by_a_ground_fire_never_a_lantern_flame(monkeypatch):
+    from tools.places import shape
+
+    class Low:
+        def __init__(self, z):
+            self.z = z
+
+        def low(self):
+            return self.z
+    # the posed mesh's lowest point: its z position (a flame mesh hangs from its origin)
+    monkeypatch.setattr(shape, "posed", lambda p: Low(float(p["m"][2][3])))
+    bases = {**BASES, "b:fx": {"edid": "FXfireWithEmbersLogs01", "type": "MovableStatic", "model": "effects/fx.nif"}}
+    refs = [{"id": "x.camp", "base": "b:fx", "space": "exterior", "pos": [0.0, 0.0, 110.0]},
+            {"id": "x.lamp", "base": "b:fx", "space": "exterior", "pos": [3000.0, 0.0, 380.0]}]
+    got = {"id": "x", "place": {"radius_m": 100, "fit": {"anchor": [0, 0]}}, "folk": [], "refs": refs, "bases": bases,
+           "ground": lambda x, y: 100.0}
+    out = life.handwork(got, "outpost")
+    assert any("WarmHands" in x and "x.camp" in x for x in out), out
+    assert not any("x.lamp" in x for x in out), out
