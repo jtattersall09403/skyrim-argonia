@@ -2159,14 +2159,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.SOUTHGATESTOCKADEW2",
-     "helstrom.N77C8SW1KCZADZEZ7N673NHY1G"
-    ],
-    "why": "the South Gate's west stockade runs into the great rock beside the road and ends in it, so the wall meets the rock with no gap to slip through (seen in the South Gate strip at 20 m out)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.BYTMNX7Q8WSC0HGGRKJYBE21WF",
      "helstrom.HNZ57ZW8PJPXDEZKGPCPN37D2S"
     ],
@@ -2249,7 +2241,7 @@
     "why": "the pier head where the raft-masters tie up and the boatmen's lodge lies moored: the arrival by water"
    },
    {
-    "name": "The Xanmeer Gate",
+    "name": "The Xanmeer Way",
     "at": [
      -86068,
      87036
@@ -2913,7 +2905,9 @@
   "agent-20261203T060450",
   "agent-20261203T064721",
   "agent-20261203T065835",
-  "agent-20261203T070528"
+  "agent-20261203T070528",
+  "agent-20261203T070741",
+  "agent-20261203T070955"
  ],
  "wholesale": {
   "offset": 180.0,
