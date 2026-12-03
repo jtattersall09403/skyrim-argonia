@@ -355,6 +355,10 @@ def broken(name):
     elif name == "nordic":
         d["refs"][0]["model"] = "meshes/architecture/whiterun/wrhouse01.nif"
         c["source_bases"] = set()
+    elif name == "rulings":   # a place's rule bans built stone; the hut is drawn in stone
+        c["rulings"] = [{"id": "no-stone", "words": "no stone", "source": "test",
+                         "rule": {"ban": {"material": "built-stone"}}}]
+        c["textures"] = lambda model, key=None: ["textures/architecture/farmhouse/stonewall01.dds"]
     elif name == "rooms":  # the house copies a source room whose lantern light was not built
         p["interiors"] = [{"space": "house", "copy": {"plugin": "X.esm"}, "copy_of": "x/house"}]
         c["room_refs"] = {"x/house": [{"id": "X.esm:000001", "kind": "door", "pos": [100.0, 0.0, 0.0]},

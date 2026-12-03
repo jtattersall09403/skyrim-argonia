@@ -1,0 +1,7 @@
+{"id": "no-stone-terrace", "words": "Jal-Veesa's stone terrace goes and its houses stay: the record does not support it.", "source": "#80, 2026-11-19", "touches": ["terrace", "stone"]}
+{"id": "no-lagoon", "words": "Jal-Veesa stands on dry mud banks beside a Hist pool with its boats at the creek: no lagoon.", "source": "#80, 2026-11-21", "touches": ["water", "lagoon", "boat"]}
+{"id": "hist-pool-of-sap-with-eggs", "words": "Jal-Veesa's Hist pool is a pool of Hist sap, not water, with the eggs the record promises in it; the pool is at the foot of the rocky rise where the town looks onto it.", "source": "#80 item 5, 2026-11-19; #88, 2026-11-22; #80, 2026-11-21", "touches": ["hist", "sap", "pool", "egg"]}
+{"id": "hatchery-no-sap-pool", "words": "The hatchery gland gets no sap pool: its steam pool is at its foot.", "source": "#80, 2026-11-21", "touches": ["hatchery", "sap"]}
+{"id": "stock-stays", "words": "Jal-Veesa's stock stays as it is.", "source": "owner-rulings 2026-11-22", "touches": ["chest", "container"]}
+{"id": "stall-sign", "words": "The market stall trader gets a sign, as every trader and service does.", "source": "#118 item 25, 2026-12-02", "touches": ["sign", "stall"]}
+{"id": "doors-in-doorways", "words": "Doors stand in their doorways, never in thin air.", "source": "#118 item 22, 2026-12-02", "touches": ["door"]}

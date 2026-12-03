@@ -1,0 +1,6 @@
+{"id": "walk-home", "words": "Heem-Jasa and the warden must be able to walk home.", "source": "#80 item 10, 2026-11-19", "touches": ["path", "walk", "bed"], "names": ["Teel-Fen Weir", "Teel-Fen"]}
+{"id": "sick-hist-healed-state", "words": "The young Hist is sick at the start and gains a healed state for the Use ending, as Jal-Veesa's has; eggs in its sap pool as the record promises.", "source": "#108, 2026-11-29; #88, 2026-11-22", "touches": ["hist", "sap", "egg"]}
+{"id": "poor-ceiling", "words": "The weir is a poor place: its ceiling is the lowest tier (Common); the levy's issue to its wardens is allowed up to the guard's tier.", "source": "#108, 2026-11-29 (lead's call)", "touches": ["chest", "container", "armour"]}
+{"id": "hide-to-the-west", "words": "The Unbound's hide stands beside the other area of water to the west, away from the friendly place.", "source": "#108 item 24, 2026-11-30", "touches": ["hide", "tent", "camp"]}
+{"id": "bedroll-not-by-hist", "words": "The bedroll by the Hist moves to a hut's side; the Hist's ring is left to the minder; no bedroll clips a tent.", "source": "#118 items 2, 17, 2026-12-02", "touches": ["bedroll", "bed"]}
+{"id": "no-stair-bits", "words": "No stray bits of stair embedded in the ground.", "source": "#118 item 19, 2026-12-02", "touches": ["stair", "steps"]}

@@ -1520,6 +1520,24 @@ def check_nordic(ctx) -> list[str]:
     return bad
 
 
+def check_rulings(ctx) -> list[str]:
+    """No piece breaks a machine rule of the place's standing rulings (newworld/places/<place>/rulings.jsonl and the
+    shared file; tools/places/rulings.py), its material read from the textures it is drawn with."""
+    from tools.places import rulings
+    pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", ""))
+    rows = ctx.get("rulings")
+    rows = rulings.load(pdir.name, pdir.parent) if rows is None else rows
+    if not any(r.get("rule") for r in rows):
+        return []
+    m = mine(ctx)
+    pieces = []
+    for r in m["refs"].values():
+        row = m["rows"].get(r["fk"], {})
+        pieces.append({"id": row.get("id", r["fk"]), "base": row.get("base"), "model": r.get("model"),
+                       "edid": r.get("base_edid"), "kind": row.get("kind"), "space": row.get("space") or "exterior"})
+    return rulings.faults(rows, pieces, ctx.get("textures") or rulings.diffuse)
+
+
 def copied_room_expected(I: dict, place_dir: Path, plan: dict, refs: list[dict] | None = None) -> tuple[dict[str, str], str] | None:
     """The source refs a copied room must be built with, by key -> bundle kind: the bundle's cell (the load order's
     winner of every ref, people aside; `refs` gives its rows instead), the kept room where the space copies one room
@@ -2098,7 +2116,7 @@ def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
 
 CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, "doors": check_doors, "people": check_people,
           "navmesh": check_navmesh, "streets": check_streets, "land": check_land, "clear": check_clear, "services": check_services,
-          "nordic": check_nordic, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
+          "nordic": check_nordic, "rulings": check_rulings, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
           "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity}
 
 
