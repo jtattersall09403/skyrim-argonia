@@ -349,10 +349,22 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
     return out
 
 
+def level_bundle(place: str) -> None:
+    """Bring the place's draft bundle level with its committed files first, as `placemap` does: the check reads the
+    bundle and the map built from it, so a stale bundle reported lamps and moves already committed as missing."""
+    from tools.places import draft_bundle, placemap
+    try:
+        if placemap.BUNDLES.is_relative_to(ROOT):
+            draft_bundle.build(place, placemap.PLACES, placemap.BUNDLES)
+    except Exception as e:  # noqa: BLE001 - the last good draft bundle still checks
+        print(f"{place}: draft bundle not rebuilt ({e})", file=sys.stderr)
+
+
 def context(place: str, sight: bool = True) -> dict:
     """Everything the check reads of a place as its files stand (the place map, the draft bundle, the ground)."""
     from tools.places import placemap
     pid = place.split("@")[0]
+    level_bundle(place)
     placemap.ensure(place)
     Mp = json.loads((placemap.MAPS / f"{place}.json").read_text())
     P = json.loads((placemap.PLACES / pid / "place.json").read_text())
