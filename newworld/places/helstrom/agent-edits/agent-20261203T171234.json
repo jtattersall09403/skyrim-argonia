@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261203T171234",
+ "place_id": "helstrom",
+ "name": "crates off the wall",
+ "at": "2026-12-03T17:12:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK773PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75470.0,
+     55280.0,
+     175.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75470.0,
+     55150.0,
+     175.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T17:12:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK774PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75390.0,
+     55250.0,
+     173.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.48353
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75390.0,
+     55120.0,
+     173.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.48353
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T17:12:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK776PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75150.0,
+     55230.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75150.0,
+     55140.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T17:12:34Z"
+  }
+ ]
+}

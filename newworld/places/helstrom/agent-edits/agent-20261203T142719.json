@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261203T142719",
+ "place_id": "helstrom",
+ "name": "tower dressing",
+ "at": "2026-12-03T14:27:19Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK104PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66418.0,
+     73653.0,
+     490.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61087
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66418.0,
+     73653.0,
+     490.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.18167
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T14:27:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK104PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66418.0,
+     73653.0,
+     490.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.18167
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66398.0,
+     73682.0,
+     330.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.18167
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T14:27:19Z"
+  }
+ ]
+}

@@ -15,8 +15,10 @@ namespace argonia::handstate {
 //   id=7  pos=x,y,z  drop=1 (seat the player on the first surface under pos, cast down from pos's z)
 //   angle=ax,az (degrees: x pitch, positive looks down; z heading, 0 north, clockwise)  view=first|third
 //   hour=22.5 (set the game's hour)  ref=selected|<hex form id> (read that reference's lock and owner from now on)
+//   edits=1 (apply the edit file C:/argonia/logs/hand-edit.txt once: the bench's live change, tools/places/bench.py)
 struct Command {
   long id = 0;
+  bool edits = false;
   std::optional<std::vector<double>> pos, angle;
   std::optional<double> hour;
   bool drop = false;
@@ -46,6 +48,7 @@ inline std::optional<Command> parse(const std::string& text) {
     else if (k == "pos") { auto n = numbers(v); if (n.size() != 3) return std::nullopt; c.pos = n; }
     else if (k == "angle") { auto n = numbers(v); if (n.size() != 2) return std::nullopt; c.angle = n; }
     else if (k == "drop") c.drop = v == "1";
+    else if (k == "edits") c.edits = v == "1";
     else if (k == "view") { if (v != "first" && v != "third") return std::nullopt; c.view = v; }
     else if (k == "hour") {
       try { c.hour = std::stod(v); } catch (...) { return std::nullopt; }
@@ -59,6 +62,33 @@ inline std::optional<Command> parse(const std::string& text) {
   }
   if (c.id <= 0) return std::nullopt;
   return c;
+}
+
+// One line of the edit file (the bench's live change of the running game):
+//   set <ref hex> x y z rx ry rz scale     a ref put where the place files now say (angles in radians)
+//   place <base hex> x y z rx ry rz scale  a new ref of this base placed so
+//   off <ref hex> | on <ref hex>           a ref disabled or enabled
+struct Edit {
+  std::string op;
+  unsigned long form = 0;
+  double v[7]{0, 0, 0, 0, 0, 0, 1};
+};
+
+inline std::optional<Edit> parse_edit(const std::string& raw) {
+  std::string line = raw;
+  if (!line.empty() && line.back() == '\r') line.pop_back();
+  std::stringstream in(line);
+  Edit e;
+  std::string hex;
+  if (!(in >> e.op >> hex)) return std::nullopt;
+  if (hex.empty() || hex.size() > 8 || hex.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos) return std::nullopt;
+  e.form = std::stoul(hex, nullptr, 16);
+  if (e.op == "off" || e.op == "on") return e;
+  if (e.op != "set" && e.op != "place") return std::nullopt;
+  for (auto& x : e.v)
+    if (!(in >> x)) return std::nullopt;
+  if (e.v[6] <= 0) return std::nullopt;
+  return e;
 }
 
 // One read of the game, filled by the plugin on the main thread.

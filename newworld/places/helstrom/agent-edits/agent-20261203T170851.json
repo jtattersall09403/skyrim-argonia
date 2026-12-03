@@ -1,0 +1,154 @@
+{
+ "save_id": "agent-20261203T170851",
+ "place_id": "helstrom",
+ "name": "house fronts trodden",
+ "at": "2026-12-03T17:08:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0015",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's street: the ground between the road and the east houses' fronts trodden bare, where their people work and their things stand",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 120.0,
+    "softness": 0.5,
+    "polygon": [
+     [
+      -75870.0,
+      55230.0
+     ],
+     [
+      -75480.0,
+      55230.0
+     ],
+     [
+      -75480.0,
+      56850.0
+     ],
+     [
+      -75870.0,
+      56850.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's street: the ground between the road and the east houses' fronts trodden bare, where their people work and their things stand",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T17:08:51Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0016",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's street: the ground between the road and the west house's front trodden bare",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 120.0,
+    "softness": 0.5,
+    "polygon": [
+     [
+      -76470.0,
+      55430.0
+     ],
+     [
+      -76128.0,
+      55430.0
+     ],
+     [
+      -76128.0,
+      55990.0
+     ],
+     [
+      -76470.0,
+      55990.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's street: the ground between the road and the west house's front trodden bare",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T17:08:51Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0017",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's street: the trodden yard beside the first east house, its crates and boat",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 120.0,
+    "softness": 0.5,
+    "polygon": [
+     [
+      -75620.0,
+      55080.0
+     ],
+     [
+      -75000.0,
+      55080.0
+     ],
+     [
+      -75000.0,
+      55290.0
+     ],
+     [
+      -75620.0,
+      55290.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's street: the trodden yard beside the first east house, its crates and boat",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T17:08:51Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0018",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the East Causeway's street: the ground between the road and the two houses' fronts trodden bare",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 120.0,
+    "softness": 0.5,
+    "polygon": [
+     [
+      -66080.0,
+      74128.0
+     ],
+     [
+      -67320.0,
+      74128.0
+     ],
+     [
+      -67320.0,
+      74420.0
+     ],
+     [
+      -66080.0,
+      74420.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the East Causeway's street: the ground between the road and the two houses' fronts trodden bare",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T17:08:51Z"
+  }
+ ]
+}

@@ -55,6 +55,43 @@ std::string Music() {
   return t ? Key(t) : "playing (not a music type)";
 }
 
+// The bench's live change: each line of hand-edit.txt applied to the running game, its result written beside it.
+void ApplyEdits() {
+  std::ifstream in(DIR / "hand-edit.txt");
+  std::ofstream out(DIR / "hand-edit-result.txt");
+  auto* p = RE::PlayerCharacter::GetSingleton();
+  std::string line;
+  int n = 0, ok = 0;
+  while (std::getline(in, line)) {
+    auto e = parse_edit(line);
+    if (!e) { if (!line.empty()) out << "unread: " << line << "\n"; continue; }
+    ++n;
+    auto put = [&](RE::TESObjectREFR* r) {
+      r->Disable();
+      r->SetPosition(RE::NiPoint3((float)e->v[0], (float)e->v[1], (float)e->v[2]));
+      r->SetAngle(RE::NiPoint3((float)e->v[3], (float)e->v[4], (float)e->v[5]));
+      r->SetScale((float)e->v[6]);
+      r->Enable(false);   // its 3D and collision made again where it now stands
+    };
+    if (e->op == "place") {
+      auto* base = RE::TESForm::LookupByID<RE::TESBoundObject>((RE::FormID)e->form);
+      auto r = base && p ? p->PlaceObjectAtMe(base, false) : nullptr;
+      if (!r) { out << "no base: " << line << "\n"; continue; }
+      put(r.get());
+      out << "placed " << std::hex << r->GetFormID() << std::dec << ": " << line << "\n";
+    } else {
+      auto* r = RE::TESForm::LookupByID<RE::TESObjectREFR>((RE::FormID)e->form);
+      if (!r) { out << "no ref: " << line << "\n"; continue; }
+      if (e->op == "off") r->Disable();
+      else if (e->op == "on") r->Enable(false);
+      else put(r);
+      out << "done: " << line << "\n";
+    }
+    ++ok;
+  }
+  out << ok << " of " << n << " applied\n";
+}
+
 void Apply(const Command& c) {
   auto* p = RE::PlayerCharacter::GetSingleton();
   if (!p) return;
@@ -72,6 +109,7 @@ void Apply(const Command& c) {
   }
   if (c.hour)
     if (auto* cal = RE::Calendar::GetSingleton(); cal && cal->gameHour) cal->gameHour->value = (float)*c.hour;
+  if (c.edits) ApplyEdits();
   if (!c.ref.empty()) {
     query = c.ref; queryId = 0;
     if (c.ref == "selected") { if (auto r = RE::Console::GetSelectedRef()) queryId = r->GetFormID(); }

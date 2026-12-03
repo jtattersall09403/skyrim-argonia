@@ -55,6 +55,15 @@ neighbourhood, not a street: 32 and 33 both stand on the West Road.
 | The East Causeway | 36, 39, 40, 42 | The watch on the causeway, the raftwrights, the trappers, the egg pool |
 | The Heights | 33, 35, 37, 38, 43, 44, 46 | Better homes and the weavers; the road on to the Xanmeer (45) |
 
+A player who passes a gate sees roofs, light and work, and something to walk to next:
+
+- Inside the South Gate the yard is trodden bare. The Pilgrims' Rest's woven lodge banner stands where its walk leaves
+  the Hist Road, and two lamps lead up the terrace to the Gate quarter's first houses.
+- Inside the East Causeway the flat ground by the channel is worked. The raftwrights' yard has two hulls on racks,
+  splitting blocks, a sawhorse and stacked poles. The trappers' racks have hides and catch drying. Nets and reeds
+  hang on drying lines, and a rowboat is pulled up on the bank. A line of four lamps runs along the road, and the
+  Causeway Watch stands at its head. Three raftwrights and the two trappers work here by day.
+
 ## The 22 buildings that were empty
 
 Hours are opening hours. "Open" means the door is unlocked and being inside is no trespass. A workplace is open

@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261203T132059",
+ "place_id": "helstrom",
+ "name": "tower 42 seated: its entrance stood half sunk",
+ "at": "2026-12-03T13:20:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR03",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66699.96,
+     73875.01,
+     53.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04839
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66699.96,
+     73875.01,
+     163.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04839
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T13:20:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YM57V05MN4ETB01SFX3RPVZ2S1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66699.966,
+     73249.961,
+     265.735
+    ],
+    "rot": [
+     0,
+     0,
+     1.31821
+    ],
+    "scale": 0.7199,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66699.966,
+     73249.961,
+     325.735
+    ],
+    "rot": [
+     0,
+     0,
+     1.31821
+    ],
+    "scale": 0.7199,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T13:20:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.60BWMK5FVCW8NSWAFMV341TESB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66693.405,
+     73777.203,
+     202.519
+    ],
+    "rot": [
+     0,
+     0,
+     3.11821
+    ],
+    "scale": 0.7199,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66693.405,
+     73777.203,
+     262.519
+    ],
+    "rot": [
+     0,
+     0,
+     3.11821
+    ],
+    "scale": 0.7199,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T13:20:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR03",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66699.96,
+     73875.01,
+     163.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04839
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66699.96,
+     73875.01,
+     223.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04839
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T13:20:59Z"
+  }
+ ]
+}

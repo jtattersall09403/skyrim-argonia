@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T152958",
+ "place_id": "helstrom",
+ "name": "the Balm House's dwelling raised out of the ground",
+ "at": "2026-12-03T15:29:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.6S0M50ADSQBDQX7WQTQKMZK04E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85567.76,
+     70063.2,
+     226.06
+    ],
+    "rot": [
+     0,
+     0,
+     5.75281
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85567.76,
+     70063.2,
+     556.06
+    ],
+    "rot": [
+     0,
+     0,
+     5.75281
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T15:29:58Z"
+  }
+ ]
+}

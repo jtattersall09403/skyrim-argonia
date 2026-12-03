@@ -106,7 +106,8 @@ def test_a_boardwalk_is_painted_only_where_its_line_is_on_dry_land():
 
 def test_a_material_is_found_by_its_whole_name():
     f = facts()
-    f["ltex"] = [{"edid": "ANW_Ground_clay_verge", "fk": f"{W}000A01"}, {"edid": "ANW_Ground_wet_sand", "fk": f"{W}000A02"}] + f["ltex"]
+    f["ltex"] = [{"edid": "ANW_Ground_clay_verge", "fk": f"{W}000A01", "grass": 0},
+                  {"edid": "ANW_Ground_wet_sand", "fk": f"{W}000A02", "grass": 0}] + f["ltex"]
     out = build.plan_paths([{"id": "p.1", "kind": "path", "style": "dirt", "points": LINE, "width": 160},
                             {"id": "p.2", "kind": "path", "style": "sand", "points": [[100.0, 3000.0], [900.0, 3000.0]], "width": 160}], f)
     used = {k for quads in out.values() for q in quads for k in [q["base"]] + [la["texture"] for la in q["layers"]]}

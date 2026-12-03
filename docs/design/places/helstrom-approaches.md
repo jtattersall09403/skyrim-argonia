@@ -122,7 +122,7 @@ everyone arrives; after this design it is a way in like the others, and the arri
 |---|---|---|
 | 150 m (on road 264) | The Hist's crown across the channel, to the south-west, over the water: water is the wall, the tree is the city. Hidden today (stopped at -64246, 59028, 20 m up: a crown) | Clear the crown that stops the line, or move the station's view along the road |
 | 60 m | The hub: a signpost of the place's culture naming the roads; the causeway's head with two Sisei-Xul banners and braziers | A signpost from the palette naming Helstrom, Gaxu-Reet and Hutan-Ketu |
-| Threshold (-65616, 75088) | The causeway starts over the channel's arm: a bridge of King of the Murkmire's stockade kit (`King of the Murkmire.esp:157391`, MurkmirePlatformBridge01, or 16BA0B) | Widen the East Causeway to 256; lamps every 30 m (dark for 270 m today) |
+| Threshold (-65640, 73988) | The gate head where the timber causeway lands on the city's bank: two Sisei-Xul banners on cypress poles, two carved totems and a lamp post either side of the road; the Causeway Watch's tower stands just inside, its door on the road | The causeway a timber deck of the landing's pier pieces over the ford (a rope bridge was planned here first; the ford is 1.7 m deep and 80 m wide, so the deck carries the road dry); the street 256 wide from the deck's end through the head |
 | First view inside | The causeway lands by the Market Cave Square, and its street goes on to the Hist Square (it stops 133 m short today) | Carry the street on to the heart: Market Street and the Hist Road, or a new lane, unbroken |
 
 ### 4. The Landing (by water)
@@ -171,7 +171,7 @@ read from the place map; the threshold is the route's last point):
   {"id": "xanmeer-gate", "name": "the Xanmeer Way", "kind": "road", "road": "266", "threshold": [-82983, 88768],
    "route": "roads 272, 273, 266 from 300 m out", "streets": ["helstrom.GWKYWS55M5C0W8N49SJGMZ2747",
    "helstrom.HFYJ889FRJQXBTDZ4NV45K4ZCZ"], "landmark": "xanmeer", "seen_from": [150]},
-  {"id": "east-causeway", "name": "the East Causeway", "kind": "road", "road": "264", "threshold": [-65616, 75088],
+  {"id": "east-causeway", "name": "the East Causeway", "kind": "road", "road": "264", "threshold": [-65640, 73988],
    "route": "road 264 from 300 m out", "streets": ["helstrom.XRWZ1P8ET40TC4NQH6DAF7XYPB", "<on to the square>"],
    "landmark": "hist", "seen_from": [150]},
   {"id": "landing", "name": "the Landing", "kind": "water", "threshold": [-63268, 47657],
