@@ -35,5 +35,13 @@ else
   hand ng-accept -Keys ENTER -Settle 2
   hand ng-sure -Keys ENTER -Settle 30
 fi
+# the start leaves the console or a menu open (the start proof's typing): the console closed by its own key, a menu by
+# Tab (Escape would open the pause menu), until the plugin reports neither
+which_open() { "$HOME/.argonia/venv/bin/python" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; print("TILDE" if s.get("console") else "TAB" if s.get("menu") else "")' "$1"; }
+key=$(which_open "$("$here/tools/ingame/hand.sh" clear -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/')")
+for i in 1 2 3 4 5 6; do
+  [ -n "$key" ] || break
+  key=$(which_open "$("$here/tools/ingame/hand.sh" clear -Keys "$key" -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/')")
+done
 # the game's state now: the caption names the cell, hour and weather, or why the still cannot be trusted
-"$here/tools/ingame/hand.sh" ready -Cmd 'view=third' -Wait
+"$here/tools/ingame/hand.sh" ready -Cmd 'view=first' -Wait
