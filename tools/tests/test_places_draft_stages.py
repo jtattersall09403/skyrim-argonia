@@ -148,6 +148,18 @@ def test_a_light_follows_its_fixture_and_the_check_sees_one_that_does_not():
     assert lights.off_fixture(ours[1:], src, {"l": "f"}, turn)    # its fixture left out
 
 
+def test_a_light_keeps_its_place_on_a_fixture_scaled_from_its_source():
+    # a house shrunk whole to 0.75 of its source size: its lamp stands three quarters as far from it
+    src = {"f": {"id": "f", "pos": [0.0, 0.0, 100.0], "scale": 2.0}, "l": {"id": "l", "pos": [400.0, 0.0, 300.0]}}
+    ours = [{"id": "o.f", "src": "f", "cluster": "b1", "pos": [0.0, 0.0, 100.0], "scale": 1.5},
+            {"id": "o.l", "src": "l", "cluster": "b1", "pos": [300.0, 0.0, 250.0]}]
+    turn = lambda cid: 0.0      # noqa: E731
+    assert lights.off_fixture(ours, src, {"l": "f"}, turn) == []
+    ours[1]["pos"] = [400.0, 0.0, 300.0]                          # where the unscaled offset would put it
+    assert lights.off_fixture(ours, src, {"l": "f"}, turn)
+    assert lights.follow(ours, src, {"l": "f"}, turn) == 1 and ours[1]["pos"] == [300.0, 0.0, 250.0]
+
+
 def test_a_light_whose_fixture_is_left_out_is_dropped_and_one_whose_fixture_stands_is_kept():
     rows = [{"id": "o.f1", "src": "f1"}, {"id": "o.l1", "src": "l1"}, {"id": "o.l2", "src": "l2"}]
     bound = {"l1": "f1", "l2": "f2"}                              # f2 is left out

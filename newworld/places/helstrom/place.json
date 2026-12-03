@@ -2313,6 +2313,21 @@
     "on": "helstrom.H33MDSVP53QYRF7R9SV4PECRHW"
    },
    {
+    "id": "helstrom.14AVEZ2ZASHJSCC17WVFJ0PTX8",
+    "base": "Skyrim.esm:0B735D",
+    "on": "helstrom.LEVYENTRANCE"
+   },
+   {
+    "id": "helstrom.V4GBPVQKHATFBBPT0V6DB81V9T",
+    "base": "Skyrim.esm:0B735D",
+    "on": "helstrom.SMITHYENTRANCE"
+   },
+   {
+    "id": "helstrom.ZAB42YA88WWSQ7H851H29KNSXD",
+    "base": "Skyrim.esm:0B735D",
+    "on": "helstrom.WARDENSENTRANCE"
+   },
+   {
     "id": "helstrom.27V9CNSTD96ZRAZH7HCD9W2P8Y",
     "base": "Skyrim.esm:0879AC",
     "on": "helstrom.Y8T5B43NSXE7MHFMPW92MSFS98"
