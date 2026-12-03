@@ -88,6 +88,7 @@ def test_reroot_points_a_tools_paths_and_province_wide_names_at_the_block(tmp_pa
     monkeypatch.setitem(sys.modules, mod.__name__, mod)
     monkeypatch.setitem(sys.modules, tele.__name__, tele)
     root = tmp_path / "small"
+    monkeypatch.setattr(small, "MENU_DIR", tmp_path / "no-menu")      # keep the real tools' menu path out of this test
     assert small.reroot(root, real, db) >= 3
     assert (mod.OUT, mod.LC, mod.DB, mod.ELSE) == (root, root / "landcover", root / "db/place.jsonl", tmp_path / "other")
     assert mod.START_PLACE == small.START_PLACE and mod.WALK == [1] and tele.WALK == []
@@ -159,3 +160,22 @@ def test_a_red_check_stops_a_run_but_not_the_small_worlds(tmp_path):
     done = R.Run(t, ["a", "b"], 4.0, echo=lambda *_: None, past_checks=True).go()
     assert (done["a"]["result"], done["b"]["result"]) == ("red", "green")
     assert not t.stamp(t.by_name["a"]).get("key")                        # red stays unproven
+
+
+def test_the_small_world_writes_the_travel_menu_under_its_own_tree_not_the_tracked_source(tmp_path, monkeypatch):
+    """A small run generates the menu under out/newworld-small/travel, without the proving ground's button (the block has
+    no such place), and the tracked newworld/sources/travel/menu.json is never the file it writes."""
+    from tools.newworld import travel_menu as T
+    monkeypatch.setattr(T, "MENU", T.MENU)          # put back what the re-rooting below changes
+    monkeypatch.setattr(T, "PROVING_GROUND", T.PROVING_GROUND)
+    assert small._spec("src:newworld/sources/travel/menu.json") == "out:newworld-small/travel/menu.json"
+    monkeypatch.setattr(T, "DB", T.DB)
+    root = tmp_path / "small"
+    small.reroot(root)
+    assert T.MENU == root / "travel/menu.json" and T.PROVING_GROUND is None and T.MENU != small.MENU_DIR / "menu.json"
+    T.DB.mkdir(parents=True)
+    for n in ("region", "place"):
+        (T.DB / f"{n}.jsonl").write_text("")
+    doc = T.generate(tmp_path, [])
+    assert not any(b.get("cell") == "ANWProvingGround" for b in doc["pages"]["root"]["buttons"])
+    assert not [f for f in T.faults(doc, {"ArgoniaNWStart"}) if "no cell" in f]

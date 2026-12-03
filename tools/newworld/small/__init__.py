@@ -34,6 +34,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 REAL = REPO / "out" / "newworld"
 REAL_DB = REPO / "newworld/story/data/db"
+MENU_DIR = REPO / "newworld/sources/travel"      # the travel menu a rehearsal writes under out/newworld-small/travel, never here
 ROOT = REPO / "out" / "newworld-small"
 PLUGIN = "out/newworld-small/plugin"
 from tools.newworld import frame as _frame  # noqa: E402
@@ -51,7 +52,7 @@ PLAN_HOLDS = {"tree": 50, "own": 5, "object": 3, "lodmodel": 1, "none": 50}
 START_PLACE = "tenmal"           # the block's place: the start marker's anchor here (the world's own is far outside)
 # what a tool holds of the whole province, set to the block's while it runs here: the start marker's place, and the
 # walk checks' anchors (each a spot of the province: none lies in the block)
-PATCHES = {"START_PLACE": START_PLACE, "WALK": []}
+PATCHES = {"START_PLACE": START_PLACE, "WALK": [], "PROVING_GROUND": None}
 PLAY_ESM, PLAY_WORLD = "ArgoniaSmallWorld.esm", "ArgoniaSmallWorld"     # the world's name, letter for letter as long
 REAL_ESM, REAL_WORLD = "ArgoniaNewWorld.esm", "ArgoniaBlackMarsh"
 # the rebuild's stages that run on the block, and the read-back's groups that judge a block's file
@@ -187,7 +188,7 @@ def reroot(root: Path = ROOT, real: Path = REAL, db: Path = REAL_DB) -> int:
         for attr, v in list(vars(mod).items()):
             if not isinstance(v, Path):
                 continue
-            for old, new in ((real, root), (db, root / "db")):
+            for old, new in ((real, root), (db, root / "db"), (MENU_DIR, root / "travel")):
                 if v == old or old in v.parents:
                     setattr(mod, attr, new / v.relative_to(old))
                     n += 1
@@ -358,7 +359,7 @@ def plan_holds(root: Path = ROOT) -> int:
 
 def _spec(s: str) -> str:
     return (s.replace(f"src:{_rb().EDITS_FILE}", f"out:{EDITS[4:]}").replace(f"src:{_rb().GROUND_PATCHES}", f"out:{GROUND_PATCHES[4:]}")
-            .replace("out:newworld/", "out:newworld-small/"))
+            .replace("src:newworld/sources/travel/", "out:newworld-small/travel/").replace("out:newworld/", "out:newworld-small/"))
 
 
 def stages(src: Path) -> tuple:
