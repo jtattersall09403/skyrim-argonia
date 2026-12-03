@@ -1,55 +1,38 @@
 # Helstrom: state (current truth)
 
 - Place: the Root-Folk's capital. Source: BMV Helstrom, carried whole. Plan of the city: streets.md. Owner walk
-  2026-12-02 (#118) answered in this pass (branch worktree-agent-a27dd905b93ea3da7).
+  2026-12-02 (#118); branch worktree-agent-a27dd905b93ea3da7.
 
 ## Done (committed on the branch, #118)
-- Doors and scale:
-  - 37 over-scaled stronghold houses shrunk whole about their door's foot, so the door leaves are about 178 units tall.
-  - 20 shut static doors stand in the doorless entrances (SHUTDOOR01 to 21; 15 is gone, it was buried).
-  - The 15 Cipactli stand-in load doors and 4 roomless or stray load doors removed.
-  - 25 doors lead to rooms (17 homes and 8 services). Nothing starts disabled.
-- Stone swap: the smithy, the Levy's Post and the Wardens' Quarters are now the city's dome with a mud entrance. The
-  council house (Dragonthorn Manor) is the larger tower with a Velothi entrance, with a second entrance for its back
-  door. Each keeps its door, room and arrival.
-- Banners of ours, hung by signhang:
-  - the Sisei-Xul banner on cypress poles at the 3 ways in (GATE*);
-  - the council house, both doors (COUNCIL1-2, COUNCILW1-2);
-  - the Levy's Post and the Wardens' Quarters (LEVY1, WARDENS1);
-  - the Xanmeer's door (XANMEER1-2) and the Hist Square's way in (SQUARE1-2);
-  - the landing's Boatmen's Lodge banner (LANDING1) and the hall's spells banner (HALLSPELLS1).
-  - The banner's `where` text in faction-banners.json is updated to match.
-- The skull: the untextured Black Marsh cobraskull is swapped for Skyrim's dragon skull (SKULLSWAP), seated on
-  its mound. The waterfall spray over it is removed.
-- Arrival: arrival.json is at the South Gate, (-76030, 54740), facing north. Marker row: helstrom.ARRIVALSOUTHGATE.
-- People: 35 sleeping mats in 13 houses are now the town's bare rustic beds, in the same spot with the same owner.
-  The safe house keeps its mats.
-- Parity faults in the rooms are mended (see git log). Floating plants left on old roofs removed.
-- Tool fixes, each with a test:
-  - edits: the bundle's struct key;
-  - teleports test: no longer reads the real place;
-  - look: `--flag=value`, so negative `--stand` values work.
+- Earlier rounds: door scale, shut doors, stone swap, banners, skull, arrival at the South Gate, beds (git log).
+- Ways in (approaches.json; town-approaches A1 to A8 all hold):
+  - South Gate: an irregular forecourt cleared, framing trees kept, the cypress moved off the line; a wider arch;
+    stockades, braziers and banners; a toll post worked by Sakka-Zuul (day) and Tuxeel-Ra (night); a lean-to, stumps
+    and a fish rack giving the clearing its reason; an outskirts camp about 100 m out. The Hist is seen by the sight
+    field from 100 m and 40 m.
+  - Xanmeer Gate: braziers, and a ruined arch on the road's south verge 60 m out. East Causeway: widened to 256.
+  - The Landing: a 300 m channel route over water to the pier head; the lodge sign on the pier by the ship.
+  - The root landing faces the Hist (59 degrees).
+  - The ways are lit (lamp posts with hung lanterns; a brazier where the Hist Road meets the square); the music
+    cells are drawn from the thresholds.
+- Every leg on the ground: the ways' new pieces probed and sunk by their legs; the seat rule run, each lantern
+  following its post.
+- People: 12 recast off creature and soldier bases (Tsaxi-Rei was on King of the Murkmire's Bog Blight); all 49
+  scenes' speakers meet at their spot at a shared hour; the life check is clean.
 
-## Last checks
-- probe --all (21:40): 9 floats (7 plants, now deleted; the lantern LOOK180SWAP and the light 9G2W, to accept).
-  39 "stands in a walk", all source pieces as before.
-- Not yet run on this pass: the build, the checks, parity and life. Held by the lead's ruling until the integration
-  lands on main.
+## Last checks (tip before the last fixes, 7906d57e8)
+- check: 13/18 green. The 13 findings are mended since: the arrival pair's stops and the guard's patrol are on
+  the mesh; the lodge post is back on its deck; the lodge sound is on the dock; the lamp-in-crown acceptance is
+  restored; the gate arch over its road is accepted; and all 5 ways in meet a street (placemap fix).
+- faces plan: 110 people; the only findings are four groups that share one set of clothes (same_dress), which is
+  not a kind the deploy refuses.
+- Fast draft check: PASS. approach: every way in holds. life: 0 faults.
 
 ## Next
-- When the lead says the integration has landed:
-  - rebase on main;
-  - build and check, including parity and life;
-  - accept with reasons: the hall's cave-mouth doors BEYD and MT324, the Xanmeer door TP78 at the pyramid face,
-    9G2W and LOOK180SWAP;
-  - idle markers and seats to life's floors (R33: 0 markers and 68 seats for 96 people), using the life tool's
-    proposals;
-  - then the hand-over captures.
-- Ways in, gate surrounds, the main street and the street to the Xanmeer: wait for the design lane's design. My
-  notes for it are in ~/.argonia/state/helstrom-approach-notes.md.
+- Run the final build and check once the lead allows builds again; then handover.
 
 ## Decisions
-- The Sisei-Xul banner stands for the city's assembly, because the tree-minders sit in it and their mother hall is
-  here; the assembly has no banner of its own. The Archwardens are not used, because no invader rules Helstrom.
-- The claw hide banner (00GV_Banner01) hangs askew on a rod (its cloth is rigged diagonally), so it is not used.
-- Weighs-Every-Coin trades in the Market Cave. The levy keep the Levy's Post and the Wardens' Quarters by day.
+- The Sisei-Xul banner stands for the city's assembly; the Archwardens are not used.
+- The outskirts camp and the ruined arch stand outside the gates by design; the map's ways in are the designed
+  thresholds.
+- The lodge is the moored ship (its door is on the deck); its sign stands on the pier at the gangway.
