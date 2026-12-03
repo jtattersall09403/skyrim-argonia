@@ -87,6 +87,12 @@ def offset(light: dict, fixture: dict, turn: float) -> tuple[float, float]:
     return dx * c + dy * s, -dx * s + dy * c
 
 
+def grown(fixture: dict, src_fixture: dict) -> float:
+    """How much the fixture was scaled from its source (a house shrunk or grown whole): its light's offset scales
+    with it, so a lamp keeps its place on the wall."""
+    return float(fixture.get("scale") or 1.0) / float(src_fixture.get("scale") or 1.0)
+
+
 def plan_shift(row: dict) -> tuple[float, float]:
     """How far a replaced piece was shifted to line its plane up with the original's: its light keeps the offset
     from where the original stood."""
@@ -103,10 +109,11 @@ def follow(rows: list[dict], by_src: dict[str, dict], bound: dict[str, str], tur
         row, f = ours.get(lid), ours.get(fid)
         if row is None or f is None:
             continue
+        k = grown(f, by_src[fid])
         ox, oy = offset(by_src[lid], by_src[fid], turn_of(f.get("cluster")))
         sx, sy = plan_shift(f)
-        x, y = round(f["pos"][0] - sx + ox, 2), round(f["pos"][1] - sy + oy, 2)
-        z = round(f["pos"][2] + by_src[lid]["pos"][2] - by_src[fid]["pos"][2], 2)   # a raised fixture lifts its light
+        x, y = round(f["pos"][0] - sx + ox * k, 2), round(f["pos"][1] - sy + oy * k, 2)
+        z = round(f["pos"][2] + (by_src[lid]["pos"][2] - by_src[fid]["pos"][2]) * k, 2)   # a raised fixture lifts its light
         if abs(x - row["pos"][0]) > 0.011 or abs(y - row["pos"][1]) > 0.011 or abs(z - row["pos"][2]) > OFFSET_TOL:
             row["pos"][0], row["pos"][1] = x, y
             if abs(z - row["pos"][2]) > OFFSET_TOL:
@@ -126,9 +133,11 @@ def off_fixture(rows: list[dict], by_src: dict[str, dict], bound: dict[str, str]
         if f is None:
             bad.append(f"light {row['id']} stands without its fixture {fid}, which is left out")
             continue
+        k = grown(f, by_src[fid])
         ox, oy = offset(by_src[lid], by_src[fid], turn_of(f.get("cluster")))
         sx, sy = plan_shift(f)
-        want = (f["pos"][0] - sx + ox, f["pos"][1] - sy + oy, f["pos"][2] + by_src[lid]["pos"][2] - by_src[fid]["pos"][2])
+        want = (f["pos"][0] - sx + ox * k, f["pos"][1] - sy + oy * k,
+                f["pos"][2] + (by_src[lid]["pos"][2] - by_src[fid]["pos"][2]) * k)
         d = math.dist(want, row["pos"])
         if d > OFFSET_TOL:
             bad.append(f"light {row['id']} stands {d:.0f} units off its place by its fixture {f['id']}")
