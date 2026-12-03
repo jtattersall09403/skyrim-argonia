@@ -296,3 +296,58 @@ def test_a_lane_branch_gates_its_whole_change(tmp_path):
     assert gate.lane_branch(tmp_path) is False          # a lane with nothing of its own yet
     (tmp_path / "a").write_text("2"); g("commit", "-qam", "two")
     assert gate.lane_branch(tmp_path) is True
+
+
+def test_the_owners_rulings_and_items_run_only_their_readers_tests():
+    for f in ("docs/owner-rulings.md", "docs/owner-items.jsonl"):
+        p = gate.pick([f])
+        assert not p.full and not p.stages
+        assert p.tests == {"tooling/tests/test_owner_inbox.py", "tools/tests/test_places_rulings.py",
+                           "tooling/tests/test_ai_clause.py"}
+
+
+def test_the_scan_cache_on_disk_gives_the_same_closure_without_parsing(tmp_path, monkeypatch):
+    monkeypatch.setenv("GATE_SCAN_CACHE", str(tmp_path / "scan.pickle"))
+    for name in ("_SCANS", "_CLOSURES", "_SCAN_DISK"):
+        monkeypatch.setattr(gate, name, {})
+    monkeypatch.setattr(gate, "_SCAN_DIRTY", [])
+    files = {"tools/pkg/a.py": "from tools.pkg import b\n", "tools/pkg/b.py": 'P = "story/x.json"\n'}
+    first = _tree(tmp_path / "r", files).closure(tmp_path / "r/tools/pkg/a.py")
+    gate.save_scan_cache()
+    assert (tmp_path / "scan.pickle").exists()
+    for name in ("_SCANS", "_CLOSURES", "_SCAN_DISK"):
+        monkeypatch.setattr(gate, name, {})
+    monkeypatch.setattr(gate, "_scan", lambda *a: (_ for _ in ()).throw(AssertionError("parsed again")))
+    assert _tree(tmp_path / "r", files).closure(tmp_path / "r/tools/pkg/a.py") == first
+
+
+def test_the_green_key_follows_the_tree_the_base_and_the_built_checks(tmp_path, monkeypatch):
+    import subprocess
+    r = tmp_path / "r"
+
+    def git(*a):
+        return subprocess.run(["git", "-C", str(r), *a], check=True, capture_output=True, text=True,
+                              env={"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+                                   "GIT_COMMITTER_EMAIL": "t@t", "PATH": "/usr/bin:/bin", "HOME": str(tmp_path)})
+    r.mkdir()
+    git("init", "-q", "-b", "main")
+    (r / ".gitignore").write_text("out/\n")
+    (r / "a.txt").write_text("a\n")
+    git("add", "-A")
+    git("commit", "-qm", "a")
+    k = gate.green_key(None, [], None, repo=r)
+    assert k and k == gate.green_key(None, [], None, repo=r)
+    assert gate.green_key("main", [], None, repo=r) != k                 # another scope
+    (r / "out/places/shards/fen").mkdir(parents=True)
+    (r / "out/places/shards/fen/check.json").write_text('{"esp_sha256": "x"}')
+    k2 = gate.green_key(None, [], None, repo=r)
+    assert k2 != k                                                       # a built check the stages read moved
+    (r / "a.txt").write_text("b\n")
+    assert gate.green_key(None, [], None, repo=r) is None                 # dirty: no key, never a stamp
+    git("commit", "-qam", "b")
+    k3 = gate.green_key(None, [], None, repo=r)
+    assert k3 not in (k, k2, None)                                       # new content
+    monkeypatch.setenv("GATE_GREEN_DIR", str(tmp_path / "g"))
+    assert gate.green_stamp(k3) is None
+    gate.write_green(k3, "gate: scoped")
+    assert gate.green_stamp(k3)["scope"] == "gate: scoped"

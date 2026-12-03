@@ -30,7 +30,14 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 3. Correct the record's radius to what was built: `place.json` `radius_m` into the research record's
    `footprint_radius_m`, then `python3 -m tools.newworld.refresh`: the tables, the story digest and the story explorer, in order; it says
    what changed (commit it by path) and whether the story explorer or the Atlas needs republishing.
-4. `python3 -m tools.places build <place_id> --plan` (lists every problem), then the build: the place layer plugin
+4. Build and check more than one place, or every place after a change of code, in one pass:
+   `python3 -m tools.places refresh [<place_id> ...]` (default every place; under `tooling/job_guard.sh`) builds them
+   all once (one write of the plugin) and then checks them all once, so every check reads the plugin the deploy sends;
+   a rerun skips what is current. Never build and check places one after another: each build rewrites the plugin, the
+   earlier places' checks then read an older one, and the places deploy refuses them. A built check stale only
+   because code or shared records changed (the place's own files as checked) is listed by the consistency stage as
+   owed, not failed; `refresh` clears it before a deploy. For one place:
+   `python3 -m tools.places build <place_id> --plan` (lists every problem), then the build: the place layer plugin
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
    it stands on; a stale place is refused by `infra/gpu-box/places_deploy.sh`. A `plugin` failure naming records of
    our own plugin means it was written by an older build: build again with this tree's tool. Then

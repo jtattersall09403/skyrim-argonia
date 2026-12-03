@@ -11,6 +11,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 from test_offline import PID, Server, pw  # noqa: E402  (the same scratch server)
 
+from tools.browser_slots import browser_slot  # noqa: E402
+
 LOG_TOOL = """() => { const t = studio.quests.tool; window.__qlog = [];
   for (const k of ['down', 'move', 'up', 'cancel', 'tap']) { const f = t[k]; t[k] = (e) => { const r = f(e); window.__qlog.push(k + (k === 'move' ? '' : `:${JSON.stringify(r ?? null)}`)); return r; }; } }"""
 
@@ -48,7 +50,7 @@ def drag(page, how, a, dx, dy):
 
 @pytest.mark.parametrize("how", ["mouse", "touch"])
 def test_a_quest_thing_is_seen_picked_and_dragged(server, how):
-    with pw.sync_playwright() as p:
+    with browser_slot("studio browser test"), pw.sync_playwright() as p:
         b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         ctx = b.new_context(viewport={"width": 1280, "height": 800} if how == "mouse" else {"width": 1180, "height": 820},
                             has_touch=how == "touch", is_mobile=False)
