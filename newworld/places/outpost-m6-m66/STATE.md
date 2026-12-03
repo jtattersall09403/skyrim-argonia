@@ -42,5 +42,4 @@ beside it). The family fire TF26: a crouch, warm hands, three seats; Paa-shei's 
 deck. Life R33 0 faults. The last built check had no parity finding (TF89 needs no acceptance).
 **Later 2026-12-03.** Point sounds by use; the Owing's mat moved to within 256 of the work spot (place.json
 owing.bed); approaches.json (light: the young Hist, the road from Ushaan Camp).
-**Last verdicts (jvkn build 2026-12-03).** 17/18: jail (the mat 1261 from the work spot, since fixed). Next:
-rebuild when the lead lifts the build hold, expect 18/18.
+**Last verdicts (jvkn-build3 2026-12-03, rebased on the third round).** 18/18. Nothing open.

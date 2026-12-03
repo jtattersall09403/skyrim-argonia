@@ -38,4 +38,6 @@ unit (g16).
   arrival.json moved to the Reed-Sill road past the hut, facing west down the camp to the barge (looked at).
 
 ## Last verdicts
-- jvkn-build5b 2026-12-03 (with approaches and arrival): 18/18, built check current.
+- jvkn-build4 2026-12-03 (rebased on the third round, people rows with voices): 18/18. A new game starts at
+  -131712,151296 (ground 344, dry) facing down the camp to the barge (teleports.landing from arrival.json).
+  The white Erut crown in stills is a studio drawing fault (leaves27.dds), with the tools lane.

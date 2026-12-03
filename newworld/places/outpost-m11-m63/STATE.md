@@ -35,5 +35,5 @@ carries an answer (g1 to g3). Never move a row of his. His saves name old LOOK i
   use (rapids at the weir, boat lap at the landing, embers at the fire); the weir-head pole seated at its built
   depth; approaches.json (light: the trap line's lanterns, the lane from the north road hub).
 
-**Last verdicts (jvkn build 2026-12-03).** 17/18: seat (LOOK076, since seated). Next: rebuild when the lead lifts
-the build hold, expect 18/18. The travel landing moves to the new arrival only when the teleports stage next runs.
+**Last verdicts (jvkn-build6 2026-12-03, over the owner's finalised save).** 18/18. Both trap-line lanterns lit,
+each post and light one unit. The travel landing moves to the new arrival when the teleports stage next runs.

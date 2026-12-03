@@ -46,5 +46,5 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
   Accepted (streets, approach rows): boardwalk widths (A3 ruling), inside views, east way's far mark = the town.
 
 ## Last checks
-- jvkn-build5b 2026-12-03: 17/18, streets 20 (two lantern posts in walks, since moved; the approach rows, since
-  accepted). Next: rebuild once the lead lifts the build hold, expect 18/18.
+- jvkn-build6 2026-12-03 (rebased on main after the third round): 18/18. Lantern posts and their lights are
+  units (lantern.a-f). Nothing open.

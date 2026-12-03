@@ -44,6 +44,6 @@ the Unbound; a gap in our banner set).
 **Pass 2026-12-03 (#118).** Vuxalt and Hesseth work 8 to 12 at the fire's warm-hands marker (DNHP..); Sileeth's
 skulls (three deer skulls) at the bone shrine's foot and the trophy pole's. Life 0 faults. Cellar sacks accepted
 (parity, 4); point sounds by use; approaches.json (light: the longhouse, the camp's own south path).
-**Last verdicts (jvkn build 2026-12-03, before the sacks' acceptance).** 16/18: parity (the 4 sacks, since
-accepted); navmesh 3 unjoined seam edges on the cell line y 126976 at x -46888 to -46840 (recut world navmeshes
-60665C at z 135 and 606732 at z 75), new since the rebase; with the lead. Next: rebuild when builds are allowed.
+**Last verdicts (jvkn-build3 2026-12-03, rebased on the third round).** 17/18: navmesh, 3 unjoined seam edges
+on the cell line y 126976 at x -46888 to -46840 (world navmeshes 60665C, 606732), 3 km out; the lead reads it
+after the world rebuild regenerates the world's walking mesh. Nothing else open.
