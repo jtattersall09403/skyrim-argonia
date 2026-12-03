@@ -26,3 +26,4 @@
 {"id":"helstrom.RM874504","src":"King of the Murkmire.esp:874504","removed":true}
 {"id":"helstrom.RM8745A6","src":"King of the Murkmire.esp:8745A6","removed":true}
 {"id":"helstrom.RM8745A7","src":"King of the Murkmire.esp:8745A7","removed":true}
+{"id":"King of the Murkmire.esp:8745B3","edid":null,"base":"King of the Murkmire.esp:0F7AF5","kind":"container","pos":[9235.417,-5437.335,5874.792],"rot":[0,0,1.0728836e-06],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:8745B3"}
