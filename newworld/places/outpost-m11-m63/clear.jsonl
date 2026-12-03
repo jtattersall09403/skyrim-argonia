@@ -3,3 +3,5 @@
 {"base":"ArgoniaNewWorld.esm:0023F2","pos":[-107419.3,165734.3,64.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:23B8B6"}
 {"base":"ArgoniaNewWorld.esm:0023F8","pos":[-114739.7,167685.9,105.4],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5147CC"}
 {"base":"ArgoniaNewWorld.esm:00240E","pos":[-115084.5,164694.6,12.0],"by":"owner","why":"his clearing of 25 November (a giant log, ArgoniaTreeMegaLog02, gone since the plants were placed again) carried to the fallen cypress log the world now lays 2.1 m from it; his second clearing 2.5 m away names the same log; his third (a cut cypress log at -114151,163652) has no log there any more"}
+{"base":"ArgoniaNewWorld.esm:0023FF","pos":[-114080.0,165911.0,38.5],"ref":"ArgoniaNewWorld.esm:548602","by":"agent","why":"a world raspberry bush on the shore square in front of the trap line from the arrival, hiding its stakes and panels (#118)"}
+{"base":"ArgoniaNewWorld.esm:0023FF","pos":[-113967.0,165857.0,33.0],"ref":"ArgoniaNewWorld.esm:41AF16","by":"agent","why":"the second world raspberry bush beside it at the trap line land end, behind the first from the arrival (#118)"}
