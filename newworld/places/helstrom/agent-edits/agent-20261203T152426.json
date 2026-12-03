@@ -1,0 +1,86 @@
+{
+ "save_id": "agent-20261203T152426",
+ "place_id": "helstrom",
+ "name": "tower: tapestry down, shut door seated",
+ "at": "2026-12-03T15:24:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK104PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK104PLACE",
+    "base": "King of the Murkmire.esp:0157EC",
+    "kind": "clutter",
+    "pos": [
+     -66398.0,
+     73682.0,
+     330.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.18167
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: a Saxhleel tapestry hung on the drum by the door, toward the street",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T15:24:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR03",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66699.96,
+     73875.01,
+     223.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04839
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66699.96,
+     73875.01,
+     159.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04839
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T15:24:26Z"
+  }
+ ]
+}
