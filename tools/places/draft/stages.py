@@ -14,7 +14,8 @@ owns changes nothing and fails.
   ground     the source's ground carried under the place's footprint as land rows `by` "ground", blended into ours
              at the footprint's edge (tools/places/draft/ground.py); `draft ground <place> --dry` prints what it would do
   seating    each source piece's seat rule as measured in the source (a light `on` its fixture), then its height
-  clearance  the world's plants cleared by the source's own measure round the standing buildings, doors and streets
+  clearance  the world's plants cleared by the source's own measure round the standing buildings, doors, streets and
+             the road ways in (approaches.json)
   streets    the build's network: flights, joins, arrivals, streets and patrols (`draft join`)
   people     each person's services as the record promises them (kind, detail, the network's destinations),
              promises a resident keeps, and names, from the people source
@@ -28,6 +29,9 @@ owns changes nothing and fails.
   hang       rope lanterns on the place's Hist and the trees round it, each on a hang point of its tree's own limbs
              (tools/places/draft/hang.py)
   sap        a pool of Hist sap at the roots of each living Hist (tools/places/draft/sap.py)
+  bare       grassless ground (the streets' texture) painted under each deck, stair, fire set, bedroll and sap
+             pool low enough for grass to stand up through it, from its mesh's real footprint
+             (tools/places/draft/bare.py)
   add        the things the agent adds by hand (`draft.add`), outside or in a room (tools/places/draft/adds.py)
   names      each room's name, the one its door and the room show, from what the place data holds
              (tools/places/draft/names.py)
@@ -66,6 +70,7 @@ OWNS: dict[str, dict[str, tuple]] = {
                    "ledger.jsonl": (ANY, True)},
     "hang": {"spaces/exterior/refs.jsonl": (ANY, True), "place.json": ({"hang"}, False)},
     "sap": {"spaces/exterior/refs.jsonl": (ANY, True), "place.json": ({"sap"}, False), "land.jsonl": (ANY, True)},
+    "bare": {"paint.jsonl": (ANY, True)},
     "add": {"spaces/*/refs.jsonl": (ANY, True), "spaces/*/space.json": (ANY, True), "paths.jsonl": (ANY, True),
             "place.json": ({"draft"}, False)},
     "names": {"spaces/*/space.json": ({"name"}, False)},
@@ -401,9 +406,9 @@ def clearance(st: Standing, log=print) -> None:
     if not measure:
         raise StageError("place.json holds no clearance measure: the whole draft measures it from the source")
     world = [r for r in (st.grd.exterior.refs if st.grd.exterior else []) if r.get("layer", "world") == "world"]
-    paths = st.files["paths"]
     doors = [tuple(r["door"]["arrival"][:2]) for r in st.ext if (r.get("door") or {}).get("arrival")]
-    doors += [tuple(p["points"][k][:2]) for p in paths for k in (0, -1) if p.get("points")]
+    doors += [tuple(p["points"][k][:2]) for p in st.files["paths"] for k in (0, -1) if p.get("points")]
+    paths = st.files["paths"] + road_ways(st)   # the road in is kept clear like a street
     buildings = [r for r in st.ext if r.get("kind") == "building"]
     feet = [r for r in st.ext if geom.foot(r, st.bases) and (r.get("kind") not in VEG or r.get("kind") in geom.SOLID_KINDS)]
     rows = clearmod.apply(world, measure, buildings, st.bases, paths, doors, feet)
@@ -443,6 +448,31 @@ def clearance(st: Standing, log=print) -> None:
     def cleared(r: dict) -> bool:
         return r.get("ref") in refs or any(h["base"] == r["base"] and math.dist(h["pos"], r["pos"]) <= 1.0 for h in held)
     st.files["clear"] = held + [kept(r) for r in rows if not cleared(r)]
+
+
+ROAD_WIDTH = 256.0     # a road's way in, kept clear as wide as a town's road street (approach.STREET_W)
+ROAD_JOIN = 60 * 70.0  # the road in runs on to the place's nearest street when one is this near its threshold
+
+
+def road_ways(st: Standing) -> list[dict]:
+    """A place's road ways in (approaches.json, `kind: road`) as lines the clearance keeps clear: the way's route (from
+    300 m out, when designed) to its threshold, then on to the nearest point of the place's own streets."""
+    f = st.pdir / "approaches.json"
+    if not f.exists():
+        return []
+    out = []
+    for w in json.loads(f.read_text(encoding="utf-8")).get("ways") or []:
+        if w.get("kind") != "road" or not w.get("threshold"):
+            continue
+        t = [float(v) for v in w["threshold"][:2]]
+        pts = [[float(q[0]), float(q[1])] for q in w.get("route") or [] if isinstance(q, (list, tuple))] + [t]
+        near = min((q[:2] for p in st.files["paths"] for q in p.get("points") or []),
+                   key=lambda q: math.dist(q, t), default=None)
+        if near is not None and 1.0 < math.dist(near, t) <= ROAD_JOIN:
+            pts.append([float(near[0]), float(near[1])])
+        if len(pts) >= 2:
+            out.append({"id": f"{st.place_id}.way.{w['id']}", "kind": "road", "width": ROAD_WIDTH, "points": pts})
+    return out
 
 
 def streets(place_id: str, places: Path, log=print) -> None:
@@ -854,6 +884,11 @@ def sap_stage(st: Standing, log=print) -> None:
     sap.apply(st, log)
 
 
+def bare_stage(st: Standing, log=print) -> None:
+    from tools.places.draft import bare
+    bare.apply(st, log)
+
+
 def add_stage(st: Standing, log=print) -> None:
     from tools.places.draft import adds
     adds.apply(st, log)
@@ -871,7 +906,7 @@ def ground_stage(st: Standing, log=print) -> None:
 
 RUN = {"fit": fit, "ground": ground_stage, "pieces": pieces, "seating": seating_stage, "clearance": clearance, "people": people_stage,
        "lights": lights_stage, "stations": stations, "jail": jail_stage, "primitives": primitives_stage,
-       "hang": hang_stage, "sap": sap_stage, "add": add_stage, "names": names_stage}
+       "hang": hang_stage, "sap": sap_stage, "bare": bare_stage, "add": add_stage, "names": names_stage}
 
 
 # --- the run: snapshot, stage, proof of ownership, counts ---

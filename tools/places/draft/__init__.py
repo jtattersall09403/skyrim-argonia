@@ -99,5 +99,6 @@ def main(argv: list[str]) -> int:
     # joins, rehomed sleepers, streets and patrols laid on the built network; it leaves the files seated and canonical
     counts["network"] = walk.join(ids[0])
     counts["jail"] = stages.run("jail", ids[0], whole=True)  # its release point is the arrival the join lays
+    counts["bare"] = stages.run("bare", ids[0], whole=True)  # grassless ground under what stands where grass grows
     print(json.dumps(counts, indent=1))
     return 0

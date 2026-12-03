@@ -1,0 +1,96 @@
+"""The bare stage (tools/places/draft/bare.py): grassless paint under a low deck, a fire and a bedroll from their
+real triangles, none under a deck a storey up, none under a hand's paint, and a second run changes nothing."""
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.places import paint as pt  # noqa: E402
+from tools.places.draft import bare  # noqa: E402
+
+BARE_KEY, GRASS_KEY = "T.esm:000001", "T.esm:000002"
+
+
+class Flat:
+    def height(self, x, y):
+        return 0.0
+
+    def water(self, x, y):
+        return None
+
+
+def box(x0, y0, x1, y1, z0, z1):
+    """A closed box's triangles."""
+    c = np.array([[x, y, z] for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)], float)
+    f = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4),
+         (1, 5, 7), (1, 7, 3)]
+    return c[np.array(f)]
+
+
+MODELS = {"deck.nif": box(-200, -100, 200, 100, 20, 40), "high.nif": box(-200, -100, 200, 100, 280, 300),
+          "fire.nif": box(-30, -30, 30, 30, 0, 60), "bed.nif": box(-40, -90, 40, 90, 0, 8),
+          "grass.nif": box(-5, -5, 5, 5, 0, 100)}
+
+
+def standing(tmp_path, monkeypatch, paint=()):
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: MODELS.get(m))
+    from tools.places import build
+    monkeypatch.setattr(build, "path_road_set", lambda x, y: ("mud_track", "gravel_track", "verge"))
+    sp = tmp_path / "ground" / "spaces" / "exterior"
+    sp.mkdir(parents=True)
+    sp.joinpath("terrain.json").write_text(json.dumps({"ltex": {
+        BARE_KEY: {"edid": "ANW_Ground_mud_track", "grasses": []},
+        GRASS_KEY: {"edid": "ANW_Ground_meadow", "grasses": [{"model": "grass.nif", "height_range": 0.5,
+                                                              "units_from_water_type": "AboveAtLeast"}]}}}))
+    bases = {"deck": {"edid": "MurkmirePlatformBase03", "model": "deck.nif"},
+             "high": {"edid": "MurkmirePlatformBase02", "model": "high.nif"},
+             "fire": {"edid": "ALPAFurnWoodBurner01", "model": "fire.nif"},
+             "bed": {"edid": "AshlanderBedrollL", "model": "bed.nif"},
+             "rope": {"edid": "MineScaffoldFreeRope01", "model": "deck.nif"}}
+    ext = [{"id": "p.DECK", "base": "deck", "kind": "static", "pos": [1000.0, 1000.0, 0.0], "rot": [0, 0, 0]},
+           {"id": "p.HIGH", "base": "high", "kind": "static", "pos": [3000.0, 1000.0, 0.0], "rot": [0, 0, 0]},
+           {"id": "p.FIRE", "base": "fire", "kind": "clutter", "pos": [1000.0, 3000.0, 0.0], "rot": [0, 0, 0]},
+           {"id": "p.BED", "base": "bed", "kind": "furniture", "pos": [3000.0, 3000.0, 0.0], "rot": [0, 0, 0.5]},
+           {"id": "p.ROPE", "base": "rope", "kind": "clutter", "pos": [5000.0, 5000.0, 0.0], "rot": [0, 0, 0]}]
+    return SimpleNamespace(place_id="p", ext=ext, bases=bases, G=Flat(), grd=SimpleNamespace(path=tmp_path / "ground"),
+                           place={}, files={"paths": [], "paint": [dict(r) for r in paint]})
+
+
+def test_the_tallest_grass_is_measured_from_its_model_and_range(tmp_path, monkeypatch):
+    st = standing(tmp_path, monkeypatch)
+    assert bare.tallest_grass(st.grd) == 150.0
+
+
+def test_bare_paints_under_a_low_deck_a_fire_and_a_bedroll_and_not_a_deck_a_storey_up(tmp_path, monkeypatch):
+    st = standing(tmp_path, monkeypatch)
+    bare.apply(st, log=lambda *_: None)
+    under = {r["under"] for r in st.files["paint"]}
+    assert under == {"p.DECK", "p.FIRE", "p.BED"}
+    for r in st.files["paint"]:
+        pt.check_row(r)
+        assert r["texture"] == BARE_KEY and r["stage"] == "bare" and r["brush"] == "hard"
+    deck = next(r for r in st.files["paint"] if r["under"] == "p.DECK")
+    X, Y = np.array([1000.0, 1000.0 + 200 + 70, 1000.0 + 200 + 400]), np.array([1000.0, 1000.0, 1000.0])
+    a = pt.cover(deck, X, Y)
+    assert a[0] == 1.0 and a[1] == 1.0 and a[2] == 0.0      # under it, 1 m beyond its edge, well past it
+    # the footprint is the mesh's, every land vertex under it bared, none far off
+    xs = [p[0] for p in deck["polygon"]]
+    assert 400 + 2 * 70 <= max(xs) - min(xs) <= 400 + 2 * 70 + 2 * 128 + 1
+
+
+def test_a_second_run_changes_nothing_and_a_hands_paint_is_left(tmp_path, monkeypatch):
+    hand = {"id": "paint.0001", "texture": GRASS_KEY, "brush": "hard", "size": 64, "softness": 0, "by": "owner",
+            "polygon": [[2600, 2600], [3400, 2600], [3400, 3400], [2600, 3400]]}
+    st = standing(tmp_path, monkeypatch, paint=[hand])
+    bare.apply(st, log=lambda *_: None)
+    first = json.dumps(st.files["paint"], sort_keys=True)
+    assert "p.BED" not in {r.get("under") for r in st.files["paint"]}     # the owner painted there already
+    assert st.files["paint"][0] == hand
+    bare.apply(st, log=lambda *_: None)
+    assert json.dumps(st.files["paint"], sort_keys=True) == first
+    st.ext = [r for r in st.ext if r["id"] != "p.FIRE"]                    # a piece gone takes its row with it
+    bare.apply(st, log=lambda *_: None)
+    assert "p.FIRE" not in {r.get("under") for r in st.files["paint"]}

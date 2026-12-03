@@ -126,3 +126,28 @@ def test_a_world_texture_painted_only_elsewhere_is_no_loss_where_it_is_not_paint
     assert not any("cannot keep painted" in p for p in build.PROBLEMS), build.PROBLEMS
     q0 = next(q for q in out[(-1, -1)] if q["quadrant"] == 0)
     assert all(KEY[n] in composite(q0) for n in names)
+
+
+def test_bare_ground_under_a_piece_stands_its_quadrant_on_a_grassless_base_and_leads_under_it():
+    """The bare stage's row (draft/bare.py: the lattice squares round a piece, hard edged, the streets' grassless
+    texture) reaches the built ground: the quadrant stands on the grassless texture (the engine grows a base's grass
+    over the whole quadrant) and at every vertex under the piece the grassy ground weighs next to nothing, so no
+    alpha layer's grass leads there; a vertex well off it keeps the world's ground."""
+    import numpy as np
+    from tools.places.draft import bare
+    build.PROBLEMS.clear()
+    track = KEY["mud_track"]
+    V = np.zeros((5, 5), bool)
+    V[1:4, 1:4] = True                                                     # a fire's 3 x 3 vertices round (-1664, -1664)
+    ring = bare.rings(V, -1920.0, -1920.0)[0]
+    row = {"id": "paint.0001", "texture": track, "brush": "hard", "size": 64.0, "softness": 0.0, "strength": 1.0,
+           "polygon": ring, "stage": "bare", "under": "p.FIRE"}
+    out = build.plan_paths([], facts(("forest_floor", "moss")), None, [row])
+    assert not build.PROBLEMS, build.PROBLEMS
+    q = next(q for q in out[(-1, -1)] if q["quadrant"] == 3)               # cell -1,-1's north-east quadrant
+    assert q["base"] == track
+    w = composite(q)
+    grassy = w[KEY["forest_floor"]] + w[KEY["moss"]]
+    under = [(j * 17 + i) for i in range(2, 5) for j in range(2, 5)]       # vertices -1792..-1536 of the quadrant
+    assert all(w[track][k] > 0.99 and grassy[k] < 0.01 for k in under)
+    assert grassy[16 * 17 + 16] > 0.99                                     # the quadrant's far corner
