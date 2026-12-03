@@ -1835,3 +1835,11 @@ judging appearance on walks, otherwise what you're looking at will be very diffe
 The rule: the studio's scene and the stills agents judge by draw grass and ground cover as the game does, with the
 game's own models, densities and colours. A still that stands in for the game is checked against a real in-game
 still of the same spot.
+
+## 2026-12-03: Helstrom's buildings get rooms; one deploy (owner, in session, #118)
+
+On the Helstrom account the owner said the door items seemed "to have just removed a bunch of door related things
+rather than fixed". 24 of Helstrom's 46 buildings had a room; 20 had a shut door and 2 an open doorway. Every
+building now gets a door into a room of its own, and the 17 houses that share one copied plan are re-planned. No
+new people: existing people move, or a building becomes a store, workshop or guest house of a named household.
+Asked whether to deploy the rest first and the rooms after, he said: "Wait for one deploy".
