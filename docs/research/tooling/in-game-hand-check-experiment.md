@@ -286,3 +286,19 @@ I stood at Jal-Veesa's second door with the game's hour and weather left as they
 **What remains open.** I did not see the dark brown slab at about 1400 high this time, so its cause is still unknown. The day-to-night flip seen in the second check did not come back without the hour being set by console. Most likely it was the hour change I made just before. Reed-Sill Weir and Hulzeeth were not reached in the time. Hulzeeth's base form is 1B028092; reaching her needs her placed reference.
 
 **The new lighting branch.** It replaces our weather records. It would not change this fade, which belongs to the camera. It may change the slab if the slab is a weather layer.
+
+## Fifth check: Reed-Sill Weir's map marker (3 December)
+
+**From the files.** Reed-Sill Weir (outpost-m11-m63) and Jal-Veesa both lie in the Barsaebica region. Its six weathers (Fair, Cloudy, Mist, Rain, Storm, Steam, form ids 0A080B28 to 0A080B2D in this load order) all set a Community Shaders fog height of 190, with a falloff of 2.0. Their densities run from 0.098 (Fair) to 0.447 (Mist and Steam). The ground at the map marker is at about z 56, so the fog's height is about 134 above the ground, near eye height. At Jal-Veesa's second door the ground is at about 360, so the fog's height is below the ground there. No fog height of this region stands far above either place. The only fog height near 1400 belongs to the highland class (1340), which is not this region's.
+
+**In the game.** I travelled there by console to the map marker, at z 120, in first person, with the hour untouched (8.15, rain).
+
+| Still | Weather and hour | Looking up |
+|---|---|---|
+| 006 | as found: rain, 8.15 | grey rain clouds; sky not covered |
+| 007, 009 | Mist; Steam | the sky is a flat tan fill with clouds faint behind it: the fog colouring the sky, not a plane |
+| 008 | Storm | dark grey rain clouds; not covered |
+| 013 | Steam, 20.00, looking level | normal evening; a person, Nur-daro, looks right |
+| 016, 018 | Storm, 23.00; risen to z 400 | dark night sky with rain; no ceiling while rising |
+
+**What I found.** The sky was not blacked out at the marker in any of the region's weathers, at morning, evening or night. Mist and Steam paint the whole sky a flat tan, which may read as a veil, but it is not charcoal and not a plane. The owner's charcoal plane is not reproduced. I did not reach the place by the Travel power, so an arrival-only state, such as the first frames after a fast travel, is not ruled out.
