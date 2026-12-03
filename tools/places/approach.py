@@ -23,6 +23,8 @@ out to its threshold, the streets from the threshold to the heart, its landmark 
   A7 guards       a road's or a water way's threshold into a city or town has a guard whose post is within GUARD_R
   A8 music       walking in along each way, the place's own music region (music/place_cells.json) begins within
                   MUSIC_R of the threshold, not out on the road (Skyrim changes a town's music at its gate)
+  A9 gates       a gate is a way through a wall: a way called a gate names the natural barrier its wall reaches on
+                  each side (`wall`); a way with no wall has no stockade piece within GATE_R of its threshold
 
 Without the file a town still gets the findings that need none: its map marker against its streets (A2) and its
 streets' paint (A3), so a place drafted before this check shows its faults at once.
@@ -50,6 +52,10 @@ LIGHT_REACH = 8 * M
 SIGN_STREET = 25 * M
 SIGN_DOOR = 10 * M
 GUARD_R = 20 * M
+GATE_R = 20 * M            # a stockade piece this near a way's threshold stands for a wall (A9)
+STOCKADE = {"King of the Murkmire.esp:055575", "King of the Murkmire.esp:055576",   # the cypress palisade's
+            "King of the Murkmire.esp:055577", "King of the Murkmire.esp:05557F",   # runs, corners and gate
+            "King of the Murkmire.esp:05557E", "King of the Murkmire.esp:05555A"}
 MUSIC_R = 4096 / M + 1   # one cell, in metres
 HEART_R = 30 * M           # within this of the heart a way has reached it (A3), and an arrival there faces the landmark (A2)
 JOIN = 6 * M              # two streets of a way meet when their ends are this close
@@ -365,6 +371,28 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
                     out.append(f"A8 music: walking in by way {w['id']}, the place's music starts {at:.0f} m before its "
                                f"threshold (at most {MUSIC_R:.0f} m): draw its music cells to the thresholds "
                                "(python -m tools.places music-cells)")
+    out += gate_faults(ways, ctx.get("refs") or [])
+    return out
+
+
+def gate_faults(ways: list[dict], refs: list[dict]) -> list[str]:
+    """A9: a gate is a way through a wall. A way named a gate names the natural barrier its wall reaches on each side
+    (`wall`: {"left": ..., "right": ...}); a way with no wall has no stockade piece standing by its threshold for one."""
+    out = []
+    for w in ways:
+        wall = w.get("wall") or {}
+        if re.search(r"\bgate\b", str(w.get("name") or ""), re.I) and not (wall.get("left") and wall.get("right")):
+            out.append(f"A9 gates: way {w['id']} is called a gate but names no wall reaching a natural barrier on both "
+                       "sides (its `wall`): build the wall from barrier to barrier, or call it a way and mark it with "
+                       "an arch or posts")
+        if wall or not w.get("threshold"):
+            continue
+        for r in refs:
+            if r.get("removed") or r.get("base") not in STOCKADE or not r.get("pos"):
+                continue
+            if math.dist(r["pos"][:2], w["threshold"][:2]) <= GATE_R:
+                out.append(f"A9 gates: {r['id']} is a stretch of stockade by way {w['id']}'s threshold, which has no "
+                           "wall: remove it, or build the wall from barrier to barrier and name it")
     return out
 
 

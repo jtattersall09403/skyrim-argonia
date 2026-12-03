@@ -48,7 +48,11 @@ fast travel from the map land. Each is designed, built and checked the same way.
    work line the last 150 to 300 m of every Skyrim city's road; the first building fronts the road 0 to 70 m from the
    gate. The town begins before its gate, so the threshold confirms what the outskirts promised.
 6. **The threshold is a pause.** A gate, a bridge or a pair of posts narrows the way, carries the place's banners and
-   a light, and has someone standing there: a guard at a city's gate (Riften places one within 40 m; the other cities'
+   a light, and has someone standing there. A gate is a way through a wall: it is built only where a real barrier
+   runs from one natural barrier to the next (deep water, a steep bank, a building) so that nobody can walk round it,
+   and the gate is its one way through. A place with no wall gets no gate and no stretch of stockade standing for
+   one; its way in may be marked by a ceremonial arch, or posts and a lintel, whose piece fits the people who raised
+   it, its footing off the road's bed and its opening the full width of the road. (A9.) Who stands there: a guard at a city's gate (Riften places one within 40 m; the other cities'
    guards patrol out from inside), the carriage driver and stable hands on every city's main way (14 to 208 m out),
    villagers at their work in a village. The pause is where a player looks up and takes the
    place in. (Guards: A7.)
@@ -122,6 +126,7 @@ world's map marker is placed there (`tools/newworld/world/mapdata.py`), so both 
 | A5 lights | more than 30 m of a way's street with no light within 8 m |
 | A6 signs | a trader, smith, inn or healer by a way's street with no sign or banner within 10 m of its door |
 | A7 guards | a road's or water way's threshold into a city or town with no guard posted within 20 m |
+| A9 gates | a way named a gate with no `wall` naming the natural barrier each side reaches; a stockade piece within 20 m of the threshold of a way that has no wall |
 
 The study tool (`python -m tools.places approach-study extract|measure`) measures the same things on Skyrim's
 settlements; every rule above is held by Bethesda's settlements in the study's tables, or the study says why the rule

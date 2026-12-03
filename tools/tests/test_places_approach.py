@@ -192,3 +192,14 @@ def test_an_arrival_at_the_heart_faces_its_landmark_not_back_down_the_street():
     assert not any("faces 90" in g for g in A.faults("t", ctx, sight=False))
     f["ways"][0]["facing_deg"] = 180      # back down the street, away from the tree
     assert any("faces 180" in g for g in A.faults("t", ctx, sight=False))
+
+
+def test_a_gate_needs_a_wall_and_a_way_with_no_wall_has_no_stockade():
+    stub = {"id": "p.STOCK", "base": "King of the Murkmire.esp:055575", "pos": [300.0, 0.0, 0.0]}
+    way = {"id": "south", "name": "the South Way", "threshold": [0.0, 0.0]}
+    assert A.gate_faults([way], []) == []
+    assert any("stretch of stockade" in f for f in A.gate_faults([way], [stub]))
+    gate = dict(way, name="the South Gate")
+    assert any("called a gate" in f for f in A.gate_faults([gate], []))
+    walled = dict(gate, wall={"left": "the river", "right": "the cliff"})
+    assert A.gate_faults([walled], [stub]) == []
