@@ -139,6 +139,25 @@ def test_a_copied_room_counts_its_source_pieces(tmp_path, monkeypatch):
     assert life._composed({"source_id": "s"}, tmp_path / "none", own) == own   # not a copied room: its rows alone
 
 
+def test_load_reads_bases_from_the_source_bundle_or_the_catalogue_alone(tmp_path, monkeypatch):
+    """With the place's source and ground bundles on the machine the bases come from them; without, the catalogue."""
+    from tools.places.draft import io
+    d = tmp_path / "x"
+    (d / "spaces" / "exterior").mkdir(parents=True)
+    (d / "place.json").write_text(json.dumps({"source_id": "s", "radius_m": 50}))
+    (d / "people.jsonl").write_text("")
+    (d / "spaces" / "exterior" / "refs.jsonl").write_text(json.dumps({"id": "a", "base": "b:bench"}) + "\n")
+    monkeypatch.setattr(io, "catalogue_bases", lambda keys: {k: {"edid": "Cat"} for k in keys})
+    monkeypatch.setattr(io, "load", lambda name: name)
+    monkeypatch.setattr(io, "place_bases", lambda src, ground, place: {"b:bench": {"edid": f"{src}|{ground}"}})
+    assert life.load("x", tmp_path)["bases"]["b:bench"]["edid"] == "src.s|ground.x"
+
+    def missing(name):
+        raise OSError(name)
+    monkeypatch.setattr(io, "load", missing)
+    assert life.load("x", tmp_path)["bases"]["b:bench"]["edid"] == "Cat"
+
+
 def test_check_runs_on_place_files(tmp_path):
     d = tmp_path / "x"
     (d / "spaces" / "exterior").mkdir(parents=True)
