@@ -75,9 +75,13 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    inside) as what is seen, what is hidden, what is revealed, what is heard and who is met at each, in the place's
    notes; then build to it. Make the strip and read it against the storyboard:
    `look <place> strip <way id>` (eye-height stills at each station, one sheet).
-4. **The threshold.** Each way's threshold is a made thing of the place's own culture: a gate in a stockade, an arch,
-   a pair of carved posts with the place's banners, a bridge's landing, a jetty's head; with room to stand, a light,
-   and a guard where the town keeps one. The main way's arrival (`arrival.json`) stands on the way just outside it,
+4. **The threshold.** Each way's threshold is a made thing of the place's own culture: an arch, a pair of carved
+   posts with a lintel and the place's banners, a bridge's landing, a jetty's head; with room to stand, a light, and a
+   guard where the town keeps one. A gate is a way through a wall: build one only where the record gives the place a
+   wall, and then the wall runs from one natural barrier to the next (deep water, a steep bank, a building) so that
+   nobody can walk round it, and `approaches.json` names the barrier each side reaches (the way's `wall`). A place
+   with no wall gets no gate and no stretch of stockade standing for one; its way in is called a way, not a gate, and
+   its arch or posts stand on footing off the road's bed with an opening the full width of the road. The main way's arrival (`arrival.json`) stands on the way just outside it,
    in sight of it and facing it, as Skyrim lands a traveller at the stables before the gate.
 5. **The main street and the rest by level.** One main street from each road's threshold to the heart: the world's
    road where it runs through, carried on by a painted street (`kind` street, `style` street, 256 wide or more), lit
@@ -108,8 +112,8 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
 Enforced by the streets check: `tools/places/townplan.py` (no building on the world road's bed, and in a city no
 rock; every road's way in met by a street; every porch within 300 units of a walk) and `tools/places/approach.py`
 (`python -m tools.places approach <place>`: every way in designed, every arrival at a threshold facing in, streets
-unbroken, wide and painted, the landmark in sight from the stations, lights, signs and guards; the rules A1 to A7 in
-town-approaches.md).
+unbroken, wide and painted, the landmark in sight from the stations, lights, signs, guards, music and gates; the rules
+A1 to A9 in town-approaches.md).
 
 ## The source's mesh is the place's
 
