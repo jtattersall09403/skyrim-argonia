@@ -491,10 +491,12 @@ class Studio {
   makeGrass(side, origin, terrain, refs) {
     const g = new GrassLayer(origin, {
       terrain, blocked: (x, y) => side === this.ours && this.underPath({ pos: [x, y] }),
-      buildings: () => refs().filter((r) => r.kind === 'building').map((r) => {
+      // no grass inside a building's walls nor up through the middle of a rock (a rock's footprint taken at half its
+      // reach, so blades still stand round its foot, as in game)
+      buildings: () => refs().filter((r) => r.kind === 'building' || r.kind === 'rock').map((r) => {
         const b = (this.bases.get(r.base) || this.srcBases?.get(r.base))?.bounds;
         const s = b ? Math.hypot(b[1][0] - b[0][0], b[1][1] - b[0][1]) / 2 : 200;
-        return { pos: r.pos, r: s * (r.scale ?? 1) * 0.8 };
+        return { pos: r.pos, r: s * (r.scale ?? 1) * (r.kind === 'rock' ? 0.5 : 0.8) };
       }),
     });
     g.on = this.grassOn() && this.floraOn(); g.densityScale = DENSITY[this.grassDensity()]; return g;

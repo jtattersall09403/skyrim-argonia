@@ -102,10 +102,15 @@ export function plainMaterial(m, kind, tint = null) {
     } else if (look === 'effect') {
       made = new THREE.MeshBasicMaterial({ map, color: `#${colour}`, vertexColors: m.vertexColors, transparent: true, depthWrite: false,
         blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, side: m.side, name: m.name });
+    } else if (blades) {
+      // grass is lit flat, as the game lights it (its ambient, no dark undersides), and unlit is what keeps a shot fast:
+      // a meadow is blades drawn over each other many times, and a lit blade pays for every lamp of the place each time
+      made = new THREE.MeshBasicMaterial({ map, color: new THREE.Color(`#${colour}`).multiplyScalar(GRASS_LIGHT), side: m.side,
+        vertexColors: m.vertexColors, name: m.name });
+      keepCoverage(made);
     } else {
       made = new THREE.MeshLambertMaterial({ map, color: `#${colour}`, side: m.side, vertexColors: m.vertexColors,
         alphaTest: cut && map ? Math.max(0.35, m.alphaTest || 0.5) : 0, name: m.name });
-      if (blades) keepCoverage(made);
       if (glow) { made.emissive.set(`#${glow}`); made.emissiveMap = glowMap; }
       else if (m.userData?.env) made.emissive.set(SHEEN);   // a polished or metal surface: its environment's sheen
     }
@@ -118,17 +123,17 @@ export function plainMaterial(m, kind, tint = null) {
 
 // A grass blade is a strip of texture a few texels wide, cut out by its alpha. Seen from a few metres the texture's
 // smaller mip levels average the blade's alpha with the empty texels round it, the cut drops below the threshold and the
-// blade vanishes (the agent's stills showed bare ground where the game shows grass to the chest). The game keeps
-// its grass whole: so here each mip level's alpha is raised by a quarter per level (the usual coverage fix), and the
-// cut sits at 0.3.
-export const GRASS_CUT = 0.3, GRASS_MIP_GAIN = 0.25;
+// blade vanishes. So here each mip level's alpha is raised by a quarter per level (the usual coverage fix), for the
+// first level only (beyond, the raise turns a far clump's stray texels into dots), and the cut sits at 0.3.
+// GRASS_LIGHT: the flat light on grass, matched by eye to the game's stills of Helstrom's meadow in rain
+export const GRASS_LIGHT = 0.32, GRASS_CUT = 0.3, GRASS_MIP_GAIN = 0.25, GRASS_MIP_MAX = 1;
 function keepCoverage(made) {
   made.alphaTest = GRASS_CUT;
   made.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
 #ifdef USE_MAP
   { vec2 tx = vMapUv * vec2(textureSize(map, 0)); vec2 dx = dFdx(tx), dy = dFdy(tx);
-    float lod = max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy))));
+    float lod = clamp(0.5 * log2(max(dot(dx, dx), dot(dy, dy))), 0.0, ${GRASS_MIP_MAX.toFixed(1)});
     diffuseColor.a *= 1.0 + lod * ${GRASS_MIP_GAIN.toFixed(3)}; }
 #endif`);
   };

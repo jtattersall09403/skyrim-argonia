@@ -855,12 +855,15 @@ much: the engine's 20-unit grid (iMinGrassSize, which our stack leaves at the ga
 grown on its own with chance density / 100 a point, within the record's slope and water limits, sized by its height
 range, never under a building. The blades' positions are hashed from the ground (the same ground grows the same blades);
 the game's own positions differ. A blade is a strip of texture cut out by its alpha, kept whole at a distance by
-raising each smaller mip level's alpha a quarter per level, cut at 0.3. The browser grows a light density by default
+raising the first smaller mip level's alpha by a quarter, cut at 0.3. The browser grows a light density by default
 (8% of the game's, smooth on a tablet) and the view bar's Grass button steps off, light and full; the ring round where
 the view looks reaches out to the view's distance (at most 16,000 units), every spot near the eye and, beyond 4,500
 units, a spot kept with chance (4500 / d)^2 and drawn up to twice the size, at most 20,000 blades; none once the view
 stands back past 30,000 units, and none from a model the converter could not read. An agent's still (every `look` view
-but the top-down ones) grows the game's full density within 3,500 units of the eye. read. Drawn paths are painted as the build paints them, by the world's road rule (`path_paint.js`; node tests it
+but the top-down ones) grows the game's full density within 850 units of the eye, (850 / d)^2 of it beyond and none past
+4,000 units; grass there is lit flat (as the game lights it, and cheap) and drawn at half size against the scene's
+depth, then laid over the picture, so a 1280x720 still costs about 20 to 30 s with grass against 5 to 10 s without.
+Known fault: dark specks of blades over rock and trunk faces near their feet, where the game shows clean rock. Drawn paths are painted as the build paints them, by the world's road rule (`path_paint.js`; node tests it
 against `test/road_rule.json`, numbers the Python rule wrote and a Python test keeps current): three alpha layers over
 the ground (verge, second track, first track) whose composite is the build's weights: full on the path, a straight ramp
 from its edge (0 by 8.55 m out for a road or a street, 6.8 m for a path, a dirt track or a boardwalk), the track core

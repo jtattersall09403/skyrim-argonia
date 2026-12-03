@@ -12,7 +12,7 @@ one call on one warm scene), each sheet within its time budget.
 Playwalk: playwalk [<from> <to>] [--plan] [--changed] [--stride u] [--again] [--rooms]: the place walked as a player,
 on its built walkable mesh: strips of every station's looks, faults of the capture and of the place told apart.
 Every view says what it shows (subject seen, frame filled, occluders, capture good|failed and why) and retries a
-failed capture by itself; [--helpers] shows what the game never draws, labelled; [--once] no retries; `at` [--distance k] stands k times as far; `at` [--stand x,y[,z]] stands at that point (the eye over the deck or ground under it) [--face deg] looking level along a compass heading (as the game's setangle z). Every view grows the grass the game grows [--no-grass].
+failed capture by itself; [--helpers] shows what the game never draws, labelled; [--once] no retries; `at` [--distance k] stands k times as far; `at` [--stand x,y[,z]] stands at that point (the eye over the deck or ground under it) [--face deg] looking level along a compass heading (as the game's setangle z). Every view grows the grass the game grows [--no-grass], drawn at half size over the picture (about 20 to 30 s a still); its known fault: dark specks of blades over rock and trunk faces near their feet, where the game shows clean rock.
 Sources: look --source <source id> <view verb> [--ring <metres>] [--centre x,y] | units: a candidate source seen
 as a place in its own ground, before a draft (srcview.py).
 Audit: truth [<place> --sample N]: the golden scene's known answers (or a real draft sampled) held against the pictures.

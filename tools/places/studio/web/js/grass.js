@@ -17,9 +17,10 @@ const hash = (x, y, k) => { let h = (x * 374761393 + y * 668265263 + k * 2147483
 // model, inside a tablet's budget; the nearest blades are kept when the cap bites
 const MAX_SPOTS = 20000;
 export const DENSITY = { light: 0.08, full: 1 };
-// a shot: the game's full density within SHOT_NEAR (about 15 m) of the eye; beyond, (SHOT_NEAR / d)^2 of it, at
-// least SHOT_FAR_MIN (a far clump covers few pixels, and the software renderer pays by the blade), up to SHOT_MAX_SPOTS
-const SHOT_NEAR = 1100, SHOT_FAR_MIN = 0.06, SHOT_MAX_SPOTS = 60000;
+// a shot: the game's full density within SHOT_NEAR (about 12 m) of the eye; beyond, (SHOT_NEAR / d)^2 of it, and
+// nothing past SHOT_FAR (40 m: the far carpet is the ground's own colour to the eye, and the software renderer pays by
+// the blade), up to SHOT_MAX_SPOTS
+const SHOT_NEAR = 850, SHOT_FAR = 4000, SHOT_MAX_SPOTS = 30000;
 export class GrassLayer extends ObjectLayer {
   // terrain: bundle.js Terrain (or a getter); blocked(x, y): a drawn path; buildings(): [{pos, r}]
   constructor(origin, { terrain, blocked = () => false, buildings = () => [] }) {
@@ -102,7 +103,8 @@ export class GrassLayer extends ObjectLayer {
       if (keep.p < 1 && hash(gx, gy, 8) >= keep.p) continue;
       const gs0 = this.grassesAt((gx + 0.5) * STEP, (gy + 0.5) * STEP); if (!gs0.length) continue;
       const eye = this.pin?.eye, dEye = eye ? Math.hypot((gx + 0.5) * STEP - eye[0], (gy + 0.5) * STEP - eye[1]) : de;
-      const scale = this.pin ? Math.max(SHOT_FAR_MIN, Math.min(1, (SHOT_NEAR / dEye) ** 2)) : this.densityScale;
+      if (this.pin && dEye > SHOT_FAR) continue;
+      const scale = this.pin ? Math.min(1, (SHOT_NEAR / dEye) ** 2) : this.densityScale;
       for (let gi = 0; gi < gs0.length; gi++) {
         const g = gs0[gi], salt = 7919 * (gi + 1), n = spotsFor(g.density, hash(gx, gy, 9 + salt), scale);
         for (let k = 0; k < n; k++) {
