@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T214036",
+ "place_id": "helstrom",
+ "name": "settled onto the floor and off the wall: SGW1NetMender",
+ "at": "2026-12-03T21:40:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "SGW1NetMender",
+   "id": "helstrom.RPSGW1008",
+   "call": "fault",
+   "before": {
+    "pos": [
+     152.3,
+     130.7,
+     20
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     152.3,
+     130.7,
+     22.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T21:40:36Z"
+  }
+ ]
+}

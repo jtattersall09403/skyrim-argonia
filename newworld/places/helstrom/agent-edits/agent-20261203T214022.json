@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261203T214022",
+ "place_id": "helstrom",
+ "name": "settled onto the floor and off the wall: ECN2Trappers",
+ "at": "2026-12-03T21:40:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "ECN2Trappers",
+   "id": "helstrom.RPECN2004",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70.6,
+     -75.4,
+     4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75.19,
+     -86.49,
+     5.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T21:40:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN2Trappers",
+   "id": "helstrom.RPECN2013",
+   "call": "fault",
+   "before": {
+    "pos": [
+     84.9,
+     -96.0,
+     68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.61799
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     84.9,
+     -96.0,
+     72.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.61799
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T21:40:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN2Trappers",
+   "id": "helstrom.RPECN2014",
+   "call": "fault",
+   "before": {
+    "pos": [
+     79.3,
+     -115.8,
+     68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     79.3,
+     -115.8,
+     74.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T21:40:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN2Trappers",
+   "id": "helstrom.RPECN2016",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7.0,
+     -51.0,
+     4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9.83,
+     -48.17,
+     3.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T21:40:22Z"
+  }
+ ]
+}
