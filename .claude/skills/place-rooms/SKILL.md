@@ -168,7 +168,10 @@ A room is a cell, and its cell carries settings the player feels at once:
 
 ## Look inside
 
-Every room is looked at before hand-over (`place-look`, Inside a room): `look <place> in <room> overview`, `probe
+Every room is looked at before hand-over (`place-look`, Inside a room): `look <place> in <room> overview`, its
+arrival still `look <place> in <room> overview --arrival door` (or `--arrival <door id>` for another way in: stood
+on the arrival's point and heading, the eye 135 over the feet and pitched 8 degrees down, as a player first sees
+the room; every room's arrival is taken this one way), `probe
 --all` (an opening onto the void is closed with the kit's own piece), `interiors <place> check --space <room>`
 (its `outside` lists a thing laid past the room's own walls and floors, in the void), `playwalk --rooms`.
 

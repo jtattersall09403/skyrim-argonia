@@ -110,3 +110,35 @@ def test_a_stroke_that_adds_a_piece_from_another_plugin_sends_its_base_to_the_pa
     assert daemon.Daemon.added_bases(None, [{"op": "ref.remove", "id": "y"}]) == []
     swap = [{"op": "ref.move", "id": "z", "before": {"base": "Old.esp:1"}, "after": {"base": "Other.esp:000001"}}]
     assert daemon.Daemon.added_bases(None, swap) == [tent], "a swap's new base is drawn as its model too"
+
+
+def test_a_still_says_whether_it_drew_working_files_or_a_commit(tmp_path):
+    from PIL import Image
+    assert daemon.drew_from({"commit": "abc123"}, False) == "commit abc123"
+    assert daemon.drew_from({"commit": "abc123"}, True) == "working files (uncommitted changes) on abc123"
+    f = tmp_path / "a.png"
+    Image.new("RGB", (400, 300), (40, 90, 40)).save(f)
+    daemon.caption(str(f), "working files (uncommitted changes) on abc123")
+    img = Image.open(f).convert("RGB")
+    assert img.getpixel((200, 150)) == (40, 90, 40)                       # the picture itself is untouched
+    assert any(img.getpixel((x, 290)) != (40, 90, 40) for x in range(4, 120))   # the caption is in its corner
+
+
+def test_the_looks_studio_draws_the_working_tree_not_the_last_commit(tmp_path, monkeypatch):
+    """The look's own studio (PLACES_DRAFT_FROM=worktree) builds its draft bundle from the place files as they
+    stand, so a still drawn before a commit shows the edit; the owner's studio, without it, draws the commit."""
+    import subprocess
+    from tools.places import draft_bundle
+    places = tmp_path / "places"
+    (places / "p").mkdir(parents=True)
+    (places / "p" / "place.json").write_text('{"v": 1}')
+    for c in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"]):
+        subprocess.run(["git", "-C", str(tmp_path), *c], check=True)
+    (places / "p" / "place.json").write_text('{"v": 2}')
+    monkeypatch.setenv("PLACES_DRAFT_FROM", "worktree")
+    root, _ = draft_bundle.committed("p", places, tmp_path / "out" / "bundles")
+    assert (root / "p" / "place.json").read_text() == '{"v": 2}'
+    monkeypatch.delenv("PLACES_DRAFT_FROM")
+    root, _ = draft_bundle.committed("p", places, tmp_path / "out" / "bundles")
+    assert (root / "p" / "place.json").read_text() == '{"v": 1}'
+    assert "PLACES_DRAFT_FROM" in open(daemon.__file__).read()           # the look's studio is started so

@@ -246,7 +246,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                           "slab": True, "axis": False, "grass": False, "n": True, "helpers": False,
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
                           "once": False, "grid": False, "distance": True, "stand": True, "face": True, "own-light": False,
-                          "no-plants": False, "stations": True, "no-grass": False, "no-inside": False})
+                          "no-plants": False, "stations": True, "no-grass": False, "no-inside": False,
+                          "arrival": True})
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
@@ -481,6 +482,16 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         res = {"cam": cam, "img": img}
         if not keep:
             res = {"png": _save(img, _out(place, "section"), cam), "line": [A, B], "crossed": crossed}
+    elif verb == "overview" and inside and o.get("arrival"):
+        cam = arrival_cam(sc, None if o["arrival"] in ("door", "1", True) else o["arrival"], w, h)
+        img, r = shot(cam)
+        name = sc.info.get("name") or space
+        if not plain:
+            img, _ = draw.annotate(img, cam, sc, None, faults, f"{name}: as a player arrives ({cam['by']})", grid=False)
+        timing |= {"shot_ms": r["ms"]}
+        res = {"cam": cam, "img": img}
+        if not keep:
+            res = {"png": _save(img, _out(place, f"arrival-{_slug(space)}"), cam), "space": space, "by": cam["by"]}
     elif verb == "overview" and inside:
         c1, c2 = room_overview(sc, w, h, o)
         i1, r1 = shot(c1)
@@ -902,6 +913,37 @@ def entry_target(at, mid, facing):
     if facing is not None:
         return at + np.asarray(facing, float) * 400.0
     return mid if float(np.linalg.norm(mid - at)) > 200 else at + np.array([0, 400.0])
+
+
+ARRIVAL_EYE = 135.0    # a player's eye over the floor in the game's first-person view
+ARRIVAL_PITCH = 8.0    # degrees the view rests below level on arriving
+
+
+def arrival(sc, door: str | None = None) -> tuple[list, float | None, str]:
+    """Where a way into the room lands a player and the way they face: (xyz, heading z or None, the door's id). The
+    door named (a ref of any space whose door leads into this room), else the room's own way in (space.json
+    `door_from`), else the first door anywhere that leads here."""
+    rows = [r for sp in sc.files["spaces"].values() for r in sp.get("refs") or [] if (r.get("door") or {}).get("to_pos")]
+    into = [r for r in rows if (r["door"].get("to_space") or r["door"].get("to")) in (sc.space, None)]
+    pick = next((r for r in rows if r["id"] == door), None) if door else \
+        next((r for r in into if r["id"] == sc.info.get("door_from")), None) or next(iter(into), None)
+    if pick is None:
+        raise ValueError(f"no door leads into {sc.space}" + (f" by the id {door}" if door else ""))
+    d = pick["door"]
+    return list(d["to_pos"]), ((d.get("to_rot") or [None] * 3)[2]), pick["id"]
+
+
+def arrival_cam(sc, door: str | None, w: int, h: int) -> dict:
+    """The still a player sees on arriving: stood at the arrival's point and heading, the eye ARRIVAL_EYE over its
+    feet, pitched ARRIVAL_PITCH down as the game's first-person view rests. One way for every room's arrival."""
+    at, rz, by = arrival(sc, door)
+    z = float(at[2]) + ARRIVAL_EYE   # the arrival's own height is the player's feet, as the game places them
+    rz = 0.0 if rz is None else float(rz)
+    fwd = np.array([math.sin(rz), math.cos(rz)])
+    t = np.asarray(at[:2], float) + fwd * 400.0
+    return {"pos": [float(at[0]), float(at[1]), z], "by": by,
+            "target": [float(t[0]), float(t[1]), z - 400.0 * math.tan(math.radians(ARRIVAL_PITCH))], "up": [0, 0, 1],
+            "fov": 75, "w": w, "h": h, "near": 4, "far": 20000, "space": sc.space}
 
 
 def room_overview(sc, w, h, o) -> tuple[dict, dict]:
