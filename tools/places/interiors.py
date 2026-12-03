@@ -4,6 +4,11 @@ Furnishing and clutter): what a hand pass inside a room must leave true, measure
   python -m tools.places interiors <place> check [--space S] [--all] [--session]
         floaters, bleeders, lone loose things and ruled rows of one space (every space when none is named);
         --session reads the place as this tree's look session has it
+  python -m tools.places interiors <place> settle --space S [--ids ID ...] [--dry] [--commit "<why>"]
+        finish the seat of the named pieces of one room (default: the hand's own furnishing there) by their real
+        triangles (tools/places/settle.py): onto the surface under each, out of walls and neighbours by the least
+        move; added to this tree's look session as one stroke (look, then `look commit`), or with --commit written
+        straight into the place files as the agent's draft edits; --dry only reports
   python -m tools.places interiors <place> alike [--with P ...] the rooms that are near copies of each other: in this
                                                                place, and against the rooms of the places named
 
@@ -662,6 +667,11 @@ def main(argv: list[str]) -> int:
     c.add_argument("--space")
     c.add_argument("--all", action="store_true", help="the source's own pieces too, not only the hand's")
     c.add_argument("--session", action="store_true", help="the place as this tree's look session has it")
+    st = sub.add_parser("settle")
+    st.add_argument("--space", required=True)
+    st.add_argument("--ids", nargs="*")
+    st.add_argument("--dry", action="store_true")
+    st.add_argument("--commit", metavar="WHY")
     al = sub.add_parser("alike")
     al.add_argument("--session", action="store_true")
     al.add_argument("--with", dest="others", nargs="*", default=[])
@@ -674,6 +684,8 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     from tools.places.look.scene import Scene as _Scene
     ops, touched = [], set()
+    if a.cmd == "settle":
+        return settle_main(a)
     if a.session:
         from tools.places.look.daemon import flat, load_session
         ops = flat(load_session(a.place)["strokes"])
@@ -720,6 +732,33 @@ def main(argv: list[str]) -> int:
             copies += r["copy"]
             print(json.dumps({"a": "/".join(ka), "b": "/".join(kb)} | r))
     return 1 if copies else 0
+
+
+def settle_main(a) -> int:
+    """`settle`: the room as this tree's look session has it, its named pieces settled; one row per piece."""
+    from tools.places import settle
+    from tools.places.look import verbs
+    from tools.places.look.daemon import flat, load_session, save_session
+    from tools.places.look.scene import Scene
+    from tools.places.seat import PLACES
+    sess = load_session(a.place)
+    ops = flat(sess["strokes"])
+    sc = Scene(a.place, ops or None, space=a.space)
+    touched = {o.get("id") or (o.get("ref") or {}).get("id") for o in ops}
+    ids = a.ids or settle.default_ids(sc, touched)
+    got = settle.settle(sc.pieces, ids, settle.held_rows(sc, PLACES / a.place))
+    for g in got:
+        print(json.dumps(g, default=float))
+    stroke = settle.ops(sc, got)
+    if a.dry or not stroke:
+        print(json.dumps({"settled": len(stroke), "written": False}))
+    elif a.commit:
+        print(json.dumps({"settled": len(stroke)} | verbs.write_agent_save(a.place, [stroke], a.commit), default=str))
+    else:
+        sess["strokes"].append(stroke)
+        save_session(a.place, sess)
+        print(json.dumps({"settled": len(stroke), "written": "the look session (look, then look commit -m ...)"}))
+    return 1 if any(g["left"] and not g["did"].startswith("left alone") for g in got) else 0
 
 
 if __name__ == "__main__":

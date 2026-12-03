@@ -257,10 +257,9 @@ class Daemon:
         with browser_slot(f"look {place} {verb}"):   # at most a few software-rendered browsers work at once
             out = verbs.run(self, place, sess, verb, args)
         out["ms"] = round((time.time() - t0) * 1000)
-        if uncommitted(place):
-            out["warning"] = ("the place files differ from the committed ones: the pictures draw what is committed, the "
-                              "numbers what is in the working tree; commit the place files by path and look again")
         out["drew"] = drew_of(self, place)
+        out["drew_from"] = drew_from(out["drew"], uncommitted(place))
+        caption(out.get("png"), out["drew_from"])
         LOG.parent.mkdir(parents=True, exist_ok=True)
         with LOG.open("a") as f:
             f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "place": place, "verb": verb, "args": args,
@@ -289,9 +288,31 @@ def files_stamp(place: str, places=None) -> str:
     return "|".join(parts) + "|" + (t.stdout.strip() if t.returncode == 0 else "")
 
 
+def drew_from(drew: dict, dirty: bool) -> str:
+    """The still's caption of what it drew: the place's working files (the look's studio draws the working tree,
+    PLACES_DRAFT_FROM=worktree, as its numbers read it), named by the commit they sit on and whether they differ."""
+    sha = (drew or {}).get("commit") or "no commit"
+    return f"working files (uncommitted changes) on {sha}" if dirty else f"commit {sha}"
+
+
+def caption(png, text: str) -> None:
+    """Write `text` on each still in its bottom left corner, so a still read later says which files it drew."""
+    from PIL import Image, ImageDraw
+    from tools.places.look import draw
+    for f in [png] if isinstance(png, str) else [x for x in (png or []) if isinstance(x, str)]:
+        try:
+            img = Image.open(f).convert("RGBA")
+        except OSError:
+            continue
+        d = ImageDraw.Draw(img)
+        draw.tag(d, (0, img.size[1]), text, size=11)   # clamped into the bottom left corner
+        img.convert("RGB").save(f, optimize=False, compress_level=3)
+
+
 def uncommitted(place: str, places=None) -> bool:
-    """Whether the place files in the working tree differ from the committed ones the pictures draw: its agent
-    edits and its time log (`timelog.jsonl`, written by every verb while a pass is open) are drawn by nothing."""
+    """Whether the place files in the working tree differ from their last commit (the look draws and measures the
+    working tree either way; this only names it in the caption): its agent edits and its time log
+    (`timelog.jsonl`, written by every verb while a pass is open) are left out."""
     import subprocess
     from tools.places.seat import PLACES
     pdir = (places or PLACES) / place

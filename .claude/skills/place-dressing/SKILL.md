@@ -289,7 +289,18 @@ the table moves, so the large pieces are settled before anything goes on them.
 8. **Keep it walkable.** The way from the door to every bed, seat and work spot stays open (`in <room> walk door
    <thing>`, `playwalk --rooms`); a moved piece that blocks the room's walking mesh is moved again (`place-streets`,
    A room's walking mesh).
-9. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
+9. **Settle the seats.** Place each piece by hand where it belongs, near enough; then `python -m tools.places
+   interiors <place> settle --space <room> [--ids <id> ...]` finishes every seat at once from the meshes' real
+   triangles: each piece drops (or comes up out of a sink) onto the surface truly under it (floor, table top, shelf
+   board) and moves the least distance out of a wall or a neighbour, keeping its heading, never through a wall and
+   never off its surface. Only a surface meant to bear the piece holds it: the room's floor bears anything; a
+   table, shelf, counter, desk, cupboard, chest, crate, barrel or bench bears small things, never furniture (no
+   chair on a table, no bed on a bed); a thing merely underneath bears nothing. It never chooses a spot: a piece it
+   cannot clear stays exactly where you put it and is reported with what it still cuts, and is yours to move. It leaves alone the room's shell, walls, frames, beams and doors, what hangs, a piece whose
+   fault is accepted (`draft.accepted_faults`) and a row the owner placed. With no `--ids` it settles the hand's own
+   furnishing of the room. Its moves are one stroke in the look session: look, `look undo` what you do not keep,
+   then `look commit`; `--dry` only reports, `--commit "<why>"` writes it as your draft edit at once.
+10. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
    floater, every hard thing cut into another or into a wall, every loose thing alone, every ruled row, every
    piece scaled against the rule of 6, every furniture piece half on a rug, two copies of one book or more than
    three books in a home, more than two tapestry designs, a kit's shell piece off its grid, and a light whose spot too many lights reach;
