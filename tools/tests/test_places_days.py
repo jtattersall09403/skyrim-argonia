@@ -4,6 +4,7 @@ between a place's hearths."""
 from __future__ import annotations
 
 import json
+import math
 from collections import Counter
 
 from tools.places.draft import people as dp
@@ -28,13 +29,13 @@ def _covered(p):
     return len(cover) == 24 and max(cover.values()) == 1
 
 
-def test_no_hour_puts_more_than_a_fifth_to_bed():
+def test_no_hour_puts_more_than_a_quarter_to_bed_and_all_are_down_by_midnight():
     folk = [_resident(i) for i in range(110)]
     assert max(_starts(folk).values()) == 110                    # the old shape: everyone at midnight
     dp.stagger(folk)
     starts = _starts(folk)
-    assert max(starts.values()) <= 0.2 * 110, starts
-    assert len(starts) >= 5 and all(_covered(p) for p in folk)
+    assert max(starts.values()) <= math.ceil(dp.REST_CAP * 110), starts
+    assert set(starts) == {21, 22, 23, 0} and all(_covered(p) for p in folk)
     again = json.loads(json.dumps(folk))
     assert dp.stagger(again) == [] and again == folk             # a second run changes nothing
 
@@ -52,7 +53,7 @@ def test_a_shared_bed_still_lies_down_together_under_the_cap():
     for i in range(30):
         a, b = folk[2 * i], folk[2 * i + 1]
         assert a["routine"][0]["start"] == b["routine"][0]["start"]
-    assert max(_starts(folk).values()) <= 0.2 * 60
+    assert max(_starts(folk).values()) <= math.ceil(dp.REST_CAP * 60) + 1      # a bed of two moves whole
 
 
 def test_children_and_elders_go_to_bed_early_and_keep_the_home_by_day():
@@ -65,8 +66,8 @@ def test_children_and_elders_go_to_bed_early_and_keep_the_home_by_day():
     for i in range(8):
         p = folk[i]
         assert (dp.stop_at(p, 13) or {})["at"]["space"] == p["home"]
-        assert p["routine"][0]["start"] in (21, 22, 23)
-    assert max(_starts(folk).values()) <= max(2, int(0.2 * 40))
+        assert p["routine"][0]["start"] in ((20, 21, 22) if i < 4 else (21, 22, 23)) and _covered(p)
+    assert max(_starts(folk).values()) <= max(2, int(dp.REST_CAP * 40))
 
 
 def test_a_trade_works_its_buildings_hours_at_its_marker():
@@ -149,18 +150,29 @@ def _scene_day(i, lodge=True):
 
 
 def test_a_hand_set_day_spreads_its_bedtime_and_keeps_every_hour_away():
-    """Half the hand-set days spend the evening at the lodge (they can only lie down later), half at home."""
+    """Half the hand-set days spend the evening at the lodge till midnight (they keep it, and lie down at midnight);
+    the other half, at home, spread over 21 to midnight round them."""
     from tools.places import hands
     folk = [_scene_day(i, lodge=i % 2 == 1) for i in range(30)]
     old = json.loads(json.dumps(folk))
     dp.stagger(folk)
-    assert max(_starts(folk).values()) <= 0.2 * 30, _starts(folk)
+    starts = _starts(folk)
+    assert starts[0] == 15 and set(starts) <= {21, 22, 23, 0}, starts
+    assert max(starts[h] for h in (21, 22, 23) if h in starts) <= math.ceil(dp.REST_CAP * 30), starts
     for a, b in zip(old, folk):
         assert dp.away_kept(a["routine"], b["routine"], a["home"]) and _covered(b)
         assert dp.stop_at(b, 9)["at"]["ref"] == "scene"
         if a["routine"][4]["at"]["space"] == "Lodge":
             assert all(dp.stop_at(b, h)["at"]["space"] == "Lodge" for h in (21, 22, 23))
         assert a == b or hands.rest_moved(a, b)          # the hands' guard takes the move as the hand's day held
+
+
+def test_a_persons_age_reaches_the_days_stage(tmp_path):
+    from tools.places import identities
+    src = tmp_path / "sources" / "people"
+    src.mkdir(parents=True)
+    (src / "testplace.json").write_text(json.dumps({"people": [{"id": "t.1", "name": "Ixa", "age_band": "child"}]}))
+    assert identities.read("testplace", tmp_path / "places")["t.1"]["age_band"] == "child"
 
 
 def test_the_hands_guard_refuses_a_move_that_takes_an_hour_from_a_scene():

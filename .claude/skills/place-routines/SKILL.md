@@ -125,9 +125,10 @@ Nobody lives the same day as everyone else ([town-life rules 31, 32 and 34](../.
 The `people` stage, after the days above, runs `people.stagger` and `people.spread`; for committed places without a
 stage run, `python -m tools.places.life apply <place>` does the same on `people.jsonl` alone.
 
-- Each person rests from their own hour (21:00 to 2:00; children 21 or 22, elders 21 to 23) for their own length
-  (6 to 9 hours), and eats breakfast (6 to 8) and dinner (18 to 20) at their own hours, all by a hash of their id.
-  People sharing a bed share their hours. No more than a fifth of a place's sleepers lie down in any one hour
+- Each person rests from their own hour (21:00 to midnight, as Skyrim's towns sleep; children 20 or 21, elders 21
+  or 22; a worker whose trade closes at midnight at midnight or 1) for their own length (6 to 9 hours), and eats
+  breakfast (6 to 8) and dinner (18 to 20, before an early bed) at their own hours, all by a hash of their id.
+  People sharing a bed share their hours. No more than a quarter of a place's sleepers lie down in any one hour
   (`people.rest_plan`): the sleepers with the fewest hours open to them (a hand-set day, a worker who must eat
   before opening) choose first, and each takes the hour nearest their own that has room.
 - Trade hours are the building's, never hashed (above): a worker sleeps at least six hours, eats the hour before
