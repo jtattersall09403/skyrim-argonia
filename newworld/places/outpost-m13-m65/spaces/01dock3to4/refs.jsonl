@@ -1,6 +1,7 @@
 {"id":"Black Marsh.esm:1BEB15","src":"Black Marsh.esm:1BEB15","removed":true}
 {"id":"Black Marsh.esm:1BEB21","src":"Black Marsh.esm:1BEB21","removed":true}
 {"id":"Black Marsh.esm:1BEB3C","src":"Black Marsh.esm:1BEB3C","removed":true}
+{"id":"Black Marsh.esm:1BEB4D","edid":null,"base":"Skyrim.esm:097F54","kind":"container","pos":[3110.977,4121.585,7180.594],"rot":[0.29259935,0.067191646,4.4930954],"scale":0.75,"layer":"place","flags":[],"src":"Black Marsh.esm:1BEB4D","seat":{"mode":"free"}}
 {"id":"Black Marsh.esm:1BEB5E","src":"Black Marsh.esm:1BEB5E","removed":true}
 {"id":"Black Marsh.esm:1BEB70","src":"Black Marsh.esm:1BEB70","removed":true}
 {"id":"Black Marsh.esm:1BEB77","src":"Black Marsh.esm:1BEB77","removed":true}
@@ -12,7 +13,9 @@
 {"id":"Black Marsh.esm:1BEC41","src":"Black Marsh.esm:1BEC41","removed":true}
 {"id":"Black Marsh.esm:1BEC58","src":"Black Marsh.esm:1BEC58","removed":true}
 {"id":"Black Marsh.esm:1BEC5F","src":"Black Marsh.esm:1BEC5F","removed":true}
+{"id":"Black Marsh.esm:1BEC6E","src":"Black Marsh.esm:1BEC6E","removed":true}
 {"id":"Black Marsh.esm:1BEC76","edid":null,"base":"CampNewZainab.esp:0000CC","kind":"furniture","pos":[2797.343,3584.1558,7023.802],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":["persistent"],"src":"Black Marsh.esm:1BEC76","seat":{"mode":"free"},"why":"a plain cloth sleeping mat on its low frame for the barge hold's bunk: the Dunmer common bed tried first has a fur cover","swapped_from":"Skyrim.esm:03B420"}
+{"id":"Black Marsh.esm:1BECAE","edid":null,"base":"Skyrim.esm:097F6E","kind":"container","pos":[3110.0125,4102.7446,7085.967],"rot":[0,0,1.4000022],"scale":0.75,"layer":"place","flags":[],"src":"Black Marsh.esm:1BECAE","seat":{"mode":"free"}}
 {"id":"Black Marsh.esm:1BECB8","src":"Black Marsh.esm:1BECB8","removed":true}
 {"id":"Black Marsh.esm:1BECBD","src":"Black Marsh.esm:1BECBD","removed":true}
 {"id":"Black Marsh.esm:1BECE0","src":"Black Marsh.esm:1BECE0","removed":true}
