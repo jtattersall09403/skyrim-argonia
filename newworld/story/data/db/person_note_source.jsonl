@@ -371,12 +371,14 @@
 {"person_id":"outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-people"}
 {"person_id":"outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-people"}
 {"person_id":"outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-present"}
+{"person_id":"outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q","aspect_id":"news","source_id":"cite-place-note-outpost-m13-m65-conflict"}
 {"person_id":"outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-economy"}
 {"person_id":"outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-look"}
 {"person_id":"outpost-m13-m65.NJA6RREMP6W43HAYM7DGSH47Z7","aspect_id":"backstory","source_id":"cite-place-give-outpost-m13-m65-2"}
 {"person_id":"outpost-m13-m65.NJA6RREMP6W43HAYM7DGSH47Z7","aspect_id":"backstory","source_id":"cite-place-give-outpost-m13-m65-3"}
 {"person_id":"outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-economy"}
 {"person_id":"outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-look"}
+{"person_id":"outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST","aspect_id":"news","source_id":"cite-place-note-outpost-m13-m65-economy"}
 {"person_id":"outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA","aspect_id":"backstory","source_id":"cite-newworld-story-quests-main-mn01-yaml"}
 {"person_id":"outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-hooks"}
 {"person_id":"outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-people"}
@@ -386,6 +388,8 @@
 {"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","aspect_id":"backstory","source_id":"cite-place-give-outpost-m13-m65-2"}
 {"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-economy"}
 {"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-people"}
+{"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","aspect_id":"news","source_id":"cite-place-note-outpost-m13-m65-arrival"}
+{"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","aspect_id":"news","source_id":"cite-place-note-outpost-m13-m65-hooks"}
 {"person_id":"outpost-m6-m66.1E488HDG6T5QBFE131SAZPE7BH","aspect_id":"backstory","source_id":"cite-place-give-outpost-m6-m66-0"}
 {"person_id":"outpost-m6-m66.1E488HDG6T5QBFE131SAZPE7BH","aspect_id":"backstory","source_id":"cite-place-note-outpost-m6-m66-dangers"}
 {"person_id":"outpost-m6-m66.1E488HDG6T5QBFE131SAZPE7BH","aspect_id":"news","source_id":"cite-place-note-outpost-m6-m66-conflict"}
