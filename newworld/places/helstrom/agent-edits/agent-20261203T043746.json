@@ -1,0 +1,518 @@
+{
+ "save_id": "agent-20261203T043746",
+ "place_id": "helstrom",
+ "name": "lamps filling the ways' last dark stretches; the forecourt's big cypress moved 4.5 m north out of the line to the Hist",
+ "at": "2026-12-03T04:37:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ06",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -73669.2,
+     57078.0,
+     168.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.32343
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ06LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -73744.1,
+     57047.3,
+     442.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.32343
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ06LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -73761.9,
+     57056.2,
+     374.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.32343
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ07",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -73085.1,
+     55192.4,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.39952
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ07LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -73053.6,
+     55267.0,
+     458.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.39952
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ07LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -73034.7,
+     55273.2,
+     390.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.39952
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ08",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -69980.0,
+     54390.2,
+     166.4
+    ],
+    "rot": [
+     0,
+     0,
+     3.52467
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ08LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -70010.2,
+     54315.0,
+     440.4
+    ],
+    "rot": [
+     0,
+     0,
+     3.52467
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMP4ZCZ08LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -70029.0,
+     54308.6,
+     372.4
+    ],
+    "rot": [
+     0,
+     0,
+     3.52467
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Hist Road, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPG0V403",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -62998.6,
+     47719.3,
+     12.7
+    ],
+    "rot": [
+     0,
+     0,
+     3.89192
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Landing Walk, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPG0V403LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -63053.8,
+     47660.1,
+     286.7
+    ],
+    "rot": [
+     0,
+     0,
+     3.89192
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Landing Walk, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPG0V403LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -63073.6,
+     47660.8,
+     218.7
+    ],
+    "rot": [
+     0,
+     0,
+     3.89192
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Landing Walk, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPG0V404",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -64879.9,
+     48968.1,
+     144.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.71883
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Landing Walk, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPG0V404LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -64826.6,
+     49029.0,
+     418.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.71883
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Landing Walk, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPG0V404LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -64806.8,
+     49028.9,
+     350.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.71883
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on The Landing Walk, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-03T04:37:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.X0HQK8VJN8ZP37TG9SJGJ7S9VY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77377.9,
+     51835.73,
+     -256.7
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77377.9,
+     52155.73,
+     -256.7
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-03T04:37:46Z"
+  }
+ ]
+}
