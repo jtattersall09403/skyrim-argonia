@@ -49,3 +49,6 @@
 {"id":"helstrom.XMASGAHBSMR8NJC1AVXEAJ49T1","src":"King of the Murkmire.esp:2F01F6","removed":true}
 {"id":"helstrom.XQ3CD13Y89FM04WNAE7M78YAQ4","src":"King of the Murkmire.esp:2F023A","removed":true}
 {"id":"helstrom.ZCX9R0KY65D5RHT3E4EQ4PQH8G","src":"King of the Murkmire.esp:2F01FD","removed":true}
+{"id":"King of the Murkmire.esp:2F0192","edid":null,"base":"King of the Murkmire.esp:864E2E","kind":"building","pos":[7312,-5344,5648],"rot":[0,0,0],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F0192","why":"MurkmireHouse07BeigeInt02: the wood in its own colour or a mud-beige wash, not a bright paint"}
+{"id":"King of the Murkmire.esp:2F01C1","edid":null,"base":"King of the Murkmire.esp:036071","kind":"building","pos":[6973.47,-5439.142,6016],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F01C1","why":"MurkmireHousePartionIntWall03Door: the wood in its own colour or a mud-beige wash, not a bright paint"}
+{"id":"King of the Murkmire.esp:2F01C2","edid":null,"base":"King of the Murkmire.esp:036070","kind":"building","pos":[6973.47,-5183.142,6016],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:2F01C2","why":"MurkmireHousePartionIntWall03: the wood in its own colour or a mud-beige wash, not a bright paint"}
