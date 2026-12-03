@@ -1,0 +1,30 @@
+{
+ "idea": "A wardens' camp at a weir: the landing deck and its fire by the creek first, the trap line's lanterns running out into the water, and the weir itself heard beyond the bend before it is seen.",
+ "heart": [
+  -115127,
+  166036
+ ],
+ "landmarks": [
+  {
+   "id": "trapline",
+   "name": "the trap line's lantern posts",
+   "refs": [
+    "outpost-m11-m63.LOOK068PLACE",
+    "outpost-m11-m63.LOOK083PLACE"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "road",
+   "name": "the lane from the north road hub",
+   "kind": "road",
+   "threshold": [
+    -114930,
+    167200
+   ],
+   "why": "the roads from Ashgate Landing and Jal-Veesa meet north of the camp; the travel power and the map marker land on its lane",
+   "landmark": "trapline"
+  }
+ ]
+}

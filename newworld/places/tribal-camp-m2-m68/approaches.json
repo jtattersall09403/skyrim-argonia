@@ -1,0 +1,29 @@
+{
+ "idea": "A hunting camp round a fire before its timber longhouse on a knoll: the fire, the trophy pole and the longhouse door are seen up the camp from its south edge.",
+ "heart": [
+  -43668,
+  127686
+ ],
+ "landmarks": [
+  {
+   "id": "longhouse",
+   "name": "the timber longhouse on its knoll",
+   "refs": [
+    "tribal-camp-m2-m68.9ADGNM2EKC8MKMWZBRBT1YFSCF"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "path",
+   "name": "the camp's own path from the south",
+   "kind": "road",
+   "threshold": [
+    -44300,
+    125900
+   ],
+   "why": "no world road reaches the camp; its own path comes in at the south edge, where the travel power and the map marker land",
+   "landmark": "longhouse"
+  }
+ ]
+}

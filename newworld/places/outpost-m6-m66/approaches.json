@@ -1,0 +1,30 @@
+{
+ "idea": "A weir-wardens' camp round a young sick Hist: the Hist and its minder are the first sight, the tents on their waterside platform behind, the woven weir below.",
+ "heart": [
+  -77420,
+  141336
+ ],
+ "landmarks": [
+  {
+   "id": "hist",
+   "name": "the young Hist",
+   "refs": [
+    "outpost-m6-m66.TF70YOUNGHIST",
+    "outpost-m6-m66.TF70YOUNGHISTSICK"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "road",
+   "name": "the road from Ushaan Camp",
+   "kind": "road",
+   "threshold": [
+    -78100,
+    141930
+   ],
+   "why": "the minor road from Ushaan Camp; the travel power and the map marker land on open mud short of the camp, facing the Hist",
+   "landmark": "hist"
+  }
+ ]
+}
