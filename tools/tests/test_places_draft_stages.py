@@ -286,6 +286,22 @@ def test_add_brings_a_room_of_another_source_behind_an_added_door_and_takes_it_o
     assert door["id"] not in {r["id"] for r in rows(fx / "places/fx/spaces/exterior/refs.jsonl")}
 
 
+def test_add_keeps_a_room_added_by_hand_behind_a_door_that_still_stands(fx):
+    """A room added by hand (its space marked added, behind a door of the exterior that no `draft.add` row lists)
+    is not the add stage's to take out: only a room whose listing row and door are gone goes."""
+    ext = rows(fx / "places/fx/spaces/exterior/refs.jsonl")
+    door = next(r for r in ext if r.get("kind") == "door") if any(r.get("kind") == "door" for r in ext) else ext[0]
+    hand = fx / "places/fx/spaces/HandRoom"
+    hand.mkdir()
+    (hand / "space.json").write_text(json.dumps({"space_id": "HandRoom", "copy_of": "t.fx/HallInt", "name": "A Room",
+                                                 "door_from": door["id"], "parent": "exterior", "room": None,
+                                                 "added": True}, indent=1) + "\n")
+    (hand / "refs.jsonl").write_text(json.dumps({"id": "fx.RPHAND001", "base": "T.esm:000001", "kind": "static",
+                                                 "pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0], "scale": 1.0}) + "\n")
+    stages.run("add", "fx", fx / "places", fx / "bundles", log=lambda *_: None)
+    assert (hand / "space.json").exists() and "fx.RPHAND001" in (hand / "refs.jsonl").read_text()
+
+
 def test_an_added_room_has_a_second_way_in_by_a_pair_of_added_doors(fx):
     """A door standing in an added room and a door outside naming it in `pair` lead into each other; the outer one
     carries its lock and is laid a path to the street."""

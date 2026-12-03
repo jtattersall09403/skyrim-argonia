@@ -432,7 +432,11 @@ def apply(st, log=print) -> None:
         if (have is not None and not have.get("added")) or rid in rooms:
             raise ValueError(f"draft.add {r['id']}: room {rid} is already a space of the place: give the room a `space`")
         rooms[rid] = (info, refs)
-    for sid in [s for s, sp in st.files["spaces"].items() if (sp.get("space") or {}).get("added") and s not in rooms]:
+    # an added room no row lists any more goes; a room added by hand behind a door that still stands is not this
+    # stage's to take out
+    standing_ids = {x["id"] for sp in st.files["spaces"].values() for x in sp["refs"]}
+    for sid in [s for s, sp in st.files["spaces"].items() if (sp.get("space") or {}).get("added") and s not in rooms
+                and (sp["space"].get("door_from") not in standing_ids)]:
         del st.files["spaces"][sid]
         log(f"draft add {st.place_id}: room {sid}: no longer listed, taken out")
     for sid, (info, refs) in rooms.items():
