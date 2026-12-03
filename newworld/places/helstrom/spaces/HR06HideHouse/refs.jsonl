@@ -39,7 +39,7 @@
 {"id":"helstrom.NKM8NGKKPN01HP74R9VTXWN41K","src":"King of the Murkmire.esp:86A10A","removed":true}
 {"id":"helstrom.NN6EKEEDP48N9JJM4J3KVTRMX3","src":"King of the Murkmire.esp:86A110","removed":true}
 {"id":"helstrom.NQQYMA9WKBMEZ249BNP3GXWQ1T","src":"King of the Murkmire.esp:86A15E","removed":true}
-{"id":"helstrom.P059GNFA29SN0PAKB2NTST4DD6","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[8890.515,-5685.027,5840.298],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:86A090","door":{"to_space":"exterior","to_ref":"helstrom.M5Z4A01FB2NX358B14XAJR4ZEB","to_pos":[-83675.1,58558.8,213.33],"to_rot":[0.0,0.0,1.4652],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"helstrom.P059GNFA29SN0PAKB2NTST4DD6","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[8890.515,-5685.027,5840.298],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:86A090","door":{"to_space":"exterior","to_ref":"helstrom.M5Z4A01FB2NX358B14XAJR4ZEB","to_pos":[-83683.9,58559.6,212.83],"to_rot":[0.0,0.0,3.03599],"flags":"0"},"seat":{"mode":"free"}}
 {"id":"helstrom.P1S15WFJVXC4EZA0F67EP2Q404","src":"King of the Murkmire.esp:86A153","removed":true}
 {"id":"helstrom.P3Q4H1MRZVC9VEQCW8GGYB66VE","src":"King of the Murkmire.esp:86A11D","removed":true}
 {"id":"helstrom.PGKM17WX733KJ1TYKXRSG3HCN1","src":"King of the Murkmire.esp:86A15B","removed":true}

@@ -1089,21 +1089,21 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -77314.73,
-     56347.09
+     -77392.76,
+     56293.37
     ],
-    "rot_z": 0.98201,
+    "rot_z": 2.5528,
     "on": "helstrom.C5WWYN4F2Z79097WNBZABE3EVP",
-    "dz": -101.25,
-    "scale": 0.7193,
+    "dz": -99.99,
+    "scale": 0.7192,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
      "door": "King of the Murkmire.esp:87451A",
      "space": "HR01PilgrimsRest",
      "arrival": [
-      -77123.5,
-      56474.8
+      -77131.7,
+      56471.3
      ],
      "strip": {
       "LilmothLodgingHouseFlyer": "a handbill of Lilmoth's lodging house, another city's"
@@ -1117,21 +1117,21 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -77174.95,
-     58095.67
+     -77269.02,
+     58084.35
     ],
-    "rot_z": 1.4652,
+    "rot_z": 3.03599,
     "on": "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9",
-    "dz": -101.27,
-    "scale": 0.7708,
+    "dz": -100.01,
+    "scale": 0.7709,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothBakeryInt",
      "door": "King of the Murkmire.esp:2F015D",
      "space": "HR02OfferingHouse",
      "arrival": [
-      -76946.2,
-      58119.9
+      -76955.1,
+      58120.6
      ],
      "strip": {
       "BYOHFoodFlour": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
@@ -1161,21 +1161,21 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -81789.85,
-     58204.2
+     -81786.18,
+     58090.12
     ],
-    "rot_z": 6.26519,
+    "rot_z": 1.5528,
     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
-    "dz": -122.0,
-    "scale": 0.664,
+    "dz": -120.48,
+    "scale": 0.8,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior01",
      "door": "Here There Be Monsters - Curse of Cipactli.esp:029E47",
      "space": "HR03ScaleGroomer",
      "arrival": [
-      -81794.0,
-      58434.2
+      -81796.6,
+      58470.7
      ]
     },
     "name": "The Scale-Groomer's Hut",
@@ -1186,21 +1186,21 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -83903.83,
-     58534.6
+     -83997.9,
+     58523.29
     ],
-    "rot_z": 1.4652,
+    "rot_z": 3.03599,
     "on": "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D",
-    "dz": -101.27,
-    "scale": 0.7708,
+    "dz": -100.01,
+    "scale": 0.7709,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothCarpenters",
      "door": "King of the Murkmire.esp:86A090",
      "space": "HR06HideHouse",
      "arrival": [
-      -83675.1,
-      58558.8
+      -83683.9,
+      58559.6
      ],
      "strip": {
       "NPCCarpentersWorkbench": "a carpenter's trade; the Hide House is a tannery",
@@ -1232,12 +1232,12 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -84134.77,
-     56285.59
+     -84216.94,
+     56245.82
     ],
-    "rot_z": 1.1414,
+    "rot_z": 2.75262,
     "on": "helstrom.AMQA0G6QNRE38ZA62770J1CK24",
-    "dz": -149.01,
+    "dz": -153.0,
     "scale": 0.7199,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -1245,8 +1245,8 @@
      "door": "King of the Murkmire.esp:8B271D",
      "space": "HR10FeatherExchange",
      "arrival": [
-      -83925.7,
-      56381.3
+      -83925.4,
+      56359.7
      ],
      "strip": {
       "HayBale01": "a plantation storehouse's hay; the Feather Exchange keeps feathers and arrows",
