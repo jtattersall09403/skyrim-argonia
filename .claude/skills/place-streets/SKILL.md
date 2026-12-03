@@ -87,8 +87,10 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    road where it runs through, carried on by a painted street (`kind` street, `style` street, 256 wide or more), lit
    at least every 30 m, its first services' signs facing it. A second street is narrower and lighter (192, `style`
    path). Lanes are 192, painted as paths, each serving several houses; a door's or an outlier's own walk is 128,
-   painted as a path. Every street, lane and walk on the ground is painted, so a player sees where the town's ways
-   run and no grass stands on them; a walk that runs out of texture slots beside a square takes the square's own
+   painted as a path. Every street, lane and walk on the ground, every door's step and its yard, is grassless ground:
+   the game grows grass and reeds from the ground's own texture, so the cure is the paint under the street, to 2 m
+   beyond its edge, never a cleared plant. Judge it in a look with grass drawn as the game draws it (`strip`,
+   which draws the grass the land grows) and on the walk (`place-walk`); a walk that runs out of texture slots beside a square takes the square's own
    texture (its `style` the land texture's key). Where two streets meet, make the
    junction deliberate (a widening, a lamp post, a sign). Lay a street a stretch at a time on the plan, then
    `look <place> probe --all` says what stands in it and `look <place> along <street> [--no-plants]` shows it.
@@ -114,6 +116,24 @@ rock; every road's way in met by a street; every porch within 300 units of a wal
 (`python -m tools.places approach <place>`: every way in designed, every arrival at a threshold facing in, streets
 unbroken, wide and painted, the landmark in sight from the stations, lights, signs, guards, music and gates; the rules
 A1 to A9 in town-approaches.md).
+
+## Doors and fronts
+
+What a player meets at each building, judged at eye height from the street (`look <place> at <building> --eye`)
+and again in the game:
+
+- **A yard and a path.** Every door has a trodden yard before it and a path to its street, both grassless (above).
+  A door that opens into a reed bed or a bank has no way to it.
+- **A way in reads open.** Nothing fills a threshold's mouth: no frame, cage, stall or lantern stand in it; the
+  street beyond is seen from outside.
+- **A house reads as a house.** Its body shows from the street: walls, a roof, a door in a wall, never a door in a
+  slab or a shell sunk to its eaves.
+- **No two neighbouring fronts the same.** Two houses in one view with the same front (frame, door, trough, jar) are
+  varied by a swap, a turn, a porch or their dressing.
+- **A door fills its doorway** at a person's height, with no backing showing round it (`place-rooms`, Fitting the
+  building outside).
+- **The way up shows.** A watch tower shows its stair or ladder and a platform to watch from; a dock its steps to
+  the water; a deck its flight. A tower with no way up is not a tower: change it or call it what it is.
 
 ## The source's mesh is the place's
 

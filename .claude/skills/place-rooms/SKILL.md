@@ -44,7 +44,8 @@ one new only when none does: a ruin, a cave run or a chamber the story needs who
 - **Grown**: a cut copy keeping the source's entrance, extended by the kit's pieces (`place-kit-rooms`).
 
 Either is then lit, named, furnished and looked at here like any other room; the build meshes its navmesh from the
-pieces laid.
+pieces laid. A room added by hand is held in the place files as rows every stage reads: after any stage that adds
+rooms (`draft add`, `draft wholesale --rooms`), check it is still there with its door pair.
 
 ## A room inside another, a back door
 
@@ -96,6 +97,10 @@ furniture on the same spots).
    an agent's own furnishing out with the old plan, never an owner's). A room a quest stands in keeps its plan. Choose a
    home that sleeps the whole household (its beds, doubles for two, and floor for a mat); a household moves whole and
    only by `rehouse`: no stage moves who lives where, and the streets stage refuses a run that would.
+   Small houses share a few shells and differ by household, as Whiterun's do: the first room of a shell is made
+   whole as a block (the shell, its layout, its light, its door pair and arrival, furnished and looked at in the
+   game), and what the proven empty shell is gets written in the place's notes; only then is it copied. Run
+   `interiors <place> alike` after the third copy of a shell, not at the end.
 2. **The use.** Within a kept plan, give each household its own use of the rooms from who lives there
    (`place-people`: trade, wealth band, household size, culture): which part sleeps, which cooks, which stores,
    which is the workplace. A smith's house keeps tongs and a quench by the hearth and sleeps in the back; a trader's
@@ -111,19 +116,30 @@ household within its shell takes another carried room by step 1.
 
 A room fits the building it is behind, judged early, once its shell is chosen and before anything is furnished:
 
-- **Shape and size.** Its footprint follows the building's (a small square house never opens on a star of halls);
+- **Made of what the outside is made of.** A cracked-mud house opens on mud walls, a plank hall on planks, a reed
+  hut on reed: the shell is chosen for its material as much as its plan, and a shell of another material is never
+  carried behind a door.
+- **Windows agree.** Outside and room agree wall by wall: a window seen outside is a window in the room's matching
+  wall, and a room's window is a lit pane in its wall, never the sky let in. A room with no window outside has none
+  inside and is lit by its fixtures.
+- **Shape and size.** The room is the size the outside promises; its footprint follows the building's (a small square house never opens on a star of halls);
   it may be a little larger than the outside, as Skyrim's are, and larger where the building gives the room: a
   house built into a bank or a cliff, a cellar under it, a hut whose stilts stand over a deck below. Compare the
   two from real meshes: `look <place> at <building>` and `section` outside, `in <room> overview` inside, the
   room's plan against the building's. A cave or a ruin under a mound is compared with the relief over it.
 - **Floors.** A two-storey building has its upper room above the ground floor and its cellar below, joined by
   stairs or a ladder laid without a gap, never by a trapdoor where the source has a stair.
-- **The door.** The room's way in stands on the side of the room that matches the building's door outside: walking
-  in, the player faces the way the outside door faced. A room's north marker, where its source has one, turns its
+- **The door and the arrival.** The room's way in stands on the side of the room that matches the building's door
+  outside. Arriving, the player stands a step in with the door behind, facing down the room, nothing within a step;
+  leaving, the player stands a step out from the outside door, facing away from it, onto the yard
+  (`place-streets`, Doors and fronts). A room's north marker, where its source has one, turns its
   local map to match (the build carries it); a room added from another source or grown from a kit has one, turned
   so the map's north is the world's.
-- **Doors sit in their frames.** Each inner and outer door rests in its jamb with no gap at its edges and no cut into
-  the frame; `look <place> in <room> at <door> --eye` from both sides.
+- **Doors sit in their frames.** Each inner and outer door fills its doorway, of a person's height, resting in its
+  jamb with no gap at its edges, no backing showing round it and no cut into the frame; the leaf seen going in is
+  the leaf seen coming out. `look <place> in <room> at <door> --eye` from both sides.
+- **Nothing of outside shows.** No piece of the exterior, the void or another cell shows from inside: through a gap
+  beside a door, between wall planks, past a cut edge. Each such gap is closed with the shell's own piece.
 
 A room that cannot be made to fit takes another carried room (Each household its own room, step 1).
 
@@ -136,8 +152,9 @@ A room is a cell, and its cell carries settings the player feels at once:
   takes the template of a source room of the same kind and light (a lit house, a dark cave, a ruin) from what we
   hold, never none and never one colour for ambient and fog alike: Skyrim's own interiors use one house template
   for most homes and a cave or a ruin template for dungeons, with directional light low (median 80 of 255 in the
-  63 vanilla interiors we hold) so the room's own lights do the work. Judged in the studio's night view; the light
-  in the game is the owner's call.
+  63 vanilla interiors we hold) so the room's own lights do the work. A room's daylight has a cause the player sees (a
+  window, a door left open); a room with no window takes no sun streak and no leaf shadow: its template's directional light is low and casts no pattern, and every light has its fixture in
+  view (`place-dressing`, Lights). Judged in the studio's night view, and in the game on the walk (`place-walk`).
 - **Private or public.** A home or a shop is private (sleeping in its beds or staying after hours is a crime); an
   inn, a guard room or a temple is public: set by the build from who lives there (A room inside another, a back door, above), a
   space's own `public` standing over it.
@@ -159,6 +176,10 @@ The tools name each room (`docs/design/place-studio.md`, Room names): the promis
 head ("Ixtul-Bei's House"), else the source's name unless it is a builder's leftover. A room nothing names is your
 call in `draft.room_names` `{space: {name, why}}`, named for what a player finds inside. Run `draft names
 <place_id>` after any change to who lives or works where.
+
+A door out of a room shows the name of where it leads, as Skyrim's do: a city's own name for a city's rooms (as
+"Whiterun"), "Argonia" for every other place on the mainland, an isle's own name on an isle. The walk reads it under
+the crosshair (`place-walk`).
 
 Enforced by the checks: every room named, no leftover name, no two alike (`draft check`); doors paired and rooms
 reached (the build's `doors` check); a copy holds to the source room it keeps (`rooms`).

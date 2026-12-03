@@ -1,6 +1,6 @@
 ---
 name: place-check
-description: Verify a drafted place once at the end - draft check, the seat check, the build with the carried walking mesh, the eighteen checks with their accepted findings, truth, units and joints, probe --all and --mesh, the playwalk tour, the survey and the owner captures - each heavy step run under job_guard and the machine-wide lock. Use before hand-over and when a check fails, to find which skill owns the failure.
+description: Verify a drafted place once at the end - draft check, the seat check, the build with the carried walking mesh, the eighteen checks with their accepted findings, truth, units and joints, probe --all and --mesh, the playwalk tour, the survey and the owner captures, then the walk in the game - each heavy step run under job_guard and the machine-wide lock. Use before hand-over and when a check fails, to find which skill owns the failure.
 ---
 
 # Verify once
@@ -114,6 +114,8 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
     built from identical files counts, and `tooling/place_land.sh <worktree>` rebuilds and rechecks any place whose
     check does not stand for the worktree before it lands.
     The place goes to `place-people`.
+14. The walk in the game (`place-walk`), the place's tree laid by the bench: its faults come back here and are
+    mended by the table below, each re-checked by one still, until a walk is clean; after the deploy, one whole walk.
 
 ## Accepted findings
 
@@ -132,6 +134,10 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | Failure | Skill |
 |---|---|
 | `plan` faults | `place-plan` |
+| a building that holds nothing, a shut shell, a trade with no building, a door shut by day that should be open | `place-design` |
+| a front, a yard, a door's fit, grass on a street, a way in that reads shut | `place-streets` (Doors and fronts) |
+| a room unlike its outside, an arrival facing a wall, outside showing through | `place-rooms` |
+| a sign fallen or a thing on its rim, in the air, in a row or a mirrored pair | `place-dressing` (Things outdoors) |
 | `seat`, `land`, `clear`, `nordic`, `levelled`, floating or buried pieces, unit flags | `place-site` (and `place-look`) |
 | `overlap` with something added, moved or pruned | `place-adapt` |
 | `streets`, `doors`, `navmesh`, reach | `place-streets` |
