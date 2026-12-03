@@ -1,0 +1,9 @@
+{
+ "space_id": "SithisHut",
+ "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior07",
+ "name": "Sithis Hut",
+ "door_from": "helstrom.RPOUTSITHISHUT",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}

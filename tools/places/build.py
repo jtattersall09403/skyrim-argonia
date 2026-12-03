@@ -913,7 +913,9 @@ def source_cell(plugin: str, cell: str, tmp: Path) -> dict | None:
         tool("source", plugin, cell, str(tmp))
         got = json.loads(tmp.read_text())
         tmp.unlink()
-    except SystemExit:
+    except SystemExit as e:
+        if "no interior cell" not in str(e):
+            raise  # the reader failed (killed, out of memory, a lock): never kept as "the plugin holds no such cell"
         got = {}
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.with_suffix(".tmp").write_text(json.dumps(got))
