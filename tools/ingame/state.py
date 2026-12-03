@@ -4,7 +4,8 @@
 
 The answer is hand.ps1's side file: {"state": <ArgoniaHandState's line, or null>, "wait": "settled|not settled|no"}.
 The caption is one strip under the picture: where the player stands, the cell, the facing, the hour, the weather, the
-view, and a warning in its own colour when the camera is inside something or pressed against the player's body.
+view; a second line of what the eye cannot see (the music playing, the cell's music type, acoustic space and owner, and a
+reference chosen with `-Cmd 'ref=selected'` or `ref=<hex id>`: its lock and owner); and a warning in its own colour when the camera is inside something or pressed against the player's body.
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from pathlib import Path
 def caption(answer: dict) -> str:
     s = answer.get("state")
     if not s:
-        return "no state: ArgoniaHandState is not loaded (hand.ps1 -Install before the game starts)"
+        return "no state: ArgoniaHandState is not loaded (start the game with tools/ingame/walk_ready.sh)"
     x, y, z = s.get("pos") or [0, 0, 0]
     f = s.get("facing") or {}
     h = float(s.get("hour") or 0)
@@ -25,6 +26,27 @@ def caption(answer: dict) -> str:
              "first person" if s.get("first_person") else "third person"]
     if answer.get("wait") == "not settled":
         parts.append("NOT SETTLED")
+    return " | ".join(parts)
+
+
+LOCKS = {-1: "unlocked", 0: "novice", 1: "apprentice", 2: "adept", 3: "expert", 4: "master or needs a key"}
+
+
+def reads(answer: dict) -> str:
+    """The second caption line: what the eye cannot see. The cell's owner, music type and acoustic space, the music
+    playing, and the reference chosen with -Cmd 'ref=...': its lock and owner."""
+    s = answer.get("state") or {}
+    if not s:
+        return ""
+    parts = [f"music {s.get('music') or '?'}", f"cell music {s.get('cell_music') or 'none'}",
+             f"acoustic {s.get('acoustic') or 'none'}", f"cell owner {s.get('cell_owner') or 'none'}"]
+    r = s.get("ref")
+    if r:
+        if not r.get("found"):
+            parts.append(f"ref {r.get('id')}: not found")
+        else:
+            lock = "locked, " + LOCKS.get(r.get("lock_level"), str(r.get("lock_level"))) if r.get("locked") else "unlocked"
+            parts.append(f"ref {r.get('id')}: {lock}, owner {r.get('owner') or 'none'}, its cell's owner {r.get('cell_owner') or 'none'}")
     return " | ".join(parts)
 
 
@@ -53,16 +75,17 @@ def burn(still: Path, answer: dict) -> Path:
     im = Image.open(still).convert("RGB")
     text, bad = caption(answer), refusal(answer)
     font = ImageFont.load_default()
-    lines = [text] + ([f"REFUSED: {bad}"] if bad else [])
+    more = reads(answer)
+    lines = [text] + ([more] if more else []) + ([f"REFUSED: {bad}"] if bad else [])
     h = 8 + 16 * len(lines)
     out = Image.new("RGB", (im.width, im.height + h), (0, 0, 0))
     out.paste(im, (0, 0))
     d = ImageDraw.Draw(out)
     for i, ln in enumerate(lines):
-        d.text((6, im.height + 4 + 16 * i), ln, fill=(255, 120, 90) if i else (235, 235, 235), font=font)
+        d.text((6, im.height + 4 + 16 * i), ln, fill=(255, 120, 90) if ln.startswith("REFUSED") else (235, 235, 235), font=font)
     out.save(still, quality=90)
     side = still.with_suffix(".json")
-    side.write_text(json.dumps({**answer, "caption": text, "refused": bad}, indent=1))
+    side.write_text(json.dumps({**answer, "caption": text, "reads": more, "refused": bad}, indent=1))
     return side
 
 
@@ -74,7 +97,8 @@ def main(argv: list[str]) -> int:
     answer = json.loads(ans.read_text(encoding="utf-8-sig")) if ans.exists() and ans.stat().st_size else {"state": None}
     burn(still, answer)
     bad = refusal(answer)
-    print(caption(answer) + (f"\nREFUSED: {bad}" if bad else ""))
+    more = reads(answer)
+    print(caption(answer) + (f"\n{more}" if more else "") + (f"\nREFUSED: {bad}" if bad else ""))
     return 0
 
 

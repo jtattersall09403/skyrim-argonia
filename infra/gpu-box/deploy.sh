@@ -64,6 +64,9 @@ step "console batches" bash -c '"$0" || echo "console batches: failed; run infra
 # Community Shaders' cache for the laid card: laid from the archive of its key when the machine lacks it, archived when
 # the machine holds a compiled one the archive lacks. Never fails the deploy; a world-file-only deploy keeps the key.
 step "shader cache" bash -c '"$0" ensure && "$0" save || echo "shader cache: failed; the next deploy retries"' "$here/shader_cache.sh"
+# The agents' hand plugin staged for walks (`stack.ps1 on -Hand`; docs/design/agent-walks.md), built when skse/ changed;
+# never laid on the owner's cards. Never fails the deploy: a walk refuses without it and says so.
+step "hand plugin" bash -c '"$0" || echo "hand plugin: failed; tools/ingame/walk_ready.sh retries it"' "$here/hand_plugin.sh"
 # The start proof (it stands; walks in the world are the owner's): the game started by the owner's card command reaches the main menu with no DLL refused, no popup and
 # no crash (stack.py menu); a failed start fails the deploy before its key is written (#117: a spellmaking DLL that
 # could not run on our runtime reached the owner, because no deploy started the game).

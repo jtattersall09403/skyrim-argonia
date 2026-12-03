@@ -9,12 +9,15 @@
 #   stack.ps1 verify [-Full]       every laid file's hash against installed.json (cached by size and mtime; -Full rehashes)
 #   stack.ps1 play-vanilla | play-modded [-Wait]   switch, then launch (the owner's stream cards)
 #   stack.ps1 play-newworld [-Wait]  the same for the NewWorld profile (its own card, "Argonia: New World")
+#   -Hand                          on, menu and the play cards also lay the agents' hand plugin (ours\derived-hand:
+#                                  ArgoniaHandState, staged by deploy.sh; docs/design/agent-walks.md); never on the
+#                                  owner's cards, so his game never holds it
 #   -World Argonia|NewWorld        the profile on/verify/menu use (default: the one laid last, else Argonia). NewWorld
 #                                  is Argonia's stack plus the new-world rows, with ours\newworld\ArgoniaNewWorld.esm last
 #   stack.ps1 play-modded -Shaders on|off [-Wait]   the same with Community Shaders' DLL laid or set aside (the
 #                                  owner's on/off comparison, #16); the next `on` lays it again (exact undo)
 param([Parameter(Mandatory)][string]$Cmd, [switch]$Wait, [switch]$Full, [ValidateSet('', 'on', 'off')][string]$Shaders = '',
-      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '')
+      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand)
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
@@ -31,7 +34,7 @@ if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaNewWorld.esm'; sr
 if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaNWPlaces.esp'; src = "$Root\ours\newworld\ArgoniaNWPlaces.esp" } }
 # derived folders laid over every mod (decision 0014): ours\derived\<name> in both worlds; ours\derived-NewWorld\<name>
 # (the new world's LOD, infra/gpu-box/lod.sh) in the NewWorld profile only
-$Derived = @("$Root\ours\derived") + @(if ($World -eq 'NewWorld') { "$Root\ours\derived-NewWorld" })
+$Derived = @("$Root\ours\derived") + @(if ($World -eq 'NewWorld') { "$Root\ours\derived-NewWorld" }) + @(if ($Hand) { "$Root\ours\derived-hand" })
 $Prefs = "$env:LOCALAPPDATA\Skyrim Special Edition"
 New-Item -ItemType Directory -Force $State, $Prefs | Out-Null
 
@@ -390,7 +393,7 @@ public static class Wins {
     $card = if ($World -eq 'NewWorld') { 'play-newworld' } else { 'play-modded' }
     $t0 = Get-Date
     $sh = @{}; if ($Shaders) { $sh.Shaders = $Shaders }
-    & $PSCommandPath $card -World $World @sh | Out-Null
+    & $PSCommandPath $card -World $World -Hand:$Hand @sh | Out-Null
     $ok = $false; $popup = @()
     for ($i = 0; $i -lt 420; $i++) {
       Start-Sleep 1
@@ -596,7 +599,7 @@ public static class ParHash {
     Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-ExecutionPolicy', 'Bypass', '-File', "$Root\infra\splash.ps1", '-Parent', $PID, '-World', $(switch ($Cmd) { 'play-newworld' { 'NewWorld' } 'play-vanilla' { 'vanilla' } default { 'Argonia' } })
     if ($Cmd -eq 'play-vanilla') { & $PSCommandPath off; Set-Progress done 0 0 -Force; Wait-Steam | Out-Null; Start-Process "$Game\SkyrimSE.exe" -WorkingDirectory $Game }
     else {
-      & $PSCommandPath on -World $(if ($Cmd -eq 'play-newworld') { 'NewWorld' } else { 'Argonia' })
+      & $PSCommandPath on -World $(if ($Cmd -eq 'play-newworld') { 'NewWorld' } else { 'Argonia' }) -Hand:$Hand
       # our own plugin, its ini and scripts are laid by `on` itself (above), so Data is checkable before a launch
       # Shaders off: only CS's DLL leaves Data (a hard link: its mod file stays); its settings files stay ($Keep)
       $cs = "$Data\SKSE\Plugins\CommunityShaders.dll"

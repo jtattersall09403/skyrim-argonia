@@ -1406,6 +1406,7 @@ def cmd_menu(a):
     keep = "$env:ARGONIA_KEEP = '1'; " if os.environ.get("ARGONIA_KEEP") else ""  # leave the game running after
     world = f" -World {a.world}" if getattr(a, "world", None) else ""
     world += f" -Coc {a.coc}" if getattr(a, "coc", None) else ""
+    world += " -Hand" if getattr(a, "hand", False) else ""  # the agents' hand plugin laid too (walk_ready.sh)
     out = run("desktop", keep + r"& C:\argonia\infra\stack.ps1 menu" + world, capture=True)
     print(out)
     popups = [l for l in out.splitlines() if l.startswith("POPUP: ")]
@@ -1425,11 +1426,13 @@ def cmd_menu(a):
     print(f"{len(loaded)} DLLs loaded, {len(failed)} not")
     if failed:
         raise SystemExit("DLLs failed:\n" + "\n".join(failed))
-    if getattr(a, "coc", None):
+    if getattr(a, "coc", None) and os.environ.get("ARGONIA_KEEP"):
+        print("PAPYRUS NOT READ: the game is kept running (ARGONIA_KEEP), and its log is written only when it quits")
+    elif getattr(a, "coc", None):
         # every script of a laid mod binds: the Papyrus log's missing and unbound scripts, bar stack_check's allow-list
         sys.path.insert(0, str(HERE.parent.parent / "tools"))
         import stack_check
-        if not os.environ.get("ARGONIA_KEEP") and "game quit by qqq" not in out:
+        if "game quit by qqq" not in out:
             raise SystemExit("START FAILED: the game did not quit by the console, so its Papyrus log was not written")
         if "PAPYRUS LOG: none" in out or "PAPYRUS LOG: " not in out:
             raise SystemExit("START FAILED: no Papyrus log was written (Skyrim.ini [Papyrus] bEnableLogging=1)")
@@ -1597,6 +1600,8 @@ def main():
                                         help="the card to start (default: the profile laid last)")
     sub.choices["menu"].add_argument("--coc", help="then enter this cell from the main menu (a fresh character) and "
                                      "pass only if the game stands there with no popup or crash")
+    sub.choices["menu"].add_argument("--hand", action="store_true", help="lay the agents' hand plugin too "
+                                     "(ArgoniaHandState; tools/ingame/walk_ready.sh), never for the owner's start")
     for name in ("prune", "evict", "animdata", "proven-pushed"):
         sub.add_parser(name)
     sub.add_parser("pscheck").add_argument("files", nargs="+", help="scripts laid in C:\\argonia\\infra to parse there")

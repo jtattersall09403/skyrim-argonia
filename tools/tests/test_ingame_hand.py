@@ -95,6 +95,19 @@ def test_caption_and_refusal_read_the_games_answer():
     assert "weather ANW_BarsaebicaFair" in state.caption({"state": GOOD})
 
 
+def test_reads_say_the_lock_owner_and_music_the_eye_cannot_see():
+    door = {**GOOD, "music": "MUSTownDay 0A0123AB", "cell_music": "", "acoustic": "AXMHouseSmall 0001F2C1",
+            "cell_owner": "ANWHelstromFaction 0A0000F1",
+            "ref": {"id": "selected 0A0456CD", "found": True, "locked": True, "lock_level": 3,
+                    "owner": "Hulzeeth 1B028092", "cell_owner": ""}}
+    line = state.reads({"state": door})
+    assert "music MUSTownDay 0A0123AB" in line and "cell music none" in line and "acoustic AXMHouseSmall" in line
+    assert "ref selected 0A0456CD: locked, expert, owner Hulzeeth 1B028092, its cell's owner none" in line
+    assert "ref 00ABCDEF: not found" in state.reads({"state": {**GOOD, "ref": {"id": "00ABCDEF", "found": False}}})
+    assert state.reads({"state": None}) == ""
+    assert "ref " not in state.reads({"state": GOOD})
+
+
 def test_look_faces_the_target_and_seats_on_the_surface_under_the_spot():
     known = {"jal-veesa.KW6A8AR0": [100.0, 0.0, 300.0], "jal-veesa.MARKET": [100.0, 500.0, 300.0]}
     src, has_z = look.where("KW6A8AR0", "jal-veesa", known)
