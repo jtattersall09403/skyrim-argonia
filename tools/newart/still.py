@@ -1,8 +1,9 @@
 """Whether a model stays where it is placed, and a copy of it that does: the rigid bodies of a Skyrim SE mesh (NIF
 20.2.0.7, stream 100) read for their motion, and a moving body turned into a fixed one.
 
-The game simulates every rigid body that is not fixed (Havok motion FIXED) once its cell loads, whatever record
-places the model: a static over a model whose body moves (a mod's clutter-layer disc, mass 15) drops to the ground.
+A rigid body that is not fixed (Havok motion FIXED) is a moving one, whatever record places the model; it sleeps
+where placed at cell load until something strikes it, and two placed inside one another push apart and drop (the
+woven disc, mass 15, hung back to back with its twin; tools/places/draft/falls.py judges the placing).
 Bethesda's hanging shop signs (Skyrim.esm SignWRAlchemyShop01, an MSTT) hold their swinging board's moving body to a
 fixed bracket body with a hinge constraint, so they swing and never fall; every other static they place carries
 fixed bodies on the static layer (Barrel01: layer 1, motion FIXED, mass 0). A body is held when it is fixed or

@@ -337,7 +337,11 @@ PACK_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own"
 PACK_STATICS = json.loads(PACK_FILE.read_text()) if PACK_FILE.exists() else {}
 # A held model whose rigid body the game drops at cell load is placed as its still copy (tools/newart/still.py)
 STILL_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own" / "still_models.json"
-STILL = {m.lower() for m in json.loads(STILL_FILE.read_text())["models"]} if STILL_FILE.exists() else set()
+_STILL_SPEC = json.loads(STILL_FILE.read_text()) if STILL_FILE.exists() else {}
+STILL = {m.lower() for m in _STILL_SPEC.get("models", [])}
+# Another plugin's base set to stay whose placed copies are hung inside one another (tools/places/draft/falls.py): every
+# ref of it takes a pack static of ours over its still copy
+STILL_REPLACES: dict[str, str] = _STILL_SPEC.get("replaces", {})
 
 
 def still_model(model: str) -> str:
@@ -477,6 +481,8 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
             r["base"] = REPLACES[r["base"]]
         elif r.get("base") in HARVEST_REPLACES:
             r["base"] = HARVEST_REPLACES[r["base"]]
+        elif r.get("base") in STILL_REPLACES:
+            r["base"] = STILL_REPLACES[r["base"]]
     used = sorted({r["base"] for r in refs if is_own(r.get("base", ""))})
     out, fk = [], {}
     for k in [u for u in used if u in STATICS]:

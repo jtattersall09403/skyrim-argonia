@@ -530,6 +530,26 @@ static class Write
         s.Cells.Add(cell);
     }
 
+    /// A plan row's reference flags: Persistent, Initially Disabled, Visible When Distant (a landmark, which the LOD plan
+    /// gives its far levels) and Don't Havok Settle (carried from the source ref that set it).
+    public static uint RefFlags(JsonElement r)
+    {
+        uint flags = 0;
+        if (B(r, "persistent")) flags |= 0x400;
+        if (B(r, "disabled")) flags |= 0x800;
+        if (B(r, "visible_when_distant")) flags |= 0x8000;
+        if (B(r, "dont_havok_settle")) flags |= 0x20000000;
+        return flags;
+    }
+
+    /// flagtest: each row of a plan's refs read to its reference flags, for the build's test.
+    public static int FlagTest(string rows)
+    {
+        using var d = JsonDocument.Parse(rows);
+        Console.WriteLine(JsonSerializer.Serialize(d.RootElement.EnumerateArray().Select(RefFlags).ToList()));
+        return 0;
+    }
+
     static PlacedObject MakeRef(Ctx ctx, JsonElement r)
     {
         var o = new PlacedObject(C.Fk(r.GetProperty("fk").GetString()!), C.Rel);
@@ -538,11 +558,7 @@ static class Write
         o.Placement = new Placement { Position = P(r.GetProperty("pos")), Rotation = P(r.GetProperty("rot")) };
         var sc = r.TryGetProperty("scale", out var s) && s.ValueKind == JsonValueKind.Number ? s.GetSingle() : 1f;
         if (Math.Abs(sc - 1f) > 1e-6) o.Scale = sc;
-        uint flags = 0;
-        if (B(r, "persistent")) flags |= 0x400;
-        if (B(r, "disabled")) flags |= 0x800;
-        if (B(r, "visible_when_distant")) flags |= 0x8000;   // a landmark (the LOD plan gives it its far levels)
-        o.MajorRecordFlagsRaw = (int)flags;
+        o.MajorRecordFlagsRaw = (int)RefFlags(r);
         if (S(r, "edid") is { } ed) o.EditorID = ed;
         if (r.TryGetProperty("teleport", out var t) && t.ValueKind == JsonValueKind.Object)
         {

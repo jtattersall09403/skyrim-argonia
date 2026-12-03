@@ -45,15 +45,3 @@ def test_no_base_of_ours_set_to_stay_falls():
     assert unread == [], "a still copy does not resolve"
     assert [f"{r['edid']} {r['model']}" for r in rows if falls.moving(r["model"])] == []
 
-
-def test_a_place_check_names_a_falling_sign():
-    held = _held(DISC)
-    bases = {"X:1": {"edid": "Disc", "type": "STAT", "model": "held.nif"},
-             "X:2": {"edid": "Copy", "type": "STAT", "model": "copy.nif"},
-             "X:3": {"edid": "Loose", "type": "MISC", "model": "held.nif"}}
-    files = {"held.nif": held, "copy.nif": still.fixed(held)}
-    falls._memo.clear()
-    refs = [{"id": "a", "base": "X:1"}, {"id": "b", "base": "X:2"}, {"id": "c", "base": "X:3"}]
-    got = falls.faults(refs, bases, files.get)
-    falls._memo.clear()
-    assert len(got) == 1 and got[0].startswith("a (Disc, STAT")
