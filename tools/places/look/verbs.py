@@ -1559,6 +1559,10 @@ def next_n(sc, sess, suffix: str) -> int:
     pdir = Path(__file__).resolve().parents[3] / "newworld" / "places" / str(getattr(sc, "place_id", ""))
     for f in pdir.glob("spaces/*/refs.jsonl"):
         taken |= set(re.findall(r'"id":\s*"([^"]+)"', f.read_text(encoding="utf-8")))
+    # an id a removed row had stays the owner's and the edit logs' to name: his saved moves and removals replay
+    # by id, so a new row given it would be moved or dropped with the old one
+    for f in [*pdir.glob("edits/*.json"), *pdir.glob("agent-edits/*.json")]:
+        taken |= set(re.findall(r'"id":\s*"([^"]+)"', f.read_text(encoding="utf-8")))
     while True:
         sess["n"] = sess.get("n", 0) + 1
         stem = f"{sc.place_id}.LOOK{sess['n']:03d}"

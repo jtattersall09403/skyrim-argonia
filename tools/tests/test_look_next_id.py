@@ -34,3 +34,17 @@ def test_next_n_reads_every_space_of_the_place_files_when_the_scene_holds_one_ro
     monkeypatch.setattr(V, "__file__", str(root / "verbs.py"))
     sc = SimpleNamespace(place_id="p", refs={}, files={"spaces": {"Hut": {"refs": []}}})
     assert next_n(sc, {}, "PLACE") == 2
+
+
+def test_next_n_skips_an_id_a_removed_row_had_in_the_edit_logs(tmp_path, monkeypatch):
+    import tools.places.look.verbs as V
+    root = tmp_path / "a" / "b" / "c"
+    p = tmp_path / "newworld" / "places" / "p"
+    (p / "edits").mkdir(parents=True)
+    (p / "agent-edits").mkdir(parents=True)
+    (p / "edits" / "autosave.json").write_text('{"ops": [{"op": "ref.move", "id": "p.LOOK001PLACE"}]}')
+    (p / "agent-edits" / "agent-1.json").write_text('{"ops": [{"op": "ref.remove", "id": "p.LOOK002PLACE"}]}')
+    root.mkdir(parents=True)
+    monkeypatch.setattr(V, "__file__", str(root / "verbs.py"))
+    sc = SimpleNamespace(place_id="p", refs={})
+    assert next_n(sc, {}, "PLACE") == 3      # his saved move of the removed LOOK001 would replay onto a new row
