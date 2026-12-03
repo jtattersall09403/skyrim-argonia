@@ -8,16 +8,17 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
 label=$1; shift
 # A person connected (Sunshine or DCV client), not the traffic test: this tool's own stills trip that.
-c=$(ARGONIA_PEEK=1 "$run" ps '. C:\argonia\infra\stream-activity.ps1; (Get-StreamActivity).clients -join ","' | tr -d '\r')
+c=$(ARGONIA_PEEK=1 "$run" ps '. C:\argonia\infra\stream-activity.ps1; (Get-StreamActivity -ClientsOnly).clients -join ","' | tr -d '\r')
 [ -n "$c" ] && { echo "owner is streaming ($c): refused" >&2; exit 3; }
 [ "${HAND_PUT:-0}" = 1 ] && "$run" put "$here/infra/gpu-box/hand.ps1" C:/argonia/infra/ >/dev/null
 dir=${HAND_DIR:-$HOME/.argonia/state/ingame-check}; mkdir -p "$dir"
 n=$(printf '%03d' $(( $(ls "$dir"/*.[pj][np]g 2>/dev/null | wc -l) + 1 )))
 q=""; for a in "$@"; do case "$a" in -[A-Z]*) q+=" $a" ;; *) q+=" '${a//\'/\'\'}'" ;; esac; done
 DESKTOP_JOB=hand "$run" desktop "& C:\\argonia\\infra\\hand.ps1$q"
-"$run" get 'C:/argonia/logs/hand.jpg' "$dir/$n-$label.jpg" >/dev/null
-# the game's state at the still (ArgoniaHandState), written beside it and burnt into its caption strip
-"$run" get 'C:/argonia/logs/hand.json' "$dir/$n-$label.answer" >/dev/null || : > "$dir/$n-$label.answer"
+# the still and the game's state at it (ArgoniaHandState), fetched in one copy; the state is written beside the still
+# and burnt into its caption strip
+t=$(mktemp -d); "$run" get 'C:/argonia/logs/hand.*' "$t" >/dev/null || true
+mv "$t/hand.jpg" "$dir/$n-$label.jpg"; mv "$t/hand.json" "$dir/$n-$label.answer" 2>/dev/null || : > "$dir/$n-$label.answer"; rm -rf "$t"
 (cd "$here" && "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.state "$dir/$n-$label.jpg" "$dir/$n-$label.answer" >&2)
 rm -f "$dir/$n-$label.answer"
 echo "$dir/$n-$label.jpg"

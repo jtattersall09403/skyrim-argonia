@@ -31,12 +31,16 @@ C="$HOME/.argonia/cache"; mkdir -p "$C"
 open_ssh() {
   [ "$ADDR" = public ] || return 0
   local me sg; me=$(curl -s -m 5 https://checkip.amazonaws.com) || return 0
+  # the rule read from AWS stands for 10 minutes for this address (two AWS calls, 4.5 s, were paid by every command:
+  # a hand action of six commands spent 27 s here); any failed connection drops it (ps), so a stale one costs one retry
+  if [ "$(cat "$C/sg-ok-$M" 2>/dev/null)" = "$me" ] && [ -n "$(find "$C/sg-ok-$M" -mmin -10 2>/dev/null)" ]; then return 0; fi
   sg=$(aws ec2 describe-instances --region $R --filters Name=tag:Name,Values="$M" \
     --query 'Reservations[0].Instances[0].SecurityGroups[0].GroupId' --output text)
   # The cache alone is not trusted: a recreated machine with the same name kept the old marker and no rule was added
   # (2026-11-05, Phase 0: SSH closed for 15 min while the group held 31 stale addresses).
   if [ "$(cat "$C/sg-$M" 2>/dev/null)" = "$me" ] && aws ec2 describe-security-groups --region $R --group-ids "$sg" \
-       --query 'SecurityGroups[0].IpPermissions[?FromPort==`22`].IpRanges[].CidrIp' --output text | grep -q "^$me/32$\|	$me/32\|$me/32"; then return 0; fi
+       --query 'SecurityGroups[0].IpPermissions[?FromPort==`22`].IpRanges[].CidrIp' --output text | grep -q "^$me/32$\|	$me/32\|$me/32"; then
+    echo "$me" > "$C/sg-ok-$M"; return 0; fi
   # one rule per build-VM address, the previous one revoked first: a spot build VM changes address at every reboot and the
   # group's rule limit was reached after 55 of them (2026-11-04 18:0x: SSH timed out for 30 min while AWS called the machine healthy)
   local prev; prev=$(cat "$C/sg-$M" 2>/dev/null || true)  # no file yet for a new machine: not an exit under set -e (the clone, 19:32)
@@ -62,7 +66,10 @@ id() {
     Name=instance-state-name,Values=pending,running,stopping,stopped \
     --query 'Reservations[0].Instances[0].InstanceId' --output text
 }
-SSH_OPTS=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=8 -o BatchMode=yes -o ServerAliveInterval=30)
+# one shared connection per machine, kept 10 minutes after its last use: a new SSH handshake cost 0.6 s, a command on
+# the shared one 0.3 s, and a hand action makes five
+SSH_OPTS=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=8 -o BatchMode=yes -o ServerAliveInterval=30
+  -o ControlMaster=auto -o "ControlPath=$HOME/.argonia/cache/cm-%C" -o ControlPersist=600)
 # Every command refreshes the machine's busy flag, so idle-stop.ps1 never stops it between an agent's commands;
 # ARGONIA_PEEK=1 (a read-only look: is anyone streaming, a log line) leaves it, so a status check never keeps an idle
 # machine up (1.8: each 20-min check held Paris busy for 15 min).
@@ -74,6 +81,7 @@ ps() {  # a connection failure (255) with a cached address re-reads it once: the
   [ -z "${ARGONIA_PEEK:-}" ] || { touch=""; end=""; }
   ssh "${SSH_OPTS[@]}" "Administrator@$(ip)" "$touch$*$end" || rc=$?
   if [ $rc = 255 ] && [ -f "$C/ip-$M" ]; then rm -f "$C/ip-$M"
+    [ -f "$C/sg-ok-$M" ] && { rm -f "$C/sg-ok-$M"; open_ssh; }
     rc=0; ssh "${SSH_OPTS[@]}" "Administrator@$(ip)" "$touch$*$end" || rc=$?; fi
   return $rc
 }
@@ -83,7 +91,7 @@ wait_ssh() {
 }
 
 case "${1:-}" in
-  start|stop|up) rm -f "$C/ip-$M" ;;
+  start|stop|up) rm -f "$C/ip-$M" "$C/sg-ok-$M" "$C"/cm-* ;;
 esac
 case "${1:-}" in
   machine|stop|streaming) ;;
@@ -110,13 +118,14 @@ case "${1:-}" in
     # with its line, never lost (the redirection inside the try does not carry it)
     printf 'CreateObject("WScript.Shell").Run "powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -Command ""try { & C:\\argonia\\desktop-%s.ps1 *> C:\\argonia\\logs\\desktop-%s.log } catch { ('"'"'TERMINATING ERROR: '"'"' + $_ + '"'"' '"'"' + $_.InvocationInfo.PositionMessage) | Add-Content C:\\argonia\\logs\\desktop-%s.log } finally { New-Item C:\\argonia\\logs\\desktop-%s.done -Force }""", 0, True\r\n' "$j" "$j" "$j" "$j" > "${TMPDIR:-/tmp}/argonia-desktop-$M-$j.vbs"
     scp "${SSH_OPTS[@]}" "${TMPDIR:-/tmp}/argonia-desktop-$M-$j.ps1" "${TMPDIR:-/tmp}/argonia-desktop-$M-$j.vbs" "Administrator@$(ip):C:/argonia/" >/dev/null
-    ps 'Move-Item -Force C:\argonia\argonia-desktop-'"$M-$j"'.ps1 C:\argonia\desktop-'"$j"'.ps1; Move-Item -Force C:\argonia\argonia-desktop-'"$M-$j"'.vbs C:\argonia\desktop-'"$j"'.vbs' >/dev/null
-    ps '$o="C:\argonia\logs\desktop-'"$j"'.log"; Remove-Item $o -EA SilentlyContinue
+    # one command moves the job in, starts it and waits for its done flag (a quarter second at a time)
+    ps 'Move-Item -Force C:\argonia\argonia-desktop-'"$M-$j"'.ps1 C:\argonia\desktop-'"$j"'.ps1; Move-Item -Force C:\argonia\argonia-desktop-'"$M-$j"'.vbs C:\argonia\desktop-'"$j"'.vbs
+$o="C:\argonia\logs\desktop-'"$j"'.log"; Remove-Item $o -EA SilentlyContinue
 $a=New-ScheduledTaskAction -Execute wscript.exe -Argument "//B //Nologo C:\argonia\desktop-'"$j"'.vbs"
 Remove-Item C:\argonia\logs\desktop-'"$j"'.done -EA SilentlyContinue
 Register-ScheduledTask -TaskName argonia-desktop-'"$j"' -Action $a -User Administrator -RunLevel Highest -Force | Out-Null
 Start-ScheduledTask argonia-desktop-'"$j"'
-for ($i=0; $i -lt '"${DESKTOP_WAIT:-240}"' -and -not (Test-Path C:\argonia\logs\desktop-'"$j"'.done); $i++) { Start-Sleep 1 }
+for ($i=0; $i -lt 4 * '"${DESKTOP_WAIT:-240}"' -and -not (Test-Path C:\argonia\logs\desktop-'"$j"'.done); $i++) { Start-Sleep -Milliseconds 250 }
 Get-Content $o -EA SilentlyContinue' ;;
   # put and get refresh the busy flag too: a push of 1 GB parts by scp alone ran 15 min without a ps, and
   # idle-stop.ps1 shut the machine down mid-push (2026-11-05 20:20).

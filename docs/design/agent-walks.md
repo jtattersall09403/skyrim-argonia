@@ -129,6 +129,34 @@ naming the kind of place, the path for its reading). It cuts each still into enl
 or hangs from, fault. Its tables go with the walk sheet, one file per room, beside the capture column's paths; a
 room with no tables is not handed over.
 
+## The bench: a room or a place's outside in the real engine
+
+The bench shows a changed room or exterior in the running game with its real light, fire and shaders, for a look
+by hand. It is never checked and never the owner's: every one of his cards lays the checked places plugin back, and
+a card that finds a bench game running closes it first.
+
+1. Gather every room and exterior changed since the last bench, and show them in one session. The machine stays up
+   for the whole session and stops itself when idle; `run.sh streaming` must say idle or stopped.
+2. Lay a bench plugin once: `infra/gpu-box/bench_deploy.sh <place> [--room <space> ...] [--tree <worktree>]
+   [--coc <cell>]`. It plans only the named rooms (the whole place, without navmesh, when a room is new), swaps the
+   plugin, starts the game with the hand plugin and enters the cell. A room's cell is `ANP_<space>`; the place's
+   marker is `ANW<Place>`. Rooms on a lane's branch are benched with `--tree` set to that lane's worktree.
+3. For each change after that, `bench_deploy.sh <place> --live [--tree <worktree>]`. The hand plugin moves, turns,
+   rescales, deletes, adds and swaps refs in the running game, then takes one still. It prints anything a live change
+   cannot show: a new room, a door pair, a record's own fields such as a light's, land, navmesh, people, or a ref added
+   live and changed again. Those need step 2 again. With `--reload` the game keeps running: the player goes out to
+   the test cell qasmoke, the engine reloads the plugin (`fcf`, then `hlp ArgoniaNWPlaces`), and the player enters
+   the cell again. Reloading with one of our cells loaded crashes the game. A reload also restarts the plugin's
+   quests.
+4. In each room, first the cold look from at least three views: the door, the opposite corner, and the hearth or
+   counter close up. Read each as if you had never seen the room and say what is literally in it. Read the six
+   enlarged tiles saved beside every still (`<still>-t1.jpg` to `-t6.jpg`), because small faults hide at the size of
+   the whole picture. Then answer the questions of [reviewers-sheet](reviewers-sheet.md) that are marked for the game,
+   one still each. Where a door or a bed is tried, the still shows the prompt the HUD gives.
+   A still of place files that are not committed carries a red "TEST CHANGES IN THIS STILL" line. A test change is
+   always undone before the session ends.
+5. End the session with `bench_deploy.sh --restore`, which lays the checked plugin back, then `run.sh stop`.
+
 ## What breaks
 
 - Loading any save makes the game refuse every engine save for the rest of the session. A walk does not need

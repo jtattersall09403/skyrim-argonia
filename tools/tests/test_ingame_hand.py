@@ -38,7 +38,7 @@ def fake_run(tmp_path, clients="", answer=None):
 echo "$*" >> {log}
 case "$1" in
   ps) printf '%s\\r\\n' "{clients}" ;;
-  get) case "$2" in *.jpg) cp {jpg} "$3" ;; *.json) cp {ans} "$3" ;; esac ;;
+  get) cp {jpg} "$3/hand.jpg"; cp {ans} "$3/hand.json" ;;
 esac
 """)
     run.chmod(run.stat().st_mode | stat.S_IEXEC)

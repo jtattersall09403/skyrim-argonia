@@ -44,6 +44,8 @@ INTERMEDIATE = ROOT / "out" / "build" / "argonia.json"
 CELL = 4096.0
 REACH_ROWS = 2  # a shard this many cell rows outside the box can still reach into it (the largest scaled mesh spans under two cells)
 SOLID = {b"STAT", b"ACTI", b"DOOR", b"CONT", b"FURN", b"MSTT", b"TREE", b"FLOR"}  # items (MISC, BOOK) move: left out
+MESHLESS = {b"SOUN"}  # bases with no mesh at all (a sound marker): found, they collide with nothing
+NO_MESH = "<no mesh>"  # the model of a base found as a MESHLESS record
 
 
 def bases(data: Path, keys: set[str]) -> dict[str, tuple[str, tuple[int, ...] | None]]:
@@ -225,7 +227,8 @@ FORMKEY = re.compile(r"[0-9A-Fa-f]{6}:.+")
 
 
 def models_by_edid(data: Path, names: set[str]) -> dict[str, str]:
-    """`Plugin:EditorID` -> MODL for bases a producer names by editor id (the mist's effects), read from the plugin."""
+    """`Plugin:EditorID` -> MODL for bases a producer names by editor id (the mist's effects), read from the plugin;
+    NO_MESH for a MESHLESS one (the shore's sound markers)."""
     from tools.navmesh.meshes import plugin_file
     out: dict[str, str] = {}
     by_plugin: dict[str, set[str]] = {}
@@ -236,10 +239,14 @@ def models_by_edid(data: Path, names: set[str]) -> dict[str, str]:
         path = plugin_file(plugin, data)
         if path is None:
             continue
-        for r in esm.records(path, SOLID, groups=SOLID):
+        for r in esm.records(path, SOLID | MESHLESS, groups=SOLID | MESHLESS):
             sub = dict(esm.subrecords(r.data))
             e = sub.get(b"EDID", b"").rstrip(b"\0").decode("cp1252")
-            if e in edids and b"MODL" in sub:
+            if e not in edids:
+                continue
+            if r.sig in MESHLESS:
+                out[f"{plugin}:{e}"] = NO_MESH
+            elif b"MODL" in sub:
                 out[f"{plugin}:{e}"] = sub[b"MODL"].rstrip(b"\0").decode("cp1252")
     return out
 
@@ -274,6 +281,9 @@ class Models:
         k = x["base"] or x["edid"]
         if k not in self.tris:
             m = self.modl.get(k, "")
+            if m == NO_MESH:
+                self.tris[k] = np.zeros((0, 3, 3))
+                return self.tris[k]
             c = self.res.collision(m) if m else None
             self.tris[k] = None if c is None or c.tris is None else c.tris
         return self.tris[k]
