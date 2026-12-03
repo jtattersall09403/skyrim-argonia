@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261203T175535",
+ "place_id": "helstrom",
+ "name": "east street things by the doors",
+ "at": "2026-12-03T17:55:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK798PLACE",
+    "base": "HearthFires.esm:00CD44",
+    "kind": "furniture",
+    "pos": [
+     -67200.0,
+     74190.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: the trappers' tanning rack before their house, where Wahzeel works the hides",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T17:55:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK799PLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -66210.0,
+     74250.0,
+     152.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: the raftwrights' pots beside their door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T17:55:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK800PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -66180.0,
+     74215.0,
+     150.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: the raftwrights' pots beside their door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T17:55:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK801PLACE",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -66880.0,
+     74240.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: a basket by the trappers' door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T17:55:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK802PLACE",
+    "base": "Skyrim.esm:0C2C1C",
+    "kind": "clutter",
+    "pos": [
+     -66470.0,
+     74250.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: a basket by the raftwrights' door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T17:55:35Z"
+  }
+ ]
+}

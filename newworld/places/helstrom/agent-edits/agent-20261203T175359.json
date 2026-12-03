@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261203T175359",
+ "place_id": "helstrom",
+ "name": "old watch banner set out",
+ "at": "2026-12-03T17:53:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK7860000",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK7860000",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -66480.39,
+     73819.9,
+     304.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the East Causeway's street: the assembly's banner on a pole at the Causeway Watch's door, the levy's post on the causeway, so the first building inside says whose it is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T17:53:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK7870000",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK7870000",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -66494.48,
+     73818.79,
+     438.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the East Causeway's street: the assembly's banner on a pole at the Causeway Watch's door, the levy's post on the causeway, so the first building inside says whose it is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T17:53:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK7880000",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK7880000",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -66506.59,
+     73817.94,
+     437.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the East Causeway's street: the assembly's banner on a pole at the Causeway Watch's door, the levy's post on the causeway, so the first building inside says whose it is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T17:53:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK7890000",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK7890000",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -66498.61,
+     73768.1,
+     444.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the East Causeway's street: the assembly's banner on a pole at the Causeway Watch's door, the levy's post on the causeway, so the first building inside says whose it is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T17:53:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK7900000",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK7900000",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -66505.62,
+     73868.4,
+     444.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the East Causeway's street: the assembly's banner on a pole at the Causeway Watch's door, the levy's post on the causeway, so the first building inside says whose it is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T17:53:59Z"
+  }
+ ]
+}
