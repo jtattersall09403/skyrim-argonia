@@ -188,6 +188,32 @@ most 18 % of the sky at 15 degrees. So no weather in any look shows a flat dark 
 Look B is darker in every weather, and look C brighter and bluer. Barsaebica's night fog colours: fair (32,45,55),
 mist (39,47,51), rain (34,40,43), storm (32,38,40), against a sky of about the same brightness.
 
+### Is the fog behind the grey "sails" behind the night guards' torches? No.
+
+The idea tested: the height fog paints a torch's transparent smoke, ember and heat-shimmer cards solid in the fog's
+colour, which at night in the old build was charcoal. Read in Community Shaders' own shaders, as laid:
+
+- **The effect shader keeps each card's transparency.** Smoke, embers and heat shimmer are drawn by `Effect.hlsl`.
+  Its fog step (lines 826 to 878) blends a card's colour toward the fog colour by the fog's share. For an ordinary
+  transparent card it also lowers the card's alpha (`alpha *= 1 - fog`, line 838); it never raises it. An additive
+  card such as fire fades toward black (line 848). The card's own alpha, from its texture (line 765), still decides
+  its shape. So a see-through card stays see-through.
+- **The fog is far too thin that close.** The fog's share at a distance d is 1 - 2^(-density x d / 1000)
+  (`ExponentialHeightFog.hlsli`, lines 160 to 190). At the old build's densest, 0.447, with the player inside it:
+  - 1 metre (70 units): 2 %;
+  - 5 metres (350 units): 10 %.
+  A card beside the carrier could pick up at most a tenth of the fog's colour. That cannot make a solid grey sheet.
+  At the new densities (at most 0.133, with the player well above the floor) it is under 3 % at 5 metres.
+- **The fog's other places do not cover these cards.** The fog also dims sunlight on lit effects (lines 528 and
+  606) and is drawn in the sky, water, grass, distant trees and the scene composite. None of these turns a
+  see-through card into a solid one.
+- **No reports elsewhere.** A web search found no report of grey squares, smoke or torch faults with this feature.
+
+**Ruled out.** Thinner fog does not fix it, because the fog was not the cause. The night-only, torch-only pattern
+points at the torch itself: a lit torch's heat-shimmer shape, or its smoke cards on the trailing bone. Those are
+drawn only while the torch burns. The thing to test is a lit Torch01 at night with the height fog switched off: if
+the sails stay, the fog is cleared for good.
+
 ## 7. The glowing sand at Jal-Veesa (item 24)
 
 The sand-coloured ground round the three houses and the fire is the ground we call clay verge: the dry flat where
