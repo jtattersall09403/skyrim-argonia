@@ -1,4 +1,4 @@
-"""Who the game shows by a generic name (owner #118 item 44, Skyrim's practice): every guard as "<Place> Guard" (the
+"""Who the game shows by a generic name (owner #118 item 44): every guard as plain "Guard" (the
 weirs' watchers "Weir-Watcher"), Ashgate Landing's reed-cutters "Reed-Cutter"; a leader of the watch, and anyone a quest
 names, keep their names; the identity row keeps its name for our own use."""
 from tools.places import identities as I
@@ -17,7 +17,7 @@ def test_guards_show_their_place_guard_name_unless_they_lead_or_a_quest_names_th
             else:
                 assert shown == I.guard_name(p) and shown != r["name"], (p, r["name"])
     assert seen >= 20
-    assert I.guard_name("helstrom") == "Helstrom Guard" and I.guard_name("outpost-m6-m66") == "Weir-Watcher"
+    assert I.guard_name("helstrom") == "Guard" and I.guard_name("tribal-camp-m2-m68") == "Guard" and I.guard_name("outpost-m6-m66") == "Weir-Watcher"
 
 
 def test_ashgates_cutters_are_reed_cutters_and_its_named_people_keep_names():

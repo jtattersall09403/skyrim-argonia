@@ -2,7 +2,6 @@
  "place_id": "tribal-camp-m2-m68",
  "about": "Karsh-Naal Camp's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement stays in newworld/places/tribal-camp-m2-m68/people.jsonl under the same ids. The tribeless Naga band sleeps in the longhouse as one household; they have no chief, so the one who counts the jars heads it. Jeeta-Sakka of quest 4 is cast on the night guard; Sesk and quest 4's three other Naga guards are the quest's to place.",
  "guard_body": "warband",
- "guard_name": "Karsh-Naal Guard",
  "households": [
   {
    "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",

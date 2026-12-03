@@ -61,7 +61,7 @@ def person_rows(place_id: str, places: Path = PLACES) -> list[dict]:
 
 def shown_name(place_id: str, person: dict, places: Path = PLACES) -> str:
     """The name the game shows for a person: their own, or the generic name the lookups' `generic_people` rules give
-    (a guard as "<Place> Guard", a weir's watcher, a cutter of a reed gang), as Skyrim shows its guards and crowd. A
+    (a guard as plain "Guard", a weir's watcher, a cutter of a reed gang), as Skyrim shows its guards and crowd. A
     cast person (a quest names them) and one whose trade says they lead keep their own name."""
     from tools.places import variant
     look = json.loads((places.parent / "sources" / "people" / "lookups.json").read_text()).get("generic_people") or {}
@@ -77,16 +77,11 @@ def shown_name(place_id: str, person: dict, places: Path = PLACES) -> str:
 
 
 def guard_name(place_id: str, places: Path = PLACES) -> str:
-    """A place's guards' shown name: its people source's guard_name, else its record's name and "Guard"."""
+    """A place's guards' shown name: its people source's guard_name where the watch has its own, else plain "Guard"."""
     src = source(place_id, places)
     g = json.loads(src.read_text()).get("guard_name") if src.exists() else None
     if g:
         return g
-    from tools.places import variant
-    rid = variant.record_id(place_id)
-    for ln in (ROOT / "newworld/story/data/db/place.jsonl").read_text().splitlines():
-        if ln.strip() and json.loads(ln)["id"] == rid:
-            return json.loads(ln)["name"] + " Guard"
     return "Guard"
 
 
