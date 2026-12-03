@@ -39,7 +39,7 @@ changes (the lead continues it); a change is as narrow as it can be correct.
   rows the stage owns, leaves every other row byte for byte and prints the rows changed per file.
 - On a place hands have worked on (any file in `agent-edits/` or `edits/`) a stage is narrow: it adds what is new
   and leaves every standing row as it stands, naming in one line per file the rows it would have changed. Give
-  `--only <id,id>` to let it change those rows, or `--whole` for the first-draft pass over every row (a row a hand
+  `--only <id,id>` to have those rows derived afresh, hand-set or not (a door named: its pair both ways), or `--whole` for the first-draft pass over every row (a row a hand
   placed still stands as the hand left it). `add` and `quests` prove their own rows and are always narrow (`streets` is gated like the rest); `refresh`
   runs `clearance` whole, as the world moved under the place. A second run changes nothing.
 
@@ -87,7 +87,7 @@ holds when a change of rooms, people, services or streets needs reading back.
 - A stroke on an added thing rewrites its `draft.add` row, so the `add` stage places it there.
 - The `add` stage places a new row and copies its room; over what stands it changes only what its row now says. A
   room it copied keeps every row as the hands left it (a row that newly drops or strips a piece takes that piece out;
-  a row naming another cell, cut or way out copies the room again); a door's landing, heading and arrival set by
+  a row naming another cell or cut copies the room again; a row that newly leads into a room a hand added takes it on as it stands, only pairing its doors); a door's landing, heading and arrival set by
   hand stay, and a spur path that stands stays (a line says where the stage would differ). It takes out only a row,
   room or spur whose id proves it made it from a `draft.add` row that is gone, by name. A rerun with nothing new
   changes no byte.

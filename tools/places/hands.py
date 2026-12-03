@@ -348,7 +348,7 @@ def rest_moved(old: dict | None, cur: dict | None) -> bool:
     return away_kept(ra, rb, old.get("home"))
 
 
-def keep_placed(pdir: Path, before: dict[str, str], tag: str, log=print) -> list[str]:
+def keep_placed(pdir: Path, before: dict[str, str], tag: str, log=print, asked: set | None = None) -> list[str]:
     """After a stage: every row a hand placed (`placed`) stands as the standing files (`before`: rel -> text) had it,
     and a row carried `on` a row put back moves back with it. Logs and returns each row kept with what the stage
     would have done. Writes through `write_rows`, so the hands' writes beside the run are kept too."""
@@ -368,6 +368,8 @@ def keep_placed(pdir: Path, before: dict[str, str], tag: str, log=print) -> list
         put: set = set()
         changed = False
         for key, h in sorted(rows_held.items()):
+            if asked and key in asked:
+                continue                                     # a row named to the stage (--only): the ask is the stage's
             old, cur = old_rows.get(key), (rows[by[key]] if key in by else None)
             fields = h["fields"]
             if repinned(old, cur):

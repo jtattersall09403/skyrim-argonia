@@ -565,3 +565,58 @@ def test_rehouse_takes_a_room_added_by_hand_behind_its_door(fx):
     sj = json.loads((hand / "space.json").read_text())
     assert sj["added"] and sj["copy_of"] == "t.fx/HallInt" and sj["rehoused"]["why"] == "test"
     assert any(r.get("src") == "HLD" for r in rows(hand / "refs.jsonl"))
+
+
+def test_add_only_derives_a_named_doors_pair_afresh(fx):
+    """`draft add --only <door>` is the ask to lay that door's pair again: a stale landing a hand left on it (Helstrom:
+    seven new rooms' landings carried from other rooms' copies) is derived afresh both ways, and said."""
+    _, _, door_id = _hall(fx)
+    ep, rp = fx / "places/fx/spaces/exterior/refs.jsonl", fx / "places/fx/spaces/AddedHall/refs.jsonl"
+    fresh_ext, fresh_in = rows(ep), rows(rp)
+    ext = rows(ep)
+    door = next(r for r in ext if r["id"] == door_id)
+    door["door"]["to_pos"] = [9999.0, 9999.0, 9999.0]
+    _write(ep, ext)
+    inside = rows(rp)
+    back = next(r for r in inside if r["id"] == door["door"]["to_ref"])
+    back["door"]["to_pos"] = [1.0, 2.0, 3.0]
+    _write(rp, inside)
+    assert stages.run("add", "fx", fx / "places", fx / "bundles", log=lambda *_: None) == {}   # unnamed: kept
+    logs = []
+    stages.run("add", "fx", fx / "places", fx / "bundles", log=logs.append, only={door_id})
+    a, b = {r["id"]: r for r in rows(rp)}, {r["id"]: r for r in fresh_in}
+    assert [(k, f, a[k].get(f), b[k].get(f)) for k in a for f in set(a[k]) | set(b[k]) if a[k].get(f) != b[k].get(f)] == []
+    assert rows(ep) == fresh_ext and rows(rp) == fresh_in
+    assert any("afresh" in m for m in logs) and any("leads out" in m for m in logs)
+
+
+def test_add_takes_on_a_room_added_by_hand_when_its_row_arrives(fx):
+    """A room a hand added (Helstrom's Root Talk House: its lower way out marked removed by hand, its inner door a
+    plain door until its outer door existed) is taken on as it stands when a `draft.add` row leads into it: only
+    `door_from` moves to the row's door and the inner door is paired with it; its removed markers and `room` stay."""
+    from tools.places.draft import io
+    pdir = fx / "places/fx"
+    pj = pdir / "place.json"
+    place = json.loads(pj.read_text())
+    n = len(place["draft"].get("add") or [])
+    hand = pdir / "spaces/AddedHall"
+    hand.mkdir()
+    info = {"space_id": "AddedHall", "copy_of": "t.fx/HallInt", "name": "The Hall", "door_from": "fx.RPOUTHALL",
+            "parent": "exterior", "room": None, "added": True}
+    (hand / "space.json").write_text(json.dumps(info, indent=1) + "\n")
+    inner = {"id": io.mint("fx", "AddedHall", "HLD"), "base": "T.esm:000005", "kind": "door", "src": "HLD",
+             "pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0], "scale": 1.0, "flags": ["persistent"]}
+    marks = [{"id": f"fx.HANDGONE{i}", "src": f"HANDSRC{i}", "removed": True} for i in range(3)]
+    _write(hand / "refs.jsonl", [inner] + marks)
+    place["draft"]["add"] = (place["draft"].get("add") or []) + [
+        {"base": "T.esm:000005", "kind": "door", "pos": [40500, 1240], "why": "the hall's door",
+         "room": {"copy_of": "t.fx/HallInt", "space": "AddedHall", "arrival": [40500, 1100]}}]
+    pj.write_text(json.dumps(place, indent=1) + "\n")
+    stages.run("add", "fx", fx / "places", fx / "bundles", log=lambda *_: None)
+    door = io.mint("fx", "add", str(n), "T.esm:000005")
+    sj = json.loads((hand / "space.json").read_text())
+    assert sj == {**info, "door_from": door}
+    got = {r["id"]: r for r in rows(hand / "refs.jsonl")}
+    assert all(m["id"] in got for m in marks)
+    assert got[inner["id"]]["door"]["to_ref"] == door
+    assert stages.run("add", "fx", fx / "places", fx / "bundles", log=lambda *_: None) == {}

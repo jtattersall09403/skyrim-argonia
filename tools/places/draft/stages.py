@@ -1095,9 +1095,10 @@ def run(stage: str, place_id: str, places: Path = io.PLACES, bundles: Path = io.
             log(f"draft quests {place_id}: {len(r['drafted'])} drafted, {len(r['unresolved'])} on no named anchor")
         else:
             st = Standing(place_id, places, bundles)
+            st.only = set(only or ())       # rows a stage is asked about by name
             RUN[stage](st, log)
             st.write()
-        hands.keep_placed(pdir, before, f"draft {stage} {place_id}", log)   # a hand's placement is authoritative
+        hands.keep_placed(pdir, before, f"draft {stage} {place_id}", log, set(only or ()))   # a hand's placement is authoritative
     except BaseException:
         g.revert(before)
         guard.__exit__(None, None, None)
