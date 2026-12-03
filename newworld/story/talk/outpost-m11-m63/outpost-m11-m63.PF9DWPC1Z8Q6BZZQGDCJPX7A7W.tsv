@@ -1,6 +1,8 @@
 talk.greet-stranger	Stop a moment, traveller. I am Zee-nassa, a warden of this weir. Someone has been robbing our traps, so I look closely at strangers. Tell me what you seek.
 talk.greet-friend	We greet you as a friend. You are welcome at our weir.
 talk.self	I am Zee-nassa, one of the Veesa-Teeleel. We are the Sedge-Wardens, and our town is Jal-Veesa. I am the head of my household. While we take our turn here, I lead the wardens.
-talk.place	This is Reed-Sill Weir, on the creek north-east of Gandranen. Our weirs are from before the time of the Dunmer. Wardens of the Veesa-Teeleel look after them. Families come out from Jal-Veesa in turn, and the traps supply the market there. Ula-ja can tell you how the camp looks and how things are now. Ask Nur-daro about trade and Dee-kai about faith. Heeta-daro knows the dangers and where help is needed.
+talk.place	This is Reed-Sill Weir, on the creek north-east of Gandranen. Our weirs are from before the time of the Dunmer, and wardens of the Veesa-Teeleel look after them.
+talk.place	Families come out from Jal-Veesa in turn, and the traps supply the market there.
+talk.place	Ula-ja can tell you how the camp looks and how things are now. Ask Nur-daro about trade and Dee-kai about faith. Heeta-daro knows the dangers and where help is needed.
 talk.work	This is my family's turn, so I run the eel and gar traps by day. I carry the catch to market in Jal-Veesa. We have been finding traps empty at dawn. Now I count them every dusk.
-talk.directions	Ula-ja, who watches at night, is just east of me. So are Dee-kai, who guts the catch, and Nur-daro. The cooking fire, the hut and the Hist tree are that way too. For Heeta-daro, who mends the fences of the weir, go just north-east. The tent is also just north-east. Farther off, each a fair way, Gemin is north and Mirasel east-south-east. Loriasel is south-south-west, and Ashgate Landing is south-west.
+talk.directions	Ula-ja, who watches at night, Dee-kai, who guts the catch, and Nur-daro work by the landing, near the cooking fire, the hut and the shoot of the Hist. For the fences of the weir, find Heeta-daro.

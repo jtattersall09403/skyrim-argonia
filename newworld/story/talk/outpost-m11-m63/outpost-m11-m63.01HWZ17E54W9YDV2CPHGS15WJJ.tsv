@@ -1,6 +1,7 @@
 talk.greet-stranger	Walk with care. I am Ula-ja, a warden of Reed-Sill Weir. I stand guard over this camp at night.
 talk.greet-friend	You have come back, and you are welcome here. Speak. I will listen.
 talk.self	I am Ula-ja. I am a weir-warden of the levy, and I am on guard when the others sleep. At dawn, I leave the first fish at the landing by the post with the shoot of the Hist, our sacred tree. I eat after that.
-talk.place	This is a wardens' camp. Our tents are of pale hide, and they stand on cypress platforms on the mud bank. There is a woven weir across the creek, with a log walk along the top. Long grey moss hangs on its fences. Five wardens live here and run the traps for eels and fish. The catch goes to the market in Jal-Veesa. For the history of the camp, ask Zee-nassa.
+talk.place	This is Reed-Sill Weir. We five wardens keep the traps for Jal-Veesa, and the catch goes to the market there. Our pale hide tents stand on cypress platforms on the mud bank.
+talk.place	For the history of the camp, ask Zee-nassa.
 talk.work	I watch the camp at night. At dawn, I throw the offal in below the weir, and the young crocodiles wait under the log walk for it. Someone has been robbing our traps at night. Ask Heeta-daro about that.
-talk.directions	Zee-nassa works just to the east and heads our turn at the weir. Dee-kai and Nur-daro work just to the east too. Heeta-daro mends the fences just to the north-east. Ashgate Landing is a fair way to the south-west, and Loriasel a fair way to the south-south-west. Mirasel lies a fair way to the east-south-east. Gemin is a fair way north.
+talk.directions	Zee-nassa heads our turn at the weir, and Dee-kai and Nur-daro work beside her. Heeta-daro mends the fences. Ashgate Landing lies a long walk south-west of here, and Loriasel a long walk south-south-west.

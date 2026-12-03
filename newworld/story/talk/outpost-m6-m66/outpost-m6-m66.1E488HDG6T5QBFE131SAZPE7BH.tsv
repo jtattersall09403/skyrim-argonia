@@ -1,7 +1,8 @@
 talk.greet-stranger	Speak, stranger. I am Tsa-tah, and I trap the eels at this weir.
 talk.greet-friend	Back again, friend. Ask what you will.
 talk.self	I am Tsa-tah, a trapper of eels. My people are the Veesa-Teeleel, the sedge-wardens, and our town is Jal-Veesa. My father Hulzeeth taught me the work, and we keep one household.
-talk.place	Teel-Fen Weir. It is a camp of my own people, the weir-wardens. Heem-Jasa can tell you what it is. Hulzeeth knows how it looks and what came before. For its dangers and its folk, go to Vasha-Ree.
+talk.place	This is Teel-Fen Weir, a camp of my own people, the weir-wardens. Heem-Jasa can tell you what it is. Hulzeeth knows how it looks and what came before. For its dangers and its folk, go to Vasha-Ree.
 talk.work	I set the eel traps along the weir and I lift them again. I stand on the log boom with my feet wide while I work. Vasha-Ree loads the catch. We sell the eels and gar from the traps up river.
-talk.directions	Heem-Jasa is just south-south-west of me. She minds the young Hist, a tree grown out of the one at Jal-Veesa, and she sells fungus and remedies and teaches alchemy. My father is just south-east; he leads the night watch. Vasha-Ree keeps the day watch at the traps, just east-south-east, and Paa-shei has the cooking pot by the drying rack, the same way. Up north, a fair way off, is Urvyn Farm. Mirasel is north-west and Nenria east, each a fair way. Go a fair way west-south-west for Gandranen.
-talk.news	My father Hulzeeth sleeps by day. He wants to be awake to count the strangers who come by night.
+talk.directions	Heem-Jasa minds the young Hist, a tree grown out of the one at Jal-Veesa. My father leads the night watch. Vasha-Ree keeps the day watch at the traps, and Paa-shei has the cooking pot by the drying rack.
+talk.directions	Heem-Jasa sells fungus and remedies and teaches alchemy. Urvyn Farm lies a long walk north of the weir, and Gandranen a long walk west-south-west.
+talk.news	He sleeps by day, so that he can count strangers by night.

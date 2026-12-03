@@ -2,12 +2,10 @@ talk.greet-stranger	I do not know your face. I carry jars here, and there are mo
 talk.greet-friend	Sit a while; my back can use the rest. Speak with me.
 talk.self	I am Ozhi-Rak. I carry the jars of sap in this camp, and no back here is stronger than mine.
 talk.self	Hesseth is my partner. Hesseth stacks and counts the jars for the crews. Druuz, who poles them downriver, is my friend.
-talk.place	You are standing in Karsh-Naal Camp. Jars of sap, drawn from the sacred Hist trees of our people, are stacked by the longhouse. There are far too many jars for one camp.
+talk.place	You are standing in Karsh-Naal Camp. There are far too many jars of sap here for one camp; they are stacked by the longhouse.
 talk.place	At the edge of the camp there is a cage. A Naga who drew sap is shut in it for trying to leave.
 talk.place	If you want to know more about this camp, ask Hesseth.
 talk.work	I take the crews' jars as they come in from the marsh, and I carry them to the longhouse wall.
 talk.work	The crews draw the sap for the Unbound, a cult of sap-takers. It is heavy work, and I do it well.
-talk.directions	Jeeta-Sakka works just to the north-north-east, and Mazh-Teel just to the north.
-talk.directions	Go just to the west-south-west for Hesseth, Vuxalt, Sileeth, Nakhoo or Druuz.
-talk.directions	Nenria is a fair way to the north-north-west, and Surkina a fair way to the north-north-east.
-talk.directions	Sedgeweir lies a fair way to the east-north-east. Dry-Fang Camp lies a fair way to the south.
+talk.directions	Jeeta-Sakka stands the longhouse fire by day, and Mazh-Teel by night.
+talk.directions	Hesseth, Vuxalt, Sileeth, Nakhoo and Druuz are a short way from the longhouse.

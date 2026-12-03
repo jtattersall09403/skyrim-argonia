@@ -2,11 +2,10 @@ talk.greet-stranger	Hungry, traveller? I sell dried fish, if you need a meal.
 talk.greet-friend	We greet you as a friend. It is good to see you at the market again.
 talk.self	I am Sells-Dry-Fish, a trader of Jal-Veesa. The buyers from Stormhold gave me that name, and I took it. I had a birth name, but it is not used in this town.
 talk.self	I am the head of my household. Weeltul is my mate, Luxeela is my child, and Hokaxu is my sibling. We all share one home.
-talk.place	This is Jal-Veesa. Our houses stand on stilts, with pale roofs of reed thatch. They are built on mud banks, in a ring around the Hist, our sacred tree. There are eggs in its sap pool, so step with care there.
+talk.place	Mind the eggs at the pool, traveller; people step on them.
 talk.place	A lane runs down to the jetty and to the weirs on the creek. You will see nets drying on racks, and fish smoking over a fire. If you wish to know more about the town, ask Vaxu-Teel.
 talk.work	I sell what we make here: reed boats, mats, rope and dried fish. The buyers come from Stormhold, and I trade with them at the market by the jetty. Walks-To-Stormhold works for me.
 talk.work	If you wish to know how the whole town earns its living, ask Jeshun-Tal.
-talk.directions	For Reed-Sill Weir, go west-south-west for a fair way. Calvian Waystation is to the north, and it is only a short way.
-talk.directions	Mirasel lies a fair way to the south-south-west. Urvyn Farm is also a fair way off, to the south-south-east.
-talk.directions	To reach Helstrom, you may ride the rootworm. It is a huge worm, and it travels below the ground. My mate Weeltul handles it at the Hist pool.
+talk.directions	Calvian Waystation is only a short walk north. For Reed-Sill Weir, follow the creek west.
+talk.directions	To reach Helstrom, you may ride the rootworm, which travels below the ground. My mate Weeltul handles it at the pool of the Hist.
 talk.news	Mizeera sells smoked fish on the lane to the jetty. Her fish goes bad before the buyers can get it home to Stormhold. The buyers know this. My fish is dried.
