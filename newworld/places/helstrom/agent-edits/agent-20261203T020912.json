@@ -1,0 +1,6351 @@
+{
+ "save_id": "agent-20261203T020912",
+ "place_id": "helstrom",
+ "name": "door arrivals of the swapped houses set outside their entrances; banner poles and their banners moved off the walks; the spurs to the Hist Road bent round the council house's tower",
+ "at": "2026-12-03T02:09:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -64901.37,
+     54253.94,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14539
+    ],
+    "scale": 0.7199,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": null,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's back door, outside, in the house's back wall towards the wardens' quarters, locked at Expert (thieves.md:350)",
+    "need": 6,
+    "tier": "AGENT_INVENTED",
+    "lock": {
+     "level": "Expert",
+     "key": null,
+     "flags": "0"
+    },
+    "door": {
+     "to_space": "XeechLeelCouncilHouse",
+     "to_ref": "helstrom.EB2QYX38HZMAZ8YJJ19YG4ETDG",
+     "to_pos": [
+      8220.0,
+      -5918.0,
+      5648.0
+     ],
+     "to_rot": [
+      0.0,
+      0.0,
+      3.14159
+     ],
+     "flags": "0",
+     "arrival": [
+      -65036.37,
+      54253.94,
+      197.0
+     ]
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -64901.37,
+     54253.94,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14539
+    ],
+    "scale": 0.7199,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": null,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's back door, outside, in the house's back wall towards the wardens' quarters, locked at Expert (thieves.md:350)",
+    "need": 6,
+    "tier": "AGENT_INVENTED",
+    "lock": {
+     "level": "Expert",
+     "key": null,
+     "flags": "0"
+    },
+    "door": {
+     "to_space": "XeechLeelCouncilHouse",
+     "to_ref": "helstrom.EB2QYX38HZMAZ8YJJ19YG4ETDG",
+     "to_pos": [
+      8220.0,
+      -5918.0,
+      5648.0
+     ],
+     "to_rot": [
+      0.0,
+      0.0,
+      3.14159
+     ],
+     "flags": "0",
+     "arrival": [
+      -65231.37,
+      54253.94,
+      197.0
+     ]
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.HQZ4KBZM0F9QCV0GW8Q4PKS7PW",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.HQZ4KBZM0F9QCV0GW8Q4PKS7PW",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -68938.44,
+     58507.25,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38571
+    ],
+    "scale": 0.7193,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": null,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the levy's post's door (MudHutLDoor02), into a copy of King of the Murkmire's Lilmoth Guardhouse",
+    "tier": "AGENT_INVENTED",
+    "door": {
+     "to_space": "LevyPost",
+     "to_ref": "helstrom.4W548AXNF7CCHBRDHGEDD2HRHD",
+     "to_pos": [
+      8982.416,
+      -6050.318,
+      5840.298
+     ],
+     "to_rot": [
+      0,
+      0,
+      0.04159805
+     ],
+     "flags": "0",
+     "arrival": [
+      -68838.44,
+      58515.25,
+      152.0
+     ]
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HQZ4KBZM0F9QCV0GW8Q4PKS7PW",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -68938.44,
+     58507.25,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38571
+    ],
+    "scale": 0.7193,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": null,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the levy's post's door (MudHutLDoor02), into a copy of King of the Murkmire's Lilmoth Guardhouse",
+    "tier": "AGENT_INVENTED",
+    "door": {
+     "to_space": "LevyPost",
+     "to_ref": "helstrom.4W548AXNF7CCHBRDHGEDD2HRHD",
+     "to_pos": [
+      8982.416,
+      -6050.318,
+      5840.298
+     ],
+     "to_rot": [
+      0,
+      0,
+      0.04159805
+     ],
+     "flags": "0",
+     "arrival": [
+      -68659.33,
+      58529.58,
+      152.0
+     ]
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.PJAB81V6GANARBBQNZ6H23Y39G",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.PJAB81V6GANARBBQNZ6H23Y39G",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -63833.07,
+     54283.33,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08005
+    ],
+    "scale": 0.7199,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": null,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's front door (MudHutLDoor02, where Lilmoth sets it on the house, without Lilmoth's door frame, which the door would stand inside), into a copy of Dragonthorn Manor's interior (King of the Murkmire's Lilmoth: a Murkmire house with its hall, writing desks, stair to an upper room and partition doors), the hall open by day",
+    "need": 6,
+    "tier": "AGENT_INVENTED",
+    "door": {
+     "to_space": "XeechLeelCouncilHouse",
+     "to_ref": "helstrom.KSFW3HPFCTDB89FJ662RT6SK4S",
+     "to_pos": [
+      8250.718,
+      -6719.6206,
+      5684.5913
+     ],
+     "to_rot": [
+      0,
+      0,
+      0
+     ],
+     "flags": "0",
+     "arrival": [
+      -63732.77,
+      54291.73,
+      152.0
+     ]
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.PJAB81V6GANARBBQNZ6H23Y39G",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -63833.07,
+     54283.33,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08005
+    ],
+    "scale": 0.7199,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": null,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's front door (MudHutLDoor02, where Lilmoth sets it on the house, without Lilmoth's door frame, which the door would stand inside), into a copy of Dragonthorn Manor's interior (King of the Murkmire's Lilmoth: a Murkmire house with its hall, writing desks, stair to an upper room and partition doors), the hall open by day",
+    "need": 6,
+    "tier": "AGENT_INVENTED",
+    "door": {
+     "to_space": "XeechLeelCouncilHouse",
+     "to_ref": "helstrom.KSFW3HPFCTDB89FJ662RT6SK4S",
+     "to_pos": [
+      8250.718,
+      -6719.6206,
+      5684.5913
+     ],
+     "to_rot": [
+      0,
+      0,
+      0
+     ],
+     "flags": "0",
+     "arrival": [
+      -63504.22,
+      54310.87,
+      152.0
+     ]
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -65642.44,
+     56799.25,
+     89.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38571
+    ],
+    "scale": 0.7193,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": null,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market smithy's door (MudHutLDoor02, as Lilmoth sets it), into a copy of King of the Murkmire's Lilmoth Ironworks, the source note's ironworks set here as the market smithy; its other ways out removed",
+    "tier": "AGENT_INVENTED",
+    "door": {
+     "to_space": "MarketSmithy",
+     "to_ref": "helstrom.V88ZCCDBGPRJ119WM5K32T1NJZ",
+     "to_pos": [
+      7626.503,
+      -5155.941,
+      5839.798
+     ],
+     "to_rot": [
+      0,
+      0,
+      4.712389
+     ],
+     "flags": "0",
+     "arrival": [
+      -65542.44,
+      56807.25,
+      112.0
+     ]
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -65642.44,
+     56799.25,
+     89.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38571
+    ],
+    "scale": 0.7193,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": null,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market smithy's door (MudHutLDoor02, as Lilmoth sets it), into a copy of King of the Murkmire's Lilmoth Ironworks, the source note's ironworks set here as the market smithy; its other ways out removed",
+    "tier": "AGENT_INVENTED",
+    "door": {
+     "to_space": "MarketSmithy",
+     "to_ref": "helstrom.V88ZCCDBGPRJ119WM5K32T1NJZ",
+     "to_pos": [
+      7626.503,
+      -5155.941,
+      5839.798
+     ],
+     "to_rot": [
+      0,
+      0,
+      4.712389
+     ],
+     "flags": "0",
+     "arrival": [
+      -65363.33,
+      56821.58,
+      112.0
+     ]
+    }
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.POLECOUNCIL1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63521.09,
+     54548.99,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63421.49,
+     54600.59,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL1BANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63483.92,
+     54549.0,
+     431.69
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63384.32,
+     54600.6,
+     431.69
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 3,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL1ROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63493.27,
+     54549.0,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63393.67,
+     54600.6,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 4,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL1TIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63485.62,
+     54599.27,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63386.02,
+     54650.87,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 5,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL1TIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63485.62,
+     54498.73,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63386.02,
+     54550.33,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 6,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.POLECOUNCILW1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65194.49,
+     53995.2,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65323.79,
+     53903.5,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 7,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW1BANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65220.69,
+     53993.24,
+     431.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65349.99,
+     53901.54,
+     431.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 15,
+   "stroke": 8,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW1ROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65208.58,
+     53994.09,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65337.88,
+     53902.39,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 9,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW1TIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65212.71,
+     53943.4,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65342.01,
+     53851.7,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 10,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW1TIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65219.72,
+     54043.7,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65349.02,
+     53952.0,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 11,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.POLEHALLSPELLS1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70842.48,
+     53290.06,
+     333.97
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70939.08,
+     53211.66,
+     333.97
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 19,
+   "stroke": 12,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLSPELLS1BANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70806.79,
+     53290.1,
+     467.79
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 0.8,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70903.39,
+     53211.7,
+     467.79
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 0.8,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 13,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLSPELLS1ROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70814.65,
+     53290.1,
+     468.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70911.25,
+     53211.7,
+     468.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 21,
+   "stroke": 14,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLSPELLS1TIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70807.58,
+     53322.45,
+     474.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70904.18,
+     53244.05,
+     474.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 15,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLSPELLS1TIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70807.58,
+     53257.75,
+     474.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70904.18,
+     53179.35,
+     474.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 16,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.POLELEVY1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68629.1,
+     58254.99,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68506.0,
+     58254.99,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 24,
+   "stroke": 17,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNLEVY1BANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68592.67,
+     58255.0,
+     431.89
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68469.57,
+     58255.0,
+     431.89
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 25,
+   "stroke": 18,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNLEVY1ROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68601.28,
+     58255.0,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68478.18,
+     58255.0,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 26,
+   "stroke": 19,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNLEVY1TIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68593.92,
+     58296.31,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68470.82,
+     58296.31,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 27,
+   "stroke": 20,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNLEVY1TIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68593.92,
+     58213.69,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68470.82,
+     58213.69,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 28,
+   "stroke": 21,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.POLESQUARE1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68648.81,
+     52713.94,
+     305.4
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68500.31,
+     52815.84,
+     305.4
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 29,
+   "stroke": 22,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSQUARE1BANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68646.89,
+     52747.68,
+     438.79
+    ],
+    "rot": [
+     0.47068,
+     6.25942,
+     1.61746
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68498.39,
+     52849.58,
+     438.79
+    ],
+    "rot": [
+     0.47068,
+     6.25942,
+     1.61746
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 30,
+   "stroke": 23,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSQUARE1ROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68647.38,
+     52738.34,
+     440.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68498.88,
+     52840.24,
+     440.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 31,
+   "stroke": 24,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSQUARE1TIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68697.18,
+     52748.62,
+     445.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68548.68,
+     52850.52,
+     445.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 32,
+   "stroke": 25,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSQUARE1TIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68596.77,
+     52743.35,
+     445.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68448.27,
+     52845.25,
+     445.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 33,
+   "stroke": 26,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "path.edit",
+   "path": {
+    "id": "helstrom.66Z3NQ5T35A9K6X1E4E0682HTH",
+    "kind": "path",
+    "points": [
+     [
+      -65453.1,
+      56785.0,
+      106.2
+     ],
+     [
+      -65391.0,
+      56782.0,
+      104.0
+     ],
+     [
+      -65333.0,
+      56769.5,
+      103.5
+     ],
+     [
+      -65333.0,
+      56751.5,
+      104.5
+     ],
+     [
+      -65333.0,
+      56743.0,
+      105.0
+     ],
+     [
+      -65320.0,
+      56702.0,
+      107.0
+     ],
+     [
+      -65259.0,
+      56664.0,
+      108.0
+     ],
+     [
+      -65256.0,
+      56613.0,
+      110.5
+     ],
+     [
+      -65236.0,
+      56627.0,
+      109.5
+     ],
+     [
+      -65286.0,
+      56527.5,
+      115.5
+     ],
+     [
+      -65289.0,
+      56525.0,
+      115.5
+     ],
+     [
+      -65320.0,
+      56462.5,
+      119.5
+     ],
+     [
+      -65364.0,
+      56280.0,
+      130.5
+     ],
+     [
+      -65369.0,
+      56216.5,
+      133.0
+     ],
+     [
+      -65381.0,
+      56201.0,
+      134.5
+     ],
+     [
+      -65394.5,
+      56193.5,
+      135.5
+     ],
+     [
+      -65400.0,
+      56190.0,
+      136.0
+     ],
+     [
+      -65397.5,
+      56185.0,
+      136.0
+     ],
+     [
+      -65351.0,
+      56173.5,
+      135.0
+     ],
+     [
+      -65392.0,
+      56156.5,
+      136.5
+     ],
+     [
+      -65394.5,
+      56125.5,
+      137.0
+     ],
+     [
+      -65353.5,
+      56032.0,
+      139.0
+     ],
+     [
+      -65353.5,
+      55944.0,
+      140.5
+     ],
+     [
+      -65320.0,
+      55868.0,
+      142.0
+     ],
+     [
+      -65320.0,
+      55752.0,
+      144.0
+     ],
+     [
+      -65328.0,
+      55720.0,
+      144.0
+     ],
+     [
+      -65240.0,
+      55696.0,
+      144.0
+     ],
+     [
+      -65208.0,
+      55688.0,
+      144.0
+     ],
+     [
+      -65176.0,
+      55664.0,
+      144.0
+     ],
+     [
+      -65192.0,
+      55632.0,
+      144.0
+     ],
+     [
+      -65168.0,
+      55592.0,
+      144.0
+     ],
+     [
+      -65144.0,
+      55576.0,
+      144.0
+     ],
+     [
+      -65112.0,
+      55480.0,
+      144.0
+     ],
+     [
+      -65008.0,
+      55504.0,
+      144.0
+     ],
+     [
+      -65008.0,
+      55392.0,
+      144.0
+     ],
+     [
+      -65048.0,
+      55304.0,
+      144.0
+     ],
+     [
+      -64896.0,
+      55152.0,
+      144.0
+     ],
+     [
+      -64832.0,
+      54912.0,
+      144.0
+     ],
+     [
+      -64804.5,
+      54868.0,
+      144.0
+     ],
+     [
+      -64797.5,
+      54824.0,
+      144.0
+     ],
+     [
+      -64801.0,
+      54820.0,
+      144.0
+     ],
+     [
+      -64799.5,
+      54814.5,
+      144.0
+     ],
+     [
+      -64813.6,
+      54802.7,
+      144.0
+     ],
+     [
+      -64818.2,
+      54798.6,
+      144.0
+     ],
+     [
+      -64821.8,
+      54795.4,
+      144.0
+     ],
+     [
+      -64835.0,
+      54783.3,
+      144.0
+     ],
+     [
+      -64860.1,
+      54758.3,
+      144.0
+     ],
+     [
+      -64872.8,
+      54744.6,
+      144.0
+     ],
+     [
+      -64892.6,
+      54721.6,
+      144.0
+     ],
+     [
+      -64889.5,
+      54725.4,
+      144.0
+     ],
+     [
+      -64930.8,
+      54670.6,
+      144.0
+     ],
+     [
+      -64954.9,
+      54632.5,
+      162.0
+     ],
+     [
+      -64876.5,
+      54581.0,
+      174.5
+     ],
+     [
+      -64875.5,
+      54581.0,
+      174.5
+     ],
+     [
+      -64876.5,
+      54581.0,
+      166.0
+     ],
+     [
+      -64877.0,
+      54581.0,
+      160.5
+     ],
+     [
+      -64891.0,
+      54581.0,
+      153.5
+     ],
+     [
+      -64930.0,
+      54581.0,
+      159.0
+     ],
+     [
+      -64961.0,
+      54581.0,
+      160.0
+     ],
+     [
+      -64970.5,
+      54581.0,
+      164.5
+     ],
+     [
+      -64933.5,
+      54581.0,
+      188.0
+     ],
+     [
+      -64931.5,
+      54581.0,
+      189.0
+     ],
+     [
+      -64922.0,
+      54581.0,
+      194.5
+     ],
+     [
+      -64908.5,
+      53921.0,
+      202.5
+     ],
+     [
+      -64907.0,
+      53921.0,
+      203.5
+     ],
+     [
+      -64904.0,
+      53921.0,
+      203.5
+     ],
+     [
+      -64902.0,
+      53921.0,
+      202.5
+     ],
+     [
+      -64907.5,
+      53921.0,
+      197.0
+     ],
+     [
+      -64897.5,
+      53921.0,
+      191.0
+     ],
+     [
+      -64902.0,
+      53921.0,
+      186.5
+     ],
+     [
+      -64915.5,
+      53921.0,
+      178.5
+     ],
+     [
+      -64927.7,
+      53902.8,
+      171.0
+     ],
+     [
+      -64911.5,
+      53879.0,
+      167.5
+     ],
+     [
+      -64919.0,
+      53795.0,
+      159.5
+     ],
+     [
+      -64912.5,
+      53779.5,
+      157.0
+     ],
+     [
+      -64905.5,
+      53725.0,
+      154.0
+     ],
+     [
+      -65013.0,
+      53614.0,
+      158.0
+     ],
+     [
+      -65153.5,
+      53530.5,
+      170.0
+     ],
+     [
+      -65159.0,
+      53484.5,
+      179.5
+     ],
+     [
+      -65176.0,
+      53443.0,
+      190.5
+     ],
+     [
+      -65267.0,
+      53340.0,
+      171.0
+     ],
+     [
+      -65269.0,
+      53335.5,
+      172.0
+     ],
+     [
+      -65276.5,
+      53317.5,
+      147.5
+     ],
+     [
+      -65343.8,
+      53242.7,
+      149.0
+     ],
+     [
+      -65416.0,
+      53162.5,
+      150.5
+     ],
+     [
+      -65443.5,
+      53132.0,
+      169.5
+     ],
+     [
+      -65509.0,
+      53059.0,
+      152.0
+     ],
+     [
+      -65521.0,
+      53045.5,
+      152.0
+     ],
+     [
+      -65528.0,
+      53038.5,
+      176.0
+     ],
+     [
+      -65528.0,
+      53018.0,
+      176.0
+     ],
+     [
+      -65519.5,
+      53012.0,
+      152.0
+     ],
+     [
+      -65519.5,
+      52998.5,
+      152.0
+     ],
+     [
+      -65507.0,
+      52913.0,
+      152.0
+     ],
+     [
+      -65507.0,
+      52834.5,
+      152.0
+     ],
+     [
+      -65507.0,
+      52832.0,
+      152.0
+     ],
+     [
+      -65507.0,
+      52798.0,
+      152.0
+     ],
+     [
+      -65504.0,
+      52776.0,
+      152.0
+     ],
+     [
+      -65546.7,
+      52730.7,
+      152.0
+     ],
+     [
+      -65600.0,
+      52672.0,
+      152.0
+     ],
+     [
+      -65702.5,
+      52362.0,
+      152.0
+     ],
+     [
+      -65709.0,
+      52342.5,
+      152.0
+     ],
+     [
+      -65762.0,
+      52181.5,
+      152.0
+     ],
+     [
+      -65770.0,
+      52156.5,
+      152.0
+     ],
+     [
+      -65784.5,
+      52113.5,
+      152.0
+     ],
+     [
+      -65791.5,
+      52092.5,
+      152.0
+     ],
+     [
+      -65796.0,
+      52078.0,
+      152.0
+     ],
+     [
+      -65936.5,
+      51568.5,
+      152.0
+     ],
+     [
+      -65940.5,
+      51554.0,
+      152.0
+     ],
+     [
+      -65993.0,
+      51395.0,
+      152.0
+     ],
+     [
+      -66038.0,
+      51232.0,
+      152.0
+     ],
+     [
+      -66041.0,
+      51224.0,
+      152.0
+     ],
+     [
+      -66043.0,
+      51217.0,
+      152.0
+     ],
+     [
+      -66044.5,
+      51211.0,
+      152.0
+     ],
+     [
+      -66046.0,
+      51205.5,
+      152.0
+     ],
+     [
+      -66073.0,
+      51124.5,
+      152.0
+     ],
+     [
+      -66084.5,
+      51135.0,
+      152.0
+     ],
+     [
+      -66413.0,
+      51222.5,
+      155.0
+     ],
+     [
+      -66597.0,
+      51326.5,
+      155.0
+     ],
+     [
+      -66710.0,
+      51365.0,
+      159.0
+     ],
+     [
+      -66718.0,
+      51354.0,
+      160.0
+     ],
+     [
+      -66765.5,
+      51355.0,
+      160.0
+     ],
+     [
+      -66800.5,
+      51391.5,
+      160.0
+     ],
+     [
+      -66816.0,
+      51392.0,
+      160.0
+     ],
+     [
+      -66944.0,
+      51392.0,
+      160.0
+     ],
+     [
+      -66953.0,
+      51360.5,
+      160.0
+     ],
+     [
+      -66878.5,
+      51291.0,
+      160.0
+     ],
+     [
+      -66936.5,
+      51293.0,
+      160.0
+     ],
+     [
+      -66992.5,
+      51325.0,
+      160.0
+     ],
+     [
+      -66999.0,
+      51328.0,
+      160.0
+     ],
+     [
+      -67032.0,
+      51340.5,
+      160.0
+     ],
+     [
+      -67133.0,
+      51248.0,
+      160.0
+     ],
+     [
+      -67174.5,
+      51184.0,
+      160.0
+     ],
+     [
+      -67337.0,
+      51154.5,
+      160.0
+     ],
+     [
+      -67392.0,
+      51136.0,
+      160.0
+     ],
+     [
+      -67457.0,
+      51142.5,
+      160.0
+     ],
+     [
+      -67521.0,
+      51142.5,
+      164.0
+     ],
+     [
+      -67583.5,
+      51177.5,
+      167.5
+     ],
+     [
+      -67587.0,
+      51179.5,
+      168.0
+     ],
+     [
+      -67612.0,
+      51171.5,
+      168.0
+     ],
+     [
+      -67614.0,
+      51160.0,
+      167.5
+     ],
+     [
+      -67617.0,
+      51139.0,
+      167.5
+     ],
+     [
+      -67623.0,
+      51144.5,
+      167.5
+     ],
+     [
+      -67644.5,
+      51138.0,
+      167.5
+     ],
+     [
+      -67645.0,
+      51137.5,
+      167.5
+     ],
+     [
+      -67664.5,
+      51101.0,
+      167.5
+     ],
+     [
+      -67674.0,
+      51084.0,
+      176.0
+     ],
+     [
+      -67696.0,
+      51046.0,
+      167.0
+     ],
+     [
+      -67757.5,
+      50940.5,
+      166.0
+     ],
+     [
+      -67805.5,
+      50857.5,
+      175.5
+     ],
+     [
+      -67846.5,
+      50787.5,
+      175.0
+     ],
+     [
+      -67816.5,
+      50750.0,
+      174.5
+     ],
+     [
+      -67825.0,
+      50593.0,
+      178.0
+     ],
+     [
+      -67836.0,
+      50574.0,
+      177.5
+     ],
+     [
+      -67842.5,
+      50562.5,
+      178.0
+     ],
+     [
+      -67845.5,
+      50558.0,
+      178.5
+     ],
+     [
+      -67822.0,
+      50535.0,
+      178.0
+     ],
+     [
+      -67834.5,
+      50533.5,
+      164.0
+     ],
+     [
+      -67864.5,
+      50545.0,
+      164.5
+     ],
+     [
+      -67837.5,
+      50518.0,
+      164.0
+     ],
+     [
+      -67842.5,
+      50510.0,
+      164.5
+     ],
+     [
+      -67787.5,
+      50452.5,
+      164.0
+     ],
+     [
+      -67791.0,
+      50447.5,
+      164.0
+     ],
+     [
+      -67811.0,
+      50459.0,
+      164.0
+     ],
+     [
+      -67803.0,
+      50439.0,
+      163.5
+     ],
+     [
+      -67843.0,
+      50457.0,
+      164.5
+     ],
+     [
+      -67892.0,
+      50482.5,
+      165.5
+     ],
+     [
+      -68089.5,
+      50460.0,
+      169.0
+     ],
+     [
+      -68151.5,
+      50455.0,
+      170.5
+     ],
+     [
+      -68339.5,
+      50584.5,
+      174.5
+     ],
+     [
+      -68432.5,
+      50506.5,
+      176.0
+     ],
+     [
+      -68498.0,
+      50528.0,
+      178.0
+     ],
+     [
+      -68514.0,
+      50544.0,
+      178.0
+     ],
+     [
+      -68620.0,
+      50578.5,
+      179.0
+     ],
+     [
+      -68704.0,
+      50606.0,
+      181.5
+     ],
+     [
+      -68776.0,
+      50776.0,
+      184.0
+     ],
+     [
+      -68776.0,
+      50896.0,
+      184.0
+     ],
+     [
+      -68776.0,
+      50920.0,
+      184.0
+     ],
+     [
+      -69096.0,
+      51032.0,
+      189.0
+     ],
+     [
+      -69096.0,
+      51112.0,
+      188.5
+     ],
+     [
+      -69153.5,
+      51129.0,
+      188.5
+     ],
+     [
+      -69145.0,
+      51147.0,
+      187.0
+     ],
+     [
+      -69130.0,
+      51179.0,
+      187.0
+     ],
+     [
+      -68978.0,
+      51395.0,
+      182.0
+     ],
+     [
+      -68889.5,
+      51549.5,
+      178.5
+     ],
+     [
+      -68833.5,
+      51646.0,
+      177.5
+     ],
+     [
+      -68893.5,
+      51733.0,
+      179.0
+     ],
+     [
+      -68902.5,
+      51744.0,
+      179.5
+     ],
+     [
+      -68897.0,
+      51752.0,
+      179.5
+     ],
+     [
+      -68889.5,
+      51765.0,
+      179.5
+     ],
+     [
+      -68880.0,
+      51778.0,
+      179.5
+     ],
+     [
+      -68847.0,
+      51834.5,
+      178.5
+     ],
+     [
+      -68813.0,
+      51884.0,
+      177.5
+     ],
+     [
+      -68794.5,
+      51902.5,
+      177.5
+     ],
+     [
+      -68639.0,
+      51818.0,
+      173.5
+     ],
+     [
+      -68468.0,
+      52036.0,
+      172.2
+     ]
+    ],
+    "width": 128.0,
+    "style": "path",
+    "from": "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S",
+    "to": "The Hist Road",
+    "laid": "routed over the built walking mesh (the source's own, carried and welded by the build) from the door's landing to the city tree's plaza: the source's walks could not be carried, its mesh being unlinked patches; cut back to its spur onto The Hist Road (owner #108)",
+    "blocked_by": {
+     "helstrom.LOOK104SWAP": "the source's pair of torchbug jars hung either side of the walk where it passes between them, like lanterns at a gate; the walk keeps its course on the built mesh between them",
+     "helstrom.LOOK188SWAP": "the source's pair of torchbug jars hung either side of the walk where it passes between them, like lanterns at a gate; the walk keeps its course on the built mesh between them"
+    }
+   },
+   "before": {
+    "id": "helstrom.66Z3NQ5T35A9K6X1E4E0682HTH",
+    "kind": "path",
+    "points": [
+     [
+      -65453.1,
+      56785.0,
+      106.2
+     ],
+     [
+      -65391.0,
+      56782.0,
+      104.0
+     ],
+     [
+      -65333.0,
+      56769.5,
+      103.5
+     ],
+     [
+      -65333.0,
+      56751.5,
+      104.5
+     ],
+     [
+      -65333.0,
+      56743.0,
+      105.0
+     ],
+     [
+      -65320.0,
+      56702.0,
+      107.0
+     ],
+     [
+      -65259.0,
+      56664.0,
+      108.0
+     ],
+     [
+      -65256.0,
+      56613.0,
+      110.5
+     ],
+     [
+      -65236.0,
+      56627.0,
+      109.5
+     ],
+     [
+      -65286.0,
+      56527.5,
+      115.5
+     ],
+     [
+      -65289.0,
+      56525.0,
+      115.5
+     ],
+     [
+      -65320.0,
+      56462.5,
+      119.5
+     ],
+     [
+      -65364.0,
+      56280.0,
+      130.5
+     ],
+     [
+      -65369.0,
+      56216.5,
+      133.0
+     ],
+     [
+      -65381.0,
+      56201.0,
+      134.5
+     ],
+     [
+      -65394.5,
+      56193.5,
+      135.5
+     ],
+     [
+      -65400.0,
+      56190.0,
+      136.0
+     ],
+     [
+      -65397.5,
+      56185.0,
+      136.0
+     ],
+     [
+      -65351.0,
+      56173.5,
+      135.0
+     ],
+     [
+      -65392.0,
+      56156.5,
+      136.5
+     ],
+     [
+      -65394.5,
+      56125.5,
+      137.0
+     ],
+     [
+      -65353.5,
+      56032.0,
+      139.0
+     ],
+     [
+      -65353.5,
+      55944.0,
+      140.5
+     ],
+     [
+      -65320.0,
+      55868.0,
+      142.0
+     ],
+     [
+      -65320.0,
+      55752.0,
+      144.0
+     ],
+     [
+      -65328.0,
+      55720.0,
+      144.0
+     ],
+     [
+      -65240.0,
+      55696.0,
+      144.0
+     ],
+     [
+      -65208.0,
+      55688.0,
+      144.0
+     ],
+     [
+      -65176.0,
+      55664.0,
+      144.0
+     ],
+     [
+      -65192.0,
+      55632.0,
+      144.0
+     ],
+     [
+      -65168.0,
+      55592.0,
+      144.0
+     ],
+     [
+      -65144.0,
+      55576.0,
+      144.0
+     ],
+     [
+      -65112.0,
+      55480.0,
+      144.0
+     ],
+     [
+      -65008.0,
+      55504.0,
+      144.0
+     ],
+     [
+      -65008.0,
+      55392.0,
+      144.0
+     ],
+     [
+      -65048.0,
+      55304.0,
+      144.0
+     ],
+     [
+      -64896.0,
+      55152.0,
+      144.0
+     ],
+     [
+      -64832.0,
+      54912.0,
+      144.0
+     ],
+     [
+      -64804.5,
+      54868.0,
+      144.0
+     ],
+     [
+      -64797.5,
+      54824.0,
+      144.0
+     ],
+     [
+      -64801.0,
+      54820.0,
+      144.0
+     ],
+     [
+      -64792.5,
+      54806.0,
+      144.0
+     ],
+     [
+      -64787.0,
+      54772.0,
+      144.0
+     ],
+     [
+      -64758.0,
+      54730.5,
+      144.0
+     ],
+     [
+      -64756.5,
+      54722.5,
+      144.0
+     ],
+     [
+      -64752.5,
+      54696.0,
+      144.0
+     ],
+     [
+      -64745.0,
+      54648.5,
+      144.0
+     ],
+     [
+      -64742.5,
+      54627.0,
+      144.0
+     ],
+     [
+      -64758.5,
+      54611.0,
+      144.0
+     ],
+     [
+      -64772.5,
+      54627.5,
+      144.0
+     ],
+     [
+      -64804.5,
+      54585.0,
+      144.0
+     ],
+     [
+      -64857.5,
+      54575.5,
+      162.0
+     ],
+     [
+      -64876.5,
+      54540.0,
+      174.5
+     ],
+     [
+      -64875.5,
+      54527.0,
+      174.5
+     ],
+     [
+      -64876.5,
+      54501.5,
+      166.0
+     ],
+     [
+      -64877.0,
+      54492.5,
+      160.5
+     ],
+     [
+      -64891.0,
+      54473.5,
+      153.5
+     ],
+     [
+      -64930.0,
+      54436.5,
+      159.0
+     ],
+     [
+      -64961.0,
+      54421.0,
+      160.0
+     ],
+     [
+      -64970.5,
+      54398.5,
+      164.5
+     ],
+     [
+      -64933.5,
+      54299.0,
+      188.0
+     ],
+     [
+      -64931.5,
+      54294.5,
+      189.0
+     ],
+     [
+      -64922.0,
+      54271.5,
+      194.5
+     ],
+     [
+      -64908.5,
+      54238.5,
+      202.5
+     ],
+     [
+      -64907.0,
+      54234.5,
+      203.5
+     ],
+     [
+      -64904.0,
+      54227.5,
+      203.5
+     ],
+     [
+      -64902.0,
+      54222.5,
+      202.5
+     ],
+     [
+      -64907.5,
+      54161.0,
+      197.0
+     ],
+     [
+      -64897.5,
+      54118.0,
+      191.0
+     ],
+     [
+      -64902.0,
+      54070.0,
+      186.5
+     ],
+     [
+      -64915.5,
+      53978.0,
+      178.5
+     ],
+     [
+      -64908.5,
+      53916.0,
+      171.0
+     ],
+     [
+      -64911.5,
+      53879.0,
+      167.5
+     ],
+     [
+      -64919.0,
+      53795.0,
+      159.5
+     ],
+     [
+      -64912.5,
+      53779.5,
+      157.0
+     ],
+     [
+      -64905.5,
+      53725.0,
+      154.0
+     ],
+     [
+      -65013.0,
+      53614.0,
+      158.0
+     ],
+     [
+      -65153.5,
+      53530.5,
+      170.0
+     ],
+     [
+      -65159.0,
+      53484.5,
+      179.5
+     ],
+     [
+      -65176.0,
+      53443.0,
+      190.5
+     ],
+     [
+      -65267.0,
+      53340.0,
+      171.0
+     ],
+     [
+      -65269.0,
+      53335.5,
+      172.0
+     ],
+     [
+      -65276.5,
+      53317.5,
+      147.5
+     ],
+     [
+      -65343.8,
+      53242.7,
+      149.0
+     ],
+     [
+      -65416.0,
+      53162.5,
+      150.5
+     ],
+     [
+      -65443.5,
+      53132.0,
+      169.5
+     ],
+     [
+      -65509.0,
+      53059.0,
+      152.0
+     ],
+     [
+      -65521.0,
+      53045.5,
+      152.0
+     ],
+     [
+      -65528.0,
+      53038.5,
+      176.0
+     ],
+     [
+      -65528.0,
+      53018.0,
+      176.0
+     ],
+     [
+      -65519.5,
+      53012.0,
+      152.0
+     ],
+     [
+      -65519.5,
+      52998.5,
+      152.0
+     ],
+     [
+      -65507.0,
+      52913.0,
+      152.0
+     ],
+     [
+      -65507.0,
+      52834.5,
+      152.0
+     ],
+     [
+      -65507.0,
+      52832.0,
+      152.0
+     ],
+     [
+      -65507.0,
+      52798.0,
+      152.0
+     ],
+     [
+      -65504.0,
+      52776.0,
+      152.0
+     ],
+     [
+      -65546.7,
+      52730.7,
+      152.0
+     ],
+     [
+      -65600.0,
+      52672.0,
+      152.0
+     ],
+     [
+      -65702.5,
+      52362.0,
+      152.0
+     ],
+     [
+      -65709.0,
+      52342.5,
+      152.0
+     ],
+     [
+      -65762.0,
+      52181.5,
+      152.0
+     ],
+     [
+      -65770.0,
+      52156.5,
+      152.0
+     ],
+     [
+      -65784.5,
+      52113.5,
+      152.0
+     ],
+     [
+      -65791.5,
+      52092.5,
+      152.0
+     ],
+     [
+      -65796.0,
+      52078.0,
+      152.0
+     ],
+     [
+      -65936.5,
+      51568.5,
+      152.0
+     ],
+     [
+      -65940.5,
+      51554.0,
+      152.0
+     ],
+     [
+      -65993.0,
+      51395.0,
+      152.0
+     ],
+     [
+      -66038.0,
+      51232.0,
+      152.0
+     ],
+     [
+      -66041.0,
+      51224.0,
+      152.0
+     ],
+     [
+      -66043.0,
+      51217.0,
+      152.0
+     ],
+     [
+      -66044.5,
+      51211.0,
+      152.0
+     ],
+     [
+      -66046.0,
+      51205.5,
+      152.0
+     ],
+     [
+      -66073.0,
+      51124.5,
+      152.0
+     ],
+     [
+      -66084.5,
+      51135.0,
+      152.0
+     ],
+     [
+      -66413.0,
+      51222.5,
+      155.0
+     ],
+     [
+      -66597.0,
+      51326.5,
+      155.0
+     ],
+     [
+      -66710.0,
+      51365.0,
+      159.0
+     ],
+     [
+      -66718.0,
+      51354.0,
+      160.0
+     ],
+     [
+      -66765.5,
+      51355.0,
+      160.0
+     ],
+     [
+      -66800.5,
+      51391.5,
+      160.0
+     ],
+     [
+      -66816.0,
+      51392.0,
+      160.0
+     ],
+     [
+      -66944.0,
+      51392.0,
+      160.0
+     ],
+     [
+      -66953.0,
+      51360.5,
+      160.0
+     ],
+     [
+      -66878.5,
+      51291.0,
+      160.0
+     ],
+     [
+      -66936.5,
+      51293.0,
+      160.0
+     ],
+     [
+      -66992.5,
+      51325.0,
+      160.0
+     ],
+     [
+      -66999.0,
+      51328.0,
+      160.0
+     ],
+     [
+      -67032.0,
+      51340.5,
+      160.0
+     ],
+     [
+      -67133.0,
+      51248.0,
+      160.0
+     ],
+     [
+      -67174.5,
+      51184.0,
+      160.0
+     ],
+     [
+      -67337.0,
+      51154.5,
+      160.0
+     ],
+     [
+      -67392.0,
+      51136.0,
+      160.0
+     ],
+     [
+      -67457.0,
+      51142.5,
+      160.0
+     ],
+     [
+      -67521.0,
+      51142.5,
+      164.0
+     ],
+     [
+      -67583.5,
+      51177.5,
+      167.5
+     ],
+     [
+      -67587.0,
+      51179.5,
+      168.0
+     ],
+     [
+      -67612.0,
+      51171.5,
+      168.0
+     ],
+     [
+      -67614.0,
+      51160.0,
+      167.5
+     ],
+     [
+      -67617.0,
+      51139.0,
+      167.5
+     ],
+     [
+      -67623.0,
+      51144.5,
+      167.5
+     ],
+     [
+      -67644.5,
+      51138.0,
+      167.5
+     ],
+     [
+      -67645.0,
+      51137.5,
+      167.5
+     ],
+     [
+      -67664.5,
+      51101.0,
+      167.5
+     ],
+     [
+      -67674.0,
+      51084.0,
+      176.0
+     ],
+     [
+      -67696.0,
+      51046.0,
+      167.0
+     ],
+     [
+      -67757.5,
+      50940.5,
+      166.0
+     ],
+     [
+      -67805.5,
+      50857.5,
+      175.5
+     ],
+     [
+      -67846.5,
+      50787.5,
+      175.0
+     ],
+     [
+      -67816.5,
+      50750.0,
+      174.5
+     ],
+     [
+      -67825.0,
+      50593.0,
+      178.0
+     ],
+     [
+      -67836.0,
+      50574.0,
+      177.5
+     ],
+     [
+      -67842.5,
+      50562.5,
+      178.0
+     ],
+     [
+      -67845.5,
+      50558.0,
+      178.5
+     ],
+     [
+      -67822.0,
+      50535.0,
+      178.0
+     ],
+     [
+      -67834.5,
+      50533.5,
+      164.0
+     ],
+     [
+      -67864.5,
+      50545.0,
+      164.5
+     ],
+     [
+      -67837.5,
+      50518.0,
+      164.0
+     ],
+     [
+      -67842.5,
+      50510.0,
+      164.5
+     ],
+     [
+      -67787.5,
+      50452.5,
+      164.0
+     ],
+     [
+      -67791.0,
+      50447.5,
+      164.0
+     ],
+     [
+      -67811.0,
+      50459.0,
+      164.0
+     ],
+     [
+      -67803.0,
+      50439.0,
+      163.5
+     ],
+     [
+      -67843.0,
+      50457.0,
+      164.5
+     ],
+     [
+      -67892.0,
+      50482.5,
+      165.5
+     ],
+     [
+      -68089.5,
+      50460.0,
+      169.0
+     ],
+     [
+      -68151.5,
+      50455.0,
+      170.5
+     ],
+     [
+      -68339.5,
+      50584.5,
+      174.5
+     ],
+     [
+      -68432.5,
+      50506.5,
+      176.0
+     ],
+     [
+      -68498.0,
+      50528.0,
+      178.0
+     ],
+     [
+      -68514.0,
+      50544.0,
+      178.0
+     ],
+     [
+      -68620.0,
+      50578.5,
+      179.0
+     ],
+     [
+      -68704.0,
+      50606.0,
+      181.5
+     ],
+     [
+      -68776.0,
+      50776.0,
+      184.0
+     ],
+     [
+      -68776.0,
+      50896.0,
+      184.0
+     ],
+     [
+      -68776.0,
+      50920.0,
+      184.0
+     ],
+     [
+      -69096.0,
+      51032.0,
+      189.0
+     ],
+     [
+      -69096.0,
+      51112.0,
+      188.5
+     ],
+     [
+      -69153.5,
+      51129.0,
+      188.5
+     ],
+     [
+      -69145.0,
+      51147.0,
+      187.0
+     ],
+     [
+      -69130.0,
+      51179.0,
+      187.0
+     ],
+     [
+      -68978.0,
+      51395.0,
+      182.0
+     ],
+     [
+      -68889.5,
+      51549.5,
+      178.5
+     ],
+     [
+      -68833.5,
+      51646.0,
+      177.5
+     ],
+     [
+      -68893.5,
+      51733.0,
+      179.0
+     ],
+     [
+      -68902.5,
+      51744.0,
+      179.5
+     ],
+     [
+      -68897.0,
+      51752.0,
+      179.5
+     ],
+     [
+      -68889.5,
+      51765.0,
+      179.5
+     ],
+     [
+      -68880.0,
+      51778.0,
+      179.5
+     ],
+     [
+      -68847.0,
+      51834.5,
+      178.5
+     ],
+     [
+      -68813.0,
+      51884.0,
+      177.5
+     ],
+     [
+      -68794.5,
+      51902.5,
+      177.5
+     ],
+     [
+      -68639.0,
+      51818.0,
+      173.5
+     ],
+     [
+      -68468.0,
+      52036.0,
+      172.2
+     ]
+    ],
+    "width": 128.0,
+    "style": "path",
+    "from": "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S",
+    "to": "The Hist Road",
+    "laid": "routed over the built walking mesh (the source's own, carried and welded by the build) from the door's landing to the city tree's plaza: the source's walks could not be carried, its mesh being unlinked patches; cut back to its spur onto The Hist Road (owner #108)",
+    "blocked_by": {
+     "helstrom.LOOK104SWAP": "the source's pair of torchbug jars hung either side of the walk where it passes between them, like lanterns at a gate; the walk keeps its course on the built mesh between them",
+     "helstrom.LOOK188SWAP": "the source's pair of torchbug jars hung either side of the walk where it passes between them, like lanterns at a gate; the walk keeps its course on the built mesh between them"
+    }
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 34,
+   "stroke": 27,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "path.edit",
+   "path": {
+    "id": "helstrom.8VGHXXW1FRPSMCS7A73VSC9DDK",
+    "kind": "path",
+    "points": [
+     [
+      -63640.8,
+      54297.4,
+      156.0
+     ],
+     [
+      -63640.0,
+      54400.0,
+      150.0
+     ],
+     [
+      -63640.0,
+      54480.0,
+      144.0
+     ],
+     [
+      -63608.0,
+      54504.0,
+      144.0
+     ],
+     [
+      -63783.0,
+      54549.5,
+      144.0
+     ],
+     [
+      -64039.0,
+      54574.5,
+      144.0
+     ],
+     [
+      -64087.0,
+      54580.5,
+      144.0
+     ],
+     [
+      -63949.0,
+      54824.5,
+      144.0
+     ],
+     [
+      -64009.2,
+      54866.6,
+      144.0
+     ],
+     [
+      -64180.4,
+      54942.6,
+      144.0
+     ],
+     [
+      -64227.4,
+      54954.3,
+      143.5
+     ],
+     [
+      -64342.5,
+      54968.5,
+      143.5
+     ],
+     [
+      -64501.5,
+      54955.8,
+      144.0
+     ],
+     [
+      -64615.4,
+      54922.4,
+      144.0
+     ],
+     [
+      -64689.4,
+      54888.2,
+      144.0
+     ],
+     [
+      -64875.1,
+      54742.0,
+      144.0
+     ],
+     [
+      -64760.0,
+      54581.0,
+      144.0
+     ],
+     [
+      -64763.5,
+      54581.0,
+      144.0
+     ],
+     [
+      -64755.0,
+      54581.0,
+      144.0
+     ],
+     [
+      -64764.0,
+      54581.0,
+      144.0
+     ],
+     [
+      -64764.0,
+      53921.0,
+      144.0
+     ],
+     [
+      -64771.5,
+      53921.0,
+      144.0
+     ],
+     [
+      -64803.5,
+      53921.0,
+      144.0
+     ],
+     [
+      -64843.5,
+      53921.0,
+      144.0
+     ],
+     [
+      -64855.5,
+      53921.0,
+      144.0
+     ],
+     [
+      -64872.0,
+      53921.0,
+      144.0
+     ],
+     [
+      -64877.0,
+      53921.0,
+      158.0
+     ],
+     [
+      -64925.1,
+      53899.1,
+      169.5
+     ],
+     [
+      -64896.0,
+      53860.5,
+      163.0
+     ],
+     [
+      -64881.5,
+      53806.5,
+      155.5
+     ],
+     [
+      -64912.5,
+      53779.5,
+      157.0
+     ],
+     [
+      -64905.5,
+      53725.0,
+      154.0
+     ],
+     [
+      -65013.0,
+      53614.0,
+      158.0
+     ],
+     [
+      -65153.5,
+      53530.5,
+      170.0
+     ],
+     [
+      -65159.0,
+      53484.5,
+      179.5
+     ],
+     [
+      -65176.0,
+      53443.0,
+      190.5
+     ],
+     [
+      -65234.5,
+      53376.0,
+      171.5
+     ],
+     [
+      -65267.0,
+      53328.0,
+      150.0
+     ],
+     [
+      -65325.5,
+      53284.0,
+      150.5
+     ],
+     [
+      -65414.0,
+      53248.0,
+      151.5
+     ],
+     [
+      -65473.0,
+      53241.0,
+      152.0
+     ],
+     [
+      -65516.0,
+      53231.5,
+      152.0
+     ],
+     [
+      -65536.0,
+      53173.5,
+      152.0
+     ],
+     [
+      -65592.0,
+      53012.5,
+      152.0
+     ],
+     [
+      -65613.5,
+      52964.5,
+      152.0
+     ],
+     [
+      -65656.0,
+      52903.0,
+      152.0
+     ],
+     [
+      -65933.5,
+      52863.0,
+      152.0
+     ],
+     [
+      -66029.0,
+      52762.0,
+      152.0
+     ],
+     [
+      -66212.0,
+      52748.0,
+      152.0
+     ],
+     [
+      -66304.0,
+      52701.5,
+      152.0
+     ],
+     [
+      -66344.0,
+      52729.0,
+      151.5
+     ],
+     [
+      -66396.5,
+      52736.5,
+      150.5
+     ],
+     [
+      -66456.0,
+      52717.0,
+      150.0
+     ],
+     [
+      -66536.5,
+      52697.0,
+      149.5
+     ],
+     [
+      -66720.0,
+      52672.0,
+      147.5
+     ],
+     [
+      -66898.0,
+      52653.5,
+      146.0
+     ],
+     [
+      -66951.0,
+      52635.5,
+      145.5
+     ],
+     [
+      -66992.5,
+      52618.5,
+      146.5
+     ],
+     [
+      -67034.5,
+      52602.0,
+      147.0
+     ],
+     [
+      -67088.0,
+      52580.0,
+      147.5
+     ],
+     [
+      -67142.0,
+      52558.0,
+      148.0
+     ],
+     [
+      -67262.0,
+      52513.5,
+      148.0
+     ],
+     [
+      -67365.5,
+      52480.0,
+      148.0
+     ],
+     [
+      -67432.0,
+      52506.5,
+      147.5
+     ],
+     [
+      -67495.5,
+      52478.0,
+      148.0
+     ],
+     [
+      -67554.0,
+      52446.0,
+      146.5
+     ],
+     [
+      -67602.0,
+      52432.5,
+      148.5
+     ],
+     [
+      -67684.0,
+      52412.0,
+      150.0
+     ],
+     [
+      -67826.0,
+      52380.0,
+      152.0
+     ],
+     [
+      -67939.0,
+      52404.0,
+      152.0
+     ],
+     [
+      -68018.5,
+      52436.5,
+      151.5
+     ],
+     [
+      -68061.0,
+      52428.0,
+      152.5
+     ],
+     [
+      -68195.0,
+      52202.0,
+      160.5
+     ],
+     [
+      -68336.0,
+      52088.0,
+      168.0
+     ],
+     [
+      -68468.0,
+      52036.0,
+      172.2
+     ]
+    ],
+    "width": 128.0,
+    "style": "path",
+    "from": "helstrom.PJAB81V6GANARBBQNZ6H23Y39G",
+    "to": "The Hist Road",
+    "laid": "routed over the built walking mesh (the source's own, carried and welded by the build) from the door's landing to the city tree's plaza: the source's walks could not be carried, its mesh being unlinked patches; cut back to its spur onto The Hist Road (owner #108)"
+   },
+   "before": {
+    "id": "helstrom.8VGHXXW1FRPSMCS7A73VSC9DDK",
+    "kind": "path",
+    "points": [
+     [
+      -63640.8,
+      54297.4,
+      156.0
+     ],
+     [
+      -63640.0,
+      54400.0,
+      150.0
+     ],
+     [
+      -63640.0,
+      54480.0,
+      144.0
+     ],
+     [
+      -63608.0,
+      54504.0,
+      144.0
+     ],
+     [
+      -63783.0,
+      54549.5,
+      144.0
+     ],
+     [
+      -64039.0,
+      54574.5,
+      144.0
+     ],
+     [
+      -64087.0,
+      54580.5,
+      144.0
+     ],
+     [
+      -64136.0,
+      54585.5,
+      144.0
+     ],
+     [
+      -64181.0,
+      54590.0,
+      144.0
+     ],
+     [
+      -64278.0,
+      54602.5,
+      144.0
+     ],
+     [
+      -64288.0,
+      54667.5,
+      143.5
+     ],
+     [
+      -64352.0,
+      54716.0,
+      143.5
+     ],
+     [
+      -64448.5,
+      54691.0,
+      144.0
+     ],
+     [
+      -64514.5,
+      54664.0,
+      144.0
+     ],
+     [
+      -64552.0,
+      54632.0,
+      144.0
+     ],
+     [
+      -64752.0,
+      54632.0,
+      144.0
+     ],
+     [
+      -64760.0,
+      54528.0,
+      144.0
+     ],
+     [
+      -64763.5,
+      54385.5,
+      144.0
+     ],
+     [
+      -64755.0,
+      54321.5,
+      144.0
+     ],
+     [
+      -64764.0,
+      54280.0,
+      144.0
+     ],
+     [
+      -64764.0,
+      54232.0,
+      144.0
+     ],
+     [
+      -64771.5,
+      54185.5,
+      144.0
+     ],
+     [
+      -64803.5,
+      54154.5,
+      144.0
+     ],
+     [
+      -64843.5,
+      54113.5,
+      144.0
+     ],
+     [
+      -64855.5,
+      54063.5,
+      144.0
+     ],
+     [
+      -64872.0,
+      54019.5,
+      144.0
+     ],
+     [
+      -64877.0,
+      53977.5,
+      158.0
+     ],
+     [
+      -64889.5,
+      53924.0,
+      169.5
+     ],
+     [
+      -64888.0,
+      53867.0,
+      163.0
+     ],
+     [
+      -64881.5,
+      53806.5,
+      155.5
+     ],
+     [
+      -64912.5,
+      53779.5,
+      157.0
+     ],
+     [
+      -64905.5,
+      53725.0,
+      154.0
+     ],
+     [
+      -65013.0,
+      53614.0,
+      158.0
+     ],
+     [
+      -65153.5,
+      53530.5,
+      170.0
+     ],
+     [
+      -65159.0,
+      53484.5,
+      179.5
+     ],
+     [
+      -65176.0,
+      53443.0,
+      190.5
+     ],
+     [
+      -65234.5,
+      53376.0,
+      171.5
+     ],
+     [
+      -65267.0,
+      53328.0,
+      150.0
+     ],
+     [
+      -65325.5,
+      53284.0,
+      150.5
+     ],
+     [
+      -65414.0,
+      53248.0,
+      151.5
+     ],
+     [
+      -65473.0,
+      53241.0,
+      152.0
+     ],
+     [
+      -65516.0,
+      53231.5,
+      152.0
+     ],
+     [
+      -65536.0,
+      53173.5,
+      152.0
+     ],
+     [
+      -65592.0,
+      53012.5,
+      152.0
+     ],
+     [
+      -65613.5,
+      52964.5,
+      152.0
+     ],
+     [
+      -65656.0,
+      52903.0,
+      152.0
+     ],
+     [
+      -65933.5,
+      52863.0,
+      152.0
+     ],
+     [
+      -66029.0,
+      52762.0,
+      152.0
+     ],
+     [
+      -66212.0,
+      52748.0,
+      152.0
+     ],
+     [
+      -66304.0,
+      52701.5,
+      152.0
+     ],
+     [
+      -66344.0,
+      52729.0,
+      151.5
+     ],
+     [
+      -66396.5,
+      52736.5,
+      150.5
+     ],
+     [
+      -66456.0,
+      52717.0,
+      150.0
+     ],
+     [
+      -66536.5,
+      52697.0,
+      149.5
+     ],
+     [
+      -66720.0,
+      52672.0,
+      147.5
+     ],
+     [
+      -66898.0,
+      52653.5,
+      146.0
+     ],
+     [
+      -66951.0,
+      52635.5,
+      145.5
+     ],
+     [
+      -66992.5,
+      52618.5,
+      146.5
+     ],
+     [
+      -67034.5,
+      52602.0,
+      147.0
+     ],
+     [
+      -67088.0,
+      52580.0,
+      147.5
+     ],
+     [
+      -67142.0,
+      52558.0,
+      148.0
+     ],
+     [
+      -67262.0,
+      52513.5,
+      148.0
+     ],
+     [
+      -67365.5,
+      52480.0,
+      148.0
+     ],
+     [
+      -67432.0,
+      52506.5,
+      147.5
+     ],
+     [
+      -67495.5,
+      52478.0,
+      148.0
+     ],
+     [
+      -67554.0,
+      52446.0,
+      146.5
+     ],
+     [
+      -67602.0,
+      52432.5,
+      148.5
+     ],
+     [
+      -67684.0,
+      52412.0,
+      150.0
+     ],
+     [
+      -67826.0,
+      52380.0,
+      152.0
+     ],
+     [
+      -67939.0,
+      52404.0,
+      152.0
+     ],
+     [
+      -68018.5,
+      52436.5,
+      151.5
+     ],
+     [
+      -68061.0,
+      52428.0,
+      152.5
+     ],
+     [
+      -68195.0,
+      52202.0,
+      160.5
+     ],
+     [
+      -68336.0,
+      52088.0,
+      168.0
+     ],
+     [
+      -68468.0,
+      52036.0,
+      172.2
+     ]
+    ],
+    "width": 128.0,
+    "style": "path",
+    "from": "helstrom.PJAB81V6GANARBBQNZ6H23Y39G",
+    "to": "The Hist Road",
+    "laid": "routed over the built walking mesh (the source's own, carried and welded by the build) from the door's landing to the city tree's plaza: the source's walks could not be carried, its mesh being unlinked patches; cut back to its spur onto The Hist Road (owner #108)"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 35,
+   "stroke": 27,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "path.edit",
+   "path": {
+    "id": "helstrom.KXMSFPTY4DWYZR3EDJKWFQYEM7",
+    "kind": "path",
+    "points": [
+     [
+      -65517.8,
+      54679.0,
+      144.0
+     ],
+     [
+      -65137.0,
+      54681.0,
+      144.0
+     ],
+     [
+      -65124.0,
+      54686.0,
+      144.0
+     ],
+     [
+      -65107.0,
+      54623.5,
+      144.0
+     ],
+     [
+      -65102.5,
+      54623.5,
+      144.0
+     ],
+     [
+      -65062.5,
+      54636.5,
+      144.0
+     ],
+     [
+      -65058.5,
+      54621.5,
+      144.0
+     ],
+     [
+      -65056.5,
+      54615.5,
+      144.0
+     ],
+     [
+      -65056.5,
+      54599.5,
+      144.0
+     ],
+     [
+      -65054.5,
+      54592.0,
+      166.5
+     ],
+     [
+      -65050.5,
+      54576.0,
+      144.0
+     ],
+     [
+      -65050.5,
+      54556.5,
+      144.0
+     ],
+     [
+      -65050.5,
+      54581.0,
+      144.0
+     ],
+     [
+      -65036.5,
+      54581.0,
+      144.0
+     ],
+     [
+      -65027.0,
+      54581.0,
+      144.0
+     ],
+     [
+      -65008.0,
+      54581.0,
+      144.0
+     ],
+     [
+      -64975.5,
+      54581.0,
+      149.5
+     ],
+     [
+      -64952.0,
+      54581.0,
+      156.0
+     ],
+     [
+      -64961.0,
+      54581.0,
+      160.0
+     ],
+     [
+      -64970.5,
+      54581.0,
+      164.5
+     ],
+     [
+      -64933.5,
+      54581.0,
+      188.0
+     ],
+     [
+      -64931.5,
+      54581.0,
+      189.0
+     ],
+     [
+      -64922.0,
+      54581.0,
+      194.5
+     ],
+     [
+      -64908.5,
+      53921.0,
+      202.5
+     ],
+     [
+      -64907.0,
+      53921.0,
+      203.5
+     ],
+     [
+      -64904.0,
+      53921.0,
+      203.5
+     ],
+     [
+      -64902.0,
+      53921.0,
+      202.5
+     ],
+     [
+      -64907.5,
+      53921.0,
+      197.0
+     ],
+     [
+      -64897.5,
+      53921.0,
+      191.0
+     ],
+     [
+      -64902.0,
+      53921.0,
+      186.5
+     ],
+     [
+      -64915.5,
+      53921.0,
+      178.5
+     ],
+     [
+      -64927.7,
+      53902.8,
+      171.0
+     ],
+     [
+      -64911.5,
+      53879.0,
+      167.5
+     ],
+     [
+      -64919.0,
+      53795.0,
+      159.5
+     ],
+     [
+      -64912.5,
+      53779.5,
+      157.0
+     ],
+     [
+      -64905.5,
+      53725.0,
+      154.0
+     ],
+     [
+      -65013.0,
+      53614.0,
+      158.0
+     ],
+     [
+      -65153.5,
+      53530.5,
+      170.0
+     ],
+     [
+      -65159.0,
+      53484.5,
+      179.5
+     ],
+     [
+      -65176.0,
+      53443.0,
+      190.5
+     ],
+     [
+      -65267.0,
+      53340.0,
+      171.0
+     ],
+     [
+      -65269.0,
+      53335.5,
+      172.0
+     ],
+     [
+      -65276.5,
+      53317.5,
+      147.5
+     ],
+     [
+      -65343.8,
+      53242.7,
+      149.0
+     ],
+     [
+      -65435.0,
+      53162.5,
+      150.5
+     ],
+     [
+      -65516.0,
+      53106.0,
+      152.0
+     ],
+     [
+      -65524.0,
+      53088.0,
+      152.0
+     ],
+     [
+      -65539.2,
+      53063.0,
+      152.0
+     ],
+     [
+      -65557.5,
+      53026.5,
+      152.0
+     ],
+     [
+      -65557.5,
+      53006.0,
+      152.0
+     ],
+     [
+      -65615.5,
+      52941.0,
+      152.0
+     ],
+     [
+      -65711.5,
+      52834.5,
+      152.0
+     ],
+     [
+      -65743.0,
+      52799.5,
+      152.0
+     ],
+     [
+      -65780.5,
+      52759.0,
+      152.0
+     ],
+     [
+      -65806.0,
+      52749.5,
+      152.0
+     ],
+     [
+      -65835.0,
+      52733.5,
+      152.0
+     ],
+     [
+      -65959.0,
+      52662.0,
+      152.0
+     ],
+     [
+      -65956.5,
+      52583.5,
+      152.0
+     ],
+     [
+      -65972.5,
+      52590.0,
+      152.0
+     ],
+     [
+      -66017.0,
+      52587.5,
+      152.0
+     ],
+     [
+      -66035.0,
+      52595.0,
+      152.0
+     ],
+     [
+      -66171.5,
+      52651.5,
+      152.0
+     ],
+     [
+      -66194.0,
+      52661.0,
+      152.0
+     ],
+     [
+      -66309.0,
+      52675.0,
+      152.0
+     ],
+     [
+      -66320.5,
+      52679.5,
+      152.0
+     ],
+     [
+      -66342.5,
+      52675.0,
+      152.0
+     ],
+     [
+      -66359.0,
+      52661.5,
+      152.0
+     ],
+     [
+      -66383.5,
+      52634.5,
+      152.0
+     ],
+     [
+      -66414.0,
+      52610.0,
+      152.0
+     ],
+     [
+      -66427.0,
+      52596.0,
+      152.0
+     ],
+     [
+      -66436.0,
+      52589.0,
+      152.0
+     ],
+     [
+      -66454.0,
+      52569.0,
+      152.0
+     ],
+     [
+      -66479.5,
+      52548.5,
+      152.0
+     ],
+     [
+      -66493.0,
+      52534.0,
+      152.0
+     ],
+     [
+      -66516.0,
+      52512.5,
+      152.0
+     ],
+     [
+      -66513.0,
+      52493.0,
+      152.0
+     ],
+     [
+      -66544.0,
+      52480.0,
+      152.0
+     ],
+     [
+      -66639.5,
+      52379.5,
+      153.0
+     ],
+     [
+      -66715.0,
+      52379.5,
+      153.0
+     ],
+     [
+      -66760.0,
+      52416.0,
+      152.0
+     ],
+     [
+      -66803.5,
+      52401.5,
+      153.0
+     ],
+     [
+      -66939.5,
+      52401.5,
+      157.0
+     ],
+     [
+      -67061.0,
+      52437.5,
+      157.5
+     ],
+     [
+      -67128.0,
+      52421.0,
+      157.0
+     ],
+     [
+      -67236.0,
+      52473.0,
+      153.5
+     ],
+     [
+      -67311.5,
+      52459.5,
+      152.5
+     ],
+     [
+      -67357.5,
+      52452.0,
+      151.5
+     ],
+     [
+      -67362.0,
+      52457.0,
+      151.5
+     ],
+     [
+      -67396.0,
+      52455.0,
+      151.0
+     ],
+     [
+      -67446.5,
+      52497.5,
+      149.0
+     ],
+     [
+      -67479.0,
+      52497.0,
+      149.0
+     ],
+     [
+      -67501.5,
+      52475.5,
+      150.0
+     ],
+     [
+      -67533.5,
+      52451.5,
+      149.5
+     ],
+     [
+      -67552.0,
+      52446.5,
+      148.5
+     ],
+     [
+      -67561.0,
+      52443.5,
+      148.5
+     ],
+     [
+      -67588.0,
+      52436.0,
+      149.0
+     ],
+     [
+      -67643.0,
+      52422.0,
+      150.0
+     ],
+     [
+      -67779.0,
+      52390.0,
+      152.0
+     ],
+     [
+      -67800.5,
+      52385.0,
+      151.5
+     ],
+     [
+      -67806.5,
+      52383.5,
+      151.5
+     ],
+     [
+      -67811.5,
+      52382.0,
+      151.0
+     ],
+     [
+      -67820.0,
+      52380.0,
+      151.5
+     ],
+     [
+      -67852.0,
+      52380.0,
+      152.5
+     ],
+     [
+      -67904.0,
+      52396.0,
+      154.0
+     ],
+     [
+      -68037.5,
+      52407.5,
+      158.0
+     ],
+     [
+      -67901.5,
+      52219.5,
+      159.0
+     ],
+     [
+      -68058.0,
+      52233.5,
+      164.0
+     ],
+     [
+      -68250.0,
+      52113.5,
+      168.0
+     ],
+     [
+      -68370.0,
+      52113.5,
+      168.0
+     ],
+     [
+      -68378.0,
+      52097.5,
+      168.0
+     ],
+     [
+      -68491.0,
+      52066.9,
+      174.2
+     ]
+    ],
+    "width": 128.0,
+    "style": "path",
+    "from": "helstrom.VE03RAVKW4J54PQPFH4YHB5KVW",
+    "to": "The Hist Road",
+    "laid": "routed over the built walking mesh (the source's own, carried and welded by the build) from the door's landing to the city tree's plaza: the source's walks could not be carried, its mesh being unlinked patches; cut back to its spur onto The Hist Road (owner #108)"
+   },
+   "before": {
+    "id": "helstrom.KXMSFPTY4DWYZR3EDJKWFQYEM7",
+    "kind": "path",
+    "points": [
+     [
+      -65517.8,
+      54679.0,
+      144.0
+     ],
+     [
+      -65137.0,
+      54681.0,
+      144.0
+     ],
+     [
+      -65124.0,
+      54686.0,
+      144.0
+     ],
+     [
+      -65107.0,
+      54623.5,
+      144.0
+     ],
+     [
+      -65102.5,
+      54623.5,
+      144.0
+     ],
+     [
+      -65062.5,
+      54636.5,
+      144.0
+     ],
+     [
+      -65058.5,
+      54621.5,
+      144.0
+     ],
+     [
+      -65056.5,
+      54615.5,
+      144.0
+     ],
+     [
+      -65056.5,
+      54599.5,
+      144.0
+     ],
+     [
+      -65054.5,
+      54592.0,
+      166.5
+     ],
+     [
+      -65050.5,
+      54576.0,
+      144.0
+     ],
+     [
+      -65050.5,
+      54556.5,
+      144.0
+     ],
+     [
+      -65050.5,
+      54528.0,
+      144.0
+     ],
+     [
+      -65036.5,
+      54476.5,
+      144.0
+     ],
+     [
+      -65027.0,
+      54467.0,
+      144.0
+     ],
+     [
+      -65008.0,
+      54421.0,
+      144.0
+     ],
+     [
+      -64975.5,
+      54432.5,
+      149.5
+     ],
+     [
+      -64952.0,
+      54443.5,
+      156.0
+     ],
+     [
+      -64961.0,
+      54421.0,
+      160.0
+     ],
+     [
+      -64970.5,
+      54398.5,
+      164.5
+     ],
+     [
+      -64933.5,
+      54299.0,
+      188.0
+     ],
+     [
+      -64931.5,
+      54294.5,
+      189.0
+     ],
+     [
+      -64922.0,
+      54271.5,
+      194.5
+     ],
+     [
+      -64908.5,
+      54238.5,
+      202.5
+     ],
+     [
+      -64907.0,
+      54234.5,
+      203.5
+     ],
+     [
+      -64904.0,
+      54227.5,
+      203.5
+     ],
+     [
+      -64902.0,
+      54222.5,
+      202.5
+     ],
+     [
+      -64907.5,
+      54161.0,
+      197.0
+     ],
+     [
+      -64897.5,
+      54118.0,
+      191.0
+     ],
+     [
+      -64902.0,
+      54070.0,
+      186.5
+     ],
+     [
+      -64915.5,
+      53978.0,
+      178.5
+     ],
+     [
+      -64908.5,
+      53916.0,
+      171.0
+     ],
+     [
+      -64911.5,
+      53879.0,
+      167.5
+     ],
+     [
+      -64919.0,
+      53795.0,
+      159.5
+     ],
+     [
+      -64912.5,
+      53779.5,
+      157.0
+     ],
+     [
+      -64905.5,
+      53725.0,
+      154.0
+     ],
+     [
+      -65013.0,
+      53614.0,
+      158.0
+     ],
+     [
+      -65153.5,
+      53530.5,
+      170.0
+     ],
+     [
+      -65159.0,
+      53484.5,
+      179.5
+     ],
+     [
+      -65176.0,
+      53443.0,
+      190.5
+     ],
+     [
+      -65267.0,
+      53340.0,
+      171.0
+     ],
+     [
+      -65269.0,
+      53335.5,
+      172.0
+     ],
+     [
+      -65276.5,
+      53317.5,
+      147.5
+     ],
+     [
+      -65343.8,
+      53242.7,
+      149.0
+     ],
+     [
+      -65435.0,
+      53162.5,
+      150.5
+     ],
+     [
+      -65516.0,
+      53106.0,
+      152.0
+     ],
+     [
+      -65524.0,
+      53088.0,
+      152.0
+     ],
+     [
+      -65539.2,
+      53063.0,
+      152.0
+     ],
+     [
+      -65557.5,
+      53026.5,
+      152.0
+     ],
+     [
+      -65557.5,
+      53006.0,
+      152.0
+     ],
+     [
+      -65615.5,
+      52941.0,
+      152.0
+     ],
+     [
+      -65711.5,
+      52834.5,
+      152.0
+     ],
+     [
+      -65743.0,
+      52799.5,
+      152.0
+     ],
+     [
+      -65780.5,
+      52759.0,
+      152.0
+     ],
+     [
+      -65806.0,
+      52749.5,
+      152.0
+     ],
+     [
+      -65835.0,
+      52733.5,
+      152.0
+     ],
+     [
+      -65959.0,
+      52662.0,
+      152.0
+     ],
+     [
+      -65956.5,
+      52583.5,
+      152.0
+     ],
+     [
+      -65972.5,
+      52590.0,
+      152.0
+     ],
+     [
+      -66017.0,
+      52587.5,
+      152.0
+     ],
+     [
+      -66035.0,
+      52595.0,
+      152.0
+     ],
+     [
+      -66171.5,
+      52651.5,
+      152.0
+     ],
+     [
+      -66194.0,
+      52661.0,
+      152.0
+     ],
+     [
+      -66309.0,
+      52675.0,
+      152.0
+     ],
+     [
+      -66320.5,
+      52679.5,
+      152.0
+     ],
+     [
+      -66342.5,
+      52675.0,
+      152.0
+     ],
+     [
+      -66359.0,
+      52661.5,
+      152.0
+     ],
+     [
+      -66383.5,
+      52634.5,
+      152.0
+     ],
+     [
+      -66414.0,
+      52610.0,
+      152.0
+     ],
+     [
+      -66427.0,
+      52596.0,
+      152.0
+     ],
+     [
+      -66436.0,
+      52589.0,
+      152.0
+     ],
+     [
+      -66454.0,
+      52569.0,
+      152.0
+     ],
+     [
+      -66479.5,
+      52548.5,
+      152.0
+     ],
+     [
+      -66493.0,
+      52534.0,
+      152.0
+     ],
+     [
+      -66516.0,
+      52512.5,
+      152.0
+     ],
+     [
+      -66513.0,
+      52493.0,
+      152.0
+     ],
+     [
+      -66544.0,
+      52480.0,
+      152.0
+     ],
+     [
+      -66639.5,
+      52379.5,
+      153.0
+     ],
+     [
+      -66715.0,
+      52379.5,
+      153.0
+     ],
+     [
+      -66760.0,
+      52416.0,
+      152.0
+     ],
+     [
+      -66803.5,
+      52401.5,
+      153.0
+     ],
+     [
+      -66939.5,
+      52401.5,
+      157.0
+     ],
+     [
+      -67061.0,
+      52437.5,
+      157.5
+     ],
+     [
+      -67128.0,
+      52421.0,
+      157.0
+     ],
+     [
+      -67236.0,
+      52473.0,
+      153.5
+     ],
+     [
+      -67311.5,
+      52459.5,
+      152.5
+     ],
+     [
+      -67357.5,
+      52452.0,
+      151.5
+     ],
+     [
+      -67362.0,
+      52457.0,
+      151.5
+     ],
+     [
+      -67396.0,
+      52455.0,
+      151.0
+     ],
+     [
+      -67446.5,
+      52497.5,
+      149.0
+     ],
+     [
+      -67479.0,
+      52497.0,
+      149.0
+     ],
+     [
+      -67501.5,
+      52475.5,
+      150.0
+     ],
+     [
+      -67533.5,
+      52451.5,
+      149.5
+     ],
+     [
+      -67552.0,
+      52446.5,
+      148.5
+     ],
+     [
+      -67561.0,
+      52443.5,
+      148.5
+     ],
+     [
+      -67588.0,
+      52436.0,
+      149.0
+     ],
+     [
+      -67643.0,
+      52422.0,
+      150.0
+     ],
+     [
+      -67779.0,
+      52390.0,
+      152.0
+     ],
+     [
+      -67800.5,
+      52385.0,
+      151.5
+     ],
+     [
+      -67806.5,
+      52383.5,
+      151.5
+     ],
+     [
+      -67811.5,
+      52382.0,
+      151.0
+     ],
+     [
+      -67820.0,
+      52380.0,
+      151.5
+     ],
+     [
+      -67852.0,
+      52380.0,
+      152.5
+     ],
+     [
+      -67904.0,
+      52396.0,
+      154.0
+     ],
+     [
+      -68037.5,
+      52407.5,
+      158.0
+     ],
+     [
+      -67901.5,
+      52219.5,
+      159.0
+     ],
+     [
+      -68058.0,
+      52233.5,
+      164.0
+     ],
+     [
+      -68250.0,
+      52113.5,
+      168.0
+     ],
+     [
+      -68370.0,
+      52113.5,
+      168.0
+     ],
+     [
+      -68378.0,
+      52097.5,
+      168.0
+     ],
+     [
+      -68491.0,
+      52066.9,
+      174.2
+     ]
+    ],
+    "width": 128.0,
+    "style": "path",
+    "from": "helstrom.VE03RAVKW4J54PQPFH4YHB5KVW",
+    "to": "The Hist Road",
+    "laid": "routed over the built walking mesh (the source's own, carried and welded by the build) from the door's landing to the city tree's plaza: the source's walks could not be carried, its mesh being unlinked patches; cut back to its spur onto The Hist Road (owner #108)"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 36,
+   "stroke": 27,
+   "at": "2026-12-03T02:09:12Z"
+  },
+  {
+   "op": "path.edit",
+   "path": {
+    "id": "helstrom.YXTF51QTDRH9QKY3B1CTDKT8V5",
+    "kind": "path",
+    "points": [
+     [
+      -64948.0,
+      54255.0,
+      196.7
+     ],
+     [
+      -65077.5,
+      54229.0,
+      197.5
+     ],
+     [
+      -65088.5,
+      54218.0,
+      200.0
+     ],
+     [
+      -65062.0,
+      54115.5,
+      195.5
+     ],
+     [
+      -65152.5,
+      54025.0,
+      188.5
+     ],
+     [
+      -65049.0,
+      54055.0,
+      190.0
+     ],
+     [
+      -65053.5,
+      54007.0,
+      185.5
+     ],
+     [
+      -64932.0,
+      53973.0,
+      180.5
+     ],
+     [
+      -64911.5,
+      53879.0,
+      167.5
+     ],
+     [
+      -64919.0,
+      53795.0,
+      159.5
+     ],
+     [
+      -64912.5,
+      53779.5,
+      157.0
+     ],
+     [
+      -64905.5,
+      53725.0,
+      154.0
+     ],
+     [
+      -65013.0,
+      53614.0,
+      158.0
+     ],
+     [
+      -65153.5,
+      53530.5,
+      170.0
+     ],
+     [
+      -65159.0,
+      53484.5,
+      179.5
+     ],
+     [
+      -65176.0,
+      53443.0,
+      190.5
+     ],
+     [
+      -65267.0,
+      53340.0,
+      171.0
+     ],
+     [
+      -65269.0,
+      53335.5,
+      172.0
+     ],
+     [
+      -65276.5,
+      53317.5,
+      147.5
+     ],
+     [
+      -65343.8,
+      53242.7,
+      149.0
+     ],
+     [
+      -65435.0,
+      53162.5,
+      150.5
+     ],
+     [
+      -65516.0,
+      53106.0,
+      152.0
+     ],
+     [
+      -65524.0,
+      53088.0,
+      152.0
+     ],
+     [
+      -65539.2,
+      53063.0,
+      152.0
+     ],
+     [
+      -65557.5,
+      53026.5,
+      152.0
+     ],
+     [
+      -65557.5,
+      53006.0,
+      152.0
+     ],
+     [
+      -65615.5,
+      52941.0,
+      152.0
+     ],
+     [
+      -65711.5,
+      52834.5,
+      152.0
+     ],
+     [
+      -65743.0,
+      52799.5,
+      152.0
+     ],
+     [
+      -65780.5,
+      52759.0,
+      152.0
+     ],
+     [
+      -65806.0,
+      52749.5,
+      152.0
+     ],
+     [
+      -65835.0,
+      52733.5,
+      152.0
+     ],
+     [
+      -65959.0,
+      52662.0,
+      152.0
+     ],
+     [
+      -65956.5,
+      52583.5,
+      152.0
+     ],
+     [
+      -65972.5,
+      52590.0,
+      152.0
+     ],
+     [
+      -66017.0,
+      52587.5,
+      152.0
+     ],
+     [
+      -66035.0,
+      52595.0,
+      152.0
+     ],
+     [
+      -66171.5,
+      52651.5,
+      152.0
+     ],
+     [
+      -66194.0,
+      52661.0,
+      152.0
+     ],
+     [
+      -66309.0,
+      52675.0,
+      152.0
+     ],
+     [
+      -66320.5,
+      52679.5,
+      152.0
+     ],
+     [
+      -66342.5,
+      52675.0,
+      152.0
+     ],
+     [
+      -66359.0,
+      52661.5,
+      152.0
+     ],
+     [
+      -66383.5,
+      52634.5,
+      152.0
+     ],
+     [
+      -66414.0,
+      52610.0,
+      152.0
+     ],
+     [
+      -66427.0,
+      52596.0,
+      152.0
+     ],
+     [
+      -66436.0,
+      52589.0,
+      152.0
+     ],
+     [
+      -66454.0,
+      52569.0,
+      152.0
+     ],
+     [
+      -66479.5,
+      52548.5,
+      152.0
+     ],
+     [
+      -66493.0,
+      52534.0,
+      152.0
+     ],
+     [
+      -66516.0,
+      52512.5,
+      152.0
+     ],
+     [
+      -66513.0,
+      52493.0,
+      152.0
+     ],
+     [
+      -66544.0,
+      52480.0,
+      152.0
+     ],
+     [
+      -66639.5,
+      52379.5,
+      153.0
+     ],
+     [
+      -66715.0,
+      52379.5,
+      153.0
+     ],
+     [
+      -66760.0,
+      52416.0,
+      152.0
+     ],
+     [
+      -66803.5,
+      52401.5,
+      153.0
+     ],
+     [
+      -66939.5,
+      52401.5,
+      157.0
+     ],
+     [
+      -67061.0,
+      52437.5,
+      157.5
+     ],
+     [
+      -67128.0,
+      52421.0,
+      157.0
+     ],
+     [
+      -67236.0,
+      52473.0,
+      153.5
+     ],
+     [
+      -67311.5,
+      52459.5,
+      152.5
+     ],
+     [
+      -67357.5,
+      52452.0,
+      151.5
+     ],
+     [
+      -67362.0,
+      52457.0,
+      151.5
+     ],
+     [
+      -67396.0,
+      52455.0,
+      151.0
+     ],
+     [
+      -67446.5,
+      52497.5,
+      149.0
+     ],
+     [
+      -67479.0,
+      52497.0,
+      149.0
+     ],
+     [
+      -67501.5,
+      52475.5,
+      150.0
+     ],
+     [
+      -67533.5,
+      52451.5,
+      149.5
+     ],
+     [
+      -67552.0,
+      52446.5,
+      148.5
+     ],
+     [
+      -67561.0,
+      52443.5,
+      148.5
+     ],
+     [
+      -67588.0,
+      52436.0,
+      149.0
+     ],
+     [
+      -67643.0,
+      52422.0,
+      150.0
+     ],
+     [
+      -67779.0,
+      52390.0,
+      152.0
+     ],
+     [
+      -67800.5,
+      52385.0,
+      151.5
+     ],
+     [
+      -67806.5,
+      52383.5,
+      151.5
+     ],
+     [
+      -67811.5,
+      52382.0,
+      151.0
+     ],
+     [
+      -67820.0,
+      52380.0,
+      151.5
+     ],
+     [
+      -67852.0,
+      52380.0,
+      152.5
+     ],
+     [
+      -67904.0,
+      52396.0,
+      154.0
+     ],
+     [
+      -68037.5,
+      52407.5,
+      158.0
+     ],
+     [
+      -67901.5,
+      52219.5,
+      159.0
+     ],
+     [
+      -68058.0,
+      52233.5,
+      164.0
+     ],
+     [
+      -68250.0,
+      52113.5,
+      168.0
+     ],
+     [
+      -68370.0,
+      52113.5,
+      168.0
+     ],
+     [
+      -68378.0,
+      52097.5,
+      168.0
+     ],
+     [
+      -68491.0,
+      52066.9,
+      174.2
+     ]
+    ],
+    "width": 128.0,
+    "style": "path",
+    "from": "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK",
+    "to": "The Hist Road",
+    "laid": "routed over the built walking mesh (the source's own, carried and welded by the build) from the door's landing to the city tree's plaza: the source's walks could not be carried, its mesh being unlinked patches; cut back to its spur onto The Hist Road (owner #108)"
+   },
+   "before": {
+    "id": "helstrom.YXTF51QTDRH9QKY3B1CTDKT8V5",
+    "kind": "path",
+    "points": [
+     [
+      -64948.0,
+      54255.0,
+      196.7
+     ],
+     [
+      -65077.5,
+      54229.0,
+      197.5
+     ],
+     [
+      -65088.5,
+      54218.0,
+      200.0
+     ],
+     [
+      -65062.0,
+      54115.5,
+      195.5
+     ],
+     [
+      -65152.5,
+      54025.0,
+      188.5
+     ],
+     [
+      -65049.0,
+      54055.0,
+      190.0
+     ],
+     [
+      -65053.5,
+      54007.0,
+      185.5
+     ],
+     [
+      -64932.0,
+      53973.0,
+      180.5
+     ],
+     [
+      -64911.5,
+      53879.0,
+      167.5
+     ],
+     [
+      -64919.0,
+      53795.0,
+      159.5
+     ],
+     [
+      -64912.5,
+      53779.5,
+      157.0
+     ],
+     [
+      -64905.5,
+      53725.0,
+      154.0
+     ],
+     [
+      -65013.0,
+      53614.0,
+      158.0
+     ],
+     [
+      -65153.5,
+      53530.5,
+      170.0
+     ],
+     [
+      -65159.0,
+      53484.5,
+      179.5
+     ],
+     [
+      -65176.0,
+      53443.0,
+      190.5
+     ],
+     [
+      -65267.0,
+      53340.0,
+      171.0
+     ],
+     [
+      -65269.0,
+      53335.5,
+      172.0
+     ],
+     [
+      -65276.5,
+      53317.5,
+      147.5
+     ],
+     [
+      -65343.8,
+      53242.7,
+      149.0
+     ],
+     [
+      -65435.0,
+      53162.5,
+      150.5
+     ],
+     [
+      -65516.0,
+      53106.0,
+      152.0
+     ],
+     [
+      -65524.0,
+      53088.0,
+      152.0
+     ],
+     [
+      -65539.2,
+      53063.0,
+      152.0
+     ],
+     [
+      -65557.5,
+      53026.5,
+      152.0
+     ],
+     [
+      -65557.5,
+      53006.0,
+      152.0
+     ],
+     [
+      -65615.5,
+      52941.0,
+      152.0
+     ],
+     [
+      -65711.5,
+      52834.5,
+      152.0
+     ],
+     [
+      -65743.0,
+      52799.5,
+      152.0
+     ],
+     [
+      -65780.5,
+      52759.0,
+      152.0
+     ],
+     [
+      -65806.0,
+      52749.5,
+      152.0
+     ],
+     [
+      -65835.0,
+      52733.5,
+      152.0
+     ],
+     [
+      -65959.0,
+      52662.0,
+      152.0
+     ],
+     [
+      -65956.5,
+      52583.5,
+      152.0
+     ],
+     [
+      -65972.5,
+      52590.0,
+      152.0
+     ],
+     [
+      -66017.0,
+      52587.5,
+      152.0
+     ],
+     [
+      -66035.0,
+      52595.0,
+      152.0
+     ],
+     [
+      -66171.5,
+      52651.5,
+      152.0
+     ],
+     [
+      -66194.0,
+      52661.0,
+      152.0
+     ],
+     [
+      -66309.0,
+      52675.0,
+      152.0
+     ],
+     [
+      -66320.5,
+      52679.5,
+      152.0
+     ],
+     [
+      -66342.5,
+      52675.0,
+      152.0
+     ],
+     [
+      -66359.0,
+      52661.5,
+      152.0
+     ],
+     [
+      -66383.5,
+      52634.5,
+      152.0
+     ],
+     [
+      -66414.0,
+      52610.0,
+      152.0
+     ],
+     [
+      -66427.0,
+      52596.0,
+      152.0
+     ],
+     [
+      -66436.0,
+      52589.0,
+      152.0
+     ],
+     [
+      -66454.0,
+      52569.0,
+      152.0
+     ],
+     [
+      -66479.5,
+      52548.5,
+      152.0
+     ],
+     [
+      -66493.0,
+      52534.0,
+      152.0
+     ],
+     [
+      -66516.0,
+      52512.5,
+      152.0
+     ],
+     [
+      -66513.0,
+      52493.0,
+      152.0
+     ],
+     [
+      -66544.0,
+      52480.0,
+      152.0
+     ],
+     [
+      -66639.5,
+      52379.5,
+      153.0
+     ],
+     [
+      -66715.0,
+      52379.5,
+      153.0
+     ],
+     [
+      -66760.0,
+      52416.0,
+      152.0
+     ],
+     [
+      -66803.5,
+      52401.5,
+      153.0
+     ],
+     [
+      -66939.5,
+      52401.5,
+      157.0
+     ],
+     [
+      -67061.0,
+      52437.5,
+      157.5
+     ],
+     [
+      -67128.0,
+      52421.0,
+      157.0
+     ],
+     [
+      -67236.0,
+      52473.0,
+      153.5
+     ],
+     [
+      -67311.5,
+      52459.5,
+      152.5
+     ],
+     [
+      -67357.5,
+      52452.0,
+      151.5
+     ],
+     [
+      -67362.0,
+      52457.0,
+      151.5
+     ],
+     [
+      -67396.0,
+      52455.0,
+      151.0
+     ],
+     [
+      -67446.5,
+      52497.5,
+      149.0
+     ],
+     [
+      -67479.0,
+      52497.0,
+      149.0
+     ],
+     [
+      -67501.5,
+      52475.5,
+      150.0
+     ],
+     [
+      -67533.5,
+      52451.5,
+      149.5
+     ],
+     [
+      -67552.0,
+      52446.5,
+      148.5
+     ],
+     [
+      -67561.0,
+      52443.5,
+      148.5
+     ],
+     [
+      -67588.0,
+      52436.0,
+      149.0
+     ],
+     [
+      -67643.0,
+      52422.0,
+      150.0
+     ],
+     [
+      -67779.0,
+      52390.0,
+      152.0
+     ],
+     [
+      -67800.5,
+      52385.0,
+      151.5
+     ],
+     [
+      -67806.5,
+      52383.5,
+      151.5
+     ],
+     [
+      -67811.5,
+      52382.0,
+      151.0
+     ],
+     [
+      -67820.0,
+      52380.0,
+      151.5
+     ],
+     [
+      -67852.0,
+      52380.0,
+      152.5
+     ],
+     [
+      -67904.0,
+      52396.0,
+      154.0
+     ],
+     [
+      -68037.5,
+      52407.5,
+      158.0
+     ],
+     [
+      -67901.5,
+      52219.5,
+      159.0
+     ],
+     [
+      -68058.0,
+      52233.5,
+      164.0
+     ],
+     [
+      -68250.0,
+      52113.5,
+      168.0
+     ],
+     [
+      -68370.0,
+      52113.5,
+      168.0
+     ],
+     [
+      -68378.0,
+      52097.5,
+      168.0
+     ],
+     [
+      -68491.0,
+      52066.9,
+      174.2
+     ]
+    ],
+    "width": 128.0,
+    "style": "path",
+    "from": "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK",
+    "to": "The Hist Road",
+    "laid": "routed over the built walking mesh (the source's own, carried and welded by the build) from the door's landing to the city tree's plaza: the source's walks could not be carried, its mesh being unlinked patches; cut back to its spur onto The Hist Road (owner #108)"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 37,
+   "stroke": 27,
+   "at": "2026-12-03T02:09:12Z"
+  }
+ ]
+}
