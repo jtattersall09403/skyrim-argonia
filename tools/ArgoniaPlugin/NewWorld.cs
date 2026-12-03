@@ -22,7 +22,7 @@ static class NewWorld
 {
     const SkyrimRelease Rel = SkyrimRelease.SkyrimSE;
     const int V = 33, CELL = 4096;
-    const string Esm = "ArgoniaNewWorld.esm", WorldEdid = "ArgoniaBlackMarsh", WorldName = "Black Marsh (Argonia)";
+    const string Esm = "ArgoniaNewWorld.esm", WorldEdid = "ArgoniaBlackMarsh", WorldName = "Argonia";
     const string StartCell = "ArgoniaNWStart", StartMarker = "ArgoniaNWStartMarker";
     static readonly FormKey XMarkerHeading = FormKey.Factory("000034:Skyrim.esm");
     static readonly Quadrant[] Quads = { Quadrant.BottomLeft, Quadrant.BottomRight, Quadrant.TopLeft, Quadrant.TopRight };
