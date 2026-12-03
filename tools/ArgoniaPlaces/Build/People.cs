@@ -95,6 +95,32 @@ static class People
         topic.Responses.Insert(0, info);
     }
 
+    /// A templated package's "Unlock On Arrival": its inputs carry no names (the template holds them), so the input is
+    /// found by the template's name for its key and read in the package's own data. Null when it has no such input.
+    public static bool? UnlockOnArrival(IPackageGetter p, Mutagen.Bethesda.Plugins.Cache.ILinkCache cache)
+    {
+        var names = p.Data.Where(kv => !string.IsNullOrEmpty(kv.Value.Name)).ToDictionary(kv => kv.Key, kv => kv.Value.Name!);
+        if (!p.PackageTemplate.IsNull && cache.TryResolve<IPackageGetter>(p.PackageTemplate.FormKey, out var tpl))
+            foreach (var (key, d) in tpl.Data) if (!string.IsNullOrEmpty(d.Name)) names.TryAdd(key, d.Name!);
+        bool? got = null;
+        foreach (var (key, d) in p.Data)
+            if (d is IPackageDataBoolGetter b && names.TryGetValue(key, out var n) && n.Contains("Unlock", StringComparison.OrdinalIgnoreCase))
+                got = (got ?? false) || b.Data;
+        return got;
+    }
+
+    /// unlockread <plugin> <key...>: each package's Unlock On Arrival as the read-back reads it (the tests read vanilla's).
+    public static int UnlockRead(string plugin, string[] keys)
+    {
+        var mod = C.Open(plugin);
+        foreach (var k in keys)
+        {
+            var p = mod.Packages.RecordCache.TryGetValue(C.Fk(k), out var own) ? own : Cache.Resolve<IPackageGetter>(C.Fk(k));
+            Console.WriteLine($"{k} {p.EditorID} unlock_on_arrival={UnlockOnArrival(p, Cache)?.ToString().ToLowerInvariant() ?? "none"}");
+        }
+        return 0;
+    }
+
     public static void Build(Write.Ctx ctx, string pid, JsonElement people, Dictionary<string, PlacedObject> refs, Dictionary<string, Cell> interiors)
     {
         var mod = ctx.Mod;
