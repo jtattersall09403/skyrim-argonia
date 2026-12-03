@@ -18,15 +18,15 @@ The plan of the city, one line each: what runs where and why. Laid by hand on th
 ## Ways in (each marked on the street's line by a carved totem and a Xanmeer banner either side, and a lamp post)
 
 - **Xanmeer Way**: road 266 from Gaxu-Reet and the north, where it reaches the city under the old Xanmeer.
-- **South Way**: road 266 from Hutan-Ketu, where the main street turns east for the Hist Square.
+- **South Gate**: road 266 from Hutan-Ketu, where the main street turns east for the Hist Square.
 - **The road hub**: roads 264, 265 and 271 meet at Helstrom's node; the East Causeway starts there.
 - **The Landing** (boats) and **the root landing** (rootworm) at the Hist Square, as built.
 
 ## Streets
 
-- **The West Road** (main street): the world road itself from the Xanmeer Way to the South Way, as Skyrim's towns
+- **The West Road** (main street): the world road itself from the Xanmeer Way to the South Gate, as Skyrim's towns
   take theirs; painted by the world, so not again. The houses that stood on its bed moved off it to front it.
-- **The Hist Road** (main street, painted street): from the South Way east to the Hist Square, so the main street ends
+- **The Hist Road** (main street, painted street): from the South Gate east to the Hist Square, so the main street ends
   at the city's centre.
 - **Market Street** (second street, narrower, painted as a lane): the walks' own trunk from the Xanmeer past the
   Market Cave Square to the Hist Road, kept on the source's course where it climbs the terraces over the rock,
