@@ -118,7 +118,7 @@
 {"base":"ArgoniaNewWorld.esm:0023AC","pos":[-81246.2,75681.5,389.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:31778E"}
 {"base":"ArgoniaNewWorld.esm:0023AC","pos":[-77091.6,59453.8,540.7],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:583E31"}
 {"base":"ArgoniaNewWorld.esm:0023AC","pos":[-75581,58433,461.6],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:471A59"}
-{"base":"ArgoniaNewWorld.esm:0023AC","pos":[-75018.2,53805.6,457.3],"by":"agent","why":"a dead Hist gland of the world's scatter at the South Gate; the living city's gate stands under the Hist's living growth, so it is swapped for its living form","ref":"ArgoniaNewWorld.esm:472549"}
+{"base":"ArgoniaNewWorld.esm:0023AC","pos":[-75018.2,53805.6,457.3],"by":"agent","why":"a dead Hist gland of the world's scatter at the South Gate; a carried leftover at a living city's main gate, so it is switched off","ref":"ArgoniaNewWorld.esm:472549"}
 {"base":"ArgoniaNewWorld.esm:0023AC","pos":[-72099.3,54212.9,497.4],"why":"street (the world's plant where it now stands)","ref":"ArgoniaNewWorld.esm:4863B4","by":"agent"}
 {"base":"ArgoniaNewWorld.esm:0023AC","pos":[-68966,54562.3,458.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5D864E"}
 {"base":"ArgoniaNewWorld.esm:0023AC","pos":[-68856.3,52946,449.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2DD793"}
@@ -1139,7 +1139,7 @@
 {"base":"ArgoniaNewWorld.esm:00251B","pos":[-84941.1,71430.9,198.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:26A108"}
 {"base":"ArgoniaNewWorld.esm:00251B","pos":[-79339.1,62523.2,179.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:4F9B2D"}
 {"base":"ArgoniaNewWorld.esm:00251B","pos":[-77474.2,56389.2,131.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:51EE82"}
-{"base":"ArgoniaNewWorld.esm:00251B","pos":[-75056.9,54125.8,178],"by":"agent","why":"a dead Hist gland of the world's scatter at the South Gate; the living city's gate stands under the Hist's living growth, so it is swapped for its living form","ref":"ArgoniaNewWorld.esm:5504D0"}
+{"base":"ArgoniaNewWorld.esm:00251B","pos":[-75056.9,54125.8,178],"by":"agent","why":"a dead Hist gland of the world's scatter at the South Gate; a carried leftover at a living city's main gate, so it is switched off","ref":"ArgoniaNewWorld.esm:5504D0"}
 {"base":"ArgoniaNewWorld.esm:00251B","pos":[-74782.6,58640,168.9],"why":"building (the world's plant where it now stands)","ref":"ArgoniaNewWorld.esm:2BA1B8","by":"agent"}
 {"base":"ArgoniaNewWorld.esm:00251B","pos":[-70386.9,51825.5,194],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:567A47"}
 {"base":"ArgoniaNewWorld.esm:00251B","pos":[-69220.2,57483.9,136.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3B7FD5"}
