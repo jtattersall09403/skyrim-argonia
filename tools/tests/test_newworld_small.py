@@ -64,7 +64,8 @@ def test_the_stages_are_the_rebuilds_own_under_the_small_world():
     st = {s.name: s for s in small.stages(Path("/real/out/newworld"))}
     assert list(st) == ["cut", *small.STAGES]
     for s in st.values():
-        specs = [*s.reads, *s.check_reads, *s.writes, *(x for a in s.agree for x in a[:2])]
+        # adds too: a patch stage (border) re-reads the file it patched, the block's, never the province's
+        specs = [*s.reads, *s.check_reads, *s.writes, *s.adds, *(x for a in s.agree for x in a[:2])]
         assert not [x for x in specs if x.startswith("out:newworld/")], s.name
         assert not [a for c in (*s.cmds, *s.checks) for a in c if isinstance(a, str) and "out/newworld/" in a], s.name
         assert not s.proof and set(s.after) <= set(st)

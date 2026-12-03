@@ -424,7 +424,8 @@ def stages(src: Path) -> tuple:
         out.append(dataclasses.replace(
             s, cmds=tuple(cmd(c) for c in cmds), checks=tuple(cmd(c) for c in checks),
             reads=tuple(_spec(r) for r in reads),
-            check_reads=tuple(_spec(r) for r in s.check_reads), writes=tuple(_spec(w) for w in s.writes),            agree=tuple((_spec(a), _spec(b), how) for a, b, how in s.agree),
+            check_reads=tuple(_spec(r) for r in s.check_reads), writes=tuple(_spec(w) for w in s.writes),
+            adds=tuple(_spec(a) for a in s.adds),            agree=tuple((_spec(a), _spec(b), how) for a, b, how in s.agree),
             after=tuple(a for a in s.after if a in STAGES), proof=(), base=False))
     return tuple(out)
 
