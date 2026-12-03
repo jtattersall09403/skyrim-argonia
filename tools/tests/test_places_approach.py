@@ -268,3 +268,22 @@ def test_a_gate_needs_a_wall_and_a_way_with_no_wall_has_no_stockade():
     assert any("called a gate" in f for f in A.gate_faults([gate], []))
     walled = dict(gate, wall={"left": "the river", "right": "the cliff"})
     assert A.gate_faults([walled], [stub]) == []
+
+
+def test_a_quest_states_switched_off_ref_stands_in_no_line_and_the_landmark_in_any_state_never_hides_itself(tmp_path, monkeypatch):
+    """The dead Hist waiting on its ending is off at the start: it is no blocker. The sick Hist the game starts with
+    stands where the landmark's healed Hist stands: it is the landmark, not a blocker of it."""
+    import json
+    from tools.places import placemap
+    d = tmp_path / "p"
+    d.mkdir()
+    (d / "states.jsonl").write_text(json.dumps({"id": "sick", "default": True, "parents": {"p.DEAD": False, "p.HEALED": False}})
+                                    + "\n" + json.dumps({"id": "dead", "parents": {"p.DEAD": True, "p.SICK": False}}) + "\n")
+    monkeypatch.setattr(placemap, "PLACES", tmp_path)
+    hist = [1.0, 2.0, 3.0]
+    refs = [{"id": "p.HIST", "pos": hist, "enable_parent": {"ref": "p.HEALED", "flags": "0"}},
+            {"id": "p.DEADHIST", "pos": hist, "enable_parent": {"ref": "p.DEAD", "flags": "0"}},
+            {"id": "p.SICKHIST", "pos": hist, "enable_parent": {"ref": "p.SICK", "flags": "0"}},
+            {"id": "p.HUT", "pos": [500.0, 0.0, 0.0]}]
+    assert {r["id"] for r in A.at_start("p", refs)} == {"p.SICKHIST", "p.HUT"}
+    assert A.landmark_own({"landmarks": [{"id": "hist", "refs": ["p.HIST"]}]}, refs) == {"p.HIST", "p.DEADHIST", "p.SICKHIST"}

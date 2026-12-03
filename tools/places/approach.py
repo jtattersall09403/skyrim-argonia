@@ -231,6 +231,23 @@ def patrol_stops(guards: list[dict], refs: list[dict]) -> list:
     return out
 
 
+def at_start(pid: str, refs: list[dict]) -> list[dict]:
+    """The place's refs a new game starts with: a ref a quest state switches off at the start (a dead Hist waiting on
+    its ending) stands in no line of sight (states.jsonl, the default state)."""
+    from tools.places import placemap, states as ST
+    sts = ST.load(placemap.PLACES / pid)
+    st, named = ST.default(sts), ST.named_parents(sts)
+    return [r for r in refs if ST.enabled(r, st, named)]
+
+
+def landmark_own(A: dict, refs: list[dict]) -> set:
+    """A landmark's own refs and every ref standing where one of them stands (the same Hist sick, healed or dead in
+    its quest states): a landmark never hides itself, in whichever state it is shown."""
+    own = {rid for l in A.get("landmarks") or [] for rid in l.get("refs") or []}
+    at = [r["pos"] for r in refs if r["id"] in own and r.get("pos")]
+    return own | {r["id"] for r in refs if r.get("pos") and any(math.dist(r["pos"], p) < 1.0 for p in at)}
+
+
 def landmark_at(A: dict, ctx: dict, lid: str | None):
     """Where a landmark stands in plan: the mean of its refs' positions, or None."""
     lm = next((x for x in A.get("landmarks") or [] if x.get("id") == lid), None)
@@ -552,14 +569,14 @@ def context(place: str, sight: bool = True) -> dict:
         gone = cleared_ids(wrefs, clears)   # the world's plants and rocks the place clears, as the scene draws it
         world = [dict(r, model=(g.bases.get(r["base"]) or {}).get("model")) for r in wrefs
                  if r.get("kind") in ("tree", "rock", "building", "static") and r["id"] not in gone]
-        pieces = [r for r in refs if r.get("kind") not in ("marker", "actor", "light", "plant")] + world
+        pieces = [r for r in at_start(pid, refs) if r.get("kind") not in ("marker", "actor", "light", "plant")] + world
         for p in pieces:
             p["m"] = xform.matrix(p["pos"], p.get("rot") or [0, 0, 0], p.get("scale", 1))
         pts = [q for w in A.get("ways") or [] for q in (w.get("route") or [])] + [A.get("heart") or Mp["centre"]]
         xs, ys = [q[0] for q in pts], [q[1] for q in pts]
         box = (min(xs) - 3000, min(ys) - 3000, max(xs) + 3000, max(ys) + 3000)
         near = [p for p in pieces if box[0] <= p["pos"][0] <= box[2] and box[1] <= p["pos"][1] <= box[3]]
-        own = {rid for l in A.get("landmarks") or [] for rid in l.get("refs") or []}
+        own = landmark_own(A, refs)
         ctx["field"] = SF.Field.build(near, T, box, skip=lambda p: p["id"] in own)   # a landmark never hides itself
         lp = {}
         byid = {r["id"]: r for r in refs}
