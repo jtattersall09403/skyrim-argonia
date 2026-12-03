@@ -1,0 +1,9 @@
+{
+ "space_id": "CausewayWatch",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothOliisIronFoundryBunkhouse",
+ "name": "The Causeway Watch",
+ "door_from": "helstrom.RPOUTCAUSEWAYWATCH",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}
