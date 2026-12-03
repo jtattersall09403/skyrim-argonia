@@ -194,8 +194,8 @@ def apply(st, log=print) -> dict:
             st.ledger[:] = [x for x in st.ledger if not (x.get("src") == r["id"] and x.get("copy") == sid)]
             st.ledger.append({"src": r["id"], "space": t, "copy": sid, "status": "dropped", "why": why})
             log(f"draft primitives {st.place_id}: {sid}/{r['id']} dropped: {why}")
-    from tools.places.seat import seat_all
-    seat_all(st.ext, st.G)
+    from tools.places.draft.stages import reseat
+    reseat(st.ext, st.G)
     if st.offsets:
         log(f"draft primitives {st.place_id}: the farthest kept collision box stands {max(st.offsets.values())} units from its piece")
     log(f"draft primitives {st.place_id}: " + ", ".join(f"{k} {v['written']} written, {v['dropped']} dropped" for k, v in sorted(counts.items())))

@@ -148,9 +148,20 @@ class Standing:
         return s
 
     def write(self) -> None:
-        edits.write_place(self.pdir, self.files)
+        edits.write_place(self.pdir, self.files, keep_same=True)   # a file whose rows a stage left keeps its bytes
         if self.ledger or (self.pdir / "ledger.jsonl").exists():
             io.write_jsonl(self.pdir / "ledger.jsonl", sorted(self.ledger, key=lambda r: (r["space"], r["src"])))
+
+
+def reseat(rows: list[dict], G) -> None:
+    """Every row seated again (seat_all); a row whose height moves by less than its files' rounding keeps the height
+    it stands at, so a stage that changed nothing under it leaves it byte for byte."""
+    was = {id(r): list(r["pos"]) for r in rows if r.get("pos")}
+    seat_all(rows, G)
+    for r in rows:
+        w = was.get(id(r))
+        if w is not None and r.get("pos") and r["pos"][:2] == w[:2] and abs(r["pos"][2] - w[2]) < 0.05:
+            r["pos"] = w
 
 
 # --- the stages ---
@@ -179,7 +190,7 @@ def fit(st: Standing, log=print) -> None:
         if sid in led and "cluster" in led[sid]:
             led[sid]["cluster"] = of[sid]
     lights.follow(st.ext, st.by_src, st.bound, st.turn)
-    seat_all(st.ext, st.G)
+    reseat(st.ext, st.G)
 
 
 def pieces(st: Standing, log=print) -> None:
@@ -319,10 +330,12 @@ def pieces(st: Standing, log=print) -> None:
                              "seat": {"mode": "free"}})
                 log(f"draft pieces {st.place_id}: {sid}/{r['id']} {r['base']} -> {replace[r['base']]['base']}")
         sp["refs"] = keep
-    # a room whose way in is gone goes with it, and the rooms behind it
+    # a carried room whose way in is gone goes with it, and the rooms behind it (an added room, by a row or by hand,
+    # is never this stage's: its door may be still to come)
     ext_ids = {r["id"] for r in st.ext}
     while True:
         gone = [sid for sid, sp in st.files["spaces"].items() if sid != "exterior"
+                and not (sp.get("space") or {}).get("added")
                 and ((sp.get("space") or {}).get("parent") == "exterior" and (sp.get("space") or {}).get("door_from") not in ext_ids
                      or ((sp.get("space") or {}).get("parent") not in (None, "exterior")
                          and (sp.get("space") or {}).get("parent") not in st.files["spaces"]))]
@@ -346,7 +359,7 @@ def pieces(st: Standing, log=print) -> None:
             row["linked"] = [lk for lk in row["linked"] if lk.get("ref") in ext_ids]
             if not row["linked"]:
                 row.pop("linked")
-    seat_all(st.ext, st.G)
+    reseat(st.ext, st.G)
 
 
 def _unledger(st: Standing, src_id: str, copy_id: str) -> None:
@@ -367,7 +380,7 @@ def seating_stage(st: Standing, log=print) -> None:
     seating.levels(st.ext, st.by_src, st.bases, st.G)
     walk.flush_steps(st.ext, st.bases, log=lambda *_: None)
     was = {r["id"]: r["pos"][2] for r in st.ext}
-    seat_all(st.ext, st.G)
+    reseat(st.ext, st.G)
     seating.carry(st.ext, was)      # a row a hand placed is put back after the stage (hands.py `keep_placed`)
 
 
@@ -668,7 +681,7 @@ def lights_stage(st: Standing, log=print) -> None:
             log(f"draft lights {st.place_id}: room {sid}: {back + gone} lights back on the source's own base")
     st.place["lights"] = {"added": [{"id": r["id"], "base": r["base"], "on": r["seat"]["on"]} for r in want]}
     st.bases.update({k: b for k, b in lights.light_bases().items() if k in {r["base"] for r in want}})
-    seat_all(st.ext, st.G)
+    reseat(st.ext, st.G)
 
 
 def outdoor_station(st: Standing, kind: str, found: dict, added: list, folk: list) -> list[str]:
@@ -793,7 +806,7 @@ def stations(st: Standing, log=print) -> None:
                 + [s for s in (stn.get("missing") or []) if s == "shrine"]})
     if not stn["found"].get("shrine"):
         stn["found"].pop("shrine", None)
-    seat_all(st.ext, st.G)
+    reseat(st.ext, st.G)
 
 
 def shrine_carrier(st: Standing, dec: dict, had: list[str], added: set[str], every: set[str], log=print) -> list[str]:

@@ -471,8 +471,8 @@ def owing(st, crime: dict, log=print) -> None:
         ext.append(ch)
     else:
         st.files["spaces"][got["chest"]["space"]]["refs"].append(ch)
-    from tools.places.seat import seat_all
-    seat_all(ext, st.G)   # each row rests on its deck as the seating stage has it
+    from tools.places.draft.stages import reseat
+    reseat(ext, st.G)   # each row rests on its deck as the seating stage has it
     crime["owing"] = {"work": work_id, "return": back_id, "bed": bed_id, "stolen": chest_id, "work_at": got["work_how"]}
     log(f"draft jail {pid}: the Owing: work at {[round(v) for v in got['work']]} ({got['work_how']}), "
         f"return at {[round(v) for v in got['back']]}")

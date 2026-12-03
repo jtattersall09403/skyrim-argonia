@@ -359,7 +359,8 @@ SPUR = ".path.add."      # an added door's path: `<place>.path.add.<door id's ta
 
 def spurs(st, doors: list[dict], log=print) -> None:
     """Each added door is reached by a path: a spur from its arrival to the nearest point of the place's other paths
-    (`from` the door's id, `to` that path's), so the town's network runs to it; spurs of doors no longer listed go."""
+    (`from` the door's id, `to` that path's), so the town's network runs to it; a spur is laid again only when its door's arrival moved (a spur a hand reshaped
+    stays); spurs of doors no longer listed go."""
     import math
     paths = st.files["paths"]
     walked = {p.get("from") for p in paths if SPUR not in p["id"]}   # a door a walk already starts from needs no spur
@@ -372,14 +373,46 @@ def spurs(st, doors: list[dict], log=print) -> None:
         if near is None:
             continue
         row = {"id": pid, "kind": "path", "points": [[round(a[0], 1), round(a[1], 1)], [round(near[1][0], 1), round(near[1][1], 1)]],
-               "width": 128.0, "style": "dirt", "from": d["id"], "to": near[2], "laid": "a spur from an added door to the nearest street"}
+               "width": 128.0, "style": "dirt", "from": d["id"], "to": near[2], "laid": "a spur from an added door to the nearest street", "at": [round(a[0], 1), round(a[1], 1)]}
         have = next((i for i, p in enumerate(paths) if p["id"] == pid), None)
         if have is None:
             paths.append(row)
             log(f"draft add {st.place_id}: path {pid} from door {d['id']} to {near[2]} ({near[0]:.0f} units)")
-        elif paths[have]["from"] != d["id"] or paths[have]["to"] != near[2] or paths[have]["points"][0] != row["points"][0]:
-            # a door moved: its spur starts at its arrival again
-            paths[have] = row
+        else:
+            # the door's arrival moved since its spur was laid (`at`; an older spur: its start over 128 units away):
+            # the spur starts at the arrival again; a spur a hand reshaped over an arrival that stands stays
+            p = paths[have]
+            at = p.get("at") or p["points"][0]
+            if math.dist(at, a) > (0.5 if p.get("at") else 128.0):
+                paths[have] = row
+                log(f"draft add {st.place_id}: path {pid}: door {d['id']}'s arrival moved; its spur starts there again")
+
+
+SPEC = ("copy_of", "cut", "door_from", "parent", "room", "door_in")   # what a room's row decides of its copy
+
+
+def keep_hand(cur: dict, r: dict, log=print) -> dict:
+    """The row `r` as the stage would place it again, over `cur` as it stands: a door pair the stage set before keeps
+    what a hand set on it since (where one lands, which way one faces, the arrival), unless the row now leads
+    elsewhere; a height or seat that differs only by rounding keeps the standing one. Says when the stage
+    would have put a hand's value back, and leaves it."""
+    r = copy.deepcopy(r)
+    d0, d1 = cur.get("door"), r.get("door")
+    if d0 and d1 and (d0.get("to_space"), d0.get("to_ref")) == (d1.get("to_space"), d1.get("to_ref")):
+        if d0 != d1:
+            off = sorted(k for k in set(d0) | set(d1) if d0.get(k) != d1.get(k))
+            log(f"its door's {', '.join(off)} kept as a hand set them (the stage would give {[d1.get(k) for k in off]})")
+        r["door"] = copy.deepcopy(d0)
+    if cur.get("pos") and r.get("pos") and all(abs(a - b) < 0.05 for a, b in zip(cur["pos"], r["pos"])):
+        r["pos"] = list(cur["pos"])
+    s0, s1 = cur.get("seat") or {}, r.get("seat") or {}
+    if s0 and s1 and {k: v for k, v in s0.items() if k != "dz"} == {k: v for k, v in s1.items() if k != "dz"} \
+            and abs(float(s0.get("dz", 0.0)) - float(s1.get("dz", 0.0))) < 0.05:
+        r["seat"] = copy.deepcopy(s0)
+    for k in ("flags",):
+        if k in cur and set(cur[k] or []) == set(r.get(k) or []):
+            r[k] = cur[k]
+    return r
 
 
 def room_nordic(keys: set[str], bases: dict[str, dict], review: dict[str, dict]) -> set[str]:
@@ -389,8 +422,11 @@ def room_nordic(keys: set[str], bases: dict[str, dict], review: dict[str, dict])
 
 
 def apply(st, log=print) -> None:
-    """The `add` stage: every `draft.add` row placed again as `rows` gives it, and every room a row brings copied
-    again; rows and rooms it made before and no longer lists are taken out; nothing else is touched."""
+    """The `add` stage, narrow and idempotent: a new `draft.add` row is placed and its room copied; a row that stands
+    is placed again only as far as its row moved it (what a hand set on its door stays, said when the stage would
+    differ); a room that stands keeps every row as the hands left it (only a piece its row newly drops or strips
+    goes), and is copied again only when its row names another cell, cut or way out; a row or room goes only when
+    its id proves the stage made it from a row that is gone. A run with nothing new changes no byte."""
     from tools.places.seat import seat_all
     dec = st.place.get("draft") or {}
     pin(st.place)                       # each row's id from its own key, before any row is placed
@@ -432,24 +468,33 @@ def apply(st, log=print) -> None:
         if (have is not None and not have.get("added")) or rid in rooms:
             raise ValueError(f"draft.add {r['id']}: room {rid} is already a space of the place: give the room a `space`")
         rooms[rid] = (info, refs)
-    # an added room no row lists any more goes; a room added by hand behind a door that still stands is not this
-    # stage's to take out
+    # an added room goes only when this stage can prove it made it (its door is an id minted from a `draft.add` row)
+    # and that door is gone; a room a hand added (its door a row of the hand's, standing or still to come) is not
+    # this stage's to take out
     standing_ids = {x["id"] for sp in st.files["spaces"].values() for x in sp["refs"]}
     for sid in [s for s, sp in st.files["spaces"].items() if (sp.get("space") or {}).get("added") and s not in rooms
-                and (sp["space"].get("door_from") not in standing_ids)]:
+                and sp["space"].get("door_from") in minted and sp["space"]["door_from"] not in standing_ids]:
         del st.files["spaces"][sid]
-        log(f"draft add {st.place_id}: room {sid}: no longer listed, taken out")
+        log(f"draft add {st.place_id}: room {sid}: its row {sid} is gone, so the room it brought is taken out")
     for sid, (info, refs) in rooms.items():
         sp = st.files["spaces"].get(sid)
         if sp is None or sp.get("space") is None:
             st.files["spaces"][sid] = {"space": info, "refs": refs}
             log(f"draft add {st.place_id}: room {sid} copied from {info['copy_of']} behind {info['door_from']}")
             continue
-        info = {**info, "name": sp["space"].get("name") or info["name"]}     # its name is the names stage's
-        refs = sorted(refs + [x for x in sp["refs"] if not x.get("src")], key=lambda x: x["id"])   # what is added in it stays
-        if info != sp["space"] or refs != sorted(sp["refs"], key=lambda x: x["id"]):
-            sp["space"], sp["refs"] = info, refs
-            log(f"draft add {st.place_id}: room {sid} copied again")
+        if any(sp["space"].get(k) != info.get(k) for k in SPEC):
+            # the row now names another cell, cut or way out: the room is copied again, what is added in it stays
+            info = {**info, "name": sp["space"].get("name") or info["name"]}     # its name is the names stage's
+            sp["space"], sp["refs"] = info, sorted(refs + [x for x in sp["refs"] if not x.get("src")],
+                                                   key=lambda x: x["id"])
+            log(f"draft add {st.place_id}: room {sid} copied again: its row now gives {info['copy_of']}")
+            continue
+        # the room stands as the hands left it: only a piece the row newly drops or strips is taken out
+        have = {x["id"] for x in sp["refs"]} | {x.get("src") for x in sp["refs"] if x.get("src")}
+        new = [x for x in refs if x.get("removed") and x["id"] not in have and x["src"] not in have]
+        if new:
+            sp["refs"].extend(new)
+            log(f"draft add {st.place_id}: room {sid}: taken out as its row now says: {', '.join(x['src'] for x in new)}")
     pair(st, want, adds, standing)
     spurs(st, [r for sid, r in want if sid == "exterior" and (r.get("door") or {}).get("arrival")], log)
     outside = [r for sid, r in want if sid == "exterior"]
@@ -465,6 +510,8 @@ def apply(st, log=print) -> None:
         if have is None:
             sp["refs"].append(r)
             log(f"draft add {st.place_id}: {sid}: {r['id']} {r['base']} added ({r.get('why', '')[:80]})")
-        elif sp["refs"][have] != r:
-            sp["refs"][have] = r
-            log(f"draft add {st.place_id}: {sid}: {r['id']} placed again")
+        else:
+            r = keep_hand(sp["refs"][have], r, lambda m: log(f"draft add {st.place_id}: {sid}: {r['id']}: {m}"))
+            if sp["refs"][have] != r:
+                sp["refs"][have] = r
+                log(f"draft add {st.place_id}: {sid}: {r['id']} placed again")

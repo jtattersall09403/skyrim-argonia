@@ -302,6 +302,83 @@ def test_add_keeps_a_room_added_by_hand_behind_a_door_that_still_stands(fx):
     assert (hand / "space.json").exists() and "fx.RPHAND001" in (hand / "refs.jsonl").read_text()
 
 
+def _hall(fx):
+    """The fixture with a hall added by `draft.add` rows (a building, its door with a room) and the stage run."""
+    from tools.places.draft import io
+    pj = fx / "places/fx/place.json"
+    place = json.loads(pj.read_text())
+    n = len(place["draft"].get("add") or [])
+    place["draft"]["add"] = (place["draft"].get("add") or []) + [
+        {"base": "T.esm:000001", "kind": "building", "pos": [40500, 1500], "why": "a hall"},
+        {"base": "T.esm:000005", "kind": "door", "pos": [40500, 1240], "on": io.mint("fx", "add", str(n), "T.esm:000001"),
+         "why": "its door", "room": {"copy_of": "t.fx/HallInt", "space": "AddedHall", "arrival": [40500, 1100]}}]
+    pj.write_text(json.dumps(place, indent=1) + "\n")
+    stages.run("add", "fx", fx / "places", fx / "bundles", log=lambda *_: None)
+    return pj, place, io.mint("fx", "add", str(n + 1), "T.esm:000005")
+
+
+def _write(p: Path, rs: list[dict]) -> None:
+    p.write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rs))
+
+
+def test_add_is_narrow_over_what_hands_set_on_a_room_and_its_doors(fx):
+    """Over a hall it added, hands turned the outer door's landing, moved where one steps out of the room, moved a
+    carried piece of the room and left the room's rows in their own order: a rerun keeps every one of those values
+    and every file byte for byte (Helstrom: 27 room files rewritten, four doors' headings put back)."""
+    _, _, door_id = _hall(fx)
+    ep, rp = fx / "places/fx/spaces/exterior/refs.jsonl", fx / "places/fx/spaces/AddedHall/refs.jsonl"
+    ext = rows(ep)
+    door = next(r for r in ext if r["id"] == door_id)
+    door["door"]["to_rot"] = [0.0, 0.0, 1.234]
+    _write(ep, ext)
+    inside = rows(rp)
+    back = next(r for r in inside if r["id"] == door["door"]["to_ref"])
+    back["door"]["to_pos"], back["door"]["to_rot"] = [40510.0, 1090.0, 7.0], [0.0, 0.0, 2.5]
+    piece = next(r for r in inside if r.get("src") and not r.get("removed") and r is not back) if any(
+        r.get("src") and not r.get("removed") and r is not back for r in inside) else None
+    inside.append({"id": "fx.RPHANDMOVED", "src": "HLDX", "base": "T.esm:000001", "kind": "static",
+                   "pos": [1.0, 2.0, 3.0], "rot": [0.0, 0.0, 0.0], "scale": 1.0, "layer": "place"})
+    if piece:
+        piece["pos"] = [p_ + 10.0 for p_ in piece["pos"]]
+    _write(rp, list(reversed(inside)))
+    before = stages.snapshot(fx / "places/fx")
+    assert stages.run("add", "fx", fx / "places", fx / "bundles", log=lambda *_: None) == {}
+    assert stages.snapshot(fx / "places/fx") == before
+
+
+@pytest.mark.parametrize("stage", [s for s in stages.STAGES if s not in ("streets", "ground")])
+def test_no_stage_takes_out_a_room_added_by_hand_whose_door_is_still_to_come(fx, stage):
+    """A room added by hand whose door is a row of the hand's not laid yet (Helstrom's Root Talk House behind
+    helstrom.RPOUTROOTTALKHOUSE) is no stage's: none made it, so none takes it out or rewrites it."""
+    hand = fx / "places/fx/spaces/RootTalkHouse"
+    hand.mkdir()
+    (hand / "space.json").write_text(json.dumps({"space_id": "RootTalkHouse", "copy_of": "t.fx/HallInt",
+                                                 "name": "The Root Talk House", "door_from": "fx.RPOUTROOTTALKHOUSE",
+                                                 "parent": "exterior", "room": None, "added": True}, indent=1) + "\n")
+    _write(hand / "refs.jsonl", [{"id": "fx.RP29045", "base": "T.esm:000001", "kind": "furniture",
+                                  "pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0], "scale": 1.0}])
+    stages.run(stage, "fx", fx / "places", fx / "bundles", log=lambda *_: None)
+    assert (hand / "space.json").exists() and "fx.RP29045" in (hand / "refs.jsonl").read_text()
+
+
+def test_add_with_one_new_row_changes_only_that_rows_own_rows(fx):
+    """A run with one new `draft.add` row writes that row and nothing else: the hall's room and every other file
+    stay byte for byte; a second run changes nothing."""
+    pj, place, _ = _hall(fx)
+    before = stages.snapshot(fx / "places/fx")
+    place = json.loads(pj.read_text())
+    place["draft"]["add"].append({"base": "T.esm:000001", "kind": "building", "pos": [40900, 1500], "why": "a shed"})
+    pj.write_text(json.dumps(place, indent=1) + "\n")
+    before["place.json"] = pj.read_text()
+    counts = stages.run("add", "fx", fx / "places", fx / "bundles", log=lambda *_: None)
+    assert counts["spaces/exterior/refs.jsonl"] == {"changed": 0, "added": 1, "removed": 0}
+    after = stages.snapshot(fx / "places/fx")
+    assert {k for k in before if before[k] != after.get(k)} <= {"spaces/exterior/refs.jsonl", "place.json"}
+    got = json.loads(after["place.json"])["draft"]["add"]     # place.json: only the new row's key pinned
+    assert got[:-1] == place["draft"]["add"][:-1] and got[-1] == {**place["draft"]["add"][-1], "key": got[-1]["key"]}
+    assert stages.run("add", "fx", fx / "places", fx / "bundles", log=lambda *_: None) == {}
+
+
 def test_an_added_room_has_a_second_way_in_by_a_pair_of_added_doors(fx):
     """A door standing in an added room and a door outside naming it in `pair` lead into each other; the outer one
     carries its lock and is laid a path to the street."""

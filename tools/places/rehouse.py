@@ -103,7 +103,6 @@ def rehouse_added(place_id: str, space: str, copy_of: str, why: str, door_src: s
                   places: Path, bundles: Path) -> dict:
     """An added room (a `draft.add` door's `room`): its row's room takes the other plan (its way out and drops,
     which named the old cell's refs, go), the add stage copies it again, and the household sleeps in its beds."""
-    import subprocess
     pdir = places / place_id
     pj = pdir / "place.json"
     place = json.loads(pj.read_text())
@@ -115,10 +114,11 @@ def rehouse_added(place_id: str, space: str, copy_of: str, why: str, door_src: s
     rows[0]["room"].update(copy_of=copy_of, **({"door": door_src} if door_src else {}))
     rows[0]["room"]["rehoused"] = {"from": was, "why": why}
     pj.write_text(json.dumps(place, indent=1, ensure_ascii=False) + "\n")
-    got = subprocess.run([sys.executable, "-m", "tools.places", "draft", "add", place_id], cwd=ROOT,
-                         capture_output=True, text=True)
-    if got.returncode:
-        raise ValueError(f"draft add {place_id} failed: {got.stderr[-800:] or got.stdout[-800:]}")
+    from tools.places.draft import stages
+    try:      # the add stage copies this room again (its row names another cell) and leaves every other row as it is
+        stages.run("add", place_id, places, bundles, log=lambda *_: None)
+    except (ValueError, stages.StageError) as e:
+        raise ValueError(f"draft add {place_id} failed: {e}") from e
     source_id, cell = copy_of.split("/", 1)
     src = io.load(f"src.{source_id}", bundles)
     keys = {x["base"] for x in src.spaces[cell].refs}

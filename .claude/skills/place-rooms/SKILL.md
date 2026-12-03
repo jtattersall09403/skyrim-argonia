@@ -44,8 +44,9 @@ one new only when none does: a ruin, a cave run or a chamber the story needs who
 - **Grown**: a cut copy keeping the source's entrance, extended by the kit's pieces (`place-kit-rooms`).
 
 Either is then lit, named, furnished and looked at here like any other room; the build meshes its navmesh from the
-pieces laid. A room added by hand is held in the place files as rows every stage reads: after any stage that adds
-rooms (`draft add`, `draft wholesale --rooms`), check it is still there with its door pair.
+pieces laid. A room added by hand (its `space.json` marked `added`, its `door_from` a row of the hand's, laid or still
+to come) is no stage's to take out or rewrite; after `draft wholesale --rooms`, which lays every room again, check it
+is still there with its door pair.
 
 ## A room inside another, a back door
 

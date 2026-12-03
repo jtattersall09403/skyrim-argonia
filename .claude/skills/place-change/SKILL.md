@@ -80,6 +80,12 @@ holds when a change of rooms, people, services or streets needs reading back.
   write it otherwise logs one line per row (`<row> (<file>) is placed by hand (<whose edit>): kept as the hand left
   it; the stage would have ...`): look at the row and decide which is right.
 - A stroke on an added thing rewrites its `draft.add` row, so the `add` stage places it there.
+- The `add` stage places a new row and copies its room; over what stands it changes only what its row now says. A
+  room it copied keeps every row as the hands left it (a row that newly drops or strips a piece takes that piece out;
+  a row naming another cell, cut or way out copies the room again); a door's landing, heading and arrival set by
+  hand stay, and a spur path that stands stays (a line says where the stage would differ). It takes out only a row,
+  room or spur whose id proves it made it from a `draft.add` row that is gone, by name. A rerun with nothing new
+  changes no byte.
 - `look <place> release <row id> [--space <space>] -m "<why>"` gives a row back to the stages. An owner's row is
   never released by an agent.
 - An owner's row is changed by an agent only to answer him: his note asks for it ("you should fix ..."), or the lead
