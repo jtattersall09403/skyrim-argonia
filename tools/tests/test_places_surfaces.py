@@ -34,3 +34,17 @@ def test_room_shares_count_true_triangle_area(monkeypatch):
     r = surfaces.room(pieces, {}, with_planes=True)
     assert (r["glaze"], r["stone"]) == (25, 0)
     assert r["glaze_tex"] == ["ceramic01orange_d.dds"] and r["planes"][0]["m2"] == 12.0
+
+
+def test_open_glaze_is_what_nothing_stands_in_front_of(monkeypatch):
+    # a glazed wall at x = 0 looking east, 400 long and 300 tall; boards 10 in front of its south half only, and a
+    # board 200 behind its north half (behind a wall covers nothing)
+    shapes = {"shell": [("ceramic01teal_d.dds", _wall(0, 0, 400, 0, 300))],
+              "boards": [("plank.dds", _wall(10, 0, 200, 0, 300))],
+              "behind": [("plank.dds", _wall(-200, 200, 400, 0, 300))]}
+    monkeypatch.setattr(surfaces, "_shapes", lambda p, cat: iter(shapes[p["id"]]))
+    pieces = [{"id": k, "model": "m", "lo": [0, 0, 0], "hi": [10, 400, 300]} for k in shapes]
+    op = surfaces.open_glaze(pieces, {})
+    assert len(op) == 1 and op[0]["faces"] == "+x" and op[0]["at"] == 0
+    assert op[0]["y"][0] >= 200 and op[0]["y"][1] <= 400
+    assert 5.0 <= op[0]["m2"] <= 7.0                       # the north half, 200 by 300, counted in 24-unit cells

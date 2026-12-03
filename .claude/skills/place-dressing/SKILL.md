@@ -306,6 +306,13 @@ that no open glaze wider than a hand shows from anywhere a player stands, and fa
 - **Breaks.** Inside one wall, break a long run where the household would: shelves with bowls and jars, hung strings
   of fish, peppers and herbs, a net, a hide, a banner, each hung from a peg, the rail or a post.
 
+A woven reed or mat facing shows the glaze through its weave, so it hangs over boards, never straight on the glaze.
+Murkmire's plank walls are one flat face a few units off their origin: measure the face against the wall's plane,
+so it stands in front of the glaze, never in it or behind it. Then `interiors <place> surfaces --space <room> --open
+[--session]` lists every patch of glaze still seen (nothing within a hand in front of it): its side, where it stands,
+its extent and area. Cover each patch a player can reach with a look: a door's reveals with a frame, the strip
+under a ceiling with a beam, a field over an opening with boards.
+
 Each facing piece stands upright a hand off the wall on its glazed side, clear of every door and doorway, then is
 looked at from the door and the room's far corners.
 

@@ -668,6 +668,7 @@ def main(argv: list[str]) -> int:
     su = sub.add_parser("surfaces", help="each room's share of stone and of plain glaze, and its glazed wall planes")
     su.add_argument("--space")
     su.add_argument("--planes", action="store_true")
+    su.add_argument("--open", action="store_true", help="glaze still seen: faces with nothing within a hand in front")
     su.add_argument("--plan", nargs="+", help="source cells (<source id>/<cell>) to read before one is carried")
     su.add_argument("--session", action="store_true")
     a = ap.parse_args(argv)
@@ -690,7 +691,11 @@ def main(argv: list[str]) -> int:
         if a.plan:
             return 0
         for s in [a.space] if a.space else spaces:
-            print(json.dumps({"space": s} | surfaces.room(Scene(a.place, space=s).pieces, cat, a.planes)))
+            pieces = Scene(a.place, space=s).pieces
+            r = {"space": s} | surfaces.room(pieces, cat, a.planes)
+            if a.open:
+                r["open"] = surfaces.open_glaze(pieces, cat)
+            print(json.dumps(r))
         return 0
     if a.cmd == "check":
         todo = [a.space] if a.space else ["exterior"] + spaces

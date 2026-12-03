@@ -5,7 +5,7 @@ A plan whose shell is stone breaks "no stone but the Xanmeer"; a plan whose wall
 plaster, one flat colour) breaks "no plain single-colour surface". Both are read before a plan is carried, and the
 glazed planes say where facing goes once it is.
 
-    python -m tools.places interiors <place> surfaces [--space S] [--planes]
+    python -m tools.places interiors <place> surfaces [--space S] [--planes] [--open] [--session]
     python -m tools.places interiors <place> surfaces --plan <source id>/<cell> ...   (a plan before it is carried)
 
 Structure is every static piece whose box is wall-sized; each of its shapes counts by its triangles' true area, posed
@@ -117,6 +117,109 @@ def room(pieces: list[dict], cat: dict, with_planes: bool = False) -> dict:
     if with_planes:
         r["planes"] = planes(np.concatenate(glazed)) if glazed else []
     return r
+
+
+STEP = 24                  # glaze is sampled on a grid of this spacing
+REACH = 60                 # a sample is covered when something lies within this distance in front of it
+CELL = 32
+
+
+def _samples(T: np.ndarray):
+    """Points spread over each triangle about STEP apart, with the triangle's unit normal."""
+    for t in T:
+        n = np.cross(t[1] - t[0], t[2] - t[0])
+        ln = np.linalg.norm(n)
+        if ln < 1e-6:
+            continue
+        k = max(1, int(max(np.linalg.norm(t[1] - t[0]), np.linalg.norm(t[2] - t[0]), np.linalg.norm(t[2] - t[1])) // STEP))
+        for i in range(k + 1):
+            for j in range(k + 1 - i):
+                a, b = (i + 1 / 3) / (k + 1), (j + 1 / 3) / (k + 1)
+                if a + b < 1:
+                    yield t[0] + a * (t[1] - t[0]) + b * (t[2] - t[0]), n / ln
+
+
+def _hits(o: np.ndarray, d: np.ndarray, T: np.ndarray, reach: float) -> bool:
+    """Whether the segment o + s d (0.5 < s <= reach) meets any of triangles T (Moller-Trumbore)."""
+    e1, e2 = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
+    p = np.cross(d, e2)
+    det = (e1 * p).sum(1)
+    ok = np.abs(det) > 1e-9
+    inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
+    s = o - T[:, 0]
+    u = (s * p).sum(1) * inv
+    q = np.cross(s, e1)
+    v = (q * d).sum(1) * inv
+    t = (e2 * q).sum(1) * inv
+    return bool((ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0.5) & (t <= reach)).any())
+
+
+def open_glaze(pieces: list[dict], cat: dict) -> list[dict]:
+    """Glaze a player can still see: every glazed face of the structure sampled on a grid, each sample open when no
+    triangle of any piece (facing, furniture, structure) lies within REACH in front of it. Open samples are grouped by
+    the way they face and where they stand: the face ('+x' looks east, '-z' a ceiling seen from below), the plane's
+    coordinate, its extent along the other two axes, and its area in m2."""
+    glazed, cover = [], []
+    for p in pieces:
+        if not p.get("model"):
+            continue
+        for d, T in _shapes(p, cat):
+            (glazed if kind_of(d) == "glaze" and _structural(p) else cover).append(T)
+    if not glazed:
+        return []
+    C = np.concatenate(cover) if cover else np.zeros((0, 3, 3))
+    grid = defaultdict(list)
+    lo = np.floor(C.min(1) / CELL).astype(int)
+    hi = np.floor(C.max(1) / CELL).astype(int)
+    for i, (a, b) in enumerate(zip(lo, hi)):
+        for x in range(a[0], b[0] + 1):
+            for y in range(a[1], b[1] + 1):
+                for z in range(a[2], b[2] + 1):
+                    grid[(x, y, z)].append(i)
+    groups = defaultdict(list)
+    for o, n in _samples(np.concatenate(glazed)):
+        cells = {tuple(np.floor((o + n * s) / CELL).astype(int)) for s in range(0, REACH + 1, CELL // 2)}
+        idx = sorted({i for c in cells for i in grid.get(c, ())})
+        if idx and _hits(o, n, C[idx], REACH):
+            continue
+        a = int(np.argmax(np.abs(n)))
+        groups[(a, 1 if n[a] > 0 else -1, int(round(o[a] / 16)))].append(o)
+    out = []
+    for (a, side, _), pts in groups.items():
+        u, v = [k for k in range(3) if k != a]
+        for P in _patches(np.array(pts), u, v):
+            if len(P) < 3:
+                continue
+            out.append({"faces": ("+" if side > 0 else "-") + "xyz"[a], "at": round(float(P[:, a].mean())),
+                        "xyz"[u]: [round(float(P[:, u].min())), round(float(P[:, u].max()))],
+                        "xyz"[v]: [round(float(P[:, v].min())), round(float(P[:, v].max()))],
+                        "m2": round(len({(int(q[u] // STEP), int(q[v] // STEP)) for q in P}) * STEP * STEP / 1e4, 2)})
+    return sorted(out, key=lambda r: -r["m2"])
+
+
+def _patches(P: np.ndarray, u: int, v: int) -> list[np.ndarray]:
+    """Points of one plane split into patches that touch (within two sample steps)."""
+    key = {i: (int(p[u] // (2 * STEP)), int(p[v] // (2 * STEP))) for i, p in enumerate(P)}
+    cells = defaultdict(list)
+    for i, k in key.items():
+        cells[k].append(i)
+    seen, out = set(), []
+    for start in cells:
+        if start in seen:
+            continue
+        stack, members = [start], []
+        seen.add(start)
+        while stack:
+            c = stack.pop()
+            members += cells[c]
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    nb = (c[0] + dx, c[1] + dy)
+                    if nb in cells and nb not in seen:
+                        seen.add(nb)
+                        stack.append(nb)
+        out.append(P[members])
+    return out
 
 
 def source_pieces(copy_of: str, cat: dict) -> list[dict]:
