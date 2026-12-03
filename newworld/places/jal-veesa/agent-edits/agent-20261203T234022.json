@@ -1,0 +1,513 @@
+{
+ "save_id": "agent-20261203T234022",
+ "place_id": "jal-veesa",
+ "name": "walk 1 groups 4-5: the tree-minder's tap made big enough to read on the great Hist's root; the bunkhouse hall sleeps its levy in two bunks with footlockers along its south wall, seen from the door (the big table and its stools and a rug make way)",
+ "at": "2026-12-03T23:40:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK039PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88950.0,
+     174464.0,
+     1266.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.24115
+    ],
+    "scale": 2.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88950.0,
+     174464.0,
+     1266.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.24115
+    ],
+    "scale": 3.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F2791",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0F2791",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259F7",
+    "kind": "static",
+    "pos": [
+     8052.0957,
+     -4086.1548,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.1831908
+    ],
+    "scale": 2.04,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0F2791",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F2792",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0F2792",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259EA",
+    "kind": "furniture",
+    "pos": [
+     7986.334,
+     -4092.152,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     1.4831965
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0F2792",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F2790",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0F2790",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259EA",
+    "kind": "furniture",
+    "pos": [
+     8056.1772,
+     -4023.982,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.1831925
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0F2790",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F27A0",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0F27A0",
+    "edid": null,
+    "base": "King of the Murkmire.esp:03608B",
+    "kind": "clutter",
+    "pos": [
+     7619.9165,
+     -4011.7676,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.27,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0F27A0",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F279A",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0F279A",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259EA",
+    "kind": "furniture",
+    "pos": [
+     7517.24,
+     -4094.9846,
+     5840
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0F279A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "AltenBunkhouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK131PLACE",
+    "base": "ArgoniaOwn.esp:000A50",
+    "kind": "furniture",
+    "pos": [
+     8000.0,
+     -4118.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the levy's bunkhouse sleeps its guards in bunks along the hall's south wall, each with its footlocker, seen from the door (walk 1 F020)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "AltenBunkhouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK132PLACE",
+    "base": "ArgoniaOwn.esp:000A52",
+    "kind": "furniture",
+    "pos": [
+     7650.0,
+     -4118.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the levy's bunkhouse sleeps its guards in bunks along the hall's south wall, each with its footlocker, seen from the door (walk 1 F020)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "AltenBunkhouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK133PLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     7885.0,
+     -4130.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the levy's bunkhouse sleeps its guards in bunks along the hall's south wall, each with its footlocker, seen from the door (walk 1 F020)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "AltenBunkhouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK134PLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     7535.0,
+     -4130.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the levy's bunkhouse sleeps its guards in bunks along the hall's south wall, each with its footlocker, seen from the door (walk 1 F020)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "jal-veesa.LOOK131PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8000.0,
+     -4118.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7993.88,
+     -4103.22,
+     5839.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "jal-veesa.LOOK132PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7650.0,
+     -4118.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7654.0,
+     -4118.0,
+     5839.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 11,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "jal-veesa.LOOK133PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7885.0,
+     -4130.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7885.0,
+     -4130.0,
+     5859.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 11,
+   "at": "2026-12-03T23:40:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "jal-veesa.LOOK134PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7535.0,
+     -4130.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7535.0,
+     -4130.0,
+     5859.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 11,
+   "at": "2026-12-03T23:40:22Z"
+  }
+ ]
+}
