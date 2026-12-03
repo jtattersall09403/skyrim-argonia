@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261203T024326",
+ "place_id": "jal-veesa",
+ "name": "household things set on their floors inside the huts: Tsemeena's mats by the rug barrel, Taxhu-Neel's second coil off the wall",
+ "at": "2026-12-03T02:43:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "SeekhatEggTendersQuarters",
+   "id": "jal-veesa.LOOK081PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8160.0,
+     -3990.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8160.0,
+     -4030.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 6746.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T02:43:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatSmithyHut",
+   "id": "jal-veesa.LOOK080PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8495.0,
+     -3470.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8455.0,
+     -3470.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 6799.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T02:43:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEggTendersQuarters",
+   "id": "jal-veesa.LOOK081PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8160.0,
+     -4030.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 6746.0
+    }
+   },
+   "after": {
+    "pos": [
+     7700.0,
+     -4320.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 6746.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T02:43:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatSmithyHut",
+   "id": "jal-veesa.LOOK080PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8455.0,
+     -3470.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 6799.0
+    }
+   },
+   "after": {
+    "pos": [
+     8450.0,
+     -3380.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 6799.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T02:43:26Z"
+  }
+ ]
+}
