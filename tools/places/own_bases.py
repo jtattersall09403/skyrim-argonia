@@ -335,6 +335,19 @@ TWINS = _twins()
 # path as the pack lays it under meshes/. The writer makes a plain static of that model (kind "modelstatic").
 PACK_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own" / "pack_statics.json"
 PACK_STATICS = json.loads(PACK_FILE.read_text()) if PACK_FILE.exists() else {}
+# A held model whose rigid body the game drops at cell load is placed as its still copy (tools/newart/still.py)
+STILL_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own" / "still_models.json"
+STILL = {m.lower() for m in json.loads(STILL_FILE.read_text())["models"]} if STILL_FILE.exists() else set()
+
+
+def still_model(model: str) -> str:
+    """The model a static of ours places: the held one, or its still copy where the held one's body falls."""
+    m = model.replace("\\", "/")
+    return f"argonia/still/{m.lower()}" if m.lower() in STILL else model
+
+
+for _t in PACK_STATICS.values():
+    _t["held"] = _t["model"]; _t["model"] = still_model(_t["model"])
 
 
 # The factions' banners (docs/phases/nw-art.md A6; records newworld/sources/art/faction-banners.json): a static of ours
@@ -345,7 +358,7 @@ BANNER_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "ar
 BANNERS: dict[str, dict] = {}
 if BANNER_FILE.exists():
     _bspec = json.loads(BANNER_FILE.read_text())
-    _bpack = {t["model"].lower(): t for t in PACK_STATICS.values()}
+    _bpack = {t["held"].lower(): t for t in PACK_STATICS.values()}
     for _p in _bspec["pieces"]:
         _model = _p["model"].removeprefix("meshes/")
         TEXTURE_SETS[_p["txst"]] = {"edid": _p["edid"] + "Cloth", "diffuse": f"textures/argonia/banners/{_p['id']}.dds",
@@ -369,11 +382,11 @@ if SIGN_FILE.exists():
         _d, _b = _sb["disc"], _sb["banner"]
         for _p in _sb["discs"]:
             TEXTURE_SETS[_p["txst"]] = {"edid": _p["edid"] + "Face", "diffuse": f"textures/argonia/signs/{_p['id']}.dds", "normal": _d["normal"]}
-            SIGNS[_p["key"]] = {"edid": _p["edid"], "name": _p["name"], "model": _d["model"], "bounds": _d["bounds"],
+            SIGNS[_p["key"]] = {"edid": _p["edid"], "name": _p["name"], "model": still_model(_d["model"]), "bounds": _d["bounds"],
                                 "swaps": [[*_d["shape"], _p["txst"]]],
                                 "about": f"Argonian trade sign, woven disc sign: {_p['name'].split(': ', 1)[1]}; a painted woven reed disc in the Argonian hand, "
                                          f"for Argonian and BM&V towns; hangs as {_d['hang']}"}
-        _bpack = {t["model"].lower(): t for t in PACK_STATICS.values()}
+        _bpack = {t["held"].lower(): t for t in PACK_STATICS.values()}
         for _m, _mat in _b["materials"].items():
             _nrm = f"textures/argonia/signs/ban-{_m}-n.dds"
             for _t in _b["trades"]:

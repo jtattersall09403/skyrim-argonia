@@ -62,6 +62,18 @@ class Resolver:
                 for f in root.rglob("*"):
                     if f.is_file() and f.suffix.lower() == ".nif":
                         self._loose[str(f.relative_to(m)).replace("\\", "/").lower()] = (m.name, f)
+        # our derived folders lie over every mod, as stack.ps1 lays them in game (tools/places/assets/resolve.py)
+        derived = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
+        if derived.is_dir() and stack == STACK:
+            try:
+                from tools.newart import still
+                still.ensure()
+            except Exception:   # no art tools on this machine: the held models stand
+                pass
+            for d in sorted(p for p in derived.iterdir() if p.is_dir()):
+                for root in (p for p in d.iterdir() if p.is_dir() and p.name.lower() == "meshes"):
+                    for f in root.rglob("*.nif"):
+                        self._loose[str(f.relative_to(d)).replace("\\", "/").lower()] = (f"derived:{d.name}", f)
         archives = [p for m in self.mods for p in sorted(m.glob("*.bsa"))]
         archives += sorted(p for p in data.glob("*.bsa") if "mesh" in p.name.lower() or "-" not in p.stem)
         self.archives: list[bsa.Archive] = []

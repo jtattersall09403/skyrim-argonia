@@ -1,0 +1,27 @@
+{
+ "_about": "Held models that a static of ours places and whose rigid body the game drops at cell load (a moving body on the clutter layer that no constraint holds): each is placed as its still copy, made on the machine with every body fixed (tools/newart/still.py; derived folder argonia-still, meshes/argonia/still/<held path>), never committed. `python -m tools.newart.still measure` lists any base of ours still missing here.",
+ "models": [
+  "armor/argonianmercenary/bootsgo.nif",
+  "armor/argonianmercenary/cuirassgo.nif",
+  "armor/argonianmercenary/gauntletsgo.nif",
+  "armor/argonianmercenary/tailgo.nif",
+  "armor/daedoril/ArgBone/orcishshieldX2.nif",
+  "armor/daedoril/ArgBone/orcishshieldX22.nif",
+  "GV_Meshes/ArgonianNest/WallHanging01.nif",
+  "igsresources/dungeons/ayleidruins/interior/crystals/ArStoneVarla01.nif",
+  "igsresources/dungeons/ayleidruins/interior/crystals/ArStoneWelkynd01.nif",
+  "igsresources/dungeons/ayleidruins/interior/crystals/ArStoneWelkyndGreat01.nif",
+  "plants/CITSAshYamINGR.nif",
+  "plants/CITSBlueberryINGR.nif",
+  "plants/CITSHackleloINGR.nif",
+  "plants/CITSMarshMerrowINGR.nif",
+  "plants/CITSSaltriceINGR.nif",
+  "plants/CITSStoneFlowerINGR.nif",
+  "plants/CITSSugarCaneINGR.nif",
+  "plants/CITSTramaRootINGR.nif",
+  "Stroti/Stilthouse/Bratwurst.nif",
+  "Stroti/Stilthouse/Meatloaf.nif",
+  "Stroti/Stilthouse/PorkFillet.nif",
+  "Stroti/Stilthouse/Steak.nif"
+ ]
+}
