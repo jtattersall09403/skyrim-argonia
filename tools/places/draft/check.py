@@ -5,8 +5,8 @@ quests that no row says, a row with no built evidence, a quest's state not built
 its rule says (floating or buried); a building on ground steeper than the source's own with no patch; a door no
 path reaches; a promised service with nobody giving it; fewer beds than people; anything in water that the source
 had on land, or the reverse; a Nordic base added from outside the source place or a levelled base placed; a light off its fixture, an added forge
-unlit; a person whose bed or routine points at nothing; a piece set to stay put whose moving body is hung inside
-another's, which the game drops at cell load (`falls`); an obviously wrong piece (`obvious`: a model that does not
+unlit; a person whose bed or routine points at nothing; a piece set to stay put whose loose moving body has nothing
+under it, which the game drops at cell load (`falls`); an obviously wrong piece (`obvious`: a model that does not
 resolve or a bare collision box standing on its own, a piece floating with nothing under it, a bridge without support
 at both ends);
 and every check of the build (`tools/places/check.py`, its streets on the main walked network among them) on the
@@ -110,7 +110,7 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     from tools.places.draft import falls                   # nothing set to stay put drops at cell load
     for spf in sorted((pdir / "spaces").glob("*/refs.jsonl")):
         sp_refs = io.read_jsonl(spf)
-        bad += falls.faults(sp_refs, falls.bases_of(sp_refs))
+        bad += falls.faults(sp_refs, falls.bases_of(sp_refs), ground=G if spf.parent.name == "exterior" else None)
     from tools.places import check as build_check          # one overlap rule and one accepted list with the build's check
     from tools.places import states as quest_states
     from tools.places.draft import overlap as ovl

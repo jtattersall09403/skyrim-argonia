@@ -1,8 +1,7 @@
-"""What falls at cell load (tools/places/draft/falls.py), from real placings: a lone moving body hung in the air stays
-(King of the Murkmire's torchbug lantern, seen hanging in Helstrom); two moving bodies hung inside one another drop
-(the woven trade discs, back to back at Helstrom's South Gate); still copies inside one another stay; King of the
-Murkmire's eggs laid inside one another take a static of ours over the still copy at the build; Don't Havok Settle
-is carried from the source ref. Reads the player's own held models; skipped on a machine without them."""
+"""What falls at cell load (tools/places/draft/falls.py), from real placings: a loose moving body with nothing under it
+falls (the woven disc, alone on Jal-Veesa's hut wall); an animated model's body stays (King of the Murkmire's torchbug
+lantern, hung in Helstrom); still copies stay; King of the Murkmire's eggs take a static of ours over the still copy
+at the build; Don't Havok Settle is carried from the source ref. Reads the player's own held models; skipped on a machine without them."""
 import json
 import shutil
 import subprocess
@@ -43,53 +42,48 @@ def files():
 
 def _bases(model, kind="STAT"):
     disc = [[-16.6, -16.6, 27.2], [16.6, 16.6, 31.5]]                 # the woven disc's mesh, a thin round
-    return {"X:1": {"edid": "Disc", "type": kind, "model": model, "bounds_override": disc}}
+    return {"X:1": {"edid": "Disc", "type": kind, "model": model, "bounds": disc}}
 
 
-def test_two_moving_discs_hung_back_to_back_fall_and_one_alone_stays(files):
+class _Flat:
+    """Ground at one height."""
+    def __init__(self, z):
+        self.z = z
+
+    def height(self, x, y):
+        return self.z
+
+
+def test_a_lone_disc_hung_with_nothing_under_it_falls_and_one_on_the_ground_stays(files):
+    lone = [{**DISC_A, "base": "X:1"}]                         # as Jal-Veesa's spell seller's disc fell (still 630)
+    got = falls.faults(lone, _bases("held.nif"), files.get, ground=_Flat(0.0))
+    assert [g.split(" ")[0] for g in got] == ["a"]
+    low = falls.faults(lone, _bases("held.nif"), files.get, ground=_Flat(375.88 - 30))
+    assert low == []                                           # the disc's foot is on the ground
+
+
+def test_still_copies_hung_stay(files):
     pair = [{**DISC_A, "base": "X:1"}, {**DISC_B, "base": "X:1"}]
-    got = falls.faults(pair, _bases("held.nif"), files.get)
-    assert [g.split(" ")[0] for g in got] == ["a", "b"] and "(b)" in got[0]
-    assert falls.faults(pair[:1], _bases("held.nif"), files.get) == []
+    assert falls.faults(pair, _bases("copy.nif"), files.get, ground=_Flat(0.0)) == []
 
 
-def test_still_copies_back_to_back_stay(files):
-    pair = [{**DISC_A, "base": "X:1"}, {**DISC_B, "base": "X:1"}]
-    assert falls.faults(pair, _bases("copy.nif"), files.get) == []
-
-
-def test_a_loose_thing_inside_a_moving_sign_is_named_but_not_judged(files):
-    bases = {**_bases("held.nif"), "X:2": {**_bases("held.nif")["X:1"], "type": "MISC", "edid": "Loose"}}
-    got = falls.faults([{**DISC_A, "base": "X:1"}, {**DISC_B, "base": "X:2"}], bases, files.get)
-    assert len(got) == 1 and got[0].startswith("a (Disc") and got[0].endswith("(b)")
-
-
-def test_a_hung_torchbug_lantern_stays(files):
+def test_a_hung_torchbug_lantern_stays_its_body_follows_its_animation(files):
     lantern = {"id": "helstrom.LOOK350SWAP", "base": "X:1", "pos": [7510.104, -4149.5225, 6317.709], "rot": [0, 0, 5.5831876]}
-    assert falls.moving("lantern.nif", files.get)                 # a free moving body, alone in the air
-    assert falls.faults([lantern], {"X:1": {"edid": "TorchbugLantern01", "type": "MSTT", "model": "lantern.nif"}}, files.get) == []
+    assert still.falls(files["lantern.nif"]) and falls.animated(files["lantern.nif"])
+    assert not falls.animated(files["held.nif"])
+    bases = {"X:1": {"edid": "TorchbugLantern01", "type": "MSTT", "model": "lantern.nif", "bounds": [[-5, -5, -10], [5, 5, 10]]}}
+    assert falls.faults([lantern], bases, files.get, ground=_Flat(0.0)) == []
 
 
 def test_bethesdas_hinged_board_has_no_free_body():
     assert still.falls(_held("clutter/signage/whiterun/signwralchemyshop01.nif")) == []
 
 
-def test_the_murkmire_clutch_is_inside_one_another_and_the_build_places_still_eggs():
-    _held("argonia/argonianeggs/dragoneggs4.nif")
+def test_the_build_places_still_eggs():
     refs = [dict(EGG_A), dict(EGG_B)]
-    held = {EGG: {"edid": "ArgonianEggBlue01", "type": "STAT", "model": "argonia/argonianeggs/dragoneggs4.nif"}}
-    falls._memo.clear()
-    saved = dict(own_bases.STILL_REPLACES)
-    try:
-        own_bases.STILL_REPLACES.clear()
-        assert len(falls.faults(refs, held, None)) == 2           # as King of the Murkmire lays them
-    finally:
-        own_bases.STILL_REPLACES.update(saved)
-    assert falls.faults(refs, falls.bases_of(refs)) == []        # as the build places them
-    own = own_bases.STILL_REPLACES[EGG]
     rows = own_bases.plan_own(refs, lambda n: f"Argonia.esp:{abs(hash(n)) % 0xFFFFFF:06X}", "test-place")
     assert [r["model"] for r in rows if r["kind"] == "modelstatic"] == ["argonia/still/argonia/argonianeggs/dragoneggs4.nif"]
-    assert own in own_bases.PACK_STATICS and all(r["base"].startswith("Argonia.esp:") for r in refs)
+    assert own_bases.STILL_REPLACES[EGG] in own_bases.PACK_STATICS and all(r["base"].startswith("Argonia.esp:") for r in refs)
 
 
 def test_dont_havok_settle_is_carried_from_the_source_ref_while_its_base_is():
