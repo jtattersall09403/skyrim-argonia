@@ -1019,6 +1019,14 @@
      "jal-veesa.304GT42S136SZ11KJ798Z5HPW7"
     ],
     "why": "a hackle plant growing on the rock shelf under it, its roots on the rock (probe feet 0 at the rock)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK071PLACE",
+     "jal-veesa.BQ9Y1J3FTEFP47WNH15WP1ZTMQ"
+    ],
+    "why": "a sit marker on the short walkway's deck beside the carriers' fire: it stands on the deck, inside the walkway's outline only because the outline runs from the deck down its posts (section along YX6J, 2026-12-03)"
    }
   ],
   "sap": {
@@ -2086,7 +2094,8 @@
   "agent-20261203T023021",
   "agent-20261203T024326",
   "agent-20261203T024839",
-  "agent-20261203T025032"
+  "agent-20261203T025032",
+  "agent-20261203T025509"
  ],
  "wholesale": {
   "offset": 470.0,
