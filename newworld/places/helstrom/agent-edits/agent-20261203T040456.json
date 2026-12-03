@@ -1,0 +1,251 @@
+{
+ "save_id": "agent-20261203T040456",
+ "place_id": "helstrom",
+ "name": "the South Gate's outskirts at 150 m: the totem at the bend, a fisher's rack and smoking fire, an egg-tender's baskets beside the road",
+ "at": "2026-12-03T04:04:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.OUTSKIRTSTOTEM",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -82047.9,
+     51012.9,
+     168.0
+    ],
+    "rot": [
+     0,
+     0,
+     6.0906
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a carved totem at the bend where road 267 turns onto 266, 150 m out from the South Gate: the city's outskirts begin (helstrom-approaches, way 1)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:04:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.OUTSKIRTSRACK",
+    "base": "ArgonianLakeHouse.esl:000036",
+    "kind": "static",
+    "pos": [
+     -81623.2,
+     52019.6,
+     84.8
+    ],
+    "rot": [
+     0,
+     0,
+     3.16037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a fisher's drying rack beside road 266 in Helstrom's outskirts, 150 m out from the South Gate (helstrom-approaches, way 1)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T04:04:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.OUTSKIRTSFIRE",
+    "base": "King of the Murkmire.esp:10A5F5",
+    "kind": "static",
+    "pos": [
+     -81705.4,
+     51901.1,
+     96.4
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the fisher's smoking fire under the drying rack, in Helstrom's outskirts (helstrom-approaches, way 1)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T04:04:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.OUTSKIRTSBASKET1",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "static",
+    "pos": [
+     -81813.4,
+     50943.0,
+     168.1
+    ],
+    "rot": [
+     0,
+     0,
+     0.01878
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 18.0
+    },
+    "why": "an egg-tender's baskets set by the road in Helstrom's outskirts (helstrom-approaches, way 1)"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T04:04:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.OUTSKIRTSBASKET2",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "static",
+    "pos": [
+     -81844.2,
+     50903.6,
+     170.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.01878
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 18.0
+    },
+    "why": "an egg-tender's baskets set by the road in Helstrom's outskirts (helstrom-approaches, way 1)"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T04:04:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.OUTSKIRTSRACK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81623.2,
+     52019.6,
+     84.8
+    ],
+    "rot": [
+     0,
+     0,
+     3.16037
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -81645.2,
+     51871.6,
+     84.8
+    ],
+    "rot": [
+     0,
+     0,
+     3.16037
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-03T04:04:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.OUTSKIRTSFIRE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81705.4,
+     51901.1,
+     96.4
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -81645.4,
+     51751.1,
+     96.4
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 3,
+   "at": "2026-12-03T04:04:56Z"
+  }
+ ]
+}
