@@ -1,0 +1,167 @@
+{
+ "save_id": "agent-20261203T060450",
+ "place_id": "helstrom",
+ "name": "a brazier where the Hist Road meets the square",
+ "at": "2026-12-03T06:04:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HISTROADBRAZIER",
+    "base": "XanmeerResources.esp:00002C",
+    "kind": "static",
+    "pos": [
+     -68624.0,
+     52980.0,
+     143.7
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a brazier where the Hist Road comes into the square, lighting its last dark stretch between the walks (helstrom-approaches; A5)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T06:04:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.HISTROADBRAZIER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.HISTROADBRAZIER",
+    "base": "XanmeerResources.esp:00002C",
+    "kind": "static",
+    "pos": [
+     -68624.0,
+     52980.0,
+     143.7
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a brazier where the Hist Road comes into the square, lighting its last dark stretch between the walks (helstrom-approaches; A5)"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T06:04:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HISTROADBRAZIER2",
+    "base": "XanmeerResources.esp:00002C",
+    "kind": "static",
+    "pos": [
+     -68584.0,
+     52920.0,
+     143.5
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a brazier where the Hist Road comes into the square, lighting its last dark stretch between the walks (helstrom-approaches; A5)"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T06:04:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.HISTROADBRAZIER2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.HISTROADBRAZIER2",
+    "base": "XanmeerResources.esp:00002C",
+    "kind": "static",
+    "pos": [
+     -68584.0,
+     52920.0,
+     143.5
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a brazier where the Hist Road comes into the square, lighting its last dark stretch between the walks (helstrom-approaches; A5)"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T06:04:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HISTROADBRAZIER3",
+    "base": "XanmeerResources.esp:00002C",
+    "kind": "static",
+    "pos": [
+     -68444.0,
+     52720.0,
+     145.2
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a brazier where the Hist Road comes into the square, lighting its last dark stretch between the walks (helstrom-approaches; A5)"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T06:04:50Z"
+  }
+ ]
+}
