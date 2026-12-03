@@ -1,0 +1,440 @@
+{
+ "save_id": "agent-20261203T034417",
+ "place_id": "outpost-m11-m63",
+ "name": "the trap group moved east into the arrival's view over the bank; the post's foot set into the ground; a fire seat clear of the embers",
+ "at": "2026-12-03T03:44:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK065PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -113979.0,
+     165603.0,
+     -50.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -113649.0,
+     165543.0,
+     -50.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:44:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK066PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -113885.0,
+     165344.0,
+     -88.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -113555.0,
+     165284.0,
+     -88.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T03:44:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK067PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -113791.0,
+     165084.0,
+     -85.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -113461.0,
+     165024.0,
+     -85.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T03:44:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK068PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114075.0,
+     165815.0,
+     20.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -113745.0,
+     165755.0,
+     20.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T03:44:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK069PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114120.0,
+     165850.0,
+     26.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -113790.0,
+     165790.0,
+     26.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T03:44:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK070PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114010.0,
+     165840.0,
+     30.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -113680.0,
+     165780.0,
+     30.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T03:44:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK041PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115078.0,
+     165858.0,
+     15.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115062.0,
+     165839.0,
+     15.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T03:44:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK066PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -113555.0,
+     165284.0,
+     -88.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -113555.0,
+     165284.0,
+     -68.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T03:44:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK067PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -113461.0,
+     165024.0,
+     -85.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -113461.0,
+     165024.0,
+     -65.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T03:44:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK068PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -113745.0,
+     165755.0,
+     20.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -113745.0,
+     165755.0,
+     130.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 110.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T03:44:17Z"
+  }
+ ]
+}
