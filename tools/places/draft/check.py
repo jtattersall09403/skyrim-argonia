@@ -83,6 +83,8 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
                 bad.append(f"unaccounted source ref {sid}/{r['id']}")
     # the record is the brief: a plan against it, and nothing of the source's it does not bring
     bad += plan_checks(place, refs)
+    from tools.places import design_table            # the place's design table names buildings and doors that stand
+    bad += [f"design table: {b}" for b in design_table.faults(place_id, pdir)]
     from tools.places import promises as promise_list     # the promise list, met at plan time, not at hand-over
     bad += promise_list.faults(place_id, pdir)
     from tools.places.draft import promised
