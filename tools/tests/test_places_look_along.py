@@ -93,3 +93,12 @@ def test_strip_legend_says_what_is_not_drawn():
     from tools.places.look import draw, verbs
     assert any("Not drawn" in ln for ln in verbs.STRIP_LEGEND) and any("grass" in ln for ln in verbs.STRIP_LEGEND)
     assert draw.legend_tile((320, 240), verbs.STRIP_LEGEND).size == (320, 240)
+
+
+def test_a_source_view_draws_what_an_ordinary_game_starts_with():
+    from tools.places.look.scene import starts_enabled
+    refs = [{"id": "siege", "flags": ["initially_disabled"]},
+            {"id": "barricade", "enable_parent": {"ref": "siege", "flags": "0"}},
+            {"id": "peace", "enable_parent": {"ref": "siege", "flags": "SetEnableStateToOppositeOfParent"}},
+            {"id": "wall", "flags": []}]
+    assert [r["id"] for r in starts_enabled(refs)] == ["peace", "wall"]

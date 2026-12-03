@@ -127,3 +127,22 @@ def test_an_arrival_outside_the_gate_faces_the_gate():
     assert A.faults("t", ok, sight=False) == []
     bad = dict(ok, arrival={"x": 0.0, "y": -100 * M, "face": [5000.0, -100 * M]})
     assert any("faces the gate" in g for g in A.faults("t", bad, sight=False))
+
+
+def test_music_starting_out_on_the_road_fails_a8_and_at_the_threshold_holds():
+    from tools.places import music_cells as MC
+    far = [[x, y] for x in (-1, 0) for y in range(-3, 3)]   # cells reaching ~190 m south of the threshold at (0, 0)
+    got = A.faults("t", base_ctx(file=designed(), music_cells=far), sight=False)
+    assert any(g.startswith("A8 music") for g in got)
+    near = MC.from_thresholds(designed())
+    assert MC.starts_m(near, designed()["ways"][0]["route"], [0, 0]) <= A.MUSIC_R
+    got = A.faults("t", base_ctx(file=designed(), music_cells=near), sight=False)
+    assert not any(g.startswith("A8 music") for g in got)
+
+
+def test_music_cells_hold_every_threshold_and_the_middle():
+    from tools.places import music_cells as MC
+    f = {"heart": [0, 0], "ways": [{"threshold": [-20000, 0]}, {"threshold": [20000, 0]}, {"threshold": [0, 20000]}]}
+    c = set(MC.from_thresholds(f))
+    assert {MC.cell_of(-20000, 0), MC.cell_of(20000, 0), MC.cell_of(0, 20000), (0, 1)} <= c
+    assert (0, -3) not in c

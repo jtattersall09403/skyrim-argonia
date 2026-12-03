@@ -188,6 +188,13 @@ static class NewWorldMusic
             return typeOfSlot[slot] = mt.FormKey;
         }
         const float CellUnits = 4096, UnitsPerMetre = 70;
+        // a drafted place's music region is drawn to its thresholds (music/place_cells.json, tools/places/music_cells.py):
+        // Skyrim changes a town's music at its gate, so ours starts within one cell of each way's threshold
+        var drawn = new Dictionary<string, List<(int, int)>>();
+        var cellsFile = Path.Combine(sourcesDir, "music", "place_cells.json");
+        if (File.Exists(cellsFile))
+            foreach (var pr in JsonDocument.Parse(File.ReadAllText(cellsFile)).RootElement.GetProperty("places").EnumerateObject())
+                drawn[pr.Name] = pr.Value.GetProperty("cells").EnumerateArray().Select(c => (c[0].GetInt32(), c[1].GetInt32())).ToList();
         int k = 0;
         foreach (var line in File.ReadLines(db))
         {
@@ -202,6 +209,9 @@ static class NewWorldMusic
             float wx = (float)p.GetProperty("world_x").GetDouble(), wy = (float)p.GetProperty("world_y").GetDouble();
             float r = (float)p.GetProperty("footprint_radius_m").GetDouble() * UnitsPerMetre;
             var touched = new List<Cell>();
+            if (drawn.TryGetValue(id, out var own))
+                foreach (var g in own) { if (cells.TryGetValue(g, out var oc)) touched.Add(oc); }
+            else
             for (int cx = (int)Math.Floor((wx - r) / CellUnits); cx <= (int)Math.Floor((wx + r) / CellUnits); cx++)
                 for (int cy = (int)Math.Floor((wy - r) / CellUnits); cy <= (int)Math.Floor((wy + r) / CellUnits); cy++)
                 {

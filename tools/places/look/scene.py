@@ -81,6 +81,20 @@ def state(place_id: str, places: Path | None = None) -> dict:
             "working_tree": bool(dirty and dirty.stdout.strip()), "bundles": bundles}
 
 
+def starts_enabled(refs: list[dict]) -> list[dict]:
+    """The references an ordinary game starts with: not initially disabled, and not waiting on an initially disabled
+    enable parent (a civil war siege's barricades, a quest's later stage); one opposite to its parent shows."""
+    off = {r["id"] for r in refs if "initially_disabled" in (r.get("flags") or [])}
+
+    def on(r):
+        if r["id"] in off:
+            return False
+        ep = r.get("enable_parent") or {}
+        opposite = "Opposite" in str(ep.get("flags") or "")
+        return not ep.get("ref") or (ep["ref"] in off) == bool(opposite)
+    return [r for r in refs if on(r)]
+
+
 def cleared_ids(world_refs: list[dict], clears: list[dict]) -> set:
     """The world refs the place's clear rows switch off, by the build's own rule (build.plan_clear): each row takes the
     nearest world ref of its base within CLEAR_TOL in plan, one ref per row, so a plant the world reseated a little
@@ -204,6 +218,8 @@ class Scene:
         self.ground = Ground({k: list(v) for k, v in g.cells.items()}, g.water_by_cell, g.default_water, g.sha)
         self.ground.apply_patches(self.files.get("land") or [])
         refs = [r for r in copy.deepcopy(self.files["spaces"]["exterior"]["refs"]) if not r.get("removed")]
+        if self.ring:   # a source view shows the source as an ordinary game starts it (look/srcview.py)
+            refs = starts_enabled(refs)
         fill_from_catalogue(self.bases, {r["base"] for r in refs})
         seat_all(refs, self.ground)
         self.refs = {r["id"]: r for r in refs}

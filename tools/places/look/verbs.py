@@ -994,11 +994,12 @@ STRIP_AHEAD = 40.0       # metres: each station looks this far on along the way
 STRIP_LEGEND = ["Eye-height stills, 1.7 m, along the way in.",
                 "Drawn: the land, every placed piece by its real mesh,",
                 "trees and plants, and the grass where the land's",
-                "textures grow it, as plain tufts at its real height.",
+                "textures grow it, as stand-in tufts at its real height",
+                "(not the game's own grass models).",
                 "Not drawn: daylight and shadow, weather, fog,",
                 "people, animals, sound. Labels name pieces."]
 STRIP_LEGEND_NO_GRASS = STRIP_LEGEND[:2] + ["trees and plants. NOT the grass (--no-grass):",
-                                            "the ground shows bare where it grows.", *STRIP_LEGEND[4:]]
+                                            "the ground shows bare where it grows.", *STRIP_LEGEND[5:]]
 
 
 def strip_line(sc, place: str, pos: list[str]) -> tuple[list, float]:

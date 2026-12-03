@@ -20,6 +20,8 @@ out to its threshold, the streets from the threshold to the heart, its landmark 
   A6 signs        every trader, smith, inn and healer whose door is within SIGN_STREET of a way's street has its
                   sign or banner within SIGN_DOOR of the door
   A7 guards       a road's or a water way's threshold into a city or town has a guard whose post is within GUARD_R
+  A8 music       walking in along each way, the place's own music region (music/place_cells.json) begins within
+                  MUSIC_R of the threshold, not out on the road (Skyrim changes a town's music at its gate)
 
 Without the file a town still gets the findings that need none: its map marker against its streets (A2) and its
 streets' paint (A3), so a place drafted before this check shows its faults at once.
@@ -47,6 +49,7 @@ LIGHT_REACH = 8 * M
 SIGN_STREET = 25 * M
 SIGN_DOOR = 10 * M
 GUARD_R = 20 * M
+MUSIC_R = 4096 / M + 1   # one cell, in metres
 JOIN = 6 * M              # two streets of a way meet when their ends are this close
 STATIONS = (300, 150, 60)   # the reveal: the landmark seen from at least one of a way's stations out
 INSIDE = 15 * M             # the first view inside: this far along the first street from the threshold
@@ -330,6 +333,19 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
             if w.get("kind") in ("road", "water") and w.get("threshold"):
                 if not any(math.dist(w["threshold"][:2], q[:2]) <= GUARD_R for q in posts):
                     out.append(f"A7 guards: way {w['id']}'s threshold has no guard posted within {GUARD_R / M:.0f} m")
+    # A8
+    cells = ctx.get("music_cells")
+    if kind in ROAD_KINDS and cells:
+        from tools.places import music_cells as MC
+        for w in ways:
+            if w.get("threshold") and len(w.get("route") or []) >= 2:
+                at = MC.starts_m(cells, w["route"], w["threshold"])
+                if at is None:
+                    out.append(f"A8 music: walking in by way {w['id']}, the place's music never starts")
+                elif at > MUSIC_R:
+                    out.append(f"A8 music: walking in by way {w['id']}, the place's music starts {at:.0f} m before its "
+                               f"threshold (at most {MUSIC_R:.0f} m): draw its music cells to the thresholds "
+                               "(python -m tools.places music-cells)")
     return out
 
 
@@ -369,6 +385,8 @@ def context(place: str, sight: bool = True) -> dict:
         b = bases.get(r["base"]) or {}
         refs.append(dict(r, model=b.get("model"), edid=b.get("edid"), kind=r.get("kind") or b.get("kind")))
     ctx["refs"] = refs
+    from tools.places import music_cells as MC
+    ctx["music_cells"] = (json.loads(MC.OUT.read_text())["places"].get(pid) or {}).get("cells") if MC.OUT.exists() else None
     A = ctx["file"]
     if sight and A:
         from tools.places import sightfield as SF, xform
