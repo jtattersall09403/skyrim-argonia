@@ -1,0 +1,165 @@
+{
+ "save_id": "agent-20261203T083644",
+ "place_id": "helstrom",
+ "name": "Xanmeer banner at the fork",
+ "at": "2026-12-03T08:36:44Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANWAYFORKPOLE",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76822.0,
+     57737.0,
+     314.57
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's banner on a cypress pole where the West Road leaves the Hist Road: the way to the old temple at the West Road's far end, 500 m on, which comes into sight only in the last 100 m"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T08:36:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANWAYFORKBANNER",
+    "base": "King of the Murkmire.esp:4B5B24",
+    "kind": "clutter",
+    "pos": [
+     -76820.1,
+     57770.8,
+     447.97
+    ],
+    "rot": [
+     0.471,
+     6.259,
+     1.617
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's banner on a cypress pole where the West Road leaves the Hist Road: the way to the old temple at the West Road's far end, 500 m on, which comes into sight only in the last 100 m"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T08:36:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANWAYFORKROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76820.6,
+     57761.4,
+     449.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.623
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's banner on a cypress pole where the West Road leaves the Hist Road: the way to the old temple at the West Road's far end, 500 m on, which comes into sight only in the last 100 m"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T08:36:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANWAYFORKTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76870.4,
+     57771.7,
+     454.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.623
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's banner on a cypress pole where the West Road leaves the Hist Road: the way to the old temple at the West Road's far end, 500 m on, which comes into sight only in the last 100 m"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T08:36:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANWAYFORKTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76770.0,
+     57766.5,
+     454.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.623
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's banner on a cypress pole where the West Road leaves the Hist Road: the way to the old temple at the West Road's far end, 500 m on, which comes into sight only in the last 100 m"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T08:36:44Z"
+  }
+ ]
+}
