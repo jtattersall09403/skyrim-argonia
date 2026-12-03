@@ -1,9 +1,14 @@
 """python -m tools.places finalise <place_id> <save_id>: the owner's save into the place, the build, the lessons,
 the report (docs/design/place-studio.md, Finalise).
 
-Five steps: record, build, learn, talk, report. Each writes `<step>.done` under out/places/runs/<run_id>/ when it ends; a
+Seven steps: record, build, commit, atlas, learn, talk, report. Each writes `<step>.done` under out/places/runs/<run_id>/ when it ends; a
 rerun skips every step with a stamp, so a run killed anywhere resumes at the first step without one. state.json is
 what the studio reads (`read_run`); run.log is the log. `start` launches the chain under tooling/job_guard.sh.
+
+Record writes the save into the place files and build seats, builds and checks them, both without a commit; commit
+then puts the place files, the save and the sources into main in one commit that the normal gate passes, because the
+built check is current by then. A commit of place files moves the Atlas behind: the atlas step builds its page again
+and, since only an agent can publish it, asks one (state/agent-wake-pending) to publish and mark it.
 
 A conflict in the save stops the chain at record (nothing is applied; the save is untouched). A failed build or
 check does not: the edits stay recorded and the report says what failed and what it means. A lessons agent that
@@ -29,7 +34,7 @@ from typing import Callable
 from tools.places import change_notes, edits
 
 CODE_REPO = Path(__file__).resolve().parents[2]
-STEPS = ("record", "build", "learn", "talk", "report")
+STEPS = ("record", "build", "commit", "atlas", "learn", "talk", "report")
 BUILD_VERBS = ("seat", "build", "check", "navexport")
 BUDGET_USD = 30.0   # the owner was told 1 to 2% of the weekly allowance per finalise (1% is about $19)
 MAX_TURNS = 60
@@ -44,7 +49,8 @@ def now() -> str:
 
 class Run:
     def __init__(self, repo: Path, place_id: str, save_id: str, run_id: str | None = None,
-                 skill: Path | None = None):
+                 skill: Path | None = None, deploy: bool = True):
+        self.deploy = deploy   # False: the build step leaves the place layer's deploy to a later, single deploy
         self.repo = Path(repo).resolve()
         self.place_id, self.save_id = place_id, save_id
         self.run_id = run_id or f"{place_id}.{save_id}"
@@ -159,14 +165,18 @@ def step_record(run: Run) -> dict:
         tmp.write_text(json.dumps(save, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         tmp.replace(run.save_path)
     sources = [p for p in edits.source_paths(run.place, files).values() if p.exists() and p.resolve().is_relative_to(run.repo)]
-    sha = run.commit(f"{run.place_id}: the owner's edits recorded (save {run.save_id}, finalised)", [run.place, *sources])
     calls = [op.get("call", "fault") for op in save["ops"]]
     content = [op for op in save["ops"] if op["op"] in edits.CONTENT_OPS]
-    res = {"status": "ok", "commit": sha or run.git("rev-parse", "HEAD"), "ops": len(calls),
+    res = {"status": "ok", "paths": [rel(run, p) for p in [run.place, *sources]], "ops": len(calls),
            "faults": calls.count("fault"), "taste": calls.count("taste"), "content": len(content)}
     if content:
         res["stock"] = reload_stock(run, content)
+        res["paths"] += res["stock"].pop("paths", [])
     return res
+
+
+def rel(run: Run, p: Path) -> str:
+    return str(Path(p).resolve().relative_to(run.repo))
 
 
 def stockdb_cmd(run: Run, verb: str) -> list[str] | None:
@@ -181,7 +191,7 @@ def stockdb_cmd(run: Run, verb: str) -> list[str] | None:
 
 def reload_stock(run: Run, content: list[dict]) -> dict:
     """The owner's content edits are in the people and stock sources: measure any item no source named before
-    (`stockdb items`), reload the tables from the sources (`stockdb load`), and commit both by path. A failure stops
+    (`stockdb items`), reload the tables from the sources (`stockdb load`); the commit step commits them with the place. A failure stops
     the chain here; a rerun finds the save recorded and reloads again."""
     items_p = run.repo / "newworld/sources/stock/items.json"
     known = {i["id"] for i in json.loads(items_p.read_text()).get("items", [])} if items_p.exists() else set()
@@ -201,10 +211,8 @@ def reload_stock(run: Run, content: list[dict]) -> dict:
             f.write(out[-4000:] + "\n")
         if r.returncode:
             raise RuntimeError(f"stockdb {verb} failed (rc {r.returncode}): {out.splitlines()[-1] if out else ''}")
-    paths = [p for p in (items_p, run.repo / "newworld/story/data/db") if p.exists()]
-    sha = run.commit(f"{run.place_id}: the stock tables reloaded after the owner's content edits (save {run.save_id})",
-                     paths)
-    return {"status": "ok", "ran": verbs, "new_items": sorted(named - known), "commit": sha}
+    paths = [rel(run, p) for p in (items_p, run.repo / "newworld/story/data/db") if p.exists()]
+    return {"status": "ok", "ran": verbs, "new_items": sorted(named - known), "paths": paths}   # committed by `commit`
 
 
 # ---------- 2. build ----------
@@ -242,6 +250,9 @@ def step_build(run: Run, skip: bool) -> dict:
             results[name] = {"rc": None, "status": "skipped" if skip else "not available yet", "tail": ""}
             run.log(f"build: {name} {results[name]['status']}")
             continue
+        if name == "deploy" and not run.deploy:
+            results[name] = {"rc": None, "status": "skipped", "tail": "left to a later deploy (--no-deploy)"}
+            continue
         if name == "deploy" and any(v["status"] == "failed" for v in results.values()):
             results[name] = {"rc": None, "status": "skipped", "tail": "a step before it failed"}
             continue
@@ -255,12 +266,53 @@ def step_build(run: Run, skip: bool) -> dict:
         if r.returncode and name not in ("check", "deploy"):
             break   # a failed seat or build leaves nothing to check or deploy
     crash_point("build")
-    sha = run.commit(f"{run.place_id}: seated after the owner's edits (save {run.save_id})", [run.place])
     ok = all(v["status"] in ("ok", "skipped", "not available yet") for v in results.values())
-    return {"status": "ok" if ok else "failed", "verbs": results, "commit": sha}
+    return {"status": "ok" if ok else "failed", "verbs": results}
 
 
-# ---------- 3. learn ----------
+# ---------- 3. commit ----------
+
+def step_commit(run: Run) -> dict:
+    """One commit of what record and build wrote (the place files, the save, the sources and tables), made after the
+    build so the built check is current and the normal gate passes. A refused commit stops the chain here; a rerun
+    commits again."""
+    rec = run.done("record") or {}
+    paths = [run.repo / p for p in rec.get("paths") or [rel(run, run.place)]]
+    sha = run.commit(f"{run.place_id}: the owner's edits recorded (save {run.save_id}, finalised), built and checked",
+                     [p for p in paths if p.exists() or run.git("ls-files", "--", rel(run, p))])
+    crash_point("commit")
+    return {"status": "ok", "commit": sha or run.git("rev-parse", "HEAD")}
+
+
+# ---------- 4. atlas ----------
+
+WAKE = Path.home() / ".argonia/state/agent-wake-pending"
+
+
+def step_atlas(run: Run) -> dict:
+    """The Atlas draws each place from its committed files, so the commit moved it behind: its page is built again
+    here; publishing it to its url takes an agent's artifact tools, so the step asks one (state/agent-wake-pending)
+    to publish every file of out/newworld/map and mark it (tools/newworld/atlas_state.py). Owed, never failing."""
+    if not (run.repo / "tools/newworld/atlas_state.py").exists():
+        return {"status": "not available yet"}
+    chk = subprocess.run([PY, "-m", "tools.newworld.atlas_state", "check"], cwd=run.repo, capture_output=True, text=True)
+    if chk.returncode == 0:
+        return {"status": "current"}
+    r = subprocess.run([PY, "-m", "tools.newworld.map_page"], cwd=run.repo, capture_output=True, text=True)
+    with open(run.dir / "run.log", "a") as f:
+        f.write((r.stdout + r.stderr)[-4000:] + "\n")
+    ask = (f"finalise {run.run_id}: the Atlas is behind after the commit of {run.place_id}; its page is built in "
+           "out/newworld/map: publish every changed file of it to the Atlas url, save the artifact's list_files answer and run "
+           "`python3 -m tools.newworld.atlas_state mark-published --served <that file>`, then commit tools/newworld/atlas.json")
+    if os.environ.get("FINALISE_PLAIN_COMMIT") != "1":   # a test repo wakes no agent
+        WAKE.parent.mkdir(parents=True, exist_ok=True)
+        with open(WAKE, "a") as f:
+            f.write(f"{now()} {ask}\n")
+    return {"status": "owed" if r.returncode == 0 else "failed", "why": ask if r.returncode == 0 else
+            "the Atlas page could not be built: " + ((r.stderr or r.stdout).strip().splitlines() or [""])[-1][:300]}
+
+
+# ---------- 5. learn ----------
 
 def agent_prompt(run: Run) -> str:
     places = run.repo / "newworld/places"
@@ -706,6 +758,7 @@ def describe(p: dict) -> str:
 # ---------- the chain ----------
 
 STEP_WORDS = {"record": "writing your changes into the place files", "build": "building and checking the place",
+              "commit": "saving the place with your changes", "atlas": "redrawing the Atlas",
               "learn": "improving the place-building recipe", "talk": "writing what the place's people say",
               "report": "writing the report"}
 
@@ -723,6 +776,11 @@ def finalise(run: Run, skip_build=False, budget=BUDGET_USD, turns=MAX_TURNS) -> 
                 res = step_record(run)
             elif step == "build":   # a variant draft is never built into the game
                 res = step_build(run, skip_build or variant.is_variant(run.place_id))
+            elif step == "commit":
+                res = step_commit(run)
+            elif step == "atlas":
+                res = step_atlas(run) if not skip_build else {"status": "skipped"}
+                crash_point("atlas")
             elif step == "learn" and variant.is_variant(run.place_id):
                 res = {"status": "did not run", "why": "a variant draft teaches the recipes only once it is used"}
             elif step == "learn":
@@ -790,6 +848,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--relearn", action="store_true", help="run the lessons step and the report again")
     ap.add_argument("--retalk", action="store_true", help="write the lines of the people still without them, then report")
     ap.add_argument("--skip-build", action="store_true", help="do not seat, build or check (a test run)")
+    ap.add_argument("--no-deploy", action="store_true", help="build and check, but leave the place layer's deploy to a later one")
     ap.add_argument("--budget", type=float, default=BUDGET_USD)
     ap.add_argument("--plan", action="store_true", help="print the build step's commands in order and run nothing")
     ap.add_argument("--max-turns", type=int, default=MAX_TURNS)
@@ -801,7 +860,7 @@ def main(argv: list[str]) -> int:
         for i, (name, cmd) in enumerate(build_plan(repo, a.place_id, moved), 1):
             print(f"{i}. {name}: {shlex.join(cmd)}")
         return 0
-    run = Run(Path(a.repo), a.place_id, a.save_id, skill=a.skill)
+    run = Run(Path(a.repo), a.place_id, a.save_id, skill=a.skill, deploy=not a.no_deploy)
     if a.relearn:
         for s in ("learn", "report"):
             (run.dir / f"{s}.done").unlink(missing_ok=True)

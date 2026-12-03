@@ -123,6 +123,36 @@ def test_killed_in_each_step_resumes(repo, step):
     check_done(r)
 
 
+def test_record_and_build_commit_nothing_and_one_commit_follows_the_build(repo):
+    """The place files change before the build, but only one commit, after it, puts them into the tree: the built
+    check is current at that commit, so the normal gate takes it."""
+    r, agent = repo
+    head = subprocess.run(["git", "-C", str(r), "rev-parse", "HEAD"], capture_output=True, text=True).stdout
+    assert run_chain(r, agent, crash="build").returncode == -9
+    assert subprocess.run(["git", "-C", str(r), "rev-parse", "HEAD"], capture_output=True, text=True).stdout == head
+    assert "saves_applied" in (r / "newworld/places/fixture/place.json").read_text()
+    assert run_chain(r, agent).returncode == 0
+    log = subprocess.run(["git", "-C", str(r), "log", "--format=%s", f"{head.strip()}..HEAD"], capture_output=True,
+                         text=True).stdout.splitlines()
+    rec = [m for m in log if "edits recorded" in m]
+    assert len(rec) == 1 and "built and checked" in rec[0], log
+    files = subprocess.run(["git", "-C", str(r), "show", "--name-only", "--format=", "HEAD~" + str(log.index(rec[0]))],
+                           capture_output=True, text=True).stdout
+    assert "place.json" in files and "edits/s1.json" in files
+
+
+def test_the_deploy_is_left_to_a_later_one_when_asked(repo, monkeypatch):
+    from tools.places import finalise as fz
+    r, _ = repo
+    run = fz.Run(r, "fixture", "s1", deploy=False)
+    monkeypatch.setattr(fz, "world_moved", lambda *a: False)
+    monkeypatch.setattr(fz, "verb_available", lambda *a: True)
+    calls = []
+    monkeypatch.setattr(fz.subprocess, "run", lambda cmd, **k: calls.append(cmd) or subprocess.CompletedProcess(cmd, 0, "", ""))
+    res = fz.step_build(run, skip=False)
+    assert res["verbs"]["deploy"]["status"] == "skipped" and not any("places_deploy.sh" in " ".join(c) for c in calls)
+
+
 def test_agent_fails_chain_completes(repo):
     r, agent = repo
     skill = r / "skill/SKILL.md"

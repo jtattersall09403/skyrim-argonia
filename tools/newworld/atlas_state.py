@@ -41,13 +41,23 @@ def sources_hash(root: Path = ROOT) -> str:
 
 
 def committed_maps(root: Path = ROOT) -> str:
-    """The place maps' committed inputs: the git object id at HEAD of each place's folder and of the map code. Never
-    the generated maps under out/ nor a working tree's uncommitted edits, which the studio and the place agents
-    rewrite as they work; the page's maps are drawn from these same committed files when it is built."""
+    """The place maps' committed inputs: the git object id at HEAD of each file of each place's folder and of the
+    map code. Never a place's `edits/` folder (the owner's saves and notes, which the studio commits as he works and
+    no map draws: the draft's own key leaves it out the same way), the generated maps under out/ nor a working tree's
+    uncommitted edits; the page's maps are drawn from these same committed files when it is built."""
     import subprocess
-    out = subprocess.run(["git", "ls-tree", "HEAD", f"{PLACES}/", *MAP_CODE], cwd=root, capture_output=True, text=True).stdout
-    rows = sorted(f"{ln.split(chr(9))[0].split()[2]} {ln.split(chr(9))[1]}" for ln in out.splitlines()
-                  if chr(9) in ln and "@" not in ln.split(chr(9))[1])
+    out = subprocess.run(["git", "ls-tree", "-r", "HEAD", f"{PLACES}/", *MAP_CODE], cwd=root, capture_output=True,
+                         text=True).stdout
+    rows = []
+    for ln in out.splitlines():
+        if chr(9) not in ln:
+            continue
+        meta, path = ln.split(chr(9), 1)
+        parts = path.split("/")
+        if path.startswith(PLACES + "/") and ("@" in parts[2] or "edits" in parts[3:4]):
+            continue   # a variant draft's folder, or the owner's saves and notes
+        rows.append(f"{meta.split()[2]} {path}")
+    rows.sort()
     return "\n".join(rows)
 
 

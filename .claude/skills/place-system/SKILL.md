@@ -59,7 +59,7 @@ record or asset content into a place file.
 | 13 | What the place holds, every promise delivered | `place-stock` |
 | 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written as soon as the place's people and their spots are committed (a place is never silent while it waits on a finalise), and by the finalise chain's `talk` step for anyone still without lines | `talk-write` |
 | 14 | Any change to a drafted place; the owner's notes and variants | `place-change` |
-| 15 | The owner finalises a save: record, build, lessons, talk (step 13a for each person still without lines), report | `place-lessons` (the finalise chain) |
+| 15 | The owner finalises a save: record, build, one commit, the Atlas redrawn, lessons, talk (step 13a for each person still without lines), report | `place-lessons` (the finalise chain) |
 
 Steps 3 to 13 build against the promise list: each turns its rows `built` with their evidence, and `draft check`
 fails what is still unsaid or unbuilt, so nothing promised is first found missing at the end.

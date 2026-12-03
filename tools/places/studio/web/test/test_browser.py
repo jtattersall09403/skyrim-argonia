@@ -454,7 +454,7 @@ def test_13_15_saves_finalise_heartbeat(pad, browser, server):
         assert pad.page.locator("#panel-body .steps li[data-s=failed]").count() == 1
         assert "Your changes are saved" in pad.ev("document.getElementById('panel-body').textContent")
         return
-    assert pad.page.locator("#panel-body .steps li[data-s=done]").count() == 4
+    assert pad.page.locator("#panel-body .steps li[data-s=done]").count() == 7   # record to report
     assert pad.page.locator("#panel-body .report").count() == 1
 
 

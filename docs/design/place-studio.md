@@ -2029,16 +2029,23 @@ about 70 s. Two costs remain, each a known next step:
 `POST finalise` runs `python -m tools.places finalise <place_id> <save_id>` under `tooling/job_guard.sh`:
 
 1. **Record**: apply the save to the place files and the place's people and stock sources (`apply_save`, which
-   also writes its taste ops to `place.json` `preferences`), mark the save final, commit the place and the sources
-   by path; with content ops, reload the stock tables and commit them (Stock: Finalise). The applied files are kept
-   as `after.json` before they are written, so a run stopped while writing writes the same files again.
-   His save replays over the agent's answers already in the draft by the replay rule (Agent answers, below).
+   also writes its taste ops to `place.json` `preferences`) and mark the save final; with content ops, reload the
+   stock tables (Stock: Finalise). Nothing is committed yet: the files stand in the tree the studio serves. The
+   applied files are kept as `after.json` before they are written, so a run stopped while writing writes the same
+   files again. His save replays over the agent's answers already in the draft by the replay rule (Agent answers, below).
 2. **Build**: against the current world: `worldparts` decides whether the world moved under the place; if so the
    ground is taken again (`extract --ground`, `ground-check`); then seat, build, check, navexport, and the place layer
-   onto the New World card (`infra/gpu-box/places_deploy.sh`, which waits out a live stream); `finalise --plan`
-   prints the order. A failed build or check does not undo the record and skips the deploy; the report says what
-   failed and what it means.
-3. **Learn**: a headless agent (`.claude/agents/place-lessons.md`, `claude -p`, capped at $30 and 60 turns) runs
+   onto the New World card (`infra/gpu-box/places_deploy.sh`, which waits out a live stream; `--no-deploy` leaves it
+   to a later deploy); `finalise --plan` prints the order. A failed build or check does not undo the record and
+   skips the deploy; the report says what failed and what it means.
+3. **Commit**: one commit of what record and build wrote (the place files, the save, the sources and tables), by
+   `tooling/lane_commit.sh` with its normal gate, which passes because the built check is current at that commit. A
+   refused commit stops the chain here, and a rerun commits again.
+4. **Atlas**: the Atlas draws each place from its committed files (never `edits/`), so the commit moves it behind.
+   The step builds its page again (`tools.newworld.map_page`) and, because publishing takes an agent's artifact
+   tools, asks one through `~/.argonia/state/agent-wake-pending` to publish it to its url and mark it
+   (`atlas_state mark-published`). Owed, never failing.
+5. **Learn**: a headless agent (`.claude/agents/place-lessons.md`, `claude -p`, capped at $30 and 60 turns) runs
    the skill `place-lessons` on the save's fault ops and rewrites the place sub-skill that owns each fault class (or the map `place-system`) as a clean recipe, which
    the agent writes whole to `out/places/runs/<run_id>/<skill>.SKILL.md` (it reads only `faults.jsonl`, the
    save's fault ops, each with its note's words as `note`, and `notes.json`, each of the owner's notes with
@@ -2049,12 +2056,13 @@ about 70 s. Two costs remain, each a known next step:
    kept before the agent runs and put back with the place skills when the agent does not finish. Tool changes it finds are rows in
    `docs/skill-fixes.md`, never code edits. If the agent fails or runs over budget the skill is left as it was,
    the chain completes, and the report says to rerun with `--relearn`.
-4. **Report**: `out/places/runs/<run_id>/report.md`, plain English, shown in the studio.
+6. **Talk**: general lines for each of the place's people still without them (talk-write); people with lines keep them.
+7. **Report**: `out/places/runs/<run_id>/report.md`, plain English, shown in the studio.
 
 **Lessons as you go.** The owner need not finalise to teach the recipes. The Notes panel's "Send lessons from my
 edits now" (`POST /api/place/<id>/lessons/now`), and every batch of notes he sends, start
 `python -m tools.places lessons-now <place_id>` under `tooling/job_guard.sh` when his autosaved session holds fault
-edits no lessons run has taken yet (none: nothing starts). It runs step 3, Learn, on those edits alone, in its own
+edits no lessons run has taken yet (none: nothing starts). It runs step 5, Learn, on those edits alone, in its own
 run folder `out/places/runs/<place_id>.lessons.<time>/`, one run of a place at a time. Each edit a Learn step takes
 (here or in a finalise) is written to the place's lessons ledger `edits/lessons-taken.jsonl`, `{key, run, at}`,
 keyed by what the edit does (op, ids, before and after; never its number, time, call or note), and committed with

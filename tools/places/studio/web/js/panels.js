@@ -862,7 +862,7 @@ export class Panels {
     this.name = 'finalise'; this.show('Save and finalise', parts);
   }
   async watchRun(rid) {
-    const a = this.app, STEPS = [['record', 'Writing your changes into the place files'], ['build', 'Building the place and its walking routes, then checking it'], ['learn', 'Improving the place-building recipe'], ['report', 'Writing the report']];
+    const a = this.app, STEPS = [['record', 'Writing your changes into the place files'], ['build', 'Building the place and its walking routes, then checking it'], ['commit', 'Saving the place with your changes'], ['atlas', 'Redrawing the Atlas'], ['learn', 'Improving the place-building recipe'], ['talk', "Writing what the place's people say"], ['report', 'Writing the report']];
     const poll = async () => {
       let r; try { r = await api.run(a.place.place_id, rid); } catch (e) { r = { state: 'running', log_tail: `waiting for the server: ${e.message}` }; }
       const done = r.state === 'done' || r.state === 'failed', idx = STEPS.findIndex(([k]) => k === r.step);

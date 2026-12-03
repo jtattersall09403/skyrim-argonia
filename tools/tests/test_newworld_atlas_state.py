@@ -47,3 +47,21 @@ def test_a_partial_publish_is_refused():
     bad = a.served_faults({"files": [{"path": "index.html", "sha256": "old"}, {"path": "gone.json", "sha256": "c"}]}, built)
     assert bad == ["missing on the artifact: water_shapes.json", "served but not built: gone.json",
                    "differs from the build: index.html"]
+
+
+def test_a_committed_save_leaves_the_atlas_current_and_a_place_file_moves_it(tmp_path: Path):
+    """The studio commits the owner's saves and notes under a place's edits/ as he works; no map draws them."""
+    import subprocess
+    git = lambda *c: subprocess.run(["git", "-C", str(tmp_path), *c], check=True, capture_output=True)  # noqa: E731
+    pdir = tmp_path / a.PLACES / "p1"
+    (pdir / "edits").mkdir(parents=True)
+    (pdir / "place.json").write_text("{}")
+    git("init", "-q"), git("config", "user.email", "t@t"), git("config", "user.name", "t")
+    git("add", "."), git("commit", "-qm", "init")
+    before = a.committed_maps(tmp_path)
+    (pdir / "edits/s1.json").write_text("{}")
+    git("add", "."), git("commit", "-qm", "save")
+    assert a.committed_maps(tmp_path) == before
+    (pdir / "place.json").write_text('{"x": 1}')
+    git("add", "."), git("commit", "-qm", "record")
+    assert a.committed_maps(tmp_path) != before
