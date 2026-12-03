@@ -4,13 +4,11 @@ talk.self	I am Uxal-Dee. By night I am a guard here in Helstrom.
 talk.self	I lodge at the smith's house. Meshu-Ka the smith sharpens my blade and takes nothing for it.
 talk.self	Ekaneesh, Neeshal, Saxeena and Bexeeh-Tul are of that household too.
 talk.place	This is Helstrom, our city. It has a levy, guards from the tribes, and I am one of them.
-talk.place	Strangers are the cause of a bitter argument among our elders. We call Ooxa-Leet a naheesh, as she is one of those elders. She would shut the landing to outsiders while the tribes are still here.
-talk.place	I am for Ooxa-Leet. Most in the levy are, and the old families too. The naheesh Hixee-Ra takes the other side.
-talk.place	I know the streets after dark. Nesh-Deeka knows far more of Helstrom than I do.
+talk.place	Strangers are the cause of a bitter argument among our elders, and I am for Ooxa-Leet, the naheesh who would shut the landing while the tribes are still here.
+talk.place	I know the streets after dark. For the rest of Helstrom, ask Tzalun.
 talk.work	I guard by night for the city levy. While others sleep, I am out in the streets.
 talk.work	We of the levy do not answer to any outsider. Remember that if you walk here after dark.
-talk.directions	I will name what is near my watch. Look just west-south-west for the stepped ruin. You will see a hut just east.
-talk.directions	Look a short way east-south-east for the totem. There is also a house a short way south.
+talk.directions	The stepped ruin stands just west-south-west of my watch, and the totem a short way east-south-east.
 talk.directions	Gahzeel guards after dark like me, and works a short way east. You can find Nine-Teeth a short way west-south-west.
 talk.directions	Tzalun leads the day watch. Go a fair way east-south-east to find where Tzalun works.
 talk.directions	People travel inside the rootworm, a huge creature that burrows. Cheeval-Xu is its handler, found at the root landing. Walk a fair way south-south-east.
