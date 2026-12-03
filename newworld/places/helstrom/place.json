@@ -2238,22 +2238,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.SHUTDOOR02",
-     "helstrom.SHQY0QFQCCXXGVY6Q8GWVH81C6"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR02",
-     "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.SHUTDOOR09",
      "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4"
     ],
@@ -3262,7 +3246,8 @@
   "agent-20261203T175535",
   "agent-20261203T180812",
   "agent-20261203T182213",
-  "agent-20261203T182235"
+  "agent-20261203T182235",
+  "agent-20261203T183259"
  ],
  "wholesale": {
   "offset": 180.0,
