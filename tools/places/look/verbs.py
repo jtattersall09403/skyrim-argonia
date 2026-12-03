@@ -1304,7 +1304,7 @@ def hand(sc, verb, args, sess) -> list[dict]:
 def _hand(sc, verb, args, sess) -> list[dict]:
     pos, o = _opts(args, {"until-feet-buried": False, "why": True, "piece": False, "rot": True, "above": True,
                           "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False, "level": True,
-                          "grade": False, "width": True, "shoulder": True, "ends": True})
+                          "grade": False, "width": True, "shoulder": True, "ends": True, "on": True})
     if verb == "steps":
         return _steps(sc, pos, o, sess)
     if verb == "place":
@@ -1474,9 +1474,12 @@ def next_n(sc, sess, suffix: str) -> int:
             return sess["n"]
 
 
+SURFACE_KINDS = {"marker", "furniture", "idle", "sound"}   # `place --above` seats these on a deck over the ground
+
+
 def _place(sc, pos, o, sess) -> list[dict]:
-    """`place <base> <x,y[,z]> [--rot deg] [--scale s] [--above dz] [--kind k] [--within id] --why "<why>"`: one piece of
-    any base, by hand, as one ref.add: at z as given (seat free), or `--above dz` over the ground there (seat above). Its
+    """`place <base> <x,y[,z]> [--rot deg] [--scale s] [--above dz [--on surface|ground]] [--kind k] [--within id] --why "<why>"`: one piece of
+    any base, by hand, as one ref.add: at z as given (seat free), or `--above dz` over the ground there (seat above); a marker or furniture `--above` sits on the walked surface of a deck or platform over the ground there (seat on it, `--on ground` for the terrain). Its
     kind is the base's own (the catalogue's, as the source's rows of that base have it: an effect is `other`, a basket of
     fish `clutter`), `--kind` over it; `--within` names what it rests in (an egg in its nest or a sap pool, a basket on a
     stall), the one carrier rule the overlap check reads (check.rests)."""
@@ -1485,16 +1488,6 @@ def _place(sc, pos, o, sess) -> list[dict]:
         raise ValueError('place <base> <x,y[,z]> [--rot deg] [--scale s] [--above dz] [--kind k] --why "<why it is here>"')
     xyz = [float(v) for v in pos[1].split(",")]
     above = o.get("above")
-    if above is not None:
-        seat = {"mode": "above", "dz": float(above)}
-        g = sc.ground.height(xyz[0], xyz[1])
-        z = (g if g is not None else 0.0) + float(above)
-    else:
-        if len(xyz) < 3:
-            raise ValueError("place needs x,y,z, or x,y with --above dz")
-        seat, z = {"mode": "free", "dz": 0.0}, xyz[2]
-    if o.get("within"):
-        seat["carrier"] = str(o["within"])
     bases = getattr(sc, "bases", None)
     if isinstance(bases, dict) and pos[0] not in bases:
         from tools.places.look.scene import fill_from_catalogue
@@ -1503,6 +1496,26 @@ def _place(sc, pos, o, sess) -> list[dict]:
         except Exception:  # noqa: BLE001 - no catalogue here: the kind falls back below
             pass
     b = ((bases or {}).get(pos[0]) or {}) if isinstance(bases, dict) else {}
+    if above is not None:
+        seat = {"mode": "above", "dz": float(above)}
+        g = sc.ground.height(xyz[0], xyz[1])
+        z = (g if g is not None else 0.0) + float(above)
+        # a marker or a piece of furniture sits on the walked surface over the ground there (a deck, a platform),
+        # read from the meshes' triangles; `--on ground` keeps it on the terrain
+        on = str(o.get("on") or ("surface" if (o.get("kind") or b.get("kind")) in SURFACE_KINDS else "ground"))
+        if on == "surface":
+            from tools.places.look import framing
+            w, pid = framing.stand_surface(sc.everything() if hasattr(sc, "everything") else sc.pieces, sc.ground, xyz[0], xyz[1])
+            sup = next((p for p in (sc.everything() if hasattr(sc, "everything") else sc.pieces) if p["id"] == pid), None)
+            if pid is not None and w is not None and (g is None or w > g + 1.0) and sup is not None:
+                seat = {"mode": "on", "on": pid, "dz": round(w + float(above) - float(((getattr(sc, "refs", {}) or {}).get(pid) or {}).get("pos", [0, 0, sup["m"][2][3]])[2]), 2)}
+                z = w + float(above)
+    else:
+        if len(xyz) < 3:
+            raise ValueError("place needs x,y,z, or x,y with --above dz")
+        seat, z = {"mode": "free", "dz": 0.0}, xyz[2]
+    if o.get("within"):
+        seat["carrier"] = str(o["within"])
     model = str(b.get("model") or "").replace("\\", "/").lower()
     # an effect (smoke, a fire's flames) is `other` as the extractor files it (Extractor.KindOfBase), never a solid
     own = "other" if model.startswith("effects/") or model.rsplit("/", 1)[-1].startswith("fx") else b.get("kind")

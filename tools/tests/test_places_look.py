@@ -892,6 +892,22 @@ def test_at_stand_on_a_raised_deck_stands_on_its_floor_not_on_a_beam_under_it():
     assert framing.stand_surface([beam], g, 0, 0) == (pytest.approx(940, abs=2), "beam")
 
 
+def test_place_above_seats_a_marker_on_the_deck_over_the_ground_and_on_ground_keeps_the_terrain():
+    from tools.places.look import verbs
+    deck = piece("deck", [0, 0, 300], [-200, -200, 0], [200, 200, 20])        # its walked top at 320
+    sc = _Sc([], [deck], Flat(0))
+    sc.place_id, sc.bases = "p", {"B:chair": {"kind": "furniture"}, "B:rock": {"kind": "static"}}
+    sess = {}
+    (op,) = verbs._hand(sc, "place", ["B:chair", "0,-100", "--above", "0", "--why", "a chair on the deck"], sess)
+    assert op["ref"]["pos"][2] == pytest.approx(320, abs=2) and op["ref"]["seat"]["mode"] == "on" and op["ref"]["seat"]["on"] == "deck"
+    (op2,) = verbs._hand(sc, "place", ["B:chair", "0,-100", "--above", "0", "--on", "ground", "--why", "under the deck"], sess)
+    assert op2["ref"]["pos"][2] == 0 and op2["ref"]["seat"]["mode"] == "above"
+    (op3,) = verbs._hand(sc, "place", ["B:rock", "0,-100", "--above", "0", "--why", "a rock"], sess)
+    assert op3["ref"]["pos"][2] == 0                                         # not a marker or furniture: the terrain
+    (op4,) = verbs._hand(sc, "place", ["B:chair", "600,0", "--above", "0", "--why", "off the deck"], sess)
+    assert op4["ref"]["pos"][2] == 0 and op4["ref"]["seat"]["mode"] == "above"
+
+
 def test_a_hand_placed_base_from_the_pool_resolves_from_the_catalogue(monkeypatch):
     """`look place` of a base neither the source nor the ground holds is drawn from the catalogue's row, not a stand-in box."""
     import types
