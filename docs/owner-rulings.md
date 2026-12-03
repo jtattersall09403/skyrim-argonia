@@ -1977,3 +1977,31 @@ wasn't very high quality, others may require relatively little."
 - A new skill is added where no skill owns the work (the design of a city as a city in a game; the agent's walk of a
   place in the game).
 - The recipes scale with the source: a place's plan judges its source's quality first and sizes the adaptation to it.
+
+## 2026-12-03: the walk loop is per place and does not wait for a deploy
+
+The owner, in session: "maybe we don't need to wait for deploy before doing a bunch of other checks too. I will leave
+with you to decide the most efficient approach. What I want is loops that use agent hand driven walks to test and
+iterate/fix things that would otherwise be my in game walks, as much as possible, and as efficiently as possible at
+every level (from the big picture set of things you're working on down to the micro level within a specific check).
+You decide, and monitor & improve proactively through the ticks. You can also give me some calls or checks at the
+end if they genuinely require me or you couldn't make work with the hand driven agent approach".
+
+The lead's decision, replacing the loop of deliver, deploy, walk, repeat:
+
+- **The loop is per place and runs from a tree.** A place's agent cures faults; the walk agent loads that tree onto
+  the play machine by the bench and looks; an inspector reads the stills; faults go back. No deploy stands between.
+- **The play machine is the one scarce thing,** so its time is queued and batched: one launch serves every place
+  that one tree holds; the walk agent never waits on a reader; readers work while it walks the next place.
+- **A fault is a row, and a re-check is one still.** Each fault is kept with the spot and heading it was seen from,
+  so its cure is checked by standing there again, never by walking the place again. A place is walked whole once,
+  and again whole only before the owner sees it.
+- **Each fault class is caught earlier next time.** Whatever the game showed that a record or the studio could have
+  shown gets a check there (a test, a place check, the studio drawing what the game draws), so the machine is kept
+  for what only the game can show.
+- **The deploy is the last step, not a step of the loop:** it is for what needs the whole build (the far view, the
+  compiled plugins, a new game from the start) and is followed by one whole walk of every place.
+- **What goes to the owner at the end** is only what an agent cannot judge (how something feels to play) or could
+  not be made to work by a walk, each named with the reason.
+- The tick asks of the loop itself: minutes of machine per fault found and per fault closed, what waited on what,
+  and what was looked at twice.
