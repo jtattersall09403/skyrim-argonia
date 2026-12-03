@@ -287,16 +287,27 @@ held piece that does the job, or name the gap to the lead.
 
 ## Walls of one colour
 
-No wall, floor or ceiling a player sees is one plain colour. A carried plan whose shell has glazed plaster
-(`interiors <place> surfaces --space <room> --planes` lists every glazed wall plane: which way it faces, where it
-stands, its extent and area) has each field faced so that no open glaze wider than a hand shows from anywhere a
-player stands. Face it by the household's trade, so no two rooms of a place read alike: board or plank walling
-(Murkmire's plank panels) for a cook-house or a store; woven reed and mat panels for a healer; hides and feather
-strings for a hide or feather trader; carved boards and half-finished panels leaning for carvers; cloth and loom
-hangings for weavers; nets for a net loft. Inside one room break any long run of one facing where the household
-would: shelves with bowls and jars, hung strings of fish, peppers and herbs, a net, a hide, a banner. Each facing
-piece stands upright a hand off the wall on its glazed side, clear of every door and doorway, then is looked at
-from the door and the room's far corners.
+No wall, floor or ceiling a player sees is one plain colour, and one plain board laid over every wall is one plain
+colour too. The cheapest cure is the plan: before carrying, take the candidate plan with the least glaze and stone
+that suits the household (`place-rooms`, The plan); a room that needs no facing is an hour's work, a faced one
+two to three. A carried plan whose shell has glazed plaster (`interiors <place> surfaces --space <room> --planes`
+lists every glazed wall plane: which way it faces, where it stands, its extent and area) has each field faced so
+that no open glaze wider than a hand shows from anywhere a player stands, and faced as a builder frames a wall:
+
+- **The frame.** A post at each corner and at each panel's end, and a horizontal rail along every join between
+  rows of facing (Murkmire's cypress beams and platform pillars), so the seam is covered by the rail, never hidden
+  by sinking rows. The rail and posts make a wall read as built and are where things hang.
+- **Below the rail**, boards as a dado.
+- **Above the rail**, by the household's trade, and no two walls of a room alike: woven reed and mat panels for a
+  healer; hides and feather strings for a hide or feather trader; carved and half-finished boards, hides stretched to
+  dry, tool racks and a woven mat for carvers; cloth and loom hangings for weavers; nets for a net loft; a wall left
+  as reed or daub. A side room or alcove takes a facing other than its hall's. The plain board is used least where
+  the eye lands first from the door.
+- **Breaks.** Inside one wall, break a long run where the household would: shelves with bowls and jars, hung strings
+  of fish, peppers and herbs, a net, a hide, a banner, each hung from a peg, the rail or a post.
+
+Each facing piece stands upright a hand off the wall on its glazed side, clear of every door and doorway, then is
+looked at from the door and the room's far corners.
 
 ## Point sounds
 
