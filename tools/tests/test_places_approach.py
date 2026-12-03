@@ -171,3 +171,14 @@ def test_sight_field_sees_between_a_rock_and_a_crown_over_the_same_square():
     F.spans = (c[o], u[o], t[o])
     assert F.seen((0, -20000, 120), (0, 1000, 120))       # over the rock (to 80), under the crown (from 300)
     assert not F.seen((0, -20000, 120), (0, 1000, 1200))  # up into the crown
+
+
+def test_an_arrival_at_the_heart_faces_its_landmark_not_back_down_the_street():
+    """A rootworm surfacing at the heart looks at the tree it came to, whatever way the street runs off."""
+    f = designed(kind="rootworm", threshold=[0, 100 * M], facing_deg=90)
+    f["landmarks"] = [{"id": "pyramid", "name": "the pyramid", "refs": ["tree"]}]
+    refs = lamps(20, 100) + [{"id": "tree", "kind": "tree", "pos": [30 * M, 100 * M, 0]}]
+    ctx = base_ctx(file=f, paths=[street("s1", [[0, 100 * M], [0, 0]])], refs=refs)
+    assert not any("faces 90" in g for g in A.faults("t", ctx, sight=False))
+    f["ways"][0]["facing_deg"] = 180      # back down the street, away from the tree
+    assert any("faces 180" in g for g in A.faults("t", ctx, sight=False))

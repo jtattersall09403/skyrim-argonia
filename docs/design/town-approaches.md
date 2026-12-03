@@ -116,7 +116,7 @@ world's map marker is placed there (`tools/newworld/world/mapdata.py`), so both 
 | | What fails |
 |---|---|
 | A1 designed | a town with no `approaches.json`; a world road or travel stop that is no way's |
-| A2 arrival | no `arrival.json`; the map marker, the arrival or a stop more than 170 m from every threshold; an arrival outside its threshold not facing it, or one at its threshold facing more than 45 degrees off its first street |
+| A2 arrival | no `arrival.json`; the map marker, the arrival or a stop more than 170 m from every threshold; an arrival outside its threshold not facing it, or one at its threshold facing more than 45 degrees off its first street (an arrival at the heart itself, more than 45 degrees off its landmark) |
 | A3 street | a way with no streets, a break of more than 6 m between them, a first street starting away from the threshold or ending short of the heart, a road's first street narrower than 256, a `trodden` street over unpainted ground |
 | A4 landmark | the way's landmark hidden at eye height, through the real meshes and the canopy, from every station the way names, or from the first view inside (15 m along the first street) |
 | A5 lights | more than 30 m of a way's street with no light within 8 m |

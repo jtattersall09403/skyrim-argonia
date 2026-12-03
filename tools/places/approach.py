@@ -9,7 +9,8 @@ out to its threshold, the streets from the threshold to the heart, its landmark 
   A1 designed     the place has the file, and every road's way in, every travel stop and the map marker is a way
   A2 arrival      the place's arrival (arrival.json, where the travel power and the map marker both land), the map
                   marker and every travel stop's arrival stand within ARRIVAL of a way's threshold; an arrival outside
-                  its threshold faces it, one at it faces along the way's first street (within FACING degrees)
+                  its threshold faces it, one at it faces along the way's first street (within FACING degrees);
+                  one at the heart itself faces its landmark
   A3 street       a way's streets run unbroken from its threshold to the heart, at least STREET_W wide for a road's
                   way into a city or town, and painted (a `trodden` street paints nothing and grass grows on it,
                   unless the world's road paint already lies under it)
@@ -142,6 +143,14 @@ def gaps_without(points_line: list, lights: list, gap: float, reach: float) -> l
     return out
 
 
+def landmark_at(A: dict, ctx: dict, lid: str | None):
+    """Where a landmark stands in plan: the mean of its refs' positions, or None."""
+    lm = next((x for x in A.get("landmarks") or [] if x.get("id") == lid), None)
+    byid = {r["id"]: r for r in ctx.get("refs") or [] if r.get("pos")}
+    got = [byid[i]["pos"] for i in (lm or {}).get("refs") or [] if i in byid]
+    return (sum(p[0] for p in got) / len(got), sum(p[1] for p in got) / len(got)) if got else None
+
+
 def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]:
     """The findings. ctx (a test's) may give: kind, file, marker, paths, services, refs (x, y, model/edid/kind),
     people, ways_in, place (place.json), road_share (fn of points -> share), field (a sightfield.Field), pieces."""
@@ -230,6 +239,9 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
                 p0 = min(run[0], key=lambda q: math.dist(q[:2], w["threshold"][:2]))
                 ahead = run[0][-1] if math.dist(run[0][0][:2], p0[:2]) < math.dist(run[0][-1][:2], p0[:2]) else run[0][0]
                 want = bearing(w["threshold"], ahead)
+                lm = landmark_at(A, ctx, w.get("landmark"))
+                if heart and lm and math.dist(w["threshold"][:2], heart[:2]) <= INSIDE:
+                    want = bearing(w["threshold"], lm)   # an arrival at the heart itself looks at its landmark
                 if ang_diff(want, w["facing_deg"]) > FACING:
                     out.append(f"A2 arrival: way {w['id']} faces {w['facing_deg']:.0f} degrees but its first street runs "
                                f"{want:.0f}: an arrival looks along the way in, toward the heart")
