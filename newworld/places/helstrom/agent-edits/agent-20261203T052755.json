@@ -1,0 +1,1219 @@
+{
+ "save_id": "agent-20261203T052755",
+ "place_id": "helstrom",
+ "name": "lamps along Market Street, the East Causeway's way to the heart",
+ "at": "2026-12-03T05:27:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ01",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -86977.4,
+     88065.7,
+     252.1
+    ],
+    "rot": [
+     0,
+     0,
+     1.0806
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ01LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -86905.9,
+     88103.8,
+     526.1
+    ],
+    "rot": [
+     0,
+     0,
+     1.0806
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ01LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -86887.4,
+     88096.7,
+     458.1
+    ],
+    "rot": [
+     0,
+     0,
+     1.0806
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ02",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -85787.1,
+     85674.7,
+     214.7
+    ],
+    "rot": [
+     0,
+     0,
+     4.84101
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ02LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -85867.4,
+     85685.1,
+     488.7
+    ],
+    "rot": [
+     0,
+     0,
+     4.84101
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ02LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -85878.4,
+     85701.6,
+     420.7
+    ],
+    "rot": [
+     0,
+     0,
+     4.84101
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ03",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -84990.6,
+     80514.2,
+     281.2
+    ],
+    "rot": [
+     0,
+     0,
+     0.92978
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ03LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -84925.7,
+     80562.7,
+     555.2
+    ],
+    "rot": [
+     0,
+     0,
+     0.92978
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ03LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -84906.3,
+     80558.4,
+     487.2
+    ],
+    "rot": [
+     0,
+     0,
+     0.92978
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ04",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -85343.8,
+     82345.0,
+     253.5
+    ],
+    "rot": [
+     0,
+     0,
+     4.2871
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ04LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -85417.6,
+     82311.6,
+     527.5
+    ],
+    "rot": [
+     0,
+     0,
+     4.2871
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ04LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -85435.6,
+     82319.9,
+     459.5
+    ],
+    "rot": [
+     0,
+     0,
+     4.2871
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ05",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -84219.0,
+     79005.3,
+     18.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.4972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ05LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -84138.2,
+     79011.2,
+     292.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.4972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ05LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -84124.1,
+     78997.2,
+     224.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.4972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ06",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -81947.3,
+     74650.4,
+     413.9
+    ],
+    "rot": [
+     0,
+     0,
+     4.77481
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ06LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -82028.2,
+     74655.4,
+     687.9
+    ],
+    "rot": [
+     0,
+     0,
+     4.77481
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ06LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -82040.2,
+     74671.2,
+     619.9
+    ],
+    "rot": [
+     0,
+     0,
+     4.77481
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ07",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -82344.2,
+     75675.4,
+     105.4
+    ],
+    "rot": [
+     0,
+     0,
+     0.8588
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ07LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -82282.9,
+     75728.4,
+     379.4
+    ],
+    "rot": [
+     0,
+     0,
+     0.8588
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ07LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -82263.2,
+     75725.5,
+     311.4
+    ],
+    "rot": [
+     0,
+     0,
+     0.8588
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ08",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -81879.6,
+     72660.6,
+     438.4
+    ],
+    "rot": [
+     0,
+     0,
+     4.75834
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ08LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -81960.5,
+     72664.4,
+     712.4
+    ],
+    "rot": [
+     0,
+     0,
+     4.75834
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ08LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -81972.8,
+     72679.9,
+     644.4
+    ],
+    "rot": [
+     0,
+     0,
+     4.75834
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ09",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -82301.9,
+     69242.1,
+     464.4
+    ],
+    "rot": [
+     0,
+     0,
+     1.91191
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ09LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -82225.6,
+     69215.0,
+     738.4
+    ],
+    "rot": [
+     0,
+     0,
+     1.91191
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ09LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -82218.3,
+     69196.5,
+     670.4
+    ],
+    "rot": [
+     0,
+     0,
+     1.91191
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ10",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -81439.4,
+     65556.7,
+     89.7
+    ],
+    "rot": [
+     0,
+     0,
+     4.31215
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ10LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -81514.0,
+     65525.2,
+     363.7
+    ],
+    "rot": [
+     0,
+     0,
+     4.31215
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ10LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -81531.9,
+     65533.9,
+     295.7
+    ],
+    "rot": [
+     0,
+     0,
+     4.31215
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ11",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -81747.0,
+     66291.4,
+     178.7
+    ],
+    "rot": [
+     0,
+     0,
+     0.37649
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ11LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -81717.2,
+     66366.7,
+     452.7
+    ],
+    "rot": [
+     0,
+     0,
+     0.37649
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ11LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -81698.5,
+     66373.3,
+     384.7
+    ],
+    "rot": [
+     0,
+     0,
+     0.37649
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ12",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -79507.9,
+     63885.6,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.50873
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ12LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -79587.2,
+     63869.2,
+     458.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.50873
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ12LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -79603.0,
+     63881.2,
+     390.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.50873
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ13",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -76548.9,
+     60016.6,
+     8.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.8792
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ13LANTERN",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -76486.6,
+     60068.2,
+     282.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.8792
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LAMPXABZ13LIGHT",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -76467.0,
+     60065.0,
+     214.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.8792
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp on Market Street, the city's lamp post with its hung lantern as the source sets it: a way in is lit at least every 30 m (helstrom-approaches; town-approaches A5)"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-03T05:27:55Z"
+  }
+ ]
+}
