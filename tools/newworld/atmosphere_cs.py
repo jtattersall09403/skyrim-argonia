@@ -13,13 +13,14 @@ Per weather (atmosphere.py's spec, <plugin>/atmosphere.json):
 - the vanilla fog is replaced by the height fog (`disableVanillaFog`): with the vanilla fog kept, Community Shaders'
   composite (ISSAOComposite.hlsl) paints every sky pixel with the weather's far fog colour at its fog max, the flat
   veil with no clouds; with it replaced, the sky takes only the height fog, which thins upward;
-- density: 90 % fogged at the weather's own day fog far (the record's visibility for its class and band), times the
-  class's strength (thick over the peat swamp and the green marsh, thin on the highland, the coasts and the islands)
-  and the kind's (mist and steam thick, fair thinner, rain and storm left to their rain);
-- the layer's floor (`Fog Height`) is the class's wet ground, measured on the terrain (75th percentile of the surface,
-  water at 0, over its still and flowing water and its marsh habitats); a camera at or below the floor sees the full
-  density, and above it the density halves every 500 units (falloff 2.0, the feature's documented maximum): it lies in the hollows and over the water and
-  thins up the slopes;
+- the fog has no top (ExponentialHeightFog.hlsli): density at and below the floor, halving every 500 units above it
+  (falloff 2.0, the feature's maximum). A camera at the floor stands inside it, so it cannot be mist that stops below
+  the eye; it is the air's haze, and the low drifting cloud is the placed mist (tools/newworld/world/mist.py);
+- density: looks.fog_density (look, region kind, weather kind), never past the cap that leaves 0.95 of the sky
+  straight up and 0.82 at 15 degrees: mist and steam thicken the air, they never paint the sky;
+- floor (`Fog Height`): per region (the feature reads per weather only, and our weathers are per region), the lowest
+  wet ground of the region and of its built places and their ways in, + eye height - 500: at eye height over that
+  ground the fog is at most half its floor density (floors(), fog_failures());
 - colour: the weather's own fog colour by the hour (`Original Fog Color Amount` 1), no added colour and no sky
   cubemap (their alphas 0), the sun's own colour scattered forward (anisotropy 0.6, humid haze), so it never greys;
 - volumetric (the froxel fog, lit and shadowed: shafts through canopy) in the sunlit kinds (fair, cloudy, steam),
@@ -60,10 +61,6 @@ INTERIOR_OFF = {"_feature": "ExponentialHeightFog", "enabled": 0}
 LOADED_LOG = "Finished loading per-weather settings. Total weathers: {}"   # WeatherManager.cpp, CommunityShaders.log
 ANISOTROPY = 0.6
 WET_PERCENTILE = 75
-# The class's strength: thick in the peat swamp and the green marsh, where the owner asked for more; thin where the
-# research has cleaner air (section 1.6, 1.7: the highland's crisp light above its valley fog, the islands' salt air)
-CLASS_STRENGTH = {"blackwater-swamp": 1.4, "green-marsh": 1.4, "river-corridor": 1.2, "rainforest": 1.1,
-                  "coast-south": 1.0, "coast-east": 0.7, "coast-west": 0.7, "island": 0.5, "highland": 0.5}
 # The kind's: density factor, sunlight scattered in the fog, volumetric (sunlit kinds)
 KIND = {"fair": (0.7, 1.0, True), "cloudy": (0.9, 0.8, True), "mist": (1.0, 0.4, False),
         "steam": (1.0, 1.0, True), "rain": (0.5, 0.2, False), "storm": (0.5, 0.2, False)}
@@ -79,7 +76,7 @@ RANGES = {"Start Distance": (0.0, 100000.0), "Fog Height": (-22000.0, 22000.0), 
 COLOURS = ("Fog Inscattering Color", "Inscattering Cubemap Tint", "Volumetric Albedo", "Volumetric Emissive")
 FLAGS = ("respectVanillaFogFade", "disableVanillaFog", "volumetricFogEnabled")
 # The sky through the fog, camera at the layer's floor (the worst case): least transmittance allowed
-SKY_MIN = {"zenith": 0.7, "fair_15deg": 0.8}
+SKY_MIN = {"zenith": 0.95, "fair_15deg": 0.8}   # looks.FOG_ZENITH_MIN and FOG_LOW_MIN
 
 
 def weather_file(formid: int) -> str:
@@ -89,18 +86,22 @@ def weather_file(formid: int) -> str:
 
 
 def floors(plugin: Path, landcover: Path | None = None) -> dict:
-    """Per atmosphere class: the fog's floor, the WET_PERCENTILE of the surface (ground, water at the grid's level) over
-    its still and flowing water and its marsh habitats, rounded to 10 units; and the terrain build it was read on."""
+    """Per region: the fog's floor, set so that over the lowest wet ground of the region and of every built place in it
+    (and its ways in) the fog's density at eye height is at most half its floor's (looks.FOG_HALF over the floor):
+    floor = that wet ground + looks.EYE - looks.FOG_HALF. The wet ground is the surface (ground, water at the grid's
+    level) over still and flowing water and marsh habitats; a region's is its WET_PERCENTILE low, a place's the lowest
+    within its radius and PLACE_REACH beyond. Also each place's wet ground and region, and the terrain build."""
     import numpy as np
 
-    from tools.newworld import atmosphere
+    from tools.newworld import looks
     from tools.newworld.world import mist
     lc = landcover or mist.LC
     man = json.loads((plugin / "land/manifest.json").read_text())
     leg = json.loads((lc / "legend.json").read_text())
     if leg["build_id"] != man["build_id"]:
         raise RuntimeError("landcover is another terrain build: rerun landcover")
-    water = man["grid"].get("water", 0.0)
+    g = man["grid"]
+    water = g.get("water", 0.0)
     hm = np.load(man["heightmap"], mmap_mode="r")
     reg, hab = np.load(lc / "region.npy", mmap_mode="r"), np.load(lc / "habitat.npy", mmap_mode="r")
     kind, flags = np.load(lc / "kind.npy", mmap_mode="r"), np.load(lc / "flags.npy", mmap_mode="r")
@@ -108,21 +109,77 @@ def floors(plugin: Path, landcover: Path | None = None) -> dict:
     wet_h = [habs.index(h) for h in ("reed_marsh", "cypress_swamp", "drowned_forest", "open_still_water",
                                      "mangrove_fringe", "swamp_hummock") if h in habs]
     inland = [kinds.index(k) for k in (*mist.STILL, *mist.FLOWING) if k in kinds]
-    rc = atmosphere.region_classes()
-    out = {}
+
+    def wet_and_surface(sl_y, sl_x):
+        FL = np.asarray(flags[sl_y, sl_x])
+        W, margin = (FL & 1) == 1, (FL & 4) == 4
+        K, HB = np.asarray(kind[sl_y, sl_x]), np.asarray(hab[sl_y, sl_x])
+        H = np.maximum(np.asarray(hm[sl_y, sl_x], dtype=np.float32), water)
+        return ~margin & ((W & np.isin(K, inland)) | (~W & np.isin(HB, wet_h))), H
+
+    low = {}
     for y0 in range(0, reg.shape[0], 512):   # in bands, to keep the memory small
         sl = slice(y0, y0 + 512)
-        R, HB, K = np.asarray(reg[sl]), np.asarray(hab[sl]), np.asarray(kind[sl])
-        FL = np.asarray(flags[sl])
-        W, margin = (FL & 1) == 1, (FL & 4) == 4
-        H = np.maximum(np.asarray(hm[sl, : reg.shape[1]], dtype=np.float32), water)
-        wet = ~margin & ((W & np.isin(K, inland)) | (~W & np.isin(HB, wet_h)))
-        for cid in sorted({c for c, _ in rc.values()}):
-            ids = [regs.index(r) for r, (c, _) in rc.items() if c == cid and r in regs]
-            out.setdefault(cid, []).append(H[wet & np.isin(R, ids)])
-    res = {cid: int(round(float(np.percentile(np.concatenate(v), WET_PERCENTILE)) / 10) * 10) for cid, v in out.items()
-           if sum(a.size for a in v)}
-    return {"build_id": man["build_id"], "floors": res}
+        wet, H = wet_and_surface(sl, slice(0, reg.shape[1]))
+        R = np.asarray(reg[sl])
+        for i in np.unique(R[wet]):
+            low.setdefault(int(i), []).append(H[wet & (R == i)])
+    wet_low = {regs[i]: float(np.percentile(np.concatenate(v), WET_PERCENTILE)) for i, v in low.items() if i < len(regs)}
+    places = {}
+    for pid, (x, y, r_units) in built_places().items():
+        cx, cy = (x - g["origin_x"]) / 128.0, (g["origin_y"] - y) / 128.0
+        rr = int(r_units / 128) + 1
+        ys, xs = slice(max(0, int(cy) - rr), int(cy) + rr + 1), slice(max(0, int(cx) - rr), int(cx) + rr + 1)
+        wet, H = wet_and_surface(ys, xs)
+        yy, xx = np.mgrid[ys, xs]
+        disc = (yy - cy) ** 2 + (xx - cx) ** 2 <= rr * rr
+        pick = H[wet & disc] if (wet & disc).any() else H[disc]
+        ri = int(reg[min(int(cy), reg.shape[0] - 1), min(int(cx), reg.shape[1] - 1)])
+        places[pid] = {"region": regs[ri] if ri < len(regs) else None, "wet": round(float(pick.min()), 1)}
+    out = {}
+    for rid, w in wet_low.items():
+        w = min([w] + [p["wet"] for p in places.values() if p["region"] == rid])
+        out[rid] = float(math.floor((w + looks.EYE - looks.FOG_HALF) / 10) * 10)
+    return {"build_id": man["build_id"], "floors": out, "places": places}
+
+
+PLACE_REACH = 150 * 70     # units beyond a place's radius: its ways in (70 units a metre)
+PLACES = REPO / "newworld/places"
+
+
+def built_places() -> dict[str, tuple[float, float, float]]:
+    """Every built place of the new world (newworld/places/<id>/place.json with a fit): its anchor and the reach of
+    its ground and ways in, in units."""
+    out = {}
+    for f in sorted(PLACES.glob("*/place.json")):
+        if "@" in f.parent.name:
+            continue
+        d = json.loads(f.read_text())
+        a = (d.get("fit") or {}).get("anchor")
+        if a:
+            out[f.parent.name] = (float(a[0]), float(a[1]), float(d.get("radius_m") or 100) * 70 + PLACE_REACH)
+    return out
+
+
+def fog_failures(files: dict[str, str], fl: dict) -> list[str]:
+    """Every way the height fog leaves the owner's air: the sky straight up under looks.FOG_ZENITH_MIN or at 15 degrees
+    under looks.FOG_LOW_MIN in any weather (camera at the floor, the worst case; the shader's own integral); a fog's
+    half-density height (floor + looks.FOG_HALF) above eye height over a built place's wet ground, or over its region's."""
+    from tools.newworld import looks
+    bad = []
+    for p, doc in parse_weathers(files).items():
+        meta, s = doc.get("_argonia", {}), doc["featureSettings"][FEATURE]
+        name = meta.get("weather", p.rsplit("/", 1)[-1])
+        if sky_transmittance(s, 90) < looks.FOG_ZENITH_MIN - 1e-9:
+            bad.append(f"{name}: sky straight up {sky_transmittance(s, 90):.3f} through the fog")
+        if sky_transmittance(s, 15) < looks.FOG_LOW_MIN - 1e-9:
+            bad.append(f"{name}: sky at 15 degrees {sky_transmittance(s, 15):.3f} through the fog")
+        region = meta.get("region")
+        for pid, pl in fl.get("places", {}).items():
+            if pl["region"] == region and s["Fog Height"] + looks.FOG_HALF > pl["wet"] + looks.EYE + 1e-6:
+                bad.append(f"{name}: fog half-height {s['Fog Height'] + looks.FOG_HALF:.0f} over eye height at {pid} "
+                           f"(wet ground {pl['wet']:.0f})")
+    return bad
 
 
 def albedo(rgb) -> list[float]:
@@ -131,17 +188,13 @@ def albedo(rgb) -> list[float]:
 
 
 def weather_settings(w: dict, floor: float) -> dict:
-    """One weather's Exponential Height Fog block."""
-    cm = CLASS_STRENGTH[w["class"]]
-    km, inscatter, vol = KIND[w["kind"]]
-    far = w["set"]["FogDistanceDayFar"]
-    # the shader's level ray: 2^(-d0 L ln 2) (its line integral's limit, ExponentialHeightFog.hlsli), d0 = density / 1000
-    density = min(1.0, math.log2(1 / (1 - OPACITY_AT_FAR)) / math.log(2) * 1000 / far * cm * km)
-    if w["kind"] in ("fair", "cloudy"):   # a near-sighted region's fair day still leaves SKY_MIN of the sky at 15 degrees
-        cap = -math.log2(SKY_MIN["fair_15deg"]) * FALLOFF * math.sin(math.radians(15))
-        density = min(density, math.floor(cap * 1e4) / 1e4)
+    """One weather's Exponential Height Fog block: its density from the look, the region kind and the weather kind
+    (looks.fog_density, never past the cap that keeps the sky), its floor the region's."""
+    from tools.newworld import looks
+    _km, inscatter, vol = KIND[w["kind"]]
     s = {"__enabled": True,
-         "Fog Density": round(density, 4), "Fog Height": float(floor), "Fog Height Falloff": FALLOFF,
+         "Fog Density": looks.fog_density(w.get("look", looks.DEFAULT), w["class"], w["kind"]),
+         "Fog Height": float(floor), "Fog Height Falloff": FALLOFF,
          "Directional Inscattering Multiplier": inscatter, "volumetricFogEnabled": vol,
          # the veil guard, also global: stated per weather so no other override can bring the vanilla fog back
          "disableVanillaFog": True, "Original Fog Color Amount": 1.0,
@@ -198,8 +251,9 @@ def generate(spec: dict, fl: dict) -> list[dict]:
     """The row's files, in path order: the two global overrides, then one file per weather of the spec."""
     files = global_files()
     for w in spec["weathers"]:
-        doc = {"_argonia": {"weather": w["edid"], "class": w["class"], "band": w["band"], "kind": w["kind"]},
-               "featureSettings": {FEATURE: weather_settings(w, fl["floors"][w["class"]])}}
+        doc = {"_argonia": {"weather": w["edid"], "class": w["class"], "band": w["band"], "kind": w["kind"],
+                            "region": w.get("region"), "look": w.get("look")},
+               "featureSettings": {FEATURE: weather_settings(w, fl["floors"][w.get("region") or w["class"]])}}
         files.append({"path": weather_file(w["formid"]), "text": json.dumps(doc) + "\n"})   # one line: the manifest stays small
     return sorted(files, key=lambda f: f["path"])
 
@@ -217,6 +271,9 @@ def write(plugin: Path) -> int:
     doc = json.loads(MANIFEST.read_text())
     row = manifest_row(doc)
     files = generate(spec, fl)
+    bad = fog_failures({f["path"]: f["text"] for f in files}, fl)
+    if bad:
+        raise SystemExit(f"atmosphere_cs: {len(bad)} weathers fog the sky or the eye: " + "; ".join(bad[:5]))
     changed = row.get("files") != files
     row["files"] = files
     if changed:
@@ -370,7 +427,11 @@ def rows(plugin: Path, stack: Path | None = None) -> list[tuple[str, object, boo
         return [("our weathers read back from the ESM", "unmeasured", False, f"{type(e).__name__}: {str(e)[:200]}")]
     out = file_rows(want, files)
     try:
-        fresh = generate(spec, floors(plugin))
+        fl = floors(plugin)
+        bad = fog_failures(files, fl)
+        out.append(("no weather fogs the sky (straight up, at 15 degrees) or the eye over a built place's wet ground",
+                    len(bad), not bad, "; ".join(bad[:3])))
+        fresh = generate(spec, fl)
         same = fresh == row.get("files")
         out.append(("the manifest row's files are the generator's for this spec and terrain", same, same,
                     "" if same else "run python3 -m tools.newworld.atmosphere_cs write, then stack.py stage"))

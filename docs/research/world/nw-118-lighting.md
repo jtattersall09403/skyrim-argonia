@@ -98,8 +98,8 @@ construction, in every weather and at every hour.
   dimmer but you can still find a path without a torch.
 - **Rain:** dim and wet, never slate and never yellow. The rain light is cool enough that leaves stay a deep green.
 - **Mist and steam:** a pale, luminous veil of the horizon's own colour, with the dawn's pink-gold coming through.
-- **Fog:** long in fair weather, so the sky stays in view. The low mist over water and in the swamps at dawn is the
-  height fog and the mist placed over still water.
+- **Fog:** long in fair weather, so the sky stays in view. The low mist over water and in the swamps is the mist
+  placed over still water; the height fog is only a thin haze (section 6).
 
 ### The three looks
 
@@ -135,7 +135,60 @@ kind or hour:
 All 432 weathers and 1,728 grades pass. Neighbouring regions still differ, as Bethesda's do: by colour, by how far
 you see, or by their weather mix. Every pair passes.
 
-## 6. The glowing sand at Jal-Veesa (item 24)
+## 6. The height fog: the sky filled over Reed-Sill Weir
+
+Of the "bad kind" of fog you described on 2 November ("blocking the sky, making the light weird"), the last left is
+Community Shaders' height fog. It replaces the game's own fog in the new world. A hand check at Reed-Sill Weir, in
+Barsaebica, measured it: every one of the region's six weathers laid its fog floor at height 190, but the ground
+there is at 56. The player stood inside the fog at its full strength. In Mist and Steam "the whole sky is a flat tan
+fill with the clouds faint behind it".
+
+**How the fog works** (read from the feature's own shader). It has no top. It is full strength at and below its
+floor, and halves every 500 units (about seven metres) above it, the thinnest it can be made. Someone standing on the
+floor is inside it, so this fog can never be mist that stays below your eyes. What it can be is the air's haze: it
+softens the distance and lies thicker in the hollows and over water. Each weather has one floor height; the feature
+cannot follow the ground or the water from place to place. The low, drifting mist below eye level is the mist placed
+over the water (`tools/newworld/world/mist.py`), which is where it belongs.
+
+**What changed.**
+- **Thinner fog.** No weather in any look may hide more than 5 % of the sky straight up, or more than 20 % at 15
+  degrees, even for someone standing on the fog's floor. Mist and steam thicken the air near the ground and soften
+  the distance; they no longer paint the sky.
+- **A floor per region, set by the wettest ground.** Each region's floor is set from the lowest wet ground in the
+  region, at every built place and along its ways in. Over that ground, the fog at eye height is at most half its
+  floor strength, and it thins further up any slope. Barsaebica's floor goes from 190 down to -380.
+- **A check that refuses either fault:** too much sky fogged, or fog above eye height at a built place. The sheets
+  now draw each cell's sky as it is seen through the fog, with a swatch straight up and one at 10 degrees.
+
+**Barsaebica, before and after** (look A; "sky seen" is the share of the sky's own colour left, from the fog's floor):
+
+| weather | fog strength, before → after | sky straight up | sky at 15 degrees | sky at 5 degrees |
+|---|---|---|---|---|
+| fair | 0.098 → 0.040 | 0.97 → 0.99 | 0.88 → 0.95 | 0.68 → 0.85 |
+| cloudy | 0.101 → 0.053 | 0.97 → 0.98 | 0.87 → 0.93 | 0.67 → 0.81 |
+| mist | 0.447 → 0.133 | 0.86 → 0.95 | 0.55 → 0.84 | 0.17 → 0.59 |
+| rain and storm | 0.224 → 0.080 | 0.93 → 0.97 | 0.74 → 0.90 | 0.41 → 0.73 |
+| steam | 0.447 → 0.120 | 0.86 → 0.96 | 0.55 → 0.85 | 0.17 → 0.62 |
+
+At the weir, ground 56, someone standing there is now 550 units over the floor. They meet less than half of these
+strengths, where before they met all of it.
+
+**Your "charcoal grey flat plane".** The fog takes the weather's own fog colour. Before this change, the rain's fog
+by day was charcoal (42,56,59), and at night the storm's was nearly black (11,19,20). Cloudy at night was (24,29,27),
+and mist and steam at night were (49,58,55). At strengths of 0.22 to 0.45, standing inside the fog, that colour
+filled the view from about 100 to 200 metres out and the lowest 15 to 30 degrees of the sky. In rain, in storm, and
+on misty or cloudy nights, that is a flat charcoal-grey plane across the sky. It is the best explanation of what you
+saw.
+
+**Night now, in each weather.** The fog's colour is now the night sky's own colour at the horizon, and it covers at
+most 18 % of the sky at 15 degrees. So no weather in any look shows a flat dark fill:
+- **Fair and cloudy:** a clear blue-teal night sky to the horizon, and the stars show.
+- **Mist and steam:** a soft blue-grey glow low on the horizon, with the sky clear above it.
+- **Rain and storm:** a dim, even grey-blue sky, about as bright as the fog, so there is no plane.
+Look B is darker in every weather, and look C brighter and bluer. Barsaebica's night fog colours: fair (32,45,55),
+mist (39,47,51), rain (34,40,43), storm (32,38,40), against a sky of about the same brightness.
+
+## 7. The glowing sand at Jal-Veesa (item 24)
 
 The sand-coloured ground round the three houses and the fire is the ground we call clay verge: the dry flat where
 the source's lagoon lay, and the town's lanes. Its land texture record drew Tropical Skyrim's FieldGrass01, which is

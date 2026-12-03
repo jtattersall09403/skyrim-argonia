@@ -211,6 +211,49 @@ def tint(look: str, cid: str, band: str, tod: str, kind: str) -> list[int]:
     return at(mix(p["SunlightColor"], p["HorizonColor"], 0.5), 200)
 
 
+# ---- the height fog (Community Shaders' Exponential Height Fog, tools/newworld/atmosphere_cs.py) -------------------
+# The feature's fog (ExponentialHeightFog.hlsli) has no top: its density is `density` at and below the floor and
+# halves every 1000 / FALLOFF units above it, the same at every hour. A ray to the sky at elevation e sees
+# 2^(-density / (FALLOFF sin e)) of the sky (the camera at or below the floor, the worst case). Its thinnest layer
+# (falloff 2.0, the feature's most) halves every 500 units, about seven metres: a camera at the floor stands inside
+# it. So the feature cannot draw mist that stops below the eye. It is the air's haze: thin, the same colour as the
+# horizon, softening the distance and denser down in the hollows and over the water. The visible low drifting cloud
+# is the placed mist (FXMistLow statics, tools/newworld/world/mist.py).
+FOG_FALLOFF = 2.0
+FOG_HALF = 1000 / FOG_FALLOFF       # units over the floor at which the fog's density is half its floor's
+EYE = 120                           # the camera's height over the ground, units
+FOG_ZENITH_MIN = 0.95               # the sky straight up through the fog, every weather, every look
+FOG_LOW_MIN = 0.8                   # the sky at 15 degrees through the fog, every weather (the cap above gives 0.82)
+FOG_CAP = round(-FOG_FALLOFF * math.log2(FOG_ZENITH_MIN), 4)   # the densest fog that leaves FOG_ZENITH_MIN: 0.148
+# share of the cap by weather kind (mist and steam thicken the air, they do not paint the sky), by region kind (thick
+# over the peat swamp and the open marsh, thin on the highland, the islands and the windward coasts), by look
+FOG_KIND = {"fair": 0.3, "cloudy": 0.4, "mist": 1.0, "steam": 0.9, "rain": 0.6, "storm": 0.6}
+FOG_CLASS = {"blackwater-swamp": 1.0, "green-marsh": 1.0, "river-corridor": 0.9, "rainforest": 0.85,
+             "coast-south": 0.8, "coast-west": 0.6, "coast-east": 0.55, "island": 0.4, "highland": 0.4}
+FOG_LOOK = {"A": 0.9, "B": 1.0, "C": 0.8}
+
+
+def fog_density(look: str, cid: str, kind: str) -> float:
+    """The height fog's density (the feature's "Fog Density") for one weather: never past FOG_CAP."""
+    return round(min(FOG_CAP, FOG_CAP * FOG_KIND[kind] * FOG_CLASS[cid] * FOG_LOOK[look]), 4)
+
+
+def fog_through(density: float, elevation_deg: float, above_floor: float = 0.0) -> float:
+    """The share of the sky seen at an elevation through the fog: the shader's line integral to the far plane."""
+    d0, f = density * 1e-3 * 2 ** (-FOG_FALLOFF * 1e-3 * max(above_floor, 0.0)), FOG_FALLOFF * 1e-3
+    return 2 ** (-d0 / (f * math.sin(math.radians(max(elevation_deg, 0.5)))))
+
+
+def sky_seen(look: str, cid: str, band: str, tod: str, kind: str, elevation_deg: float) -> list[int]:
+    """The sky at an elevation as the player sees it through the height fog (the fog takes the weather's near fog
+    colour, the feature's "Original Fog Color Amount" 1; the sun's forward scatter left out)."""
+    p = palette(look, cid, band, tod, kind)
+    f = min(1.0, elevation_deg / 40)
+    sky = mix(p["HorizonColor"], mix(p["SkyLowerColor"], p["SkyUpperColor"], f), min(1.0, elevation_deg / 8))
+    t = fog_through(fog_density(look, cid, kind), elevation_deg)
+    return [int(round(v)) for v in mix(p["FogNearColor"], sky, t)]
+
+
 # ---- swatches -----------------------------------------------------------------------------------------------------
 
 MATERIALS = {"leaf": (58, 92, 34), "water": (34, 40, 36), "skin": (96, 112, 70), "thatch": (132, 104, 66)}
@@ -269,10 +312,12 @@ def swatch(out: Path, looks=("A", "B", "C")) -> list[Path]:
             for ci, (t, k) in enumerate(CELLS):
                 p = palette(lk, cid, "middle", t, k)
                 x0 = lw + ci * cw
-                for yy in range(80):
-                    f = yy / 79
-                    col = mix(p["SkyUpperColor"], p["SkyLowerColor"], min(1, f * 1.4)) if f < 0.7 else mix(p["SkyLowerColor"], p["HorizonColor"], (f - 0.7) / 0.3)
-                    dr.line([(x0, y0 + yy), (x0 + cw - 56, y0 + yy)], fill=tuple(int(v) for v in col))
+                for yy in range(80):   # the sky through the height fog, from 90 degrees down to the horizon
+                    col = sky_seen(lk, cid, "middle", t, k, 90 * (1 - yy / 80))
+                    dr.line([(x0, y0 + yy), (x0 + cw - 56, y0 + yy)], fill=tuple(col))
+                for sy, el in ((y0 + 4, 90), (y0 + 50, 10)):   # swatches: straight up, and 10 degrees up
+                    dr.rectangle([x0 + cw - 78, sy, x0 + cw - 60, sy + 18], fill=tuple(sky_seen(lk, cid, "middle", t, k, el)),
+                                 outline=(20, 20, 20))
                 dr.ellipse([x0 + 8, y0 + 8, x0 + 22, y0 + 22], fill=tuple(p["SunlightColor"]))
                 dr.ellipse([x0 + 40, y0 + 16, x0 + 90, y0 + 32], fill=tuple(p["Cloud"]))
                 for yy in range(80, 110):
@@ -282,7 +327,7 @@ def swatch(out: Path, looks=("A", "B", "C")) -> list[Path]:
                     dr.rectangle([x0 + mi * 28, y0 + 112, x0 + mi * 28 + 26, y0 + 140], fill=lit(alb, p))
                 _ball(dr, x0 + cw - 30, y0 + 60, 22, p, img)
         yb = 40 + ch * len(looks) + 6
-        dr.text((6, yb), "chips under each cell: leaf, water, Argonian skin, thatch; the ball is grey", fill=(200, 200, 200))
+        dr.text((6, yb), "each cell: the sky as seen through the height fog (squares: straight up, 10 degrees up); chips: leaf, water, Argonian skin, thatch; the ball is grey", fill=(200, 200, 200))
         r = refs.get(cid)
         if r:
             dr.text((6, yb + 20), f"reference: {r['file']} ({r['page']})"[:200], fill=(200, 200, 200))

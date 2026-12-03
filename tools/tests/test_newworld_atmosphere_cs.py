@@ -113,17 +113,35 @@ def shader_transmittance(s, cam_over_floor, length, dz):
     return 2 ** -(origin * li * length)
 
 
-def test_density_follows_the_weathers_own_visibility_class_and_kind():
+def test_density_follows_the_region_kind_and_weather_and_never_fogs_the_sky():
+    from tools.newworld import looks
     s = {w["edid"]: C.weather_settings(w, 0) for w in SPEC["weathers"]}
     gm, hl = "ANW_W_GreenMarsh_Middle_", "ANW_W_Highland_Middle_"
-    # 90 % fogged along the floor at the record's day fog far, before the class and kind strengths
-    base = dict(s[gm + "Mist"], **{"Fog Density": s[gm + "Mist"]["Fog Density"]
-                                   / (C.CLASS_STRENGTH["green-marsh"] * C.KIND["mist"][0])})
-    assert 1 - shader_transmittance(base, 0, 15000, 0) == pytest.approx(0.9, abs=2e-3)
     assert s[gm + "Mist"]["Fog Density"] > s[gm + "Fair"]["Fog Density"]
     assert s[gm + "Steam"]["Fog Density"] > s[gm + "Cloudy"]["Fog Density"]
     for k in ("Fair", "Mist", "Steam"):
         assert s[gm + k]["Fog Density"] > 2 * s[hl + k]["Fog Density"]
+    for look in looks.LOOKS:   # the densest weather of every look still shows the sky
+        for cid in looks.FOG_CLASS:
+            for kind in looks.FOG_KIND:
+                d = {"Fog Density": looks.fog_density(look, cid, kind), "Fog Height Falloff": C.FALLOFF}
+                assert C.sky_transmittance(d, 90) >= looks.FOG_ZENITH_MIN - 1e-9
+                assert C.sky_transmittance(d, 15) >= looks.FOG_LOW_MIN
+
+
+def test_fog_failures_catch_a_sky_fill_and_a_fog_over_the_eye():
+    from tools.newworld import looks
+    fl = {"floors": FLOORS["floors"], "places": {"weir": {"region": "green-marsh", "wet": 600.0}}}
+    files = {f["path"]: f["text"] for f in C.generate(SPEC, fl)}
+    assert C.fog_failures(files, fl) == []
+    # the November fog at Reed-Sill: density 0.447, floor 190 over ground at 56
+    p = C.weather_file(0x80522)
+    doc = json.loads(files[p])
+    doc["_argonia"]["region"] = "green-marsh"
+    doc["featureSettings"][C.FEATURE].update({"Fog Density": 0.447, "Fog Height": 190.0})
+    bad = C.fog_failures(dict(files, **{p: json.dumps(doc)}), dict(fl, places={"weir": {"region": "green-marsh", "wet": 56.0}}))
+    assert any("straight up" in b for b in bad) and any("15 degrees" in b for b in bad) and any("eye height" in b for b in bad)
+    assert looks.fog_through(0.447, 90) < looks.FOG_ZENITH_MIN
 
 
 def test_sky_transmittance_is_the_shaders_line_integral():

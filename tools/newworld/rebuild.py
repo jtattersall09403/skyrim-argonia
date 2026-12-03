@@ -396,7 +396,7 @@ STAGES: tuple[Stage, ...] = (
                 ("python3", "infra/gpu-box/stack.py", "stage")),
           reads=("out:newworld/plugin/atmosphere.json", LAND, LANDCOVER, BUILD, "db:region_atmosphere",
                  "src:tools/newworld/atmosphere_cs.py", "src:tools/newworld/atmosphere.py", "src:tools/newworld/looks.py",
-                 "src:tools/newworld/world/mist.py"),
+                 "src:tools/newworld/world/mist.py", "src:newworld/places/*/place.json"),
           writes=("src:mods/dependencies.json",),
           gb=1.5, minutes=1.0, lock="stack"),
     Stage("navmesh", "the navmesh of every land cell round the placed objects, its seams and paths checked",

@@ -188,16 +188,23 @@ other profile keeps the community-shaders row's files.
 3. **One file per weather of ours**, `SKSE/Plugins/CommunityShaders/Weathers/0x<local form id>~ArgoniaNewWorld.esm.json`
    (Community Shaders keys a weather by its local form id, hex upper case, and the plugin that defines it), holding
    `{"featureSettings": {"ExponentialHeightFog": {"__enabled": true, ...}}}` with the names the feature registers:
-   - **Fog Density**: the fog 90 % thick along its floor at the weather's own day fog far (the record's visibility
-     for its region; the shader's level ray fades as 2^(-d L ln 2), d = density / 1000), times the class's
-     strength (blackwater swamp and green marsh 1.4, river corridor 1.2, rainforest 1.1, south coast 1.0, east and
-     west coasts 0.7, islands and highland 0.5) and the kind's (fair 0.7, cloudy 0.9, mist and steam 1.0, rain and
-     storm 0.5), at most 1;
-   - **Fog Height**: the class's floor, the 75th percentile of the surface (water at 0) over its still and flowing
-     water and its marsh habitats on the current terrain, rounded to 10 units; a camera at or below the floor sees
-     the full density;
-   - **Fog Height Falloff** 2.0, the feature's maximum: the fog halves every 500 units (7 m) above the floor, so it
-     fills the hollows and lies over the water, and the mesa tops and the sky stay clear;
+   - **What the fog can draw.** The feature's fog has no top. Its density is `Fog Density` at and below `Fog
+     Height` and halves every 1000 / falloff units above it, at every hour. A camera at or below the floor sees the
+     sky at elevation e through 2^(-density / (falloff sin e)) of fog. Its thinnest layer (falloff 2.0) halves
+     every 500 units, about seven metres, so a camera at the floor stands inside it. The feature therefore cannot
+     draw mist that stops below the eye. It draws the air's haze, which softens the distance and is denser in the
+     hollows and over the water. The low drifting cloud below eye level is the placed mist (above).
+   - **Fog Density**: `looks.fog_density`, a share of the cap that leaves 0.95 of the sky straight up and 0.82 at 15
+     degrees from the floor (0.148). The share is set by the weather kind (fair 0.3, cloudy 0.4, mist 1.0, steam 0.9,
+     rain and storm 0.6), the region kind (blackwater swamp and green marsh 1.0 down to highland and islands 0.4) and
+     the look (A 0.9, B 1.0, C 0.8). Mist and steam thicken the air near the ground; they never paint the sky;
+   - **Fog Height**: the region's floor. A weather is the only scope the feature reads (no cell, region or water
+     height), and our weathers are per region. The floor is the region's low wet ground (the 75th percentile of the
+     surface over its still and flowing water and marsh habitats, water at 0), lowered to the lowest wet ground
+     within reach of every built place in the region (its radius and 150 m of ways in). It is then set to that wet
+     ground + eye height (120) - 500, rounded down to 10 units. So over the wettest ground of the region, at every
+     built place and its ways in, the fog at eye height is at most half its floor density, and thinner up any slope;
+   - **Fog Height Falloff** 2.0, the feature's maximum;
    - **Directional Inscattering Multiplier**: the sun scattered forward in the fog (anisotropy 0.6, global): fair and
      steam 1.0, cloudy 0.8, mist 0.4, rain and storm 0.2;
    - **volumetricFogEnabled** in the sunlit kinds (fair, cloudy, steam), out to 20,000 units: the fog is lit and
@@ -211,7 +218,7 @@ other profile keeps the community-shaders row's files.
    The feature has no time of day: a weather's values hold at every hour; the dawn mist of the records' night fog
    slot shows in the fog's colour only.
 4. **Generated, then staged.** `python -m tools.newworld.atmosphere_cs write` writes the row's `files` (the two
-   overrides, the interior switch and one file per weather, 144) into the manifest from `atmosphere.json` and the terrain; `stack.py stage`
+   overrides, the interior switch and one file per weather of every look, 432) into the manifest from `atmosphere.json` and the terrain; `stack.py stage`
    lays them like any row's files (a changed file re-stages the row alone).
 
 Pipeline place: after `atmosphere.py spec` and the terrain, before `stack.py stage` and the deploy.
@@ -219,8 +226,9 @@ Pipeline place: after `atmosphere.py spec` and the terrain, before `stack.py sta
 Proof (`python -m tools.newworld.atmosphere_cs check`, and the "height fog" rows of `tools/newworld/verify.py`), judged
 against the built ESM read back (each `ANW_W_` weather's editor id and local form id): one file per weather of the
 ESM at its form id, naming that weather, parsed back, each value inside the range the feature registers; every
-block enabled; the veil guard and the albedo in every file; the interior switch; the sky through the fog from the floor (the shader's integral): at least 0.7 of the sky's own
-colour at the zenith in every weather and 0.8 at 15 degrees in fair and cloudy weather; the peat swamp and green
+block enabled; the veil guard and the albedo in every file; the interior switch; the sky through the fog from the floor (the shader's integral): at least 0.95 of the sky's own
+colour at the zenith and 0.8 at 15 degrees in every weather of every look; the fog's half-density height at or under
+eye height over every built place's wet ground (`fog_failures`, which also stops `atmosphere_cs write`); the peat swamp and green
 marsh thicker than the highland, coasts and islands; mist and steam thicker than fair and cloudy; the manifest's
 files equal the generator's; the add-on and the files laid in NewWorld by the row and in Argonia not at all; every
 file of the row laid with the generated bytes (the profile record's sha256 and the staged file's); the two
