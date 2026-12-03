@@ -208,6 +208,12 @@ against the player: Skyrim's BanditFaction has no relation to the player at all)
 not call hostile, and anyone a quest needs to speak to stay calm. The test `test_hostile_places` fails a hostile
 place whose guards are not set.
 
+A person's base carries only its looks and voice from the source actor: the build gives every person our factions,
+packages and scripts, their own AI data (no template's), and everyone not set `"aggressive"` is Unaggressive with no
+aggro radius, as every resident and guard of Skyrim.esm is; a monster mod's soldier taken for a farmer stays calm.
+The `people` check fails a person the record does not make hostile who is built otherwise, or who keeps a faction
+of the mod their base came from.
+
 ## The law
 
 The sentence follows `place_law` (`docs/design/law.md`); the `jail` stage builds it (`draft jail <place_id>`) once the walks and doors stand.

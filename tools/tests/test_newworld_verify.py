@@ -181,3 +181,22 @@ def test_cover_rows_count_every_worldspace_and_scenery_clean():
     assert not v.cover_rows(H, {k: c for k, c in cells.items() if k != (11, 11)})[0][2]   # isle cells skipped
     H["worlds"][1]["scenery_dirty"]["navm"] = 1
     assert not v.cover_rows(H, cells)[1][2]
+
+
+def test_a_benign_kinds_actor_built_with_an_aggro_radius_fails(tmp_path):
+    eco, d = tmp_path / "plugin/ecology", tmp_path / "dump"
+    eco.mkdir(parents=True)
+    d.mkdir()
+    (eco / "actors.json").write_text('{"actors":[{"name":"ox","level":7,"hostile":false},{"name":"gava","level":7,"hostile":true}]}')
+    (eco / "cy+001.jsonl").write_text('{"actor":"ox","fid":"F00001","x":4100.0,"y":10.0,"z":5.0}\n'
+                                      '{"actor":"gava","fid":"F00002","x":4100.0,"y":10.0,"z":5.0}\n')
+    (d / "ecology.tsv").write_text("cx\tcy\tfid\tx\ty\tz\trz\tbase\tbase_edid\tsig\n"
+                                   "1\t0\tF00001\t4100\t10\t5\t0\tK\tANW_Eco_ox\tNpc\n1\t0\tF00002\t4100\t10\t5\t0\tG\tANW_Eco_gava\tNpc\n")
+    head = "edid\tkey\tlevel_kind\tlevel\tstats_template\tautocalc\taggression\taggro_radius\tai_template\n"
+    gava = "ANW_Eco_gava\tG\tfixed\t7\tFalse\tFalse\tAggressive\tTrue\tFalse\n"   # a predator stays dangerous
+    for ox, ok in (("Unaggressive\tFalse\tFalse", True), ("Unaggressive\tTrue\tFalse", False), ("Aggressive\tFalse\tFalse", False)):
+        (d / "eco_npcs.tsv").write_text(head + f"ANW_Eco_ox\tK\tfixed\t7\tFalse\tFalse\t{ox}\n" + gava)
+        rep = v.Report()
+        v.ecology_rows(rep, tmp_path / "plugin", d)
+        row = next(r for r in rep.rows if "benign kind" in r["requirement"])
+        assert (row["result"] == "PASS") == ok, rep.md()

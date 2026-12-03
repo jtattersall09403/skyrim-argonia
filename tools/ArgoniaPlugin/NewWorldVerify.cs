@@ -171,12 +171,12 @@ static class NewWorldVerify
         ew.WriteLine("cx\tcy\tfid\tx\ty\tz\trz\tbase\tbase_edid\tsig");
         using (var nw = new StreamWriter(Path.Combine(outDir, "eco_npcs.tsv")))
         {
-            nw.WriteLine("edid\tkey\tlevel_kind\tlevel\tstats_template\tautocalc");
+            nw.WriteLine("edid\tkey\tlevel_kind\tlevel\tstats_template\tautocalc\taggression\taggro_radius\tai_template");
             foreach (var n in mod.Npcs)
             {
                 var lv = n.Configuration.Level;
                 var (kind, val) = lv switch { INpcLevelGetter l when l is NpcLevel nl => ("fixed", (double)nl.Level), PcLevelMult pm => ("pc_mult", (double)pm.LevelMult), _ => ("other", 0d) };
-                nw.WriteLine($"{n.EditorID}\t{n.FormKey}\t{kind}\t{val}\t{n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Stats)}\t{n.Configuration.Flags.HasFlag(NpcConfiguration.Flag.AutoCalcStats)}");
+                nw.WriteLine($"{n.EditorID}\t{n.FormKey}\t{kind}\t{val}\t{n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Stats)}\t{n.Configuration.Flags.HasFlag(NpcConfiguration.Flag.AutoCalcStats)}\t{n.AIData.Aggression}\t{n.AIData.AggroRadiusBehavior}\t{!n.Template.IsNull && n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData)}");
             }
         }
         rw.WriteLine("cx\tcy\tbase\tsig\tedid\tmodel\tfrom\tx\ty\tz\trx\try\trz\tscale\tground\tgx\tgy\tfid");

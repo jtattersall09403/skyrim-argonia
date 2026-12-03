@@ -100,6 +100,8 @@ static class Dump
             ["faction_keys"] = n.Factions.Select(f => C.Key(f.Faction.FormKey)).ToList(),
             ["faction_ranks"] = n.Factions.Select(f => new Dictionary<string, object?> { ["faction"] = C.Key(f.Faction.FormKey), ["rank"] = (int)f.Rank }).ToList(),
             ["voice"] = C.Key(n.Voice.FormKey),
+            ["aggression"] = n.AIData.Aggression.ToString(), ["aggro_radius"] = n.AIData.AggroRadiusBehavior,
+            ["ai_from_template"] = !n.Template.IsNull && n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData),
             ["voice_edid"] = cache.TryResolve<IVoiceTypeGetter>(n.Voice.FormKey, out var vt) ? vt.EditorID : null,
             ["scripts"] = n.VirtualMachineAdapter?.Scripts.Select(sc => new Dictionary<string, object?>
             {

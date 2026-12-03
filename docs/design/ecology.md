@@ -195,8 +195,10 @@ sharing more than half their kinds; creatures per class within 0.5 to 1.6 of Sky
 where 20 or more are expected. For critters: every spawner on ground or water of its kind, on the base its kind
 binds, a night or day kind on a spawner of that time, 20 m clear of what a place built, ids once and in range, at most 8 a cell,
 no class over 1.6 times its rate, every region expected to hold critters holding some. The readback (`verify.py`, part `ecology`) proves each actor is in the written file
-at its id, place and cell, and each band actor's level is fixed and its band's; and each critter a REFR of its base
-at its id, place and cell.
+at its id, place and cell, and each band actor's level is fixed and its band's; each actor of a benign kind is built
+Unaggressive, with no aggro radius and its own AI data (the world writer clears a source's warn-then-attack ring, which
+the game counts as hostile to the player, as Skyrim's chickens and cows carry none); and each critter a REFR of its
+base at its id, place and cell.
 
 Measured on the small world (16 x 16 cells; arnesian-jungle, chixathe-mesa, valley-of-storms): 106 actors (D1 6,
 D2 44, D3 56), 68 band actors, Dunmer slavers among the people; hostile blows by band, mean D1 6.6, D2 20.4, D3 28.7,

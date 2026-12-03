@@ -493,11 +493,14 @@ static class NewWorld
             cfg.Flags &= ~(NpcConfiguration.Flag.Unique | NpcConfiguration.Flag.Essential | NpcConfiguration.Flag.Protected | NpcConfiguration.Flag.AutoCalcStats
                            | NpcConfiguration.Flag.Summonable);   // a placed body stays and is searched; a summoned one vanishes
             // a benign or defensive kind's copy never starts a fight, whatever its source's temper (a mod's "aggressive"
-            // mudcrab or a spriggan standing for a calm kind): its own AI data, unaggressive; it still fights back
+            // mudcrab or a spriggan standing for a calm kind): its own AI data, unaggressive and with no aggro radius
+            // (the warn-then-attack ring a mod's turtle, spike-ox or swamp rat carried, which the game counts as hostile
+            // to the player), as Skyrim's chickens and cows; it still fights back when struck
             if (a.TryGetProperty("hostile", out var ho) && !ho.GetBoolean())
             {
                 cfg.TemplateFlags &= ~NpcConfiguration.TemplateFlag.AIData;
                 n.AIData.Aggression = Aggression.Unaggressive;
+                n.AIData.AggroRadiusBehavior = false;
             }
             var hm = a.GetProperty("health_mult").GetDouble();
             if (n.PlayerSkills is { } ps) ps.Health = (ushort)Math.Clamp(Math.Max((int)ps.Health, 20) * hm, 1, 65535);

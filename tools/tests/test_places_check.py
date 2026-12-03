@@ -833,3 +833,19 @@ def test_a_plain_marker_no_package_goes_to_holds_no_ground():
     ctx["plan"]["refs"] = [{"fk": k(0x12), "base": "Skyrim.esm:052FF5", "kind": "marker", "space": "exterior",
                             "pos": [1500.0, 1500.0, 100.0]}]
     assert C.held_triangles(ctx, ctx["navs"])
+
+
+def test_a_person_is_hostile_only_where_the_record_says_so():
+    n = {"id": "jal-veesa.T", "from": "Here There Be Monsters - Curse of Cipactli.esp:012432"}
+    calm = {"aggression": "Unaggressive", "faction_keys": ["ANW.esp:000801"]}
+    assert C.hostility_problems(n, calm) == []
+    assert any("VeryAggressive" in b for b in C.hostility_problems(n, {**calm, "aggression": "VeryAggressive"}))
+    assert any("template" in b for b in C.hostility_problems(n, {**calm, "ai_from_template": True}))
+    assert any("aggro radius" in b for b in C.hostility_problems(n, {**calm, "aggro_radius": True}))
+    assert any("source mod" in b for b in C.hostility_problems(
+        n, {**calm, "faction_keys": ["Here There Be Monsters - Curse of Cipactli.esp:029DC2"]}))
+    camp = {**n, "aggression": "aggressive"}             # Karsh-Naal's people: hostile by their rows
+    assert C.hostility_problems(camp, {**calm, "aggression": "Aggressive"}) == []
+    c = ctx()
+    c["dump"]["npcs"][0]["aggression"] = "VeryAggressive"
+    assert any("hostile to the player" in b for b in C.check_people(c))

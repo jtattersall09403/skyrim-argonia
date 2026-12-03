@@ -287,10 +287,21 @@ static class People
             o.CrimeFaction.SetTo(crime.FormKey);
             // a hostile place's people (place_danger disposition hostile): Aggressive, as Skyrim's bandits, whose
             // BanditFaction has no relation to the player at all; they attack on sight and do not flee
+            // the source base gives only looks and voice: its factions, packages and scripts are ours above, and its
+            // AI data and faction template are ours here, never a template's (a monster mod's soldier base came VeryAggressive)
+            o.Configuration.TemplateFlags &= ~(NpcConfiguration.TemplateFlag.AIData | NpcConfiguration.TemplateFlag.Factions
+                | NpcConfiguration.TemplateFlag.AIPackages | NpcConfiguration.TemplateFlag.Script);
             if (S(n, "aggression") == "aggressive")
             {
                 o.AIData.Aggression = Aggression.Aggressive;
                 if (o.AIData.Confidence < Confidence.Average) o.AIData.Confidence = Confidence.Average;
+            }
+            else
+            {
+                // everyone else Unaggressive, as every one of Skyrim.esm's guards and its residents (measured from
+                // the source bundles' Skyrim.esm town folk: Unaggressive, Average, NoCrime); confidence stays the base's
+                o.AIData.Aggression = Aggression.Unaggressive;
+                o.AIData.AggroRadiusBehavior = false;   // no warn-then-attack ring, which the game counts as hostile
             }
             if (S(n, "class") is { } ck)
             {

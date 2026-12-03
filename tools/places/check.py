@@ -958,6 +958,30 @@ def unlock_problems(plan_packages: list[dict], built: dict, refs: dict) -> list[
     return bad
 
 
+SKYRIM_MASTERS = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm")
+
+
+def hostility_problems(n: dict, got: dict) -> list[str]:
+    """A person is hostile to the player only where the place's record says so (the person row's aggression
+    "aggressive", a hostile place's people): everyone else is built Unaggressive, as Skyrim.esm's residents and guards,
+    with their AI data their own (never a template's) and no faction of the source mod they were built from."""
+    who, bad = n["id"], []
+    if n.get("aggression") != "aggressive":
+        if got.get("aggression") not in (None, "Unaggressive"):
+            bad.append(f"{who}: built {got['aggression']}, so hostile to the player, but the place's record does not make "
+                       f"them hostile (a source base's AI data carried over)")
+        if got.get("aggro_radius"):
+            bad.append(f"{who}: built with an aggro radius (warn, then attack), which the game counts as hostile to the player")
+        if got.get("ai_from_template"):
+            bad.append(f"{who}: takes their AI data from a template, so their aggression is the template's, not ours")
+    src = str(n.get("from") or "").split(":")[0]
+    if src and src not in SKYRIM_MASTERS:
+        for f in got.get("faction_keys") or []:
+            if f.split(":")[0] == src:
+                bad.append(f"{who}: in faction {f} of their source mod {src}, which may set them against the player")
+    return bad
+
+
 def check_people(ctx) -> list[str]:
     m = mine(ctx)
     ppl = ctx["plan"].get("people") or {}
@@ -984,6 +1008,7 @@ def check_people(ctx) -> list[str]:
         if not got.get("voice") or got.get("voice") == "Null" or str(got.get("voice_edid") or "").startswith("000"):
             bad.append(f"{who}: voice {got.get('voice_edid') or got.get('voice') or 'none'}: a person needs a voice type "
                        f"of their race and sex")
+        bad += hostility_problems(n, got)
         # a couple's bed is owned by their household's faction (never the vendor faction an inn's rented bed has)
         mine_ = {n["fk"], *(f for f in got.get("faction_keys") or [] if "_Household_" in (fac_edid.get(f) or ""))}
         beds = [r for r in m["refs"].values() if r.get("owner") in mine_ and r.get("base_type") == "FURN"]
