@@ -40,3 +40,17 @@ def test_an_unmet_way_in_and_a_porch_off_any_walk():
 def test_a_village_is_held_only_to_the_road_bed():
     got = townplan.faults("p", _map(kind="village", designed=False, porch_at=(0, 800)), road_under(5000, 6000))
     assert got == []
+
+
+def test_a_gate_over_the_road_stands_on_its_legs():
+    M = _map(porch_at=(0.0, -150.0))
+    legs = [[[-400, -100], [-200, -100], [-200, 100], [-400, 100]], [[200, -100], [400, -100], [400, 100], [200, 100]]]
+    M["models"]["m/house.nif"] = {"rings": [[[-400, -100], [400, -100], [400, 100], [-400, 100]]], "feet": legs}
+    assert townplan.faults("p", M, road_under(-150, 150)) == []      # the road runs between the legs, under the span
+    assert townplan.faults("p", M, road_under(-400, 150))            # a leg in the bed is still on the road
+
+
+def test_a_models_feet_are_its_columns_that_start_on_the_ground():
+    from tools.places.placemap import foot_columns
+    C = np.array([[0, 0, 0.0, 400.0], [8, 0, 300.0, 400.0], [16, 0, 5.0, 380.0]])   # a leg, the span, a leg
+    assert foot_columns(C).tolist() == [True, False, True]

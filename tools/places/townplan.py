@@ -2,7 +2,9 @@
 
 - No building stands on the world road's painted bed (the road's track textures at ROAD_SHARE or more under its
   mesh footprint, past ROAD_BED square metres), nor in a city a rock: a house on the road is moved off it to front
-  it; the ways check alone misses it where the walking mesh goes round the house.
+  it; the ways check alone misses it where the walking mesh goes round the house. The footprint is what stands on
+  the ground (its `feet`, placemap.foot_columns): a gate the road passes under stands on its legs, as Skyrim's city
+  gates stand over their roads, and only legs in the bed count.
 - In a city (the record's kind), every world road that comes into the place meets a street of the place
   (the place map's ways in), and every porch (a door's front, or a doorless house's porch whose model's doored copies
   show its front) lies within PORCH_WALK of a walk (a path of the place or the world's road).
@@ -69,7 +71,7 @@ def on_road_bed(M: dict, share_at, accept_kinds=("building", "static")) -> list[
         fp = (M.get("models") or {}).get((M.get("base_models") or {}).get(r["base"]) or "")
         if not fp:
             continue
-        pts = footprint_points(r, fp["rings"])
+        pts = footprint_points(r, fp.get("feet") or fp["rings"])   # what stands on the ground: a gate's legs, never its span
         if not pts:
             continue
         on = int((share_at(np.asarray(pts, float)) >= ROAD_SHARE).sum())
