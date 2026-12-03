@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T073320",
+ "place_id": "helstrom",
+ "name": "east root seated",
+ "at": "2026-12-03T07:33:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATEROOTEAST",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75130.0,
+     54480.0,
+     180.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.27327
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "ground",
+     "dz": -40.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75130.0,
+     54480.0,
+     144.4
+    ],
+    "rot": [
+     0,
+     0,
+     3.27327
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "ground",
+     "dz": -75.6
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T07:33:20Z"
+  }
+ ]
+}
