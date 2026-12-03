@@ -3,6 +3,7 @@
 {"id":"helstrom.D0JK39CP6B3XC462H2VJRNNJTX","src":"King of the Murkmire.esp:768307","removed":true}
 {"id":"helstrom.H19KC7BRQ2Q3GQFE0VG23PFBX2","src":"King of the Murkmire.esp:768302","removed":true}
 {"id":"helstrom.JJN1JVQSTJAP5AF8Q3TTCCKE1F","src":"King of the Murkmire.esp:76830E","removed":true}
+{"id":"helstrom.NZVZ0A0RJ5J0QFRP9ANQBVRWMJ","src":"King of the Murkmire.esp:76831F","removed":true}
 {"id":"helstrom.RP23051","base":"King of the Murkmire.esp:0259F5","kind":"static","pos":[7150.0,-5400.0,5679.03],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the carvers' counter across from the door, where charms, needles and depth-sticks are sold","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP23052","base":"Skyrim.esm:0F507A","kind":"furniture","pos":[7215.0,-5400.0,5679.05],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"where the seller of the day stands behind the counter (Fuleeka or Oleeka-Tsun)","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP23053","base":"King of the Murkmire.esp:036161","kind":"furniture","pos":[7272.0,-5600.0,5679.04],"rot":[0.0,0.0,3.14159],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Oleeka-Tsun's carving bench, where the anvil stood: depth-sticks and charms are cut here","tier":"AGENT_INVENTED"}
@@ -11,6 +12,5 @@
 {"id":"helstrom.RP23056","base":"King of the Murkmire.esp:098ECC","kind":"clutter","pos":[7140.0,-5440.0,5744.0],"rot":[0.0,0.0,0.61087],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0,"carrier":"helstrom.RP23051"},"why":"a second bone flute beside it","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP23057","base":"King of the Murkmire.esp:1AD5D3","kind":"clutter","pos":[7150.0,-5340.0,5742.1],"rot":[0.0,0.0,1.39626],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0,"carrier":"helstrom.RP23051"},"why":"a bundle of cut cypress sticks: depth-sticks before their marks are carved","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP23058","base":"BosmerHeaddresses.esp:000D6B","kind":"clutter","pos":[7165.0,-5400.0,5743.0],"rot":[0.0,0.0,1.0472],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0,"carrier":"helstrom.RP23051"},"why":"a feather for the charms, on the counter","tier":"AGENT_INVENTED"}
-{"id":"helstrom.NZVZ0A0RJ5J0QFRP9ANQBVRWMJ","src":"King of the Murkmire.esp:76831F","removed":true}
 {"id":"helstrom.T22WPZ0FZ16QJVVHWEBGQ43HSP","src":"King of the Murkmire.esp:7682FB","removed":true}
 {"id":"helstrom.W9NVFR697YBMMG59TZYP2VNMJF","src":"King of the Murkmire.esp:7682F6","removed":true}

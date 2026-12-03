@@ -12,6 +12,11 @@
 {"id":"helstrom.D3NRXX8PM952YV477VGJ1WWV25","src":"Here There Be Monsters - Curse of Cipactli.esp:029F53","removed":true}
 {"id":"helstrom.E1F1D5065JNMPHY77187EK2E3Q","src":"Here There Be Monsters - Curse of Cipactli.esp:029F58","removed":true}
 {"id":"helstrom.J1TYX7ZNYNSEA4796C2QSWS987","src":"Here There Be Monsters - Curse of Cipactli.esp:029F5F","removed":true}
+{"id":"helstrom.RP30059","base":"King of the Murkmire.esp:03608A","kind":"clutter","pos":[55.0,-20.0,3.0],"rot":[0.0,0.0,5.25344],"scale":0.6,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a reed mat before the shrine, worn where people kneel","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RP30060","base":"King of the Murkmire.esp:394B35","kind":"clutter","pos":[150.0,-50.0,3.0],"rot":[0.0,0.0,0.2618],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a jar of Hist sap left as an offering: the sap-gatherers come here","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RP30061","base":"BosmerHeaddresses.esp:000D6B","kind":"clutter","pos":[125.0,-70.0,9.0],"rot":[0.0,0.0,0.69813],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"feathers left as an offering: the trappers come here","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RP30062","base":"BosmerHeaddresses.esp:000D6B","kind":"clutter","pos":[131.0,-62.0,9.5],"rot":[0.0,0.0,1.309],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a second feather with the first","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RP30063","base":"Here There Be Monsters - Curse of Cipactli.esp:2EF781","kind":"building","pos":[200.0,0.0,0.0],"rot":[0.0,0.0,5.75959],"scale":0.55,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a small carved grave stake set by the shrine: the grave-singers and stake-carvers come here","tier":"AGENT_INVENTED"}
 {"id":"helstrom.P1YVNSFEZJXMY806AM3TVJMSAS","src":"Here There Be Monsters - Curse of Cipactli.esp:029F4F","removed":true}
 {"id":"helstrom.PFHQ2TW6YK0WP3SG7R29M1A2A0","src":"Here There Be Monsters - Curse of Cipactli.esp:029F5C","removed":true}
 {"id":"helstrom.QVPV1ZAPY6A4P9FGX077M89EW9","src":"Here There Be Monsters - Curse of Cipactli.esp:029F55","removed":true}
