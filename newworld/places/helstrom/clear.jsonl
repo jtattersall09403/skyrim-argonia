@@ -104,6 +104,7 @@
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-91946.1,82141.9,401.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2825CC"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-91042.3,92820.4,401.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6C360E"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-84879.3,69313.6,288.4],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:226922"}
+{"base":"ArgoniaNewWorld.esm:0023AA","pos":[-81661.6,89879.1,262.5],"by":"agent","why":"sightline: it stood in the line from the Xanmeer Way, 40 m out, to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:32CC3E"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-81525,62820.3,282],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:40C3A4"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-81336.9,65359.5,274.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:2ABD6F"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-80720.4,60658,284.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3D05F8"}
@@ -196,6 +197,7 @@
 {"base":"ArgoniaNewWorld.esm:0023B2","pos":[-91642,75174.8,287],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:2A1062"}
 {"base":"ArgoniaNewWorld.esm:0023B2","pos":[-85520.3,88306,223.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:50DEA0"}
 {"base":"ArgoniaNewWorld.esm:0023B2","pos":[-83896.6,65081.3,207.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3C9D9D"}
+{"base":"ArgoniaNewWorld.esm:0023B2","pos":[-83484.8,89920.5,208],"by":"agent","why":"sightline: it stood in the line from the Xanmeer Way, 40 m out, to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:24211D"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-91046.1,66654.9,390.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:406FAC"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-86912.3,64898.9,225.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:68E769"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-86428,64392.3,244.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:253690"}
@@ -632,6 +634,8 @@
 {"base":"ArgoniaNewWorld.esm:0024B9","pos":[-73507.2,52434.6,177.8],"why":"inside a placed footprint (the world's plant where it now stands)","ref":"ArgoniaNewWorld.esm:668BAD","by":"agent"}
 {"base":"ArgoniaNewWorld.esm:0024BB","pos":[-83782.2,79937.3,114.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:361F5D"}
 {"base":"ArgoniaNewWorld.esm:0024BE","pos":[-89823.6,75688.3,324.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:32718C"}
+{"base":"ArgoniaNewWorld.esm:0024BE","pos":[-86845.1,89930.1,310],"by":"agent","why":"sightline: it stood in the line from the Xanmeer Way, 40 m out, to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:636CD7"}
+{"base":"ArgoniaNewWorld.esm:0024BE","pos":[-86703.4,89760.6,322.1],"by":"agent","why":"sightline: it stood in the line from the Xanmeer Way, 40 m out, to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:5F6683"}
 {"base":"ArgoniaNewWorld.esm:0024BE","pos":[-85540.5,77645.6,246.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:62DD47"}
 {"base":"ArgoniaNewWorld.esm:0024BE","pos":[-84868,68824.1,281.3],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:4A88AB"}
 {"base":"ArgoniaNewWorld.esm:0024BE","pos":[-82569,67483.1,261.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:697C5C"}
@@ -743,6 +747,7 @@
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-84157.8,65286,190.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:59FE2F"}
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-83852.3,89220.8,185.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3B8648"}
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-83566.5,62424.2,189.6],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:66BA25"}
+{"base":"ArgoniaNewWorld.esm:0024FE","pos":[-82065.1,91006.3,182.4],"by":"agent","why":"sightline: it stood in the line from the Xanmeer Way, 40 m out, to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:6CB2E3"}
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-80554.2,70173.8,174],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5B1CFE"}
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-70420.1,50673.8,201.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:53FE4C"}
 {"base":"ArgoniaNewWorld.esm:0024FF","pos":[-88191.1,65730.6,236.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:6C1AAD"}
@@ -797,6 +802,7 @@
 {"base":"ArgoniaNewWorld.esm:002501","pos":[-85095,70566.8,170.4],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:62A0F6"}
 {"base":"ArgoniaNewWorld.esm:002501","pos":[-85048.9,77860.9,135.4],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:398EDB"}
 {"base":"ArgoniaNewWorld.esm:002501","pos":[-84575.8,84403.8,107.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:421A85"}
+{"base":"ArgoniaNewWorld.esm:002501","pos":[-84259.2,90808.7,169.3],"by":"agent","why":"sightline: it stood in the line from the Xanmeer Way, 40 m out, to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:6FE632"}
 {"base":"ArgoniaNewWorld.esm:002501","pos":[-82464.8,71850.9,145.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:24109D"}
 {"base":"ArgoniaNewWorld.esm:002501","pos":[-81598.7,71813.6,145.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:6CC1D7"}
 {"base":"ArgoniaNewWorld.esm:002501","pos":[-80516.1,64173.7,155.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:25177E"}
@@ -906,6 +912,7 @@
 {"base":"ArgoniaNewWorld.esm:002509","pos":[-86567.4,78306.1,208.1],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2A9B1F"}
 {"base":"ArgoniaNewWorld.esm:002509","pos":[-86377,91063.5,260.4],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:2758E9"}
 {"base":"ArgoniaNewWorld.esm:002509","pos":[-84985.4,66383,226.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6DE8CD"}
+{"base":"ArgoniaNewWorld.esm:002509","pos":[-83610.9,90041,208.7],"by":"agent","why":"sightline: it stood in the line from the Xanmeer Way, 40 m out, to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:4B9B17"}
 {"base":"ArgoniaNewWorld.esm:002509","pos":[-83585.6,64784.2,214.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:4F26DE"}
 {"base":"ArgoniaNewWorld.esm:002509","pos":[-82928.3,69903.6,203.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:27F882"}
 {"base":"ArgoniaNewWorld.esm:002509","pos":[-82683.4,67294.8,209.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3C718E"}
@@ -1294,6 +1301,7 @@
 {"base":"Black Marsh.esm:1B32DC","pos":[-72869.6,58538.6,298.6],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6850F3"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-72474.6,59818.4,283.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:684DDB"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-71940.9,53418.1,338.3],"by":"agent","why":"sightline: it stood in the line from the South Gate's road to the Hist's crown (helstrom-approaches way 1; A4 by the sight field)","ref":"ArgoniaNewWorld.esm:55F317"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-71614.1,53202.4,317.3],"by":"agent","why":"sightline: it stood in the line from the South Gate's road, 40 m out, to the Hist's crown (A4)","ref":"ArgoniaNewWorld.esm:6A3FEB"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-71288.7,54011.4,299.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3A8F1A"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-70647,50216.5,334],"why":"doorway (the world's plant where it now stands)","ref":"ArgoniaNewWorld.esm:3B0F4F","by":"agent"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-70316.7,56444.2,269.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:69CA99"}
@@ -1312,6 +1320,7 @@
 {"base":"Black Marsh.esm:1B32DC","pos":[-67425.4,53161.8,303.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:36C2CD"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-67359.5,49364.8,279.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6ABD67"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-66995.8,49791.5,284.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:4AD8D2"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-65032.8,58132,71],"by":"agent","why":"sightline: it stood in the line from the East Causeway, 50 m out, to the Hist's crown (A4)","ref":"ArgoniaNewWorld.esm:6B036F"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-64238.1,53321.1,266.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:632582"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-63446.7,53493.7,284.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:355445"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-60030.8,48937.4,169.3],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:391D6F"}
