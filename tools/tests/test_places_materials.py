@@ -29,7 +29,7 @@ def test_glass_effect_glow_and_emissive_materials():
     assert gl[0]["extras"]["blend"] == "add" and gl[3]["extras"]["blend"] == "alpha"
     assert "emissiveTexture" in gl[1] and gl[1]["emissiveFactor"] == [1.0, 1.0, 1.0]
     assert meta[1]["glow"] == "textures/effects/fxfirefly_g.dds" and meta[1]["emissive"]
-    assert gl[2]["emissiveFactor"] == [1.0, 0.5, 0.0] and meta[2]["emissive"] and "emissiveFactor" not in gl[3]
+    assert gl[2]["emissiveFactor"] == [1.0, 0.214, 0.0] and meta[2]["emissive"] and "emissiveFactor" not in gl[3]
 
 
 def test_an_effect_shader_is_unlit_in_its_base_colour():
