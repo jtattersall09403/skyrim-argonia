@@ -10,7 +10,7 @@
 {"id":"helstrom.RM029E5A","src":"Here There Be Monsters - Curse of Cipactli.esp:029E5A","removed":true}
 {"id":"helstrom.RM029E48","src":"Here There Be Monsters - Curse of Cipactli.esp:029E48","removed":true}
 {"id":"helstrom.RM029E4A","src":"Here There Be Monsters - Curse of Cipactli.esp:029E4A","removed":true}
-{"id":"helstrom.RPHR03001","base":"King of the Murkmire.esp:1AD5D0","kind":"clutter","pos":[97.3,96.8,8],"rot":[0.0,0.0,3.05433],"scale":0.55,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a clay burner at the side, warming the oil for the scales","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR03001","base":"King of the Murkmire.esp:1AD602","kind":"clutter","pos":[115.2,99.6,8],"rot":[0.0,0.0,2.00713],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a pot of oil on its stand at the side, warmed for the scales","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RPHR03002","base":"Skyrim.esm:02D847","kind":"clutter","pos":[140.0,-136.0,66.2],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern on the grooming table, to see a client's scales by","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RPHR03002L","base":"Skyrim.esm:0B735D","kind":"light","pos":[142.6,-135.2,49.6],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
 {"id":"helstrom.RPHR03003","base":"Journey to Baan Malur.esp:2E4D05","kind":"clutter","pos":[110.0,-114.0,66.2],"rot":[0.0,0.0,0.5236],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"pots of scale balm and scraping oil on the grooming table","tier":"AGENT_INVENTED"}
