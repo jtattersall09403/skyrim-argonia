@@ -1,5 +1,5 @@
 """`flush` (a piece set into a wall, post or roof by the target's real triangles) and the nearest free stand
-(framing.free_stand, `stand --for`, `at --stand` moved), on made-up meshes."""
+(standpoint.find, `stand --for`, `at --stand` moved), on made-up meshes."""
 import math
 from types import SimpleNamespace
 
@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from tools.places import shape, xform
-from tools.places.look import framing, hands, verbs
+from tools.places.look import framing, hands, rays, standpoint, verbs
 
 
 def _box(lo, hi):
@@ -109,26 +109,50 @@ class Flat:
 def test_a_stand_inside_a_stall_moves_to_the_nearest_open_spot():
     stall = _piece("s", "t/stall2.nif", _reg("t/stall2.nif", _box([-100, -100, 0], [100, 100, 250])))
     post = _piece("p", "t/post2.nif", _reg("t/post2.nif", _ring(20, 0, 400)), pos=(600, 0, 0))
-    got = framing.free_stand([stall, post], Flat(), [600, 0, 200], (0, 0), skip={"p"})
-    assert got["why"] == "on top of s, not a floor a person walks"   # the stall, from the ground beside it
-    assert 100 < got["stand"][0] < 200 and abs(got["stand"][1]) < 1        # out of the stall's side facing the post
-    assert got["heading"] == pytest.approx(90, abs=1) and got["stand"][2] == framing.STAND_EYE
+    got = standpoint.find([stall, post], Flat(), standpoint.subject([post]), start=(0, 0), near=True)
+    assert math.dist(got["stand"][:2], (0, 0)) < 400 and got["in_view"] >= 0.9
+    assert framing.inside_mesh([stall], got["stand"]) is None
 
 
-def test_a_free_stand_with_a_wall_in_the_way_steps_round_it():
-    wall = _piece("w", "t/wall4.nif", _reg("t/wall4.nif", _box([-10, -100, 0], [10, 100, 400])), pos=(300, 0, 0))
-    got = framing.free_stand([wall], Flat(), [600, 0, 150], (0, 0))
-    assert "blocked by Ew (w)" in got["why"] and got["moved"] > 0
-    assert framing.free_stand([wall], Flat(), [600, 0, 150], (0, 300))["why"] is None   # already in the open: kept
+def test_a_porch_building_is_seen_whole_from_its_door_side_at_ten_metres_or_more():
+    """Jal-Veesa's general store, dockmaster's and bunkhouse (large buildings on decks) had no stand: the search
+    kept near a start inside them. A building is stood off to fit the frame, square on its door's side."""
+    house = _piece("h", "t/house.nif", _reg("t/house.nif", _box([-500, -300, 0], [500, 300, 600])), kind="building")
+    sub = standpoint.subject([house], door=(500, 0))
+    got = standpoint.find([house], Flat(), sub)
+    assert got["distance"] >= standpoint.BUILDING_OFF and got["in_view"] >= 0.9
+    assert got["stand"][0] > 500 and got["heading"] == pytest.approx(270, abs=30)   # east, on the door's side
 
 
-def test_stand_verb_prints_position_and_heading():
+def test_a_fire_high_beside_a_great_trunk_is_looked_up_at_past_the_trunk():
+    """Row C3H45S7D7E4D8PAXR0CAVT3517: a fire high beside the great tree, where the walk's stand saw only trunk and
+    deck: the stand has the fire in view, not the trunk, and pitches up to it."""
+    trunk = _piece("t", "t/trunk.nif", _reg("t/trunk.nif", _ring(150, 0, 1500)), pos=(-300, 0, 0), kind="tree")
+    fire = _piece("f", "t/fire.nif", _reg("t/fire.nif", _box([-40, -40, 0], [40, 40, 60])), pos=(0, 0, 700))
+    got = standpoint.find([trunk, fire], Flat(), standpoint.subject([fire]), start=(-700, 0))
+    assert got["in_view"] >= 0.9 and got["pitch"] > 20
+    assert standpoint.in_view(rays.Boxes([trunk, fire]), standpoint.subject([fire]), [-700, 0, 120])[0] < 0.5
+
+
+def test_the_underside_of_a_deck_is_looked_up_at_from_beside_it():
+    """The elders' deck's underside: the walk's stand stood under the deck facing away (only sand in frame). The
+    stand faces the deck's centre, pitched up, with the deck in view."""
+    deck = _piece("d", "t/deck.nif", _reg("t/deck.nif", _box([-300, -300, 300], [300, 300, 330])))
+    got = standpoint.find([deck], Flat(), standpoint.subject([deck]))
+    c = np.array([0, 0, 315])
+    to = c[:2] - np.array(got["stand"][:2])
+    assert got["pitch"] > 0 and got["in_view"] >= 0.9
+    assert got["heading"] == pytest.approx(math.degrees(math.atan2(to[0], to[1])) % 360, abs=1)
+
+
+def test_stand_verb_prints_position_heading_pitch_and_share_in_view():
     stall = _piece("s", "t/stall3.nif", _reg("t/stall3.nif", _box([-100, -100, 0], [100, 100, 250])))
     post = _piece("p", "t/post3.nif", _reg("t/post3.nif", _ring(20, 0, 400)), pos=(600, 0, 0))
     th = {"name": "p", "pieces": [post], "lo": [580, -20, 0], "hi": [620, 20, 400]}
-    sc = SimpleNamespace(everything=lambda: [stall, post], ground=Flat(), resolve=lambda n: th)
+    sc = SimpleNamespace(everything=lambda: [stall, post], ground=Flat(), resolve=lambda n: th, space="exterior")
     got = verbs.stand(sc, ["--for", "p", "--from", "0,0"])
-    assert got["line"].startswith("stand ") and "heading 90" in got["line"] and got["moved"] > 0
+    assert got["line"].startswith("stand ") and " pitch " in got["line"] and "in view" in got["line"]
+    assert got["in_view"] >= 0.9
 
 
 def test_flush_verb_adds_one_row_and_answers_what_it_struck(tmp_path):

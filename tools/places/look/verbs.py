@@ -333,15 +333,17 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             except ValueError as e:   # a blocked stand: the nearest free one offered, taken unless --stand-report
                 if len(pt) > 2:
                     raise
-                got = framing.free_stand(ps_, gr_, (np.asarray(th["lo"], float) + np.asarray(th["hi"], float)) / 2, pt,
-                                         skip={p_["id"] for p_ in th["pieces"]})
-                if got is None:
-                    raise ValueError(f"{e}; no free stand within {framing.STAND_REACH:.0f} of it") from None
-                moved = {"from": pt, "to": got["stand"], "heading": got["heading"], "why": str(e)}
+                from tools.places.look import standpoint
+                got = standpoint.find(ps_, gr_, standpoint.subject(th["pieces"]), start=pt, near=True,
+                                      mesh=stand_mesh(sc, space))
+                if got["stand"] is None:
+                    raise ValueError(f"{e}; {got['why']}") from None
+                moved = {"from": pt, "to": got["stand"], "heading": got["heading"], "pitch": got["pitch"],
+                         "in_view": got["in_view"], "why": str(e)}
                 if o.get("stand-report"):
                     raise ValueError(f"{e}; the nearest free stand is {','.join(f'{v:.0f}' for v in got['stand'][:2])} "
-                                     f"(eye {got['stand'][2]:.0f}), heading {got['heading']:.0f}: "
-                                     f"--stand {got['stand'][0]:.0f},{got['stand'][1]:.0f}") from None
+                                     f"(eye {got['stand'][2]:.0f}), heading {got['heading']:.0f}, pitch {got['pitch']:.0f}, "
+                                     f"{got['in_view']:.0%} in view: --stand {got['stand'][0]:.0f},{got['stand'][1]:.0f}") from None
                 c = framing.stand_camera(ps_, gr_, got["stand"][:2], th["lo"], th["hi"], w, h,
                                          face=float(o["face"]) if o.get("face") is not None else None)
                 c["moved_stand"] = moved
@@ -1430,32 +1432,51 @@ def release(place: str, args: list[str], places=None) -> dict:
     return {"released": rid, "space": space}
 
 
+def stand_mesh(sc, space: str = "exterior"):
+    """The place's built walking mesh where a stand is chosen from, or None (then the ground and decks are read)."""
+    try:
+        M, _f = built_mesh(sc.place_id, space)
+        return M
+    except Exception:  # noqa: BLE001  no build here
+        return None
+
+
 def stand(sc, args, inside: bool = False) -> dict:
-    """`stand --for <ref id, thing or x,y[,z]> [--from x,y[,z]]`: the nearest free stand (framing.free_stand) from
-    which the subject is in the open, searched out from --from (else from the subject's centre; its z the floor a
-    person walks at there, a deck's): position and heading."""
+    """`stand --for <ref id, unit, thing or x,y[,z]> [--from x,y[,z]]`: where a person stands to see the subject
+    (standpoint.find): on the built walking mesh (else ground or a deck), at a stand-off that fits it in the frame,
+    on its door's side (else --from's side), with the most of it in view; position, heading, pitch and the share in
+    view."""
+    from tools.places.look import standpoint
     pos, o = _opts(args, {"for": True, "from": True, "no-plants": False})
     want = o.get("for") or (pos[0] if pos else None)
     if not want:
-        raise ValueError("stand --for <ref id, thing or x,y[,z]> [--from x,y]")
+        raise ValueError("stand --for <ref id, unit, thing or x,y[,z]> [--from x,y[,z]]")
     ps, gr = drawn(sc, bool(o.get("no-plants"))), None if inside else sc.ground
     if "," in str(want):
         v = [float(t) for t in str(want).split(",")]
         if len(v) < 3:
             z, _ = framing.stand_surface(ps, gr, v[0], v[1])
             v.append((z or 0.0) + framing.STAND_EYE / 2)
-        subject, skip, name = np.asarray(v, float), set(), want
+        sub, name = standpoint.subject([], point=v), want
     else:
-        th = sc.resolve(want)
-        subject = (np.asarray(th["lo"], float) + np.asarray(th["hi"], float)) / 2
-        skip, name = {p["id"] for p in th["pieces"]}, th["name"]
-    start = [float(t) for t in str(o["from"]).split(",")][:3] if o.get("from") else list(subject[:2])
-    got = framing.free_stand(ps, gr, subject, start, skip=skip)
-    if got is None:
-        raise ValueError(f"no free stand within {framing.STAND_REACH:.0f} of {','.join(f'{v:.0f}' for v in start)} "
-                         f"with {name} in the open")
-    return {"for": name, "subject": [round(float(v), 1) for v in subject], "from": start, **got,
-            "line": f"stand {got['stand'][0]:.0f},{got['stand'][1]:.0f} eye {got['stand'][2]:.0f} heading {got['heading']:.0f}"}
+        th = hands.thing(sc, want, piece=True)
+        door = None
+        try:
+            u = hands.units_of(sc).unit(want) if sc.space == "exterior" else None
+            did = next(iter((u or {}).get("pieces", {}).get("door") or []), None)
+            if did and did in sc.by_id:
+                m = sc.by_id[did]["m"]
+                door = (m[0][3], m[1][3])
+        except Exception:  # noqa: BLE001  not a unit: no door side
+            door = None
+        sub, name = standpoint.subject(th["pieces"], door=door), th["name"]
+    start = [float(t) for t in str(o["from"]).split(",")][:3] if o.get("from") else None
+    got = standpoint.find(ps, gr, sub, start=start, mesh=None if inside else stand_mesh(sc))
+    if got["stand"] is None:
+        raise ValueError(f"no stand for {name}: {got['why']} (stand-off {got['stand_off']})")
+    return {"for": name, "subject": [round(float(v), 1) for v in sub["centre"]], "from": start, **got,
+            "line": f"stand {got['stand'][0]:.0f},{got['stand'][1]:.0f} eye {got['stand'][2]:.0f} heading "
+                    f"{got['heading']:.0f} pitch {got['pitch']:.0f} in view {got['in_view']:.0%}"}
 
 
 # ---------- hands ----------

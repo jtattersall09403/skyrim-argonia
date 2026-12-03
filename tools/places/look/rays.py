@@ -31,13 +31,23 @@ def model_tris(model: str | None, lo=None, hi=None) -> np.ndarray:
     return np.zeros((0, 3, 3))
 
 
+_WORLD: dict = {}
+
+
 def world_tris(p: dict) -> np.ndarray:
-    """The piece's triangles in the world (its matrix `m`)."""
+    """The piece's triangles in the world (its matrix `m`), kept for the run by model and pose."""
+    k = (str(p.get("model") or "").lower(), tuple(np.round(np.asarray(p["m"], float).ravel(), 3)),
+         tuple(p.get("lo") or ()), tuple(p.get("hi") or ()))
+    if k in _WORLD:
+        return _WORLD[k]
     T = model_tris(p.get("model"), p.get("lo"), p.get("hi"))
-    if not len(T):
-        return T
-    M = np.asarray(p["m"], float)
-    return T @ M[:3, :3].T + M[:3, 3]
+    if len(T):
+        M = np.asarray(p["m"], float)
+        T = T @ M[:3, :3].T + M[:3, 3]
+    if len(_WORLD) > 4000:
+        _WORLD.clear()
+    _WORLD[k] = T
+    return T
 
 
 def hit_tris(T: np.ndarray, o, d) -> tuple[float, int] | None:
@@ -82,11 +92,27 @@ def _near_ray(pieces, o, d, length):
             yield p
 
 
-def first_hit(pieces: list[dict], o, d, length: float = 1e5, skip=frozenset()) -> dict | None:
-    """The first face along the ray within `length`: {piece, t, point, normal}; None when nothing is struck."""
+class Boxes:
+    """The solid pieces with their world boxes, read once, for many rays among the same pieces."""
+    def __init__(self, pieces: list[dict]):
+        self.pieces = [p for p in pieces if p.get("m") is not None and p.get("lo") is not None and geom.solid(p)]
+        bx = [geom.aabb(p) for p in self.pieces]
+        self.lo = np.array([b[0] for b in bx]).reshape(-1, 3)
+        self.hi = np.array([b[1] for b in bx]).reshape(-1, 3)
+
+    def near(self, o, d, length):
+        e = np.asarray(o, float) + np.asarray(d, float) * length
+        slo, shi = np.minimum(o, e), np.maximum(o, e)
+        k = np.nonzero((self.lo <= shi).all(1) & (self.hi >= slo).all(1))[0]
+        return [self.pieces[i] for i in k]
+
+
+def first_hit(pieces, o, d, length: float = 1e5, skip=frozenset()) -> dict | None:
+    """The first face along the ray within `length`: {piece, t, point, normal}; None when nothing is struck.
+    `pieces`: a list of pieces, or Boxes over them (faster for many rays)."""
     d = np.asarray(d, float) / max(float(np.linalg.norm(d)), 1e-12)
     best = None
-    for p in _near_ray(pieces, o, d, length):
+    for p in (pieces.near(o, d, length) if isinstance(pieces, Boxes) else _near_ray(pieces, o, d, length)):
         if p["id"] in skip:
             continue
         T = world_tris(p)
