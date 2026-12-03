@@ -1,0 +1,241 @@
+{
+ "save_id": "agent-20261203T033427",
+ "place_id": "helstrom",
+ "name": "the feather-trappers' drying post; the raft-builders' boat clear of the ferns",
+ "at": "2026-12-03T03:34:27Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.HH11FEATHERS1",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.HH11FEATHERS1",
+    "base": "King of the Murkmire.esp:0C1E5C",
+    "kind": "clutter",
+    "pos": [
+     -74545.5,
+     63000.9,
+     326.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.73768
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the feather-trappers hang their catch to dry by their door: feathers of the Murkwood birds, sorted in bundles (living towns: one thing per household)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:34:27Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.HH11FEATHERS2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.HH11FEATHERS2",
+    "base": "King of the Murkmire.esp:0C1E5E",
+    "kind": "clutter",
+    "pos": [
+     -74553.0,
+     62721.0,
+     326.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.73768
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the feather-trappers hang their catch to dry by their door: feathers of the Murkwood birds, sorted in bundles (living towns: one thing per household)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T03:34:27Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH11FEATHERPOLE",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -74731.3,
+     63095.6,
+     321.0
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "ground",
+     "dz": 145.0
+    },
+    "layer": "place",
+    "flags": [],
+    "why": "the feather-trappers dry their catch on a post by their door: Murkwood feathers sorted in bundles, hung from a rod (living towns: one thing per household)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T03:34:27Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH11FEATHERROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -74731.3,
+     63095.6,
+     421.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.02529
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "layer": "place",
+    "flags": [],
+    "why": "the feather-trappers dry their catch on a post by their door: Murkwood feathers sorted in bundles, hung from a rod (living towns: one thing per household)"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T03:34:27Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH11FEATHERS1",
+    "base": "King of the Murkmire.esp:0C1E5C",
+    "kind": "clutter",
+    "pos": [
+     -74730.5,
+     63123.6,
+     416.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.73768
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "layer": "place",
+    "flags": [],
+    "why": "the feather-trappers dry their catch on a post by their door: Murkwood feathers sorted in bundles, hung from a rod (living towns: one thing per household)"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T03:34:27Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH11FEATHERS2",
+    "base": "King of the Murkmire.esp:0C1E5E",
+    "kind": "clutter",
+    "pos": [
+     -74732.0,
+     63067.6,
+     416.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.73768
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "layer": "place",
+    "flags": [],
+    "why": "the feather-trappers dry their catch on a post by their door: Murkwood feathers sorted in bundles, hung from a rod (living towns: one thing per household)"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T03:34:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HH14RAFTHULL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83446.3,
+     73649.6,
+     177.6
+    ],
+    "rot": [
+     0,
+     0,
+     5.70848
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83486.3,
+     73539.6,
+     177.6
+    ],
+    "rot": [
+     0,
+     0,
+     5.70848
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-03T03:34:27Z"
+  }
+ ]
+}
