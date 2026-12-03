@@ -13,16 +13,23 @@
 - Building 25 (Balm House) dwelling raised 330 out of the west terrace that buried it (fddd36cd4).
 - Outer doors (cee689309): RPOUTSTEWPOT, RPOUTCARVERSHALL, RPOUTSITHISHUT, RPOUTCAUSEWAYWATCH on their entrances by
   the city door frame (six_doors.py), replacing SHUTDOOR13/12/21/03. Lead told the positions for the room agent.
-- Work rows (8089f2026): Hameel-Jo, Rilsa-Wen, Teexu-Ri at the raftwrights' yard; Wahzeel, Nuxeeka at the racks.
+- Work rows: raftwrights at the yard, trappers at the racks, Chaleeka and Meesha-Rul at the gate's mat stall, Opaxi
+  at W1: hand-set days (routine_hand), work in their long day stop (b11397e12).
+- After the rebuild (lead, bench in game 405/404): South Gate inside read as "a car park with street lamps". Made a
+  street (b11397e12): yard paint gone; road mud track 000969 with marsh-grass 01008D verges; houses E1 (-75260,55550),
+  W1 (-76720,55700), E2 (-75300,56500): own MUD_DWELLING A26 + MUD_DWELLING_ENTRANCE A27 (entrance at dwelling local
+  (297,13)/unit, rot +3.083, 0.8301), shut doors; lamps at their doors. Tower: trims TIMBER A24, foot PLANKS A25.
 ## Checks
-- Last probe: 3 doors "no ground at door" (5JTQ HR03, CXXX HR01, JWD2), HammerTableMarker LOOK708/709 float 57.
-- Inspector read 2: ~/.argonia/scratch/helstrom-118/inspect2.md (tower foot band black, lamps unlit in stills,
-  South Gate specks, trunkless crowns over the Causeway road, mirrored banners at both gates).
-## Next (after "rebuild done"; the lead paused looks)
-- Doors: probe the four new doors (sills vs ground; the Watch door may sit ~50 low); RPOUTBALMHOUSE (find the
-  dwelling's doorway by eye); RPOUTROOTTALKHOUSE (entrance QA2WNJT0 sunk ~130: raise building 29 or reseat).
+- Bench in game at 51ba0ad56: lead's inspector read (session scratchpad inspect-helstrom-ingame-1.md).
+## Next (pause for the world's short pass; then:)
+- South clutter: sg4.txt (without its two views); views from -76040,54800 face 2 and -76000,55300.
+- East street: east_street.sh (verges, track, N1/N2 houses, Watch banner set, clutter); then the rods of the banner
+  sets scaled 0.85 (LOOK7020000 and the new one: cloth wider than the 0.4 rod); views from -65700,74000 face 270.
+- Tower: back-left log, reeds LOOK100 through the basket, lump on the annex roof, fish rack cord: by eye.
+- Inspector read, then tell the lead both gates are ready for the bench.
+- Doors: probe the four new doors (sills vs ground; the Watch door may sit ~50 low); RPOUTBALMHOUSE (a dwelling
+  has no doorway: give it an entrance at local (297,13), as the city's small houses); RPOUTROOTTALKHOUSE (entrance QA2WNJT0 sunk ~130: raise building 29 or reseat).
   Then count the 22 rooms enterable against the probe and report to the lead.
-- Fix the probe's three doors and the two hammer markers; strip both gates with lights; inspector read 3.
 - Tower foot band: lighten (MUD_WET swap) or break further; trunkless crowns; South Gate specks (--no-grass proof).
 - Tripod stands filled; dock goods and boats; straight earth banks by the causeway.
 - Xanmeer: canopy, stair braziers, marker at the first street's turn. Pale mounds at the square (13, 5, 21, 19?).
