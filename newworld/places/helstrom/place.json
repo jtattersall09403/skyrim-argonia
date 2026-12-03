@@ -1104,7 +1104,10 @@
      "arrival": [
       -77123.5,
       56474.8
-     ]
+     ],
+     "strip": {
+      "LilmothLodgingHouseFlyer": "a handbill of Lilmoth's lodging house, another city's"
+     }
     },
     "name": "The Pilgrims' Rest",
     "why": "the door of building 1 (it stood shut), into the Pilgrims' Rest, the city's lodging hall: King of the Murkmire's Lilmoth Lodging House (the city design, #118)",
@@ -1129,7 +1132,26 @@
      "arrival": [
       -76946.2,
       58119.9
-     ]
+     ],
+     "strip": {
+      "BYOHFoodFlour": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHFoodJazbayCrostata": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHFoodLavenderDumpling01": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHFoodBraidedBread01": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHFoodButter": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHFoodMilk": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "SaltriceFlatbread": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BasketFlour01": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "LilmothBakeryChest": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "CraftingOvenMarker": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "KoTMBookCulinaryAdventure01": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "KoTMBookCulinaryAdventure02": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHHouseIngrdLavender01": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "Lavender": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "SaltPile": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BeeHoneyComb": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "FoodHoney": "a bakery's baking; the Offering House sells baskets and offerings, not bread"
+     }
     },
     "name": "The Offering House",
     "why": "the door of building 2 (it stood shut), into the Offering House, a shop of baskets and offerings for the Hist: King of the Murkmire's Lilmoth bakery, its ovens and bread stripped (the city design, #118)",
@@ -1179,7 +1201,28 @@
      "arrival": [
       -83675.1,
       58558.8
-     ]
+     ],
+     "strip": {
+      "NPCCarpentersWorkbench": "a carpenter's trade; the Hide House is a tannery",
+      "BYOHDraftingTableNPC": "a carpenter's trade; the Hide House is a tannery",
+      "DLC2ChiselKneeling": "a carpenter's trade; the Hide House is a tannery",
+      "DLC2ChiselStanding": "a carpenter's trade; the Hide House is a tannery",
+      "DLC2ToolsChisel01": "a carpenter's trade; the Hide House is a tannery",
+      "Saw01": "a carpenter's trade; the Hide House is a tannery",
+      "BYOHMaterialFittingsIron": "a carpenter's trade; the Hide House is a tannery",
+      "BYOHMaterialHinge": "a carpenter's trade; the Hide House is a tannery",
+      "BYOHMaterialLock": "a carpenter's trade; the Hide House is a tannery",
+      "BYOHMaterialNails": "a carpenter's trade; the Hide House is a tannery",
+      "IngotIron": "a carpenter's trade; the Hide House is a tannery",
+      "BarrelIronworks": "a carpenter's trade; the Hide House is a tannery",
+      "FXSawdustOnThefloor01": "a carpenter's trade; the Hide House is a tannery",
+      "FXSawdustOnThefloor02": "a carpenter's trade; the Hide House is a tannery",
+      "TreeCypressCutLog01": "a carpenter's trade; the Hide House is a tannery",
+      "TreeCypressCutLog01A": "a carpenter's trade; the Hide House is a tannery",
+      "TreeCypressCutLog02": "a carpenter's trade; the Hide House is a tannery",
+      "BlacksmithTongs01": "a carpenter's trade; the Hide House is a tannery",
+      "HammerWallMarker": "a carpenter's trade; the Hide House is a tannery"
+     }
     },
     "name": "The Hide House",
     "why": "the door of building 6 (it stood shut), into the Hide House, the tannery and leather shop: King of the Murkmire's Lilmoth carpenter's, dressed as a tannery (the city design, #118)",
@@ -1204,7 +1247,13 @@
      "arrival": [
       -83925.7,
       56381.3
-     ]
+     ],
+     "strip": {
+      "HayBale01": "a plantation storehouse's hay; the Feather Exchange keeps feathers and arrows",
+      "HayMound02": "a plantation storehouse's hay; the Feather Exchange keeps feathers and arrows",
+      "HayScatter05": "a plantation storehouse's hay; the Feather Exchange keeps feathers and arrows",
+      "HayScatter06": "a plantation storehouse's hay; the Feather Exchange keeps feathers and arrows"
+     }
     },
     "name": "The Feather Exchange",
     "why": "the door of building 10 (it stood shut), into the Feather Exchange, the feather trade's tower and the fletcher: King of the Murkmire's Genoag plantation storehouse (the city design, #118)",
