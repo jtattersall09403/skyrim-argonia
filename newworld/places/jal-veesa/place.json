@@ -885,152 +885,60 @@
     "why": "Seekhat Yol's own arrangement, carried whole at the place's one transform and never moved: the ground walkway passes under the raised platform's west edge, its deck some 4.5 m below the platform's (section along y 173034, 2026-11-30)"
    },
    {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.56BXJA8X5HEKH1QSHQ3D849RF1"
-    ],
-    "why": "Seekhat Yol's raised walkway kit carried whole at the place's one transform: the piece's origin is at its deck, its posts run down into the ground or its ends rest on the platform ends beside it (probe feet, section x -91189, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.6W711XC9K7K9WMQTCWRYGXNG6D"
-    ],
-    "why": "Seekhat Yol's raised walkway kit carried whole at the place's one transform: the piece's origin is at its deck, its posts run down into the ground or its ends rest on the platform ends beside it (probe feet, section x -91189, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.E1Q1KN308CRYHY8DVFATPBMDRX"
-    ],
-    "why": "Seekhat Yol's raised walkway kit carried whole at the place's one transform: the piece's origin is at its deck, its posts run down into the ground or its ends rest on the platform ends beside it (probe feet, section x -91189, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.PTKRN30777A2TWYHQSTMWHB9YC"
-    ],
-    "why": "Seekhat Yol's raised walkway kit carried whole at the place's one transform: the piece's origin is at its deck, its posts run down into the ground or its ends rest on the platform ends beside it (probe feet, section x -91189, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.WBYBK1JP4277NAZ2HD5ZJVVFJN"
-    ],
-    "why": "Seekhat Yol's raised walkway kit carried whole at the place's one transform: the piece's origin is at its deck, its posts run down into the ground or its ends rest on the platform ends beside it (probe feet, section x -91189, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.04ABRQX4YWWCN57JJY4N8B3A0W"
-    ],
-    "why": "Seekhat Yol's raised walkway kit carried whole at the place's one transform: the piece's origin is at its deck, its posts run down into the ground or its ends rest on the platform ends beside it (probe feet, section x -91189, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.XW43DTJ40GJSPNC8VJYEKX8WMF"
-    ],
-    "why": "Seekhat Yol's raised walkway kit carried whole at the place's one transform: the piece's origin is at its deck, its posts run down into the ground or its ends rest on the platform ends beside it (probe feet, section x -91189, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.ZATMYVYBW1AV2ZT0N3K5YKQTKK"
-    ],
-    "why": "Seekhat Yol's raised walkway kit carried whole at the place's one transform: the piece's origin is at its deck, its posts run down into the ground or its ends rest on the platform ends beside it (probe feet, section x -91189, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.AWXW3V8A90QY1GHDDNWEG1PYAB"
-    ],
-    "why": "a tree whose origin stands off the ground by its sink or on a rock under it: its trunk meets the ground or the rock (probe feet; looked at from eye height and above, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.23JWBQ98CFJK2G2NSYTXNH401V"
-    ],
-    "why": "a tree whose origin stands off the ground by its sink or on a rock under it: its trunk meets the ground or the rock (probe feet; looked at from eye height and above, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.K59CNPGNQEMAF78042TWC32Y2R"
-    ],
-    "why": "a tree whose origin stands off the ground by its sink or on a rock under it: its trunk meets the ground or the rock (probe feet; looked at from eye height and above, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.MSXJX4JYHJQ0DZVC4YQ9YQW6XA"
-    ],
-    "why": "a tree whose origin stands off the ground by its sink or on a rock under it: its trunk meets the ground or the rock (probe feet; looked at from eye height and above, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.Z08KMKS7289EFRG94MBCPXZVKW"
-    ],
-    "why": "a tree whose origin stands off the ground by its sink or on a rock under it: its trunk meets the ground or the rock (probe feet; looked at from eye height and above, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.6BWKYG4NCVEZ3FRRVNAJTZRNMA"
-    ],
-    "why": "a tree whose origin stands off the ground by its sink or on a rock under it: its trunk meets the ground or the rock (probe feet; looked at from eye height and above, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.6NJXPGQBVE9HJSQC3FHEW8J603"
-    ],
-    "why": "a tree whose origin stands off the ground by its sink or on a rock under it: its trunk meets the ground or the rock (probe feet; looked at from eye height and above, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.K3YKBK9GS8SHMRE4D1GAZMDSBQ"
-    ],
-    "why": "a tree whose origin stands off the ground by its sink or on a rock under it: its trunk meets the ground or the rock (probe feet; looked at from eye height and above, 2026-12-03); the parity footing rule measures from the origin"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.XTZWPVX8KEVD5KMVFQD6M7HZQJ"
-    ],
-    "why": "the owner's tree: he removed it in his open studio session, so it is his row and stays as he leaves it; sunk 5.7 m under the ground it shows nothing"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.F93JWB6QCWM8JH4WP9NFCDM9BQ"
-    ],
-    "why": "a rock of the west rock pile resting on the cliff rock under it (probe: held by 8Z4VR9X0), and that cliff rock sunk into the bank so its top shows as an outcrop; carried as Seekhat Yol sets them"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.HY0EPCQT7BYRK9383H8Z4VR9X0"
-    ],
-    "why": "a rock of the west rock pile resting on the cliff rock under it (probe: held by 8Z4VR9X0), and that cliff rock sunk into the bank so its top shows as an outcrop; carried as Seekhat Yol sets them"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "jal-veesa.304GT42S136SZ11KJ798Z5HPW7"
-    ],
-    "why": "a hackle plant growing on the rock shelf under it, its roots on the rock (probe feet 0 at the rock)"
-   },
-   {
     "check": "overlap",
     "ids": [
      "jal-veesa.LOOK071PLACE",
      "jal-veesa.BQ9Y1J3FTEFP47WNH15WP1ZTMQ"
     ],
     "why": "a sit marker on the short walkway's deck beside the carriers' fire: it stands on the deck, inside the walkway's outline only because the outline runs from the deck down its posts (section along YX6J, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK100PLACE",
+     "jal-veesa.LOOK093PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK101PLACE",
+     "jal-veesa.LOOK094PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK102PLACE",
+     "jal-veesa.LOOK095PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK114PLACE",
+     "jal-veesa.LOOK113PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK116PLACE",
+     "jal-veesa.LOOK115PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK118PLACE",
+     "jal-veesa.LOOK117PLACE"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-03)"
    }
   ],
   "sap": {
@@ -2106,7 +2014,8 @@
   "agent-20261203T040935",
   "agent-20261203T041941",
   "agent-20261203T042113",
-  "agent-20261203T042935"
+  "agent-20261203T042935",
+  "agent-20261203T045855"
  ],
  "wholesale": {
   "offset": 470.0,

@@ -1,0 +1,531 @@
+{
+ "save_id": "agent-20261203T045855",
+ "place_id": "jal-veesa",
+ "name": "the elders' guest mat back as the record and its people say it (p07); three lantern posts moved off the walks, one at the Hist's deck dropped",
+ "at": "2026-12-03T04:58:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "SeekhatEldersHut",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK112PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8270.53,
+     -3130.28,
+     6801.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' guest mat back as the record promises it (p07, 'a mat in the elders' hut') and as Ixheela and the others say it: a plain cloth sleeping mat, not a Nordic fur bedroll (his note n2); the hut's guest sleeps on a mat as Argonians do, so R29 stands as an exception said in the place's STATE",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SeekhatEldersHut",
+   "id": "jal-veesa.LOOK089PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK089PLACE",
+    "base": "King of the Murkmire.esp:08EADA",
+    "kind": "furniture",
+    "pos": [
+     8270.5,
+     -3130.3,
+     6800.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' guest bed, Ixheela's free bed for travellers (p07): the Murkmire's own low rustic bed in the hut, where the hut's sleepers have beds (R29); in the place of the cloth mat, not a Nordic piece (his note n2)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK090PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK090PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -88863.0,
+     174052.0,
+     1067.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK097PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK097PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -88863.0,
+     174052.0,
+     1300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK090PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK091PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK091PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -85591.0,
+     174112.0,
+     479.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK098PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK098PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -85591.0,
+     174112.0,
+     710.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK091PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK092PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK092PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -85423.0,
+     172026.0,
+     424.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK099PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK099PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -85423.0,
+     172026.0,
+     655.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK092PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK096PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK096PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -87504.0,
+     171701.0,
+     436.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8): the Ravenrock post the trap lines use, Dunmer-made and plain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK103PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK103PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -87504.0,
+     171701.0,
+     666.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK096PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK113PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -86005.0,
+     174185.0,
+     478.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, off the walk itself, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK114PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -86005.0,
+     174185.0,
+     709.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK113PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK115PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -85787.0,
+     172236.0,
+     433.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, off the walk itself, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK116PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -85787.0,
+     172236.0,
+     664.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK115PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK117PLACE",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -87868.0,
+     171911.0,
+     460.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lantern post beside the way in's walk, off the walk itself, so no stretch of it runs past 30 m unlit (approach A5, town-approaches rule 8)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-03T04:58:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK118PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -87868.0,
+     171911.0,
+     690.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lantern post LOOK117PLACE's light, at its lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-03T04:58:55Z"
+  }
+ ]
+}
