@@ -35,3 +35,9 @@ People hand work (after the integration): warm-hands markers and seats by the fi
 
 **Decisions.** The "other water to the west" is the pool beyond the rise. My jail-stage fix was withdrawn for the
 Reed-Sill lane's (2431c5cfa).
+
+**Pass 2026-12-03 (#118 living towns).** Heem-Jasa, the Hist-minder, works 8 to 20 at a kneel (LOOK022) on the
+young Hist's west side, clear of the nests; Paa-shei brings her food at noon (12 to 13 at the kneel, a bowl of stew
+beside it). The family fire TF26: a crouch, warm hands, three seats; Paa-shei's pause at the tanning rack on the
+deck. Life R33 0 faults. The last built check had no parity finding (TF89 needs no acceptance). Unbuilt since:
+build and check when the lead allows builds again.

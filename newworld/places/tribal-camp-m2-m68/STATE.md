@@ -6,9 +6,7 @@ is set here: Sesk is caged at the west edge, and the key is on Jeeta-Sakka at th
 Ree-An-Wo (King of the Murkmire), carried whole; the longhouse and its cellar come from Dushnikh Yal. It has no
 native law.
 
-**Owner.** Notes n1 (the ruin top's hollow corner) and n2 (a hollow-backed cliff rock by the river) were answered on
-2026-11-29. Nothing is held in his browsers and he has no autosave for this place (checked 2026-11-30).
-
+**Owner.** Notes n1 and n2 answered 2026-11-29; no autosave of his for this place (checked 2026-11-30).
 **Decisions (2026-11-30, the change for issue #108):**
 - The guards' question is case (a): a hostile-held camp. MN04's three guards (hostile, enabled from the start) belong
   among the camp's people. `spacing` reads `place_danger.disposition_id` and does not judge a hostile-held place's
@@ -16,8 +14,7 @@ native law.
 - On a hut camp's indoors rule, four residents work at their spots by the fire camp 8 to 12 and Druuz and Nakhoo 12 to 16; otherwise they keep to the
   longhouse (Hesseth in the cellar with the pay). That puts 67% of their day indoors. Sileeth and Vuxalt spend the
   late evening at the fire camp, the other four at home. No law chest.
-- The promises p13 and p19 now point at today's reworded MN03 and MN04 lines. The stale overlap entry (the sleeping
-  mat on the rug) is deleted.
+- The promises p13 and p19 point at the reworded MN03 and MN04 lines.
 
 **For the quest lane (not this place's files):**
 - Jeeta-Sakka is the place's own person, cast as MN04's hostile Jeeta-Sakka.
@@ -36,8 +33,6 @@ Orc-built house that holds the pay. Not hung, and why: the band is tribeless (no
 banner is the Veesa-Teeleel's); the Unbound are secret and have no banner (Sesk names them only once freed); nothing
 is sold to strangers (hostile camp), so no trade mark; bunting, tapestries and feathered baskets belong to a
 settled tribe or a festival. Bone already marks the camp at every scale (trophy pole, totem, shrine).
-Captures: `out/places/signs/tribal-camp-m2-m68/`. Tool fixed: world-file copies of foreign bases resolve in the
-draft bundle and draft check (the two Cipactli totems were stand-ins).
 
 **Pass 2026-12-02 (#118).** Cage LOOK017PLACE: ground levelled at 133 (land patch), cage held `free` at 248
 (MetalCage01's origin is 115 over its floor; the `above` seat had buried the floor 60 to 120); thing.mn04.cage and
@@ -50,3 +45,6 @@ lowered with it. Why the n2 fix did not hold: it added LOOK021/022 judged from a
 the Unbound; a gap in our banner set). Parity: 4 cellar sacks at Dushnikh Yal's own scales (0.44-0.71) to accept
 once the check lands; the seat-free findings are the check's origin rule (tool lane).
 **Next.** Build and check after the integration lands (lead's ruling); draft check --no-build PASS.
+**Pass 2026-12-03 (#118).** Vuxalt and Hesseth work 8 to 12 at the fire's warm-hands marker (DNHP..); Sileeth's
+skulls (three deer skulls) at the bone shrine's foot and the trophy pole's. Life 0 faults. Unbuilt: build, check
+and accept the 4 cellar sacks when the lead allows builds again.
