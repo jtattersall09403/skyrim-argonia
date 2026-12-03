@@ -104,6 +104,10 @@ st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 "$hs_py" -m tools.newart.still check >/dev/null || { echo "places deploy refused: tools.newart.still check" >&2; exit 1; }
 "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-still -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-still | Out-Null' >/dev/null
 "$run" put "$st_dir/meshes" C:/argonia/ours/derived-NewWorld/argonia-still/ >/dev/null
+# the swaying copies the same tool makes beside them (a base listed in still_models.json "sway_bases"), from argonia-sway
+sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
+"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-sway -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-sway | Out-Null' >/dev/null
+[ -d "$sw_dir/meshes" ] && "$run" put "$sw_dir/meshes" C:/argonia/ours/derived-NewWorld/argonia-sway/ >/dev/null
 send_faces() {
   "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-faces -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-faces | Out-Null' >/dev/null
   for d in meshes textures; do [ -d "$fc_dir/$d" ] && "$run" put "$fc_dir/$d" C:/argonia/ours/derived-NewWorld/argonia-faces/ >/dev/null; done

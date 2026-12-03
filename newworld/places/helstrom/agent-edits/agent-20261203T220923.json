@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261203T220923",
+ "place_id": "helstrom",
+ "name": "settled onto the floor and off the wall: ECN1Raftwright",
+ "at": "2026-12-03T22:09:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1008",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7671.3,
+     -4542.4,
+     5836.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7678.95,
+     -4523.92,
+     5835.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T22:09:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1014",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7741.3,
+     -4277.4,
+     5836.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7741.3,
+     -4277.4,
+     5847.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T22:09:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1015",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7741.3,
+     -4277.4,
+     5865.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7741.3,
+     -4277.4,
+     5854.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T22:09:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1017",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7816.3,
+     -4472.4,
+     5836.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7816.3,
+     -4472.4,
+     5835.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T22:09:23Z"
+  }
+ ]
+}

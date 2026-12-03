@@ -675,12 +675,6 @@ def main(argv: list[str]) -> int:
     al = sub.add_parser("alike")
     al.add_argument("--session", action="store_true")
     al.add_argument("--with", dest="others", nargs="*", default=[])
-    su = sub.add_parser("surfaces", help="each room's share of stone and of plain glaze, and its glazed wall planes")
-    su.add_argument("--space")
-    su.add_argument("--planes", action="store_true")
-    su.add_argument("--open", action="store_true", help="glaze still seen: faces with nothing within a hand in front")
-    su.add_argument("--plan", nargs="+", help="source cells (<source id>/<cell>) to read before one is carried")
-    su.add_argument("--session", action="store_true")
     a = ap.parse_args(argv)
     from tools.places.look.scene import Scene as _Scene
     ops, touched = [], set()
@@ -695,20 +689,6 @@ def main(argv: list[str]) -> int:
         return _Scene(place, ops if place == a.place else None, space=space)
     sc0 = Scene(a.place)
     spaces = [s for s in sc0.files["spaces"] if s != "exterior"]
-    if a.cmd == "surfaces":
-        from tools.places import draft_bundle, surfaces
-        cat = draft_bundle.catalogue()
-        for c in a.plan or []:
-            print(json.dumps({"plan": c} | surfaces.room(surfaces.source_pieces(c, cat), cat, a.planes)))
-        if a.plan:
-            return 0
-        for s in [a.space] if a.space else spaces:
-            pieces = Scene(a.place, space=s).pieces
-            r = {"space": s} | surfaces.room(pieces, cat, a.planes)
-            if a.open:
-                r["open"] = surfaces.open_glaze(pieces, cat)
-            print(json.dumps(r))
-        return 0
     if a.cmd == "check":
         todo = [a.space] if a.space else ["exterior"] + spaces
         bad = 0
@@ -734,6 +714,32 @@ def main(argv: list[str]) -> int:
     return 1 if copies else 0
 
 
+def add_stroke(sess: dict, stroke: list[dict]) -> None:
+    """A stroke appended to a look session, each op numbered as the look numbers a hand's ops (the session's edits
+    are read back by their numbers)."""
+    for op in stroke:
+        sess["n_op"] = op["n"] = sess.get("n_op", 0) + 1
+    sess["strokes"].append(stroke)
+
+
+def unreadable(place: str, strokes: list[list[dict]]) -> str | None:
+    """Why the look could not read these session strokes back (an op unnumbered or out of order, an op that does not
+    apply to the place files), or None: the strokes are applied to the place files as the look applies them."""
+    from tools.places import edits
+    from tools.places.look.daemon import flat
+    from tools.places.look.scene import data_out
+    from tools.places.seat import PLACES
+    ops = flat(strokes)
+    ns = [o.get("n") for o in ops]
+    if any(not isinstance(n, int) for n in ns) or ns != sorted(set(ns)):
+        return f"the session's ops are not numbered one after another: {ns[-8:]}"
+    try:
+        edits.apply(edits.load_place(PLACES / place), ops, edits.bundle_source(data_out() / "bundles"))
+    except Exception as e:  # noqa: BLE001  any failure to apply is a stroke the look cannot read
+        return f"{type(e).__name__}: {e}"[:300]
+    return None
+
+
 def settle_main(a) -> int:
     """`settle`: the room as this tree's look session has it, its named pieces settled; one row per piece."""
     from tools.places import settle
@@ -755,7 +761,11 @@ def settle_main(a) -> int:
     elif a.commit:
         print(json.dumps({"settled": len(stroke)} | verbs.write_agent_save(a.place, [stroke], a.commit), default=str))
     else:
-        sess["strokes"].append(stroke)
+        add_stroke(sess, stroke)
+        why = unreadable(a.place, sess["strokes"])
+        if why:   # never a stroke the look cannot read back: the session is left as it was
+            print(json.dumps({"settled": 0, "written": False, "refused": why}))
+            return 1
         save_session(a.place, sess)
         print(json.dumps({"settled": len(stroke), "written": "the look session (look, then look commit -m ...)"}))
     return 1 if any(g["left"] and not g["did"].startswith("left alone") for g in got) else 0

@@ -11,7 +11,7 @@ Our derived folders (`~/.argonia/derived/<name>`, `ARGONIA_DERIVED`; decision 00
 player's own, such as tools/places/hist_states.py's sick and dead Hist textures) lie over every mod, as stack.ps1 lays
 `ours/derived-NewWorld/<name>` over the profile in game. A path under `textures/argonia/hist/` that is not there yet
 is made on first ask, as are the banners' textures and the still copies of models whose body falls
-(`meshes/argonia/still/`, tools/newart/still.py)."""
+(`meshes/argonia/still/` and the swaying `meshes/argonia/sway/`, tools/newart/still.py)."""
 from __future__ import annotations
 
 import json
@@ -27,7 +27,7 @@ PROFILE = "NewWorld"
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", HOME / ".argonia" / "derived"))
 MADE_ON_ASK = "textures\\argonia\\hist\\"
 BANNERS_ON_ASK = "textures\\argonia\\banners\\"
-STILL_ON_ASK = "meshes\\argonia\\still\\"
+STILL_ON_ASK = ("meshes\\argonia\\still\\", "meshes\\argonia\\sway\\")
 
 
 def norm(path: str, root: str) -> str:
