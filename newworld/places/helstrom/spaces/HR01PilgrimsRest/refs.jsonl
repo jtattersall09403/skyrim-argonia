@@ -22,7 +22,7 @@
 {"id":"King of the Murkmire.esp:8745A0","edid":null,"base":"King of the Murkmire.esp:036071","kind":"building","pos":[9216,-5776,6096],"rot":[0,0,3.1415927],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:8745A0","why":"the partition in its own dark wood (MurkmireHousePartionIntWall03Door), not painted"}
 {"id":"King of the Murkmire.esp:8745A4","edid":null,"base":"King of the Murkmire.esp:036071","kind":"building","pos":[9456,-5776,5840],"rot":[0,0,3.1415927],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:8745A4","why":"the partition in its own dark wood (MurkmireHousePartionIntWall03Door), not painted"}
 {"id":"King of the Murkmire.esp:8745A5","edid":null,"base":"King of the Murkmire.esp:036070","kind":"building","pos":[9712,-5776,5840],"rot":[0,0,3.1415927],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:8745A5","why":"the partition in its own dark wood (MurkmireHousePartionIntWall03), not painted"}
-{"id":"King of the Murkmire.esp:8745A6","edid":null,"base":"King of the Murkmire.esp:036070","kind":"building","pos":[9328,-5392,5840],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:8745A6","why":"the partition in its own dark wood (MurkmireHousePartionIntWall03), not painted"}
-{"id":"King of the Murkmire.esp:8745A7","edid":null,"base":"King of the Murkmire.esp:036070","kind":"building","pos":[9328,-5648,5840],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:8745A7","why":"the partition in its own dark wood (MurkmireHousePartionIntWall03), not painted"}
 {"id":"helstrom.RM874549","src":"King of the Murkmire.esp:874549","removed":true}
 {"id":"helstrom.RM874504","src":"King of the Murkmire.esp:874504","removed":true}
+{"id":"helstrom.RM8745A6","src":"King of the Murkmire.esp:8745A6","removed":true}
+{"id":"helstrom.RM8745A7","src":"King of the Murkmire.esp:8745A7","removed":true}
