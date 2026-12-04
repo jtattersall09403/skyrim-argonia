@@ -1,0 +1,141 @@
+{
+ "save_id": "agent-20261204T045235",
+ "place_id": "outpost-m6-m66",
+ "name": "the cook stand set on the burner's rim with its hook over the flame and the pot on the hook, its light carried with it, as a cook fire is laid (place-dressing, A camp fire): the stand stood on the ground beside the burner, the pot off its fire (walk F001, 679)",
+ "at": "2026-12-04T04:52:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF28STAND",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76252.5,
+     142637.2,
+     54.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.183
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76260.5,
+     142580.4,
+     123.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.183
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T04:52:35Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF29POT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76252.5,
+     142637.2,
+     54.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.183
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76260.5,
+     142580.4,
+     123.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.183
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T04:52:35Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.6E6B5HEG5GH43WHYA3E6ATPA9N",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76259.31,
+     142591.24,
+     119.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m6-m66.TF28STAND",
+     "dz": 65.3
+    }
+   },
+   "after": {
+    "pos": [
+     -76267.31,
+     142534.44,
+     189.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m6-m66.TF28STAND",
+     "dz": 135.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T04:52:35Z"
+  }
+ ]
+}
