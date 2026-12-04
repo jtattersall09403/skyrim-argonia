@@ -146,7 +146,9 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   (each with the thing it plays at), seats, stations and fires, inside the footprint; with none free, to their own
   pitch. More spots are made by `place-dressing`, never by raising the cap.
 - `python -m tools.places.life check <place>` reports every rule's faults; `draft check` fails on all but the floors of idle
-  markers and seats, which `place-dressing` meets by hand before hand-over (`place-check` runs `life check`).
+  markers and seats, which `place-dressing` meets by hand before hand-over (`place-check` runs `life check`). A
+  finding seen to be right as built (a guest mat the record promises in a house) is accepted by a `life` row of
+  place.json `draft.accepted_checks`, naming the room or ids the finding names and saying what was seen.
 
 ## Services and travel stops
 
