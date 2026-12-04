@@ -5,7 +5,11 @@
 PY := $(firstword $(wildcard $(HOME)/.argonia/venv/bin/python) python3)
 RUFF := $(firstword $(wildcard $(HOME)/.argonia/venv/bin/ruff) $(shell command -v ruff) python3 -m ruff)
 
-.PHONY: atlas storyexplorer consistency check check-all full-why guard lint unit adaptation questtext questform reach hooks deploy plugin plugin-check plugin-seed
+.PHONY: land atlas storyexplorer consistency check check-all full-why guard lint unit adaptation questtext questform reach hooks deploy plugin plugin-check plugin-seed
+
+# The landing gate (tooling/land_gate.py; docs/design/gate.md): what a lane_land, place_land and lane_commit run.
+land:
+	@$(PY) tooling/land_gate.py $(if $(GATE_BASE),--base $(GATE_BASE)) $(GATE_PATHS)
 
 check:
 	@GATE_PY=$(PY) $(PY) tooling/gate.py run $(if $(GATE_BASE),--base $(GATE_BASE)) $(GATE_PATHS)

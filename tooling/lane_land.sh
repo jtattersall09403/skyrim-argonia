@@ -53,12 +53,8 @@ for try in 1 2 3; do
   # The gate reads the lane's own out/: the main tree's shared caches linked in, and for a place the lane has
   # not built the main tree's built check, judged against the lane's files by content (tools/places/outlink.py).
   grc=0
-  if [ -z "${LANE_GATE:-}" ] && (cd "$wt" && GATE_PY="$PY" "$PY" tooling/gate.py green --base origin/main); then
-    :   # this very tree and scope already ran green: the gate is not paid twice
-  else
-    (cd "$wt" && ${LANE_GATE:-make check GATE_BASE=origin/main}) || grc=$?
-  fi
-  [ $grc -eq 0 ] || die "refused: the gate is red in $wt; nothing pushed; its first failure above; rerun it with: (cd $wt && make check GATE_BASE=origin/main)"
+  (cd "$wt" && ${LANE_GATE:-make -s land GATE_BASE=origin/main}) || grc=$?
+  [ $grc -eq 0 ] || die "refused: the gate is red in $wt; nothing pushed; its first failure above; rerun it with: (cd $wt && make land GATE_BASE=origin/main)"
   if git -C "$wt" push -q origin HEAD:main 2>/dev/null; then
     landed=1; echo "pushed: origin/main is at $(git -C "$wt" rev-parse --short HEAD)"; break
   fi

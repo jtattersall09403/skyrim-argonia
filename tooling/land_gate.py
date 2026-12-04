@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""The landing gate: only what protects main from harm that is costly to undo, in under two minutes, always.
+
+    python3 tooling/land_gate.py [--base origin/main] [paths...]      (make land GATE_BASE=origin/main)
+
+1. the no-assets guard: no game or mod file is ever committed (decision 0003);
+2. ruff on the changed Python files: a syntax error or an undefined name breaks every tool that imports it;
+3. the tests beside the changed code: for a changed tools/x/y.py or tooling/y.py, the test files named after it
+   (test_*y*.py under tools/tests and tooling/tests) and every changed test file; at most MAX_TESTS files, never the
+   studio's browser tests;
+4. each changed place's own draft check without a build (`python -m tools.places draft check <id> --no-build`);
+5. every changed JSON, JSONL and YAML file parses.
+Nothing else: page state, cross-place consistency, the story stages and every built check are the deploy check's
+(`make check-all WHY=deploy`; docs/design/gate.md). Each step's red line says what to run.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+MAX_TESTS = 12
+TEST_DIRS = ("tools/tests", "tooling/tests")
+SKIP_TESTS = ("tools/places/studio/web/test/",)
+
+
+def _py() -> str:
+    v = Path.home() / ".argonia" / "venv" / "bin" / "python"
+    return str(v) if v.exists() else sys.executable
+
+
+def changed(base: str | None) -> list[str]:
+    def git(*a):
+        return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True).stdout.split("\n")
+    if base:
+        out = git("diff", "--name-only", "--diff-filter=d", f"{base}...HEAD")
+    else:
+        out = git("diff", "--name-only", "--diff-filter=d", "--cached") + git("diff", "--name-only", "--diff-filter=d")
+    return sorted({p for p in out if p and (REPO / p).is_file()})
+
+
+def tests_for(paths: list[str]) -> list[str]:
+    picked = [p for p in paths if Path(p).name.startswith("test_") and p.endswith(".py")
+              and not p.startswith(SKIP_TESTS)]
+    stems = {Path(p).stem for p in paths if p.endswith(".py") and p.startswith(("tools/", "tooling/"))
+             and not Path(p).name.startswith(("test_", "conftest", "__"))}
+    pool = [t.relative_to(REPO).as_posix() for d in TEST_DIRS for t in sorted((REPO / d).glob("test_*.py"))]
+    for s in sorted(stems):
+        picked += [t for t in pool if Path(t).stem == f"test_{s}" or Path(t).stem.startswith(f"test_{s}_")
+                   or Path(t).stem.endswith(f"_{s}")]
+    return list(dict.fromkeys(picked))[:MAX_TESTS]
+
+
+def places_of(paths: list[str]) -> list[str]:
+    out = set()
+    for p in paths:
+        parts = p.split("/")
+        if p.startswith("newworld/places/") and len(parts) > 3 and "@" not in parts[2] and parts[3] != "edits" \
+                and (REPO / "newworld/places" / parts[2] / "place.json").exists():
+            out.add(parts[2])
+    return sorted(out)
+
+
+def parse_faults(paths: list[str]) -> list[str]:
+    bad = []
+    for p in paths:
+        f = REPO / p
+        try:
+            if p.endswith(".json"):
+                json.loads(f.read_text())
+            elif p.endswith(".jsonl"):
+                for i, ln in enumerate(f.read_text().splitlines(), 1):
+                    if ln.strip():
+                        try:
+                            json.loads(ln)
+                        except ValueError as e:
+                            raise ValueError(f"line {i}: {e}") from None
+            elif p.endswith((".yaml", ".yml")):
+                import yaml
+                yaml.safe_load(f.read_text())
+        except Exception as e:  # noqa: BLE001 - every parse fault is reported
+            bad.append(f"{p}: {e}")
+    return bad
+
+
+def step(name: str, cmd: list[str], cure: str) -> bool:
+    t = time.time()
+    r = subprocess.run(cmd, cwd=REPO)
+    print(f"land gate: {name} {'ok' if r.returncode == 0 else 'RED'} ({time.time() - t:.0f}s)", flush=True)
+    if r.returncode:
+        print(f"land gate: cure: {cure}", flush=True)
+    return r.returncode == 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--base")
+    ap.add_argument("paths", nargs="*")
+    a = ap.parse_args(argv)
+    paths = a.paths or changed(a.base)
+    ok = step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
+              "remove the game or mod file it names from the commit (git rm --cached <file>)")
+    py = [p for p in paths if p.endswith(".py")]
+    ruff = Path.home() / ".argonia" / "venv" / "bin" / "ruff"
+    if ok and py:
+        ok = step("ruff", [str(ruff) if ruff.exists() else "ruff", "check", "-q", *py], f"ruff check --fix {' '.join(py)}")
+    tests = tests_for(paths)
+    if ok and tests:
+        ok = step(f"tests ({len(tests)} files)", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *tests],
+                  f"{_py()} -m pytest -q {' '.join(tests)}")
+    for pid in places_of(paths) if ok else []:
+        ok = step(f"draft check {pid}", [_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"],
+                  f"python -m tools.places draft check {pid} --no-build, and fix what it names") and ok
+    bad = parse_faults([p for p in paths if p.endswith((".json", ".jsonl", ".yaml", ".yml"))]) if ok else []
+    if bad:
+        print("land gate: data files do not parse:\n  " + "\n  ".join(bad[:20]))
+        ok = False
+    print("LAND GATE " + ("GREEN" if ok else "RED") + f" ({len(paths)} changed files)")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    os.environ.setdefault("PAGES_DEFERRED", "1")
+    os.environ.setdefault("CPU_TURN_OFF", "1")   # two minutes of small work never queues behind a full run
+    sys.exit(main())

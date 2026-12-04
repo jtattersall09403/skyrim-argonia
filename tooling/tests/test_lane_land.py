@@ -153,31 +153,6 @@ def test_ruff_refuses_a_changed_python_file_before_the_gate(repo):
     assert r.returncode != 0 and "ruff faults" in r.stderr and "GATE-RAN" not in r.stdout
 
 
-def test_a_green_stamp_of_the_rebased_tree_skips_the_gate_and_nothing_else_does(repo, tmp_path):
-    import sys
-    _home_with_venv(repo)
-    shutil.copy(TOOLING / "gate.py", repo / "tooling/gate.py")
-    g(repo, "add", "tooling/gate.py")
-    g(repo, "commit", "-qm", "gate")
-    g(repo, "push", "-q", "origin", "main")
-    wt = lane(repo, "x")
-    (wt / "a.txt").write_text("a from lane x\n")
-    g(wt, "commit", "-qam", "lane x")
-    stamps = tmp_path / "stamps"
-    env = {**ENV, "LANE_GATE": "", "HOME": str(repo.parent), "GATE_GREEN_DIR": str(stamps)}
-    run = lambda: subprocess.run([str(repo / "tooling/lane_land.sh"), str(wt)], capture_output=True, text=True, env=env)
-    r = run()          # no stamp: the gate runs (`make check` with no Makefile: red, refused)
-    assert r.returncode != 0 and "gate is red" in r.stderr, r.stdout + r.stderr
-    key = subprocess.run([sys.executable, "-B", "-c", "import sys; sys.path.insert(0, 'tooling'); import gate; "
-                          "print(gate.green_key('origin/main', [], None))"], cwd=wt, capture_output=True, text=True,
-                         env={**env, "GATE_PY": str(repo.parent / ".argonia/venv/bin/python")}).stdout.strip()
-    assert key and key != "None", g(wt, 'status', '--porcelain')
-    stamps.mkdir()
-    (stamps / key).write_text('{"key": "%s", "scope": "gate: scoped", "at": "now"}' % key)
-    r = run()          # the same tree and scope ran green: landed without rerunning
-    assert r.returncode == 0 and "green stamp found" in r.stdout, r.stdout + r.stderr
-
-
 def ready(main, wt):
     return subprocess.run([str(main / "tooling/land_ready.sh"), str(wt)], capture_output=True, text=True,
                           env={**ENV, "HOME": str(main.parent)})
