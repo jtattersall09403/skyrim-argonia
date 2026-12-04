@@ -1251,16 +1251,6 @@
     "id": "jal-veesa.LOOK1580000",
     "fault": "floats",
     "why": "stock on the fish-smoker's stall's north counter: seen lying on the counter's board at about 480 from the lane at eye level (walk 1, 2026-12-04, still 0357); that counter's mesh has holes the probe reads through, as for the baskets LOOK036-038"
-   },
-   {
-    "id": "jal-veesa.LOOK024PLACE",
-    "fault": "floats",
-    "why": "an egg lying in the bowl of its nest LOOK020PLACE (its carrier) on the sap pool's west bank, seen at eye level in the studio (walk 1, 2026-12-04); the nest's record is a plant kind, which the probe never counts as holding anything"
-   },
-   {
-    "id": "jal-veesa.LOOK025PLACE",
-    "fault": "floats",
-    "why": "an egg lying in the bowl of its nest LOOK020PLACE (its carrier) on the sap pool's west bank, seen at eye level in the studio (walk 1, 2026-12-04); the nest's record is a plant kind, which the probe never counts as holding anything"
    }
   ],
   "ways_through_accepted": [
@@ -2186,7 +2176,9 @@
   "agent-20261204T014929",
   "agent-20261204T015400",
   "agent-20261204T015416",
-  "agent-20261204T015523"
+  "agent-20261204T015523",
+  "agent-20261204T020728",
+  "agent-20261204T020736"
  ],
  "wholesale": {
   "offset": 470.0,

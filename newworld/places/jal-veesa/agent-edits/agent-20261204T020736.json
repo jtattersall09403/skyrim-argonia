@@ -1,0 +1,100 @@
+{
+ "save_id": "agent-20261204T020736",
+ "place_id": "jal-veesa",
+ "name": "walk 1: eggs with their seated nest",
+ "at": "2026-12-04T02:07:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK024PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88156.5,
+     174252.9,
+     574.9
+    ],
+    "rot": [
+     1.967,
+     -0.037,
+     5.232
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -88156.5,
+     174252.9,
+     561.8
+    ],
+    "rot": [
+     1.967,
+     -0.037,
+     5.232
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T02:07:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK025PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88134.5,
+     174238.9,
+     569.9
+    ],
+    "rot": [
+     1.954,
+     -0.398,
+     2.304
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -88134.5,
+     174238.9,
+     556.8
+    ],
+    "rot": [
+     1.954,
+     -0.398,
+     2.304
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T02:07:36Z"
+  }
+ ]
+}
