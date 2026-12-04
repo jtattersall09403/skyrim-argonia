@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T151547",
+ "place_id": "helstrom",
+ "name": "lean-to off the rock",
+ "at": "2026-12-03T15:15:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATELEANTO",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76865.5,
+     54136.8,
+     158.494
+    ],
+    "rot": [
+     0,
+     0,
+     1.70248
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -5.6
+    }
+   },
+   "after": {
+    "pos": [
+     -76705.5,
+     54076.8,
+     158.494
+    ],
+    "rot": [
+     0,
+     0,
+     1.70248
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -5.6
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T15:15:47Z"
+  }
+ ]
+}

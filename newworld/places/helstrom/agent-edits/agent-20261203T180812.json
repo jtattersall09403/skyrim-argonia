@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261203T180812",
+ "place_id": "helstrom",
+ "name": "tower props 3 and 4 brought in to the wall",
+ "at": "2026-12-03T18:08:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TOWERPROP3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66425.95,
+     72811.45,
+     286.31
+    ],
+    "rot": [
+     2.14675,
+     0.0,
+     3.45575
+    ],
+    "scale": 2.31,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66457.95,
+     72862.45,
+     286.31
+    ],
+    "rot": [
+     2.14675,
+     0.0,
+     3.45575
+    ],
+    "scale": 2.31,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T18:08:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TOWERPROP4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66929.1,
+     72758.57,
+     277.94
+    ],
+    "rot": [
+     2.18166,
+     0.0,
+     2.86234
+    ],
+    "scale": 2.32,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66908.1,
+     72803.57,
+     277.94
+    ],
+    "rot": [
+     2.18166,
+     0.0,
+     2.86234
+    ],
+    "scale": 2.32,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T18:08:12Z"
+  }
+ ]
+}

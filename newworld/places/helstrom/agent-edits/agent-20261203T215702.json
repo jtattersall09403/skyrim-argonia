@@ -1,0 +1,311 @@
+{
+ "save_id": "agent-20261203T215702",
+ "place_id": "helstrom",
+ "name": "settled onto the floor and off the wall: ECN1Raftwright",
+ "at": "2026-12-03T21:57:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1008",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7696.3,
+     -4372.4,
+     5836.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7732.88,
+     -4396.85,
+     5839.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T21:57:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1009",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7676.3,
+     -4542.4,
+     5836.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7684.3,
+     -4542.4,
+     5835.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T21:57:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1011",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7851.3,
+     -4302.4,
+     5837.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7849.77,
+     -4306.1,
+     5840.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T21:57:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1012",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7861.3,
+     -4282.4,
+     5840.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.06981
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7861.3,
+     -4282.4,
+     5837.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.06981
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T21:57:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1014",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7991.3,
+     -4572.4,
+     5836.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7991.3,
+     -4572.4,
+     5843.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T21:57:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1015",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8001.3,
+     -4582.4,
+     5865.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8001.3,
+     -4582.4,
+     5882.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T21:57:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.RPECN1017",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7721.3,
+     -4442.4,
+     5836.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7721.3,
+     -4442.4,
+     5835.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T21:57:02Z"
+  }
+ ]
+}

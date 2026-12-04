@@ -1,0 +1,9 @@
+{
+ "space_id": "BalmHouse",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothApothecaryHouse",
+ "name": "The Balm House",
+ "door_from": "helstrom.RPOUTBALMHOUSE",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}

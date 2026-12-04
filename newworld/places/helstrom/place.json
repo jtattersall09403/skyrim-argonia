@@ -361,6 +361,9 @@
    {
     "base": "Black Marsh North.esp:07308C",
     "kind": "building",
+    "flags": [
+     "visible_when_distant"
+    ],
     "pos": [
      -89268.0,
      90936.0
@@ -502,22 +505,22 @@
     "dropped": true
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -73953.55,
-     64177.67
+     -74040.96,
+     64227.28
     ],
-    "rot_z": 0.5528,
-    "scale": 0.7708,
-    "dz": -98.24,
+    "rot_z": 2.12399,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
      "space": "01ArgonianHouseinside.10",
      "arrival": [
-      -74306.5,
-      64328.0
+      -74134.6,
+      64285.0
      ],
      "rehoused": {
       "from": "bmv.helstrom/01ArgonianHouseinside",
@@ -526,25 +529,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "27",
-    "on": "helstrom.5JNKD6HMXK9XW2R38QV1RJQ9N2"
+    "on": "helstrom.5JNKD6HMXK9XW2R38QV1RJQ9N2",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -74477.15,
-     62859.11
+     -74572.0,
+     62870.41
     ],
-    "rot_z": 0.1528,
-    "scale": 0.7708,
-    "dz": -106.72,
+    "rot_z": 1.80718,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
      "space": "01ArgonianHouseinside.11",
      "arrival": [
-      -74860.8,
-      62860.2
+      -74678.9,
+      62896.1
      ],
      "rehoused": {
       "from": "bmv.helstrom/01ArgonianHouseinside",
@@ -553,17 +557,18 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "28",
-    "on": "helstrom.QG6MPQM3Z6Q1R47VVM8CBMXD10"
+    "on": "helstrom.QG6MPQM3Z6Q1R47VVM8CBMXD10",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -74902.26,
-     69078.76
+     -74963.27,
+     69009.7
     ],
-    "rot_z": 5.436,
-    "scale": 0.7199,
+    "rot_z": 0.72361,
+    "scale": 1.0,
     "dz": -146.53,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -580,17 +585,18 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "29",
-    "on": "helstrom.ZKG0JC4H0WD76MF1Z234H4BA3B"
+    "on": "helstrom.ZKG0JC4H0WD76MF1Z234H4BA3B",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -79768.01,
-     70332.51
+     -79797.31,
+     70245.14
     ],
-    "rot_z": 5.03599,
-    "scale": 0.7199,
+    "rot_z": 0.3236,
+    "scale": 1.0,
     "dz": -153.46,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -607,25 +613,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "30",
-    "on": "helstrom.RS1TJTWT05WDJC8V1G4MPRJRE5"
+    "on": "helstrom.RS1TJTWT05WDJC8V1G4MPRJRE5",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -83015.08,
-     73535.71
+     -83105.5,
+     73492.1
     ],
-    "rot_z": 5.836,
-    "scale": 0.7708,
-    "dz": -92.91,
+    "rot_z": 1.124,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseFisher",
      "space": "01ArgonianHouseinside.14",
      "arrival": [
-      -83332.3,
-      73320.0
+      -83204.7,
+      73444.5
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothDrainingHouse",
@@ -634,25 +641,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "31",
-    "on": "helstrom.W2F6APG3NXX4P82FV76190HCYA"
+    "on": "helstrom.W2F6APG3NXX4P82FV76190HCYA",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85510.72,
-     72291.84
+     -85442.92,
+     72348.8
     ],
-    "rot_z": 2.35281,
-    "scale": 0.7193,
-    "dz": -69.61,
+    "rot_z": 3.92399,
+    "scale": 0.9998,
+    "dz": -101.25,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatCarpenterHut",
      "space": "01ArgonianHouseinside.15",
      "arrival": [
-      -85288.7,
-      72596.7
+      -85365.4,
+      72426.8
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
@@ -661,25 +669,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "32",
-    "on": "helstrom.DQCCBF05D73YG7H9J32W1RXP3C"
+    "on": "helstrom.DQCCBF05D73YG7H9J32W1RXP3C",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -86834.16,
-     73094.82
+     -86744.58,
+     73138.84
     ],
-    "rot_z": 2.5528,
-    "scale": 0.7708,
-    "dz": -109.39,
+    "rot_z": 4.12399,
+    "scale": 1.0,
+    "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLumberworksBarracksInt",
      "space": "01ArgonianHouseinside.16",
      "arrival": [
-      -86550.5,
-      73353.1
+      -86653.1,
+      73199.9
      ],
      "rehoused": {
       "from": "kingofthemurkmire.keebahollowlocation/KeebaHouseSnailMinder",
@@ -688,25 +697,26 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "33",
-    "on": "helstrom.1DS24VHR6937KRA5D95E3XFHTB"
+    "on": "helstrom.1DS24VHR6937KRA5D95E3XFHTB",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85542.27,
-     76892.01
+     -85633.35,
+     76867.26
     ],
-    "rot_z": 6.036,
-    "scale": 0.7193,
-    "dz": -107.23,
+    "rot_z": 1.32399,
+    "scale": 0.9998,
+    "dz": -101.25,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPusbottomBunkhouse01",
      "space": "01ArgonianHouseinside.17",
      "arrival": [
-      -85889.7,
-      76745.2
+      -85740.0,
+      76840.3
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothYusikAndYeisWorkshop",
@@ -715,7 +725,8 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "34",
-    "on": "helstrom.BBZ9QX0W54HFA1AXW56PF38YJT"
+    "on": "helstrom.BBZ9QX0W54HFA1AXW56PF38YJT",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
     "base": "King of the Murkmire.esp:056D53",
@@ -1081,6 +1092,593 @@
     "tier": "AGENT_INVENTED",
     "why": "the kit's own wall (XanmeerIntWall02A) closing the stub behind the hall's locked west door where the cut ends: nothing behind the door opens onto the void",
     "key": "54"
+   },
+   {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -77314.73,
+     56347.09
+    ],
+    "rot_z": 4.12399,
+    "on": "helstrom.C5WWYN4F2Z79097WNBZABE3EVP",
+    "dz": -101.25,
+    "scale": 0.9998,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
+     "door": "King of the Murkmire.esp:87451A",
+     "space": "HR01PilgrimsRest",
+     "arrival": [
+      -77223.3,
+      56408.2
+     ],
+     "strip": {
+      "LilmothLodgingHouseFlyer": "a handbill of Lilmoth's lodging house, another city's"
+     }
+    },
+    "why": "the door of building 1 (it stood shut), into the Pilgrims' Rest, the city's lodging hall: King of the Murkmire's Lilmoth Lodging House (the city design, #118)",
+    "key": "HR01",
+    "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -77174.95,
+     58095.67
+    ],
+    "rot_z": 4.60718,
+    "on": "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9",
+    "dz": -101.27,
+    "scale": 1.0,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothBakeryInt",
+     "door": "King of the Murkmire.esp:2F015D",
+     "space": "HR02OfferingHouse",
+     "arrival": [
+      -77065.6,
+      58107.3
+     ],
+     "strip": {
+      "BYOHFoodFlour": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHFoodJazbayCrostata": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHFoodLavenderDumpling01": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHFoodBraidedBread01": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHFoodButter": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHFoodMilk": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "SaltriceFlatbread": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BasketFlour01": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "LilmothBakeryChest": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "CraftingOvenMarker": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "KoTMBookCulinaryAdventure01": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "KoTMBookCulinaryAdventure02": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BYOHHouseIngrdLavender01": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "Lavender": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "SaltPile": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "BeeHoneyComb": "a bakery's baking; the Offering House sells baskets and offerings, not bread",
+      "FoodHoney": "a bakery's baking; the Offering House sells baskets and offerings, not bread"
+     }
+    },
+    "why": "the door of building 2 (it stood shut), into the Offering House, a shop of baskets and offerings for the Hist: King of the Murkmire's Lilmoth bakery, its ovens and bread stripped (the city design, #118)",
+    "key": "HR02",
+    "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -81788.02,
+     58192.5
+    ],
+    "rot_z": 3.1236,
+    "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+    "dz": -120.48,
+    "scale": 1.1,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior01",
+     "door": "Here There Be Monsters - Curse of Cipactli.esp:029E47",
+     "space": "HR03ScaleGroomer",
+     "arrival": [
+      -81796.6,
+      58470.7
+     ]
+    },
+    "why": "the door of building 3 (it stood shut), into the Scale-Groomer's Hut, Paxu-Lei's poor hut: Curse of Cipactli's one-room hut (the city design, #118)",
+    "key": "HR03",
+    "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -83903.83,
+     58534.6
+    ],
+    "rot_z": 4.60718,
+    "on": "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D",
+    "dz": -101.27,
+    "scale": 1.0,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothCarpenters",
+     "door": "King of the Murkmire.esp:86A090",
+     "space": "HR06HideHouse",
+     "arrival": [
+      -83794.4,
+      58546.2
+     ],
+     "strip": {
+      "NPCCarpentersWorkbench": "a carpenter's trade; the Hide House is a tannery",
+      "BYOHDraftingTableNPC": "a carpenter's trade; the Hide House is a tannery",
+      "DLC2ChiselKneeling": "a carpenter's trade; the Hide House is a tannery",
+      "DLC2ChiselStanding": "a carpenter's trade; the Hide House is a tannery",
+      "DLC2ToolsChisel01": "a carpenter's trade; the Hide House is a tannery",
+      "Saw01": "a carpenter's trade; the Hide House is a tannery",
+      "BYOHMaterialFittingsIron": "a carpenter's trade; the Hide House is a tannery",
+      "BYOHMaterialHinge": "a carpenter's trade; the Hide House is a tannery",
+      "BYOHMaterialLock": "a carpenter's trade; the Hide House is a tannery",
+      "BYOHMaterialNails": "a carpenter's trade; the Hide House is a tannery",
+      "IngotIron": "a carpenter's trade; the Hide House is a tannery",
+      "BarrelIronworks": "a carpenter's trade; the Hide House is a tannery",
+      "FXSawdustOnThefloor01": "a carpenter's trade; the Hide House is a tannery",
+      "FXSawdustOnThefloor02": "a carpenter's trade; the Hide House is a tannery",
+      "TreeCypressCutLog01": "a carpenter's trade; the Hide House is a tannery",
+      "TreeCypressCutLog01A": "a carpenter's trade; the Hide House is a tannery",
+      "TreeCypressCutLog02": "a carpenter's trade; the Hide House is a tannery",
+      "BlacksmithTongs01": "a carpenter's trade; the Hide House is a tannery",
+      "HammerWallMarker": "a carpenter's trade; the Hide House is a tannery"
+     }
+    },
+    "why": "the door of building 6 (it stood shut), into the Hide House, the tannery and leather shop: King of the Murkmire's Lilmoth carpenter's, dressed as a tannery (the city design, #118)",
+    "key": "HR06",
+    "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -84131.68,
+     56280.77
+    ],
+    "rot_z": 4.32342,
+    "on": "helstrom.AMQA0G6QNRE38ZA62770J1CK24",
+    "dz": -153.0,
+    "scale": 1.0,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPlantationStorehouse",
+     "door": "King of the Murkmire.esp:8B271D",
+     "space": "HR10FeatherExchange",
+     "arrival": [
+      -83925.4,
+      56359.7
+     ],
+     "strip": {
+      "HayBale01": "a plantation storehouse's hay; the Feather Exchange keeps feathers and arrows",
+      "HayMound02": "a plantation storehouse's hay; the Feather Exchange keeps feathers and arrows",
+      "HayScatter05": "a plantation storehouse's hay; the Feather Exchange keeps feathers and arrows",
+      "HayScatter06": "a plantation storehouse's hay; the Feather Exchange keeps feathers and arrows"
+     }
+    },
+    "why": "the door of building 10 (it stood shut), into the Feather Exchange, the feather trade's tower and the fletcher: King of the Murkmire's Genoag plantation storehouse (the city design, #118)",
+    "key": "HR10",
+    "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "key": "RPOUTSGE1",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -75632.65,
+     55533.21
+    ],
+    "rot_z": 1.51184,
+    "scale": 1.2,
+    "on": "helstrom.LOOK758PLACE",
+    "dz": -101.27,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior05",
+     "space": "SGE1MatKeepers",
+     "arrival": [
+      -75742.5,
+      55526.7
+     ]
+    },
+    "why": "the door of the mat-keepers' house on the South Gate's street, Chaleeka's and Meesha-Rul's, on its building's own doorway, into its own room (#118)",
+    "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "key": "RPOUTSGW1",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -76347.35,
+     55716.79
+    ],
+    "rot_z": 4.65344,
+    "scale": 1.2,
+    "on": "helstrom.LOOK761PLACE",
+    "dz": -101.27,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior03",
+     "space": "SGW1NetMender",
+     "arrival": [
+      -76237.5,
+      55723.3
+     ],
+     "drop": {
+      "Here There Be Monsters - Curse of Cipactli.esp:056629": "the door on into the source hut's further room: Opaxi's house is the one room behind its own door"
+     }
+    },
+    "why": "the door of the net-mender Opaxi's house on the South Gate's street, on its building's own doorway, into its own room (#118)",
+    "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "key": "RPOUTSGE2",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -75705.65,
+     56483.21
+    ],
+    "rot_z": 1.51184,
+    "scale": 1.2,
+    "on": "helstrom.LOOK764PLACE",
+    "dz": -101.27,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior04",
+     "space": "SGE2Hut",
+     "arrival": [
+      -75815.5,
+      56476.7
+     ]
+    },
+    "why": "the door of Vexaa's and Gojeel-Mur's house, the largest on the South Gate's street, on its building's own doorway, into its own room (#118)",
+    "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "key": "RPOUTECN1",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -66333.21,
+     74287.35
+    ],
+    "rot_z": 6.22424,
+    "scale": 1.2,
+    "on": "helstrom.LOOK781PLACE",
+    "dz": -101.27,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.altenmeerhleellocation/AltenDockmasterHouse",
+     "space": "ECN1Raftwright",
+     "arrival": [
+      -66326.7,
+      74177.5
+     ]
+    },
+    "why": "the door of Hameel-Jo's and Teexu-Ri's house on the East Causeway's street, on its building's own doorway, into its own room (#118)",
+    "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "key": "RPOUTECN2",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -67033.21,
+     74287.35
+    ],
+    "rot_z": 6.22424,
+    "scale": 1.2,
+    "on": "helstrom.LOOK784PLACE",
+    "dz": -101.27,
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior08",
+     "space": "ECN2Trappers",
+     "arrival": [
+      -67026.7,
+      74177.5
+     ]
+    },
+    "why": "the door of Wahzeel's and Nuxeeka's house on the East Causeway's street, on its building's own doorway, into its own room (#118)",
+    "id_base": "Black Marsh.esm:1DE5DF"
+   },
+   {
+    "key": "RPOUTSD05",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -85530.25,
+     63660.92
+    ],
+    "rot_z": 4.60718,
+    "scale": 1.0,
+    "on": "helstrom.74HBCHK593YJEXTHC8W0RM2RFR",
+    "dz": -101.27,
+    "name": "The Pottery",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothGlassFoundry",
+     "space": "HR12Pottery",
+     "arrival": [
+      -85420.9,
+      63672.5
+     ]
+    },
+    "why": "the door of building 12, the Pottery: sap jars thrown, fired and sealed (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD06",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -83233.92,
+     63430.83
+    ],
+    "rot_z": 4.60718,
+    "scale": 1.0,
+    "on": "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK",
+    "dz": -101.27,
+    "name": "The Net Loft",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothFishery",
+     "space": "HR08NetLoft",
+     "arrival": [
+      -83124.5,
+      63442.4
+     ]
+    },
+    "why": "the door of building 8, the Net Loft: nets made and mended (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD10",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -75966.35,
+     76835.57
+    ],
+    "rot_z": 4.46559,
+    "scale": 0.9998,
+    "on": "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA",
+    "dz": -101.25,
+    "name": "The Egg House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.hiddennestplayerhomeextlocation/HiddenNestPlayerhome",
+     "space": "HR40EggHouse",
+     "arrival": [
+      -75859.7,
+      76862.5
+     ]
+    },
+    "why": "the door of building 40, the Egg House: gathered eggs kept warm and watched (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD14",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -79144.54,
+     73781.5
+    ],
+    "rot_z": 4.6068,
+    "scale": 1.0,
+    "on": "helstrom.KJ4DW42808037NNRSSCCQS2JRW",
+    "dz": -146.54,
+    "name": "The Raftwrights' Tower",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothShipwrightInt",
+     "space": "HR36RaftwrightsTower",
+     "arrival": [
+      -79028.3,
+      73813.1
+     ]
+    },
+    "why": "the door of building 36, the Raftwrights' Tower: rafts built, poles whittled, rope twisted (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSD19",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -81805.52,
+     62213.83
+    ],
+    "rot_z": 2.72361,
+    "scale": 1.0,
+    "on": "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ",
+    "dz": -146.54,
+    "name": "The Singing House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaRoots",
+     "space": "HR11SingingHouse",
+     "arrival": [
+      -81871.3,
+      62314.8
+     ]
+    },
+    "why": "the door of building 11, the Singing House: the house of the dead (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTROOTTALKHOUSE",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -70594.82,
+     66764.89
+    ],
+    "rot_z": 2.89441,
+    "scale": 1.0,
+    "on": "helstrom.QA2WNJT0E0W20EB0W8SHYYE6ND",
+    "dz": -146.54,
+    "name": "The Root Talk House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseElder",
+     "space": "RootTalkHouse",
+     "arrival": [
+      -70642.5,
+      66875.5
+     ],
+     "door": "King of the Murkmire.esp:0CC274"
+    },
+    "why": "the door of The Root Talk House, building 29 of the city design (the tribes' hall), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSMOKEHOUSE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -86212.6,
+     60581.83
+    ],
+    "rot_z": 1.52399,
+    "scale": 1.0,
+    "on": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
+    "dz": -101.27,
+    "name": "The Smokehouse",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatFishersHut",
+     "space": "HR17Smokehouse",
+     "arrival": [
+      -86322.5,
+      60576.6
+     ]
+    },
+    "why": "the door of The Smokehouse, building 17 of the city design (the food seller of smoked fish and pickled frog's eyes), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTWEAVERSHALL",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -89972.61,
+     74734.63
+    ],
+    "rot_z": 3.60718,
+    "scale": 0.9998,
+    "on": "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K",
+    "dz": -101.25,
+    "name": "The Weavers' Hall",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothWindmillhouse",
+     "space": "HR37WeaversHall",
+     "arrival": [
+      -89923.3,
+      74832.9
+     ],
+     "door": "King of the Murkmire.esp:864CB9"
+    },
+    "why": "the door of The Weavers' Hall, building 37 of the city design (the shop and dye works of reed mats, dyed cloth and thatch), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTAJUMTEEL",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -87122.38,
+     78289.03
+    ],
+    "rot_z": 0.12399,
+    "scale": 1.0,
+    "on": "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4",
+    "dz": -101.27,
+    "name": "Ajum-Teel's House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatTreeminderHut",
+     "space": "HR38AjumTeelHouse",
+     "arrival": [
+      -87135.9,
+      78179.9
+     ]
+    },
+    "why": "the door of Ajum-Teel's House, building 38 of the city design (the home of Wujeel's son), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTTRAPPERSHUT",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -74740.28,
+     75093.9
+    ],
+    "rot_z": 0.724,
+    "scale": 0.9998,
+    "on": "helstrom.1S0MPNHKF9D8Z6079E75ED22E5",
+    "dz": -101.25,
+    "name": "The Trappers' Hut",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInteriorGreatHouse",
+     "space": "HR39TrappersHut",
+     "arrival": [
+      -74813.1,
+      75011.5
+     ]
+    },
+    "why": "the door of The Trappers' Hut, building 39 of the city design (the hunters' shop of snares, feathers and small game), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTSAPHOUSE",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     -84959.54,
+     64900.06
+    ],
+    "rot_z": 5.8068,
+    "scale": 1.0,
+    "on": "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X",
+    "dz": -146.54,
+    "name": "The Sap House",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothDistilleryInt",
+     "space": "HR14SapHouse",
+     "arrival": [
+      -84888.0,
+      64803.1
+     ]
+    },
+    "why": "the door of The Sap House, building 14 of the city design (where the city's sap is boiled and stored), in its building's own doorway, into its own room (#118)"
+   },
+   {
+    "key": "RPOUTZEEXANUM",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -88672.87,
+     65095.74
+    ],
+    "rot_z": 6.12381,
+    "scale": 1.2047,
+    "on": "helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z",
+    "dz": -122.0,
+    "name": "Zeexa-Num's Hut",
+    "tier": "AGENT_INVENTED",
+    "room": {
+     "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior04",
+     "space": "HR20ZeexaNumHut",
+     "arrival": [
+      -88655.4,
+      64987.1
+     ]
+    },
+    "why": "the door of Zeexa-Num's Hut, building 20 of the city design (the frog-catcher's poor home by the water), in its building's own doorway, into its own room (#118)"
    }
   ],
   "replace": {
@@ -1817,111 +2415,6 @@
    {
     "check": "parity",
     "ids": [
-     "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.58A9FSWFKT7PG833QGNKH9A6AF"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.72YEQTBMVHZ08SMRWYTEEE6VWW"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.BV38VWG4CT14SYRVG42CHRYFP2"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.C9KJC9MNXATB4EYGRRW711GR3E"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.HQZ4KBZM0F9QCV0GW8Q4PKS7PW"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.JWD2FXF2XBHP13DNV5D2CT1DE1"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.KRFMGHRBE44WZEW2AACHM18WXD"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.PGD7Z5K8MH88AG3F491RZW76WX"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.PJAB81V6GANARBBQNZ6H23Y39G"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.SPXR35NGE7XF7BGVQ6BPPM306H"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.TJD70AZ04VHV29TM3BQ4MV1QST"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.VE03RAVKW4J54PQPFH4YHB5KVW"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.WE70CCQDKMX08WGEB3VTV01566"
-    ],
-    "why": "Helstrom's house door (Black Marsh's 1DE5DF, whose mesh is drawn about 1.4 times Skyrim's door) set at the scale that makes its leaf 178 units tall, Skyrim's house-door height, in a house shrunk whole to a house's size (owner #118: doors and buildings too big); looked at with the 1.8 m figure at the door"
-   },
-   {
-    "check": "parity",
-    "ids": [
      "helstrom.MT324MXKNWQTPDSJGTX1NYA46B"
     ],
     "why": "the tree-minders' hall is a cave mouth: this door is the source's cave-mouth door, scaled to fill the cave's mouth as the source set it; it reads as the hall's mouth, not as a house door"
@@ -1939,198 +2432,6 @@
      "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8"
     ],
     "why": "the Xanmeer's stone door stands against the pyramid's face, where the check's box test of a building misses the pyramid's sloping steps; looked at from the south-east (at, 2026-12-02)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR02",
-     "helstrom.SHQY0QFQCCXXGVY6Q8GWVH81C6"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR02",
-     "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR09",
-     "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR13",
-     "helstrom.HB02QFEQDTRGVS7ATGK2TN9E4K"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR14",
-     "helstrom.KJ4DW42808037NNRSSCCQS2JRW"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR03",
-     "helstrom.60BWMK5FVCW8NSWAFMV341TESB"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR01",
-     "helstrom.1S0MPNHKF9D8Z6079E75ED22E5"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR10",
-     "helstrom.CSC3NFXP3HAVHZ2ZA16D2RS0XT"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR10",
-     "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR12",
-     "helstrom.19P2E3MZWDVJZ0TD4Z3808B2CR"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR12",
-     "helstrom.GAHGA55A8A818SRSA8G351BX69"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR21",
-     "helstrom.ZHQC0GM9R182NGG535M4HWPY90"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR11",
-     "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR04",
-     "helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR07",
-     "helstrom.AMQA0G6QNRE38ZA62770J1CK24"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR16",
-     "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR05",
-     "helstrom.74HBCHK593YJEXTHC8W0RM2RFR"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR06",
-     "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR18",
-     "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR17",
-     "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR19",
-     "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR08",
-     "helstrom.74Z82C6WE1QR64B7X6N7PYS5D2"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR08",
-     "helstrom.C5WWYN4F2Z79097WNBZABE3EVP"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SHUTDOOR20",
-     "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9"
-    ],
-    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design"
    },
    {
     "check": "overlap",
@@ -2171,6 +2472,1298 @@
      "helstrom.N77C8SW1KCZADZEZ7N673NHY1G"
     ],
     "why": "the South Gate's west palisade runs into the great rock beside the road and ends in it, so the wall meets the rock with no gap to slip through (seen in the South Gate strip at 20 m out)"
+   },
+   {
+    "check": "doors",
+    "ids": [
+     "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
+     "helstrom.3XJKCGK4SXX2H7N6GHQ3C7PMMM"
+    ],
+    "why": "the Boatmen's Lodge's way out lands on its dock beside the gangway: the dock runs under the ship's box at that end, but the landing is on the dock's planks, clear of the hull (dock top 158, no ship surface there)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK803PLACE",
+     "helstrom.LOOK804PLACE"
+    ],
+    "why": "the boat house's boat hauled up under its hide canopy: still 0009 shows the boat beneath the canopy, the posts standing clear of the hull"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.TOWERPROP2",
+     "helstrom.YM57V05MN4ETB01SFX3RPVZ2S1"
+    ],
+    "why": "cypress poles propped against the Watch tower's mud wall like buttresses: still 0003 shows them leaning on the wall from the ground, so their middles fall inside the tower's outline"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.TOWERPROP4",
+     "helstrom.YM57V05MN4ETB01SFX3RPVZ2S1"
+    ],
+    "why": "cypress poles propped against the Watch tower's mud wall like buttresses: still 0003 shows them leaning on the wall from the ground, so their middles fall inside the tower's outline"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.CHIMNEYLOOK783",
+     "helstrom.LOOK783PLACE"
+    ],
+    "why": "a chimney or round window set flush in its house's roof or wall by the flush tool: still 0006 shows the chimney standing on the roof's crown over the hearth, the window seated in the wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SIGNWATCHPOLE",
+     "helstrom.SIGNWATCHROD"
+    ],
+    "why": "a banner's cross rod set through the top of its pole: still 0011 shows the banner hanging from the rod on the pole"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK780PLACE",
+     "helstrom.WINDOWLOOK780090"
+    ],
+    "why": "a chimney or round window set flush in its house's roof or wall by the flush tool: still 0006 shows the chimney standing on the roof's crown over the hearth, the window seated in the wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK783PLACE",
+     "helstrom.WINDOWLOOK783270"
+    ],
+    "why": "a chimney or round window set flush in its house's roof or wall by the flush tool: still 0006 shows the chimney standing on the roof's crown over the hearth, the window seated in the wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK001PLACE",
+     "helstrom.POLEWARDENS1"
+    ],
+    "why": "the Wardens' banner pole stands on open ground 2,500 units from the Hist's trunk, under the far edge of its crown; the outline shared is the crown's, overhead"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK807PLACE",
+     "helstrom.LOOK808PLACE"
+    ],
+    "why": "the fish-drying shed's rack under its hide canopy: still 0010 shows the rack standing under the canopy between its posts"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.CHIMNEYLOOK757",
+     "helstrom.LOOK757PLACE"
+    ],
+    "why": "a chimney or round window set flush in its house's roof or wall by the flush tool: still 0006 shows the chimney standing on the roof's crown over the hearth, the window seated in the wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK7010000",
+     "helstrom.LOOK7020000"
+    ],
+    "why": "a banner's cross rod set through the top of its pole: still 0011 shows the banner hanging from the rod on the pole"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SIGNMATKEEPERSPOLE",
+     "helstrom.SIGNMATKEEPERSROD"
+    ],
+    "why": "a banner's cross rod set through the top of its pole: still 0011 shows the banner hanging from the rod on the pole"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK757PLACE",
+     "helstrom.WINDOWLOOK757090"
+    ],
+    "why": "a chimney or round window set flush in its house's roof or wall by the flush tool: still 0006 shows the chimney standing on the roof's crown over the hearth, the window seated in the wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK760PLACE",
+     "helstrom.WINDOWLOOK760270"
+    ],
+    "why": "a chimney or round window set flush in its house's roof or wall by the flush tool: still 0006 shows the chimney standing on the roof's crown over the hearth, the window seated in the wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RPSGE1004",
+     "helstrom.RPSGE1020"
+    ],
+    "why": "Mat-Keepers' House: the cook pot hangs over the middle of its campfire. Still 0191, the plan from above, shows the pot inside the ring of fire stones."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.6S0M50ADSQBDQX7WQTQKMZK04E",
+     "helstrom.LOOK791PLACE"
+    ],
+    "why": "a mud house with its own entrance arch, the two pieces the house is built of: still 0006 and 0007 show each arch vaulting the house's door as one dwelling, nothing through a wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK803PLACE",
+     "helstrom.LOOK804PLACE"
+    ],
+    "why": "the boat house's boat hauled up under its hide canopy: still 0009 shows the boat beneath the canopy, the posts standing clear of the hull"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK780PLACE",
+     "helstrom.LOOK781PLACE"
+    ],
+    "why": "a mud house with its own entrance arch, the two pieces the house is built of: still 0006 and 0007 show each arch vaulting the house's door as one dwelling, nothing through a wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK783PLACE",
+     "helstrom.LOOK784PLACE"
+    ],
+    "why": "a mud house with its own entrance arch, the two pieces the house is built of: still 0006 and 0007 show each arch vaulting the house's door as one dwelling, nothing through a wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK757PLACE",
+     "helstrom.LOOK758PLACE"
+    ],
+    "why": "a mud house with its own entrance arch, the two pieces the house is built of: still 0006 and 0007 show each arch vaulting the house's door as one dwelling, nothing through a wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK760PLACE",
+     "helstrom.LOOK761PLACE"
+    ],
+    "why": "a mud house with its own entrance arch, the two pieces the house is built of: still 0006 and 0007 show each arch vaulting the house's door as one dwelling, nothing through a wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK763PLACE",
+     "helstrom.LOOK764PLACE"
+    ],
+    "why": "a mud house with its own entrance arch, the two pieces the house is built of: still 0006 and 0007 show each arch vaulting the house's door as one dwelling, nothing through a wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK042PLACE",
+     "helstrom.LOOK043PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK041PLACE",
+     "helstrom.LOOK042PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK043PLACE",
+     "helstrom.LOOK044PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK044PLACE",
+     "helstrom.LOOK045PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK045PLACE",
+     "helstrom.LOOK046PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK046PLACE",
+     "helstrom.LOOK047PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK047PLACE",
+     "helstrom.LOOK048PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK048PLACE",
+     "helstrom.LOOK049PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK037PLACE",
+     "helstrom.LOOK038PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK038PLACE",
+     "helstrom.LOOK039PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK039PLACE",
+     "helstrom.LOOK040PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK040PLACE",
+     "helstrom.LOOK041PLACE"
+    ],
+    "why": "the causeway's timber deck over the ford, laid end to end: still 0008 shows one continuous deck on its posts, the pieces joined where they meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RPSGW1001",
+     "helstrom.RPSGW1003"
+    ],
+    "why": "The gate huts: each 003 is the planks closing the mud hut shell's own doorway behind the inner door, so it stands inside the shell's outline by design. The arrival stills from each door show the doorway closed and the floor clear."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RPECN1001",
+     "helstrom.RPECN1003"
+    ],
+    "why": "The gate huts: each 003 is the planks closing the mud hut shell's own doorway behind the inner door, so it stands inside the shell's outline by design. The arrival stills from each door show the doorway closed and the floor clear."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RPSGE2001",
+     "helstrom.RPSGE2003"
+    ],
+    "why": "The gate huts: each 003 is the planks closing the mud hut shell's own doorway behind the inner door, so it stands inside the shell's outline by design. The arrival stills from each door show the doorway closed and the floor clear."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25448"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25449"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25452"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25453"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25456"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25457"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25458"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25459"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25460"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25461"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25462"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25448",
+     "helstrom.RP25452"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25448",
+     "helstrom.RP25458"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25448",
+     "helstrom.RP25461"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25449",
+     "helstrom.RP25453"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25449",
+     "helstrom.RP25460"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25450",
+     "helstrom.RP25454"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25451",
+     "helstrom.RP25455"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25452",
+     "helstrom.RP25456"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25453",
+     "helstrom.RP25457"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25458",
+     "helstrom.RP25461"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25458",
+     "helstrom.RP25462"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25459",
+     "helstrom.RP25460"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25459",
+     "helstrom.RP25461"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25459",
+     "helstrom.RP25462"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP25461",
+     "helstrom.RP25462"
+    ],
+    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RPECN2001",
+     "helstrom.RPECN2003"
+    ],
+    "why": "The gate huts: each 003 is the planks closing the mud hut shell's own doorway behind the inner door, so it stands inside the shell's outline by design. The arrival stills from each door show the doorway closed and the floor clear."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18199"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18200"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18201"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18202"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18203"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18204"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18205"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18206"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18207"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18208"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18209"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18210"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18211"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18212"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18213"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18214"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18215"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18216"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18217"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18218"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18219"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18220"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18221"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18222"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18223"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18224"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18225"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18226"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18227"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18228"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18229"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18230"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18231"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18232"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18233"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18234"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18235"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18236"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18237"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18238"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18322"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18229"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18230"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18231"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18226"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18232"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18233"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18231"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18227"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18228"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18209"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18210"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18211"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18210"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18211"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18222"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18223"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18200"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18205"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18322"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18199",
+     "helstrom.RP18209"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18199",
+     "helstrom.RP18322"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18200",
+     "helstrom.RP18205"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18200",
+     "helstrom.RP18322"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18201",
+     "helstrom.RP18208"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18202",
+     "helstrom.RP18203"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18203",
+     "helstrom.RP18204"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18204",
+     "helstrom.RP18205"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18206",
+     "helstrom.RP18207"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18208",
+     "helstrom.RP18220"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18210",
+     "helstrom.RP18211"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18210",
+     "helstrom.RP18223"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18211",
+     "helstrom.RP18223"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18212",
+     "helstrom.RP18216"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18213",
+     "helstrom.RP18217"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18214",
+     "helstrom.RP18215"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18216",
+     "helstrom.RP18217"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18219",
+     "helstrom.RP18220"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18222",
+     "helstrom.RP18223"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18224",
+     "helstrom.RP18225"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18226",
+     "helstrom.RP18233"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18227",
+     "helstrom.RP18228"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18230",
+     "helstrom.RP18231"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18232",
+     "helstrom.RP18233"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18235",
+     "helstrom.RP18236"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP18237",
+     "helstrom.RP18238"
+    ],
+    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23350"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23351"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23352"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23353"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23354"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23355"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23356"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23357"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23426"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23427"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23350",
+     "helstrom.RP23351"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23352",
+     "helstrom.RP23353"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23354",
+     "helstrom.RP23355"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23355",
+     "helstrom.RP23426"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23356",
+     "helstrom.RP23357"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23356",
+     "helstrom.RP23427"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23426",
+     "helstrom.RP23427"
+    ],
+    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RPSGE1001",
+     "helstrom.RPSGE1003"
+    ],
+    "why": "The gate huts: each 003 is the planks closing the mud hut shell's own doorway behind the inner door, so it stands inside the shell's outline by design. The arrival stills from each door show the doorway closed and the floor clear."
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "south-gate"
+    ],
+    "why": "the Hist is hidden from the south gate's stations by the world's own trees beyond the gate; accepted for this landing only by the lead's ruling, owed as fault F050 (a local clear of the view corridor)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "xanmeer-gate"
+    ],
+    "why": "the Xanmeer is hidden from its gate's stations by the world's own trees beyond the gate, the lamp post moved out of the line; accepted for this landing only by the lead's ruling, owed as fault F050"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "east-causeway"
+    ],
+    "why": "the Watch, the causeway's gatehouse, frames the causeway and hides the Hist at the first view until the walker passes it; accepted for this landing only by the lead's ruling, owed as fault F050 (check the Hist is seen within ten steps past the Watch)"
    }
   ],
   "accepted_faults": [
@@ -2925,7 +4518,76 @@
   "agent-20261203T081527",
   "agent-20261203T083644",
   "agent-20261203T085241",
-  "agent-20261203T104012"
+  "agent-20261203T100606",
+  "agent-20261203T104012",
+  "agent-20261203T112634",
+  "agent-20261203T122923",
+  "agent-20261203T122957",
+  "agent-20261203T123935",
+  "agent-20261203T125256",
+  "agent-20261203T132059",
+  "agent-20261203T133605",
+  "agent-20261203T141144",
+  "agent-20261203T142132",
+  "agent-20261203T142521",
+  "agent-20261203T142719",
+  "agent-20261203T145906",
+  "agent-20261203T145958",
+  "agent-20261203T151128",
+  "agent-20261203T151232",
+  "agent-20261203T151350",
+  "agent-20261203T151547",
+  "agent-20261203T152426",
+  "agent-20261203T152958",
+  "agent-20261203T162031",
+  "agent-20261203T163125",
+  "agent-20261203T165402",
+  "agent-20261203T165424",
+  "agent-20261203T170528",
+  "agent-20261203T170851",
+  "agent-20261203T171234",
+  "agent-20261203T171354",
+  "agent-20261203T171537",
+  "agent-20261203T171831",
+  "agent-20261203T172612",
+  "agent-20261203T172623",
+  "agent-20261203T173203",
+  "agent-20261203T174257",
+  "agent-20261203T174410",
+  "agent-20261203T174716",
+  "agent-20261203T174924",
+  "agent-20261203T175359",
+  "agent-20261203T175535",
+  "agent-20261203T180812",
+  "agent-20261203T182213",
+  "agent-20261203T182235",
+  "agent-20261203T183259",
+  "agent-20261203T183532",
+  "agent-20261203T185607",
+  "agent-20261203T185947",
+  "agent-20261203T190100",
+  "agent-20261203T190204",
+  "agent-20261203T190850",
+  "agent-20261203T193547",
+  "agent-20261203T200442",
+  "agent-20261203T200514",
+  "agent-20261203T200645",
+  "agent-20261203T214003",
+  "agent-20261203T214013",
+  "agent-20261203T214022",
+  "agent-20261203T214030",
+  "agent-20261203T214036",
+  "agent-20261203T214121",
+  "agent-20261203T214715",
+  "agent-20261203T215425",
+  "agent-20261203T215432",
+  "agent-20261203T215702",
+  "agent-20261203T220923",
+  "agent-20261203T220936",
+  "agent-20261203T220942",
+  "agent-20261203T225205",
+  "agent-20261203T233414",
+  "agent-20261203T233629"
  ],
  "wholesale": {
   "offset": 180.0,

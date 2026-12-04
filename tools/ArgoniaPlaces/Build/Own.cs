@@ -68,7 +68,7 @@ static class Own
                 {
                     EditorID = r.GetProperty("edid").GetString(),
                     Name = r.GetProperty("name").GetString(),
-                    Model = new Model { File = r.GetProperty("model").GetString()!.Replace('/', '\\').Replace("meshes\\", "") },
+                    Model = new Model { File = MeshRel(r.GetProperty("model").GetString()!) },
                     ObjectBounds = new ObjectBounds { First = new P3Int16(b[0], b[1], b[2]), Second = new P3Int16(b[3], b[4], b[5]) },
                 };
                 if (r.TryGetProperty("swaps", out var asw)) ma.Model = Swap(ma.Model, asw);
@@ -81,7 +81,7 @@ static class Own
                 var ms = new Static(fk, C.Rel)
                 {
                     EditorID = r.GetProperty("edid").GetString(),
-                    Model = new Model { File = r.GetProperty("model").GetString()!.Replace('/', '\\').Replace("meshes\\", "") },
+                    Model = new Model { File = MeshRel(r.GetProperty("model").GetString()!) },
                     ObjectBounds = new ObjectBounds { First = new P3Int16(b[0], b[1], b[2]), Second = new P3Int16(b[3], b[4], b[5]) },
                 };
                 if (r.TryGetProperty("swaps", out var msw)) ms.Model = Swap(ms.Model, msw);   // a faction's banner: the cloth shape's texture ours
@@ -181,13 +181,21 @@ static class Own
         return model;
     }
 
+    /// A model path as a record names it: only a leading "meshes\" is dropped, so a folder such as "gv_meshes\" inside
+    /// the path (the woven disc's still copy, argonia\still\gv_meshes\...) keeps its name.
+    public static string MeshRel(string p)
+    {
+        var q = p.Replace('/', '\\');
+        return q.StartsWith("meshes\\", StringComparison.OrdinalIgnoreCase) ? q["meshes\\".Length..] : q;
+    }
+
     /// Our furniture: the source's record under our key and editor id, its model's alternate textures swapped, or its
     /// model another with the same markers (the hammock bed: vanilla's invisible lie-down marker).
     public static Furniture MakeFurniture(IFurnitureGetter src, FormKey fk, string edid, JsonElement? swaps, string? modelFile = null)
     {
         var f = (Furniture)src.Duplicate(fk);
         f.EditorID = edid;
-        if (modelFile != null) f.Model = new Model { File = modelFile.Replace('/', '\\').Replace("meshes\\", "") };
+        if (modelFile != null) f.Model = new Model { File = MeshRel(modelFile) };
         if (swaps is { } sw) f.Model = Swap(f.Model, sw);
         return f;
     }

@@ -1,0 +1,9 @@
+{
+ "space_id": "HR36RaftwrightsTower",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothShipwrightInt",
+ "name": "The Raftwrights' Tower",
+ "door_from": "helstrom.9TYZ8CS88C0JHGPEF4SJDRJJCS",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}

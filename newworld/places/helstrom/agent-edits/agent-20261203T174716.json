@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261203T174716",
+ "place_id": "helstrom",
+ "name": "porch and lean-to raised with their house",
+ "at": "2026-12-03T17:47:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK797PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75717.0,
+     55538.0,
+     315.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75787.0,
+     55538.0,
+     375.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T17:47:16Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK792PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75260.0,
+     55214.0,
+     300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75260.0,
+     55214.0,
+     358.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T17:47:16Z"
+  }
+ ]
+}

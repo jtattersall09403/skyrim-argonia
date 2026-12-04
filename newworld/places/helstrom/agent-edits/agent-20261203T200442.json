@@ -1,0 +1,208 @@
+{
+ "save_id": "agent-20261203T200442",
+ "place_id": "helstrom",
+ "name": "two shut houses by the water made an open boat house and an open fish-drying shed (design)",
+ "at": "2026-12-03T20:04:42Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR09",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR09",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -87122.38,
+     78289.03,
+     9.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12361
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T20:04:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4",
+    "base": "Black Marsh.esm:1CE8D6",
+    "kind": "building",
+    "pos": [
+     -87107.328,
+     78396.741,
+     110.782
+    ],
+    "rot": [
+     0,
+     0,
+     11.11918
+    ],
+    "scale": 0.8301,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE933",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b24"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T20:04:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.N87NY0E4YS74BKPDPCXF6RYJTE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.N87NY0E4YS74BKPDPCXF6RYJTE",
+    "base": "Black Marsh.esm:1CE8D5",
+    "kind": "building",
+    "pos": [
+     -87070.384,
+     78658.826,
+     106.419
+    ],
+    "rot": [
+     0,
+     0,
+     8.03599
+    ],
+    "scale": 0.8893,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE932",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b24"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T20:04:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR11",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR11",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -86212.6,
+     60581.83,
+     28.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.FYBWE5666G7NAJDCAN5B2X7K1R: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T20:04:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
+    "base": "Black Marsh.esm:1CE8D6",
+    "kind": "building",
+    "pos": [
+     -86103.9,
+     60585.3,
+     130.118
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8301,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE8E4",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b05"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T20:04:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.925JEW6YPFZD80MAYWMV4TBPDE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.925JEW6YPFZD80MAYWMV4TBPDE",
+    "base": "Black Marsh.esm:1CE8D5",
+    "kind": "building",
+    "pos": [
+     -85839.348,
+     60593.458,
+     125.754
+    ],
+    "rot": [
+     0,
+     0,
+     9.43599
+    ],
+    "scale": 0.8893,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE8E5",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b05"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T20:04:42Z"
+  }
+ ]
+}

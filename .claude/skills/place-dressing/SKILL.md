@@ -318,6 +318,37 @@ only as the household needs, judged by eye against Skyrim's comparable rooms, ne
 we lack out of others (chairs bled through a wall to make a shelf, a heap of small rocks for a stair): take another
 held piece that does the job, or name the gap to the lead.
 
+## Walls of one colour
+
+No wall, floor or ceiling a player sees is one plain colour, and one plain board laid over every wall is one plain
+colour too. The cheapest cure is the plan: before carrying, take the candidate plan with the least glaze and stone
+that suits the household (`place-rooms`, The plan); a room that needs no facing is an hour's work, a faced one
+two to three. A carried plan whose shell has glazed plaster (`interiors <place> surfaces --space <room> --planes`
+lists every glazed wall plane: which way it faces, where it stands, its extent and area) has each field faced so
+that no open glaze wider than a hand shows from anywhere a player stands, and faced as a builder frames a wall:
+
+- **The frame.** A post at each corner and at each panel's end, and a horizontal rail along every join between
+  rows of facing (Murkmire's cypress beams and platform pillars), so the seam is covered by the rail, never hidden
+  by sinking rows. The rail and posts make a wall read as built and are where things hang.
+- **Below the rail**, boards as a dado.
+- **Above the rail**, by the household's trade, and no two walls of a room alike: woven reed and mat panels for a
+  healer; hides and feather strings for a hide or feather trader; carved and half-finished boards, hides stretched to
+  dry, tool racks and a woven mat for carvers; cloth and loom hangings for weavers; nets for a net loft; a wall left
+  as reed or daub. A side room or alcove takes a facing other than its hall's. The plain board is used least where
+  the eye lands first from the door.
+- **Breaks.** Inside one wall, break a long run where the household would: shelves with bowls and jars, hung strings
+  of fish, peppers and herbs, a net, a hide, a banner, each hung from a peg, the rail or a post.
+
+A woven reed or mat facing shows the glaze through its weave, so it hangs over boards, never straight on the glaze.
+Murkmire's plank walls are one flat face a few units off their origin: measure the face against the wall's plane,
+so it stands in front of the glaze, never in it or behind it. Then `interiors <place> surfaces --space <room> --open
+[--session]` lists every patch of glaze still seen (nothing within a hand in front of it): its side, where it stands,
+its extent and area. Cover each patch a player can reach with a look: a door's reveals with a frame, the strip
+under a ceiling with a beam, a field over an opening with boards.
+
+Each facing piece stands upright a hand off the wall on its glazed side, clear of every door and doorway, then is
+looked at from the door and the room's far corners.
+
 ## Point sounds
 
 The place record (`look`, `economy`) and its people's stations say where the place is heard. Lay Skyrim's own sound markers there

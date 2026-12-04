@@ -1,0 +1,682 @@
+{
+ "save_id": "agent-20261203T141144",
+ "place_id": "helstrom",
+ "name": "the Causeway Watch tower lived in",
+ "at": "2026-12-03T14:11:44Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK052PLACE",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "static",
+    "pos": [
+     -66166.0,
+     73203.0,
+     540.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65806
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: the Sisei-Xul's banner hung on the watch tower's drum, toward the causeway",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK053PLACE",
+    "base": "Skyrim.esm:04F8F6",
+    "kind": "clutter",
+    "pos": [
+     -66186.0,
+     73547.0,
+     144.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: a timber prop against the drum",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK054PLACE",
+    "base": "Skyrim.esm:04F8F6",
+    "kind": "clutter",
+    "pos": [
+     -66188.0,
+     73011.0,
+     144.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.14872
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: a timber prop against the drum",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK055PLACE",
+    "base": "Skyrim.esm:04F8F7",
+    "kind": "clutter",
+    "pos": [
+     -66358.0,
+     72843.0,
+     155.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: a timber prop against the drum",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK056PLACE",
+    "base": "CampNewZainab.esp:000032",
+    "kind": "furniture",
+    "pos": [
+     -66151.0,
+     72866.0,
+     148.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.18166
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: a hide stretched on its rack against the drum: the watch's own catch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK057PLACE",
+    "base": "Skyrim.esm:08AF5B",
+    "kind": "activator",
+    "pos": [
+     -66424.0,
+     73728.0,
+     152.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66519
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: the watch's spear rack against the drum by the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK058PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -66530.0,
+     73774.0,
+     158.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: the watch's water jar by the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK059PLACE",
+    "base": "ArgoniaOwn.esp:00C00A",
+    "kind": "clutter",
+    "pos": [
+     -66062.0,
+     73079.0,
+     137.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: a coil of rope at the drum's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK060PLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -66973.0,
+     73723.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.61799
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: the watch's bench against the drum by the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK061PLACE",
+    "base": "Black Marsh North.esp:0377FB",
+    "kind": "plant",
+    "pos": [
+     -66263.0,
+     73616.0,
+     149.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10865
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: ferns at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK062PLACE",
+    "base": "Black Marsh North.esp:0377FB",
+    "kind": "plant",
+    "pos": [
+     -66128.0,
+     73351.0,
+     141.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: ferns at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK063PLACE",
+    "base": "Black Marsh North.esp:0377FB",
+    "kind": "plant",
+    "pos": [
+     -66447.0,
+     72812.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75959
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: ferns at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK064PLACE",
+    "base": "Black Marsh North.esp:0377FB",
+    "kind": "plant",
+    "pos": [
+     -66657.0,
+     72759.0,
+     157.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.53073
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: ferns at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK065PLACE",
+    "base": "Black Marsh North.esp:0377FB",
+    "kind": "plant",
+    "pos": [
+     -66971.0,
+     72781.0,
+     152.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: ferns at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK097PLACE",
+    "base": "Black Marsh North.esp:0377FB",
+    "kind": "plant",
+    "pos": [
+     -67242.0,
+     73053.0,
+     157.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: ferns at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK098PLACE",
+    "base": "Black Marsh North.esp:0377FB",
+    "kind": "plant",
+    "pos": [
+     -67220.0,
+     73439.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01426
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: ferns at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK099PLACE",
+    "base": "King of the Murkmire.esp:02FE20",
+    "kind": "groundcover",
+    "pos": [
+     -66167.0,
+     73444.0,
+     143.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: reeds at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK100PLACE",
+    "base": "King of the Murkmire.esp:02FE20",
+    "kind": "groundcover",
+    "pos": [
+     -66150.0,
+     73153.0,
+     142.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: reeds at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK101PLACE",
+    "base": "King of the Murkmire.esp:02FE20",
+    "kind": "groundcover",
+    "pos": [
+     -66532.0,
+     72789.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: reeds at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK102PLACE",
+    "base": "King of the Murkmire.esp:02FE20",
+    "kind": "groundcover",
+    "pos": [
+     -66876.0,
+     72766.0,
+     152.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: reeds at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-03T14:11:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK103PLACE",
+    "base": "King of the Murkmire.esp:02FE20",
+    "kind": "groundcover",
+    "pos": [
+     -67157.0,
+     73514.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch tower lived in: reeds at the drum's wet foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-03T14:11:44Z"
+  }
+ ]
+}

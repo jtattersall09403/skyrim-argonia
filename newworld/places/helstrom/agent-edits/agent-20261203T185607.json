@@ -1,0 +1,291 @@
+{
+ "save_id": "agent-20261203T185607",
+ "place_id": "helstrom",
+ "name": "D8X0PW raised; two door yards levelled",
+ "at": "2026-12-03T18:56:07Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.D8X0PWVN07P1D63QGTZ1C7CRMH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73726.347,
+     64026.112,
+     220.206
+    ],
+    "rot": [
+     0,
+     0,
+     10.03599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73726.347,
+     64026.112,
+     290.206
+    ],
+    "rot": [
+     0,
+     0,
+     10.03599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T18:56:07Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5JNKD6HMXK9XW2R38QV1RJQ9N2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73949.283,
+     64168.764,
+     224.564
+    ],
+    "rot": [
+     0,
+     0,
+     6.83599
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73949.283,
+     64168.764,
+     294.564
+    ],
+    "rot": [
+     0,
+     0,
+     6.83599
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T18:56:07Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.8EZ5SNQWGX7N0ECPQB2ED2H9G6",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73953.552,
+     64177.669,
+     126.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5528
+    ],
+    "scale": 0.7708,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.5JNKD6HMXK9XW2R38QV1RJQ9N2",
+     "dz": -98.244
+    }
+   },
+   "after": {
+    "pos": [
+     -73953.552,
+     64177.669,
+     196.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5528
+    ],
+    "scale": 0.7708,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.5JNKD6HMXK9XW2R38QV1RJQ9N2",
+     "dz": -28.244
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T18:56:07Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -20,
+    17
+   ],
+   "verts": [
+    [
+     4,
+     16,
+     8.4,
+     8.9
+    ],
+    [
+     4,
+     17,
+     8.2,
+     10.2
+    ],
+    [
+     5,
+     16,
+     42.0,
+     12.0
+    ],
+    [
+     5,
+     17,
+     43.4,
+     12.0
+    ],
+    [
+     5,
+     18,
+     43.5,
+     15.2
+    ],
+    [
+     6,
+     16,
+     94.3,
+     12.0
+    ],
+    [
+     6,
+     17,
+     100.7,
+     12.0
+    ],
+    [
+     6,
+     18,
+     98.5,
+     22.8
+    ],
+    [
+     7,
+     16,
+     137.2,
+     125.5
+    ],
+    [
+     7,
+     17,
+     143.5,
+     87.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground at the big house's door (629VJP) brought down to its sill, where it ran up into the doorway",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T18:56:07Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    17
+   ],
+   "verts": [
+    [
+     19,
+     4,
+     -16.0,
+     -15.9
+    ],
+    [
+     20,
+     3,
+     -16.0,
+     -14.1
+    ],
+    [
+     20,
+     4,
+     -16.0,
+     -14.0
+    ],
+    [
+     20,
+     5,
+     -8.0,
+     -6.3
+    ],
+    [
+     21,
+     3,
+     -16.0,
+     -14.0
+    ],
+    [
+     21,
+     4,
+     -8.0,
+     -6.0
+    ],
+    [
+     21,
+     5,
+     -8.0,
+     -6.0
+    ],
+    [
+     22,
+     3,
+     -16.0,
+     -15.2
+    ],
+    [
+     22,
+     4,
+     -8.0,
+     -6.1
+    ],
+    [
+     22,
+     5,
+     -8.0,
+     -7.5
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground at the house's double door (7EZB67) brought level with its sill, where it sloped across the door",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T18:56:07Z"
+  }
+ ]
+}

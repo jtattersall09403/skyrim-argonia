@@ -1,0 +1,50 @@
+{
+ "save_id": "agent-20261203T190100",
+ "place_id": "helstrom",
+ "name": "the trodden way widened",
+ "at": "2026-12-03T19:01:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0020",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the trodden way to GRGXT3's door from its street, where the ferns grew over the doorway",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 280.0,
+    "softness": 0.4,
+    "points": [
+     [
+      -85600.0,
+      76870.0,
+      1.0
+     ],
+     [
+      -85800.0,
+      76790.0,
+      1.0
+     ],
+     [
+      -86000.0,
+      76710.0,
+      1.0
+     ],
+     [
+      -86200.0,
+      76640.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the trodden way to GRGXT3's door from its street, where the ferns grew over the doorway",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T19:01:00Z"
+  }
+ ]
+}

@@ -1,29 +1,34 @@
 # Helstrom: state (current truth)
 
-- Place: the Root-Folk's capital. Source: BMV Helstrom, carried whole. Plan of the city: streets.md. Owner walk
-  2026-12-02 (#118); branch worktree-agent-a27dd905b93ea3da7.
-
-## Done (committed on the branch, #118)
-- Earlier rounds: door scale, shut doors, stone swap, banners, skull, arrival at the South Gate, beds (git log).
-- South Gate (owner, 2026-12-03: keep the stockade, a better arch): the arch is a root of the Hist over the road
-  (SOUTHGATEROOT, HistRoot05 at 1.3), the road's whole width under it. Palisade runs W1/W2 end in the great rock,
-  E1/E2 against a second root breaking from the ground (SOUTHGATEROOTEAST). Banners, braziers, lamps, totems; the
-  mat-keepers' stall with its sign inside. approaches.json names the wall and a note for talk and scenes.
-- The world's dead Hist glands at the gate switched off; the cypress crowding the 60 m view cleared.
-- Every way in marked by totems, banners and lamps (totems added at the Landing and the root landing).
-- Rulings (rulings.jsonl): Markarth's dockside bridges accepted (timber; stone footings under the ground); the
-  wall row carries the owner's later word on the South Gate.
-- People: 12 recast off creature and hostile bases; 49 scenes' speakers meet at their spots; life check clean.
-
-## Last checks (tip 5675d2c3e)
-- Fast draft check PASS (with the rulings check); approach: every way in holds; townplan holds.
-- The built check runs in the integration lane on 5675d2c3e.
-
-## Next
-- Retake the five strips once the renderer draws the game's grass.
-
+- The Root-Folk's capital, BMV Helstrom carried whole, built as a city to docs/design/places/helstrom-city.md (#118).
+  Branch worktree-agent-a27dd905b93ea3da7. Rooms of mine prefixed HR; the interiors lane (lane/helstrom-interiors)
+  owns every room file: never commit one (reset strays from HEAD); merge its branch before any `draft add`.
+## Done (2026-12-03, walk two answered)
+- Doors: small round arches carry the Cipactli hut door 029DC6 (hut frame (-131,2)*s, dz -122*s); the five gate and
+  causeway homes (square doorways) and the big arches carry the Murkmire plank door 093D0D; no Nordic barrow door left
+  but 1TS7A5V3 (the Market Cave's double arch). Door rows keep their ids (id_base).
+- Arrivals: entering faces down the room (Offering, Feather Exchange, Council, Carvers' Hall 1.69, Stew Pot 4.712);
+  leaving faces away from the door, for every room, by the build (pair_doors; test).
+- Design doc: the shut houses and gate homes settled with households (helstrom-city.md, "The shut houses").
+  Removed: SHUTDOOR01, 04, 18 (with 8CFQEX). Open sheds: boat house LOOK803 (awning 1.4, ALPABoat02, nets) at the
+  NW water; fish-drying shed LOOK807 (racks, basket) at the SW water; Jeelixus, Taxeel-Wan, Hazeeka, Xeeko-Dul work
+  there by day. Opaxi works at the Offering House.
+- Reeds in game are the land's grass: every street and path is painted bare 2 m past its edge, every door yard and
+  step, the sheds' floors (mud track 000969; verge 00096D in three six-texture quadrants). Studio grass now honours
+  paint (paint_rule.paintLeadAt); build names a full quadrant's textures.
+- Woven trade discs fall in game: WallHanging01.nif has a moving clutter body. A tool lane owns it; leave them hung.
+## Checks
+- build helstrom --plan: 0 problems (after the sheds). Scoped gate passed at the build fix.
+## Next (lead's order)
+- Sheds: commit; then the signs pass: every shop, hall and food seller its sign (not the disc) and one thing of
+  its trade at the door; the Stew Pot the most welcoming door; windows: per building the openings shown from the
+  street, add one where a dwelling front is blank, a table (building, wall, opening) for the room agent.
+- Walk-two faults: the gate mouth frame (408), causeway house with no body (441) and the two same fronts, watch
+  tower's way up, bend at 418, banners (slab with hole), item 8's smaller list; cell names (Wilderness): report only.
+- The five homes 05, 06, 10, 14, 19: room blocks from the room agent, then homes and beds of the movers.
+- Root-Talk House re-site; tower trim ring; orange ground up the South Gate road.
 ## Decisions
-- The Sisei-Xul banner stands for the city's assembly; the Archwardens are not used.
-- The living Hist gland is not used at the gate: it draws as a glowing sac the height of a house.
-- The outskirts camp and the ruined arch stand outside the gates by design.
-- The lodge is the moored ship (its door is on the deck); its sign stands on the pier at the gangway.
+- The Sisei-Xul banner stands for the assembly; the lodge is the moored ship; the outskirts camp stands outside.
+- Dome mud: alpha-free textures only; drum desertcracked02, foot marshmud01.
+- The place's true ground is the bundle with land.jsonl applied.
+- Households moved are grown brothers and sisters only (no partner, head or youngest), checked against people.md.

@@ -46,3 +46,23 @@ def test_a_mangled_path_or_a_missing_set_is_named(tmp_path):
     assert len(got) == 1 and "TX01" in got[0] and "gv_argonianresources" in got[0]
     empty = plugin(tmp_path, [])
     assert C.own_texture_paths(OWN, empty) == ["texture set DiscFace_P: not in the plugin"]
+
+
+def stat_plugin(tmp_path, model: str):
+    rec = record("STAT", 0x900, sub("EDID", "Disc_P") + sub("MODL", model))
+    grup = b"GRUP" + struct.pack("<I", 24 + len(rec)) + b"STAT" + struct.pack("<iII", 0, 0, 0) + rec
+    head = record("TES4", 0, sub("MAST", "Skyrim.esm") + struct.pack("<4sH", b"DATA", 8) + b"\0" * 8)
+    p = tmp_path / "S.esp"
+    p.write_bytes(head + grup)
+    return p
+
+
+DISC = [{"kind": "modelstatic", "edid": "Disc_P", "model": "argonia/still/gv_meshes/argoniannest/wallhanging01.nif"}]
+
+
+def test_a_model_keeps_a_meshes_folder_inside_its_path(tmp_path):
+    """The woven disc's still copy lives under argonia\\still\\gv_meshes\\: only a leading meshes\\ is dropped."""
+    assert C.mesh_rel("meshes/argonia/still/gv_meshes/x.nif") == "argonia\\still\\gv_meshes\\x.nif"
+    assert C.own_model_paths(DISC, stat_plugin(tmp_path, "argonia\\still\\gv_meshes\\argoniannest\\wallhanging01.nif")) == []
+    got = C.own_model_paths(DISC, stat_plugin(tmp_path, "argonia\\still\\gv_argoniannest\\wallhanging01.nif"))
+    assert len(got) == 1 and "gv_argoniannest" in got[0]

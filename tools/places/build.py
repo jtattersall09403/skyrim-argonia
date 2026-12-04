@@ -714,10 +714,15 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             rest = sorted(tot, key=lambda k: -tot[k])
             keep = list(dict.fromkeys(corners + mine + rest))[:tx.MAXL]
             gone = [k for k in tot if k not in keep]
-            lost = [k for k in gone if k in paint_keys and float(w[k].max()) > 0.25]
+            # lost: a texture brushed in this quadrant and dropped here (the world's own texture under the paint,
+            # though brushed in another cell, is the world's to drop like any path's)
+            brushed = (painted.get(c) or (None, {}))[1]
+            lost = [k for k in gone if k in brushed
+                    and float(brushed[k][y0:y0 + 17, x0:x0 + 17].max()) > 0.25]
             if lost:
+                held = ", ".join(f"{k} {tot[k] / 289:.2f}" for k in keep)
                 problem(f"paint: cell {c} quadrant {q} cannot keep painted {', '.join(lost)} (six land textures a "
-                        "quadrant): paint fewer textures there")
+                        f"quadrant; it keeps {held}, by mean weight): paint fewer textures there")
             quads[gq] = {"cell": c, "quadrant": q, "w": w, "keep": keep, "gone": set(gone), "paths": sorted(cur["paths"]),
                          "dropped": float(np.max(sum(w[k] for k in gone))) if gone else 0.0}
     # a quadrant that could not keep a texture: its neighbours are repainted too (with what the world paints there),
@@ -921,7 +926,9 @@ def source_cell(plugin: str, cell: str, tmp: Path) -> dict | None:
         tool("source", plugin, cell, str(tmp))
         got = json.loads(tmp.read_text())
         tmp.unlink()
-    except SystemExit:
+    except SystemExit as e:
+        if "no interior cell" not in str(e):
+            raise  # the reader failed (killed, out of memory, a lock): never kept as "the plugin holds no such cell"
         got = {}
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.with_suffix(".tmp").write_text(json.dumps(got))
@@ -1127,7 +1134,8 @@ def pair_doors(S: dict) -> list[str]:
     door.to_pos / to_rot when the place files give it (beside the partner, in the partner's space); else at
     `marker_by` (the source's marker carried to our door, or in front of the partner). Where the partner has its own
     door.arrival (kept on the deck or ground it opens onto by the drafting and the hands), that is where one stands:
-    a stale to_pos never puts the door's navmesh triangle on a roof."""
+    a stale to_pos never puts the door's navmesh triangle on a roof. Coming out into the world one faces away from
+    the door one came through, into the street, as Skyrim's doors do."""
     by_id = S["by_id"]
     by_src = {(r["space"], r.get("src")): r for r in S["refs"] if r.get("src")}
     notes, pairs = [], []
@@ -1151,6 +1159,9 @@ def pair_doors(S: dict) -> list[str]:
             arr = (y.get("door") or {}).get("arrival")
             if arr is not None and len(arr) >= 3:   # the door one comes out of holds where one stands: it wins
                 at = {**at, "pos": [float(v) for v in arr[:3]]}
+                dx, dy = arr[0] - y["pos"][0], arr[1] - y["pos"][1]
+                if y["space"] == "exterior" and math.hypot(dx, dy) > 1:   # out of a house: a step out, facing away
+                    at["rot"] = [0.0, 0.0, round(math.atan2(dx, dy) % (2 * math.pi), 5)]
             x["teleport"] = {"to": y["fk"], **at}
             x["persistent"] = True
             paired.add(x["fk"])

@@ -492,6 +492,7 @@ class Studio {
   makeGrass(side, origin, terrain, refs) {
     const g = new GrassLayer(origin, {
       terrain, blocked: (x, y) => side === this.ours && this.underPath({ pos: [x, y] }),
+      paint: () => (side === this.ours ? this.paintTool?.rows() || [] : []),
       // no grass inside a building's walls nor up through the middle of a rock (a rock's footprint taken at half its
       // reach, so blades still stand round its foot, as in game)
       buildings: () => refs().filter((r) => r.kind === 'building' || r.kind === 'rock').map((r) => {

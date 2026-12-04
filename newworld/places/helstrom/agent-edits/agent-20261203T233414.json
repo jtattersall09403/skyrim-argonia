@@ -1,0 +1,565 @@
+{
+ "save_id": "agent-20261203T233414",
+ "place_id": "helstrom",
+ "name": "settled: CarversHall",
+ "at": "2026-12-03T23:34:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "King of the Murkmire.esp:7682FC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7626.12,
+     -5200.192,
+     5703.508
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7600.66,
+     -5225.652,
+     5703.588
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "King of the Murkmire.esp:768346",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7495.044,
+     -5477.716,
+     5678.328
+    ],
+    "rot": [
+     0,
+     0,
+     1.6
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7499.044,
+     -5477.716,
+     5679.058
+    ],
+    "rot": [
+     0,
+     0,
+     1.6
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23051",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7150.0,
+     -5400.0,
+     5679.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7157.85,
+     -5398.44,
+     5678.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23104",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7150.0,
+     -5590.0,
+     5791.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7150.0,
+     -5590.0,
+     5744.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23107",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7500.0,
+     -5187.0,
+     5830.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7504.0,
+     -5187.0,
+     5830.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23110",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7180.0,
+     -5300.0,
+     5743.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7180.0,
+     -5300.0,
+     5742.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23112",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7310.0,
+     -5454.0,
+     5707.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7310.0,
+     -5454.0,
+     5705.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23115",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7470.0,
+     -5187.0,
+     5786.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7474.0,
+     -5187.0,
+     5784.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23116",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7520.0,
+     -5187.0,
+     5786.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7520.0,
+     -5187.0,
+     5784.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23190",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7316.0,
+     -5640.0,
+     5752.0
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7316.0,
+     -5640.0,
+     5749.85
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23192",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7330.0,
+     -5575.0,
+     5743.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7330.0,
+     -5575.0,
+     5743.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23458",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7060.0,
+     -5440.0,
+     5679.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.2
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7060.0,
+     -5440.0,
+     5677.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.2
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23460",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7120.0,
+     -5335.0,
+     5680.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.3
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7120.0,
+     -5335.0,
+     5679.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.3
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-03T23:34:14Z"
+  }
+ ]
+}

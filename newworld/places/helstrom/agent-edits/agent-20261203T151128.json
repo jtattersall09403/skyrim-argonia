@@ -1,0 +1,447 @@
+{
+ "save_id": "agent-20261203T151128",
+ "place_id": "helstrom",
+ "name": "south gate terrace lamps",
+ "at": "2026-12-03T15:11:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0003",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the South Gate's yard: the ground inside the gate trodden bare, so the first view inside opens on the quarter and not on a wall of reeds",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 300.0,
+    "softness": 0.5,
+    "polygon": [
+     [
+      -76700.0,
+      54750.0
+     ],
+     [
+      -75500.0,
+      54750.0
+     ],
+     [
+      -75350.0,
+      56300.0
+     ],
+     [
+      -75700.0,
+      57100.0
+     ],
+     [
+      -76600.0,
+      57100.0
+     ],
+     [
+      -76900.0,
+      56300.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the South Gate's yard: the ground inside the gate trodden bare, so the first view inside opens on the quarter and not on a wall of reeds",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7010000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76330.39,
+     56300.9,
+     322.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76330.39,
+     56300.9,
+     397.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7020000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76344.48,
+     56299.79,
+     456.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76344.48,
+     56299.79,
+     531.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7030000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76356.59,
+     56298.94,
+     455.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76356.59,
+     56298.94,
+     530.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7040000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76348.61,
+     56249.1,
+     462.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76348.61,
+     56249.1,
+     537.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7050000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76355.62,
+     56349.4,
+     462.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76355.62,
+     56349.4,
+     537.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7360000",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -76519.8,
+     56560.5,
+     321.343
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp up the terrace inside the South Gate, leading the eye from the gate to the Gate quarter's houses",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7370000",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -76438.8,
+     56563.8,
+     468.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a lamp up the terrace inside the South Gate, leading the eye from the gate to the Gate quarter's houses",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7380000",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -76425.2,
+     56549.3,
+     400.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a lamp up the terrace inside the South Gate, leading the eye from the gate to the Gate quarter's houses",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7390000",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -76759.8,
+     57050.5,
+     340.432
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a lamp up the terrace inside the South Gate, leading the eye from the gate to the Gate quarter's houses",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7400000",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -76678.8,
+     57053.8,
+     468.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a lamp up the terrace inside the South Gate, leading the eye from the gate to the Gate quarter's houses",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T15:11:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7410000",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -76665.2,
+     57039.3,
+     400.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.53037
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a lamp up the terrace inside the South Gate, leading the eye from the gate to the Gate quarter's houses",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-03T15:11:28Z"
+  }
+ ]
+}

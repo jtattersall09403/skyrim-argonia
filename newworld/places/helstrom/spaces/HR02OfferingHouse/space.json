@@ -1,0 +1,9 @@
+{
+ "space_id": "HR02OfferingHouse",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothBakeryInt",
+ "name": "The Offering House",
+ "door_from": "helstrom.1Z5V73MWGV0Y3KDG5R2WM6QV5S",
+ "parent": "exterior",
+ "room": "King of the Murkmire.esp:2F015D",
+ "added": true
+}

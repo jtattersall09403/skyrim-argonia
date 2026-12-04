@@ -93,7 +93,12 @@ furniture on the same spots).
    walks through, `kit walk` one island). A building no shell fits is named to the lead as a made shell owed. A
    non-Argonian building (an Imperial fort, a Dunmer tower, a ship) takes a carried room of its own people. Choose before furnishing,
    one home for each household by who lives there (trade, wealth, size) and the building outside, the reason written
-   in the place's notes; `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the
+   in the place's notes. Read every candidate's surfaces first: `python -m tools.places interiors <place> surfaces
+   --plan <source_id>/<cell> ... [--planes]` gives each plan's share of stone and of plain glaze (the ceramic
+   plaster, one flat colour) from its real triangles, and with `--planes` every glazed wall plane. A stone shell
+   is no Argonian home (only the Xanmeer is stone); prefer the plan with no glaze, and a glazed plan once carried
+   has every glazed field faced (`place-dressing`, Walls of one colour), its planes read from `surfaces --space
+   <room> --planes`; `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the
    choice out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes
    an agent's own furnishing out with the old plan, never an owner's; a room added by hand is re-housed behind its door outside, once that door is laid). A room a quest stands in keeps its plan. Choose a
    home that sleeps the whole household (its beds, doubles for two, and floor for a mat); a household moves whole and

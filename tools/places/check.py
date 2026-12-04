@@ -33,6 +33,7 @@ from tools.places import build as B
 from tools.places.people import TRAVEL_STOP
 
 SEAT_TOL = 8.0  # units: one VHGT step
+REPORT_MAX = 2000  # a check's findings kept in the shard's report: every one a fixer needs, not the first fifty
 XMARKER = "Skyrim.esm:00003B"   # the plain marker: an enable parent or a handle, walked to only when a package names it
 STOP_PLAN_TOL, STOP_Z_TOL = 96.0, 128.0  # a routine stop or arrival point is on navmesh within these
 STOP_LEVEL = 48.0   # a stop stands on mesh within this of its own height when any is within reach (a step)
@@ -588,6 +589,7 @@ def check_plugin(ctx) -> list[str]:
         bad.append(f"not mastered on {B.WORLD}: masters {d['masters']}")
     if ctx.get("esp"):
         bad += own_texture_paths(ctx["plan"].get("own") or [], ctx["esp"])
+        bad += own_model_paths(ctx["plan"].get("own") or [], ctx["esp"])
         from tools.places import room_music
         mine_rooms = {i.get("edid") for i in ctx["plan"].get("interiors") or []}
         bad += [f for f in room_music.faults(Path(ctx["esp"]).read_bytes()) if f.split(":", 1)[0] in mine_rooms]
@@ -619,6 +621,36 @@ def own_texture_paths(own: list[dict], esp) -> list[str]:
             exp = texture_rel(r[field]) if r.get(field) else None
             if (rec.zstr(sig) or None) != exp:
                 bad.append(f"texture set {edid}: {sig} is {rec.zstr(sig)!r}, the plan asked {exp!r}")
+    return bad
+
+
+def mesh_rel(p: str) -> str:
+    """A model's path as a record stores it: under meshes\\, the leading `meshes\\` dropped (only that one)."""
+    q = p.replace("/", "\\")
+    return q[len("meshes\\"):] if q.lower().startswith("meshes\\") else q
+
+
+MODEL_KINDS = {"modelstatic": "STAT", "modelactivator": "ACTI"}
+
+
+def own_model_paths(own: list[dict], esp) -> list[str]:
+    """Each static or activator of ours that the plan gives a model, read back from the built plugin: its model (MODL)
+    is the plan's path with only a leading `meshes\\` dropped, so a writer that mangles a path (a `meshes\\` inside a
+    folder's name, as gv_meshes) is caught at the build, never in the game."""
+    want = {r["edid"]: r for r in own if r.get("kind") in MODEL_KINDS and r.get("model")}
+    if not want:
+        return []
+    from tools.argonia_world.esm import Plugin
+    sigs = set(MODEL_KINDS.values())
+    pl = Plugin.read(esp, sigs)
+    got = {r.edid: r for s in sigs for r in pl.records(s) if r.edid in want}
+    bad = []
+    for edid, r in sorted(want.items()):
+        rec = got.get(edid)
+        if rec is None:
+            bad.append(f"{edid}: not in the plugin")
+        elif (rec.zstr("MODL") or "").lower() != mesh_rel(r["model"]).lower():
+            bad.append(f"{edid}: its model is {rec.zstr('MODL')!r}, the plan asked {mesh_rel(r['model'])!r}")
     return bad
 
 
@@ -1571,11 +1603,13 @@ def check_rulings(ctx) -> list[str]:
     rows = rulings.load(pdir.name, pdir.parent) if rows is None else rows
     if not any(r.get("rule") for r in rows):
         return []
+    from tools.places.own_bases import key_of_copy
     m = mine(ctx)
     pieces = []
     for r in m["refs"].values():
         row = m["rows"].get(r["fk"], {})
-        pieces.append({"id": row.get("id", r["fk"]), "base": row.get("base"), "model": r.get("model"),
+        base = key_of_copy(r.get("base_edid")) or row.get("base")   # a copy of ours is drawn with our key's swaps
+        pieces.append({"id": row.get("id", r["fk"]), "base": base, "model": r.get("model"),
                        "edid": r.get("base_edid"), "kind": row.get("kind"), "space": row.get("space") or "exterior"})
     return rulings.faults(rows, pieces, ctx.get("textures") or rulings.diffuse)
 
@@ -2300,7 +2334,7 @@ def check_one(a, place_id: str, shared: dict) -> int:
     esp_sha = hashlib.sha256((Path(a.out) / "plugin" / B.PLUGIN).read_bytes()).hexdigest()  # which build was checked
     report = {"place_id": a.place_id, "check_s": round(time.time() - t0, 1), "masters": ctx["dump"]["masters"], "counts": counts,
               "esp_sha256": esp_sha,
-              "results": {k: {"ok": not v, "failures": v[:50], "n": len(v), "accepted": ctx["accepted"].get(k, []),
+              "results": {k: {"ok": not v, "failures": v[:REPORT_MAX], "n": len(v), "accepted": ctx["accepted"].get(k, []),
                               "n_accepted": len(ctx["accepted"].get(k, []))} for k, v in res.items()},
               "notes": list(NOTES), "primitives": ctx.get("primitives"),
               "stamp": check_stamp(Path(a.places_dir) / a.place_id, Path(a.out) / "shards" / a.place_id)}

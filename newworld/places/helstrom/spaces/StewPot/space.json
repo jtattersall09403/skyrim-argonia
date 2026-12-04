@@ -1,0 +1,9 @@
+{
+ "space_id": "StewPot",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothTaverna",
+ "name": "The Stew Pot",
+ "door_from": "helstrom.RPOUTSTEWPOT",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}

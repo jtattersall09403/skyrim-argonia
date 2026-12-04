@@ -96,3 +96,10 @@ def test_the_seeded_files_parse_and_the_audit_passes():
         for r in rulings.read(p):
             assert r["id"] and r["words"] and r["source"]
     assert rulings.audit() == []
+
+
+def test_a_built_copy_of_ours_is_judged_by_our_key_and_its_swaps():
+    from tools.places import own_bases
+    k = own_bases.key_of_copy("ArgoniaMudDwelling_Helstrom")
+    assert k == own_bases.MUD_DWELLING
+    assert own_bases.key_of_copy("01arghousebig") is None

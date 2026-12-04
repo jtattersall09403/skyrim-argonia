@@ -1,0 +1,9 @@
+{
+ "space_id": "CarversHall",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothYusikAndYeisWorkshop",
+ "name": "The Carvers' Hall",
+ "door_from": "helstrom.RPOUTCARVERSHALL",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}

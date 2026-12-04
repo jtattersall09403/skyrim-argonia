@@ -1,0 +1,250 @@
+{
+ "save_id": "agent-20261203T145958",
+ "place_id": "helstrom",
+ "name": "lodge banner",
+ "at": "2026-12-03T14:59:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7010000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76330.39,
+     56300.9,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76330.39,
+     56300.9,
+     322.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T14:59:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7020000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76344.48,
+     56299.79,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76344.48,
+     56299.79,
+     456.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T14:59:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7030000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76356.59,
+     56298.94,
+     431.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76356.59,
+     56298.94,
+     455.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T14:59:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7040000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76348.61,
+     56249.1,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76348.61,
+     56249.1,
+     462.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T14:59:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7050000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76355.62,
+     56349.4,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76355.62,
+     56349.4,
+     462.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T14:59:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7030000",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -76356.59,
+     56298.94,
+     455.69
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the Pilgrims' Rest's lodge banner on a cypress pole at the Hist Road inside the South Gate, by the walk to the house",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D24A",
+    "pos": [
+     -76356.59,
+     56298.94,
+     455.69
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the Pilgrims' Rest's woven reed-mat lodge banner at the Hist Road inside the South Gate, by the walk to the house",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T14:59:58Z"
+  }
+ ]
+}

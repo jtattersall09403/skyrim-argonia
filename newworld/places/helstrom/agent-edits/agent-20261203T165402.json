@@ -1,0 +1,555 @@
+{
+ "save_id": "agent-20261203T165402",
+ "place_id": "helstrom",
+ "name": "east causeway street",
+ "at": "2026-12-03T16:54:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0006",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the East Causeway's street: rough marsh grass along the road's north edge, so the road off the deck has an edge",
+    "texture": "ArgoniaNewWorld.esm:01008D",
+    "size": 220.0,
+    "softness": 0.6,
+    "points": [
+     [
+      -65650.0,
+      74330.0,
+      1.0
+     ],
+     [
+      -67000.0,
+      74330.0,
+      1.0
+     ],
+     [
+      -68500.0,
+      74330.0,
+      1.0
+     ],
+     [
+      -69700.0,
+      74330.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the East Causeway's street: rough marsh grass along the road's north edge, so the road off the deck has an edge",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0007",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the East Causeway's street: rough marsh grass along the road's south edge",
+    "texture": "ArgoniaNewWorld.esm:01008D",
+    "size": 220.0,
+    "softness": 0.6,
+    "points": [
+     [
+      -65900.0,
+      73670.0,
+      1.0
+     ],
+     [
+      -67000.0,
+      73670.0,
+      1.0
+     ],
+     [
+      -68500.0,
+      73670.0,
+      1.0
+     ],
+     [
+      -69700.0,
+      73670.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the East Causeway's street: rough marsh grass along the road's south edge",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0008",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the East Causeway's street: the road off the deck, a trodden mud track between its edges",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 150.0,
+    "softness": 0.25,
+    "points": [
+     [
+      -65640.0,
+      73990.0,
+      1.0
+     ],
+     [
+      -66500.0,
+      74000.0,
+      1.0
+     ],
+     [
+      -68000.0,
+      74000.0,
+      1.0
+     ],
+     [
+      -69700.0,
+      74000.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the East Causeway's street: the road off the deck, a trodden mud track between its edges",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK780PLACE",
+    "base": "ArgoniaOwn.esp:000A26",
+    "kind": "building",
+    "pos": [
+     -66350.0,
+     74660.0,
+     197.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8893,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: a small mud house close on the road inside the gate (N1)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK781PLACE",
+    "base": "ArgoniaOwn.esp:000A27",
+    "kind": "building",
+    "pos": [
+     -66338.0,
+     74396.0,
+     201.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65305
+    ],
+    "scale": 0.8301,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: a small mud house close on the road inside the gate (N1): its entrance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK782PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "building",
+    "pos": [
+     -66334.0,
+     74287.0,
+     100.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22384
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: a small mud house close on the road inside the gate (N1): its shut door (the house has no room)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK783PLACE",
+    "base": "ArgoniaOwn.esp:000A26",
+    "kind": "building",
+    "pos": [
+     -67050.0,
+     74660.0,
+     200.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8893,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: a small mud house close on the road inside the gate (N2)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK784PLACE",
+    "base": "ArgoniaOwn.esp:000A27",
+    "kind": "building",
+    "pos": [
+     -67038.0,
+     74396.0,
+     204.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65305
+    ],
+    "scale": 0.8301,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: a small mud house close on the road inside the gate (N2): its entrance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK785PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "building",
+    "pos": [
+     -67034.0,
+     74287.0,
+     103.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22384
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's street: a small mud house close on the road inside the gate (N2): its shut door (the house has no room)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7860000",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -66480.39,
+     73899.9,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the East Causeway's street: the assembly's banner on a pole at the Causeway Watch's door, the levy's post on the causeway, so the first building inside says whose it is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7870000",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -66494.48,
+     73898.79,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the East Causeway's street: the assembly's banner on a pole at the Causeway Watch's door, the levy's post on the causeway, so the first building inside says whose it is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7880000",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -66506.59,
+     73897.94,
+     431.69
+    ],
+    "rot": [
+     6.24766,
+     0.47,
+     6.20487
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the East Causeway's street: the assembly's banner on a pole at the Causeway Watch's door, the levy's post on the causeway, so the first building inside says whose it is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7890000",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -66498.61,
+     73848.1,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the East Causeway's street: the assembly's banner on a pole at the Causeway Watch's door, the levy's post on the causeway, so the first building inside says whose it is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK7900000",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -66505.62,
+     73948.4,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the East Causeway's street: the assembly's banner on a pole at the Causeway Watch's door, the levy's post on the causeway, so the first building inside says whose it is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.JC3K73THTCXHNA56ZDCY9987GP",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1B32DE",
+    "pos": [
+     -77447.87,
+     57313.01,
+     295.2
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1B32DC",
+    "pos": [
+     -77447.87,
+     57313.01,
+     295.2
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate: the city's moss cypress where a white cypress drew as a flat pale trunk in the first view inside",
+    "swapped_from": "Black Marsh.esm:1B32DE"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-03T16:54:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK7020000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76344.48,
+     56299.79,
+     531.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76344.48,
+     56299.79,
+     531.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-03T16:54:02Z"
+  }
+ ]
+}

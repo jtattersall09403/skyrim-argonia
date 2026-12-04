@@ -1,0 +1,298 @@
+{
+ "save_id": "agent-20261203T200514",
+ "place_id": "helstrom",
+ "name": "the boat house and the fish-drying shed dressed",
+ "at": "2026-12-03T20:05:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK803PLACE",
+    "base": "King of the Murkmire.esp:08EAC1",
+    "kind": "building",
+    "pos": [
+     -87070.0,
+     78600.0,
+     168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 160.0
+    },
+    "why": "the boat house: a hide canopy on posts over a hauled-up boat at the north-west water's edge (design: SHUTDOOR09 made an open boat house)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T20:05:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK804PLACE",
+    "base": "King of the Murkmire.esp:16B9CA",
+    "kind": "static",
+    "pos": [
+     -87070.0,
+     78600.0,
+     48.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 40.0
+    },
+    "why": "the boat house's boat, hauled up under the canopy",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T20:05:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK805PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "static",
+    "pos": [
+     -86790.0,
+     78740.0,
+     108.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 100.0
+    },
+    "why": "the boat house's nets in their basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T20:05:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK806PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -87330.0,
+     78720.0,
+     25.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 17.0
+    },
+    "why": "a basket for the catch by the boat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T20:05:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK807PLACE",
+    "base": "King of the Murkmire.esp:08EAC1",
+    "kind": "building",
+    "pos": [
+     -85840.0,
+     60590.0,
+     247.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 160.0
+    },
+    "why": "the fish-drying shed: a hide canopy on posts at the south-west water's edge (design: SHUTDOOR11 made an open shed)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T20:05:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK808PLACE",
+    "base": "ArgonianLakeHouse.esl:000036",
+    "kind": "static",
+    "pos": [
+     -85840.0,
+     60470.0,
+     81.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -14.0
+    },
+    "why": "the shed's fish drying on a rack in the shade",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T20:05:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK809PLACE",
+    "base": "ArgonianLakeHouse.esl:000036",
+    "kind": "static",
+    "pos": [
+     -85840.0,
+     60710.0,
+     60.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -14.0
+    },
+    "why": "the shed's second rack of drying fish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T20:05:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK810PLACE",
+    "base": "Skyrim.esm:0A56FD",
+    "kind": "static",
+    "pos": [
+     -86120.0,
+     60590.0,
+     21.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -12.0
+    },
+    "why": "the big rack of the day's catch hung to dry in the sun before the shed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T20:05:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK811PLACE",
+    "base": "King of the Murkmire.esp:08EADB",
+    "kind": "clutter",
+    "pos": [
+     -85700.0,
+     60520.0,
+     143.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 33.0
+    },
+    "why": "the gutter's basket of fish to be split",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T20:05:14Z"
+  }
+ ]
+}

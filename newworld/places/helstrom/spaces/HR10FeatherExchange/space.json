@@ -1,0 +1,9 @@
+{
+ "space_id": "HR10FeatherExchange",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPlantationStorehouse",
+ "name": "The Feather Exchange",
+ "door_from": "helstrom.7GVCZB56TBJC683HT92Z03T7RT",
+ "parent": "exterior",
+ "room": "King of the Murkmire.esp:8B271D",
+ "added": true
+}

@@ -1,0 +1,181 @@
+{
+ "save_id": "agent-20261203T122957",
+ "place_id": "helstrom",
+ "name": "lanterns of a removed cypress",
+ "at": "2026-12-03T12:29:57Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.HNKHQF44HX6AH9FHBQ59RRE53Q",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.HNKHQF44HX6AH9FHBQ59RRE53Q",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -68007.34,
+     57097.24,
+     557.98
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEF5",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s65"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T12:29:57Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK131SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK131SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -68077.36,
+     57129.88,
+     562.218
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s65",
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1DEEF6"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T12:29:57Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK194SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK194SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -67945.32,
+     57035.5,
+     562.218
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s65",
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1DEEF7"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T12:29:57Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.2P5P5424JBFZAGJFBMA357TMEH",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.2P5P5424JBFZAGJFBMA357TMEH",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -68074.45,
+     57136.21,
+     518.95
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEF3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s65"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T12:29:57Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.NT4J7RGV16DTDZ8CANHK9KZWQS",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.NT4J7RGV16DTDZ8CANHK9KZWQS",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -67910.32,
+     57046.43,
+     531.7
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEF4",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s65"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T12:29:57Z"
+  }
+ ]
+}

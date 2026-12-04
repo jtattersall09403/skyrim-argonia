@@ -83,6 +83,9 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
                 bad.append(f"unaccounted source ref {sid}/{r['id']}")
     # the record is the brief: a plan against it, and nothing of the source's it does not bring
     bad += plan_checks(place, refs)
+    bad += unplaceable(refs)
+    from tools.places import design_table            # the place's design table names buildings and doors that stand
+    bad += [f"design table: {b}" for b in design_table.faults(place_id, pdir)]
     from tools.places import promises as promise_list     # the promise list, met at plan time, not at hand-over
     bad += promise_list.faults(place_id, pdir)
     from tools.places.draft import promised
@@ -493,6 +496,20 @@ def land_bound(row: dict, place: dict) -> float:
         from tools.places.draft.ground import CAP
         return float((place.get("draft") or {}).get("ground_cap") or CAP)
     return float((place.get("fit") or {}).get("patch_max", 105.0))
+
+
+UNPLACEABLE = {"GRAS", "LAND", "WATR", "TXST", "LTEX"}   # records the game draws from the land, never as a placed ref
+
+
+def unplaceable(refs: list[dict], cat: dict | None = None) -> list[str]:
+    """A placed ref whose base is a record the game cannot place (a grass is drawn by the land's texture, not placed):
+    the writer cannot copy it, and every link to it is left dangling in the plugin."""
+    if cat is None:
+        from tools.places import draft_bundle
+        cat = draft_bundle.catalogue()
+    return [f"{r['id']}: its base {r['base']} ({(cat.get(r['base']) or {}).get('edid')}) is a "
+            f"{(cat.get(r['base']) or {}).get('type')} record, which cannot be placed: swap it for a static or plant"
+            for r in refs if (cat.get(r.get("base")) or {}).get("type") in UNPLACEABLE]
 
 
 def plan_checks(place: dict, refs: list[dict]) -> list[str]:

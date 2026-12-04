@@ -1,0 +1,340 @@
+{
+ "save_id": "agent-20261203T193547",
+ "place_id": "helstrom",
+ "name": "three shut houses removed with their doorways and lanterns (design)",
+ "at": "2026-12-03T19:35:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR01",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR01",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -74740.28,
+     75093.9,
+     19.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72361
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.1S0MPNHKF9D8Z6079E75ED22E5: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T19:35:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.1S0MPNHKF9D8Z6079E75ED22E5",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.1S0MPNHKF9D8Z6079E75ED22E5",
+    "base": "Black Marsh.esm:1D90E4",
+    "kind": "building",
+    "pos": [
+     -74667.051,
+     75174.273,
+     121.162
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.8299,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9102",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s38"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T19:35:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR04",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR04",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -88672.87,
+     65095.74,
+     158.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12342
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T19:35:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z",
+    "base": "Black Marsh.esm:1DE97C",
+    "kind": "building",
+    "pos": [
+     -88691.74,
+     65225.39,
+     280.87
+    ],
+    "rot": [
+     6.21831,
+     0.05639,
+     4.55262
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DE987",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s61"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T19:35:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR18",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR18",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -84962.5,
+     64898.91,
+     433.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.76618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.V8C5N1RP6KG3RDKK2AV344DS1X: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T19:35:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X",
+    "base": "Black Marsh.esm:1CE8D9",
+    "kind": "building",
+    "pos": [
+     -85008.73,
+     64985.32,
+     582.886
+    ],
+    "rot": [
+     0,
+     0,
+     5.83599
+    ],
+    "scale": 0.7199,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE8DD",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T19:35:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.8CFQEXA9QAGK942B5KFZM57VZN",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.8CFQEXA9QAGK942B5KFZM57VZN",
+    "base": "Black Marsh.esm:1CE8D8",
+    "kind": "building",
+    "pos": [
+     -85226.528,
+     65654.36,
+     450.766
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 0.7199,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE8DC",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T19:35:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.2CTHZTHZCTSZ2YWCKFWFYEEC7F",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.2CTHZTHZCTSZ2YWCKFWFYEEC7F",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -84489.44,
+     64809.61,
+     480.56
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE3B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T19:35:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.WZ2WV1ZWNVGW1A8F3KGC1DM72Y",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.WZ2WV1ZWNVGW1A8F3KGC1DM72Y",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -84496.45,
+     64790.39,
+     417.89
+    ],
+    "rot": [
+     3.21053,
+     0.12378,
+     0.50987
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE3C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T19:35:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.1H9N9V96ZSYQVW3WTNDFFMHGAM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.1H9N9V96ZSYQVW3WTNDFFMHGAM",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -84479.6,
+     64793.79,
+     491.01
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E41FD",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T19:35:47Z"
+  }
+ ]
+}

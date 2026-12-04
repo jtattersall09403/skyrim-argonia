@@ -1,0 +1,4 @@
+{"id":"helstrom.3M945XZ46PTRKF8GXX49MHN5D9","src":"King of the Murkmire.esp:198CDF","removed":true}
+{"id":"helstrom.3NNSJN00WXHJFF3DMQWD1EZCTA","src":"King of the Murkmire.esp:198CDA","removed":true}
+{"id":"helstrom.64ERRBDE37TPFWMSH2C6HQHRVJ","src":"King of the Murkmire.esp:198D32","removed":true}
+{"id":"helstrom.ZWMTX8S2A84QPJQ4N7EM927KAF","edid":null,"base":"King of the Murkmire.esp:0259D2","kind":"door","pos":[8373.548,-3514.0789,6882.542],"rot":[0.104720406,-1.3783574e-07,3.1415927],"scale":1.1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:198CE9","door":{"to_space":"exterior","to_ref":"helstrom.TCX0KT533TTYPRVFM7WA3QN5CB","to_pos":[-87135.9,78179.9,8.0],"to_rot":[0.0,0.0,0.12399],"flags":"0"},"seat":{"mode":"free"}}

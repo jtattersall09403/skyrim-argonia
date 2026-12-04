@@ -1,0 +1,9 @@
+{
+ "space_id": "HR01PilgrimsRest",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
+ "name": "The Pilgrims' Rest",
+ "door_from": "helstrom.CXXX1XT5NDP6E76T932ZDN93N1",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}

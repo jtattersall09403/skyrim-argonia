@@ -1,0 +1,9 @@
+{
+ "space_id": "HR17Smokehouse",
+ "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatFishersHut",
+ "name": "The Smokehouse",
+ "door_from": "helstrom.99QZN4EEVST75HMD6JRZ3X8B4T",
+ "parent": "exterior",
+ "room": null,
+ "added": true
+}

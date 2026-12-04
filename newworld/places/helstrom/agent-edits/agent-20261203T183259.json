@@ -1,0 +1,109 @@
+{
+ "save_id": "agent-20261203T183259",
+ "place_id": "helstrom",
+ "name": "the shut house buried in the west bank taken out",
+ "at": "2026-12-03T18:32:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHQY0QFQCCXXGVY6Q8GWVH81C6",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHQY0QFQCCXXGVY6Q8GWVH81C6",
+    "base": "Black Marsh.esm:1CE8FC",
+    "kind": "building",
+    "pos": [
+     -90213.09,
+     74241.584,
+     372.962
+    ],
+    "rot": [
+     0,
+     0,
+     7.51918
+    ],
+    "scale": 0.7746,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE908",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b19"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T18:32:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K",
+    "base": "Black Marsh.esm:1CE8D6",
+    "kind": "building",
+    "pos": [
+     -90022.86,
+     74638.212,
+     284.174
+    ],
+    "rot": [
+     0,
+     0,
+     8.31918
+    ],
+    "scale": 0.8299,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE907",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b19"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T18:32:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR02",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR02",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -89972.61,
+     74734.63,
+     182.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.60679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.4SCDT2PHR2XAN65B5BHQSJ296K: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T18:32:59Z"
+  }
+ ]
+}

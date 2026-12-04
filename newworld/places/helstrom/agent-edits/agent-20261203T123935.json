@@ -1,0 +1,279 @@
+{
+ "save_id": "agent-20261203T123935",
+ "place_id": "helstrom",
+ "name": "south gate sightlines",
+ "at": "2026-12-03T12:39:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.HKZCJZM13V4H5F05XSJBCTCGR0",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.HKZCJZM13V4H5F05XSJBCTCGR0",
+    "base": "Black Marsh.esm:14FB4B",
+    "kind": "tree",
+    "pos": [
+     -73897.18,
+     51325.89,
+     50.47
+    ],
+    "rot": [
+     0,
+     0,
+     8.71918
+    ],
+    "scale": 1.7,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE9E3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T12:39:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.N2QWCWQDNTT6BRA653678A62NX",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.N2QWCWQDNTT6BRA653678A62NX",
+    "base": "Black Marsh.esm:1B32DC",
+    "kind": "tree",
+    "pos": [
+     -75234.83,
+     53587.49,
+     103.76
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE9D4",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b17"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T12:39:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.5526ZSQBD1HM06TSM3H75X33S4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.5526ZSQBD1HM06TSM3H75X33S4",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -72868.62,
+     53893.72,
+     847.16
+    ],
+    "rot": [
+     3.10419,
+     0.04487,
+     5.58795
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9180",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s57"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T12:39:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.FASWYA7FN6E5ND88K1R1AZSSS4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FASWYA7FN6E5ND88K1R1AZSSS4",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -72758.45,
+     54006.31,
+     839.65
+    ],
+    "rot": [
+     3.10419,
+     0.04487,
+     5.58795
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D917E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s57"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T12:39:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK114SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK114SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -72862.87,
+     53889.77,
+     902.708
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s57",
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1D917F"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T12:39:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK162SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK162SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -72747.43,
+     54003.84,
+     902.708
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s57",
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1D9181"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T12:39:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK162SWAPL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK162SWAPL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -72747.84,
+     54005.18,
+     911.608
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK162SWAP",
+     "dz": 8.9
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T12:39:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.PH3CSQKG6QMJ0BT4V5KS8NJYDT",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.PH3CSQKG6QMJ0BT4V5KS8NJYDT",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -72818.81,
+     53953.22,
+     898.48
+    ],
+    "rot": [
+     0,
+     0,
+     10.11918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D917D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s57"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T12:39:35Z"
+  }
+ ]
+}
