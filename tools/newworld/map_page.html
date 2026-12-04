@@ -182,8 +182,8 @@ const placeById = Object.fromEntries(D.places.map(p => [p.id, p]));
 // ---- layers ----
 const LAYERS = [
   ["base", "Terrain"], ["pt", "Original map"], ["regions", "Regions"], ["danger", "Danger"],
-  ["water", "Water"], ["roads", "Roads"], ["borders", "Borders"], ["places", "Places"], ["labels", "Names"], ["travel", "Fast travel"], ["limit", "Worldspace limit"], ["ws", "Worldspaces"]];
-const on = { base: true, pt: false, regions: true, danger: false, water: false, roads: true, borders: true, places: true, labels: true, travel: false, limit: false, ws: false };
+  ["water", "Water"], ["roads", "Roads"], ["borders", "Borders"], ["places", "Places"], ["labels", "Names"], ["travel", "Fast travel"], ["signs", "Signposts"], ["limit", "Worldspace limit"], ["ws", "Worldspaces"]];
+const on = { base: true, pt: false, regions: true, danger: false, water: false, roads: true, borders: true, places: true, labels: true, travel: false, signs: false, limit: false, ws: false };
 try { Object.assign(on, JSON.parse(localStorage.getItem("bm-layers") || "{}")); } catch (e) {}
 function drawLayerButtons() {
   $("#layers").innerHTML = LAYERS.map(([k, n]) => `<button aria-pressed="${!!on[k]}" data-k="${k}">${n}</button>`).join("");
@@ -301,8 +301,24 @@ function draw() {
   ctx.restore();
   if (on.places) for (const p of D.places) glyph(p);
   if (on.travel) travelStops();
+  if (on.signs) signposts();
   if (on.labels) labels();
   drawWaterArrows();
+}
+// ---- signposts: a small post at each junction that has one; zoomed in, the names its arms carry, top arm first ----
+function signposts() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (const g of D.signposts || []) {
+    const [sx, sy] = toScreen(g.x, g.y);
+    if (sx < -60 || sy < -60 || sx > wrap.clientWidth + 60 || sy > wrap.clientHeight + 60) continue;
+    ctx.fillStyle = "#5a3d22"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.2;
+    ctx.fillRect(sx - 1.5, sy - 9, 3, 10); ctx.strokeRect(sx - 1.5, sy - 9, 3, 10);
+    ctx.beginPath(); ctx.moveTo(sx + 1.5, sy - 9); ctx.lineTo(sx + 8, sy - 9); ctx.lineTo(sx + 10, sy - 7); ctx.lineTo(sx + 8, sy - 5); ctx.lineTo(sx + 1.5, sy - 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (view.s >= 2) {
+      ctx.font = "11px system-ui, sans-serif"; ctx.fillStyle = "#3b2a17";
+      g.arms.forEach((n, i) => { ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 3; ctx.strokeText("To " + n, sx + 12, sy - 2 + i * 12); ctx.fillText("To " + n, sx + 12, sy - 2 + i * 12); });
+    }
+  }
 }
 // ---- fast travel: links as lines under the places, each stop a small badge beside its place's symbol ----
 const TR = D.travel || { modes: {}, stops: [], links: [] };
@@ -552,6 +568,7 @@ function home() {
   let legend = "";
   if (on.danger) legend += `<h3>Ground danger</h3><p class="sub" style="color:var(--muted)">Each cell by what roams there now: the country's own band, made safe only inside a city or town and calmer along roads and beside a village or garrisoned fort.</p><div class="legend">${Object.entries(D.bands).map(([k, b]) => `<div class="row"><span class="sw" style="background:${BANDCOL(k)}"></span><b>${k}</b> ${esc(b.label)}: ${esc(b.about)}</div>`).join("")}</div>`;
   if (on.places) legend += `<h3>How a place meets you</h3><div class="legend">${Object.entries(D.dispositions).map(([k, d]) => `<div class="row">${dispSwatch(k)}<b>${esc(d.label)}</b> (${D.places.filter(p => p.disp === k).length}): ${esc(d.about)}</div>`).join("")}</div>`;
+  if (on.signs) legend += `<h3>Signposts</h3><p class="sub" style="color:var(--muted)">${(D.signposts || []).length} road junctions carry a signpost, each arm pointing down its road to the first settlement along it. Zoom in to read the arms. In the game, an arm shows its place under the crosshair.</p>`;
   if (on.travel) legend += `<h3>Fast travel</h3><p class="sub" style="color:var(--muted)">Each line is a paid journey between two stops, and each badge beside a place is a stop. Tap one to read its fares, hours and why it runs.</p><div class="legend">${Object.keys(TR.modes).map(m => `<div class="row">${travelSwatch(m)}<b>${esc(modeName(m))}</b> ${TR.stops.filter(s => s.m === m).length} stops, ${TR.links.filter(l => l.m === m).length} links</div>`).join("")}</div>`;
   legend += `<h3>Cultures</h3><div class="legend">${Object.entries(D.cultures).map(([k, c]) => `<div class="row"><span class="sw" style="background:${c.hex}"></span><button class="chip" data-culture="${k}">${esc(c.n)}</button></div>`).join("")}</div>`;
   setBody(`<p class="lead">This is Project Tamriel's map of Black Marsh, the Argonian homeland, turned into the base of our new worldspace. Every symbol on it is a place in the database below, researched as it stands in 4E 201.</p>

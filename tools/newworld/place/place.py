@@ -54,7 +54,7 @@ The recipe (numbers from research/nw-02-flora-rules.md, nw-02-ground-water-rules
    a cell (vanilla max), lowest priority dropped first. Tall plants (tops 100 to 600 units) stop at the camera's
    screen budget (SCREEN_P): no cell screens the player from a camera behind him more than Skyrim's lushest ground.
 5. Road dressing per km within 10 m of the edge (study 2.4): rock piles 40 at 1-4 m out, boulders 30 at 2.5-7 m,
-   cairns 3 at 1.5-4 m (KoTM's Argonian-textured vanilla rocks); BM&V's own signpost beside each junction at 0.8 m;
+   cairns 3 at 1.5-4 m (KoTM's Argonian-textured vanilla rocks); the signposts at junctions are the signposts stage's (tools/newworld/signposts.py);
    KoTM's woven and Saxhleel fences along roads within 150 m of a farm, estate or homestead.
 6. The road's walking width stays clear (road_shortfall): no voxel column a reference's collision blocks (solid
    over the climb and under an actor's height: tools/navmesh/solid.py, the navmesh's own reading) has its centre
@@ -164,7 +164,6 @@ DRESS = (
                                  "kotm-argoniarocks03", "kotm-argoniarockl02", "kotm-argoniarockl03")),
     ("cairn", 3.0, 1.5, 4.0, ("kotm-rockcairn01ls", "kotm-rockcairn02ls", "kotm-rockcairn03ls", "kotm-rockcairn04ls")),
 )
-SIGNPOST = "23298A:Black Marsh.esm"  # 01housedressignpost: BM&V's own roadside signpost (aldredanyia\signpost.nif)
 FENCES = ("0157FF:King of the Murkmire.esp", "0157FB:King of the Murkmire.esp", "1AD5F2:King of the Murkmire.esp",
           "1AD5F1:King of the Murkmire.esp")
 FARM_KINDS = ("farm", "estate", "homestead")
@@ -464,7 +463,7 @@ class Palette:
                 self.partners[a].update(g["partner"])
         sides = open_sides()
         keys = {canon(b["form_key"]) for b in self.base.values()}
-        dress_keys = {SIGNPOST, *FENCES}
+        dress_keys = {*FENCES}
         self.rec = read_bases(keys | dress_keys)
         self.key_of = {bid: canon(b["form_key"]) for bid, b in self.base.items()}
         self.skipped = defaultdict(list)
@@ -860,11 +859,6 @@ def dressing(W: World, P: Palette, R: Roads) -> list[dict]:
     by_id = {}
     for kind, per_km, lo, hi, ids in DRESS:
         by_id[kind] = [i for i in ids if i in P.usable]
-    # junction nodes: endpoints shared by 3 or more roads
-    deg = defaultdict(int)
-    for r in jsonl("road"):
-        deg[r["from_node_id"]] += 1; deg[r["to_node_id"]] += 1
-    nodes = {n["id"]: n for n in jsonl("road_node")}
     for si, (p0, p1, edge, rid) in enumerate(R.segs):
         rng = np.random.default_rng([SEED, 7, int(rid) if str(rid).isdigit() else 0, si])
         L = float(np.linalg.norm(p1 - p0)) / UPM
@@ -887,14 +881,6 @@ def dressing(W: World, P: Palette, R: Roads) -> list[dict]:
                 for s in np.arange(flen / 2, L - flen / 2, flen * 0.98):
                     q = p0 + t * s * UPM + nrm * side * (edge + 2.0) * UPM
                     out.append(("fence", "fence", fk, q, yaw_road))
-    for nid, n in nodes.items():
-        if deg[nid] >= 3 and n.get("kind") != "place":
-            rng = np.random.default_rng([SEED, 9, int(nid) if str(nid).isdigit() else 0])
-            q = np.array([n["world_x"], n["world_y"]], float)
-            d, i = R.tree.query(q)
-            a = rng.uniform(0, 2 * math.pi)
-            q = R.pts[i] + np.array([math.cos(a), math.sin(a)]) * (R.edge[i] + 0.8) * UPM
-            out.append(("sign", "signpost", SIGNPOST, q, a + math.pi))
     out = [o for o in out if o[0] == "dress" or o[2] in P.dress_ok]
     refs = []
     xs = np.array([o[3][0] for o in out]); ys = np.array([o[3][1] for o in out])

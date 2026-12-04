@@ -192,6 +192,15 @@ def travel_data(w: db.World) -> dict:
     }
 
 
+def signpost_data() -> list:
+    """The signposts the road network asks for (tools/newworld/signposts.py plan): each junction's mark and the
+    settlements its arms name, farthest first, as the post carries them top down."""
+    from tools.newworld import signposts
+    fp = signposts.footprints()   # a junction inside a place's built area has no post: the place's streets sign it
+    return [{"x": round(p["px"] * SCALE, 1), "y": round(p["py"] * SCALE, 1), "arms": [a["name"] for a in p["arms"]]}
+            for p in signposts.plan() if not signposts.inside(fp, p["x"], p["y"])]
+
+
 def data(w: db.World) -> dict:
     kinds = {k.id: k for k in w.rows("place_kind")}
     tiers = {t.id: t for t in w.rows("statement_tier")}
@@ -302,6 +311,7 @@ def data(w: db.World) -> dict:
                      "why": s.why, "tier": s.statement_tier_id} for s in symbols.values()],
         "regionNames": {r.id: r.name for r in regions.values()},
         "travel": travel_data(w),
+        "signposts": signpost_data(),
     }
 
 

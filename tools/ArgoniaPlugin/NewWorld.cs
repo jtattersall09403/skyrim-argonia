@@ -261,7 +261,7 @@ static class NewWorld
         File.WriteAllText(Path.Combine(plugDir, "water_blend.json"), JsonSerializer.Serialize(blendReport));
         Console.WriteLine("  water seams: " + string.Join(", ", blendReport.Select(kv => $"{kv.Key} {kv.Value}")));
         fc.Kind = "base";
-        var refsByCell = Refs(plugDir, fc);
+        var refsByCell = Refs(plugDir, fc, ids, mod);
         var actorsByCell = Ecology(plugDir, fc, ids, mod);
         var crittersByCell = Critters(plugDir, fc, ids, mod);
         var harvestByCell = Harvest(plugDir, fc, ids, mod);
@@ -778,7 +778,7 @@ static class NewWorld
     }
 
     // Placed refs from every producer's shards: <plugin dir>/refs/<producer>/cy<+NNN>.jsonl (format: cells.py).
-    static Dictionary<(int, int), List<(FormKey, P3Float, P3Float, float, uint?)>> Refs(string plugDir, ForeignCopy fc)
+    static Dictionary<(int, int), List<(FormKey, P3Float, P3Float, float, uint?)>> Refs(string plugDir, ForeignCopy fc, FormIds ids, SkyrimMod mod)
     {
         var res = new Dictionary<(int, int), List<(FormKey, P3Float, P3Float, float, uint?)>>();
         var dir = Path.Combine(plugDir, "refs");
@@ -789,11 +789,16 @@ static class NewWorld
         // a producer's bases.json may carry alternate textures for a base ("alt_textures": [{shape, index, slots[8]}],
         // tools/newworld/place/texsets.py): that base is always copied and the repair put on our copy's model
         var alts = new Dictionary<string, List<(string, int, string[])>>();
+        // a bases.json row with "named" (the signposts stage's arms, tools/newworld/signposts.py) is a named activator of
+        // ours with no script: the crosshair shows its name ("To Helstrom"); its model takes the row's texture swap
+        var named = new Dictionary<string, JsonElement>();
+        var swapSets = new Dictionary<(string, string), FormKey>();
         foreach (var bj in Directory.EnumerateFiles(dir, "bases.json", SearchOption.AllDirectories).Order())
         {
             if (only is not null && !only.Contains(Path.GetFileName(Path.GetDirectoryName(bj)!))) continue;
             foreach (var e in JsonDocument.Parse(File.ReadAllText(bj)).RootElement.GetProperty("bases").EnumerateArray())
-                if (e.TryGetProperty("alt_textures", out var at))
+                if (e.TryGetProperty("named", out var nm)) named[e.GetProperty("ref").GetString()!] = nm.Clone();
+                else if (e.TryGetProperty("alt_textures", out var at))
                     alts[e.GetProperty("ref").GetString()!] = at.EnumerateArray().Select(a => (a.GetProperty("shape").GetString()!,
                         a.GetProperty("index").GetInt32(), a.GetProperty("slots").EnumerateArray().Select(x => x.GetString() ?? "").ToArray())).ToList();
         }
@@ -807,7 +812,37 @@ static class NewWorld
                 if (line.Length == 0) continue;
                 var o = JsonDocument.Parse(line).RootElement;
                 var b = o.GetProperty("base").GetString()!;
-                if (!bases.TryGetValue(b, out var bk))
+                if (!bases.TryGetValue(b, out var bk) && named.TryGetValue(b, out var nm))
+                {
+                    var swapped = nm.TryGetProperty("diffuse", out var dv);
+                    var diffuse = swapped ? dv.GetString()! : ""; var normal = swapped ? nm.GetProperty("normal").GetString()! : "";
+                    var tsk = FormKey.Null;
+                    if (swapped && !swapSets.TryGetValue((diffuse, normal), out tsk))
+                    {
+                        var ts = new TextureSet(new FormKey(mod.ModKey, ids.Take("base", $"named-tex:{diffuse}|{normal}")), Rel)
+                        {
+                            EditorID = $"ArgNamedTex{swapSets.Count:D2}", ObjectBounds = new ObjectBounds(),
+                            Diffuse = diffuse, NormalOrGloss = normal,
+                        };
+                        mod.TextureSets.Add(ts);
+                        swapSets[(diffuse, normal)] = tsk = ts.FormKey;
+                    }
+                    var edid = nm.GetProperty("edid").GetString()!;
+                    var bd = nm.GetProperty("bounds").EnumerateArray().SelectMany(c => c.EnumerateArray()).Select(v => (short)v.GetInt32()).ToArray();
+                    var ac = new Mutagen.Bethesda.Skyrim.Activator(new FormKey(mod.ModKey, ids.Take("base", "named:" + edid)), Rel)
+                    {
+                        EditorID = edid,
+                        Name = nm.GetProperty("name").GetString(),
+                        Model = new Model { File = nm.GetProperty("model").GetString()! },
+                        ObjectBounds = new ObjectBounds { First = new P3Int16(bd[0], bd[1], bd[2]), Second = new P3Int16(bd[3], bd[4], bd[5]) },
+                    };
+                    if (swapped)   // the row's texture swap on its one shape
+                        ac.Model.AlternateTextures = new ExtendedList<AlternateTexture> { new AlternateTexture {
+                            Name = nm.GetProperty("shape").GetString()!, Index = 0, NewTexture = new FormLink<ITextureSetGetter>(tsk) } };
+                    mod.Activators.Add(ac);
+                    bases[b] = bk = ac.FormKey;
+                }
+                if (!bases.TryGetValue(b, out bk))
                 {
                     var sp = b.Split(':', 2);
                     if (alts.TryGetValue(b, out var alt)) { bk = fc.Get(sp[0], sp[1], forceCopy: true); fc.AltTextures(bk, alt); }

@@ -1,7 +1,7 @@
 # What a change makes stale
 
 The stages, in order: `tools`, `scope`, `regions`, `db`, `terrain`, `needs`, `water`, `db-water`, `land`, `relief`,
-`landcover`, `cells`, `landings`, `place`, `edits`, `paint`, `ground-patch`, `mist`, `atmosphere`, `height-fog`,
+`landcover`, `cells`, `landings`, `place`, `edits`, `signposts`, `paint`, `ground-patch`, `mist`, `atmosphere`, `height-fog`,
 `navmesh`, `map`, `ecology`, `dressing`, `smithing`, `esm`, `readback`, `upload`. `tools/newworld/rebuild.sh plan`
 prints the order with what each stage waits for, and is the authority on what is stale; this table says what to
 expect and what follows on the other machines.
@@ -106,6 +106,7 @@ edit whose thing the rules no longer place. Answer each with a new edit or with 
 | What a stage reads, or the rebuild itself | `tools/newworld/rebuild.py` | `readback` | nothing. A stage whose read is named more narrowly keeps its record while the wider read it recorded is unchanged: the main tree's next plan writes the record under the new name and nothing is built again | all else | nothing |
 | The base's pin | `newworld/sources/ground_base.json`: written only by `rebuild.sh pin-base` (the first pin) or a run with the owner's override | nothing: every base stage is held to it | nothing | every stage | nothing |
 | Creatures, hostile people or their rules | `newworld/sources/ecology/` (region tables, `bindings.json`, `npc_encounters.json`, `walk_spots.json`, `blows.json` from `toughness.py measure`), `tools/newworld/ecology/` (`place.py`, `toughness.py`, `anim_audit.py`) | `ecology` | `esm`, `readback`, `upload` | everything before `ecology`: actors live in `plugin/ecology/`, beside `refs/`, so the navmesh and the LOD never read them | the world file only; no LOD |
+| Signposts at road junctions (which junctions, which settlements an arm names, the post and the arm) | `tools/newworld/signposts.py` ([signposts](../../../docs/design/signposts.md)) | `signposts` (and it follows the roads and places of `db`) | `esm`, `readback`, `upload` | everything else: its posts and arms live in `refs/signs/`, numbered after the other producers | the world file only; the Atlas's signpost layer follows the road and place tables |
 | Small signature things (bones, eggs, fungi, insects, mist) | `newworld/sources/dressing/kinds.json`, `tools/newworld/dressing/place.py` | `dressing` | `esm`, `readback`, `upload` | everything before `dressing`: its references live in `plugin/dressing/`, beside `refs/`, small or walk-through and without LOD, so the navmesh and the LOD never read them | the world file only; no LOD |
 | Music (the pieces, where each plays, combat and the stings) | `newworld/sources/music/records.json` and `pieces.json`, `tools/ArgoniaPlugin/NewWorldMusic.cs` (recipe `docs/design/music.md`); the sound files in the soundtrack pack's stack row | `tools` for the C#, `esm` | `readback`, `upload` | every stage before `esm` | the stack's deploy when the sound files change |
 | A region's ground-cover colour (its grass lists) | `REGIONS` and `PROVINCES` grass in `tools/newworld/world/texture.py`; check `python3 -m tools.newworld.dressing.ground_colour` | nothing: it is the base's paint, and changes only with a new base | nothing | every stage | nothing |
