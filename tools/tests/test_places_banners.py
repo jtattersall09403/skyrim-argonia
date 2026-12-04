@@ -42,7 +42,8 @@ def _tris(m, wood=False):
     return MODELS.get(str(m).split("/")[-1])
 
 
-def test_each_banner_model_has_its_own_lean():
+def test_each_banner_model_has_its_own_lean_measured_from_its_mesh(monkeypatch):
+    monkeypatch.setattr("tools.places.look.outline.model_tris", _tris)
     assert signhang.lean_of(BASES["inc"]) == 27.0
     assert signhang.lean_of(BASES["hide"]) == 0.0
 

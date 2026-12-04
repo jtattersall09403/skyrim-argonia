@@ -73,8 +73,8 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
 
 `draft check` fails a flame with no hearth base within 64 units, a flame on planks with no hearth piece under it, a
 pot or spit more than 60 units from its fire's middle, a fire with nothing under it (its base more than 24 units
-over the ground or a deck), and a camp fire's light or embers with no flame beside it. A lamp's own flame is the
-lamp's, not a fire.
+over the ground or a deck), a camp fire's light or embers with no flame beside it, and a standing lamp (a brazier)
+with a foot on nothing, by its real triangles. A lamp's own flame is tested by the lamp's feet, not as a fire.
 
 ## Bare ground
 
@@ -218,10 +218,9 @@ held place's placed signs and banners by kind and space from its references (Riv
 camp; any `src.*` bundle). It shows how one comparable place did it; it is a reference, never a number to meet.
 
 **Practical facts.**
-- Each banner model carries its own lean at rest, taken out to hang it plumb: Incaendo's model, and every faction
-  and trade banner on it, leans 27 degrees; the hide banner `00GV_Banner01` hangs plumb as it is and takes none; a
-  Morrowind shop banner (the Whiterun hall banner model) is turned 37 degrees. `signhang` takes the model's own lean
-  by default (`--lean` to set another).
+- Each banner model carries its own lean at rest, taken out to hang it plumb: `signhang` measures it from the mesh
+  (the cloth's best-fit plane against plumb; Incaendo's model and the hide banner `00GV_Banner01` both lean 27.3
+  degrees); a Morrowind shop banner (the Whiterun hall banner model) is turned 37 degrees. `--lean` sets another.
 - A banner hangs plumb and clear of the post or wall it hangs by through its whole swing: a swaying cloth (an MSTT,
   as the hide banner) swings about 39 degrees either way about its top edge, its lower end over half a metre.
   `python -m tools.places signhang rehang <place> [--only <ids>]` hangs a place's banners again so, as one agent

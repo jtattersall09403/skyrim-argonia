@@ -1,0 +1,50 @@
+{
+ "save_id": "agent-20261204T002049",
+ "place_id": "outpost-m11-m63",
+ "name": "banners hung plumb (each model's own lean taken out) and clear of the post each hangs by through its whole swing (signhang rehang)",
+ "at": "2026-12-04T00:20:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWARDENSBANNER",
+   "before": {
+    "pos": [
+     -115073.42,
+     166672.69,
+     323.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115084.68,
+     166714.73,
+     324.51
+    ],
+    "rot": [
+     0.46249,
+     0.11899,
+     1.33705
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T00:20:49Z"
+  }
+ ]
+}

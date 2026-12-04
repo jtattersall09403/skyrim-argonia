@@ -208,10 +208,8 @@ def flat(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, f
 
 
 GAP = 0.5
-# the lean at rest each banner model carries in its mesh, taken out to hang it plumb (degrees about model Y): Incaendo's
-# banner models (every faction and trade banner of ours is cut on one) lean 27; the hide banner 00GV_Banner01 (Argonian
-# Lake House, an MSTT whose cloth the game sways) hangs plumb as it stands and takes none
-LEAN = (("incaendo/", 27.0), ("argonia/banners/", 27.0), ("gv_meshes/", 0.0))
+# a banner model's lean at rest is measured from its mesh (lean_of): the cloth's best-fit plane against plumb. Both
+# models in use measure 27.3 degrees (Incaendo_Banner32 and the hide banner 00GV_Banner01, one mesh)
 LEAN_DEFAULT = 27.0
 SWING_DEG = 39.0      # a swaying (MSTT) cloth's swing either way about its top edge: its lower end 58 units off at rest
                       # on the hide banner at 0.5 (93 units long), as the walk measured at Reed-Sill Weir
@@ -224,9 +222,15 @@ MAX_PUSH = 160.0
 
 
 def lean_of(base: dict) -> float:
-    """The lean a banner model carries at rest (LEAN), by its model's folder."""
-    m = str(base.get("model") or "").replace("\\", "/").lower()
-    return next((v for k, v in LEAN if m.startswith(k) or f"/{k}" in m), LEAN_DEFAULT)
+    """The lean a banner model carries at rest, measured: the angle between its cloth's best-fit plane (its mesh's
+    points) and plumb, in degrees; LEAN_DEFAULT when the mesh cannot be read."""
+    from tools.places.look.outline import model_tris
+    T = model_tris(base.get("model"))
+    if T is None or not len(T):
+        return LEAN_DEFAULT
+    P = T.reshape(-1, 3)
+    n = np.linalg.svd(P - P.mean(0))[2][2]
+    return round(math.degrees(math.asin(min(1.0, abs(float(n[2]))))), 1)
 
 
 def is_banner(base: dict) -> bool:
@@ -388,7 +392,7 @@ def rehang(row: dict, base: dict, T: np.ndarray, refs: list[dict], bases: dict) 
 def rehang_place(place: str, only: set[str] | None = None, places=None, bundles=None, dry: bool = False,
                  log=print) -> dict:
     """`signhang rehang <place> [--only <id>,...] [--dry]`: each banner of the place (or those named) hung plumb (its
-    model's own lean taken out, LEAN) from the same top point and clear of its post through its whole swing (rehang),
+    model's own lean taken out, measured: lean_of) from the same top point and clear of its post through its whole swing (rehang),
     written as one agent draft-edit save of ref.move strokes (look/verbs.py write_agent_save, the path `look commit`
     takes), so the new hang is the hand's and no stage moves it back; a banner the owner's saves touched is left out
     and reported by the save."""
@@ -559,7 +563,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--space", default="exterior")
     ap.add_argument("--out", help="write the ops here, for `look <place> op <file>`")
     ap.add_argument("--lean", type=float, default=None, help="banner, flat: the model's lean at rest, taken out (default: "
-                    "its model's own, LEAN)")
+                    "its model's own, measured from its mesh)")
     ap.add_argument("--scale", type=float, help="the hung piece's scale (banner 0.55, flat 1.0, walldisc 1.5)")
     a = ap.parse_args(argv)
     from tools.places.look import outline

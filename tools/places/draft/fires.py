@@ -10,7 +10,8 @@ pot and the stand share their origin and turn: the pot's model hangs where the s
 (draft bare), never on deck planks: on a deck the fire stands on a hearth piece.
 
 The check (`faults`), on every flame but a lamp's own (a lamp, lantern, sconce or torch within LAMP_REACH): a flame
-with no hearth base within REACH; a camp fire's light or embers with no flame, lamp or forge within REACH; a flame on planks with no hearth under it; a pot or a
+with no hearth base within REACH; a camp fire's light or embers with no flame, lamp or forge within REACH; a standing lamp (a brazier) with a foot on
+nothing, by its real triangles; a flame on planks with no hearth under it; a pot or a
 spit whose fire is more than POT_REACH away; a fire with nothing under it (its base more than AIR over the ground or
 any deck under it).
 """
@@ -31,6 +32,8 @@ FORGE = re.compile(r"forge|smelter|oven|kiln", re.I)                 # a fire of
 SPIT = re.compile(r"cookingstand|cookingspit", re.I)
 POT = re.compile(r"cookingpot|cookpot", re.I)
 LAMP = re.compile(r"lamp|lantern|sconce|torch|candle|chandelier", re.I)   # a flame in its fixture is a lamp's
+STANDING = re.compile(r"brazier|cavelamp|firepot|firebowl", re.I)   # a lamp that stands on its feet
+FOOT = 8.0            # a standing lamp's foot this far over what is under it stands in the air
 LAMP_REACH = 16.0     # a flame this near a lamp's origin is that lamp's own, not a camp fire
 REACH = 64.0          # a flame's hearth base within this (its mesh's middle, across)
 POT_REACH = 60.0      # a pot's or a spit's hook within this of its fire's middle
@@ -129,6 +132,27 @@ def faults(refs: list[dict], bases: dict, G) -> list[str]:
         if under is None or base_z - under > AIR:
             what = "nothing" if under is None else f"{base_z - under:.0f} units of air"
             out.append(f"fire {f['id']}: nothing under it ({what} under its base at z {base_z:.0f})")
+    for q in lamps:  # a standing lamp's own feet on a bearing surface, by its real triangles
+        if not STANDING.search(_edid(q, bases)):
+            continue
+        W = _world(q, bases)
+        if W is None:
+            continue
+        P = W.reshape(-1, 3)
+        feet = P[P[:, 2] <= P[:, 2].min() + 2.0]
+        feet = feet[np.unique(np.round(feet[:, :2] / 4.0), axis=0, return_index=True)[1]]   # each foot spot once
+        feet = feet[np.linspace(0, len(feet) - 1, min(len(feet), 16)).astype(int)]
+        if decks is None:
+            decks = [W2 for r in live if bare.what(r, bases.get(r["base"]) or {}) == "deck" or r.get("kind") == "building"
+                     for W2 in [_world(r, bases)] if W2 is not None]
+        off = 0
+        for x, y, z in feet:
+            g = G.height(x, y)
+            top = _deck_top(x, y, z, decks, 64.0)
+            under = max(v for v in (g, top) if v is not None) if (g is not None or top is not None) else None
+            off += under is None or z - under > FOOT
+        if off:
+            out.append(f"fire {q['id']}: a standing lamp with {off} of its {len(feet)} feet on nothing (in the air)")
     for r in live:   # a camp fire's light or its embers' sound with no flame to belong to: a fire pit with no fire
         e = _edid(r, bases)
         if not (CAMP_LIGHT.search(e) or re.match(r"fxfireembers", e.strip(), re.I)):
