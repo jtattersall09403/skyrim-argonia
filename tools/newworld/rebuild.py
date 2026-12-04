@@ -1750,8 +1750,9 @@ def main(argv=None) -> int:
         return 0 if print_preflight(preflight(tree, plan(tree))) else 1
     if a.cmd == "settled":
         why, lanes = settled_split(unsettled(tree))
-        print("\n".join(why + [f"warning: {w}" for w in lanes]) if why or lanes
-              else "settled: the world file is what origin/main builds, and no lane changes its sources")
+        for w in lanes:                                   # on stderr: a reader of the reasons (lod.sh) holds on none
+            print(f"warning: {w}", file=sys.stderr)
+        print("\n".join(why) if why else "settled: the world file is what origin/main builds")
         return 1 if why else 0
     return run(tree, a.to, tuple(a.force), a.budget_gb, patch=a.patch)
 
