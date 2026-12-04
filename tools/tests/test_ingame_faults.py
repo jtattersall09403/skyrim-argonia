@@ -57,6 +57,7 @@ def test_retakes_walk_order_and_rooms(env):
     lines = F.retakes("town", places)
     assert [ln.split()[1] for ln in lines] == ["retake-town-F001", "retake-town-F003", "retake-town-F002",
                                               "coc-town-ANP_Hut", "retake-town-F004"]
+    assert all("|hour=12'" in ln for ln in lines if "retake-" in ln)   # walk 3's retakes came out at 08:20
     assert "pos=0.0,0.0,170.0|drop=1|angle=5.0,90.0|view=first" in lines[0] and "coc ANP_Hut" in lines[3]
 
 

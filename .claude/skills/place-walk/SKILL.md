@@ -42,7 +42,9 @@ walk sheet. One loaded game serves the whole route; set the hour by console wher
 ## The stills
 
 Each still is taken standing where a player stands, with `python3 -m tools.ingame.look <place> <from> <at>` (it
-waits for the game to settle and refuses a still that did not), or by hand with `tools/ingame/hand.sh`:
+waits for the game to settle and refuses a still that did not); a thing is looked at from `stand`, the stand the
+studio chooses on walked ground with the thing in sight (`look <place> stand <ref>`), never from an offset off it.
+By hand: `tools/ingame/hand.sh`.
 
 1. **Each way in**: from 60 m out, a still every 20 m to the threshold and two steps past it, looking on along the
    way.

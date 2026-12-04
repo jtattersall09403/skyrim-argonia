@@ -149,6 +149,11 @@ else
   con bench-god 'tgm'
 fi
 still=$("$hand" bench-ready -Cmd 'view=first' -Wait | tail -1); step enter-and-still
+# the bench is ready only in a settled world: a still refused here (a console left open over `hlp`, the test cell, a
+# frozen frame) stops the bench loudly, never hands the walker a game that takes no move
+if ! "$py" -c 'import json,sys; d=json.load(open(sys.argv[1])); s=d.get("state") or {}; sys.exit(1 if d.get("refused") or not s.get("worldspace") and str(s.get("cell","")).startswith("QASmoke") else 0)' "${still%.jpg}.json"; then
+  echo "bench: NOT READY: the ready still ($still) was refused or stands in the test cell; relaunch without --reload" >&2; exit 4
+fi
 places bench "$place" "${treearg[@]}" --snapshot "out/places/bench/shards/$place/plan.json" >/dev/null
 load_order; step load-order
 look "$still"

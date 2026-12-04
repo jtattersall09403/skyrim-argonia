@@ -24,6 +24,49 @@ def test_main_casts_from_over_the_ground_not_the_sky(monkeypatch, capsys):
     assert f"pos=10.0,20.0,{100.0 + look.OVER:.1f}" in out and str(look.SKY) not in out
 
 
+def test_from_stand_takes_the_studios_stand_not_an_offset(monkeypatch, capsys):
+    """Ashgate Landing: a fixed 300,300 offset stood a still in a water channel and others behind tent walls; `stand`
+    asks the studio, whose stand is on the walking mesh with the subject in sight, and faces the subject's centre."""
+    import json
+    import types
+    seen = {}
+
+    def run(cmd, **kw):
+        seen["cmd"] = cmd
+        return types.SimpleNamespace(stdout=json.dumps({"ok": True, "stand": [-133474.0, 152373.3, 294.5],
+                                                        "subject": [-134140.0, 152300.0, 79.5]}), stderr="")
+    monkeypatch.setattr(look.subprocess, "run", run)
+    feet, centre = look.studio_stand("outpost-m13-m65", "LOOK001PLACE")
+    assert seen["cmd"][-5:] == ["look", "outpost-m13-m65", "stand", "--for", "LOOK001PLACE"]
+    assert feet == [-133474.0, 152373.3, 294.5 - look.EYE] and centre == [-134140.0, 152300.0, 79.5]
+    monkeypatch.setattr(look, "studio_stand", lambda place, at: (feet, centre))
+    assert look.main(["outpost-m13-m65", "stand", "LOOK001PLACE", "--dry"]) == 0
+    out = capsys.readouterr().out
+    assert f"pos=-133474.0,152373.3,{294.5 - look.EYE + look.OVER:.1f}" in out
+    assert "angle=" in out and ",263." in out   # faced west, at the subject
+
+
+def test_from_stand_refuses_when_the_studio_has_none(monkeypatch, capsys):
+    import json
+    import types
+    monkeypatch.setattr(look.subprocess, "run", lambda cmd, **kw: types.SimpleNamespace(
+        stdout=json.dumps({"ok": True, "stand": None, "why": "no stand of 80 read had half the subject in view"}), stderr=""))
+    assert look.main(["outpost-m13-m65", "stand", "LOOK001PLACE", "--dry"]) == 2
+    assert "half the subject" in capsys.readouterr().err
+
+
+def test_a_refusal_twice_running_stops_the_walk(tmp_path):
+    """Reed-Sill 823-825: three stills of a frozen test cell behind an open console, each refused the same way and the
+    walk went on; the second same refusal stops it, a settled look in between clears it."""
+    last = tmp_path / "last"
+    why = "the game did not settle after the move; a menu or the console was open"
+    assert not look.repeated(why, last)
+    assert look.repeated(why + " (again)", last)
+    look.repeated(None, last)
+    assert not look.repeated(why, last)
+    assert not look.repeated("the camera is inside something", last)
+
+
 def test_a_look_is_taken_at_midday_unless_asked():
     import subprocess
     import sys

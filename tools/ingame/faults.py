@@ -143,7 +143,7 @@ def retakes(place: str, places: Path = PLACES) -> list[str]:
     def shot(r: dict) -> str:
         s = r["spot"]
         x, y, z = s["pos"]
-        cmd = f"pos={x:.1f},{y:.1f},{z + OVER:.1f}|drop=1|angle={s['pitch']},{s['heading']}|view=first"
+        cmd = f"pos={x:.1f},{y:.1f},{z + OVER:.1f}|drop=1|angle={s['pitch']},{s['heading']}|view=first|hour=12"   # at midday, as a look is taken
         return f"tools/ingame/hand.sh retake-{place}-{r['id']} -Cmd '{cmd}' -Wait   # {r['what'][:60]}"
     for r in order(out_rows):
         lines.append(shot(r))
