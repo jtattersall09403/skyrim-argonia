@@ -794,6 +794,7 @@
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-87136.8,76713,191.7],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:658DBF"}
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-87125.8,90074.6,254],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:5EB404"}
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-86552.2,73912.2,197],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2780D8"}
+{"base":"ArgoniaNewWorld.esm:0024FE","pos":[-85161.3,90641.4,218.9],"by":"agent","why":"sightline: a world tree the rebuilt world stood in the line from the Xanmeer gate to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:5CF5D8"}
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-84992.8,66584.5,197.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:329D24"}
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-84157.8,65286,190.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:59FE2F"}
 {"base":"ArgoniaNewWorld.esm:0024FE","pos":[-83854.6,68262.4,188.5],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:291B52"}
@@ -830,6 +831,7 @@
 {"base":"ArgoniaNewWorld.esm:002500","pos":[-87643.7,88526.8,262.2],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:6596BA"}
 {"base":"ArgoniaNewWorld.esm:002500","pos":[-86635.9,84431.3,203.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:39151A"}
 {"base":"ArgoniaNewWorld.esm:002500","pos":[-86464.3,74031.3,199.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5B867F"}
+{"base":"ArgoniaNewWorld.esm:002500","pos":[-85228.2,90595.9,225.3],"by":"agent","why":"sightline: a world tree the rebuilt world stood in the line from the Xanmeer gate to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:43A453"}
 {"base":"ArgoniaNewWorld.esm:002500","pos":[-85114.4,66470,209],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:56F239"}
 {"base":"ArgoniaNewWorld.esm:002500","pos":[-85054.9,70494,205.6],"why":"inside a placed footprint (the world's plant where it now stands)","ref":"ArgoniaNewWorld.esm:6FCF36","by":"agent"}
 {"base":"ArgoniaNewWorld.esm:002500","pos":[-84906,78002.3,170.6],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:4FB0E1"}
@@ -970,6 +972,7 @@
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-96380.2,84346.5,432.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:2079EF"}
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-91249,78258.4,372.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:32F6AE"}
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-85876.2,90039.8,309.4],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:6A7ACF"}
+{"base":"ArgoniaNewWorld.esm:00250A","pos":[-84454.0,89179.1,274.1],"by":"agent","why":"sightline: a world tree the rebuilt world stood in the line from the Xanmeer gate to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:356D3D"}
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-82463.3,72849.6,251.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3C7C34"}
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-81228.7,65106.2,271.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:40A4C6"}
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-80640.9,70261.1,256.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:4B91C5"}
@@ -1311,6 +1314,7 @@
 {"base":"Black Marsh.esm:1B32DC","pos":[-88097,64538.3,123.5],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:6358A6"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-88091.8,65451.2,128],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:4B1B79"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-88079.7,64146.4,135.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3090FA"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-87247.9,92342.0,399.4],"by":"agent","why":"sightline: a world tree the rebuilt world stood in the line from the Xanmeer gate to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:228576"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-87121.2,64431.7,161.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:4182CF"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-86620.6,83023.4,334.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3B9C38"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-86161,84400.4,311.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:2A0BF3"}
