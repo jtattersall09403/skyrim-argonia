@@ -63,6 +63,14 @@ The tests (`tooling/tests/test_projection.py`) check that an honest sequence kee
 that a stuck one gets low confidence and a large chance of no end, that a slipping one is worse than a stuck one, and
 that a sequence coming down at half the rate about doubles the estimate.
 
+## How the progress chart draws it
+
+The progress chart shows the stretch as what it is: work found while work is finished. With L = known minus done
+(pieces left now), B the bottom-up hours and T the calibrated hours left, the done line runs forward at d = L / B
+pieces an hour (the pace B assumes), and the known line rises at g = d - L / T pieces an hour. The two meet after T
+hours, at the calibrated finish; with g = 0 they would meet after B hours, which the chart marks as "if no new work
+turned up". Since T = B / (1 - k), g = k x d: work is found at k times the finishing pace.
+
 ## What would make it wrong
 
 - A change of method: when the work changes (place agents seeing each cure in the game, a void walk), past drift
