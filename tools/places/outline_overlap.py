@@ -6,7 +6,8 @@ The overlap rule's own test (check.overlap_pairs) asks whether one thing's origi
 two hulls side by side with their origins apart pass. This one poses each large thing's plan outline, traced from its
 mesh (placemap.footprint, the outline the place map draws: never a box), and measures the area two outlines share
 where their heights meet. A pair the source had so (the overlap rule's `_source_had`: one rests on the other, a
-copied cluster or interior kept rigid) is not a finding. `check` adds these to its overlap findings."""
+copied cluster or interior kept rigid) is not a finding, nor is a board set upright against a room's wall as its
+facing, against that wall or a facing beside it on the same plane (tools/places/facing). `check` adds these to its overlap findings."""
 from __future__ import annotations
 
 import sys
@@ -59,7 +60,15 @@ def shared_area(a, b) -> float:
 
 def pairs(rows: list[dict], model_of, states=None) -> list[tuple[dict, dict, float]]:
     from tools.places.check import _source_had
+    from tools.places import facing
     things = posed(rows, model_of)
+    rooms: dict = {}   # a room's wall facings and shell (tools/places/facing), read once per room that has a pair
+
+    def faced(space):
+        if space not in rooms:
+            rows_in = [dict(r, model=model_of(r)) for r in rows if r.get("space", "exterior") == space]
+            rooms[space] = facing.room(rows_in)
+        return rooms[space]
     out = []
     for i, a in enumerate(things):
         for b in things[i + 1:]:
@@ -75,6 +84,8 @@ def pairs(rows: list[dict], model_of, states=None) -> list[tuple[dict, dict, flo
             sb = {**rb, "space": rb.get("space", "exterior")}
             if _source_had(sa, sb, states):
                 continue
+            if sa["space"] != "exterior" and facing.exempt(ra.get("id"), rb.get("id"), *faced(sa["space"])):
+                continue   # a board set against the room's wall is its facing, not an overlap
             s = shared_area(ga, gb)
             if s >= SHARED:
                 out.append((ra, rb, s))
