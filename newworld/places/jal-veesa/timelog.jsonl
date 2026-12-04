@@ -286,3 +286,6 @@
 {"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796350179.03, "end": 1796350193.57, "secs": 14.5, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796337610", "args": "check jal-veesa", "counts": {}}
 {"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796350221.99, "end": 1796350234.05, "secs": 12.1, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796337610", "args": "check jal-veesa", "counts": {}}
 {"t": "phase", "at": 1796350253.89, "name": "check", "note": "", "pass": "p1796337610"}
+{"t": "cmd", "place": "jal-veesa", "verb": "refresh", "sub": "", "kind": "other", "start": 1796350266.46, "end": 1796350334.53, "secs": 68.1, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796337610", "args": "jal-veesa", "counts": {"dotnet_s": 3}}
+{"t": "phase", "at": 1796350346.21, "name": "tool fix: paint palette (only loadable textures)", "note": "", "pass": "p1796337610"}
+{"t": "cmd", "place": "jal-veesa", "verb": "look", "sub": "at", "kind": "looking", "start": 1796350377.84, "end": 1796350434.73, "secs": 56.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796337610", "args": "jal-veesa at 4AG1NBWX7FDHGBNKNKZCB3M7TR --top --no-grass --no-canopy --size 700x480", "counts": {}}

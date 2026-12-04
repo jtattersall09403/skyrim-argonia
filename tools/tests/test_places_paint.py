@@ -151,3 +151,21 @@ def test_bare_ground_under_a_piece_stands_its_quadrant_on_a_grassless_base_and_l
     under = [(j * 17 + i) for i in range(2, 5) for j in range(2, 5)]       # vertices -1792..-1536 of the quadrant
     assert all(w[track][k] > 0.99 and grassy[k] < 0.01 for k in under)
     assert grassy[16 * 17 + 16] > 0.99                                     # the quadrant's far corner
+
+
+def test_the_palette_offers_only_textures_the_place_layer_can_lay(tmp_path):
+    """King of the Murkmire's own mud at Jal-Veesa was offered, painted, and refused by the build: a source mod's
+    texture is in no plugin the place layer loads. The palette keeps the ground's and the masters' textures only."""
+    import json as _json
+    import pytest as _pytest
+    from tools.places.look import paintverb
+    for bid, ltex in (("ground.p", {"ArgoniaNewWorld.esm:00096F": {"edid": "ANW_Ground_clay_verge"}}),
+                      ("src.s", {"King of the Murkmire.esp:02FE2A": {"edid": "LALPAMud01"},
+                                 "Skyrim.esm:000C16": {"edid": "LDirt02"}})):
+        d = tmp_path / "bundles" / bid / "spaces" / "exterior"
+        d.mkdir(parents=True)
+        (d / "terrain.json").write_text(_json.dumps({"ltex": ltex, "cells": []}))
+    pal = paintverb.palette("p", {"place": {"source_id": "s"}}, tmp_path)
+    assert {t["key"] for t in pal} == {"ArgoniaNewWorld.esm:00096F", "Skyrim.esm:000C16"}
+    with _pytest.raises(ValueError):
+        paintverb.resolve("King of the Murkmire.esp:02FE2A", pal)

@@ -24,8 +24,10 @@ FLAGS = {"circle": True, "polygon": True, "stroke": True, "brush": True, "size":
 
 
 def palette(place_id: str, files: dict, out) -> list[dict]:
-    """The land textures the place may paint: those of its ground's cells and of its source's, most used first (the
-    nearest the place's anchor first among equals). [{key, edid, diffuse, name, used}]"""
+    """The land textures the place may paint: those of its ground's cells and those of its source's that the place
+    layer can load (a texture of a master it carries: build.PLACE_MASTERS), most used first (the nearest the place's
+    anchor first among equals). [{key, edid, diffuse, name, used}]"""
+    from tools.places.build import PLACE_MASTERS
     got: dict = {}
     count: Counter = Counter()
     for bid in (f"ground.{place_id}", f"src.{files['place'].get('source_id')}"):
@@ -34,6 +36,8 @@ def palette(place_id: str, files: dict, out) -> list[dict]:
             continue
         t = json.loads(f.read_text())
         for k, v in (t.get("ltex") or {}).items():
+            if bid.startswith("src.") and k.split(":", 1)[0] not in PLACE_MASTERS:
+                continue   # a source mod's own texture: the build cannot lay it
             got.setdefault(k, v)
         for c in t.get("cells") or []:
             for la in c.get("layers") or []:
@@ -53,6 +57,8 @@ def plain(s: str) -> str:
 
 def resolve(word: str, pal: list[dict]) -> str:
     if ":" in word:
+        if word not in {t["key"] for t in pal}:
+            raise ValueError(f"paint: {word} is no land texture the place can lay (`paint textures` lists them)")
         return word
     w = word.lower()
     exact = [t for t in pal if (t["edid"] or "").lower() in (w, "anw_ground_" + w)]
