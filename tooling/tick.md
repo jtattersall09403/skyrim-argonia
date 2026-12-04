@@ -34,6 +34,14 @@ working the best way and its evidence is good, leave it alone: never invent an i
 The owner's issues: run `python3 tooling/owner_inbox.py --items`; confirm on its issue each item that landed since
 the last tick (`--confirm`), and post `--status N` on an issue whose items are long in work.
 
+The big picture, at every tick, beside each lane's current work: is the whole job moving forward or going in slow
+circles? Run `python3 -m tools.ingame.faults churn`: per place and round, how many cures held, how many reopened,
+and how many new faults the cures themselves made (a fault's origin: regression, missed, new-scope). A place whose
+cures make its faults, or that opens as many rows as it closes, is not progressing whatever its agent is doing
+well today: break the pattern at once, by replacement: the cure seen in the game before its row closes, the fault's
+class turned into a check that runs before the game, a smaller batch, a different agent or method for the row that
+came back twice. Say in the tick's reply which place was churning and what was changed.
+
 Every 30 minutes, for any write and review loop: is its blocking count shrinking round over round; if not, change
 the loop's pattern by replacement, never by adding process. Land finished lanes after a critical read of what
 they made; send shortfalls straight back to their agent; leave nothing "written up as a next step" that the
