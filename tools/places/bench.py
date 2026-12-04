@@ -9,8 +9,9 @@ checked build's plan (out/places/shards). With --room, when each named room alre
 (the last bench plan of the place, else the checked one) only those rooms and the exterior doors into them are planned
 again and spliced into it; a room new to the plan, or a room whose splice cannot stand, plans the whole place (still
 without navmesh). The plugin is written to out/places/bench/plugin/ArgoniaNWPlaces.esp with bench.json beside it,
-`"bench": true`: places_deploy.sh refuses it and the machine's own start lays the checked plugin over it. People do not
-walk new ways in a bench build (no navmesh is made: they keep the checked build's, or none in a new room).
+`"bench": true`: places_deploy.sh refuses it and the machine's own start lays the checked plugin over it. A bench
+plugin holds no walking mesh at all (its write counts 0 NAVM, and it replaces the checked plugin that holds them), so
+people in a bench game cannot travel: their routines are judged only in the checked plugin's game.
 
 Live: the difference between DIR's refs files and the files the running game's places were laid from (recorded with
 the plan of the plugin it loaded in ~/.argonia/bench/loaded/, with every live batch applied since), as the hand

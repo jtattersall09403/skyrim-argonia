@@ -33,10 +33,10 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 - Walk 3 retake (walks retake4, retake5, own bench, hash proved): F007 F008 F015 F024 seen; F005 not-a-fault
   (decided sick look). F010 not-a-fault (1415-1417): built LAND = studio ground along the line (<15 u);
   4W48AB's west posts (54-112 over the slope) taken by a mud bank levelled at 630. Draft check PASS, 20/20 green.
-- #118 item 15 (people not to bed, FF packages): cause is the town scenes (quest per scene, started by the player's
-  box at any hour, no presence or hour condition): a scene whose other speaker is away holds its speakers with the
-  engine's scene package. Cure is the scene block's (tool lane); clean test: no box entered, hour passed by Wait.
-  Neexa-Sul stood on her patrol under its first point's deck (-82290,174560,1050): to be read again by that test.
+- #118 item 15 (owner: routines in step, in and out of bed): the bench's night stood people still on FF packages,
+  but the scenes cause is disproved (no scene quest is built) and a bench plugin holds 0 NAVM (job log), so the bench
+  proves no routine. Clean test ~/.argonia/scratch/jalveesa-i15/item15.sh: deployed plugin, clock set once at 17,
+  Wait menu hour by hour, player still 40 m up the north road; hand plugin now reads procedure, scene, AI.
 
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - The "pink land patch" west of the north landing walk is no texture: it is the studio's stand-in box for the

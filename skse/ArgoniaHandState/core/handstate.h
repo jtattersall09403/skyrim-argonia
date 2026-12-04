@@ -119,6 +119,11 @@ struct Sample {
     std::string base, race, killer;   // killer: a dead actor's killer, as the game keeps it (empty when none)
     int aggression = -1, confidence = -1;
     bool targets_player = false;
+    // the current package's procedure (the engine's PACKAGE_TYPE: sleep 4, sandbox 12, dialogue 15; -1 none), the
+    // scene holding the actor (empty when none) and whether its AI runs
+    int procedure = -1;
+    std::string scene;
+    bool ai = true;
   };
   std::vector<Person> people;
   // the activator references of the attached cells within SPAWNER_RANGE of the player (critter spawners among them,
@@ -191,7 +196,8 @@ inline std::string people_json(const std::vector<Sample::Person>& ps) {
     o += "{\"name\":\"" + esc(p.name) + "\",\"id\":\"" + esc(p.id) + "\",\"cell\":\"" + esc(p.cell) +
          "\",\"package\":\"" + esc(p.package) + "\",\"furniture\":\"" + esc(p.furniture) + "\"," + b +
          ",\"base\":\"" + esc(p.base) + "\",\"race\":\"" + esc(p.race) + "\",\"aggression\":" + std::to_string(p.aggression) +
-         ",\"confidence\":" + std::to_string(p.confidence) + ",\"targets_player\":" + (p.targets_player ? "true" : "false") + ",\"killer\":\"" + esc(p.killer) + "\"}";
+         ",\"confidence\":" + std::to_string(p.confidence) + ",\"targets_player\":" + (p.targets_player ? "true" : "false") + ",\"killer\":\"" + esc(p.killer) + "\",\"procedure\":" + std::to_string(p.procedure) +
+         ",\"scene\":\"" + esc(p.scene) + "\",\"ai\":" + (p.ai ? "true" : "false") + "}";
   }
   return o + "]";
 }

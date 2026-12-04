@@ -62,13 +62,17 @@ int main() {
   assert(k.find("{\"name\":\"Neeba\",\"id\":\"0A00AB12\",\"cell\":\"ANP_Longhouse\",\"package\":\"ANW_Sleep22\","
                 "\"furniture\":\"BedRoll 0001\",\"pos\":[1,0,0],\"sitting\":false,\"sleeping\":true") != std::string::npos);
   assert(k.find("},{\"name\"") != std::string::npos && k.back() == '}');
+  // the package's procedure, the scene holding the actor and its AI: a run-time package is told apart by them
+  assert(k.find("\"procedure\":-1,\"scene\":\"\",\"ai\":true}") != std::string::npos);
+  pr.procedure = 15; pr.scene = "MQ_Scene 00ABCD"; pr.ai = false; q.people = {pr};
+  assert(json(q, true).find("\"procedure\":15,\"scene\":\"MQ_Scene 00ABCD\",\"ai\":false}") != std::string::npos);
   Sample w;
   Sample::Person ox; ox.name = "Spike-Ox"; ox.base = "ANW_Eco_Trike_D1 0A012345"; ox.aggression = 0; ox.confidence = 0;
   ox.combat = true; ox.targets_player = false;
   Sample::Spawner sp; sp.id = "0AF00002"; sp.base = "critterSpawnFirefly24x7 000A3A5F"; sp.enabled = false;
   w.people = {ox}; w.spawners = {sp};
   auto wj = json(w, true);
-  assert(wj.find("\"base\":\"ANW_Eco_Trike_D1 0A012345\",\"race\":\"\",\"aggression\":0,\"confidence\":0,\"targets_player\":false,\"killer\":\"\"}") != std::string::npos);
+  assert(wj.find("\"base\":\"ANW_Eco_Trike_D1 0A012345\",\"race\":\"\",\"aggression\":0,\"confidence\":0,\"targets_player\":false,\"killer\":\"\",") != std::string::npos);
   assert(wj.find("\"spawners\":[{\"id\":\"0AF00002\",\"base\":\"critterSpawnFirefly24x7 000A3A5F\",\"pos\":[0,0,0],\"enabled\":false}]}") != std::string::npos);
   std::puts("handstate ok");
   return 0;

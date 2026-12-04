@@ -83,6 +83,11 @@ std::vector<Sample::Person> People(RE::PlayerCharacter* p) {
     auto at = a->GetPosition();
     q.pos[0] = at.x; q.pos[1] = at.y; q.pos[2] = at.z;
     q.package = Key(a->GetCurrentPackage());
+    // what the package does (its procedure: sleep 4, sandbox 12, travel 6, dialogue 15, alarm 21 ...): a run-time
+    // package (an FF id) is told apart by it; the scene that holds the actor, and whether its AI runs at all
+    if (auto* pk = a->GetCurrentPackage()) q.procedure = (int)(std::int8_t)pk->packData.packType.underlying();
+    q.scene = Key(a->GetCurrentScene());
+    q.ai = a->IsAIEnabled();
     if (auto f = a->GetOccupiedFurniture().get()) q.furniture = Key(f->GetBaseObject());
     if (auto* st = a->AsActorState()) {
       auto ss = st->GetSitSleepState();

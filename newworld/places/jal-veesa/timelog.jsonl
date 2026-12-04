@@ -670,3 +670,5 @@
 {"t": "pass", "at": 1796409441.35, "edge": "end", "what": "#118 item 15 cause; way-in bunting; F010 ruling", "pass": "p1796408267"}
 {"t": "pass", "at": 1796411088.8, "edge": "start", "what": "record the #118 bench walk", "id": "p1796411088", "tree": "/home/ubuntu/wt-jalveesa-walk", "branch": "lane/jalveesa-walk"}
 {"t": "pass", "at": 1796411170.56, "edge": "end", "what": "record the #118 bench walk", "pass": "p1796411088"}
+{"t": "pass", "at": 1796411529.4, "edge": "start", "what": "item 15 diagnosis afresh; test script", "id": "p1796411529", "tree": "/home/ubuntu/wt-jalveesa-i15", "branch": "lane/jalveesa-i15"}
+{"t": "pass", "at": 1796411764.61, "edge": "end", "what": "item 15 diagnosis afresh; test script", "pass": "p1796411529"}

@@ -74,7 +74,24 @@ def doing(person: dict) -> str:
     if person.get("furniture"):
         bits.append(f"at {person['furniture']}")
     bits.append(f"package {person.get('package') or 'none'}")
+    if person.get("procedure") is not None:  # the package's procedure, by the engine's own name
+        bits.append(f"({PROCEDURES.get(person['procedure'], str(person['procedure']))})")
+    if person.get("scene"):
+        bits.append(f"in scene {person['scene']}")
+    if person.get("ai") is False:
+        bits.append("AI off")
     return ", ".join(bits)
+
+
+# the engine's package procedures (PACKAGE_TYPE), as a run-time package of the engine's own is told apart by them
+PROCEDURES = {-1: "none", 0: "explore", 1: "follow", 2: "escort", 3: "eat", 4: "sleep", 5: "wander", 6: "travel",
+              7: "accompany", 8: "use item at", 9: "ambush", 10: "flee not combat", 11: "cast magic", 12: "sandbox",
+              13: "patrol", 14: "guard", 15: "dialogue", 16: "use weapon", 17: "find", 18: "package",
+              19: "package template", 20: "activate", 21: "alarm", 22: "flee", 23: "trespass", 24: "spectator",
+              25: "react to dead", 26: "get up from furniture", 27: "do nothing", 28: "in-game dialogue",
+              29: "surface", 30: "search for attacker", 31: "avoid player", 32: "react to destroyed object",
+              33: "react to grenade or mine", 34: "steal warning", 35: "pick pocket warning", 36: "movement blocked",
+              37: "vampire feed", 38: "cannibal feed"}
 
 
 def people(answer: dict) -> list[str]:
