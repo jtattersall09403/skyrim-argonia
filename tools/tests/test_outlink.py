@@ -136,3 +136,29 @@ def test_the_old_newworld_link_becomes_a_folder_of_its_own(tmp_path):
     (wt / "out/newworld/map").mkdir()
     (wt / "out/newworld/map/index.html").write_text("lane")
     assert not (main / "out/newworld/map/index.html").exists()
+
+
+def test_mains_stale_check_of_a_place_the_lane_did_not_touch_is_mains_to_owe(tmp_path):
+    import subprocess
+
+    def g(cwd, *a):
+        subprocess.run(["git", "-C", str(cwd), *a], check=True, capture_output=True)
+    main = tmp_path / "main"
+    (main / "newworld/places/p").mkdir(parents=True)
+    (main / "newworld/places/p/place.json").write_text("{}")
+    g(tmp_path, "init", "-q", "-b", "main", str(main))
+    g(main, "config", "user.email", "t@t"), g(main, "config", "user.name", "t")
+    g(main, "add", "-A"), g(main, "commit", "-qm", "base")
+    (main / "out/places/shards/p").mkdir(parents=True)
+    (main / "out/places/shards/p/check.json").write_text("{}")
+    wt = tmp_path / "lane"
+    g(main, "worktree", "add", "-q", "-b", "lane", str(wt))
+    out = outlink.ensure(wt)
+    assert handover.main_owes(wt, out, "p", base="main")              # untouched by the lane: main's to owe
+    (wt / "newworld/places/p/place.json").write_text('{"x": 1}')
+    assert not handover.main_owes(wt, out, "p", base="main")          # the lane changed it: its own to build
+    (wt / "newworld/places/p/place.json").write_text("{}")
+    (out / "places/shards/p").mkdir(parents=True)
+    (out / "places/shards/p/check.json").write_text("{}")
+    assert not handover.main_owes(wt, out, "p", base="main")          # the lane built it: judged as its own
+    assert not handover.main_owes(main, main / "out", "p", base="main")   # main's own gate never excuses itself

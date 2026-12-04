@@ -115,6 +115,21 @@ def code_only_stale(report: dict | None, root: Path, out: Path, pid: str) -> boo
     return bool(why) and all(w in C.CODE_ONLY for w in why)
 
 
+def main_owes(root: Path, out: Path, pid: str, base: str = "origin/main") -> bool:
+    """True in a lane's worktree that has not built the place and holds its files exactly as `base` does: the main
+    tree's check of it is stale because main moved (a place landing whose built check has not reached main's out/
+    yet), not because of this lane. The check is owed by main, never this lane's failure; main's own gate judges it."""
+    import subprocess
+    from tools.places import outlink
+    if outlink.main_tree(root) is None or outlink.place_out(out, pid) == out:
+        return False
+    rel = f"newworld/places/{pid}"
+    git = ["git", "-C", str(root)]
+    same = subprocess.run([*git, "diff", "--quiet", base, "--", rel], capture_output=True).returncode == 0
+    clean = not subprocess.run([*git, "status", "--porcelain", "--", rel], capture_output=True, text=True).stdout.strip()
+    return same and clean
+
+
 def built_check_current(root: Path, out: Path, pid: str) -> tuple[bool, str]:
     """(current, a line saying so): current_check without the check itself."""
     _, ok, line = current_check(root, out, pid)

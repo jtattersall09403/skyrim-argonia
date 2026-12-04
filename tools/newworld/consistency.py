@@ -54,7 +54,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from tools.places import variant
-from tools.places.handover import built_check_current, code_only_stale, current_check, out_root  # noqa: F401  the draft rule's home
+from tools.places.handover import built_check_current, code_only_stale, current_check, main_owes, out_root  # noqa: F401  the draft rule's home
 
 REPO = Path(__file__).resolve().parents[2]
 DBREL = Path("newworld/story/data/db")
@@ -185,7 +185,7 @@ def load_drafts(root: Path, out: Path) -> dict:
                              if x.strip()} if (pj.parent / "quests.jsonl").exists() else set())
                            | cast_spots(root, pid),
                   "check": chk, "check_newer": chk_ok, "check_why": chk_why,
-                  "check_owed": not chk_ok and code_only_stale(chk, root, out, pid)}
+                  "check_owed": not chk_ok and (code_only_stale(chk, root, out, pid) or main_owes(root, out, pid))}
     return d
 
 
@@ -960,6 +960,8 @@ def main(argv: list[str] | None = None) -> int:
     elif a.summary:
         for k, v in c.items():
             print(f"{v:5d}  {k}")
+            for f in [f for f in R.items if f"{f.family}: {f.cause}" == k][:5]:   # which place, so a log says it
+                print(f"         {f.place}: {str(f.what)[:200]}")
         print(f"{len(R.items):5d}  total" + (f" ({len(R.owed)} owed, not failing)" if R.owed else ""))
     else:
         print(render(R))
