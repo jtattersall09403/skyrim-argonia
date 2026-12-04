@@ -108,7 +108,7 @@ def test_a_changed_place_stale_only_by_code_is_built_an_unchanged_one_is_owed():
     from tools.places.landing import to_build
     assert to_build("p", current=False, code_only=True, changed=True)
     assert not to_build("p", current=False, code_only=True, changed=False)
-    assert to_build("p", current=False, code_only=False, changed=False)
+    assert not to_build("p", current=False, code_only=False, changed=False)   # a place the landing does not change is never built
     assert not to_build("p", current=True, code_only=False, changed=True)
 
 

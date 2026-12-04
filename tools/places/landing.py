@@ -8,7 +8,7 @@ that is current for its files and for the code it is checked with: the landing m
 out/ (tools/places/publish.py moves only a current check), and without it main keeps an older check of other place
 files, which main's consistency stage fails. So for such a place a check stale only because code or shared records
 changed is stale too. A place the landing does not change keeps the looser rule: a check stale only by code is owed a
-refresh, not failed."""
+refresh, not failed; a landing never builds a place it does not change (docs/design/gate.md)."""
 from __future__ import annotations
 
 import subprocess
@@ -24,9 +24,9 @@ def changed_places(root: Path, base: str) -> set[str]:
 
 
 def to_build(pid: str, current: bool, code_only: bool, changed: bool) -> bool:
-    """A place is built before landing when its check is not current, unless only code made it stale and the landing
-    does not change the place."""
-    return not current and (changed or not code_only)
+    """A place is built before landing only when the landing changes its files and its check is not current. A place
+    the landing does not change is never built here, whatever code changed: the deploy check owns every built check."""
+    return changed and not current
 
 
 def _verdicts(root: Path, base: str):

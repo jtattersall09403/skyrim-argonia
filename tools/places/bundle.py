@@ -123,7 +123,9 @@ def publish(tmp: Path, final: Path) -> None:
     if final.exists():
         final.rename(old)
     tmp.rename(final)
-    if old.exists():
+    if old.is_symlink():
+        old.unlink()   # a bundle linked in from a shared out/: the link goes, never what it points at
+    elif old.exists():
         shutil.rmtree(old)
 
 
