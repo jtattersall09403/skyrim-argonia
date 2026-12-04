@@ -106,8 +106,10 @@ it is not ready to build.
   grassy ground an alpha layer of exactly the weight it showed: the picture is unchanged and grass stands to the
   verge, as in Skyrim.esm (`GroundTextures.cs`, `tools/newworld/world/groundtex.py`; thresholds in
   `newworld/sources/ground_textures.json`). Every ground texture set names a real normal map; a source's set
-  that names its colour texture there (BM&V's) takes the one that file gives it. `python -m
-  tools.newworld.world.groundtex` checks both, on the world file after the `esm` stage and with the places plugin.
+  that names its colour texture there (BM&V's) takes the one that file gives it. No quadrant is written with an
+  alpha layer that weighs nothing anywhere: xLODGen bakes such a layer over the whole quadrant, a hard square of
+  its texture in the far terrain and on the map. `python -m tools.newworld.world.groundtex` checks all three, on
+  the world file after the `esm` stage and with the places plugin.
 - **A terrain need is mended by a patch, not waved through.** `terrain_needs` judges every place's need on the
   base and fails on a failure that `newworld/sources/terrain_needs_accepted.json` does not name. A failing need at
   a drafted place is met by the place's own ground (the skill `place-site`); a row is added to the accepted file

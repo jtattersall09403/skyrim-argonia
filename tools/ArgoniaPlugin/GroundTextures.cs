@@ -81,8 +81,12 @@ public sealed class RoadBase
 
     public bool IsRoad(List<(int Mat, byte[] Op)> alphas) => alphas.Any(a => Road.Contains(a.Mat) && a.Op.Max() >= quadAt);
 
+    // The quadrant as it is written: an alpha layer that weighs nothing anywhere is left out (xLODGen bakes an alpha
+    // layer with no opacity points over its whole quadrant, a hard square of that texture in the far terrain and on
+    // the map), then the road rule below.
     public (int Base, List<(int Mat, byte[] Op)> Alphas) Apply((int Base, List<(int Mat, byte[] Op)> Alphas) q)
     {
+        q = (q.Base, q.Alphas.Where(a => a.Op.Any(b => b > 0)).ToList());
         if (!Grassy.Contains(q.Base) || !IsRoad(q.Alphas)) return q;
         var r = Enumerable.Range(0, q.Alphas.Count).Where(k => Road.Contains(q.Alphas[k].Mat) && !Grassy.Contains(q.Alphas[k].Mat))
             .OrderByDescending(k => q.Alphas[k].Op.Sum(b => (int)b)).ThenBy(k => k).First();

@@ -33,3 +33,9 @@ def test_the_check_fails_a_grassy_base_and_grass_on_the_road_line():
 def test_every_normal_the_sources_give_is_a_normal_map():
     for mid, n in json.loads(g.SOURCES.read_text())["normals"].items():
         assert n["normal"].lower().endswith("_n.dds"), mid
+
+
+def test_the_check_fails_an_alpha_layer_with_no_opacity_the_far_terrain_bakes_as_a_square():
+    lay = [("moss", {0: 0.5}), ("rock", {})]
+    assert g.quadrant_faults("meadow", lay, GRASSY, ROAD) == ["an alpha layer rock with no opacity (a hard square in the far terrain)"]
+    assert g.quadrant_faults("meadow", lay[:1], GRASSY, ROAD) == []

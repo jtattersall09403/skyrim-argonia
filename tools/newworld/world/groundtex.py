@@ -55,8 +55,15 @@ def choose_base(order: list[int], keys: list[str], weights, grassy: set[str], ro
 
 
 def quadrant_faults(base: str, layers: list[tuple[str, dict]], grassy: set[str], road: set[str]) -> list[str]:
-    """One written quadrant (base edid, [(edid, {position: opacity})]) -> its faults under the rule."""
+    """One written quadrant (base edid, [(edid, {position: opacity})]) -> its faults: an alpha layer with no opacity
+    anywhere (xLODGen bakes it over the whole quadrant: a hard square in the far terrain and on the map), and the
+    road grass rule."""
     r = rule()
+    empty = [f"an alpha layer {e} with no opacity (a hard square in the far terrain)" for e, a in layers if max(a.values(), default=0) <= 0]
+    return empty + _road_faults(base, layers, grassy, road, r)
+
+
+def _road_faults(base, layers, grassy, road, r) -> list[str]:
     if not any(e in road and max(a.values(), default=0) >= r["road_quadrant_opacity"] for e, a in layers):
         if base not in road:
             return []
@@ -189,8 +196,8 @@ def check(esm: Path = ESM, places: Path | None = PLACES, resolve: bool = True) -
             faults.append(f"{edid}: its normal map {normal} is not in the game")
     for name, st in stats.items():
         if st["bad"] > 8:
-            faults.append(f"{name}: {st['bad']} quadrants in all break the road grass rule (of {st['n']})")
-        print(f"groundtex {name}: {st['n']} quadrants, {st['bad']} break the road grass rule")
+            faults.append(f"{name}: {st['bad']} quadrants in all break the road grass rule or carry an empty alpha layer (of {st['n']})")
+        print(f"groundtex {name}: {st['n']} quadrants, {st['bad']} break the road grass rule or carry an empty alpha layer")
     return faults
 
 
