@@ -115,6 +115,14 @@ def judge(states: list[dict], actors: dict, critters: dict, range_m: float) -> t
                      f"{', in combat' if t.get('combat') else ''}")
         if not o["hostile"] and how == "attacks":
             faults.append(f"{o['kind']} {t['id']}: a benign kind attacks the player")
+    # every other actor the game has loaded, the build's beyond range among them: race, distance and what it does
+    for f, t in sorted(by_fid[0].items(), key=lambda kv: math.dist(kv[1]["pos"][:2], me[0][:2])):
+        if f in actors and math.dist(t["pos"][:2], me[0][:2]) <= reach:
+            continue
+        how = behaviour([b.get(f) for b in by_fid], me)
+        lines.append(f"  loaded {t.get('name') or '?'} {t['id']} race {t.get('race') or '?'} at "
+                     f"{math.dist(t['pos'][:2], me[0][:2]) / UNITS_PER_M:.0f} m, aggression {t.get('aggression', '?')}"
+                     f"{', ' + actors[f]['kind'] + ' of the build' if f in actors else ''}: read {how}")
     dead = [p for p in states[0].get("people") or [] if p.get("dead") and math.dist(p["pos"][:2], me[0][:2]) <= reach]
     by_race = Counter(p.get("race") or p.get("name") or "?" for p in dead)
     lines.append(f"dead within {range_m:.0f} m: {sum(by_race.values())}" + "".join(f"; {n} {r}" for r, n in sorted(by_race.items())))
@@ -164,7 +172,7 @@ def spot_of(place: str, spot: str | None, places: Path = PLACES, range_m: float 
 def take(place: str, at: tuple[float, float], gap: int, dry: bool) -> list[Path]:
     """Three stills `gap` seconds of play apart, the first at the spot (tools.ingame.look), each with its reading."""
     x, y = at
-    first = [sys.executable, "-m", "tools.ingame.look", "--label", f"wildlife-{place}", place, f"{x},{y}", f"{x + 100},{y}"]
+    first = [sys.executable, "-m", "tools.ingame.look", "--label", f"wildlife-{place}", "--", place, f"{x},{y}", f"{x + 100},{y}"]
     later = lambda i: ["bash", str(HAND), f"wildlife-{place}-{i}", "-Settle", str(gap)]
     if dry:
         for c in (first, later(2), later(3)):

@@ -131,8 +131,8 @@ struct Sample {
   std::vector<Spawner> spawners;
 };
 
-constexpr double SPAWNER_RANGE = 2048.0;   // 29 m past the wildlife reading's 80 m (1143 units)
-constexpr std::size_t SPAWNER_CAP = 256;
+constexpr double SPAWNER_RANGE = 6300.0;   // 90 m (70 units a metre): the wildlife reading judges 80 m
+constexpr std::size_t SPAWNER_CAP = 512;
 
 constexpr double CLOSE = 48.0;       // a ray this short that hits: the camera is walled in on that side
 constexpr int ENCLOSED = 5;          // walled in on this many of six sides: inside an object
