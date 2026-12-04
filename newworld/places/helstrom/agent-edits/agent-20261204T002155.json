@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T002155",
+ "place_id": "helstrom",
+ "name": "settled: RootTalkHouse",
+ "at": "2026-12-04T00:21:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "RootTalkHouse",
+   "id": "helstrom.RP29048",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7262.0,
+     -3735.0,
+     6486.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7262.0,
+     -3735.0,
+     6485.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T00:21:55Z"
+  }
+ ]
+}
