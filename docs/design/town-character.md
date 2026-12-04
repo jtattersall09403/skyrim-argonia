@@ -96,17 +96,24 @@ engine, all of it in hand:
 - **Overheard lines are shown as subtitles** when the game's general subtitles are on; the play machine's
   `SkyrimPrefs.ini` turns them on with the dialogue subtitles (`infra/gpu-box/stack.ps1`), so a hello or a scene
   between two townsfolk is read at walking distance.
-- **The quest form has the pieces**: the `arrive` trigger box (blocks.md station 23) and the `scene` lines with
-  `play_scene` (station 29: one Scene of the quest, one phase a line, each line said by its speaker's alias). Both are
-  built by the one builder and stand in the proving ground; both are proven in the engine when the owner walks those
-  stations (`tools/questform/provingground/proven.json`).
+- **The quest form has the pieces**: the town scene's start (`start: {by: actor_dialogue}`, blocks.md "A town
+  scene", station 36) and the `scene` lines with `play_scene` (station 29: one Scene of the quest, one phase a line,
+  each line said by its speaker's alias). Both are built by the one builder and stand in the proving ground; both are
+  proven in the engine when the owner walks those stations (`tools/questform/provingground/proven.json`).
 
 **The form.** A place's scenes are data, `newworld/story/scenes/<place id>.yaml`, and each scene is one small quest
-of the one form, made by `python3 -m tools.questform.scenes build` (the plugin's `forms` step runs it beside the
-records' compile): it runs from a new game and waits at stage 0; the player walking into a trigger box at the scene's
-spot (`near`: a placed ref of the place) moves it to stage 10, which plays the scene; its last line sets stage 20.
-Every stage is hidden: a scene is overheard, never a journal entry. Its speakers are the place's own placed people,
-so nothing is added to the world but the box. A scene is four to six lines between two people taking turns, and
+of the one form, made by `python3 -m tools.questform.scenes build` and built by `bash tools/ArgoniaPlugin/plugin.sh scenes` into a
+plugin of their own, `ArgoniaScenes.esp` (their speakers are `ArgoniaNWPlaces.esp`'s people, so it loads after that
+plugin), read back and compared with the forms to zero, started as Skyrim starts its town scenes: when the engine's Actor Dialogue event offers two of
+the place's people who stand together idle, awake and in no scene, and they are the scene's two speakers, both within
+1,024 units of the scene's spot (a marker of the quest at `near`, a placed ref of the place), in the hours both
+their routines (`people.jsonl`) have them outdoors and awake, and the scene has not played in the last 24 hours. Its
+start stage plays the scene, which stops the quest as it ends (its last line sets stage 20); it ends at once if a
+speaker is unloaded or walks away, so it never holds anyone. Every stage is hidden: a scene is overheard, never a
+journal entry. Its speakers are the place's own placed people, so nothing is added to the world but the marker. A
+scene whose speakers' routines never have them both outdoors and awake at one hour could never play: `scenes check`
+names it and the build leaves it out until its pair or a routine changes. A scene is four to six lines between two
+people taking turns, and
 cites what it says: the place's `arrival`, `conflict` or `idea` note, or a person's `news` or `relationships` note.
 `python3 -m tools.questform.scenes check` and the questform gate hold the rules; each built form passes the form's
 rules.
@@ -114,8 +121,9 @@ rules.
 **How many.** Every drafted place has an arrival scene at the way in a new player uses first, and one at each other
 way in that a city's record names (Helstrom: the landing and the South Gate). A city has about as many town scenes as
 Skyrim's smallest city (47) and a town of twenty or more as Skyrim's smallest town (14) (living-towns, section 4).
-Town scenes are between people who work near each other by day, the box at the first speaker's work spot; the
-arrival pair is given a stop at the box for the hours the `arrival` note names (`place-routines`), placed by eye.
+Town scenes are between people who are outdoors near each other at the same hours, the spot at the first speaker's
+work spot; the arrival pair is given a stop at the spot for the hours the `arrival` note names (`place-routines`),
+placed by eye.
 The lines are written by dialogue-writers from a brief of the pair, their notes and the cited row.
 
 ## Planned, with costs (not started: each needs a new block)

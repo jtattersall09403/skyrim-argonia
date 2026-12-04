@@ -13,6 +13,11 @@
 #                      from the ESP alone (QuestFormRead.cs): <dir>/<quest id>.json
 #   plugin.sh pg-test [station...|changed]  the proving ground's stations seeded alone over the new world (seed-forms), read back,
 #                      compared with their forms, checked and held to the proven set (docs/design/block-test.md)
+#   plugin.sh scenes [place...]  every place's town and arrival scenes (tools.questform.scenes) seeded alone by the forms-only
+#                      seed over the new world's load order (their speakers are ArgoniaNWPlaces.esp's people, so they
+#                      build into a plugin after it, out/ArgoniaScenes.esp), read back, compared with their forms to zero,
+#                      checked and questchecked; their form ids are kept in newworld/story/scenes/formids.json;
+#                      ARGONIA_PLACES_DIR names the places plugin's folder (default the main tree's)
 #   plugin.sh questform-test  the generic builder end to end, off game: the example opening's
 #                      pier copy (tools/tests/data/questform) seeded into a scratch plugin, read back, compared with the
 #                      forms (apart from resolved positions), the read-back forms checked, questcheck run on it
@@ -30,7 +35,7 @@ spr=(-p Spriggit.Yaml -v 0.41.0)
 yaml=plugin/Argonia; esp=${ARGONIA_ESP:-out/Argonia.esp}; bin=out/tools/ArgoniaPlugin
 py=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || echo python3)
 rewriting=  # quests being rewritten whole (comma-separated ids): the seed may leave these out
-forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out/questform --owed-ok >/dev/null; "$py" -m tools.questform.scenes build --out out/questform >/dev/null; }  # every record that fits, and every place's scenes
+forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out/questform --owed-ok >/dev/null; }  # every record that fits
 tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null && dotnet "$bin/ArgoniaPlugin.dll" "$@"; }
 build() {
   mkdir -p out; "${spriggit[@]}" deserialize -i "$yaml" -o "$esp" "${spr[@]}" >/dev/null
@@ -102,6 +107,18 @@ case "${1:-}" in
     tool questcheck out/ArgoniaProvingGround.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)"
     "$py" -m tools.questform proven "$tmp"/read
     "$py" -m tools.questform.provingground.stations green "$tmp/forms" ;;
+  scenes)
+    mapfile -t lo < <("$py" -m tools.questform.provingground.loadorder ${ARGONIA_PLACES_DIR:+--places "$ARGONIA_PLACES_DIR"})
+    tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+    "$py" -m tools.questform.scenes build --out "$tmp/forms" "${@:2}"
+    ls "$tmp"/forms/*.json >/dev/null 2>&1 || { echo "scenes: no scene to build"; exit 0; }
+    tool seed-forms out/ArgoniaScenes.esp newworld/story/scenes/formids.json "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
+    tool questform-read out/ArgoniaScenes.esp "$tmp/read" "${lo[@]}" | tail -1
+    for f in "$tmp"/forms/*.json; do "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" | grep -v " 0 difference" || true
+      "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" >/dev/null || diffs=1; done
+    [ -z "${diffs:-}" ] || { echo "scenes: the designed and built forms differ (above)"; exit 1; }
+    "$py" -m tools.questform check "$tmp"/read/*.json | grep -v ": passes$" || true
+    tool questcheck out/ArgoniaScenes.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck)" ;;
   seed)
     forms; loadorder
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT

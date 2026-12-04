@@ -154,8 +154,12 @@ topic gated to the quest's start window). A settlement's people do not repeat ea
 to that holder. Everyone the player can walk up to is covered, a quest's people included. Each place's news, told
 under "Local news", comes from its people's `news` notes ([town-character](town-character.md)), one teller an item. A city's or
 place's arrival moment and its town scenes are its scene data (`newworld/story/scenes/<place>.yaml`), each built by
-`tools.questform.scenes` as a small quest of the one form: a trigger box at the scene's spot starts a two-person scene
-(`scene` lines, `play_scene`) of the place's own people, read as subtitles.
+`tools.questform.scenes` as a small quest of the one form, started as Skyrim's town scenes are: when its two speakers
+meet near the scene's spot, awake, in no other scene and in the hours both their routines have them outdoors
+(`start: {by: actor_dialogue}`, blocks.md "A town scene"); the two-person scene (`scene` lines, `play_scene`) of the
+place's own people is read as subtitles, ends at once if a speaker walks away, and can play again a day later. A
+scene whose speakers' routines never have them both outdoors and awake at one hour is named by `scenes check` and
+not built: its pair or its people's routines change.
 
 ## 7. Write the quest dialogue
 

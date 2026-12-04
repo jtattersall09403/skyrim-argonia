@@ -135,6 +135,7 @@ static class QuestForm
         public Dictionary<uint, List<ScriptEntry>> AliasScripts = [];
         public HashSet<int> Endings = [];
         public int Start;
+        public string? Begins;             // the scene an Actor Dialogue quest begins with (its start stage's play_scene)
     }
 
     // ---- the build
@@ -189,6 +190,7 @@ static class QuestForm
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Places(c, b); }
         Survey.Lap("build: places");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Finish(c, b); }
+        ActorDialogueNodes(c);
         Starts.Clear();
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Starts[b.Edid] = Window(c, b); }
         return [.. c.Quests.Keys];
@@ -270,7 +272,11 @@ static class QuestForm
         var start = head.GetProperty("start");
         b.Start = I(start, "stage");
         var byGame = S(start, "by") == "game";
-        q.Flags = Mutagen.Bethesda.Skyrim.Quest.Flag.RunOnce | (byGame ? Mutagen.Bethesda.Skyrim.Quest.Flag.StartGameEnabled : 0);
+        // a town scene (blocks.md "A town scene"): a Story Manager quest on the Actor Dialogue event, as Skyrim's
+        // DialogueWhiterun...Scene quests are; it runs again after its node's reset hours, so it is never RunOnce
+        var byEvent = S(start, "by") == "actor_dialogue";
+        q.Flags = byEvent ? 0 : Mutagen.Bethesda.Skyrim.Quest.Flag.RunOnce | (byGame ? Mutagen.Bethesda.Skyrim.Quest.Flag.StartGameEnabled : 0);
+        if (byEvent) { q.Event = ActorDialogue; q.Priority = 30; }
         var stages = A(f, "stages").ToList();
         if (stages.Count > 0 && !stages.Any(s => I(s, "number") == b.Start)) throw c.No("start", $"the start stage {b.Start} is not a stage");
         foreach (var s in stages.OrderBy(s => I(s, "number")))
@@ -280,7 +286,7 @@ static class QuestForm
             var shown = B(s, "shown");
             q.Stages.Add(new QuestStage
             {
-                Index = (ushort)n, Flags = byGame && n == b.Start ? QuestStage.Flag.StartUpStage : 0,
+                Index = (ushort)n, Flags = (byGame || byEvent) && n == b.Start ? QuestStage.Flag.StartUpStage : 0,
                 LogEntries = { new QuestLogEntry { Flags = ending == "completed" ? QuestLogEntry.Flag.CompleteQuest : ending == "failed" ? QuestLogEntry.Flag.FailQuest : 0,
                     Entry = shown ? So(s, "journal") : null } },
             });
@@ -292,6 +298,7 @@ static class QuestForm
             Add(o.From, I(start, "quest_stage"), new Row(Op.StartOnStage, q.FormKey, b.Start));
         }
         Refs(c, b);
+        if (byEvent) EventAliases(c, b, start);
         foreach (var o in A(f, "objectives"))
         {
             var obj = new QuestObjective { Index = (ushort)I(o, "number"), DisplayText = S(o, "text") };
@@ -310,6 +317,8 @@ static class QuestForm
             foreach (var res in A(s, "results"))
             {
                 if (S(res, "do") == "speaker_hostile") throw c.No("vocabulary", $"stage {I(s, "number")}: speaker_hostile is a line's result");
+                // an Actor Dialogue quest's scene begins with the quest (Begin on Quest Start), as Skyrim's town scenes do
+                if (byEvent && I(s, "number") == b.Start && S(res, "do") == "play_scene") { b.Begins = S(res, "scene"); continue; }
                 Add(b.Own, I(s, "number"), Result(c, b, res, q.FormKey, I(s, "number")));
             }
         // objectives: completed, then shown; the stage that shows the first objective makes the quest the tracked one
@@ -1508,12 +1517,20 @@ static class QuestForm
     {
         var sc = new Scene(c.Key($"scene:{b.Qid}:{sid}"), SkyrimRelease.SkyrimSE) { EditorID = $"{b.Edid}_Scene_{Slug(sid)}", Flags = 0 };
         sc.Quest.SetTo(b.Q.FormKey);
+        // a town scene: begins with its quest and stops it as it ends; a death or a fight ends it (Skyrim's town scenes'
+        // actor flags); each phase ends at once when a speaker is unloaded or the two stand apart, so it holds no one
+        var town = b.Begins == sid;
+        if (town) sc.Flags = Mutagen.Bethesda.Skyrim.Scene.Flag.BeginOnQuestStart | Mutagen.Bethesda.Skyrim.Scene.Flag.StopQuestOnEnd;
+        var behave = town ? SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause
+                          : SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatPause | SceneActor.BehaviorFlag.DialoguePause;
         for (var i = 0; i < sl.Count; i++)
         {
             var (l, t) = sl[i];
             var who = b.Refs[S(l, "speaker")];
-            if (!sc.Actors.Any(x => x.ID == who.Alias)) sc.Actors.Add(new SceneActor { ID = who.Alias, Flags = 0, BehaviorFlags = SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatPause | SceneActor.BehaviorFlag.DialoguePause });
-            sc.Phases.Add(new ScenePhase { Name = $"line {i + 1}" });
+            if (!sc.Actors.Any(x => x.ID == who.Alias)) sc.Actors.Add(new SceneActor { ID = who.Alias, Flags = 0, BehaviorFlags = behave });
+            var ph = new ScenePhase { Name = $"line {i + 1}" };
+            if (town) ph.CompletionConditions.AddRange(Away(c, b));
+            sc.Phases.Add(ph);
             var act = new SceneAction { Type = SceneAction.TypeEnum.Dialog, Name = S(l, "id"), ActorID = (int)who.Alias, Index = (uint)(i + 1), StartPhase = (uint)i, EndPhase = (uint)i };
             act.Topic.SetTo(t.FormKey);
             sc.Actions.Add(act);
@@ -1522,6 +1539,95 @@ static class QuestForm
         sc.LastActionIndex = (uint)sl.Count;
         c.Mod.Scenes.Add(sc);
         Label(c, $"name=scene|{sc.FormKey}|{sid}");
+    }
+
+    static readonly RecordType ActorDialogue = new("ADIA");
+    static readonly FormKey ActorDialogueEvent = FormKey.Factory("015FCE:Skyrim.esm");   // the Story Manager's Actor Dialogue event node
+
+    /// A town scene's two event aliases (Skyrim's Actor1 and Actor2 of DialogueWhiterun...Scene quests): filled from the
+    /// Actor Dialogue event's two actors, each one of the scene's speakers, loaded, awake, in no scene and within reach of
+    /// the spot. The engine offers the event only for two idle people together, so the quest starts only when both
+    /// speakers stand there ready to talk; otherwise an alias does not fill and the quest does not start.
+    static void EventAliases(Ctx c, Built b, JsonElement start)
+    {
+        var sp = A(start, "speakers").Select(x => RefOf(c, b, x.GetString()!, "speaker")).ToList();
+        var spot = RefOf(c, b, S(start, "spot"), "spot");
+        if (sp.Count != 2 || sp.Any(r => !r.Npc) || sp[0].Id == sp[1].Id) throw c.No("actor-dialogue", "two speakers, each a person");
+        if (spot.Kind != "marker") throw c.No("actor-dialogue", $"spot {spot.Id} is not a marker");
+        var reach = I(start, "reach");
+        var next = b.Q.Aliases.Select(a => a.ID).DefaultIfEmpty(0u).Max() + 1;
+        foreach (var (k, data) in new[] { (0u, "R1"), (1u, "R2") })
+        {
+            var a = new QuestAlias { ID = next + k, Type = QuestAlias.TypeEnum.Reference, Name = $"actor dialogue {data}", Flags = QuestAlias.Flag.AllowReserved,
+                FindMatchingRefFromEvent = new FindMatchingRefFromEvent { FromEvent = ActorDialogue, EventData = (GetEventDataConditionData.EventMember)BitConverter.ToUInt16(System.Text.Encoding.ASCII.GetBytes(data)) } };
+            var is0 = new GetIsReferenceConditionData(); is0.Target.Link.SetTo(sp[0].Placed);
+            var is1 = new GetIsReferenceConditionData(); is1.Target.Link.SetTo(sp[1].Placed);
+            var first = Cond(is0, CompareOperator.EqualTo, 1); first.Flags = Mutagen.Bethesda.Skyrim.Condition.Flag.OR;
+            var dist = new GetDistanceConditionData(); dist.Target.Link.SetTo(spot.Placed);
+            a.Conditions.AddRange([first, Cond(is1, CompareOperator.EqualTo, 1), Cond(dist, CompareOperator.LessThanOrEqualTo, reach),
+                Cond(new GetSleepingConditionData(), CompareOperator.EqualTo, 0), Cond(new IsInSceneConditionData(), CompareOperator.EqualTo, 0),
+                Cond(new HasLoaded3DConditionData(), CompareOperator.EqualTo, 1)]);
+            b.Q.Aliases.Add(a);
+        }
+    }
+
+    /// A town scene's phase ends at once when either speaker is unloaded or the two stand more than the reach apart
+    /// (Skyrim's phases end on HasLoaded3D and GetDistance the same way).
+    static List<ConditionFloat> Away(Ctx c, Built b)
+    {
+        var start = b.F.GetProperty("quest").GetProperty("start");
+        var sp = A(start, "speakers").Select(x => RefOf(c, b, x.GetString()!, "speaker")).ToList();
+        var l = new List<ConditionFloat>();
+        foreach (var r in sp)
+        {
+            var d = new HasLoaded3DConditionData { RunOnType = Mutagen.Bethesda.Skyrim.Condition.RunOnType.QuestAlias, RunOnTypeIndex = (int)r.Alias };
+            var cd = Cond(d, CompareOperator.EqualTo, 0); cd.Flags = Mutagen.Bethesda.Skyrim.Condition.Flag.OR; l.Add(cd);
+        }
+        var g = new GetDistanceConditionData { RunOnType = Mutagen.Bethesda.Skyrim.Condition.RunOnType.QuestAlias, RunOnTypeIndex = (int)sp[0].Alias };
+        g.Target.Link.SetTo(sp[1].Placed);
+        l.Add(Cond(g, CompareOperator.GreaterThan, I(start, "reach")));
+        return l;
+    }
+
+    /// The Story Manager nodes of the town scenes: one branch of ours under the Actor Dialogue event node, after its
+    /// last child, and in it one quest node a scene, its conditions the scene's hours, its quest's reset hours the
+    /// form's (Skyrim's WhiterunConvoScenes branch and its quest nodes, 24 hours each).
+    static void ActorDialogueNodes(Ctx c)
+    {
+        var mine = c.Quests.Values.Where(b => S(b.F.GetProperty("quest").GetProperty("start"), "by") == "actor_dialogue").OrderBy(b => b.Qid, StringComparer.Ordinal).ToList();
+        if (mine.Count == 0) return;
+        var nodes = c.Mods.SelectMany(m => m.EnumerateMajorRecords<IAStoryManagerNodeGetter>()).Concat(c.Mod.EnumerateMajorRecords<IAStoryManagerNodeGetter>())
+            .GroupBy(n => n.FormKey).ToDictionary(g => g.Key, g => g.Last());
+        var kids = nodes.Values.Where(n => n.Parent.FormKey == ActorDialogueEvent).ToList();
+        // after the event node's last child: the end of its chain of previous siblings (when masters leave two ends, as
+        // Skyrim.esm's and a DLC's children can, the one the load order lists last)
+        var last = kids.Where(n => !kids.Any(o => o.PreviousSibling.FormKey == n.FormKey)).Select(n => n.FormKey).DefaultIfEmpty(FormKey.Null).Last();
+        Console.Error.WriteLine($"questform: Actor Dialogue children ends: {string.Join(",", kids.Where(n => !kids.Any(o => o.PreviousSibling.FormKey == n.FormKey)).Select(n => $"{n.EditorID}<{n.PreviousSibling.FormKey}"))}; ours after the last");
+        var branch = new StoryManagerBranchNode(c.Key("smnode:actor_dialogue"), SkyrimRelease.SkyrimSE) { EditorID = "ARG_TownScenes" };
+        branch.Parent.SetTo(ActorDialogueEvent);
+        if (!last.IsNull) branch.PreviousSibling.SetTo(last);
+        c.Mod.StoryManagerBranchNodes.Add(branch);
+        var prev = FormKey.Null;
+        foreach (var b in mine)
+        {
+            var start = b.F.GetProperty("quest").GetProperty("start");
+            var h = A(start, "hours").Select(x => x.GetInt32()).ToList();
+            var n = new StoryManagerQuestNode(c.Key($"smnode:{b.Qid}"), SkyrimRelease.SkyrimSE) { EditorID = $"{b.Edid}_Node" };
+            n.Parent.SetTo(branch.FormKey);
+            if (!prev.IsNull) n.PreviousSibling.SetTo(prev);
+            if (h[0] != 0 || h[1] != 24)
+            {
+                var from = Cond(new GetCurrentTimeConditionData(), CompareOperator.GreaterThanOrEqualTo, h[0]);
+                var to = Cond(new GetCurrentTimeConditionData(), CompareOperator.LessThan, h[1]);
+                if (h[0] > h[1]) from.Flags = Mutagen.Bethesda.Skyrim.Condition.Flag.OR;   // round midnight: from or before to
+                n.Conditions.AddRange([from, to]);
+            }
+            var e = new StoryManagerQuest { HoursUntilReset = I(start, "reset_hours") };
+            e.Quest.SetTo(b.Q.FormKey);
+            n.Quests.Add(e);
+            c.Mod.StoryManagerQuestNodes.Add(n);
+            prev = n.FormKey;
+        }
     }
 
     /// The one package a quest has: its speaks-first person walks up and opens the line (a copy of vanilla's

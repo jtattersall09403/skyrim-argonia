@@ -128,6 +128,8 @@ def gate(w: db.World) -> list[str]:
         errs += [f"scenes: {f}" for f in bad]
         if not bad:
             for sc in doc["scenes"]:
+                if not scenes.shared_hours(doc, sc):      # a scene that could never play is not built (scenes check names it)
+                    continue
                 form = scenes.form_of(doc, sc)
                 errs += [f"scene {form['quest']['id']}: {r}: {m}" for r, m in rules.check(form)]
     return errs

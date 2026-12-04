@@ -159,7 +159,9 @@ static class QuestFormRead
         var zones = new List<(string an, int pre, int sets)>();
         var autolocked = labels.Where(l => l.StartsWith("autolock=")).Select(l => l[9..]).ToHashSet();
         var playerAliases = aliases.Where(a => a.ForcedReference.FormKey == QuestForm.Player).ToList();
-        foreach (var a in aliases.Except(playerAliases))
+        // a town scene's two aliases filled from the Actor Dialogue event: read into its start below
+        var eventAliases = aliases.Where(a => a.FindMatchingRefFromEvent != null).ToList();
+        foreach (var a in aliases.Except(playerAliases).Except(eventAliases))
         {
             if (a.Type != QuestAlias.TypeEnum.Reference) throw No($"alias {a.Name} is not a reference alias");
             var flags = a.Flags ?? 0;
@@ -296,6 +298,7 @@ static class QuestFormRead
 
         // ---- stages and their rows
         var start = 0; var byGame = q.Flags.HasFlag(Quest.Flag.StartGameEnabled);
+        var byEvent = q.Event is { } qe && qe.Type == "ADIA";
         var endings = q.Stages.Where(s => s.LogEntries.Any(l => l.Flags is { } f && f != 0)).Select(s => (int)s.Index).ToHashSet();
         var objs = q.Objectives.OrderBy(o => o.Index).ToList();
         var shownAt = objs.ToDictionary(o => (int)o.Index, _ => new List<int>());
@@ -308,7 +311,7 @@ static class QuestFormRead
             int n = s.Index;
             if (s.LogEntries.Count != 1) throw No($"stage {n} has {s.LogEntries.Count} log entries");
             var le = s.LogEntries[0];
-            if (byGame && s.Flags.HasFlag(QuestStage.Flag.StartUpStage)) start = n;
+            if ((byGame || byEvent) && s.Flags.HasFlag(QuestStage.Flag.StartUpStage)) start = n;
             var ending = le.Flags is { } lf && lf.HasFlag(QuestLogEntry.Flag.CompleteQuest) ? "completed" : le.Flags is { } lf2 && lf2.HasFlag(QuestLogEntry.Flag.FailQuest) ? "failed" : "none";
             var mine = stageRows.TryGetValue(n, out var range) ? rows.GetRange(range.from, range.to - range.from) : [];
             if (ending != "none")
@@ -377,6 +380,7 @@ static class QuestFormRead
         void Obj(Dictionary<int, List<int>> d, int o, int stage) { if (!d.TryGetValue(o, out var l)) throw No($"a row names objective {o}, which the quest has not"); l.Add(stage); }
         JsonObject startJ;
         if (byGame) startJ = new JsonObject { ["by"] = "game", ["stage"] = start };
+        else if (byEvent) startJ = ActorDialogueStart(c, q, eventAliases, start, RefName, No);
         else
         {
             var by = c.Rows.SelectMany(kv => kv.Value.stages.SelectMany(st => kv.Value.rows.GetRange(st.Value.from, st.Value.to - st.Value.from)
@@ -645,7 +649,23 @@ static class QuestFormRead
         foreach (var sc in c.Mod.Scenes.Where(x => x.Quest.FormKey == q.FormKey))
         {
             var sid = Name("scene", sc.FormKey);
-            if (sid == sc.FormKey.ToString() || sc.Flags is { } sf && sf != 0) throw No($"scene {sc.EditorID}: no form's scene, or flags {sc.Flags}");
+            // a town scene begins with its Actor Dialogue quest and stops it; its start stage's play_scene is that flag
+            const Scene.Flag townFlags = Scene.Flag.BeginOnQuestStart | Scene.Flag.StopQuestOnEnd;
+            var town = byEvent && sc.Flags == townFlags;
+            if (sid == sc.FormKey.ToString() || !town && sc.Flags is { } sf && sf != 0) throw No($"scene {sc.EditorID}: no form's scene, or flags {sc.Flags}");
+            if (town)
+            {
+                if (stages.OfType<JsonObject>().FirstOrDefault(x => (int)x["number"]! == start) is not { } ss) throw No($"scene {sid}: the start stage {start} is not a stage");
+                ((JsonArray)ss["results"]!).Insert(0, new JsonObject { ["do"] = "play_scene", ["scene"] = sid });
+                var reach = (int)((IConditionFloatGetter)eventAliases[0].Conditions.First(x => x.Data is IGetDistanceConditionDataGetter)).ComparisonValue;
+                if (sc.Actors.Any(x => x.BehaviorFlags != (SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause)))
+                    throw No($"scene {sid}: a town scene's actor does not end on a death or a fight");
+                foreach (var ph in sc.Phases)
+                    if (ph.CompletionConditions.Count != 3 || ph.CompletionConditions.Take(2).Any(x => x.Data is not IHasLoaded3DConditionDataGetter || x.Flags != Mutagen.Bethesda.Skyrim.Condition.Flag.OR || ((IConditionFloatGetter)x).ComparisonValue != 0)
+                        || ph.CompletionConditions[2].Data is not IGetDistanceConditionDataGetter || ((IConditionFloatGetter)ph.CompletionConditions[2]).ComparisonValue != reach)
+                        throw No($"scene {sid}: phase {ph.Name} does not end when a speaker is away");
+            }
+            else if (sc.Phases.Any(ph => ph.CompletionConditions.Count > 0)) throw No($"scene {sid}: a phase with completion conditions");
             var acts = sc.Actions.OrderBy(a => a.StartPhase).ToList();
             if (sc.Phases.Count != acts.Count || acts.Select((a, i) => a.StartPhase == i && a.EndPhase == i).Any(x => !x)) throw No($"scene {sid}: not one dialogue per phase in order");
             var mine = lines.Where(l => (string?)l!["scene"] == sid).ToList();
@@ -925,6 +945,37 @@ static class QuestFormRead
             case "start_quest": j["quest"] = quest(r.What); j["stage"] = (int)r.Num; break;
         }
         return j;
+    }
+
+    /// A town scene's start (QuestForm.EventAliases, ActorDialogueNodes): the speakers, spot and reach from its two event
+    /// aliases, the hours and reset hours from its Story Manager quest node.
+    static JsonObject ActorDialogueStart(Ctx c, IQuestGetter q, List<IQuestAliasGetter> ev, int start, Func<FormKey, string, string> refName, Func<string, Bad> no)
+    {
+        if (ev.Count != 2) throw no($"an Actor Dialogue quest with {ev.Count} event aliases");
+        string Sig(IQuestAliasGetter a) => string.Join(";", a.Conditions.Select(x => $"{x.Data.GetType().Name}|{x.CompareOperator}|{((IConditionFloatGetter)x).ComparisonValue}|{x.Flags}|{x.Data.RunOnType}|{(x.Data as IGetIsReferenceConditionDataGetter)?.Target.Link.FormKey}{(x.Data as IGetDistanceConditionDataGetter)?.Target.Link.FormKey}"));
+        if (Sig(ev[0]) != Sig(ev[1])) throw no("its two event aliases ask different things");
+        var want = new[] { "R1", "R2" };
+        for (var i = 0; i < 2; i++)
+        {
+            var f = ev[i].FindMatchingRefFromEvent!;
+            var data = System.Text.Encoding.ASCII.GetString(BitConverter.GetBytes((ushort)(f.EventData ?? 0)));
+            if (f.FromEvent?.Type != "ADIA" || data != want[i]) throw no($"event alias {ev[i].Name} is not the Actor Dialogue event's {want[i]}");
+        }
+        var cs = ev[0].Conditions;
+        var shape = cs.Select(x => x.Data.GetType().Name.Replace("ConditionData", "").Replace("Binary", "").Replace("Overlay", "")).ToList();
+        string[] expect = ["GetIsReference", "GetIsReference", "GetDistance", "GetSleeping", "IsInScene", "HasLoaded3D"];
+        if (!shape.SequenceEqual(expect)) throw no($"event alias conditions {string.Join(",", shape)}, not a town scene's");
+        var speakers = new JsonArray([.. cs.Take(2).Select(x => (JsonNode)refName(((IGetIsReferenceConditionDataGetter)x.Data).Target.Link.FormKey, "a town scene's speaker"))]);
+        var spot = refName(((IGetDistanceConditionDataGetter)cs[2].Data).Target.Link.FormKey, "a town scene's spot");
+        var reach = (int)((IConditionFloatGetter)cs[2]).ComparisonValue;
+        var node = c.Mod.StoryManagerQuestNodes.SingleOrDefault(n => n.Quests.Any(x => x.Quest.FormKey == q.FormKey)) ?? throw no("no Story Manager quest node starts it");
+        if (node.Quests.Count != 1) throw no($"its node {node.EditorID} holds {node.Quests.Count} quests");
+        var hours = new JsonArray(0, 24);
+        var times = node.Conditions.Where(x => x.Data is IGetCurrentTimeConditionDataGetter).Select(x => (int)((IConditionFloatGetter)x).ComparisonValue).ToList();
+        if (node.Conditions.Count != times.Count || times.Count is not (0 or 2)) throw no($"its node {node.EditorID}'s conditions are not a scene's hours");
+        if (times.Count == 2) hours = new JsonArray(times[0], times[1]);
+        return new JsonObject { ["by"] = "actor_dialogue", ["stage"] = start, ["speakers"] = speakers, ["spot"] = spot, ["reach"] = reach,
+            ["hours"] = hours, ["reset_hours"] = (int)(node.Quests[0].HoursUntilReset ?? 0) };
     }
 
     static JsonObject Condition(Ctx c, IConditionGetter cd, Func<string, Bad> no, Func<string, FormKey, string> name, Func<FormKey, string> quest, Func<FormKey, string, string> refName, string where)

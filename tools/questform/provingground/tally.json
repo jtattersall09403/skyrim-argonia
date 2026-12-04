@@ -562,6 +562,12 @@
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
    ]
   },
+  "start.actor_dialogue": {
+   "used_by": [],
+   "planned_by": [
+    "newworld/story/scenes/*.yaml: every place's town and arrival scenes, built by tools.questform.scenes"
+   ]
+  },
   "start.found:death": {
    "used_by": [],
    "planned_by": [

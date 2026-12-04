@@ -13,6 +13,12 @@ def _root(tmp_path, lines, near="ref:p.post"):
     (tmp_path / "newworld/sources/people/p.json").write_text(json.dumps({"people": people}))
     (tmp_path / "newworld/places/p/formids.json").write_text(json.dumps({"actor:p.a": 65537, "actor:p.b": 65538,
                                                                       "ref:p.post": 65539}))
+    out = {"kind": "work", "at": {"space": "exterior"}}
+    routine = {"p.a": [{"start": 8, **out, "hours": 12}, {"start": 20, "hours": 12, "kind": "sleep", "at": {"space": "home"}}],
+               "p.b": [{"start": 6, **out, "hours": 6}, {"start": 12, "hours": 2, "kind": "eat", "at": {"space": "home"}},
+                       {"start": 14, **out, "hours": 6}]}
+    (tmp_path / "newworld/places/p/people.jsonl").write_text(
+        "".join(json.dumps({"id": k, "routine": v}) + "\n" for k, v in routine.items()))
     doc = {"place": "p", "scenes": [{"id": "arrival", "kind": "arrival", "near": near,
                                      "cites": "place_note:p/arrival", "lines": lines}]}
     (tmp_path / "newworld/story/scenes/p.yaml").write_text(yaml.safe_dump(doc))
@@ -30,6 +36,39 @@ def test_a_whole_scene_builds_a_form_that_passes(tmp_path):
     assert form["lines"][-1]["results"] == [{"do": "set_stage", "stage": 20}]
     assert form["refs"][0]["placement"] == {"existing": "010001:ArgoniaNWPlaces.esp"}
     assert not any(s["shown"] for s in form["stages"])
+    # started as Skyrim's town scenes are: by the Actor Dialogue event, in the hours both speakers are out and awake
+    st = form["quest"]["start"]
+    assert st["by"] == "actor_dialogue" and st["speakers"] == [r["id"] for r in form["refs"][:2]]
+    assert st["hours"] == [14, 20]          # 8-20 and 6-12, 14-20 share 8-12 and 14-20; the longer run
+    assert form["stages"][0]["results"] == [{"do": "play_scene", "scene": form["lines"][0]["scene"]}]
+    assert form["triggers"] == []
+
+
+def test_a_scene_whose_speakers_never_meet_awake_is_named_and_not_built(tmp_path):
+    root, doc = _root(tmp_path, GOOD)
+    people = root / "newworld/places/p/people.jsonl"
+    rows = [json.loads(x) for x in people.read_text().splitlines()]
+    rows[1]["routine"] = [{"start": 22, "hours": 8, "kind": "patrol", "at": {"space": "exterior"}},
+                          {"start": 6, "hours": 16, "kind": "sleep", "at": {"space": "home"}}]
+    people.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    assert scenes.never(doc, root) == ["p/arrival: its speakers' routines never have them both outdoors and awake"]
+    assert scenes.shared_hours(doc, doc["scenes"][0], root) == set()
+
+
+def test_the_window_is_the_longest_run_round_midnight():
+    assert scenes.window({21, 22, 23, 0, 1, 9}) == [21, 2]
+    assert scenes.window(set(range(24))) == [0, 24]
+    assert scenes.window({20, 21, 22, 23}) == [20, 24]
+    assert scenes.window(set()) is None
+
+
+def test_an_actor_dialogue_start_holds_its_rules(tmp_path):
+    root, doc = _root(tmp_path, GOOD)
+    form = scenes.form_of(doc, doc["scenes"][0], root)
+    form["quest"]["start"]["speakers"][1] = form["quest"]["start"]["speakers"][0]
+    form["stages"][0]["results"] = []
+    f = " | ".join(m for _, m in rules.check(form))
+    assert "one person" in f and "plays no scene" in f
 
 
 def test_each_rule_fires(tmp_path):

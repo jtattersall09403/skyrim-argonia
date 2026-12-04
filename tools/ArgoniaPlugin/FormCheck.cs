@@ -8,15 +8,17 @@ using Mutagen.Bethesda.Skyrim;
 // Stages with StageFrom/StageTo: the rows of Stages[k] are [StageFrom[k], StageTo[k])). The watch (ARG_MortalWatch) is the
 // always-running quest whose aliases carry ARG_AliasEffects. Each rule is a pure function over the small model FQ, unit-tested
 // by `questcheck --selftest`; the loader fills the model from the plugin and the load order's winning records.
-//   runonce      Run Once is set (not on the watch)
-//   aliases      every alias is a forced reference or a create-in-container alias; every forced reference is persistent
+//   runonce      Run Once is set (not on the watch, nor on a town scene's quest: the Actor Dialogue event starts it again)
+//   aliases      every alias is a forced reference or a create-in-container alias (a town scene's quest also has its two
+//                aliases filled from the Actor Dialogue event); every forced reference is persistent
 //                (record flag 0x400) in its winning record, or the player
 //   scripts      the quest's only script is ARG_QuestStages (the watch: none); alias scripts only ARG_AliasEffects (the watch, and a who-must-live death within a window),
 //                defaultSetStageOnPlayerAcquire, defaultSetStageAliasScript, defaultSetStageOnCloseBook,
 //                defaultSetStageOnDeathRefAlias; every response of the quest's topics carries no script but ARG_LineEffects
 //   package      the quest's aliases carry at most one package in all, and it has the ForceGreet template (03C1C4:Skyrim.esm)
 //   zones-scenes no placed reference of ours carries defaultSetStageTrigScript but the quest's own arrival boxes (OwnZone),
-//                and no scene has the quest as its quest but its own ending scene with speakers (dialogue actions by its aliases only)
+//                and no scene has the quest as its quest but its own ending scene with speakers (dialogue actions by its aliases
+//                only), which in a town scene's quest begins with the quest and stops it
 //   target-on    for each stage that shows an objective (op 2), each target alias's forced reference is on there: enabled
 //                from the start, or left on by every stage of another quest that starts this one (its StartOnStage or
 //                StartQuest row), or switched on (op 29) at or below the stage with no later switch off (op 30) at or below
@@ -28,12 +30,12 @@ using Mutagen.Bethesda.Skyrim;
 //                templates) is Essential or Protected in its winning record, and no alias of a quest of ours is either
 sealed class FA
 {
-    public int Id; public string Name = ""; public string? Forced; public bool Create, Persistent = true, On = true;
+    public int Id; public string Name = ""; public string? Forced; public bool Create, Event, Persistent = true, On = true;
     public List<string> Scripts = []; public List<string?> Packs = []; // each package's PackageTemplate key (null when it has none)
 }
 sealed class FQ
 {
-    public string Edid = "", Key = ""; public bool Watch, RunOnce; public List<string> Scripts = []; public List<FA> Aliases = [];
+    public string Edid = "", Key = ""; public bool Watch, RunOnce, Town; public List<string> Scripts = []; public List<FA> Aliases = [];
     public List<(int op, string what, float num)> Rows = []; public Dictionary<int, (int from, int to)> StageRows = [];
     public Dictionary<int, List<int>> Targets = []; // objective index -> target alias ids
     public List<(string topic, List<string> scripts)> Responses = []; public int Scenes; public List<(string id, bool own)> Zones = [];
@@ -47,12 +49,13 @@ static partial class QuestCheck
         { "defaultSetStageOnPlayerAcquire", "defaultSetStageAliasScript", "defaultSetStageOnCloseBook", "defaultSetStageOnDeathRefAlias" };
     static string FFail(FQ q, string rule, string what) => $"FAIL {q.Edid} {rule}: {what}";
 
-    public static IEnumerable<string> FRunOnce(FQ q) { if (!q.Watch && !q.RunOnce) yield return FFail(q, "runonce", "Run Once is not set"); }
+    public static IEnumerable<string> FRunOnce(FQ q) { if (!q.Watch && !q.Town && !q.RunOnce) yield return FFail(q, "runonce", "Run Once is not set"); }
 
     public static IEnumerable<string> FAliases(FQ q)
     {
         foreach (var a in q.Aliases)
         {
+            if (q.Town && a.Event) continue;
             if (a.Forced == null && !a.Create) yield return FFail(q, "aliases", $"alias {a.Name} is neither a forced reference nor a create-in-container alias");
             if (a.Forced != null && !a.Persistent) yield return FFail(q, "aliases", $"alias {a.Name}: forced reference {a.Forced} is not persistent");
         }
@@ -181,7 +184,8 @@ static partial class QuestCheck
         foreach (var q in mine.Quests.Where(q => IsFormBuilt(q, mine.ModKey)))
         {
             quests++;
-            var fq = new FQ { Key = q.FormKey.ToString(), Edid = q.EditorID ?? q.FormKey.ToString(), Watch = q.EditorID == QuestForm.WatchId, RunOnce = q.Flags.HasFlag(Quest.Flag.RunOnce) };
+            var fq = new FQ { Key = q.FormKey.ToString(), Edid = q.EditorID ?? q.FormKey.ToString(), Watch = q.EditorID == QuestForm.WatchId, RunOnce = q.Flags.HasFlag(Quest.Flag.RunOnce),
+                Town = q.Event is { } ev && ev.Type == "ADIA" };
             var vm = q.VirtualMachineAdapter;
             var stages = vm?.Scripts.FirstOrDefault(s => s.Name == QuestForm.StagesScript);
             fq.Scripts = vm?.Scripts.Select(s => s.Name).ToList() ?? [];
@@ -196,7 +200,8 @@ static partial class QuestCheck
             }
             foreach (var a in q.Aliases)
             {
-                var fa = new FA { Id = (int)a.ID, Name = a.Name ?? "", Create = a.CreateReferenceToObject != null };
+                var fa = new FA { Id = (int)a.ID, Name = a.Name ?? "", Create = a.CreateReferenceToObject != null,
+                    Event = a.FindMatchingRefFromEvent?.FromEvent is { } fe && fe.Type == "ADIA" };
                 if (!a.ForcedReference.IsNull)
                 {
                     fa.Forced = a.ForcedReference.FormKey.ToString();
@@ -221,7 +226,8 @@ static partial class QuestCheck
                         r.VirtualMachineAdapter?.ScriptFragments is { } sf ? new[] { sf.OnBegin?.ScriptName, sf.OnEnd?.ScriptName }.Where(n => !string.IsNullOrEmpty(n)).Select(n => n!) : []).Distinct().ToList()));
             // a scene of the quest's own ending with speakers (QuestForm.Scene) is the form's; any other is not
             var ids = q.Aliases.Select(a => (int)a.ID).ToHashSet();
-            fq.Scenes = mine.Scenes.Count(s => s.Quest.FormKey == q.FormKey && !(s.Flags is null or 0 && s.VirtualMachineAdapter == null
+            var townFlags = Scene.Flag.BeginOnQuestStart | Scene.Flag.StopQuestOnEnd;
+            fq.Scenes = mine.Scenes.Count(s => s.Quest.FormKey == q.FormKey && !((s.Flags is null or 0 || fq.Town && s.Flags == townFlags) && s.VirtualMachineAdapter == null
                 && s.Actions.Count > 0 && s.Actions.All(x => x.Type == SceneAction.TypeEnum.Dialog && x.ActorID is { } id && ids.Contains(id))));
             var forced = q.Aliases.Select(a => a.ForcedReference.FormKey).Where(k => !k.IsNull).ToHashSet();
             foreach (var r in mine.EnumerateMajorRecords<IPlacedObjectGetter>())
@@ -301,6 +307,9 @@ static partial class QuestCheck
         T("aliases fail: not persistent", true, FAliases, q => q.Aliases[0].Persistent = false);
         T("aliases fail: neither forced nor created", true, FAliases, q => q.Aliases[0].Forced = null);
         T("runonce fail", true, FRunOnce, q => q.RunOnce = false);
+        T("runonce pass: a town scene's quest", false, FRunOnce, q => { q.RunOnce = false; q.Town = true; });
+        T("aliases pass: a town scene's event alias", false, FAliases, q => { q.Town = true; q.Aliases.Add(new FA { Id = 9, Name = "actor dialogue R1", Event = true }); });
+        T("aliases fail: an event alias outside a town scene", true, FAliases, q => q.Aliases.Add(new FA { Id = 9, Name = "actor dialogue R1", Event = true }));
         T("zones-scenes fail: a scene", true, FZonesScenes, q => q.Scenes = 1);
         T("zones-scenes pass: the quest's own arrival", false, FZonesScenes, q => q.Zones.Add(("box", true)));
         T("zones-scenes fail: a box that is not an arrival", true, FZonesScenes, q => q.Zones.Add(("box", false)));

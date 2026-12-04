@@ -107,7 +107,8 @@ def form_shapes(form: dict) -> set[str]:
     R = _Refs(form)
     out: set[str] = set()
     st = form["quest"]["start"]
-    out.add({"game": "start.game", "quest_stage": "start.quest_stage", "start_quest": "start.game"}.get(st["by"], "start.game"))
+    out.add({"game": "start.game", "quest_stage": "start.quest_stage", "start_quest": "start.game",
+             "actor_dialogue": "start.actor_dialogue"}.get(st["by"], "start.game"))
     for r in form.get("refs") or []:
         if r.get("parent"):
             out.add("ref.enable_set")

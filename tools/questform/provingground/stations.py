@@ -256,6 +256,11 @@ STATIONS = [
                 "trigger.line:topic:person@outside > trigger.take:container@outside",
                 "trigger.take:container@outside > trigger.take:container@outside",
                 "trigger.take:container@outside > trigger.line:topic:person@outside"]},
+    {"id": "pg33", "post": 36, "title": "Two townsfolk talk when they meet",
+     "why": "a town scene started as Skyrim's are, by the Actor Dialogue event: the two people at the post talk of their "
+            "own accord when they stand together awake, near their spot and in their hours; walk away and the scene "
+            "ends; a day later they can talk again",
+     "covers": ["start.actor_dialogue"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
      "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
@@ -1347,6 +1352,28 @@ def _pg32(st):
     f.step("read all three tomes (Magic menu), then tell Keeper 35", [f"stage {f.edid} >= 50"],
            [f"spell {SPELL_MARK} known", f"spell {SPELL_RECALL} known", f"spell {SPELL_SUMMON} known",
             f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg33(st):
+    f = Form(st); k = f.keeper()
+    o = f.ref(f"person.{f.sid}.fisher", "person", "template_person", PERSON, side="beside", name="Fisher 36")
+    spot = f.ref(f"marker.{f.sid}.spot", "marker", "existing_base", MARKER)
+    sc = f"{f.sid}.talk"
+    f.form["quest"]["start"] = {"by": "actor_dialogue", "stage": 0, "speakers": [k, o], "spot": spot, "reach": 1024,
+                                "hours": [0, 24], "reset_hours": 24}
+    f.stage(0, "", [{"do": "play_scene", "scene": sc}], shown=False)
+    f.stage(20, "", shown=False)
+    for i, (who, text) in enumerate([(o, "The eels ran thick at dawn. Station 36: the fisher speaks first."),
+                                     (k, "Then the market will be loud by noon. The keeper answers."),
+                                     (o, "Loud and wet. Station 36: they talked of their own accord."),
+                                     (k, "As townsfolk do. Station 36: the last line ends the scene.")]):
+        f.line(f"{f.sid}.talk{i + 1}", who, None, text, 0, 0, [{"do": "set_stage", "stage": 20}] if i == 3 else [],
+               kind="scene")
+        f.form["lines"][-1]["scene"] = sc
+    f.step("stand by Keeper 36 and Fisher 36 and wait: they talk of their own accord, in turn", [f"stage {f.edid} >= 20"],
+           [f"done {f.edid} 20"])
+    f.step("walk well away while they talk: the scene ends and nobody stands frozen", [], [])
     return [f]
 
 

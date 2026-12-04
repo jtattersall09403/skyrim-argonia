@@ -107,9 +107,10 @@ tally. Every shape and adjacency in the tally is covered, and every station cove
 | 33 | A potion you made, handed in | a created potion with the named effect taken for the stage; a bought one of the same effect is not |
 | 34 | A raider who stands with his camp | a hostile raider and a camp's keeper in one group: he fights the player, never the keeper |
 | 35 | The spell tomes | three spell tomes (two of Magic Expanded, one of the magic patch in Argonia.esp) in a chest outside (with three Potions of Extra Magicka), taken one after the other, read, the spells then known (a stand-in for sellers not yet built) |
+| 36 | Two townsfolk talk when they meet | a town scene started by the Actor Dialogue event: the two people at the post talk of their own accord when they stand together awake, near their spot and in their hours; walk away and the scene ends at once |
 | 10 | Who must live (walk it last: it kills) | the failed ending with its message once; a person needed only until a stage |
 
-That is 32 stations and about 70 minutes for the whole walk. Posts 21 to 33 are a second row, 960 units south of
+That is 33 stations; the 32 before station 36 took about 70 minutes to walk. Posts 21 to 33 are a second row, 960 units south of
 the first (posts 28 to 34 stand between and east of posts 21 to 27). The order puts the most-used shapes first, so the owner can stop anywhere: whatever he has walked is
 recorded as proven. A station is walked again alone on a new game of its own, because none depends on another.
 

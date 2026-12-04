@@ -218,6 +218,10 @@ def diff_form(d: dict, b: dict, res: Resolver) -> list[str]:
             world = bool(ax and ay and ax["cell"] == NW_WORLD and not ax["interior"] and not ay["interior"])
             far = ax and ay and (math.dist((ax["x"], ax["y"]), (ay["x"], ay["y"])) if world else
                                  math.dist((ax["x"], ax["y"], ax["z"]), (ay["x"], ay["y"], ay["z"]))) > POS_UNITS
+            # an existing ref the form gives no spot stands where its own plugin stands it (a place's person a town
+            # scene names): the built spot is read back and not compared
+            if ax is None and ay is not None:
+                return r
             if (ax is None) != (ay is None) or (ax and ((ax["cell"] != ay["cell"] and not world)
                                                        or ax["interior"] != ay["interior"] or far)):
                 r.append(f"{w}.at: designed {_show(ax)}, built {_show(ay)}")

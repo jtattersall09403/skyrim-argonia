@@ -28,6 +28,7 @@ is a change to the form, the builder, the reader and the paper game together, wi
 | another quest's stage (`quest_stage`) | two rows on that quest's stage: IfStageDone (prerequisite), SetStageIfRunning | 86 quests read another quest's stage; 1,596 INFOs do |
 | the player's first theft (`theft`) | `ARG_AliasEffects` On 7 on an alias of the player, on the tracked stat "Items Stolen" | the tracked-stats events vanilla's quests register for |
 | the player waking from sleep (`wake`) | `ARG_AliasEffects` On 6 on an alias of the player (RegisterForSleep, OnSleepStop) | the Dark Brotherhood's visit on the player's sleep |
+| two of a place's people meeting (`start: {by: actor_dialogue}`) | a quest of the Story Manager's Actor Dialogue event (ADIA): two aliases filled from the event's actors, each a speaker, awake, in no scene, loaded and within reach of the spot; a quest node of ours with the scene's hours and a 24-hour reset; the scene begins with the quest and stops it | the 66 `DialogueWhiterun...Scene` quests: Actor1 and Actor2 from ADIA, `WhiterunConvoScenes`' quest nodes, 24 hours each |
 | game hours passing (`timer`, with `hours`) | `ARG_AliasEffects` On 8 on an alias of the player, its clock started by the prerequisite stage (RegisterForSingleUpdateGameTime) | the sieges' and the civil war's game-time updates |
 | a person speaking first (`speaks_first`) | the quest's one package, a copy of vanilla's `MS05InductionForcegreet` (template ForceGreet), held while the line's window is open, plus the same line under the quest's Hello | 302 packages use the ForceGreet template, 214 of them alias packages in 124 quests |
 
@@ -77,7 +78,7 @@ Every result is a row (`Op`, `What`, `Num`) that `ARG_Effects.Run` carries out; 
 | `show_message` | a message box of ours, `Show()` | DA06FailMessage from QF_DA06 |
 | `start_quest` | Start, then SetStage | a chained quest started at its first stage |
 | `bring_to_player` | the person moved a few steps in front of the player and switched on | the Dark Brotherhood's Astrid by the waking player |
-| `play_scene` | Start() on a Scene of the quest whose lines are the form's `scene` lines | the main quest's spoken scenes; a place's arrival and town scenes (town-character.md) |
+| `play_scene` | Start() on a Scene of the quest whose lines are the form's `scene` lines; in a quest the Actor Dialogue event starts, the scene's Begin on Quest Start | the main quest's spoken scenes; a place's arrival and town scenes (town-character.md) |
 | a quest's `rumours` (a record's, not a stage's) | one INFO each in ARG_Talk's top-level "Rumours" topic, said by a place person outside the cast, gated GetIsReference to their ref and to the quest's start window (`QuestForm.StartWindow`); built by `Talk.Rumours`, proven by `talk --selftest` | Skyrim's DialogueGeneric rumours, which point at a quest only while it can start (the WI quests' "Any rumors?") |
 | `take_made_potion` (a line's or a stage's) | a potion the player made with the effect is taken and the stage set; else nothing | none in Skyrim (quests ask for a named potion): Morrowind's alchemy hand-ins |
 | `give_ally` (a stage's) | two powers of ours taught: the call and the sending away | Skyrim's summoned allies (Arvak, Durnehviir) called by a power |
@@ -194,6 +195,21 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   "Begin on Quest Start", which stops a scene from being started again). Only the last line has rows: the generic
   line script runs them as it ends, so no scene fragment is written. The reader proves every line is said by the alias
   of the speaker the form names, phase by phase. A fade or music around it is the ending's own rows (`fade`).
+- **A town scene** (`start: {by: actor_dialogue}`; station 36). Two of a place's people talk when they meet, as
+  Skyrim's town scenes do (measured in Skyrim.esm with `scenestudy`: the `DialogueWhiterun...Scene` quests, Whiterun's
+  market and house scenes). The engine raises the Story Manager's Actor Dialogue event (ADIA) only when two loaded,
+  awake people who are idle and in no scene stand together and are about to chat. The form's `start` names the two
+  `speakers`, a marker `spot`, a `reach` (units), the `hours` [from, to) and `reset_hours`. The builder makes the quest
+  a Story Manager quest on ADIA (not Start Game Enabled, not Run Once), with two aliases filled from the event's Actor1
+  and Actor2 (R1, R2), each asking that its actor is one of the speakers (GetIsReference), within `reach` of the spot
+  (GetDistance), awake (GetSleeping 0), in no scene (IsInScene 0) and loaded (HasLoaded3D): if either does not fill,
+  the quest does not start. Its quest node, one per scene in our branch `ARG_TownScenes` after the event node's last
+  child, holds the hours as GetCurrentTime conditions and the quest with `reset_hours` (Skyrim's: 24). The start stage's
+  `play_scene` is the scene's Begin on Quest Start, with Stop Quest on End, so the quest stops as the scene ends and can
+  start again after the reset. The scene's actors end it on a death or a fight (DeathEnd, CombatEnd, DialoguePause, as
+  Skyrim's town scenes), and every phase ends at once when either speaker is unloaded (HasLoaded3D 0) or the two stand
+  more than `reach` apart (GetDistance), so the scene never holds anyone where they stand. The reader reads the start
+  back from the event aliases and the node, and the start stage's `play_scene` from the scene's flags.
 - **An arrival** (`placeEntered`, `arrive` trigger; station 23). A trigger box of the quest at the place: a ref of
   the form on `defaultSetStageTRIG` (033F50, the base of 288 of Skyrim.esm's 330 set-stage boxes), a box primitive
   1,200 by 1,200 by 900 units, and vanilla's `defaultSetStageTrigScript` on the box with `myQuest`, `stage` and

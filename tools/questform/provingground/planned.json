@@ -319,6 +319,10 @@
   {
    "shape": "ref.allies",
    "by": "the main quest's hostile-held places: MN04's guards stand with Karsh-Naal Camp's people"
+  },
+  {
+   "shape": "start.actor_dialogue",
+   "by": "newworld/story/scenes/*.yaml: every place's town and arrival scenes, built by tools.questform.scenes"
   }
  ],
  "adjacencies": [

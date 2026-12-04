@@ -39,7 +39,7 @@ RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "pl
          "line-window", "switch-cause", "away", "must-live-fails", "must-live-window", "main-message", "death-hostile",
          "result-limits", "speaks-first-has-line", "stage-order", "trigger", "speaks-first", "answer", "prompt",
          "speaker", "hostile", "created", "line-said", "regard-range", "objective-left", "late-trigger", "check-label",
-         "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe")
+         "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue")
 
 # A check on a prompt, as Skyrim shows it: in brackets, "(Persuade)" for Speech, the skill's name for any other,
 # "(<n> gold)" for gold; never a threshold.
@@ -118,7 +118,7 @@ def start_on(form: dict, others: list[dict] | None) -> set[str] | None:
     when every such stage leaves it on. None when the quest is started by another quest and no starting stage is
     among `others` (the quest cannot be judged alone); an empty set for a quest a new game starts."""
     q = form["quest"]
-    if q["start"]["by"] == "game":
+    if q["start"]["by"] in ("game", "actor_dialogue"):
         return set()
     stages = []
     for f in others or []:
@@ -316,6 +316,7 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
             for ln in fm.lines if any("if_held" in r for r in ln["results"])]
     out += _placement(fm)
     out += _lock_owner_contents(fm)
+    out += _actor_dialogue(fm)
     if out:
         return out          # the graph rules below need every named stage and ref to exist
     out += _item_ids(fm)
@@ -816,10 +817,43 @@ def _journal(fm: Form):
     return out
 
 
+def _actor_dialogue(fm: Form):
+    """A quest the Actor Dialogue event starts (a town scene): its two speakers are people the form names, its spot
+    a marker of the form, its hours a window, and its start stage plays the one scene its speakers say."""
+    st = fm.f["quest"]["start"]
+    if st["by"] != "actor_dialogue":
+        return []
+    out = []
+    a, b = st["speakers"]
+    for r in (a, b):
+        ref = fm.refs.get(r)
+        if not ref or ref["kind"] != "person" or ref["placement"].get("container") or ref["placement"].get("carried_by"):
+            out.append(("actor-dialogue", f"speaker {r} is not a placed person of the form"))
+    if a == b:
+        out.append(("actor-dialogue", "the two speakers are one person"))
+    if (fm.refs.get(st["spot"]) or {}).get("kind") != "marker":
+        out.append(("actor-dialogue", f"spot {st['spot']} is not a marker of the form"))
+    if st["hours"][0] % 24 == st["hours"][1] % 24 and st["hours"] != [0, 24]:
+        out.append(("actor-dialogue", f"hours {st['hours']} are no window"))
+    plays = [r["scene"] for r in fm.stages.get(st["stage"], {}).get("results", []) if r["do"] == "play_scene"]
+    if len(plays) != 1:
+        out.append(("actor-dialogue", "the start stage plays no scene, or more than one"))
+    else:
+        said = {ln["speaker"] for ln in fm.lines if ln.get("scene") == plays[0]}
+        if said != {a, b}:
+            out.append(("actor-dialogue", f"scene {plays[0]} is not said by the two speakers"))
+    others = [r for s in fm.f["stages"] for r in s["results"] if r["do"] == "play_scene"]
+    others += [r for ln in fm.lines for r in ln["results"] if r["do"] == "play_scene"]
+    if len(others) != 1:
+        out.append(("actor-dialogue", "a scene of an actor-dialogue quest is played only by its start stage"))
+    return out
+
+
 def _graph(fm: Form):
     out = []
+    by_scene = fm.f["quest"]["start"]["by"] == "actor_dialogue"     # its scene stops the quest as it ends
     for n in fm.numbers:
-        if fm.stages[n]["ending"] == "none" and not fm.edges(n):
+        if fm.stages[n]["ending"] == "none" and not fm.edges(n) and not by_scene:
             out.append(("way-out", f"stage {n} is not an ending and nothing moves the quest on from it"))
     start = fm.f["quest"]["start"]["stage"]
     seen, todo = {start}, [start]

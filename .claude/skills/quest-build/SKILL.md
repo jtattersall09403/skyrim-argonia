@@ -17,7 +17,10 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 1. `python3 -m tools.questform compile --all --out out/<lane>/questform`, then
    `python3 -m tools.questform check --set out/<lane>/questform`: each quest's own rules and the set's (each quest
    started one way, every stage another form names exists).
-2. `make questform reach`: the gate's form check against `story/data/questform_owed.json` and every compiled quest
+2. `python3 -m tools.questform.scenes check`: every place's scenes keep their rules, and each one's two speakers
+   share an hour outdoors and awake (a scene that never could is named and left out of the build; its cure is in
+   place-routines).
+3. `make questform reach`: the gate's form check against `story/data/questform_owed.json` and every compiled quest
    walked to a completed ending. A quest that now fits leaves the owed list with `python3 -m tools.questform owed
    --write`.
 
@@ -30,6 +33,10 @@ are seeded alone into `ArgoniaProvingGround.esp` by `plugin.sh pg-test` and depl
 ([block-test](../../../docs/design/block-test.md)). The seed runs `python3 -m tools.questform proven` on every form:
 a shape no walk has proven is named with the station to walk, and once the proven set is strict the seed refuses it.
 
+- **The places' scenes are built apart**: `bash tools/ArgoniaPlugin/plugin.sh scenes` seeds every place's town and
+  arrival scenes into `out/ArgoniaScenes.esp` over the new world's load order (their speakers are
+  `ArgoniaNWPlaces.esp`'s people, which loads after `Argonia.esp`), reads them back, compares them with their forms to
+  zero and checks them; their form ids stay in `newworld/story/scenes/formids.json`.
 - **The seed builds the whole tree**, so a lane seeds in its own worktree (main's quests and its own) and a lead
   seeds once more on the merged tree before deploy. Quests the lead has named as being rewritten whole (`rewriting`
   in `plugin.sh`) are left out when refused; every other quest's refusal fails the seed.
