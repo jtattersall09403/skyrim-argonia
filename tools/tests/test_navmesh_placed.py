@@ -249,3 +249,14 @@ def test_a_sound_marker_is_found_and_collides_with_nothing(tmp_path):
         {"base": f"Mod.esp:{b}", "x": ROCK[0] + i, "y": ROCK[1], "z": ROCK[2]}) + "\n" for i, b in enumerate(("Waves", "Gone"))))
     t = placed.write_rows(tmp_path / "refs", tmp_path, tmp_path / "objects", BOX, ground(), FRAME, resolver=Resolver())
     assert (t["refs"], t["no_collision"], t["unresolved"], t["unresolved_models"]) == (2, 1, 1, ["Mod.esp:Gone"])
+
+
+def test_a_shard_names_its_own_bases_model(tmp_path):
+    import json
+    d = tmp_path / "signs"
+    d.mkdir()
+    (d / "bases.json").write_text(json.dumps({"bases": [{"ref": "sign:P1", "named": {"edid": "P1", "model": "a\\post.nif"}}]}))
+    (d / "cy+000.jsonl").write_text('{"base":"sign:P1","x":1.0,"y":2.0,"z":3.0}\n')
+    placed.shard_bases.cache_clear()
+    r = placed.read_shard(d / "cy+000.jsonl")[0]
+    assert r["edid"] == "sign:P1" and r["model"] == "a\\post.nif"

@@ -28,6 +28,7 @@ mesh is not on the VM falls back to its OBND box, counted.
 """
 from __future__ import annotations
 
+import functools
 import json
 import math
 import re
@@ -189,6 +190,17 @@ class Cleared:
         return False
 
 
+@functools.cache
+def shard_bases(d: Path) -> dict[str, str]:
+    """A producer's own bases (its bases.json, as the signposts write it): each shard name's model, for references
+    whose base is a record of ours the shards name, not a FormKey or a held editor id."""
+    f = d / "bases.json"
+    if not f.exists():
+        return {}
+    return {b["ref"]: b["named"]["model"] for b in json.loads(f.read_text(encoding="utf-8")).get("bases", [])
+            if (b.get("named") or {}).get("model")}
+
+
 def read_shard(path: Path, exclude: Cleared | None = None) -> list[dict]:
     """One shard's references, one JSON object a line, each given the keys collide() reads whatever its producer
     wrote: `base` (the FormKey `XXXXXX:Plugin`, from `key` when `base` names an editor id as `Plugin:EditorID`,
@@ -213,8 +225,9 @@ def read_shard(path: Path, exclude: Cleared | None = None) -> list[dict]:
             continue
         if exclude is not None and pos in exclude:
             continue
+        model = x.get("model") or (edid and shard_bases(path.parent).get(edid))
         out.append({"base": base, "edid": edid, "pos": pos, "rot": x.get("rot") or [x.get("rx", 0.0), x.get("ry", 0.0), x.get("rz", 0.0)],
-                    "scale": x.get("scale"), "model": x.get("model"), "box": x.get("box")})
+                    "scale": x.get("scale"), "model": model, "box": x.get("box")})
     out.sort(key=lambda r: (r["pos"], r["base"] or r["edid"]))
     return out
 
@@ -264,8 +277,8 @@ class Models:
 
     def learn(self, refs: list[dict]) -> None:
         for x in refs:
-            if x.get("model") and x["base"]:
-                self.modl.setdefault(x["base"], x["model"])
+            if x.get("model") and (x["base"] or x["edid"]):
+                self.modl.setdefault(x["base"] or x["edid"], x["model"])
         keys = {x["base"] for x in refs if x["base"] and x["base"] not in self.modl}
         if keys:
             got = bases(self.data, keys)
