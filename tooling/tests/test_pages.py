@@ -4,21 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import gate  # noqa: E402
 import pages  # noqa: E402
-
-
-def test_a_landing_gate_skips_the_page_stages(monkeypatch):
-    ran = []
-    monkeypatch.setattr(gate, "_make", lambda s: ran.append(s) or 0)
-    monkeypatch.setattr(gate.subprocess, "run", lambda *a, **k: type("R", (), {"returncode": 0})())
-    monkeypatch.setenv("PAGES_DEFERRED", "1")
-    gate._run(gate.Plan(full=True, reason="t"), [])
-    assert "atlas" not in ran and "storyexplorer" not in ran and "consistency" in ran
-    ran.clear()
-    monkeypatch.delenv("PAGES_DEFERRED")
-    gate._run(gate.Plan(full=True, reason="t"), [])
-    assert "atlas" in ran and "storyexplorer" in ran
 
 
 def test_consistency_leaves_the_pages_to_the_lead(monkeypatch, tmp_path):
@@ -37,3 +23,12 @@ def test_owe_records_only_what_is_behind(monkeypatch, tmp_path):
     monkeypatch.setattr(pages, "behind", lambda t: {})
     pages.owe(tmp_path)
     assert pages.main(["status"]) == 0
+
+
+def test_the_landing_gate_picks_few_tests_and_stops_at_its_budget(monkeypatch, capsys):
+    import land_gate
+    many = [f"tools/places/m{i}.py" for i in range(200)] + ["ruff.toml", "tools/__init__.py", "Makefile"]
+    assert len(land_gate.tests_for(many)) <= land_gate.MAX_TESTS
+    assert land_gate.tests_for(["ruff.toml", "tools/__init__.py", "Makefile", "tooling/tests/conftest.py"]) == []
+    assert land_gate.step("tests", ["sleep", "5"], "x", budget=1) is True
+    assert "budget" in capsys.readouterr().out

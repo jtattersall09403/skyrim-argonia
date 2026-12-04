@@ -6,7 +6,7 @@ it true, its tolerance and its limits. Two checks hold the tools true:
 - **Golden place**: `tools/tests/fixtures/truth_place.json`, each piece with its expected class, fault, lowest point
   and unit role, each land point with its expected height; asserted by `tools/tests/test_places_truth.py` (57
   assertions, about a second); the golden meshes (`fixtures/truth_meshes.json`, written by
-  `truth_meshes_make.py`: boxes and rings, no game asset) by `tools/tests/test_places_shape.py`, run by the gate whenever a measuring module changes (`tooling/gate_map.toml`).
+  `truth_meshes_make.py`: boxes and rings, no game asset) by `tools/tests/test_places_shape.py`, run by the gate whenever a measuring module changes (`gate_map.toml`).
 - **Agreement on the real drafts**: `python -m tools.places truth <place> [--sample N] [--tier ...]`, no build, no
   browser, no lock. Tiers: `ground`, `pieces`, `kinds`, `fresh`. Exit 1 on any disagreement.
 

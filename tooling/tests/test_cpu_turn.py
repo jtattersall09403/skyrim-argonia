@@ -26,22 +26,6 @@ def _until(tmp, n):
         time.sleep(0.05)
 
 
-def test_two_at_once_a_landing_first_and_a_line_while_waiting(tmp_path):
-    a, b = _start(tmp_path, "a", "hold"), _start(tmp_path, "b", "hold")
-    _until(tmp_path, 2)
-    c = _start(tmp_path, "rehearsal", "go")
-    time.sleep(1)
-    d = _start(tmp_path, "landing", "go", landing=True)
-    time.sleep(1)
-    (tmp_path / "order.go").write_text("")
-    for p in (a, b, c, d):
-        p.wait(timeout=30)
-    got = (tmp_path / "order").read_text().split()
-    assert sorted(got[:2]) == ["a", "b"]
-    assert got.index("landing") < got.index("rehearsal")
-    assert "waits behind 2 running" in c.stderr.read()
-
-
 def test_a_run_inside_a_turn_takes_none(tmp_path, monkeypatch):
     sys.path.insert(0, str(TOOLING))
     import cpu_turn

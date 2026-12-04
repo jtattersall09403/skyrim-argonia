@@ -50,7 +50,7 @@ def scene(tmp_path):
     g(env, tmp_path, "clone", "-q", str(origin), str(main))
     g(env, main, "checkout", "-q", "-B", "main")
     (main / "tooling").mkdir()
-    for f in ("level_main.py", "level_main.sh", "tidy.py", "lane_land.sh", "job_guard.sh"):
+    for f in ("level_main.py", "level_main.sh", "tidy.py", "lane_land.sh", "land_ready.sh", "job_guard.sh"):
         shutil.copy(TOOLING / f, main / "tooling" / f)
     files = {".gitignore": "out/\n", "a.txt": "a1\n", "b.txt": "b1\n", "c.txt": "c0\n", "d.txt": "d1\n",
              "newworld/places/p1/place.json": "{\"v\": 1}\n"}
@@ -177,7 +177,7 @@ def test_a_landing_while_a_job_runs_from_the_main_tree_is_levelled_when_the_job_
     (wt / "b.txt").write_text("b from lane x\n")
     g(env, wt, "commit", "-qam", "lane x")
     r = subprocess.run([str(main / "tooling/lane_land.sh"), str(wt)], capture_output=True, text=True,
-                       env={**env, "LANE_GATE": "true"})
+                       env={**env, "LANE_GATE": "true", "LAND_READY_SKIP_BUILD": "1"})
     assert r.returncode == 0, r.stdout + r.stderr
     assert "job build runs from it" in r.stdout
     assert g(env, main, "rev-parse", "HEAD") != g(env, main, "rev-parse", "origin/main")

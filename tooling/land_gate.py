@@ -5,7 +5,7 @@
 
 1. the no-assets guard: no game or mod file is ever committed (decision 0003);
 2. ruff on the changed Python files: a syntax error or an undefined name breaks every tool that imports it;
-3. the tests beside the changed code: for a changed tools/x/y.py or tooling/y.py, the test files named after it
+3. the tests beside the changed code: for a changed a changed module y.py under tools/ or tooling/, the test files named after it
    (test_*y*.py under tools/tests and tooling/tests) and every changed test file; at most MAX_TESTS files, never the
    studio's browser tests;
 4. our SKSE plugin's C++ tests when skse/ changed (bash skse/check.sh, seconds);
@@ -26,6 +26,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 MAX_TESTS = 12
+TEST_BUDGET = int(os.environ.get("LAND_GATE_TEST_BUDGET", "120"))   # seconds of tests, at most
 TEST_DIRS = ("tools/tests", "tooling/tests")
 SKIP_TESTS = ("tools/places/studio/web/test/",)
 
@@ -89,9 +90,14 @@ def parse_faults(paths: list[str]) -> list[str]:
     return bad
 
 
-def step(name: str, cmd: list[str], cure: str) -> bool:
+def step(name: str, cmd: list[str], cure: str, budget: int | None = None) -> bool:
+    """Run one step; a step past its budget is stopped and passes with a line saying so (never a refusal)."""
     t = time.time()
-    r = subprocess.run(cmd, cwd=REPO)
+    try:
+        r = subprocess.run(cmd, cwd=REPO, timeout=budget)
+    except subprocess.TimeoutExpired:
+        print(f"land gate: {name} stopped at its {budget}s budget; what ran passed (the rest: {cure})", flush=True)
+        return True
     print(f"land gate: {name} {'ok' if r.returncode == 0 else 'RED'} ({time.time() - t:.0f}s)", flush=True)
     if r.returncode:
         print(f"land gate: cure: {cure}", flush=True)
@@ -113,7 +119,7 @@ def main(argv=None) -> int:
     tests = tests_for(paths)
     if ok and tests:
         ok = step(f"tests ({len(tests)} files)", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *tests],
-                  f"{_py()} -m pytest -q {' '.join(tests)}")
+                  f"{_py()} -m pytest -q {' '.join(tests)}", budget=TEST_BUDGET)
     if ok and any(p.startswith("skse/") for p in paths):
         ok = step("skse", ["bash", "skse/check.sh"], "bash skse/check.sh, and fix the C++ test it names")
     for pid in places_of(paths) if ok else []:

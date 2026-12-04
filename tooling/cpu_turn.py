@@ -1,7 +1,7 @@
 """Gates and test runs take turns for the machine's processors: at most SLOTS at once (the build machine has four
 cores; a gate is one pytest process at a time, its stages run one after another, so a gate counts as one).
 
-    with cpu_turn.turn("gate ..."):   # tooling/gate.py run, and every pytest run through conftest.py
+    with cpu_turn.turn("gate ..."):   # the old gate.py run, and every pytest run through conftest.py
 
 A waiting run prints one line saying what it waits behind. The longest waiting goes first, but a landing's gate
 (LANE_LANDING=1, set by tooling/lane_land.sh and place_land.sh) goes ahead of a lane's own rehearsal: a landing

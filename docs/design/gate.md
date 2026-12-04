@@ -15,7 +15,7 @@ run it. It has six steps:
 |---|---|---|
 | The no-assets guard | A game or mod file committed to our repository (decision 0003). This is the one fault that cannot be undone, because history keeps it. | 2 s |
 | Ruff on the changed Python files | A syntax error or an undefined name, which breaks every tool that imports the file. | under 1 s |
-| The tests beside the changed code | A broken tool. For `tools/x/y.py` or `tooling/y.py`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, and never the whole suite. | 5 to 40 s |
+| The tests beside the changed code | A broken tool. For a changed module `y.py` under `tools/` or `tooling/`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, and never the whole suite. | 5 to 40 s |
 | Our SKSE plugin's C++ tests, when `skse/` changed | A broken plugin. | 5 s |
 | Each changed place's draft check (`--no-build`) | A place whose own files break its rules. | about 40 s a place |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
@@ -70,7 +70,7 @@ whose built check did not read the exact plugin it sends. Neither job is repeate
 - **Ruff over the whole tree** is gone: the landing gate lints every changed file.
 - **`editsvalid`** is gone. No fault has been recorded against it, and the landing gate parses every changed data
   file.
-- **The scoped gate's machinery** is gone: `tooling/gate.py`, its map `tooling/gate_map.toml`, its green stamps,
+- **The scoped gate's machinery** is gone: `gate.py`, its map `gate_map.toml`, its green stamps,
   and the browser suites' reach file. That machinery is what made a configuration change force a full run.
 - **Tests that checked whether committed generated files were current** are gone: the digest, the place wealth and
   the proven stations. They failed a landing whenever main moved, not when code broke. The deploy's refresh stage
