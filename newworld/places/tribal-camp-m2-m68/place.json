@@ -198,6 +198,14 @@
      "tribal-camp-m2-m68.Y4RBE8EGEQXYWJ8AVEYS6YZDNG"
     ],
     "why": "The north rock was sunk to bury its hollow rim, so the mossy boulder at its south foot now sits in its flank, as boulders lie against a cliff's foot in Skyrim's own clusters; from the camp at eye level it reads as one outcrop."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "tribal-camp-m2-m68.453D6VK6650FQ0450PB5ZT2F89",
+     "tribal-camp-m2-m68.CWJVR9QSCQ4ZVP1RP975RVJMGW"
+    ],
+    "why": "The east cliff was sunk 115 to bury its hollow rim, so the source's smaller rock beside it now sits in its flank, as rocks lie against one another in Skyrim's own clusters; from the east oblique view (210414127-0034) the pair reads as one outcrop."
    }
   ],
   "fit_tilt_kept": [
