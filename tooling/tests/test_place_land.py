@@ -42,7 +42,7 @@ def test_builds_what_is_stale_lands_and_goes_round_again_on_a_refusal(tmp_path):
     log = tmp_path / "built.log"
     gate_once, gate = tmp_path / "gate-refused-once", tmp_path / "gate.sh"
     # the first gate is refused (main moved under the landing); the second passes
-    gate.write_text(f"test -e {gate_once} || {{ touch {gate_once}; exit 1; }}\n")
+    gate.write_text(f"test -e {gate_once} || {{ touch {gate_once}; echo 'LAND GATE RED (stub)'; exit 1; }}\n")
     env |= {"PLACE_LAND_STALE": "echo p1",
             "PLACE_LAND_BUILD": f"echo {{pid}} >> {log} && test ! -L out",
             "PLACE_LAND_UNPROVEN": "true", "PLACE_LAND_CONSISTENCY": "true",
@@ -57,6 +57,7 @@ def test_builds_what_is_stale_lands_and_goes_round_again_on_a_refusal(tmp_path):
     assert w.returncode == 0, (tmp_path / "jobs/place-land.p1.log").read_text()
     jl = (tmp_path / "jobs/place-land.p1.log").read_text()
     assert log.read_text().split() == ["p1", "p1"] and "going round again" in jl
+    assert "LAND GATE RED (stub)" in jl   # the refusal each round is shown
     assert g(env, origin, "log", "--format=%s", "-1") == "p1 moved"
     assert g(env, main, "rev-parse", "HEAD") == g(env, origin, "rev-parse", "main")
     assert (main / "newworld/places/p1/place.json").read_text() == '{"moved": 1}\n' and not wt.exists()

@@ -214,7 +214,23 @@ def test_ready_commits_what_the_build_regenerates(repo):
     (wt / "a.txt").write_text("a from lane bw\n")
     g(wt, "commit", "-qam", "lane bw")
     env = {**ENV, "HOME": str(repo.parent), "LAND_READY_SKIP_BUILD": "0", "LAND_READY_REFRESH": "true",
-           "LAND_READY_STALE": "echo p1", "LAND_READY_BUILD": "f() { echo regenerated > b.txt; }; f"}
+           "LAND_READY_CANON": "true", "LAND_READY_STALE": "echo p1", "LAND_READY_BUILD": "f() { echo regenerated > b.txt; }; f"}
     r = subprocess.run([str(repo / "tooling/land_ready.sh"), str(wt)], capture_output=True, text=True, env=env)
     assert r.returncode == 0, r.stderr
     assert g(wt, "status", "--porcelain") == "" and "Regenerated for landing: b.txt" in g(wt, "log", "-1", "--format=%s")
+
+
+def test_ready_puts_a_changed_place_in_canonical_order_and_commits_it(repo):
+    wt = lane(repo, "cn")
+    (wt / "newworld/places/p1").mkdir(parents=True)
+    (wt / "newworld/places/p1/place.json").write_text("{}\n")
+    (wt / "newworld/places/p1/quests.jsonl").write_text('{"b":2}\n{"a":1}\n')
+    g(wt, "add", "-A")
+    g(wt, "commit", "-qm", "p1")
+    env = {**ENV, "HOME": str(repo.parent), "LAND_READY_SKIP_BUILD": "0", "LAND_READY_REFRESH": "true",
+           "LAND_READY_STALE": "true",
+           "LAND_READY_CANON": "f() { sort -o newworld/places/$1/quests.jsonl newworld/places/$1/quests.jsonl; }; f"}
+    r = subprocess.run([str(repo / "tooling/land_ready.sh"), str(wt)], capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stderr
+    assert "canonical order" in r.stdout and g(wt, "status", "--porcelain") == ""
+    assert g(wt, "show", "HEAD:newworld/places/p1/quests.jsonl").splitlines()[0] == '{"a":1}'

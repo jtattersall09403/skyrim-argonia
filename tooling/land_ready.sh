@@ -8,7 +8,7 @@
 #      the rebase replays only the lane's own change
 #   3. a trial merge with origin/main (git merge-tree: nothing checked out, nothing moved): a conflict names its files
 #   4. the branch rebased on origin/main (so what follows runs main's tools); ruff on its changed Python files
-#   5. the generated files current (tools.newworld.refresh: the tables, wealth, the story digest): rewritten files are
+#   5. each changed place's files in canonical order (tools.places.canonical), committed; the generated files current (tools.newworld.refresh: the tables, wealth, the story digest): rewritten files are
 #      committed in the lane
 #   6. each place the branch changes has its built check current (tools.places.landing stale): a stale one is built
 #      and checked here (python -m tools.places refresh <places>)
@@ -58,6 +58,19 @@ if [ -n "$RUFF" ] && [ ${#pyc[@]} -gt 0 ]; then
 fi
 
 if [ "${LAND_READY_SKIP_BUILD:-0}" != 1 ]; then
+  # each changed place's files in the canonical order the draft check's round trip demands (committed below)
+  mapfile -t cplaces < <(git -C "$wt" diff --name-only origin/main...HEAD -- newworld/places \
+    | awk -F/ 'NF>3 && $3 !~ /@/ {print $3}' | sort -u)
+  for pid in "${cplaces[@]}"; do
+    [ -f "$wt/newworld/places/$pid/place.json" ] || continue
+    (cd "$wt" && bash -c "${LAND_READY_CANON:-$PY -m tools.places.canonical} $pid") >/dev/null \
+      || die "refused: python -m tools.places.canonical $pid failed in $wt"
+  done
+  mapfile -t canon < <(git -C "$wt" status --porcelain | cut -c4-)
+  if [ ${#canon[@]} -gt 0 ]; then
+    commit "${canon[@]}"
+    echo "land_ready: place files put in canonical order and committed (${canon[*]})"
+  fi
   (cd "$wt" && bash -c "${LAND_READY_REFRESH:-$PY -m tools.newworld.refresh >/dev/null}") || die "refused: python -m tools.newworld.refresh failed in $wt"
   mapfile -t gen < <(git -C "$wt" status --porcelain | cut -c4-)
   if [ ${#gen[@]} -gt 0 ]; then

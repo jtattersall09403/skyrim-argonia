@@ -83,8 +83,10 @@ for round in 1 2 3; do
   [ $rc -eq 0 ] || die "refused: a build or check failed in $wt (round $round); nothing pushed; its report: python -m tools.places check <place>"
   [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
     die "refused: the build or check wrote tracked files in $wt; look at them, commit what is right, land again"; }
-  if "$here/lane_land.sh" "$wt"; then exit 0; fi
+  ll=$(mktemp)
+  if "$here/lane_land.sh" "$wt" 2>&1 | tee "$ll"; then rm -f "$ll"; exit 0; fi   # pipefail: lane_land's own status
+  why=$(grep -E "RED|refused|cure:|FAILED|Error" "$ll" | head -3 | tr '\n' ' '); rm -f "$ll"
   [ -d "$wt" ] || exit 0
   echo "round $round: the landing was refused; rebasing and going round again"
 done
-die "the landing was still refused after three rounds; the lane is kept"
+die "the landing was still refused after three rounds; the lane is kept; the last refusal: ${why:-see above}"
