@@ -283,3 +283,6 @@
 {"t": "cmd", "place": "jal-veesa", "verb": "look", "sub": "probe", "kind": "checking", "start": 1796350108.56, "end": 1796350113.4, "secs": 4.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796337610", "args": "jal-veesa probe --all", "counts": {}}
 {"t": "phase", "at": 1796350118.97, "name": "tool fix: geom (an egg held by its carrier nest)", "note": "", "pass": "p1796337610"}
 {"t": "cmd", "place": "jal-veesa", "verb": "look", "sub": "probe", "kind": "checking", "start": 1796350154.13, "end": 1796350165.68, "secs": 11.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796337610", "args": "jal-veesa probe --all", "counts": {}}
+{"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796350179.03, "end": 1796350193.57, "secs": 14.5, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796337610", "args": "check jal-veesa", "counts": {}}
+{"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796350221.99, "end": 1796350234.05, "secs": 12.1, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796337610", "args": "check jal-veesa", "counts": {}}
+{"t": "phase", "at": 1796350253.89, "name": "check", "note": "", "pass": "p1796337610"}
