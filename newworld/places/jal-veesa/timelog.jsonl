@@ -352,3 +352,4 @@
 {"t": "cmd", "place": "jal-veesa", "verb": "build", "sub": "", "kind": "building", "start": 1796354666.06, "end": 1796354739.22, "secs": 73.2, "rc": 0, "queue": 0.0, "depth": 1, "job": "", "pass": "p1796354276", "args": "jal-veesa --keep-going --places-dir /home/ubuntu/wt-jalveesa-walk1/newworld/places --out /home/ubuntu/wt-jalveesa-walk1/out/places/draft_check/jal-veesa", "counts": {"refs": 1852, "dotnet_s": 29}}
 {"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796354647.99, "end": 1796354828.57, "secs": 180.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796354276", "args": "check jal-veesa", "counts": {"dotnet_s": 16}}
 {"t": "phase", "at": 1796354841.47, "name": "atlas republish", "note": "", "pass": "p1796354276"}
+{"t": "phase", "at": 1796355321.42, "name": "land", "note": "", "pass": "p1796354276"}
