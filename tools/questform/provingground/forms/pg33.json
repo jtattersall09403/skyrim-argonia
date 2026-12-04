@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg33",
+  "editor_id": "ARG_PG_PG33",
+  "name": "Proving Ground 36: Two townsfolk talk when they meet",
+  "kind": "minor",
+  "start": {
+   "by": "actor_dialogue",
+   "stage": 0,
+   "speakers": [
+    "person.pg33.keeper",
+    "person.pg33.fisher"
+   ],
+   "spot": "marker.pg33.spot",
+   "reach": 1024,
+   "hours": [
+    0,
+    24
+   ],
+   "reset_hours": 24
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [
+    {
+     "do": "play_scene",
+     "scene": "pg33.talk"
+    }
+   ],
+   "journal": null
+  },
+  {
+   "number": 20,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  }
+ ],
+ "objectives": [],
+ "refs": [
+  {
+   "id": "person.pg33.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23600.0,
+    "y": 208600.0,
+    "z": 214.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 36"
+  },
+  {
+   "id": "person.pg33.fisher",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23400.0,
+    "y": 208600.0,
+    "z": 214.0,
+    "rz": 0.0
+   },
+   "name": "Fisher 36"
+  },
+  {
+   "id": "marker.pg33.spot",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "00003B:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23530.0,
+    "y": 208690.0,
+    "z": 214.0,
+    "rz": 0.0
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg33.talk1",
+   "speaker": "person.pg33.fisher",
+   "kind": "scene",
+   "prompt": null,
+   "text": "The eels ran thick at dawn. Station 36: the fisher speaks first.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": [],
+   "scene": "pg33.talk"
+  },
+  {
+   "id": "pg33.talk2",
+   "speaker": "person.pg33.keeper",
+   "kind": "scene",
+   "prompt": null,
+   "text": "Then the market will be loud by noon. The keeper answers.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": [],
+   "scene": "pg33.talk"
+  },
+  {
+   "id": "pg33.talk3",
+   "speaker": "person.pg33.fisher",
+   "kind": "scene",
+   "prompt": null,
+   "text": "Loud and wet. Station 36: they talked of their own accord.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": [],
+   "scene": "pg33.talk"
+  },
+  {
+   "id": "pg33.talk4",
+   "speaker": "person.pg33.keeper",
+   "kind": "scene",
+   "prompt": null,
+   "text": "As townsfolk do. Station 36: the last line ends the scene.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": [],
+   "scene": "pg33.talk"
+  }
+ ],
+ "triggers": [],
+ "must_live": []
+}
