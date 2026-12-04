@@ -2059,3 +2059,7 @@ The owner, in session.
 - **Signposts at road junctions.** "we need signposts between places at road junctions. Don't think that's in the
   plan anywhere. Add to your goal, record as a comment on the issue." Item 56 of #118: at each junction of the
   world's roads a signpost with an arm for each way out, naming the next place, by Skyrim's own rule.
+
+- **Stills on the dashboard and the Atlas** (owner, in session, 2026-12-04): "for each place, a few of the latest best and worst looking stills, updated each time new ones land. To include an overall view of the place obliquely from the air … as well as from walking level. Include these in the Atlas as well for built places … pins on bits of it that there are recent stills for, and I can click on them to bring them up." Item 57 of #118.
+
+- **A check never judges the wrong build; landings are right first time** (owner, in session, 2026-12-04): of walk 3 judging an old plugin: "this is unacceptable waste. Make this never happen again." Of landings refused five times: "Can't you make them be right first time somehow … sort this bottleneck out properly." Essential tool fixes and faults we find count as work found, never as scope he added. The whole walk at the end is dropped: "unnecessary."
