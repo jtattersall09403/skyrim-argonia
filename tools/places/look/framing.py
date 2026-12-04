@@ -185,10 +185,17 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
     """`at <subject> --stand x,y[,z]`: a camera at the eye (STAND_EYE) over the surface under (x, y) (stand_surface;
     in a room with `walk`, its walking floor, the floor a player walks there, never a cavity under a ramp);
     with z, at z; with z and `eye_over` (--eye: z names the floor), STAND_EYE over the floor truly under the point on
-    z's level (floor_under: a split-level room's lower floor when z is over it), else over z, looking at the
+    z's level (floor_under: a split-level room's lower floor when z is over it; in a room, `walk` given, always so:
+    the eye is a standing person's, never a hand over the planks), else over z, looking at the
     subject box's middle; with `face` (compass degrees, 0 north, 90 east, as the game's setangle z) looking level
     along that heading instead, as a player standing there faces. Refused (ValueError) inside a piece's mesh."""
     x, y = float(point[0]), float(point[1])
+    if len(point) > 2 and walk is not None:   # in a room a z names the level: a person stands on its walking floor
+        wh = walk.height(x, y)
+        if wh is not None and float(wh) <= float(point[2]) + 16.0 and float(point[2]) - float(wh) < 2 * STAND_EYE:
+            point = [x, y]
+        else:
+            eye_over = True
     if len(point) > 2:   # with --eye z names the level (a split-level room): the eye stands over the floor truly there
         f, fid = floor_under(pieces, ground, x, y, float(point[2])) if eye_over else (None, None)
         if f is not None:
@@ -196,9 +203,9 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
         else:
             eye, on = [x, y, float(point[2]) + (STAND_EYE if eye_over else 0.0)], "asked"
     elif walk is not None and walk.height(x, y) is not None:   # a room: the floor its walking mesh lies on there
-        h = float(walk.height(x, y))
-        f, fid = floor_under(pieces, None, x, y, h)
-        eye, on = [x, y, (f if f is not None and abs(f - h) <= 16.0 else h) + STAND_EYE], fid or "the walking floor"
+        fh = float(walk.height(x, y))
+        f, fid = floor_under(pieces, None, x, y, fh)
+        eye, on = [x, y, (f if f is not None and abs(f - fh) <= 16.0 else fh) + STAND_EYE], fid or "the walking floor"
     else:
         z, on = stand_surface(pieces, ground, x, y)
         if z is None:

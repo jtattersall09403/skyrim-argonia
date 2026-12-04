@@ -136,7 +136,7 @@ def camera_inside(pos, pieces: list[dict], ground_z: float | None, room: bool = 
             if crowns_cut is not None and pos[2] > crowns_cut:
                 continue
             part = tree_part(p, pos)
-            if part is None:
+            if part is None or (room and part == "crown"):   # in a room a tree's crown is no wall: only its wood is
                 continue
             return f"the camera is inside a tree's {part} ({p.get('edid') or p.get('id')})"
         return f"the camera is inside {p.get('edid') or p.get('id')} ({p.get('kind')}, {p.get('id')})"

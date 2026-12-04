@@ -36,3 +36,31 @@ def test_the_eye_stands_over_the_floor_truly_under_the_stand():
     assert abs(c["pos"][2] - (-60 + framing.STAND_EYE)) < 1.5
     c = framing.stand_camera([low], None, [0, 0, 0], [100, 100, -60], [140, 140, 0], 400, 300)
     assert c["pos"][2] == 0.0   # without --eye the z given is the camera's own
+
+
+class _Walk:
+    def __init__(self, z):
+        self.z = z
+
+    def height(self, x, y):
+        return self.z
+
+
+def test_in_a_room_a_stand_z_names_the_floor_and_the_eye_is_a_standing_persons():
+    """Helstrom's Raftwrights' Tower: `--stand 7192,-3932,5748` put the camera 20 units over the planks (half the
+    frame dark floor, a rug at the lens). In a room the eye stands STAND_EYE over the walking floor under the point,
+    whether the z given is the floor's or an eye's, and looks level along a heading."""
+    shape.register("test/ff_planks.nif", *_quads([[(-S, -S, 5728), (S, -S, 5728), (S, S, 5728), (-S, S, 5728)]]))
+    planks = _piece("planks", "test/ff_planks.nif", "static", 0, [-S, -S, 5728], [S, S, 5729], "Floor")
+    for z in (5748, 5728, 5850):
+        c = framing.stand_camera([planks], None, [0, 0, z], [0, 0, 5728], [0, 0, 6028], 400, 300, face=146,
+                                 walk=_Walk(5728.0))
+        assert abs(c["pos"][2] - (5728 + framing.STAND_EYE)) < 1.5
+        assert abs(c["target"][2] - c["pos"][2]) / 4000 < 0.06 and (c["w"], c["h"]) == (400, 300)   # level, as a player looks
+
+
+def test_a_trees_crown_never_holds_a_camera_inside_a_room():
+    from tools.places.look import capture
+    shape.register("test/ff_tree.nif", *_solid(40, 40, 900))
+    tree = _piece("tree", "test/ff_tree.nif", "tree", 0, [-600, -600, 0], [600, 600, 1200], "TreeSwamp01")
+    assert capture.camera_inside([300, 300, 1000], [tree], None, room=True) is None
