@@ -2022,3 +2022,23 @@ The owner, in session: "with interiors and exteriors don't forget about windows!
 "Yes please try that option too and compare" (the owner, in the session, on a sign that hangs from a fixing and
 sways as Skyrim's own signs do). Both are built: the still copy (on main) and a hinged copy made the way Skyrim's
 hanging signs are made; one sign of each stands at Jal-Veesa for a walk to capture, and he compares the two.
+
+## 2026-12-04: populations, disk, estimates, the guards' gear
+
+The owner, in session.
+
+- **Populations are rebased on Skyrim's.** "11 people feels like way too many for a place this size anyway, just
+  like at Ashgate landing, it feels like you are putting too many people in small places generally, rebase against
+  Skyrim populations (measure from all Skyrim places by type)." Every kind of place gets its number of people from
+  the measured counts of Skyrim's places of that kind; a place over its kind's range loses people until it fits.
+- **A camp of guards and workers is built as Skyrim builds such a camp.** Of Karsh-Naal's five hostile guards among
+  six calm workers: "Is that going to feel kind of weird? What does Skyrim do for camps like this?" The answer is
+  measured from Skyrim's own mixed camps and Karsh-Naal follows it.
+- **Disk: cut the bloat at its source before buying storage.** "The main thing is we should cut out sources of
+  *unnecessary* bloat rather than just throw more money at storage. If we genuinely do need more storage though
+  then fine." Clearing by hand is cheap and is no reason to grow the volume; the volume grows only when what is
+  needed does not fit after the rubbish is gone.
+- **No guessed times.** "Do not guess any times. You have detailed time logs from all past work. Don't guess,
+  measure and extrapolate logically." An estimate given to the owner is computed from the time logs and job logs,
+  with the arithmetic shown.
+- **The guards keep the working cuirass.** "Guards yes obviously don't revert back to the broken gear."
