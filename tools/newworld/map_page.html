@@ -583,7 +583,7 @@ function home() {
 function placeMapHtml(id) {
   const m = (D.placeMaps || {})[id];
   if (!m) return `<p class="pm-none">No place map yet: this place has not been drafted.</p>`;
-  const air = m.aerial ? `<p class="pm-line"><button class="pm-open" data-aerial="${esc(id)}">See the place from the air</button><span>A view of the whole place from above, drawn in the studio.</span></p>` : "";
+  const air = m.aerial ? `<p class="pm-line"><button class="pm-open" data-aerial="${esc(id)}">See the place from the air</button><span>A view of the whole place from above, taken in the game.</span></p>` : `<p class="pm-line"><span>No still yet from the air: it is taken in the game.</span></p>`;
   const pins = m.stills ? ` The map has a camera pin at ${m.stills === 1 ? "the spot of the latest still" : `each spot of the ${m.stills} latest stills`} from the game: red for a fault still to fix, green for one fixed and seen fixed. Tap a pin to see its still.` : "";
   return `<p class="pm-line"><button class="pm-open" data-placemap="${esc(id)}">Open the place map</button><span>Drawn ${esc(m.built)} from the place as committed then. The studio shows the place as it stands now, with any unsaved work.${pins}</span></p>${air}${m.studio ? `<p class="pm-line pm-studio">${esc(m.studio)}</p>` : ""}`;
 }

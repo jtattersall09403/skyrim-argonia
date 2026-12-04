@@ -111,12 +111,15 @@ stills from the game (side by side on a wide screen when it has both), each with
   three of each, newest first; a still showing several rows is shown once.
 - The caption is the row's text in plain words (still numbers, tile names and the inspector's tag taken out), whether
   it is still to fix or fixed, the day and "in the game".
-- The view from the air is the studio's oblique overview (`look <place> overview --plain --no-canopy`, the oblique
-  panel cut out), made by `stills.py aerial <place> [--from side] [--trees] [--high] [--distance k]` (another side, steeper or
-  further back until the place is whole in frame), then read cold by a `reader` agent (the
-  place whole as the main subject, readable, nothing broken). Only then does `stills.py approve <place> [--fault "<a real fault of the place it shows>"] --note "<what
-  the reader said>"` record it in `newworld/stills/aerials.json` with its sha256; an image that no longer matches its
-  hash is not shown, and a place with none says so. A view whose only objection is a real fault of the place is kept,
+- Every still is from the game; none is from the studio. The view from the air is taken by `tools/ingame/hand.sh
+  aerial <place>... [--from side]` (tools/ingame/aerial.py). With collision off, the player hangs 35 degrees up and
+  back from the place's middle, at a distance that fits its footprint in frame, faced at the middle. It is taken in
+  first person at midday, in the region's fair weather (by form id), with the HUD hidden, once the cells have settled.
+  The still is then read cold by a `reader` agent (the place whole as the main subject, readable, nothing broken).
+  Only then does `stills.py approve <place> [--fault "<a real fault of the place it shows>"] --note "<what the reader
+  said>"` record it in `newworld/stills/aerials.json` with its sha256 and `kind: in game`. An image that no longer
+  matches its
+  hash is not shown, and a place with none says "no still yet". A view whose only objection is a real fault of the place is kept,
   its caption saying the fault plainly, and the fault goes to the place's agent. On the phone each place folds to one
   row (its name, the view from the air small, how many to fix and seen fixed), opened by a tap.
 - Images are web size (at most 1280 px wide, jpg under 200 KB), read from `~/.argonia/state/ingame-check` and

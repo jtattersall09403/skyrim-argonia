@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # One hand action on the play machine's running game and one still back: an agent's check worked by hand.
+#   hand.sh aerial <place>... [--from se]: each place seen whole from the air, in the game (tools/ingame/aerial.py)
 #   hand.sh <label> [hand.ps1 args...]    e.g. hand.sh menu -Keys ENTER ; hand.sh gate -Console 'player.getpos x'
 # Refuses while the owner is streaming. The still lands at ~/.argonia/state/ingame-check/<NNN>-<label>.jpg with the
 # game's state line beside it (<NNN>-<label>.json) and burnt into a caption strip under it (tools/ingame/state.py) (never
@@ -10,6 +11,8 @@ if [ "${1:-}" = inv ] && [ $# -eq 3 ]; then
   p=$("$0" "$2" -Console "prid $3|inv" -KeepConsole | tail -1); "$0" "$2-closed" -Keys TILDE >/dev/null
   rm -f "${p%/*}"/*-"$2-closed".*; echo "$p"; exit 0
 fi
+# hand.sh aerial <place>...: each place seen whole from the air (tools/ingame/aerial.py)
+[ "${1:-}" = aerial ] && [ $# -ge 2 ] && { shift; cd "$(dirname "$0")/../.." && exec "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.aerial "$@"; }
 [ "${1:-}" = door ] && [ $# -ge 3 ] && [ "${2#-}" = "$2" ] && { shift; exec "$(dirname "$0")/door.sh" "$@"; }   # hand.sh door: a door used as a player does
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
 label=$1; shift

@@ -1,3 +1,4 @@
+import pytest
 """The recent stills each place shows (tools/newworld/stills.py): only judged stills, good only from a proven walk,
 newest first, at most three each; the manifest carries captions and spots, never image bytes."""
 import json
@@ -98,7 +99,17 @@ def test_aerial_used_only_when_its_hash_is_approved(tmp_path):
     air = tmp_path / "air"
     air.mkdir()
     Image.new("RGB", (1920, 1344)).save(air / "tp.candidate.jpg")
+    with pytest.raises(SystemExit):     # a candidate not from the game is never approved
+        stills.approve("tp", "reader: whole, lit, nothing broken", root, air)
+    (air / "tp.candidate.json").write_text(json.dumps({"from": "se", "still": "901-aerial-tp", "kind": "in game"}))
     stills.approve("tp", "reader: whole, lit, nothing broken", root, air)
-    assert stills.build(tmp_path / "o1", root, sd, air)["places"][0]["aerial"]["file"] == "tp/aerial.jpg"
+    got = stills.build(tmp_path / "o1", root, sd, air)["places"][0]["aerial"]
+    assert got["file"] == "tp/aerial.jpg" and got["kind"] == "in game" and "studio" not in got["caption"]
+    rec = json.loads((root / stills.AERIALS).read_text())
+    rec["tp"]["kind"] = "studio"                                     # an approval of a studio view is not shown
+    (root / stills.AERIALS).write_text(json.dumps(rec))
+    assert stills.build(tmp_path / "o3", root, sd, air)["places"][0]["aerial"] is None
+    rec["tp"]["kind"] = "in game"
+    (root / stills.AERIALS).write_text(json.dumps(rec))
     Image.new("RGB", (1920, 1344), (255, 0, 0)).save(air / "tp.jpg")   # a new image nobody read
     assert stills.build(tmp_path / "o2", root, sd, air)["places"][0]["aerial"] is None
