@@ -183,6 +183,11 @@ def main(argv: list[str]) -> int:
     if argv and argv[0] == "materials":   # every placed piece's materials: what would draw black or plain, and why
         from tools.places.look import materials
         return materials.main(argv[1:])
+    if argv and argv[0] == "undrawn":   # pieces the game draws and the studio draws as nothing (undrawn.py)
+        from tools.places.look import undrawn
+        got = undrawn.run(argv[1:] or undrawn.drafted())
+        print(json.dumps(got, indent=1))
+        return 1 if got["bases"] else 0
     if not argv or argv[0] in ("-h", "--help") or (len(argv) < 2 and argv[0] != "stop"):
         print(__doc__)
         return 0 if argv else 2

@@ -44,7 +44,10 @@ export function canopyCut(view, c, o, subject = null) {
 // Things the game never draws (editor markers, collision boxes, triggers, occlusion planes): hidden unless the helpers
 // are asked for. The same rule as tools/places/look/capture.py helper_kind.
 const HELPER = /(^|[\\/])(x?marker|editormarker|idlemarker|furnituremarker|patrolmarker|collision|trigger|occlusion|roommarker|portal)[^\\/]*$|markers?[\\/]/i;
-export const isHelper = (g) => !/^crafting/i.test(g.base?.edid || '') && (g.kind === 'marker' || HELPER.test(g.base?.model || '') || /marker$|^xmarker|trigger|collision|occlusion/i.test(g.base?.edid || ''));
+// a base named like a marker whose model loaded with shapes the game draws (its editor-marker shapes are left out
+// on load) is drawn: a mod's oven or smelter called ...Marker is a thing, never a helper
+export const isHelper = (g) => !/crafting/i.test(g.base?.edid || '') && (g.kind === 'marker' || HELPER.test(g.base?.model || '')
+  || (/marker$|^xmarker|trigger|collision|occlusion/i.test(g.base?.edid || '') && !(g.fullParts?.length && !g.fullParts.placeholder)));
 
 // The id pass: every drawn piece in a colour that names it (instance k of a group: id base + k), the land 1, the
 // water 2, anything else 3, a helper 4; nothing 0. Cut-out leaves are cut as they are drawn; clipping kept.

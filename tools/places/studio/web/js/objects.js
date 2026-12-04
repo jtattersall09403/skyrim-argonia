@@ -5,6 +5,7 @@ import { GLTFLoader } from '../vendor/three-0.170.0/addons/loaders/GLTFLoader.js
 import { getMesh } from './api.js';
 import { refMatrix } from './xform.js';
 import { colourOf, isEffect, isLitFire } from './lights.js';
+import { DRAWN } from './markers.js';
 export { isEffect, isLitFire, FIRE_LIGHT } from './lights.js';
 import { halfExtents, hasPrim, isRound } from './prims.js';
 import { isPlacedWater } from './water_look.js';
@@ -213,6 +214,7 @@ export function loadModel(model, pri = 0, level = 0, kind = 'other', tint = null
             parts.push({ geometry: g, material: plainMaterial(o.material, kind, tint) });
           });
           if (!level || !readyParts.has(String(model).toLowerCase())) readyParts.set(String(model).toLowerCase(), parts);
+          if (parts.length && !parts.placeholder) DRAWN.add(String(model).toLowerCase());   // drawn by the game whatever its base is called
           resolve(parts);
         } catch (e) { console.info(`studio: ${e.message}`); const none = []; none.failed = e.message; resolve(none); }
       } });
