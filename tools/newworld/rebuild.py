@@ -1154,6 +1154,8 @@ def missing_outputs(tree: Tree, rows: list[dict]) -> list[str]:
                 continue
             if tree.digest(spec) == "absent":
                 writer = next((o.name for o in tree.stages if any(_feeds(w, spec) for w in o.writes)), None)
+                if writer is None and spec.startswith("out:newworld-small/"):
+                    continue    # the small world's cut holds no stage that makes it: its stages read it as absent
                 out.append(f"{spec[4:]} (read by {n}; " + (f"written by {writer}, which does not run" if writer else "no stage writes it") + ")")
     return out
 

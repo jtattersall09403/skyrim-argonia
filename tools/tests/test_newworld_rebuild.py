@@ -1304,3 +1304,10 @@ def test_a_missing_build_output_is_found_before_any_stage_runs(tmp_path):
     (t.out).mkdir()
     (t.out / "water_check.json").write_text("{}")
     assert R.missing_outputs(t, rows) == []
+
+
+def test_the_small_worlds_cut_reads_what_no_stage_of_it_makes_as_absent(tmp_path):
+    t = Tree(repo=tmp_path, stages=(Stage("a", "", reads=("out:newworld-small/plugin/refs/signs", "out:elsewhere.json")),),
+             py=sys.executable)
+    miss = R.missing_outputs(t, [{"stage": "a", "state": "stale"}])
+    assert len(miss) == 1 and "elsewhere.json" in miss[0] and "no stage writes it" in miss[0]
