@@ -31,17 +31,18 @@ caps read as moss, not water, in bench 5 stills 1187-1195. Bench limit: no navme
 - People: the record's 6 is 4 own + 2 quest people (guard-1, Sesk), as `populations` counts; the consistency rule
   now counts them too (test). Hesseth and Vuxalt sit at the landing fire 20-23 (the arrival scene's speakers; scenes
   check 0 faults); Mazh-Teel patrols 20-8, overlapping Jeeta-Sakka 20-21. Outdoors by day 2.9 (hostile camp, 3).
-- Cage (28): the only piece is the place's MetalCage01 (LOOK017PLACE); its hinged front panel with the chain is part
-  of the mesh (still 701). MN04 is not built, so no MetalCageDoor is in the game. Cage z 236 (was 156 at the owner's
-  look, 242 since 12-02): every corner leg in the ground. Quest rows (cage door, Sesk) lowered 6 with it. For the
-  quest lane: when MN04 builds its MetalCageDoor01, check it against the mesh's own panel.
+- Cage (28): MetalCage01 (LOOK017PLACE) at z 236, every corner leg in the ground; its door is the place's own,
+  MetalCageDoor01 (LOOK036PLACE) hung in the doorway at the cage's origin and turn (lead's ruling); MN04's
+  thing.mn04.cage row names that ref, the quest only locks and opens it. Sesk's row lowered 6 with the cage.
 - Rocks (29): north rock and four bank rocks sunk; eight closed mossy boulders set into the creek bank, top at the
-  lip (LOOK028-035). Every north and bank rock's bottom rim at or under ground or water (measured by triangles).
+  lip (LOOK028-035). South edge: 8Y6MJ sunk 146, 7AGZ3G 78, YRTHYX 21, east cliff 1RP975 115. Every north, bank
+  and south rock's lowest rim under ground or water all round (measured by triangles); overlaps accepted.
+- Tools: consistency counts quest people; navmesh seam check needs both ends to meet; start check lists Scenes.
 - Boat: the one boat (LOOK007PLACE, ALPABoat02) lies flat on the water; no upright boat here.
 **Stand list for the post-deploy stills** (item | spot | facing):
 - 28 cage | -45150,127636 | W; -45518,127250 | N; -45850,127950 | SE
 - 29 north rock | -45900,129100 (water) | E; -44300,129100 (camp) | W
 - 29 bank | -46400,128900 | E; -46700,128900 | E; -47000,128300 | NE; -46950,127000 | NE
-- 29 south bank | -44900,123500 | NE; -44950,124924 | SW
+- 29 south bank | -44750,123500 (water, low) | NE; -44950,124924 | SW; -43000,125100 (east cliff) | E
 - scene | -44137,125685 landing fire, hour 21 | Hesseth and Vuxalt there
 - boat | -46868,127456 | from above
