@@ -65,6 +65,7 @@ done
 echo $$ > "$lock/pid"
 trap 'rm -rf "$lock"' EXIT
 
+"$here/land_ready.sh" "$wt" || die "refused: not ready to land (the line above says what to run)"
 for round in 1 2 3; do
   [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
     die "refused: $wt has uncommitted or untracked files; commit the place work by path first"; }

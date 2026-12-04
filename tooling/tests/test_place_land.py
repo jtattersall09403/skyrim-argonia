@@ -17,7 +17,7 @@ def test_builds_what_is_stale_lands_and_goes_round_again_on_a_refusal(tmp_path):
     env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
            "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null",
            "HOME": str(tmp_path / "home"), "JOBS_DIR": str(tmp_path / "jobs"), "JOB_GUARD_NO_SYSTEMD": "1",
-           "DISK_FLOOR_GB": "0", "LEVEL_MAIN_INBOX": "true"}
+           "DISK_FLOOR_GB": "0", "LEVEL_MAIN_INBOX": "true", "LAND_READY_SKIP_BUILD": "1"}
     for k in ("LANE_KEEP", "PLACE_LAND_IN_JOB"):   # a landing that runs this gate must not lend the test its own
         env.pop(k, None)
     (tmp_path / "home").mkdir()
@@ -26,7 +26,7 @@ def test_builds_what_is_stale_lands_and_goes_round_again_on_a_refusal(tmp_path):
     g(env, tmp_path, "clone", "-q", str(origin), str(main))
     g(env, main, "checkout", "-q", "-B", "main")
     (main / "tooling").mkdir()
-    for f in ("place_land.sh", "lane_land.sh", "level_main.sh", "level_main.py", "tidy.py", "job_guard.sh"):
+    for f in ("place_land.sh", "lane_land.sh", "land_ready.sh", "level_main.sh", "level_main.py", "tidy.py", "job_guard.sh"):
         shutil.copy(TOOLING / f, main / "tooling" / f)
     (main / ".gitignore").write_text("out/\n")
     (main / "newworld/places/p1").mkdir(parents=True)
@@ -69,7 +69,7 @@ def test_refuses_a_changed_place_whose_built_check_is_not_current(tmp_path):
     env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
            "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null",
            "HOME": str(tmp_path / "home"), "JOBS_DIR": str(tmp_path / "jobs"), "JOB_GUARD_NO_SYSTEMD": "1",
-           "DISK_FLOOR_GB": "0", "LEVEL_MAIN_INBOX": "true"}
+           "DISK_FLOOR_GB": "0", "LEVEL_MAIN_INBOX": "true", "LAND_READY_SKIP_BUILD": "1"}
     for k in ("LANE_KEEP", "PLACE_LAND_IN_JOB"):
         env.pop(k, None)
     (tmp_path / "home").mkdir()
@@ -78,7 +78,7 @@ def test_refuses_a_changed_place_whose_built_check_is_not_current(tmp_path):
     g(env, tmp_path, "clone", "-q", str(origin), str(main))
     g(env, main, "checkout", "-q", "-B", "main")
     (main / "tooling").mkdir()
-    for f in ("place_land.sh", "lane_land.sh", "level_main.sh", "level_main.py", "tidy.py", "job_guard.sh"):
+    for f in ("place_land.sh", "lane_land.sh", "land_ready.sh", "level_main.sh", "level_main.py", "tidy.py", "job_guard.sh"):
         shutil.copy(TOOLING / f, main / "tooling" / f)
     (main / ".gitignore").write_text("out/\n")
     (main / "newworld/places/p1").mkdir(parents=True)

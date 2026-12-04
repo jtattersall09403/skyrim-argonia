@@ -10,7 +10,7 @@ import pytest
 TOOLING = Path(__file__).resolve().parents[1]
 ENV = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
        "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null",
-       "JOBS_DIR": "/nonexistent"}
+       "JOBS_DIR": "/nonexistent", "LAND_READY_SKIP_BUILD": "1"}
 
 
 def g(cwd, *args):
@@ -29,7 +29,7 @@ def repo(tmp_path):
     g(tmp_path, "clone", "-q", str(origin), str(main))
     g(main, "checkout", "-q", "-B", "main")
     (main / "tooling").mkdir()
-    for f in ("lane_land.sh", "tidy.py", "level_main.sh", "level_main.py"):
+    for f in ("lane_land.sh", "land_ready.sh", "tidy.py", "level_main.sh", "level_main.py"):
         shutil.copy(TOOLING / f, main / "tooling" / f)
     (main / "a.txt").write_text("a\n")
     (main / "b.txt").write_text("b\n")
@@ -176,3 +176,36 @@ def test_a_green_stamp_of_the_rebased_tree_skips_the_gate_and_nothing_else_does(
     (stamps / key).write_text('{"key": "%s", "scope": "gate: scoped", "at": "now"}' % key)
     r = run()          # the same tree and scope ran green: landed without rerunning
     assert r.returncode == 0 and "green stamp found" in r.stdout, r.stdout + r.stderr
+
+
+def ready(main, wt):
+    return subprocess.run([str(main / "tooling/land_ready.sh"), str(wt)], capture_output=True, text=True,
+                          env={**ENV, "HOME": str(main.parent)})
+
+
+def test_ready_names_the_conflicting_files_and_moves_nothing(repo, tmp_path):
+    wt = lane(repo, "r")
+    (wt / "a.txt").write_text("a from lane r\n")
+    g(wt, "commit", "-qam", "lane r")
+    head = g(wt, "rev-parse", "HEAD")
+    assert ready(repo, wt).returncode == 0
+    other_lane_lands(repo, tmp_path, "a.txt", "a from another lane\n")
+    r = ready(repo, wt)
+    assert r.returncode != 0 and "conflicts with origin/main in: a.txt" in r.stderr and "git rebase origin/main" in r.stderr
+    assert g(wt, "rev-parse", "HEAD") == head and g(wt, "status", "--porcelain") == ""
+
+
+def test_merge_commits_are_squashed_and_the_lane_then_lands(repo, tmp_path):
+    wt = lane(repo, "m")
+    (wt / "a.txt").write_text("a from lane m\n")
+    g(wt, "commit", "-qam", "lane m")
+    other_lane_lands(repo, tmp_path)
+    g(wt, "fetch", "-q", "origin")
+    g(wt, "merge", "-q", "--no-edit", "origin/main")
+    tree = g(wt, "rev-parse", "HEAD^{tree}")
+    r = ready(repo, wt)
+    assert r.returncode == 0, r.stderr
+    assert "squashed" in r.stdout and g(wt, "rev-parse", "HEAD^{tree}") == tree
+    assert g(wt, "rev-list", "--merges", "origin/main..HEAD") == ""
+    assert land(repo, wt).returncode == 0
+    assert g(tmp_path / "o.git", "show", "main:a.txt") == "a from lane m"

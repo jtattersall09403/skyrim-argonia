@@ -2,8 +2,8 @@
 # Land a lane: its branch onto origin/main, then its worktree and branch gone. The lead's one command per lane.
 #   tooling/lane_land.sh <worktree>
 # Steps, each skipped when already done, so a rerun after an interrupt carries on from where it stopped:
-#   1. refuse a dirty lane worktree (uncommitted or untracked files: the lane commits or deletes them first); then
-#      ruff on the Python files the branch changed (seconds: a lint fault refuses before any long step)
+#   1. tooling/land_ready.sh: a dirty tree, a conflict or a ruff fault refuses before any long step, with the one
+#      thing to run; merge commits are squashed, generated files and stale built checks cured in the lane
 #   2. rebase the lane's branch on origin/main (a conflict stops here, the rebase undone: resolve it in the lane)
 #   3. the gate in the lane's worktree (`make check GATE_BASE=origin/main`, scoped to what the
 #      branch changed; LANE_GATE overrides the command); red refuses. Skipped when a green run of this very tree and
@@ -30,16 +30,10 @@ main=$(dirname "$(git -C "$here" rev-parse --path-format=absolute --git-common-d
 branch=$(git -C "$wt" symbolic-ref -q --short HEAD) || die "$wt is on no branch"
 PY=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || command -v python3)
 
-[ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
-  die "refused: $wt has uncommitted or untracked files; the lane commits its work and deletes its scratch first"; }
-
-# the cheap check first: ruff on the branch's changed Python files, before a rebase and a gate of many minutes
+# everything a landing would refuse for short of the gate, in seconds, the mechanical part cured in the lane
+# (tooling/land_ready.sh: a clean tree, merges squashed, a trial merge, ruff, generated files, stale built checks)
+"$here/land_ready.sh" "$wt" || die "refused: not ready to land (the line above says what to run)"
 git -C "$main" fetch -q origin || die "fetch failed"
-RUFF=$(ls "$HOME/.argonia/venv/bin/ruff" 2>/dev/null || command -v ruff || true)
-mapfile -t pyc < <(git -C "$wt" diff --name-only --diff-filter=d origin/main...HEAD -- '*.py')
-if [ -n "$RUFF" ] && [ ${#pyc[@]} -gt 0 ]; then
-  (cd "$wt" && "$RUFF" check -q "${pyc[@]}") || die "refused: ruff faults in the branch's changed files (above); fix them in the lane"
-fi
 
 landed=""
 for _ in 1 2 3; do
