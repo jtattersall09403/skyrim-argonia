@@ -2056,3 +2056,6 @@ The owner, in session.
   this as part of your regular efficiency/quality tick." Every fault has an origin (made by a cure, missed before,
   or new scope), the ledger reports each place's churn, and the tick breaks a circling place's pattern by
   replacement ([tick](../tooling/tick.md)).
+- **Signposts at road junctions.** "we need signposts between places at road junctions. Don't think that's in the
+  plan anywhere. Add to your goal, record as a comment on the issue." Item 56 of #118: at each junction of the
+  world's roads a signpost with an arm for each way out, naming the next place, by Skyrim's own rule.
