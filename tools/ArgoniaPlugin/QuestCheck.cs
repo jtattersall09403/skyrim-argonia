@@ -738,7 +738,7 @@ static partial class QuestCheck
                 var src = c[1].StartsWith('#') ? (npcs.TryGetValue(FormKey.Factory($"{c[1][1..]}:{c[0]}"), out var s1) ? s1.rec : null)
                                                : byEdid.TryGetValue(c[1], out var s2) ? s2.rec : null;
                 if (!byEdid.TryGetValue(id, out var ours)) { bad.Add($"FAIL magic: summon actor {id} not built"); continue; }
-                bad.AddRange(SummonFaults(id, ours.rec, ours.from == mods[^1].ModKey, src));
+                bad.AddRange(SummonFaults(id, ours.rec, ours.from == ModKey.FromFileName("Argonia.esp"), src)); // the magic patch is Argonia.esp's, also when a plugin after it (ArgoniaScenes.esp) is checked
             }
         }
         Console.WriteLine($"questcheck magic: {n} patched spells read back, {na} summon actors, {bad.Count} wrong");
