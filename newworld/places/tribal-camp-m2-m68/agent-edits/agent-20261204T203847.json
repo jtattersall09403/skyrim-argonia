@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T203847",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "north rock sunk 12 more (its flank's mesh folded on the cell line)",
+ "at": "2026-12-04T20:38:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.Y4RBE8EGEQXYWJ8AVEYS6YZDNG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44917.36,
+     129251.95,
+     67.715
+    ],
+    "rot": [
+     0,
+     0,
+     5.75399
+    ],
+    "scale": 2.09,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44917.36,
+     129251.95,
+     55.715
+    ],
+    "rot": [
+     0,
+     0,
+     5.75399
+    ],
+    "scale": 2.09,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T20:38:47Z"
+  }
+ ]
+}
