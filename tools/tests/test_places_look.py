@@ -1033,3 +1033,14 @@ def test_a_near_piece_fails_the_capture_only_across_the_frames_centre_or_burying
     edge[:, 0:10] = 19        # a piece 30 u away over a third of the frame, all at its edge: the lens is buried
     got = capture.score(edge, table, 16, {"s"}, wide, names, near={"leaf": 30.0}, **room)
     assert got["capture"] == "failed" and "covers 33% of it" in got["why"]
+
+
+def test_an_egg_rests_in_its_carrier_nest_whatever_the_nests_kind():
+    """Jal-Veesa's egg-pool nests are plant records, which hold nothing up of themselves; an egg whose seat names the
+    nest as its carrier and rests on the nest is held by it."""
+    g = Flat(0)
+    nest = piece("nest", [0, 0, 0], [-40, -40, 0], [40, 40, 30], kind="plant", edid="ArgonianEggNest01")
+    egg = piece("egg", [0, 0, 30], [-10, -10, 0], [10, 10, 20], kind="static", edid="ArgonianEgg01")
+    assert {x["id"] for x in geom.faults([nest, egg], g) if x["fault"] == "floats"} == {"egg"}
+    held = dict(egg, seat={"mode": "free", "carrier": "nest"})
+    assert not [x for x in geom.faults([nest, held], g) if x["fault"] == "floats"]

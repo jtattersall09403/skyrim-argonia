@@ -420,6 +420,7 @@ def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float 
     for q in world:
         boxes.setdefault(q["id"], aabb(q))
     B = Boxes(list(pieces) + list(world), boxes)
+    by_id = {q["id"]: q for q in pieces}
     info = {}
     for p in pieces:
         if not p.get("model") or p.get("missing") or not p.get("resolved") or p.get("kind") in ("light", "marker") or effect(p):
@@ -438,6 +439,9 @@ def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float 
                 on.update(hung_from(S, B))
             if wall_fixed(p) or p.get("kind") == "door":   # a lantern, sconce, window, sign or door: held by the wall it is set in
                 on.update(B.ids[i] for i in B.touching(lo, hi))
+            car = (p.get("seat") or {}).get("carrier")   # an egg in its nest, a cup on its tray: held by the carrier it
+            if car and car in by_id and shape.rests_on(S, shape.posed(by_id[car]), tol, REACH):   # rests on, whatever its kind
+                on.add(car)
             # a plant, a clutter piece or a rock is held only by a surface under its own foot (the rests_on test
             # above) or, hanging, by what its top hangs from: never by a box it merely sits inside (a Hist's, a hut's)
             on.discard(p["id"])

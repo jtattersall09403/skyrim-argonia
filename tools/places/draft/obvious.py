@@ -35,7 +35,7 @@ def piece(r: dict, bases: dict) -> dict:
     b = model_bounds(base) if base.get("model") else None
     return {"id": r["id"], "base": r.get("base"), "kind": r.get("kind") or base.get("kind"), "edid": base.get("edid"),
             "model": base.get("model"), "resolved": bool(b), "m": m, "lo": list((b or STAND_IN)[0]),
-            "hi": list((b or STAND_IN)[1]), "door": r.get("door")}
+            "hi": list((b or STAND_IN)[1]), "door": r.get("door"), "seat": r.get("seat")}
 
 
 def faults(refs: list[dict], bases: dict, G, world_refs: list[dict] = (), accepted: list[dict] = ()) -> list[str]:
