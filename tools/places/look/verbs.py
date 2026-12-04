@@ -335,7 +335,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                 if len(pt) > 2:
                     raise
                 from tools.places.look import standpoint
-                got = standpoint.find(ps_, gr_, standpoint.subject(th["pieces"]), start=pt, near=True,
+                got = standpoint.find(ps_, gr_, standpoint.subject(th["pieces"], ground=gr_), start=pt, near=True,
                                       mesh=stand_mesh(sc, space))
                 if got["stand"] is None:
                     raise ValueError(f"{e}; {got['why']}") from None
@@ -1471,7 +1471,7 @@ def stand(sc, args, inside: bool = False) -> dict:
                 door = (m[0][3], m[1][3])
         except Exception:  # noqa: BLE001  not a unit: no door side
             door = None
-        sub, name = standpoint.subject(th["pieces"], door=door), th["name"]
+        sub, name = standpoint.subject(th["pieces"], door=door, ground=gr), th["name"]
     start = [float(t) for t in str(o["from"]).split(",")][:3] if o.get("from") else None
     got = standpoint.find(ps, gr, sub, start=start, mesh=None if inside else stand_mesh(sc))
     if got["stand"] is None:

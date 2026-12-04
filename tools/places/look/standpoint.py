@@ -20,7 +20,7 @@ from tools.places.look import framing, geom, rays
 
 FOV = 60.0            # the lens a stand is chosen for (the game's and the look's)
 STAND_FILL = 0.8      # the subject spans this share of the frame's width at the stand-off
-MIN_OFF = 250.0       # never nearer the subject's centre than this (plan)
+MIN_OFF = 128.0       # never nearer the subject's centre than this (plan): a small thing is looked at from two paces
 BUILDING_OFF = 700.0  # a building is seen from 10 m at least, square on
 MAX_OFF = 2000.0
 SAMPLES = 48          # points read on the subject's surface
@@ -29,9 +29,10 @@ GOOD = 0.9            # a stand with this share in view is taken at once
 ENOUGH = 0.5          # under this share in view, no stand is offered
 
 
-def subject(pieces: list[dict], door=None, point=None) -> dict:
+def subject(pieces: list[dict], door=None, point=None, ground=None) -> dict:
     """The subject read from its pieces' real triangles (or a bare point): sample points and normals, centre, radius,
-    the ids it is made of, and the bearing of its door from its centre when it has one."""
+    the ids it is made of, and the bearing of its door from its centre when it has one. With `ground`, only what
+    stands above the land is the subject (a hearth's ground disc sunk under the dirt is no part a stand must fit)."""
     if point is not None:
         P = np.asarray([point], float)
         return {"P": P, "N": None, "centre": P[0], "radius": 0.0, "ids": set(), "door": None, "building": False}
@@ -45,6 +46,12 @@ def subject(pieces: list[dict], door=None, point=None) -> dict:
     cr = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
     area = np.linalg.norm(cr, axis=1)
     keep = area > 1e-6
+    if ground is not None:
+        C = T.mean(1)
+        g = np.array([ground.height(x, y) if ground.has(x, y) else -1e9 for x, y in C[:, :2]])
+        keep &= C[:, 2] > g + 2.0   # a face whose middle is under the land is buried there
+        if not keep.any():
+            keep = area > 1e-6
     T, cr, area = T[keep], cr[keep], area[keep]
     N = cr / area[:, None]
     rng = np.random.default_rng(0)
@@ -90,26 +97,30 @@ def in_view(pieces, sub: dict, eye) -> tuple[float, str | None]:
 
 
 def candidates(pieces: list[dict], ground, sub: dict, off: float, mesh=None) -> list[list[float]]:
-    """Points a person can stand on round the subject, from half to twice the stand-off: the built walking mesh's
-    triangles when there is one (every island: a deck's, a jetty's), else the ground or deck under a polar grid."""
+    """Points a person can stand on round the subject, from half to twice the stand-off: rings of points on the built
+    walking mesh when there is one (with its own triangles' middles: every island, a deck's, a jetty's), else on the
+    ground or deck under them."""
     c = sub["centre"]
     out = []
-    if mesh is not None and len(mesh.T):
+    step = max(32.0, off / 8)
+    for r in np.arange(0.5 * off, 2.0 * off + 1, step):   # a ring of points round the subject, every step
+        n = max(12, int(2 * math.pi * r / (1.5 * step)))
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            x, y = c[0] + r * math.sin(a), c[1] + r * math.cos(a)
+            if mesh is not None and len(mesh.T):
+                _t, z = mesh.tri_at(x, y)
+            else:
+                z, _ = framing.stand_surface(pieces, ground, x, y)
+            if z is not None:
+                out.append([x, y, float(z)])
+    if mesh is not None and len(mesh.T):   # and the walking mesh's own triangles in the band (a deck's, a jetty's)
         C = mesh.C
         dd = np.linalg.norm(C[:, :2] - c[:2], axis=1)
         idx = np.nonzero((dd >= 0.5 * off) & (dd <= 2.0 * off))[0]
         if len(idx) > 1200:
             idx = idx[np.linspace(0, len(idx) - 1, 1200).astype(int)]
-        out = [list(C[i]) for i in idx]
-    if not out:
-        for r in np.arange(0.5 * off, 2.0 * off + 1, 64.0):
-            n = max(12, int(2 * math.pi * r / 96.0))
-            for k in range(n):
-                a = 2 * math.pi * k / n
-                x, y = c[0] + r * math.sin(a), c[1] + r * math.cos(a)
-                z, _ = framing.stand_surface(pieces, ground, x, y)
-                if z is not None:
-                    out.append([x, y, float(z)])
+        out += [list(C[i]) for i in idx]
     return out
 
 

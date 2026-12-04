@@ -72,3 +72,34 @@ def test_a_banner_hangs_plumb_as_the_game_rests_it():
     c = P - P.mean(0)
     ax = np.linalg.eigh(c.T @ c)[1][:, 2]
     assert np.degrees(np.arccos(abs(ax[2]))) < 10
+
+
+def test_a_thinned_triangle_takes_its_texture_from_one_island():
+    """A seam stays a seam in the texture: each corner of a thinned triangle takes its UV from its own island's copy
+    of the point, never smeared across from the other side of the seam (two halves of a sphere, split at the
+    equator, u 0 below and 1 above)."""
+    n, m = 24, 48
+    th, ph = np.linspace(0, np.pi, n), np.linspace(0, 2 * np.pi, m, endpoint=False)
+    G = np.array([[np.sin(a) * np.cos(b), np.sin(a) * np.sin(b), np.cos(a)] for a in th for b in ph]) * 100
+    half = n // 2
+    V, UV, T, idx = [], [], [], {}
+
+    def vid(k, top):
+        if (k, top) not in idx:
+            idx[(k, top)] = len(V)
+            V.append(G[k])
+            UV.append([1.0 if top else 0.0, 0.0])
+        return idx[(k, top)]
+    for i in range(n - 1):
+        top = i < half
+        for j in range(m):
+            a, b, c, d = i * m + j, i * m + (j + 1) % m, (i + 1) * m + j, (i + 1) * m + (j + 1) % m
+            for tri in ((a, c, b), (b, c, d)):
+                if len({tuple(np.round(G[k], 3)) for k in tri}) == 3:
+                    T.append([vid(k, top) for k in tri])
+    P = np.asarray(V, np.float32)
+    s = {"name": "s", "P": P, "I": np.asarray(T, np.uint32), "N": P / 100, "UV": np.asarray(UV, np.float32), "C": None,
+         "verts": len(P), "tris": len(T)}
+    t = nifglb._simplify(s, 0.75)
+    U = t["UV"][t["I"]][:, :, 0]
+    assert (U.min(1) == U.max(1)).all() and _open_edges(t["P"], t["I"]) == 0

@@ -165,3 +165,13 @@ def test_flush_verb_adds_one_row_and_answers_what_it_struck(tmp_path):
     assert ops[0]["_flush"]["struck"] == "Ew (w)"
     with pytest.raises(ValueError, match="why"):
         verbs._flush(sc, ["SignB", "w", "90"], {}, {"n": 0})
+
+
+def test_a_hearth_is_sized_by_what_stands_above_the_land():
+    """Karsh-Naal's Campfire01LandBurningRocks01: its ground disc 4.7 m wide lies under the land; the stand fits the
+    fire and its stones, not the buried disc."""
+    hearth = _piece("c", "t/hearth.nif", _reg("t/hearth.nif", np.concatenate(
+        [_box([-165, -165, -30], [165, 165, -10]), _box([-50, -50, 0], [50, 50, 60])])))
+    whole, above = standpoint.subject([hearth]), standpoint.subject([hearth], ground=Flat())
+    assert above["radius"] < 80 < whole["radius"]
+    assert standpoint.stand_off(above) < 250 < standpoint.stand_off(whole)

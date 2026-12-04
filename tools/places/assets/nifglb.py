@@ -43,7 +43,7 @@ NIFDUMP = Path(os.environ.get("ARGONIA_NIFDUMP", Path.home() / ".argonia" / "bin
 VERSION = 11  # bump when the GLB this writes changes; it is part of every cache key
 POSE_VERSION = 1  # bump when only how a skinned shape is posed changes: part of a skinned model's key alone
 LIGHT_TRIS = 1500
-LIGHT_VERSION = 3  # bump when only the light (level 1) model changes: part of its file name, so level 0 is kept
+LIGHT_VERSION = 4  # bump when only the light (level 1) model changes: part of its file name, so level 0 is kept
 EMIT_VERSION = 2  # bump when only how an emissive material is written changes: a cached model with an emissive
 #                   material and another stamp is made again when next asked for (assets.mesh_info), every other kept
 ALPHA_BLEND, ALPHA_TEST = 0x1, 0x200
@@ -125,16 +125,57 @@ def _simplify(s: dict, ratio: float) -> dict:
     IW = IW[(IW[:, 0] != IW[:, 1]) & (IW[:, 1] != IW[:, 2]) & (IW[:, 0] != IW[:, 2])]
     _, _, coll = fs.simplify(W, IW, target_reduction=ratio, return_collapses=True)
     P2, I2, mp = fs.replay_simplification(W, IW, coll)
-    pick = np.full(len(P2), -1, np.int64)
+    # each corner takes its UV, normal and colour from the copy of its point on the texture island the new triangle
+    # lies on (the island of the original triangle nearest its middle), so a seam stays a seam in the texture too
+    keep = np.full(len(P2), -1, np.int64)
     order = np.arange(len(mp))[::-1]
-    pick[mp[order]] = first[order]  # the first original vertex that maps onto each new one
-    pick[pick < 0] = 0
+    keep[mp[order]] = order   # the welded point each new vertex stands for
+    keep[keep < 0] = 0
+    isl = _islands(I, len(P))
+    copies: dict = {}
+    for v, w in enumerate(weld):
+        copies.setdefault(int(w), []).append(v)
+    from scipy.spatial import cKDTree
+    near = cKDTree(P[I].mean(1)).query(np.asarray(P2, float)[np.asarray(I2).reshape(-1, 3)].mean(1))[1]
+    I2 = np.asarray(I2, np.int64).reshape(-1, 3)
+    corner = np.empty_like(I2)
+    trees: dict = {}
+    for t_, tri in enumerate(I2):
+        want = isl[I[near[t_], 0]]
+        for c_, n in enumerate(tri):
+            cs = copies[int(keep[n])]
+            got = next((v for v in cs if isl[v] == want), None)
+            if got is None:   # the point moved off its island's edge: that island's own vertex nearest it
+                if want not in trees:
+                    ids = np.nonzero(isl == want)[0]
+                    trees[want] = (ids, cKDTree(P[ids]))
+                ids, tree = trees[want]
+                got = int(ids[tree.query(P2[n])[1]])
+            corner[t_, c_] = got
+    pairs, inv = np.unique(np.stack([I2.reshape(-1), corner.reshape(-1)], 1), axis=0, return_inverse=True)
     t = dict(s)
-    t["P"], t["I"] = np.asarray(P2, np.float32), np.asarray(I2, np.uint32).reshape(-1, 3)
+    t["P"] = np.asarray(P2, np.float32)[pairs[:, 0]]
+    t["I"] = inv.reshape(-1, 3).astype(np.uint32)
     for k in ("N", "UV", "C"):
-        t[k] = s[k][pick] if s[k] is not None else None
-    t["verts"], t["tris"] = len(P2), len(t["I"])
+        t[k] = s[k][pairs[:, 1]] if s[k] is not None else None
+    t["verts"], t["tris"] = len(t["P"]), len(t["I"])
     return t
+
+
+def _islands(I: np.ndarray, n: int) -> np.ndarray:
+    """Each vertex's texture island: the vertices joined by the triangles that share them (unwelded)."""
+    parent = np.arange(n)
+
+    def root(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for a, b, c in I:
+        ra, rb, rc = root(a), root(b), root(c)
+        parent[rb] = ra
+        parent[rc] = ra
+    return np.array([root(x) for x in range(n)])
 
 
 def simplifiable(s: dict) -> bool:
