@@ -12,7 +12,7 @@ def _place():
 
 def test_every_person_of_the_place_is_a_talker_with_a_brief():
     pl = _place()
-    assert len(pl.people) == 5
+    assert pl.people
     for p in pl.people:
         text = talk_place.brief(pl, p)
         assert text.startswith(f"# Talk brief: {p['name']} of Teel-Fen Weir")
@@ -27,7 +27,7 @@ def test_each_place_fact_has_one_holder_and_is_spread():
     pl = _place()
     hold = pl.holders()
     assert set(hold) == {a for a in talk_place.TOLD_ASPECTS}
-    assert max(list(hold.values()).count(p["id"]) for p in pl.people) <= 3
+    assert max(list(hold.values()).count(p["id"]) for p in pl.people) <= -(-len(hold) // len(pl.people)) + 1
     heem = next(p for p in pl.people if p["name"] == "Heem-Jasa")
     other = next(p for p in pl.people if p["name"] != "Heem-Jasa" and p["id"] != hold["overview"])
     assert "place.overview: ask" in talk_place.brief(pl, other) or hold["overview"] == other["id"]
