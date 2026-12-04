@@ -71,16 +71,21 @@ export function weatherOf(sky, key) {
   return ws.find((w) => w.key === key) || [...ws].sort((a, b) => (b.chance || 0) - (a.chance || 0))[0];
 }
 // Night outside, from a weather: {ambient: {up, down, side}, sun: {colour, dir}, sky, fog: {colour, near, far, power, max}}.
-export function nightOutside(sky, key) {
-  const w = weatherOf(sky, key);
-  if (!w) return { ...PLAIN_NIGHT, plain: true };
-  const n = (f) => rgb(w[f]?.Night);
-  const dalc = w.DirectionalAmbientLightingColors?.Night;
-  const amb = dalc ? ambientOf(dalc) : ambientOf(null, n('AmbientColor'));
-  const near = n('FogNearColor') || [40, 45, 50], far = n('FogFarColor') || near;
-  return { weather: w.edid || w.key, chance: w.chance, ambient: amb, sun: { colour: n('SunlightColor') || [40, 45, 60], dir: [0.35, 0.55, 1] },
-    sky: n('SkyUpperColor') || far, fog: { colour: near.map((v, i) => (v + far[i]) / 2), near: w.FogDistanceNightNear ?? 0, far: w.FogDistanceNightFar ?? 20000,
-      power: w.FogDistanceNightPower ?? 1, max: w.FogDistanceNightMax ?? 1 } };
+export function nightOutside(sky, key) { return weatherLight(sky, key, 'Night'); }
+// Midday outside, from the same weather's day colours, the sun near overhead: how signs and trades read by day.
+export function noonOutside(sky, key) { return weatherLight(sky, key, 'Day'); }
+function weatherLight(sky, key, when) {
+  const w = weatherOf(sky, key), day = when === 'Day';
+  if (!w) return { ...(day ? PLAIN_NOON : PLAIN_NIGHT), plain: true };
+  const n = (f) => rgb(w[f]?.[when]);
+  const dalc = w.DirectionalAmbientLightingColors?.[when];
+  const amb = dalc ? ambientOf(dalc) : ambientOf(null, n('AmbientColor') || (day ? [150, 150, 150] : null));
+  const near = n('FogNearColor') || (day ? [180, 190, 200] : [40, 45, 50]), far = n('FogFarColor') || near;
+  const fd = (k, d) => w[`FogDistance${when}${k}`] ?? d;
+  return { weather: w.edid || w.key, chance: w.chance, ambient: amb,
+    sun: { colour: n('SunlightColor') || (day ? [255, 245, 225] : [40, 45, 60]), dir: day ? [0.15, 0.25, 1] : [0.35, 0.55, 1] },
+    sky: n('SkyUpperColor') || far, fog: { colour: near.map((v, i) => (v + far[i]) / 2), near: fd('Near', 0), far: fd('Far', day ? 60000 : 20000),
+      power: fd('Power', 1), max: fd('Max', 1) } };
 }
 // The six directional ambient colours (Skyrim's DALC) as up, down and side; or one ambient colour all round.
 function ambientOf(dalc, one) {
@@ -108,6 +113,8 @@ export function lightInside(info) {
 // When the data cannot be had: a neutral night, said so in the studio.
 const PLAIN_NIGHT = { ambient: { up: [38, 44, 56], down: [30, 32, 34], side: [34, 38, 46] }, sun: { colour: [40, 46, 64], dir: [0.35, 0.55, 1] }, sky: [16, 20, 30],
   fog: { colour: [24, 28, 34], near: 0, far: 20000, power: 1, max: 0.9 } };
+const PLAIN_NOON = { ambient: { up: [150, 150, 155], down: [110, 105, 100], side: [130, 130, 135] }, sun: { colour: [255, 245, 225], dir: [0.15, 0.25, 1] }, sky: [140, 170, 210],
+  fog: { colour: [180, 190, 200], near: 0, far: 60000, power: 1, max: 0.6 } };
 const PLAIN_ROOM = { ambient: { up: [45, 42, 40], down: [35, 33, 30], side: [40, 38, 35] }, sun: { colour: [0, 0, 0], dir: [0, 0, 1] }, sky: [0, 0, 0],
   fog: { colour: [0, 0, 0], near: 0, far: 8000, power: 1, max: 1 } };
 // Night by the climate's hours: from the end of sunset to the start of sunrise.
@@ -148,10 +155,22 @@ export class ViewLighting {
   // The view's theme set its background: by night the game's sky replaces it.
   applyBackground() {
     const s = this.view.scene;
+    if (this.mode === 'noon' && this.noonLight) { s.background = lin(this.noonLight.sky); if (s.fog) s.fog.color = lin(this.noonLight.fog.colour); return; }
     if (this.mode === 'night' && this.night) { s.background = lin(this.night.sky); if (s.fog) s.fog.color = lin(this.night.fog.colour); this.cameraMoved(); }
   }
   apply() {
     const h = this.hemi, sun = this.sun;
+    if (this.mode === 'noon') {   // the weather's own midday light; placed lights stay dark by day
+      this.collect();
+      const n = this.noonLight = (this.source() || {}).noon || { ...PLAIN_NOON, plain: true }, a = n.ambient;
+      const mid = a.up.map((v, i) => (v + a.down[i]) / 2), up = a.up.map((v, i) => Math.max(0, v + a.side[i] - mid[i])), down = a.down.map((v, i) => Math.max(0, v + a.side[i] - mid[i]));
+      h.color = lin(up); h.groundColor = lin(down); h.intensity = Math.PI;
+      sun.color = lin(n.sun.colour); sun.intensity = Math.PI; sun.position.set(...n.sun.dir).normalize();
+      for (const p of this.real) p.intensity = 0;
+      this.glow.visible = false;
+      this.view.setTheme(this.view.dark);
+      return;
+    }
     if (this.mode !== 'night') {
       [h.color, h.groundColor, h.intensity] = [this.day.hemi[0].clone(), this.day.hemi[1].clone(), this.day.hemi[2]];
       sun.color.copy(this.day.sun[0]); sun.intensity = this.day.sun[1]; sun.position.copy(this.day.sun[2]);

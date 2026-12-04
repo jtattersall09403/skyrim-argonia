@@ -1,18 +1,28 @@
 """A place's in-game walk faults: one row per fault, and a re-check is one still from the spot it was seen from.
 
-    python3 -m tools.ingame.faults add <place> --still N [--tile r1c2] --what "..." [--owner-item 118.36] [--check ID]
-    python3 -m tools.ingame.faults list <place> [--state open|cured|seen|not-a-fault]
+    python3 -m tools.ingame.faults add <place> --still N [--tile r1c2] --what "..." --origin regression|missed|new-scope
+                                     --origin-evidence "..." [--owner-item 118.36] [--check ID]
+    python3 -m tools.ingame.faults list <place> [--state open|cured|seen|reopened|not-a-fault]
     python3 -m tools.ingame.faults state <place> <id> cured --note "..."         (the place agent, after its change)
     python3 -m tools.ingame.faults state <place> <id> seen --still N            (the walk agent, from the spot again)
     python3 -m tools.ingame.faults state <place> <id> reopen --still N --what "..."
     python3 -m tools.ingame.faults state <place> <id> not-a-fault --why "..."
     python3 -m tools.ingame.faults retakes <place> [--sh FILE]                   (every cured row's spot, as hand.sh calls)
     python3 -m tools.ingame.faults tally [<place>]
+    python3 -m tools.ingame.faults propose <place> [<id>...] [--set]             (the origin the evidence gives, printed)
+    python3 -m tools.ingame.faults origin <place> <id> regression|missed|new-scope --why "..." [--commit C] [--cures F003]
+    python3 -m tools.ingame.faults walk <day> --stills 823-891 --plugin-hash H --tree-hash T   (the build a walk saw)
+    python3 -m tools.ingame.faults void-walk <day | 823-891> --why "..."      (sets the walk's seen and reopen aside)
+    python3 -m tools.ingame.faults churn [<place>] [--json]                     (progress per place and walk round)
 
 The ledger is `newworld/places/<place>/walk-faults.jsonl`, committed with the place; no build or map reads it. A row
 keeps every event (`log`); its state is the last event's. The spot (position, heading, pitch, cell, hour) is read from
 the still's json beside it in ~/.argonia/state/ingame-check/ (tools/ingame/hand.sh writes it), never typed. A walk
-session is the day the still was taken.
+session is the day the still was taken. A row's origin (regression, missed, new-scope) is set when it is added and
+overruled with `origin`; a cure that did not hold is the state `reopened`. A walk's record (`walks.jsonl` beside the
+places) holds the plugin hash the play machine loaded and the tree's hash: a walk without it is "build not proven" and
+churn does not count it. A voided walk's events stay in the log marked `void` and no longer set a row's state.
+Origins, rates and verdicts: tools/ingame/fault_origin.py.
 """
 from __future__ import annotations
 
@@ -21,14 +31,20 @@ import datetime
 import json
 import math
 import os
+import re
+import subprocess
 import sys
 from pathlib import Path
+
+from tools.ingame import fault_origin as FO
+from tools.ingame.fault_origin import ORIGINS
 
 REPO = Path(__file__).resolve().parents[2]
 PLACES = REPO / "newworld" / "places"
 STILLS = Path(os.environ.get("ARGONIA_INGAME_CHECK", Path.home() / ".argonia" / "state" / "ingame-check"))
 NAME = "walk-faults.jsonl"
-STATES = ("open", "cured", "seen", "not-a-fault")
+STATES = ("open", "cured", "seen", "reopened", "not-a-fault")
+WALKS = "walks.jsonl"
 OVER = 160.0   # the seat ray starts this far over the recorded feet (as tools/ingame/look.py)
 
 
@@ -69,11 +85,14 @@ def today() -> str:
 
 
 def add(place: str, n: int, what: str, tile: str | None = None, item: str | None = None, check: str | None = None,
-        places: Path = PLACES, stills: Path = STILLS) -> dict:
+        places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None) -> dict:
+    if origin not in ORIGINS or not evidence:
+        raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
     rows = read(place, places)
     name, spot = still(n, stills)
     row = {"id": f"F{len(rows) + 1:03d}", "state": "open", "what": what, "still": int(name.split("-")[0]), "name": name, "tile": tile,
-           "spot": spot, "owner_item": item, "check": check, "log": [{"at": today(), "state": "open", "still": int(name.split("-")[0])}]}
+           "spot": spot, "owner_item": item, "check": check,
+           "origin": {"kind": origin, "evidence": evidence, "by": "add", "at": today()}, "log": [{"at": today(), "state": "open", "still": int(name.split("-")[0])}]}
     write(place, rows + [row], places)
     return row
 
@@ -84,7 +103,7 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
     row = next((r for r in rows if r["id"] == fid), None)
     if row is None:
         raise SystemExit(f"faults: no row {fid} in {place}")
-    ev: dict = {"at": today(), "state": "open" if to == "reopen" else to}
+    ev: dict = {"at": today(), "state": "reopened" if to == "reopen" else to}
     if to in ("seen", "reopen"):
         if n is None:
             raise SystemExit(f"faults: {to} needs --still")
@@ -100,17 +119,123 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         ev["note"] = note
     if to == "seen" and row["state"] != "cured":
         raise SystemExit(f"faults: {fid} is {row['state']}; only a cured row is seen")
-    row["state"] = ev["state"]
     row["log"].append(ev)
+    row["state"] = settle(row)
     write(place, rows, places)
     return row
+
+
+def settle(row: dict) -> str:
+    """A row's state: its last event that is not void."""
+    live = [ev for ev in row["log"] if not ev.get("void")]
+    return live[-1]["state"] if live else "open"
+
+
+def set_origin(place: str, fid: str, kind: str, why: str, commit: str | None = None, cures: str | None = None,
+               by: str = "hand", places: Path = PLACES) -> dict:
+    if kind not in ORIGINS or not why:
+        raise SystemExit(f"faults: origin is one of {', '.join(ORIGINS)}, with --why")
+    rows = read(place, places)
+    row = next((r for r in rows if r["id"] == fid), None)
+    if row is None:
+        raise SystemExit(f"faults: no row {fid} in {place}")
+    row["origin"] = {"kind": kind, "evidence": why, "commit": commit, "cures": cures, "by": by, "at": today()}
+    write(place, rows, places)
+    return row
+
+
+def walks(places: Path = PLACES) -> list[dict]:
+    p = places / WALKS
+    return [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()] if p.exists() else []
+
+
+def _span(s: str) -> tuple[int, int]:
+    a, _, b = s.partition("-")
+    return int(a), int(b or a)
+
+
+def walk(day: str, stills: str | None = None, plugin: str | None = None, tree: str | None = None, note: str | None = None,
+         places: Path = PLACES) -> dict:
+    """Record (or add to) a walk's record: its stills and the build it saw (plugin hash on the play machine, tree hash)."""
+    ws = walks(places)
+    w = next((x for x in ws if x["walk"] == day), None)
+    if w is None:
+        w = {"walk": day}
+        ws.append(w)
+    for k, v in (("stills", stills), ("plugin_hash", plugin), ("tree_hash", tree), ("void", note)):
+        if v:
+            w[k] = v
+    (places / WALKS).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in sorted(ws, key=lambda x: x["walk"])))
+    return w
+
+
+def git(*args: str, repo: Path = REPO) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=False)
+
+
+def cure_commit(place: str, at: str, places: Path = PLACES, repo: Path = REPO) -> str | None:
+    """The commit that landed a cure: the first commit of the place's ledger dated at or after the cured event."""
+    rel = str(ledger(place, places).relative_to(repo)) if ledger(place, places).is_relative_to(repo) else None
+    if rel is None:
+        return None
+    for ln in git("log", "--reverse", "--format=%H|%aI", "--", rel, repo=repo).stdout.splitlines():
+        sha, when = ln.split("|")
+        if when.replace("+00:00", "Z") >= at:
+            return sha
+    return None
+
+
+def in_build(sha: str | None, build: str, repo: Path = REPO) -> bool:
+    return bool(sha) and git("merge-base", "--is-ancestor", sha, build, repo=repo).returncode == 0
+
+
+def void_walk(which: str, why: str, build: str | None = None, places: Path = PLACES, repo: Path = REPO,
+              landed=None) -> dict[str, int]:
+    """Set aside a walk's judgements (seen and reopened events), by its day or a still range, without deleting them.
+    With --build (the commit the walk's plugin was built from), a judgement stands where the row's cure commit is an
+    ancestor of it and is void otherwise; without, every judgement of the walk is void. The walk's new rows stay open,
+    flagged for a retake when anything of their place was voided."""
+    if not why:
+        raise SystemExit("faults: void-walk needs --why")
+    day = which if re.fullmatch(r"\d{4}-\d{2}-\d{2}", which) else None
+    lo, hi = _span(which) if day is None else (0, 0)
+    landed = landed or (lambda p, at: cure_commit(p, at, places, repo))
+
+    def hit(still, session):
+        return session == day if day else lo <= (still if still is not None else -1) <= hi
+    out: dict[str, int] = {}
+    for p in sorted(x.parent.name for x in places.glob(f"*/{NAME}")):
+        rows, n = read(p, places), 0
+        for r in rows:
+            cure = None
+            for ev in r["log"][1:]:
+                if ev["state"] == "cured":
+                    cure = ev
+                if ev["state"] in ("seen", "reopened") and not ev.get("void") and hit(ev.get("still"), ev.get("session")):
+                    sha = landed(p, cure["at"]) if cure else None
+                    if build and in_build(sha, build, repo):
+                        continue
+                    ev["void"] = why + (f" (cure {sha[:9] if sha else '?'} not in build {build[:9]})" if build else "")
+                    n += 1
+            r["state"] = settle(r)
+        for r in rows:
+            if n and not r.get("retake") and hit(r["still"], r["spot"].get("session")):
+                r["retake"] = f"seen on an old build: retake ({why})"
+                n += 1
+        if n:
+            write(p, rows, places)
+            out[p] = n
+    if day and not build:
+        walk(day, note=why, places=places)
+    return out
 
 
 def table(rows: list[dict]) -> str:
     out = []
     for r in rows:
         tile = f" {r['tile']}" if r.get("tile") else ""
-        out.append(f"{r['id']}  {r['state']:<11} {r['still']}{tile:<6}  {r['what'][:100]}")
+        o = (r.get("origin") or {}).get("kind") or "-"
+        out.append(f"{r['id']}  {r['state']:<11} {o:<10} {r['still']}{tile:<6}  {r['what'][:100]}")
     return "\n".join(out) or "(none)"
 
 
@@ -143,7 +268,7 @@ def retakes(place: str, places: Path = PLACES) -> list[str]:
     def shot(r: dict) -> str:
         s = r["spot"]
         x, y, z = s["pos"]
-        cmd = f"pos={x:.1f},{y:.1f},{z + OVER:.1f}|drop=1|angle={s['pitch']},{s['heading']}|view=first"
+        cmd = f"pos={x:.1f},{y:.1f},{z + OVER:.1f}|drop=1|angle={s['pitch']},{s['heading']}|view=first|hour=12"   # at midday, as a look is taken
         return f"tools/ingame/hand.sh retake-{place}-{r['id']} -Cmd '{cmd}' -Wait   # {r['what'][:60]}"
     for r in order(out_rows):
         lines.append(shot(r))
@@ -163,6 +288,8 @@ def tally(places: Path = PLACES, place: str | None = None) -> str:
         sess: dict[str, dict[str, int]] = {}
         for r in rows:
             for ev in r["log"]:
+                if ev.get("void"):
+                    continue
                 day = ev.get("session") or (r["spot"].get("session") if ev["state"] == "open" and ev.get("still") == r["still"] else None)
                 if day:
                     c = sess.setdefault(day, {})
@@ -178,6 +305,8 @@ def main(argv: list[str]) -> int:
     a = sub.add_parser("add")
     a.add_argument("place"); a.add_argument("--still", required=True, help="the still's number, or its name's start"); a.add_argument("--tile")
     a.add_argument("--what", required=True); a.add_argument("--owner-item"); a.add_argument("--check")
+    a.add_argument("--origin", required=True, choices=ORIGINS)
+    a.add_argument("--origin-evidence", required=True, help="what shows it: the commit and the row it cured, or the earlier still")
     li = sub.add_parser("list")
     li.add_argument("place"); li.add_argument("--state", choices=STATES)
     s = sub.add_parser("state")
@@ -187,9 +316,22 @@ def main(argv: list[str]) -> int:
     r.add_argument("place"); r.add_argument("--sh", help="also write the calls to this file, to run with bash")
     t = sub.add_parser("tally")
     t.add_argument("place", nargs="?")
+    pr = sub.add_parser("propose", help="print the origin the evidence gives (default: the rows of the latest walk)")
+    pr.add_argument("place"); pr.add_argument("ids", nargs="*"); pr.add_argument("--set", action="store_true", help="also set it")
+    og = sub.add_parser("origin")
+    og.add_argument("place"); og.add_argument("id"); og.add_argument("kind", choices=ORIGINS); og.add_argument("--why", required=True)
+    og.add_argument("--commit"); og.add_argument("--cures")
+    wk = sub.add_parser("walk")
+    wk.add_argument("day"); wk.add_argument("--stills"); wk.add_argument("--plugin-hash"); wk.add_argument("--tree-hash")
+    vw = sub.add_parser("void-walk")
+    vw.add_argument("which", help="the walk's day or a still range such as 823-891"); vw.add_argument("--why", required=True)
+    vw.add_argument("--build", help="the commit the walk's plugin was built from: judgements of cures in it stand")
+    ch = sub.add_parser("churn", description="Churn verdicts" + FO.__doc__.split("Churn verdicts")[1],
+                        formatter_class=argparse.RawDescriptionHelpFormatter)
+    ch.add_argument("place", nargs="?"); ch.add_argument("--json", action="store_true")
     o = ap.parse_args(argv)
     if o.verb == "add":
-        row = add(o.place, o.still, o.what, o.tile, o.owner_item, o.check)
+        row = add(o.place, o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence)
         print(f"{row['id']} open: {row['name']}")
     elif o.verb == "list":
         print(table([x for x in read(o.place) if not o.state or x["state"] == o.state]))
@@ -202,6 +344,30 @@ def main(argv: list[str]) -> int:
         if o.sh:
             Path(o.sh).write_text("#!/usr/bin/env bash\nset -e\ncd " + str(REPO) + "\n" + text + "\n")
         print(text or "(nothing cured)")
+    elif o.verb == "propose":
+        rows = read(o.place)
+        last = max((r["spot"].get("session") or "" for r in rows), default="")
+        for r in [r for r in rows if (r["id"] in o.ids if o.ids else r["spot"].get("session") == last)]:
+            built = next((w.get("built_from") for w in walks() if w["walk"] == r["spot"].get("session")), None)
+            p = FO.propose(o.place, r, rows, PLACES, STILLS, build=built)
+            if r.get("retake"):
+                p["evidence"].append(r["retake"])
+            print(f"{r['id']}: {p['origin']}" + (f" ({p['commit']}, cures {p['cures']})" if p.get("commit") else "") + f"  {r['what'][:80]}")
+            for ln in p["evidence"]:
+                print("   " + ln)
+            if o.set and p["origin"]:
+                set_origin(o.place, r["id"], p["origin"], "; ".join(p["evidence"]), p.get("commit"), p.get("cures"), by="propose")
+    elif o.verb == "origin":
+        set_origin(o.place, o.id, o.kind, o.why, o.commit, o.cures)
+        print(f"{o.id} {o.kind}")
+    elif o.verb == "walk":
+        print(json.dumps(walk(o.day, o.stills, o.plugin_hash, o.tree_hash)))
+    elif o.verb == "void-walk":
+        print(json.dumps(void_walk(o.which, o.why, o.build)))
+    elif o.verb == "churn":
+        names = [o.place] if o.place else sorted(p.parent.name for p in PLACES.glob(f"*/{NAME}"))
+        c = FO.churn(PLACES, names, walks())
+        print(json.dumps(c, indent=1, default=str) if o.json else FO.churn_text(c))
     else:
         print(tally(place=o.place))
     return 0

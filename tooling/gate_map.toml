@@ -227,10 +227,10 @@ globs = ["newworld/places/*/timelog.jsonl", "newworld/places/*/timelog-*.jsonl"]
 only = true
 stages = []
 
-# A place's in-game walk faults (tools/ingame/faults.py): rows the walk, the lead and the place agent append; no map
+# A place's in-game walk faults and the walks' records (tools/ingame/faults.py): rows the walk, the lead and the place agent append; no map
 # or build reads them.
 [[rule]]
-globs = ["newworld/places/*/walk-faults.jsonl"]
+globs = ["newworld/places/*/walk-faults.jsonl", "newworld/places/walks.jsonl"]
 only = true
 stages = []
 

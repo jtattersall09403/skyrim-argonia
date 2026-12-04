@@ -312,7 +312,7 @@ Risky away from the roads: crocodiles, Naga bands and the haunted ruins. The nor
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 6% safe, 8% settled, 50% wild and 36% dangerous. <!-- region:valley-of-storms; cell:region=valley-of-storms -->
 
-Places that fight a visitor: Karsh-Naal Camp (hostile, dangerous: a camp whose own people attack: the Unbound's hired Naga guards at the fire); Nenria (abandoned, deadly: ruined; what moved in: giant snakes in the drowned cellar; Ayleid skeletons and a ghost at the arch; a ghost-knight of the hall); Calvian Waystation (hostile, deadly: ruined, held by scavenger bandits sleeping in the corners); Proving Ground (abandoned, wild: abandoned and empty: Nobody). <!-- place_danger:tribal-camp-m2-m68; place_danger:nenria; place_danger:imperial-ruin-m7-m61; place_danger:proving-ground -->
+Places that fight a visitor: Karsh-Naal Camp (hostile, dangerous: a camp whose own people attack: two hired Naga guards at the fire; three more with the quest); Nenria (abandoned, deadly: ruined; what moved in: giant snakes in the drowned cellar; Ayleid skeletons and a ghost at the arch; a ghost-knight of the hall); Calvian Waystation (hostile, deadly: ruined, held by scavenger bandits sleeping in the corners); Proving Ground (abandoned, wild: abandoned and empty: Nobody). <!-- place_danger:tribal-camp-m2-m68; place_danger:nenria; place_danger:imperial-ruin-m7-m61; place_danger:proving-ground -->
 
 ## Hooks the data already holds
 

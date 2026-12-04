@@ -2042,3 +2042,17 @@ The owner, in session.
   measure and extrapolate logically." An estimate given to the owner is computed from the time logs and job logs,
   with the arithmetic shown.
 - **The guards keep the working cuirass.** "Guards yes obviously don't revert back to the broken gear."
+- **Sign posts stand his way everywhere.** Asked whether a sign post is the wrong way round, and told that Skyrim's
+  own inn signs stand with the post away from the building and the arm reaching back to the wall: "Do the signs my
+  way everywhere." A free-standing sign post has its upright by the building and its arm projecting out toward the
+  street, in every place.
+- **Old session transcripts go.** "Claude transcripts - yes delete the older than a week ones, always."
+- **A dashboard of time and projection.** Every couple of hours the time spent and the projection are recomputed
+  from the logs and shown on one page: time so far, time left with a range, progress over time carried forward to
+  the projected finish, and how the estimates themselves have moved, which also feeds the estimate's confidence.
+- **The tick watches the big picture too.** "You also need to be somehow tracking whether agents are creating new
+  faults by 'curing' other things, at a big picture level, and therefore tracking whether they are actually making
+  progress Vs going in slow circles, and proactively break them out of those bad patterns to ensure progress. Do
+  this as part of your regular efficiency/quality tick." Every fault has an origin (made by a cure, missed before,
+  or new scope), the ledger reports each place's churn, and the tick breaks a circling place's pattern by
+  replacement ([tick](../tooling/tick.md)).

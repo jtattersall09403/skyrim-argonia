@@ -11,6 +11,12 @@ only when ArgoniaHandState reports the move applied and the game settled (no loa
 player still for a second), never after a fixed time. The still comes back with its state line (tools/ingame/state.py);
 the look is refused, with the reason, when the camera is inside something, pressed against the player's body, or the
 game did not settle: exit 4, the still kept for the record. `--dry` prints the hand.sh call without making it.
+
+`from` given as `stand` takes the stand the studio chooses for `at` (`python -m tools.places look <place> stand --for
+<at>`): on the place's built walking mesh, else its ground or a deck; at the stand-off that fits the subject in frame;
+the candidate whose sight lines to 48 points on the subject's real triangles meet the subject first (a tent wall
+between is a blocked line). A look at a thing is taken from there, never from a fixed offset off it: an offset stands
+in a channel or behind a wall as often as not. A subject with no such stand is refused (exit 2) with the reason.
 """
 from __future__ import annotations
 
@@ -72,7 +78,9 @@ def ground_z(place: str, x: float, y: float) -> float | None:
     try:
         from tools.places import seat
         g = seat.ground_for(place)
-    except (ImportError, OSError, ValueError, KeyError):   # no numpy here: the sky, as before
+    except ImportError:   # no numpy in this python: the studio's python reads the ground
+        return _ground_z_in_venv(place, x, y)
+    except (OSError, ValueError, KeyError):
         return None
     if not g.has(x, y):
         return None
@@ -80,11 +88,61 @@ def ground_z(place: str, x: float, y: float) -> float | None:
     return g.height(x, y) if w is None else max(g.height(x, y), w)
 
 
+PY = Path.home() / ".argonia" / "venv" / "bin" / "python"   # the studio's tools need numpy
+
+
+def _ground_z_in_venv(place: str, x: float, y: float) -> float | None:
+    """ground_z read by the studio's python (system python3 has no numpy); None when that python is missing or fails."""
+    if not PY.exists() or Path(sys.prefix).resolve() == PY.parent.parent.resolve():   # already the studio's python
+        return None
+    r = subprocess.run([str(PY), "-c", "import sys; from tools.ingame.look import ground_z; "
+                        "z = ground_z(sys.argv[1], float(sys.argv[2]), float(sys.argv[3])); print('' if z is None else z)",
+                        place, str(x), str(y)], capture_output=True, text=True, cwd=REPO)
+    try:
+        return float(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return None
+
+
+def studio_stand(place: str, at: str) -> tuple[list[float], list[float]]:
+    """The feet (x, y, z) of the stand the studio chooses for `at`, and the subject's centre, from `look <place> stand
+    --for <at>`; ValueError with its reason when there is none."""
+    py = str(PY) if PY.exists() else sys.executable
+    r = subprocess.run([py, "-m", "tools.places", "look", place, "stand", "--for", at], capture_output=True, text=True, cwd=REPO)
+    try:
+        d = json.loads(r.stdout)
+    except ValueError:
+        last = ((r.stderr or r.stdout or "").strip().splitlines() or ["no answer"])[-1]
+        raise ValueError(f"stand --for {at}: {last}") from None
+    if not d.get("ok", True) or not d.get("stand"):
+        raise ValueError(f"stand --for {at}: {d.get('error') or d.get('why') or 'no stand'}")
+    eye = [float(v) for v in d["stand"]]
+    return [eye[0], eye[1], eye[2] - EYE], [float(v) for v in d["subject"]]   # the studio's eye is EYE over the feet
+
+
 def command(src: list[float], has_z: bool, dst: list[float], third: bool = False) -> str:
     start = src[2] + OVER if has_z else SKY
-    pitch, heading = facing(src, dst)
+    # feet of unknown height are taken at the subject's own level (a level look), never at z 0: from z 0 a look at a
+    # fire on ground 217 pitched 23 degrees up and the fire fell out of the frame (Karsh-Naal 868, 903)
+    pitch, heading = facing(src if has_z else [src[0], src[1], dst[2] - EYE], dst)
+    pitch += 0.0   # never -0.0
     return "|".join([f"pos={src[0]:.1f},{src[1]:.1f},{start:.1f}", "drop=1", f"angle={pitch},{heading}",
                      f"view={'third' if third else 'first'}"])
+
+
+LAST = ".look-last-refusal"   # kept beside the stills, so a test's own stills folder holds its own
+
+
+def repeated(reason: str | None, last: Path) -> bool:
+    """Whether this look's refusal repeats the last look's (the reason up to its brackets); a settled look clears it."""
+    key = (reason or "").split("(")[0].strip()
+    prev = last.read_text().strip() if last.exists() else ""
+    if key:
+        last.parent.mkdir(parents=True, exist_ok=True)
+        last.write_text(key)
+    else:
+        last.unlink(missing_ok=True)
+    return bool(key) and key == prev
 
 
 def main(argv: list[str]) -> int:
@@ -100,10 +158,13 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args(argv)
     try:
-        src, has_z = where(a.frm, a.place)
+        if a.frm == "stand":   # the studio's stand and the subject's real centre
+            (src, dst), has_z, dst_z = studio_stand(a.place, a.at), True, True
+        else:
+            src, has_z = where(a.frm, a.place)
+            dst, dst_z = where(a.at, a.place)
         if not has_z and (z := ground_z(a.place, src[0], src[1])) is not None:
             src, has_z = [src[0], src[1], z], True
-        dst, dst_z = where(a.at, a.place)
         if not dst_z and (z := ground_z(a.place, dst[0], dst[1])) is not None:
             dst = [dst[0], dst[1], z + EYE]   # a point given without a height is looked at level, at eye height
     except ValueError as e:
@@ -123,9 +184,14 @@ def main(argv: list[str]) -> int:
     side = json.loads(still.with_suffix(".json").read_text())
     print(still)
     if side.get("refused"):
+        if repeated(side["refused"], still.parent / LAST):
+            print(f"look STOPPED: refused twice running for the same reason ({side['refused']}): the game is stuck; "
+                  f"stop the walk and mend the game (bench relaunch) before another still", file=sys.stderr)
+            return 5
         print(f"look refused: {side['refused']}. Choose another spot (a step out from under an eave, off a wall) "
               f"and look again; the still is kept for the record.", file=sys.stderr)
         return 4
+    repeated(None, still.parent / LAST)
     return 0
 
 

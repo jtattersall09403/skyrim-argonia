@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argonia: time left</title>
+<style>
+/* VOICE: a station departures board: plain, exact, nothing decorative.
+   IDEA: a timetable for one train: when it left, when it is due, how late it has been running.
+   PICTURE: the burn-up, its dotted line running on to the due time with the range drawn on the time axis.
+   COLOUR and TYPE: white, black, signal red for the projection, one grey; a grotesque, numerals large.
+   LAYOUT: three equal tiles on a thick top rule, a confidence meter, two full-width charts, a short table. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#a0a0a0);
+--rule:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff4d5e);--soft:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.10));
+--grey:light-dark(#999,#888);--fix:light-dark(#8a8a8a,#9a9a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+header.band{border-top:8px solid var(--ink)}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.05;margin:0 0 4px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 40px;margin-top:24px}
+.tile .k{font-weight:700}.tile b{display:block;font-size:clamp(44px,6vw,72px);line-height:1;font-weight:800;letter-spacing:-.02em;margin:4px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile b small{font-size:.42em;font-weight:700}.tile p{margin:0;color:var(--mute)}.tile.red b{color:var(--red)}.bar{background:var(--ink)!important}
+.conf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px;padding-top:14px;border-top:2px solid var(--ink)}
+.meter{display:flex;gap:3px}.meter span{padding:3px 10px;font-size:13px;font-weight:700;border:1px solid var(--ink);color:var(--mute);border-color:var(--rule)}
+.meter span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.conf p{margin:0;flex:1 1 320px}
+h2{font-size:21px;margin:0 0 4px;font-weight:800}.lede{margin:0 0 10px;color:var(--mute)}
+.fig{position:relative;height:clamp(380px,40vw,460px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;border-radius:4px;white-space:nowrap;display:none;z-index:2}
+svg text{font-size:12px;fill:var(--mute)}svg .lab{fill:var(--ink);font-weight:700}svg .red{fill:var(--red);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:22px;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.ev{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}.ev b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}td.n{text-align:right;white-space:nowrap;width:5em}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}.bar{height:8px;background:var(--red);border-radius:0 4px 4px 0}
+details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90ch}
+@media(max-width:600px){.fig{height:420px}td.b,th.b{display:none}svg text{font-size:11px}}
+</style></head><body>
+<header class="band">
+<h1>Issue 118: time spent and time left</h1>
+<p class="sub" id="asof"></p>
+<div class="tiles">
+ <div class="tile"><div class="k">Spent</div><b id="spent"></b><p id="spentp"></p></div>
+ <div class="tile red"><div class="k">Left</div><b id="left"></b><p id="leftp"></p></div>
+ <div class="tile"><div class="k">Finish</div><b id="fin"></b><p id="finp"></p></div>
+</div>
+<div class="conf"><strong id="verdict"></strong><strong>How sure</strong><div class="meter" id="meter"><span>low</span><span>medium</span><span>high</span></div><p id="why"></p></div>
+</header>
+<section class="band">
+<h2>Progress</h2>
+<p class="lede">Work keeps being found while it is finished; the finish is where the two lines meet, and the bars there show the range.</p>
+<div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
+<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done plus fixed and waiting to be seen</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
+<p class="small" id="churn"></p>
+<ul class="ev" id="ev"></ul>
+</section>
+<section class="band">
+<h2>Is the estimate coming down as it should?</h2>
+<p class="lede">Each dot is an estimate of the hours left, placed at the time it was made. If the work were on track, each new dot would sit on the falling line, one hour lower for each hour that passed.</p>
+<div class="fig" id="f2"><svg></svg><div class="tip"></div></div>
+<div class="key"><span><b>&#9679;</b> Estimate made at the time</span><span><b>&#9675;</b> Worked out later from the logs of that time</span><span><b>&#10005;</b> First estimate, partly guessed</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>If on track</span><span><i style="border-color:var(--grey);width:2px;height:12px;border-top:0;border-left:2px solid"></i>Range of that estimate</span><span><i style="border-color:var(--soft);border-top-width:10px"></i>Slip</span></div>
+</section>
+<section class="band">
+<h2>What the time left is made of</h2>
+<table><thead><tr><th>Work</th><th style="text-align:right">Hours</th><th class="b" style="width:45%"></th></tr></thead><tbody id="tb"></tbody></table>
+<details><summary>How these numbers are made</summary><p id="how"></p><p id="places"></p></details>
+</section>
+<script>
+{
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id),T=s=>new Date(s).getTime(),H=3600e3,now=T(D.now),start=T(D.start),cal=D.calibrated,bu=D.bottom_up;
+const p2=n=>String(n).padStart(2,'0');
+const fmtD=(t,min)=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+', '+p2(d.getUTCHours())+':'+(min?p2(d.getUTCMinutes()):'00')+' UTC'};
+const fmtS=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const fmtW=t=>new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sum=Math.max(bu.parts['place loop'],bu.parts.items)+bu.parts.tail, last=D.curve[D.curve.length-1];
+const f50=now+cal.p50*H,f25=now+cal.p25*H,f75=now+cal.p75*H,f5=now+cal.p5*H,f95=cal.p95==null?null:now+cal.p95*H;
+$('asof').textContent='Measured from the logs at '+fmtD(now,1)+'. Hours are clock hours.';
+$('spent').innerHTML=Math.round(D.spent_h)+'<small> h</small>';$('spentp').textContent='since '+fmtD(start,1);
+$('left').innerHTML='about '+Math.round(cal.p50)+'<small> h</small>';$('leftp').textContent=Math.round(sum)+' h of known work, plus the new work walks keep finding; likely '+Math.round(cal.p25)+' to '+Math.round(cal.p75)+' h';
+$('fin').textContent=fmtW(f50);$('finp').textContent='about '+p2(new Date(f50).getUTCHours())+':00 UTC; likely '+fmtS(f25)+' to '+fmtS(f75);
+$('verdict').textContent=cal.burn>=0.9?'On track.':cal.burn>0.05?'Slipping.':'Stuck.';[...$('meter').children].forEach(s=>s.classList.toggle('on',s.textContent===cal.confidence));
+$('why').textContent=`The work left adds up to ${Math.round(sum)} h in the logs, but past estimates fell only ${cal.burn.toFixed(2)} h per hour passed, not 1, as new faults turned up; so it is stretched to ${Math.round(cal.p50)} h. Medium means 0.4 to 0.75.`;
+function tipper(fig){const tp=fig.querySelector('.tip');return{show(x,y,h){tp.innerHTML=h;tp.style.display='block';tp.style.left=Math.max(0,Math.min(fig.clientWidth-tp.offsetWidth,x+12))+'px';tp.style.top=Math.max(0,y-44)+'px'},hide(){tp.style.display='none'}}}
+function chart1(){
+ const fig=$('f1'),s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:40,r:W<520?12:120,t:18,b:58},tp=tipper(fig);
+ const Tm=cal.p50,left0=last.scope-last.done,dr=left0/sum,gr=dr-left0/Tm,M=last.done+dr*Tm,fFlat=now+sum*H;
+ const xmax=Math.max(f75+12*H,now+(now-start)*0.5),ymax=Math.ceil(M*1.12/20)*20;
+ const x=t=>m.l+(Math.min(t,xmax)-start)/(xmax-start)*(W-m.l-m.r),y=v=>Hh-m.b-v/ymax*(Hh-m.t-m.b),base=Hh-m.b;
+ const path=f=>D.curve.map((c,i)=>(i?'L':'M')+x(T(c.t)).toFixed(1)+','+y(f(c)).toFixed(1)).join('');
+ let g='';
+ for(let v=0;v<=ymax;v+=ymax/4)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ const day=24*H,step=(xmax-start)/day>W/(W<520?110:80)?2*day:day;for(let t=Math.ceil(start/day)*day;t<=xmax;t+=step)g+=`<text x="${x(t)}" y="${base+16}" text-anchor="middle">${fmtS(t)}</text>`;
+ g+=`<text x="${m.l}" y="${m.t-6}" style="fill:var(--ink)">pieces of work (each item, fault or final step counts one)</text>`;
+ g+=`<path d="${path(c=>c.scope)}" fill="none" stroke="var(--grey)" stroke-width="2"/><path d="${path(c=>c.done+c.fixed)}" fill="none" stroke="var(--fix)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(c=>c.done)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+ g+=`<line x1="${x(now)}" y1="${y(last.scope)}" x2="${x(f50)}" y2="${y(M)}" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ g+=`<text x="${x(now)+(x(f50)-x(now))*0.3}" y="${y(last.scope+(M-last.scope)*0.3)-12}" text-anchor="middle" style="fill:var(--ink)">new work still being found: ${(gr).toFixed(1)} pieces an hour</text>`;
+ g+=`<line x1="${x(now)}" y1="${y(last.done)}" x2="${x(f50)}" y2="${y(M)}" stroke="var(--red)" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>`;
+ g+=`<text x="${x(now)+(x(f50)-x(now))*0.3+12}" y="${y(last.done+(M-last.done)*0.3)+16}" style="fill:var(--ink)">finishing: ${dr.toFixed(1)} pieces an hour</text>`;
+ g+=`<line x1="${x(now)}" x2="${x(fFlat)}" y1="${y(last.scope)}" y2="${y(last.scope)}" stroke="var(--grey)" stroke-dasharray="1 4"/><circle cx="${x(fFlat)}" cy="${y(last.scope)}" r="4" fill="var(--grey)"/><text x="${x(fFlat)-8}" y="${y(last.scope)-8}" text-anchor="end">if no new work turned up: ${fmtS(fFlat)}, ${p2(new Date(fFlat).getUTCHours())}:00</text>`;
+ g+=`<line x1="${x(now)}" x2="${x(now)}" y1="${m.t}" y2="${base}" stroke="var(--ink)"/><text class="lab" x="${x(now)-6}" y="${m.t+10}" text-anchor="end">now</text>`;
+ const lx=x(now)-8,lab=(v,txt,dy)=>`<text x="${lx}" y="${y(v)+4+dy}" text-anchor="end" class="lab">${txt}</text>`;
+ g+=lab(last.scope,last.scope+' known',-10)+lab(last.done+last.fixed,(last.fixed)+' fixed, waiting',-8)+lab(last.done,last.done+' done',-8);
+ // the range on the time axis, at the meeting level
+ const yb=y(M);
+ g+=`<line x1="${x(f5)}" x2="${x(f95==null?xmax:f95)}" y1="${yb}" y2="${yb}" stroke="var(--red)" stroke-width="2"/>`;
+ if(f95==null||f95>xmax)g+=`<path d="M${x(xmax)},${yb}l-8,-5v10z" fill="var(--red)"/>`;
+ g+=`<line x1="${x(f25)}" x2="${x(f75)}" y1="${yb}" y2="${yb}" stroke="var(--red)" stroke-width="10" opacity=".45"/><circle cx="${x(f50)}" cy="${yb}" r="7" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`;
+ g+=`<text class="red" x="${W<520?x(f50)-10:x(f50)+10}" y="${yb+22}" text-anchor="${W<520?'end':'start'}">they meet: most likely ${fmtS(f50)}</text>`;
+ g+=`<text x="${W<520?W-m.r:x(f25)}" y="${yb-30}" text-anchor="${W<520?'end':'start'}" style="fill:var(--ink)">thick: likely ${fmtS(f25)} to ${fmtS(f75)}</text>`;
+ g+=`<text x="${W<520?W-m.r:x(f25)}" y="${yb-16}" text-anchor="${W<520?'end':'start'}">thin: nine in ten${f95==null||f95>xmax?', may run past '+fmtS(xmax):', by '+fmtS(f95)}</text>`;
+ let n=0,li='',px=-99,up=0;for(const e of D.events){const t=T(e.at);if(t<start||t>now)continue;n++;up=x(t)-px<24?up+20:0;px=x(t);const cy=base-12-up;
+  g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${cy+8}" y2="${base}" stroke="var(--ink)"/><circle cx="${x(t)}" cy="${cy}" r="8" fill="var(--bg)" stroke="var(--ink)"/><text x="${x(t)}" y="${cy+4}" text-anchor="middle" class="lab" style="font-size:11px">${n}</text>`;
+  li+=`<li><b>${n}</b> ${esc(fmtD(t,1))}: ${esc(e.what)}</li>`}
+ $('ev').innerHTML=li;
+ {const c=D.churn;$('churn').textContent=c?`Cures seen holding ${c.seen}, reopened ${c.reopened}, new faults made by cures ${c.regression} (${c.proven_rounds?'walks whose build is proven':'no walk of a proven build yet'}).`:''}
+ g+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${base-m.t}" fill="transparent" id="h1"/>`;s.innerHTML=g;
+ const h=s.querySelector('#h1');h.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,t=start+(px-m.l)/(W-m.l-m.r)*(xmax-start);
+  if(t>now)return tp.show(px,ev.clientY-r.top,fmtD(t)+'<br>projection');let c=D.curve[0];for(const k of D.curve)if(T(k.t)<=t)c=k;
+  tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t))}<br>known ${c.scope}, done ${c.done}, fixed and waiting ${c.fixed}`)};h.onpointerleave=tp.hide;
+}
+function chart2(){
+ const fig=$('f2'),s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:44,r:W<520?12:40,t:18,b:30},tp=tipper(fig);
+ const E=D.estimates.map(e=>({...e,t:T(e.at)})),ok=E.filter(e=>e.kind!=='guess'),a=ok[0];
+ const x0=a.t-2*H,x1=now+2*H,ymax=Math.ceil(Math.max(...E.map(e=>Math.min(e.high,e.central*1.6)))/10)*10;
+ const x=t=>m.l+(t-x0)/(x1-x0)*(W-m.l-m.r),y=v=>Hh-m.b-Math.max(0,Math.min(v,ymax))/ymax*(Hh-m.t-m.b);
+ const track=t=>a.central-(t-a.t)/H;
+ let g='';for(let v=0;v<=ymax;v+=ymax/4)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ const xs=(x1-x0)/H>14?(W<520?6:3):2;for(let t=Math.ceil(x0/(xs*H))*xs*H;t<=x1;t+=xs*H)g+=`<text x="${x(t)}" y="${Hh-8}" text-anchor="middle">${fmtS(t)} ${p2(new Date(t).getUTCHours())}:00</text>`;
+ g+=`<text x="${m.l}" y="${m.t-6}" style="fill:var(--ink)">hours left, as estimated</text>`;
+ g+=`<path d="M${x(a.t)},${y(a.central)} ${ok.map(e=>`L${x(e.t)},${y(e.central)}`).join(' ')} L${x(ok[ok.length-1].t)},${y(track(ok[ok.length-1].t))} Z" fill="var(--soft)"/>`;
+ g+=`<line x1="${x(a.t)}" y1="${y(a.central)}" x2="${x(x1)}" y2="${y(track(x1))}" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 4"/>`;
+ g+=`<text x="${x(x1)}" y="${y(track(x1))+16}" text-anchor="end" class="lab">if on track</text>`;
+ const lt=ok[ok.length-1],mid=a.t+(lt.t-a.t)*0.72;
+ g+=`<text class="lab" x="${W<520?W-m.r:x(mid)}" y="${y(Math.max(2,track(lt.t)-ymax*0.12))}" text-anchor="middle">slip: the estimate falls only ${cal.burn.toFixed(2)} h per hour</text>`.replace('text-anchor="middle"',W<520?'text-anchor="end"':'text-anchor="middle"');
+ g+=`<path d="${ok.map((e,i)=>(i?'L':'M')+x(e.t)+','+y(e.central)).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+ for(const e of E){g+=`<line x1="${x(e.t)}" x2="${x(e.t)}" y1="${y(e.low)}" y2="${y(e.high)}" stroke="var(--ink)" stroke-width="1.5" opacity=".35"/>`;
+  g+=e.kind==='guess'?`<path d="M${x(e.t)-5},${y(e.central)-5}l10,10m0,-10l-10,10" stroke="var(--ink)" stroke-width="2"/>`:`<circle cx="${x(e.t)}" cy="${y(e.central)}" r="5" fill="${e.kind==='backcast'?'var(--bg)':'var(--ink)'}" stroke="var(--ink)" stroke-width="2"/>`}
+ s.innerHTML=g+'<g id="pts"></g>';const pts=s.querySelector('#pts');
+ for(const e of E){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x(e.t));c.setAttribute('cy',y(e.central));c.setAttribute('r',14);c.setAttribute('fill','transparent');
+  const k={made:'made at the time',backcast:'worked out later',guess:'first estimate, partly guessed'}[e.kind];
+  c.onpointerenter=()=>tp.show(x(e.t),y(e.central),`${esc(k)}, ${fmtD(e.t)}<br>${Math.round(e.central)} h left (range ${Math.round(e.low)} to ${Math.round(e.high)} h)`);c.onpointerleave=tp.hide;pts.appendChild(c)}
+}
+function table(){
+ const rows=[['Fixing the places and checking each fix in the game',bu.parts['place loop']],['Issue 118 items not yet done, at their pace so far',bu.parts.items],['Final steps: world rebuild, LOD, SKSE and quest builds, full gate, deploy, one whole walk',bu.parts.tail],
+  ['tot','Sum from the logs: the longer of the first two (they run side by side), then the final steps',sum],['tot','Stretched by the slip: about the sum divided by '+cal.burn.toFixed(2),cal.p50]];
+ const mx=Math.max(...rows.map(r=>r[r.length-1]));
+ $('tb').innerHTML=rows.map(r=>{const c=r.length>2?r[0]:'',v=r[r.length-1];return `<tr class="${c}"><td>${r[r.length-2]}</td><td class="n">${v.toFixed(1)}</td><td class="b"><div class="bar" style="width:${(v/mx*100).toFixed(1)}%"></div></td></tr>`}).join('');
+ const i=bu.inputs;
+ $('how').textContent=`Every number comes from the logs. An open fault costs ${(i.hours_per_fault[1]*60).toFixed(0)} minutes of place work; ${Math.round(i.reopen_share[1]*100)}% of fixes come back at the retake; each round adds a landing, a bench deploy and one still per fault, until under one fault is expected. Final steps are the longest measured run of each; the SKSE and quest builds have no timed run yet, so each counts as the longest step. The stretch is a Bayesian straight-line fit to how the estimates' finish dates have moved, starting from the usual finding that projects take about one and a half times their estimate. Walk 3 tested an old build, so its judgements are left out.`;
+ $('places').textContent='Each place alone, in hours (two places are worked at once): '+Object.entries(bu.parts.chains).map(([k,v])=>k.replace(/-/g,' ')+' '+v.toFixed(1)).join(', ')+'.';
+}
+table();const draw=()=>{chart1();chart2()};draw();const ro=new ResizeObserver(draw);ro.observe($('f1'));
+}
+</script></body></html>
