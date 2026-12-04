@@ -195,8 +195,11 @@ with builds and checks run beside his editing:
   the asset catalogue, source bundles, the world's build) are links to the main tree's (`tools/places/outlink.py`,
   laid out on every run). Landing moves the lane's current built places into the main tree's `out/`.
 - **Commit the place files by path on the lane's branch**, in small steps, and leave the worktree clean.
-- **Land with one command**, `tooling/place_land.sh <worktree>` (it starts the job `place-land.<worktree>`; wait with
-  `tooling/job_guard.sh wait`). In one job it rebases the branch on `origin/main`, builds and checks in one pass
+- **Check you are ready**, `tooling/land_ready.sh <worktree>`, before saying so: in seconds it refuses a dirty tree,
+  a conflict with main (naming the files) or a ruff fault, and cures itself merge commits, generated files and stale
+  built checks.
+- **Land with one command**, `tooling/land_queue.sh add --place <worktree>`, then `tooling/land_queue.sh wait
+  <worktree>`: landings run one at a time, in order. Each runs `tooling/place_land.sh`, which rebases the branch on `origin/main`, builds and checks in one pass
   (`python -m tools.places refresh`) every drafted place whose own files are not those its built check read, runs
   the consistency stage and lands the lane (`tooling/lane_land.sh`); a refused landing rebases and goes round again.
   A built check is judged by content against the tree that asks: one built from identical files by another tree

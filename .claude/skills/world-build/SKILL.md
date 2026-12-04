@@ -349,8 +349,9 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
 - A lane's scratch is a folder of its own, deleted by name when the lane ends; a shared scratch folder is never
   cleared with a glob. A tracked file a rehearsal rewrote is restored or committed before the lane returns.
 - A lane ends committed and clean: `git commit -m "<message>" -- <paths>` on its branch, no uncommitted or
-  untracked file. The lead lands it with `tooling/lane_land.sh <worktree>` (rebase, `make check`, push, the main
-  tree brought level, the worktree and branch removed). `tooling/lane_commit.sh` is the main tree's command and
+  untracked file, and `tooling/land_ready.sh <worktree>` passes. The lead lands it with `tooling/land_queue.sh add
+  <worktree>` (one landing at a time: rebase, `make check`, push, the main tree brought level, the worktree and branch
+  removed). `tooling/lane_commit.sh` is the main tree's command and
   refuses in a lane's worktree.
 - A lane that changes a rule says, in its hand-over, which row of [changes.md](changes.md) its change is, so the
   rebuild after it is planned before it lands.
