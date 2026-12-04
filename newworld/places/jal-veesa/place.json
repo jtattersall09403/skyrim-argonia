@@ -1014,6 +1014,30 @@
      "station"
     ],
     "why": "the east road climbs to the town along the rise; what blocks the line is the town's own east platforms and woven fences on the rise at 1050 (not a world tree to clear), so the far landmark on this way is the town itself: its east platforms and lantern-lit stair over the road."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.F4P5E0382SKCVR4YKKBP7NRRTJ",
+     "jal-veesa.CXK9BZ10H3J4B90ABH011C95E8"
+    ],
+    "why": "the Owing's mat lies on open mud at the west wall of the hut by the walkway repairs, seen at eye level in the studio (walk 1, 2026-12-04): the bank rock's traced solid reaches under that mud, the mat on the ground over it"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK022PLACE",
+     "jal-veesa.A3GJGKSP1WH9888JA294AS8FHA"
+    ],
+    "why": "an egg in its nest on the sap pool's north-east bank, among the stilts of the house over it, seen at eye level in the studio (walk 1, 2026-12-04)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK023PLACE",
+     "jal-veesa.A3GJGKSP1WH9888JA294AS8FHA"
+    ],
+    "why": "an egg in its nest on the sap pool's north-east bank, among the stilts of the house over it, seen at eye level in the studio (walk 1, 2026-12-04)"
    }
   ],
   "sap": {
@@ -1227,6 +1251,16 @@
     "id": "jal-veesa.LOOK1580000",
     "fault": "floats",
     "why": "stock on the fish-smoker's stall's north counter: seen lying on the counter's board at about 480 from the lane at eye level (walk 1, 2026-12-04, still 0357); that counter's mesh has holes the probe reads through, as for the baskets LOOK036-038"
+   },
+   {
+    "id": "jal-veesa.LOOK024PLACE",
+    "fault": "floats",
+    "why": "an egg lying in the bowl of its nest LOOK020PLACE (its carrier) on the sap pool's west bank, seen at eye level in the studio (walk 1, 2026-12-04); the nest's record is a plant kind, which the probe never counts as holding anything"
+   },
+   {
+    "id": "jal-veesa.LOOK025PLACE",
+    "fault": "floats",
+    "why": "an egg lying in the bowl of its nest LOOK020PLACE (its carrier) on the sap pool's west bank, seen at eye level in the studio (walk 1, 2026-12-04); the nest's record is a plant kind, which the probe never counts as holding anything"
    }
   ],
   "ways_through_accepted": [
@@ -2011,7 +2045,7 @@
  },
  "ground": {
   "bundle": "ground.jal-veesa",
-  "sha": "6edba6f050b18ed6645affa2735d84c56d915a31f6990da83558bb1c3fb0084f",
+  "sha": "54ca805b0ed3c8927673193e7394d1b6c533a27e88aababf4e9bf4d02cdc3baf",
   "stamp": "b567c944dceaf9d5"
  },
  "source": {
@@ -2149,7 +2183,10 @@
   "agent-20261204T012918",
   "agent-20261204T013834",
   "agent-20261204T014715",
-  "agent-20261204T014929"
+  "agent-20261204T014929",
+  "agent-20261204T015400",
+  "agent-20261204T015416",
+  "agent-20261204T015523"
  ],
  "wholesale": {
   "offset": 470.0,

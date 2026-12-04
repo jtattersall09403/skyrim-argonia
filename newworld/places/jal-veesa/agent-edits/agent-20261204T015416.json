@@ -1,0 +1,190 @@
+{
+ "save_id": "agent-20261204T015416",
+ "place_id": "jal-veesa",
+ "name": "walk 1 draft check: eggs follow their seated nests",
+ "at": "2026-12-04T01:54:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK022PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87469.7,
+     174290.9,
+     539.7
+    ],
+    "rot": [
+     2.132,
+     -0.337,
+     5.972
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87469.7,
+     174290.9,
+     533.6
+    ],
+    "rot": [
+     2.132,
+     -0.337,
+     5.972
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:54:16Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK023PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87447.7,
+     174276.9,
+     539.7
+    ],
+    "rot": [
+     2.019,
+     -0.217,
+     1.24
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87447.7,
+     174276.9,
+     533.6
+    ],
+    "rot": [
+     2.019,
+     -0.217,
+     1.24
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T01:54:16Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK026PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87714.4,
+     173571.7,
+     543.2
+    ],
+    "rot": [
+     2.412,
+     0.14,
+     2.153
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87714.4,
+     173571.7,
+     538.9
+    ],
+    "rot": [
+     2.412,
+     0.14,
+     2.153
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T01:54:16Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK027PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87692.4,
+     173557.7,
+     543.2
+    ],
+    "rot": [
+     2.051,
+     0.083,
+     4.809
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87692.4,
+     173557.7,
+     538.9
+    ],
+    "rot": [
+     2.051,
+     0.083,
+     4.809
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T01:54:16Z"
+  }
+ ]
+}

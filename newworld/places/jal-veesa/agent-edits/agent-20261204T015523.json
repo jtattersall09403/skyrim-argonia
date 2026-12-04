@@ -1,0 +1,100 @@
+{
+ "save_id": "agent-20261204T015523",
+ "place_id": "jal-veesa",
+ "name": "walk 1 draft check: the west nest's eggs down in its bowl",
+ "at": "2026-12-04T01:55:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK024PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88216.5,
+     174192.9,
+     579.9
+    ],
+    "rot": [
+     1.967,
+     -0.037,
+     5.232
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -88216.5,
+     174192.9,
+     574.9
+    ],
+    "rot": [
+     1.967,
+     -0.037,
+     5.232
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:55:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK025PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88194.5,
+     174178.9,
+     579.9
+    ],
+    "rot": [
+     1.954,
+     -0.398,
+     2.304
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -88194.5,
+     174178.9,
+     569.9
+    ],
+    "rot": [
+     1.954,
+     -0.398,
+     2.304
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T01:55:23Z"
+  }
+ ]
+}
