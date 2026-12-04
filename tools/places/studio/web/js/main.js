@@ -28,7 +28,7 @@ import { Panels, plainKind } from './panels.js';
 import { segDist, clock } from './geom.js';
 import { Governor } from './governor.js';
 import { NoteBar } from './notes_bar.js';
-import { ViewLighting, lightOf, nightOutside, lightInside, isNight } from './lighting.js';
+import { ViewLighting, lightOf, nightOutside, noonOutside, lightInside, isNight } from './lighting.js';
 import { getJSON } from './api.js';
 import { Sticks } from './sticks.js';
 import { WalkLayer } from './walk_layer.js';
@@ -580,7 +580,8 @@ class Studio {
     const sky = (ours ? this.ground?.spaces.exterior?.info : this.srcBundle?.spaces.exterior?.info)?.sky;
     const night = interior ? lightInside(this.roomInfo(side, sid)) : nightOutside(sky, this.weatherKey());
     const terr = interior ? null : ours ? this.terrain : side.terrain;
-    return { lights, night, ground: interior ? () => side.view.floorZ ?? null : (x, y) => terr?.heightAt(x, y) ?? null };
+    const noon = interior ? null : noonOutside(sky, this.weatherKey());   // an outside still taken at midday (look --noon)
+    return { lights, night, noon, ground: interior ? () => side.view.floorZ ?? null : (x, y) => terr?.heightAt(x, y) ?? null };
   }
   // A room's lighting: the source cell a copied room comes from (read once from that source's bundle).
   roomInfo(side, sid) {

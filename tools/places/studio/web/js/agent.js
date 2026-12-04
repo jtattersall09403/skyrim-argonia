@@ -411,6 +411,10 @@ export function install(studio) {
       const counts = census(studio.ours.place);
       const tw = performance.now();
       r.setPixelRatio(1); r.setSize(w, h, false); r.setScissorTest(false); r.setViewport(0, 0, w, h);
+      // cam.noon: an outside still lit at midday by the place's own weather (its day colours, the sun near overhead);
+      // a room keeps its own light, which no hour outside changes
+      const lgt = view.lighting, wasMode = cam.noon && lgt && studio.ours.space === 'exterior' ? lgt.mode : null;
+      if (wasMode) lgt.setMode('noon');
       view.lighting?.beforeDraw();
       // a light's glowing point (the studio's mark of where a light is) is a helper: a still shows only the light's
       // effect on what is round it, and the mark only with the helpers
@@ -437,6 +441,7 @@ export function install(studio) {
       if (keep) [hemi.color, hemi.groundColor, hemi.intensity] = keep;
       if (keepSun) [sun.color, sun.intensity] = keepSun;
       if (glowBack) glow.visible = true;
+      if (wasMode) lgt.setMode(wasMode);
       r.getContext().finish();
       const tr = performance.now();
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h;

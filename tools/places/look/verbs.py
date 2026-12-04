@@ -77,6 +77,8 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
     args, d.qstate = take_state(args)
     d.people = "--people" in args   # people drawn as named stand-ins (always in a quest state)
     args = [x for x in args if x != "--people"]
+    d.noon = "--noon" in args   # every still of this call lit at midday by the place's own weather (outside)
+    args = [x for x in args if x != "--noon"]
     if d.qstate:
         from tools.places import states
         from tools.places.look.scene import PLACES
@@ -249,7 +251,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
                           "once": False, "grid": False, "distance": True, "stand": True, "face": True, "own-light": False, "stand-report": False,
                           "no-plants": False, "stations": True, "no-grass": False, "no-inside": False,
-                          "arrival": True})
+                          "arrival": True, "street": True, "sheet": False})
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
@@ -316,8 +318,19 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                 keep_ = np.abs(rel[:, 0] * t_[1] - rel[:, 1] * t_[0]) <= float(o.get("slab", 96))
             img_ = draw.mesh_overlay(img_, c, M, *marks, keep=keep_)
         return img_, r_
+    if verb == "at" and o.get("sheet") and not keep:   # many things, one contact sheet, each tile its thing and stand
+        return street_sheet(d, place, strokes, args, pos, o, space)
     if verb == "at":
         th = sc.resolve(pos[0])
+        street = None
+        if o.get("street") is not None and not cam:   # the stand on a street, D metres walked from the thing's door
+            if inside:
+                raise ValueError("--street stands on the place's paths: outside only")
+            from tools.places.look import street as st
+            street = st.find(sc.files, th, float(o["street"]))
+            if street["stand"] is None:
+                raise ValueError(f"no street stand for {th['name']}: {street['why']}")
+            o["stand"] = f"{street['stand'][0]},{street['stand'][1]}"
         if cam:   # a hand's before and after, or a compare: the same camera twice
             img, r = shot(cam, th)
             res = {"cam": cam, "img": img if plain else draw.annotate(img, cam, sc, th, faults, th["name"], grid=bool(o.get("grid")))[0]}
@@ -354,17 +367,21 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             sco = r.get("score") or {"capture": "good"}
             if not plain:
                 cap = f"{th['name']} from {','.join(f'{v:.0f}' for v in c['pos'])}"
+                if street:
+                    cap += f" ({street['walked_m']:g} m walked along {street['way']})"
                 if moved:
                     cap += f" (STAND MOVED from {','.join(f'{v:.0f}' for v in moved['from'])}: {moved['why']})"
                 img, _ = draw.annotate(img, c, sc, th, faults, cap,
                                        grid=bool(o.get("grid")))
                 img = mark(img, sco)   # --plain: the stood view as the eye sees it; its verdict is in the JSON
-            res = {"cam": c, "img": img}
+            res = {"cam": c, "img": img, "street": street}
             if not keep:
                 res = {"thing": th["name"], "kind": th["kind"], "stand": c["pos"], "stood_on": c["stood"]["on"], **sco}
                 if moved:
                     res["moved_stand"] = moved
-                res["png"] = _save(img, _out(place, f"at-{_slug(th['name'])}-stand"), c)
+                if street:
+                    res["street"] = street
+                res["png"] = _save(img, _out(place, f"at-{_slug(th['name'])}-{'street' if street else 'stand'}"), c)
                 if "ids_arr" in r:
                     save_ids(res["png"], [{"ids": r["ids_arr"], "table": r["table"], "id0": r["id0"]}])
         else:
@@ -661,6 +678,28 @@ def room_shells(sc) -> set:
     if not hasattr(sc, "_shells"):
         sc._shells = {p["id"] for p in sc.pieces if capture.shell(p)}
     return sc._shells
+
+
+def street_sheet(d, place, strokes, args, refs, o, space) -> dict:
+    """`at a b c --street D --sheet`: each thing seen from its street stand (or its usual view without --street), one
+    contact sheet, each tile labelled with the thing and the distance; a thing with no stand is a row of `missed`."""
+    rest = [a for a in args if a not in refs and a != "--sheet"]
+    imgs, caps, rows, missed = [], [], [], []
+    for ref in refs:
+        try:
+            got = view(d, place, strokes, "at", [ref, *rest], keep=True, space=space)
+        except (ValueError, KeyError) as e:
+            missed.append({"ref": ref, "why": str(e)})
+            continue
+        stt = got.get("street")
+        imgs.append(got["img"])
+        caps.append(f"{ref} {stt['walked_m']:g} m" if stt else ref)
+        rows.append({"ref": ref, "stand": got["cam"].get("pos")} | ({"walked_m": stt["walked_m"], "way": stt["way"]} if stt else {}))
+    if not imgs:
+        raise ValueError(f"no thing could be seen: {missed}")
+    img = draw.sheet(imgs, min(3, len(imgs)), caps)
+    tag = f"-street{o['street']}" if o.get("street") is not None else ""
+    return {"tiles": rows, "missed": missed, "png": _save(img, _out(place, f"sheet{tag}-{len(imgs)}"))}
 
 
 def lit_fill(inside: bool, o: dict) -> bool:
