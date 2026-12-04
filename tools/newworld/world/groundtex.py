@@ -201,6 +201,18 @@ def check(esm: Path = ESM, places: Path | None = PLACES, resolve: bool = True) -
     return faults
 
 
+def empty_layers(path: Path) -> list[str]:
+    """Every quadrant of one plugin's own LAND that carries an alpha layer with no opacity (the places plugin's check
+    after its write; the world file's is check())."""
+    out = []
+
+    def on(fid, quads, own):
+        for q, Q in quads.items():
+            out.extend(f"land {fid:08X} quadrant {q}: alpha layer {e} has no opacity" for e, a in Q["layers"] if max(a.values(), default=0) <= 0)
+    scan(path, on)
+    return out
+
+
 def _road_ids() -> set[str]:
     from tools.newworld.world import roadpaint as rp
     return set(rp.ROAD_MATERIALS)

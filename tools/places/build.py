@@ -2776,6 +2776,10 @@ def main(argv: list[str]) -> int:
     else:
         wkp.unlink(missing_ok=True)
         tool("write", str(esp), str(WORLD_ESM), *shards)
+        # no quadrant written with an alpha layer that weighs nothing (a hard square in the far terrain and the map)
+        from tools.newworld.world import groundtex as _gtx
+        if bad := _gtx.empty_layers(esp):
+            raise SystemExit(f"write: {len(bad)} empty alpha layers in {esp.name}, e.g. {bad[:3]}")
         wkp.write_text(wk)
     report["write_s"] = round(time.time() - t2, 1)
     report["total_s"] = round(time.time() - t0, 1)

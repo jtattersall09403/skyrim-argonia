@@ -39,3 +39,11 @@ def test_the_check_fails_an_alpha_layer_with_no_opacity_the_far_terrain_bakes_as
     lay = [("moss", {0: 0.5}), ("rock", {})]
     assert g.quadrant_faults("meadow", lay, GRASSY, ROAD) == ["an alpha layer rock with no opacity (a hard square in the far terrain)"]
     assert g.quadrant_faults("meadow", lay[:1], GRASSY, ROAD) == []
+
+
+def test_empty_layers_names_a_plugins_quadrant_with_an_alpha_layer_of_no_opacity(monkeypatch, tmp_path):
+    def fake_scan(path, on_land=None):
+        on_land(0x10, {0: {"base": "b", "layers": [["moss", {1: 0.4}], ["rock", {}]]}, 1: {"base": "b", "layers": [["moss", {2: 0.1}]]}}, {})
+        return {}, {}
+    monkeypatch.setattr(g, "scan", fake_scan)
+    assert g.empty_layers(tmp_path / "x.esp") == ["land 00000010 quadrant 0: alpha layer rock has no opacity"]

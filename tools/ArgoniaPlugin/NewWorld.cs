@@ -889,6 +889,7 @@ static class NewWorld
                 });
             }
         }
+        LandLayers.DropEmpty(layers);  // RoadBase.Apply has left none; the one rule both writers keep
         return layers;
     }
 

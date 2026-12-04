@@ -366,6 +366,8 @@ static class Write
                         }
                     }
                 }
+                // the world's own quadrants carried here keep the same rule as the world file's writer (LandLayers)
+                if (land.Layers != null) LandLayers.DropEmpty(land.Layers);
                 cell.Landscape = land;
                 nLand++;
             }
