@@ -12,6 +12,7 @@
         for what goes wrong there, built on the bare ground and again round what is placed, into DIR/<name>-bare
         and DIR/<name> (default DIR: out/newworld/navmesh-samples). A sample is green when its checks are, every
         collidable reference is fed, and the road is on the mesh no less than on the bare ground. Exit 1 on a red one.
+        Each sample keeps only its check.json and build.json once judged.
     python -m tools.navmesh check [--out DIR]     the checks again over a built DIR
     python -m tools.navmesh current [--plugin DIR] [--out DIR]
         exit 0 when DIR/build.json's key is the key of today's inputs (build_key): the navmesh need not be rebuilt
@@ -182,7 +183,21 @@ def sample(plugin: Path, refs: Path, out: Path, only: str | None = None) -> bool
                           "shut_in": [ck["province"]["reach"]["places_in_a_cut_off_piece"], ck["province"]["reach"]["road_vertices_in_a_cut_off_piece"]],
                           "seams_mismatched": ck["province"]["seams"]["mismatched"],
                           "sha256": res["sha256"], "seconds": res["times"]}), flush=True)
+        for d in (out / f"{name}-bare", out / name):
+            keep_verdicts(d)
     return ok
+
+
+def keep_verdicts(d: Path) -> None:
+    """A sample's folder once judged: its check.json and build.json stay, its working files (input rasters, the
+    per-cell caches, the meshes; 300 MB or more a sample) go. A rerun builds a sample whole in two minutes."""
+    for e in d.iterdir() if d.is_dir() else ():
+        if e.name in ("check.json", "build.json"):
+            continue
+        if e.is_dir() and not e.is_symlink():
+            shutil.rmtree(e, ignore_errors=True)
+        else:
+            e.unlink(missing_ok=True)
 
 
 def game_data() -> Path:

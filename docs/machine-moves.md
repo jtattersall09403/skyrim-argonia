@@ -37,7 +37,7 @@ unique bytes, a hard link counted once):
 | The new world's asset-only folders (`~/games/skyrimse/newworld-assets`) | 2.6 unique (16 shared with the stack by hard link) | the asset pool's rows that are not staged | a proper stage moves a row into the stack; its copy here then goes |
 | The main tree's `out/` | 20 → 9.4 | the current world file (2.3), place assets as models for the studio (2.4), landcover (0.6), the studio's search, shapes and caches (1.2), terrain references for the checks (0.4), the Atlas, each place's built check | navmesh input rasters (300 MB per build) go once the build ended; the art workshop (3.1) moved to the bucket |
 | Lane worktrees | 6.1 | 18 live lanes; each goes when it lands | the worktree tidy |
-| Studio compressed copies (`~/.argonia/cache/studio-z`) | 3.9 → 1.6 | served faster | capped at its newest 1.5 GB |
+| Studio compressed copies (`~/.argonia/cache/studio-z`) | 3.9 → 0 | none: 12 of 38,794 kept copies were read again | the studio compresses each full send afresh; tidy deletes old copies |
 | Tools, venvs, models, dotnet, Claude, VS Code, caches | about 9 | running builds and sessions | the existing rules (pip, Claude versions, VS Code servers, transcripts) |
 | The system (`/usr`, `/var`) | 5 | the OS | — |
 

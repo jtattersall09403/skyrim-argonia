@@ -434,14 +434,6 @@ def test_navmesh_rasters_go_once_their_build_ended(tmp_path):
     assert got == [old, nested]  # a recent build's rasters, the json beside them and the world's own navmesh stay
 
 
-def test_capped_cache_keeps_the_newest(tmp_path):
-    for n, d in (("a", 9), ("b", 5), ("c", 1)):
-        write(tmp_path / "z" / n, "x" * 1000)
-        _age(tmp_path / "z" / n, d)
-    assert [p.name for p, _ in tidy.capped_cache(tmp_path / "z", 2000 / 2**30)] == ["a"]
-    assert tidy.capped_cache(tmp_path / "none", 1) == []
-
-
 def test_pack_cut_keeps_what_anything_names(tmp_path):
     import pack_cut
     mods = tmp_path / "mods"
@@ -502,3 +494,96 @@ def test_a_nif_path_followed_by_a_printable_length_byte_is_read():
     data = b"\x00\x00\x00@" + len(path).to_bytes(4, "little") + path + len(nxt).to_bytes(4, "little") + nxt + b"\x00\x00"
     got = pc.names(data, True)
     assert path.decode() in got and nxt.decode() in got
+
+
+def test_a_live_sessions_worktree_goes_once_idle_with_everything_on_main(repo, monkeypatch):
+    monkeypatch.setattr(tidy, "IDLE_H", 0)
+    monkeypatch.setattr(tidy, "LOCK_IDLE_H", 0)
+    done, held = lane(repo, "done"), lane(repo, "held")
+    write(held / "new.py", "x = 1\n")
+    g(held, "add", "-A")
+    g(held, "commit", "-qm", "work not on main")
+    for wt in (done, held):
+        g(repo, "worktree", "lock", "--reason", f"claude agent (pid {os.getpid()})", str(wt))
+    tidy.tidy_worktrees(repo, False, True, lambda s: None)
+    assert not done.exists() and held.is_dir()   # the lock keeps only unlanded work
+    monkeypatch.setattr(tidy, "LOCK_IDLE_H", 1e9)
+    keep = lane(repo, "fresh")
+    g(repo, "worktree", "lock", "--reason", f"claude agent (pid {os.getpid()})", str(keep))
+    tidy.tidy_worktrees(repo, False, True, lambda s: None)
+    assert keep.is_dir()   # not idle long enough: its session's lock holds
+
+
+def _age(p: Path, days: float):
+    t = time.time() - days * 86400
+    for q in [*p.rglob("*"), p] if p.is_dir() else [p]:
+        os.utime(q, (t, t), follow_symlinks=False)
+
+
+def test_place_builder_copies_of_gone_worktrees_go(tmp_path):
+    import hashlib
+    main, live = tmp_path / "main", tmp_path / "lane"
+    live.mkdir()
+    h = hashlib.sha1(str(live.resolve()).encode()).hexdigest()[:8]
+    for n in ("main", "ArgoniaNav", h, "deadbeef"):
+        (main / "out/tools" / n).mkdir(parents=True)
+    assert [p.name for p, _ in tidy.old_place_tools(main, [live])] == ["deadbeef"]
+
+
+def test_navmesh_samples_keep_their_verdicts(tmp_path):
+    main = tmp_path
+    d = main / "out/newworld/navmesh-samples/coast"
+    for f in ("check.json", "build.json", "in/h.f32", "cache/c.json", "navi.json"):
+        write(d / f, "x")
+    _age(d, 2)
+    assert sorted(p.name for p, _ in tidy.navmesh_sample_leftovers(main, time.time())) == ["cache", "in", "navi.json"]
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from tools.navmesh.__main__ import keep_verdicts
+    keep_verdicts(d)
+    assert sorted(p.name for p in d.iterdir()) == ["build.json", "check.json"]
+
+
+def test_keyed_answers_unused_for_days_go(tmp_path):
+    c = tmp_path / "baseindex"
+    write(c / "old.json", "x")
+    write(c / "new.json", "x")
+    _age(c / "old.json", 3)
+    assert [p.name for p, _ in tidy.unused_keyed(c, time.time(), 2, "w")] == ["old.json"]
+
+
+def test_look_tiles_and_a_lanes_old_stills_go(tmp_path, monkeypatch):
+    monkeypatch.setattr(tidy, "HOME", tmp_path / "home")
+    main, ln = tmp_path / "main", tmp_path / "lane"
+    tiles = tmp_path / "home/.argonia/state/ingame-check/701-x-tiles"
+    write(tiles / "t-r0c0.png", "x")
+    write(tmp_path / "home/.argonia/state/ingame-check/701-x.png", "the still itself")
+    write(main / "out/places/look/p/a.png", "main's still")
+    write(ln / "out/places/look/p/old.png", "x")
+    write(ln / "out/places/look/p/new.png", "x")
+    for p in (tiles, tmp_path / "home/.argonia/state/ingame-check/701-x.png", main / "out/places/look/p/a.png",
+              ln / "out/places/look/p/old.png"):
+        _age(p, 2)
+    got = sorted(str(p.relative_to(tmp_path)) for p, _ in tidy.look_leftovers(main, [ln], time.time()))
+    assert got == ["home/.argonia/state/ingame-check/701-x-tiles", "lane/out/places/look/p/old.png"]
+
+
+def test_a_landed_lanes_own_out_goes_with_its_worktree(repo, monkeypatch):
+    monkeypatch.setattr(tidy, "IDLE_H", 0)
+    wt = lane(repo, "a")
+    write(repo / ".git/info/exclude", "out/\n")   # out/ is ignored, as the real tree's .gitignore has it
+    write(wt / "out/places/shards/p/check.json", "{}")
+    tidy.tidy_worktrees(repo, False, True, lambda s: None)
+    assert not wt.exists()
+
+
+def test_transcripts_over_a_week_go_never_a_live_sessions(tmp_path):
+    pr, now = tmp_path / "projects", time.time()
+    for f in ("p/old.jsonl", "p/old/subagents/a.jsonl", "p/live.jsonl", "p/live/subagents/b.jsonl", "p/new.jsonl"):
+        write(pr / f, "{}")
+    for f in ("p/old.jsonl", "p/old", "p/live.jsonl", "p/live"):
+        _age(pr / f, 8)
+    got = sorted(str(p.relative_to(pr)) for p, _ in tidy.old_transcripts(now, projects=pr, procs={"live"}))
+    assert got == ["p/old.jsonl", "p/old/subagents/a.jsonl"]
+    for p, _ in tidy.old_transcripts(now, projects=pr, procs={"live"}):
+        p.unlink()
+    assert tidy.empty_dirs(pr) == [pr / "p/old/subagents", pr / "p/old"]

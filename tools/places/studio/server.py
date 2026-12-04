@@ -22,7 +22,7 @@ from aiohttp import web
 
 from tools.places import navexport, needs, notes, quest_spots
 from tools.places.studio import awake, frames, held, links, map_api, offline, served, walk_api
-from tools.places.studio.saves import AUTOSAVE, PLACE_ID, SAVE_ID, Conflict, Saves, atomic_write
+from tools.places.studio.saves import AUTOSAVE, PLACE_ID, SAVE_ID, Conflict, Saves
 
 ROOT = Path(__file__).resolve().parents[3]
 WEB = Path(__file__).resolve().parent / "web"
@@ -43,7 +43,6 @@ class Config:
         self.bucket = os.environ.get("STUDIO_BUCKET_SYNC", "1") == "1"
         self.awake = os.environ.get("STUDIO_AWAKE", "1") == "1"
         self.jobs = Path(os.environ.get("JOBS_DIR", Path.home() / ".argonia" / "jobs"))
-        self.zcache = Path(os.environ.get("STUDIO_ZCACHE", Path.home() / ".argonia" / "cache" / "studio-z"))
         self.sources = Path(os.environ.get("NEWWORLD_SOURCES", ROOT / "newworld" / "sources"))
         self.quests = Path(os.environ.get("NEWWORLD_QUESTS", ROOT / "newworld" / "story" / "quests"))
 
@@ -82,20 +81,18 @@ def inside(base: Path, rel: str) -> Path | None:
 
 # ---- files: compression, ETag, range -------------------------------------------------------------------------
 
-def _compress(src: Path, dst: Path, enc: str) -> None:
+def _compress(src: Path, enc: str) -> bytes:
     data = src.read_bytes()
     if enc == "br":
         import brotli
-        out = brotli.compress(data, quality=5)
-    else:
-        out = gzip.compress(data, 6)
-    atomic_write(dst, out)
+        return brotli.compress(data, quality=5)
+    return gzip.compress(data, 6)
 
 
 async def send_file(req: web.Request, p: Path, cache: str = "no-cache") -> web.StreamResponse:
     """A file with its ETag; compressed when the client accepts it and no range is asked (a range is served from
-    the plain file). Compressed copies are cached under the zcache, keyed by path, size and mtime."""
-    cfg: Config = req.app["cfg"]
+    the plain file). Compressed afresh for each full send and never kept on disk: the browser keeps it by its ETag
+    (a reload of an unchanged file is a 304), and a kept copy was read again for 12 of 38,794 copies written."""
     st = p.stat()
     ctype = mimetypes.guess_type(p.name)[0] or "application/octet-stream"
     if p.suffix in (".jsonl", ".f32", ".glb"):
@@ -106,17 +103,14 @@ async def send_file(req: web.Request, p: Path, cache: str = "no-cache") -> web.S
     enc = "br" if "br" in ae else "gzip" if "gzip" in ae else None
     if enc and "Range" not in req.headers and st.st_size > 1024 and p.suffix.lower() not in NO_COMPRESS:
         key = hashlib.sha1(f"{p}|{st.st_size}|{st.st_mtime_ns}".encode()).hexdigest()
-        z = cfg.zcache / f"{key}.{enc}"
-        if not z.exists():
-            await asyncio.get_running_loop().run_in_executor(None, _compress, p, z, enc)
         # the ETag names the source file's state, so a reload of an unchanged bundle costs a 304, not megabytes
         etag = f'"{key[:20]}-{enc}"'
         if etag in req.headers.get("If-None-Match", ""):
             return web.Response(status=304, headers={"ETag": etag, "Cache-Control": cache, "Vary": "Accept-Encoding"})
+        body = await asyncio.get_running_loop().run_in_executor(None, _compress, p, enc)
         headers["Content-Encoding"] = enc
-        r = web.FileResponse(z, headers=headers)
-        r.headers["ETag"] = etag
-        return r
+        headers["ETag"] = etag
+        return web.Response(body=body, headers=headers)
     return web.FileResponse(p, headers=headers)
 
 
