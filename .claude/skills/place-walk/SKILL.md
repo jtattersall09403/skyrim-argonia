@@ -95,9 +95,11 @@ owner ruling since); the row is added with `--origin` and `--origin-evidence`, a
 origin`. A cure that did not hold is not a new row: it is the old row reopened. Before a walk, its record holds the
 build it sees (`faults walk <day>-<place>-<label> --stills A-B`: one record a walk, its id unique and changed only
 with `--amend`; the plugin and world hashes come from the stills' sidecars, where `hand.sh` wrote the hashes of the
-files the running game holds at capture, and the tool reads the tree's commit; no hash is typed). A still whose
-stamped plugin is not this tree's own build of the place, or that has no stamp, is refused by `faults add`, by
-`faults state ... seen` and `... reopen`, and by `faults walk`: take it again on the current build; a walk that saw another build has its judgements voided (`faults void-walk <day> --build
+files the running game holds at capture, and the commit the bench built it from, which the bench keeps by the
+plugin's hash; no hash is typed). A still of an earlier bench build of the place stands while nothing the build
+reads changed within a cell of its spot, so a cure made after a walk sets aside only the stills near it: those are
+retaken. A still with no stamp, or a stamp no bench build of the place made, is refused by `faults add`, by `faults
+state ... seen` and `... reopen`, and by `faults walk`: take it again on the current build; a walk that saw another build has its judgements voided (`faults void-walk <day> --build
 <commit> --why`), which keeps the judgements of cures in that build and flags its new rows for a retake.
 
 The rows go to the place's agent ordered by how soon a player meets them: the way in first, then the fronts on the
