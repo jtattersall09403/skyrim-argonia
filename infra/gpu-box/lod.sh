@@ -249,7 +249,7 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
   # running, no lane holding a change to its sources (tools/newworld/rebuild.sh settled)
   if [ -z "$SMALL" ]; then
     local why
-    while IFS= read -r why; do [ -z "$why" ] || fault "the world file is not settled: $why"; done < <(tools/newworld/rebuild.sh settled | grep -v '^settled:' || true)
+    while IFS= read -r why; do [ -z "$why" ] || fault "the world file is not settled: $why"; done < <(tools/newworld/rebuild.sh settled | grep -v -e '^settled:' -e '^warning:' || true)  # an open lane is named, never a hold
   fi
   [ -f "$bin/ArgoniaPlugin.dll" ] || flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
   dotnet "$bin/ArgoniaPlugin.dll" nwmap check "$src/ArgoniaNewWorld.esm" "$src/map" > "$out/map-check.txt" 2>&1 || fault "the map and plan against the world file: $(tail -3 "$out/map-check.txt" | tr '\n' ' ') (lod.sh map)"
