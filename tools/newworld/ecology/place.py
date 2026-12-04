@@ -100,6 +100,8 @@ BUSHY = ("understorey", "fern", "reed")
 TREES = ("canopy_tree", "palm")
 TOLERANCE = (0.5, 1.6)   # actors placed / Skyrim's measure for the same cells (band density applied)
 CRITTER_CAP = 8          # critter spawners in one cell
+PREY_NEAR_SHARE = 0.087  # Skyrim.esm: 123 of its 1418 benign creatures on navmeshed Tamriel stand within 30 m of a hostile one
+PREY_GAP_M = 30.0        # a hostile kind is placed no nearer than this to the cell's benign animals, so prey is alive when met
 CLEAR_M = 20.0           # benign wildlife and critters in a built place's held ground keep this far from what it built
 PLACE_BENIGN_SD = 3.0     # a built place's country holds at least Skyrim's benign count for it less this many Poisson deviations
 CLEAR_SLACK_M = 3.0      # a spot lies anywhere in its 1.8 m sample, so the check allows this much under CLEAR_M
@@ -470,9 +472,12 @@ def build(out: Path) -> dict:
             if inheld:
                 cv.keep_clear(clear_pts.get((cx, cy), []), CLEAR_M)
             placed = []
+            kept = (dict(cv.masks), dict(cv.surface))    # the prey gap clears the hostile pass's ground only
             for hostile, rate in ((False, benign100[cl] / 100), (True, hostile100[cl] / 100 * HOSTILE_DENSITY[band])):
                 if hostile and inheld:
                     continue
+                if hostile:
+                    cv.keep_clear([(q["x"], q["y"]) for q in placed], PREY_GAP_M)
                 expect[(reg, band, cl)] += rate
                 if inheld and not hostile:
                     benign_expect[(cx, cy)] += rate
@@ -516,6 +521,7 @@ def build(out: Path) -> dict:
                     placed += spot(cv, row, 1, band, True, rng, cx, cy, kind=kind, size="npc",
                                    rec=look + (f"~{GEAR_TIER[band]}{gi}" if gi >= 0 else "") + cast_tag(gb["key"], hostile_spells()), people=True,
                                    gear=tier[gi] if gi >= 0 else None)
+            cv.masks, cv.surface = kept
             for p in critters(cv, cl, crow.get(reg, []), crate, bind, np.random.default_rng((0xEC1, *_frame.seed_cell(cx, cy))),
                               g["water"], cexpect, ckind_expect, reg):
                 p.update(region=reg, cell=[cx, cy], cls=cl, id=f"{_frame.source_key(cx, cy)}/critter/{p['kind']}/{len(clines)}")
@@ -758,6 +764,7 @@ def check(out: Path) -> int:
     held = held_cells(out)
     clear_pts, carried, by_place = place_clear(out)
     benign_at, benign_region = Counter(), Counter()
+    prey, foes = [], []
     acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
     arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("flags", "kind", "slope")}
     kinds = legend["kinds"]
@@ -782,6 +789,7 @@ def check(out: Path) -> int:
             if not o["hostile"] and not o["people"]:
                 benign_region[o["region"]] += 1
                 benign_at[(cx, cy)] += 1
+            (foes if o["hostile"] else prey).append((cx, cy, o["x"], o["y"]))
             c = cells.get((cx // 2, cy // 2), {})
             if c.get("danger_band_id") != o["band"]:
                 faults.append(f"{o['id']}: band {o['band']} is not its cell's {c.get('danger_band_id')}")
@@ -855,6 +863,7 @@ def check(out: Path) -> int:
         density[cl] = {"expected": e, "placed": got, "ratio": round(got / e, 2) if e else None}
         if e >= 20 and not TOLERANCE[0] <= got / e <= TOLERANCE[1]:
             faults.append(f"density of {cl}: {got} placed against {e} by Skyrim's measure, outside {TOLERANCE}")
+    faults += prey_faults(prey, foes)
     wildlife = check_wildlife(res, in_grid(cells, g), by_place, carried, benign_at, benign_region, faults)
     cres = check_critters(d, res, bind, seen, held, cells, arr, kinds, g, faults, carried, clear_pts)
     # each critter base placed as Skyrim places its own, so it spawns (critter_audit.py)
@@ -892,6 +901,22 @@ def in_grid(cells: dict, g: dict) -> dict:
     """The cells this build holds (its land manifest's grid: the whole province, or the small world's block)."""
     return {k: c for k, c in cells.items()
             if g["cx0"] <= k[0] < g["cx0"] + g["cells_x"] and g["cy_bottom"] <= k[1] <= g["cy_top"]}
+
+
+def prey_faults(prey: list, foes: list) -> list[str]:
+    """The share of benign animals within PREY_GAP_M of a hostile one, above Skyrim's PREY_NEAR_SHARE: prey placed
+    beside a predator is dead before the player arrives (the stage keeps the gap within a cell)."""
+    by_cell: dict = {}
+    for cx, cy, x, y in foes:
+        by_cell.setdefault((cx, cy), []).append((x, y))
+    out, near = [], 0
+    for cx, cy, x, y in prey:
+        if any(math.dist((x, y), f) < PREY_GAP_M * 70.0 for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+               for f in by_cell.get((cx + dx, cy + dy), [])):
+            near += 1
+    if prey and near / len(prey) > PREY_NEAR_SHARE:
+        out.append(f"{near / len(prey):.1%} of benign animals within {PREY_GAP_M:.0f} m of a hostile (Skyrim {PREY_NEAR_SHARE:.1%})")
+    return out
 
 
 def check_wildlife(res: dict, cells: dict, by_place: dict, carried: set, benign_at: Counter, benign_region: Counter,

@@ -28,7 +28,7 @@ M = 70.03
 HUMANOID = ("Nord", "Imperial", "Breton", "Redguard", "HighElf", "DarkElf", "WoodElf", "Orc", "Argonian", "Khajiit",
             "Elder", "Child", "Draugr", "Skeleton", "Falmer", "Dremora", "Vampire", "Afflicted", "Snow", "Manakin",
             "Default", "Naga", "Human", "Elf")
-KEEP = {b"NPC_", b"LVLN", b"ECZN", b"RACE", b"CELL", b"WRLD", b"FLOR", b"TREE", b"ACTI"}
+KEEP = {b"NPC_", b"LVLN", b"ECZN", b"RACE", b"CELL", b"WRLD", b"FLOR", b"TREE", b"ACTI", b"LTEX"}
 CRITTER = re.compile(r"^(critter|DragonFly|Fish|Firefly|Moth|FXbird|FXBird|FXbat|FCAmb)", re.I)
 NOT_CRITTER = re.compile(r"Dummy|Trig|Quest|Furniture|Tank|CatchData", re.I)
 OUT = Path(__file__).resolve().parents[3] / "newworld" / "sources" / "ecology" / "skyrim_measures.json"
@@ -72,7 +72,7 @@ def heights(vhgt: bytes) -> np.ndarray:
 def scan(path: Path) -> dict:
     blob = path.read_bytes()
     o = {"npc": {}, "lvln": {}, "race": {}, "eczn": {}, "cells": {}, "flor": {}, "tree": {}, "achr": [], "refr": [],
-         "world": {}, "acti": {}, "navm": set()}
+         "world": {}, "acti": {}, "navm": set(), "ltex": {}}
     cur = {"cell": None, "interior": False}
 
     def body(i, size, flags):
@@ -103,7 +103,8 @@ def scan(path: Path) -> dict:
                     o["npc"][fid] = {"edid": _z(d.get(b"EDID", b"")),
                                      "race": struct.unpack("<I", d[b"RNAM"])[0] if b"RNAM" in d else None,
                                      "tplt": struct.unpack("<I", d[b"TPLT"])[0] if b"TPLT" in d else None,
-                                     "aggr": ai[0], "conf": ai[1], "pcmult": bool(struct.unpack_from("<I", acbs)[0] & 0x80)}
+                                     "aggr": ai[0], "conf": ai[1], "ring": ai[6] if len(ai) > 6 else 0,
+                                     "pcmult": bool(struct.unpack_from("<I", acbs)[0] & 0x80)}
                 elif sig == b"LVLN":
                     o["lvln"][fid] = (_z(d.get(b"EDID", b"")),
                                       [struct.unpack_from("<HHIH", b)[2] for s, b in sb if s == b"LVLO" and len(b) >= 10])
@@ -133,8 +134,11 @@ def scan(path: Path) -> dict:
                                           "zone": b"XEZN" in d, "h": None}
                     else:
                         cur["cell"] = None
+                elif sig == b"LTEX":
+                    o["ltex"][fid] = _z(d.get(b"EDID", b""))
                 elif sig == b"LAND" and cur["cell"] is not None and b"VHGT" in d:
                     o["cells"][cur["cell"]]["h"] = heights(d[b"VHGT"])
+                    o["cells"][cur["cell"]]["tex"] = {struct.unpack_from("<I", b)[0] for s, b in sb if s in (b"BTXT", b"ATXT")}
                 elif sig in (b"ACHR", b"REFR") and b"NAME" in d and b"DATA" in d:
                     p = struct.unpack("<3f", d[b"DATA"][:12])
                     row = (struct.unpack("<I", d[b"NAME"])[0], p[0], p[1], b"XTEL" in d,

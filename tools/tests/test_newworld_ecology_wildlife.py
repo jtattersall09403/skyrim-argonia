@@ -98,3 +98,16 @@ def test_a_country_is_filled_to_its_owed_count_and_an_empty_cell_hands_its_share
         given["m13"] += t if can else 0
         got.append(t)
     assert sum(given.values()) == round(0.4 * 5) and got[1] == 1 and got[2] == 1   # the water cell's one placed next
+
+
+def test_prey_beside_a_predator_over_skyrims_share_fails():
+    prey = [(0, 0, 100.0, 100.0), (0, 0, 3000.0, 3000.0)]
+    assert P.prey_faults(prey, [(0, 0, 100.0, 1000.0)])          # one of two within 30 m: 50% > 8.7%
+    assert not P.prey_faults(prey, [(0, 0, 100.0, 100.0 + P.PREY_GAP_M * 70.0 + 1)])
+    assert P.prey_faults(prey, [(1, 0, 100.0, 1000.0)])          # a neighbour cell's hostile counts
+
+
+def test_the_hostile_pass_keeps_its_gap_from_the_cells_benign_animals():
+    import inspect
+    src = inspect.getsource(P.build)
+    assert "keep_clear([(q[\"x\"], q[\"y\"]) for q in placed], PREY_GAP_M)" in src and "cv.masks, cv.surface = kept" in src

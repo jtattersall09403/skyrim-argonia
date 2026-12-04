@@ -1,0 +1,100 @@
+{
+ "benign_within_spot": {
+  "range_m": 80.0,
+  "road": {
+   "cells": 1201,
+   "q1": 1.0,
+   "median": 2.0,
+   "q3": 3.0,
+   "mean": 2.0,
+   "zero_share": 0.22
+  },
+  "country": {
+   "cells": 4384,
+   "q1": 0.0,
+   "median": 1.0,
+   "q3": 2.0,
+   "mean": 1.38,
+   "zero_share": 0.45
+  }
+ },
+ "cells": {
+  "navmesh": 5585,
+  "road": 1201,
+  "country": 4384
+ },
+ "road_textures": [
+  "LDirtPath01",
+  "LDirtSnowPath01",
+  "LSnowCobble01"
+ ],
+ "benign": {
+  "road": {
+   "cells": 1201,
+   "q1": 0.0,
+   "median": 0.0,
+   "q3": 1.0,
+   "mean": 0.38,
+   "zero_share": 0.74
+  },
+  "country": {
+   "cells": 4384,
+   "q1": 0.0,
+   "median": 0.0,
+   "q3": 0.0,
+   "mean": 0.22,
+   "zero_share": 0.84
+  }
+ },
+ "critters": {
+  "road": {
+   "cells": 1201,
+   "q1": 0.0,
+   "median": 0.0,
+   "q3": 0.0,
+   "mean": 0.26,
+   "zero_share": 0.85
+  },
+  "country": {
+   "cells": 4384,
+   "q1": 0.0,
+   "median": 0.0,
+   "q3": 0.0,
+   "mean": 0.36,
+   "zero_share": 0.77
+  }
+ },
+ "both": {
+  "road": {
+   "cells": 1201,
+   "q1": 0.0,
+   "median": 0.0,
+   "q3": 1.0,
+   "mean": 0.64,
+   "zero_share": 0.63
+  },
+  "country": {
+   "cells": 4384,
+   "q1": 0.0,
+   "median": 0.0,
+   "q3": 1.0,
+   "mean": 0.58,
+   "zero_share": 0.65
+  }
+ },
+ "benign_races": {
+  "FoxRace": 622,
+  "GoatRace": 271,
+  "DeerRace": 267,
+  "ChickenRace": 94,
+  "HorseRace": 68,
+  "ElkRace": 28,
+  "WitchlightRace": 21,
+  "HareRace": 17,
+  "CowRace": 14,
+  "CartHorseRace": 13,
+  "WhiteStagRace": 2,
+  "GiantRace": 1
+ },
+ "method": "Skyrim: every Tamriel exterior cell with a navmesh (the land a player walks). A cell is a road cell when one of its ground textures is a road's (an LTEX named for a road, a path or cobbles: Skyrim paints its roads LDirtPath01, LDirtSnowPath01 and LSnowCobble01), else country. Per cell: its benign creatures (an ACHR whose base or levelled list resolves only to creatures that never start a fight: aggression unaggressive and either no aggro ring or a cowardly temper, which makes the ring a flight) and its critter references (REFR of a critter spawner or critter activator). Median and quartiles of each, road and country apart."
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "kind": "road",
+  "cell": [
+   0,
+   -46
+  ],
+  "x": 3550,
+  "y": -187207,
+  "place": "helstrom"
+ },
+ {
+  "kind": "road",
+  "cell": [
+   -4,
+   28
+  ],
+  "x": -13485,
+  "y": 117418,
+  "place": "tribal-camp-m2-m68"
+ },
+ {
+  "kind": "road",
+  "cell": [
+   -53,
+   14
+  ],
+  "x": -215040,
+  "y": 59392,
+  "place": "outpost-m13-m65"
+ },
+ {
+  "kind": "road",
+  "cell": [
+   -27,
+   30
+  ],
+  "x": -108544,
+  "y": 124928,
+  "place": "outpost-m6-m66"
+ },
+ {
+  "kind": "road",
+  "cell": [
+   3,
+   -43
+  ],
+  "x": 14336,
+  "y": -174080,
+  "place": "helstrom"
+ },
+ {
+  "kind": "road",
+  "cell": [
+   31,
+   42
+  ],
+  "x": 129024,
+  "y": 174080,
+  "place": "proving-ground"
+ },
+ {
+  "kind": "country",
+  "cell": [
+   4,
+   20
+  ],
+  "x": 20279,
+  "y": 83694,
+  "place": "tribal-camp-m2-m68"
+ },
+ {
+  "kind": "country",
+  "cell": [
+   -65,
+   42
+  ],
+  "x": -264192,
+  "y": 174080,
+  "place": "outpost-m13-m65"
+ },
+ {
+  "kind": "country",
+  "cell": [
+   -38,
+   -6
+  ],
+  "x": -153600,
+  "y": -22528,
+  "place": "helstrom"
+ },
+ {
+  "kind": "country",
+  "cell": [
+   -22,
+   -14
+  ],
+  "x": -88064,
+  "y": -55296,
+  "place": "helstrom"
+ },
+ {
+  "kind": "country",
+  "cell": [
+   -10,
+   5
+  ],
+  "x": -38912,
+  "y": 22528,
+  "place": "helstrom"
+ },
+ {
+  "kind": "country",
+  "cell": [
+   8,
+   29
+  ],
+  "x": 34816,
+  "y": 120832,
+  "place": "tribal-camp-m2-m68"
+ }
+]
