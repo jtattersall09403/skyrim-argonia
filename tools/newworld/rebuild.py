@@ -1247,6 +1247,13 @@ def unsettled(tree: Tree) -> list[str]:
     return out
 
 
+def settled_split(why: list[str]) -> tuple[list[str], list[str]]:
+    """The reasons that hold a long job (the main tree behind, a rebuild running or owed), and the open lanes, which
+    are named but hold nothing: a job reads main as it stands, and a lane's later change is weighed when it lands."""
+    lanes = [w for w in why if w.startswith("lane ")]
+    return [w for w in why if not w.startswith("lane ")], lanes
+
+
 def tool_modules(argv: tuple) -> list[str]:
     """The Python modules a command runs: the `-m` module, and the tool a keyed command wraps."""
     from tools.newworld import keyed
@@ -1742,8 +1749,9 @@ def main(argv=None) -> int:
     if a.cmd == "preflight":
         return 0 if print_preflight(preflight(tree, plan(tree))) else 1
     if a.cmd == "settled":
-        why = unsettled(tree)
-        print("\n".join(why) if why else "settled: the world file is what origin/main builds, and no lane changes its sources")
+        why, lanes = settled_split(unsettled(tree))
+        print("\n".join(why + [f"warning: {w}" for w in lanes]) if why or lanes
+              else "settled: the world file is what origin/main builds, and no lane changes its sources")
         return 1 if why else 0
     return run(tree, a.to, tuple(a.force), a.budget_gb, patch=a.patch)
 

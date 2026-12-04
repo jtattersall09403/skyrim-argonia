@@ -1054,6 +1054,7 @@ def test_settled_names_a_tree_behind_a_stale_stage_and_a_lane_on_the_sources(tre
     assert [w for w in R.unsettled(tree) if w.startswith("lane rule: in.txt changes")] and len(R.unsettled(tree)) == 1
     git("commit", "-q", "-am", "rule", cwd=lanes / "rule")
     assert len(R.unsettled(tree)) == 1
+    assert R.settled_split(R.unsettled(tree)) == ([], R.unsettled(tree))   # an open lane is a warning, never a hold
     # the lane lands: the main tree is behind until it is level, then the rebuild is owed, then it is settled
     git("push", "-q", "origin", "HEAD:main", cwd=lanes / "rule")
     assert any("1 commits behind origin/main" in w for w in R.unsettled(tree))
