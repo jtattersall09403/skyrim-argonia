@@ -480,3 +480,4 @@
 {"t": "cmd", "place": "outpost-m11-m63", "verb": "draft", "sub": "", "kind": "editing", "start": 1796356908.8, "end": 1796356911.19, "secs": 2.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796355680", "args": "bare outpost-m11-m63", "counts": {}}
 {"t": "phase", "at": 1796356920.42, "name": "walk loop: leftovers and falls", "note": "", "pass": "p1796355680"}
 {"t": "cmd", "place": "outpost-m11-m63", "verb": "leftovers", "sub": "", "kind": "other", "start": 1796356920.48, "end": 1796356921.23, "secs": 0.7, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796355680", "args": "outpost-m11-m63", "counts": {}}
+{"t": "pass", "at": 1796356991.81, "edge": "end", "what": "walk1 faults: bare, banner rehang, camp fire, ledger rows, leftovers", "pass": "p1796355680"}
