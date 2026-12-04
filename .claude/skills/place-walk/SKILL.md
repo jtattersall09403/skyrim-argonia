@@ -54,6 +54,14 @@ By hand: `tools/ingame/hand.sh`.
 4. **Each room**: the cold look from three views (the door, the far corner, the hearth or counter close up), as
    `place-look` (The cold look) says.
 
+5. **Its wildlife**: with the world laid on the bench (`stack.ps1 -Bench <place plugin> -BenchWorld <world file>`),
+   `python3 -m tools.ingame.wildlife <place>` at the arrival and `python3 -m tools.ingame.wildlife <place> --spot
+   country` in its country. Each takes three stills 20 s of play apart and reads the animals and critter spawners
+   within 80 m against what the ecology build placed there: each animal's base, race, aggression and whether it
+   flees, ignores or attacks. It fails when the benign animals read are under half of those placed, when a benign
+   animal attacks the player, or when a placed critter spawner is absent or disabled. A fleeing kind reads hostile
+   and in combat while it runs; its growing distance, and the stills, show it running away.
+
 A place is walked whole once, and whole again only before the owner sees it; between, a re-check is one still.
 
 A still counts only once settled and only if it shows its subject; a refused or failed capture is never evidence of

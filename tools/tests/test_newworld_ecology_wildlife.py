@@ -86,3 +86,15 @@ def test_keep_clear_takes_samples_out_of_every_mask():
     cv.keep_clear([(2048.0, 2048.0)], P.CLEAR_M)
     assert not cv.masks["any"][16, 16] and cv.masks["any"][0, 0]
     assert not cv.surface["water-fresh"][16, 16]
+
+
+def test_a_country_is_filled_to_its_owed_count_and_an_empty_cell_hands_its_share_on():
+    from collections import Counter
+    from tools.newworld.ecology.place import country_target
+    owed, given = Counter(), Counter()
+    got = []
+    for rate, can in [(0.4, True), (0.4, False), (0.4, True), (0.4, True), (0.4, True)]:   # the second: open water
+        t = country_target(owed, given, "m13", rate)
+        given["m13"] += t if can else 0
+        got.append(t)
+    assert sum(given.values()) == round(0.4 * 5) and got[1] == 1 and got[2] == 1   # the water cell's one placed next

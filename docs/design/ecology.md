@@ -86,7 +86,10 @@ key, and an actor is no obstacle; nothing of it reaches the LOD.
 A cell (never a margin cell, nor a cell whose ground a built place carries itself) is filled so. A held cell of a
 built place (the country round it) and a teleport landing's cell take benign creatures and critters only, never a
 hostile creature or roaming people, each at least 20 m from every exterior thing, person and patrol marker the place
-built and from the landing; Skyrim keeps its animals out of its towns, not off the country round them:
+built and from the landing; Skyrim keeps its animals out of its towns, not off the country round them. A built
+place's country is filled to Skyrim's benign count for its cells, not a fresh draw a cell: each held cell takes what
+the place is owed so far, rounded, less what its earlier cells hold, so a cell with no ground left for a benign kind
+hands its share to the next (`country_target`):
 
 1. Its class as Skyrim classed its cells: water (most samples water), shore (some water), mountain (rock habitats
    most), forest (canopy), open. Skyrim's density is measured where the player walks: the Tamriel cells that carry a

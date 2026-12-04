@@ -196,6 +196,14 @@ def promises() -> tuple[float, dict]:
     return d["within_m"] * 70.0, d["spots"]
 
 
+def country_target(owed: Counter, given: Counter, place: str, rate: float) -> int:
+    """The benign creatures one held cell of `place` takes: the place's country owed so far (its cells' Skyrim rates
+    summed, this cell's added), rounded, less what its earlier cells were given; a cell that could place none hands
+    its share on."""
+    owed[place] += rate
+    return max(0, math.floor(owed[place] + 0.5) - given[place])
+
+
 def held_cells(out: Path) -> set:
     held = {tuple(c) for p in json.loads(HELD.read_text())["places"].values() for c in p["cells"]}
     tp = out / "map/teleports.json"
@@ -383,6 +391,11 @@ def build(out: Path) -> dict:
     held = held_cells(out)
     clear_pts, carried, by_place = place_clear(out)
     benign_expect = Counter()   # held cell -> Skyrim's benign creatures for its class
+    # a built place's country is filled to Skyrim's count for it, not a fresh Poisson draw a cell: what the place's
+    # held cells are owed is summed as the walk goes, and a cell takes what is owed so far less what the place holds,
+    # so a cell with no ground for any benign kind (open water, all of it cleared) hands its share to the next
+    place_of = {c: name for name, cs in by_place.items() for c in cs}
+    owed, given = Counter(), Counter()
     flora = flora_near(out)
     crow, crate = critter_rows(bind), critter_rates(bind, meas)
     cdir = out / "ecology" / "critters"
@@ -464,6 +477,9 @@ def build(out: Path) -> dict:
                 if inheld and not hostile:
                     benign_expect[(cx, cy)] += rate
                 target = int(rng.poisson(rate))   # Skyrim's creatures of the temper for the class; groups until it is met
+                home = place_of.get((cx, cy)) if inheld and not hostile else None
+                if home:
+                    target = country_target(owed, given, home, rate)
                 drawn = 0
                 for _ in range(4 * target):
                     if drawn >= target:
@@ -485,6 +501,8 @@ def build(out: Path) -> dict:
                                rec=pick_record(bind["kinds"][r["kind"]]["records"], band, rng))
                     placed += got
                     drawn += max(1, len(got))
+                if home:
+                    given[home] += sum(1 for q in placed if not q["hostile"])
             if not inheld and groups.get(reg) and band in NPC_SIZE and rng.random() < NPC_CHANCE[band]:
                 gb = groups[reg][int(rng.integers(len(groups[reg])))]
                 lo, hi = NPC_SIZE[band]
