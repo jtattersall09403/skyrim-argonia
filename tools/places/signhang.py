@@ -208,11 +208,14 @@ def flat(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, f
 
 
 GAP = 0.5
-# a banner model's lean at rest is measured from its mesh (lean_of): the cloth's best-fit plane against plumb. Both
-# models in use measure 27.3 degrees (Incaendo_Banner32 and the hide banner 00GV_Banner01, one mesh)
+# a banner model's lean at rest is measured from the cloth as the game shows it (cloth_tris, lean_of): the cloth's
+# best-fit plane against plumb. A skinned banner (Incaendo_Banner32 and the hide banner 00GV_Banner01 are both Skyrim's
+# GenericBannerRed01: bones, a skin and its DBBannerAnim01) is posed by its bones and hangs plumb at no tilt, as Bethesda
+# places it (rot x and y 0 on every GenericBannerRed01 ref); its stored bind pose leans 27 degrees and is not what the
+# game draws. A record tilt "taking out" the bind pose's lean leans the cloth 27 degrees in the game, through its post.
 LEAN_DEFAULT = 27.0
-SWING_DEG = 39.0      # a swaying (MSTT) cloth's swing either way about its top edge: its lower end 58 units off at rest
-                      # on the hide banner at 0.5 (93 units long), as the walk measured at Reed-Sill Weir
+SWING_DEG = 39.0      # a swaying (MSTT) cloth's swing either way about its top edge; a skinned banner's own animation
+                      # flutters it in place, flat against the wall Bethesda hangs it on, and takes no swing
 SWING_CLEAR = 2.0     # the cloth's swept volume kept this clear of its post or wall (beyond SAMPLE)
 SAMPLE = 3.0          # cloth and post surfaces sampled this far apart: nearer than this, the cloth crosses
 BANNER_WORDS = ("banner",)
@@ -221,16 +224,53 @@ WALL_KINDS = {"building", "static", "furniture", "container", "door", "activator
 MAX_PUSH = 160.0
 
 
-def lean_of(base: dict) -> float:
-    """The lean a banner model carries at rest, measured: the angle between its cloth's best-fit plane (its mesh's
-    points) and plumb, in degrees; LEAN_DEFAULT when the mesh cannot be read."""
-    from tools.places.look.outline import model_tris
-    T = model_tris(base.get("model"))
-    if T is None or not len(T):
-        return LEAN_DEFAULT
+_SKINNED: dict[str, bool] = {}
+
+
+def _nif_bytes(model: str) -> bytes | None:
+    from tools.places import assets
+    try:
+        return assets.resolver().read(assets.norm(model, "meshes"))
+    except Exception:  # noqa: BLE001  an unreadable model is read as unskinned
+        return None
+
+
+def skinned(base: dict) -> bool:
+    """The model's cloth is skinned to bones (NiSkinInstance or BSSkin::Instance in its nif): the game poses it by
+    its bones, not as its stored vertices stand."""
+    m = str(base.get("model") or "").lower()
+    if not m:
+        return False
+    if m not in _SKINNED:
+        raw = _nif_bytes(m) or b""
+        _SKINNED[m] = b"NiSkinInstance" in raw or b"BSSkin::Instance" in raw
+    return _SKINNED[m]
+
+
+def _measured_lean(T: np.ndarray) -> float:
     P = T.reshape(-1, 3)
     n = np.linalg.svd(P - P.mean(0))[2][2]
     return round(math.degrees(math.asin(min(1.0, abs(float(n[2]))))), 1)
+
+
+def cloth_tris(base: dict) -> np.ndarray | None:
+    """The banner's triangles in its own frame as the game draws it at no tilt: a skinned cloth's bind pose turned
+    plumb about its top edge (its bones hang it plumb), any other model as its mesh stands. None when unread."""
+    from tools.places.look.outline import model_tris
+    T = model_tris(base.get("model"))
+    if T is None or not len(T) or not skinned(base):
+        return T
+    return (T.reshape(-1, 3) @ _upright(T, _measured_lean(T)).T).reshape(T.shape)
+
+
+def lean_of(base: dict) -> float:
+    """The lean a banner model carries at rest as the game draws it at no tilt, measured: the angle between its
+    cloth's best-fit plane (cloth_tris) and plumb, in degrees (a skinned banner: none); LEAN_DEFAULT when the mesh
+    cannot be read."""
+    T = cloth_tris(base)
+    if T is None or not len(T):
+        return LEAN_DEFAULT
+    return _measured_lean(T)
 
 
 def is_banner(base: dict) -> bool:
@@ -238,7 +278,7 @@ def is_banner(base: dict) -> bool:
 
 
 def sways(base: dict) -> bool:
-    return str(base.get("type") or "").upper() == "MSTT"
+    return str(base.get("type") or "").upper() == "MSTT" and not skinned(base)
 
 
 def _world(row: dict, T: np.ndarray, R: np.ndarray | None = None, pos=None) -> np.ndarray:
@@ -323,13 +363,12 @@ def post_of(row: dict, refs: list[dict], bases: dict, T: np.ndarray):
 
 def faults(refs: list[dict], bases: dict) -> list[str]:
     """A banner whose cloth, at rest or at its swing, crosses the post or wall it hangs by."""
-    from tools.places.look.outline import model_tris
     out = []
     for r in refs:
         b = bases.get(r.get("base")) or {}
         if r.get("removed") or not r.get("pos") or not is_banner(b):
             continue
-        T = model_tris(b.get("model"))
+        T = cloth_tris(b)
         if T is None or not len(T):
             continue
         got = post_of(r, refs, bases, T)
@@ -398,7 +437,6 @@ def rehang_place(place: str, only: set[str] | None = None, places=None, bundles=
     and reported by the save."""
     from tools.places.draft import io
     from tools.places.draft.stages import Standing
-    from tools.places.look.outline import model_tris
     st = Standing(place, places or io.PLACES, bundles or io.BUNDLES)
     strokes, seen = [], 0
     for r in st.ext:
@@ -407,7 +445,7 @@ def rehang_place(place: str, only: set[str] | None = None, places=None, bundles=
             continue
         if only and not any(r["id"] == o or r["id"].endswith(o) for o in only):
             continue
-        T = model_tris(b.get("model"))
+        T = cloth_tris(b)
         if T is None or not len(T):
             continue
         seen += 1
@@ -583,10 +621,10 @@ def main(argv: list[str]) -> int:
         got = wall_disc(a.place, a.tag, a.sign, at, a.facing, Tw, bounds, a.why, a.scale or WALL_DISC_SCALE)
         rows, said = [got["row"]], {"wall_spread": got["wall_spread"]}
     elif a.kind == "flat" and a.rod:
-        rows = flat_on_rod(a.place, a.tag, a.sign, outline.model_tris(bases[a.sign]["model"]), a.lean, at, a.facing, Tw,
+        rows = flat_on_rod(a.place, a.tag, a.sign, cloth_tris(bases[a.sign]), a.lean, at, a.facing, Tw,
                            bounds, a.why, a.scale or 1.0)
     elif a.kind == "flat":
-        got = flat(a.place, a.tag, a.sign, outline.model_tris(bases[a.sign]["model"]), a.lean, at, a.facing, Tw, a.why,
+        got = flat(a.place, a.tag, a.sign, cloth_tris(bases[a.sign]), a.lean, at, a.facing, Tw, a.why,
                    a.scale or 1.0)
         rows, said = [got["row"]], {"wall_spread": got["wall_spread"]}
     else:
@@ -596,7 +634,7 @@ def main(argv: list[str]) -> int:
         if a.kind == "disc":
             rows = hanging(a.place, a.tag, a.sign, at, a.facing, depth, bounds, a.why)
         else:
-            rows = trade_banner(a.place, a.tag, a.sign, outline.model_tris(bases[a.sign]["model"]), a.lean, at,
+            rows = trade_banner(a.place, a.tag, a.sign, cloth_tris(bases[a.sign]), a.lean, at,
                                 a.facing, depth, bounds, a.why, a.scale or 0.55)
     ops = [{"op": "ref.add", "space": a.space, "call": "fault", "ref": r} for r in rows]
     text = json.dumps(ops, indent=1)

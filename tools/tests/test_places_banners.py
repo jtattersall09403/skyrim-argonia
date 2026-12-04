@@ -1,6 +1,6 @@
-"""Banners (tools/places/signhang.py): each model's own lean (the hide banner none), a base with no extent in its
-record given its mesh's, a banner hung again plumb and clear of its post through its swing, and the check that fails
-a cloth crossing its post."""
+"""Banners (tools/places/signhang.py): each model's own lean (the hide banner none), a skinned banner hung at no tilt
+as the game poses it, a base with no extent in its record given its mesh's, a banner hung again plumb and clear of its
+post through its swing, and the check that fails a cloth crossing its post."""
 import math
 
 import numpy as np
@@ -86,3 +86,23 @@ def test_the_incaendo_banner_keeps_its_lean_correction_and_does_not_sway(monkeyp
     P = MODELS["banner.nif"].reshape(-1, 3) @ (R * 0.7).T
     assert np.ptp(P @ across(R)) < 1.0
     assert len(signhang.cloth_poses(ban, BASES["inc"], MODELS["banner.nif"])) == 1
+
+
+def test_a_skinned_banner_hangs_at_no_tilt_as_the_game_poses_it_and_takes_no_swing(monkeypatch):
+    """Skyrim's GenericBannerRed01 (and both banners copied from it) is skinned: its bind pose leans 27 degrees but its
+    bones hang it plumb, and Bethesda places it with no X or Y turn. A record tilt taking out the bind pose's lean
+    leans it 27 degrees in the game, through its post (Reed-Sill Weir's way-in banner, walk still 642)."""
+    monkeypatch.setattr("tools.places.look.outline.model_tris", _tris)
+    monkeypatch.setattr(signhang, "_SKINNED", {})
+    monkeypatch.setattr(signhang, "_nif_bytes", lambda m: b"NiSkinInstance" if "banner.nif" in m else b"")
+    gen = {"edid": "ArgoniaPackBannerIncaendoBanner32", "model": "Incaendo/Banners/banner.nif", "type": "MSTT"}
+    assert signhang.skinned(gen) and signhang.lean_of(gen) == 0.0 and not signhang.sways(gen)
+    T = signhang.cloth_tris(gen)
+    assert np.ptp(T.reshape(-1, 3)[:, 0]) < 1.0                   # drawn plumb: no extent through the cloth
+    assert abs(T.reshape(-1, 3)[:, 2].max()) < 1.0                # from the same top edge
+    ban = {"id": "p.SIGNWAYINBANNER", "base": "gen", "kind": "clutter", "pos": [25.0, 0.0, 380.0],
+           "rot": [0.47124, 0.0, 1.5708], "scale": 0.7}
+    got = signhang.rehang(ban, gen, T, [ban], {"gen": gen})
+    assert got["rot"][0] == 0.0 and got["rot"][1] == 0.0         # no tilt in the record
+    assert abs(got["rot"][2] - 1.5708) < 1e-4                     # its heading kept
+    assert len(signhang.cloth_poses(ban, gen, T)) == 1

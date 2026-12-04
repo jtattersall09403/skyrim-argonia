@@ -218,13 +218,16 @@ held place's placed signs and banners by kind and space from its references (Riv
 camp; any `src.*` bundle). It shows how one comparable place did it; it is a reference, never a number to meet.
 
 **Practical facts.**
-- Each banner model carries its own lean at rest, taken out to hang it plumb: `signhang` measures it from the mesh
-  (the cloth's best-fit plane against plumb; Incaendo's model and the hide banner `00GV_Banner01` both lean 27.3
-  degrees); a Morrowind shop banner (the Whiterun hall banner model) is turned 37 degrees. `--lean` sets another.
-- A banner hangs plumb and clear of the post or wall it hangs by through its whole swing: a swaying cloth (an MSTT,
-  as the hide banner) swings about 39 degrees either way about its top edge, its lower end over half a metre.
-  `python -m tools.places signhang rehang <place> [--only <ids>]` hangs a place's banners again so, as one agent
-  edit; `draft check` fails a cloth that at rest or at its swing crosses its post or wall.
+- A banner hangs plumb as the game draws it. A skinned banner (Incaendo's model and the hide banner `00GV_Banner01`
+  are both Skyrim's `GenericBannerRed01`, posed by its bones) hangs plumb with no X or Y turn, as Bethesda places
+  it; its stored bind pose leans 27 degrees, and the studio draws that bind pose, so in the studio it leans though
+  the game hangs it straight. A record tilt that straightens it in the studio leans it 27 degrees in the game,
+  through its post. Any other banner model carries its own lean at rest, measured from its mesh and taken out (a
+  Morrowind shop banner, the Whiterun hall banner model, is turned 37 degrees). `--lean` sets another.
+- A banner hangs clear of the post or wall it hangs by: a skinned banner's own animation flutters it in place, flat
+  against the wall as Bethesda hangs it; an unskinned swaying cloth (an MSTT) swings about 39 degrees either way about
+  its top edge. `python -m tools.places signhang rehang <place> [--only <ids>]` hangs a place's banners again so, as
+  one agent edit; `draft check` fails a cloth that at rest or at its swing crosses its post or wall.
 - A place's banners are one family of cloth (all hide, all woven reed, all one faction's dyed cloth), and a crest
   that reads near-black or mostly see-through at a distance (Incaendo's 01, 03, 05 and 11) is not used.
 - Every sign and banner is hung by `python -m tools.places signhang <place> <key> --kind
