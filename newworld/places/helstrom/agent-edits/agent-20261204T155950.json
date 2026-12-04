@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T155950",
+ "place_id": "helstrom",
+ "name": "Taleeka-Ma's house: Heetaxi's bed from the west loft, a deck of its own no stair reaches, to the lower floor's south-east by Xilsa-Jee's",
+ "at": "2026-12-04T15:59:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK671PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6934.0,
+     -4219.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35816
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7584.0,
+     -4219.0,
+     5868.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35816
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T15:59:50Z"
+  }
+ ]
+}
