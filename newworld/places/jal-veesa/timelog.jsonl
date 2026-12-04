@@ -354,3 +354,4 @@
 {"t": "phase", "at": 1796354841.47, "name": "atlas republish", "note": "", "pass": "p1796354276"}
 {"t": "phase", "at": 1796355321.42, "name": "land", "note": "", "pass": "p1796354276"}
 {"t": "cmd", "place": "jal-veesa", "verb": "refresh", "sub": "", "kind": "other", "start": 1796355365.26, "end": 1796355580.31, "secs": 215.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796354276", "args": "jal-veesa", "counts": {"dotnet_s": 73, "refs": 1852, "checks_green": 19, "checks": 19}}
+{"t": "pass", "at": 1796355685.18, "edge": "end", "what": "land walk 1 follow-up after the out-per-tree fix; then the bare landing", "pass": "p1796354276"}
