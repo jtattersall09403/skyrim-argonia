@@ -1,0 +1,1406 @@
+{
+ "save_id": "agent-20261204T122952",
+ "place_id": "helstrom",
+ "name": "helstrom (#118): F024, the bend's stall on the near side of the crest and turned to the walker, the Sisei-Xul's banner on its pole beside it as at the Causeway Watch, crates and baskets of its goods",
+ "at": "2026-12-04T12:29:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK222SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76620.0,
+     57180.0,
+     211.119
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 17.0,
+     "foot": [
+      -124.5,
+      -118.5,
+      122.8,
+      121.7
+     ]
+    }
+   },
+   "after": {
+    "pos": [
+     -76360.0,
+     56760.0,
+     211.119
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 17.0,
+     "foot": [
+      -124.5,
+      -118.5,
+      122.8,
+      121.7
+     ]
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.IDLEBROWSE07",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76637.8,
+     57293.6,
+     299.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.98578
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76377.8,
+     56873.6,
+     299.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.98578
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK222SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76360.0,
+     56760.0,
+     211.119
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 17.0,
+     "foot": [
+      -124.5,
+      -118.5,
+      122.8,
+      121.7
+     ]
+    }
+   },
+   "after": {
+    "pos": [
+     -76360.0,
+     56760.0,
+     211.119
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.49778
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 17.0,
+     "foot": [
+      -124.5,
+      -118.5,
+      122.8,
+      121.7
+     ]
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK151PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -76170.0,
+     56690.0,
+     248.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the stall at the bend inside the South Gate: its baskets of goods set out beside it, the first trade a walker meets (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK152PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -76140.0,
+     56770.0,
+     242.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the stall at the bend inside the South Gate: its baskets of goods set out beside it, the first trade a walker meets (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK153PLACE",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "static",
+    "pos": [
+     -76560.0,
+     56620.0,
+     334.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the stall at the bend inside the South Gate: an Argonian hide banner on its pole beside the stall, the town begins here (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK151PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76170.0,
+     56690.0,
+     248.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.6,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76250.0,
+     56600.0,
+     248.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.6,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK152PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76140.0,
+     56770.0,
+     242.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76200.0,
+     56650.0,
+     242.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK151PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76250.0,
+     56600.0,
+     248.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.6,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76250.0,
+     56600.0,
+     248.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 2.2,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK152PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76200.0,
+     56650.0,
+     242.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76200.0,
+     56650.0,
+     242.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK153PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76560.0,
+     56620.0,
+     334.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76130.0,
+     56720.0,
+     334.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK153PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76130.0,
+     56720.0,
+     334.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76130.0,
+     56720.0,
+     519.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 185.0
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK153PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK153PLACE",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "static",
+    "pos": [
+     -76130.0,
+     56720.0,
+     519.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 185.0
+    },
+    "why": "the stall at the bend inside the South Gate: an Argonian hide banner on its pole beside the stall, the town begins here (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK8120000",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76120.0,
+     56700.0,
+     308.7
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the stall at the bend inside the South Gate: the Sisei-Xul's banner on its pole, as at the Causeway Watch, where the town begins (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK8130000",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76105.91,
+     56701.11,
+     443.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the stall at the bend inside the South Gate: the Sisei-Xul's banner on its pole, as at the Causeway Watch, where the town begins (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK8140000",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -76093.8,
+     56701.96,
+     442.13
+    ],
+    "rot": [
+     0.03553,
+     -0.47,
+     3.06328
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the stall at the bend inside the South Gate: the Sisei-Xul's banner on its pole, as at the Causeway Watch, where the town begins (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK8150000",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76101.78,
+     56751.8,
+     448.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the stall at the bend inside the South Gate: the Sisei-Xul's banner on its pole, as at the Causeway Watch, where the town begins (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK8160000",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76094.77,
+     56651.5,
+     448.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the stall at the bend inside the South Gate: the Sisei-Xul's banner on its pole, as at the Causeway Watch, where the town begins (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK8170000",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76120.0,
+     56700.0,
+     308.7
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "x",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK8170000",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK8170000",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76120.0,
+     56700.0,
+     308.7
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "x",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8120000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76120.0,
+     56700.0,
+     308.7
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76120.0,
+     56700.0,
+     378.7
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8130000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76105.91,
+     56701.11,
+     443.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76105.91,
+     56701.11,
+     513.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8140000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76093.8,
+     56701.96,
+     442.13
+    ],
+    "rot": [
+     0.03553,
+     -0.47,
+     3.06328
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76093.8,
+     56701.96,
+     512.13
+    ],
+    "rot": [
+     0.03553,
+     -0.47,
+     3.06328
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8150000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76101.78,
+     56751.8,
+     448.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76101.78,
+     56751.8,
+     518.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8160000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76094.77,
+     56651.5,
+     448.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76094.77,
+     56651.5,
+     518.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK818PLACE",
+    "base": "Skyrim.esm:0C2C17",
+    "kind": "clutter",
+    "pos": [
+     -76215.0,
+     56540.0,
+     249.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61087
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the stall at the bend inside the South Gate: crates of its goods beside it (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK819PLACE",
+    "base": "Skyrim.esm:0C2C1C",
+    "kind": "clutter",
+    "pos": [
+     -76160.0,
+     56590.0,
+     241.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the stall at the bend inside the South Gate: crates of its goods beside it (F024)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8130000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76105.91,
+     56701.11,
+     513.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76118.89,
+     56685.91,
+     513.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8140000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76093.8,
+     56701.96,
+     512.13
+    ],
+    "rot": [
+     0.03553,
+     -0.47,
+     3.06328
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76118.04,
+     56673.8,
+     512.13
+    ],
+    "rot": [
+     0.03553,
+     -0.47,
+     3.06328
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8150000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76101.78,
+     56751.8,
+     518.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76068.2,
+     56681.78,
+     518.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 30,
+   "stroke": 30,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8160000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76094.77,
+     56651.5,
+     518.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76168.5,
+     56674.77,
+     518.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 31,
+   "stroke": 31,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8130000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76118.89,
+     56685.91,
+     513.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76118.89,
+     56685.91,
+     513.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.64257
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 32,
+   "stroke": 32,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8140000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76118.04,
+     56673.8,
+     512.13
+    ],
+    "rot": [
+     0.03553,
+     -0.47,
+     3.06328
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76118.04,
+     56673.8,
+     512.13
+    ],
+    "rot": [
+     5.81293,
+     6.25151,
+     4.65017
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 33,
+   "stroke": 33,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8150000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76068.2,
+     56681.78,
+     518.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76068.2,
+     56681.78,
+     518.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.64257
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 34,
+   "stroke": 34,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8160000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76168.5,
+     56674.77,
+     518.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76168.5,
+     56674.77,
+     518.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.64257
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 35,
+   "stroke": 35,
+   "at": "2026-12-04T12:29:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8120000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76120.0,
+     56700.0,
+     378.7
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76130.0,
+     56740.0,
+     378.7
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 36,
+   "stroke": 36,
+   "at": "2026-12-04T12:29:52Z"
+  }
+ ]
+}

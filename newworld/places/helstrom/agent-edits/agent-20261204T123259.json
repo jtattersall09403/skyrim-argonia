@@ -1,0 +1,49 @@
+{
+ "save_id": "agent-20261204T123259",
+ "place_id": "helstrom",
+ "name": "banners hung plumb (each model's own lean taken out) and clear of the post each hangs by through its whole swing (signhang rehang)",
+ "at": "2026-12-04T12:32:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK8140000",
+   "before": {
+    "pos": [
+     -76118.04,
+     56673.8,
+     512.13
+    ],
+    "rot": [
+     5.81293,
+     6.25151,
+     4.65017
+    ],
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76118.04,
+     56673.87,
+     509.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.64258
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T12:32:59Z"
+  }
+ ]
+}

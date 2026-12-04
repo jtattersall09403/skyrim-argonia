@@ -33,7 +33,7 @@ Morrowind towns (a German fan almanac; the English wiki refused our fetches).
 
 The record's idea: a city that never needed a wall, whose dangers are its own: a levy that answers to no outsider,
 an assembly that quarrels over whom to let in, a city that watches whose word let the stranger in. It receives
-the river's goods and shares them out, and sends nothing away. Its 110 people all have trades, and until now the
+the river's goods and shares them out, and sends nothing away. Its 105 people all have trades, and until now the
 trades had no buildings: 17 homes, 7 working buildings and 22 empty shells.
 
 The design turns the 22 shells into the buildings of those trades and of the city's public life, staffed by day
@@ -74,7 +74,7 @@ while its people work in it. "Find" is what rewards going in.
 | 1 | The Pilgrims' Rest | Lodging hall: a mat for the night, cheaper than the lodge | Kuxeesh (host); Lumeexa cooks | All hours | A mat to rent; a stew pot; the mat-keepers' quarrel with the guides, heard indoors | `C5WWYN4F2Z79097WNBZABE3EVP` | `CXXX1XT5NDP6E76T932ZDN93N1` |
 | 2 | The Offering House | Shop: baskets, offerings for the Hist, reed goods | Meeja-Tsoi (guide), Opaxi and Epeela (baskets) | 8 to 20 | A trader; directions to every way in and to the Xanmeer; a lore book on the Root Talk | `YQ4VQ8QDT8V377ETEAPJ6P39G9` | `1Z5V73MWGV0Y3KDG5R2WM6QV5S` |
 | 3 | The Scale-Groomer's Hut | A poor hut where scales are oiled and scraped | Paxu-Lei | 9 to 18 | Balms and combs for sale; city gossip (she grooms both elders) | `SS1KFGWGFKR3KXP1FMPJR860KR` | `5JTQ5FPWGNNAYJ2TJ5XZNT5H26` |
-| 6 | The Hide House | Tannery and leather shop | Xaleet-Ur, Naseeta-Bo, Ruzeel-Ai, Gojeel-Mur; Neeshal | 8 to 20 | Leather and hide goods; a tanning rack indoors; a Light Armour skill book | `RGHRRBKJKQ0WKF0M4Z8FM9W11D` | `M5Z4A01FB2NX358B14XAJR4ZEB` |
+| 6 | The Hide House | Tannery and leather shop | Xaleet-Ur, Ruzeel-Ai, Gojeel-Mur; Neeshal | 8 to 20 | Leather and hide goods; a tanning rack indoors; a Light Armour skill book | `RGHRRBKJKQ0WKF0M4Z8FM9W11D` | `M5Z4A01FB2NX358B14XAJR4ZEB` |
 | 10 | The Feather Exchange | The feather trade's tower; fletcher | Beelum-Sah, Dru-Kaleel, Nuexa-Lei; Ishaxa (fletcher) | 8 to 20 | Arrows and bows; Ishaxa trains Archery; a locked chest of rare plumes upstairs (Adept) | `AMQA0G6QNRE38ZA62770J1CK24` | `7GVCZB56TBJC683HT92Z03T7RT` |
 | 8 | The Net Loft | Workplace: nets made and mended | Okaw-Neesa, Ohanga-Tsei, Ooleesha | 7 to 17 | The fishers' talk of the river fork; nothing sold | `7SMEQZM4CHWFQFKY2V8KQFA3DK` | `V5KWV2X7EAXHGH9ETVJ9HT6TY3` |
 | 11 | The Singing House | The house of the dead: where the dead are sung and their stakes carved | Ekaneesh (grave-singer), Huzeel-Tan (carver) | All hours | A public hall, never locked; the grave stakes of Helstrom's dead with their marks; a Restoration skill book | `WF93Y0XV5YST3AFDJZB1TY8EMQ` | `JMJN4SBHFB65J8HBCVPK9P5PC2` |
@@ -90,8 +90,8 @@ while its people work in it. "Find" is what rewards going in.
 | 36 | The Raftwrights' Tower | Workplace: rafts built, poles whittled, rope twisted | Hameel-Jo, Xuhal-Teeus, Nobu-Seeth, Pessa-Kur, Rilsa-Wen, Teexu-Ri, Aweeta | 7 to 18 | A half-built raft; the rivalry of Rilsa-Wen and the child apprentice Teexu-Ri; the raft that did not come back from the fork | `KJ4DW42808037NNRSSCCQS2JRW` | `9TYZ8CS88C0JHGPEF4SJDRJJCS` |
 | 37 | The Weavers' Hall | Shop and dye works: reed mats, dyed cloth, thatch | Dasheel-Ko, Hurixa-Pen (dyer), Kuzuul-Se, Lassi-Oom | 8 to 19 | Clothing and mats (the clothier's place); dye vats | `4SCDT2PHR2XAN65B5BHQSJ296K` | `CSQRG2ANC6DDW2S7SPG3EKJ4ZN` |
 | 38 | Ajum-Teel's House | The home of Wujeel's son, who has left his father's crowded house (34, 60 m away) to trade against him | - | When he is in | Private; Novice lock; his recipe notes (an Alchemy skill book) | `E8B99MX1CJD8QZ0TCWV8SW3WV4` | `TCX0KT533TTYPRVFM7WA3QN5CB` |
-| 39 | The Trappers' Hut | Shop: snares, feathers, small game | Wahzeel (snare-maker), Nuxeeka (feather-trapper) | 8 to 19 | A hunter's trader | `1S0MPNHKF9D8Z6079E75ED22E5` | `N1X3QZGZD9FMG8TAPZXVBBEKDZ` |
-| 40 | The Egg House | Where gathered eggs are kept warm and watched before they go to the egg-pool at the Hist | Jeenaxi, Ziru-Neem, Kehluk-Aa, Weetsa | Shut to outsiders | The one door the city keeps from a stranger: Expert lock, a tender always inside. The communion deed is unchanged (the stolen clutch is laid in the egg-pool at the Hist); when it is done the tenders give the player the key, and a reward waits inside | `EG6DAVGQNSVG5MV8C1MVHD9DPA` | `WWK4GDJY7NYS7DR716CP2GD2S4` |
+| 39 | The Trappers' Hut | Shop: snares, feathers, small game | Wahzeel (snare-maker) | 8 to 19 | A hunter's trader | `1S0MPNHKF9D8Z6079E75ED22E5` | `N1X3QZGZD9FMG8TAPZXVBBEKDZ` |
+| 40 | The Egg House | Where gathered eggs are kept warm and watched before they go to the egg-pool at the Hist | Jeenaxi, Kehluk-Aa | Shut to outsiders | The one door the city keeps from a stranger: Expert lock, a tender always inside. The communion deed is unchanged (the stolen clutch is laid in the egg-pool at the Hist); when it is done the tenders give the player the key, and a reward waits inside | `EG6DAVGQNSVG5MV8C1MVHD9DPA` | `WWK4GDJY7NYS7DR716CP2GD2S4` |
 | 42 | The Causeway Watch | The levy's post on the causeway | One of the day watch and one of the night watch, in turn (the two whose present posts lie nearest) | All hours | A guard post, never locked; weapon racks; who may pass and on whose word, written on the wall | `60BWMK5FVCW8NSWAFMV341TESB` | `RPOUTCAUSEWAYWATCH` |
 
 ## The buildings that already work
@@ -130,7 +130,7 @@ water.
 | SG-E1, SG-W1, SG-E2 | the South Gate's street | homes | the first view inside the gate is a street of houses |
 | EC-N1, EC-N2 | the East Causeway's street | homes | the first view off the causeway is a street of houses |
 | the boat house | the east bank of the north-west water | an open hide canopy over a hauled-up boat, with nets and a basket | the fishers need a place at that water; Jeelixus and Taxeel-Wan work there by day |
-| the fish-drying racks | beside the Smokehouse (17), at the south-west water | open racks of fish and the gutter's basket | the smoker's fish dry beside his smokehouse; Hazeeka and Xeeko-Dul work there by day |
+| the fish-drying racks | beside the Smokehouse (17), at the south-west water | open racks of fish and the gutter's basket | the smoker's fish dry beside his smokehouse; Xeeko-Dul works there by day |
 
 Each gate home's household is grown brothers and sisters of one crowded house (six to a house before), so no
 partner, head or youngest leaves, nobody is added to the city, and each house they leave keeps four or five.

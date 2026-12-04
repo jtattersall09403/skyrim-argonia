@@ -207,8 +207,9 @@ Place the palette's piece; the name comes with it.
 - *Embroidered banner*: Incaendo's cross-stitch banners, unmarked: a Nordic or Imperial hall's colours. Not
   Argonian cloth: only a foreign-run hall hangs one.
 
-What a piece means is part of the call. Bread and mead are not an Argonian table, so the tankard-and-loaf inn board
-reads as a foreign inn; an Argonian marker is the disc or a hide or reed banner; Imperial and Nordic timber places
+What a piece means is part of the call. The tankard-and-loaf inn board is the one sign a player reads at once as an
+inn, so an inn or eating house hangs it, its disc beside it if wanted; an Argonian marker is the disc or a hide or
+reed banner; Imperial and Nordic timber places
 take boards; a Dunmer hall takes cloth banners. A foreign-run shop in a marsh town may rightly hang its own foreign
 sign. A board lettered in English, or naming one Skyrim inn, reads as Skyrim and is passed over.
 
@@ -242,9 +243,10 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   heading out from the wall (0 north, 90 east). It reads the real triangles of the post or wall and writes every
   piece of the hanging as rows named `<place>.SIGN<T><PART>`:
   - `disc`: the woven disc hangs from a short beam let 3 cm into the post. Two discs hang back to back, 12 cm under
-    the beam's outer end, on two ties, with a bone chime under the inner end. The faces look across the street.
+    the beam's outer end, on two ties, with a bone chime under the inner end. The beam reaches out from the
+    building toward the street, and the faces look along it, to the walkers coming either way.
   - `banner`: a trade banner hangs as a blade sign, its top on a rod tied under the same beam. It is turned
-    upright and its face looks across the street.
+    upright and its face looks along the street.
   - `flat`: a faction banner or a hanging is turned upright and laid on a wall, its back on the wall's face and its
     top at z. With `--rod` it hangs from a rod let into the wall or into a post's front face, its top on the rod's
     middle at z, its back on the rod's front, and two ties go over the rod at its top corners. A trade banner hung this
@@ -253,9 +255,19 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   - `walldisc`: the woven disc is laid flat on a wall or a post, its painted face out and its picture upright, its
     centre at z (about 1.6 m up), 71 cm across by default. Use it under a low eave, beside the door the walk comes to.
   To find `--at`, cast along the wall's outward line beside the door, off the door's line and the walk.
-- A sign hangs where a walker sees it from the way in, by Hang on a wall (Lights, above), and is looked at from the
-  street at eye level. Every shop and hall carries, beside its sign, one thing of its trade at its door (a net on a
-  rack, a hide on a frame, jars on a bench).
+- A sign on its own post (a board sign's post and arm) stands beside the door with its upright by the building
+  and its arm projecting out toward the street, the board hanging from the arm's outer end, its face square to the
+  building's wall so a walker along the street sees it. It is held at its own scale: a board sign is the size of Skyrim's (the Bannered Mare's board,
+  75 by 100 units, scale 1), never scaled up to read farther.
+- A sign is judged as a walker meets it, in three steps, in this order. The view: stand on the street's centre line
+  20 m off, where a walker first has the door in sight, and clear what stands on the line between (a lamp post
+  moved aside, a world tree cleared as a clear row). The place: the sign as the game hangs it (above), with nothing
+  in front of it and a lamp whose light falls on the face the walker sees, its lantern beside the board, never in
+  front. The size: the held piece's own scale, measured against Skyrim's sign at the same distance. At 20 m a sign
+  reads as a sign at a door; its picture reads as the walker comes closer.
+- Every shop and hall carries, beside its sign, the largest true thing of its trade at its door, judged the same way
+  (a rack of smoked fish, nets on their frame, a hide on its frame, a pot rack or kiln, a nest mound, a boat drawn
+  up): a small thing (a pot, an egg basket, a jar) does not say a trade from the street.
 - A hung sign's model is a fixed body: a model with loose physics is dropped by the game at cell load and lies on the
   ground. Choose a fixed piece, and see it hanging in the game on the walk (`place-walk`).
 

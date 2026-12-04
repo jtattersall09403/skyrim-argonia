@@ -1,0 +1,249 @@
+{
+ "save_id": "agent-20261204T115025",
+ "place_id": "helstrom",
+ "name": "helstrom (#118): the gate mouth and the view past it: the west brazier off the line to the gate banner (F018); a striped stall of the empty outdoor square moved to the Hist Road's bend 20 m inside the South Gate, its browse spot with it, so the town shows ahead of a walker (F024)",
+ "at": "2026-12-04T11:50:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATEBRAZIERW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76360.1,
+     54372.5,
+     163.494
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.6,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76490.1,
+     54352.5,
+     163.494
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.6,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T11:50:25Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK222SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -69968.0,
+     51786.0,
+     186.119
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -8.0,
+     "foot": [
+      -124.5,
+      -118.5,
+      122.8,
+      121.7
+     ]
+    }
+   },
+   "after": {
+    "pos": [
+     -76620.0,
+     57180.0,
+     186.119
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -8.0,
+     "foot": [
+      -124.5,
+      -118.5,
+      122.8,
+      121.7
+     ]
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T11:50:25Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.IDLEBROWSE07",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -69985.8,
+     51899.6,
+     199.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.98578
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76637.8,
+     57293.6,
+     199.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.98578
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T11:50:25Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.IDLEBROWSE07",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76637.8,
+     57293.6,
+     199.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.98578
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76637.8,
+     57293.6,
+     299.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.98578
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T11:50:25Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK222SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76620.0,
+     57180.0,
+     186.119
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -8.0,
+     "foot": [
+      -124.5,
+      -118.5,
+      122.8,
+      121.7
+     ]
+    }
+   },
+   "after": {
+    "pos": [
+     -76620.0,
+     57180.0,
+     211.119
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 17.0,
+     "foot": [
+      -124.5,
+      -118.5,
+      122.8,
+      121.7
+     ]
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T11:50:25Z"
+  }
+ ]
+}

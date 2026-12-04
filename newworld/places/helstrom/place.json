@@ -1495,7 +1495,7 @@
       74177.5
      ]
     },
-    "why": "the door of Wahzeel's and Nuxeeka's house on the East Causeway's street, on its building's own doorway, into its own room (#118)",
+    "why": "the door of Wahzeel's house on the East Causeway's street, on its building's own doorway, into its own room (#118)",
     "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
@@ -2463,14 +2463,6 @@
      "helstrom.939TGA7D434N73PAHA7G9TX4Y5"
     ],
     "why": "the bench stands on the shore under the dockside bridge where the source set its bench; swapped like for like for a rustic bench, it sits below the deck, which passes well over a seated head"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "01ArgonianHouseinside.13/King of the Murkmire.esp:1C1D6C",
-     "helstrom.LOOK536SWAP"
-    ],
-    "why": "the source's woven rug lies under the bed, which is set on it as a bed is set on a rug; the rug is a floor covering, nothing a sleeper stands inside"
    },
    {
     "check": "overlap",
@@ -3634,6 +3626,14 @@
      "CarversHall/King of the Murkmire.esp:768312"
     ],
     "why": "a carved mask laid on the carvers' bench, its curved back resting in the bench top as a mask lies on wood; measured on the bench surface (the room agent, 2026-12-04)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK754PLACE",
+     "helstrom.LOOK150PLACE"
+    ],
+    "why": "the watchmen's chest stands on the ground among the lookout's poles, under its lowest deck, as a store is kept under a raised watchtower; the poles stand round it, none through it"
    }
   ],
   "accepted_faults": [
@@ -4479,7 +4479,20 @@
   "agent-20261204T023413",
   "agent-20261204T023948",
   "agent-20261204T025726",
-  "agent-20261204T070113"
+  "agent-20261204T060643",
+  "agent-20261204T070113",
+  "agent-20261204T074137",
+  "agent-20261204T075855",
+  "agent-20261204T112414",
+  "agent-20261204T115025",
+  "agent-20261204T120840",
+  "agent-20261204T122952",
+  "agent-20261204T123251",
+  "agent-20261204T123259",
+  "agent-20261204T124908",
+  "agent-20261204T150351",
+  "agent-20261204T150834",
+  "agent-20261204T151451"
  ],
  "wholesale": {
   "offset": 180.0,

@@ -179,10 +179,12 @@ MUD_DWELLING = f"{PLUGIN}:000A26"
 STATICS[MUD_DWELLING] = {"edid": "ArgoniaMudDwelling", "copy": "Black Marsh.esm:1CE8D5", "own": True,
                          "model": "architecture/phitt/stronghold/dwelling.nif", "bounds": [[-295, -295, -128], [295, 295, 229]],
                          "swaps": [["Objekt02:2", 1, TIMBER], ["Objekt02:0", 3, MUD_CRACKED]]}
+# The tower's entrance: its wall in cracked mud, its arch rings in wet mud (one moulded mud arch, never banded
+# blocks that read as cut stone).
 STATICS[MUD_TOWER_ENTRANCE] = {"edid": "ArgoniaMudDomeTowerEntrance", "copy": "Black Marsh.esm:1CE8D9", "own": True,
                                "model": "architecture/phitt/velothi/extentrance.nif",
                                "bounds": [[-262, -351, -233], [262, 350, 221]],
-                               "swaps": [["Objekt01:2", 0, TIMBER], ["Objekt01:1", 1, TIMBER],
+                               "swaps": [["Objekt01:2", 0, MUD_WET], ["Objekt01:1", 1, MUD_WET],
                                          ["Objekt01:0", 2, MUD_CRACKED]]}
 # The small stronghold entrance that goes with the dwelling: walls in cracked mud, its trim in timber.
 MUD_DWELLING_ENTRANCE = f"{PLUGIN}:000A27"
@@ -191,6 +193,13 @@ STATICS[MUD_DWELLING_ENTRANCE] = {"edid": "ArgoniaMudDwellingEntrance", "copy": 
                                   "bounds": [[-176, -207, -128], [142, 207, 169]],
                                   "swaps": [["Objekt01:4", 0, TIMBER], ["Objekt01:3", 1, MUD_CRACKED],
                                             ["Objekt01:0", 4, MUD_CRACKED]]}
+# The large stronghold dome: its stone wall and plain wall in cracked mud, its moulding and trim in timber; posts and
+# ragged roof keep their own.
+MUD_DOME = f"{PLUGIN}:000A28"
+STATICS[MUD_DOME] = {"edid": "ArgoniaMudDome", "copy": "Black Marsh.esm:1CE8FC", "own": True,
+                     "model": "architecture/phitt/stronghold/dome.nif", "bounds": [[-640, -640, -256], [640, 640, 328]],
+                     "swaps": [["Objekt01:4", 2, TIMBER], ["Objekt01:3", 3, MUD_CRACKED], ["Objekt01:2", 4, MUD_CRACKED],
+                               ["Objekt01:1", 5, TIMBER]]}
 REPLACES = {s["copy"]: k for k, s in STATICS.items() if not s.get("own")}
 
 

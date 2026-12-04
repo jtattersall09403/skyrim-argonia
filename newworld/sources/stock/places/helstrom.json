@@ -1802,24 +1802,6 @@
    "why": "Sleeps-Last: innkeeper, keeper of the boatmen's lodge, W3 Modest"
   },
   {
-   "person": "helstrom.93DEY86JNKQHJMDD6XG2CEMEY6",
-   "items": [
-    {
-     "item": "King of the Murkmire.esp:08666B",
-     "count": 1,
-     "worn": true,
-     "why": "egg-gatherer: Purple Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 22,
-     "why": "carried gold, 8-25 for W3 Modest",
-     "worn": false
-    }
-   ],
-   "why": "Weetsa: resident, egg-gatherer, W3 Modest"
-  },
-  {
    "person": "helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA",
    "items": [
     {
@@ -2388,42 +2370,6 @@
     }
    ],
    "why": "Never-Writes-Twice: resident, officer of the Toh-Reel-Ka over Nesh-Deeka, known in the city as a raft-pilot, W3 Modest"
-  },
-  {
-   "person": "helstrom.K3KEW6JNDH6HQTS3EANF71X664",
-   "items": [
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
-     "count": 1,
-     "worn": true,
-     "why": "feather-trapper: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
-    },
-    {
-     "item": "King of the Murkmire.esp:098ECB",
-     "count": 1,
-     "why": "a Saxhleel bow of marsh wood for taking birds for their feathers (kit hunter)",
-     "worn": true
-    },
-    {
-     "item": "Skyrim.esm:01397D",
-     "count": 12,
-     "why": "arrows fletched in the city (feathers are made here)",
-     "worn": false
-    },
-    {
-     "item": "PrvtI_ArgonianWeapons.esp:00082D",
-     "count": 1,
-     "why": "a bone knife for skinning and plucking (kit hunter)",
-     "worn": false
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 3,
-     "why": "carried gold, 2-10 for W2 Poor",
-     "worn": false
-    }
-   ],
-   "why": "Nuxeeka: resident, feather-trapper, W2 Poor"
   },
   {
    "person": "helstrom.K4PGMQRCH4TMQD9YTKRX4889CV",
@@ -3056,24 +3002,6 @@
    "why": "Kehluk-Aa: resident, egg-gatherer, W3; best tier T2 (a trade with no blade: gold and what is worn only)"
   },
   {
-   "person": "helstrom.6DGNFKKQKGPJ1PA3BFWH23PD0W",
-   "items": [
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
-     "count": 1,
-     "worn": true,
-     "why": "egg-tender: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 6,
-     "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
-    }
-   ],
-   "why": "Ziru-Neem: resident, egg-tender, W2; best tier T1 (a trade with no blade: gold and what is worn only)"
-  },
-  {
    "person": "helstrom.74BRDR7G71970VP71SNFA60T7F",
    "items": [
     {
@@ -3354,30 +3282,6 @@
     }
    ],
    "why": "Meesha-Rul: resident, egg-carrier at the market, W3; best tier T2 (a trade with no blade: gold and what is worn only)"
-  },
-  {
-   "person": "helstrom.GXND23X5N514GARXRSWJ4Y7QJ5",
-   "items": [
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
-     "count": 1,
-     "worn": true,
-     "why": "trodh fisher: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
-    },
-    {
-     "item": "King of the Murkmire.esp:57AA3C",
-     "count": 1,
-     "worn": true,
-     "why": "a Saxhleel fishing knife of knapped flint, for gutting and cutting cord (kit fisher)"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 9,
-     "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
-    }
-   ],
-   "why": "Hazeeka: resident, trodh fisher, W2; best tier T1 (tool chosen from the trade)"
   },
   {
    "person": "helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA",
@@ -3750,42 +3654,6 @@
     }
    ],
    "why": "Hameel-Jo: resident, raft-builder, W3; best tier T2 (tool chosen from the trade)"
-  },
-  {
-   "person": "helstrom.V5FJWXX6RQPHXWZFAD2SAD3DFP",
-   "items": [
-    {
-     "item": "King of the Murkmire.esp:086670",
-     "count": 1,
-     "worn": true,
-     "why": "tanner: Grey Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
-    },
-    {
-     "item": "PrvtI_ArgonianWeapons.esp:00082D",
-     "count": 1,
-     "worn": true,
-     "why": "a bone scraping knife for hides (kit tanner)"
-    },
-    {
-     "item": "Skyrim.esm:03B97C",
-     "count": 1,
-     "worn": true,
-     "why": "modest: worn jewellery"
-    },
-    {
-     "item": "Skyrim.esm:0800E4",
-     "count": 4,
-     "worn": false,
-     "why": "straps cut from the household's leather for her partner's trade"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 25,
-     "worn": false,
-     "why": "carried gold, 8-25 for W3 Modest"
-    }
-   ],
-   "why": "Naseeta-Bo: resident, tanner, W3; best tier T2 (tool chosen from the trade)"
   },
   {
    "person": "helstrom.V5Y1EKPHX5PAP9G9GECDA0AHFT",

@@ -1,0 +1,2797 @@
+{
+ "save_id": "agent-20261204T075855",
+ "place_id": "helstrom",
+ "name": "the Stew Pot's signpost turned: its upright by the porch and its arm out over the street's edge; every stone dome, dwelling and entrance in built mud",
+ "at": "2026-12-04T07:58:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.3ZJ0R885CBM96JY062KHB9NTEF",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -87058.418,
+     72936.469,
+     297.072
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -87058.418,
+     72936.469,
+     297.072
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.6S0M50ADSQBDQX7WQTQKMZK04E",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -85567.76,
+     70063.2,
+     565.89
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": " (the Balm House shrunk whole to the city's house size, #118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -85567.76,
+     70063.2,
+     565.89
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.713XQEVVA8M154AWXMWBQNKBC4",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -85902.182,
+     63627.524,
+     229.059
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -85902.182,
+     63627.524,
+     229.059
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.925JEW6YPFZD80MAYWMV4TBPDE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -85839.348,
+     60593.458,
+     125.754
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -85839.348,
+     60593.458,
+     125.754
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.D8X0PWVN07P1D63QGTZ1C7CRMH",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -73726.347,
+     64026.112,
+     290.206
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -73726.347,
+     64026.112,
+     290.206
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.EPA534PDQ746FHV8GMGZTVM6Y2",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -77546.884,
+     58062.274,
+     324.547
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -77546.884,
+     58062.274,
+     324.547
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.EYAC7B8V8V60QZF5MSE1T8J1Z2",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -74210.365,
+     62777.302,
+     294.388
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -74210.365,
+     62777.302,
+     294.388
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.J9NA4TCSVNN726FAZQ1YXBDNAD",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -83605.851,
+     63397.434,
+     145.511
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -83605.851,
+     63397.434,
+     145.511
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N87NY0E4YS74BKPDPCXF6RYJTE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -87070.384,
+     78658.826,
+     106.419
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -87070.384,
+     78658.826,
+     106.419
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RFA5TE8A7G768W0NWGXS1H393F",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -82766.234,
+     73648.138,
+     279.694
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -82766.234,
+     73648.138,
+     279.694
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VJ6D4MX3A5K7PP69JR9Y7SRR5E",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D5",
+    "pos": [
+     -84275.763,
+     58501.202,
+     251.126
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A26",
+    "pos": [
+     -84275.763,
+     58501.202,
+     251.126
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D5"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1DS24VHR6937KRA5D95E3XFHTB",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -86835.932,
+     73079.826,
+     301.43
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -86835.932,
+     73079.826,
+     301.43
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -90022.86,
+     74638.212,
+     284.174
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -90022.86,
+     74638.212,
+     284.174
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5JNKD6HMXK9XW2R38QV1RJQ9N2",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -73949.283,
+     64168.764,
+     294.564
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -73949.283,
+     64168.764,
+     294.564
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.74HBCHK593YJEXTHC8W0RM2RFR",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -85638.56,
+     63651.11,
+     233.422
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -85638.56,
+     63651.11,
+     233.422
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 15,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -83342.23,
+     63421.02,
+     149.875
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -83342.23,
+     63421.02,
+     149.875
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.BBZ9QX0W54HFA1AXW56PF38YJT",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -85527.532,
+     76892.251,
+     299.27
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -85527.532,
+     76892.251,
+     299.27
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 17,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.C5WWYN4F2Z79097WNBZABE3EVP",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -77406.063,
+     56288.093,
+     374.159
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -77406.063,
+     56288.093,
+     374.159
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 18,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.DQCCBF05D73YG7H9J32W1RXP3C",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -85520.716,
+     72272.832,
+     261.635
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -85520.716,
+     72272.832,
+     261.635
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 19,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -87107.328,
+     78396.741,
+     110.782
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -87107.328,
+     78396.741,
+     110.782
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 20,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -76072.17,
+     76810.58,
+     236.834
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -76072.17,
+     76810.58,
+     236.834
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 21,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -86103.9,
+     60585.3,
+     130.118
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -86103.9,
+     60585.3,
+     130.118
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 22,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GAHGA55A8A818SRSA8G351BX69",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -71476.666,
+     68648.266,
+     235.153
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -71476.666,
+     68648.266,
+     235.153
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 23,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LEVYENTRANCE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -68959.88,
+     58506.1,
+     222.47
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -68959.88,
+     58506.1,
+     222.47
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK791PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -85345.58,
+     70206.56,
+     570.6
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Balm House (building 25): the entrance a dwelling of the city has, set where the city's small houses set it, so the house has a doorway (the Balm House shrunk whole to the city's house size, #118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -85345.58,
+     70206.56,
+     570.6
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 25,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.QG6MPQM3Z6Q1R47VVM8CBMXD10",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -74466.658,
+     62843.375,
+     298.752
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -74466.658,
+     62843.375,
+     298.752
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 26,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -84012.142,
+     58524.793,
+     255.484
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -84012.142,
+     58524.793,
+     255.484
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 27,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SMITHYENTRANCE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -65663.88,
+     56798.1,
+     159.34
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Market Smithy: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -65663.88,
+     56798.1,
+     159.34
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 28,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.W2F6APG3NXX4P82FV76190HCYA",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -83006.732,
+     73537.622,
+     284.057
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -83006.732,
+     73537.622,
+     284.057
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 29,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WARDENSENTRANCE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -65728.58,
+     54700.1,
+     224.97
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -65728.58,
+     54700.1,
+     224.97
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 30,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Y104RDFNPZM7Z44FZ790ASBSAY",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -82823.45,
+     70525.18,
+     218.9
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -82823.45,
+     70525.18,
+     218.9
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 31,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D6",
+    "pos": [
+     -77283.262,
+     58085.86,
+     328.905
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -77283.262,
+     58085.86,
+     328.905
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D6"
+   },
+   "n": 32,
+   "stroke": 2,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.0J5VRY1GTCEFD5DXGXN1FMP5WM",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D8",
+    "pos": [
+     -84724.781,
+     56079.414,
+     353.236
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A22",
+    "pos": [
+     -84724.781,
+     56079.414,
+     353.236
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D8"
+   },
+   "n": 33,
+   "stroke": 3,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2XKEN1M2M7W8WYCGBKNQPPFD0R",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D8",
+    "pos": [
+     -83214.593,
+     68064.46,
+     703.924
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A22",
+    "pos": [
+     -83214.593,
+     68064.46,
+     703.924
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D8"
+   },
+   "n": 34,
+   "stroke": 3,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.629VJPNRKGY700ZMPWA023W23D",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D8",
+    "pos": [
+     -79561.863,
+     70825.914,
+     303.868
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A22",
+    "pos": [
+     -79561.863,
+     70825.914,
+     303.868
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D8"
+   },
+   "n": 35,
+   "stroke": 3,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.68RG4SGJGWD8VZ23NC7V2BNSDV",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D8",
+    "pos": [
+     -79768.656,
+     73745.216,
+     314.01
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A22",
+    "pos": [
+     -79768.656,
+     73745.216,
+     314.01
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D8"
+   },
+   "n": 36,
+   "stroke": 3,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.6Z5VRP676N2JKDQ2SHP8W67E51",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D8",
+    "pos": [
+     -81579.18,
+     61631.078,
+     361.412
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A22",
+    "pos": [
+     -81579.18,
+     61631.078,
+     361.412
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D8"
+   },
+   "n": 37,
+   "stroke": 3,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.8CFQEXA9QAGK942B5KFZM57VZN",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D8",
+    "pos": [
+     -85226.528,
+     65654.36,
+     500.766
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A22",
+    "pos": [
+     -85226.528,
+     65654.36,
+     500.766
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D8"
+   },
+   "n": 38,
+   "stroke": 3,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.COUNCILHOUSE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D8",
+    "pos": [
+     -64367.78,
+     54289.01,
+     270.24
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A22",
+    "pos": [
+     -64367.78,
+     54289.01,
+     270.24
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D8"
+   },
+   "n": 39,
+   "stroke": 3,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TAGP9SMN6XS8JTDJ3BPW3AGAYG",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D8",
+    "pos": [
+     -70470.822,
+     66152.157,
+     463.857
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": " (raised 170 whole with its house: the hill had buried its doorway; building 29, the Root Talk House)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A22",
+    "pos": [
+     -70470.822,
+     66152.157,
+     463.857
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D8"
+   },
+   "n": 40,
+   "stroke": 3,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.W52W1PS50DTK7Z44QCCV5AS31W",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D8",
+    "pos": [
+     -74527.563,
+     69458.016,
+     429.572
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A22",
+    "pos": [
+     -74527.563,
+     69458.016,
+     429.572
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D8"
+   },
+   "n": 41,
+   "stroke": 3,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.AMQA0G6QNRE38ZA62770J1CK24",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -84224.899,
+     56247.099,
+     290.025
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -84224.899,
+     56247.099,
+     290.025
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 42,
+   "stroke": 4,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.COUNCILENTRANCE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -63840.54,
+     54287.12,
+     306.32
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -63840.54,
+     54287.12,
+     306.32
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 43,
+   "stroke": 4,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.COUNCILENTRANCE2",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -64893.63,
+     54250.73,
+     306.32
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -64893.63,
+     54250.73,
+     306.32
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 44,
+   "stroke": 4,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HB02QFEQDTRGVS7ATGK2TN9E4K",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -82687.763,
+     68085.792,
+     636.278
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -82687.763,
+     68085.792,
+     636.278
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 45,
+   "stroke": 4,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KJ4DW42808037NNRSSCCQS2JRW",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -79241.826,
+     73766.548,
+     250.794
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -79241.826,
+     73766.548,
+     250.794
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 46,
+   "stroke": 4,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.QA2WNJT0E0W20EB0W8SHYYE6ND",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -70566.286,
+     66670.685,
+     400.646
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": " (raised 170 whole with its house: the hill had buried its doorway; building 29, the Root Talk House)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -70566.286,
+     66670.685,
+     400.646
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 47,
+   "stroke": 4,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RS1TJTWT05WDJC8V1G4MPRJRE5",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -79761.696,
+     70338.0,
+     339.948
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -79761.696,
+     70338.0,
+     339.948
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 48,
+   "stroke": 4,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -85008.73,
+     64985.32,
+     632.886
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -85008.73,
+     64985.32,
+     632.886
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 49,
+   "stroke": 4,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -81761.386,
+     62125.843,
+     298.196
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -81761.386,
+     62125.843,
+     298.196
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 50,
+   "stroke": 4,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZKG0JC4H0WD76MF1Z234H4BA3B",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8D9",
+    "pos": [
+     -74901.633,
+     69086.444,
+     366.355
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A23",
+    "pos": [
+     -74901.633,
+     69086.444,
+     366.355
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dome house's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8D9"
+   },
+   "n": 51,
+   "stroke": 4,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.0X1PGJ61Y1T09C4KGRS1KPEKVQ",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -73935.691,
+     65725.418,
+     286.011
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -73935.691,
+     65725.418,
+     286.011
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 52,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1S0MPNHKF9D8Z6079E75ED22E5",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -74667.051,
+     75174.273,
+     216.162
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": " (raised 95: its sill stood under the bank; building 39, the Trappers' Hut)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -74667.051,
+     75174.273,
+     216.162
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 53,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2ZE9BXJJ9BWGZ09JSQWSZKM8Z9",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -70461.184,
+     49176.596,
+     218.147
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -70461.184,
+     49176.596,
+     218.147
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 54,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.379Y3AN2G3QZSNW067WQBXNG9E",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -70732.489,
+     55235.086,
+     220.118
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -70732.489,
+     55235.086,
+     220.118
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 55,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.4SFCW5B57BP7Y9VZZ4WAEETBBF",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -73492.322,
+     52794.793,
+     205.809
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -73492.322,
+     52794.793,
+     205.809
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 56,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.61BPS95BZW9Q2MM24RT0XCD2YH",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -92895.444,
+     80464.191,
+     439.761
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -92895.444,
+     80464.191,
+     439.761
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 57,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.AH2RNX0DXQER3GJM3FX6R8ZHAZ",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -94591.161,
+     86451.547,
+     461.034
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -94591.161,
+     86451.547,
+     461.034
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 58,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.K39G9B3ZR1WQAPSWBPPPVV9MG8",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -85185.728,
+     82880.726,
+     270.62
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -85185.728,
+     82880.726,
+     270.62
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 59,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N9AK5ZAASET2KN5P4CAFECF1NH",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -83157.742,
+     76926.704,
+     182.814
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -83157.742,
+     76926.704,
+     182.814
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 60,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PMAKGSGHSVK8XQGKD4013GQGY4",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -93815.526,
+     76020.673,
+     427.923
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -93815.526,
+     76020.673,
+     427.923
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 61,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZHQC0GM9R182NGG535M4HWPY90",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1D90E4",
+    "pos": [
+     -68787.12,
+     68050.5,
+     171.174
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -68787.12,
+     68050.5,
+     171.174
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1D90E4"
+   },
+   "n": 62,
+   "stroke": 5,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1DE97C",
+    "pos": [
+     -88691.74,
+     65225.39,
+     280.87
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -88691.74,
+     65225.39,
+     280.87
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1DE97C"
+   },
+   "n": 63,
+   "stroke": 6,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1DE97C",
+    "pos": [
+     -81789.49,
+     58073.19,
+     466.83
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A27",
+    "pos": [
+     -81789.49,
+     58073.19,
+     466.83
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the dwelling's entrance in built mud: the same model with its stone shapes in King of the Murkmire's own cracked mud and its trim in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1DE97C"
+   },
+   "n": 64,
+   "stroke": 6,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.19P2E3MZWDVJZ0TD4Z3808B2CR",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8FC",
+    "pos": [
+     -71430.305,
+     69085.7,
+     323.941
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A28",
+    "pos": [
+     -71430.305,
+     69085.7,
+     323.941
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the large dome house in built mud: the same model with its stone walls in King of the Murkmire's own cracked mud and its moulding in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8FC"
+   },
+   "n": 65,
+   "stroke": 7,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.74Z82C6WE1QR64B7X6N7PYS5D2",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8FC",
+    "pos": [
+     -77767.413,
+     56037.249,
+     119.735
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A28",
+    "pos": [
+     -77767.413,
+     56037.249,
+     119.735
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the large dome house in built mud: the same model with its stone walls in King of the Murkmire's own cracked mud and its moulding in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8FC"
+   },
+   "n": 66,
+   "stroke": 7,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7EZB673NHQKFRBPQSREJ2SGA3Y",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8FC",
+    "pos": [
+     -85808.432,
+     71749.377,
+     350.423
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A28",
+    "pos": [
+     -85808.432,
+     71749.377,
+     350.423
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the large dome house in built mud: the same model with its stone walls in King of the Murkmire's own cracked mud and its moulding in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8FC"
+   },
+   "n": 67,
+   "stroke": 7,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CSC3NFXP3HAVHZ2ZA16D2RS0XT",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8FC",
+    "pos": [
+     -76496.678,
+     76695.289,
+     325.622
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A28",
+    "pos": [
+     -76496.678,
+     76695.289,
+     325.622
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the large dome house in built mud: the same model with its stone walls in King of the Murkmire's own cracked mud and its moulding in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8FC"
+   },
+   "n": 68,
+   "stroke": 7,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GRGXT3RJ29CXQZ8RKCP6GT900V",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8FC",
+    "pos": [
+     -85103.018,
+     77007.542,
+     388.058
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A28",
+    "pos": [
+     -85103.018,
+     77007.542,
+     388.058
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the large dome house in built mud: the same model with its stone walls in King of the Murkmire's own cracked mud and its moulding in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8FC"
+   },
+   "n": 69,
+   "stroke": 7,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LEVYHOUSE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8FC",
+    "pos": [
+     -69556.83,
+     58485.01,
+     311.25
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A28",
+    "pos": [
+     -69556.83,
+     58485.01,
+     311.25
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the large dome house in built mud: the same model with its stone walls in King of the Murkmire's own cracked mud and its moulding in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8FC"
+   },
+   "n": 70,
+   "stroke": 7,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SHQY0QFQCCXXGVY6Q8GWVH81C6",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8FC",
+    "pos": [
+     -90213.09,
+     74241.584,
+     372.962
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A28",
+    "pos": [
+     -90213.09,
+     74241.584,
+     372.962
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the large dome house in built mud: the same model with its stone walls in King of the Murkmire's own cracked mud and its moulding in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8FC"
+   },
+   "n": 71,
+   "stroke": 7,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SMITHYHOUSE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8FC",
+    "pos": [
+     -66260.83,
+     56777.01,
+     248.13
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Market Smithy: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A28",
+    "pos": [
+     -66260.83,
+     56777.01,
+     248.13
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the large dome house in built mud: the same model with its stone walls in King of the Murkmire's own cracked mud and its moulding in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8FC"
+   },
+   "n": 72,
+   "stroke": 7,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WARDENSHOUSE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1CE8FC",
+    "pos": [
+     -66325.53,
+     54679.01,
+     313.76
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A28",
+    "pos": [
+     -66325.53,
+     54679.01,
+     313.76
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the large dome house in built mud: the same model with its stone walls in King of the Murkmire's own cracked mud and its moulding in timber (no stone in Helstrom but the Xanmeer)",
+    "swapped_from": "Black Marsh.esm:1CE8FC"
+   },
+   "n": 73,
+   "stroke": 7,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSTEWPOTINN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82321.6,
+     67930.0,
+     726.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82321.6,
+     67930.0,
+     726.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 74,
+   "stroke": 8,
+   "at": "2026-12-04T07:58:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSTEWPOTINN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82321.6,
+     67930.0,
+     726.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82381.6,
+     67930.0,
+     726.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 75,
+   "stroke": 9,
+   "at": "2026-12-04T07:58:55Z"
+  }
+ ]
+}

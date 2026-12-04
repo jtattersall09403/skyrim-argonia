@@ -112,6 +112,16 @@
    "id": "helstrom.household.01ArgonianHouseinside.17",
    "home_space": "01ArgonianHouseinside.17",
    "name": null
+  },
+  {
+   "id": "helstrom.household.HR38AjumTeelHouse",
+   "home_space": "HR38AjumTeelHouse",
+   "name": null
+  },
+  {
+   "id": "helstrom.household.HR20ZeexaNumHut",
+   "home_space": "HR20ZeexaNumHut",
+   "name": null
   }
  ],
  "people": [
@@ -836,37 +846,6 @@
    "relations": [],
    "age_band_why": "the household's head",
    "age_band": "grown"
-  },
-  {
-   "id": "helstrom.93DEY86JNKQHJMDD6XG2CEMEY6",
-   "name": "Weetsa",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "forest-green",
-   "household": {
-    "id": "helstrom.household.01ArgonianHouseinside.2",
-    "role": "grown child"
-   },
-   "role": "resident",
-   "trade": "egg-gatherer",
-   "wealth": "W3",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "She gathers marsh-bird eggs in the forest around the city for the household's stall. She goes out at first light and is back before the market opens.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:helstrom/economy",
-      "region:murkwood"
-     ]
-    }
-   ],
-   "relations": [],
-   "age_band_why": "a grown child of the household",
-   "age_band": "young"
   },
   {
    "id": "helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA",
@@ -1670,37 +1649,6 @@
    "age_band": "old"
   },
   {
-   "id": "helstrom.K3KEW6JNDH6HQTS3EANF71X664",
-   "name": "Nuxeeka",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "forest-green",
-   "household": {
-    "id": "helstrom.household.01ArgonianHouseinside.6",
-    "role": "grown child"
-   },
-   "role": "resident",
-   "trade": "feather-trapper",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "She traps fellrunners in Murkwood for their feathers and sells them to the stalls at the market.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "story/lore/regions/middle-argonia.md",
-      "place_note:helstrom/economy"
-     ]
-    }
-   ],
-   "relations": [],
-   "age_band_why": "a grown child of the household",
-   "age_band": "young"
-  },
-  {
    "id": "helstrom.K4PGMQRCH4TMQD9YTKRX4889CV",
    "name": "Uxal-Dee",
    "sex": "male",
@@ -1800,8 +1748,8 @@
    "race": "ArgonianRace",
    "culture_id": "forest-green",
    "household": {
-    "id": "helstrom.household.01ArgonianHouseinside.4",
-    "role": "grown child"
+    "id": "helstrom.household.HR38AjumTeelHouse",
+    "role": "head"
    },
    "role": "resident",
    "trade": "maker of fleshfly emollient and scale balm",
@@ -2065,8 +2013,8 @@
    "race": "ArgonianRace",
    "culture_id": "forest-green",
    "household": {
-    "id": "helstrom.household.01ArgonianHouseinside.5",
-    "role": "elder"
+    "id": "helstrom.household.HR20ZeexaNumHut",
+    "role": "head"
    },
    "role": "resident",
    "trade": "frog-catcher",
@@ -2413,10 +2361,6 @@
    ],
    "relations": [
     {
-     "to": "helstrom.GXND23X5N514GARXRSWJ4Y7QJ5",
-     "kind": "parent-of"
-    },
-    {
      "to": "helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA",
      "kind": "parent-of"
     },
@@ -2499,58 +2443,6 @@
    ],
    "age_band_why": "a grandparent (a parent of a parent)",
    "age_band": "old"
-  },
-  {
-   "id": "helstrom.GXND23X5N514GARXRSWJ4Y7QJ5",
-   "name": "Hazeeka",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "forest-green",
-   "household": {
-    "id": "helstrom.household.01ArgonianHouseinside.10",
-    "role": "grown child"
-   },
-   "role": "resident",
-   "trade": "trodh fisher",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "She fishes the slow backwaters for trodh with her father and keeps the best of each catch for her mother's table.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:helstrom/economy",
-      "story/lore/regions/middle-argonia.md"
-     ]
-    },
-    {
-     "aspect": "relationships",
-     "text": "Hazeeka lets Xeeko-Dul mend her nets, and she laughs at how slowly he does it.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:helstrom/idea"
-     ]
-    },
-    {
-     "aspect": "news",
-     "text": "The trodh are running thick in the river fork, and every fisher in the city is out after them.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:helstrom/idea"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "helstrom.VT71KAR18C85YJV38BTMS9WE2X",
-     "kind": "friend-of"
-    }
-   ],
-   "age_band_why": "a grown child of the household",
-   "age_band": "young"
   },
   {
    "id": "helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA",
@@ -3178,42 +3070,6 @@
    ],
    "age_band_why": "the household's partner",
    "age_band": "grown"
-  },
-  {
-   "id": "helstrom.6DGNFKKQKGPJ1PA3BFWH23PD0W",
-   "name": "Ziru-Neem",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "forest-green",
-   "household": {
-    "id": "helstrom.household.01ArgonianHouseinside.13",
-    "role": "elder"
-   },
-   "role": "resident",
-   "trade": "egg-tender",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "Kehluk-Aa's mother, she minds the eggs the household sets aside to hatch, and she hums to them when the house is quiet.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:helstrom/economy",
-      "story/lore/regions/middle-argonia.md"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ",
-     "kind": "parent-of"
-    }
-   ],
-   "age_band_why": "a grandparent (a parent of a parent)",
-   "age_band": "old"
   },
   {
    "id": "helstrom.C96468PJHSE2DMV1HV8BR6P8D1",
@@ -3852,42 +3708,6 @@
     }
    ],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
-  },
-  {
-   "id": "helstrom.V5FJWXX6RQPHXWZFAD2SAD3DFP",
-   "name": "Naseeta-Bo",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "forest-green",
-   "household": {
-    "id": "helstrom.household.01ArgonianHouseinside.16",
-    "role": "partner"
-   },
-   "role": "resident",
-   "trade": "tanner",
-   "wealth": "W3",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "Xaleet-Ur's partner, she tans his cured hides and sells the leather in strips to those who make straps and sheaths.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:helstrom/economy",
-      "story/lore/topics/material-culture.md"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ",
-     "kind": "partner-of"
-    }
-   ],
-   "age_band_why": "the household's partner",
    "age_band": "grown"
   },
   {

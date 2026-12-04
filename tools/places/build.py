@@ -2241,14 +2241,25 @@ def collision_objects(refs: list[dict]):
 def place_collide(rows: list[dict]):
     """`placed.collide` of a place's refs, outdoors or in a room: a place's mod meshes and bases are found by the new
     world's mod order (a room copied from a mod is meshed from its own pieces' collision, never from the few vanilla
-    ones alone)."""
+    ones alone). Our own bases (ArgoniaOwn.esp, built with the places, never in the game's data) are meshed from their
+    own models' collision, as the source pieces they copy are."""
     from tools.navmesh import meshes, placed
     from tools.navmesh.__main__ import game_data
     was, meshes.PROFILE = meshes.PROFILE, "NewWorld"
     try:
-        return placed.collide(rows, game_data(), {})
+        return placed.collide(rows, game_data(), own_collision_models())
     finally:
         meshes.PROFILE = was
+
+
+def own_collision_models() -> dict[str, str]:
+    """Our own bases' models by the collide rows' base key (`<local:06X>:ArgoniaOwn.esp`)."""
+    from tools.places import own_bases
+    out = {}
+    for b in own_bases.own_rows():
+        f, local = split_key(b["key"])
+        out[f"{local:06X}:{f}"] = b["model"]
+    return out
 
 
 # ---- one place --------------------------------------------------------------------------------------------------------

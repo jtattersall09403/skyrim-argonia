@@ -1,30 +1,33 @@
 # Helstrom: state (current truth)
 
 - The Root-Folk's capital, BMV Helstrom carried whole, built as a city to docs/design/places/helstrom-city.md (#118).
-  Worktree agent-a27dd905b93ea3da7 on branch lane/helstrom-2 (from origin/main c39dc9828). The room agent
-  (a3b75953a33476be3, lane/helstrom-interiors-2) owns the room files; merge its commits, set its arrivals outside.
-## Done since the 2026-12-04 landing (c39dc9828), on lane/helstrom-2, not yet landed
-- Merged a20ba34b4, ba9968678, 3e1a23b9f: the eleven trade rooms, the Mud Lane homes, the books, the Weavers' mats.
-- Arrivals: the eleven trade rooms; .8 faces 260; .14 at (7700,-3836,5818) faces 160.
-- Ajum-Teel heads HR38 (bed KotM 198CEB), Zeexa-Num heads HR20 (bed RPHR20001); their skill books are owned stock
-  (stock helstrom.json loose: HR20SNEAKBOOK 01B276, HR38ALCHEMYBOOK 01AFC6).
-- room_names: the design's names for 35 rooms (place.json draft.room_names).
-- Chimneys over HR17's and HR39's hearths (HR20 is the world's hollow tree: none).
-- Stew Pot front: Cipactli plank door; inn board 00C3DD under the rod, along the rod; fire, Argonian pot on Spit01
-  and bench on the north side; spur to Market Street.
-- Draft check fast phase: 0 faults (c91fecbcd).
-- Tool fixes (tests): look geom `editor_only` (an EditorMarker-only model neither floats nor is buried);
-  draft geom `load_box` (a trigger-cube door has no wall to open along).
+  Worktree agent-a27dd905b93ea3da7 on branch lane/helstrom-2. The room agent (lane/helstrom-interiors-2) owns the
+  room files; merge its commits, set its arrivals outside.
+## On main (965dd9be5, 2026-12-04)
+- 54 door arrivals turned away from their doors; the Balm House's way out; four banners rehung plumb.
+## On the branch, committed, landing after the populations lane (lead's word)
+- Signs: woven discs at nine shop doors; the Stew Pot's board on its own post (the owner's way). Trade things at the
+  doors: tanning frames (Hide, Trappers), net frame (Net Loft), two big clay urns (Pottery), boat (Raftwrights),
+  totems (Carvers, Singing House), egg basket (Egg House); Weavers and Balm keep their discs.
+- Every stone dome, dwelling and entrance in our built mud; the tower entrance's arch rings in wet mud.
+- The owner's population cut: five residents out (105 people), with beds, stock, promises, ties and lines; the
+  stayers' 13 lines naming them rewritten. Tables refreshed; Atlas and explorer republished (redo after the merge).
+- F018 (brazier off the banner line), F024 (a square's stall moved to the bend inside the South Gate), F006 (a
+  Black Marsh watchtower beside the Causeway Watch) cured; F003 not a fault; F050: nine world trees thinned, the
+  south and Xanmeer gate sight lines pass the approach check.
 ## Checks
-- Last full build + check: at the landing, 19/19 green. No build since: the lead holds builds (out-per-tree fix).
+- Built check at landing 965dd9be5: green. Approach A4: south and Xanmeer pass; east causeway's first view falls
+  inside the Watch entrance's arch (open, F050).
 ## Next
-- When the lead lifts the hold: build + check under job_guard, then place_land; tell the lead and the room agent.
-- Signs pass: every trade readable at 20 m (flush); F050 sightlines (a local clear of the world's trees, Watch kept).
+- On the lead's word: merge main (drop helstrom from the population owed list), refresh, republish the Atlas and
+  explorer, place_land.
+- A first true bench decides which of F012, F013, F014, F031, F047, F048 (old-build stills) are still real.
+- F039 door prompts name the worldspace; the room rows (F041, F044, F049) with the room agent.
 ## Decisions
-- Smokehouse doorstep: a plank step (MurkmirePlankWall01) over the shallows; the terrace is held under the waterline
-  (the rule), since lifting the ground out of the water there would break it.
-- The red lantern 2CTHZ is set down on the ground. Its bound light WZ2W stands under the ground by its source offset.
-  A light that is not shadowed lights through the ground.
-- The Sisei-Xul banner stands for the assembly; the lodge is the moored ship; the outskirts camp stands outside.
+- A sign is judged as a walker meets it: view first, place second, size last (Skyrim's own scale).
+- A sign post: upright by the building, arm out toward the street, the face seen along the street (owner, every place).
+- Workplaces and halls carry the largest true thing of their trade at the door; one try each, else the held sign.
+- A view fault is cured by moving what exists (a stall from the unworked square), never a new building.
+- Sight corridors are thinned, not cleared: only the trees in the line go, low growth stays.
 - The place's true ground is the bundle with land.jsonl applied.
-- Households moved are grown brothers and sisters only (no partner, head or youngest), checked against people.md.
+- End the time log pass before every landing: the landing's own build logs to it while a pass is open.

@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261204T120840",
+ "place_id": "helstrom",
+ "name": "helstrom (#118): the Causeway Watch's lookout, a Black Marsh watchtower of poles with its ladder and decks beside the watch's dome, seen from the causeway (F006)",
+ "at": "2026-12-04T12:08:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK150PLACE",
+    "base": "King of the Murkmire.esp:157338",
+    "kind": "building",
+    "pos": [
+     -66080.0,
+     73300.0,
+     138.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Causeway Watch's lookout: a Black Marsh watchtower of poles beside the watch's dome, its ladder up to a deck over the dome's top, looking down the causeway (F006)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T12:08:40Z"
+  }
+ ]
+}

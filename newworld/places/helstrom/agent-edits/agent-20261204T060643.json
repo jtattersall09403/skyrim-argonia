@@ -1,0 +1,594 @@
+{
+ "save_id": "agent-20261204T060643",
+ "place_id": "helstrom",
+ "name": "signs: each shop's trade mark on the woven disc beside its door under the low eave (Pilgrims' Rest lodge; Offering House, Feather Exchange, Smokehouse, Carvers' Hall, Trappers' Hut trader; Hide House, Weavers' Hall clothier; Balm House sap), the Stew Pot's inn board for the lodge's discs on a beam",
+ "at": "2026-12-04T06:06:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNPILGRIMSDISC",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -77387.02,
+     56449.15,
+     432.9
+    ],
+    "rot": [
+     1.5708,
+     5.3058,
+     3.14159
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Pilgrims' Rest, the lodging hall: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNOFFERINGDISC",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -77191.65,
+     58219.91,
+     387.6
+    ],
+    "rot": [
+     1.5708,
+     4.81711,
+     3.14159
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Offering House, a shop of baskets and offerings: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHIDEDISC",
+    "base": "ArgoniaOwn.esp:00D215",
+    "kind": "clutter",
+    "pos": [
+     -83920.52,
+     58658.81,
+     314.2
+    ],
+    "rot": [
+     1.5708,
+     4.81711,
+     3.14159
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Hide House, tannery and leather shop: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSMOKEDISC",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -86203.41,
+     60457.25,
+     188.0
+    ],
+    "rot": [
+     4.71239,
+     1.51844,
+     0.0
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Smokehouse, the food seller: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCARVERSDISC",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -71366.98,
+     68528.57,
+     293.9
+    ],
+    "rot": [
+     4.71239,
+     0.12217,
+     0.0
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Carvers' Hall, bone needles and charms: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWEAVERSDISC",
+    "base": "ArgoniaOwn.esp:00D215",
+    "kind": "clutter",
+    "pos": [
+     -90086.06,
+     74787.69,
+     342.9
+    ],
+    "rot": [
+     1.5708,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Weavers' Hall, reed mats and dyed cloth: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNTRAPPERSDISC",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -74644.59,
+     75013.96,
+     274.9
+    ],
+    "rot": [
+     4.71239,
+     0.71558,
+     0.0
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Trappers' Hut, snares, feathers, small game: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNFEATHERDISC",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -84104.92,
+     56398.09,
+     277.0
+    ],
+    "rot": [
+     1.5708,
+     5.07891,
+     3.14159
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Feather Exchange, the feather trade's tower: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNBALMDISC",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -85326.3,
+     70367.4,
+     629.3
+    ],
+    "rot": [
+     1.5708,
+     5.3058,
+     3.14159
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Balm House, Ajum-Teel's balms (alchemist): the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSTEWPOTINN",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C3DD",
+    "pos": [
+     -82321.6,
+     67930.0,
+     726.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign: the cook-pot and tankard board, hung by its hook from the rod over the street, so a stranger reads an eating house at 20 m",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D212",
+    "pos": [
+     -82321.6,
+     67930.0,
+     494.647
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign: the lodge's mark on the woven disc, an Argonian eating house's own sign in place of a tankard-and-loaf board",
+    "swapped_from": "ArgoniaOwn.esp:00C3DD"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSTEWPOTINN",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSTEWPOTINN",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "static",
+    "pos": [
+     -82321.6,
+     67930.0,
+     494.647
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign: the lodge's mark on the woven disc, an Argonian eating house's own sign in place of a tankard-and-loaf board",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "ArgoniaOwn.esp:00C3DD"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSTEWPOTROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSTEWPOTROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -82356.0,
+     67930.0,
+     748.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign at its yard's south edge: the eating house's crocodile-hide lodge banner on a cypress pole, its broad face to the street",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -82355.38,
+     67930.0,
+     754.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign: the lodge's mark on two woven discs back to back, hung from a beam let into the sign pole, read from Market Street both ways",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTDISCA",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -82342.23,
+     67975.97,
+     712.75
+    ],
+    "rot": [
+     4.71239,
+     0.0,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign: the lodge's mark on two woven discs back to back, hung from a beam let into the sign pole, read from Market Street both ways",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 13,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTDISCB",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -82342.23,
+     67884.03,
+     712.75
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign: the lodge's mark on two woven discs back to back, hung from a beam let into the sign pole, read from Market Street both ways",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 13,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82357.63,
+     67930.0,
+     750.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign: the lodge's mark on two woven discs back to back, hung from a beam let into the sign pole, read from Market Street both ways",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 13,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82326.83,
+     67930.0,
+     750.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign: the lodge's mark on two woven discs back to back, hung from a beam let into the sign pole, read from Market Street both ways",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 13,
+   "at": "2026-12-04T06:06:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -82382.93,
+     67929.18,
+     737.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign: the lodge's mark on two woven discs back to back, hung from a beam let into the sign pole, read from Market Street both ways",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 13,
+   "at": "2026-12-04T06:06:43Z"
+  }
+ ]
+}

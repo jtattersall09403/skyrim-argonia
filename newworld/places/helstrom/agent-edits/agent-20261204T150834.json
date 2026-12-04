@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T150834",
+ "place_id": "helstrom",
+ "name": "the Causeway Watch's lookout and its chest 90 units east, clear of the watch's dome",
+ "at": "2026-12-04T15:08:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK150PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66080.0,
+     73300.0,
+     138.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65990.0,
+     73300.0,
+     138.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T15:08:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK754PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66092.0,
+     73271.0,
+     138.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10669
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66002.0,
+     73271.0,
+     138.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10669
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T15:08:34Z"
+  }
+ ]
+}

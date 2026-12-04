@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T123251",
+ "place_id": "helstrom",
+ "name": "helstrom (#118): F024, the stall's crates set beside it off the Hist Road",
+ "at": "2026-12-04T12:32:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK818PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76215.0,
+     56540.0,
+     249.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61087
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76445.0,
+     56600.0,
+     249.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61087
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T12:32:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK819PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76160.0,
+     56590.0,
+     241.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76420.0,
+     56630.0,
+     241.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T12:32:51Z"
+  }
+ ]
+}
