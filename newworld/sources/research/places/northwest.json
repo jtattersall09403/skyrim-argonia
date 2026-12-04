@@ -3555,7 +3555,7 @@
    "name": "Karsh-Naal Camp",
    "status": "inhabited",
    "held_by": "Tribeless Naga hired as guards by the Unbound, a sap-takers' cult",
-   "population": 8,
+   "population": 6,
    "footprint_radius_m": 45,
    "siting": "swamp",
    "danger_band_id": "D3",
@@ -3829,8 +3829,8 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "two hired Naga guards at the fire; three more with the quest",
-     "count": 5,
+     "detail": "two hired Naga guards, one at the fire by day and one asleep in the longhouse; one more at the fire with the quest",
+     "count": 3,
      "reward": "treasure"
     },
     {

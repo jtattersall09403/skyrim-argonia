@@ -66,7 +66,7 @@ recordStatus: design
 foundation: Built from main-plot.md §5 quest 4. Starts on any of MN03's complete endings (90, 91, 92), all of which leave
   the player holding the note that names Karsh-Naal Camp; this quest's first stage marks the camp on the map. Sesk is caged
   at the camp's edge (Skyrim's whole cage, bars and door, placed; Novice lock); its key is on Jeeta-Sakka, the guard who stands at the fire
-  with three others, away from the cage. The player picks the cage, lifts the key or kills the guards; opening the cage
+  with one other, away from the cage; a third guard sleeps in the longhouse by day. The player picks the cage, lifts the key or kills the guards; opening the cage
   door (a use hook) moves the quest. Sesk names the Unbound and Cuts-the-Old-Knot, says the sap is for a draught that has
   something to do with "the Eye", and calls the grey paste "the seal". Back in Jal-Veesa Vosh-Leera sends the player to
   the order's handler in Helstrom and pays 100 gold; Weeltul, at the Hist pool, explains the rootworm and its 25-gold fare,
@@ -95,7 +95,7 @@ actionPlan:
   away from the cage at the camp's edge: null
 - skill: One-Handed
   use: fight-people
-  reason: four Naga guards at fixed levels
+  reason: three Naga guards at fixed levels
 - skill: Archery
   use: shoot-from-cover
   reason: the rocks and cypress round the camp
@@ -260,32 +260,6 @@ placements:
     place: tribal-camp-m2-m68
     rule: navmesh
     need: at the fire pit
-  enabled: true
-- ref: npc.mn04.guard-2
-  kind: person
-  base:
-    kind: template_person
-    id: 'new: Naga guard, a bow'
-  name: Naga Guard
-  level: 4
-  hostile: true
-  anchor:
-    place: tribal-camp-m2-m68
-    rule: navmesh
-    need: at the fire pit
-  enabled: true
-- ref: npc.mn04.guard-3
-  kind: person
-  base:
-    kind: template_person
-    id: 'new: Naga guard, a mace'
-  name: Naga Guard
-  level: 4
-  hostile: true
-  anchor:
-    place: tribal-camp-m2-m68
-    rule: navmesh
-    need: by the longhouse door, beside the stacked jars
   enabled: true
 - ref: thing.mn04.sap-stack
   kind: thing
@@ -461,28 +435,28 @@ stages:
     - skill: Sneak
       use: slip-past
       target: the guards at the fire
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), all four guards attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
   - id: pickpocket
     actions:
     - skill: Pickpocket
       use: pickpocket
       target: Jeeta-Sakka
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), all four guards attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
     - skill: Sneak
       use: slip-past
       target: the guards at the fire
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), all four guards attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
   - id: fight
     actions:
     - skill: One-Handed
       use: fight-people
-      target: four Naga guards
+      target: three Naga guards
     - skill: Archery
       use: shoot-from-cover
-      target: four Naga guards
+      target: three Naga guards
     - skill: Destruction
       use: fight-people
-      target: four Naga guards
+      target: three Naga guards
 - id: 15
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.15
@@ -562,7 +536,7 @@ stages:
   information:
     going: Sesk, caged by the Naga, knows where the sap goes and will tell me if I free her.
     next: Open the cage and speak to her.
-    ways: Pick its Novice lock; lift the key from Jeeta-Sakka at the fire; or fight the four guards (or shoot them from the
+    ways: Pick its Novice lock; lift the key from Jeeta-Sakka at the fire; or fight the guards (or shoot them from the
       rocks). The guards stay at the fire, so I can sneak to the cage; if they catch me, they all attack.
     carriers:
     - know: open the cage and hear her
@@ -591,28 +565,28 @@ stages:
     - skill: Sneak
       use: slip-past
       target: the guards at the fire
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), all four guards attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
   - id: pickpocket
     actions:
     - skill: Pickpocket
       use: pickpocket
       target: Jeeta-Sakka
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), all four guards attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
     - skill: Sneak
       use: slip-past
       target: the guards at the fire
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), all four guards attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
   - id: fight
     actions:
     - skill: One-Handed
       use: fight-people
-      target: four Naga guards
+      target: three Naga guards
     - skill: Archery
       use: shoot-from-cover
-      target: four Naga guards
+      target: three Naga guards
     - skill: Destruction
       use: fight-people
-      target: four Naga guards
+      target: three Naga guards
 - id: 30
   place: jal-veesa
   journal: text.journal.mn04.30
@@ -874,7 +848,7 @@ topics:
     trying to leave with her pay. She asks the player to free her: she knows who takes the sap and what it is for, and
     will tell them everything the moment they get her out. The key is on Jeeta-Sakka, the big one at the fire; the lock
     is a poor one; the guards never look this way, but if they catch the player at the cage or in Jeeta-Sakka's pouch,
-    all four will come. Checks: nothing. Does: sets stage 20."
+    both will come. Checks: nothing. Does: sets stage 20."
   new: true
 - id: topic.mn04-sesk-who
   label: Who are you?

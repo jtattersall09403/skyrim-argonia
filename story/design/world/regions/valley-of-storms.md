@@ -92,24 +92,6 @@ The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run fr
 
 It is to be built from Dawnguard Valley01 in Dawnguard.esm (a fort: 653 buildings, 4 interiors, 23 residents, 9 hostile, about 146 m across). The source reads: "Dawnguard Valley01: a fort built in imperial and nordic style with cave, mine, farm pieces. 23 people live there, 9 hostile. 4 interiors. By water." Similar sources: Whiterun Watchtower (fort, 48 buildings, 0 interiors), Cracked Tusk (fort, 254 buildings, 2 interiors) and Forth Isle (fort, 24 buildings, 1 interior). <!-- place_source:fort-willowmoth/0; source_place:dawnguard.marker.dlc1dawnguardmapmarkervalley01; place_source:fort-willowmoth/1; place_source:fort-willowmoth/2; place_source:fort-willowmoth/3 -->
 
-### Karsh-Naal Camp
-
-A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by Tribeless Naga hired as guards by the Unbound, a sap-takers' cult; 8 people live there. It is drafted: its place files are in newworld/places/tribal-camp-m2-m68. <!-- place:tribal-camp-m2-m68 -->
-
-Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for their crews' sap. <!-- place_note:tribal-camp-m2-m68/overview --> A few Naga guards keep the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for anyone who tries to leave the Unbound's work. <!-- place_note:tribal-camp-m2-m68/present --> Tribeless Naga, tall and hard-eyed, who guard for pay and answer to the Unbound; they have no chief of their own. <!-- place_note:tribal-camp-m2-m68/people --> The Naga once lived off the road traffic from Stormhold to Helstrom. When the Unbound came with coin, they took to guarding the sap jars instead. <!-- place_note:tribal-camp-m2-m68/history -->
-
-Hide tents stand on stilt watch towers and round a cook fire, with bone totems beside them. A timber longhouse stands on a knoll above a fire pit, with jars of sap stacked by its wall, a pole of trophies below it and a cage at the camp's far edge. <!-- place_note:tribal-camp-m2-m68/look --> The Unbound pay the guards in coin; jars of Hist sap are stacked by the longhouse until the cult's crews carry them on. <!-- place_note:tribal-camp-m2-m68/economy --> The Naga worship Sithis at a shrine of bones; no Hist tree stands in the camp. <!-- place_note:tribal-camp-m2-m68/faith -->
-
-Built from: Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways by water, with no interior; its dark hide tents, bedrolls, campfire and cook spot make up the Naga camp. Its cypress platforms are the watch towers, a Xanmeer ruin stands in the middle of the camp, and the Naga loot chest stands by the cook fire. The longhouse and its cellar come from Dushnikh Yal (Skyrim). It is the Naga longhouse, where the pay and the stolen goods lie, on a knoll at the camp's east edge, reached by old Xanmeer steps. Reed-Sill Weir keeps only Ree-An-Wo's low cypress decks by its weir, and Ayiin is rebuilt in squared stone; Karsh-Naal uses the whole camp with its watch towers, with bone totems and trophies added. Added to the source: a fire pit before the longhouse, the stacked jars of sap by the longhouse wall, a pole of trophies, Skyrim's long metal cage at the camp's west edge and a covered boat on the creek bank. Still to add: nothing the record promises. <!-- place_note:tribal-camp-m2-m68/source -->
-
-It promises the player: Hostile occupants: two hired Naga guards at the fire; three more with the quest (x5); Lesser treasure: the guards' pay and stolen goods in the longhouse (x2). <!-- place_give:tribal-camp-m2-m68/0; place_give:tribal-camp-m2-m68/1 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. The guards attack strangers on sight, but they are few and keep to the fire, away from the cage at the edge. <!-- place_note:tribal-camp-m2-m68/dangers --> <!-- place_law:tribal-camp-m2-m68; place_danger:tribal-camp-m2-m68 -->
-
-The nearest stop is the boat stop at Stormhold, 700 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m2-m68; road_node:place=tribal-camp-m2-m68 -->
-
-It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Kazmalgur (camp tribal, 30 buildings, 1 interior) and Dushnikh Yal (camp tribal, 257 buildings, 3 interiors). <!-- place_source:tribal-camp-m2-m68/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:tribal-camp-m2-m68/1; place_source:tribal-camp-m2-m68/2; place_source:tribal-camp-m2-m68/3 -->
-
 ### Surkina
 
 A village, about 120 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 8 people live there. It is not built yet. <!-- place:surkina -->
@@ -145,6 +127,24 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Stormhold, 650 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 550 m south-east), Causeway-Head Post (cart road, 610 m north-west), Nuxhal (track, 610 m south-east), Ranvos Landing (track, 940 m south) and Reeka-Veesa (track, 1.2 km south-east). <!-- travel_approach:tenmal; road_node:place=tenmal -->
 
 It is to be built from Stendarr's Outpost in Wyrmstooth.esp (a village: 10 buildings, 1 interior, 6 residents, 0 hostile, about 21 m across). The source reads: "Stendarr's Outpost: a village built in nordic style with farm, fort, mine pieces. 6 people live there, 0 hostile. 1 interiors (Stendarr's Outpost). By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Keeba Hollow (village, 203 buildings, 9 interiors). <!-- place_source:tenmal/0; source_place:wyrmstooth.cluster.stendarr-s-outpost.11.-5; place_source:tenmal/1; place_source:tenmal/2; place_source:tenmal/3 -->
+
+### Karsh-Naal Camp
+
+A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by Tribeless Naga hired as guards by the Unbound, a sap-takers' cult; 6 people live there. It is drafted: its place files are in newworld/places/tribal-camp-m2-m68. <!-- place:tribal-camp-m2-m68 -->
+
+Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for their crews' sap. <!-- place_note:tribal-camp-m2-m68/overview --> A few Naga guards keep the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for anyone who tries to leave the Unbound's work. <!-- place_note:tribal-camp-m2-m68/present --> Tribeless Naga, tall and hard-eyed, who guard for pay and answer to the Unbound; they have no chief of their own. <!-- place_note:tribal-camp-m2-m68/people --> The Naga once lived off the road traffic from Stormhold to Helstrom. When the Unbound came with coin, they took to guarding the sap jars instead. <!-- place_note:tribal-camp-m2-m68/history -->
+
+Hide tents stand on stilt watch towers and round a cook fire, with bone totems beside them. A timber longhouse stands on a knoll above a fire pit, with jars of sap stacked by its wall, a pole of trophies below it and a cage at the camp's far edge. <!-- place_note:tribal-camp-m2-m68/look --> The Unbound pay the guards in coin; jars of Hist sap are stacked by the longhouse until the cult's crews carry them on. <!-- place_note:tribal-camp-m2-m68/economy --> The Naga worship Sithis at a shrine of bones; no Hist tree stands in the camp. <!-- place_note:tribal-camp-m2-m68/faith -->
+
+Built from: Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways by water, with no interior; its dark hide tents, bedrolls, campfire and cook spot make up the Naga camp. Its cypress platforms are the watch towers, a Xanmeer ruin stands in the middle of the camp, and the Naga loot chest stands by the cook fire. The longhouse and its cellar come from Dushnikh Yal (Skyrim). It is the Naga longhouse, where the pay and the stolen goods lie, on a knoll at the camp's east edge, reached by old Xanmeer steps. Reed-Sill Weir keeps only Ree-An-Wo's low cypress decks by its weir, and Ayiin is rebuilt in squared stone; Karsh-Naal uses the whole camp with its watch towers, with bone totems and trophies added. Added to the source: a fire pit before the longhouse, the stacked jars of sap by the longhouse wall, a pole of trophies, Skyrim's long metal cage at the camp's west edge and a covered boat on the creek bank. Still to add: nothing the record promises. <!-- place_note:tribal-camp-m2-m68/source -->
+
+It promises the player: Hostile occupants: two hired Naga guards, one at the fire by day and one asleep in the longhouse; one more at the fire with the quest (x3); Lesser treasure: the guards' pay and stolen goods in the longhouse (x2). <!-- place_give:tribal-camp-m2-m68/0; place_give:tribal-camp-m2-m68/1 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. The guards attack strangers on sight, but they are few and keep to the fire, away from the cage at the edge. <!-- place_note:tribal-camp-m2-m68/dangers --> <!-- place_law:tribal-camp-m2-m68; place_danger:tribal-camp-m2-m68 -->
+
+The nearest stop is the boat stop at Stormhold, 700 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m2-m68; road_node:place=tribal-camp-m2-m68 -->
+
+It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Kazmalgur (camp tribal, 30 buildings, 1 interior) and Dushnikh Yal (camp tribal, 257 buildings, 3 interiors). <!-- place_source:tribal-camp-m2-m68/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:tribal-camp-m2-m68/1; place_source:tribal-camp-m2-m68/2; place_source:tribal-camp-m2-m68/3 -->
 
 ### Tenmal Pits
 
@@ -342,10 +342,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A Dunmer trader's raft held at the gate for a cargo of slaves' shackles nobody will explain; a tower watchman who sees fires in the Morrowind hills and is not believed. <!-- place_note:fort-willowmoth/hooks -->
 
-**Karsh-Naal Camp.**
-
-- A Naga sap-drawer caged at the camp's edge for trying to leave; jars of Hist sap stacked by the longhouse, more than any camp would need. <!-- place_note:tribal-camp-m2-m68/hooks -->
-
 **Surkina.**
 
 - A family on the far mound whose causeway stones were pulled out by someone in the night, so their saltrice cannot reach market; a feud between the Argonian and Dunmer farm-holders over a water-right. <!-- place_note:surkina/hooks -->
@@ -354,6 +350,10 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A pit-boss who has found a vein that hums; a traveller who came by river with a sack of Dres slave-irons and has not left his room since. <!-- place_note:tenmal/hooks -->
 - The name echoes Ten-Maur-Wolk, a Boethiah-worshipping Dunmer settlement after 1E 700 turned slave camp; the villagers do not speak of it. <!-- place_note:tenmal/history -->
+
+**Karsh-Naal Camp.**
+
+- A Naga sap-drawer caged at the camp's edge for trying to leave; jars of Hist sap stacked by the longhouse, more than any camp would need. <!-- place_note:tribal-camp-m2-m68/hooks -->
 
 **Tenmal Pits.**
 

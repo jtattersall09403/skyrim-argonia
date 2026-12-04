@@ -243,7 +243,7 @@ is for, and will tell them once she is out. The lock is a poor one, she says, an
 at the fire. Markers then show the cage and Jeeta-Sakka. The guards are few and stand at the fire, away from the
 cage, so a quiet player can reach it. The player
 picks the cage (Lockpicking, a Novice lock), lifts the key (Sneak and Pickpocket) or kills the guards. A player caught
-at the cage or at Jeeta-Sakka's pouch has all four guards to fight, and the key is then on his body. Sesk talks as soon
+at the cage or at Jeeta-Sakka's pouch has the guards to fight, and the key is then on his body. Sesk talks as soon
 as her cage is open. She names the Unbound's leader, Cuts-the-Old-Knot, an Argonian woman who never stays where her
 crews are. She says the sap is for a draught, and the draught is for something to do with "the Eye". She calls the
 grey paste "the seal" and does not know what is in it. Then Sesk leaves the camp. *Leads on:* back in Jal-Veesa,
