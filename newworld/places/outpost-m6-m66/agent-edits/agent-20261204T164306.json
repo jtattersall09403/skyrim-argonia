@@ -1,0 +1,84 @@
+{
+ "save_id": "agent-20261204T164306",
+ "place_id": "outpost-m6-m66",
+ "name": "F006: the small crate that read as two crates swapped for the native crate with a sack (Black Marsh.esm 0cratesack)",
+ "at": "2026-12-04T16:43:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.XDMPRQ6PSZF6JP4PR9SRQY1W05",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:672FE6",
+    "pos": [
+     -74564.99,
+     141803.68,
+     110.83
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0C2C1E",
+    "pos": [
+     -74564.99,
+     141803.68,
+     113.677
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F006: one weathered crate in place of the model of two crates side by side, which read as a doubled crate",
+    "swapped_from": "King of the Murkmire.esp:672FE6"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T16:43:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.XDMPRQ6PSZF6JP4PR9SRQY1W05",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0C2C1E",
+    "pos": [
+     -74564.99,
+     141803.68,
+     113.677
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F006: one weathered crate in place of the model of two crates side by side, which read as a doubled crate",
+    "swapped_from": "King of the Murkmire.esp:672FE6"
+   },
+   "after": {
+    "base": "Black Marsh.esm:08ABA4",
+    "pos": [
+     -74564.99,
+     141803.68,
+     114.399
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F006: a native crate with a sack on it, in place of the small crate model that reads as two crates side by side",
+    "swapped_from": "King of the Murkmire.esp:672FE6"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T16:43:06Z"
+  }
+ ]
+}
