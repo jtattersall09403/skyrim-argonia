@@ -11,10 +11,10 @@
 #   3. those built once and checked once (python -m tools.places refresh <places>: one write of the plugin); the build
 #      takes the machine-wide heavy lock, so no two place builds ever run at once, from any tree
 #   4. refuse when a place the landing changes still has no current built check, or a stock source names an item
-#      items.json has not measured (stockdb unmeasured: the tables would not load); the consistency stage
-#      (python -m tools.newworld.consistency); red stops
+#      items.json has not measured (stockdb unmeasured: the tables would not load); red stops (cross-place
+#      consistency is the deploy check's, never a landing's: docs/design/gate.md)
 #   5. tooling/lane_land.sh: gate, push, the main tree levelled (the studio serves it), worktree and branch removed
-# Env (tests): PLACE_LAND_STALE, PLACE_LAND_BUILD (with {pid}), PLACE_LAND_UNPROVEN, PLACE_LAND_CONSISTENCY override
+# Env (tests): PLACE_LAND_STALE, PLACE_LAND_BUILD (with {pid}), PLACE_LAND_UNPROVEN override
 # steps 2 to 4.
 set -euo pipefail
 export LANE_LANDING=1   # its gate goes ahead of a lane's rehearsal for the processors (tooling/cpu_turn.py)
@@ -48,9 +48,6 @@ build() {
   fi
   (cd "$wt" && "$PY" -m tools.places refresh "$@")
 }
-consistent() {
-  (cd "$wt" && bash -c "${PLACE_LAND_CONSISTENCY:-$PY -m tools.newworld.consistency --summary}")
-}
 
 # one landing at a time: each builds and checks stale places, then moves them into the main tree's out/
 lock="$HOME/.argonia/state/place-land.lock"
@@ -83,8 +80,7 @@ for round in 1 2 3; do
   fi
   [ $rc -eq 0 ] && { bad=$(unproven) || { echo "$bad" >&2
     die "refused: a place this landing changes has no built check current for the landing tree, or its stock names an unmeasured item; nothing pushed"; }; }
-  [ $rc -eq 0 ] && { consistent || rc=$?; }
-  [ $rc -eq 0 ] || die "refused: a build, check or the consistency stage failed in $wt (round $round); nothing pushed"
+  [ $rc -eq 0 ] || die "refused: a build or check failed in $wt (round $round); nothing pushed; its report: python -m tools.places check <place>"
   [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
     die "refused: the build or check wrote tracked files in $wt; look at them, commit what is right, land again"; }
   if "$here/lane_land.sh" "$wt"; then exit 0; fi
