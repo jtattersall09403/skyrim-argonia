@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261204T005720",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 8: the Owing's work spot beside its bedroll at the hut",
+ "at": "2026-12-04T00:57:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.M0EXWP2X1F3VQ1KXNPX2JMGWZY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85626.9,
+     175984.6,
+     503.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -87590.0,
+     175120.0,
+     515.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T00:57:20Z"
+  }
+ ]
+}

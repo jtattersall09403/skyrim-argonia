@@ -1,0 +1,507 @@
+{
+ "save_id": "agent-20261204T011012",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 8: the elders' hide banner hung upright on its rod at three quarters' scale (the disc's body falls in the game)",
+ "at": "2026-12-04T01:10:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK154PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84330.0,
+     170205.0,
+     462.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    },
+    "why": "the fish-smoker's stall stocked: dried fish, baskets and a net basket on its counters, where one tub with one fish stood (walk 1 F018)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK155PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84330.0,
+     170040.0,
+     462.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    },
+    "why": "the fish-smoker's stall stocked: dried fish, baskets and a net basket on its counters, where one tub with one fish stood (walk 1 F018)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK154PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84330.0,
+     170205.0,
+     462.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -84330.0,
+     170205.0,
+     487.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK155PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84330.0,
+     170040.0,
+     462.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -84330.0,
+     170040.0,
+     487.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK154PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84330.0,
+     170205.0,
+     487.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -84330.0,
+     170205.0,
+     487.0
+    ],
+    "rot": [
+     4.71239,
+     4.88692,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK154PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84330.0,
+     170205.0,
+     487.0
+    ],
+    "rot": [
+     4.71239,
+     4.88692,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -84390.0,
+     170205.0,
+     487.0
+    ],
+    "rot": [
+     4.71239,
+     4.88692,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK155PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84330.0,
+     170040.0,
+     487.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -84330.0,
+     170040.0,
+     487.0
+    ],
+    "rot": [
+     1.5708,
+     4.88693,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK155PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84330.0,
+     170040.0,
+     487.0
+    ],
+    "rot": [
+     1.5708,
+     4.88693,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -84390.0,
+     170040.0,
+     487.0
+    ],
+    "rot": [
+     1.5708,
+     4.88693,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSDISCDISC",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSDISCDISC",
+    "base": "ArgonianLakeHouse.esl:000010",
+    "kind": "clutter",
+    "pos": [
+     -83700.0,
+     173418.95,
+     1302.0
+    ],
+    "rot": [
+     4.71239,
+     0.0,
+     0.0
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' mark: a painted woven disc (a spiral and a red mark, Mud Mother Grove) on the hut's south wall west of the door, where the hide banner's claw read as a flat salmon-pink V (walk 1 F016)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83730.0,
+     173383.83,
+     1350.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hide banner re-hung upright on its rod, larger, so it reads from the bridge (walk 1 F016): its dark hide and pale claw are Mud Mother Grove's two-colour emblem; the woven disc tried in its place is dropped by the game at cell load",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -83730.0,
+     173376.12,
+     1349.24
+    ],
+    "rot": [
+     5.81195,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.75,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hide banner re-hung upright on its rod, larger, so it reads from the bridge (walk 1 F016): its dark hide and pale claw are Mud Mother Grove's two-colour emblem; the woven disc tried in its place is dropped by the game at cell load",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 10,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83699.89,
+     173376.83,
+     1355.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hide banner re-hung upright on its rod, larger, so it reads from the bridge (walk 1 F016): its dark hide and pale claw are Mud Mother Grove's two-colour emblem; the woven disc tried in its place is dropped by the game at cell load",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 10,
+   "at": "2026-12-04T01:10:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83760.11,
+     173376.83,
+     1355.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hide banner re-hung upright on its rod, larger, so it reads from the bridge (walk 1 F016): its dark hide and pale claw are Mud Mother Grove's two-colour emblem; the woven disc tried in its place is dropped by the game at cell load",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 10,
+   "at": "2026-12-04T01:10:12Z"
+  }
+ ]
+}

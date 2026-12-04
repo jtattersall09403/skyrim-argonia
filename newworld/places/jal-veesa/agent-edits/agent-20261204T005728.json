@@ -1,0 +1,56 @@
+{
+ "save_id": "agent-20261204T005728",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 8: the Owing's return spot points at the moved work spot",
+ "at": "2026-12-04T00:57:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "unit.move",
+   "space": "exterior",
+   "unit": "owing",
+   "refs": [
+    {
+     "id": "jal-veesa.G00TQY0X2QE752859XQ7QWRGMT",
+     "before": {
+      "door": {
+       "to_space": "exterior",
+       "to_ref": "jal-veesa.M0EXWP2X1F3VQ1KXNPX2JMGWZY",
+       "to_pos": [
+        -85626.9,
+        175984.6,
+        503.04
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "after": {
+      "door": {
+       "to_space": "exterior",
+       "to_ref": "jal-veesa.M0EXWP2X1F3VQ1KXNPX2JMGWZY",
+       "to_pos": [
+        -87590.0,
+        175120.0,
+        515.04
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ],
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T00:57:28Z"
+  }
+ ]
+}
