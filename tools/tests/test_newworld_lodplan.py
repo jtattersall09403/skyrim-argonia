@@ -171,3 +171,22 @@ def test_coverage_reads_every_worldspace_and_fails_one_without_its_lists(tmp_pat
     for f in logs.glob("*_ArgoniaAphonIsle.txt"):
         f.unlink()
     assert lodplan.coverage(plugin, logs) == 1
+
+
+def test_preflight_matches_a_landmarks_reference_rule_and_plans_with_the_places(tmp_path, monkeypatch):
+    import json
+    plugin = tmp_path / "plugin"
+    for d in ("map", "land", "refs/flora"):
+        (plugin / d).mkdir(parents=True)
+    (plugin / "land" / "manifest.json").write_text(json.dumps({"build_id": "b"}))
+    (plugin / "refs" / "flora" / "bases.json").write_text(json.dumps({"build_id": "b"}))
+    rows = [{"edid": "Hist", "mech": "object", "model": "h\\hist.nif", "refs": 1, "mask": "argonianwplaces.esp;00012345"},
+            {"edid": "Hut", "mech": "object", "model": "h\\hut.nif", "refs": 3}]
+    (plugin / "map" / "lodplan.json").write_text(json.dumps({"build_id": "b", "bases": rows}))
+    (plugin / "map" / "DynDOLOD_SSE_argonianewworldesm.ini").write_text(
+        "[Skyrim LODGen]\nLODGen1=argonianwplaces.esp;00012345,Full,Full,Full,None\nLODGen2=h\\hut.nif,Full,None,None,None\n")
+    seen = []
+    monkeypatch.setattr(lodplan, "build_rows", lambda p, read, lm, places=None: seen.append(places) or rows)
+    places = tmp_path / "ArgoniaNWPlaces.esp"
+    assert lodplan.preflight(plugin, tmp_path / "none.json", read=lambda m: b"x", places=places) == 0
+    assert seen == [places]

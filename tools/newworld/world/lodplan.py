@@ -577,7 +577,7 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
     return 1 if miss or dead or stale or far or absent else 0
 
 
-def preflight(plugin: Path, lodmodels: Path, read=None) -> int:
+def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = None) -> int:
     """Before a LOD run: the plan is this world build's, the plan files hold what it plans, every planned model (and
     LOD model) is there to be read. One FAULT line per fault; exit 1 on any."""
     faults = []
@@ -587,7 +587,7 @@ def preflight(plugin: Path, lodmodels: Path, read=None) -> int:
         bid = json.loads(f.read_text())["build_id"]
         if bid != plan["build_id"]:
             faults.append(f"lodplan.json is of build {plan['build_id']}, the {name} of {bid} (lod.sh map)")
-    if json.dumps(build_rows(plugin, read, lodmodels), sort_keys=True) != json.dumps(plan["bases"], sort_keys=True):
+    if json.dumps(build_rows(plugin, read, lodmodels, places), sort_keys=True) != json.dumps(plan["bases"], sort_keys=True):
         faults.append("lodplan.json is not what the plan builds to now (refs, bases or LOD models changed: lod.sh map)")
     rows = plan["bases"]
     trees = [r for r in rows if r["mech"] == "tree"]
@@ -598,7 +598,8 @@ def preflight(plugin: Path, lodmodels: Path, read=None) -> int:
         faults.append(f"{len(trees)} billboards planned, over the atlas's {BILLBOARD_CAP}")
     ini = m / "DynDOLOD_SSE_argonianewworldesm.ini"
     rules = [ln.split("=", 1)[1] for ln in ini.read_text().splitlines() if ln.startswith("LODGen")] if ini.exists() else []
-    want = {r["model"].replace("/", "\\").lower(): r for r in rows if r["mech"] in ("object", "lodmodel")}
+    # each rule names a model, or a landmark's own reference (its mask)
+    want = {(r.get("mask") or r["model"]).replace("/", "\\").lower(): r for r in rows if r["mech"] in ("object", "lodmodel")}
     if {x.split(",")[0] for x in rules} != set(want):
         faults.append(f"the rule file names {len(rules)} models, the plan {len(want)} (lod.sh map)")
     for x in rules:
@@ -642,7 +643,7 @@ def main(argv: list[str]) -> int:
         print(json.dumps(doc["counts"]))
         return 0
     if a.cmd == "preflight":
-        return preflight(Path(a.plugin), lm)
+        return preflight(Path(a.plugin), lm, places=Path(a.places) if a.places else None)
     return coverage(Path(a.plugin), Path(a.logs))
 
 

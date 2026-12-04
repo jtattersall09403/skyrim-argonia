@@ -253,7 +253,7 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
   fi
   [ -f "$bin/ArgoniaPlugin.dll" ] || flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
   dotnet "$bin/ArgoniaPlugin.dll" nwmap check "$src/ArgoniaNewWorld.esm" "$src/map" > "$out/map-check.txt" 2>&1 || fault "the map and plan against the world file: $(tail -3 "$out/map-check.txt" | tr '\n' ' ') (lod.sh map)"
-  "$PY" -m tools.newworld.world.lodplan preflight --plugin "$src" --lodmodels "$lm/manifest.json" | tee -a "$f" || bad=1
+  "$PY" -m tools.newworld.world.lodplan preflight --plugin "$src" --lodmodels "$lm/manifest.json" --places "$PLACES" | tee -a "$f" || bad=1
   keys || fault "the step keys cannot be computed"
   do_tools | tee -a "$f" || fault "the tools are not at their pinned hashes"
   do_send | tee -a "$f" || fault "the inputs could not be sent"
