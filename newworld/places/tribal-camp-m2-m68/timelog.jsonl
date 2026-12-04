@@ -524,3 +524,4 @@
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "look", "sub": "at", "kind": "looking", "start": 1796361715.97, "end": 1796361737.56, "secs": 21.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796361494", "args": "tribal-camp-m2-m68 at -46208,127488,20 --stand -46560,127560,0 --eye", "counts": {}}
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "look", "sub": "stop", "kind": "looking", "start": 1796361745.94, "end": 1796361745.97, "secs": 0.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796361494", "args": "tribal-camp-m2-m68 stop", "counts": {}}
 {"t": "pass", "at": 1796361746.08, "edge": "end", "what": "lead: cure the creek-bank vertex across the waterline", "pass": "p1796361494"}
+{"t": "pass", "at": 1796366117.63, "edge": "start", "what": "lead: land walk 2 on main 271af3136", "id": "p1796366117", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/karshnaal-walk2", "branch": "lane/karshnaal-walk2"}
