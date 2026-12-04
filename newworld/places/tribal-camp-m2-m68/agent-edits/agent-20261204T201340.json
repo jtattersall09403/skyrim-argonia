@@ -1,0 +1,535 @@
+{
+ "save_id": "agent-20261204T201340",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "#118 item 29: the north rock and the bank rocks sunk until their bottom rims are under the ground or the water; the creek bank's bare earth faces dressed with seven closed mossy boulders of the source's own, set into the water bed with their tops at the lip",
+ "at": "2026-12-04T20:13:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.Y4RBE8EGEQXYWJ8AVEYS6YZDNG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44917.36,
+     129251.95,
+     229.715
+    ],
+    "rot": [
+     0,
+     0,
+     5.75399
+    ],
+    "scale": 2.09,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44917.36,
+     129251.95,
+     67.715
+    ],
+    "rot": [
+     0,
+     0,
+     5.75399
+    ],
+    "scale": 2.09,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK021PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -45568.0,
+     128586.0,
+     -17.394
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -278.6
+    }
+   },
+   "after": {
+    "pos": [
+     -45568.0,
+     128586.0,
+     -53.394
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -314.6
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.2K9QJXHRSEX58HMFCXV2B7N1J3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44900.62,
+     125544.1,
+     -78.72
+    ],
+    "rot": [
+     0,
+     0,
+     3.33719
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44900.62,
+     125544.1,
+     -123.72
+    ],
+    "rot": [
+     0,
+     0,
+     3.33719
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.6AXFWC42B9EC2GKRMQTV59TQZH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44402.26,
+     124462.86,
+     -77.511
+    ],
+    "rot": [
+     0,
+     0,
+     3.054
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44402.26,
+     124462.86,
+     -163.511
+    ],
+    "rot": [
+     0,
+     0,
+     3.054
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.GW05W7XSFN7EWFYHF2XHFRQ76E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -45242.89,
+     124791.15,
+     -81.16
+    ],
+    "rot": [
+     0,
+     0,
+     2.954
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -45242.89,
+     124791.15,
+     -91.16
+    ],
+    "rot": [
+     0,
+     0,
+     2.954
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK028PLACE",
+    "base": "King of the Murkmire.esp:3850D9",
+    "kind": "rock",
+    "pos": [
+     -46250.0,
+     127920.0,
+     -128.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 29: the creek bank's bare earth face west of the cage dressed with a closed mossy boulder of the source's own, set into the water bed, its top at the bank's lip",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK029PLACE",
+    "base": "King of the Murkmire.esp:3B8652",
+    "kind": "rock",
+    "pos": [
+     -46350.0,
+     127600.0,
+     -150.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 29: the creek bank's bare earth face south-west of the cage dressed with a closed mossy boulder of the source's own, set into the water bed, its top at the bank's lip, clear of the camp's boat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK030PLACE",
+    "base": "King of the Murkmire.esp:3B8652",
+    "kind": "rock",
+    "pos": [
+     -46120.0,
+     128080.0,
+     -83.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 29: the creek bank's bare earth face dressed with a closed mossy boulder of the source's own, set into the water bed, its top at the bank's lip (the knoll west of the cage)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK031PLACE",
+    "base": "King of the Murkmire.esp:3850D9",
+    "kind": "rock",
+    "pos": [
+     -45700.0,
+     129150.0,
+     -198.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 29: the creek bank's bare earth face dressed with a closed mossy boulder of the source's own, set into the water bed, its top at the bank's lip (under the north rock)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK032PLACE",
+    "base": "King of the Murkmire.esp:3B8652",
+    "kind": "rock",
+    "pos": [
+     -45580.0,
+     129600.0,
+     -168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 29: the creek bank's bare earth face dressed with a closed mossy boulder of the source's own, set into the water bed, its top at the bank's lip (the north end)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK033PLACE",
+    "base": "King of the Murkmire.esp:3850D9",
+    "kind": "rock",
+    "pos": [
+     -45820.0,
+     128140.0,
+     -98.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 29: the creek bank's bare earth face dressed with a closed mossy boulder of the source's own, set into the water bed, its top at the bank's lip (between the knoll and the mossy boulder)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK031PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -45700.0,
+     129150.0,
+     -198.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -45930.0,
+     129050.0,
+     -118.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK032PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -45580.0,
+     129600.0,
+     -168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -45800.0,
+     129550.0,
+     -98.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-04T20:13:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK034PLACE",
+    "base": "King of the Murkmire.esp:3850D9",
+    "kind": "rock",
+    "pos": [
+     -46020.0,
+     128800.0,
+     -118.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 29: the creek bank's bare earth face dressed with a closed mossy boulder of the source's own, set into the water bed, its top at the bank's lip (below the north rock's southern end)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-04T20:13:40Z"
+  }
+ ]
+}

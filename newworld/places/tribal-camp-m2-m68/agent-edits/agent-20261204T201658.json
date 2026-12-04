@@ -1,0 +1,85 @@
+{
+ "save_id": "agent-20261204T201658",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "#118 item 29: one more closed mossy boulder on the bank face below the mossy boulder; LOOK030 sunk 15 so its rim is under the water",
+ "at": "2026-12-04T20:16:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK030PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -46120.0,
+     128080.0,
+     -83.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -46120.0,
+     128080.0,
+     -98.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T20:16:58Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK035PLACE",
+    "base": "King of the Murkmire.esp:3B8652",
+    "kind": "rock",
+    "pos": [
+     -46010.0,
+     128450.0,
+     -88.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 29: the creek bank's bare earth face dressed with a closed mossy boulder of the source's own, set into the water bed, its top at the bank's lip (the face below the mossy boulder)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T20:16:58Z"
+  }
+ ]
+}
