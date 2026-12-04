@@ -1,6 +1,7 @@
 {"id":"helstrom.3M945XZ46PTRKF8GXX49MHN5D9","src":"King of the Murkmire.esp:198CDF","removed":true}
 {"id":"helstrom.3NNSJN00WXHJFF3DMQWD1EZCTA","src":"King of the Murkmire.esp:198CDA","removed":true}
 {"id":"helstrom.64ERRBDE37TPFWMSH2C6HQHRVJ","src":"King of the Murkmire.esp:198D32","removed":true}
+{"id":"helstrom.HR38ALCHEMYBOOK","base":"Skyrim.esm:01AFC6","kind":"clutter","pos":[8684.0,-3272.0,6857.0],"rot":[0.0,0.0,1.9],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"Song of the Alchemists, the Alchemy skill book, standing for Ajum-Teel's recipe notes on his balm table"}
 {"id":"helstrom.RM198CEE","src":"King of the Murkmire.esp:198CEE","removed":true}
 {"id":"helstrom.RM198CEF","src":"King of the Murkmire.esp:198CEF","removed":true}
 {"id":"helstrom.RM198CF1","src":"King of the Murkmire.esp:198CF1","removed":true}
@@ -25,9 +26,9 @@
 {"id":"helstrom.RM9BCE27","src":"King of the Murkmire.esp:9BCE27","removed":true}
 {"id":"helstrom.RPHR38001","base":"King of the Murkmire.esp:08EAC7","kind":"clutter","pos":[8690.0,-3300.0,6825.88],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Ajum-Teel's balm table where a treeminder's shrine stood: he is a balm-maker, not a tree-minder","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RPHR38002","base":"King of the Murkmire.esp:0A3261","kind":"clutter","pos":[8682.0,-3330.0,6855.48],"rot":[0.0,0.0,0.17453],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a small jar of scale balm, sealed for the Balm House","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR38003","base":"King of the Murkmire.esp:0A3261","kind":"clutter","pos":[8696.0,-3345.0,6854.23],"rot":[0.0,0.0,1.22173],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"another jar of balm","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR38003","base":"King of the Murkmire.esp:0A3261","kind":"clutter","pos":[8696.0,-3345.0,6849.25],"rot":[0.0,0.0,1.22173],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"another jar of balm","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RPHR38004","base":"King of the Murkmire.esp:0A3265","kind":"clutter","pos":[8688.0,-3285.0,6854.86],"rot":[0.0,0.0,2.44346],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the fleshfly emollient, its neck still open","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR38005","base":"Skyrim.esm:02D847","kind":"clutter","pos":[8695.0,-3255.0,6850.13],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern on the balm table, lit in the first view","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR38005","base":"Skyrim.esm:02D847","kind":"clutter","pos":[8695.0,-3255.0,6849.44],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern on the balm table, lit in the first view","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RPHR38005L","base":"Skyrim.esm:0B735D","kind":"light","pos":[8697.6,-3254.2,6839.4],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
 {"id":"helstrom.RPHR38006","base":"King of the Murkmire.esp:01AA40","kind":"clutter","pos":[8640.0,-3305.0,6798.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"his stool at the balm table","tier":"AGENT_INVENTED"}
 {"id":"helstrom.ZWMTX8S2A84QPJQ4N7EM927KAF","edid":null,"base":"King of the Murkmire.esp:0259D2","kind":"door","pos":[8373.548,-3514.0789,6882.542],"rot":[0.104720406,-1.3783574e-07,3.1415927],"scale":1.1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:198CE9","door":{"to_space":"exterior","to_ref":"helstrom.TCX0KT533TTYPRVFM7WA3QN5CB","to_pos":[-87135.9,78179.9,8.0],"to_rot":[0.0,0.0,0.12399],"flags":"0"},"seat":{"mode":"free"}}
