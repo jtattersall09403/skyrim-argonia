@@ -105,6 +105,26 @@ class Audit:
             self._nif[key] = None if b is None else nif_textures(b)
         return self._nif[key]
 
+    def swapped(self, key: str, subs) -> set[str]:
+        """The textures a record's alternate textures (MODS) replace on its model: those only the swapped shapes name.
+        The engine never loads them, so a missing one shows nothing."""
+        mods = next((d for sig, d in subs if sig == "MODS"), None)
+        if not mods or len(mods) < 4:
+            return set()
+        names, o = set(), 4
+        for _ in range(struct.unpack_from("<I", mods)[0]):
+            n = struct.unpack_from("<I", mods, o)[0]
+            names.add(mods[o + 4:o + 4 + n].decode("ascii", "replace").lower())
+            o += 4 + n + 8
+        b = self.R.read(key)
+        if b is None:
+            return set()
+        from tools.newworld.place import texsets
+        kept, gone = set(), set()
+        for sh in texsets.shapes(b):
+            (gone if sh.name.lower() in names else kept).update(norm_asset(texsets.tex_key(t)) for t in sh.slots if t)
+        return gone - kept
+
     def run(self, plugins) -> dict:
         """plugins: esm.Plugin objects. Returns {checked, missing: [{path, kind, records, uses, via}], ...}."""
         uses: Counter = Counter()            # form key -> placed uses
@@ -152,8 +172,10 @@ class Audit:
                 key = norm_asset(path)
                 want(key, r, None)
                 if key.endswith(".nif"):
+                    swapped = self.swapped(key, r.subs) if _sig == "MODL" else set()
                     for t in self.nif(key) or ():
-                        want(norm_asset(t), r, key)
+                        if norm_asset(t) not in swapped:
+                            want(norm_asset(t), r, key)
         missing = []
         for key, e in need.items():
             if key not in self.aliases and self.R.where(key) is None:

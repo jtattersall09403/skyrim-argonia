@@ -301,3 +301,24 @@ def test_distr_scan(tmp_path):
     hits = A.scan_distr(tmp_path)
     assert len(hits) == 2 and "IsGuardFaction" in hits[0] and "ANP_Guard" in hits[1]
     assert len(A.scan_distr(tmp_path, ["Bard"])) == 3
+
+
+def test_a_shape_swapped_by_alternate_textures_needs_none_of_its_own():
+    import struct
+    from types import SimpleNamespace
+    from tools.newworld import assets_audit as AA
+    from tools.newworld.place import texsets
+    a = AA.Audit.__new__(AA.Audit)
+    a.R = SimpleNamespace(read=lambda k: b"nif")
+    shapes = [texsets.Shape(0, "Board:0", ["hana\\signs\\citysign01.dds", "hana\\signs\\citysign01_n.dds"]),
+              texsets.Shape(1, "Pole", ["wood.dds"])]
+    orig = texsets.shapes
+    texsets.shapes = lambda b: shapes
+    try:
+        name = b"Board:0"
+        mods = struct.pack("<I", 1) + struct.pack("<I", len(name)) + name + struct.pack("<Ii", 0x800, 0)
+        got = a.swapped("meshes\\x.nif", [("MODL", b"x.nif"), ("MODS", mods)])
+        assert got == {AA.norm_asset("textures\\hana\\signs\\citysign01.dds"), AA.norm_asset("textures\\hana\\signs\\citysign01_n.dds")}
+        assert a.swapped("meshes\\x.nif", [("MODL", b"x.nif")]) == set()
+    finally:
+        texsets.shapes = orig
