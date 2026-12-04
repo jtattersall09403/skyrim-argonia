@@ -6,8 +6,9 @@ output of out/ built from a tree's files (our plugin out/Argonia.esp, the story 
 there never changes what the main tree's gate or the owner's studio reads. Shared, as links to the main tree's,
 are only the outputs that are a function of the game and mod files or are kept under a key of their own inputs:
 
-  out/<TOP_SHARED>                 the world's ground bundle and world file (out/newworld: built only in the main
-                                   tree), the built tools (each kept by its tree where it matters), the compiled scripts (out/gpu)
+  out/newworld/<all but NEWWORLD_OWN>  the world's ground bundle and world file (built only in the main tree); the
+                                   Atlas page build and the other folders a lane writes are its own
+  out/<TOP_SHARED>                 the built tools (each kept by its tree where it matters), the compiled scripts (out/gpu)
   out/places/<SHARED>              converted models and shapes, the asset catalogue, the source cells, the search
                                    index, the source rooms and units (kept by their source's hash)
   out/places/cache/<kind>/         a tool's answers, each kept under the hash of what it read
@@ -26,7 +27,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-TOP_SHARED = ("newworld", "tools", "gpu")
+TOP_SHARED = ("tools", "gpu")
+# out/newworld is the world's build, read by a lane entry by entry; the folders a lane's own tools write are its own:
+# the Atlas page build (tools/newworld/map_page.py), the look-loop renders (place/render.py), the roads check overlays
+NEWWORLD_OWN = ("map", "place_renders", "roads_check")
 SHARED = ("assets", "shapes", "catalogue", "srccells", "search", "rooms", "units")
 SHARED_BUNDLE = ("src.", "ground.", "study.")
 
@@ -74,6 +78,14 @@ def ensure(root: Path) -> Path:
     for n in TOP_SHARED:   # everything else of out/ (the story explorer, our plugin, the story database) is per tree
         if (mout / n).is_dir():
             _link(out / n, mout / n)
+    mw, ow = mout / "newworld", out / "newworld"
+    if mw.is_dir():
+        if ow.is_symlink() and ow.resolve() == mw.resolve():   # the earlier layout linked out/newworld whole
+            ow.unlink()
+        ow.mkdir(exist_ok=True)
+        for e in mw.iterdir():
+            if e.name not in NEWWORLD_OWN and not e.name.startswith("."):
+                _link(ow / e.name, e)
     mp, op = mout / "places", out / "places"
     if not mp.is_dir():
         return out

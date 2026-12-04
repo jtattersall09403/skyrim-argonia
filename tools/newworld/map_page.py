@@ -11,6 +11,7 @@ words: ids and codes are turned into names.
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from collections import defaultdict
 
@@ -414,13 +415,23 @@ def place_maps() -> dict:
         if not got.get("path"):
             continue
         m = json.loads(Path(got["path"]).read_text())
-        shutil.copy(got["path"], OUT / "places" / f"{pid}.json")
+        # the same committed files give the same bytes: the map is dated by the place's last commit, never the clock
+        m["built"] = committed_at(places / pid)
+        (OUT / "places" / f"{pid}.json").write_text(json.dumps(m, separators=(",", ":"), sort_keys=True))
         out[pid] = {"file": f"places/{pid}.json", "built": m["built"][:16].replace("T", " ") + " UTC", "key": m["key"]}
         from tools.places.studio import held   # the owner's work the committed files do not hold yet
         said = held.unfinalised(pid, places, placemap.tree_root(""))
         if said:
             out[pid]["studio"] = said
     return out
+
+
+def committed_at(d: Path) -> str:
+    """The UTC time of the last commit that touched the folder d, as 2026-12-04T05:06:07Z ("" when none)."""
+    import subprocess
+    t = subprocess.run(["git", "-C", str(d), "log", "-1", "--format=%ct", "--", "."], capture_output=True,
+                       text=True).stdout.strip()
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(int(t))) if t else ""
 
 
 def main() -> None:

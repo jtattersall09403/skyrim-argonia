@@ -324,8 +324,9 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
 - The main tree is the one writer of `out/`. A lane in its own worktree changes code and sources, proves them
   with tests on tmp paths and on the small world, and commits on its own branch; the rebuild runs in the main tree
   after the lane has landed.
-- A lane reads the build's outputs and writes none of them: its `out/newworld` is a link to the main tree's
-  (`tools/places/outlink.py` lays out a worktree's `out/` on every run), so a file a lane's run would rewrite is
+- A lane reads the build's outputs and writes none of them: each entry of its `out/newworld` is a link to the
+  main tree's, except the folders its own tools write (the Atlas page build `map`, `place_renders`, `roads_check`),
+  which are its own (`tools/places/outlink.py` lays out a worktree's `out/` on every run), so a file a lane's run would rewrite is
   copied to a folder of the lane's own first and the tool pointed at the copy (`--out`, `--plugin`); in a worktree
   `rebuild.sh run` refuses, no stage tool is run on its default paths, and nothing is driven through
   `tools.newworld.rebuild` from Python.

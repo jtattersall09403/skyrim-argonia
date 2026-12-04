@@ -67,7 +67,7 @@ for round in 1 2 3; do
   [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
     die "refused: $wt has uncommitted or untracked files; commit the place work by path first"; }
   git -C "$wt" fetch -q origin || die "fetch failed"
-  if ! git -C "$wt" rebase -q origin/main >/dev/null 2>&1; then
+  if ! git -C "$wt" -c merge.atlas-record.driver="python3 $here/atlas_merge.py %O %A %B" rebase -q origin/main >/dev/null 2>&1; then
     git -C "$wt" rebase --abort >/dev/null 2>&1 || true
     die "refused: $(git -C "$wt" branch --show-current) conflicts with origin/main (rebase undone); rebase it in the lane"
   fi

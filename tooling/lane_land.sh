@@ -46,7 +46,7 @@ for _ in 1 2 3; do
   if [ -z "$(git -C "$wt" rev-list -n1 origin/main..HEAD)" ] || "$PY" "$here/tidy.py" landed "$wt" >/dev/null 2>&1; then
     landed=1; echo "nothing left to land: $branch is on origin/main"; break
   fi
-  if ! git -C "$wt" rebase -q origin/main >/dev/null 2>&1; then
+  if ! git -C "$wt" -c merge.atlas-record.driver="python3 $here/atlas_merge.py %O %A %B" rebase -q origin/main >/dev/null 2>&1; then
     git -C "$wt" rebase --abort >/dev/null 2>&1 || true
     die "refused: $branch conflicts with origin/main (rebase undone); rebase it in the lane, then land again"
   fi

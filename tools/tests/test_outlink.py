@@ -12,7 +12,8 @@ def _tree(tmp: Path):
     for d in ("assets", "shapes", "catalogue", "cache/hulls", "bundles/src.x", "bundles/draft.p", "shards/p/checks",
               "plugin"):
         (mp / d).mkdir(parents=True)
-    (main / "out" / "newworld").mkdir()
+    for d in ("plugin", "map", "raster"):
+        (main / "out" / "newworld" / d).mkdir(parents=True)
     (mp / "cache" / "sha256.json").write_text("{}")
     (mp / "shards" / "p" / "check.json").write_text('{"main": 1}')
     (mp / "shards" / "p" / "checks" / "old.json").write_text("{}")
@@ -27,7 +28,8 @@ def test_worktree_out_is_its_own_with_the_heavy_caches_linked(tmp_path):
     main, wt = _tree(tmp_path)
     out = outlink.ensure(wt)
     assert out.is_dir() and not out.is_symlink()
-    assert (out / "newworld").is_symlink()
+    assert not (out / "newworld").is_symlink() and (out / "newworld/plugin").is_symlink()
+    assert (out / "newworld/raster").is_symlink() and not (out / "newworld/map").exists()   # the Atlas build is its own
     for d in ("assets", "shapes", "catalogue", "cache/hulls", "bundles/src.x"):
         assert (out / "places" / d).is_symlink(), d
     for d in ("places", "places/cache", "places/bundles"):
@@ -123,3 +125,14 @@ def test_publish_moves_nothing_stale(tmp_path, monkeypatch):
     monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, False, ""))
     assert publish.publish(wt) == []
     assert (main / "out/places/shards/p/check.json").read_text() == '{"main": 1}'
+
+
+def test_the_old_newworld_link_becomes_a_folder_of_its_own(tmp_path):
+    main, wt = _tree(tmp_path)
+    (wt / "out").mkdir()
+    (wt / "out/newworld").symlink_to(main / "out/newworld")
+    outlink.ensure(wt)
+    assert not (wt / "out/newworld").is_symlink() and (wt / "out/newworld/plugin").is_symlink()
+    (wt / "out/newworld/map").mkdir()
+    (wt / "out/newworld/map/index.html").write_text("lane")
+    assert not (main / "out/newworld/map/index.html").exists()
