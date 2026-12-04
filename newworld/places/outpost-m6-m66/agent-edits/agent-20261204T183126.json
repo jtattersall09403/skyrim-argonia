@@ -1,0 +1,90 @@
+{
+ "save_id": "agent-20261204T183126",
+ "place_id": "outpost-m6-m66",
+ "name": "the clawed hide banner (elders' house only) swapped for the wardens' sign, a Saxhleel tapestry, hung from its rod",
+ "at": "2026-12-04T18:31:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.SIGNWARDENSBANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -75020.73,
+     141760.0,
+     233.4
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel's own hanging, the clawed hide banner as at Jal-Veesa's elders' hut, on the wardens' pole at their waterside platform: this creek and its weir are kept by Jal-Veesa's wardens; it faces the plank from the camp",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0157EC",
+    "pos": [
+     -75020.73,
+     141760.0,
+     209.636
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' sign (the clawed hide banner means the elders' house only): a Saxhleel tapestry, the Veesa-Teeleel's colours; the same at Reed-Sill",
+    "swapped_from": "ArgonianLakeHouse.esl:00003F"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T18:31:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.SIGNWARDENSBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75020.73,
+     141760.0,
+     209.636
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75020.73,
+     141760.0,
+     229.636
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T18:31:26Z"
+  }
+ ]
+}

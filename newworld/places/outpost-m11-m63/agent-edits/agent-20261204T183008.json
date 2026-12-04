@@ -1,0 +1,349 @@
+{
+ "save_id": "agent-20261204T183008",
+ "place_id": "outpost-m11-m63",
+ "name": "the clawed hide banner (elders' house only) swapped: a Saxhleel tapestry for the wardens' post and the weir head, a bone chime on its own bar at the way in",
+ "at": "2026-12-04T18:30:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWARDENSBANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -115070.18,
+     166660.62,
+     323.4
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel's own hanging, the clawed hide banner as at Jal-Veesa and Teel-Fen Weir, on the north post of the high deck that a walker meets first on the road in from the north: this camp and its weir are kept by Jal-Veesa's wardens",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0157EC",
+    "pos": [
+     -115070.18,
+     166660.62,
+     299.636
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' sign (the clawed hide banner means the elders' house only): a Saxhleel tapestry, the Veesa-Teeleel's colours, on the wardens' post; the same at Teel-Fen",
+    "swapped_from": "ArgonianLakeHouse.esl:00003F"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T18:30:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADBANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -106955.3,
+     165982.3,
+     239.76
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F004: the cross-stitch banner is another culture's cloth; the Argonian hide banner with a claw, as the sister weir Teel-Fen hangs",
+    "swapped_from": "ArgoniaOwn.esp:00C057"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0157EC",
+    "pos": [
+     -106955.3,
+     165982.3,
+     206.49
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the weir is the wardens' work: their sign, a Saxhleel tapestry (the clawed hide banner means the elders' house only)",
+    "swapped_from": "ArgoniaOwn.esp:00C057"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T18:30:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWAYINBANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -114822.0,
+     167336.71,
+     372.76
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F004: the cross-stitch banner is another culture's cloth; the Argonian hide banner with a claw, as the sister weir Teel-Fen hangs",
+    "swapped_from": "ArgoniaOwn.esp:00C057"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "pos": [
+     -114822.0,
+     167336.71,
+     243.093
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the way in's piece: a bone chime hung at the threshold (the clawed hide banner means the elders' house only)",
+    "swapped_from": "ArgoniaOwn.esp:00C057"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T18:30:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWARDENSBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115070.18,
+     166660.62,
+     299.636
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115070.18,
+     166660.62,
+     319.636
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T18:30:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWAYINBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114822.0,
+     167336.71,
+     243.093
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -114822.0,
+     167336.71,
+     313.093
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T18:30:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106955.3,
+     165982.3,
+     206.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106955.3,
+     165982.3,
+     238.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T18:30:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWAYINROD",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m11-m63.SIGNWAYINROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -114822.0,
+     167329.26,
+     375.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' woven banner at the camp's way in from the north road, where a walker first sees the decks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T18:30:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWAYINTIEA",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m11-m63.SIGNWAYINTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -114849.87,
+     167336.18,
+     380.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' woven banner at the camp's way in from the north road, where a walker first sees the decks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-04T18:30:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWAYINTIEB",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m11-m63.SIGNWAYINTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -114794.13,
+     167336.18,
+     380.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' woven banner at the camp's way in from the north road, where a walker first sees the decks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-04T18:30:08Z"
+  }
+ ]
+}

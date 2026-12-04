@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T183401",
+ "place_id": "outpost-m6-m66",
+ "name": "the wardens' tapestry's top into its rod",
+ "at": "2026-12-04T18:34:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.SIGNWARDENSBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75015.73,
+     141760.0,
+     229.636
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75015.73,
+     141760.0,
+     233.636
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T18:34:01Z"
+  }
+ ]
+}
