@@ -1,0 +1,46 @@
+{
+ "save_id": "agent-20261204T011759",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 10: the flower meadow at the Alten houses' back painted as the source's mud",
+ "at": "2026-12-04T01:17:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0006",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the flower meadow south of the Alten houses painted as the source's own mud: the town's mud banks run on 10 m south of its last houses instead of a meadow of white flowers at their back step (walk 1 F009, still 531; ruling no-lagoon: dry mud banks)",
+    "texture": "King of the Murkmire.esp:02FE2A",
+    "size": 512.0,
+    "softness": 0.7,
+    "polygon": [
+     [
+      -86500.0,
+      169100.0
+     ],
+     [
+      -84800.0,
+      169100.0
+     ],
+     [
+      -84700.0,
+      168000.0
+     ],
+     [
+      -86500.0,
+      167900.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the flower meadow south of the Alten houses painted as the source's own mud: the town's mud banks run on 10 m south of its last houses instead of a meadow of white flowers at their back step (walk 1 F009, still 531; ruling no-lagoon: dry mud banks)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:17:59Z"
+  }
+ ]
+}
