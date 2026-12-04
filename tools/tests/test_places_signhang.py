@@ -120,3 +120,14 @@ def test_flat_on_rod_on_a_pole_narrower_than_the_cloth():
     assert np.ptp(p[:, 1]) > 30                                          # the cloth is wider than the pole
     assert math.isclose(p[:, 0].min(), rod[:, 0].max() + sh.GAP, abs_tol=0.01)   # its back on the rod's front
     assert math.isclose(p[:, 2].max(), 300, abs_tol=0.01)
+
+
+def test_a_skinned_banner_row_carrying_a_tilt_fails_the_check(monkeypatch):
+    from tools.places import signhang
+    monkeypatch.setattr(signhang, "is_banner", lambda b: True)
+    monkeypatch.setattr(signhang, "skinned", lambda b: True)
+    monkeypatch.setattr(signhang, "cloth_tris", lambda b: None)
+    refs = [{"id": "b1", "base": "x", "pos": [0, 0, 0], "rot": [0.47, 0, 1.0]},
+            {"id": "b2", "base": "x", "pos": [0, 0, 0], "rot": [0, 0, 1.0]}]
+    got = signhang.faults(refs, {"x": {}})
+    assert len(got) == 1 and got[0].startswith("banner b1: a skinned cloth tilted 27 degrees")

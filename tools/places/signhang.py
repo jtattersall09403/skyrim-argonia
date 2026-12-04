@@ -361,12 +361,22 @@ def post_of(row: dict, refs: list[dict], bases: dict, T: np.ndarray):
     return None if best is None else (best[1], best[2])
 
 
+TILT_OK = 0.02   # radians: a skinned banner's row tilts no more than this (about one degree)
+
+
 def faults(refs: list[dict], bases: dict) -> list[str]:
-    """A banner whose cloth, at rest or at its swing, crosses the post or wall it hangs by."""
+    """A banner whose cloth, at rest or at its swing, crosses the post or wall it hangs by, and a skinned banner
+    whose row carries a tilt."""
     out = []
     for r in refs:
         b = bases.get(r.get("base")) or {}
         if r.get("removed") or not r.get("pos") or not is_banner(b):
+            continue
+        rx, ry = (list(r.get("rot") or [0, 0, 0]) + [0, 0])[:2]
+        if skinned(b) and max(abs(rx), abs(ry)) > TILT_OK:
+            # the game poses a skinned cloth by its bones at no tilt: a record tilt leans it through its post
+            out.append(f"banner {r['id']}: a skinned cloth tilted {math.degrees(max(abs(rx), abs(ry))):.0f} degrees "
+                       f"leans so in the game; hang it plumb (`python -m tools.places signhang rehang <place> --only {r['id']}`)")
             continue
         T = cloth_tris(b)
         if T is None or not len(T):
