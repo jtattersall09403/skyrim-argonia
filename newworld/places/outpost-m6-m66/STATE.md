@@ -40,6 +40,5 @@ Reed-Sill lane's (2431c5cfa).
 young Hist's west side, clear of the nests; Paa-shei brings her food at noon (12 to 13 at the kneel, a bowl of stew
 beside it). The family fire TF26: a crouch, warm hands, three seats; Paa-shei's pause at the tanning rack on the
 deck. Life R33 0 faults. The last built check had no parity finding (TF89 needs no acceptance).
-**Later 2026-12-03.** Point sounds by use; the Owing's mat moved to within 256 of the work spot (place.json
-owing.bed); approaches.json (light: the young Hist, the road from Ushaan Camp).
-**Last verdicts (jvkn-build3 2026-12-03, rebased on the third round).** 18/18. Nothing open.
+
+## Walk 1 (2026-12-04): bare painted (28 rows), wardens' banner plumb (skinned banners hang at no tilt), cook stand on the burner with pot over the flame (F001); deck grass cured by bare (F002); sap pool green slab is art (F003, nw-art); F004 retake. Retake 672-685.
