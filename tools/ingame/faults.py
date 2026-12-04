@@ -116,7 +116,107 @@ def stamp_of(name: str, stills: Path = STILLS) -> dict:
         return {}
 
 
-def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STILLS, out: Path | None = None) -> dict:
+BUILDS = Path(os.environ.get("ARGONIA_BENCH_BUILDS", Path.home() / ".argonia" / "state" / "bench-builds.jsonl"))
+
+
+def build_of(plugin: str, place: str, builds: Path | None = None) -> dict | None:
+    """The bench build (its commit and world hash) that made this plugin for this place, from the bench's ledger."""
+    builds = BUILDS if builds is None else builds
+    try:
+        lines = builds.read_text().splitlines()
+    except OSError:
+        return None
+    for ln in reversed(lines):
+        try:
+            b = json.loads(ln)
+        except ValueError:
+            continue
+        if b.get("esp_sha256") == plugin and b.get("place") == place and b.get("commit"):
+            return b
+    return None
+
+
+# files of a place folder no build reads: a change to them never sets a still aside
+NOT_BUILT = ("STATE", "timelog", "walk-faults.jsonl", "walks.jsonl", "rulings.jsonl", "ledger.jsonl", "promises.jsonl",
+             "edits/")
+NEAR = 4096.0   # one cell: a change this near a still's spot may show in it
+
+
+def _positions(obj) -> list:
+    """Every [x, y, z] found under a "pos" key in a JSON value."""
+    out = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "pos" and isinstance(v, list) and len(v) >= 3 and all(isinstance(x, (int, float)) for x in v[:3]):
+                out.append(v[:3])
+            else:
+                out += _positions(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            out += _positions(v)
+    return out
+
+
+def changes_since(commit: str, place: str, repo: Path = REPO) -> tuple[bool, list]:
+    """What the build-read files of the place changed between `commit` and now: (everything, [(space, pos)]).
+    A changed ref or agent edit gives its old and new positions; a change of any other read file (or of place.json
+    beyond its list of agent edits) counts as everything."""
+    base = f"newworld/places/{place}/"
+    names = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", commit, "HEAD", "--", base],
+                           capture_output=True, text=True)
+    if names.returncode:
+        return True, []
+    spots, everything = [], False
+    for path in names.stdout.split():
+        rel = path[len(base):]
+        if rel.startswith(NOT_BUILT):
+            continue
+        sides = [subprocess.run(["git", "-C", str(repo), "show", f"{rev}:{path}"], capture_output=True, text=True).stdout
+                 for rev in (commit, "HEAD")]
+        if rel == "place.json":
+            try:
+                a, b = (json.loads(x) if x else {} for x in sides)
+            except ValueError:
+                return True, []
+            a.pop("agent_edits", None), b.pop("agent_edits", None)
+            everything |= a != b
+        elif rel.startswith("spaces/") and rel.endswith("refs.jsonl"):
+            space = rel.split("/")[1]
+            old, new = (set(x.splitlines()) for x in sides)
+            for ln in old ^ new:
+                try:
+                    spots += [(space, q) for q in _positions(json.loads(ln))]
+                except ValueError:
+                    return True, []
+        elif rel.startswith("agent-edits/"):
+            try:
+                spots += [("", q) for x in sides if x for q in _positions(json.loads(x))]
+            except ValueError:
+                return True, []
+        else:
+            everything = True
+    return everything, spots
+
+
+def stands(commit: str, place: str, spot: dict, repo: Path = REPO) -> bool:
+    """Whether a still taken at `spot` on the build of `commit` still shows the place as it is: nothing the build reads
+    changed, or every change lies more than a cell from the spot (an interior still: no interior changed)."""
+    everything, spots = changes_since(commit, place, repo)
+    if everything:
+        return False
+    pos = spot.get("pos")
+    for space, q in spots:
+        if not spot.get("worldspace"):   # a room: any change inside a room sets it aside
+            if space != "exterior":
+                return False
+            continue
+        if space in ("exterior", "") and pos and math.dist(pos[:2], q[:2]) <= NEAR:
+            return False
+    return True
+
+
+def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STILLS, out: Path | None = None,
+                spot: dict | None = None) -> dict:
     """Refuse a still that does not show this tree's own build of the place: its stamped plugin hash must be one of
     tree_plugins(place), and for a still in the world, its stamped world hash the hash of this tree's world file."""
     out = OUT if out is None else out
@@ -126,14 +226,25 @@ def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STIL
     if not got:
         raise SystemExit(f"faults: still {name} carries no build stamp (hand.sh reads the game's plugin hash at capture): "
                          f"it proves no build; take it again")
-    if got not in want:
-        raise SystemExit(f"faults: still {name} was taken on plugin {got[:12]}, not this tree's own build of {place} "
-                         f"({', '.join(sorted(h[:12] for h in want)) or 'none built'}): take it again on the current build")
-    if worldspace:
-        w = sha256(out / "newworld" / "plugin" / "ArgoniaNewWorld.esm")
-        if not w or (st.get("world") or "").lower() != w:
-            raise SystemExit(f"faults: still {name} was taken on world file {(st.get('world') or 'none')[:12]}, not this "
-                             f"tree's ({(w or 'not built')[:12]}): take it again on the current build")
+    if got in want:
+        if worldspace:
+            w = sha256(out / "newworld" / "plugin" / "ArgoniaNewWorld.esm")
+            if not w or (st.get("world") or "").lower() != w:
+                raise SystemExit(f"faults: still {name} was taken on world file {(st.get('world') or 'none')[:12]}, not this "
+                                 f"tree's ({(w or 'not built')[:12]}): take it again on the current build")
+        return st
+    # an earlier build of this place: its verdict stands while the place's files are as that build had them
+    b = build_of(got, place)
+    if b is None:
+        raise SystemExit(f"faults: still {name} was taken on plugin {got[:12]}, which no bench build of {place} made "
+                         f"({', '.join(sorted(h[:12] for h in want)) or 'none built now'}): take it again on the current build")
+    if not stands(b["commit"], place, spot or {}):
+        raise SystemExit(f"faults: still {name} shows the build of {b['commit']}, and {place} changed near it since "
+                         f"(git diff {b['commit']} HEAD -- newworld/places/{place}): take it again on the current build")
+    if worldspace and b.get("world_sha256") and (st.get("world") or "").lower() != b["world_sha256"]:
+        raise SystemExit(f"faults: still {name} was taken on another world file than its build of {b['commit']} read: "
+                         "take it again on the current build")
+    st = {**st, "built_from": b["commit"]}
     return st
 
 
@@ -147,7 +258,7 @@ def extra_stills(place: str, also: list | None, stills: Path, out: Path | None) 
     res = []
     for n in also or []:
         name, spot = still(n, stills)
-        prove_build(place, name, spot["worldspace"], stills, out)
+        prove_build(place, name, spot["worldspace"], stills, out, spot)
         res.append({"still": int(name.split("-")[0]), "name": name, "spot": spot})
     return res
 
@@ -159,7 +270,7 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
         raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
     rows = read(place, places)
     name, spot = still(n, stills)
-    prove_build(place, name, spot["worldspace"], stills, out)
+    prove_build(place, name, spot["worldspace"], stills, out, spot)
     row = {"id": f"F{len(rows) + 1:03d}", "state": "open", "what": what, "still": int(name.split("-")[0]), "name": name, "tile": tile,
            "spot": spot, "also": extra_stills(place, also, stills, out), "owner_item": item, "check": check,
            "origin": {"kind": origin, "evidence": evidence, "by": "add", "at": today()}, "log": [{"at": today(), "state": "open", "still": int(name.split("-")[0])}]}
@@ -178,7 +289,7 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         if n is None:
             raise SystemExit(f"faults: {to} needs --still")
         name, spot = still(n, stills)
-        prove_build(place, name, spot["worldspace"], stills, out)
+        prove_build(place, name, spot["worldspace"], stills, out, spot)
         ev.update(still=int(name.split("-")[0]), name=name, session=spot["session"])
         if also:
             ev["also"] = extra_stills(place, also, stills, out)
@@ -259,7 +370,7 @@ def walk(wid: str, stills: str | None = None, note: str | None = None, places: P
     if not WALK_ID.fullmatch(wid):
         raise SystemExit(f"faults: walk id {wid!r} is not <day>-<place>-<label> (2026-12-04-proving-ground-wildlife)")
     ws = walks(places)
-    plugin = world = None
+    plugin = world = built = None
     if stills:
         place = WALK_ID.fullmatch(wid).group(2)
         lo, hi = _span(stills)
@@ -267,21 +378,23 @@ def walk(wid: str, stills: str | None = None, note: str | None = None, places: P
         for n in range(lo, hi + 1):
             for f in sorted(stills_dir.glob(f"{n:03d}-*.json")):
                 spot = still(f.stem, stills_dir)[1]
-                stamps.append(prove_build(place, f.stem, spot["worldspace"], stills_dir, out))
+                stamps.append(prove_build(place, f.stem, spot["worldspace"], stills_dir, out, spot))
         if not stamps:
             raise SystemExit(f"faults: no stills {stills} in {stills_dir}")
         plugins, worlds = {x["plugin"] for x in stamps}, {x["world"] for x in stamps if x.get("world")}
         if len(plugins) > 1 or len(worlds) > 1:
             raise SystemExit(f"faults: stills {stills} saw more than one build ({len(plugins)} plugins, {len(worlds)} world files): split the walk")
         plugin, world = plugins.pop(), (worlds.pop() if worlds else None)
-        tree = tree or git("rev-parse", "HEAD").stdout.strip() or None
+        built = next((x["built_from"] for x in stamps if x.get("built_from")), None)
+        tree = tree or built or git("rev-parse", "HEAD").stdout.strip() or None
     w = next((x for x in ws if x["walk"] == wid), None)
     if w is not None and not amend:
         raise SystemExit(f"faults: walk {wid} is recorded already ({json.dumps(w)}); --amend to change it")
     if w is None:
         w = {"walk": wid}
         ws.append(w)
-    for k, v in (("stills", stills), ("plugin_hash", plugin), ("world_hash", world), ("tree_hash", tree), ("void", note)):
+    for k, v in (("stills", stills), ("plugin_hash", plugin), ("world_hash", world), ("tree_hash", tree),
+                 ("built_from", built if stills else None), ("void", note)):
         if v:
             w[k] = v
     _write_walks(ws, places)

@@ -193,6 +193,12 @@ def build(pid: str, rooms: list[str], tree: str | None) -> int:
              "esp_sha256": B.sha256(esp), "plan_s": round(t_plan, 1), "write_s": round(time.time() - t1, 1),
              "total_s": round(time.time() - t0, 1), "made": time.strftime("%Y-%m-%dT%H:%M:%S")}
     B.atomic_json(esp.parent / "bench.json", stamp)
+    # every bench build is kept in one ledger by its plugin's hash, so a still stamped with it is known by the
+    # commit it was built from long after the bench is rebuilt (tools/ingame/faults.py build_of)
+    led = Path(os.environ.get("ARGONIA_BENCH_BUILDS", Path.home() / ".argonia" / "state" / "bench-builds.jsonl"))
+    led.parent.mkdir(parents=True, exist_ok=True)
+    with led.open("a") as f:
+        f.write(json.dumps({**stamp, "world_sha256": B.sha256(Path(B.WORLD_ESM))}) + "\n")
     print(json.dumps(stamp))
     return 0
 

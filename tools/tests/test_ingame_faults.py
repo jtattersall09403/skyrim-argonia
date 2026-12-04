@@ -33,6 +33,7 @@ def env(tmp_path, monkeypatch):
     (out / "newworld" / "plugin").mkdir(parents=True)
     (out / "newworld" / "plugin" / "ArgoniaNewWorld.esm").write_bytes(WORLD)
     monkeypatch.setattr(F, "OUT", out)
+    monkeypatch.setattr(F, "BUILDS", tmp_path / "no-builds.jsonl")
     places, stills = tmp_path / "places", tmp_path / "stills"
     (places / "town").mkdir(parents=True)
     stills.mkdir()
@@ -254,7 +255,7 @@ def test_the_bench_plugin_counts_only_for_its_own_place(env, tmp_path):
     _still(stills, 6, "bench", [0.0, 0.0, 10.0], day="2026-12-04", stamp={"plugin": H(b"a bench plugin"), "world": H(WORLD)})
     assert F.add("town", 6, "x", places=places, stills=stills, **O)["id"] == "F001"
     (bench / "bench.json").write_text(json.dumps({"bench": True, "place": "elsewhere"}))
-    with pytest.raises(SystemExit, match="not this tree's own build"):
+    with pytest.raises(SystemExit, match="no bench build"):
         F.add("town", 6, "y", places=places, stills=stills, **O)
 
 
@@ -299,3 +300,44 @@ def test_a_ruling_reopens_a_row_with_no_still_and_seen_still_needs_one(env):
         F.reopen_by_ruling("town", "F001", " ", places=places)
     with pytest.raises(SystemExit):
         F.move("town", "F001", "seen", places=places, stills=stills)   # a seen still is still needed
+
+
+def test_a_still_of_an_earlier_build_stands_while_the_place_is_unchanged(env, tmp_path, monkeypatch):
+    places, stills = env
+    old = b"the plugin the bench made before a cure"
+    led = tmp_path / "builds.jsonl"
+    led.write_text(json.dumps({"place": "town", "commit": "abc1234", "esp_sha256": H(old), "world_sha256": H(WORLD)}) + "\n")
+    monkeypatch.setattr(F, "BUILDS", led)
+    _still(stills, 9, "earlier", [0.0, 0.0, 10.0], stamp={"plugin": H(old), "world": H(WORLD)})
+    monkeypatch.setattr(F, "stands", lambda c, p, s, repo=None: True)
+    assert F.add("town", 9, "a", places=places, stills=stills, **O)["state"] == "open"
+    w = F.walk("2026-12-04-town-bench", "9", places=places, stills_dir=stills)
+    assert w["built_from"] == "abc1234" and w["plugin_hash"] == H(old)
+    monkeypatch.setattr(F, "stands", lambda c, p, s, repo=None: False)   # a cure changed the place near it since
+    with pytest.raises(SystemExit, match="changed near it since"):
+        F.add("town", 9, "b", places=places, stills=stills, **O)
+    _still(stills, 10, "unknown", [0.0, 0.0, 10.0], stamp={"plugin": H(b"no bench made this"), "world": H(WORLD)})
+    with pytest.raises(SystemExit, match="no bench build"):
+        F.add("town", 10, "c", places=places, stills=stills, **O)
+
+
+def test_a_change_sets_aside_only_the_stills_near_it(tmp_path):
+    import subprocess
+    git = lambda *c: subprocess.run(["git", "-C", str(tmp_path), *c], check=True, capture_output=True, text=True)  # noqa: E731
+    d = tmp_path / "newworld/places/town"
+    (d / "spaces/exterior").mkdir(parents=True)
+    (d / "place.json").write_text(json.dumps({"agent_edits": ["a"], "name": "town"}))
+    (d / "spaces/exterior/refs.jsonl").write_text('{"id":"r1","pos":[0,0,0]}\n{"id":"r2","pos":[50000,0,0]}\n')
+    git("init", "-q"), git("config", "user.email", "t@t"), git("config", "user.name", "t")
+    git("add", "."), git("commit", "-qm", "built")
+    c = git("rev-parse", "HEAD").stdout.strip()
+    (d / "spaces/exterior/refs.jsonl").write_text('{"id":"r1","pos":[0,0,30]}\n{"id":"r2","pos":[50000,0,0]}\n')
+    (d / "place.json").write_text(json.dumps({"agent_edits": ["a", "b"], "name": "town"}))
+    (d / "timelog.jsonl").write_text("x\n")
+    git("add", "."), git("commit", "-qm", "a cure beside r1")
+    ws = "ArgoniaBlackMarsh 0A000800"
+    assert not F.stands(c, "town", {"pos": [100.0, 0.0, 0.0], "worldspace": ws}, repo=tmp_path)
+    assert F.stands(c, "town", {"pos": [50000.0, 100.0, 0.0], "worldspace": ws}, repo=tmp_path)
+    (d / "place.json").write_text(json.dumps({"agent_edits": ["a", "b"], "name": "a new name"}))
+    git("add", "."), git("commit", "-qm", "the record itself")
+    assert not F.stands(c, "town", {"pos": [50000.0, 100.0, 0.0], "worldspace": ws}, repo=tmp_path)
