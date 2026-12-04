@@ -569,3 +569,6 @@
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "at", "kind": "looking", "start": 1796419916.17, "end": 1796419960.22, "secs": 44.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796419383", "args": "helstrom at -65500,74078 --stand=-64700,74050", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "stop", "kind": "looking", "start": 1796420000.38, "end": 1796420000.48, "secs": 0.1, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796419383", "args": "helstrom stop", "counts": {}}
 {"t": "pass", "at": 1796420000.57, "edge": "end", "what": "lead: cure the open walk rows by hand before the deploy", "pass": "p1796419383"}
+{"t": "pass", "at": 1796420608.21, "edge": "start", "what": "lead: rows back to honest states; stands for every row and item; retake dry-run", "id": "p1796420608", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/agent-a27dd905b93ea3da7", "branch": "lane/helstrom-2"}
+{"t": "cmd", "place": "helstrom", "verb": "look", "sub": "stop", "kind": "looking", "start": 1796421412.96, "end": 1796421413.09, "secs": 0.1, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796420608", "args": "helstrom stop", "counts": {}}
+{"t": "pass", "at": 1796421541.58, "edge": "end", "what": "lead: rows back to honest states; stands for every row and item; retake dry-run", "pass": "p1796420608"}

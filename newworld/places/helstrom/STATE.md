@@ -18,9 +18,11 @@
   body in the engine's physics, on a bench with no walking mesh); the film fetched empty. No row opened (none
   seen from two angles); the walk record was refused (the stills' world is older than this tree).
 ## Next
-- No more benches: every retake is on the deployed game (the lead's plan). Retake F001, F005, F011, F016, F017,
-  F041 there, and judge the rows still open: F004, F007, F008, F010, F012-F015, F019-F022, F031, F047, F048.
-- Banners: most bench stills saw them from below or edge-on; take them from the street at eye height.
+- After the deploy: one driver session runs `python3 -m tools.ingame.faults retakes helstrom` (237 calls, every row
+  to judge and every #118 item, each from 2+ stands; the glare rows at the hour they were seen); a cold inspector
+  reads the stills; cures come from its rows. Room rows' second stands were planned without the studio (closed
+  for the world build): a stand that lands in a wall is refused by the hand plugin; retake it from the first.
+- Open in the game: F007 F010 F013 F014 F015 F019 F020 F021 F022 F031 F047 F048.
 ## Decisions
 - A sign is judged as a walker meets it: view first, place second, size last (Skyrim's own scale).
 - A sign post: upright by the building, arm out toward the street, the face seen along the street (owner, every place).
