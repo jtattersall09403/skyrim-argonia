@@ -24,10 +24,14 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 - All 21 rows closed: 16 cured, 5 not-a-fault (F003, F013, F014, F017, F019), each with its note or why.
 - Tool fixes on the branch: adds.away (outside landings face away from the door); classify ivy is wall-fixed;
   falls counts a copied room's carried pieces as support. Each with its test.
-- draft check (fast phase) after the fixes: reds left that are not walk 1's (main's since 2026-12-03): R34 shop hours
-  (Jeshun-Tal, Keeshu-Ra, Sells-Dry-Fish), R32 four wanderers at CAK78, R29 bedroll in the elders' hut, and the
-  north road path path.add.n (-87122,176720 to -85300,175715) touching no other path.
-- Waiting on the lead: the bare stage (grass through decks and pool); landing (main red).
-- For a tool lane: a nest whose record is a plant kind holds nothing for the probe; no per-room light override in
-  the build (the elders' hut's hard shadows); the woven disc needs a still copy to hang alone.
-- Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted.
+- Follow-up (2026-12-04): stock table regenerated (guards wear 00ADB1); three keepers in their shops 8 to 20
+  (R34, R32); R29 accepted by a `life` row of draft.accepted_checks; the north road's 44-degree platform stair
+  (no walking mesh on it) replaced by a graded mud ramp onto the landing walk's north end, path path.add.northramp
+  joins the network; the elders' hut door is "Vosh-Leera's House" again (main quest MN02 to MN04 names it).
+- Last checks: draft check fast phase PASS; build check 19/19 green (before the ramp); consistency was red on the
+  Atlas, the story digest (regenerated) and the room name (fixed). Builds held by the lead (shared out/ fix).
+- Next: when the lead clears builds: republish the Atlas, place_land. Then bare, banner re-hang, fire check.
+- For a tool lane: no per-room light override in the build (the elders' hut's hard shadows); the woven disc needs
+  a still copy to hang alone.
+- Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
+  a ramp, not a flight, where a walk's end stands 70 over the ground (no Murkmire flight that short walks).

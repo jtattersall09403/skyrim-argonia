@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T031049",
+ "place_id": "jal-veesa",
+ "name": "walk 1 follow-up: a fern on a house's porch set down onto the planks",
+ "at": "2026-12-04T03:10:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.NYVJ7HZK34YFWCTB07YDNDV98W",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88983.38,
+     175513.5,
+     1397.15
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88983.38,
+     175513.5,
+     1339.15
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T03:10:49Z"
+  }
+ ]
+}
