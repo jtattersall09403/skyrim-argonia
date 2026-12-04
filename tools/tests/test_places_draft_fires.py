@@ -89,3 +89,23 @@ def test_a_fires_light_over_its_flame_is_no_lamp(monkeypatch):
     fire = next(r for r in rows if r["id"].endswith("FIRE"))
     rows.append(row("p.CANDLE", "candle", (fire["pos"][0] + 1, fire["pos"][1], fire["pos"][2] + 80), "light"))
     assert fires.faults(rows, bases, Flat()) == []
+
+
+def test_a_stand_keeps_clear_of_a_fires_stones(monkeypatch):
+    """A watch's patrol point, a work spot, a marker or a quest person's spot inside a fire's ring or within
+    STAND_CLEAR of its stones puts the person's feet in the fire (Karsh-Naal 930: the watch at the logs)."""
+    ring = np.array([[[100 * math.cos(a), 100 * math.sin(a), 0], [100 * math.cos(a + .3), 100 * math.sin(a + .3), 0],
+                      [0, 0, 10]] for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)])
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: ring)
+    bases = {"hearth": {"edid": "Campfire01LandBurningRocks01", "model": "campfire01landburning.nif",
+                        "bounds": [[-100, -100, 0], [100, 100, 10]]},
+             "mk": {"edid": "WarmHandsIdleMarker"}}
+    refs = [row("H", "hearth", (0, 0, 0), kind="static"), row("M", "mk", (60, 0, 0), kind="marker")]
+    folk = [{"name": "Watch", "patrol": {"points": [[0, 0], [300, 0]]},
+             "work": {"space": "exterior", "pos": [130, 0], "radius": 256}}]
+    quests = [{"id": "q/npc.g", "ref": "npc.g", "space": "exterior", "pos": [0, 400, 0]}]
+    bad = fires.stand_faults(refs, bases, fires.stands_of(refs, bases, folk, quests))
+    assert any("marker M" in b and "inside its ring" in b for b in bad)
+    assert any("patrol point 0" in b for b in bad) and not any("patrol point 1" in b for b in bad)
+    assert any("work spot" in b and "from its stones" in b for b in bad)
+    assert not any("npc.g" in b for b in bad)

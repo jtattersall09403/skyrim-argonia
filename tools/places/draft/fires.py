@@ -41,6 +41,8 @@ AIR = 24.0            # a fire's base this far over whatever is under it stands 
 FLAME_UP = 46.0       # the flame effect over a base with none (measured on the held cook fires: burner 58, flame 104)
 SPIT_REACH = 40.0
 SPIT_UP = 20.0
+STAND_CLEAR = 56.0    # a person's stand (a marker, a patrol point, a work or quest spot) this far from a fire's stones
+                      # at least (0.8 m): nearer, the game stands them in the logs (a cook in the spit, a watch at the fire)
 
 # the cook fire's pieces (the Argonian set the held camps use)
 BURNER = "King of the Murkmire.esp:1AD5CF"      # ALPAFurnWoodBurner01: argonia/clutter/burner01.nif
@@ -206,3 +208,52 @@ def cook_fire(place_id: str, tag: str, at, ground_z: float, heading: float, base
     rows.append(row("STAND", STAND, "clutter", sp, (0.0, 0.0, heading)))
     rows.append(row("POT", pot_base, "furniture", sp, (0.0, 0.0, heading)))
     return rows
+
+
+def stand_faults(refs: list[dict], bases: dict, stands: list[tuple[str, float, float]]) -> list[str]:
+    """Every stand a person takes (a marker of the place, each patrol point, work and routine spot of its people, each
+    quest person's spot), given as (what, x, y), at least STAND_CLEAR from every hearth's stones and logs, by the
+    hearth's real triangles: a stand inside the ring or at its stones puts the person's feet in the fire."""
+    live = [r for r in refs if r.get("pos") and r.get("base") and not r.get("removed")]
+    hearths = [r for r in live if HEARTH.search(_edid(r, bases)) and r.get("kind") != "light"]
+    out = []
+    for h in hearths:
+        W = _world(h, bases)
+        if W is None:
+            continue
+        P = W.reshape(-1, 3)[:, :2]
+        lo, hi = P.min(0) - STAND_CLEAR, P.max(0) + STAND_CLEAR
+        for what, x, y in stands:
+            if not (lo[0] <= x <= hi[0] and lo[1] <= y <= hi[1]):
+                continue
+            d = float(np.min(np.hypot(P[:, 0] - x, P[:, 1] - y)))
+            c = middle(h, bases)
+            inside = math.dist((x, y), c[:2]) < float(np.max(np.hypot(P[:, 0] - c[0], P[:, 1] - c[1])))
+            if inside or d < STAND_CLEAR:
+                out.append(f"fire {h['id']}: {what} at ({x:.0f}, {y:.0f}) stands {'inside its ring' if inside else f'{d:.0f} units from its stones'}"
+                           f" (a stand keeps {STAND_CLEAR:.0f} clear of a fire's stones)")
+    return out
+
+
+def stands_of(refs: list[dict], bases: dict, folk: list[dict], quests: list[dict]) -> list[tuple[str, float, float]]:
+    """The exterior stands people take: the place's markers, and each person's patrol points, work and routine spots,
+    and each quest person's spot."""
+    out = []
+    for r in refs:
+        if r.get("removed") or not r.get("pos") or r.get("kind") != "marker":
+            continue
+        e = _edid(r, bases)
+        if re.search(r"idle|patrol|sit|lean|warm|stand", e, re.I):
+            out.append((f"marker {r['id']} ({e.split()[0] if e.strip() else r['base']})", r["pos"][0], r["pos"][1]))
+    for p in folk:
+        who = p.get("name") or p.get("id")
+        for i, pt in enumerate((p.get("patrol") or {}).get("points") or []):
+            out.append((f"{who}'s patrol point {i}", float(pt[0]), float(pt[1])))
+        spots = [("work", p.get("work"))] + [(f"routine {r.get('kind')} {r.get('start')}", r.get("at")) for r in p.get("routine") or []]
+        for what, at in spots:
+            if isinstance(at, dict) and at.get("space") == "exterior" and at.get("pos"):
+                out.append((f"{who}'s {what} spot", float(at["pos"][0]), float(at["pos"][1])))
+    for q in quests:
+        if q.get("space") == "exterior" and q.get("pos") and "/npc." in str(q.get("id")):
+            out.append((f"quest person {q['ref']}", float(q["pos"][0]), float(q["pos"][1])))
+    return out

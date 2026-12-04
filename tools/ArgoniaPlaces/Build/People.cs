@@ -305,6 +305,22 @@ static class People
             {
                 o.AIData.Aggression = Aggression.VeryAggressive;
                 o.AIData.Confidence = Confidence.Foolhardy;
+                // a camp's watch challenges a stranger at range (warn, warn or attack, attack), as Mistwatch's outdoor
+                // guards; the row's aggro_radius [warn, warn or attack, attack], else none (a bandit falls on sight)
+                if (n.TryGetProperty("aggro_radius", out var ar) && ar.ValueKind == JsonValueKind.Array)
+                {
+                    o.AIData.AggroRadiusBehavior = true;
+                    o.AIData.Warn = (uint)ar[0].GetInt32(); o.AIData.WarnOrAttack = (uint)ar[1].GetInt32(); o.AIData.Attack = (uint)ar[2].GetInt32();
+                }
+            }
+            else if (n.TryGetProperty("fights", out var fi) && fi.ValueKind == JsonValueKind.False)
+            {
+                // a hostile place's people who do not fight (paid workers of the camp): Skyrim's captive's settings,
+                // Unaggressive, Cowardly (they flee a fight), helping nobody; no crime faction, so they report nothing
+                o.AIData.Aggression = Aggression.Unaggressive;
+                o.AIData.Confidence = Confidence.Cowardly;
+                o.AIData.Assistance = Assistance.HelpsNobody;
+                o.AIData.AggroRadiusBehavior = false;
             }
             else
             {

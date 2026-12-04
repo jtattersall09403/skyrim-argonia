@@ -1,0 +1,47 @@
+{
+ "save_id": "agent-20261204T105523",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "F012: the moss cliff under the platform swapped for the same rock without moss",
+ "at": "2026-12-04T10:55:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.HDSGW1N9X25C7KBF85A1849H20",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:3B8652",
+    "pos": [
+     -43356.39,
+     128371.97,
+     -48.13
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:071A85",
+    "pos": [
+     -43356.39,
+     128371.97,
+     -48.13
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F012: the moss cliff's near-flat top under the platform, flush with the gravel, draws in the game as a foaming rapids water (951, 952; no water ref or cell water there: the cell plane is at 0); the same rock without the moss",
+    "swapped_from": "King of the Murkmire.esp:3B8652"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T10:55:23Z"
+  }
+ ]
+}

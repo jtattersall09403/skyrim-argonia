@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T105700",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the fire's warm-hands and sitting markers stood inside its stone ring: moved out to 2.5 m from its middle, a stand 0.8 m clear of its stones",
+ "at": "2026-12-04T10:57:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK011PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43574.0,
+     127580.0,
+     230.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43920.0,
+     127690.0,
+     230.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T10:57:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK012PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43760.0,
+     127420.0,
+     230.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43798.0,
+     127330.0,
+     230.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T10:57:00Z"
+  }
+ ]
+}

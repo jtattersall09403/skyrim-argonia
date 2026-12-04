@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T113119",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the warm-hands marker off the north walk, to the fire's open south side",
+ "at": "2026-12-04T11:31:19Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK011PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43920.0,
+     127690.0,
+     230.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43620.0,
+     127340.0,
+     230.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T11:31:19Z"
+  }
+ ]
+}

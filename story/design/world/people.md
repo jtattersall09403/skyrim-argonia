@@ -1,6 +1,6 @@
 # Who the new world already names
 
-The person table holds 158 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
+The person table holds 154 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
 
 ## Ashgate Landing (Barsaebica)
 
@@ -162,12 +162,8 @@ The person table holds 158 people. They are the people of the drafted places, gi
 | Name | Who | Household | Trade | Means | What the data says of them |
 |---|---|---|---|---|---|
 | Hesseth | female Argonian, resident | Hesseth's (head) | stacks and counts the sap jars for the Unbound's crews | Poor | She counts what the crews bring in jars and what the Unbound leave in coin, and the others let her speak for the camp though no one leads it. She keeps the tally in knots on a cord. The Unbound pay on time, and Vuxalt should keep his mouth shut. | <!-- person:tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR -->
-| Druuz | male Argonian, resident | Hesseth's (kin) | poles the jars downriver to the cult's crews | Poor | He poles a covered boat with the stacked jars from the creek bank to the place where the Unbound's crews collect them. He is paid by the trip and asks nothing of the sap in the jars. He made more trips with the jars this month than last, and he does not ask what is in them. Druuz poles the jars that Ozhi-Rak carries down to the boat, and the two of them share the fire at night. | <!-- person:tribal-camp-m2-m68.5M6BY4FP7QPYAMZNP3M5SWF84N -->
 | Jeeta-Sakka | male Argonian, guard | Hesseth's (levy) | the Unbound's hired warband, day watch at the longhouse fire; keeps the key to the cage | Poor | He is the hired Naga who stands at the fire by the longhouse and carries the key to the cage at the camp's edge. He took the Unbound's coin first and talked the others into it. | <!-- person:tribal-camp-m2-m68.7PPTW3WSTPDPAZ05VNAD6T0165 -->
 | Mazh-Teel | female Argonian, guard | Hesseth's (levy) | the Unbound's hired warband, night watch | Poor | She guards the jars by night for the Unbound's coin. She once took tolls on the road from Stormhold to Helstrom and misses the travellers more than the coin. | <!-- person:tribal-camp-m2-m68.WHQGHMGVDP17ZTPTTZZ24E01A1 -->
-| Nakhoo | male Argonian, resident | Hesseth's (kin) | fishes the creek and mends the hide tents | Poor | He is the youngest of the band and fishes the creek below the camp. He joined for the coin and is quieter since the cage was filled. | <!-- person:tribal-camp-m2-m68.MRBME68XR0QSKQ2K3MXFT36RFQ -->
-| Ozhi-Rak | male Argonian, resident | Hesseth's (partner) | carries sap jars between the crews and the longhouse | Poor | He carries the crews' jars in from the marsh to the longhouse wall. He is Hesseth's partner and the strongest back in the camp. | <!-- person:tribal-camp-m2-m68.62Z5T9BK5AG21A4P08BR3XGXSM -->
-| Sileeth | female Argonian, resident | Hesseth's (kin) | hunts the marsh for the camp's meat | Poor | She hunts the marsh round the camp for meat and sets the best skulls at the foot of the bone totems. She watches the cage more often than the guards do. | <!-- person:tribal-camp-m2-m68.RNT2SPEMAH3J1PPYVW2TQWA1JT -->
 | Vuxalt | male Argonian, resident | Hesseth's (elder) | keeps the bone shrine to Sithis | Poor | He is the oldest of the camp and keeps the shrine of bones to Sithis. He says the jars bring nothing good and takes his share of the coin all the same. The jars bring nothing good to the camp, though he takes his share of the coin. Vuxalt keeps the bone shrine and holds that the Naga should guard for Sithis and not for coin. Hesseth counts the Unbound's jars and tells him to keep quiet about it. | <!-- person:tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY -->
 
 ## Reed-Sill Weir (Barsaebica)

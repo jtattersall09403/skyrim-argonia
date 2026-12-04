@@ -373,7 +373,10 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                 raise Bad(f"people.jsonl: {who}: faction {f!r} is neither a form key nor a faction of {pid}")
             factions.append({"faction": f, "rank": int(fr.get("rank", 0))})
         hostile = p.get("aggression") == "aggressive"
-        if hostile:
+        # a hostile place's people who do not fight (fights false) belong to its camp as its fighters do: the town
+        # faction, Ally to itself, and no crime faction (they report nothing)
+        camp = hostile or p.get("fights") is False
+        if camp:
             # a hostile place's fighters are built as Skyrim's bandits: no crime faction (a crime faction's members keep the
             # peace with a player who owes it nothing) and no guard's factions, but in the place's town faction, which every
             # other person of the place and every quest person the quest form places there share (questform: a person
@@ -488,7 +491,9 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                                {"voice_type": place_voice[who]} if who in place_voice else {}),
                             **({"travel": travel} if travel else {}),
                             **({"aggression": p["aggression"]} if p.get("aggression") else {}),
-                            **({"crime": False} if hostile else {}),
+                            **({"crime": False} if camp else {}),
+                            **({"fights": False} if p.get("fights") is False else {}),
+                            **({"aggro_radius": [int(v) for v in p["aggro_radius"]]} if hostile and p.get("aggro_radius") else {}),
                             **({"look": place_look[who]} if who in place_look else {})})
         out["actors"].append({"fk": ids(f"actor:{who}"), "base": npc_fk, "space": space, "pos": pos, "rot": [0.0, 0.0, 0.0],
                               "cell": list(cell_of(*pos[:2])) if space == "exterior" else None, "person": who,

@@ -1,0 +1,47 @@
+{
+ "save_id": "agent-20261204T102426",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "F006: the deck ramp swapped for the same scaffold ramp without its rail and post",
+ "at": "2026-12-04T10:24:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.R7W7H49V9J384DQCV4F5SZWTFQ",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:13FA24",
+    "pos": [
+     -44111.36,
+     126162.56,
+     100.77
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:066803",
+    "pos": [
+     -44111.36,
+     126162.56,
+     100.77
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F006: the stockade ramp's head post stood in its own planks (915, 931); the same scaffold ramp without rail or post (identical planks, its head flush with the deck top at 295)",
+    "swapped_from": "King of the Murkmire.esp:13FA24"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T10:24:26Z"
+  }
+ ]
+}

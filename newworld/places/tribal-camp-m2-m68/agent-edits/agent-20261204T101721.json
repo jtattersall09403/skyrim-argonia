@@ -1,0 +1,133 @@
+{
+ "save_id": "agent-20261204T101721",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "F012: the gravel hollow under the platform filled above the world creek's water",
+ "at": "2026-12-04T10:17:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     10,
+     9,
+     -80.5,
+     -72.9
+    ],
+    [
+     10,
+     10,
+     -94.9,
+     -70.8
+    ],
+    [
+     10,
+     11,
+     -83.4,
+     -65.1
+    ],
+    [
+     10,
+     12,
+     -43.2,
+     -41.9
+    ],
+    [
+     11,
+     8,
+     -22.9,
+     -22.1
+    ],
+    [
+     11,
+     9,
+     -0.4,
+     30.9
+    ],
+    [
+     11,
+     10,
+     -52.3,
+     12.9
+    ],
+    [
+     11,
+     11,
+     -26.9,
+     27.2
+    ],
+    [
+     11,
+     12,
+     52.5,
+     66.3
+    ],
+    [
+     12,
+     8,
+     5.3,
+     6.1
+    ],
+    [
+     12,
+     9,
+     0.4,
+     32.3
+    ],
+    [
+     12,
+     10,
+     -40.7,
+     25.4
+    ],
+    [
+     12,
+     11,
+     10.9,
+     65.8
+    ],
+    [
+     12,
+     12,
+     96.4,
+     110.5
+    ],
+    [
+     13,
+     9,
+     0.9,
+     9.2
+    ],
+    [
+     13,
+     10,
+     13.6,
+     39.0
+    ],
+    [
+     13,
+     11,
+     50.9,
+     70.4
+    ],
+    [
+     13,
+     12,
+     130.6,
+     132.1
+    ]
+   ],
+   "call": "fault",
+   "note": "F012: the gravel hollow under the platform lay below the world creek's water (399), which showed as rapids on dry gravel; the hollow filled above the water",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T10:17:21Z"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "save_id": "agent-20261204T085206",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Populations cut (owner, 2026-12-04): the beds of Druuz, Ozhi-Rak, Nakhoo and Sileeth go with them",
+ "at": "2026-12-04T08:52:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E32",
+   "call": "fault",
+   "before": {
+    "id": "Skyrim.esm:097E32",
+    "edid": null,
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     -790.057,
+     -302.768,
+     2.543
+    ],
+    "rot": [
+     0,
+     0,
+     0.7330383
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:097E32",
+    "owner": {
+     "owner": "Skyrim.esm:0284B1",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat for the couple's alcove, a second beside it: no fur bed in a marsh camp",
+    "swapped_from": "Skyrim.esm:042AC7"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T08:52:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4B",
+   "call": "fault",
+   "before": {
+    "id": "Skyrim.esm:097E4B",
+    "edid": null,
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     877.31445,
+     -257.09546,
+     2.543
+    ],
+    "rot": [
+     0,
+     0,
+     5.7595873
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:097E4B",
+    "owner": {
+     "owner": "Skyrim.esm:0284B1",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame, the same in every alcove: no fur bed in a marsh camp (the Orcish and the held Argonian beds are fur-covered)",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T08:52:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4E",
+   "call": "fault",
+   "before": {
+    "id": "Skyrim.esm:097E4E",
+    "edid": null,
+    "base": "CampNewZainab.esp:0000CC",
+    "kind": "furniture",
+    "pos": [
+     776.846,
+     -153.92,
+     2.543
+    ],
+    "rot": [
+     0,
+     0,
+     4.1887903
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:097E4E",
+    "owner": {
+     "owner": "Skyrim.esm:0284B1",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame, the same in every alcove: no fur bed in a marsh camp (the Orcish and the held Argonian beds are fur-covered)",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T08:52:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E51",
+   "call": "fault",
+   "before": {
+    "id": "Skyrim.esm:097E51",
+    "edid": null,
+    "base": "CampNewZainab.esp:0000CC",
+    "kind": "furniture",
+    "pos": [
+     944.33704,
+     -496.11014,
+     2.543
+    ],
+    "rot": [
+     0,
+     0,
+     2.8797932
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:097E51",
+    "owner": {
+     "owner": "Skyrim.esm:0284B1",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame, the same in every alcove: no fur bed in a marsh camp (the Orcish and the held Argonian beds are fur-covered)",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T08:52:06Z"
+  }
+ ]
+}

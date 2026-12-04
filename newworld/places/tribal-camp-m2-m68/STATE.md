@@ -6,15 +6,13 @@ is set here: Sesk is caged at the west edge, and the key is on Jeeta-Sakka at th
 Ree-An-Wo (King of the Murkmire), carried whole; the longhouse and its cellar come from Dushnikh Yal. It has no
 native law.
 
-**Owner.** Notes n1 and n2 answered 2026-11-29; no autosave of his for this place (checked 2026-11-30).
-**Decisions (2026-11-30, the change for issue #108):**
-- The guards' question is case (a): a hostile-held camp. MN04's three guards (hostile, enabled from the start) belong
-  among the camp's people. `spacing` reads `place_danger.disposition_id` and does not judge a hostile-held place's
-  quest hostiles or what they guard. `draft.plan.hostiles` says person by person who each of the eight is.
-- On a hut camp's indoors rule, four residents work at their spots by the fire camp 8 to 12 and Druuz and Nakhoo 12 to 16; otherwise they keep to the
-  longhouse (Hesseth in the cellar with the pay). That puts 67% of their day indoors. Sileeth and Vuxalt spend the
-  late evening at the fire camp, the other four at home. No law chest.
-- The promises p13 and p19 point at the reworded MN03 and MN04 lines.
+**Owner.** Notes n1 and n2 answered 2026-11-29. Populations ruling 2026-12-04 applied (c885c5089): six occupants.
+- Jeeta-Sakka (day, 9-21) and Mazh-Teel (night, 21-9, sleeps in the longhouse by day; shown as "Guard") patrol the
+  fire, built as bandits that challenge at range (aggro radius 2048/1024/512). Quest guard-1 is MN04's to set.
+- Hesseth and Vuxalt are paid Naga who do not fight (`fights` false: Unaggressive, Cowardly, HelpsNobody, no crime).
+- Sesk stays caged. Druuz (no service, no give), Ozhi-Rak, Nakhoo and Sileeth went, with beds, stock, talk, p10/12/14/16.
+- Owed: `tools.newworld.refresh`, to drop the four from the story DB. Blocked by Helstrom's items Skyrim.esm:01B276 and
+  01AFC6 missing from items.json, so draft check shows 11 "unsaid" rows for the four until the refresh runs.
 
 **For the quest lane (not this place's files):**
 - Jeeta-Sakka is the place's own person, cast as MN04's hostile Jeeta-Sakka.
@@ -28,6 +26,13 @@ banner is the Veesa-Teeleel's); the Unbound are secret and have no banner (Sesk 
 is sold to strangers (hostile camp), so no trade mark; bunting, tapestries and feathered baskets belong to a
 settled tribe or a festival. Bone already marks the camp at every scale (trophy pole, totem, shrine).
 
+**Walk 3 (2026-12-04), cure-then-see on the play machine.** Plugin hash proven at each bench; benches 2-4 recorded in
+walks.jsonl. Seen: F002 913, F007 920 (bench 2); F010 927, F011 930, F013 929 (bench 3); F006 950 (bench 4: the ramp is
+SOMRPlatformRamp, the same planks with no rail or post). Not faults: F004, F008 (SKSE door text), F009.
+Open: F012, the rapids water in the channel under the platform (951): it is not the place's (no ref, no ground water);
+raising the hollow about 60 did not clear it. Still owed: a true-build still for F001, F003 and F005.
+Aggro reading: not in combat at 2600, 1800 and 900; in combat at 400.
+Bench limit: no navmesh, so Jeeta-Sakka cannot leave the longhouse for her day patrol on the bench.
 **Walk 1 pass (2026-12-04).** Ledger F001-F006 answered: F004 not a fault (the cage's hinged front panel is its
 door, on the ground); F001-F003, F005, F006 cured (notes in walk-faults.jsonl). Tools fixed: hostile rows built as
 Skyrim's bandits; a hostile place's rooms unowned; names never from a template; look --stand ignores trees. Record:

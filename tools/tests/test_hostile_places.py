@@ -22,9 +22,23 @@ def test_the_guards_of_a_hostile_built_place_are_aggressive():
             ppl = rows(d / "people.jsonl")
             assert all(p.get("aggression") == "aggressive" for p in ppl if p.get("role") == "guard"), d.name
     camp = {p["name"]: p.get("aggression") for p in rows(REPO / "newworld/places/tribal-camp-m2-m68/people.jsonl")}
-    assert camp["Jeeta-Sakka"] == camp["Mazh-Teel"] == "aggressive" and camp["Sileeth"] is None and camp["Druuz"] is None
+    assert camp["Jeeta-Sakka"] == camp["Mazh-Teel"] == "aggressive"
+    workers = {p["name"]: p for p in rows(REPO / "newworld/places/tribal-camp-m2-m68/people.jsonl") if p.get("fights") is False}
+    assert set(workers) == {"Hesseth", "Vuxalt"} and all(p.get("aggression") is None for p in workers.values())
 
 
 def test_the_build_carries_aggression_to_the_record():
     assert '"aggression": p["aggression"]' in (REPO / "tools/places/people.py").read_text()
-    assert "Aggression.VeryAggressive" in (REPO / "tools/ArgoniaPlaces/Build/People.cs").read_text()   # as Skyrim's bandits
+    cs = (REPO / "tools/ArgoniaPlaces/Build/People.cs").read_text()
+    assert "Aggression.VeryAggressive" in cs   # as Skyrim's bandits
+    # a camp's watch challenges at range; its workers who do not fight flee (owner, 2026-12-04)
+    assert "AggroRadiusBehavior = true" in cs and "Confidence.Cowardly" in cs and "Assistance.HelpsNobody" in cs
+    assert '"fights": False' in (REPO / "tools/places/people.py").read_text()
+
+
+def test_a_hostile_places_loot_is_no_ones():
+    """The stock check never asks an owner of a hostile place's chest, whatever its security: Skyrim's bandit lairs
+    keep their loot owned by nobody, so taking it is no theft."""
+    from tools.places.stock import verify
+    assert verify._hostile("tribal-camp-m2-m68") and not verify._hostile("jal-veesa")
+    assert 'not X.get("hostile")' in (REPO / "tools/places/stock/verify.py").read_text()

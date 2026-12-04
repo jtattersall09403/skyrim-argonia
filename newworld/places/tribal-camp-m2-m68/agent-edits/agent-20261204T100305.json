@@ -1,0 +1,47 @@
+{
+ "save_id": "agent-20261204T100305",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "F010: the north scaffold stack built as the south one (a middle frame on the new lower base)",
+ "at": "2026-12-04T10:03:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.ZV8MWSGR12WV9XE4CMYB40PP66",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:055563",
+    "pos": [
+     -43894.6,
+     128807.31,
+     547.74
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:055569",
+    "pos": [
+     -43894.6,
+     128807.31,
+     547.74
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F010: the north stack built as the south one, a middle frame on its new lower base",
+    "swapped_from": "King of the Murkmire.esp:055563"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T10:03:05Z"
+  }
+ ]
+}

@@ -980,6 +980,18 @@ def hostility_problems(n: dict, got: dict) -> list[str]:
             bad.append(f"{who}: hostile by the place's record but in IsGuardFaction, a keeper of the peace")
         if got.get("ai_from_template"):
             bad.append(f"{who}: takes their AI data from a template, so their aggression is the template's, not ours")
+        if n.get("aggro_radius") and (not got.get("aggro_radius") or list(got.get("aggro") or []) != list(n["aggro_radius"])):
+            bad.append(f"{who}: should challenge at range {n['aggro_radius']} (warn, warn or attack, attack) but is built "
+                       f"{'with ' + str(got.get('aggro')) if got.get('aggro_radius') else 'with no aggro radius'}")
+    elif n.get("fights") is False:
+        # a hostile place's worker who does not fight: Skyrim's captive's settings, and no crime faction
+        if (got.get("aggression"), got.get("confidence"), got.get("assistance")) != ("Unaggressive", "Cowardly", "HelpsNobody"):
+            bad.append(f"{who}: a worker of a hostile place who does not fight, but built {got.get('aggression')}, "
+                       f"{got.get('confidence')}, {got.get('assistance')} (Unaggressive, Cowardly, HelpsNobody: they flee)")
+        if got.get("crime_faction") not in (None, "", "Null"):
+            bad.append(f"{who}: a worker of a hostile place in crime faction {got['crime_faction']}: they would report crimes")
+        if got.get("ai_from_template"):
+            bad.append(f"{who}: takes their AI data from a template, so their aggression is the template's, not ours")
     else:
         if got.get("aggression") not in (None, "Unaggressive"):
             bad.append(f"{who}: built {got['aggression']}, so hostile to the player, but the place's record does not make "

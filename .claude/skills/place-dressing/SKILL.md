@@ -62,6 +62,10 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
   `Campfire01LandBurning`, which carries its own rocks, logs and flame.
 - **The flame.** On a base with no flame of its own, the flame effect `FXfireWithEmbersLogs01` 46 units over the
   base, at its middle.
+- **Stands clear of it.** Every spot a person takes by a fire (a warm-hands or sitting marker, a watch's patrol
+  point, a work or routine spot, a quest person's spot) stands 56 units (0.8 m) clear of the hearth's stones and
+  logs, measured from its real triangles, never inside the ring; nearer, the game stands them in the fire
+  (`fires.stand_faults`, in `draft check`).
 - **The light and the embers.** The light at the flame's measured pair offset (`light_pairs.json`), the embers'
   sound at the flame. A fire pit's light or embers with nothing burning is no fire.
 - **A cook fire.** The cooking stand with its stones (`CookingStand01WithStoneArgonian`) on the hearth's rim, its

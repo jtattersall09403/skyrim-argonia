@@ -854,6 +854,20 @@ def test_a_person_is_hostile_only_where_the_record_says_so():
     assert any("hostile to the player" in b for b in C.check_people(c))
 
 
+def test_a_camps_watch_challenges_at_range_and_its_workers_flee():
+    """Karsh-Naal (owner, 2026-12-04): the camp's watch is built as bandits that challenge a stranger at Skyrim's aggro
+    radius (as Mistwatch's guards), and its paid workers who do not fight have the captive's settings and report nothing."""
+    n = {"id": "tribal-camp-m2-m68.J", "aggression": "aggressive", "aggro_radius": [2048, 1024, 512]}
+    bandit = {"aggression": "VeryAggressive", "crime_faction": ""}
+    assert any("challenge at range" in b for b in C.hostility_problems(n, bandit))
+    assert C.hostility_problems(n, {**bandit, "aggro_radius": True, "aggro": [2048, 1024, 512]}) == []
+    w = {"id": "tribal-camp-m2-m68.H", "fights": False}
+    flees = {"aggression": "Unaggressive", "confidence": "Cowardly", "assistance": "HelpsNobody", "crime_faction": ""}
+    assert C.hostility_problems(w, flees) == []
+    assert any("they flee" in b for b in C.hostility_problems(w, {**flees, "confidence": "Average"}))
+    assert any("report crimes" in b for b in C.hostility_problems(w, {**flees, "crime_faction": "X.esp:000801"}))
+
+
 def test_a_person_is_shown_by_our_name_never_a_templates():
     n = {"id": "tribal-camp-m2-m68.O", "name": "Ozhi-Rak"}
     assert C.name_problems(n, {"name": "Ozhi-Rak", "template": ""}) == []

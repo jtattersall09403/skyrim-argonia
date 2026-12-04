@@ -468,6 +468,8 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     # its pot and spit over it (tools/places/draft/fires.py); every banner hung clear of its post (signhang.faults)
     from tools.places.draft import fires
     bad += fires.faults(refs, bases, G)
+    bad += fires.stand_faults(refs, bases, fires.stands_of(refs, bases, io.read_jsonl(pdir / "people.jsonl"),
+                                                            io.read_jsonl(pdir / "quests.jsonl")))
     from tools.places import signhang
     bad += signhang.faults(refs, bases)
     return bad

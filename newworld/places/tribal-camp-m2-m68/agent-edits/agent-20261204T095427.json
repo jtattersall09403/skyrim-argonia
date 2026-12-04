@@ -1,0 +1,2442 @@
+{
+ "save_id": "agent-20261204T095427",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "walk 3, bench 3: F011 the source cypress out of the stair head in front of the longhouse door deleted; F010 the north scaffold stack given a lower base as the south one has, the platform and its tower brought down 16 and mud mounds under the posts, so every post stands in the ground",
+ "at": "2026-12-04T09:54:27Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.2BS8XFNZ46ZRB6VNVMW70DHGPV",
+   "call": "fault",
+   "before": {
+    "id": "tribal-camp-m2-m68.2BS8XFNZ46ZRB6VNVMW70DHGPV",
+    "base": "King of the Murkmire.esp:0E6794",
+    "kind": "tree",
+    "pos": [
+     -42608.38,
+     127902.76,
+     708.09
+    ],
+    "rot": [
+     0,
+     0,
+     4.65399
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:85A2B1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK0310000",
+    "base": "King of the Murkmire.esp:055563",
+    "kind": "static",
+    "pos": [
+     -43894.85,
+     128807.13,
+     371.88
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "cluster": "w01",
+    "why": "F010: the north scaffold stack had no lower base, its legs hung 170 over the slope; a lower base under it as the south stack has",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     12,
+     7,
+     6.7,
+     30.5
+    ],
+    [
+     12,
+     8,
+     -6.5,
+     3.8
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     11,
+     9,
+     -22.3,
+     -7.2
+    ],
+    [
+     12,
+     9,
+     -21.5,
+     -6.4
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     13,
+     9,
+     -24.4,
+     -6.0
+    ],
+    [
+     13,
+     10,
+     12.0,
+     13.5
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     15,
+     9,
+     152.9,
+     153.2
+    ],
+    [
+     16,
+     9,
+     173.9,
+     196.5
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     15,
+     10,
+     152.5,
+     167.5
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     12,
+     7,
+     30.5,
+     38.5
+    ],
+    [
+     12,
+     8,
+     3.8,
+     5.3
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     13,
+     8,
+     -9.7,
+     -4.0
+    ],
+    [
+     14,
+     8,
+     50.4,
+     51.4
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     11,
+     9,
+     -7.2,
+     -3.1
+    ],
+    [
+     12,
+     9,
+     -6.4,
+     -2.3
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     13,
+     9,
+     -6.0,
+     0.9
+    ],
+    [
+     13,
+     10,
+     13.5,
+     13.6
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     16,
+     9,
+     196.5,
+     209.1
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     15,
+     10,
+     167.5,
+     173.7
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     11,
+     9,
+     -3.1,
+     -0.4
+    ],
+    [
+     12,
+     9,
+     -2.3,
+     0.4
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: a mud mound under a scaffold post that stopped short of the ground",
+   "space": "exterior",
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.1CHTSKXJSZRGT68AJBMJD03T71",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44070.2,
+     128328.17,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     3.3708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44070.2,
+     128328.17,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     3.3708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.2SQ4FEH36M6Q8EYHERM644C6CK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44104.75,
+     128237.8,
+     1249.95
+    ],
+    "rot": [
+     3.14159,
+     0.0,
+     1.22173
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44104.75,
+     128237.8,
+     1233.95
+    ],
+    "rot": [
+     3.14159,
+     0.0,
+     1.22173
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.33HER4H8D4Z12SK9DK1WJKJ9T4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44315.04,
+     128423.88,
+     533.74
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44315.04,
+     128423.88,
+     517.74
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.3BDKMB6SRB1172WEMW27CNW9BF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44052.18,
+     128382.33,
+     1144.0
+    ],
+    "rot": [
+     0,
+     0,
+     6.63225
+    ],
+    "scale": 0.56,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44052.18,
+     128382.33,
+     1128.0
+    ],
+    "rot": [
+     0,
+     0,
+     6.63225
+    ],
+    "scale": 0.56,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.42M46SQKHEV7QQGQWMYNAF6FTF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44151.27,
+     128254.31,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     1.7708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44151.27,
+     128254.31,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     1.7708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 19,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.4GVRKMTYNZHDDH1SPXFVWC05DZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43982.85,
+     128570.13,
+     371.88
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43982.85,
+     128570.13,
+     355.88
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.7FHXQDK14398BWYA9W9YXD66GK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     754.81
+    ],
+    "rot": [
+     0,
+     0,
+     5.06859
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     738.81
+    ],
+    "rot": [
+     0,
+     0,
+     5.06859
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 21,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.84J00MC50FE7Z7J4YZR3T778MK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     946.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     930.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.ARE44SYNNNGMN0K79MCP9VY6A6",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43984.18,
+     128241.3,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     3.4708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43984.18,
+     128241.3,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     3.4708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.ESZ5Y8ERAZD0KSHZ330SY03QT2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43982.85,
+     128570.13,
+     754.81
+    ],
+    "rot": [
+     0,
+     0,
+     5.06859
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43982.85,
+     128570.13,
+     738.81
+    ],
+    "rot": [
+     0,
+     0,
+     5.06859
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 24,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.FNJ4EQXNR0PZ7D3FY9WN038TJ8",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44555.72,
+     128509.5,
+     563.2
+    ],
+    "rot": [
+     0,
+     0,
+     1.91986
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44555.72,
+     128509.5,
+     547.2
+    ],
+    "rot": [
+     0,
+     0,
+     1.91986
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 25,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.FNMGVTM4Q2H663TXM75JNQWGY1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     1139.84
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     1123.84
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 26,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.FWK14TE2W0MGM5QBPPEPJQ2MRW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44555.72,
+     128509.5,
+     180.27
+    ],
+    "rot": [
+     0,
+     0,
+     3.49066
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44555.72,
+     128509.5,
+     164.27
+    ],
+    "rot": [
+     0,
+     0,
+     3.49066
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 27,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.GCDE9Y2897DE1PCH07KTG6N6YV",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     181.19
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     165.19
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 28,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.GV4MPTY5A0BS6AR9AT36KY4218",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     371.88
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     355.88
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 29,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.J454DCSM4E7B1PZ2F6FK7KAWT0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44034.83,
+     128429.94,
+     1249.95
+    ],
+    "rot": [
+     3.14159,
+     0.0,
+     4.36332
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44034.83,
+     128429.94,
+     1233.95
+    ],
+    "rot": [
+     3.14159,
+     0.0,
+     4.36332
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 30,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.KAQ7HCB5RJE952DDVC5RHGEH1T",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43952.21,
+     128340.84,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     3.7708
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43952.21,
+     128340.84,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     3.7708
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 31,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0310000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43894.85,
+     128807.13,
+     371.88
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -43894.85,
+     128807.13,
+     355.88
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 32,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.M0ZDZ996E56J4VWH72G243GKES",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     563.74
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     547.74
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 33,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.MR49WVRWW272KFMEYX4YY36420",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44315.04,
+     128423.88,
+     371.88
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44315.04,
+     128423.88,
+     355.88
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 34,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.NMH15246AYD8A7JJ58TZSKA5AY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44088.69,
+     128282.02,
+     1144.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.49066
+    ],
+    "scale": 0.56,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44088.69,
+     128282.02,
+     1128.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.49066
+    ],
+    "scale": 0.56,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 35,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.NZT4KTTVDER9D0WDMBPJFDY8Z0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43982.85,
+     128570.13,
+     563.74
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43982.85,
+     128570.13,
+     547.74
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 36,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.V25174F84M7FB77ZVJ8HEQJ6WP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     754.64
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44071.04,
+     128333.09,
+     738.64
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 37,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.VMQH59ZY4FRRGS0V9XG23RR5GX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44555.72,
+     128509.5,
+     372.13
+    ],
+    "rot": [
+     0,
+     0,
+     3.49066
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44555.72,
+     128509.5,
+     356.13
+    ],
+    "rot": [
+     0,
+     0,
+     3.49066
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 38,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.VXRK6K5VVJ1XWE8CRHKX9PGWCM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44071.6,
+     128216.09,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     1.9708
+    ],
+    "scale": 0.64,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44071.6,
+     128216.09,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     1.9708
+    ],
+    "scale": 0.64,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 39,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.W21A2C7RV5SCCJ9PV2A5WAYA0K",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44315.04,
+     128423.88,
+     181.19
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44315.04,
+     128423.88,
+     165.19
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 40,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.WKPXMEFENPZKH35TB5HZP8THBB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43894.6,
+     128807.31,
+     754.81
+    ],
+    "rot": [
+     0,
+     0,
+     5.06859
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43894.6,
+     128807.31,
+     738.81
+    ],
+    "rot": [
+     0,
+     0,
+     5.06859
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 41,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.ZV8MWSGR12WV9XE4CMYB40PP66",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43894.6,
+     128807.31,
+     563.74
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43894.6,
+     128807.31,
+     547.74
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 42,
+   "stroke": 15,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.1HZMR82VTYD17STFBT71VHJX69",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43828.68,
+     129060.12,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     6.65398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43828.68,
+     129060.12,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     6.65398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 43,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.1KH90Y4NHA2WYJ3AWA7KTNX1WS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43984.12,
+     128786.26,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     7.15398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43984.12,
+     128786.26,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     7.15398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 44,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.29J3W65KY256W6P6DZAGY78B42",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43775.79,
+     129141.62,
+     1249.95
+    ],
+    "rot": [
+     3.14159,
+     0.0,
+     4.36332
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43775.79,
+     129141.62,
+     1233.95
+    ],
+    "rot": [
+     3.14159,
+     0.0,
+     4.36332
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 45,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.46N3A5YJXKHSEQSY8GB67JRYA0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43629.14,
+     129594.58,
+     666.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.3708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43629.14,
+     129594.58,
+     650.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.3708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 46,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.4K1RJ0D1WE0ARP7XGZKP855M8T",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43806.18,
+     129044.98,
+     1139.84
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43806.18,
+     129044.98,
+     1123.84
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 47,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.61DE4DEJ3T8DXRW70HTGCRF3DZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43706.73,
+     129111.48,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     5.15398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43706.73,
+     129111.48,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     5.15398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 48,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.7A9DVVHB8PSAH1RS9852MDRBRN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43850.92,
+     129136.26,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     4.3708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43850.92,
+     129136.26,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     4.3708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 49,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.86YD8HX3NE6N3ZA584AGSV6E16",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43806.18,
+     129044.98,
+     946.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43806.18,
+     129044.98,
+     930.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 50,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.8WK6KP15CQ6ZKYSMV8TFPQMP4K",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43806.62,
+     129043.77,
+     754.81
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43806.62,
+     129043.77,
+     738.81
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 51,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.9D4TENTCED71MFR2S9GZC7745A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43828.75,
+     128996.23,
+     1144.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.49066
+    ],
+    "scale": 0.56,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43828.75,
+     128996.23,
+     1128.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.49066
+    ],
+    "scale": 0.56,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 52,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.EPC5MH95HS8JNW2Y9X74JPYAWB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43721.49,
+     129279.41,
+     563.74
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43721.49,
+     129279.41,
+     547.74
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 53,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.J2PDMSHXBFY7Y4Y1YN01PDA6QE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43887.84,
+     129145.69,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     6.65398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43887.84,
+     129145.69,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     6.65398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 54,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.K11YY7GCAYT8XSJYF4B6MJ4HNR",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43792.24,
+     129096.54,
+     1144.0
+    ],
+    "rot": [
+     0,
+     0,
+     6.63225
+    ],
+    "scale": 0.56,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43792.24,
+     129096.54,
+     1128.0
+    ],
+    "rot": [
+     0,
+     0,
+     6.63225
+    ],
+    "scale": 0.56,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 55,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.K8C6NKA83E5CVV58FS2YM1CNQA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43866.46,
+     128945.26,
+     1043.5
+    ],
+    "rot": [
+     0,
+     0,
+     6.65398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43866.46,
+     128945.26,
+     1027.5
+    ],
+    "rot": [
+     0,
+     0,
+     6.65398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 56,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.PP9WZD0NEQ4T3B2A58SZBMDN8Z",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43681.82,
+     129064.18,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     6.85398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43681.82,
+     129064.18,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     6.85398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 57,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.VHGEENAH0GVY5P48W48SV76KZ0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43706.21,
+     128956.68,
+     763.88
+    ],
+    "rot": [
+     0,
+     0,
+     6.55398
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43706.21,
+     128956.68,
+     747.88
+    ],
+    "rot": [
+     0,
+     0,
+     6.55398
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 58,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.VZ8RZEPD9TQ94C4EG788YKAX34",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43924.16,
+     129050.59,
+     758.97
+    ],
+    "rot": [
+     0,
+     0,
+     6.85398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43924.16,
+     129050.59,
+     742.97
+    ],
+    "rot": [
+     0,
+     0,
+     6.85398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 59,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.WP5VGPJ68C3YAZHF08R7C4F9EV",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43806.62,
+     129043.77,
+     563.74
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43806.62,
+     129043.77,
+     547.74
+    ],
+    "rot": [
+     0,
+     0,
+     6.63938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 60,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.XBW193N2VY9S0SDSCARWJH731Q",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43806.18,
+     129044.98,
+     754.64
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43806.18,
+     129044.98,
+     738.64
+    ],
+    "rot": [
+     0,
+     0,
+     1.92699
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 61,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.Y152HXR1P2BE7JMYXVTMJAGYYZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43845.72,
+     128949.49,
+     1249.95
+    ],
+    "rot": [
+     3.14159,
+     0.0,
+     1.22173
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43845.72,
+     128949.49,
+     1233.95
+    ],
+    "rot": [
+     3.14159,
+     0.0,
+     1.22173
+    ],
+    "scale": 0.84,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 62,
+   "stroke": 16,
+   "at": "2026-12-04T09:54:27Z"
+  }
+ ]
+}

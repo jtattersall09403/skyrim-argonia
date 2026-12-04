@@ -42,6 +42,16 @@ def owner_exceptions(place_id: str, root: Path = STOCK_PLACES) -> dict:
             if (c.get("owner_exception") or {}).get("ruling")}
 
 
+def _hostile(place_id: str) -> bool:
+    """A hostile place (its record's disposition): its chests are no one's whatever their security, as Skyrim's bandit
+    lairs keep their loot (stock plan: a hostile place's rooms are no one's)."""
+    from tools.places.spacing import disposition
+    try:
+        return disposition(place_id) == "hostile"
+    except (OSError, KeyError, ValueError):
+        return False
+
+
 def load(place_id: str, plan: dict, dump: dict, esp: Path) -> dict | None:
     st = load_stock(place_id)
     if st is None:
@@ -135,7 +145,7 @@ def load(place_id: str, plan: dict, dump: dict, esp: Path) -> dict | None:
     bands = {b["id"]: b for b in sc["person_wealth_bands"]}
     gives = {g.seq: g for g in w.rows("place_give", place_id=place_id)}
     return {
-        "pid": place_id, "items": items, "mine": mine_fk,
+        "pid": place_id, "items": items, "mine": mine_fk, "hostile": _hostile(place_id),
         "tier_rank": {t["id"]: t["rank"] for t in sc["tiers"]}, "value_max": {t["id"]: t["value_max"] for t in sc["tiers"]},
         "open": pw.open_tier_id, "ceiling": pw.ceiling_tier_id, "locks": dict(st.locks),
         "sec_rank": {s_["id"]: i for i, s_ in enumerate(sc["security"])}, "share": sc["budget"]["owner_share"],
@@ -253,7 +263,7 @@ def check_stock(ctx) -> list[str]:
         fk, who = _owner_want(X, row["owner_person"], row["owner_household"], row["owner_faction"])
         if (b["owner"] or None) != fk:
             bad.append(f"owner: {holder}: built owner {b['owner'] or 'none'}, its row's {who} ({fk})")
-        if fk is None and row["security"] != "S0":
+        if fk is None and row["security"] != "S0" and not X.get("hostile"):   # a hostile place's loot is no one's
             bad.append(f"owner: {holder}: {row['security']} but nobody's (only S0 things and the wild are unowned)")
         if (X.get("exceptions") or {}).get(key):
             continue       # the owner's own call on this container: its tier and value stand as he asked

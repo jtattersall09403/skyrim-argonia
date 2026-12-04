@@ -3049,11 +3049,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 24,
+   "wealth_score": 22,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 24 = tribal-camp 4 + importance 2 10 + population 8 10 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T3 (hostile: the higher of wealth T1 and reward tier T3; reward band D3 T3)",
+   "why": "score 22 = tribal-camp 4 + importance 2 10 + population 6 8 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T3 (hostile: the higher of wealth T1 and reward tier T3; reward band D3 T3)",
    "owner": null
   },
   {

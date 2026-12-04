@@ -101,6 +101,8 @@ static class Dump
             ["faction_ranks"] = n.Factions.Select(f => new Dictionary<string, object?> { ["faction"] = C.Key(f.Faction.FormKey), ["rank"] = (int)f.Rank }).ToList(),
             ["voice"] = C.Key(n.Voice.FormKey),
             ["aggression"] = n.AIData.Aggression.ToString(), ["aggro_radius"] = n.AIData.AggroRadiusBehavior,
+            ["aggro"] = new List<long> { n.AIData.Warn, n.AIData.WarnOrAttack, n.AIData.Attack },
+            ["confidence"] = n.AIData.Confidence.ToString(), ["assistance"] = n.AIData.Assistance.ToString(),
             ["ai_from_template"] = !n.Template.IsNull && n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData),
             ["name_from_template"] = !n.Template.IsNull && n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.BaseData),
             ["voice_edid"] = cache.TryResolve<IVoiceTypeGetter>(n.Voice.FormKey, out var vt) ? vt.EditorID : null,
