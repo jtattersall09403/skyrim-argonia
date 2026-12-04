@@ -691,6 +691,20 @@ def place_stills(out: Path) -> dict | None:
     return man
 
 
+def walk_film(out: Path, stills: Path = STILLS) -> dict | None:
+    """The newest captioned walk film (tools/ingame/walkfilm.py) copied under out; None when there is none."""
+    import shutil
+    shutil.rmtree(out, ignore_errors=True)
+    films = sorted((stills / "walkfilm").glob("*/film.mp4"), key=lambda p: p.stat().st_mtime)
+    if not films:
+        return None
+    out.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(films[-1], out / "walk.mp4")
+    meta = films[-1].with_name("film.json")
+    m = json.loads(meta.read_text()) if meta.exists() else {}
+    return {"file": "film/walk.mp4", "made": m.get("made"), "secs": m.get("secs")}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", help="folder for index.html")
@@ -710,10 +724,12 @@ def main(argv=None) -> int:
         out = Path(a.out).expanduser()
         out.mkdir(parents=True, exist_ok=True)
         d["stills"] = place_stills(out / "stills")
+        d["film"] = walk_film(out / "film")
         (out / "index.html").write_text(render(d))
         shots = sorted(p.relative_to(out).as_posix() for p in (out / "stills").rglob("*.jpg"))
-        print(f"wrote {out / 'index.html'} and {len(shots)} stills; publish every file of {out} "
-              f"(index.html and stills/...): mcp__claude-artifacts__publish_files slug={SLUG} mode=replace "
+        film = " and film/walk.mp4" if d["film"] else ""
+        print(f"wrote {out / 'index.html'}{film} and {len(shots)} stills; publish every file of {out} "
+              f"(index.html, film/ and stills/...): mcp__claude-artifacts__publish_files slug={SLUG} mode=replace "
               "(base_version from get_artifact)")
     return 0
 

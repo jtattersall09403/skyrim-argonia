@@ -33,6 +33,16 @@ walk looks at each:
 - the music that plays and whether it changes at a threshold;
 - the text a door, a sign or a person shows under the crosshair, and a door's lock and owner.
 
+## Filming a walk
+
+When a walk is to be filmed, the walker runs `python3 -m tools.ingame.walkfilm start <walk-id>` once the game is
+loaded, before the first move; it records the game's screen at 720p. Every `hand.sh` move is logged by itself. At
+each stand and each verdict the walker runs `python3 -m tools.ingame.walkfilm note "<text>"`: one or two plain
+sentences for a viewer who knows nothing of the project, saying what is being checked, what is seen and what is
+concluded (no ids, file names or tool names). `python3 -m tools.ingame.walkfilm stop` ends it, fetches the recording
+and cuts the film: a few seconds of each move, each note held long enough to read, idle waits dropped, captions at the
+bottom, under 28 MiB. The progress dashboard shows the newest film when it is next built.
+
 ## Plan the route
 
 Write the route down before the machine starts, from the place's files: `approaches.json` (every way in and its

@@ -16,6 +16,10 @@ fi
 [ "${1:-}" = door ] && [ $# -ge 3 ] && [ "${2#-}" = "$2" ] && { shift; exec "$(dirname "$0")/door.sh" "$@"; }   # hand.sh door: a door used as a player does
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
 label=$1; shift
+# a walk being filmed (tools/ingame/walkfilm.py) gets this move in its log, so the cut keeps it
+wf=${ARGONIA_STILLS:-$HOME/.argonia/state/ingame-check}/walkfilm
+[ -s "$wf/current" ] && printf '{"t": %s, "kind": "move", "label": "%s"}\n' "$(date +%s.%3N)" "${label//\"/}" \
+  >> "$wf/$(cat "$wf/current")/log.jsonl" || true
 # A person connected (Sunshine or DCV client), not the traffic test: this tool's own stills trip that.
 c=$(ARGONIA_PEEK=1 "$run" ps '. C:\argonia\infra\stream-activity.ps1; (Get-StreamActivity -ClientsOnly).clients -join ","' | tr -d '\r')
 [ -n "$c" ] && { echo "owner is streaming ($c): refused" >&2; exit 3; }
