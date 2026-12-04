@@ -68,7 +68,7 @@ int main() {
   Sample::Spawner sp; sp.id = "0AF00002"; sp.base = "critterSpawnFirefly24x7 000A3A5F"; sp.enabled = false;
   w.people = {ox}; w.spawners = {sp};
   auto wj = json(w, true);
-  assert(wj.find("\"base\":\"ANW_Eco_Trike_D1 0A012345\",\"race\":\"\",\"aggression\":0,\"confidence\":0,\"targets_player\":false}") != std::string::npos);
+  assert(wj.find("\"base\":\"ANW_Eco_Trike_D1 0A012345\",\"race\":\"\",\"aggression\":0,\"confidence\":0,\"targets_player\":false,\"killer\":\"\"}") != std::string::npos);
   assert(wj.find("\"spawners\":[{\"id\":\"0AF00002\",\"base\":\"critterSpawnFirefly24x7 000A3A5F\",\"pos\":[0,0,0],\"enabled\":false}]}") != std::string::npos);
   std::puts("handstate ok");
   return 0;

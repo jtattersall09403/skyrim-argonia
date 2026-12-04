@@ -99,6 +99,8 @@ std::vector<Sample::Person> People(RE::PlayerCharacter* p) {
       q.confidence = (int)av->GetActorValue(RE::ActorValue::kConfidence);
     }
     if (auto t = a->GetActorRuntimeData().currentCombatTarget.get()) q.targets_player = t.get() == p;
+    if (q.dead)
+      if (auto k = a->GetActorRuntimeData().myKiller.get()) q.killer = Key(k.get()) + " " + Key(k->GetRace());
     out.push_back(q);
   }
   return out;

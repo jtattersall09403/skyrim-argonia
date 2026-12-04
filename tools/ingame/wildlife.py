@@ -14,7 +14,8 @@ shards `critters/cy*.jsonl`, `actors.json` for each actor's temper) within `--ra
 actor or spawner is the build's when its form id's last six digits are a shard's `fid`.
 
 Each benign animal is judged over the three readings: attacks (its combat target is the player), flees (in combat or
-hostile, and its distance to the player grows by FLEE_M or more), ignores (otherwise). Exit 1 when the benign
+hostile, and its distance to the player grows by FLEE_M or more), ignores (otherwise). The dead within range are
+listed by race with their killer as the game keeps it (none for a fall or a script's kill). Exit 1 when the benign
 animals within range are under half of what the build put there, when
 a benign animal attacks the player, or when a critter spawner the build put in range is absent or disabled; exit 2
 when the game cannot be read. `--dry` prints the expected counts and the hand calls without making them.
@@ -114,6 +115,12 @@ def judge(states: list[dict], actors: dict, critters: dict, range_m: float) -> t
                      f"{', in combat' if t.get('combat') else ''}")
         if not o["hostile"] and how == "attacks":
             faults.append(f"{o['kind']} {t['id']}: a benign kind attacks the player")
+    dead = [p for p in states[0].get("people") or [] if p.get("dead") and math.dist(p["pos"][:2], me[0][:2]) <= reach]
+    by_race = Counter(p.get("race") or p.get("name") or "?" for p in dead)
+    lines.append(f"dead within {range_m:.0f} m: {sum(by_race.values())}" + "".join(f"; {n} {r}" for r, n in sorted(by_race.items())))
+    for p in dead:
+        lines.append(f"  dead {p.get('name') or '?'} {p['id']} ({p.get('race') or '?'}): killed by "
+                     f"{p.get('killer') or ('nobody the game names' if 'killer' in p else 'unread (the hand plugin predates the killer reading)')}")
     if "spawners" not in states[0]:
         lines.append("critter spawners: the running hand plugin predates the spawner reading (rebuild ArgoniaHandState)")
     else:

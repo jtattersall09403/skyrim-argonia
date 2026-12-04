@@ -43,6 +43,9 @@ def test_calm_animals_pass_and_a_fleeing_one_is_told_from_an_attacker(tmp_path):
     text = "\n".join(lines)
     assert "built to ignores, read ignores" in text and "built to flees, read flees" in text
     assert "1 of the build's 1 present and enabled" in text
+    states[0]["people"].append(animal("F00077", [50, 0, 0], dead=True, race="FrogRace", killer="0AF00003 KotuGavaRace"))
+    text = "\n".join(W.judge(states, actors, critters, 80)[0])
+    assert "dead within 80 m: 1; 1 FrogRace" in text and "killed by 0AF00003 KotuGavaRace" in text
 
 
 def test_a_benign_animal_attacking_the_player_or_too_few_or_a_missing_spawner_fails(tmp_path):

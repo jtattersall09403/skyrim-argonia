@@ -116,7 +116,7 @@ struct Sample {
     bool sitting = false, sleeping = false, combat = false, hostile = false, dead = false;
     // the actor's base and race, its aggression and confidence actor values (-1 unread), and whether its combat target
     // is the player (a calm animal in combat with someone else is no fault)
-    std::string base, race;
+    std::string base, race, killer;   // killer: a dead actor's killer, as the game keeps it (empty when none)
     int aggression = -1, confidence = -1;
     bool targets_player = false;
   };
@@ -191,7 +191,7 @@ inline std::string people_json(const std::vector<Sample::Person>& ps) {
     o += "{\"name\":\"" + esc(p.name) + "\",\"id\":\"" + esc(p.id) + "\",\"cell\":\"" + esc(p.cell) +
          "\",\"package\":\"" + esc(p.package) + "\",\"furniture\":\"" + esc(p.furniture) + "\"," + b +
          ",\"base\":\"" + esc(p.base) + "\",\"race\":\"" + esc(p.race) + "\",\"aggression\":" + std::to_string(p.aggression) +
-         ",\"confidence\":" + std::to_string(p.confidence) + ",\"targets_player\":" + (p.targets_player ? "true" : "false") + "}";
+         ",\"confidence\":" + std::to_string(p.confidence) + ",\"targets_player\":" + (p.targets_player ? "true" : "false") + ",\"killer\":\"" + esc(p.killer) + "\"}";
   }
   return o + "]";
 }
