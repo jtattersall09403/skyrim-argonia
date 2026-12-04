@@ -14,6 +14,8 @@
 #                                                       plugin are restarted, and a reload with one of the plugin's
 #                                                       cells loaded crashes the game
 #   bench_deploy.sh --restore                           the game closed and the checked plugin laid back
+# A bench game holds the hand plugin and, beside it, the recorded argonia-skse pack's plugins (door names, dodge
+# buffer and its ini), each proved by hash (hand_plugin.sh); --restore takes them off with it.
 # Refuses unless `run.sh streaming` says idle or stopped. Leaves the game open for the walker; the machine stays up
 # for the bench session and stops itself when idle. A bench plugin is never the owner's: every `stack.ps1 on` (each of
 # his cards) lays the checked plugin back, and a card closes a bench game it finds running.
