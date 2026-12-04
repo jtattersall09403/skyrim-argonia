@@ -104,3 +104,15 @@ def test_two_runs_fifteen_minutes_apart_agree(tmp_path):
 def test_working_hours_drops_long_gaps():
     iv = [(0, 600), (900, 1200), (1200 + 3600, 1200 + 3900)]
     assert abs(P.working_hours(iv, 0, 10_000) - (1200 + 300) / 3600) < 1e-9
+
+
+def test_churn_faults_drops_void_events_and_void_only_rows(tmp_path):
+    d = tmp_path / "newworld" / "places" / "p"
+    d.mkdir(parents=True)
+    write(d / "walk-faults.jsonl", [
+        {"id": "a", "log": [{"at": "2026-12-03T10:00:00Z", "state": "open"},
+                            {"at": "2026-12-04T10:00:00Z", "state": "seen", "void": True}]},
+        {"id": "b", "log": [{"at": "2026-12-04T10:00:00Z", "state": "open", "void": True}]}])
+    rows = P.churn_faults(tmp_path)
+    assert [r["id"] for r in rows] == ["a"]
+    assert [s for _, s in rows[0]["events"]] == ["open"]

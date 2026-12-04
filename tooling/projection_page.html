@@ -53,6 +53,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <p class="lede">Work keeps being found while it is finished; the finish is where the two lines meet, and the bars there show the range.</p>
 <div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
 <div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done plus fixed and waiting to be seen</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
+<p class="small" id="churn"></p>
 <ul class="ev" id="ev"></ul>
 </section>
 <section class="band">
@@ -115,6 +116,7 @@ function chart1(){
   g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${cy+8}" y2="${base}" stroke="var(--ink)"/><circle cx="${x(t)}" cy="${cy}" r="8" fill="var(--bg)" stroke="var(--ink)"/><text x="${x(t)}" y="${cy+4}" text-anchor="middle" class="lab" style="font-size:11px">${n}</text>`;
   li+=`<li><b>${n}</b> ${esc(fmtD(t,1))}: ${esc(e.what)}</li>`}
  $('ev').innerHTML=li;
+ {const c=D.churn;$('churn').textContent=c?`Cures seen holding ${c.seen}, reopened ${c.reopened}, new faults made by cures ${c.regression} (${c.proven_rounds?'walks whose build is proven':'no walk of a proven build yet'}).`:''}
  g+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${base-m.t}" fill="transparent" id="h1"/>`;s.innerHTML=g;
  const h=s.querySelector('#h1');h.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,t=start+(px-m.l)/(W-m.l-m.r)*(xmax-start);
   if(t>now)return tp.show(px,ev.clientY-r.top,fmtD(t)+'<br>projection');let c=D.curve[0];for(const k of D.curve)if(T(k.t)<=t)c=k;

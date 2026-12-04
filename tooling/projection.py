@@ -61,7 +61,7 @@ def void_ranges(events_file: Path = None) -> list[tuple[int, int]]:
         for l in f.read_text().splitlines():
             if l.strip():
                 e = json.loads(l)
-                if e.get("kind") == "void":
+                if e.get("kind") == "void" and "still_from" in e:
                     out.append((int(e["still_from"]), int(e.get("still_to") or 10 ** 9)))
     return out
 
@@ -85,14 +85,41 @@ def load_faults(places: Path, void: list[tuple[int, int]] | None = None) -> list
 
 
 def churn_faults(repo: Path) -> list[dict] | None:
-    """The ledgers as `faults churn --json` reports them (only walks whose build was proven), once that verb is on
-    main; None until then, and the raw ledgers with the void ranges are read instead. To wire it: map each churn row
-    to {"place", "events": [(epoch, state), ...]} as load_faults does, and return the list."""
-    probe = subprocess.run(["python3", "-m", "tools.ingame.faults", "churn", "--help"], cwd=repo,
-                           capture_output=True, text=True)
-    if probe.returncode != 0 or "--json" not in probe.stdout:
+    """The ledgers as the faults tool settles them: an event it marked void (a walk whose build was not proven) is no
+    evidence, and a row opened only by void events is left out. None when the ledgers carry no void marks yet (an
+    older tree): the raw ledgers with the hand-kept void ranges are read instead."""
+    places = repo / "newworld" / "places"
+    raw = []
+    for f in sorted(places.glob("*/walk-faults.jsonl")):
+        raw += [(f.parent.name, json.loads(l)) for l in f.read_text().splitlines() if l.strip()]
+    if not any(e.get("void") for _, r in raw for e in r.get("log", [])):
         return None
-    return None                                         # the verb exists: map its rows here (see the docstring)
+    rows = []
+    for place, r in raw:
+        live = [e for e in r.get("log", []) if not e.get("void")]
+        if live:
+            rows.append({**r, "place": place, "events": [(ts(e["at"]), e["state"]) for e in live]})
+    return rows
+
+
+def churn_summary(repo: Path) -> dict | None:
+    """From `faults churn --json`, over rounds whose build was proven: cures seen holding, reopened, and new faults
+    the cures made (origin regression)."""
+    p = subprocess.run(["python3", "-m", "tools.ingame.faults", "churn", "--json"], cwd=repo, capture_output=True,
+                       text=True)
+    try:
+        d = json.loads(p.stdout)
+    except ValueError:
+        return None
+    out = {"seen": 0, "reopened": 0, "regression": 0, "proven_rounds": 0}
+    for rounds in d.get("places", {}).values():
+        for r in rounds:
+            if r.get("proven"):
+                out["proven_rounds"] += 1
+                out["seen"] += r.get("seen") or 0
+                out["reopened"] += r.get("reopened") or 0
+                out["regression"] += (r.get("origin") or {}).get("regression") or 0
+    return out
 
 
 def load_worklog(places: Path) -> dict[str, list[tuple[float, float]]]:
@@ -541,6 +568,7 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         "curve": [{**c, "t": iso(c["t"])} for c in curve(START, now, faults, items)],
         "events": sorted(events, key=lambda e: e["at"]),
         "tail_steps": list(TAIL_STEPS),
+        "churn": churn_summary(repo),
     }
 
 
