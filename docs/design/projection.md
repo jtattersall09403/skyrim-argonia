@@ -115,8 +115,9 @@ stills from the game (side by side on a wide screen when it has both), each with
 - The caption is the row's text in plain words (still numbers, tile names and the inspector's tag taken out), whether
   it is still to fix or fixed, the day and "in the game".
 - Every still is from the game; none is from the studio. The view from the air is taken by `tools/ingame/hand.sh
-  aerial <place>... [--from side]` (tools/ingame/aerial.py). With collision off, the player hangs 35 degrees up and
-  back from the place's middle, at a distance that fits its footprint in frame, faced at the middle. It is taken in
+  aerial <place>... [--from side]` (tools/ingame/aerial.py). With collision off, the player hangs 35 degrees up from the place's buildings, on the side its main way in faces, no
+  more than 5,000 units across and 3,500 over the roofs (the game loads full detail only round the player), faced at the
+  buildings' median; a place too wide for one frame is taken in two or three parts. It is taken in
   first person at midday, in the region's fair weather (by form id), with the HUD hidden, once the cells have settled.
   The still is then read cold by a `reader` agent (the place whole as the main subject, readable, nothing broken).
   Only then does `stills.py approve <place> [--fault "<a real fault of the place it shows>"] --note "<what the reader
