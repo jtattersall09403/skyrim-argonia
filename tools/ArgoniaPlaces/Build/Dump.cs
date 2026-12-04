@@ -102,6 +102,7 @@ static class Dump
             ["voice"] = C.Key(n.Voice.FormKey),
             ["aggression"] = n.AIData.Aggression.ToString(), ["aggro_radius"] = n.AIData.AggroRadiusBehavior,
             ["ai_from_template"] = !n.Template.IsNull && n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData),
+            ["name_from_template"] = !n.Template.IsNull && n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.BaseData),
             ["voice_edid"] = cache.TryResolve<IVoiceTypeGetter>(n.Voice.FormKey, out var vt) ? vt.EditorID : null,
             ["scripts"] = n.VirtualMachineAdapter?.Scripts.Select(sc => new Dictionary<string, object?>
             {

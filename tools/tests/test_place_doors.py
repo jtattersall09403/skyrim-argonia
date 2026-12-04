@@ -250,3 +250,20 @@ def test_days_on_jal_veesa_and_ashgate_shapes():
             assert inside(at), (p["id"], at)
     tents = [p for p in folk[80:] if got["set"][p["id"]][1] == "home"]
     assert len(tents) >= 20 and all(p["routine"][-1]["at"]["ref"] == "j.tent0" for p in tents)
+
+
+def test_a_hostile_place_s_rooms_are_no_one_s_as_a_bandit_lair_s(monkeypatch):
+    from tools.places import life, spacing
+    monkeypatch.setattr(life, "place_kind", lambda pid: ("city", None))
+    monkeypatch.setattr(spacing, "disposition", lambda pid: "hostile")
+    rows = [{"id": k, **v} for k, v in PERSONS.items()]
+    st = NS(persons={r["id"]: NS(household_id=r["household_id"], person_wealth_band_id=r["wealth"]) for r in rows},
+            households={k: NS(home_space=v["home_space"]) for k, v in HOUSEHOLDS.items()},
+            locks={"Novice": 1, "Apprentice": 25, "Adept": 50, "Expert": 75})
+    refs = [{"id": "dA", "fk": "Ours.esp:000A01", "space": "HouseA", "door": {"to_space": "exterior"}}]
+    S = {"refs": refs, "interiors": [{"space": "HouseA", "name": "A's House"}]}
+    npc_of = {k: {"id": k, "fk": _ids(k), "factions": []} for k in PERSONS}
+    out, used = {"keys": []}, set()
+    plan.lock_doors({"place": {"place_id": "p"}, "people": PEOPLE}, S, {"factions": []}, st, _ids, out, npc_of, used)
+    house = S["interiors"][0]
+    assert not house.get("owner") and "lock_list" not in house and "lock" not in refs[0] and not out["keys"]

@@ -18,13 +18,7 @@ native law.
 
 **For the quest lane (not this place's files):**
 - Jeeta-Sakka is the place's own person, cast as MN04's hostile Jeeta-Sakka.
-- The guards are built VeryAggressive and share no faction with the camp's people.
-
-**Last check (2026-11-30).**
-- Build and check on origin/main 74d943b8a: 17 of 17 green, with 5 accepted overlaps. The built check is current. Jeeta-Sakka now stands beside the longhouse fire at (-43570, 127760), not on its centre.
-- `spacing`: 0 failing.
-- `draft people` (fixed stage): 6 kept as hand-set; indoors at 13:00 67% (measure 64%), at 21:00 67% (measure 65%).
-- `handover`: clean.
+- Every hostile here is built as Skyrim's bandits; the quest compiler gives MN04's three the town faction.
 
 **Signs and banners (2026-12-01, #108 item 37).** The carried sources hang none (Ree-An-Wo 0, Dushnikh Yal 0,
 measured by `signs-count`). Decided: one piece, a Naga bone chime (Mud Mother Grove's, scale 0.5) hung on one tie
@@ -46,3 +40,10 @@ skulls (three deer skulls) at the bone shrine's foot and the trophy pole's. Life
 (parity, 4); point sounds by use; approaches.json (light: the longhouse, the camp's own south path).
 **Last verdicts (lvl-refresh4 2026-12-03, level with the rebuilt world).** 19/19. Druuz's boat LOOK007 moved 4.2 m
 north along the bank off the cell line y 126976 (its deck's mesh could not be joined across it). Nothing open.
+
+**Walk 1 pass (2026-12-04).** Ledger F001-F006 answered: F004 not a fault (the cage's hinged front panel is its
+door, on the ground); F001-F003, F005, F006 cured (notes in walk-faults.jsonl). Tools fixed: hostile rows built as
+Skyrim's bandits; a hostile place's rooms unowned; names never from a template; look --stand ignores trees. Record:
+combat-foes 5; the pay chest no one's. Hand work: trophy pole a head on a pike, shrine an Argonian totem, fire a
+stone-ringed campfire, north rock slab removed, moss cliff sunk, banks by the cage rounded, a burner at the
+longhouse door, stair fern removed, draft bare run. Next: the re-walk retakes (faults retakes).

@@ -191,6 +191,11 @@ static class People
                 EditorID = f.GetProperty("edid").GetString(),
                 Name = new TranslatedString(Language.English, f.GetProperty("name").GetString()),
             };
+            // a faction's relations (a hostile place's town faction: Ally to itself, as BanditFaction is)
+            if (f.TryGetProperty("relations", out var rels))
+                foreach (var r in rels.EnumerateArray())
+                    fa.Relations.Add(new Relation { Target = new FormLink<IRelatableGetter>(C.Fk(r.GetProperty("faction").GetString()!)),
+                        Reaction = Enum.Parse<CombatReaction>(r.GetProperty("reaction").GetString()!) });
             if (f.TryGetProperty("vendor", out var v))
             {
                 fa.Flags |= Faction.FactionFlag.Vendor;
@@ -284,17 +289,22 @@ static class People
             o.Factions.Clear();
             foreach (var f in n.GetProperty("factions").EnumerateArray())
                 o.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(ctx.Link(f.GetProperty("faction").GetString()!)), Rank = (sbyte)f.GetProperty("rank").GetInt32() });
-            o.CrimeFaction.SetTo(crime.FormKey);
-            // a hostile place's people (place_danger disposition hostile): Aggressive, as Skyrim's bandits, whose
-            // BanditFaction has no relation to the player at all; they attack on sight and do not flee
+            // a hostile place's fighters keep no crime faction, as Skyrim's bandits (EncBandit00Template: none)
+            if (n.TryGetProperty("crime", out var cr) && cr.ValueKind == JsonValueKind.False) o.CrimeFaction.Clear();
+            else o.CrimeFaction.SetTo(crime.FormKey);
+            // a hostile place's fighters (the person row's aggression "aggressive"): VeryAggressive and Foolhardy, as
+            // Skyrim's bandits (EncBandit00Template), whose BanditFaction has no relation to the player: Aggressive alone
+            // attacks only enemies, so a stranger the faction is neutral to walks among them unharmed
             // the source base gives only looks and voice: its factions, packages and scripts are ours above, and its
             // AI data and faction template are ours here, never a template's (a monster mod's soldier base came VeryAggressive)
+            // and its name and base flags (Unique, Essential) are ours too: a template's Base Data would show the template's
+            // name in the game (a person of ours came out as the shared stand-in base's "Darilik")
             o.Configuration.TemplateFlags &= ~(NpcConfiguration.TemplateFlag.AIData | NpcConfiguration.TemplateFlag.Factions
-                | NpcConfiguration.TemplateFlag.AIPackages | NpcConfiguration.TemplateFlag.Script);
+                | NpcConfiguration.TemplateFlag.AIPackages | NpcConfiguration.TemplateFlag.Script | NpcConfiguration.TemplateFlag.BaseData);
             if (S(n, "aggression") == "aggressive")
             {
-                o.AIData.Aggression = Aggression.Aggressive;
-                if (o.AIData.Confidence < Confidence.Average) o.AIData.Confidence = Confidence.Average;
+                o.AIData.Aggression = Aggression.VeryAggressive;
+                o.AIData.Confidence = Confidence.Foolhardy;
             }
             else
             {

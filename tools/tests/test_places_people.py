@@ -106,3 +106,17 @@ def test_a_stop_by_karsh_naals_fire_stays_on_the_ground_and_helstroms_boardwalk_
     walk_base = {"key": walk["base"], "model": "argonia/blackwood/walkway02.nif",
                  "bounds": [[-523, -34, -389], [-87, 798, 119]]}
     assert people.stop_height(-63640.8, 54297.4, [walk], {walk["base"]: walk_base}, lambda x, y: 144.0) == 154.46
+
+
+def test_a_hostile_place_s_fighter_shares_the_town_faction_without_crime_or_guard_factions():
+    calm = {"id": "t.calm", "base_from": "Skyrim.esm:000001", "faction_ranks": [{"faction": "t.town"}],
+            "routine": [{"start": 8, "hours": 4, "kind": "patrol"}], "patrol": {"points": [[64, 128], [500, 500]]}}
+    out, problems = plan([calm, guard(aggression="aggressive")])
+    assert not problems
+    g, c = (next(n for n in out["npcs"] if n["id"] == w) for w in ("t.guard", "t.calm"))
+    crime = out["crime_faction"]["fk"]
+    town = next(f for f in out["factions"] if f["edid"].endswith("_TownFaction"))
+    gk, ck = {f["faction"] for f in g["factions"]}, {f["faction"] for f in c["factions"]}
+    assert g["crime"] is False and crime not in gk and people.IS_GUARD not in gk and town["fk"] in gk
+    assert town["relations"] == [{"faction": town["fk"], "reaction": "Ally"}]
+    assert "crime" not in c and crime in ck and town["fk"] in ck

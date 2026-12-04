@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261204T035034",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Walk 1: the sword fern on the stone stair's treads by the fire removed",
+ "at": "2026-12-04T03:50:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.FSXFS785B75M6WF1HBE96XZRVH",
+   "call": "fault",
+   "before": {
+    "id": "tribal-camp-m2-m68.FSXFS785B75M6WF1HBE96XZRVH",
+    "base": "Skyrim.esm:0B8A68",
+    "kind": "tree",
+    "pos": [
+     -43461.6,
+     127627.46,
+     234.04
+    ],
+    "rot": [
+     0,
+     0,
+     3.9708
+    ],
+    "scale": 1.21,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:85A47B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T03:50:34Z"
+  }
+ ]
+}

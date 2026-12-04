@@ -101,7 +101,8 @@ HEADROOM = 1.4 * geom.PERSON   # `--stand`: room over a surface for it to be sto
 def _posed_near(pieces: list[dict], x: float, y: float):
     from tools.places import shape
     for p in pieces:
-        if not p.get("model") or not geom.solid(p):
+        # a tree is never stood in nor on: its crown is open air to an eye among its branches, and its leaves no deck
+        if not p.get("model") or not geom.solid(p) or p.get("kind") == "tree":
             continue
         lo, hi = geom.aabb(p)
         if lo[0] - shape.CELL <= x <= hi[0] + shape.CELL and lo[1] - shape.CELL <= y <= hi[1] + shape.CELL:

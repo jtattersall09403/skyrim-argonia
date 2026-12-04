@@ -1035,6 +1035,15 @@ def test_a_near_piece_fails_the_capture_only_across_the_frames_centre_or_burying
     assert got["capture"] == "failed" and "covers 33% of it" in got["why"]
 
 
+def test_at_stand_never_stands_on_or_in_a_tree():
+    g = Flat(0)
+    tree = piece("tree", [0, 0, 0], [-300, -300, 0], [300, 300, 3400], kind="tree")   # a crown over the point
+    door = piece("door", [0, 600, 0], [-40, -5, 0], [40, 5, 200], kind="door")
+    assert framing.stand_surface([tree, door], g, 0, 0) == (0, None)                # the ground, not the crown's top
+    c = framing.stand_camera([tree, door], g, [0, 0, 0], *geom.aabb(door), 640, 480, eye_over=True)
+    assert c["pos"][2] == pytest.approx(framing.STAND_EYE, abs=2)                   # among the branches, not refused
+
+
 def test_an_egg_rests_in_its_carrier_nest_whatever_the_nests_kind():
     """Jal-Veesa's egg-pool nests are plant records, which hold nothing up of themselves; an egg whose seat names the
     nest as its carrier and rests on the nest is held by it."""

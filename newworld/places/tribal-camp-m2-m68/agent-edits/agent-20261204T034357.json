@@ -1,0 +1,256 @@
+{
+ "save_id": "agent-20261204T034357",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Walk 1: the longhouse door's burner raised onto the step head",
+ "at": "2026-12-04T03:43:57Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0270000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42299.51,
+     127829.65,
+     294.63
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42299.51,
+     127829.65,
+     -88.37
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T03:43:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0280000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42300.82,
+     127828.96,
+     340.65
+    ],
+    "rot": [
+     0,
+     0,
+     7.35398
+    ],
+    "scale": 0.51,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42300.82,
+     127828.96,
+     -42.35
+    ],
+    "rot": [
+     0,
+     0,
+     7.35398
+    ],
+    "scale": 0.51,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T03:43:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0290000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42301.34,
+     127831.41,
+     402.86
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42301.34,
+     127831.41,
+     19.86
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T03:43:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0270000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42299.51,
+     127829.65,
+     -88.37
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42299.51,
+     127829.65,
+     675.03
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T03:43:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0280000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42300.82,
+     127828.96,
+     -42.35
+    ],
+    "rot": [
+     0,
+     0,
+     7.35398
+    ],
+    "scale": 0.51,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42300.82,
+     127828.96,
+     721.05
+    ],
+    "rot": [
+     0,
+     0,
+     7.35398
+    ],
+    "scale": 0.51,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T03:43:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0290000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42301.34,
+     127831.41,
+     19.86
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42301.34,
+     127831.41,
+     783.26
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T03:43:57Z"
+  }
+ ]
+}

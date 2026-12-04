@@ -1345,7 +1345,7 @@
 {"place_id":"tribal-camp-m18-m91","seq":3,"give_kind_id":"harvest-common","detail":"marsh-bird eggs and swamp herbs on the dry ground","count":1}
 {"place_id":"tribal-camp-m18-m91","seq":4,"give_kind_id":"combat-creature","detail":"basin crocodiles and giant snakes on the camp's edge","count":1,"reward_kind_id":"treasure"}
 {"place_id":"tribal-camp-m18-m91","seq":5,"give_kind_id":"treasure","detail":"a hide bundle and purse at the boundary stone","count":1}
-{"place_id":"tribal-camp-m2-m68","seq":0,"give_kind_id":"combat-foes","detail":"the Unbound's hired Naga guards at the fire","count":4,"reward_kind_id":"treasure"}
+{"place_id":"tribal-camp-m2-m68","seq":0,"give_kind_id":"combat-foes","detail":"two hired Naga guards at the fire; three more with the quest","count":5,"reward_kind_id":"treasure"}
 {"place_id":"tribal-camp-m2-m68","seq":1,"give_kind_id":"treasure","detail":"the guards' pay and stolen goods in the longhouse","count":2}
 {"place_id":"tribal-camp-m2-m71","seq":0,"give_kind_id":"combat-foes","detail":"Naga raiders","count":8,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-m2-m71","seq":1,"give_kind_id":"combat-boss","detail":"the scarred old female who leads them","count":1,"reward_kind_id":"boss-chest"}

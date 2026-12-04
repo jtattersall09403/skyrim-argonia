@@ -372,7 +372,21 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
             elif ":" not in f:
                 raise Bad(f"people.jsonl: {who}: faction {f!r} is neither a form key nor a faction of {pid}")
             factions.append({"faction": f, "rank": int(fr.get("rank", 0))})
-        if p.get("role") == "guard":
+        hostile = p.get("aggression") == "aggressive"
+        if hostile:
+            # a hostile place's fighters are built as Skyrim's bandits: no crime faction (a crime faction's members keep the
+            # peace with a player who owes it nothing) and no guard's factions, but in the place's town faction, which every
+            # other person of the place and every quest person the quest form places there share (questform: a person
+            # placed in a hostile-held place takes its town faction), made Ally to itself as BanditFaction is: so they fall
+            # on strangers (VeryAggressive attacks the neutral) and never on their own camp
+            factions = [f for f in factions if f["faction"] != out["crime_faction"]["fk"]]
+            if "town" not in made:
+                made["town"] = {"fk": ids("fact:town"), "edid": f"ANP_{pid}_TownFaction", "name": f"{pid} town"}
+                out["factions"].append({**made["town"]})
+            town = next(f for f in out["factions"] if f["fk"] == made["town"]["fk"])
+            town["relations"] = [{"faction": town["fk"], "reaction": "Ally"}]
+            factions.append({"faction": town["fk"], "rank": 0})
+        if p.get("role") == "guard" and not hostile:
             # vanilla's arrest lines (pay, resist, go to jail) only where there is a sentence to serve (a jail, or the
             # Owing): a faction with none has guards not in GuardDialogueFaction, as Skyrim's Orc strongholds and the Skaal village
             factions += [{"faction": IS_GUARD, "rank": 0}] + ([{"faction": GUARD_DIALOGUE, "rank": 0}] if jail else [])
@@ -474,6 +488,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                                {"voice_type": place_voice[who]} if who in place_voice else {}),
                             **({"travel": travel} if travel else {}),
                             **({"aggression": p["aggression"]} if p.get("aggression") else {}),
+                            **({"crime": False} if hostile else {}),
                             **({"look": place_look[who]} if who in place_look else {})})
         out["actors"].append({"fk": ids(f"actor:{who}"), "base": npc_fk, "space": space, "pos": pos, "rot": [0.0, 0.0, 0.0],
                               "cell": list(cell_of(*pos[:2])) if space == "exterior" else None, "person": who,

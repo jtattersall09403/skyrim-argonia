@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T035938",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Walk 1: the trophy pole moved 1.7 m east, clear of the path round the fire",
+ "at": "2026-12-04T03:59:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK018PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43558.0,
+     127406.0,
+     240.812
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43438.0,
+     127386.0,
+     240.812
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T03:59:38Z"
+  }
+ ]
+}

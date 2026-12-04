@@ -156,14 +156,6 @@
     "why": "The source's marsh-grass rock south of the fire camp, sunk onto our ground, now sits into the dirt bank behind it; seen from the fire camp it reads as the bank's rocky face, one landform, not two things clashing."
    },
    {
-    "check": "overlap",
-    "ids": [
-     "tribal-camp-m2-m68.LOOK002PLACE",
-     "tribal-camp-m2-m68.HDSGW1N9X25C7KBF85A1849H20"
-    ],
-    "why": "The second flight of the Xanmeer steps up the longhouse knoll runs along the mossy rock outcrop on its north side and cuts into its foot; from below and from the door (owner 05, 02) the steps read as laid between the rocks, the way a stair is cut through a bank."
-   },
-   {
     "check": "parity",
     "ids": [
      "DushnikhYalLonghouse/Skyrim.esm:097696"
@@ -353,6 +345,12 @@
   "agent-20261203T035513",
   "agent-20261203T043932",
   "agent-20261203T062710",
-  "agent-20261203T175353"
+  "agent-20261203T175353",
+  "agent-20261204T032548",
+  "agent-20261204T034150",
+  "agent-20261204T034357",
+  "agent-20261204T034822",
+  "agent-20261204T035034",
+  "agent-20261204T035938"
  ]
 }

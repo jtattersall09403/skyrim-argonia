@@ -396,9 +396,14 @@ def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict,
     vendor = {f["fk"] for f in (people or {}).get("factions", []) if f.get("vendor")}
     from tools.places.life import place_kind
     unlocked = doors.open_homes(rooms, place_kind(pid)[0])
+    # a hostile place's rooms are no one's, as Skyrim's bandit lairs (LostKnifeHideout01, BleakFallsBarrow01: no
+    # owner): a stranger there is an intruder to fight, never a trespasser to warn; each sleeper keeps their own bed and
+    # each chest the owner its stock row names
+    from tools.places.spacing import disposition
+    hostile_place = disposition(pid) == "hostile"
     for I in S.get("interiors") or []:
         room = rooms.get(I["space"])
-        if room is None:
+        if room is None or (hostile_place and not I.get("owner")):
             continue
         if not I.get("owner"):
             if room["household"]:

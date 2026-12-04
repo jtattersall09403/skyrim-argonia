@@ -958,6 +958,7 @@ def unlock_problems(plan_packages: list[dict], built: dict, refs: dict) -> list[
     return bad
 
 
+IS_GUARD_FACTION = "Skyrim.esm:086EEE"
 SKYRIM_MASTERS = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm")
 
 
@@ -966,7 +967,20 @@ def hostility_problems(n: dict, got: dict) -> list[str]:
     "aggressive", a hostile place's people): everyone else is built Unaggressive, as Skyrim.esm's residents and guards,
     with their AI data their own (never a template's) and no faction of the source mod they were built from."""
     who, bad = n["id"], []
-    if n.get("aggression") != "aggressive":
+    if n.get("aggression") == "aggressive":
+        # built as Skyrim's bandits: VeryAggressive (Aggressive alone spares a stranger the faction is neutral to),
+        # no crime faction and no guard's faction, else they keep the peace with a player who owes nothing
+        if got.get("aggression") not in ("VeryAggressive", "Frenzied"):
+            bad.append(f"{who}: hostile by the place's record but built {got.get('aggression')}, which attacks only "
+                       f"enemies, so they never fall on a stranger (Skyrim's bandits are VeryAggressive)")
+        if got.get("crime_faction") not in (None, "", "Null"):
+            bad.append(f"{who}: hostile by the place's record but in crime faction {got['crime_faction']}, whose members "
+                       f"keep the peace with a player who owes it nothing (Skyrim's bandits have none)")
+        if IS_GUARD_FACTION in (got.get("faction_keys") or []):
+            bad.append(f"{who}: hostile by the place's record but in IsGuardFaction, a keeper of the peace")
+        if got.get("ai_from_template"):
+            bad.append(f"{who}: takes their AI data from a template, so their aggression is the template's, not ours")
+    else:
         if got.get("aggression") not in (None, "Unaggressive"):
             bad.append(f"{who}: built {got['aggression']}, so hostile to the player, but the place's record does not make "
                        f"them hostile (a source base's AI data carried over)")
@@ -979,6 +993,18 @@ def hostility_problems(n: dict, got: dict) -> list[str]:
         for f in got.get("faction_keys") or []:
             if f.split(":")[0] == src:
                 bad.append(f"{who}: in faction {f} of their source mod {src}, which may set them against the player")
+    return bad
+
+
+def name_problems(n: dict, got: dict) -> list[str]:
+    """A person is shown by our name: the built base carries the person row's name and takes no Base Data from a
+    template (which would show the template's name in the game, whatever the base's own name)."""
+    who, bad = n["id"], []
+    if n.get("name") and got.get("name") != n["name"]:
+        bad.append(f"{who}: built name {got.get('name')!r}, not the person's name {n['name']!r}")
+    if got.get("name_from_template"):
+        bad.append(f"{who}: takes Base Data from template {got.get('template')}, so the game shows the template's name, "
+                   f"not {n.get('name')!r}")
     return bad
 
 
@@ -1009,6 +1035,7 @@ def check_people(ctx) -> list[str]:
             bad.append(f"{who}: voice {got.get('voice_edid') or got.get('voice') or 'none'}: a person needs a voice type "
                        f"of their race and sex")
         bad += hostility_problems(n, got)
+        bad += name_problems(n, got)
         # a couple's bed is owned by their household's faction (never the vendor faction an inn's rented bed has)
         mine_ = {n["fk"], *(f for f in got.get("faction_keys") or [] if "_Household_" in (fac_edid.get(f) or ""))}
         beds = [r for r in m["refs"].values() if r.get("owner") in mine_ and r.get("base_type") == "FURN"]

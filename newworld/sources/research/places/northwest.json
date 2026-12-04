@@ -3829,8 +3829,8 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "the Unbound's hired Naga guards at the fire",
-     "count": 4,
+     "detail": "two hired Naga guards at the fire; three more with the quest",
+     "count": 5,
      "reward": "treasure"
     },
     {

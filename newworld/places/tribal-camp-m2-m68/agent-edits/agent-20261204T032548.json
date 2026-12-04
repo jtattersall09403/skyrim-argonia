@@ -1,0 +1,209 @@
+{
+ "save_id": "agent-20261204T032548",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Walk 1: the fire pit a stone-ringed burning campfire (Campfire01LandBurningRocks01) with its light at the paired offset; the north rock slab (rockcliff08, whose flaps showed as wedges in the sky) removed; the moss cliff by the watch tower sunk 1.6 m so no eye stands inside its overhang",
+ "at": "2026-12-04T03:25:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK008PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:04318B",
+    "pos": [
+     -43668.0,
+     127686.0,
+     230.98
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the fire pit before the longhouse door, where the guards keep to the fire (record look: a timber longhouse round a fire pit; mn04: guards at the fire by the longhouse): the source's own camp-fire set",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0CBB2F",
+    "pos": [
+     -43668.0,
+     127686.0,
+     217.037
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the fire pit before the longhouse: a ring of field stones round burning logs on the bare ground, Skyrim's own land campfire, in place of a bare flame effect in the plants (walk 1, F002)",
+    "swapped_from": "Skyrim.esm:04318B"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T03:25:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK009PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43668.0,
+     127686.0,
+     292.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43672.6,
+     127693.0,
+     266.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T03:25:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.SYXN25HNDTRCCFN1RYWSGWAPEY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43827.18,
+     128979.32,
+     379.11
+    ],
+    "rot": [
+     0,
+     0,
+     1.9708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43827.18,
+     128979.32,
+     229.11
+    ],
+    "rot": [
+     0,
+     0,
+     1.9708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T03:25:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.SYXN25HNDTRCCFN1RYWSGWAPEY",
+   "call": "fault",
+   "before": {
+    "id": "tribal-camp-m2-m68.SYXN25HNDTRCCFN1RYWSGWAPEY",
+    "base": "King of the Murkmire.esp:02ACD1",
+    "kind": "rock",
+    "pos": [
+     -43827.18,
+     128979.32,
+     229.11
+    ],
+    "rot": [
+     0,
+     0,
+     1.9708
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:85505E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s06"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T03:25:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.HDSGW1N9X25C7KBF85A1849H20",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43356.39,
+     128371.97,
+     111.87
+    ],
+    "rot": [
+     0.109401464,
+     0.04166539,
+     6.95353
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43356.39,
+     128371.97,
+     -48.13
+    ],
+    "rot": [
+     0.109401464,
+     0.04166539,
+     6.95353
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T03:25:48Z"
+  }
+ ]
+}

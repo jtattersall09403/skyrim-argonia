@@ -845,7 +845,26 @@ def test_a_person_is_hostile_only_where_the_record_says_so():
     assert any("source mod" in b for b in C.hostility_problems(
         n, {**calm, "faction_keys": ["Here There Be Monsters - Curse of Cipactli.esp:029DC2"]}))
     camp = {**n, "aggression": "aggressive"}             # Karsh-Naal's people: hostile by their rows
-    assert C.hostility_problems(camp, {**calm, "aggression": "Aggressive"}) == []
+    assert C.hostility_problems(camp, {**calm, "aggression": "VeryAggressive", "crime_faction": ""}) == []
     c = ctx()
     c["dump"]["npcs"][0]["aggression"] = "VeryAggressive"
     assert any("hostile to the player" in b for b in C.check_people(c))
+
+
+def test_a_person_is_shown_by_our_name_never_a_templates():
+    n = {"id": "tribal-camp-m2-m68.O", "name": "Ozhi-Rak"}
+    assert C.name_problems(n, {"name": "Ozhi-Rak", "template": ""}) == []
+    assert any("built name" in b for b in C.name_problems(n, {"name": "Neebu"}))
+    assert any("template's name" in b for b in C.name_problems(
+        n, {"name": "Ozhi-Rak", "template": "ArgoniaNWPlaces.esp:001439", "name_from_template": True}))
+
+
+def test_a_hostile_place_s_fighter_is_built_as_skyrim_s_bandits():
+    n = {"id": "tribal-camp-m2-m68.G", "aggression": "aggressive", "from": "Skyrim.esm:000001"}
+    bandit = {"aggression": "VeryAggressive", "crime_faction": "", "faction_keys": ["ArgoniaNWPlaces.esp:000900"]}
+    assert C.hostility_problems(n, bandit) == []
+    assert any("attacks only enemies" in b for b in C.hostility_problems(n, {**bandit, "aggression": "Aggressive"}))
+    assert any("crime faction" in b for b in C.hostility_problems(
+        n, {**bandit, "crime_faction": "ArgoniaNWPlaces.esp:038772"}))
+    assert any("IsGuardFaction" in b for b in C.hostility_problems(
+        n, {**bandit, "faction_keys": [C.IS_GUARD_FACTION]}))

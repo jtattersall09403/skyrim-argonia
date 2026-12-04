@@ -1,0 +1,224 @@
+{
+ "save_id": "agent-20261204T034150",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Walk 1: the trophy pole a head on a pike (no glowing eyes), the shrine totem a carved Argonian totem, a lit wood burner beside the longhouse door",
+ "at": "2026-12-04T03:41:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK018PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaNewWorld.esm:020B7B",
+    "pos": [
+     -43558.0,
+     127406.0,
+     230.8
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the pole of trophies by the fire before the longhouse (record look): Curse of Cipactli's tall bone totem",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0D839C",
+    "pos": [
+     -43558.0,
+     127406.0,
+     240.812
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the record's pole of trophies below the longhouse in a raiders' camp: a head on a pike, a trophy, with no glowing eyes to read as living undead",
+    "swapped_from": "ArgoniaNewWorld.esm:020B7B"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T03:41:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK020PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaNewWorld.esm:020B77",
+    "pos": [
+     -43828.0,
+     126256.0,
+     206.404
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the camp's shrine of bones to Sithis that Vuxalt keeps (record faith), a bone totem on the open mud by the fire camp's ramp beside its tents (record look: bone totems beside the tents)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:000013",
+    "pos": [
+     -43828.0,
+     126256.0,
+     205.01
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the camp's shrine: a carved Argonian totem in place of a red-eyed skeleton totem that read as living undead",
+    "swapped_from": "ArgoniaNewWorld.esm:020B77"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T03:41:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK018PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43558.0,
+     127406.0,
+     240.812
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43558.0,
+     127406.0,
+     240.812
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T03:41:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK0270000",
+    "base": "King of the Murkmire.esp:1AD5CF",
+    "kind": "clutter",
+    "pos": [
+     -42299.51,
+     127829.65,
+     294.63
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "cluster": "landing",
+    "why": "a lit wood burner at the head of the longhouse steps, beside its door, so the door reads from the path (walk 1, still 703)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T03:41:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK0280000",
+    "base": "Skyrim.esm:04318B",
+    "kind": "other",
+    "pos": [
+     -42300.82,
+     127828.96,
+     340.65
+    ],
+    "rot": [
+     0,
+     0,
+     7.35398
+    ],
+    "scale": 0.51,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "cluster": "landing",
+    "why": "a lit wood burner at the head of the longhouse steps, beside its door, so the door reads from the path (walk 1, still 703)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T03:41:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK0290000",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -42301.34,
+     127831.41,
+     402.86
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "cluster": "landing",
+    "radius": 58.611877,
+    "why": "a lit wood burner at the head of the longhouse steps, beside its door, so the door reads from the path (walk 1, still 703)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T03:41:50Z"
+  }
+ ]
+}
