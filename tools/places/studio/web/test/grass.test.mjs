@@ -63,3 +63,10 @@ test('a painted texture that leads grows its own grass, and the ground under it 
   assert.equal(paintLeadAt([{ ...mud, strength: 0.3 }], 0, 0), null, 'a light stroke leaves the ground leading');
   assert.equal(paintLeadAt([mud, { ...mud, id: 'paint.0002', erase: true }], 0, 0), null, 'an eraser gives the ground back');
 });
+test('the bare stage\'s row (hard, the streets\' grassless texture) leads inside its outline and not beyond: no grass there', async () => {
+  const { paintLeadAt } = await import('../js/paint_rule.js');
+  const row = { id: 'paint.0001', texture: 'T.esm:000001', brush: 'hard', size: 64, softness: 0, strength: 1,
+    polygon: [[0, 0], [256, 0], [256, 256], [0, 256]], stage: 'bare', under: 'p.FIRE' };
+  assert.equal(paintLeadAt([row], 128, 128), 'T.esm:000001');
+  assert.equal(paintLeadAt([row], 400, 128), null);
+});
