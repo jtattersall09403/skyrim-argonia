@@ -3620,6 +3620,14 @@
      "helstrom.LOOK150PLACE"
     ],
     "why": "the watchmen's chest stands on the ground among the lookout's poles, under its lowest deck, as a store is kept under a raised watchtower; the poles stand round it, none through it"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK8120000",
+     "helstrom.LOOK8130000"
+    ],
+    "why": "a banner's cross rod set through the top of its pole, as at the Causeway Watch: the bend stall's banner hangs from the rod on its pole"
    }
   ],
   "accepted_faults": [

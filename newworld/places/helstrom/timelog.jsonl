@@ -247,3 +247,4 @@
 {"t": "pass", "at": 1796400761.1, "edge": "end", "what": "lead: land; stock owner households for the two moved heads", "pass": "p1796394512"}
 {"t": "pass", "at": 1796401270.51, "edge": "start", "what": "lead: land; the gate's draft-check rows", "id": "p1796401270", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/agent-a27dd905b93ea3da7", "branch": "lane/helstrom-2"}
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796401291.53, "end": 1796401381.18, "secs": 89.7, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796401270", "args": "check helstrom --no-build", "counts": {}}
+{"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796401623.94, "end": 1796401747.24, "secs": 123.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796401270", "args": "check helstrom --no-build", "counts": {}}
