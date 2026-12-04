@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T050031",
+ "place_id": "proving-ground",
+ "name": "the hut's steps turned to rise to the hall door: they lay across the doorway, their rails in front of the door, so the door took nobody in (walk F003, 694, 695); the upper dome's amber window taken out (an amber pane glows by day; never on a roof dome)",
+ "at": "2026-12-04T05:00:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.S00VHHXM8K1BBQAD5PK1BQWC5M",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -25769.41,
+     210521.17,
+     211.33
+    ],
+    "rot": [
+     0,
+     0,
+     7.92478
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -25769.41,
+     210521.17,
+     211.33
+    ],
+    "rot": [
+     0,
+     0,
+     0.0708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T05:00:31Z"
+  }
+ ]
+}

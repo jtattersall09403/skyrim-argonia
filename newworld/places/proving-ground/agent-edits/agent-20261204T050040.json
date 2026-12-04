@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261204T050040",
+ "place_id": "proving-ground",
+ "name": "the amber window on the hut's upper dome taken out: an amber pane glows by day as by night and sits in a wall, never on a roof dome (walk F003, 694); the three in the lower walls kept",
+ "at": "2026-12-04T05:00:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "proving-ground.RCMMBW0RYKPBWB48YW73D9BAG7",
+   "call": "fault",
+   "before": {
+    "id": "proving-ground.RCMMBW0RYKPBWB48YW73D9BAG7",
+    "base": "King of the Murkmire.esp:08EB1C",
+    "kind": "building",
+    "pos": [
+     -25752.52,
+     210884.17,
+     705.24
+    ],
+    "rot": [
+     5.36891,
+     5.80866,
+     1.65126
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0105E1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b02"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T05:00:40Z"
+  }
+ ]
+}

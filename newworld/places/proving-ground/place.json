@@ -132,7 +132,11 @@
   "agent-20261129T150233",
   "agent-20261129T151530",
   "agent-20261129T195907",
-  "agent-20261129T214811"
+  "agent-20261129T214811",
+  "agent-20261204T045432",
+  "agent-20261204T045729",
+  "agent-20261204T050031",
+  "agent-20261204T050040"
  ],
  "ground": {
   "bundle": "ground.proving-ground",

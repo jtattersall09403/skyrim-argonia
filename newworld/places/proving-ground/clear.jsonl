@@ -24,3 +24,4 @@
 {"base":"Black Marsh.esm:11DC5A","pos":[-28128.3,210559.4,118.4],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:6174B1"}
 {"base":"Black Marsh.esm:12066A","pos":[-24955.3,210991.1,188.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:530734"}
 {"base":"Black Marsh.esm:12066A","pos":[-24755.2,210988.6,189.9],"by":"draft","why":"its body lies across a street","ref":"ArgoniaNewWorld.esm:5B7EA2"}
+{"base":"ArgoniaNewWorld.esm:0023C7","pos":[-26209.4,210555,205.9],"by":"agent","why":"the giant swamp tree over Teiba's hut: in the game its root flare stands at eye height across the whole view from the travel arrival, hiding the hut and the posts (walk F001, still 689)","ref":"ArgoniaNewWorld.esm:2ACB94"}
