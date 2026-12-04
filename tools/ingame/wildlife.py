@@ -101,9 +101,7 @@ def judge(states: list[dict], actors: dict, critters: dict, range_m: float, at_l
     if len(in_range) + len(others) < lo:
         faults.append(f"{len(in_range) + len(others)} benign animals read within {range_m:.0f} m, under the floor {lo} "
                       f"of the {len(benign_placed)} the build placed")
-    lines.append(f"benign read: {len(in_range) + len(others)}")
-    if len(in_range) + len(others) < at_least:
-        faults.append(f"{len(in_range) + len(others)} benign animals read within {range_m:.0f} m, under Skyrim's {at_least}")
+    calm_read = len(in_range) + len(others)
     kinds = Counter()
     for f, o in sorted(actors.items(), key=lambda kv: kv[1]["kind"]):
         tracks = [b.get(f) for b in by_fid]
@@ -143,6 +141,10 @@ def judge(states: list[dict], actors: dict, critters: dict, range_m: float, at_l
                 faults.append(f"critter spawner {f} ({o['kind']}, {o['base']}) the build placed is not loaded")
             elif not sp[f].get("enabled", True):
                 faults.append(f"critter spawner {f} ({o['kind']}) is disabled")
+    life = calm_read + (len(got) if "spawners" in states[0] else 0)
+    lines.append(f"life read: {life} ({calm_read} benign animals, {life - calm_read} critter spawners)")
+    if life < at_least:
+        faults.append(f"{life} calm animals and critter spawners read within {range_m:.0f} m, under Skyrim's {at_least}")
     return lines, faults
 
 
@@ -201,7 +203,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--read", nargs=3, metavar="STILL_JSON")
     ap.add_argument("--ecology", type=Path, default=ECOLOGY)
-    ap.add_argument("--at-least", type=int, default=0, help="a fault when fewer benign animals are read in range")
+    ap.add_argument("--at-least", type=int, default=0, help="a fault when fewer calm animals and critter spawners are read in range")
     a = ap.parse_args(argv)
     at = spot_of(a.place, a.spot, range_m=a.range, eco=a.ecology)
     actors, critters = placed(at, a.range, a.ecology)

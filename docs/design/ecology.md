@@ -200,6 +200,45 @@ each Skyrim.esm's own for the like animal (`FLEES` in `place.py`):
 
 The game's hostile reading counts a fleeing kind's ring as hostile; a walk tells the two apart by what the animal does.
 
+## The walked country
+
+The country a player walks between places holds at least what Skyrim's does, measured by `python3 -m
+tools.newworld.ecology.country skyrim|ours` (`newworld/sources/ecology/skyrim_country.json`). Skyrim's road cells are
+those painted with a path texture, and its country is every other cell with a navmesh. Ours are the road cells within
+6 km of a built place and 300 country cells drawn within 2 km of one.
+
+| Per cell (Skyrim) | Road | Country |
+|---|---|---|
+| Calm animals, mean | 0.38 | 0.22 |
+| Critter spawners, mean | 0.26 | 0.36 |
+| Calm animals within 80 m, quartiles | 1 / 2 / 3 | 0 / 1 / 2 |
+| Calm animals and critter spawners within 80 m, quartiles | 1 / 3 / 5 | 0 / 2 / 5 |
+
+Four rules hold the country to that:
+
+- **Marsh is shore.** A cell over `MARSH_SHORE` (30%) marsh ground is classed shore, as Skyrim classes a cell with
+  water. Waterlogged land takes Skyrim's shore rates, never its tundra's.
+- **Marsh critters everywhere.** Every region holds the province's marsh critters on its own ground, beside its lore
+  rows (`marsh_critters.json`: reed-borer, torchbug, cicada-chorus, mudskipper and kingfisher). Each of these kinds
+  comes from the lore rows of some region, and a region's own row of a kind wins.
+- **Denser where the player walks.** The walked country, within `WALKED_KM` (2 km) of a built place's held ground,
+  takes its class's calm rate times Skyrim's road-to-country ratio (`walked_factor`, 1.73).
+- **Prey kept from predators.** A hostile kind keeps `PREY_GAP_M` (30 m) from the calm animals of its own cell and of
+  the cells beside it, so no prey is dead before the player arrives. Skyrim keeps 8.7% of its calm creatures within
+  30 m of a hostile one.
+
+The ecology check fails in four cases:
+
+- when the share of calm animals within 30 m of a hostile one is over 8.7% (`prey_faults`);
+- when the road or country cells hold fewer critter spawners a cell than Skyrim's;
+- when their median of calm animals within 80 m is under Skyrim's;
+- when their median of calm life (animals and spawners) within 80 m is under Skyrim's (`country_faults`).
+
+The in-game proof is `python3 -m tools.newworld.ecology.country proof`, run with the bench loaded. It reads six road
+spots and six country spots (`proof_spots.json`, written by `country spots` from the build). Each spot fails under one
+calm animal or spawner, or under Skyrim's lower quartile if that is more. The six spots of a kind fail together under
+Skyrim's median.
+
 ## Checks
 
 The stage's check (fails the stage): every walk spot's promised kinds within its distance; every actor on ground or water of its kind; none in a margin cell or on a place's

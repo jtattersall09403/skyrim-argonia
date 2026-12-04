@@ -38,7 +38,7 @@ UNITS_PER_M = 70.0
 ROAD_M = 8.0        # a cell holding landcover within this of a road is a road cell
 ROAD_KM = 6.0
 COUNTRY_KM = 2.0
-COUNTRY_N = 30
+COUNTRY_N = 300
 SPOT_M = 80.0       # the in-game proof's reading range (tools.ingame.wildlife --range)
 ROAD_TEX = re.compile(r"road|path|cobble", re.I)   # Skyrim paints its roads LDirtPath01, LDirtSnowPath01, LSnowCobble01
 
@@ -77,7 +77,7 @@ def skyrim(o: dict) -> dict:
             return [k for f in o["lvln"][fid][1] for k in resolve(f, seen + (fid,))]
         return []
     benign, crit, kinds = Counter(), Counter(), Counter()
-    pts = []
+    pts, cpts = [], []
     for fid, x, y, _, _ in o["achr"]:
         kids = [k for k in resolve(fid) if k in o["npc"]]
         xy = M.cell_of(x, y)
@@ -89,9 +89,12 @@ def skyrim(o: dict) -> dict:
         xy = M.cell_of(x, y)
         if fid in o["acti"] and xy in nav:
             crit[xy] += 1
+            cpts.append((x, y))
     country = nav - road
     p = np.array(pts)
+    lp = np.concatenate([p, np.array(cpts)])
     return {"benign_within_spot": {"range_m": SPOT_M, "road": ring(road, p), "country": ring(country, p)},
+            "life_within_spot": {"range_m": SPOT_M, "road": ring(road, lp), "country": ring(country, lp)},
             "cells": {"navmesh": len(nav), "road": len(road), "country": len(country)},
             "road_textures": sorted(o["ltex"][f] for f in road_tex),
             "benign": {"road": quartiles([benign[c] for c in road]), "country": quartiles([benign[c] for c in country])},
@@ -135,7 +138,8 @@ def road_cells(plugin: Path) -> tuple[set, set]:
     """(road cells, land cells) of the built world from the landcover road raster and the land manifest's grid."""
     man = json.loads((plugin / "land" / "manifest.json").read_text())
     g = man["grid"]
-    lc = plugin.parent / "landcover"
+    from tools.newworld.ecology.place import LC
+    lc = plugin.parent / "landcover" if (plugin.parent / "landcover").exists() else LC
     road = np.load(lc / "road.npy", mmap_mode="r")
     hab = np.load(lc / "habitat.npy", mmap_mode="r")
     roads, land = set(), set()
@@ -179,6 +183,13 @@ def benign_pts(plugin: Path) -> np.ndarray:
                      for o in [json.loads(ln)] if not temper.get(o["actor"], {}).get("hostile", True)])
 
 
+def life_pts(plugin: Path) -> np.ndarray:
+    """Benign animals and critter spawners of the ecology build: the calm life a walker meets."""
+    c = [(o["x"], o["y"]) for f in sorted((plugin / "ecology" / "critters").glob("cy*.jsonl"))
+         for ln in f.read_text().splitlines() if ln for o in [json.loads(ln)]]
+    return np.concatenate([benign_pts(plugin), np.array(c).reshape(-1, 2)])
+
+
 def ring(cells, p: np.ndarray) -> dict:
     """Benign animals within SPOT_M of each cell's centre."""
     return quartiles([int((np.hypot(p[:, 0] - (c[0] + 0.5) * CELL, p[:, 1] - (c[1] + 0.5) * CELL)
@@ -193,6 +204,7 @@ def ours(plugin: Path = PLUGIN, places: Path = PLACES) -> dict:
             "critters": {k: quartiles([crit[c] for c in v]) for k, v in cells.items()},
             "both": {k: quartiles([benign[c] + crit[c] for c in v]) for k, v in cells.items()},
             "benign_within_spot": {k: ring(v, benign_pts(plugin)) for k, v in cells.items()},
+            "life_within_spot": {k: ring(v, life_pts(plugin)) for k, v in cells.items()},
             "kinds": dict(sum((kinds.get(c, Counter()) for v in cells.values() for c in v), Counter()).most_common(20))}
 
 
@@ -222,26 +234,48 @@ def spots(plugin: Path = PLUGIN, places: Path = PLACES, n: int = 6) -> list[dict
     return out
 
 
+def country_faults(plugin: Path = PLUGIN, places: Path = PLACES) -> list[str]:
+    """The walked country round the built places against Skyrim: its critter spawners a cell no fewer on average, and
+    its calm animals, and its calm life (animals and critter spawners), within SPOT_M of a cell no fewer at the median,
+    on the roads and in the country."""
+    if not arrivals(places) or not (plugin / "ecology" / "actors.json").exists():
+        return []
+    sky, o = json.loads(SKYRIM_OUT.read_text()), ours(plugin, places)
+    out = []
+    for k in ("road", "country"):
+        if not o["cells"].get(k):
+            continue
+        if o["critters"][k]["mean"] < sky["critters"][k]["mean"]:
+            out.append(f"{k} cells round the built places hold {o['critters'][k]['mean']} critter spawners a cell, "
+                       f"under Skyrim's {sky['critters'][k]['mean']}")
+        for m in ("benign_within_spot", "life_within_spot"):
+            if o[m][k]["median"] < sky[m][k]["median"]:
+                out.append(f"{k} cells round the built places: median {o[m][k]['median']:g} of {m.split('_')[0]} within "
+                           f"{SPOT_M:.0f} m, under Skyrim's {sky[m][k]['median']:g}")
+    return out
+
+
 def proof(dry: bool = False, run=None) -> int:
-    """Read benign animals in the game at each proof spot (tools.ingame.wildlife at SPOT_M, the bench loaded), each
-    spot failing under Skyrim's lower quartile for its kind, and the spots' median failing under Skyrim's median."""
+    """Read the calm life in the game at each proof spot (benign animals and critter spawners, tools.ingame.wildlife at
+    SPOT_M, the bench loaded): each spot fails under one or Skyrim's lower quartile for its kind, whichever is more, and
+    the six spots of a kind fail together under Skyrim's median."""
     import subprocess
-    sky = json.loads(SKYRIM_OUT.read_text())["benign_within_spot"]
+    sky = json.loads(SKYRIM_OUT.read_text())["life_within_spot"]
     run = run or (lambda cmd: subprocess.run(cmd, capture_output=True, text=True))
     read: dict = {"road": [], "country": []}
     bad = 0
     for s in json.loads(SPOTS.read_text()):
         q = sky[s["kind"]]
         cmd = [sys.executable, "-m", "tools.ingame.wildlife", s["place"], "--spot", f"{s['x']},{s['y']}",
-               "--range", str(SPOT_M), "--at-least", str(int(q["q1"]))] + (["--dry"] if dry else [])
+               "--range", str(SPOT_M), "--at-least", str(max(1, int(q["q1"])))] + (["--dry"] if dry else [])
         r = run(cmd)
-        m = re.search(r"^benign read: (\d+)", r.stdout, re.M)
+        m = re.search(r"^life read: (\d+)", r.stdout, re.M)
         n = int(m.group(1)) if m else None
         ok = r.returncode == 0 and n is not None
         bad += not ok
         if n is not None:
             read[s["kind"]].append(n)
-        print(f"{'PASS' if ok else 'FAIL'} {s['kind']:7} {s['place']} {s['x']},{s['y']}: {n} benign read "
+        print(f"{'PASS' if ok else 'FAIL'} {s['kind']:7} {s['place']} {s['x']},{s['y']}: {n} calm animals and critter spawners read "
               f"(Skyrim quartiles {q['q1']:g}/{q['median']:g}/{q['q3']:g}){'' if ok else ' ' + (r.stdout + r.stderr).strip().splitlines()[-1:][0] if (r.stdout + r.stderr).strip() else ''}")
     for k, v in read.items():
         if v:

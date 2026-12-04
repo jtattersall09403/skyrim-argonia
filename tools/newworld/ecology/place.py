@@ -93,6 +93,8 @@ FRESH = ("pond", "lake", "river", "stream", "green-marsh", "blackwater-swamp")
 SALT = ("ocean", "bay", "shallow-coast")
 BRACKISH = ("estuary", "bay", "shallow-coast")
 MARSH = ("reed_marsh", "cypress_swamp", "swamp_hummock", "drowned_forest", "mangrove_fringe")
+WALKED_KM = 2.0          # the country round a built place a player walks (calm animals at Skyrim's walked density)
+MARSH_SHORE = 0.3        # a cell over this share marsh ground is classed shore
 ROCK = ("rocky_outcrop", "cliff_face", "upland_scrub")
 SHORE = ("beach_shore", "mangrove_fringe")
 OPEN = ("coastal_grassland", "upland_scrub", "dry_hammock", "beach_shore")
@@ -155,11 +157,15 @@ def load_sources() -> tuple[dict, dict, dict, dict]:
 
 
 def critter_rows(bind: dict) -> dict:
-    """region -> its lore rows whose kind binds to a critter spawner or swarm (bindings.json `critter`)."""
+    """region -> its lore rows whose kind binds to a critter spawner or swarm (bindings.json `critter`), and the
+    province's marsh critters (marsh_critters.json) of kinds the region has no row of."""
     res = {}
     for f in sorted((SRC / "regions").glob("*.json")):
         d = json.loads(f.read_text())
         res[d["region"]] = [dict(r) for r in d["creatures"] if bind["critter_kinds"].get(r["kind"], {}).get("critter")]
+    for reg, rows in res.items():
+        have = {r["kind"] for r in rows}
+        rows += [dict(r) for r in json.loads((SRC / "marsh_critters.json").read_text())["rows"] if r["kind"] not in have]
     return res
 
 
@@ -204,6 +210,26 @@ def country_target(owed: Counter, given: Counter, place: str, rate: float) -> in
     its share on."""
     owed[place] += rate
     return max(0, math.floor(owed[place] + 0.5) - given[place])
+
+
+def walked_cells(by_place: dict) -> set:
+    """The country a player walks round a built place: every cell within WALKED_KM of its held ground's middle."""
+    r = WALKED_KM * 1000 * 70.0 / 4096
+    out = set()
+    for name, cs in by_place.items():
+        if not cs or not (SHARDS / name / "plan.json").exists():
+            continue
+        mx, my = sum(c[0] for c in cs) / len(cs), sum(c[1] for c in cs) / len(cs)
+        out |= {(x, y) for x in range(int(mx - r) - 1, int(mx + r) + 2) for y in range(int(my - r) - 1, int(my + r) + 2)
+                if math.hypot(x - mx, y - my) <= r}
+    return out
+
+
+def walked_factor() -> float:
+    """How much denser Skyrim places its calm animals where the player walks (cells a road crosses) than in its open
+    country, measured (skyrim_country.json): the walked country round a built place takes its class's rate times this."""
+    b = json.loads((SRC / "skyrim_country.json").read_text())["benign"]
+    return b["road"]["mean"] / b["country"]["mean"]
 
 
 def held_cells(out: Path) -> set:
@@ -343,11 +369,12 @@ class Cellview:
         return np.hypot(wx - x, wy - y) <= reach
 
     def cls(self) -> str:
-        """The cell's class as Skyrim's measure classed its cells."""
+        """The cell's class as Skyrim's measure classed its cells: one with water in it is shore, and so is one mostly of
+        marsh ground (waterlogged land, which Skyrim's own marsh cells hold as standing water)."""
         w = self.water.mean()
         if w > 0.5:
             return "water"
-        if w > 0:
+        if w > 0 or np.isin(self.hab, MARSH).mean() > MARSH_SHORE:
             return "shore"
         if np.isin(self.hab, ROCK).mean() > 0.5:
             return "mountain"
@@ -397,7 +424,8 @@ def build(out: Path) -> dict:
     # held cells are owed is summed as the walk goes, and a cell takes what is owed so far less what the place holds,
     # so a cell with no ground for any benign kind (open water, all of it cleared) hands its share to the next
     place_of = {c: name for name, cs in by_place.items() for c in cs}
-    owed, given = Counter(), Counter()
+    walked, walk_k = walked_cells(by_place), walked_factor()
+    owed, handed = Counter(), Counter()
     flora = flora_near(out)
     crow, crate = critter_rows(bind), critter_rates(bind, meas)
     cdir = out / "ecology" / "critters"
@@ -418,6 +446,7 @@ def build(out: Path) -> dict:
         old.unlink()
     given: set = set()
     actors: dict = {}
+    laid: dict = {}        # cell -> its placed animals, for the prey gap across a cell's edge
     cast = hostile_spells()
     by_tag = {cast_tag(k, cast): v for k, v in cast.items() if v}
     tally = Counter()
@@ -476,15 +505,17 @@ def build(out: Path) -> dict:
             for hostile, rate in ((False, benign100[cl] / 100), (True, hostile100[cl] / 100 * HOSTILE_DENSITY[band])):
                 if hostile and inheld:
                     continue
-                if hostile:
-                    cv.keep_clear([(q["x"], q["y"]) for q in placed], PREY_GAP_M)
+                near = [q for dx in (-1, 0, 1) for dy in (-1, 0, 1) for q in laid.get((cx + dx, cy + dy), [])]
+                cv.keep_clear([(q["x"], q["y"]) for q in placed + near if q["hostile"] != hostile], PREY_GAP_M)
+                if not hostile and not inheld and (cx, cy) in walked:
+                    rate *= walk_k
                 expect[(reg, band, cl)] += rate
                 if inheld and not hostile:
                     benign_expect[(cx, cy)] += rate
                 target = int(rng.poisson(rate))   # Skyrim's creatures of the temper for the class; groups until it is met
                 home = place_of.get((cx, cy)) if inheld and not hostile else None
                 if home:
-                    target = country_target(owed, given, home, rate)
+                    target = country_target(owed, handed, home, rate)
                 drawn = 0
                 for _ in range(4 * target):
                     if drawn >= target:
@@ -507,7 +538,7 @@ def build(out: Path) -> dict:
                     placed += got
                     drawn += max(1, len(got))
                 if home:
-                    given[home] += sum(1 for q in placed if not q["hostile"])
+                    handed[home] += sum(1 for q in placed if not q["hostile"])
             if not inheld and groups.get(reg) and band in NPC_SIZE and rng.random() < NPC_CHANCE[band]:
                 gb = groups[reg][int(rng.integers(len(groups[reg])))]
                 lo, hi = NPC_SIZE[band]
@@ -522,6 +553,7 @@ def build(out: Path) -> dict:
                                    rec=look + (f"~{GEAR_TIER[band]}{gi}" if gi >= 0 else "") + cast_tag(gb["key"], hostile_spells()), people=True,
                                    gear=tier[gi] if gi >= 0 else None)
             cv.masks, cv.surface = kept
+            laid[(cx, cy)] = [{"x": q["x"], "y": q["y"], "hostile": q["hostile"]} for q in placed[:CAP[band]]]
             for p in critters(cv, cl, crow.get(reg, []), crate, bind, np.random.default_rng((0xEC1, *_frame.seed_cell(cx, cy))),
                               g["water"], cexpect, ckind_expect, reg):
                 p.update(region=reg, cell=[cx, cy], cls=cl, id=f"{_frame.source_key(cx, cy)}/critter/{p['kind']}/{len(clines)}")
@@ -601,7 +633,7 @@ def critters(cv: Cellview, cl: str, rows: list, rates: dict, bind: dict, rng, wa
             m = cv.mask(r)
             ys, xs = np.nonzero(m)
             k = int(rng.integers(len(ys)))
-            ry, rx = float(ys[k] + rng.random()), float(xs[k] + rng.random())
+            ry, rx = float(ys[k] + 0.05 + 0.9 * rng.random()), float(xs[k] + 0.05 + 0.9 * rng.random())   # off a sample's edge, which rounding may cross
             x, y = cv.world(ry, rx)
             z = water if r["habitat"].startswith("water") and r["size_class"] != "insect" else z_for(cv, r, ry, rx)
             out.append({"base": b["critter"], "kind": r["kind"], "fn": fn, "time": b["time"], "row_time": r["time"],
@@ -864,6 +896,8 @@ def check(out: Path) -> int:
         if e >= 20 and not TOLERANCE[0] <= got / e <= TOLERANCE[1]:
             faults.append(f"density of {cl}: {got} placed against {e} by Skyrim's measure, outside {TOLERANCE}")
     faults += prey_faults(prey, foes)
+    from tools.newworld.ecology.country import country_faults
+    faults += country_faults(out)
     wildlife = check_wildlife(res, in_grid(cells, g), by_place, carried, benign_at, benign_region, faults)
     cres = check_critters(d, res, bind, seen, held, cells, arr, kinds, g, faults, carried, clear_pts)
     # each critter base placed as Skyrim places its own, so it spawns (critter_audit.py)

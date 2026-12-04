@@ -1,0 +1,15 @@
+{
+ "why": "Small life every Black Marsh region holds on its own ground, beside its lore rows: a marsh is never emptier than Skyrim's tundra. Each row is a kind the regions' lore already gives somewhere in the province, carried to every region whose cells hold its ground (a region's own row of the kind wins).",
+ "rows": [
+  {"kind": "reed-borer", "size_class": "insect", "hostility": "benign", "habitat": "marsh", "time": "any", "group": [3, 8], "signature": false,
+   "cite": "regions nha-enasa and okuwun-rahei: reed-boring insects of the marshes (dragonflies by day, fireflies by night)"},
+  {"kind": "torchbug", "size_class": "insect", "hostility": "benign", "habitat": "marsh", "time": "night", "group": [3, 10], "signature": false,
+   "cite": "story/lore/topics/fauna-hazards.md#Flora; ten regions' rows"},
+  {"kind": "cicada-chorus", "size_class": "insect", "hostility": "benign", "habitat": "any", "time": "day", "group": [2, 6], "signature": false,
+   "cite": "regions arnesian-jungle and chixathe-mesa: cicadas of the canopy and the dry scrub"},
+  {"kind": "mudskipper", "size_class": "small", "hostility": "benign", "habitat": "shore", "time": "day", "group": [3, 8], "signature": false,
+   "cite": "regions hatandros-bight and kotherra-mangroves: mudskippers of the muddy shore"},
+  {"kind": "kingfisher", "size_class": "small", "hostility": "benign", "habitat": "water-fresh", "time": "day", "group": [1, 2], "signature": false,
+   "cite": "regions althii-archipelago, lake-ulaish and nushara-bayou: a fishing bird of reed-fringed fresh water"}
+ ]
+}

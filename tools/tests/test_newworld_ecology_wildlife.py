@@ -110,4 +110,19 @@ def test_prey_beside_a_predator_over_skyrims_share_fails():
 def test_the_hostile_pass_keeps_its_gap_from_the_cells_benign_animals():
     import inspect
     src = inspect.getsource(P.build)
-    assert "keep_clear([(q[\"x\"], q[\"y\"]) for q in placed], PREY_GAP_M)" in src and "cv.masks, cv.surface = kept" in src
+    assert "for q in placed + near if q[\"hostile\"] != hostile], PREY_GAP_M)" in src and "cv.masks, cv.surface = kept" in src
+
+
+def test_a_cell_mostly_of_marsh_ground_is_classed_shore():
+    class CV(P.Cellview):
+        def __init__(self, hab):
+            self.water = np.zeros((33, 33), bool)
+            self.hab = np.full((33, 33), hab, dtype=object)
+            self.canopy = np.zeros((33, 33))
+    assert CV("reed_marsh").cls() == "shore"
+    assert CV("coastal_grassland").cls() == "open"
+
+
+def test_the_walked_country_is_round_a_built_place_and_denser_by_skyrims_measure():
+    assert P.walked_factor() > 1.5          # Skyrim's road cells against its open country
+    assert P.walked_cells({"no-such-place": {(0, 0)}}) == set()     # an unbuilt place has no walked country

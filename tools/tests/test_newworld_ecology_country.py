@@ -14,8 +14,8 @@ def test_quartiles_and_calm():
 
 def test_proof_judges_each_spot_and_the_median(tmp_path, monkeypatch):
     sky = tmp_path / "sky.json"
-    sky.write_text(json.dumps({"benign_within_spot": {"road": {"q1": 1, "median": 2, "q3": 3},
-                                                      "country": {"q1": 0, "median": 1, "q3": 2}}}))
+    sky.write_text(json.dumps({"life_within_spot": {"road": {"q1": 1, "median": 2, "q3": 3},
+                                                    "country": {"q1": 0, "median": 1, "q3": 2}}}))
     spots = tmp_path / "spots.json"
     spots.write_text(json.dumps([{"kind": "road", "place": "a", "x": 1, "y": 2},
                                  {"kind": "country", "place": "a", "x": 3, "y": 4}]))
@@ -26,8 +26,27 @@ def test_proof_judges_each_spot_and_the_median(tmp_path, monkeypatch):
     def run(n):
         def f(cmd):
             seen.append(cmd)
-            return SimpleNamespace(returncode=0, stdout=f"x\nbenign read: {n}\n", stderr="")
+            return SimpleNamespace(returncode=0, stdout=f"x\nlife read: {n}\n", stderr="")
         return f
     assert C.proof(run=run(3)) == 0
     assert "--at-least" in seen[0] and seen[0][seen[0].index("--at-least") + 1] == "1"
     assert C.proof(run=run(0)) == 1                          # the road spot's median 0 is under Skyrim's 2
+    country = [c for c in seen if "3,4" in c][-1]
+    assert country[country.index("--at-least") + 1] == "1"     # a country spot can fail: at least one
+
+
+def test_country_faults_under_skyrim(tmp_path, monkeypatch):
+    sky = tmp_path / "sky.json"
+    q = lambda mean, med: {"mean": mean, "median": med}
+    sky.write_text(json.dumps({"critters": {"road": q(0.26, 0), "country": q(0.36, 0)},
+                               "benign_within_spot": {"road": q(2, 2), "country": q(1.4, 1)},
+                               "life_within_spot": {"road": q(3.5, 3), "country": q(3.5, 2)}}))
+    monkeypatch.setattr(C, "SKYRIM_OUT", sky)
+    monkeypatch.setattr(C, "arrivals", lambda places=None: {"a": (0, 0)})
+    (tmp_path / "ecology").mkdir()
+    (tmp_path / "ecology" / "actors.json").write_text("{}")
+    ours = {"cells": {"road": 5, "country": 5}, "critters": {"road": q(3, 2), "country": q(0.1, 0)},
+            "benign_within_spot": {"road": q(3, 3), "country": q(1, 0)}, "life_within_spot": {"road": q(9, 9), "country": q(4, 2)}}
+    monkeypatch.setattr(C, "ours", lambda plugin, places: ours)
+    f = C.country_faults(tmp_path)
+    assert len(f) == 2 and "0.1 critter" in f[0] and "median 0 of benign" in f[1]

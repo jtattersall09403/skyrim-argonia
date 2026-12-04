@@ -2,110 +2,110 @@
  {
   "kind": "road",
   "cell": [
-   0,
-   -46
+   -16,
+   0
   ],
-  "x": 3550,
-  "y": -187207,
+  "x": -63863,
+  "y": 1078,
   "place": "helstrom"
  },
  {
   "kind": "road",
   "cell": [
-   -4,
-   28
+   -37,
+   -4
   ],
-  "x": -13485,
-  "y": 117418,
-  "place": "tribal-camp-m2-m68"
+  "x": -147976,
+  "y": -14293,
+  "place": "helstrom"
  },
  {
   "kind": "road",
   "cell": [
-   -53,
-   14
+   35,
+   -30
   ],
-  "x": -215040,
-  "y": 59392,
+  "x": 143375,
+  "y": -119304,
+  "place": "helstrom"
+ },
+ {
+  "kind": "road",
+  "cell": [
+   -41,
+   22
+  ],
+  "x": -165888,
+  "y": 92160,
   "place": "outpost-m13-m65"
  },
  {
   "kind": "road",
   "cell": [
-   -27,
-   30
+   -3,
+   31
   ],
-  "x": -108544,
-  "y": 124928,
-  "place": "outpost-m6-m66"
- },
- {
-  "kind": "road",
-  "cell": [
-   3,
-   -43
-  ],
-  "x": 14336,
-  "y": -174080,
-  "place": "helstrom"
+  "x": -10240,
+  "y": 129024,
+  "place": "tribal-camp-m2-m68"
  },
  {
   "kind": "road",
   "cell": [
    31,
-   42
+   13
   ],
   "x": 129024,
-  "y": 174080,
-  "place": "proving-ground"
- },
- {
-  "kind": "country",
-  "cell": [
-   4,
-   20
-  ],
-  "x": 20279,
-  "y": 83694,
+  "y": 55296,
   "place": "tribal-camp-m2-m68"
  },
  {
   "kind": "country",
   "cell": [
-   -65,
-   42
+   -41,
+   3
   ],
-  "x": -264192,
-  "y": 174080,
+  "x": -164240,
+  "y": 13803,
+  "place": "helstrom"
+ },
+ {
+  "kind": "country",
+  "cell": [
+   -26,
+   62
+  ],
+  "x": -106172,
+  "y": 256892,
+  "place": "jal-veesa"
+ },
+ {
+  "kind": "country",
+  "cell": [
+   -53,
+   32
+  ],
+  "x": -215040,
+  "y": 133120,
   "place": "outpost-m13-m65"
  },
  {
   "kind": "country",
   "cell": [
-   -38,
-   -6
+   -29,
+   31
   ],
-  "x": -153600,
-  "y": -22528,
-  "place": "helstrom"
+  "x": -116736,
+  "y": 129024,
+  "place": "outpost-m13-m65"
  },
  {
   "kind": "country",
   "cell": [
-   -22,
-   -14
-  ],
-  "x": -88064,
-  "y": -55296,
-  "place": "helstrom"
- },
- {
-  "kind": "country",
-  "cell": [
-   -10,
+   -9,
    5
   ],
-  "x": -38912,
+  "x": -34816,
   "y": 22528,
   "place": "helstrom"
  },
@@ -113,10 +113,10 @@
   "kind": "country",
   "cell": [
    8,
-   29
+   75
   ],
   "x": 34816,
-  "y": 120832,
-  "place": "tribal-camp-m2-m68"
+  "y": 309248,
+  "place": "proving-ground"
  }
 ]

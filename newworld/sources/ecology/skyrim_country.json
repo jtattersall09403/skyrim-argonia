@@ -18,6 +18,25 @@
    "zero_share": 0.45
   }
  },
+ "life_within_spot": {
+  "range_m": 80.0,
+  "road": {
+   "cells": 1201,
+   "q1": 1.0,
+   "median": 3.0,
+   "q3": 5.0,
+   "mean": 3.5,
+   "zero_share": 0.16
+  },
+  "country": {
+   "cells": 4384,
+   "q1": 0.0,
+   "median": 2.0,
+   "q3": 5.0,
+   "mean": 3.49,
+   "zero_share": 0.25
+  }
+ },
  "cells": {
   "navmesh": 5585,
   "road": 1201,
