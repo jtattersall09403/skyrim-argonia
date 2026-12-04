@@ -5,6 +5,7 @@ import ast
 import fnmatch
 import hashlib
 import inspect
+import dataclasses
 import json
 import os
 import re
@@ -129,8 +130,10 @@ NO_LAZY = {("relief", "tools/newworld/verify.py"): "the relief group alone runs:
 def test_each_stage_reads_the_code_its_tool_runs_on(s):
     """A stage goes stale with an edit to any file its commands import; a check's own imports may be check_reads."""
     no_lazy = {f for (n, f) in NO_LAZY if n == s.name}
+    from tools.newworld import codekey
+    by_code = [str(f.relative_to(REPO)) for m in s.check_code for f in codekey.closure(m)]   # the checks' own code, read whole
     for cmds, specs in ((s.cmds, s.reads), (s.checks, s.reads + s.check_reads)):
-        globs = [r[4:].partition("#")[0] for r in specs if r.startswith("src:")]
+        globs = [r[4:].partition("#")[0] for r in specs if r.startswith("src:")] + (by_code if cmds is s.checks else [])
         files = set().union(*[code_read(m, no_lazy) for c in cmds for m in R.tool_modules(c)]) if cmds else set()
         miss = sorted(f for f in files if not any(fnmatch.fnmatch(f, g) for g in globs) and (s.name, f) not in NOT_READ)
         assert not miss, f"{s.name} does not read {miss}"
@@ -1244,3 +1247,60 @@ def test_the_laid_models_leave_out_textures_and_sounds(tmp_path):
     whole2, models2 = rec({"meshes\\x.nif": ["a", "h1"], "textures\\x.dds": ["a", "t2"], "sound\\y.wav": ["a", "s"]})
     assert whole2 != whole and models2 == models
     assert rec({"meshes\\x.nif": ["a", "h2"], "textures\\x.dds": ["a", "t1"]})[1] != models
+
+
+# ---- keys that move only with what makes the output ---------------------------------------------------------------
+
+def test_a_tool_known_by_its_sources_digest_is_current_whatever_its_bytes(tree):
+    """The tools stage owns the digest of the sources it compiled, never the binary: the same sources built again
+    anywhere (other bytes) leave it current; another tree's sources make it stale."""
+    w = cat("in.txt", "a.txt", "a.runs")
+    t = Tree(repo=tree.repo, stages=(Stage("a", "", cmds=(w, (PY, "-c", "import pathlib as p; p.Path('out/a.sha').write_text('S1')")),
+                                           reads=("src:in.txt",), writes=("out:a.txt", "out:a.sha"), owns=("out:a.sha",)),), py=tree.py)
+    assert R.run(t, check_first=False) == 0
+    (t.out / "a.txt").write_text("other bytes of the same sources")
+    assert R.plan(t)[0]["state"] == "current"
+    (t.out / "a.sha").write_text("S2")
+    assert R.plan(t)[0]["state"] == "stale"
+
+
+def test_the_tools_stage_owns_the_sources_digest_alone():
+    s = next(x for x in R.STAGES if x.name == "tools")
+    assert R.owned_specs(s) == R.TOOL_SOURCES and R.DLL not in R.owned_specs(s)
+
+
+def test_every_check_runs_and_a_changed_check_reruns_alone(tmp_path):
+    """Two checks: a red one never stops the next, and their lines are reported together; once both pass, a change
+    to what one check judges reruns that check alone on the standing output."""
+    for n, v in (("in.txt", "one"), ("g1.txt", "fail"), ("g2.txt", "fail")):
+        (tmp_path / n).write_text(v)
+    count = (sys.executable, "-c", "import pathlib as p,sys; p.Path('out').mkdir(exist_ok=True); p.Path('out/'+sys.argv[1]).open('a').write('x')")
+
+    def chk(g, mark):
+        return (PY, "-c", f"import subprocess,sys; subprocess.run({list(count)!r}+['{mark}']); "
+                          f"ok=open('{g}').read().startswith('pass'); print('PASS' if ok else 'FAIL {g} is red'); sys.exit(0 if ok else 1)")
+    s = Stage("a", "", cmds=(cat("in.txt", "a.txt", "a.runs"),), checks=(chk("g1.txt", "c1.runs"), chk("g2.txt", "c2.runs")),
+              reads=("src:in.txt",), check_reads=("src:g1.txt", "src:g2.txt"), writes=("out:a.txt",))
+    t = Tree(repo=tmp_path, stages=(s,), py=sys.executable)
+    done = R.Run(t, ["a"], 8.0, echo=lambda *_: None).go()
+    assert done["a"]["result"] == "red" and "FAIL g1.txt" in done["a"]["line"] and "FAIL g2.txt" in done["a"]["line"]
+    (tmp_path / "g1.txt").write_text("pass")
+    (tmp_path / "g2.txt").write_text("pass")
+    assert R.run(t, check_first=False) == 0
+    assert [runs(t, m) for m in ("a", "c1", "c2")] == [1, 2, 2]
+    c1 = chk("g1.txt", "c1.runs")                      # the first check's own code changes
+    t = Tree(repo=tmp_path, stages=(dataclasses.replace(s, checks=((*c1[:2], c1[2] + " # mended"), s.checks[1])),), py=sys.executable)
+    assert R.plan(t)[0]["state"] == "stale" and R.run(t, check_first=False) == 0
+    assert [runs(t, m) for m in ("a", "c1", "c2")] == [1, 3, 2]
+    assert R.plan(t)[0]["state"] == "current"
+
+
+def test_a_missing_build_output_is_found_before_any_stage_runs(tmp_path):
+    t = Tree(repo=tmp_path, stages=(Stage("a", "", checks=(("true",),), reads=("out:water_check.json",)),
+                                     Stage("w", "", reads=("src:x",), writes=("out:water_check.json",), base=True)), py=sys.executable)
+    rows = [{"stage": "a", "state": "stale"}, {"stage": "w", "state": "base"}]
+    miss = R.missing_outputs(t, rows)
+    assert miss and "water_check.json" in miss[0] and "written by w, which does not run" in miss[0]
+    (t.out).mkdir()
+    (t.out / "water_check.json").write_text("{}")
+    assert R.missing_outputs(t, rows) == []

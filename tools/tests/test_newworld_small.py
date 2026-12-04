@@ -36,7 +36,7 @@ def _real(tmp_path: Path) -> Path:
     (src / "scope_cells.json").write_text(json.dumps([[1, -3], [2, -3], [9, 9]]))       # map cells: two world cells a side
     (src / "margin_cells.json").write_text(json.dumps([[9, 9]]))
     (src / "water_flow_cells.json").write_text(json.dumps([{"cell": [3, -5]}, {"cell": [30, 0]}]))
-    for name in ("cell_region.json", "water_classified.json", "water_classified.png", "terrain/places_terrain.json",
+    for name in ("cell_region.json", "water_classified.json", "water_classified.png", "water_check.json", "terrain/places_terrain.json",
                  "research/flora_catalogue.json", "research/hollow_extra.json", "plugin/atmosphere.json"):
         (src / name).write_text("{}")
     return src

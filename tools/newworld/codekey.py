@@ -1,0 +1,161 @@
+"""What a piece of our Python code is made of, for a key that moves only when that code changes.
+
+    closure("tools.newworld.verify")  -> the repo files a module runs: itself, what it and they import as they load,
+                                         the packages they sit in, and the modules they import inside a function
+    names_code(path, names)            -> the source of the named top-level definitions of one file and of every
+                                         definition of that file they use, with the files of the modules they import
+                                         (verify.py's groups each keyed by their own rows' code: tools/newworld/verify.py)
+
+A module of ours is one under tools/. A module named only at run time (importlib with a string) is not seen: name it
+as a read of its own where a check depends on one.
+"""
+from __future__ import annotations
+
+import ast
+import functools
+import hashlib
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+ROOT = "tools"
+
+
+def module_file(name: str, repo: Path = REPO) -> Path | None:
+    base = repo / Path(*name.split("."))
+    for p in (base.with_suffix(".py"), base / "__init__.py"):
+        if p.is_file():
+            return p
+    return None
+
+
+def _module_of(path: Path, repo: Path) -> str:
+    rel = path.relative_to(repo).with_suffix("")
+    parts = list(rel.parts)
+    if parts[-1] == "__init__":
+        parts = parts[:-1]
+    return ".".join(parts)
+
+
+def imports_of(tree: ast.AST, here: str, is_pkg: bool, lazy: bool | None = None) -> set[str]:
+    """The modules of ours an AST imports, absolute and relative, and the submodules a `from x import y` names:
+    those it imports when it runs (`lazy` False: outside any function), those inside functions alone (True), or
+    both (None)."""
+    out: set[str] = set()
+    pkg = here if is_pkg else here.rpartition(".")[0]
+
+    def walk(node, in_fn):
+        for ch in ast.iter_child_nodes(node):
+            fn = in_fn or isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda))
+            if isinstance(ch, (ast.Import, ast.ImportFrom)) and (lazy is None or lazy == fn):
+                yield ch
+            yield from walk(ch, fn)
+    for node in ([tree] if isinstance(tree, (ast.Import, ast.ImportFrom)) and lazy is None else walk(tree, False)):
+        if isinstance(node, ast.Import):
+            out |= {a.name for a in node.names}
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:
+                base = pkg.split(".")
+                base = base[:len(base) - (node.level - 1)] if node.level > 1 else base
+                mod = ".".join(base + ([node.module] if node.module else []))
+            else:
+                mod = node.module or ""
+            out.add(mod)
+            out |= {f"{mod}.{a.name}" for a in node.names}
+    return {m for m in out if m == ROOT or m.startswith(ROOT + ".")}
+
+
+def _files(mods: set[str], repo: Path) -> set[Path]:
+    """Each module's file and the packages it sits in (they run first)."""
+    files = set()
+    for m in mods:
+        parts = m.split(".")
+        for i in range(1, len(parts) + 1):
+            f = module_file(".".join(parts[:i]), repo)
+            if f is not None:
+                files.add(f)
+    return files
+
+
+@functools.lru_cache(maxsize=None)
+def _direct(path: Path, repo: Path, lazy: bool) -> tuple[Path, ...]:
+    tree = ast.parse(path.read_bytes())
+    return tuple(sorted(_files(imports_of(tree, _module_of(path, repo), path.name == "__init__.py", lazy), repo)))
+
+
+def _top(start: set[Path], repo: Path) -> set[Path]:
+    seen, todo = set(start), list(start)
+    while todo:
+        for f in _direct(todo.pop(), repo, False):
+            if f not in seen:
+                seen.add(f)
+                todo.append(f)
+    return seen
+
+
+def closure(module: str, repo: Path = REPO) -> list[Path]:
+    """The files of ours that running `module` reads as code: what it imports when it loads, theirs in turn, and the
+    packages they sit in; and the modules any of those imports inside a function (they run when it is called), with
+    what those load. A function-level import inside such a module is not followed further: a module reached only so
+    runs the function its caller calls, not every function of its own."""
+    return list(_closure(module, Path(repo)))
+
+
+@functools.lru_cache(maxsize=None)
+def _closure(module: str, repo: Path) -> tuple[Path, ...]:
+    start = module_file(module, repo)
+    if start is None:
+        return ()
+    loaded = _top(_files({module}, repo), repo)
+    called = _top({f for p in loaded for f in _direct(p, repo, True)}, repo)
+    return tuple(sorted(loaded | called))
+
+
+@functools.lru_cache(maxsize=None)
+def _file_sha(f: Path) -> bytes:
+    return hashlib.sha256(f.read_bytes()).digest()
+
+
+def files_digest(files, repo: Path = REPO) -> str:
+    h = hashlib.sha256()
+    for f in sorted(files):
+        h.update(f"{Path(f).relative_to(repo)}:".encode() + _file_sha(Path(f)))
+    return h.hexdigest()[:20]
+
+
+def names_code(path: Path, roots: list[ast.AST], repo: Path = REPO, leave: tuple = ()) -> str:
+    """A digest of the given AST nodes of one file, of every top-level definition of that file they use (by name,
+    in turn; but the names in `leave`), and of the closures of the modules of ours they import."""
+    src = path.read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    top: dict[str, list[ast.AST]] = {}
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            top.setdefault(node.name, []).append(node)
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            for t in (node.targets if isinstance(node, ast.Assign) else [node.target]):
+                for n in ast.walk(t):
+                    if isinstance(n, ast.Name):
+                        top.setdefault(n.id, []).append(node)
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            for a in node.names:
+                top.setdefault((a.asname or a.name).split(".")[0], []).append(node)
+    here = _module_of(path, repo)
+    taken: list[ast.AST] = []
+    todo = list(roots)
+    while todo:
+        node = todo.pop()
+        if any(node is t for t in taken):
+            continue
+        taken.append(node)
+        for n in ast.walk(node):
+            if isinstance(n, ast.Name) and n.id in top and n.id not in leave:
+                todo += top[n.id]
+    mods = set()
+    for node in taken:
+        mods |= imports_of(node, here, path.name == "__init__.py")
+    files = {f for m in mods for f in closure(m, repo)} - {path}
+    h = hashlib.sha256()
+    for node in sorted(taken, key=lambda n: (n.lineno, n.col_offset)):
+        h.update((ast.get_source_segment(src, node) or ast.dump(node)).encode() + b"\0")
+    h.update(files_digest(files, repo).encode())
+    return h.hexdigest()[:20]

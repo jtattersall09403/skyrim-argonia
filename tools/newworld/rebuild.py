@@ -95,7 +95,8 @@ class Stage:
     under it; a field of a `src:` file is named the same way, a dotted name reaches into it (`stations.found`, and
     through a list each item's: `cells.x`), and of a .jsonl file the fields are each row's), `db:<table>[cols]` (a table of the world database; `-col` leaves a column out), `ext:<path>` (a file
     outside the repo, by size and time), `laid:<profile>` (the mod stack as laid for that profile: its record but
-    for OWN_ROWS, and its load order), `laidmodels:<profile>` (the same stack's plugins and model files alone). `check_reads`: the same, for what the checks read and the commands do not.
+    for OWN_ROWS, and its load order), `laidmodels:<profile>` (the same stack's plugins and model files alone), `code:<module>` (every file of ours the
+    module executes: tools/newworld/codekey.py; a check's own modules are read so without naming them). `check_reads`: the same, for what the checks read and the commands do not.
     `writes`: `out:<path>`, `db:<table>` or `db:*`, `src:<path>` (a tracked file the stage rewrites).
     `after`: stages it waits for without reading them (a long stage waits for the cheap checks).
     `proof`: the tool's own command that exits 0 when the key it stored beside its output is the key it computes
@@ -119,8 +120,9 @@ class Stage:
     adds: tuple = ()        # those of its reads its own commands may add to: read again after them, so the run that added is current
     base: bool = False      # the province's ground: a fixed base, pinned by identity (BASE_PIN), never regenerated
     patch: bool = False     # laid over its output as it stands: `run --patch` runs it, its waits and what reads it, alone
-    owns: bool = False      # its outputs are its alone: their digests are kept in its record, and an output another
-                            # build rewrote (a lane's worktree that shares out/) makes it stale
+    check_code: tuple = ()  # the Python modules its checks run: each read by everything of ours it executes (`code:`)
+    owns: bool | tuple = False   # its outputs are its alone (True: all of them; or the named ones): their digests are kept
+                            # in its record, and an output another build rewrote (a lane's worktree that shares out/) makes it stale
 
 
 PY = "{py}"
@@ -143,6 +145,10 @@ BASE_DIRS = ("out:newworld/plugin/land", "out:newworld/plugin/tex", "out:newworl
 CELLS = "out:newworld/plugin/cells.json"
 # The compiled tools are read by their sources: the same sources compile to different bytes from one build to the next.
 DLL = "out:tools/ArgoniaPlugin/ArgoniaPlugin.dll"
+# A compiled tool is known by the digest of the sources it was compiled from, which every build of it writes beside it
+# (the csproj's ArgoniaSourcesDigest): a build of the same sources anywhere leaves the stage current, one of other
+# sources (a lane's) makes it stale.
+TOOL_SOURCES = ("out:tools/ArgoniaPlugin/sources.sha256", "out:tools/ArgoniaNav/sources.sha256")
 IDSPACE = "src:tools/newworld/idspace.py"                # every allocator's range of the world file's form ids
 WRITER_CS = ("src:tools/ArgoniaPlugin/NewWorld.cs", "src:tools/ArgoniaPlugin/NewWorldAtmosphere.cs",
              "src:tools/ArgoniaPlugin/NewWorldMap.cs", "src:tools/ArgoniaPlugin/NewWorldNavmesh.cs",
@@ -222,7 +228,8 @@ STAGES: tuple[Stage, ...] = (
                 ("dotnet", "build", "-c", "Release", "-o", "out/tools/ArgoniaNav", "tools/navmesh/ArgoniaNav", "-v", "q", "-nologo")),
           reads=("src:tools/ArgoniaPlugin/**/*.cs", "src:tools/ArgoniaPlugin/*.csproj", "src:tools/navmesh/ArgoniaNav/**/*.cs",
                  "src:tools/navmesh/ArgoniaNav/*.csproj"),
-          writes=(DLL, "out:tools/ArgoniaNav/ArgoniaNav.dll"), gb=1.0, minutes=0.5, lock="dotnet", owns=True),
+          writes=(DLL, "out:tools/ArgoniaNav/ArgoniaNav.dll", *TOOL_SOURCES), gb=1.0, minutes=0.5, lock="dotnet",
+          owns=TOOL_SOURCES),
     Stage("scope", "the cells the world covers: the province, its margin and the cells beyond the picture",
           cmds=((PY, "-m", "tools.newworld.tiles", "scope"),),
           reads=(*MAPS, "src:tools/newworld/tiles.py", *ORIGIN),
@@ -542,11 +549,9 @@ STAGES: tuple[Stage, ...] = (
                  "out:newworld/plugin/navmesh/check.json#-check_s", "out:newworld/water_check.json",
                  "src:mods/dependencies.json", f"ext:{STACK}/installed-NewWorld.json", f"ext:{STACK}/installed.json",
                  f"ext:{STACK}/MO2/profiles/NewWorld/modlist.txt",
-                 "src:tools/newworld/*.py", "src:tools/newworld/world/*.py", "src:tools/newworld/place/*.py",
-                 "src:tools/navmesh/*.py", "src:tools/places/assets/resolve.py", DBPY,
-                 "src:tools/newworld/assets_audit.py", "src:tools/argonia_world/esm.py", "src:newworld/sources/assets_missing_allowed.json",
-                 "src:tools/newworld/identity.py", "src:newworld/sources/identity/*.json",
                  "src:mods/texture-aliases.json", "src:tools/ArgoniaPlugin/NewWorldVerify.cs", "src:tools/ArgoniaPlugin/WaterStudy.cs"),
+          # what one check alone judges by: a change reruns the checks, and verify's groups stand on the same build
+          check_reads=("src:newworld/sources/assets_missing_allowed.json", "src:newworld/sources/identity/*.json"),
           gb=2.7, minutes=3.5, lock="dotnet"),
     Stage("upload", "the world file and its records to the bucket",
           cmds=((PY, "-m", "tools.newworld.terrain_upload"), ("tools/newworld/world/world.sh", "upload")),
@@ -554,6 +559,17 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/terrain_upload.py", *ORIGIN),
           after=("readback",), gb=0.2, minutes=0.5),
 )
+
+
+def check_modules(argv: tuple) -> list[str]:
+    """The Python module a check command runs (`-m <module>`)."""
+    return [argv[i + 1] for i, t in enumerate(argv[:-1]) if t == "-m"]
+
+
+# each stage's checks are read by their own code: the modules they run, with all they import
+STAGES = tuple(s if s.check_code else
+               __import__("dataclasses").replace(s, check_code=tuple(dict.fromkeys(m for c in s.checks for m in check_modules(c))))
+               for s in STAGES)
 
 # What a world rebuild leaves stale beyond this machine's out/newworld: (what, the stages that feed it, where its recipe is)
 DOWNSTREAM = (
@@ -563,6 +579,11 @@ DOWNSTREAM = (
     ("each built place's ground bundle, stages and build ({places})", ("terrain", "land", "paint", "ground-patch", "place", "edits", "navmesh", "esm", "border"),
      "the skill place-change"),
 )
+
+
+def owned_specs(s: Stage) -> tuple:
+    """The outputs whose digests a stage's record keeps."""
+    return s.writes if s.owns is True else tuple(s.owns or ())
 
 
 def table_of(rest: str) -> str:
@@ -754,6 +775,10 @@ class Tree:
     def digest(self, spec: str) -> str:
         """The digest of one thing a stage reads; "absent" when it is not there."""
         kind, _, rest = spec.partition(":")
+        if kind == "code":
+            from tools.newworld import codekey
+            files = codekey.closure(rest, self.repo)
+            return codekey.files_digest(files, self.repo) if files else "absent"
         if kind == "ext":
             p = Path(rest).expanduser()
             return f"{p.stat().st_size}:{p.stat().st_mtime_ns}" if p.exists() else "absent"
@@ -814,7 +839,7 @@ class Tree:
         return h.hexdigest()[:20]
 
     def inputs(self, s: Stage) -> dict:
-        d = {spec: self.digest(spec) for spec in s.reads + s.check_reads}
+        d = {spec: self.digest(spec) for spec in s.reads + s.check_reads + tuple(f"code:{m}" for m in s.check_code)}
         d["commands"] = hashlib.sha256(json.dumps(s.cmds).encode()).hexdigest()[:20]
         d["checks"] = hashlib.sha256(json.dumps(s.checks).encode()).hexdigest()[:20]
         return d
@@ -822,6 +847,11 @@ class Tree:
     def build_key(self, s: Stage, inputs: dict) -> str:
         """The key of what the stage's commands read: the stage's key without its checks and what they alone read."""
         return self.key_of({k: inputs[k] for k in (*s.reads, "commands")})
+
+    def check_key(self, s: Stage, argv: tuple, inputs: dict, bkey: str) -> str:
+        """One check's key: the build it judges, what the stage's checks alone read, and its own code."""
+        return self.key_of({"argv": list(argv), "built": bkey, **{k: inputs[k] for k in s.check_reads},
+                            **{f"code:{m}": inputs.get(f"code:{m}") or self.digest(f"code:{m}") for m in check_modules(argv)}})
 
     @staticmethod
     def key_of(inputs: dict) -> str:
@@ -876,7 +906,7 @@ class Tree:
 
     def owned(self, s: Stage) -> dict:
         """The record's digests of the outputs a stage owns ({"outputs": ...}), or {}."""
-        return {"outputs": {w: self.digest(w) for w in s.writes}} if s.owns else {}
+        return {"outputs": {w: self.digest(w) for w in owned_specs(s)}} if s.owns else {}
 
     def disagreement(self, s: Stage) -> str | None:
         """Why the stage's outputs are not of the builds they stand on, or None."""
@@ -886,7 +916,7 @@ class Tree:
                 return f"its output {w.split(':', 1)[1]} is missing"
         if s.owns:
             held = self.stamp(s).get("outputs") or {}
-            for w in s.writes:
+            for w in owned_specs(s):
                 if held.get(w) != self.digest(w):
                     return (f"its output {w.split(':', 1)[1]} is not the one it built" if w in held else
                             f"its record holds no digest of {w.split(':', 1)[1]}")
@@ -1109,6 +1139,25 @@ def not_the_writer(tree: Tree) -> str | None:
     return None if gd == cd else f"a worktree of {Path(cd).parent}"
 
 
+def missing_outputs(tree: Tree, rows: list[dict]) -> list[str]:
+    """The build outputs a stage that runs (or its checks) reads that are not there and that no stage of this run
+    makes: found in seconds, before any stage runs, and never as a red check at the end."""
+    runs = {r["stage"] for r in rows if r["state"] not in ("current", "base", "broken")}
+    made = {w.split("#")[0] for n in runs for w in tree.by_name[n].writes if w.startswith("out:")}
+    out = []
+    for n in sorted(runs):
+        for r in tree.by_name[n].reads + tree.by_name[n].check_reads:
+            spec = r.split("#")[0]
+            if not spec.startswith("out:") or any(c in spec for c in "*?["):
+                continue
+            if any(_feeds(w, spec) for w in made):
+                continue
+            if tree.digest(spec) == "absent":
+                writer = next((o.name for o in tree.stages if any(_feeds(w, spec) for w in o.writes)), None)
+                out.append(f"{spec[4:]} (read by {n}; " + (f"written by {writer}, which does not run" if writer else "no stage writes it") + ")")
+    return out
+
+
 def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
     """Everything checkable before the first long stage: (what, ok, detail) rows."""
     out: list[tuple[str, bool, str]] = []
@@ -1134,6 +1183,9 @@ def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
                    and not any(c in r for c in "*?[") and tree.digest(r) == "absent"
                    and r not in {w for o in tree.stages for w in o.writes}})
     out.append(("every source, tool and game file a stale stage reads is present", not miss, "missing " + ", ".join(miss[:6]) if miss else ""))
+    miss = missing_outputs(tree, rows)
+    out.append(("every build output a stale stage or its checks read is present, or made by a stage of this run", not miss,
+                "missing " + "; ".join(miss[:6]) if miss else ""))
     # the records a build is judged against, and held ground for every built place
     acc = ["newworld/sources/water_accepted.json", "newworld/sources/terrain_needs_accepted.json",
            "newworld/sources/terrain_held.json", "newworld/sources/water_owner_bodies.png"]
@@ -1311,13 +1363,16 @@ class Run:
         with self.lock:
             self.echo(f"[{name}] {line}")
 
-    def _one(self, s: Stage, argv: tuple, log, stage_key: str | None = None) -> tuple[int, list[str]]:
+    def _one(self, s: Stage, argv: tuple, log, stage_key: str | None = None, check_key: str | None = None) -> tuple[int, list[str]]:
         argv = [self.tree.py if a == PY else a for a in argv]
         self._say(s.name, "$ " + " ".join(argv))
         env = _env()
         env.pop("NW_STAGE_KEY", None)
+        env.pop("NW_CHECK_KEY", None)
         if stage_key:
             env["NW_STAGE_KEY"] = stage_key
+        if check_key:       # a check that keys its own parts (verify's groups) is told the build it judges
+            env["NW_CHECK_KEY"] = check_key
         p = subprocess.Popen(argv, cwd=self.tree.repo, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                              errors="replace")
         tail: list[str] = []
@@ -1357,32 +1412,53 @@ class Run:
             else:
                 stage_key = st.get("stage_key") if st.get("running") == bkey else bkey
             (tree.state / "logs").mkdir(parents=True, exist_ok=True)
+            # each check's key of its last green run on this build: a check whose key stands is not run again
+            passed = dict(st.get("checks") or {}) if built and st.get("built") == bkey else {}
             with open(tree.state / "logs" / f"{s.name}.log", "w") as log:
-                for kind, cmds in (("stage", () if built else s.cmds), ("check", s.checks)):
-                    if kind == "stage" and cmds:
+                if not built:
+                    if s.cmds:
                         tree.write_stamp(s, {"running": bkey, "stage_key": stage_key, "at": at})
-                    for argv in cmds:
-                        rc, tail = self._one(s, argv, log, stage_key if kind == "stage" else None)
+                    for argv in s.cmds:
+                        rc, tail = self._one(s, argv, log, stage_key)
                         if rc:
                             hit = [ln for ln in tail if re.search(r"\bFAIL\b|Error|error:|Traceback", ln)][-8:] or tail[-5:]
-                            res.update(result="red", failed=kind, line="\n".join(hit), rc=rc)
+                            res.update(result="red", failed="stage", line="\n".join(hit), rc=rc)
                             return
-                    if kind == "stage" and cmds and s.adds:        # what the commands added to is read as they left it
+                    if s.cmds and s.adds:        # what the commands added to is read as they left it
                         inputs.update({spec: tree.digest(spec) for spec in s.adds})
                         key, bkey = tree.key_of(inputs), tree.build_key(s, inputs)
-                    if kind == "stage" and state != "proved":      # the commands stand: a check is repeated alone
+                    if state != "proved":      # the commands stand: a check is repeated alone
                         tree.write_stamp(s, {"built": bkey, "at": at, **tree.owned(s)})
+                # every check runs, red or not, so one pass names every failing row
+                reds = []
+                for argv in s.checks:
+                    ck = tree.check_key(s, argv, inputs, bkey)
+                    name = json.dumps(list(argv))
+                    if passed.get(name) == ck:
+                        self._say(s.name, "check stands (its code and the build it judges are unchanged): " + " ".join(argv[2:5]))
+                        continue
+                    passed.pop(name, None)
+                    rc, tail = self._one(s, argv, log, check_key=bkey)
+                    if rc:
+                        reds.append([ln for ln in tail if re.search(r"\bFAIL\b|Error|error:|Traceback", ln)] or tail[-5:])
+                    else:
+                        passed[name] = ck
+                    if state != "proved":
+                        tree.write_stamp(s, {"built": bkey, "at": at, **tree.owned(s), "checks": passed})
+                if reds:
+                    res.update(result="red", failed="check", line="\n".join(ln for r in reds for ln in r), rc=1)
+                    return
             # the stage's own tracked or database outputs may be among another stage's reads, never its own
             bad = tree.disagreement(s)
             if bad:
                 res.update(result="red", failed="stage", line=f"after a green run {bad}")
                 return
             if state == "proved":
-                tree.write_stamp(s, {"proved": key, "built": bkey, "inputs": inputs, "at": at})
+                tree.write_stamp(s, {"proved": key, "built": bkey, "inputs": inputs, "at": at, "checks": passed})
                 res.update(result="proved", line="its own record proves it" + ("; its checks are green" if s.checks else ""))
                 return
             tree.write_stamp(s, {"key": key, "built": bkey, "inputs": inputs, "seconds": round(time.time() - t0, 1), "at": at,
-                                 **tree.owned(s)})
+                                 **tree.owned(s), "checks": passed})
         except Exception as e:  # a stage that cannot start is a red stage, never a hung run
             res.update(result="red", failed="stage", line=f"{type(e).__name__}: {e}")
         finally:

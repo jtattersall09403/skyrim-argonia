@@ -215,3 +215,23 @@ def test_sign_bases_read_the_signposts_records(tmp_path):
     (d / "bases.json").write_text(json.dumps({"bases": [{"ref": "sign:A", "named": {"edid": "A", "model": "m.nif", "shape": "S:0", "diffuse": "t.dds"}}]}))
     assert v.sign_bases(tmp_path)["A"]["shape"] == "S:0"
     assert v.sign_bases(tmp_path / "none") == {}
+
+
+def test_a_mended_row_moves_its_own_groups_key_alone(tmp_path):
+    """verify's groups are keyed by their own code: a row mended in one group reruns that group alone."""
+    from pathlib import Path
+    from tools.newworld import verify as V
+    src = Path(V.__file__).read_text(encoding="utf-8")
+    d = tmp_path / "tools/newworld"
+    d.mkdir(parents=True)
+    for f in (tmp_path / "tools/__init__.py", d / "__init__.py"):
+        f.write_text("")
+    me = d / "verify.py"
+    me.write_text(src)
+    groups = sorted(V.GROUPS)
+    before = V.group_keys(groups, "build", "dump", me, tmp_path)
+    assert len(set(before.values())) == len(groups)
+    me.write_text(src.replace('"ESM flag set"', '"ESM flag set (mended)"'))
+    after = V.group_keys(groups, "build", "dump", me, tmp_path)
+    assert [g for g in groups if before[g] != after[g]] == ["plugin"]
+    assert V.group_keys(groups, "another build", "dump", me, tmp_path)["plugin"] != after["plugin"]

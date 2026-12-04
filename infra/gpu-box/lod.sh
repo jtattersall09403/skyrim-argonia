@@ -336,16 +336,21 @@ do_selftest() {
     hashes) hashes "${2:-now}"; return ;;
     unlay) ps1 unlay; return ;;
   esac
-  do_preflight
-  # a step proven for today's code and standing is skipped; one whose code changed runs again, tool and all
+  # every step proven for today's code on today's small world (its data key, the whole LOD's of the block): the
+  # selftest has nothing to prove, so it ends here, before the machine lays or runs anything
   pv=$(proved)
   for s in terrain texgen dyndolod; do grep -qx "$s=$(proof $s)" <<<"$pv" || force="$force $s"; done
+  if [ -z "$force" ] && [ ${#steps[@]} -eq 0 ] && "$run" ps 'Get-Content C:\argonia\lod-small\proved.txt -EA SilentlyContinue' | tr -d '\r' | grep -qx "data=$(key)"; then
+    echo "selftest: every step is proven for today's code ($(tr '\n' ' ' <<<"$pv")): nothing to run"; return 0
+  fi
+  do_preflight
+  # a step proven for today's code and standing is skipped; one whose code changed runs again, tool and all
   [ -z "$force" ] || echo "== selftest: code not yet proven for:$force (run again, tool and all)"
   LOD_FORCE="${LOD_FORCE:-}$force" do_run "${steps[@]}"
   do_check
   [ -n "${SELFTEST_KEEP:-}" ] || ps1 unlay      # the small world's Data folder goes when the run is done
   # each step that ran or stood is now proven for this code
-  printf '%s\n' "terrain=$(proof terrain)" "texgen=$(proof texgen)" "dyndolod=$(proof dyndolod)" > "$out/proved.txt"
+  printf '%s\n' "terrain=$(proof terrain)" "texgen=$(proof texgen)" "dyndolod=$(proof dyndolod)" "data=$(key)" > "$out/proved.txt"
   "$run" put "$out/proved.txt" "$MW/proved.txt" >/dev/null
   echo "selftest OK: the LOD stage on the small world ($WORLD); proven: $(tr '\n' ' ' < "$out/proved.txt")"
 }

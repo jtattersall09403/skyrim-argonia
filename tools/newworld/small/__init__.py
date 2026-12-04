@@ -150,7 +150,7 @@ def cut(src: Path, dst: Path = ROOT, block=BLOCK) -> dict:
     flow = [r for r in json.loads((src / "water_flow_cells.json").read_text()) if in_block(*r["cell"], block)]
     _atomic(dst / "water_flow_cells.json", json.dumps(flow).encode())
     # in the picture's own pixels, or the world's own tables: whole
-    for name in ("cell_region.json", "water_classified.json", "water_classified.png", "terrain/places_terrain.json",
+    for name in ("cell_region.json", "water_classified.json", "water_classified.png", "water_check.json", "terrain/places_terrain.json",
                  "research/flora_catalogue.json", "research/hollow_extra.json"):
         (dst / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src / name, dst / (name + ".tmp"))
@@ -400,12 +400,13 @@ def stages(src: Path) -> tuple:
     out = [rb.Stage("cut", f"the block {BLOCK} cut from the real build",
                     cmds=((*me, "cut", "--from", str(src)),), checks=((*me, "holds", "--from", str(src)),),
                     reads=("src:tools/newworld/small/*.py", "src:newworld/story/data/db/*.jsonl", f"ext:{src}/terrain/build.json", f"ext:{src}/terrain/heightmap.npy",
-                           f"ext:{src}/water_classified.json", f"ext:{src}/water_flow_cells.json", f"ext:{src}/cell_region.json",
+                           f"ext:{src}/water_classified.json", f"ext:{src}/water_check.json", f"ext:{src}/water_flow_cells.json", f"ext:{src}/cell_region.json",
                            f"ext:{src}/scope_cells.json"),
                     writes=("out:newworld-small/terrain/build.json", "out:newworld-small/cut.json", "out:newworld-small/scope_cells.json",
                             "out:newworld-small/margin_cells.json", "out:newworld-small/water_flow_cells.json",
                             "out:newworld-small/cell_region.json", "out:newworld-small/water_classified.json",
-                            "out:newworld-small/water_classified.png", "out:newworld-small/terrain/places_terrain.json",
+                            "out:newworld-small/water_classified.png", "out:newworld-small/water_check.json",
+                            "out:newworld-small/terrain/places_terrain.json",
                             "out:newworld-small/research/flora_catalogue.json", "out:newworld-small/research/hollow_extra.json", "db:*"),
                     gb=0.5, minutes=0.1)]
     for s in rb.STAGES:
@@ -480,6 +481,10 @@ def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = F
     if not (src / "terrain/build.json").exists():
         print(f"no real build to cut from at {src} (--from <a tree's out/newworld>)", file=sys.stderr)
         return 2
+    miss = rb.missing_outputs(t, [r for r in rows if r["stage"] in todo])
+    if miss:     # found now, in seconds, never as a red check at the end
+        print("refused: inputs missing: " + "; ".join(miss), file=sys.stderr)
+        return 2
     held = rb.take_lock(t.state / "run.pid")
     if held:
         print(held, file=sys.stderr)
@@ -505,8 +510,9 @@ def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = F
 # ---- what a full run asks of the small world ------------------------------------------------------------------------
 
 def code_specs(s) -> list[str]:
-    """What of a stage's reads is code, script, plan or settings: the tracked files under tools/ and infra/."""
-    return [r for r in (*s.reads, *s.check_reads) if r.startswith(("src:tools/", "src:infra/"))]
+    """What of a stage's reads is code, script, plan or settings: the tracked files under tools/ and infra/, and the
+    modules its checks run."""
+    return [r for r in (*s.reads, *s.check_reads) if r.startswith(("src:tools/", "src:infra/"))] + [f"code:{m}" for m in s.check_code]
 
 
 def unproven(real_tree, stale: list, state: Path | None = None) -> list[str]:

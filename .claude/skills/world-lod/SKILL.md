@@ -109,7 +109,9 @@ coverage) on its mainland and its test isle `ArgoniaTestIsle`, so an isle's dist
 in the real run, under its own names: the world `ArgoniaSmallWorld` in `ArgoniaSmallWorld.esm`, `out/newworld-small/lod/`
 here, `C:\argonia\lod-small\` there, with a game folder of its own that the tools are pointed at (hard links to
 the game's Data without our LOD mod). It never lays the profile and never writes the game's Data or the real
-LOD's folders and keys. About ten minutes from nothing; a step proven for today's code is skipped.
+LOD's folders and keys. About ten minutes from nothing; a step proven for today's code is skipped, and when
+every step is proven for today's code on today's small world (the block's own LOD key, recorded beside the code
+keys) it ends at once, before anything is laid.
 
 - Run it whenever `lod.sh`, `lod.ps1`, `pscheck.ps1`, `lodkeys.py`, the plan's code (`mapdata.py`, `lodplan.py`,
   `lodmodels.py`, `niflod.cpp`, `lod_models.json`, `NewWorldMap.cs`), `lod-settings.json` or a tool changed. Each

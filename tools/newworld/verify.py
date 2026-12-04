@@ -72,6 +72,7 @@ GROUPS = {"plugin": "esm", "land": "esm", "textures": "esm", "water": "esm", "re
 class Report:
     def __init__(self):
         self.rows: list[dict] = []
+        self.by_group: dict[str, list[dict]] = {}   # the rows each group gave
 
     def row(self, area: str, req: str, value, ok: bool | None, detail: str = ""):
         self.rows.append({"area": area, "requirement": req, "value": value,
@@ -96,6 +97,7 @@ def section(rep: Report, area: str, want=None):
     def wrap(fn):
         if want is not None and area not in want:
             return fn
+        n0 = len(rep.rows)
         try:
             fn()
         except BaseException as e:  # SystemExit from a reused tool included
@@ -103,6 +105,7 @@ def section(rep: Report, area: str, want=None):
                 raise
             rep.fail(area, "(group could not run)", f"{type(e).__name__}: {str(e)[:300]}")
             traceback.print_exc()
+        rep.by_group[area] = rep.rows[n0:]
         return fn
     return wrap
 
@@ -267,6 +270,55 @@ def nif_textures(raw: bytes) -> set[str]:
 
 # ---- the checks
 
+# ---- keyed groups: a group whose code and build are unchanged since it was green is not run again
+#
+# Told the build it judges (NW_CHECK_KEY, by tools/newworld/rebuild.py: the read-back stage's build key), each group is
+# keyed by that build, the dump, and its own code (the group's rows in run(), run()'s shared lines, and every
+# definition and module of ours they use: tools/newworld/codekey.py). A green group's key and rows are kept in
+# <out>/groups.json; a group whose key stands gives its kept rows without running. The dump is kept beside its key
+# (the world file's digest, the dumper's sources and the game's masters) and made again only when that key moves.
+
+def _sha(*parts) -> str:
+    h = hashlib.sha256()
+    for x in parts:
+        h.update(str(x).encode() + b"\0")
+    return h.hexdigest()[:20]
+
+
+def group_keys(groups, check_key: str, dump_key: str, me: Path = Path(__file__), repo: Path = REPO) -> dict[str, str]:
+    import ast
+    from tools.newworld import codekey
+    tree = ast.parse(me.read_text(encoding="utf-8"))
+    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "run")
+
+    def group_of(node) -> str | None:
+        for d in getattr(node, "decorator_list", []):
+            if isinstance(d, ast.Call) and getattr(d.func, "id", "") == "section" and len(d.args) > 1 \
+                    and isinstance(d.args[1], ast.Constant):
+                return d.args[1].value
+        return None
+    shared = [n for n in fn.body if group_of(n) is None]
+    out = {}
+    for g in groups:
+        own = [n for n in fn.body if group_of(n) == g]
+        out[g] = _sha(check_key, dump_key if GROUPS[g] == "esm" else "", codekey.names_code(me, own + shared, repo, leave=("run",)))
+    return out
+
+
+def dump_key(plugin: Path) -> str:
+    """The dump's key: the world file's digest, the dumper's sources and the game's masters as they stand."""
+    esm = plugin / ESM
+    if not esm.exists():
+        return "absent"
+    h = hashlib.sha256()
+    with open(esm, "rb") as f:
+        while chunk := f.read(1 << 22):
+            h.update(chunk)
+    src = sorted((REPO / "tools/ArgoniaPlugin").glob("*.cs")) + sorted((REPO / "tools/ArgoniaPlugin").glob("*.csproj"))
+    masters = [f"{m.name}:{m.stat().st_size}:{m.stat().st_mtime_ns}" for m in sorted(DATA.glob("*.esm"))] if DATA.exists() else []
+    return _sha(h.hexdigest(), *(hashlib.sha256(f.read_bytes()).hexdigest() for f in src), *masters)
+
+
 def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, skip: set | None = None) -> int:
     t0 = time.time()
     out.mkdir(parents=True, exist_ok=True)
@@ -274,6 +326,19 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
     d = out / "dump"
     want = (set(only) if only else set(GROUPS)) - set(skip or ())
     name = "report-only-" + "-".join(sorted(want)).replace(" ", "_") if only else "report"
+    check_key = os.environ.get("NW_CHECK_KEY", "")
+    kept_file = out / "groups.json"
+    kept = jload(kept_file) if check_key and kept_file.exists() else {}
+    dkey = dump_key(plugin) if do_dump else ""
+    keys = group_keys(sorted(want), check_key, dkey) if check_key else {}
+    stand = sorted(g for g in want if keys and (kept.get(g) or {}).get("key") == keys[g])
+    for g in stand:
+        rep.rows += kept[g]["rows"]
+    if stand:
+        print(f"verify: {len(stand)} groups stand (their code and the build unchanged since green): {', '.join(stand)}")
+    want -= set(stand)
+    if not want:
+        return finish(rep, out, t0, name)
     man = jload(plugin / "land/manifest.json")
     g = man["grid"]
     if all(GROUPS[a] == "terrain" for a in want):   # no row reads the ESM: the land's cells stand for its cells
@@ -283,9 +348,13 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         if not (plugin / ESM).exists():
             rep.fail("plugin", "ArgoniaNewWorld.esm built", f"{plugin / ESM} missing: run tools/newworld/rebuild.sh")
             return finish(rep, out, t0, name)
-        if do_dump:
+        if do_dump and (d / "key.txt").exists() and (d / "key.txt").read_text().strip() == dkey and (d / "refs.tsv.gz").exists():
+            print(f"verify: the dump stands (the world file and the dumper unchanged): {d}")
+        elif do_dump:
             try:
+                (d / "key.txt").unlink(missing_ok=True)
                 dump(plugin, out)
+                (d / "key.txt").write_text(dkey + "\n")
             except subprocess.CalledProcessError as e:
                 rep.fail("plugin", "ESM loads in Mutagen", f"nwverify dump failed (exit {e.returncode}); see the log")
                 return finish(rep, out, t0, name)
@@ -649,6 +718,14 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
             rep.row("places", f"{pid}: every place check green", f"{len(r['results']) - len(red)}/{len(r['results'])}", not red,
                     ", ".join(red))
 
+    if check_key:
+        for g in want:
+            rows = rep.by_group.get(g) or []
+            if rows and all(r["result"] == "PASS" for r in rows):
+                kept[g] = {"key": keys[g], "rows": rows}
+            else:
+                kept.pop(g, None)
+        kept_file.write_text(json.dumps(kept, indent=1, default=str))
     return finish(rep, out, t0, name)
 
 

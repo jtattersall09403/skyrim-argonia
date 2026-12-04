@@ -179,6 +179,16 @@ stage reads. The rebuild hands each its own key for the stage (`tools/newworld/k
 the plan calls stale is always built again and a stopped run resumes where it stopped. Run by hand, each tool keeps
 its own key.
 
+Each check has a key of its own: the build it judges, what the stage's checks alone read, and its own code (the
+module it runs, what that module loads and the modules it calls inside a function, `code:<module>`:
+`tools/newworld/codekey.py`). A changed check runs alone on the standing output; a check whose key stands is not run
+again. The read-back's `verify` goes further: it is told the build it judges, and each of its groups is keyed by that
+build, the dump and the group's own rows and what they use, so a row mended in one group runs that group alone (the
+others give their kept rows, `out/newworld/verify/groups.json`), and the dump of the world file is made again only
+when the file or the dumper changes. The compiled tools are known by the digest of the sources they were compiled
+from, which every build of them writes beside them (`sources.sha256`): a build of the same sources anywhere leaves the
+`tools` stage current.
+
 A tool that hashes its own file into its key (`place/place.py`) goes stale with any edit to that file, a comment
 included: its whole output is built again, and everything after it. Put what is not the rule itself in another file
 (`tools/newworld/proofs.py` and `tools/newworld/keyed.py` hold those tools' proofs and the rebuild's key for that
@@ -209,6 +219,8 @@ stage whose inputs stand is not run again.
 - A lane runs it in its own worktree: it reads the main tree's build and writes `out/newworld-small/`.
 - `rebuild.sh run` refuses a stale stage whose code is not the code of its last green small run, and names it. A
   stage whose code stands is not asked to be proven again.
+- An input a stage or its checks read that is not there, and that no stage of the run makes, refuses the run before
+  anything starts, on the small world and in `preflight` alike, naming the file and the stage that writes it.
 - What the block does not prove, so what a full run still risks: memory and time at the province's size; the
   province's connectivity (settlement paths, landings, the walk checks' anchors); the rows that count the province
   (mist densities, regions read apart); and every rule on ground the block does not hold (sea, coast, the margin,
@@ -248,7 +260,8 @@ Then the full run:
 ## 6. A red check, and a review's findings
 
 A red command or check stops the run there: nothing new starts, the stages already running finish, and the
-check's own lines are printed (`out/newworld/rebuild/logs/<stage>.log` has the whole output).
+check's own lines are printed (`out/newworld/rebuild/logs/<stage>.log` has the whole output). Every check of a stage
+runs, red or not, so the lines name every failing row in one pass.
 
 1. Read what the check proves in [checks.md](checks.md). A check reads the written output, never the plan that
    made it.
@@ -256,7 +269,7 @@ check's own lines are printed (`out/newworld/rebuild/logs/<stage>.log` has the w
    check and a check is never loosened to pass a world; a limit changes only with a new measurement (section 1). A
    fault in the ground is mended by a patch over the cells that hold it.
 3. Run the same command again. Only the mended stage and what follows it run; if the stage's commands stood and
-   only its check's reading changed, the check alone runs.
+   only a check's code or reading changed, that check alone runs, and in the read-back only the mended group.
 
 A review of the world, its LOD or a place ranks each finding by what the player would notice in the game.
 
