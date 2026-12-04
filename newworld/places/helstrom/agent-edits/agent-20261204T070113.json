@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261204T070113",
+ "place_id": "helstrom",
+ "name": "banners hung plumb (each model's own lean taken out) and clear of the post each hangs by through its whole swing (signhang rehang)",
+ "at": "2026-12-04T07:01:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNMATKEEPERSBANNER",
+   "before": {
+    "pos": [
+     -76218.04,
+     55303.8,
+     451.94
+    ],
+    "rot": [
+     -0.47025,
+     -0.03167,
+     -1.63302
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76218.04,
+     55303.87,
+     449.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.64258
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T07:01:13Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSQUARE1BANNER",
+   "before": {
+    "pos": [
+     -68844.89,
+     52611.88,
+     438.79
+    ],
+    "rot": [
+     0.47068,
+     6.25942,
+     1.61746
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68844.89,
+     52611.81,
+     436.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T07:01:13Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSQUARE2BANNER",
+   "before": {
+    "pos": [
+     -68207.69,
+     52722.05,
+     438.79
+    ],
+    "rot": [
+     0.47068,
+     6.25942,
+     1.61746
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68207.69,
+     52721.98,
+     436.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T07:01:13Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XANWAYFORKBANNER",
+   "before": {
+    "pos": [
+     -76820.1,
+     57770.8,
+     447.97
+    ],
+    "rot": [
+     0.471,
+     6.259,
+     1.617
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76820.13,
+     57770.31,
+     445.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62265
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T07:01:13Z"
+  }
+ ]
+}
