@@ -204,3 +204,13 @@ def test_a_deliberate_revert_is_not_stale_and_is_not_cleared(scene):
     level(e, main, "--auto")
     assert g(env, main, "status", "--porcelain") == before
     assert (main / "a.txt").read_text() == "a1\n" and not (main / "n.txt").exists()
+
+
+def test_a_lanes_job_started_from_the_main_folder_does_not_hold_main():
+    import level_main
+    lanes = [Path("/home/u/wt-ashgate-walk3"), Path("/home/u/repo/.claude/worktrees/karshnaal-walk3")]
+    assert level_main.lane_job("tooling/lane_land.sh /home/u/wt/look-street", lanes)
+    assert level_main.lane_job("bash -c for x in a:wt-ashgate-walk3; do cd /home/u/${x##*:}; done", lanes)
+    assert level_main.lane_job("infra/gpu-box/bench_deploy.sh p --tree /home/u/repo/.claude/worktrees/karshnaal-walk3", lanes)
+    assert not level_main.lane_job("make check", lanes)
+    assert not level_main.lane_job("bash -c cd wt-ashgate-walk3x", lanes)

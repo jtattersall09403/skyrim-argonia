@@ -151,7 +151,32 @@ def running_jobs(tree: Path) -> list[str]:
     import tidy
     tidy.JOBS = JOBS
     wts = tree / ".claude" / "worktrees"
-    return [n for n, c in tidy.job_cwds(JOBS, waits=False) if tidy._inside(c, tree) and not tidy._inside(c, wts)]
+    lanes = [w["path"] for w in tidy.worktrees(tree)] if (tree / ".git").is_dir() else []
+    out = []
+    for n, c in tidy.job_cwds(JOBS, waits=False):
+        if not tidy._inside(c, tree) or tidy._inside(c, wts):
+            continue
+        try:
+            cmd = (JOBS / f"{n}.cmd").read_bytes().replace(b"\0", b" ").decode(errors="replace")
+        except OSError:
+            cmd = ""
+        if lane_job(cmd, lanes):
+            continue
+        out.append(n)
+    return out
+
+
+LANDINGS = ("lane_land.sh", "place_land.sh")
+
+
+def lane_job(cmd: str, lanes: list[Path]) -> bool:
+    """A job started from the main tree's folder that works on a lane, not on the main tree's files: a landing
+    (it fetches, rebases and pushes in the lane's worktree) or a command that names a lane's worktree, by its path
+    or its folder name."""
+    import re
+    if any(k in cmd for k in LANDINGS):
+        return True
+    return any(str(w) in cmd or re.search(rf"(?<![\w.-]){re.escape(w.name)}(?![\w.-])", cmd) for w in lanes)
 
 
 def classify(tree: Path, target: str) -> tuple[list[dict], list[dict]]:
