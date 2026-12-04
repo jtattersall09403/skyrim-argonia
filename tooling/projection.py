@@ -86,6 +86,19 @@ def load_faults(places: Path, void: list[tuple[int, int]] | None = None) -> list
     return rows
 
 
+def closed_rows(repo: Path) -> list[dict]:
+    """Rows whose every event a voided walk set aside: once known, they stay in the work known, closed (state `void`)
+    from their first event. Only the progress chart counts them."""
+    rows = []
+    for f in sorted((repo / "newworld" / "places").glob("*/walk-faults.jsonl")):
+        for line in f.read_text().splitlines():
+            r = json.loads(line) if line.strip() else None
+            log = (r or {}).get("log", [])
+            if log and all(e.get("void") for e in log):
+                rows.append({"place": f.parent.name, "events": [(ts(log[0]["at"]), "void")]})
+    return rows
+
+
 def churn_faults(repo: Path) -> list[dict] | None:
     """The ledgers as the faults tool settles them: an event it marked void (a walk whose build was not proven) is no
     evidence, and a row opened only by void events is left out. None when the ledgers carry no void marks yet (an
@@ -436,12 +449,14 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills) -> dict | None:
 def curve(t0: float, t1: float, faults, items, step: float = 1800) -> list[dict]:
     out, t = [], t0
     while True:
-        rows = [state_at(r["events"], t) for r in faults]
-        real = [s for s in rows if s and s != "not-a-fault"]
+        # work known never falls: a row once known stays known; ruled not a fault, or its walk voided, it is closed
+        # (counted done) from then on
+        rows = [s for s in (state_at(r["events"], t) for r in faults) if s]
         it = [i for i in items if i["added"] <= t]
-        out.append({"t": t, "scope": len(it) + len(real) + len(TAIL_STEPS),
-                    "done": sum(1 for i in it if i["done"] and i["done"] <= t) + sum(1 for s in real if s == "seen"),
-                    "fixed": sum(1 for s in real if s == "cured")})
+        out.append({"t": t, "scope": len(it) + len(rows) + len(TAIL_STEPS),
+                    "done": sum(1 for i in it if i["done"] and i["done"] <= t)
+                            + sum(1 for s in rows if s in ("seen", "not-a-fault", "void")),
+                    "fixed": sum(1 for s in rows if s == "cured")})
         if t >= t1:
             return out
         t = min(t + step, t1)
@@ -632,7 +647,7 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         "finish": {k: fin(cal[k]) for k in ("p5", "p25", "p50", "p75", "p95")},
         "estimates": [{"at": iso(p["at"]), "central": p["central"], "low": p["low"], "high": p["high"],
                        "kind": p["kind"]} for p in seq],
-        "curve": [{**c, "t": iso(c["t"])} for c in curve(START, now, faults, items)],
+        "curve": [{**c, "t": iso(c["t"])} for c in curve(START, now, faults + closed_rows(repo), items)],
         "events": sorted(events, key=lambda e: e["at"]),
         "tail_steps": list(TAIL_STEPS),
         "churn": churn_summary(repo),

@@ -149,3 +149,14 @@ def test_split_adds_up_to_the_change():
     assert st["new_units"] == 1 and st["passed_h"] == 10.0
     assert abs(-st["passed_h"] + st["scope_h"] + st["slip_h"] - 5.0) < 0.01
     assert sp["total"]["rows"] == {"not recorded": 0, "missed": 1}
+
+
+def test_work_known_never_falls():
+    t0 = P.ts("2026-12-03T00:00:00Z")
+    faults = [{"place": "p", "events": [(t0 + 3600, "open"), (t0 + 7200, "not-a-fault")]},
+              {"place": "p", "events": [(t0 + 3600, "open"), (t0 + 5400, "cured"), (t0 + 9000, "seen"),
+                                        (t0 + 10800, "open")]},
+              {"place": "p", "events": [(t0 + 4000, "void")]}]
+    c = P.curve(t0, t0 + 6 * 3600, faults, [], step=900)
+    assert all(b["scope"] >= a["scope"] for a, b in zip(c, c[1:]))
+    assert c[-1]["scope"] == 3 + len(P.TAIL_STEPS) and c[-1]["done"] == 2   # the ruled and the voided rows are closed
