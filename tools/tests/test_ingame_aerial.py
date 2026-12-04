@@ -42,3 +42,4 @@ def test_dry_run_turns_collision_back_on_and_shows_the_hud(capsys):
     out = capsys.readouterr().out.splitlines()
     assert "aerial-tcl -Console tcl" in out[0] and "aerial-tcl-off -Console tcl" in out[-1]
     assert sum("|tm" in ln or ln.endswith("-Console tm") for ln in out) == 2
+    assert any("aerial-jal-veesa -Console fw" in ln and "-Wait" in ln for ln in out)
