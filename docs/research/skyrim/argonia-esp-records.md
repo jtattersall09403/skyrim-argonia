@@ -128,6 +128,6 @@ Written by `make plugin-check` (tools/ArgoniaPlugin `list`) from `out/Argonia.es
 | hearthfire letters | story-manager node | gated off | BYOHHouseChangeLocationNode `00308C`, BYOHAdoptionQuestNode `003F7A`, BYOHHouseNode `010A49` |
 | creation club | story-manager node | gated off | BGSSSE025_WEQuestNode `220E6E` |
 
-Compared with the load order's winners (50 plugins): stage, alias, condition and script counts, flags, parent and sibling links equal but for the change.
+Compared with the load order's winners (47 plugins): stage, alias, condition and script counts, flags, parent and sibling links equal but for the change.
 
 Read-back: every override carries its change (MQ101 one stage with its log entry; no quest named here is Start Game Enabled or keeps text; every node's first condition is the gate).
