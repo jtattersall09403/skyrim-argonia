@@ -236,12 +236,19 @@ def spots(plugin: Path = PLUGIN, places: Path = PLACES, n: int = 6) -> list[dict
     return out
 
 
+def small_world(plugin: Path) -> bool:
+    """The rehearsal's block (tools.newworld.small): a few dozen road cells round one place, no sample of the
+    province's walked country, so its floor and ceiling are judged on the full build alone."""
+    from tools.newworld import small
+    return Path(plugin).resolve().is_relative_to(small.ROOT.resolve())
+
+
 def country_faults(plugin: Path = PLUGIN, places: Path = PLACES) -> list[str]:
     """The walked country round the built places against Skyrim: its critter spawners a cell no fewer on average, and
     its calm animals, and its calm life (animals and critter spawners), within SPOT_M of a cell no fewer at the median,
     on the roads and in the country; and no swarm: spawners a cell at most CRITTER_CEILING times Skyrim's, the upper
     quartile of calm life within SPOT_M at most LIFE_CEILING times Skyrim's."""
-    if not arrivals(places) or not (plugin / "ecology" / "actors.json").exists():
+    if not arrivals(places) or not (plugin / "ecology" / "actors.json").exists() or small_world(plugin):
         return []
     sky, o = json.loads(SKYRIM_OUT.read_text()), ours(plugin, places)
     out = []

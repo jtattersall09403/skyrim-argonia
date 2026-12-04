@@ -96,9 +96,6 @@ MARSH = ("reed_marsh", "cypress_swamp", "swamp_hummock", "drowned_forest", "mang
 CRITTER_FACTOR = 2.1     # critter spawners at this times Skyrim's per class: the walked country then holds at least Skyrim's
                          # country count (0.36 a cell) and no more than three times its road count (0.78); King of the
                          # Murkmire's 9.1 is a hand-dressed town's, a swarm across a province
-ROAD_CRITTER_LIFT = 1.6  # a road cell's critters at 1.6 times Skyrim's road-to-country ratio (0.72 to 1.15): its cells lie
-                         # mostly in the open class, the sparsest, and at the bare ratio the walked roads held 0.2 a cell,
-                         # under Skyrim's 0.26; lifted they hold about 0.4, inside the check's floor and ceiling (0.78)
 ROAD_CELL_M = 8.0        # a cell with a road this near a sample is a road cell (country.ROAD_M)
 WALKED_KM = 2.0          # the country round a built place a player walks (calm animals at Skyrim's walked density)
 MARSH_SHORE = 0.3        # a cell over this share marsh ground is classed shore
@@ -237,7 +234,7 @@ def road_critter_factor() -> float:
     """How much sparser Skyrim places critter spawners in the cells its roads cross than in its country, measured
     (skyrim_country.json): a road cell's critter rates are taken down by it."""
     c = json.loads((SRC / "skyrim_country.json").read_text())["critters"]
-    return ROAD_CRITTER_LIFT * c["road"]["mean"] / c["country"]["mean"]
+    return c["road"]["mean"] / c["country"]["mean"]
 
 
 @functools.cache

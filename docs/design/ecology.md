@@ -224,8 +224,8 @@ Four rules hold the country to that:
 - **Denser where the player walks.** The walked country, within `WALKED_KM` (2 km) of a built place's held ground,
   takes its class's calm rate times Skyrim's road-to-country ratio (`walked_factor`, 1.73).
 - **No swarm.** Critter spawners stand at `CRITTER_FACTOR` (2.1) times Skyrim's rate for their class. A road cell
-  takes that times 1.6 times Skyrim's road-to-country critter ratio (`road_critter_factor`, 1.15): road cells
-  lie mostly in the open class, the sparsest, so the bare ratio left them under Skyrim's 0.26 a cell.
+  takes that times Skyrim's road-to-country critter ratio (`road_critter_factor`, 0.72). The walked country's
+  floor and ceiling are judged on the province alone: the small world's few road cells are no sample of it.
 - **Prey kept from predators.** A hostile kind keeps `PREY_GAP_M` (30 m) from the calm animals of its own cell and of
   the cells beside it, so no prey is dead before the player arrives. Skyrim keeps 8.7% of its calm creatures within
   30 m of a hostile one.

@@ -78,8 +78,8 @@ def test_critters_are_of_the_regions_kinds_and_the_cells_ground(monkeypatch):
     assert out == again                                              # the same seed writes the same refs
 
 
-def test_road_cells_take_a_lifted_skyrim_road_ratio():
+def test_road_cells_take_skyrims_road_ratio():
     import json
     from tools.newworld.ecology import place as P
     c = json.loads((P.SRC / "skyrim_country.json").read_text())["critters"]
-    assert abs(P.road_critter_factor() - P.ROAD_CRITTER_LIFT * c["road"]["mean"] / c["country"]["mean"]) < 1e-9
+    assert abs(P.road_critter_factor() - c["road"]["mean"] / c["country"]["mean"]) < 1e-9

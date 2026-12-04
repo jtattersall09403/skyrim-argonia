@@ -54,3 +54,11 @@ def test_country_faults_under_skyrim(tmp_path, monkeypatch):
     ours["life_within_spot"]["road"] = q(9, 9, 11)          # over twice Skyrim's upper quartile 5
     f = C.country_faults(tmp_path)
     assert any("a swarm" in x and "spawners a cell" in x for x in f) and any("upper quartile 11" in x for x in f)
+
+
+def test_the_small_world_is_no_sample_of_the_walked_country():
+    from tools.newworld import small
+    from tools.newworld.ecology import country as C
+    assert C.small_world(small.ROOT / "plugin")
+    assert not C.small_world(small.REPO / "out" / "newworld" / "plugin")
+    assert C.country_faults(small.ROOT / "plugin") == []
