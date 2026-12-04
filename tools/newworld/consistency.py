@@ -230,14 +230,15 @@ def load_ground(out: Path, places: dict) -> dict:
 
 
 def generated_state(root: Path) -> dict:
-    st = {}
+    st = {"digest": digest_stale(root)}
+    if os.environ.get("PAGES_DEFERRED") == "1":
+        return st   # a landing's gate: the published pages are the lead's, after it (tooling/pages.py)
     try:
         from tools.newworld import atlas_state, story_explorer
         st["atlas"] = atlas_state.check(root)
         st["explorer"] = story_explorer.check(root)
     except Exception as e:  # noqa: BLE001 - reported, not hidden
         st["error"] = f"{type(e).__name__}: {e}"
-    st["digest"] = digest_stale(root)
     return st
 
 

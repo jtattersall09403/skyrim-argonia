@@ -45,7 +45,8 @@ questform:
 reach:
 	@$(PY) -m tools.playtest reach --compiled --gate
 
-# The owner's story explorer is published from the current story sources (tools/newworld/story_explorer.py).
+# The owner's story explorer is published from the current story sources (tools/newworld/story_explorer.py); a
+# landing's gate skips it (the lead publishes: tooling/pages.py), a deploy's checks it.
 storyexplorer:
 	@$(PY) -m tools.newworld.story_explorer check
 

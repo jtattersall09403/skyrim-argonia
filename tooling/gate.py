@@ -692,6 +692,12 @@ def run(plan: Plan, all_tests: list[str]) -> int:
             link.unlink()
 
 
+# The published pages (the Atlas, the story explorer) are never a lane's: a landing records what it owes
+# (~/.argonia/state/pages-owed.json) and the lead publishes from the levelled main tree (tooling/pages.py). Only a
+# full run asked for a deploy or a phase's close checks that they are current.
+PAGE_STAGES = ("atlas", "storyexplorer")
+
+
 def _run(plan: Plan, all_tests: list[str]) -> int:
     rc = _make("guard") or _make("lint")
     if rc:
@@ -707,6 +713,8 @@ def _run(plan: Plan, all_tests: list[str]) -> int:
         if rc:
             return rc
     for s in STAGES:
+        if s in PAGE_STAGES and os.environ.get("PAGES_DEFERRED") == "1":
+            continue   # the published pages are the lead's, after a landing (tooling/pages.py); a deploy checks them
         if plan.full or s in plan.stages:
             if s == "editsvalid":
                 rc = subprocess.run([os.environ.get("GATE_PY", sys.executable), "-m", "tools.places.edits_valid",
@@ -824,6 +832,8 @@ def main(argv=None) -> int:
             plan = pick(a.paths or changed_paths(a.base), base_map=base_map_text(a.base))
         except Exception as e:   # the picker never makes the gate weaker: any error runs everything
             plan = Plan(full=True, reason=f"the picker failed ({type(e).__name__}: {e})")
+    if not a.all:
+        os.environ["PAGES_DEFERRED"] = "1"   # read by _run and by the consistency check's generated pages
     line = summary(plan, len(all_tests))
     print(line, flush=True)
     if a.cmd == "plan":

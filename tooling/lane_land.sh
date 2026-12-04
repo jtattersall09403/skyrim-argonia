@@ -67,6 +67,10 @@ for _ in 1 2 3; do
 done
 [ -n "$landed" ] || die "push still refused after three tries; $branch is rebased and kept"
 
+# A lane never publishes a page: what the new main owes (the Atlas, the story explorer) is recorded for the lead,
+# who publishes from the levelled main tree (python3 tooling/pages.py owed, then mark).
+"$PY" "$here/pages.py" owe "$wt" || echo "lane_land: recording the owed pages failed; run python3 tooling/pages.py owe" >&2
+
 
 # The main tree (the studio serves it) follows: tooling/level_main.sh clears its provably stale leftovers and
 # fast-forwards it; while a job runs from it, job_guard levels it when that job ends. It never fails the landing.

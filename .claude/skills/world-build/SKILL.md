@@ -271,20 +271,23 @@ stale beyond this build. The order keeps every long job on a world file that can
 1. Commit by path the tracked files the summary lists (`mods/dependencies.json`, tables under
    `newworld/story/data/db/`, and `newworld/sources/world_formids.json` after a run that added form ids) with the
    change that caused them.
-2. Republish the Atlas when a patch changed ground it shows. The Atlas is a page and its files (index.html, js/, css/,
-   places/, tiles/, the water files), published together:
+2. The Atlas is the lead's to republish, never a lane's: a landing that changed what it shows records it as owed,
+   and the lead runs `python3 tooling/pages.py owed` on the levelled main tree, which builds it and prints the
+   changed files and the url, then publishes them and runs `python3 tooling/pages.py mark atlas --served <list_files
+   answer>`. A change to the page's own code is checked in the lane like this before it lands; the publish stays the
+   lead's. The Atlas is a page and its files (index.html, js/, css/, places/, tiles/, the water files):
    - build: `~/.argonia/venv/bin/python -m tools.newworld.map_page` (it refuses water rings that are open or off
      the map); `pytest tools/tests/test_atlas_*.py tools/tests/test_newworld_atlas_state.py` (the page's script
      parses);
    - look: serve `out/newworld/map` with a static server and open it in the browser tools: no console error, the
      places and search work, the water layer on at several zooms;
-   - publish with `publish_files` to the slug of the url in `tools/newworld/atlas.json` (title and url kept):
+   - publish (the lead) with `publish_files` to the slug of the url in `tools/newworld/atlas.json` (title and url kept):
      every file whose sha256 differs from the artifact's `list_files` answer, and `remove` any served file the
      build no longer has (the place maps under `places/` change at every build); a page is never left over files
      of another build;
-   - prove: save the artifact's `list_files` answer as JSON, then
-     `python3 -m tools.newworld.atlas_state mark-published --served <that file>`, which records the publish only
-     when every served file's sha256 equals the build's; commit `tools/newworld/atlas.json`. The page names the terrain build it shows (its id, date
+   - prove: save the artifact's `list_files` answer as JSON, then `python3 tooling/pages.py mark atlas --served
+     <that file>`, which records the publish only when every served file's sha256 equals the build's and commits
+     `tools/newworld/atlas.json`. The page names the terrain build it shows (its id, date
    and heightmap checksum, with the height under the pointer) and the builder refuses a heightmap that is not that
    build's own.
 3. Prove the world file settled: `tools/newworld/rebuild.sh settled` exits 0 when the main tree is level with

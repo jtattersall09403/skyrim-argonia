@@ -29,7 +29,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    `place-plan` for the notes, `place-people` for news and ties).
 3. Correct the record's radius to what was built: `place.json` `radius_m` into the research record's
    `footprint_radius_m`, then `python3 -m tools.newworld.refresh`: the tables, the story digest and the story explorer, in order; it says
-   what changed (commit it by path) and whether the story explorer or the Atlas needs republishing.
+   what changed (commit it by path); the story explorer and the Atlas are republished by the lead after the landing, never here.
 4. Build and check more than one place, or every place after a change of code, in one pass:
    `python3 -m tools.places refresh [<place_id> ...]` (default every place; under `tooling/job_guard.sh`) builds them
    all once (one write of the plugin) and then checks them all once, so every check reads the plugin the deploy sends;

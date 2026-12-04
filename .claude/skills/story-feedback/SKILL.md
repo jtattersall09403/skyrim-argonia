@@ -60,15 +60,15 @@ notes; `story-explorer-drafts-gone`, removals by id and time) and merges the two
 
 ## After the story changes
 
-A commit that changes the new world's story regenerates the explorer and republishes it, so the owner reads what
-is on main. `make check` fails while the published page is behind the sources.
+The explorer shows what is on main, and only the lead republishes it, on the levelled main tree. A lane commits
+its story change and lands it; the landing records the explorer as owed. The lead then:
 
-1. `python -m tools.newworld.story_explorer build` writes `out/story-explorer/`: `index.html` and `data/*.json`.
-2. Publish `out/story-explorer/index.html` with the Artifact tool, `url` from `story_explorer.json`, and `files`
-   from `python -m tools.newworld.story_explorer files` (paths relative to the repository root). Omit
-   `capabilities` and `icon`, so the page keeps its database.
-3. `python -m tools.newworld.story_explorer mark-published` and commit `tools/newworld/story_explorer.json` with
-   the story change.
+1. `python3 tooling/pages.py owed` builds `out/story-explorer/` (`index.html` and `data/*.json`) and prints the url
+   and the changed files.
+2. Publishes them with the Artifact tool to that url. Omit `capabilities` and `icon`, so the page keeps its database.
+3. `python3 tooling/pages.py mark explorer` records it and commits `tools/newworld/story_explorer.json`.
+
+`make check-all WHY=deploy` fails while the page is owed.
 
 The page is generated from the sources: never edit its data by hand. A new kind of story file is a change to the
 generator and its test (`tools/tests/test_newworld_story_explorer.py`).
