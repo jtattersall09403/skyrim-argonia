@@ -649,3 +649,5 @@
 {"t": "pass", "at": 1796395241.74, "edge": "start", "what": "bench 5: see F012 F001 F003 F005, moved stands, mossy rocks, wildlife", "id": "p1796395241", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/karshnaal-bench5", "branch": "lane/karshnaal-bench5"}
 {"t": "phase", "at": 1796395948.0, "name": "bench 5", "note": "", "pass": "p1796395241"}
 {"t": "phase", "at": 1796397116.39, "name": "land", "note": "", "pass": "p1796395241"}
+{"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "draft", "sub": "", "kind": "editing", "start": 1796397720.57, "end": 1796397734.72, "secs": 14.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796395241", "args": "check tribal-camp-m2-m68 --no-build", "counts": {}}
+{"t": "pass", "at": 1796398322.87, "edge": "end", "what": "bench 5: see F012 F001 F003 F005, moved stands, mossy rocks, wildlife", "pass": "p1796395241"}
