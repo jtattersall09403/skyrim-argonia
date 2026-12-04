@@ -427,8 +427,8 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         src = src if src.exists() else P.REFS / "bases.json"
         fixed = {(MESHES.sub("", b["model"]).lower().replace("/", "\\"), a["shape"]) for b in (jload(src)["bases"] if src.exists() else [])
                  for a in b.get("alt_textures", []) if a["slots"][0]}
-        # a sign's own record names its shape as `name:index` and gives it a diffuse of its own (signposts.py)
-        fixed |= {(n["model"].lower(), n["shape"].split(":")[0]) for n in sign_bases(plugin).values() if n.get("shape") and n.get("diffuse")}
+        # a sign's own record gives its board's shape (`name:index`, as the audit names it) a diffuse of its own
+        fixed |= {(n["model"].lower(), n["shape"]) for n in sign_bases(plugin).values() if n.get("shape") and n.get("diffuse")}
         audit = texsets.Audit(A, P.mod_textures)
         notex, other = Counter(), 0
         for m in models:
