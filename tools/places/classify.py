@@ -23,7 +23,7 @@ RAIL_WORDS = ("rail", "fence", "wall", "balust", "banister")
 POST_WORDS = ("post", "pillar", "stilt", "pole", "pile", "column", "support")
 NOT_POST_WORDS = ("woodpile", "firewood", "pile01", "rockpile", "bonepile", "lamppost", "signpost")
 HANG_WORDS = ("lantern", "sconce", "rope", "chain", "hang", "banner", "sign", "lamp", "bell", "cage", "net", "candle",
-              "chime", "bunting", "flagline", "torch")
+              "chime", "bunting", "flagline", "torch", "tapestry")
 FRAME_WORDS = ("doorframe", "doorway", "door frame", "window")   # a wall part: set in a wall, held by it
 RUIN_WORDS = ("ruin", "/ayleidruins/", "obelisk", "totem", "temple", "aztec")   # a standing old structure, no house
 CLUTTER_WORDS = ("/clutter/", "/food/", "/weapons/", "/books/", "/ore/", "/bones/", "/potions/", "/argonianeggs/",
