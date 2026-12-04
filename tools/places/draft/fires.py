@@ -105,7 +105,7 @@ def _world(r: dict, bases: dict):
 def faults(refs: list[dict], bases: dict, G) -> list[str]:
     from tools.places.draft import bare
     live = [r for r in refs if r.get("pos") and r.get("base") and not r.get("removed")]
-    lamps = [r for r in live if LAMP.search(_edid(r, bases))]
+    lamps = [r for r in live if r.get("kind") != "light" and LAMP.search(_edid(r, bases))]   # a fixture, never the light it carries
     flames = [r for r in live if is_flame(r, bases)
               and not any(math.dist(r["pos"][:2], q["pos"][:2]) <= LAMP_REACH for q in lamps)]
     hearths = [r for r in live if HEARTH.search(_edid(r, bases))]

@@ -78,3 +78,14 @@ def test_an_added_cook_pot_goes_on_a_stand_over_the_standing_fire_or_lays_its_ow
     st.ext.append(far)
     laid = stages.cook_fire_under(st, far, {"id": "p.cook2"})
     assert len(laid) == 5 and fires.faults(st.ext, st.bases, st.G) == []
+
+
+def test_a_fires_light_over_its_flame_is_no_lamp(monkeypatch):
+    """A light record named for a candle (BleakFallsCandleLight01NSDesat, a cook stand's measured light) hung over the
+    flame is the fire's light, not a lamp whose own flame it would be (Reed-Sill Weir's cook fire)."""
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: None)
+    bases = dict(BASES, candle={"edid": "BleakFallsCandleLight01NSDesat"})
+    rows = fires.cook_fire("p", "1", (1000.0, 2000.0), 0.0, 0.7, bases, "pot")
+    fire = next(r for r in rows if r["id"].endswith("FIRE"))
+    rows.append(row("p.CANDLE", "candle", (fire["pos"][0] + 1, fire["pos"][1], fire["pos"][2] + 80), "light"))
+    assert fires.faults(rows, bases, Flat()) == []
