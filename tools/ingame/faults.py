@@ -11,17 +11,22 @@
     python3 -m tools.ingame.faults tally [<place>]
     python3 -m tools.ingame.faults propose <place> [<id>...] [--set]             (the origin the evidence gives, printed)
     python3 -m tools.ingame.faults origin <place> <id> regression|missed|new-scope --why "..." [--commit C] [--cures F003]
-    python3 -m tools.ingame.faults walk <day>-<place>-<label> --stills 823-891 --plugin-hash H --tree-hash T [--amend]
-                                     (the build a walk saw; an id is unique, an existing one changed only with --amend)
+    python3 -m tools.ingame.faults walk <day>-<place>-<label> --stills 823-891 [--amend]
+                                     (the build a walk saw, read from its stills' sidecars; an id is unique, an existing
+                                     one changed only with --amend)
     python3 -m tools.ingame.faults void-walk <day | 823-891> --why "..."      (sets the walk's seen and reopen aside)
     python3 -m tools.ingame.faults churn [<place>] [--json]                     (progress per place and walk round)
 
 The ledger is `newworld/places/<place>/walk-faults.jsonl`, committed with the place; no build or map reads it. A row
 keeps every event (`log`); its state is the last event's. The spot (position, heading, pitch, cell, hour) is read from
 the still's json beside it in ~/.argonia/state/ingame-check/ (tools/ingame/hand.sh writes it), never typed. A walk
-session is the day the still was taken. A row's origin (regression, missed, new-scope) is set when it is added and
+session is the day the still was taken. A still shows the current build only by its sidecar's `stamp`, the sha256 of
+the places plugin (and the world file) in the running game's Data, written at capture by hand.sh; a row is added,
+seen or reopened from a still only when that hash is the hash of this tree's own built plugin of the place (the bench
+plugin out/places/bench/plugin made for it, or the deployed out/places/plugin) and, for a still in the world, of this
+tree's world file. A still with no stamp, or another, is refused. No hash is typed. A row's origin (regression, missed, new-scope) is set when it is added and
 overruled with `origin`; a cure that did not hold is the state `reopened`. A walk's record (`walks.jsonl` beside the
-places) holds the plugin hash the play machine loaded and the tree's hash: a walk without it is "build not proven" and
+places) holds the plugin and world hashes its stills carry and the tree's commit: a walk without it is "build not proven" and
 churn does not count it. A voided walk's events stay in the log marked `void` and no longer set a row's state.
 Origins, rates and verdicts: tools/ingame/fault_origin.py.
 """
@@ -46,6 +51,7 @@ STILLS = Path(os.environ.get("ARGONIA_INGAME_CHECK", Path.home() / ".argonia" / 
 NAME = "walk-faults.jsonl"
 STATES = ("open", "cured", "seen", "reopened", "not-a-fault")
 WALKS = "walks.jsonl"
+OUT = REPO / "out"   # this tree's own build output (each tree's out/ is its own)
 OVER = 160.0   # the seat ray starts this far over the recorded feet (as tools/ingame/look.py)
 
 
@@ -81,16 +87,67 @@ def still(n, stills: Path = STILLS) -> tuple[str, dict]:
     return hits[0].stem, spot
 
 
+def sha256(p: Path) -> str | None:
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+
+
+def tree_plugins(place: str, out: Path | None = None) -> set[str]:
+    """The sha256 of this tree's own built places plugin for `place`: the bench plugin made for it (its bench.json
+    names the place, and the file must be there) and the deployed build's plugin."""
+    out = OUT if out is None else out
+    hs = {sha256(out / "places" / "plugin" / "ArgoniaNWPlaces.esp")}
+    b = out / "places" / "bench" / "plugin"
+    try:
+        st = json.loads((b / "bench.json").read_text())
+    except (OSError, ValueError):
+        st = {}
+    if st.get("bench") and st.get("place") == place:
+        hs.add(sha256(b / "ArgoniaNWPlaces.esp"))
+    return {h for h in hs if h}
+
+
+def stamp_of(name: str, stills: Path = STILLS) -> dict:
+    """The build stamp in a still's sidecar (plugin and world sha256 of the running game's Data), {} when absent."""
+    try:
+        return json.loads((stills / f"{name}.json").read_text()).get("stamp") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STILLS, out: Path | None = None) -> dict:
+    """Refuse a still that does not show this tree's own build of the place: its stamped plugin hash must be one of
+    tree_plugins(place), and for a still in the world, its stamped world hash the hash of this tree's world file."""
+    out = OUT if out is None else out
+    st = stamp_of(name, stills)
+    want = tree_plugins(place, out)
+    got = (st.get("plugin") or "").lower()
+    if not got:
+        raise SystemExit(f"faults: still {name} carries no build stamp (hand.sh reads the game's plugin hash at capture): "
+                         f"it proves no build; take it again")
+    if got not in want:
+        raise SystemExit(f"faults: still {name} was taken on plugin {got[:12]}, not this tree's own build of {place} "
+                         f"({', '.join(sorted(h[:12] for h in want)) or 'none built'}): take it again on the current build")
+    if worldspace:
+        w = sha256(out / "newworld" / "plugin" / "ArgoniaNewWorld.esm")
+        if not w or (st.get("world") or "").lower() != w:
+            raise SystemExit(f"faults: still {name} was taken on world file {(st.get('world') or 'none')[:12]}, not this "
+                             f"tree's ({(w or 'not built')[:12]}): take it again on the current build")
+    return st
+
+
 def today() -> str:
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def add(place: str, n: int, what: str, tile: str | None = None, item: str | None = None, check: str | None = None,
-        places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None) -> dict:
+        places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None,
+        out: Path | None = None) -> dict:
     if origin not in ORIGINS or not evidence:
         raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
     rows = read(place, places)
     name, spot = still(n, stills)
+    prove_build(place, name, spot["worldspace"], stills, out)
     row = {"id": f"F{len(rows) + 1:03d}", "state": "open", "what": what, "still": int(name.split("-")[0]), "name": name, "tile": tile,
            "spot": spot, "owner_item": item, "check": check,
            "origin": {"kind": origin, "evidence": evidence, "by": "add", "at": today()}, "log": [{"at": today(), "state": "open", "still": int(name.split("-")[0])}]}
@@ -99,7 +156,7 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
 
 
 def move(place: str, fid: str, to: str, note: str | None = None, n: int | None = None, what: str | None = None,
-         places: Path = PLACES, stills: Path = STILLS) -> dict:
+         places: Path = PLACES, stills: Path = STILLS, out: Path | None = None) -> dict:
     rows = read(place, places)
     row = next((r for r in rows if r["id"] == fid), None)
     if row is None:
@@ -109,6 +166,7 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         if n is None:
             raise SystemExit(f"faults: {to} needs --still")
         name, spot = still(n, stills)
+        prove_build(place, name, spot["worldspace"], stills, out)
         ev.update(still=int(name.split("-")[0]), name=name, session=spot["session"])
     if to == "reopen":
         if not what:
@@ -164,20 +222,37 @@ def of_day(ws: list[dict], day: str, place: str | None = None) -> list[dict]:
                                                   (place is None or w["walk"].startswith(f"{day}-{place}-")))]
 
 
-def walk(wid: str, stills: str | None = None, plugin: str | None = None, tree: str | None = None, note: str | None = None,
-         places: Path = PLACES, amend: bool = False) -> dict:
+def walk(wid: str, stills: str | None = None, note: str | None = None, places: Path = PLACES, amend: bool = False,
+         stills_dir: Path = STILLS, out: Path | None = None, tree: str | None = None) -> dict:
     """Record a walk: its id `<day>-<place>-<label>` (unique: an id that exists is refused unless `amend`), its stills
-    and the build it saw (plugin hash on the play machine, tree hash)."""
+    and the build it saw: the plugin and world hashes are read from the stills' sidecars (every still of the range
+    carries one, the same, and this tree's own build of the place); the tree hash is this tree's commit."""
     if not WALK_ID.fullmatch(wid):
         raise SystemExit(f"faults: walk id {wid!r} is not <day>-<place>-<label> (2026-12-04-proving-ground-wildlife)")
     ws = walks(places)
+    plugin = world = None
+    if stills:
+        place = WALK_ID.fullmatch(wid).group(2)
+        lo, hi = _span(stills)
+        stamps = []
+        for n in range(lo, hi + 1):
+            for f in sorted(stills_dir.glob(f"{n:03d}-*.json")):
+                spot = still(f.stem, stills_dir)[1]
+                stamps.append(prove_build(place, f.stem, spot["worldspace"], stills_dir, out))
+        if not stamps:
+            raise SystemExit(f"faults: no stills {stills} in {stills_dir}")
+        plugins, worlds = {x["plugin"] for x in stamps}, {x["world"] for x in stamps if x.get("world")}
+        if len(plugins) > 1 or len(worlds) > 1:
+            raise SystemExit(f"faults: stills {stills} saw more than one build ({len(plugins)} plugins, {len(worlds)} world files): split the walk")
+        plugin, world = plugins.pop(), (worlds.pop() if worlds else None)
+        tree = tree or git("rev-parse", "HEAD").stdout.strip() or None
     w = next((x for x in ws if x["walk"] == wid), None)
     if w is not None and not amend:
         raise SystemExit(f"faults: walk {wid} is recorded already ({json.dumps(w)}); --amend to change it")
     if w is None:
         w = {"walk": wid}
         ws.append(w)
-    for k, v in (("stills", stills), ("plugin_hash", plugin), ("tree_hash", tree), ("void", note)):
+    for k, v in (("stills", stills), ("plugin_hash", plugin), ("world_hash", world), ("tree_hash", tree), ("void", note)):
         if v:
             w[k] = v
     _write_walks(ws, places)
@@ -345,7 +420,7 @@ def main(argv: list[str]) -> int:
     og.add_argument("place"); og.add_argument("id"); og.add_argument("kind", choices=ORIGINS); og.add_argument("--why", required=True)
     og.add_argument("--commit"); og.add_argument("--cures")
     wk = sub.add_parser("walk")
-    wk.add_argument("id", help="<day>-<place>-<label>, unique"); wk.add_argument("--amend", action="store_true"); wk.add_argument("--stills"); wk.add_argument("--plugin-hash"); wk.add_argument("--tree-hash")
+    wk.add_argument("id", help="<day>-<place>-<label>, unique"); wk.add_argument("--amend", action="store_true"); wk.add_argument("--stills")
     vw = sub.add_parser("void-walk")
     vw.add_argument("which", help="the walk's day or a still range such as 823-891"); vw.add_argument("--why", required=True)
     vw.add_argument("--build", help="the commit the walk's plugin was built from: judgements of cures in it stand")
@@ -385,7 +460,7 @@ def main(argv: list[str]) -> int:
         set_origin(o.place, o.id, o.kind, o.why, o.commit, o.cures)
         print(f"{o.id} {o.kind}")
     elif o.verb == "walk":
-        print(json.dumps(walk(o.id, o.stills, o.plugin_hash, o.tree_hash, amend=o.amend)))
+        print(json.dumps(walk(o.id, o.stills, amend=o.amend)))
     elif o.verb == "void-walk":
         print(json.dumps(void_walk(o.which, o.why, o.build)))
     elif o.verb == "churn":

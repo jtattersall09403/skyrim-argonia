@@ -27,7 +27,12 @@ DESKTOP_JOB=hand "$run" desktop "& C:\\argonia\\infra\\hand.ps1$q"
 # and burnt into its caption strip
 t=$(mktemp -d); "$run" get 'C:/argonia/logs/hand.*' "$t" >/dev/null || true
 mv "$t/hand.jpg" "$dir/$n-$label.jpg"; mv "$t/hand.json" "$dir/$n-$label.answer" 2>/dev/null || : > "$dir/$n-$label.answer"; rm -rf "$t"
-(cd "$here" && "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.state "$dir/$n-$label.jpg" "$dir/$n-$label.answer" >&2)
+# the build the game holds: the places plugin's and the world file's sha256 as the running game's Data has them, read
+# now and written in the sidecar (`stamp`): the only source of a build hash for the fault ledger (tools/ingame/faults.py)
+hs=$("$run" ps '$d="C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data"; foreach ($f in "ArgoniaNWPlaces.esp","ArgoniaNewWorld.esm") { "$f " + (Get-FileHash "$d\$f" -Algorithm SHA256 -EA SilentlyContinue).Hash }' 2>/dev/null | tr -d '\r' | tr 'A-Z' 'a-z' || true)
+hp=$(printf '%s\n' "$hs" | sed -n 's/^argonianwplaces\.esp \([0-9a-f]\{64\}\)$/\1/p' | tail -1)
+hw=$(printf '%s\n' "$hs" | sed -n 's/^argonianewworld\.esm \([0-9a-f]\{64\}\)$/\1/p' | tail -1)
+(cd "$here" && "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.state "$dir/$n-$label.jpg" "$dir/$n-$label.answer" --plugin "$hp" --world "$hw" >&2)
 rm -f "$dir/$n-$label.answer"
 # a scene still changing after its wait (things fading in, or rain and leaves past the match): the last frame is kept
 # under an -unsettled name, never lost, and said loudly

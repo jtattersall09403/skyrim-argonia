@@ -1,4 +1,5 @@
 """tools/ingame/faults.py: add, list, state, retakes, tally on made-up stills."""
+import hashlib
 import json
 
 import pytest
@@ -9,13 +10,29 @@ from tools.ingame import faults as F
 O = {"origin": "missed", "evidence": "the previous walk did not look here"}
 
 
-def _still(d, n, label, pos, cell="Wilderness 0A107C6A", ws="ArgoniaBlackMarsh 0A000800", day="2026-12-03"):
-    (d / f"{n:03d}-{label}.json").write_text(json.dumps({"taken": f"{day}T10:00:00Z", "state": {
-        "pos": pos, "facing": {"x": 5.0, "z": 90.0}, "cell": cell, "worldspace": ws, "hour": 9.5}}))
+PLUGIN, WORLD = b"the places plugin", b"the world file"
+H = lambda b: hashlib.sha256(b).hexdigest()
+
+
+def _still(d, n, label, pos, cell="Wilderness 0A107C6A", ws="ArgoniaBlackMarsh 0A000800", day="2026-12-03", stamp=...):
+    """A still's sidecar; its stamp is what hand.sh reads from the game's Data (default: the tree's own build)."""
+    side = {"taken": f"{day}T10:00:00Z", "state": {
+        "pos": pos, "facing": {"x": 5.0, "z": 90.0}, "cell": cell, "worldspace": ws, "hour": 9.5}}
+    if stamp is ...:
+        stamp = {"plugin": H(PLUGIN), "world": H(WORLD)}
+    if stamp is not None:
+        side["stamp"] = stamp
+    (d / f"{n:03d}-{label}.json").write_text(json.dumps(side))
 
 
 @pytest.fixture
-def env(tmp_path):
+def env(tmp_path, monkeypatch):
+    out = tmp_path / "out"
+    (out / "places" / "plugin").mkdir(parents=True)
+    (out / "places" / "plugin" / "ArgoniaNWPlaces.esp").write_bytes(PLUGIN)
+    (out / "newworld" / "plugin").mkdir(parents=True)
+    (out / "newworld" / "plugin" / "ArgoniaNewWorld.esm").write_bytes(WORLD)
+    monkeypatch.setattr(F, "OUT", out)
     places, stills = tmp_path / "places", tmp_path / "stills"
     (places / "town").mkdir(parents=True)
     stills.mkdir()
@@ -186,12 +203,12 @@ def test_a_walk_id_is_unique_and_names_its_place(env):
     places, stills = env
     with pytest.raises(SystemExit):
         F.walk("2026-12-04", "1-2", places=places)                       # a bare day is refused
-    w = F.walk("2026-12-04-town-wildlife", "957-971", "p", "t", places=places)
-    assert w["stills"] == "957-971"
+    w = F.walk("2026-12-04-town-wildlife", "1-3", places=places, stills_dir=stills, tree="t")
+    assert w["stills"] == "1-3" and w["plugin_hash"] == H(PLUGIN) and w["world_hash"] == H(WORLD) and w["tree_hash"] == "t"
     with pytest.raises(SystemExit):
-        F.walk("2026-12-04-town-wildlife", "1-2", places=places)         # never overwritten in silence
-    assert F.walk("2026-12-04-town-wildlife", "957-972", places=places, amend=True)["plugin_hash"] == "p"
-    F.walk("2026-12-04-other-look", "1-2", "q", "u", places=places)
+        F.walk("2026-12-04-town-wildlife", "1-2", places=places, stills_dir=stills)   # never overwritten in silence
+    assert F.walk("2026-12-04-town-wildlife", "1-4", places=places, stills_dir=stills, amend=True)["stills"] == "1-4"
+    F.walk("2026-12-04-other-look", "1-2", places=places, stills_dir=stills)
     ws = F.walks(places)
     assert len(ws) == 2 and [w["walk"] for w in F.of_day(ws, "2026-12-04", "town")] == ["2026-12-04-town-wildlife"]
 
@@ -204,3 +221,54 @@ def test_churn_finds_a_rounds_walk_by_day_and_place(env):
     day = F.read("town", places)[0]["spot"]["session"]
     mine = [{"walk": f"{day}-town-x", "plugin_hash": "p", "tree_hash": "t"}]
     assert FO.churn(places, ["town"], mine)["places"]["town"][-1]["proven"]
+
+
+# ---- a still proves a build only by the hash its sidecar carries ----------------------------------------------------
+
+def test_a_still_with_a_wrong_or_missing_stamp_is_refused(env):
+    places, stills = env
+    _still(stills, 6, "old", [0.0, 0.0, 10.0], day="2026-12-04", stamp={"plugin": H(b"an old plugin"), "world": H(WORLD)})
+    _still(stills, 7, "none", [0.0, 0.0, 10.0], day="2026-12-04", stamp=None)
+    _still(stills, 8, "oldworld", [0.0, 0.0, 10.0], day="2026-12-04", stamp={"plugin": H(PLUGIN), "world": H(b"an old world")})
+    _still(stills, 9, "room", [1.0, 2.0, 3.0], cell="ANP_Hut 1B000001", ws="", day="2026-12-04", stamp={"plugin": H(PLUGIN)})
+    for n in (6, 7, 8):
+        with pytest.raises(SystemExit, match="build|plugin|world"):
+            F.add("town", n, "x", places=places, stills=stills, **O)
+    assert F.read("town", places) == []
+    F.add("town", 1, "a", places=places, stills=stills, **O)
+    F.move("town", "F001", "cured", "moved", places=places, stills=stills)
+    for n in (6, 7, 8):
+        for to in ("seen", "reopen"):
+            with pytest.raises(SystemExit):
+                F.move("town", "F001", to, n=n, what="w", places=places, stills=stills)
+    assert F.read("town", places)[0]["state"] == "cured"
+    assert F.move("town", "F001", "seen", n=9, places=places, stills=stills)["state"] == "seen"   # a room needs no world hash
+
+
+def test_the_bench_plugin_counts_only_for_its_own_place(env, tmp_path):
+    places, stills = env
+    bench = F.OUT / "places" / "bench" / "plugin"
+    bench.mkdir(parents=True)
+    (bench / "ArgoniaNWPlaces.esp").write_bytes(b"a bench plugin")
+    (bench / "bench.json").write_text(json.dumps({"bench": True, "place": "town"}))
+    _still(stills, 6, "bench", [0.0, 0.0, 10.0], day="2026-12-04", stamp={"plugin": H(b"a bench plugin"), "world": H(WORLD)})
+    assert F.add("town", 6, "x", places=places, stills=stills, **O)["id"] == "F001"
+    (bench / "bench.json").write_text(json.dumps({"bench": True, "place": "elsewhere"}))
+    with pytest.raises(SystemExit, match="not this tree's own build"):
+        F.add("town", 6, "y", places=places, stills=stills, **O)
+
+
+def test_a_walk_takes_its_hashes_from_the_sidecars_and_refuses_a_bad_still(env):
+    places, stills = env
+    _still(stills, 6, "old", [0.0, 0.0, 10.0], day="2026-12-04", stamp={"plugin": H(b"an old plugin"), "world": H(WORLD)})
+    with pytest.raises(SystemExit):
+        F.walk("2026-12-04-town-x", "1-6", places=places, stills_dir=stills)
+    assert F.walks(places) == []
+    with pytest.raises(SystemExit, match="no stills"):
+        F.walk("2026-12-04-town-x", "40-50", places=places, stills_dir=stills)
+
+
+def test_no_hash_is_typed_on_the_command_line():
+    assert "--plugin-hash" not in F.__doc__
+    with pytest.raises(SystemExit):
+        F.main(["walk", "2026-12-04-town-x", "--stills", "1-2", "--plugin-hash", "abc"])

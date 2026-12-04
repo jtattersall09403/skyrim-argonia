@@ -27,6 +27,9 @@ UNDER_EAVE = {**GOOD, "first_person": False, "camera_to_head": 22.0, "pressed": 
 IN_TREE = {**GOOD, "close_hits": 6, "inside": True, "why": "the camera is walled in on 6 of 6 sides"}
 
 
+PLUGIN_SHA, WORLD_SHA = "a" * 64, "b" * 64   # what the fake game's Data holds
+
+
 def fake_run(tmp_path, clients="", answer=None):
     log = tmp_path / "calls.log"
     run = tmp_path / "run.sh"
@@ -37,7 +40,10 @@ def fake_run(tmp_path, clients="", answer=None):
     run.write_text(f"""#!/usr/bin/env bash
 echo "$*" >> {log}
 case "$1" in
-  ps) printf '%s\\r\\n' "{clients}" ;;
+  ps) case "$2" in
+        *Get-FileHash*) printf 'ArgoniaNWPlaces.esp {PLUGIN_SHA.upper()}\\r\\nArgoniaNewWorld.esm {WORLD_SHA.upper()}\\r\\n' ;;
+        *) printf '%s\\r\\n' "{clients}" ;;
+      esac ;;
   get) cp {jpg} "$3/hand.jpg"; cp {ans} "$3/hand.json" ;;
 esac
 """)
@@ -83,6 +89,21 @@ def test_every_still_has_its_state_beside_it_and_a_caption_strip(tmp_path):
     assert "hour 13:30" in side["caption"] and "first person" in side["caption"]
     assert Image.open(still).size[1] > 36                       # the strip under the frame
     assert not list(still.parent.glob("*.answer"))
+
+
+def test_every_still_is_stamped_with_the_hashes_the_game_holds(tmp_path):
+    run, log = fake_run(tmp_path)
+    still = Path(call(tmp_path, run, "gate", "-Keys", "W").stdout.strip())
+    side = json.loads(still.with_suffix(".json").read_text())
+    assert side["stamp"] == {"plugin": PLUGIN_SHA, "world": WORLD_SHA}
+    assert "Get-FileHash" in log.read_text()
+
+
+def test_a_game_that_cannot_be_hashed_leaves_the_stamp_empty(tmp_path):
+    run, _ = fake_run(tmp_path)
+    run.write_text(run.read_text().replace("*Get-FileHash*)", "*NoSuchThing*)"))
+    still = Path(call(tmp_path, run, "gate", "-Keys", "W").stdout.strip())
+    assert json.loads(still.with_suffix(".json").read_text())["stamp"] == {"plugin": None, "world": None}
 
 
 def test_caption_and_refusal_read_the_games_answer():

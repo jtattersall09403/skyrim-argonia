@@ -1,6 +1,11 @@
 """The state line beside every still of the in-game hand check (tools/ingame/hand.sh), and what refuses a look.
 
-    python3 -m tools.ingame.state <still.jpg> <answer.json>     write <still>.json and burn the caption into the still
+    python3 -m tools.ingame.state <still.jpg> <answer.json> [--plugin H] [--world H]
+                                                                write <still>.json and burn the caption into the still
+
+--plugin and --world are the sha256 of the places plugin and the world file the running game holds in its Data,
+read by hand.sh at capture time; they are written in the still's json as `stamp` and are the only source of a build
+hash (tools/ingame/faults.py proves them against the tree's own build).
 
 The answer is hand.ps1's side file: {"state": <ArgoniaHandState's line, or null>, "wait": "settled|not settled|no"}.
 The caption is one strip under the picture: where the player stands, the cell, the facing, the hour, the weather, the
@@ -104,7 +109,7 @@ def refusal(answer: dict) -> str | None:
     return "; ".join(why) or None
 
 
-def burn(still: Path, answer: dict) -> Path:
+def burn(still: Path, answer: dict, stamp: dict | None = None) -> Path:
     """The caption burnt into a strip under the still (the same file), and the answer written beside it as JSON."""
     from PIL import Image, ImageDraw, ImageFont
     im = Image.open(still).convert("RGB")
@@ -120,17 +125,20 @@ def burn(still: Path, answer: dict) -> Path:
         d.text((6, im.height + 4 + 16 * i), ln, fill=(255, 120, 90) if ln.startswith("REFUSED") else (235, 235, 235), font=font)
     out.save(still, quality=90)
     side = still.with_suffix(".json")
-    side.write_text(json.dumps({**answer, "caption": text, "reads": more, "refused": bad}, indent=1))
+    side.write_text(json.dumps({**answer, "caption": text, "reads": more, "refused": bad,
+                                  "stamp": {"plugin": (stamp or {}).get("plugin"), "world": (stamp or {}).get("world")}}, indent=1))
     return side
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
-        print(__doc__.strip().splitlines()[2].strip(), file=sys.stderr)
-        return 2
-    still, ans = Path(argv[0]), Path(argv[1])
+    import argparse
+    ap = argparse.ArgumentParser(prog="tools.ingame.state")
+    ap.add_argument("still"); ap.add_argument("answer"); ap.add_argument("--plugin", default=""); ap.add_argument("--world", default="")
+    o = ap.parse_args(argv)
+    still, ans = Path(o.still), Path(o.answer)
+    stamp = {"plugin": o.plugin.lower() or None, "world": o.world.lower() or None}
     answer = json.loads(ans.read_text(encoding="utf-8-sig")) if ans.exists() and ans.stat().st_size else {"state": None}
-    burn(still, answer)
+    burn(still, answer, stamp)
     bad = refusal(answer)
     more = reads(answer)
     print(caption(answer) + (f"\n{more}" if more else "") + (f"\nREFUSED: {bad}" if bad else ""))
