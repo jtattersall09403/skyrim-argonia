@@ -30,9 +30,10 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   Vaxu-Teel's 17-19 round stands at the south way in (A7, Jaxeel-Ra's old post).
 - Tool fix: voices native share capped by the check (test). items.json is main's; main merged (2c9645e05).
 - Checks: draft check PASS (build), promises PASS, identities 2 old backstory-length notes, talk_check 0.
-- At landing, on the lead's word only (populations publishes first): rebuild, republish Atlas and explorer, land.
+- Landing by the land queue (no page: populations publishes first); jal-veesa off populations OWED.
 - Walk 3 retake (walks retake4, retake5, own bench, hash proved): F007 F008 F015 F024 seen; F005 not-a-fault
-  (decided sick look); F010 open: far posts under the lattice walkway end in air in game (1161), studio draws them whole.
+  (decided sick look). F010 cured, to be seen at the next bench: built LAND = studio ground along the line (<15 u);
+  4W48AB's west posts (54-112 over the slope) taken by a mud bank levelled at 630. Draft check PASS, 20/20 green.
 
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - The "pink land patch" west of the north landing walk is no texture: it is the studio's stand-in box for the
