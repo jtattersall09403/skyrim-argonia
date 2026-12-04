@@ -497,7 +497,13 @@
   "agent-20261203T062158",
   "agent-20261204T043340",
   "agent-20261204T043758",
-  "agent-20261204T044828"
+  "agent-20261204T044828",
+  "agent-20261204T085425",
+  "agent-20261204T132955",
+  "agent-20261204T133154",
+  "agent-20261204T133402",
+  "agent-20261204T133437",
+  "agent-20261204T133455"
  ],
  "draft": {
   "add": [
@@ -699,14 +705,6 @@
      "outpost-m13-m65.LOOK012PLACE"
     ],
     "why": "the stone hut's door frame stands in its doorway, as Baan Malur frames the same house's door"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m13-m65.12W0JBQJR56V56RN51H15NA73YB",
-     "outpost-m13-m65.KF1HK7YVRJTDFWK82PWQ3ZYPEG"
-    ],
-    "why": "a cutter's bedroll lies inside the long tent where the source laid its field-hospital pallets; seen in the section through the tent, on the ground under its canvas"
    },
    {
     "check": "overlap",

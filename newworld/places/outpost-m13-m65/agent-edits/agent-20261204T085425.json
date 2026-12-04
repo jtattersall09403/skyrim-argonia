@@ -1,0 +1,427 @@
+{
+ "save_id": "agent-20261204T085425",
+ "place_id": "outpost-m13-m65",
+ "name": "the owner's population cut (2026-12-04): Ah-ja's, Mee-shei's and Xil-neeus's bedrolls, the two tents and Mee-shei's tent things gone with them",
+ "at": "2026-12-04T08:54:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.12W0JBQJR56V56RN51H15NA73YB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -133675.81,
+     150085.15,
+     385.233
+    ],
+    "rot": [
+     0,
+     0,
+     10.62571
+    ],
+    "scale": 1,
+    "layer": "place",
+    "id": "outpost-m13-m65.12W0JBQJR56V56RN51H15NA73YB",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T08:54:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.DWF5TG9T25XRHY057P8DNA78E2",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.DWF5TG9T25XRHY057P8DNA78E2",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     -133397.45,
+     151242.72,
+     294.673
+    ],
+    "rot": [
+     0,
+     0,
+     7.48412
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "Skyrim.esm:096826",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b01",
+    "owner": {
+     "owner": "Skyrim.esm:0C4A99",
+     "rank": null
+    },
+    "enable_parent": {
+     "ref": "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+     "flags": "0"
+    },
+    "edid": "CWFieldCOBedHjaalmarchCampImperial",
+    "why": "a plain cloth sleeping mat like the camp's others (poor band): the Nordic upper-class bed has a fur cover",
+    "swapped_from": "Skyrim.esm:03B436"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T08:54:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.X48WCKQS8KG0SZM16N5538ZEGZ",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.X48WCKQS8KG0SZM16N5538ZEGZ",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     -132821.65,
+     152967.3,
+     138.353
+    ],
+    "rot": [
+     0,
+     0,
+     0.4865
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "Skyrim.esm:09681F",
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    },
+    "cluster": "b02",
+    "enable_parent": {
+     "ref": "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+     "flags": "0"
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T08:54:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.9FC8AMSD4DC8D3W8PRVN3JGYZG",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.9FC8AMSD4DC8D3W8PRVN3JGYZG",
+    "base": "Skyrim.esm:0800DC",
+    "kind": "building",
+    "pos": [
+     -132811.7,
+     152976.24,
+     130.9
+    ],
+    "rot": [
+     0,
+     0,
+     -2.6705
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:09681C",
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    },
+    "cluster": "b02",
+    "enable_parent": {
+     "ref": "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+     "flags": "0"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T08:54:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.M8S3XFGQCXMWY4HAFQ15X68DPJ",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.M8S3XFGQCXMWY4HAFQ15X68DPJ",
+    "base": "Skyrim.esm:0800D9",
+    "kind": "building",
+    "pos": [
+     -133385.58,
+     151335.87,
+     232.946
+    ],
+    "rot": [
+     0,
+     0,
+     9.05492
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:09681D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b01",
+    "enable_parent": {
+     "ref": "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+     "flags": "0"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T08:54:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.Q9SZP5BGCM2PWYX5VN3N7C0DV6",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.Q9SZP5BGCM2PWYX5VN3N7C0DV6",
+    "base": "Skyrim.esm:0533C0",
+    "kind": "clutter",
+    "pos": [
+     -133394.61,
+     151335.61,
+     288.57
+    ],
+    "rot": [
+     0,
+     0,
+     9.05492
+    ],
+    "scale": 1.24,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:096828",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b01",
+    "walk": 4.2,
+    "enable_parent": {
+     "ref": "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+     "flags": "0"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T08:54:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.QXMY1BF0CY2R30DFWVX07EXWHT",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.QXMY1BF0CY2R30DFWVX07EXWHT",
+    "base": "Skyrim.esm:05C017",
+    "kind": "clutter",
+    "pos": [
+     -133406.82,
+     151331.94,
+     293.92
+    ],
+    "rot": [
+     0,
+     0,
+     7.48412
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:096832",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b01",
+    "walk": 0.0,
+    "enable_parent": {
+     "ref": "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+     "flags": "0"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T08:54:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.TWBGJFS0BRNQF5V247ATJ7B3S5",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.TWBGJFS0BRNQF5V247ATJ7B3S5",
+    "base": "Skyrim.esm:021365",
+    "kind": "container",
+    "pos": [
+     -133515.96,
+     151352.23,
+     293.14
+    ],
+    "rot": [
+     0,
+     0,
+     10.62571
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:096829",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b01",
+    "enable_parent": {
+     "ref": "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+     "flags": "0"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-04T08:54:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.WFQP9CXS6XFB1653EZEESVN7CZ",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.WFQP9CXS6XFB1653EZEESVN7CZ",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     -133269.73,
+     151093.92,
+     280.52
+    ],
+    "rot": [
+     0,
+     0,
+     8.18412
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:096840",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b01",
+    "enable_parent": {
+     "ref": "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+     "flags": "0"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-04T08:54:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.9ZYQ6GXHN53W090NWZ75XFWCG6SWAPL",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.9ZYQ6GXHN53W090NWZ75XFWCG6SWAPL",
+    "base": "Dragonborn.esm:0336E8",
+    "kind": "light",
+    "pos": [
+     -133500.19,
+     151304.94,
+     390.515
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.9ZYQ6GXHN53W090NWZ75XFWCG6",
+     "dz": 17.1
+    },
+    "why": "the light Journey to Baan Malur.esp:005A89 carries where the game places it"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-04T08:54:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.9ZYQ6GXHN53W090NWZ75XFWCG6",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.9ZYQ6GXHN53W090NWZ75XFWCG6",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -133498.59,
+     151309.7,
+     373.415
+    ],
+    "rot": [
+     0,
+     0,
+     6.82793
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:096843",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b01",
+    "enable_parent": {
+     "ref": "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+     "flags": "0"
+    },
+    "why": "a Dunmer paper lantern, as hangs in the gang-master's hut, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-04T08:54:25Z"
+  }
+ ]
+}

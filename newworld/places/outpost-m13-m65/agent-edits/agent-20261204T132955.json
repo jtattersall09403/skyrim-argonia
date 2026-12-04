@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261204T132955",
+ "place_id": "outpost-m13-m65",
+ "name": "F009: the cooking spit moved 0.65 m east so its crank stand is 0.8 m clear of the hearth stones, the cook facing the spit; the cutter's seat beside it moved 1.3 m north-east to make room, still facing the fire",
+ "at": "2026-12-04T13:29:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.68EAJXYRPECKKYN6FWBXZTBZ8K",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -132713.25,
+     151644.29,
+     265.36
+    ],
+    "rot": [
+     0,
+     -0.0,
+     3.85093
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -132669.65,
+     151655.49,
+     265.36
+    ],
+    "rot": [
+     0,
+     -0.0,
+     3.85093
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T13:29:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK062PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -132616.0,
+     151669.0,
+     268.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -132630.0,
+     151760.0,
+     268.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T13:29:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK062PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -132630.0,
+     151760.0,
+     268.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -132630.0,
+     151760.0,
+     268.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.75246
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T13:29:55Z"
+  }
+ ]
+}

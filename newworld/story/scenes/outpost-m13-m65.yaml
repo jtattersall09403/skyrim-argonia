@@ -1,14 +1,5 @@
 place: outpost-m13-m65
 scenes:
-- id: arrival-landing
-  kind: arrival
-  near: ref:outpost-m13-m65.LANDINGJETTY
-  cites: place_note:outpost-m13-m65/arrival
-  lines:
-  - [outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST, "Another one off the barge. Mind the stack, it was square before the last gang came up the plank."]
-  - [outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K, "Your stack was never square. Your knots slip, and I carry them twice."]
-  - [outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST, "My knots hold. You pull them by the ends because you are in a hurry to be done."]
-  - [outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K, "I am in a hurry because the barge goes down full at the month's end, and the gang-master counts what is on it."]
 - id: arrival-road
   kind: arrival
   near: ref:outpost-m13-m65.LOOK013PLACE
@@ -17,4 +8,3 @@ scenes:
   - [outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA, "Naa-wulm. The east bank gave four bundles yesterday. It gave six the week before."]
   - [outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q, "The water came up in the night. The long reed is under it, and we cut what stands."]
   - [outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA, "Then cut further up the bank. The roll does not ask what the water did."]
-  - [outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q, "No, it only asks for bundles. I will take Ah-ja up the bank."]

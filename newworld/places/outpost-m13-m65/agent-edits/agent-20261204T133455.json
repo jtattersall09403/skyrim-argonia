@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T133455",
+ "place_id": "outpost-m13-m65",
+ "name": "F009: the spit as near the fire as its crank stand allows: 0.8 m or more clear of the stones",
+ "at": "2026-12-04T13:34:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.68EAJXYRPECKKYN6FWBXZTBZ8K",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -132650.25,
+     151660.49,
+     265.36
+    ],
+    "rot": [
+     0,
+     -0.0,
+     3.85093
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -132669.65,
+     151655.49,
+     265.36
+    ],
+    "rot": [
+     0,
+     -0.0,
+     3.85093
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T13:34:55Z"
+  }
+ ]
+}

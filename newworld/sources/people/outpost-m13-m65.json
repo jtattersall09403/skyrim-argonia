@@ -4,22 +4,7 @@
  "guard_body": "guard",
  "households": [
   {
-   "id": "outpost-m13-m65.household.exterior",
-   "home_space": "exterior",
-   "name": null
-  },
-  {
-   "id": "outpost-m13-m65.household.tent-a",
-   "home_space": "exterior",
-   "name": null
-  },
-  {
    "id": "outpost-m13-m65.household.tent-b",
-   "home_space": "exterior",
-   "name": null
-  },
-  {
-   "id": "outpost-m13-m65.household.tent-c",
    "home_space": "exterior",
    "name": null
   },
@@ -31,6 +16,11 @@
   {
    "id": "outpost-m13-m65.household.hut",
    "home_space": "AshgateHut",
+   "name": null
+  },
+  {
+   "id": "outpost-m13-m65.household.exterior",
+   "home_space": "exterior",
    "name": null
   }
  ],
@@ -113,54 +103,10 @@
     {
      "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
      "kind": "works-for"
-    },
-    {
-     "to": "outpost-m13-m65.NJA6RREMP6W43HAYM7DGSH47Z7",
-     "kind": "friend-of"
     }
    ],
    "age_band_why": "the row: 'new gang'",
    "age_band": "young"
-  },
-  {
-   "id": "outpost-m13-m65.51TE0BP8XX6S4X5G1FTT56DCFF",
-   "name": "Ah-ja",
-   "sex": "male",
-   "race": "ArgonianRace",
-   "culture_id": "stone-grey",
-   "household": {
-    "id": "outpost-m13-m65.household.tent-a",
-    "role": "head"
-   },
-   "role": "resident",
-   "trade": "reed-cutter on the east bank",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "He is serving his months of the Owing and cuts the long reed along the east bank. He came on the barge before Hara-Jeel's and says little while he works.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:outpost-m13-m65/present",
-      "place_note:outpost-m13-m65/economy"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
-     "kind": "works-for"
-    },
-    {
-     "to": "outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q",
-     "kind": "rival-of"
-    }
-   ],
-   "age_band_why": "the household's head",
-   "age_band": "grown"
   },
   {
    "id": "outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18",
@@ -247,133 +193,6 @@
    ],
    "age_band_why": "the backstory: 'more months than any'",
    "age_band": "old"
-  },
-  {
-   "id": "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
-   "name": "Mee-shei",
-   "sex": "male",
-   "race": "ArgonianRace",
-   "culture_id": "stone-grey",
-   "household": {
-    "id": "outpost-m13-m65.household.exterior",
-    "role": "head"
-   },
-   "role": "resident",
-   "trade": "loader of the work barge",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "He carries bundled reed from the landing stack to the work barge's rail and hands it aboard, and sleeps in the camp, away from the moored hull's creaking. The barge leaves downriver full each month and comes back empty.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:outpost-m13-m65/economy",
-      "place_note:outpost-m13-m65/look"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
-     "kind": "works-for"
-    },
-    {
-     "to": "outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST",
-     "kind": "friend-of"
-    }
-   ],
-   "age_band_why": "the household's head",
-   "age_band": "grown"
-  },
-  {
-   "id": "outpost-m13-m65.NJA6RREMP6W43HAYM7DGSH47Z7",
-   "name": "Kee-tul",
-   "sex": "male",
-   "race": "ArgonianRace",
-   "culture_id": "stone-grey",
-   "household": {
-    "id": "outpost-m13-m65.household.tent-b",
-    "role": "lodger"
-   },
-   "role": "resident",
-   "trade": "fungus gatherer and sharpener of the cutters' knives",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "He gathers swamp fungus on the reed beds for the cook's pot and hones the cutters' knives on a flat stone at dusk. He pays for a place at the cook's fire with the fungus.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_give:outpost-m13-m65/3",
-      "place_give:outpost-m13-m65/2"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
-     "kind": "works-for"
-    },
-    {
-     "to": "outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S",
-     "kind": "friend-of"
-    }
-   ],
-   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
-  },
-  {
-   "id": "outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST",
-   "name": "Xil-neeus",
-   "sex": "male",
-   "race": "ArgonianRace",
-   "culture_id": "stone-grey",
-   "household": {
-    "id": "outpost-m13-m65.household.tent-c",
-    "role": "head"
-   },
-   "role": "resident",
-   "trade": "reed-bundler at the landing",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "He ties bundles at the landing and quarrels cheerfully with Mee-shei about knots when the loader takes them. He keeps the count of his days on a notched reed.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:outpost-m13-m65/economy",
-      "place_note:outpost-m13-m65/look"
-     ]
-    },
-    {
-     "aspect": "news",
-     "text": "The barge goes downriver full at the month's end, and Mee-shei says the Stormhold mat-makers want more reed than the last load.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:outpost-m13-m65/economy"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
-     "kind": "works-for"
-    },
-    {
-     "to": "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
-     "kind": "friend-of"
-    }
-   ],
-   "age_band_why": "the household's head",
-   "age_band": "grown"
   }
  ]
 }

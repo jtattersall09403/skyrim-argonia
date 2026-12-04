@@ -41,3 +41,7 @@ unit (g16).
 - F004 road route designed from 60 m out, plants cleared. F005 outside arrivals turned away from both doors; barge hold is the source's own.
 - F006 two bedrolls raised out of the ground (answers g10); 655/656/659 were walk viewpoint faults.
 - Next: land (blocked while Helstrom's rooms check is red on main); retake 651, 653, 657, 660, 661, 666, 671.
+
+## Benches (2026-12-04)
+- bench1-4 (last plugin 20360eef, tree e8a26c084): F001, F003-F008 seen, F002 not-a-fault; F009 (cook's spit stand 0.9 m clear of the stones) and F010 (tent bedrolls and buckets seated on the slope) cured, to be seen at the next bench; the barge door reads Barge Hold and Black Marsh (Argonia); wildlife at arrival 1/1, country 6/8.
+- Next: draft check PASS; bench when the machine is free; land on the lead's word, drop from the owed list; Kee-tul's bedroll LOOK038/039 is the owner's.
