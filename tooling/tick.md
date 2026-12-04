@@ -42,6 +42,12 @@ well today: break the pattern at once, by replacement: the cure seen in the game
 class turned into a check that runs before the game, a smaller batch, a different agent or method for the row that
 came back twice. Say in the tick's reply which place was churning and what was changed.
 
+The bottleneck, at every tick: what is finished work waiting on (a landing, a gate, a machine, a page, the lead)?
+Count the lanes whose work is done and not on main and how long each has waited, and the refusals since the last
+tick by cause (`python3 tooling/tick_jobs.py`). Finished work waiting more than one tick, or the same step refused
+twice for any reason that is not a fault in the work, is a process fault: remove its cause at the root in that
+tick (delete the check, make the tool cure it, change the order), never retry and wait.
+
 Every 30 minutes, for any write and review loop: is its blocking count shrinking round over round; if not, change
 the loop's pattern by replacement, never by adding process. Land finished lanes after a critical read of what
 they made; send shortfalls straight back to their agent; leave nothing "written up as a next step" that the

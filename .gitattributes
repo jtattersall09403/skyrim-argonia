@@ -1,1 +1,5 @@
 tools/newworld/atlas.json merge=atlas-record
+newworld/places/walks.jsonl merge=union
+newworld/places/rulings.jsonl merge=union
+docs/projection-history.jsonl merge=union
+docs/owner-items.jsonl merge=union
