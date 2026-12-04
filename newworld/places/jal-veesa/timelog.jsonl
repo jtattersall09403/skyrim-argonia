@@ -374,3 +374,4 @@
 {"t": "phase", "at": 1796357577.84, "name": "elders' hut light", "note": "", "pass": "p1796357143"}
 {"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796357598.02, "end": 1796357616.86, "secs": 18.8, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796357143", "args": "check jal-veesa --no-build", "counts": {}}
 {"t": "pass", "at": 1796357629.42, "edge": "end", "what": "second landing: draft bare, the fire check, the elders' hut light; banner rehang after Reed-Sill's fix", "pass": "p1796357143"}
+{"t": "pass", "at": 1796363410.2, "edge": "start", "what": "banner rehang after the skinned-banner fix; pink land patch", "id": "p1796363410", "tree": "/home/ubuntu/wt-jalveesa-walk1", "branch": "lane/jalveesa-walk1"}
