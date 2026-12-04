@@ -206,3 +206,12 @@ def test_a_benign_kinds_actor_built_with_an_aggro_radius_fails(tmp_path):
         v.ecology_rows(rep, tmp_path / "plugin", d)
         row = next(r for r in rep.rows if "benign kind" in r["requirement"])
         assert (row["result"] == "PASS") == ok, rep.md()
+
+
+def test_sign_bases_read_the_signposts_records(tmp_path):
+    import json
+    d = tmp_path / "refs/signs"
+    d.mkdir(parents=True)
+    (d / "bases.json").write_text(json.dumps({"bases": [{"ref": "sign:A", "named": {"edid": "A", "model": "m.nif", "shape": "S:0", "diffuse": "t.dds"}}]}))
+    assert v.sign_bases(tmp_path)["A"]["shape"] == "S:0"
+    assert v.sign_bases(tmp_path / "none") == {}

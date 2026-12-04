@@ -427,6 +427,8 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         src = src if src.exists() else P.REFS / "bases.json"
         fixed = {(MESHES.sub("", b["model"]).lower().replace("/", "\\"), a["shape"]) for b in (jload(src)["bases"] if src.exists() else [])
                  for a in b.get("alt_textures", []) if a["slots"][0]}
+        # a sign's own record names its shape as `name:index` and gives it a diffuse of its own (signposts.py)
+        fixed |= {(n["model"].lower(), n["shape"].split(":")[0]) for n in sign_bases(plugin).values() if n.get("shape") and n.get("diffuse")}
         audit = texsets.Audit(A, P.mod_textures)
         notex, other = Counter(), 0
         for m in models:
@@ -434,7 +436,8 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
             a = audit.model(raw or b"", P.model_mod(rv, m))
             other += len(a["missing_other"])
             for d in a["missing_diffuse"]:
-                notex[d["path"]] += 1
+                if (m.lower().replace("/", "\\"), d["shape"]) not in fixed:
+                    notex[d["path"]] += 1
             for r in a["repairs"]:
                 if r["slots"][0] and (m.lower().replace("/", "\\"), r["shape"]) not in fixed:
                     notex[r["from"][0]] += 1
@@ -694,8 +697,11 @@ def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> Non
     by_edid = {em(b["edid"], b["model"]): b for b in bases}
     Pa = P.Palette(P.World())
     rows, unmapped = [], 0
+    signs = {k.lower() for k in sign_bases(plugin)}    # the signposts' own records: their stage's check judges them
     for r in natural:
         e = (r["edid"] or "").lower()
+        if e in signs:
+            continue
         b = by_key.get(r["base"].lower()) or by_edid.get(em(re.sub(r"^anw_[a-z0-9]+_", "", e), r["model"]))  # ForeignCopy: ANW_<initials>_<edid>
         if b is None:
             unmapped += 1
@@ -740,6 +746,12 @@ def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> Non
          min(v["distinct_bases_per_region"].values()) >= 10),
     ]:
         rep.row("refs", req, val, ok)
+
+
+def sign_bases(plugin: Path) -> dict[str, dict]:
+    """The signposts' own bases (refs/signs/bases.json): editor id -> its named record (model, shape, diffuse)."""
+    f = plugin / "refs/signs/bases.json"
+    return {b["named"]["edid"]: b["named"] for b in jload(f)["bases"] if b.get("named")} if f.exists() else {}
 
 
 def read_tsv(p: Path) -> list[dict]:
