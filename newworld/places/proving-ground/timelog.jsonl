@@ -505,3 +505,5 @@
 {"t": "pass", "at": 1796400837.63, "edge": "end", "what": "reopen LOD and door-text rows", "pass": "p1796400837"}
 {"t": "pass", "at": 1796400898.23, "edge": "start", "what": "reopen rows (stills)", "id": "p1796400898", "tree": "/home/ubuntu/wt-pg9", "branch": "lane/pg-reopen"}
 {"t": "pass", "at": 1796400898.4, "edge": "end", "what": "reopen rows (stills)", "pass": "p1796400898"}
+{"t": "pass", "at": 1796405411.18, "edge": "start", "what": "reopen rows a player sees", "id": "p1796405411", "tree": "/home/ubuntu/wt-ro", "branch": "lane/reopen-lod"}
+{"t": "pass", "at": 1796405411.59, "edge": "end", "what": "reopen rows a player sees", "pass": "p1796405411"}
