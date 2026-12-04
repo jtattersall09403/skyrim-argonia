@@ -571,3 +571,5 @@
 {"t": "cmd", "place": "outpost-m13-m65", "verb": "look", "sub": "stand", "kind": "other", "start": 1796400024.16, "end": 1796400027.99, "secs": 3.8, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796397113", "args": "outpost-m13-m65 stand --for outpost-m13-m65.SIGNHOLDABANNER", "counts": {}}
 {"t": "cmd", "place": "outpost-m13-m65", "verb": "look", "sub": "stand", "kind": "other", "start": 1796400029.98, "end": 1796400030.11, "secs": 0.1, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796397113", "args": "outpost-m13-m65 stand --for outpost-m13-m65.SIGNHOLDABANNER", "counts": {}}
 {"t": "pass", "at": 1796400249.58, "edge": "end", "what": "bench Ashgate: see F009 (cook at the spit), F010", "pass": "p1796397113"}
+{"t": "pass", "at": 1796400631.15, "edge": "start", "what": "owner ruling on F008; two-angle rule", "id": "p1796400631", "tree": "/home/ubuntu/wt-ag7", "branch": "lane/ashgate-f008"}
+{"t": "pass", "at": 1796400642.01, "edge": "end", "what": "owner ruling on F008; two-angle rule", "pass": "p1796400631"}

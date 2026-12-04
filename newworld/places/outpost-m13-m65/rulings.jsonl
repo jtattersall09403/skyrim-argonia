@@ -5,3 +5,4 @@
 {"id": "strongbox-ring-plain", "words": "The strongbox's ring is a plain enchanted ring of about Fargoth's ring's strength, not a ring of our own.", "source": "#80, 2026-11-19", "touches": ["ring", "strongbox", "chest"]}
 {"id": "each-person-their-own", "words": "Not all alike: different looks, dress and voices; people spread over the place, not stood in one group.", "source": "#118 item 9, 2026-12-02", "touches": ["npc"]}
 {"id": "his-autosave-applied", "words": "His autosaved studio edits here were applied to the place files as his edits; they stand as his.", "source": "owner-rulings 2026-12-02 (#118, later the same night)", "touches": []}
+{"id": "barge-hold-arrival-faces-mast", "words": "This one is fine btw for coming out of the barge hold, it's what I'd expect to see", "source": "owner-rulings 2026-12-04 (in session, of F008: out of the barge hold the player arrives facing the mainmast at arm's length, hatch rail across the view)", "touches": []}
