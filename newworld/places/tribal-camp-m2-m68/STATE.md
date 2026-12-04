@@ -36,7 +36,7 @@ stone-ringed campfire, north rock slab removed, moss cliff sunk, banks by the ca
 longhouse door, stair fern removed, draft bare run. Next: the re-walk retakes (faults retakes).
 **Walk 2 pass (2026-12-04, lead's cold read).** Fire set (LOOK008 hearth, LOOK009 light, LOOK025 embers, bare
 row) moved 1.8 m south to (-43700,127560), 3.4 m clear of the shrub tree's roots, ring all round; its warm-hands
-and sitting markers with it; guard-1 to (-43820,127600); path.04 rounds the fire camp's north side so the paths are
+and sitting markers with it; guard-1 to (-43790,127560); path.04 rounds the fire camp's north side so the paths are
 one network; the landing cook pot moved onto its burner. Stair ferns: gone since walk 1 (FSXFS785 deleted, a plant
 ref, not paint). Moss cliff HDSGW1: the game draws solid rock (stills 699, 700): a studio drawing fault, no change.
-Open: draft check's land vertex (4,23) of cell -12,31 (carried relief, the creek bank) crosses the waterline.
+Creek-bank vertex (4,23) of cell -12,31 lifted to 30 (it dipped 5 under the water, a lone pit). draft check PASS.
