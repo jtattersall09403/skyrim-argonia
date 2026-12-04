@@ -781,9 +781,10 @@ def check_drafts(ctx, R: Report, only=None):
             ev = next((g["_ev"] for g in gives if cause == plan.NO_GIVE and f" {g['give_kind_id']} " in detail), None)
             R.add("draft", cause, pid, detail, f"{rel}; {ev}" if ev else rel)
         pop = p.get("population") or 0
-        n = d["people"]
         from tools.places import populations as PP
         pm = PP.measure(pid, PP.records().get(pid, {}))
+        # the population counts everyone there at the start: the place's own rows and the quest people placed there
+        n = d["people"] + pm.quest
         if (o := PP.owed(pm)):
             R.owe("draft", "the place's people are owed a cut to Skyrim's range for its kind", pid, o,
                   f"newworld/places/{pid}/people.jsonl; tools/places/populations.py OWED")
@@ -793,9 +794,11 @@ def check_drafts(ctx, R: Report, only=None):
         if n > max(pop * 1.5, pop + 4):
             # the record was cut to its kind's Skyrim range first: the place's agent owes the cut on its people
             R.owe("draft", "the draft's people are over the population: cut them by docs/research/skyrim/populations/",
-                  pid, f"{n} people drafted, population {pop}", f"newworld/places/{pid}/people.jsonl; {ctx['place_ev'][pid]}")
+                  pid, f"{n} people drafted ({pm.quest} placed by quests), population {pop}",
+                  f"newworld/places/{pid}/people.jsonl; {ctx['place_ev'][pid]}")
         elif n < pop:
-            R.add("draft", "the draft's people differ from the population", pid, f"{n} people drafted, population {pop}",
+            R.add("draft", "the draft's people differ from the population", pid,
+                  f"{n} people drafted ({pm.quest} placed by quests), population {pop}",
                   f"newworld/places/{pid}/people.jsonl; {ctx['place_ev'][pid]}")
         ck = d["check"]
         if not ck:

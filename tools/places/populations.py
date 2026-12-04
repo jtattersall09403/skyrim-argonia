@@ -191,9 +191,7 @@ def measure(place_id: str, rec: dict | None = None, places: Path = PLACES, quest
 # The drafted places whose people are over their kind's usual range and owed a cut by their place agents, by the
 # list in docs/research/skyrim/populations/<place>.md: {place: (people now, target, since)}. A place leaves this list
 # in the commit that cuts it; while on it, its findings are owed, never failing.
-OWED = {
-    "tribal-camp-m2-m68": (12, 6, "2026-12-04"),
-}
+OWED: dict[str, tuple[int, int, str]] = {}
 
 
 def owed(m: Measure) -> str | None:

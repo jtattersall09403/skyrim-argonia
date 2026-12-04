@@ -195,6 +195,18 @@ def test_drafts():
     assert "a draft with no plan" in causes(ctx(drafts={"a": nop}), "draft")[0]
 
 
+def test_population_counts_the_quest_people_placed_there(monkeypatch):
+    from tools.places import populations as PP
+    d = {"place": {"draft": {"plan": {}}}, "rel": "newworld/places/a/place.json", "people": 4, "spaces": [],
+         "spots": set(), "check": {"results": {}}, "check_newer": True}
+    c = ctx(drafts={"a": d})
+    c["places"]["a"]["population"] = 6
+    monkeypatch.setattr(PP, "measure", lambda pid, rec=None: PP.Measure(pid, None, 4, 2, 1, 3.0))
+    assert "the draft's people differ from the population" not in causes(c, "draft")[0]
+    monkeypatch.setattr(PP, "measure", lambda pid, rec=None: PP.Measure(pid, None, 4, 0, 1, 3.0))
+    assert "the draft's people differ from the population" in causes(c, "draft")[0]
+
+
 def test_generated():
     assert causes(ctx(), "generated")[0] == set()
     c = ctx(generated={"atlas": "Atlas behind", "explorer": None, "digest": ["story/design/world/province.md"]})
