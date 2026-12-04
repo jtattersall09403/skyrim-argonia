@@ -81,3 +81,17 @@ def test_a_copied_room_without_sky_loses_both_sky_flags_and_one_with_sky_keeps_t
     assert got["off_region"] is True
     assert "ShowSky" in got["on"] and "UseSkyLighting" in got["on"] and got["on_region"] is False
 
+
+
+@pytest.mark.skipif(shutil.which("dotnet", path=str(PB.Path.home() / ".dotnet")) is None, reason="no dotnet here")
+def test_a_rooms_light_in_its_space_reaches_the_built_cell():
+    """Write.Light: a room's space.json "light" sets the cell's lighting template, inherited whole, and any of its own
+    ambient, directional and directional fade written on the cell (a softened room: a dim directional, a low fade)."""
+    PB.build_tool()
+    r = subprocess.run(["dotnet", str(PB.TOOL), "lighttest"], env=PB.DOTNET_ENV, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    got = json.loads(r.stdout.strip().splitlines()[-1])
+    assert got["template"] == "Skyrim.esm:0A1B2C"
+    assert got["inherits"] == 0x7FF & ~0x2 & ~0x40          # all but directional colour and directional fade
+    assert got["directional"] == [40, 36, 30] and abs(got["fade"] - 0.2) < 1e-6
+

@@ -35,6 +35,7 @@ return (args.FirstOrDefault()) switch
     "flagtest" => Write.FlagTest(args[1]),
     "navtest" => Write.NavTest(),
     "skytest" => Write.SkyTest(),
+    "lighttest" => Write.LightTest(),
     "deathtest" => People.DeathTest(),
     "unlockread" => People.UnlockRead(args[1], args[2..]),
     _ => Usage(),

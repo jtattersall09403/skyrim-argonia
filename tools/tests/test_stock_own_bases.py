@@ -46,7 +46,7 @@ def test_pack_statics_are_unique_own_keys_and_planned_as_model_statics():
                                                 "morrowind-hlaalu-architecture", "gkb-green-trees", "harvestables",
                                                     "strotis-stilt-house", "argonian-war-tails", "ama-argonian-mercenary-armor",
                                                     "histbone-bonewood-argonian-armors", "ayleid-ruins-building-kit",
-                                                    "jokerine-misc-resources", "king-of-the-murkmire"}
+                                                    "jokerine-misc-resources", "king-of-the-murkmire", "mud-mother-grove"}
     k = next(iter(ps))
     refs = [{"base": k}]
     rows = ob.plan_own(refs, lambda n: f"Argonia.esp:{abs(hash(n)) % 0xFFFFFF:06X}", "test-place")

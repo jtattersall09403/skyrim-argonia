@@ -86,6 +86,14 @@ def test_the_build_places_still_eggs():
     assert own_bases.STILL_REPLACES[EGG] in own_bases.PACK_STATICS and all(r["base"].startswith("Argonia.esp:") for r in refs)
 
 
+def test_the_build_places_a_still_copy_of_a_carried_wall_hanging():
+    """Mud Mother Grove's own wall hanging (GV_WallArt01), set by a place as it is, hangs as the still disc."""
+    refs = [{"id": "p.ELDERSDISC", "base": "ArgonianLakeHouse.esl:000010", "pos": [0, 0, 300], "rot": [0, 0, 0]}]
+    rows = own_bases.plan_own(refs, lambda n: f"Argonia.esp:{abs(hash(n)) % 0xFFFFFF:06X}", "test-place")
+    assert [r["model"] for r in rows if r["kind"] == "modelstatic"] == ["argonia/still/gv_meshes/argoniannest/wallhanging01.nif"]
+    assert refs[0]["base"].startswith("Argonia.esp:")
+
+
 def test_dont_havok_settle_is_carried_from_the_source_ref_while_its_base_is():
     assert PB.dont_havok_settle({}, 0x20000400) and not PB.dont_havok_settle({}, 0x400)
     assert PB.dont_havok_settle({}, "536870912") and not PB.dont_havok_settle({}, "0")

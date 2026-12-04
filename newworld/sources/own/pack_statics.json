@@ -16671,5 +16671,23 @@
    ]
   ],
   "name": null
+ },
+ "ArgoniaOwn.esp:00C3E2": {
+  "edid": "ArgoniaStillWallHanging01",
+  "model": "GV_Meshes/ArgonianNest/WallHanging01.nif",
+  "pack": "mud-mother-grove",
+  "bounds": [
+   [
+    -17,
+    -17,
+    27
+   ],
+   [
+    17,
+    17,
+    32
+   ]
+  ],
+  "name": null
  }
 }

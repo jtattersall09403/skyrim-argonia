@@ -128,6 +128,11 @@ A room fits the building it is behind, judged early, once its shell is chosen an
 - **Windows agree.** Outside and room agree wall by wall: a window seen outside is a window in the room's matching
   wall, and a room's window is a lit pane in its wall, never the sky let in. A room with no window outside has none
   inside and is lit by its fixtures.
+- **The room's light.** A room keeps its source cell's lighting unless its `space.json` sets `"light"`: a lighting
+  template's form key (the cell takes every field from it), or an object with `"template"` and any of `"ambient"` and
+  `"directional"` (`[r, g, b]`) and `"directional_fade"` (0 to 1) written on the cell itself. A room whose source
+  throws a hard directional light and sharp shadows is softened with a dim directional (about `[40, 36, 30]`) and a
+  low `"directional_fade"` (about 0.2), its warmth left to its fixtures.
 - **Shape and size.** The room is the size the outside promises; its footprint follows the building's (a small square house never opens on a star of halls);
   it may be a little larger than the outside, as Skyrim's are, and larger where the building gives the room: a
   house built into a bank or a cliff, a cellar under it, a hut whose stilts stand over a deck below. Compare the

@@ -244,6 +244,9 @@ static class Write
                 // the room's sky as the plan sets it: false (every room unless its space says true) clears the source's
                 // ShowSky and UseSkyLighting and its sky region, so no sun, leaf shadow or sky hole comes into a room
                 Sky(cell, I.TryGetProperty("sky", out var sky) && sky.ValueKind == JsonValueKind.True);
+                // the room's lighting as its space sets it ("light"); a room whose space names none keeps the source's
+                if (I.TryGetProperty("light", out var lt) && lt.ValueKind is JsonValueKind.String or JsonValueKind.Object)
+                    Light(cell, lt, ctx.Link);
                 // its Lock List (XILL) as the plan sets it: a form list of the actor bases whose leaving or sleeping relocks
                 // the room's owned doors (Skyrim.esm's WhiterunBelethorsGoodsFormList, RiverwoodAlvorsHouseLockList);
                 // a copied room keeps no source list
@@ -694,6 +697,40 @@ static class Write
         if (sky) return;
         cell.Flags &= ~(Cell.Flag.ShowSky | Cell.Flag.UseSkyLighting);
         cell.SkyAndWeatherFromRegion.Clear();
+    }
+
+    /// A room's lighting as its space.json "light" sets it, the way Skyrim's rooms take theirs: a lighting template
+    /// (a form key string, or "template" in an object) that the cell inherits every field from, and in an object any
+    /// of "ambient" and "directional" ([r, g, b], 0-255) and "directional_fade" (0-1, how much of the directional light
+    /// reaches what it falls on: low is a soft room with faint shadows), written on the cell and no longer inherited.
+    public static void Light(Cell cell, JsonElement light, Func<string, FormKey> link)
+    {
+        var lt = cell.Lighting ??= new CellLighting();
+        var tmpl = light.ValueKind == JsonValueKind.String ? light.GetString()
+                 : light.TryGetProperty("template", out var t) ? t.GetString() : null;
+        if (tmpl != null)
+        {
+            cell.LightingTemplate.SetTo(link(tmpl));
+            lt.Inherits = (CellLighting.Inherit)0x7FF;   // every field from the template, as a room with no lighting of its own
+        }
+        if (light.ValueKind != JsonValueKind.Object) return;
+        static System.Drawing.Color Rgb(JsonElement e) =>
+            System.Drawing.Color.FromArgb(e[0].GetInt32(), e[1].GetInt32(), e[2].GetInt32());
+        if (light.TryGetProperty("ambient", out var a)) { lt.AmbientColor = Rgb(a); lt.Inherits &= ~CellLighting.Inherit.AmbientColor; }
+        if (light.TryGetProperty("directional", out var d)) { lt.DirectionalColor = Rgb(d); lt.Inherits &= ~CellLighting.Inherit.DirectionalColor; }
+        if (light.TryGetProperty("directional_fade", out var f)) { lt.DirectionalFade = f.GetSingle(); lt.Inherits &= ~CellLighting.Inherit.DirectionalFade; }
+    }
+
+    /// `lighttest`: Light on a cell made in memory: a template inherited whole, then a softened room's own fields.
+    public static int LightTest()
+    {
+        var c = new Cell(new FormKey(ModKey.FromFileName("Places.esp"), 0x801), C.Rel) { Flags = Cell.Flag.IsInteriorCell };
+        var j = JsonDocument.Parse("{\"template\": \"Skyrim.esm:0A1B2C\", \"directional\": [40, 36, 30], \"directional_fade\": 0.2}").RootElement;
+        Light(c, j, C.Fk);
+        Console.WriteLine(JsonSerializer.Serialize(new { template = C.Key(c.LightingTemplate.FormKey), inherits = (int)c.Lighting!.Inherits,
+            directional = new[] { (int)c.Lighting.DirectionalColor.R, c.Lighting.DirectionalColor.G, c.Lighting.DirectionalColor.B },
+            fade = c.Lighting.DirectionalFade }));
+        return 0;
     }
 
     /// `skytest`: Sky on cells made in memory: false clears both flags and the sky region, true keeps them.
