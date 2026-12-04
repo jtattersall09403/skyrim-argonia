@@ -114,7 +114,9 @@ std::vector<Sample::Spawner> Spawners(RE::PlayerCharacter* p) {
   const auto at = p->GetPosition();
   auto take = [&](RE::TESObjectCELL* cell) {
     if (!cell || !cell->IsAttached()) return;
-    cell->ForEachReference([&](RE::TESObjectREFR& r) {
+    cell->ForEachReference([&](RE::TESObjectREFR* ref) {
+      if (!ref) return RE::BSContainer::ForEachResult::kContinue;
+      auto& r = *ref;
       if (out.size() >= SPAWNER_CAP) return RE::BSContainer::ForEachResult::kStop;
       auto* b = r.GetBaseObject();
       if (b && b->Is(RE::FormType::Activator) && r.GetPosition().GetDistance(at) <= SPAWNER_RANGE) {
