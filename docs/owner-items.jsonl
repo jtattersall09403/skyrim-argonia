@@ -188,3 +188,4 @@
 {"kind": "item", "issue": 118, "k": 56, "comment": 0, "date": "", "item": "Signposts between places at road junctions (owner in session, 2026-12-04)", "state": "doing", "commit": "", "confirm": ""}
 {"kind": "status", "issue": 118, "at": "2026-12-04T11:52:40Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7410676598"}
 {"kind": "item", "issue": 118, "k": 57, "comment": 0, "date": "", "item": "Stills on the pages (owner in session, 2026-12-04): the progress dashboard shows, per place, a few of the latest best and worst stills, an oblique view from the air and walking-level views, renewed as new stills land; the Atlas place maps carry pins where recent stills exist, each opening its still", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "status", "issue": 118, "at": "2026-12-04T20:22:25Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7423203041"}
