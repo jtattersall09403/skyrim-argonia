@@ -195,12 +195,46 @@ def build(pid: str, rooms: list[str], tree: str | None) -> int:
     B.atomic_json(esp.parent / "bench.json", stamp)
     # every bench build is kept in one ledger by its plugin's hash, so a still stamped with it is known by the
     # commit it was built from long after the bench is rebuilt (tools/ingame/faults.py build_of)
-    led = Path(os.environ.get("ARGONIA_BENCH_BUILDS", Path.home() / ".argonia" / "state" / "bench-builds.jsonl"))
-    led.parent.mkdir(parents=True, exist_ok=True)
-    with led.open("a") as f:
-        f.write(json.dumps({**stamp, "world_sha256": B.sha256(Path(B.WORLD_ESM))}) + "\n")
+    ledger_add({**stamp, "world_sha256": B.sha256(Path(B.WORLD_ESM))})
     print(json.dumps(stamp))
     return 0
+
+
+def ledger() -> Path:
+    return Path(os.environ.get("ARGONIA_BENCH_BUILDS", Path.home() / ".argonia" / "state" / "bench-builds.jsonl"))
+
+
+def ledger_add(row: dict) -> bool:
+    """Append one bench build to the ledger, under a lock; never rewrites it. A row of a plugin already there is not
+    added twice. True when added."""
+    import fcntl
+    led = ledger()
+    led.parent.mkdir(parents=True, exist_ok=True)
+    with led.open("a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        if any(json.loads(ln).get("esp_sha256") == row.get("esp_sha256") and json.loads(ln).get("place") == row.get("place")
+               for ln in f.read().splitlines() if ln.strip()):
+            return False
+        f.seek(0, os.SEEK_END)
+        f.write(json.dumps(row) + "\n")
+        f.flush()
+    return True
+
+
+def ledger_from_log(log: Path, world: str | None = None) -> list[dict]:
+    """Add the bench builds a job log printed (a build made before the ledger existed, or by a tree whose bench did not
+    write it); world: the world file's sha256 its stills carry, when the log does not name it."""
+    added = []
+    for ln in log.read_text(errors="replace").splitlines():
+        if not ln.startswith('{"bench": true'):
+            continue
+        row = json.loads(ln)
+        row.setdefault("world_sha256", world)
+        row["from_log"] = str(log)
+        if ledger_add(row):
+            added.append(row)
+    return added
 
 
 # ---- live -------------------------------------------------------------------------------------------------------------
@@ -379,7 +413,13 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--live", action="store_true", help="the console batch for the running game, not a plugin")
     ap.add_argument("--applied", action="store_true", help="with --live: record the batch as run in the game")
     ap.add_argument("--snapshot", metavar="PLAN", help="record that the game now holds this plan of the place")
+    ap.add_argument("--ledger-from-log", metavar="LOG", help="add the bench builds this job log printed to the ledger")
+    ap.add_argument("--world", help="with --ledger-from-log: the world file sha256 the build's stills carry")
     a = ap.parse_args(argv)
+    if a.ledger_from_log:
+        for r in ledger_from_log(Path(a.ledger_from_log), a.world):
+            print(f"added {r['place']} {r['commit']} {r['esp_sha256'][:12]}")
+        return 0
     if a.snapshot:
         return snapshot(a.place, a.tree, Path(a.snapshot))
     if a.live:
