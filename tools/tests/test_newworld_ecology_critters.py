@@ -76,3 +76,10 @@ def test_critters_are_of_the_regions_kinds_and_the_cells_ground(monkeypatch):
     assert all(o["base"] == "Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly" and o["time"] == "night" for o in out)
     again = place.critters(cv, "shore", rows, rates, BIND, np.random.default_rng(1), 0.0, Counter(), Counter(), "r")
     assert out == again                                              # the same seed writes the same refs
+
+
+def test_road_cells_take_twice_skyrims_road_ratio():
+    import json
+    from tools.newworld.ecology import place as P
+    c = json.loads((P.SRC / "skyrim_country.json").read_text())["critters"]
+    assert abs(P.road_critter_factor() - 2.0 * c["road"]["mean"] / c["country"]["mean"]) < 1e-9
