@@ -447,8 +447,9 @@ def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float 
             on.discard(p["id"])
             # a fire's logs and flames hold nothing up across a gap: a pot over a fire hangs from its own stand,
             # a tripod or a spit, so a pot whose own geometry stands clear of the flames is held by none of them
-            on = {i for i in on if not (FIRE_HOLDS_NOT.search(_words(B.by[i])) and
-                                        low - float(shape.posed(B.by[i]).hi[2]) > FIRE_CONTACT)}
+            held = lambda i: B.by.get(i) or by_id[i]   # a carrier is not in the near index when it is no building
+            on = {i for i in on if not (FIRE_HOLDS_NOT.search(_words(held(i))) and
+                                        low - float(shape.posed(held(i)).hi[2]) > FIRE_CONTACT)}
         afloat = False
         if vessel(p) and hasattr(ground, "water"):   # a boat floats on the water: held when its hull dips into it
             cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2
