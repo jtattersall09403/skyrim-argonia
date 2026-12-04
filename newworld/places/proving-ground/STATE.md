@@ -28,3 +28,7 @@ Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's
 
 ## Walk 1 (2026-12-04)
 - Root tree over the hut cleared from the arrival view; war banners (1, 3, 5, 11-18) to the woven light family (30-40), all hung plumb; steps turned to rise to the hall door, its arrival on the top step (door_reach 0); upper-dome amber window out. Retake 689, 690, 694-698.
+
+## Benches (2026-12-04)
+- bench1 and bench2 (plugin b244b10f, tree 9627b9006): every row seen or not-a-fault; doors read "Open Proving Hall" and "Black Marsh (Argonia)" (not a city, so the door-names plugin leaves it); country wildlife 3/3, its fleshfly spawners disabled (the wildlife lane's).
+- Next: draft check PASS; land on the lead's word, then drop the place from the populations lane's owed list.

@@ -9,7 +9,7 @@
   "dunmer-shop-banner": "a Morrowind-style Dunmer shop banner, cloth on a hall wall, its trade shown by a picture",
   "dunmer-cloth-banner": "a Dunmer cloth banner of Raven Rock, its trade shown by a picture",
   "board-sign": "a painted board on a bracket or post in the Imperial and Nordic timber manner, its trade shown by a picture",
-  "woven-banner": "a cloth banner woven in a pattern, unmarked: colours for a hall or a household, or the ground of a mark",
+  "embroidered-banner": "a cloth banner embroidered in a cross-stitch pattern, unmarked: a Nordic or Imperial hall's colours, never an Argonian place's; only a foreign-run hall hangs it",
   "picture-banner": "a cloth banner of Skyrim's hall-banner shape with a picture on its dark field: a guild's or trade's figure, drawn in pale line"
  },
  "pieces": [
@@ -358,87 +358,87 @@
   },
   {
    "key": "ArgoniaOwn.esp:00C057",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 32)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 32)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C058",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 33)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 33)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C059",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 34)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 34)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C05A",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 35)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 35)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C05B",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 36)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 36)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C05C",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 37)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 37)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C05D",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 38)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 38)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C05E",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 39)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 39)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C05F",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 40)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 40)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C060",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 41)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 41)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C061",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 42)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 42)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00C062",
-   "kind": "woven-banner",
+   "kind": "embroidered-banner",
    "trade": "",
-   "shows": "a woven-pattern banner (Incaendo 43)",
-   "words": "woven pattern banner hall household"
+   "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 43)",
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
   },
   {
    "key": "ArgoniaOwn.esp:00D210",

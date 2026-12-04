@@ -200,8 +200,8 @@ Place the palette's piece; the name comes with it.
 - *Board sign*: a painted board on a bracket or post, the Imperial and Nordic timber way: the game's trade boards,
   Jokerine's magic board, Dawn of Skyrim's bookshop board, Project AHO's four unlettered boards (cauldron, anvil,
   stag and arrows, quill), and the Topal Bay Company's ship on a blank board.
-- *Woven-pattern banner*: Incaendo's patterned banners and Dawn of Skyrim's cloth banners, unmarked: a hall's or a
-  household's colours.
+- *Embroidered banner*: Incaendo's cross-stitch banners, unmarked: a Nordic or Imperial hall's colours. Not
+  Argonian cloth: only a foreign-run hall hangs one.
 
 What a piece means is part of the call. Bread and mead are not an Argonian table, so the tankard-and-loaf inn board
 reads as a foreign inn; an Argonian marker is the disc or a hide or reed banner; Imperial and Nordic timber places

@@ -1,0 +1,269 @@
+{
+ "save_id": "agent-20261204T115940",
+ "place_id": "proving-ground",
+ "name": "bench 1 F002: the seven crest banners left on posts 2, 4 and 6 to 10 swapped for the Argonian hide banner with a claw; the ground's 18 posts are one family of cloth",
+ "at": "2026-12-04T11:59:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK002PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C039",
+    "pos": [
+     -27168.0,
+     209944.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "post 2's marker: a banner of its own, so each station's post is told apart at a glance",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -27168.0,
+     209944.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bench 1 F002: the war-heraldry crest banner (Incaendo, another culture's cloth) left on this post; the Argonian hide banner with a claw, one family with the ground's other posts",
+    "swapped_from": "ArgoniaOwn.esp:00C039"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T11:59:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK004PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C03B",
+    "pos": [
+     -26368.0,
+     209944.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "post 4's marker: a banner of its own, so each station's post is told apart at a glance",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -26368.0,
+     209944.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bench 1 F002: the war-heraldry crest banner (Incaendo, another culture's cloth) left on this post; the Argonian hide banner with a claw, one family with the ground's other posts",
+    "swapped_from": "ArgoniaOwn.esp:00C03B"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T11:59:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK006PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C03D",
+    "pos": [
+     -25568.0,
+     209944.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "post 6's marker: a banner of its own, so each station's post is told apart at a glance",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25568.0,
+     209944.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bench 1 F002: the war-heraldry crest banner (Incaendo, another culture's cloth) left on this post; the Argonian hide banner with a claw, one family with the ground's other posts",
+    "swapped_from": "ArgoniaOwn.esp:00C03D"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T11:59:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK007PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C03E",
+    "pos": [
+     -25168.0,
+     209944.0,
+     459.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "post 7's marker: a banner of its own, so each station's post is told apart at a glance",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25168.0,
+     209944.0,
+     459.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bench 1 F002: the war-heraldry crest banner (Incaendo, another culture's cloth) left on this post; the Argonian hide banner with a claw, one family with the ground's other posts",
+    "swapped_from": "ArgoniaOwn.esp:00C03E"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T11:59:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK008PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C03F",
+    "pos": [
+     -24768.0,
+     209944.0,
+     454.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "post 8's marker: a banner of its own, so each station's post is told apart at a glance",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -24768.0,
+     209944.0,
+     454.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bench 1 F002: the war-heraldry crest banner (Incaendo, another culture's cloth) left on this post; the Argonian hide banner with a claw, one family with the ground's other posts",
+    "swapped_from": "ArgoniaOwn.esp:00C03F"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T11:59:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK009PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C040",
+    "pos": [
+     -24368.0,
+     209944.0,
+     454.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "post 9's marker: a banner of its own, so each station's post is told apart at a glance",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -24368.0,
+     209944.0,
+     454.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bench 1 F002: the war-heraldry crest banner (Incaendo, another culture's cloth) left on this post; the Argonian hide banner with a claw, one family with the ground's other posts",
+    "swapped_from": "ArgoniaOwn.esp:00C040"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T11:59:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK010PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C041",
+    "pos": [
+     -23968.0,
+     209944.0,
+     454.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "post 10's marker: a banner of its own, so each station's post is told apart at a glance",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -23968.0,
+     209944.0,
+     454.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bench 1 F002: the war-heraldry crest banner (Incaendo, another culture's cloth) left on this post; the Argonian hide banner with a claw, one family with the ground's other posts",
+    "swapped_from": "ArgoniaOwn.esp:00C041"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T11:59:40Z"
+  }
+ ]
+}

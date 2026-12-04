@@ -1,0 +1,1587 @@
+{
+ "save_id": "agent-20261204T101553",
+ "place_id": "proving-ground",
+ "name": "walk 3 F008: the eleven cross-stitch banners on the ground's posts swapped for Mud Mother Grove's Argonian hide banner with a claw, one family of cloth",
+ "at": "2026-12-04T10:15:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0003",
+    "brush": "hard",
+    "by": "agent",
+    "why": "the posts walk grassless to 2 m past its edge: the game grew cattails over it from the grassy layer under it (walk 3, F004)",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 200.0,
+    "points": [
+     [
+      -27968.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -27768.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -27568.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -27368.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -27168.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -26968.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -26768.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -26568.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -26368.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -26168.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25968.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25768.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25568.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25368.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25168.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -24968.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -24768.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -24568.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -24368.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -24168.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -23968.0,
+      210236.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the posts walk grassless to 2 m past its edge: the game grew cattails over it from the grassy layer under it (walk 3, F004)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0004",
+    "brush": "hard",
+    "by": "agent",
+    "why": "the posts-2 walk grassless to 2 m past its edge: the game grew cattails over it from the grassy layer under it (walk 3, F004)",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 200.0,
+    "points": [
+     [
+      -27768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -27568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -27368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -27168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -26968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -26768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -26568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -26368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -26168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -25968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -25768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -25568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -25368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -25168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -24968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -24768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -24568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -24368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -24168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -23968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -23768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -23568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -23368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -23168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -22968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -22768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -22568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -22368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -22168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -21968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -21768.0,
+      209276.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the posts-2 walk grassless to 2 m past its edge: the game grew cattails over it from the grassy layer under it (walk 3, F004)",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0005",
+    "brush": "hard",
+    "by": "agent",
+    "why": "the rows walk grassless to 2 m past its edge: the game grew cattails over it from the grassy layer under it (walk 3, F004)",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 200.0,
+    "points": [
+     [
+      -27768.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -27768.0,
+      209936.0,
+      1.0
+     ],
+     [
+      -27768.0,
+      209606.0,
+      1.0
+     ],
+     [
+      -27768.0,
+      209276.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the rows walk grassless to 2 m past its edge: the game grew cattails over it from the grassy layer under it (walk 3, F004)",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0006",
+    "brush": "hard",
+    "by": "agent",
+    "why": "the hall walk grassless to 2 m past its edge: the game grew cattails over it from the grassy layer under it (walk 3, F004)",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 200.0,
+    "points": [
+     [
+      -25768.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25772.0,
+      210276.0,
+      1.0
+     ],
+     [
+      -25776.0,
+      210316.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the hall walk grassless to 2 m past its edge: the game grew cattails over it from the grassy layer under it (walk 3, F004)",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0007",
+    "brush": "hard",
+    "by": "agent",
+    "why": "the bandit walk grassless to 2 m past its edge: the game grew cattails over it from the grassy layer under it (walk 3, F004)",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 200.0,
+    "points": [
+     [
+      -25568.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25208.0,
+      210336.0,
+      1.0
+     ],
+     [
+      -25108.0,
+      210736.0,
+      1.0
+     ],
+     [
+      -25108.0,
+      211336.0,
+      1.0
+     ],
+     [
+      -25308.0,
+      211886.0,
+      1.0
+     ],
+     [
+      -25428.0,
+      211986.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the bandit walk grassless to 2 m past its edge: the game grew cattails over it from the grassy layer under it (walk 3, F004)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0008",
+    "brush": "hard",
+    "by": "agent",
+    "why": "the posts row of training posts on trodden ground, the posts' feet and the swing room round them clear of reeds (walk 3, F004)",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 340.0,
+    "points": [
+     [
+      -27968.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -27768.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -27568.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -27368.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -27168.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -26968.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -26768.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -26568.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -26368.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -26168.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25968.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25768.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25568.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25368.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -25168.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -24968.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -24768.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -24568.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -24368.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -24168.0,
+      210236.0,
+      1.0
+     ],
+     [
+      -23968.0,
+      210236.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the posts row of training posts on trodden ground, the posts' feet and the swing room round them clear of reeds (walk 3, F004)",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0009",
+    "brush": "hard",
+    "by": "agent",
+    "why": "the posts-2 row of training posts on trodden ground, the posts' feet and the swing room round them clear of reeds (walk 3, F004)",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 340.0,
+    "points": [
+     [
+      -27768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -27568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -27368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -27168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -26968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -26768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -26568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -26368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -26168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -25968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -25768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -25568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -25368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -25168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -24968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -24768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -24568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -24368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -24168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -23968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -23768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -23568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -23368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -23168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -22968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -22768.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -22568.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -22368.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -22168.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -21968.0,
+      209276.0,
+      1.0
+     ],
+     [
+      -21768.0,
+      209276.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the posts-2 row of training posts on trodden ground, the posts' feet and the swing room round them clear of reeds (walk 3, F004)",
+   "space": "exterior",
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK001PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C055",
+    "pos": [
+     -27568.0,
+     209944.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C038"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -27568.0,
+     209944.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; an Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C038"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK003PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C056",
+    "pos": [
+     -26768.0,
+     209944.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C03A"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -26768.0,
+     209944.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C03A"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK005PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C057",
+    "pos": [
+     -25968.0,
+     209944.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C03C"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25968.0,
+     209944.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C03C"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK037PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C058",
+    "pos": [
+     -27568.0,
+     208984.0,
+     435.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C042"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -27568.0,
+     208984.0,
+     435.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C042"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK039PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C059",
+    "pos": [
+     -26768.0,
+     208984.0,
+     475.5
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C043"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -26768.0,
+     208984.0,
+     475.5
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C043"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK041PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C05A",
+    "pos": [
+     -25968.0,
+     208984.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C044"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25968.0,
+     208984.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C044"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK043PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C05B",
+    "pos": [
+     -25168.0,
+     208984.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C045"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25168.0,
+     208984.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C045"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK045PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C05C",
+    "pos": [
+     -24368.0,
+     208984.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C046"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -24368.0,
+     208984.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C046"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK047PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C05D",
+    "pos": [
+     -23568.0,
+     208984.0,
+     454.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C047"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -23568.0,
+     208984.0,
+     454.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C047"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK049PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C05E",
+    "pos": [
+     -22768.0,
+     208984.0,
+     487.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C048"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -22768.0,
+     208984.0,
+     487.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C048"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK051PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C05F",
+    "pos": [
+     -24400.0,
+     208448.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one light woven-cloth family of the palette for the station banners, each its own pattern and colours, in place of the black and ragged war-heraldry cloths the walk read as war signs of no place (walk F002, 690, 696-698)",
+    "swapped_from": "ArgoniaOwn.esp:00C049"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -24400.0,
+     208448.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C049"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.T4F2W2M4GXA2094NMB2THCY89C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -25768.22,
+     210615.47,
+     244.95
+    ],
+    "rot": [
+     0,
+     0,
+     6.3416
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "on",
+     "on": "proving-ground.S00VHHXM8K1BBQAD5PK1BQWC5M",
+     "dz": 33.62
+    }
+   },
+   "after": {
+    "pos": [
+     -25768.22,
+     210615.47,
+     244.95
+    ],
+    "rot": [
+     0,
+     0,
+     6.3416
+    ],
+    "scale": 1.08,
+    "seat": {
+     "mode": "on",
+     "on": "proving-ground.S00VHHXM8K1BBQAD5PK1BQWC5M",
+     "dz": 33.62
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK001PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -27568.0,
+     209944.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; an Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C038"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -27568.0,
+     209944.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C038"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK003PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -26768.0,
+     209944.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C03A"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -26768.0,
+     209944.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C03A"
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK005PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25968.0,
+     209944.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C03C"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25968.0,
+     209944.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C03C"
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK037PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -27568.0,
+     208984.0,
+     435.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C042"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -27568.0,
+     208984.0,
+     435.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C042"
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK039PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -26768.0,
+     208984.0,
+     475.5
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C043"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -26768.0,
+     208984.0,
+     475.5
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C043"
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK041PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25968.0,
+     208984.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C044"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25968.0,
+     208984.0,
+     470.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C044"
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK043PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25168.0,
+     208984.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C045"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -25168.0,
+     208984.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C045"
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK045PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -24368.0,
+     208984.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C046"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -24368.0,
+     208984.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C046"
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK047PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -23568.0,
+     208984.0,
+     454.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C047"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -23568.0,
+     208984.0,
+     454.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C047"
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK049PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -22768.0,
+     208984.0,
+     487.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C048"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -22768.0,
+     208984.0,
+     487.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C048"
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-12-04T10:15:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "proving-ground.LOOK051PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -24400.0,
+     208448.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cross-stitch diamond banner is another culture's craft; the camp's one Argonian hide banner with a claw (walk 3, F008)",
+    "swapped_from": "ArgoniaOwn.esp:00C049"
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -24400.0,
+     208448.0,
+     462.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F008: the cross-stitch banner read as a Nordic hall's cloth; the Argonian hide banner with a claw, one family for the ground",
+    "swapped_from": "ArgoniaOwn.esp:00C049"
+   },
+   "n": 30,
+   "stroke": 30,
+   "at": "2026-12-04T10:15:53Z"
+  }
+ ]
+}
