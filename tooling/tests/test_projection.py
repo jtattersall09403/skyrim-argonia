@@ -81,6 +81,26 @@ def test_curve_counts_scope_and_done(tmp_path):
     assert c[-1]["scope"] == 3 + len(P.TAIL_STEPS) and c[-1]["done"] == 2
 
 
+def test_two_runs_fifteen_minutes_apart_agree(tmp_path):
+    """Unchanged ledgers: a run 15 minutes later moves by no more than the 15 minutes."""
+    places = tmp_path / "newworld" / "places"
+    log = [{"at": "2026-12-03T20:00:00Z", "state": "open", "still": 1},
+           {"at": "2026-12-03T23:00:00Z", "state": "cured", "note": "x"}]
+    write(places / "pl" / "walk-faults.jsonl", [{"id": f"F{i:03d}", "state": "cured", "log": log} for i in range(3)]
+          + [{"id": "F100", "state": "open", "log": log[:1]}])
+    t0 = P.ts("2026-12-03T20:00:00Z")
+    write(places / "pl" / "timelog.jsonl", [{"t": "cmd", "start": t0 + i * 300, "end": t0 + i * 300 + 200}
+                                            for i in range(30)])
+    write(tmp_path / "docs" / "owner-items.jsonl",
+          [{"kind": "item", "issue": 118, "k": 1, "item": "a", "state": "done", "confirmed_at": "2026-12-03T10:00:00Z"},
+           {"kind": "item", "issue": 118, "k": 2, "item": "b", "state": "doing"}])
+    (tmp_path / "jobs").mkdir()
+    (tmp_path / "stills").mkdir()
+    runs = [P.compute(P.ts(t), repo=tmp_path, jobs_dir=tmp_path / "jobs", stills_dir=tmp_path / "stills")
+            for t in ("2026-12-04T09:20:00Z", "2026-12-04T09:35:00Z")]
+    assert abs(runs[0]["calibrated"]["p50"] - runs[1]["calibrated"]["p50"]) <= 0.25
+
+
 def test_working_hours_drops_long_gaps():
     iv = [(0, 600), (900, 1200), (1200 + 3600, 1200 + 3900)]
     assert abs(P.working_hours(iv, 0, 10_000) - (1200 + 300) / 3600) < 1e-9

@@ -52,7 +52,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <h2>Progress</h2>
 <p class="lede">Work keeps being found while it is finished; the finish is where the two lines meet, and the bars there show the range.</p>
 <div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
-<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done plus fixed and waiting to be seen</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span></div>
+<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done plus fixed and waiting to be seen</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
 <ul class="ev" id="ev"></ul>
 </section>
 <section class="band">
@@ -99,7 +99,7 @@ function chart1(){
  g+=`<text x="${x(now)+(x(f50)-x(now))*0.3}" y="${y(last.scope+(M-last.scope)*0.3)-12}" text-anchor="middle" style="fill:var(--ink)">new work still being found: ${(gr).toFixed(1)} pieces an hour</text>`;
  g+=`<line x1="${x(now)}" y1="${y(last.done)}" x2="${x(f50)}" y2="${y(M)}" stroke="var(--red)" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>`;
  g+=`<text x="${x(now)+(x(f50)-x(now))*0.3+12}" y="${y(last.done+(M-last.done)*0.3)+16}" style="fill:var(--ink)">finishing: ${dr.toFixed(1)} pieces an hour</text>`;
- g+=`<line x1="${x(now)}" x2="${x(fFlat)}" y1="${y(last.scope)}" y2="${y(last.scope)}" stroke="var(--grey)" stroke-dasharray="1 4"/><circle cx="${x(fFlat)}" cy="${y(last.scope)}" r="4" fill="var(--grey)"/><text x="${W<520?x(fFlat)-8:x(fFlat)+8}" y="${y(last.scope)+(W<520?18:4)}" text-anchor="${W<520?'end':'start'}">if no new work turned up: ${fmtS(fFlat)}, ${p2(new Date(fFlat).getUTCHours())}:00</text>`;
+ g+=`<line x1="${x(now)}" x2="${x(fFlat)}" y1="${y(last.scope)}" y2="${y(last.scope)}" stroke="var(--grey)" stroke-dasharray="1 4"/><circle cx="${x(fFlat)}" cy="${y(last.scope)}" r="4" fill="var(--grey)"/><text x="${x(fFlat)-8}" y="${y(last.scope)-8}" text-anchor="end">if no new work turned up: ${fmtS(fFlat)}, ${p2(new Date(fFlat).getUTCHours())}:00</text>`;
  g+=`<line x1="${x(now)}" x2="${x(now)}" y1="${m.t}" y2="${base}" stroke="var(--ink)"/><text class="lab" x="${x(now)-6}" y="${m.t+10}" text-anchor="end">now</text>`;
  const lx=x(now)-8,lab=(v,txt,dy)=>`<text x="${lx}" y="${y(v)+4+dy}" text-anchor="end" class="lab">${txt}</text>`;
  g+=lab(last.scope,last.scope+' known',-10)+lab(last.done+last.fixed,(last.fixed)+' fixed, waiting',-8)+lab(last.done,last.done+' done',-8);

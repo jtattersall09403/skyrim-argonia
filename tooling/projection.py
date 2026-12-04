@@ -362,7 +362,9 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills) -> dict | None:
     loop_hi, _ = loop(r_hi, m_hi)
     have = [i for i in items if i["added"] <= t]
     done = [i for i in have if i["done"] is not None and i["done"] <= t]
-    rate = len(done) / max((t - START) / 3600, 1e-6)
+    # the pace over whole two-hour slots of the start-anchored grid, so it does not sag minute by minute
+    slot = START + math.floor((t - START) / 7200) * 7200
+    rate = len(done) / max((max(slot, max((i["done"] for i in done), default=slot)) - START) / 3600, 1e-6)
     items_h = (len(have) - len(done)) / rate if rate > 0 else 0.0
 
     tail, measured = {}, {}
@@ -496,21 +498,30 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
     cur = bottom_up(now, faults, worklog, items, jobs, stills)
     if cur is None:
         raise SystemExit("projection: no fault has been cured yet, so no cost per fault is measured")
-    hist = [h for h in read_history(repo / "docs" / "projection-history.jsonl") if ts(h["at"]) < now - (1800 if "calibrated" in h else 60)]
+    hist = [h for h in read_history(repo / "docs" / "projection-history.jsonl") if ts(h["at"]) < now - 60]
     made = [{"at": ts(h["at"]), "central": h["central"], "low": h["low"],
              "high": h["high"], "kind": h.get("kind", "made"), "weight": 0.5 if h.get("kind") == "guess" else 1.0}
             for h in hist]
-    back = []
+    # The fit sees one point per two-hour slot of a grid anchored at the start (never at now): the estimate really
+    # made in that slot if there is one (made before guessed), else a backcast at the slot's grid time. A run between
+    # grid points therefore reuses the same fitted drift and moves only by the bottom-up sum.
+    rank = {"made": 0, "guess": 1}
+    fit, back = [], []
     t = START + 2 * 3600
-    while t < now - 3600:
-        if not any(abs(m["at"] - t) < 3600 for m in made):
+    while t <= now:
+        inslot = [m for m in made if t - 3600 <= m["at"] < t + 3600]
+        if inslot:
+            fit.append(min(inslot, key=lambda m: (rank.get(m["kind"], 2), abs(m["at"] - t))))
+        else:
             b = bottom_up(t, faults, worklog, items, jobs, stills)
             if b:
-                back.append({"at": t, "central": b["central"], "low": b["low"], "high": b["high"],
-                             "kind": "backcast", "weight": 0.5})
+                p = {"at": t, "central": b["central"], "low": b["low"], "high": b["high"], "kind": "backcast",
+                     "weight": 0.5}
+                fit.append(p)
+                back.append(p)
         t += 2 * 3600
+    cal = calibrate(sorted(fit, key=lambda p: p["at"]), now, cur)
     seq = sorted(made + back, key=lambda p: p["at"]) + [{**cur, "kind": "made", "weight": 1.0}]
-    cal = calibrate(seq, now, cur)
     events = [json.loads(l) for l in EVENTS.read_text().splitlines() if l.strip()] if EVENTS.exists() else []
     events = [e for e in events if e.get("kind") != "void" or ts(e["at"]) <= now]
     opened = [r["events"][0][0] for r in load_faults(places, void=[]) if r["events"]]

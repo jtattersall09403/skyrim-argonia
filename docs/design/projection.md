@@ -41,8 +41,10 @@ the next part corrects.
 
 ## The calibration (what the headline shows)
 
-Each past estimate i, made at t_i with remaining E_i, projects a finish F_i = t_i + E_i. Estimates made at the time,
-and backcasts of B every two hours since the first cure (weight one half), make the sequence. Fit
+Each past estimate i, made at t_i with remaining E_i, projects a finish F_i = t_i + E_i. The sequence has one point
+per two-hour slot of a grid anchored at the start, never at now: the estimate really made in that slot if there is
+one, else a backcast of B at the slot's grid time (weight one half). A run between grid points therefore reuses the
+same fit and moves only with B; the items' pace is likewise taken over whole slots. Fit
 
     F_i = a + k (t_i - now) + noise
 
