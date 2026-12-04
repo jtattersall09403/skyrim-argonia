@@ -184,3 +184,17 @@ def test_merge_commits_are_squashed_and_the_lane_then_lands(repo, tmp_path):
     assert g(wt, "rev-list", "--merges", "origin/main..HEAD") == ""
     assert land(repo, wt).returncode == 0
     assert g(tmp_path / "o.git", "show", "main:a.txt") == "a from lane m"
+
+
+def test_a_pushed_landing_is_landed_though_a_shell_keeps_its_worktree(repo, tmp_path):
+    wt = lane(repo, "k")
+    (wt / "a.txt").write_text("a from lane k\n")
+    g(wt, "commit", "-qam", "lane k")
+    shell = subprocess.Popen(["sleep", "60"], cwd=wt)
+    try:
+        r = land(repo, wt)
+    finally:
+        shell.kill()
+    assert r.returncode == 0, r.stderr
+    assert "kept for now" in r.stdout and wt.is_dir()
+    assert g(tmp_path / "o.git", "show", "main:a.txt") == "a from lane k"

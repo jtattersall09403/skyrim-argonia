@@ -77,5 +77,6 @@ done
 if [ "${LANE_KEEP:-0}" = 1 ]; then
   echo "lane_land: kept the worktree $wt (LANE_KEEP=1): its agent still works in it"
 else
-  "$PY" "$here/tidy.py" remove "$wt"
+  # a landing that pushed has landed: a worktree kept (a shell stands in it) is a note, and tidy removes it later
+  "$PY" "$here/tidy.py" remove "$wt" || echo "lane_land: landed; the worktree $wt is kept for now (tidy removes it once nothing uses it)"
 fi
