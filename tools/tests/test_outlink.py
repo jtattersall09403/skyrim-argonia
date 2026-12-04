@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from tools.places import handover, outlink
+from tools.places import handover, outlink, publish
 
 
 def _tree(tmp: Path):
@@ -105,7 +105,7 @@ def test_publish_moves_the_lanes_current_places_into_main(tmp_path, monkeypatch)
     from tools.places import variant
     monkeypatch.setattr(variant, "game_places", lambda root: ["p"])
     monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, True, ""))
-    assert outlink.publish(wt) == ["p"]
+    assert publish.publish(wt) == ["p"]
     mp = main / "out/places"
     assert (mp / "shards/p/check.json").read_text() == '{"lane": 1}'
     assert (mp / "shards/p/checks/old.json").exists()           # checks kept by content stay
@@ -121,5 +121,5 @@ def test_publish_moves_nothing_stale(tmp_path, monkeypatch):
     from tools.places import variant
     monkeypatch.setattr(variant, "game_places", lambda root: ["p"])
     monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, False, ""))
-    assert outlink.publish(wt) == []
+    assert publish.publish(wt) == []
     assert (main / "out/places/shards/p/check.json").read_text() == '{"main": 1}'

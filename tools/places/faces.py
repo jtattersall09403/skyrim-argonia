@@ -38,8 +38,10 @@ import struct
 import sys
 from pathlib import Path
 
+from tools.places import outlink
+
 ROOT = Path(__file__).resolve().parents[2]
-OUT = Path(os.environ.get("ARGONIA_FACES_OUT") or ROOT / "out" / "places")   # the place build read (its plugin and plans)
+OUT = Path(os.environ.get("ARGONIA_FACES_OUT") or outlink.plugin_out(ROOT))   # the place build read (its plugin and plans)
 PLUGIN = "ArgoniaNWPlaces.esp"
 FOLDER = "argonia-faces"
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))

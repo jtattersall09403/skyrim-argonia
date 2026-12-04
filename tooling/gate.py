@@ -661,16 +661,23 @@ def _shared_out() -> None:
     """A lane's worktree reads and writes its own out/, with the main tree's shared caches linked in and a place it
     has not built judged by the main tree's built check (tools/places/outlink.py); the gate never links the main
     tree's out/ whole, so nothing a lane's run writes lands where the main tree's gate reads."""
-    from pathlib import Path
-    _outlink().ensure(Path(REPO))
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    try:
+        from tools.places import outlink
+    except ImportError:   # a tree without the places tools has no out/ to lay out
+        return None
+    outlink.ensure(Path(REPO))
     return None
 
 
-def _outlink():
-    if str(REPO) not in sys.path:
-        sys.path.insert(0, str(REPO))
-    from tools.places import outlink
-    return outlink
+def _main_tree(repo: Path) -> "Path | None":
+    """The main tree of a worktree (its `.git` file names <main>/.git/worktrees/<name>), or None."""
+    g = repo / ".git"
+    if not g.is_file():
+        return None
+    gitdir = Path(g.read_text().split("gitdir:", 1)[-1].strip())
+    return gitdir.parent.parent.parent if gitdir.parent.name == "worktrees" else None
 
 
 def run(plan: Plan, all_tests: list[str]) -> int:
@@ -745,7 +752,7 @@ def green_key(base: str | None, paths: list[str], full_why: str | None, repo: Pa
         return None
     h.update(json.dumps({"paths": sorted(paths), "all": full_why, "py": sys.version,
                          "gate_py": os.path.realpath(os.environ.get("GATE_PY", sys.executable))}).encode())
-    main = _outlink().main_tree(repo)
+    main = _main_tree(repo)
     # a lane's own built outputs, then the main tree's it falls back to for the places it has not built
     for tag, out in [("", repo / "out")] + ([("main:", main / "out")] if main else []):
         for g in OUT_INPUTS:

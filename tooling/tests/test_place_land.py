@@ -42,7 +42,7 @@ def test_builds_what_is_stale_lands_and_goes_round_again_on_a_refusal(tmp_path):
     # the first gate is refused (main moved under the landing); the second passes
     gate.write_text(f"test -e {gate_once} || {{ touch {gate_once}; exit 1; }}\n")
     env |= {"PLACE_LAND_STALE": "echo p1",
-            "PLACE_LAND_BUILD": f"echo {{pid}} >> {log} && test -L out",
+            "PLACE_LAND_BUILD": f"echo {{pid}} >> {log} && test ! -L out",
             "PLACE_LAND_CONSISTENCY": "true",
             "LANE_GATE": f"bash {gate}"}
     r = subprocess.run([str(main / "tooling/place_land.sh"), str(wt)], capture_output=True, text=True, env=env)

@@ -15,7 +15,7 @@ are only the outputs that are a function of the game and mod files or are kept u
 
 A place a lane has not built is judged by the main tree's built check (`place_out`): a check stands for a tree's
 files by content, so main's check of a place the lane did not change is current in the lane, and one of a place the
-lane changed is not. When a lane lands (tooling/lane_land.sh), `publish` moves its built place outputs into the
+lane changed is not. When a lane lands (tooling/lane_land.sh), `tools/places/publish.py` moves its built place outputs into the
 main tree's out/, which then holds the very files they were built from. Everything else of the lane's own goes with
 its worktree.
 
@@ -24,17 +24,11 @@ whose main tree has no `out`, are left alone. It runs on every import of tools.p
 made since (a new source bundle) appear at the next run."""
 from __future__ import annotations
 
-import os
-import shutil
-import sys
 from pathlib import Path
 
 TOP_SHARED = ("newworld", "tools", "gpu")
 SHARED = ("assets", "shapes", "catalogue", "srccells", "search", "rooms", "units")
 SHARED_BUNDLE = ("src.", "ground.", "study.")
-# a lane's built outputs of one place, moved into the main tree's out/ when the lane lands
-PLACE_DIRS = ("shards/{pid}", "draft_check/{pid}", "navmesh/{pid}")
-PLACE_FILES = ("maps/{pid}.json",)
 
 
 def main_tree(root: Path) -> Path | None:
@@ -108,58 +102,11 @@ def place_out(out: Path, pid: str) -> Path:
     return out
 
 
-def _replace(src: Path, dst: Path) -> None:
-    """Move src over dst on one file system: a directory whole, keeping dst's `checks/` (checks kept by content)."""
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    if src.is_dir():
-        kept = dst / "checks"
-        if kept.is_dir():
-            (src / "checks").mkdir(exist_ok=True)
-            for k in kept.iterdir():
-                if not (src / "checks" / k.name).exists():
-                    os.replace(k, src / "checks" / k.name)
-        old = dst.with_name(f"{dst.name}.old{os.getpid()}")
-        if dst.exists():
-            os.replace(dst, old)
-        os.replace(src, dst)
-        shutil.rmtree(old, ignore_errors=True)
-    else:
-        os.replace(src, dst)
-
-
-def publish(wt: Path, pids: list[str] | None = None) -> list[str]:
-    """Move the lane's own built outputs of each place whose built check is current for the lane's files (and so for
-    main's, once the lane's commit is main's) into the main tree's out/, with the lane's places plugin when one moved.
-    Run by tooling/lane_land.sh after the push. Returns the places moved."""
-    from tools.places import handover, variant
-    main = main_tree(wt)
-    if main is None:
-        return []
-    out, mout = wt / "out", main / "out"
-    shards = out / "places/shards"
-    if not shards.is_dir() or shards.is_symlink():
-        return []
-    game = set(variant.game_places(wt / "newworld/places"))
-    moved = []
-    for d in sorted(shards.iterdir()):
-        pid = d.name
-        if (pids and pid not in pids) or pid not in game or not (d / "check.json").exists():
-            continue
-        if not handover.current_check(wt, out, pid)[1]:
-            continue
-        for pat in PLACE_DIRS + PLACE_FILES:
-            src = out / "places" / pat.format(pid=pid)
-            if src.exists() and not src.is_symlink():
-                _replace(src, mout / "places" / pat.format(pid=pid))
-        moved.append(pid)
-    plug = out / "places/plugin"
-    if moved and (plug / "build.json").exists() and not plug.is_symlink():
-        _replace(plug, mout / "places/plugin")
-    return moved
-
-
-if __name__ == "__main__":   # python -m tools.places.outlink publish <worktree> [place ...]
-    if len(sys.argv) < 3 or sys.argv[1] != "publish":
-        sys.exit("usage: python -m tools.places.outlink publish <worktree> [place ...]")
-    got = publish(Path(sys.argv[2]).resolve(), sys.argv[3:] or None)
-    print("published to the main tree's out/: " + (", ".join(got) or "nothing (no current built check of the lane's own)"))
+def plugin_out(root: Path) -> Path:
+    """The out/places whose places plugin a reader of the built layer takes: this tree's when it built one, else the
+    main tree's (a lane that built no place reads the landed build)."""
+    own = root / "out" / "places"
+    main = main_tree(root)
+    if (own / "plugin" / "build.json").exists() or main is None:
+        return own
+    return main / "out" / "places"

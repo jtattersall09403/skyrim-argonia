@@ -10,7 +10,7 @@
 #      scope is stamped (`tooling/gate.py green`: the rebased tree's content, its base and the built outputs the
 #      stages read, keyed as the gate keys a green run); anything else runs it
 #   4. push to origin/main (main moved meanwhile: back to 2, up to three times); then the lane's own current built
-#      place outputs move into the main tree's out/ (python -m tools.places.outlink publish)
+#      place outputs move into the main tree's out/ (python -m tools.places.publish)
 #   5. level the main tree (tooling/level_main.sh --auto): stale leftovers cleared, real work and the owner's edits kept,
 #      fast-forwarded; while a job runs from it (a job that only waits does not count), job_guard levels it at that job's end
 #   6. remove the worktree and delete its branch, once everything in it is on main (tooling/tidy.py's content rule);
@@ -74,7 +74,7 @@ done
 # origin/main (and, once levelled, the main tree) holds the lane's files: the lane's own built outputs of each place
 # whose built check is current for them (check, plan, draft check, map, navmesh, and the places plugin) move into the
 # main tree's out/, so its built checks stay current for its files. Nothing else of the lane's out/ reaches the main tree's.
-(cd "$wt" && "$PY" -m tools.places.outlink publish "$wt") || echo "lane_land: publishing the lane's built places failed; main's built checks of them are owed a refresh" >&2
+(cd "$wt" && "$PY" -m tools.places.publish "$wt") || echo "lane_land: publishing the lane's built places failed; main's built checks of them are owed a refresh" >&2
 
 if [ "${LANE_KEEP:-0}" = 1 ]; then
   echo "lane_land: kept the worktree $wt (LANE_KEEP=1): its agent still works in it"
