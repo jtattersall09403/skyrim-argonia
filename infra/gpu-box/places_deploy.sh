@@ -9,16 +9,21 @@
 # out/newworld/plugin's world file's, or a place whose check read another
 # build (PLACES_FORCE=1 overrides). Rerunnable: every file is replaced, nothing else is touched.
 #   C:\argonia\ours\newworld\ArgoniaNWPlaces.esp   stack.ps1's NewWorld ours plugins (after ArgoniaNewWorld.esm)
+#   C:\argonia\ours\newworld\ArgoniaScenes.esp     after the places plugin: their town and arrival scenes (plugin.sh scenes)
 #   C:\argonia\ours\newworld\SEQ\ArgoniaNWPlaces.seq  laid into Data\SEQ in the NewWorld profile only
 #   C:\argonia\ours\scripts\TIF_ARG_*.pex  laid into Data\Scripts (deploy.sh sends all of out/gpu/papyrus too)
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 dry=0
 for a in "$@"; do case "$a" in --dry-run) dry=1 ;; *) sed -n '2,13p' "$0"; exit 2 ;; esac; done
-esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm
+esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp
 seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=(out/gpu/papyrus/TIF_ARG_BoatTravel.pex out/gpu/papyrus/TIF_ARG_NoSurrender.pex)
 [ -f "$esp" ] || { echo "no $esp: run python -m tools.places build" >&2; exit 1; }
 for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records_jobs.sh papyrus" >&2; exit 1; }; done
+# the places' scenes are built over exactly this places plugin, read back to zero and checked, or nothing is sent
+ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes \
+  || { echo "places deploy refused: plugin.sh scenes (above)" >&2; exit 1; }
+[ -f "$scenes" ] || { echo "no $scenes: plugin.sh scenes built none" >&2; exit 1; }
 python3 - "$esm" "$esp" <<'PY' || [ -n "${PLACES_FORCE:-}" ]
 import json, sys
 sys.path.insert(0, "")
@@ -75,6 +80,8 @@ run="$here/run.sh"
 "$run" up
 "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\ours\newworld\SEQ, C:\argonia\ours\scripts, C:\argonia\infra | Out-Null' >/dev/null
 "$run" put "$esp" C:/argonia/ours/newworld/ArgoniaNWPlaces.esp >/dev/null
+# the places' scenes (plugin.sh scenes), built over this places plugin, laid after it by stack.ps1
+"$run" put "$scenes" C:/argonia/ours/newworld/ArgoniaScenes.esp >/dev/null
 "$run" ps 'Remove-Item C:\argonia\ours\newworld\SEQ\*.seq -Force -EA SilentlyContinue' >/dev/null
 [ -f "$seq" ] && "$run" put "$seq" C:/argonia/ours/newworld/SEQ/ >/dev/null
 "$run" put "${pex[@]}" C:/argonia/ours/scripts/ >/dev/null

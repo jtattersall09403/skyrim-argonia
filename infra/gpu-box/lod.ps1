@@ -330,7 +330,7 @@ function Lay-Small-Data {
   if (-not [HL3]::CreateHardLink("$Work\game\SkyrimSE.exe", "$Game\SkyrimSE.exe", [IntPtr]::Zero)) { throw 'link failed: SkyrimSE.exe' }
   $skip = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
   if (Test-Path $RealMod) { foreach ($f in [IO.Directory]::EnumerateFiles($RealMod, '*', 'AllDirectories')) { [void]$skip.Add($f.Substring($RealMod.Length)) } }
-  foreach ($f in '\ArgoniaNewWorld.esm', '\ArgoniaNWPlaces.esp', '\SEQ\ArgoniaNWPlaces.seq') { [void]$skip.Add($f) }
+  foreach ($f in '\ArgoniaNewWorld.esm', '\ArgoniaNWPlaces.esp', '\ArgoniaScenes.esp', '\SEQ\ArgoniaNWPlaces.seq') { [void]$skip.Add($f) }
   $n = 0
   foreach ($f in [IO.Directory]::EnumerateFiles($GameData, '*', 'AllDirectories')) {
     $rel = $f.Substring($GameData.Length); if ($skip.Contains($rel)) { continue }
@@ -343,7 +343,7 @@ function Lay-Small-Data {
   Copy-Item $WorldFile "$Data\$World.esm"
   # the small world stands in for the world file, so the real one and the places plugin (whose master it is) are left
   # out; the real run loads both, and its places' pieces get their LOD there
-  $rows = @(Get-Content "$Prefs\Plugins.txt" | ? { $_ -notmatch 'ArgoniaNewWorld\.esm|ArgoniaNWPlaces\.esp' }) + "*$World.esm"
+  $rows = @(Get-Content "$Prefs\Plugins.txt" | ? { $_ -notmatch 'ArgoniaNewWorld\.esm|ArgoniaNWPlaces\.esp|ArgoniaScenes\.esp' }) + "*$World.esm"
   Set-Content $PluginsFile $rows -Encoding ASCII
   Say "small Data: $n files linked from the game's Data ($($skip.Count) of our LOD mod and the real world left out), $World.esm laid"
 }

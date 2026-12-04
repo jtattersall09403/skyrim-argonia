@@ -665,17 +665,16 @@ scenes:
   cites: place_note:helstrom/conflict
   lines:
   - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
-    - This wood is hard to cut, and my blade keeps slipping. Talk to me while I cut, Hazeeka. Is Ooxa-Leet still asking for the landing to be shut?
-  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+    - This wood is hard to cut, and my blade keeps slipping. Talk to me while I cut, Jeelixus. Is Ooxa-Leet still asking for the landing to be shut?
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
     - Yes, and she would turn every stranger away from it. I think she is wrong. Hixee-Ra would let in anyone a naheesh speaks for.
-      vouch for a stranger before the Root Talk.
   - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
     - And if that naheesh is mistaken? I do not want a person we cannot trust standing by while Ekaneesh sings over a grave.
-  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
     - The pilgrim trade is on Hixee-Ra's side. Do you think that pilgrims come all this way to disturb a song?
   - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
     - Perhaps they do not. But the old families have sided with Ooxa-Leet, and I find that I lean towards them.
-  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
     - Lean as far as you like. I am going back to the river while the trodh are still thick there.
 - id: town-41
   kind: town

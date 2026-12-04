@@ -16,6 +16,8 @@
 #                                  is replaced by this bench build (tools/places/bench.py, infra/gpu-box/bench_deploy.sh)
 #                                  and stack-state\bench says so; every `on` lays the checked plugin back and clears it, and
 #                                  a card that finds a bench game running closes it first, so the owner never plays one
+#   -BenchScenes <esp>             with -Bench: Data's scenes plugin is replaced by this one (plugin.sh scenes built
+#                                  over the bench's places plugin); `on` lays the deployed one back
 #   -BenchWorld <esm>              with -Bench: Data's world file is replaced by this one too (a bench plugin written
 #                                  against a world file newer than the deployed one); `on` lays the deployed one back
 #   -World Argonia|NewWorld        the profile on/verify/menu use (default: the one laid last, else Argonia). NewWorld
@@ -23,7 +25,7 @@
 #   stack.ps1 play-modded -Shaders on|off [-Wait]   the same with Community Shaders' DLL laid or set aside (the
 #                                  owner's on/off comparison, #16); the next `on` lays it again (exact undo)
 param([Parameter(Mandatory)][string]$Cmd, [switch]$Wait, [switch]$Full, [ValidateSet('', 'on', 'off')][string]$Shaders = '',
-      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand, [string]$Bench = '', [string]$BenchWorld = '')
+      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand, [string]$Bench = '', [string]$BenchWorld = '', [string]$BenchScenes = '')
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
@@ -38,6 +40,8 @@ $OursPlugins = @(@{ name = 'Argonia.esp'; src = "$Root\ours\Argonia.esp" })
 if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaNewWorld.esm'; src = "$Root\ours\newworld\ArgoniaNewWorld.esm" } }
 # the place layer (places_deploy.sh): Helstrom and the other built places, an ESP over the world ESM, last
 if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaNWPlaces.esp'; src = "$Root\ours\newworld\ArgoniaNWPlaces.esp" } }
+# the places' town and arrival scenes (plugin.sh scenes): their speakers are the places plugin's people, so after it
+if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaScenes.esp'; src = "$Root\ours\newworld\ArgoniaScenes.esp" } }
 # derived folders laid over every mod (decision 0014): ours\derived\<name> in both worlds; ours\derived-NewWorld\<name>
 # (the new world's LOD, infra/gpu-box/lod.sh) in the NewWorld profile only
 $Derived = @("$Root\ours\derived") + @(if ($World -eq 'NewWorld') { "$Root\ours\derived-NewWorld" }) + @(if ($Hand) { "$Root\ours\derived-hand" })
@@ -630,6 +634,9 @@ public static class ParHash {
       if ($Bench -and $Cmd -eq 'play-newworld') {
         Copy-Item $Bench "$Data\ArgoniaNWPlaces.esp" -Force; Set-Content "$State\bench" $Bench -Encoding ASCII
         "bench: $Bench laid as ArgoniaNWPlaces.esp" }
+      if ($BenchScenes -and $Bench -and $Cmd -eq 'play-newworld') {
+        Copy-Item $BenchScenes "$Data\ArgoniaScenes.esp" -Force; Set-Content "$State\bench-scenes" $BenchScenes -Encoding ASCII
+        "bench: $BenchScenes laid as ArgoniaScenes.esp" }
       if ($BenchWorld -and $Bench -and $Cmd -eq 'play-newworld') {
         Copy-Item $BenchWorld "$Data\ArgoniaNewWorld.esm" -Force; Set-Content "$State\bench-world" $BenchWorld -Encoding ASCII
         "bench: $BenchWorld laid as ArgoniaNewWorld.esm" }
