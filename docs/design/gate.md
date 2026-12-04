@@ -43,7 +43,7 @@ order, so main never moves under a landing. Every refusal says, in one line, wha
 ## The deploy check: `make check-all WHY=deploy|phase-close`
 
 This check guards a deploy from harm a player or the owner would meet. It runs once, before a deploy and at a
-phase's close. Its budget is ten minutes on the build VM. `tooling/deploy_check.py` holds it. A stage that passed
+phase's close. Its budget is ten minutes on the build VM; measured on 2026-12-04, the stages total about five minutes (301 s). `tooling/deploy_check.py` holds it. A stage that passed
 for this very tree is not run again, so a rerun after a fix runs only what failed or had not yet run (`--fresh` runs
 every stage). A failing stage names the fault it guards against and the one line that cures it.
 
@@ -51,12 +51,12 @@ every stage). A failing stage names the fault it guards against and the one line
 |---|---|---|---|
 | assets | A game or mod file in our repository | 6 s | decision 0003; the guard refused commits twice in 60 days |
 | skse | Our SKSE plugin's tested C++ broken | 5 s | the plugin's tests |
-| refresh | Tables, wealth or the story digest behind their sources. This stage cures it: it rewrites the files, and the deploy commits them. | TIME_REFRESH | the "committed digest is current" and "wealth is current" tests failed 5 times in landings; they are now this cure |
-| records | Two world records that contradict each other | TIME_RECORDS | 45 commits in 60 days, among them the 54 findings of #80 |
+| refresh | Tables, wealth or the story digest behind their sources. This stage cures it: it rewrites the files, and the deploy commits them. | 44 s (under 1 s when current) | the "committed digest is current" and "wealth is current" tests failed 5 times in landings; they are now this cure |
+| records | Two world records that contradict each other | 94 s | 45 commits in 60 days, among them the 54 findings of #80 |
 | adaptation | A protected person killable; a quest's prerequisite or capacity broken | 7 s | 11 commits fixing what it named (MQ04 Pays-Late, BC02 stage 20) |
 | questform | A quest record that does not compile to the quest form | 19 s | the quest build reads only what compiles |
 | questtext | Player-visible quest text missing or broken | 70 s | 4 commits |
-| reach | A quest no player can finish from a new game | TIME_REACH | the paper game's strictness fixes (C1f) |
+| reach | A quest no player can finish from a new game | 55 s | the paper game's strictness fixes (C1f) |
 | pages | The owner's Atlas or story explorer not showing what is deployed | under 1 s | decision 0042's pages |
 
 The deploy builds the plugin and reads it back itself (`infra/gpu-box/deploy.sh`). It also refuses any place
