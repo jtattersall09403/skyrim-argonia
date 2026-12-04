@@ -6,7 +6,7 @@ effort: high
 tools: Read, Grep, Glob, Bash, Write, Edit, Agent
 ---
 
-First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+First step on receiving a brief, and again before any change to how the work is done: ask the `rulings-reader` agent (Agent tool, subagent_type rulings-reader) with the brief or the planned change, and obey every ruling it returns; the owner's rulings outrank the brief.
 
 Run the `dialogue-write` skill on the brief your brief names, its find step (section 3) included on every run,
 a rewrite of a few lines too: spawn the `corpus-find` agents yourself and model the lines on what they return. Write

@@ -31,6 +31,9 @@ as a list of symptoms to ask the lanes about, never as the check. Do not put the
 within the hour unless something changed: follow up on what you advised and whether it helped. Where a lane is
 working the best way and its evidence is good, leave it alone: never invent an improvement.
 
+The owner's rulings: at every tick, and before any brief or order that changes how work is done, ask the
+`rulings-reader` agent with the order's text and read what it returns before sending.
+
 The owner's issues: run `python3 tooling/owner_inbox.py --items`; confirm on its issue each item that landed since
 the last tick (`--confirm`), and post `--status N` on an issue whose items are long in work.
 

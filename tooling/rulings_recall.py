@@ -2,10 +2,6 @@
 """Put the owner's standing rulings in front of an agent at the moment it gives or receives an order.
 
     tooling/rulings_recall.py "<order text>"   the up to 6 live rulings whose trigger words the text hits
-    tooling/rulings_recall.py --hook           Claude Code hook: reads the hook's stdin JSON (an Agent or
-                                               SendMessage call, or the owner's prompt) and returns the matches
-                                               as additional context; one ruling is not repeated to a session
-                                               within 30 minutes; nothing printed when nothing matches
     tooling/rulings_recall.py --audit          fails if a ruling section of docs/owner-rulings.md is dated on or
                                                after the index's last date and no index row carries its date
 
@@ -15,17 +11,14 @@ tags, triggers, source, status ("live" or "superseded: ..."). A ruling is indexe
 from __future__ import annotations
 
 import json
-import os
 import re
 import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "docs" / "rulings-index.jsonl"
 RULINGS_MD = ROOT / "docs" / "owner-rulings.md"
-STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")) / "rulings-recall-seen.json"
-MAX, WORDS, REPEAT_S, MIN_SCORE = 6, 30, 30 * 60, 2
+MAX, WORDS, MIN_SCORE = 6, 30, 2
 
 
 def load(path: Path = INDEX) -> list[dict]:
@@ -84,47 +77,6 @@ def render(rows: list[dict]) -> str:
     return "\n".join(out)
 
 
-def _seen_filter(session: str, rows: list[dict], now: float) -> list[dict]:
-    try:
-        seen = json.loads(STATE.read_text())
-    except (OSError, ValueError):
-        seen = {}
-    seen = {s: {i: t for i, t in d.items() if now - t < REPEAT_S} for s, d in seen.items()}
-    seen = {s: d for s, d in seen.items() if d}
-    mine = seen.setdefault(session, {})
-    fresh = [r for r in rows if r["id"] not in mine]
-    for r in fresh:
-        mine[r["id"]] = now
-    try:
-        STATE.parent.mkdir(parents=True, exist_ok=True)
-        STATE.write_text(json.dumps(seen))
-    except OSError:
-        pass
-    return fresh
-
-
-def hook_text(event: dict) -> str:
-    ti = event.get("tool_input") or {}
-    parts = [event.get("prompt"), ti.get("prompt"), ti.get("message"), ti.get("description"), ti.get("summary")]
-    return "\n".join(p if isinstance(p, str) else json.dumps(p) for p in parts if p)
-
-
-def hook(stdin: str, now: float | None = None) -> str:
-    try:
-        event = json.loads(stdin or "{}")
-        text = hook_text(event)
-        if not text:
-            return ""
-        rows = _seen_filter(event.get("session_id") or "none", recall(text), now or time.time())
-    except Exception:  # a hook never stops the order
-        return ""
-    note = render(rows)
-    if not note:
-        return ""
-    name = event.get("hook_event_name") or "PreToolUse"
-    return json.dumps({"hookSpecificOutput": {"hookEventName": name, "additionalContext": note}})
-
-
 def audit(rows: list[dict] | None = None, md: Path = RULINGS_MD) -> list[str]:
     rows = load() if rows is None else rows
     dates = {r.get("date") for r in rows if r.get("date")}
@@ -139,11 +91,6 @@ def audit(rows: list[dict] | None = None, md: Path = RULINGS_MD) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    if argv[:1] == ["--hook"]:
-        out = hook(sys.stdin.read())
-        if out:
-            print(out)
-        return 0
     if argv[:1] == ["--audit"]:
         bad = audit()
         for b in bad:

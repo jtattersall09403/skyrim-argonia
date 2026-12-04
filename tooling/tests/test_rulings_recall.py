@@ -1,5 +1,4 @@
 """Real orders of 2026-12-04 that broke or nearly broke a ruling surface it; harmless orders surface nothing."""
-import json
 
 import pytest
 
@@ -60,21 +59,6 @@ def test_breaking_order_surfaces_its_ruling(order, word):
 @pytest.mark.parametrize("order", HARMLESS)
 def test_harmless_order_surfaces_nothing(order):
     assert rr.recall(order, ROWS) == [], [r["id"] for r in rr.recall(order, ROWS)]
-
-
-def test_hook_output_small_and_not_repeated(tmp_path, monkeypatch):
-    monkeypatch.setattr(rr, "STATE", tmp_path / "seen.json")
-    ev = {"session_id": "s1", "hook_event_name": "PreToolUse", "tool_name": "Agent",
-          "tool_input": {"prompt": BREAKING[0][0]}}
-    out = json.loads(rr.hook(json.dumps(ev), now=1000.0))
-    note = out["hookSpecificOutput"]["additionalContext"]
-    assert out["hookSpecificOutput"]["hookEventName"] == "PreToolUse"
-    assert len(note.split()) <= 6 * 70
-    assert rr.hook(json.dumps(ev), now=1100.0) == ""          # same session, within 30 minutes
-    assert rr.hook(json.dumps(ev), now=1000.0 + 31 * 60)      # after 30 minutes, again
-    assert rr.hook(json.dumps({**ev, "session_id": "s2"}), now=1100.0)
-    assert rr.hook(json.dumps({**ev, "tool_input": {"prompt": HARMLESS[0]}}), now=1.0) == ""
-    assert rr.hook("not json") == ""
 
 
 def test_audit_flags_unindexed_new_section(tmp_path):

@@ -5,7 +5,7 @@ model: claude-sonnet-5-5
 effort: medium
 ---
 
-First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+First step on receiving a brief, and again before any change to how the work is done: ask the `rulings-reader` agent (Agent tool, subagent_type rulings-reader) with the brief or the planned change, and obey every ruling it returns; the owner's rulings outrank the brief.
 
 Deliver exactly what your brief specifies and check it against its `Acceptance:` line. The parent has decided
 what to do; you do the volume.
