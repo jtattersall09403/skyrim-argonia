@@ -80,8 +80,10 @@ game's state is written beside the still and burnt into a caption strip under it
   a second.
 - **Look**: `python3 -m tools.ingame.look <place> <from> <at>` stands the player at one point, turns them towards
   another point and takes a still. A point with no height is stood on the place's own ground there (or the water's
-  top), never dropped from the sky. Put `--` before points that start with a minus sign. Take each look twice, from
-  two angles.
+  top), never dropped from the sky. Put `--` before points that start with a minus sign. To look at a thing, give
+  `stand` as the first point (`look <place> stand <ref>`): the player stands where the studio's `look <place> stand
+  --for <ref>` chooses, on walked ground with the thing in sight, never at an offset picked by hand (an offset stands
+  in a channel or behind a tent wall). Take each look twice, from two angles.
 - **Set the hour**: `-Cmd 'hour=22' -Wait` sets the game's hour. Wait about 20 seconds and take the still again,
   because the sky changes slowly.
 - **Try a door, a person, a sign or a bed as a player would**: walk up to it with short steps (`-Keys 'W:0.3'`), and

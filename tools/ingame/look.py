@@ -11,6 +11,12 @@ only when ArgoniaHandState reports the move applied and the game settled (no loa
 player still for a second), never after a fixed time. The still comes back with its state line (tools/ingame/state.py);
 the look is refused, with the reason, when the camera is inside something, pressed against the player's body, or the
 game did not settle: exit 4, the still kept for the record. `--dry` prints the hand.sh call without making it.
+
+`from` given as `stand` takes the stand the studio chooses for `at` (`python -m tools.places look <place> stand --for
+<at>`): on the place's built walking mesh, else its ground or a deck; at the stand-off that fits the subject in frame;
+the candidate whose sight lines to 48 points on the subject's real triangles meet the subject first (a tent wall
+between is a blocked line). A look at a thing is taken from there, never from a fixed offset off it: an offset stands
+in a channel or behind a wall as often as not. A subject with no such stand is refused (exit 2) with the reason.
 """
 from __future__ import annotations
 
@@ -80,6 +86,25 @@ def ground_z(place: str, x: float, y: float) -> float | None:
     return g.height(x, y) if w is None else max(g.height(x, y), w)
 
 
+PY = Path.home() / ".argonia" / "venv" / "bin" / "python"   # the studio's tools need numpy
+
+
+def studio_stand(place: str, at: str) -> tuple[list[float], list[float]]:
+    """The feet (x, y, z) of the stand the studio chooses for `at`, and the subject's centre, from `look <place> stand
+    --for <at>`; ValueError with its reason when there is none."""
+    py = str(PY) if PY.exists() else sys.executable
+    r = subprocess.run([py, "-m", "tools.places", "look", place, "stand", "--for", at], capture_output=True, text=True, cwd=REPO)
+    try:
+        d = json.loads(r.stdout)
+    except ValueError:
+        last = ((r.stderr or r.stdout or "").strip().splitlines() or ["no answer"])[-1]
+        raise ValueError(f"stand --for {at}: {last}") from None
+    if not d.get("ok", True) or not d.get("stand"):
+        raise ValueError(f"stand --for {at}: {d.get('error') or d.get('why') or 'no stand'}")
+    eye = [float(v) for v in d["stand"]]
+    return [eye[0], eye[1], eye[2] - EYE], [float(v) for v in d["subject"]]   # the studio's eye is EYE over the feet
+
+
 def command(src: list[float], has_z: bool, dst: list[float], third: bool = False) -> str:
     start = src[2] + OVER if has_z else SKY
     pitch, heading = facing(src, dst)
@@ -100,10 +125,13 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args(argv)
     try:
-        src, has_z = where(a.frm, a.place)
+        if a.frm == "stand":   # the studio's stand and the subject's real centre
+            (src, dst), has_z, dst_z = studio_stand(a.place, a.at), True, True
+        else:
+            src, has_z = where(a.frm, a.place)
+            dst, dst_z = where(a.at, a.place)
         if not has_z and (z := ground_z(a.place, src[0], src[1])) is not None:
             src, has_z = [src[0], src[1], z], True
-        dst, dst_z = where(a.at, a.place)
         if not dst_z and (z := ground_z(a.place, dst[0], dst[1])) is not None:
             dst = [dst[0], dst[1], z + EYE]   # a point given without a height is looked at level, at eye height
     except ValueError as e:
