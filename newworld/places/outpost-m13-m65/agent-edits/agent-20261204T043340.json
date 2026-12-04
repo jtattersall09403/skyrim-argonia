@@ -1,0 +1,183 @@
+{
+ "save_id": "agent-20261204T043340",
+ "place_id": "outpost-m13-m65",
+ "name": "the two camp fires swapped for King of the Murkmire's marsh camp fire on mud, which burns with its own rocks and logs (the burning-log pile showed no flame in the game, walk F003); the second light on the small fire taken out (the fire's own stays)",
+ "at": "2026-12-04T04:33:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK036PLACE",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.LOOK036PLACE",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -133012.0,
+     151981.0,
+     283.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the small tent fire's light, the camp fire light the cook's fire carries",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T04:33:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.COOKFIRE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:035F49",
+    "pos": [
+     -132745.83,
+     151593.87,
+     264.644
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "the cook's fire by the hut (record: cooking-pot, the cook's fire by the hut): the Hjaalmarch camp's own fire of logs in a ring of stones, without the slope variant's dirt apron, which stood out of our level camp floor as a hard-edged slab; the ash round it is ground paint, feathered",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:10A5F5",
+    "pos": [
+     -132745.83,
+     151593.87,
+     277.022
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 8.378
+    },
+    "why": "a camp fire that burns: King of the Murkmire's marsh camp fire on mud, with its own rocks, logs and flame, in place of the burning-log pile the walk saw with no flame (walk F003, 660, 661)",
+    "swapped_from": "Skyrim.esm:035F49"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T04:33:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.COOKFIRELIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -132748.84,
+     151605.24,
+     321.934
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.COOKFIRE",
+     "dz": 57.29
+    }
+   },
+   "after": {
+    "pos": [
+     -132748.84,
+     151605.24,
+     321.934
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.COOKFIRE",
+     "dz": 44.912
+    }
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-04T04:33:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK004PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:035F49",
+    "pos": [
+     -133012.0,
+     151981.0,
+     226.38
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#118: a small fire before the cutters' small tent, for the warm-hands spot the owner's tent unit carries (W4EP..., moved with his tent): a person there now warms at a fire",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:10A5F5",
+    "pos": [
+     -133012.0,
+     151981.0,
+     238.758
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 12.378
+    },
+    "why": "a camp fire that burns: King of the Murkmire's marsh camp fire on mud, with its own rocks, logs and flame, in place of the burning-log pile the walk saw with no flame (walk F003, 660, 661)",
+    "swapped_from": "Skyrim.esm:035F49"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-04T04:33:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK004PLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -133010.9,
+     151983.4,
+     311.88
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK004PLACE",
+     "dz": 85.5
+    }
+   },
+   "after": {
+    "pos": [
+     -133010.9,
+     151983.4,
+     311.88
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK004PLACE",
+     "dz": 73.122
+    }
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-04T04:33:40Z"
+  }
+ ]
+}

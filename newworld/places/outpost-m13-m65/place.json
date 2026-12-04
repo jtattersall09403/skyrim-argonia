@@ -494,7 +494,9 @@
   "agent-20261203T033728",
   "agent-20261203T040831",
   "agent-20261203T043931",
-  "agent-20261203T062158"
+  "agent-20261203T062158",
+  "agent-20261204T043340",
+  "agent-20261204T043758"
  ],
  "draft": {
   "add": [
@@ -2061,6 +2063,16 @@
    "owner_save": "open session",
    "rows": [
     "quest.main.mn01/npc.mn01.mudcrab-2"
+   ]
+  },
+  {
+   "save": "agent-20261204T043758",
+   "stroke": 1,
+   "answers": "g15",
+   "note": "Light was below lantern",
+   "owner_save": "autosave-2026-12-02",
+   "rows": [
+    "outpost-m13-m65.7QB2GYXEVDD9ZP0A4440CZRQQJ"
    ]
   }
  ],

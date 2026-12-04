@@ -1,0 +1,94 @@
+{
+ "save_id": "agent-20261204T043758",
+ "place_id": "outpost-m13-m65",
+ "name": "his lantern's light, which he raised to the lantern, made the paper lantern's own light at the lantern (its measured offset, 17 units over its origin): the light he raised was the street lamp's light of the candle lantern the paper one replaced, and its reach lit the sand under the table as a hot streak at midday (walk F001, still 653)",
+ "at": "2026-12-04T04:37:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK049PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Journey to Baan Malur.esp:005A89",
+    "pos": [
+     -132383.0,
+     151521.0,
+     397.69
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 79.255
+    },
+    "why": "a Dunmer paper lantern, as hangs in the gang-master's hut, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:005A89",
+    "pos": [
+     -132383.0,
+     151521.0,
+     397.69
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 79.255
+    },
+    "why": "his paper lantern on the table, kept as he set it",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T04:37:58Z",
+   "answers": "g15"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.7QB2GYXEVDD9ZP0A4440CZRQQJ",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0B735D",
+    "pos": [
+     -132377.99,
+     151532.09,
+     394.01
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK049PLACE",
+     "dz": -3.68
+    },
+    "why": "the light Skyrim.esm:02D847 carries where the game places it"
+   },
+   "after": {
+    "base": "Dragonborn.esm:0336E8",
+    "pos": [
+     -132381.9,
+     151516.1,
+     414.79
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK049PLACE",
+     "dz": 17.1
+    },
+    "why": "the light Journey to Baan Malur.esp:005A89 carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T04:37:58Z",
+   "answers": "g15"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g15",
+   "text": "Light was below lantern",
+   "at": "2026-12-04T04:37:58Z",
+   "by": "owner"
+  }
+ ]
+}

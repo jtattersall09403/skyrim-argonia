@@ -24,7 +24,21 @@
     151350
    ],
    "why": "the major road from Reed-Sill Weir comes in past the gang-master's hut; the travel power and the map marker land here",
-   "landmark": "barge"
+   "landmark": "barge",
+   "route": [
+    [
+     -127806,
+     149777
+    ],
+    [
+     -129104,
+     150302
+    ],
+    [
+     -130402,
+     150826
+    ]
+   ]
   },
   {
    "id": "landing",
