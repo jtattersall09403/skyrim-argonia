@@ -25,23 +25,23 @@ banner is the Veesa-Teeleel's); the Unbound are secret and have no banner (Sesk 
 is sold to strangers (hostile camp), so no trade mark; bunting, tapestries and feathered baskets belong to a
 settled tribe or a festival. Bone already marks the camp at every scale (trophy pole, totem, shrine).
 
-**Walk 3 (2026-12-04), done.** Benches 2-5 recorded in walks.jsonl, plugin hash proven at each. Every row is seen
-or not-a-fault. Seen: F002, F007 (bench 2); F010, F011, F013 (bench 3); F012 1173 (the cliff swapped to the non-moss
-twin; dry gravel under the platform 1174), F001 1177/1179, F003 1181 (cell owner none at 22:00), F005 1176 (bench 5).
-Not faults: F004, F006 (source Cypress ramp kept, lead's ruling), F008 (SKSE door text), F009.
-Mossy rocks (2K9QJ, Y4RBE, LOOK022, GW05W, 6AXFW, LOOK021): bench 5 stills 1187-1195 show blotchy matte moss caps,
-no foam or shine, nothing that reads as water: no swap. Wildlife (1184): 11 of 12 loaded actors are world animals
-5000+ units out, none in the camp. Aggro: not in combat at 2600/1800/900, in combat at 400 (bench 3).
-Bench limit: no navmesh, so Jeeta-Sakka cannot leave the longhouse for her day patrol on the bench.
-**Walk 1 pass (2026-12-04).** Ledger F001-F006 answered: F004 not a fault (the cage's hinged front panel is its
-door, on the ground); F001-F003, F005, F006 cured (notes in walk-faults.jsonl). Tools fixed: hostile rows built as
-Skyrim's bandits; a hostile place's rooms unowned; names never from a template; look --stand ignores trees. Record:
-combat-foes 5; the pay chest no one's. Hand work: trophy pole a head on a pike, shrine an Argonian totem, fire a
-stone-ringed campfire, north rock slab removed, moss cliff sunk, banks by the cage rounded, a burner at the
-longhouse door, stair fern removed, draft bare run. Next: the re-walk retakes (faults retakes).
-**Walk 2 pass (2026-12-04, lead's cold read).** Fire set (LOOK008 hearth, LOOK009 light, LOOK025 embers, bare
-row) moved 1.8 m south to (-43700,127560), 3.4 m clear of the shrub tree's roots, ring all round; its warm-hands
-and sitting markers with it; guard-1 to (-43790,127560); path.04 rounds the fire camp's north side so the paths are
-one network; the landing cook pot moved onto its burner. Stair ferns: gone since walk 1 (FSXFS785 deleted, a plant
-ref, not paint). Moss cliff HDSGW1: the game draws solid rock (stills 699, 700): a studio drawing fault, no change.
-Creek-bank vertex (4,23) of cell -12,31 lifted to 30 (it dipped 5 under the water, a lone pit). draft check PASS.
+**Walks 1-3 (2026-12-04), done.** Every ledger row seen or not-a-fault (walk-faults.jsonl, walks.jsonl). Mossy rock
+caps read as moss, not water, in bench 5 stills 1187-1195. Bench limit: no navmesh, so the day patrol is not shown.
+**Pass 2026-12-04 evening (#118 items 28, 29; lead's adds).**
+- People: the record's 6 is 4 own + 2 quest people (guard-1, Sesk), as `populations` counts; the consistency rule
+  now counts them too (test). Hesseth and Vuxalt sit at the landing fire 20-23 (the arrival scene's speakers; scenes
+  check 0 faults); Mazh-Teel patrols 20-8, overlapping Jeeta-Sakka 20-21. Outdoors by day 2.9 (hostile camp, 3).
+- Cage (28): the only piece is the place's MetalCage01 (LOOK017PLACE); its hinged front panel with the chain is part
+  of the mesh (still 701). MN04 is not built, so no MetalCageDoor is in the game. Cage z 236 (was 156 at the owner's
+  look, 242 since 12-02): every corner leg in the ground. Quest rows (cage door, Sesk) lowered 6 with it. For the
+  quest lane: when MN04 builds its MetalCageDoor01, check it against the mesh's own panel.
+- Rocks (29): north rock and four bank rocks sunk; eight closed mossy boulders set into the creek bank, top at the
+  lip (LOOK028-035). Every north and bank rock's bottom rim at or under ground or water (measured by triangles).
+- Boat: the one boat (LOOK007PLACE, ALPABoat02) lies flat on the water; no upright boat here.
+**Stand list for the post-deploy stills** (item | spot | facing):
+- 28 cage | -45150,127636 | W; -45518,127250 | N; -45850,127950 | SE
+- 29 north rock | -45900,129100 (water) | E; -44300,129100 (camp) | W
+- 29 bank | -46400,128900 | E; -46700,128900 | E; -47000,128300 | NE; -46950,127000 | NE
+- 29 south bank | -44900,123500 | NE; -44950,124924 | SW
+- scene | -44137,125685 landing fire, hour 21 | Hesseth and Vuxalt there
+- boat | -46868,127456 | from above
