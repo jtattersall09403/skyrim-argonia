@@ -344,3 +344,4 @@
 {"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796353851.21, "end": 1796353877.52, "secs": 26.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796351013", "args": "check jal-veesa --no-build", "counts": {}}
 {"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796353881.22, "end": 1796353905.58, "secs": 24.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796351013", "args": "check jal-veesa --no-build", "counts": {}}
 {"t": "phase", "at": 1796353917.55, "name": "waiting on lead", "note": "", "pass": "p1796351013"}
+{"t": "pass", "at": 1796353943.64, "edge": "end", "what": "walk 1 follow-up: cure the place's red checks (stock robe, R34, R32, R29, north road path, streets) and land", "pass": "p1796351013"}
