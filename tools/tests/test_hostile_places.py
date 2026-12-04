@@ -27,4 +27,4 @@ def test_the_guards_of_a_hostile_built_place_are_aggressive():
 
 def test_the_build_carries_aggression_to_the_record():
     assert '"aggression": p["aggression"]' in (REPO / "tools/places/people.py").read_text()
-    assert "Aggression.Aggressive" in (REPO / "tools/ArgoniaPlaces/Build/People.cs").read_text()
+    assert "Aggression.VeryAggressive" in (REPO / "tools/ArgoniaPlaces/Build/People.cs").read_text()   # as Skyrim's bandits
