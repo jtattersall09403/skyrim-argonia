@@ -112,6 +112,22 @@ def command(src: list[float], has_z: bool, dst: list[float], third: bool = False
                      f"view={'third' if third else 'first'}"])
 
 
+LAST = Path.home() / ".argonia" / "state" / "look-last-refusal"
+
+
+def repeated(reason: str | None, last: Path | None = None) -> bool:
+    """Whether this look's refusal repeats the last look's (the reason up to its brackets); a settled look clears it."""
+    last = last or LAST
+    key = (reason or "").split("(")[0].strip()
+    prev = last.read_text().strip() if last.exists() else ""
+    if key:
+        last.parent.mkdir(parents=True, exist_ok=True)
+        last.write_text(key)
+    else:
+        last.unlink(missing_ok=True)
+    return bool(key) and key == prev
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m tools.ingame.look", description=__doc__.split("\n\n")[0])
     ap.add_argument("place")
@@ -151,9 +167,14 @@ def main(argv: list[str]) -> int:
     side = json.loads(still.with_suffix(".json").read_text())
     print(still)
     if side.get("refused"):
+        if repeated(side["refused"]):
+            print(f"look STOPPED: refused twice running for the same reason ({side['refused']}): the game is stuck; "
+                  f"stop the walk and mend the game (bench relaunch) before another still", file=sys.stderr)
+            return 5
         print(f"look refused: {side['refused']}. Choose another spot (a step out from under an eave, off a wall) "
               f"and look again; the still is kept for the record.", file=sys.stderr)
         return 4
+    repeated(None)
     return 0
 
 

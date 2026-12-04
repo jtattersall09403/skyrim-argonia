@@ -55,6 +55,18 @@ def test_from_stand_refuses_when_the_studio_has_none(monkeypatch, capsys):
     assert "half the subject" in capsys.readouterr().err
 
 
+def test_a_refusal_twice_running_stops_the_walk(tmp_path):
+    """Reed-Sill 823-825: three stills of a frozen test cell behind an open console, each refused the same way and the
+    walk went on; the second same refusal stops it, a settled look in between clears it."""
+    last = tmp_path / "last"
+    why = "the game did not settle after the move; a menu or the console was open"
+    assert not look.repeated(why, last)
+    assert look.repeated(why + " (again)", last)
+    look.repeated(None, last)
+    assert not look.repeated(why, last)
+    assert not look.repeated("the camera is inside something", last)
+
+
 def test_a_look_is_taken_at_midday_unless_asked():
     import subprocess
     import sys
