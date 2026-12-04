@@ -8,8 +8,9 @@
 3. the tests beside the changed code: for a changed tools/x/y.py or tooling/y.py, the test files named after it
    (test_*y*.py under tools/tests and tooling/tests) and every changed test file; at most MAX_TESTS files, never the
    studio's browser tests;
-4. each changed place's own draft check without a build (`python -m tools.places draft check <id> --no-build`);
-5. every changed JSON, JSONL and YAML file parses.
+4. our SKSE plugin's C++ tests when skse/ changed (bash skse/check.sh, seconds);
+5. each changed place's own draft check without a build (`python -m tools.places draft check <id> --no-build`);
+6. every changed JSON, JSONL and YAML file parses.
 Nothing else: page state, cross-place consistency, the story stages and every built check are the deploy check's
 (`make check-all WHY=deploy`; docs/design/gate.md). Each step's red line says what to run.
 """
@@ -113,6 +114,8 @@ def main(argv=None) -> int:
     if ok and tests:
         ok = step(f"tests ({len(tests)} files)", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *tests],
                   f"{_py()} -m pytest -q {' '.join(tests)}")
+    if ok and any(p.startswith("skse/") for p in paths):
+        ok = step("skse", ["bash", "skse/check.sh"], "bash skse/check.sh, and fix the C++ test it names")
     for pid in places_of(paths) if ok else []:
         ok = step(f"draft check {pid}", [_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"],
                   f"python -m tools.places draft check {pid} --no-build, and fix what it names") and ok

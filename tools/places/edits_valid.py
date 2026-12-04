@@ -6,7 +6,7 @@ A save (`edits/<save_id>.json`) parses and passes the studio's schema check (too
 place_id, ops, notes); a notes file (`edits/notes.jsonl`) is one JSON object a line with an id and its text; the lessons ledger
 (`edits/lessons-taken.jsonl`) one a line with the key of the edit it taught. Nothing
 else reads these files into a build or a check (the draft's and the build's identity leave edits/ out), so this is
-all a save's commit needs (tooling/gate_map.toml, the `only` rule).
+all a save's commit needs.
 """
 from __future__ import annotations
 

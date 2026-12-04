@@ -4,7 +4,7 @@ import shutil
 from pathlib import Path
 
 from tools.questform import proven
-from tools.questform.provingground import stations, tally
+from tools.questform.provingground import stations
 
 FORMS = Path(__file__).resolve().parents[1] / "questform/provingground/forms"
 
@@ -65,14 +65,6 @@ def test_main_refuses_only_when_strict(tmp_path, monkeypatch):
     assert proven.main([str(FORMS / "pg03.json")]) == 0
     p.write_text(json.dumps({"strict": True, "shapes": {}}))
     assert proven.main([str(FORMS / "pg03.json")]) == 1
-
-
-def test_every_tallied_shape_has_a_station_and_the_files_are_current():
-    assert stations.faults() == []
-    assert tally.main(["--check"]) == 0
-    for st in stations.STATIONS:
-        for f in stations.build(st):
-            assert json.loads((FORMS / f"{f.sid}.json").read_text()) == f.form, f"{f.sid}: run stations write"
 
 
 def test_the_site_check_finds_a_margin_cell_and_a_near_place(tmp_path):

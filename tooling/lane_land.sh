@@ -7,10 +7,8 @@
 #   1. tooling/land_ready.sh: a dirty tree, a conflict or a ruff fault refuses before any long step, with the one
 #      thing to run; merge commits are squashed, generated files and stale built checks cured in the lane
 #   2. rebase the lane's branch on origin/main (a conflict stops here, the rebase undone: resolve it in the lane)
-#   3. the gate in the lane's worktree (`make check GATE_BASE=origin/main`, scoped to what the
-#      branch changed; LANE_GATE overrides the command); red refuses. Skipped when a green run of this very tree and
-#      scope is stamped (`tooling/gate.py green`: the rebased tree's content, its base and the built outputs the
-#      stages read, keyed as the gate keys a green run); anything else runs it
+#   3. the landing gate in the lane's worktree (`make land GATE_BASE=origin/main`: tooling/land_gate.py, under two
+#      minutes; LANE_GATE overrides the command); red refuses
 #   4. push to origin/main (main moved meanwhile: back to 2, up to three times); then the lane's own current built
 #      place outputs move into the main tree's out/ (python -m tools.places.publish)
 #   5. level the main tree (tooling/level_main.sh --auto): stale leftovers cleared, real work and the owner's edits kept,

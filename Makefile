@@ -1,7 +1,6 @@
-# The gate. `make check` runs only the checks the change can reach (tooling/gate.py, its map tooling/gate_map.toml):
-# the working tree against HEAD, or GATE_BASE=origin/main for a lane's branch, or GATE_PATHS="a b" for given paths.
-# `make check-all WHY=deploy|phase-close` runs every stage and every test, only for those two occasions; without
-# one of them it, and `make unit`, refuse (a landing runs `make check GATE_BASE=origin/main`).
+# Two gates (docs/design/gate.md). `make land` (and `make check`, the same) is the landing gate: under two minutes,
+# what protects main (tooling/land_gate.py). `make check-all WHY=deploy|phase-close` is the deploy check: what
+# guards a deploy from harm a player or the owner would meet (tooling/deploy_check.py).
 PY := $(firstword $(wildcard $(HOME)/.argonia/venv/bin/python) python3)
 RUFF := $(firstword $(wildcard $(HOME)/.argonia/venv/bin/ruff) $(shell command -v ruff) python3 -m ruff)
 
@@ -11,14 +10,13 @@ RUFF := $(firstword $(wildcard $(HOME)/.argonia/venv/bin/ruff) $(shell command -
 land:
 	@$(PY) tooling/land_gate.py $(if $(GATE_BASE),--base $(GATE_BASE)) $(GATE_PATHS)
 
-check:
-	@GATE_PY=$(PY) $(PY) tooling/gate.py run $(if $(GATE_BASE),--base $(GATE_BASE)) $(GATE_PATHS)
+check: land
 
 full-why:
-	@case "$(WHY)" in deploy|phase-close) ;; *) echo "make: refused: a full run is only for a deploy or a phase's close (WHY=deploy or WHY=phase-close); a landing runs \`make check GATE_BASE=origin/main\`, which picks what the change reaches" >&2; exit 2 ;; esac
+	@case "$(WHY)" in deploy|phase-close) ;; *) echo "make: refused: a full run is only for a deploy or a phase's close (WHY=deploy or WHY=phase-close); a landing runs \`make land GATE_BASE=origin/main\`" >&2; exit 2 ;; esac
 
-check-all: full-why guard lint unit adaptation questtext questform reach storyexplorer atlas consistency editsvalid
-	@echo "CHECK GREEN (all)"
+check-all: full-why
+	@$(PY) tooling/deploy_check.py
 
 guard:
 	@python3 tooling/guards/no_assets.py --tree

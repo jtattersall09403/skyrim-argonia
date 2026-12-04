@@ -79,7 +79,7 @@ level_after() {
   local lm; lm="$(git rev-parse --show-toplevel)/tooling/level_main.sh"
   if [ -x "$lm" ]; then "$lm" --auto --quiet || true; fi
 }
-# The scoped gate on the staged paths (tooling/gate.py: only the checks they can reach); LANE_GATE overrides it.
+# The landing gate on the staged paths (tooling/land_gate.py); LANE_GATE overrides it.
 staged=$(git diff --cached --name-only -- "${paths[@]}" | tr '\n' ' ')
 ${LANE_GATE:-make -s land GATE_PATHS="$staged"} || die "refused: the gate is red (staged, not committed)"
 git commit -q -m "$msg" -m "Co-Authored-By: $COAUTHOR" -- "${paths[@]}" || die "commit failed"

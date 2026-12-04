@@ -64,16 +64,3 @@ def test_no_em_dashes_in_what_the_generator_writes(made):
     out, _ = made
     for fp in [*out.glob("*.md"), *(out / "regions").glob("*.md")]:
         assert "—" not in fp.read_text(), fp.name
-
-
-def test_the_committed_digest_is_current(made):
-    out, _ = made
-    if not (COMMITTED / "index.md").exists():
-        pytest.skip("no committed digest")
-    for fp in [*out.glob("*.md"), *(out / "regions").glob("*.md")]:
-        rel = fp.relative_to(out)
-        want = fp.read_text()
-        have = (COMMITTED / rel).read_text()
-        if rel.name == "index.md":       # the date and the revision move with every regeneration
-            want, have = (re.sub(r"Made \S+ from database revision `\w+`", "", t) for t in (want, have))
-        assert have == want, f"{rel} is stale: rerun python3 -m tools.newworld.story_digest"

@@ -1,6 +1,5 @@
 """Danger: the cell rules, each place's disposition, strength, reach and reward, and the wealth derived from them
 (tools/newworld/danger.py, place_danger.py, wealth.py; docs/design/danger.md)."""
-import json
 from types import SimpleNamespace as NS
 
 import pytest
@@ -18,13 +17,6 @@ def world():
 
 def test_the_built_world_keeps_the_invariants(world):
     assert pd.problems(world) == []
-
-
-def test_place_wealth_is_derived_from_the_current_reward_bands(world):
-    on_file = {r["id"]: {k: v for k, v in r.items() if k != "owner"}
-               for r in json.loads(wealth.WEALTH.read_text())["places"]}
-    stale = [r["id"] for r in wealth.derive(world) if on_file.get(r["id"]) != r]
-    assert stale == [], f"rerun python3 -m tools.newworld.wealth derive: {stale[:5]}"
 
 
 @pytest.mark.parametrize("disp, danger_tier, wealth_tier, want", [
