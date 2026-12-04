@@ -8,6 +8,8 @@
     python3 -m tools.ingame.faults state <place> <id> reopen --still N --what "..."
 python3 -m tools.ingame.faults reopen <place> <id> --ruling "<the owner's or the lead's words>"   (no still)
     python3 -m tools.ingame.faults state <place> <id> not-a-fault --why "..."
+    python3 -m tools.ingame.faults more <place> <id> --at x,y[,z]@heading[,pitch][,hour] --at ... [--cell C]
+                                     (further planned stands for a row: depth wants two directions; z given in a room)
     python3 -m tools.ingame.faults stand <place> --what "..." --owner-item 118.28 --note "<the cure that landed>"
                                      --at x,y[,z]@heading[,pitch][,hour] --at ...   (a cure of an owner item with no still yet:
                                      a cured row whose stands are planned, each a retake spot; z read from the ground)
@@ -545,12 +547,33 @@ def stand(place: str, what: str, item: str, note: str, ats: list[str], places: P
     return row
 
 
+def more(place: str, fid: str, ats: list[str], cell: str | None = None, places: Path = PLACES, ground=None) -> dict:
+    """Further planned stands for a row already in the ledger (a thing with depth judged from two directions or more,
+    a person at their hour), kept in its `also` as `stand` keeps them; in a room with `cell` (z then given)."""
+    if not ats:
+        raise SystemExit("faults: more needs at least one --at")
+    rows = read(place, places)
+    row = next((r for r in rows if r["id"] == fid), None)
+    if row is None:
+        raise SystemExit(f"faults: no row {fid} in {place}")
+    for a in ats:
+        sp = parse_at(a, None if cell else ground)
+        if cell:
+            sp.update(cell=cell, worldspace="")
+        row.setdefault("also", []).append({"still": None, "name": None, "spot": sp})
+    write(place, rows, places)
+    return row
+
+
+RETAKEN = ("open", "reopened", "cured")   # every row not yet seen fixed nor ruled no fault
+
+
 def retakes(place: str, places: Path = PLACES) -> list[str]:
-    """Every cured row's spot as the hand.sh calls that stand there and take one still: outside in walking order;
+    """Every open, reopened or cured row's stands as the hand.sh calls that stand there and take one still: outside in walking order;
     then each room by its cell (a coc to it once), its spots in walking order."""
     rows = []
     for r in read(place, places):
-        if r["state"] == "cured" and (r.get("spot") or {}).get("pos"):
+        if r["state"] in RETAKEN and (r.get("spot") or {}).get("pos"):
             rows.append(r)
             # each further stand the row was judged from is retaken too: a cure is seen only when no angle shows it
             rows += [{**r, "id": f"{r['id']}-{chr(98 + i)}", "spot": e["spot"]} for i, e in enumerate(r.get("also") or [])
@@ -614,6 +637,9 @@ def main(argv: list[str]) -> int:
     s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
     ro = sub.add_parser("reopen", help="open a row again on a ruling, with no still")
     ro.add_argument("place"); ro.add_argument("id"); ro.add_argument("--ruling", required=True)
+    mo = sub.add_parser("more", help="further planned stands for a row already in the ledger")
+    mo.add_argument("place"); mo.add_argument("id"); mo.add_argument("--at", action="append", required=True)
+    mo.add_argument("--cell", help="a room's cell (each --at then gives z)")
     st = sub.add_parser("stand", help="a cured row for an owner item, its stands planned (no still yet)")
     st.add_argument("place"); st.add_argument("--what", required=True); st.add_argument("--owner-item", required=True)
     st.add_argument("--note", required=True, help="the cure that landed"); st.add_argument("--at", action="append", required=True)
@@ -646,6 +672,9 @@ def main(argv: list[str]) -> int:
     elif o.verb == "reopen":
         row = reopen_by_ruling(o.place, o.id, o.ruling)
         print(f"{row['id']} {row['state']}")
+    elif o.verb == "more":
+        row = more(o.place, o.id, o.at, o.cell, ground=None if o.cell else place_ground(o.place))
+        print(f"{row['id']} {1 + len(row['also'])} stands")
     elif o.verb == "stand":
         row = stand(o.place, o.what, o.owner_item, o.note, o.at, ground=place_ground(o.place))
         print(f"{row['id']} cured, {1 + len(row['also'])} stands")

@@ -356,3 +356,19 @@ def test_a_stand_row_for_an_owner_item_is_cured_and_retaken_from_every_planned_s
     assert sum("hour=12" in ln for ln in lines) == 2
     with pytest.raises(SystemExit):
         F.parse_at("1,2,3")                                  # no heading
+
+
+def test_more_stands_for_a_row_and_open_rows_are_retaken(env):
+    places, stills = env
+    F.add("town", 1, "a crate twice", places=places, stills=stills, **O)         # open: retaken too
+    F.add("town", 2, "ruled fine", places=places, stills=stills, **O)
+    F.move("town", "F002", "not-a-fault", "the tent's own poles", places=places, stills=stills)
+    with pytest.raises(SystemExit):
+        F.more("town", "F001", [], places=places)
+    F.more("town", "F001", ["200,0@270,5", "0,200@180,5,18"], places=places, ground=lambda x, y: 7.0)
+    F.more("town", "F001", ["1,2,3@90"], cell="ANP_Hut 1B000001", places=places)
+    lines = F.retakes("town", places)
+    ids = sorted(ln.split()[1] for ln in lines if "retake-" in ln)
+    assert ids == ["retake-town-F001", "retake-town-F001-b", "retake-town-F001-c", "retake-town-F001-d"]
+    assert "|hour=18'" in next(ln for ln in lines if "F001-c" in ln) and "coc ANP_Hut" in "".join(lines)
+    assert "pos=200.0,0.0,167.0" in next(ln for ln in lines if "F001-b" in ln)
