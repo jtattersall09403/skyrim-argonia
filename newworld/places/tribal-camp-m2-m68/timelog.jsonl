@@ -646,3 +646,6 @@
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "build", "sub": "", "kind": "building", "start": 1796394209.14, "end": 1796394241.79, "secs": 32.7, "rc": 0, "queue": 0.0, "depth": 1, "job": "", "pass": "p1796393906", "args": "tribal-camp-m2-m68 --keep-going --places-dir /home/ubuntu/skyrim-argonia/.claude/worktrees/karshnaal-walk3/newworld/places --out /home/ubuntu/skyrim-argonia/.cl", "counts": {"refs": 1144, "dotnet_s": 16}}
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "draft", "sub": "", "kind": "editing", "start": 1796394192.22, "end": 1796394274.96, "secs": 82.7, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796393906", "args": "check tribal-camp-m2-m68", "counts": {}}
 {"t": "pass", "at": 1796394282.28, "edge": "end", "what": "land: merge main and populations-karsh, land_ready, land_queue", "pass": "p1796393906"}
+{"t": "pass", "at": 1796395241.74, "edge": "start", "what": "bench 5: see F012 F001 F003 F005, moved stands, mossy rocks, wildlife", "id": "p1796395241", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/karshnaal-bench5", "branch": "lane/karshnaal-bench5"}
+{"t": "phase", "at": 1796395948.0, "name": "bench 5", "note": "", "pass": "p1796395241"}
+{"t": "phase", "at": 1796397116.39, "name": "land", "note": "", "pass": "p1796395241"}
