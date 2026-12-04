@@ -58,7 +58,7 @@ def test_a_room_whose_only_door_is_added_is_paired_both_ways(bundle):
     assert outer["door"]["to_rot"] == [0.0, 0.0, round(math.pi / 2, 5)]   # facing into the room
     assert outer["door"]["to_pos"] == [128.0, 0.0, 96.0] and outer["door"]["arrival"] == [1000.0, 1850.0, 10.0]
     assert inner["door"] == {"to_space": "exterior", "to_ref": "p.out", "to_pos": [1000.0, 1850.0, 10.0],
-                             "to_rot": [0.0, 0.0, 0.0], "flags": "0"}
+                             "to_rot": [0.0, 0.0, 3.14159], "flags": "0"}   # facing the yard, away from the door
     assert inner["kind"] == "door" and "persistent" in inner["flags"] and "persistent" in outer["flags"]
 
 
