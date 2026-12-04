@@ -182,6 +182,22 @@
      "DushnikhYalLonghouse/Skyrim.esm:0EBA3C"
     ],
     "why": "a sack in the longhouse's carried cellar, scaled small as Dushnikh Yal's own cellar lays it among the barrels; the source's piece at the source's scale, looked at in the cellar (2026-12-03)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "tribal-camp-m2-m68.LOOK030PLACE",
+     "tribal-camp-m2-m68.LOOK033PLACE"
+    ],
+    "why": "Two closed mossy boulders of the creek bank are set into each other so the bank reads as one rock mass with no gap between them, as Skyrim's own rock clusters overlap; seen from the water at eye level (west) they read as one bank."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "tribal-camp-m2-m68.LOOK022PLACE",
+     "tribal-camp-m2-m68.Y4RBE8EGEQXYWJ8AVEYS6YZDNG"
+    ],
+    "why": "The north rock was sunk to bury its hollow rim, so the mossy boulder at its south foot now sits in its flank, as boulders lie against a cliff's foot in Skyrim's own clusters; from the camp at eye level it reads as one outcrop."
    }
   ],
   "fit_tilt_kept": [
@@ -364,6 +380,7 @@
   "agent-20261204T113119",
   "agent-20261204T195843",
   "agent-20261204T201340",
-  "agent-20261204T201658"
+  "agent-20261204T201658",
+  "agent-20261204T203143"
  ]
 }

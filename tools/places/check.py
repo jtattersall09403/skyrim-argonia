@@ -1282,7 +1282,7 @@ def _twin_joined(joined: set, a, b) -> bool:
 
 def _across(idx: NavIndex, n, mid, a=None, b=None) -> bool:
     """A neighbour's navmesh meets this open seam edge: one of its own edges lies on the same cell line over a
-    stretch of ours at a like height (the world's seam audit, tools/navmesh/province.seam_audit: a neighbour that
+    stretch of ours at a like height at both ends of the stretch (the world's seam audit, tools/navmesh/province.seam_audit: a neighbour that
     only touches the line at a corner, or none, is where walkable ground ends at the seam, a boundary)."""
     from tools.navmesh import params
     if a is None:
@@ -1300,9 +1300,13 @@ def _across(idx: NavIndex, n, mid, a=None, b=None) -> bool:
             if o is n or E is None:
                 continue
             s0, s1 = np.maximum(lo, E[:, 0]), np.minimum(hi, E[:, 1])
-            m = (s0 + s1) / 2
-            ours = zat(float(a[1 - ax]), float(a[2]), float(b[1 - ax]), float(b[2]), m)
-            if ((s1 - s0 >= 1) & (np.abs(ours - zat(E[:, 2], E[:, 3], E[:, 4], E[:, 5], m)) <= params.SEAM_DZ)).any():
+            # the same surface: within SEAM_DZ at both ends of the shared stretch, as the stitch links a pair (a
+            # slope on one side against a level top on the other, meeting at one end only, is a crease: a boundary)
+            meet = s1 - s0 >= 1
+            for m in (s0, s1):
+                ours = zat(float(a[1 - ax]), float(a[2]), float(b[1 - ax]), float(b[2]), m)
+                meet &= np.abs(ours - zat(E[:, 2], E[:, 3], E[:, 4], E[:, 5], m)) <= params.SEAM_DZ
+            if meet.any():
                 return True
     return False
 

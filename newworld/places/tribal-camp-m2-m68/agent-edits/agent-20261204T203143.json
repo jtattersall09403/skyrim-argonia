@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261204T203143",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Sesk's cage door hung in the cage's doorway (lead's ruling, #118 item 28)",
+ "at": "2026-12-04T20:31:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK036PLACE",
+    "base": "Skyrim.esm:10AA96",
+    "kind": "door",
+    "pos": [
+     -45518.0,
+     127636.0,
+     236.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Sesk's cage door: Skyrim's MetalCageDoor01 hung in MetalCage01's doorway at the cage's own origin and turn, as Bethesda pairs them; the quest's thing.mn04.cage (owner #118 item 28, lead's ruling)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T20:31:43Z"
+  }
+ ]
+}

@@ -650,6 +650,15 @@ def test_a_seam_with_a_step_or_only_a_corner_across_is_a_boundary():
     assert not any("open seam edge" in f for f in C.check_navmesh(seam_pair(4096, 800)))  # touches the line at a corner
 
 
+def test_a_slope_meeting_a_level_top_at_one_end_only_is_a_crease_not_an_open_seam():
+    c = seam_pair(0, 800)
+    w = c["navs"][k(0x602, W)]
+    v = np.asarray(w.verts, np.float32)
+    v[(np.abs(v[:, 0] - 4096) < 1) & (v[:, 1] > 2000), 2] = 900   # the neighbour's seam rises 100 along the line
+    w.verts = v
+    assert not any("open seam edge" in f for f in C.check_navmesh(c))
+
+
 def test_a_patrol_marker_off_the_mesh_or_on_another_island_fails_people():
     c = patrol_ctx()
     c["dump"]["refs"][-1]["pos"] = [3900.0, 3900.0, 800.0]  # the second marker: 400 units past the mesh's edge
