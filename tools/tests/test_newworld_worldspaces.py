@@ -231,3 +231,14 @@ def test_the_place_deploy_holds_its_plugins_to_their_borders():
     i = s.index("nwborders check")
     assert '"$esm" "$esp"' in s and "ArgoniaProvingGround.esp" in s
     assert i < s.index('stream_raw') and "exit 1" in s[i:i + 300]
+
+
+def test_others_same_lets_a_regions_areas_alone_differ():
+    from tools.argonia_world.esm import Record
+    from tools.newworld.worldspaces import _kept
+    a = Record("REGN", 0, 1, [("EDID", b"r\0"), ("RPLI", b"\0"), ("RPLD", b"1"), ("RDAT", b"m")])
+    b = Record("REGN", 0, 1, [("EDID", b"r\0"), ("RPLI", b"\0"), ("RPLD", b"2"), ("RPLD", b"3"), ("RDAT", b"m")])
+    assert _kept(a) == _kept(b)
+    assert _kept(Record("REGN", 0, 1, [("EDID", b"r\0"), ("RDAT", b"x")])) != _kept(a)
+    w = Record("WEAP", 0, 2, [("RPLD", b"1")])
+    assert _kept(w) != _kept(Record("WEAP", 0, 2, [("RPLD", b"2")]))

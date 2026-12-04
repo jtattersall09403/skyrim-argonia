@@ -218,10 +218,19 @@ def of_place(plan: dict, place_id: str) -> str | None:
 WORLD_SIGS = {"WRLD", "CELL", "REFR", "ACHR", "PGRE", "PHZD", "LAND", "NAVM", "NAVI"}
 
 
+AREA_SIGS = {"RPLI", "RPLD"}   # a region's areas: the step draws each region again on the cells it keeps (RegionAreas.cs)
+
+
+def _kept(r) -> list:
+    """A record's subrecords the step must leave as they were: all of them, but a region's areas."""
+    return [x for x in r.subs if r.sig != "REGN" or x[0] not in AREA_SIGS]
+
+
 def others_same(before: Path, after: Path) -> list[str]:
     """Every record of the file before the worldspaces step that is not of a world (its cells, references, land,
     navmesh), byte for byte the same subrecords after it; and after it, no other record but the regions the step adds
-    (the isles' region copies in the region block and the borders in the worldspaces' range)."""
+    (the isles' region copies in the region block and the borders in the worldspaces' range). A region's areas
+    (RPLI, RPLD) are drawn again on its cells by the step, so they alone may differ."""
     from tools.argonia_world import esm
 
     def top_sigs(path: Path) -> set[str]:   # the file's top groups, read by their headers alone (the world's skipped)
@@ -236,7 +245,7 @@ def others_same(before: Path, after: Path) -> list[str]:
 
     a = {r.formid: r for r in esm.Plugin.read(before, top_sigs(before)).records()}
     b = {r.formid: r for r in esm.Plugin.read(after, top_sigs(after)).records()}
-    out = [f"{fid:08X} {r.sig} {r.edid}: subrecords differ" for fid, r in a.items() if fid in b and b[fid].subs != r.subs]
+    out = [f"{fid:08X} {r.sig} {r.edid}: subrecords differ" for fid, r in a.items() if fid in b and _kept(b[fid]) != _kept(r)]
     out += [f"{fid:08X} {r.sig} {r.edid}: gone" for fid, r in a.items() if fid not in b]
     out += [f"{fid:08X} {r.sig} {r.edid}: added, and not a region" for fid, r in b.items() if fid not in a and r.sig != "REGN"]
     return out
