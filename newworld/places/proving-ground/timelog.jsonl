@@ -503,3 +503,5 @@
 {"t": "pass", "at": 1796392128.17, "edge": "end", "what": "bench from the tree, prove the plugin, retake every row, wildlife, door, cure", "pass": "p1796384511"}
 {"t": "pass", "at": 1796400837.45, "edge": "start", "what": "reopen LOD and door-text rows", "id": "p1796400837", "tree": "/home/ubuntu/wt-pg9", "branch": "lane/pg-reopen"}
 {"t": "pass", "at": 1796400837.63, "edge": "end", "what": "reopen LOD and door-text rows", "pass": "p1796400837"}
+{"t": "pass", "at": 1796400898.23, "edge": "start", "what": "reopen rows (stills)", "id": "p1796400898", "tree": "/home/ubuntu/wt-pg9", "branch": "lane/pg-reopen"}
+{"t": "pass", "at": 1796400898.4, "edge": "end", "what": "reopen rows (stills)", "pass": "p1796400898"}
