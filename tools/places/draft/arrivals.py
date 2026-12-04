@@ -60,8 +60,9 @@ def faults(rows: dict[str, dict]) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    from tools.places import variant
     from tools.places.draft import io
-    places = argv or sorted(p.name for p in io.PLACES.iterdir() if (p / "place.json").exists() and "@" not in p.name)
+    places = argv or variant.game_places(io.PLACES)
     for pid in places:
         bad = faults(rows_of(io.PLACES / pid))
         outside = sum(1 for b in bad if "out of exterior" in b)
