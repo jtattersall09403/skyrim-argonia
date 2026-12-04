@@ -155,9 +155,12 @@ def test_mains_stale_check_of_a_place_the_lane_did_not_touch_is_mains_to_owe(tmp
     g(main, "worktree", "add", "-q", "-b", "lane", str(wt))
     out = outlink.ensure(wt)
     assert handover.main_owes(wt, out, "p", base="main")              # untouched by the lane: main's to owe
+    (main / "newworld/places/p/place.json").write_text('{"main": 1}')
+    g(main, "commit", "-qam", "a place landing moves main on")
+    assert handover.main_owes(wt, out, "p", base="main")              # still main's, though the lane is behind
     (wt / "newworld/places/p/place.json").write_text('{"x": 1}')
+    g(wt, "commit", "-qam", "the lane edits the place")
     assert not handover.main_owes(wt, out, "p", base="main")          # the lane changed it: its own to build
-    (wt / "newworld/places/p/place.json").write_text("{}")
     (out / "places/shards/p").mkdir(parents=True)
     (out / "places/shards/p/check.json").write_text("{}")
     assert not handover.main_owes(wt, out, "p", base="main")          # the lane built it: judged as its own

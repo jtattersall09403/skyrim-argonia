@@ -116,7 +116,7 @@ def code_only_stale(report: dict | None, root: Path, out: Path, pid: str) -> boo
 
 
 def main_owes(root: Path, out: Path, pid: str, base: str = "origin/main") -> bool:
-    """True in a lane's worktree that has not built the place and holds its files exactly as `base` does: the main
+    """True in a lane's worktree that has not built the place and has not changed its files since it forked from `base`: the main
     tree's check of it is stale because main moved (a place landing whose built check has not reached main's out/
     yet), not because of this lane. The check is owed by main, never this lane's failure; main's own gate judges it."""
     import subprocess
@@ -125,7 +125,9 @@ def main_owes(root: Path, out: Path, pid: str, base: str = "origin/main") -> boo
         return False
     rel = f"newworld/places/{pid}"
     git = ["git", "-C", str(root)]
-    same = subprocess.run([*git, "diff", "--quiet", base, "--", rel], capture_output=True).returncode == 0
+    fork = subprocess.run([*git, "merge-base", base, "HEAD"], capture_output=True, text=True).stdout.strip()
+    # the lane's own commits leave the place as it was where the lane forked (main may have moved on since)
+    same = bool(fork) and subprocess.run([*git, "diff", "--quiet", fork, "HEAD", "--", rel], capture_output=True).returncode == 0
     clean = not subprocess.run([*git, "status", "--porcelain", "--", rel], capture_output=True, text=True).stdout.strip()
     return same and clean
 
