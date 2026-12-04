@@ -1,0 +1,223 @@
+{
+ "save_id": "agent-20261204T012428",
+ "place_id": "helstrom",
+ "name": "settled: HR37WeaversHall",
+ "at": "2026-12-04T01:24:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.RPHR37001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7173.5,
+     -5337.5,
+     5681
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7173.5,
+     -5337.5,
+     5672.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.RPHR37002",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7264.0,
+     -5264.1,
+     5681
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.61799
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7264.0,
+     -5264.1,
+     5672.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.61799
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.RPHR37004",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7098.2,
+     -5427.2,
+     5684
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7098.2,
+     -5427.2,
+     5676.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.RPHR37007",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7088.2,
+     -5460.8,
+     5715
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7088.2,
+     -5460.8,
+     5708.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.SC864D4C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7018.0776,
+     -5476.011,
+     5696.529
+    ],
+    "rot": [
+     0,
+     0,
+     0.9
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7018.078,
+     -5476.011,
+     5683.979
+    ],
+    "rot": [
+     0,
+     0,
+     0.9
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:28Z"
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261204T012403",
+ "place_id": "helstrom",
+ "name": "settled: HR14SapHouse",
+ "at": "2026-12-04T01:24:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR14SapHouse",
+   "id": "helstrom.RPHR14002",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7262.0,
+     -4010.0,
+     5728.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7270.0,
+     -4010.0,
+     5728.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR14SapHouse",
+   "id": "helstrom.RPHR14005",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7330.0,
+     -4225.0,
+     5755.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7330.0,
+     -4225.0,
+     5755.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR14SapHouse",
+   "id": "helstrom.RPHR14007",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7325.0,
+     -4248.0,
+     5786.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7325.0,
+     -4248.0,
+     5784.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:03Z"
+  }
+ ]
+}
