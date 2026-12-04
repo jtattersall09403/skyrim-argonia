@@ -54,16 +54,29 @@ the estimate of time left comes down per hour that passes. If the drift continue
 
     remaining = E_now / (1 - k)
 
-The prior on k is N(0.33, 0.3²): the reference class of project forecasts (the planning fallacy: Buehler, Griffin and
-Ross 1994; Flyvbjerg 2006) finishes in about one and a half times the forecast, and 1 - 1/1.5 = 0.33. With one estimate
-the prior rules; each new estimate moves k towards what the sequence shows. The headline range draws 20,000 pairs
+The prior on k is N(0.33, 1.0²): the reference class of project forecasts (the planning fallacy: Buehler, Griffin and
+Ross 1994; Flyvbjerg 2006) finishes in about one and a half times the forecast, and 1 - 1/1.5 = 0.33. It is weak on
+purpose: with one estimate the prior rules, but a few hours of estimates outweigh it, so a record whose estimate rises
+is read as rising, never pulled back to "slipping". The headline range draws 20,000 pairs
 of k from its posterior and E_now from a log-normal fitted to B's low and high (as its 5% and 95%), and reports the 5th,
 25th, 50th, 75th and 95th percentiles of E/(1 - k); draws with k at 0.95 or above have no finite end and are reported
-as that chance. Confidence in words: high when b is 0.75 or more, medium from 0.4, low below.
+as that chance. Confidence in words: high when b is 0.75 or more, medium from 0.4, low below. When k is 1 or more
+there is no finish at the rate so far: the headline says so in those words ("work is being found faster than it is
+done") with the chance of no end, and shows no finish date.
+
+The estimates chart is labelled from its dots alone, never from the fit: the change from the first estimate made or
+worked out later to the last, against the hours between them ("The estimate has risen 16 h in 15.5 h; on track it
+would have fallen 15.5 h"). Each step from one estimate to the next is split into three parts that add up to its
+change: the hours that passed (an honest estimate falls by them), new work found (the pieces of work added since,
+owner items and fault rows by how they arose, each costed at the earlier estimate's hours per piece left) and slip
+(the rest: the same work costing more than it was estimated to). The chart draws the new work and the slip of each
+step as bars, and a line under it totals them; each history row records the pieces of work it saw (`units`).
 
 The tests (`tooling/tests/test_projection.py`) check that an honest sequence keeps its estimate with high confidence,
 that a stuck one gets low confidence and a large chance of no end, that a slipping one is worse than a stuck one, and
-that a sequence coming down at half the rate about doubles the estimate.
+that a sequence coming down at half the rate about doubles the estimate, that a rising record of ten estimates has no
+finish whatever the prior says, that the chart's words agree in sign and size with its first and last dot, and that the
+three parts of a step add up to its change.
 
 ## How the progress chart draws it
 

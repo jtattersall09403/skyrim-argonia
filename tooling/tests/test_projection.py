@@ -98,7 +98,9 @@ def test_two_runs_fifteen_minutes_apart_agree(tmp_path):
     (tmp_path / "stills").mkdir()
     runs = [P.compute(P.ts(t), repo=tmp_path, jobs_dir=tmp_path / "jobs", stills_dir=tmp_path / "stills")
             for t in ("2026-12-04T09:20:00Z", "2026-12-04T09:35:00Z")]
-    assert abs(runs[0]["calibrated"]["p50"] - runs[1]["calibrated"]["p50"]) <= 0.25
+    a, b = (r["calibrated"] for r in runs)
+    assert abs(a["k"] - b["k"]) <= 0.01 and (a["p50"] is None) == (b["p50"] is None)
+    assert a["p50"] is None or abs(a["p50"] - b["p50"]) <= 0.25
 
 
 def test_working_hours_drops_long_gaps():
@@ -116,3 +118,34 @@ def test_churn_faults_drops_void_events_and_void_only_rows(tmp_path):
     rows = P.churn_faults(tmp_path)
     assert [r["id"] for r in rows] == ["a"]
     assert [s for _, s in rows[0]["events"]] == ["open"]
+
+
+def test_rising_record_has_no_finish_and_the_prior_does_not_rescue_it():
+    c = run(seq(+1.0, start=30.0, n=10))     # rises one hour per hour, ten points
+    assert c["k"] >= 1 and c["p50"] is None and c["p_endless"] > 0.5
+    assert P.confidence_line(c).startswith("At the rate so far there is no finish")
+
+
+def test_observed_label_agrees_with_the_first_and_last_dot():
+    est = [{"at": "2026-12-03T00:00:00Z", "central": 99.0, "kind": "guess"},
+           {"at": "2026-12-03T21:00:00Z", "central": 31.0, "kind": "made"},
+           {"at": "2026-12-04T05:00:00Z", "central": 40.0, "kind": "backcast"},
+           {"at": "2026-12-04T12:30:00Z", "central": 47.0, "kind": "made"}]
+    o = P.observed(est)
+    assert o["change_h"] == 16.0 and o["hours"] == 15.5 and o["change_h"] > 0
+    assert P.observed_line(o) == "The estimate has risen 16 h in 15.5 h; on track it would have fallen 15.5 h."
+    page = P.PAGE.read_text()
+    assert "falls only" not in page and "obsLine(D.observed)" in page   # the chart's label is the dots' own figure
+
+
+def test_split_adds_up_to_the_change():
+    t0, t1 = P.ts("2026-12-04T00:00:00Z"), P.ts("2026-12-04T10:00:00Z")
+    faults = [{"place": "p", "events": [(t0 - 60, "open")]},
+              {"place": "p", "origin": {"kind": "missed"}, "events": [(t0 + 3600, "open")]}]
+    items = [{"added": t0 - 60, "done": None}]
+    est = [{"at": P.iso(t0), "central": 20.0, "kind": "made"}, {"at": P.iso(t1), "central": 25.0, "kind": "made"}]
+    sp = P.split(est, faults, items)
+    st = sp["steps"][0]
+    assert st["new_units"] == 1 and st["passed_h"] == 10.0
+    assert abs(-st["passed_h"] + st["scope_h"] + st["slip_h"] - 5.0) < 0.01
+    assert sp["total"]["rows"] == {"not recorded": 0, "missed": 1}

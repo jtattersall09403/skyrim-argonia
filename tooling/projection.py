@@ -37,8 +37,9 @@ SLUG = "3043d1d1-8253-4957-9f4c-1e24eb0f6137"   # the dashboard artifact: claude
 TAIL_STEPS = ("world rebuild", "LOD", "SKSE build", "quest build", "full gate", "deploy", "final walk")
 # Reference class (planning fallacy: people finish later than they forecast; Buehler 1994, Flyvbjerg 2006): the
 # typical software or project forecast slips by a factor near 1.5, so the prior on the finish drift k (hours the
-# projected finish moves per hour that passes) is centred on 1 - 1/1.5 = 0.33, wide (sd 0.3).
-PRIOR_K, PRIOR_K_SD = 0.33, 0.30
+# projected finish moves per hour that passes) is centred on 1 - 1/1.5 = 0.33. Its sd is 1.0, weak against the
+# record: a few hours of estimates outweigh it, so a record whose estimate rises is never pulled back to "slipping".
+PRIOR_K, PRIOR_K_SD = 0.33, 1.0
 GAP_WORK = 15 * 60          # a gap between place-tool commands shorter than this counts as working time
 WALK_GAP = 30 * 60          # stills further apart than this start a new walk session
 
@@ -500,7 +501,72 @@ def calibrate(points: list[dict], now: float, current: dict, seed: int = 11) -> 
             "p_endless": round(endless / len(draws), 3), "confidence": words, "pairs": pairs, "n": len(pts)}
 
 
+def observed(estimates: list[dict]) -> dict | None:
+    """What the plotted dots themselves did, first to last (the partly guessed first estimate left out): the change
+    of the estimate, the hours that passed, and the change an honest estimate would have made (one hour down for each
+    hour passed)."""
+    ok = [e for e in estimates if e.get("kind") != "guess"]
+    if len(ok) < 2:
+        return None
+    a, b = ok[0], ok[-1]
+    hours = (ts(b["at"]) - ts(a["at"])) / 3600
+    return {"from": a["at"], "to": b["at"], "first": a["central"], "last": b["central"],
+            "change_h": round(b["central"] - a["central"], 1), "hours": round(hours, 1), "on_track_h": round(-hours, 1)}
+
+
+def observed_line(o: dict) -> str:
+    """The label of the estimates chart, in words, from the dots alone."""
+    d, h = o["change_h"], o["hours"]
+    moved = f"has risen {abs(d):.0f} h" if d > 0.5 else f"has fallen {abs(d):.0f} h" if d < -0.5 else "has not moved"
+    return f"The estimate {moved} in {h:.1f} h; on track it would have fallen {h:.1f} h."
+
+
+def units_at(t: float, faults, items) -> dict:
+    """The work known at t, counted: owner items, fault rows by how they arose, the final steps; and how many are done."""
+    it = [i for i in items if i["added"] <= t]
+    rows = {}
+    done = sum(1 for i in it if i["done"] and i["done"] <= t)
+    for r in faults:
+        st = state_at(r["events"], t)
+        if not st or st == "not-a-fault":
+            continue
+        k = (r.get("origin") or {}).get("kind") or "not recorded"
+        rows[k] = rows.get(k, 0) + 1
+        done += st == "seen"
+    return {"items": len(it), "rows": rows, "tail": len(TAIL_STEPS),
+            "scope": len(it) + sum(rows.values()) + len(TAIL_STEPS), "done": done}
+
+
+def split(estimates: list[dict], faults, items) -> dict:
+    """Each estimate's change from the one before, split: hours passed (an honest estimate falls by them), new work
+    found (the work units added since, each costed at the earlier estimate's hours per unit left) and slip (the rest:
+    the same work costing more than it was estimated to)."""
+    ok = sorted((e for e in estimates if e.get("kind") != "guess"), key=lambda e: ts(e["at"]))
+    steps, tot = [], {"passed_h": 0.0, "scope_h": 0.0, "slip_h": 0.0, "items": 0, "rows": {}}
+    for a, b in zip(ok, ok[1:]):
+        ta, tb = ts(a["at"]), ts(b["at"])
+        ua, ub = units_at(ta, faults, items), units_at(tb, faults, items)
+        per = a["central"] / max(1, ua["scope"] - ua["done"])
+        new = ub["scope"] - ua["scope"]
+        passed = (tb - ta) / 3600
+        scope_h = new * per
+        slip_h = (b["central"] - a["central"]) + passed - scope_h
+        steps.append({"at": b["at"], "passed_h": round(passed, 2), "new_units": new, "scope_h": round(scope_h, 2),
+                      "slip_h": round(slip_h, 2)})
+        tot["passed_h"] += passed
+        tot["scope_h"] += scope_h
+        tot["slip_h"] += slip_h
+        tot["items"] += ub["items"] - ua["items"]
+        for k in set(ua["rows"]) | set(ub["rows"]):
+            tot["rows"][k] = tot["rows"].get(k, 0) + ub["rows"].get(k, 0) - ua["rows"].get(k, 0)
+    tot = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in tot.items()}
+    return {"steps": steps, "total": tot}
+
+
 def confidence_line(cal: dict) -> str:
+    if cal["k"] >= 1:
+        return ("At the rate so far there is no finish: work is being found faster than it is done. "
+                f"On this record there is a {round(cal['p_endless'] * 100)}% chance the work does not converge.")
     b = cal["burn"]
     if b > 0:
         s = (f"Each hour that passes, the estimate of time left has come down by {b:.2f} hours, where an honest "
@@ -570,6 +636,9 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         "events": sorted(events, key=lambda e: e["at"]),
         "tail_steps": list(TAIL_STEPS),
         "churn": churn_summary(repo),
+        "observed": observed(est := [{"at": iso(p["at"]), "central": p["central"], "kind": p["kind"]} for p in seq]),
+        "split": split(est, faults, items),
+        "units": units_at(now, faults, items),
     }
 
 
@@ -579,7 +648,7 @@ def history_row(d: dict) -> dict:
     return {"at": d["now"], "kind": "made", "central": b["central"], "low": b["low"], "high": b["high"],
             "calibrated": {k: c[k] for k in ("p5", "p25", "p50", "p75", "p95", "burn", "p_endless")},
             "inputs": b["inputs"], "scope": last["scope"], "done": last["done"], "fixed": last["fixed"],
-            "spent_h": d["spent_h"]}
+            "spent_h": d["spent_h"], "units": d.get("units")}
 
 
 def render(d: dict) -> str:
