@@ -128,7 +128,15 @@ def render(raw: Path, sh: list[dict], kbps: int, out: Path) -> None:
 def probe_secs(p: Path) -> float:
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
                        capture_output=True, text=True, check=True)
-    return float(r.stdout.strip())
+    try:
+        return float(r.stdout.strip())
+    except ValueError:                           # a recording stopped hard has no duration in its header: its last frame
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time",
+                            "-of", "csv=p=0", str(p)], capture_output=True, text=True, check=True)
+        ts = [float(x) for x in r.stdout.split() if x.replace(".", "", 1).isdigit()]
+        if not ts:
+            raise SystemExit(f"walkfilm: the recording {p} holds no frames")
+        return ts[-1]
 
 
 def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
@@ -157,14 +165,16 @@ def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
 
 def remote_start(walk: str) -> None:
     # ddagrab of the game's screen, scaled to 720p at 15 fps, written as Matroska so a hard stop still leaves a
-    # playable file; NVENC where the card has it, else x264 at its lightest so the game keeps its frame rate
+    # playable file; NVENC where a one-frame test encode works (the listed
+    # encoder can still refuse an old driver), else x264 at its lightest so the game keeps its frame rate
     ps = (f"New-Item -ItemType Directory -Force {REMOTE} | Out-Null; $ff='{FF}'; "
-          f"$enc = if ((& $ff -hide_banner -encoders 2>$null) -match 'h264_nvenc') {{ '-c:v h264_nvenc -preset p1 -b:v 6M' }} "
+          f"& $ff -hide_banner -loglevel quiet -f lavfi -i nullsrc=s=256x256 -frames:v 1 -c:v h264_nvenc -f null - 2>$null; "
+          f"$enc = if ($LASTEXITCODE -eq 0) {{ '-c:v h264_nvenc -preset p1 -b:v 6M' }} "
           "else { '-c:v libx264 -preset ultrafast -crf 26' }; "
-          f"$a = \"-hide_banner -loglevel error -y -f lavfi -i ddagrab=output_idx=0:framerate=15,hwdownload,format=bgra "
+          f"$a = \"-hide_banner -loglevel error -y -f lavfi -i ddagrab=output_idx=0:draw_mouse=0:framerate=15,hwdownload,format=bgra "
           f"-vf scale=-2:720,format=yuv420p $enc {REMOTE}/{walk}.mkv\"; "
           f"[math]::Round(((Get-Date).ToUniversalTime() - [datetime]'1970-01-01').TotalSeconds, 3) | Set-Content {REMOTE}/{walk}.t0; "
-          f"(Start-Process $ff -ArgumentList $a -WindowStyle Hidden -PassThru).Id | Set-Content {REMOTE}/{walk}.pid")
+          f"(Start-Process $ff -ArgumentList $a -WindowStyle Hidden -RedirectStandardError {REMOTE}/{walk}.err -PassThru).Id | Set-Content {REMOTE}/{walk}.pid")
     subprocess.run([str(RUN), "desktop", ps], env={**os.environ, "DESKTOP_JOB": "walkfilm"}, check=True)
 
 
@@ -174,6 +184,12 @@ def remote_stop(walk: str, d: Path) -> float:
     subprocess.run([str(RUN), "get", f"{REMOTE}/{walk}.mkv", str(d / "raw.mkv")], check=True)
     subprocess.run([str(RUN), "get", f"{REMOTE}/{walk}.t0", str(d / "t0")], check=True)
     subprocess.run([str(RUN), "ps", f"Remove-Item {REMOTE}/{walk}.* -EA SilentlyContinue"], check=False)
+    raw = d / "raw.mkv"
+    if not raw.exists() or raw.stat().st_size < 10_000:
+        log = subprocess.run([str(RUN), "ps", f"Get-Content {REMOTE}/{walk}.err -Tail 5 -EA SilentlyContinue"],
+                             capture_output=True, text=True).stdout.strip()
+        raise SystemExit(f"walkfilm: the play machine recorded nothing for {walk} (the recording came back empty); "
+                         f"its recorder's last words: {log or 'none'}")
     return float((d / "t0").read_text().strip().lstrip("\ufeff"))
 
 
@@ -211,7 +227,11 @@ def main(argv=None) -> int:
         CURRENT.unlink()
         t_video = remote_stop(w, FILMS / w)
         append(w, {"kind": "start", "t_video": t_video})
-        cut(w)
+        try:
+            cut(w)
+        except subprocess.CalledProcessError as e:
+            raise SystemExit(f"walkfilm: the recording of {w} was fetched but could not be cut ({e.cmd[0]} failed); "
+                             f"run `walkfilm cut {w}` to try again")
     else:
         cut(a.walk, a.target_mib)
     return 0
