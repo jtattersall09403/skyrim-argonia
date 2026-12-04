@@ -1,0 +1,120 @@
+{
+ "save_id": "agent-20261204T030346",
+ "place_id": "jal-veesa",
+ "name": "walk 1 follow-up: the north road's 44-degree platform stair, which the walking mesh read as a wall, gives way to a mud ramp of about 22 degrees up to the landing walk's north end",
+ "at": "2026-12-04T03:03:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK001STEPS",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK001STEPS",
+    "base": "King of the Murkmire.esp:157332",
+    "kind": "building",
+    "pos": [
+     -85210.39,
+     175630.75,
+     519.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.11239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.0M11462GXWRVBZRVJ08TVMZBSE",
+     "dz": 17.98
+    },
+    "why": "the north road ends at the side of the landing walk, 0.8 m above the mud with no step; a player walked 21 m round through the flower bed to its west end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T03:03:46Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     27,
+     4,
+     0.0,
+     0.3
+    ],
+    [
+     27,
+     5,
+     0.0,
+     27.7
+    ],
+    [
+     28,
+     4,
+     0.0,
+     52.8
+    ],
+    [
+     28,
+     5,
+     0.0,
+     64.0
+    ],
+    [
+     28,
+     6,
+     0.0,
+     13.8
+    ],
+    [
+     29,
+     4,
+     0.0,
+     0.3
+    ],
+    [
+     29,
+     5,
+     0.0,
+     26.9
+    ],
+    [
+     29,
+     6,
+     0.0,
+     2.0
+    ],
+    [
+     30,
+     5,
+     0.0,
+     0.6
+    ],
+    [
+     30,
+     6,
+     0.0,
+     6.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the north road's mud ramp up to the landing walk's north end, 70 units over the ground: an even grade of about 22 degrees, so the road leads onto the walk",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T03:03:46Z"
+  }
+ ]
+}

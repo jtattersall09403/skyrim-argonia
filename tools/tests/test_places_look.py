@@ -1044,3 +1044,12 @@ def test_an_egg_rests_in_its_carrier_nest_whatever_the_nests_kind():
     assert {x["id"] for x in geom.faults([nest, egg], g) if x["fault"] == "floats"} == {"egg"}
     held = dict(egg, seat={"mode": "free", "carrier": "nest"})
     assert not [x for x in geom.faults([nest, held], g) if x["fault"] == "floats"]
+
+
+def test_a_flight_too_steep_for_the_walking_mesh_is_never_laid():
+    """Jal-Veesa's north road ended at a 44-degree platform stair the build's walking mesh read as a wall: steps
+    take a flight whose tread line rises at most FLIGHT_WALKED per unit of run."""
+    from tools.places.look import hands
+    steep = {"us": [-54, 58], "zs": [46, -63]}          # MurkmirePlatformStairs01: 109 up over 112
+    walked = {"us": [249, -439], "zs": [514, 98]}        # MurkmireWalkwayStairs01: 416 up over 688
+    assert hands.flight_slope(steep) > hands.FLIGHT_WALKED >= hands.flight_slope(walked)

@@ -195,6 +195,16 @@ def edge_toward(sc, d: dict, rect: tuple, to_xy) -> tuple[tuple, tuple]:
     return best[1], best[2]
 
 
+FLIGHT_WALKED = 0.8   # a flight's tread line rises at most this per unit of run (about 39 degrees): the build's walking
+#                      mesh reads a steeper one (a 44-degree platform stair) as a wall, so no one walks up it
+
+
+def flight_slope(fl: dict) -> float:
+    """A flight's rise per unit of run, from its top tread to its foot (walk.flight's profile)."""
+    run = abs(fl["us"][-1] - fl["us"][0])
+    return (fl["zs"][0] - fl["zs"][-1]) / run if run else float("inf")
+
+
 def lay_steps(sc, deck_row: dict, to_xy, new_id: str, why: str) -> dict:
     """One flight from a deck piece's edge facing to_xy down to the ground: the first steps piece (steps_bases order)
     whose foot meets the ground the bank buries least of; hung on the deck (seat `on`), its foot resting where a
@@ -210,6 +220,10 @@ def lay_steps(sc, deck_row: dict, to_xy, new_id: str, why: str) -> dict:
     for sb in steps_bases(sc):
         fl = w.flight(sc.bases.get(sb) or {})
         if fl is None:
+            continue
+        if flight_slope(fl) > FLIGHT_WALKED:
+            tried.append({"base": sb, "edid": (sc.bases.get(sb) or {}).get("edid"), "lands": False,
+                          "why": f"too steep for the walking mesh ({flight_slope(fl):.2f} rise per run)"})
             continue
         pos, rot, seat = w.hang(fl, deck_row, dz, a, o)
         landed, buried = w.landing(fl, pos[2], a, o, sc.ground)
