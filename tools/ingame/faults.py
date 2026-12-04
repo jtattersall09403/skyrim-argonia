@@ -6,6 +6,7 @@
     python3 -m tools.ingame.faults state <place> <id> cured --note "..."         (the place agent, after its change)
     python3 -m tools.ingame.faults state <place> <id> seen --still N            (the walk agent, from the spot again)
     python3 -m tools.ingame.faults state <place> <id> reopen --still N --what "..."
+python3 -m tools.ingame.faults reopen <place> <id> --ruling "<the owner's or the lead's words>"   (no still)
     python3 -m tools.ingame.faults state <place> <id> not-a-fault --why "..."
     python3 -m tools.ingame.faults retakes <place> [--sh FILE]                   (every cured row's spot, as hand.sh calls)
     python3 -m tools.ingame.faults tally [<place>]
@@ -192,6 +193,21 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
     if to == "seen" and row["state"] != "cured":
         raise SystemExit(f"faults: {fid} is {row['state']}; only a cured row is seen")
     row["log"].append(ev)
+    row["state"] = settle(row)
+    write(place, rows, places)
+    return row
+
+
+def reopen_by_ruling(place: str, fid: str, ruling: str, places: Path = PLACES) -> dict:
+    """Open a row again on a ruling (the owner's or the lead's words), with no still: its origin is kept; a later
+    `seen` still needs a build-stamped still as ever."""
+    if not ruling.strip():
+        raise SystemExit("faults: reopen needs --ruling (whose words, and what they say)")
+    rows = read(place, places)
+    row = next((r for r in rows if r["id"] == fid), None)
+    if row is None:
+        raise SystemExit(f"faults: no row {fid} in {place}")
+    row["log"].append({"at": today(), "state": "open", "note": ruling, "by": "ruling"})
     row["state"] = settle(row)
     write(place, rows, places)
     return row
@@ -431,6 +447,8 @@ def main(argv: list[str]) -> int:
     s.add_argument("place"); s.add_argument("id"); s.add_argument("to", choices=("cured", "seen", "reopen", "not-a-fault"))
     s.add_argument("--note"); s.add_argument("--why"); s.add_argument("--still"); s.add_argument("--what")
     s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
+    ro = sub.add_parser("reopen", help="open a row again on a ruling, with no still")
+    ro.add_argument("place"); ro.add_argument("id"); ro.add_argument("--ruling", required=True)
     r = sub.add_parser("retakes")
     r.add_argument("place"); r.add_argument("--sh", help="also write the calls to this file, to run with bash")
     t = sub.add_parser("tally")
@@ -456,6 +474,9 @@ def main(argv: list[str]) -> int:
         print(table([x for x in read(o.place) if not o.state or x["state"] == o.state]))
     elif o.verb == "state":
         row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also)
+        print(f"{row['id']} {row['state']}")
+    elif o.verb == "reopen":
+        row = reopen_by_ruling(o.place, o.id, o.ruling)
         print(f"{row['id']} {row['state']}")
     elif o.verb == "retakes":
         lines = retakes(o.place)

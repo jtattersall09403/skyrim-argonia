@@ -286,3 +286,16 @@ def test_a_row_keeps_every_stand_it_was_judged_from(env):
     assert sorted(ln.split()[1] for ln in lines if "retake-" in ln) == ["retake-town-F001", "retake-town-F001-b", "retake-town-F001-c"]
     ev = F.move("town", "F001", "seen", n=5, also=[3], places=places, stills=stills)["log"][-1]
     assert ev["also"][0]["still"] == 3
+
+
+def test_a_ruling_reopens_a_row_with_no_still_and_seen_still_needs_one(env):
+    places, stills = env
+    F.add("town", 1, "a", places=places, stills=stills, **O)
+    F.move("town", "F001", "not-a-fault", "a real shrine", places=places, stills=stills)
+    origin = F.read("town", places)[0]["origin"]
+    r = F.reopen_by_ruling("town", "F001", "the owner saw it (2026-12-04)", places=places)
+    assert r["state"] == "open" and r["origin"] == origin and r["log"][-1]["note"].startswith("the owner")
+    with pytest.raises(SystemExit):
+        F.reopen_by_ruling("town", "F001", " ", places=places)
+    with pytest.raises(SystemExit):
+        F.move("town", "F001", "seen", places=places, stills=stills)   # a seen still is still needed
