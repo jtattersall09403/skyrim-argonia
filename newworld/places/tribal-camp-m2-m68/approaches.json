@@ -17,12 +17,12 @@
   {
    "id": "path",
    "name": "the camp's own path from the south",
-   "kind": "road",
+   "kind": "travel-power",
    "threshold": [
     -44300,
     125900
    ],
-   "why": "no world road reaches the camp; its own path comes in at the south edge, where the travel power and the map marker land",
+   "why": "no world road reaches the camp by land: the nearest roads (314 to the south-east, 320 to the north-west, 306 to the west) lie across the lake south of the hill or the river at its west foot, and 351 across the ridge to the east, 260 to 340 m off; the camp's own path comes in at the south edge, where the travel power and the map marker land",
    "landmark": "longhouse"
   }
  ]
