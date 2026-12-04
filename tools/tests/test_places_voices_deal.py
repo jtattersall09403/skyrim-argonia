@@ -78,3 +78,10 @@ def test_the_check_fails_a_crowded_voice_and_a_household_of_one_voice():
     one = {r["id"]: "MaleArgonian" for r in rows}
     f = V.faults("x", rows, one)
     assert any("serves 4 of its 4" in x for x in f) and any("household h of 4" in x for x in f)
+
+
+def test_a_town_of_thirteen_with_five_men_puts_one_man_on_the_native_voice():
+    rows = [_row(i, house=f"h{i}") for i in range(5)] + [_row(i, sex="female", house=f"h{i}") for i in range(5, 13)]
+    got = V.deal("x", rows)
+    assert Counter(got[f"p.{i}"] for i in range(5))["MaleArgonian"] == 1
+    assert V.faults("x", rows, got) == []

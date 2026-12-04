@@ -1,0 +1,448 @@
+{
+ "save_id": "agent-20261204T093410",
+ "place_id": "jal-veesa",
+ "name": "two of the six who slept from midnight now lie down at ten and rise at six (R31 after the population cut)",
+ "at": "2026-12-04T09:34:10Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6",
+    "name": "Dazhul-Tei",
+    "household": {
+     "id": "jal-veesa.household.CormarisLabourersHouse",
+     "relation": "head"
+    },
+    "base_from": "Skyrim.esm:0B2E12",
+    "role": "resident",
+    "home": "SeekhatCarpenterHut",
+    "bed": {
+     "space": "SeekhatCarpenterHut",
+     "ref": "King of the Murkmire.esp:1A31F5",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.MJ96GF6WDS5HV64QR6P0WD3T4W",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatCarpenterHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.MJ96GF6WDS5HV64QR6P0WD3T4W",
+       "radius": 256
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatCarpenterHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.MJ96GF6WDS5HV64QR6P0WD3T4W",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatCarpenterHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatCarpenterHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 22,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatCarpenterHut",
+       "ref": "King of the Murkmire.esp:1A31F5",
+       "radius": 128
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6",
+    "name": "Dazhul-Tei",
+    "household": {
+     "id": "jal-veesa.household.CormarisLabourersHouse",
+     "relation": "head"
+    },
+    "base_from": "Skyrim.esm:0B2E12",
+    "role": "resident",
+    "home": "SeekhatCarpenterHut",
+    "bed": {
+     "space": "SeekhatCarpenterHut",
+     "ref": "King of the Murkmire.esp:1A31F5",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.MJ96GF6WDS5HV64QR6P0WD3T4W",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatCarpenterHut",
+       "ref": "King of the Murkmire.esp:1A31F5",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatCarpenterHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.MJ96GF6WDS5HV64QR6P0WD3T4W",
+       "radius": 256
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatCarpenterHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.MJ96GF6WDS5HV64QR6P0WD3T4W",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatCarpenterHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "SeekhatCarpenterHut",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T09:34:10Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.66SDMA56E38FGAF0NT42B0GGE7",
+    "name": "Walks-To-Stormhold",
+    "household": {
+     "id": "jal-veesa.household.CormarisCornerclub.2",
+     "relation": "head"
+    },
+    "base_from": "Black Marsh North.esp:03E3E5",
+    "role": "resident",
+    "home": "SeekhatSmithyHut",
+    "bed": {
+     "space": "SeekhatSmithyHut",
+     "ref": "King of the Murkmire.esp:1A845F",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     },
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST"
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     },
+     {
+      "start": 22,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "ref": "King of the Murkmire.esp:1A845F",
+       "radius": 128
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.66SDMA56E38FGAF0NT42B0GGE7",
+    "name": "Walks-To-Stormhold",
+    "household": {
+     "id": "jal-veesa.household.CormarisCornerclub.2",
+     "relation": "head"
+    },
+    "base_from": "Black Marsh North.esp:03E3E5",
+    "role": "resident",
+    "home": "SeekhatSmithyHut",
+    "bed": {
+     "space": "SeekhatSmithyHut",
+     "ref": "King of the Murkmire.esp:1A845F",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "ref": "King of the Murkmire.esp:1A845F",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     },
+     {
+      "start": 9,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST"
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatSmithyHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G",
+       "radius": 256
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T09:34:10Z"
+  }
+ ]
+}

@@ -193,7 +193,6 @@ def measure(place_id: str, rec: dict | None = None, places: Path = PLACES, quest
 # in the commit that cuts it; while on it, its findings are owed, never failing.
 OWED = {
     "helstrom": (113, 108, "2026-12-04"),
-    "jal-veesa": (22, 13, "2026-12-04"),
     "tribal-camp-m2-m68": (12, 6, "2026-12-04"),
 }
 

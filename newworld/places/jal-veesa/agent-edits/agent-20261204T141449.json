@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T141449",
+ "place_id": "jal-veesa",
+ "name": "the smoker's smoke at 0.2: at 0.3 it still rose past the hut's roof as a dark column (F008, still 1134)",
+ "at": "2026-12-04T14:14:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK129PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84628.0,
+     169316.0,
+     358.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84628.0,
+     169316.0,
+     358.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T14:14:49Z"
+  }
+ ]
+}

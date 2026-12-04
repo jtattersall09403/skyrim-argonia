@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T142447",
+ "place_id": "jal-veesa",
+ "name": "the carriers' clay burner 45 north, clear of the woodpile it passed into (F007, inspector on 1126)",
+ "at": "2026-12-04T14:24:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK128PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87331.0,
+     172598.0,
+     565.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.44,
+    "seat": {
+     "mode": "above",
+     "dz": 107.5
+    }
+   },
+   "after": {
+    "pos": [
+     -87331.0,
+     172643.0,
+     565.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.44,
+    "seat": {
+     "mode": "above",
+     "dz": 107.5
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T14:24:47Z"
+  }
+ ]
+}

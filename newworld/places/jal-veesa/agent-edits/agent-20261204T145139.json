@@ -1,0 +1,220 @@
+{
+ "save_id": "agent-20261204T145139",
+ "place_id": "jal-veesa",
+ "name": "F010: mud bank under 4W48AB's west posts",
+ "at": "2026-12-04T14:51:39Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     16,
+     9,
+     53.6,
+     133.7
+    ],
+    [
+     17,
+     8,
+     42.5,
+     140.4
+    ],
+    [
+     17,
+     9,
+     65.1,
+     158.0
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: 4W48AB's west row of posts stood 54 to 112 units over the falling slope; a mud bank takes each foot",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T14:51:39Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     18,
+     8,
+     35.0,
+     40.7
+    ],
+    [
+     18,
+     9,
+     101.3,
+     156.4
+    ],
+    [
+     19,
+     8,
+     35.0,
+     123.5
+    ],
+    [
+     19,
+     9,
+     82.7,
+     150.0
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: 4W48AB's west row of posts stood 54 to 112 units over the falling slope; a mud bank takes each foot",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T14:51:39Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     20,
+     8,
+     24.1,
+     99.0
+    ],
+    [
+     20,
+     9,
+     71.5,
+     158.0
+    ],
+    [
+     21,
+     8,
+     24.9,
+     48.6
+    ],
+    [
+     21,
+     9,
+     42.5,
+     158.0
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: 4W48AB's west row of posts stood 54 to 112 units over the falling slope; a mud bank takes each foot",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T14:51:39Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     22,
+     8,
+     24.1,
+     129.1
+    ],
+    [
+     22,
+     9,
+     26.3,
+     158.0
+    ],
+    [
+     23,
+     9,
+     27.1,
+     66.2
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: 4W48AB's west row of posts stood 54 to 112 units over the falling slope; a mud bank takes each foot",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T14:51:39Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     23,
+     9,
+     66.2,
+     114.4
+    ],
+    [
+     24,
+     8,
+     16.9,
+     119.9
+    ],
+    [
+     24,
+     9,
+     17.1,
+     150.0
+    ],
+    [
+     25,
+     9,
+     16.9,
+     24.6
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: 4W48AB's west row of posts stood 54 to 112 units over the falling slope; a mud bank takes each foot",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T14:51:39Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     24,
+     10,
+     43.2,
+     150.0
+    ],
+    [
+     24,
+     11,
+     99.5,
+     158.0
+    ]
+   ],
+   "call": "fault",
+   "note": "F010: 4W48AB's south-west post stood 60 over the slope; a mud bank takes its foot",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T14:51:39Z"
+  }
+ ]
+}

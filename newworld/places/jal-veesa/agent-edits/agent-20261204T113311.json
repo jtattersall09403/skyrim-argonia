@@ -1,0 +1,400 @@
+{
+ "save_id": "agent-20261204T113311",
+ "place_id": "jal-veesa",
+ "name": "Jeshun-Tal and Pezuul-Ja spend the evening at the seat by Mizeera's smoke fire, not at her pot (R32: at most three at one spot)",
+ "at": "2026-12-04T11:33:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
+    "name": "Jeshun-Tal",
+    "household": {
+     "id": "jal-veesa.household.CormarisMareinFarmhouse",
+     "relation": "head"
+    },
+    "base_from": "Black Marsh North.esp:01CCE4",
+    "role": "spell-trader",
+    "home": "SeekhatFishersHut",
+    "bed": {
+     "space": "SeekhatFishersHut",
+     "ref": "King of the Murkmire.esp:1BCAE8",
+     "radius": 128
+    },
+    "work": {
+     "space": "SeekhatFishersHut",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 9,
+      "kind": "trader-spells",
+      "detail": "the weir-warden: Water and Cure spells to Apprentice"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 512,
+       "ref": "jal-veesa.LOOK048PLACE"
+      }
+     },
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "ref": "King of the Murkmire.esp:1BCAE8",
+       "radius": 128
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
+    "name": "Jeshun-Tal",
+    "household": {
+     "id": "jal-veesa.household.CormarisMareinFarmhouse",
+     "relation": "head"
+    },
+    "base_from": "Black Marsh North.esp:01CCE4",
+    "role": "spell-trader",
+    "home": "SeekhatFishersHut",
+    "bed": {
+     "space": "SeekhatFishersHut",
+     "ref": "King of the Murkmire.esp:1BCAE8",
+     "radius": 128
+    },
+    "work": {
+     "space": "SeekhatFishersHut",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 9,
+      "kind": "trader-spells",
+      "detail": "the weir-warden: Water and Cure spells to Apprentice"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 512,
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST"
+      }
+     },
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatFishersHut",
+       "ref": "King of the Murkmire.esp:1BCAE8",
+       "radius": 128
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T11:33:11Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.PT329S5J02ND56EMP6XQYX391H",
+    "name": "Pezuul-Ja",
+    "household": {
+     "id": "jal-veesa.household.CormarisFarmhut",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:015194",
+    "role": "resident",
+    "home": "AltenDockmasterHouse",
+    "bed": {
+     "space": "AltenDockmasterHouse",
+     "ref": "King of the Murkmire.esp:0FCDFC",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.CRR8HGXCH3JQV9N12T8HFD7JJ7",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "AltenDockmasterHouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CRR8HGXCH3JQV9N12T8HFD7JJ7",
+       "radius": 256
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "AltenDockmasterHouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CRR8HGXCH3JQV9N12T8HFD7JJ7",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "AltenDockmasterHouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 512,
+       "ref": "jal-veesa.LOOK048PLACE"
+      }
+     },
+     {
+      "start": 23,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "AltenDockmasterHouse",
+       "ref": "King of the Murkmire.esp:0FCDFC",
+       "radius": 128
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.PT329S5J02ND56EMP6XQYX391H",
+    "name": "Pezuul-Ja",
+    "household": {
+     "id": "jal-veesa.household.CormarisFarmhut",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:015194",
+    "role": "resident",
+    "home": "AltenDockmasterHouse",
+    "bed": {
+     "space": "AltenDockmasterHouse",
+     "ref": "King of the Murkmire.esp:0FCDFC",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "ref": "jal-veesa.CRR8HGXCH3JQV9N12T8HFD7JJ7",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "AltenDockmasterHouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CRR8HGXCH3JQV9N12T8HFD7JJ7",
+       "radius": 256
+      }
+     },
+     {
+      "start": 12,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "AltenDockmasterHouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "jal-veesa.CRR8HGXCH3JQV9N12T8HFD7JJ7",
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "AltenDockmasterHouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 512,
+       "ref": "jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST"
+      }
+     },
+     {
+      "start": 23,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "AltenDockmasterHouse",
+       "ref": "King of the Murkmire.esp:0FCDFC",
+       "radius": 128
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T11:33:11Z"
+  }
+ ]
+}

@@ -162,14 +162,6 @@
      "kind": "partner-of"
     },
     {
-     "to": "jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC",
-     "kind": "parent-of"
-    },
-    {
-     "to": "jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C",
-     "kind": "sibling-of"
-    },
-    {
      "to": "jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV",
      "kind": "rival-of"
     }
@@ -218,89 +210,6 @@
    "age_band": "grown"
   },
   {
-   "id": "jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC",
-   "name": "Luxeela",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "jal-veesa.household.CormarisBlacksmithHouse",
-    "role": "grown child"
-   },
-   "role": "resident",
-   "trade": "mat plaiter",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "She plaits mats for her mother to sell at the jetty market and sets them out to dry on the racks by the creek. She can tell whose sedge a mat was cut from by the feel of it.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/economy",
-      "place_note:jal-veesa/look"
-     ]
-    },
-    {
-     "aspect": "relationships",
-     "text": "Luxeela and Tsemeena plait mats on the same deck and have done since they were hatchlings.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/people"
-     ]
-    },
-    {
-     "aspect": "news",
-     "text": "The eggs in the pool are not hatching the way they did when she was a hatchling.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/conflict"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ",
-     "kind": "friend-of"
-    }
-   ],
-   "age_band_why": "a grown child of the household",
-   "age_band": "young"
-  },
-  {
-   "id": "jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C",
-   "name": "Hokaxu",
-   "sex": "male",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "jal-veesa.household.CormarisBlacksmithHouse",
-    "role": "sibling"
-   },
-   "role": "resident",
-   "trade": "fish hauler from the weir traps to the racks",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "He hauls the day's catch from the weir traps to the fish racks and to his sister's stall. He has been bitten twice by gar and tells the story to any traveller who stops.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/economy",
-      "place_give:jal-veesa/5",
-      "place_give:jal-veesa/6"
-     ]
-    }
-   ],
-   "relations": [],
-   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)"
-  },
-  {
    "id": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
    "name": "Jeshun-Tal",
    "sex": "male",
@@ -327,24 +236,12 @@
       "place_give:jal-veesa/5",
       "place_give:jal-veesa/9"
      ]
-    },
-    {
-     "aspect": "news",
-     "text": "The trap fees pay for the weirs' upkeep, and Okazhu has paid nothing for two months.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/conflict"
-     ]
     }
    ],
    "relations": [
     {
      "to": "jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV",
      "kind": "partner-of"
-    },
-    {
-     "to": "jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ",
-     "kind": "parent-of"
     }
    ],
    "age_band_why": "the row: 'Apprentice'",
@@ -386,12 +283,7 @@
      ]
     }
    ],
-   "relations": [
-    {
-     "to": "jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ",
-     "kind": "parent-of"
-    }
-   ],
+   "relations": [],
    "age_band_why": "a parent of a grown child",
    "age_band": "grown"
   },
@@ -474,81 +366,9 @@
      ]
     }
    ],
-   "relations": [
-    {
-     "to": "jal-veesa.MAKJAE10PQDAMQ4CYCTPAX9TWY",
-     "kind": "partner-of"
-    }
-   ],
+   "relations": [],
    "age_band_why": "the row: 'apprentice'",
    "age_band": "young"
-  },
-  {
-   "id": "jal-veesa.MAKJAE10PQDAMQ4CYCTPAX9TWY",
-   "name": "Sheeluxa",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "jal-veesa.household.CormarisLabourersHouse",
-    "role": "partner"
-   },
-   "role": "resident",
-   "trade": "rope-twister",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "She twists sedge fibre into the rope for the boats Dazhul-Tei builds and sells the rope that is left at the jetty. She hums while she works until anyone from Stormhold comes near.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/economy",
-      "story/lore/topics/material-culture.md"
-     ]
-    }
-   ],
-   "relations": [],
-   "age_band_why": "the household's partner",
-   "age_band": "grown"
-  },
-  {
-   "id": "jal-veesa.Y1SNMXM4CBWBVQ318NRP5GPK33",
-   "name": "Taxhu-Neel",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "jal-veesa.household.CormarisCornerclub.2",
-    "role": "head"
-   },
-   "role": "resident",
-   "trade": "rope-maker",
-   "wealth": "W3",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "She lays the town's rope in long lanes of staked strands beside the creek, one order at a time. She sells it by the coil to Stormhold's buyers after slow bargaining.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/economy",
-      "story/lore/topics/material-culture.md"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "jal-veesa.66SDMA56E38FGAF0NT42B0GGE7",
-     "kind": "partner-of"
-    }
-   ],
-   "age_band_why": "the household's head",
-   "age_band": "grown"
   },
   {
    "id": "jal-veesa.66SDMA56E38FGAF0NT42B0GGE7",
@@ -558,7 +378,7 @@
    "culture_id": "jade",
    "household": {
     "id": "jal-veesa.household.CormarisCornerclub.2",
-    "role": "partner"
+    "role": "head"
    },
    "role": "resident",
    "trade": "carrier of rope and mats to the buyers at Stormhold",
@@ -569,7 +389,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He carries rope and mats on his back along the road to Stormhold for buyers who will not come to the town on slack days. Taxhu-Neel says he walks that road more often than he poles the creek.",
+     "text": "He carries rope and mats on his back along the road to Stormhold for buyers who will not come to the town on slack days.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:jal-veesa/economy",
@@ -599,7 +419,7 @@
      "kind": "works-for"
     }
    ],
-   "age_band_why": "the household's partner",
+   "age_band_why": "the household's head",
    "age_band": "grown"
   },
   {
@@ -629,45 +449,9 @@
      ]
     }
    ],
-   "relations": [
-    {
-     "to": "jal-veesa.EKZ821NZRVCMEK7M532SH6978X",
-     "kind": "partner-of"
-    }
-   ],
+   "relations": [],
    "cast": "npc.mn.vosh-leera",
    "age_band_why": "the household's head",
-   "age_band": "grown"
-  },
-  {
-   "id": "jal-veesa.EKZ821NZRVCMEK7M532SH6978X",
-   "name": "Ixheela",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "jal-veesa.household.CormarisCouncillorsHouse",
-    "role": "partner"
-   },
-   "role": "resident",
-   "trade": "tender of the elders' hut and its guest mat",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "She tends the elders' hut, sweeping its mats and laying out the guest mat for any traveller who asks for a bed. She and Vosh-Leera have eaten at one table for twenty years.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_give:jal-veesa/3",
-      "place_note:jal-veesa/people"
-     ]
-    }
-   ],
-   "relations": [],
-   "age_band_why": "the household's partner",
    "age_band": "grown"
   },
   {
@@ -697,44 +481,8 @@
      ]
     }
    ],
-   "relations": [
-    {
-     "to": "jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ",
-     "kind": "partner-of"
-    }
-   ],
-   "age_band_why": "the household's head",
-   "age_band": "grown"
-  },
-  {
-   "id": "jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ",
-   "name": "Tsemeena",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "jal-veesa.household.CormarisFarmhouse",
-    "role": "partner"
-   },
-   "role": "resident",
-   "trade": "mat plaiter",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "She plaits mats from Kuxan-Deel's sedge and trades them to Sells-Dry-Fish at the jetty. She taught the knot she uses to several mat-makers in the town.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/economy",
-      "place_note:jal-veesa/look"
-     ]
-    }
-   ],
    "relations": [],
-   "age_band_why": "the household's partner",
+   "age_band_why": "the household's head",
    "age_band": "grown"
   },
   {
@@ -824,118 +572,6 @@
     }
    ],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
-  },
-  {
-   "id": "jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ",
-   "name": "Okazhu",
-   "sex": "male",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "jal-veesa.household.CormarisMareinFarmhouse",
-    "role": "grown child"
-   },
-   "role": "resident",
-   "trade": "eel-trap setter in the weir channels",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "He sets and lifts the eel traps in the weir channels for his father's weirs, and carries the gar to his mother's racks. He keeps clear of the deep channels since a crocodile took a trap and nearly his arm.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/economy",
-      "place_note:jal-veesa/dangers",
-      "place_give:jal-veesa/5"
-     ]
-    },
-    {
-     "aspect": "relationships",
-     "text": "He is two months behind with the fee for his eel traps, and Jeshun-Tal has stopped asking politely.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/people"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
-     "kind": "owes"
-    }
-   ],
-   "age_band_why": "a grown child of the household",
-   "age_band": "young"
-  },
-  {
-   "id": "jal-veesa.YVMAKC3EE6DW3J23J5Y51VZA33",
-   "name": "Tikaasi",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "jal-veesa.household.CormarisFarmhouse",
-    "role": "elder"
-   },
-   "role": "resident",
-   "trade": "mender of the fish traps' reed baskets",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "She cut sedge for forty years and now mends the weirs' reed baskets on the step by her son's door. She taught Tsemeena to plait mats and still finds fault with every one.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/economy",
-      "place_note:jal-veesa/look"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK",
-     "kind": "parent-of"
-    }
-   ],
-   "age_band_why": "the household's elder",
-   "age_band": "old"
-  },
-  {
-   "id": "jal-veesa.KQAS45HH44MD7ES41DPSY2BG52",
-   "name": "Jaxeel-Ra",
-   "sex": "male",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "jal-veesa.household.CormarisBarracks",
-    "role": "levy"
-   },
-   "role": "guard",
-   "trade": "the town levy, day watch",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "He walks the day round of the levy beside Vaxu-Teel, from the market jetty up to the Hist pool. He took the levy's spear last spring, when the looters on the ruins' track grew bolder.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:jal-veesa/people",
-      "place_note:jal-veesa/dangers"
-     ]
-    }
-   ],
-   "relations": [],
-   "age_band_why": "the household's levy",
    "age_band": "grown"
   }
  ]

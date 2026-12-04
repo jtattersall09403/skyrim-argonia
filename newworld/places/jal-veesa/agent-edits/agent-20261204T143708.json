@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T143708",
+ "place_id": "jal-veesa",
+ "name": "the carriers' fire and its sound move with their burner, 45 north (F007)",
+ "at": "2026-12-04T14:37:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.YX6JNMBCWQBA07207SZQ8XVHKB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87331.17,
+     172597.76,
+     621.04
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87331.17,
+     172642.76,
+     621.04
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T14:37:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK111PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87331.0,
+     172598.0,
+     621.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87331.0,
+     172643.0,
+     621.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T14:37:08Z"
+  }
+ ]
+}

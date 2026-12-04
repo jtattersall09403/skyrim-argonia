@@ -20,26 +20,22 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   door wall, outside and inside (KotM house window 010642).
 - Arrival jal-veesa.ARRIVAL at the roads' meeting north of town, facing 189. Approaches in approaches.json.
 
-## Walk 1 (2026-12-03/04, lane/jalveesa-walk1, worktree /home/ubuntu/wt-jalveesa-walk1): ledger walk-faults.jsonl
-- All 21 rows closed: 16 cured, 5 not-a-fault (F003, F013, F014, F017, F019), each with its note or why.
-- Tool fixes on the branch: adds.away (outside landings face away from the door); classify ivy is wall-fixed;
-  falls counts a copied room's carried pieces as support. Each with its test.
-- Follow-up (2026-12-04): stock table regenerated (guards wear 00ADB1); three keepers in their shops 8 to 20
-  (R34, R32); R29 accepted by a `life` row of draft.accepted_checks; the north road's 44-degree platform stair
-  (no walking mesh on it) replaced by a graded mud ramp onto the landing walk's north end, path path.add.northramp
-  joins the network; the elders' hut door is "Vosh-Leera's House" again (main quest MN02 to MN04 names it).
-- First landing on main (a01fe2f3f): the ramp and the follow-up above, 19/19 green.
-- Second landing, committed and rebased, waiting on the lead's word (landings go one at a time): 54 bare rows;
-  embers LOOK111 on the flame; brazier 5V57 with flame and light +20 x; pot CAK78 off the seat; a cook stand
-  (King of the Murkmire 1AD604) with its light; SeekhatEldersHut "light" directional [40,36,30] fade 0.2 (the
-  studio draws no cell light, judged by numbers only). Build check 19/19 green.
-- Banners rehung (signhang rehang, skinned: plumb, no swing): market banner at its rod, 11 clear of its post. The
-  elders' rod sat inside the thatch, so a plumb cloth crossed the roof: rod and ties moved under the eave's lip
-  (y 173481, z 1268), set moved 90 west off the window onto plain wall, banner 0.7 so it clears the porch deck
-  (25 clear). Draft check fast phase PASS.
+## Population cut (2026-12-04, lane/jalveesa-pop, worktree /home/ubuntu/wt-jalveesa-pop), committed, not landed
+- 22 to 13 by the owner's ruling; gone with beds, stock, talk and scenes: Jaxeel-Ra, Ixheela, Hokaxu, Tsemeena,
+  Sheeluxa, Taxhu-Neel, Okazhu, Tikaasi, Luxeela. No house left empty; SmithyHut is Walks-To-Stormhold's House.
+- The guest mat and elders' hut are Vosh-Leera's (promise p07); the old-days talk went (no give needs it); rope
+  directions go to Sells-Dry-Fish. Scenes: arrival and 13 town scenes (Riverwood: 22 in Skyrim.esm, 9 in its
+  inn), every stayer in one or more; evening spots set so each scene's pair meets (fire, pool, east walk).
+- Azhuuk-Ma indoors by day (5.2 outdoors of 5.9); Dazhul-Tei and Walks-To-Stormhold sleep 22 to 6 (R31);
+  Vaxu-Teel's 17-19 round stands at the south way in (A7, Jaxeel-Ra's old post).
+- Tool fix: voices native share capped by the check (test). items.json is main's; main merged (2c9645e05).
+- Checks: draft check PASS (build), promises PASS, identities 2 old backstory-length notes, talk_check 0.
+- At landing, on the lead's word only (populations publishes first): rebuild, republish Atlas and explorer, land.
+- Walk 3 retake (walks retake4, retake5, own bench, hash proved): F007 F008 F015 F024 seen; F005 not-a-fault
+  (decided sick look); F010 open: far posts under the lattice walkway end in air in game (1161), studio draws them whole.
+
+## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - The "pink land patch" west of the north landing walk is no texture: it is the studio's stand-in box for the
   warden's CrossedArmsIdleMarker LOOK107PLACE (-85450, 174600); the game draws nothing there.
-- Next: land on the lead's word; drop the branch's Atlas commit if main moved, rebuild, republish, mark, land.
-- For the lead: out/newworld/map is shared across trees and every build rehashes all pages, so Atlas publishes race.
 - Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
   a ramp, not a flight, where a walk's end stands 70 over the ground (no Murkmire flight that short walks).

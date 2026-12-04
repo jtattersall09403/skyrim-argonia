@@ -1,0 +1,200 @@
+{
+ "save_id": "agent-20261204T142345",
+ "place_id": "jal-veesa",
+ "name": "Sells-Dry-Fish works the middle of the jetty market round its round rug, not at the door, where she stood in a player's way out (walk 3 retake, still 1140)",
+ "at": "2026-12-04T14:23:45Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF",
+    "name": "Sells-Dry-Fish",
+    "base_from": "Skyrim.esm:0B2E11",
+    "household": {
+     "id": "jal-veesa.household.CormarisBlacksmithHouse",
+     "relation": "head"
+    },
+    "role": "merchant",
+    "home": "SeekhatAccommodationHut",
+    "bed": {
+     "space": "SeekhatAccommodationHut",
+     "ref": "King of the Murkmire.esp:1C1D19",
+     "radius": 128
+    },
+    "work": {
+     "space": "AltenGeneralStore",
+     "ref": "King of the Murkmire.esp:0F2662",
+     "radius": 300
+    },
+    "services": [
+     {
+      "seq": 1,
+      "kind": "trader-general",
+      "detail": "reed boats, mats, rope and dried fish at the jetty market"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.vendor.01",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "AltenGeneralStore",
+       "ref": "King of the Murkmire.esp:0F2662",
+       "radius": 300
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 512,
+       "ref": "jal-veesa.XP3JHQY8EH33EMN1R36V8AC8RG"
+      }
+     },
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "ref": "King of the Murkmire.esp:1C1D19",
+       "radius": 128
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF",
+    "name": "Sells-Dry-Fish",
+    "base_from": "Skyrim.esm:0B2E11",
+    "household": {
+     "id": "jal-veesa.household.CormarisBlacksmithHouse",
+     "relation": "head"
+    },
+    "role": "merchant",
+    "home": "SeekhatAccommodationHut",
+    "bed": {
+     "space": "SeekhatAccommodationHut",
+     "ref": "King of the Murkmire.esp:1C1D19",
+     "radius": 128
+    },
+    "work": {
+     "space": "AltenGeneralStore",
+     "radius": 1024
+    },
+    "services": [
+     {
+      "seq": 1,
+      "kind": "trader-general",
+      "detail": "reed boats, mats, rope and dried fish at the jetty market"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "jal-veesa.crime",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.town",
+      "rank": 0
+     },
+     {
+      "faction": "jal-veesa.vendor.01",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "AltenGeneralStore",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "radius": 512,
+       "ref": "jal-veesa.XP3JHQY8EH33EMN1R36V8AC8RG"
+      }
+     },
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "SeekhatAccommodationHut",
+       "ref": "King of the Murkmire.esp:1C1D19",
+       "radius": 128
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T14:23:45Z"
+  }
+ ]
+}

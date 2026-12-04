@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T141326",
+ "place_id": "jal-veesa",
+ "name": "walk 3 retake: the smoker's smoke at 0.3 (F008); the red erut K3YK at 0.7 so its crown clears the walkways (F015)",
+ "at": "2026-12-04T14:13:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK129PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84628.0,
+     169316.0,
+     358.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84628.0,
+     169316.0,
+     358.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T14:13:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.K3YKBK9GS8SHMRE4D1GAZMDSBQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82921.1,
+     173942.0,
+     791.57
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82921.1,
+     173942.0,
+     791.57
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T14:13:26Z"
+  }
+ ]
+}

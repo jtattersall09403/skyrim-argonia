@@ -181,7 +181,10 @@ def deal(place_id: str, rows: list[dict]) -> dict[str, str]:
             native = NATIVE[sex]
             can = [r for r in folk if native in allowed(r)]
             # a place of eight or fewer hears each voice once; a larger one a share on the native voice
+            # and never more than the check allows (MAX_SHARE of four or more of a sex)
             want = 1 if len(rows) <= 8 else max(1, round(NATIVE_SHARE * len(folk)))
+            if len(folk) >= 4:
+                want = max(1, min(want, int(MAX_SHARE * len(folk))))
             first = [r for r in can if not any(_house(o) == _house(r) for o in can[:can.index(r)])]
             pick = (first + [r for r in can if r not in first])[:want]   # one native voice per household first
             for r in pick:

@@ -1,0 +1,109 @@
+{
+ "save_id": "agent-20261204T085534",
+ "place_id": "jal-veesa",
+ "name": "a cut person's things out: Tikaasi's two trap baskets in Kuxan-Deel's house and the second rope coil in Walks-To-Stormhold's (the population cut)",
+ "at": "2026-12-04T08:55:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "SeekhatEggTendersQuarters",
+   "id": "jal-veesa.LOOK082PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK082PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     7760.0,
+     -4210.0,
+     6745.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fish-trap basket Tikaasi is mending, its split reeds bound fresh (one thing per household)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T08:55:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SeekhatEggTendersQuarters",
+   "id": "jal-veesa.LOOK083PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK083PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     7795.0,
+     -4245.0,
+     6745.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a second trap basket waiting for Tikaasi's hands (one thing per household)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T08:55:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SeekhatSmithyHut",
+   "id": "jal-veesa.LOOK080PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK080PLACE",
+    "base": "ArgoniaOwn.esp:00C006",
+    "kind": "clutter",
+    "pos": [
+     8450.0,
+     -3380.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 6799.0
+    },
+    "why": "a second, finer coil of Taxhu-Neel's on the floor beside the first (one thing per household)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T08:55:34Z"
+  }
+ ]
+}

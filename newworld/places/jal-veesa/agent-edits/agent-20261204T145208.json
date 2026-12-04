@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T145208",
+ "place_id": "jal-veesa",
+ "name": "burner seated at its rule's height",
+ "at": "2026-12-04T14:52:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK128PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87331.0,
+     172643.0,
+     565.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.44,
+    "seat": {
+     "mode": "above",
+     "dz": 107.5
+    }
+   },
+   "after": {
+    "pos": [
+     -87331.0,
+     172643.0,
+     566.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.44,
+    "seat": {
+     "mode": "above",
+     "dz": 108.6
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T14:52:08Z"
+  }
+ ]
+}

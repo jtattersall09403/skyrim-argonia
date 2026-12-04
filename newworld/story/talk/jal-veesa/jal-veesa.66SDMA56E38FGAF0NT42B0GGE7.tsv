@@ -1,11 +1,10 @@
 talk.greet-stranger	Mind my load, traveller. I carry goods to Stormhold, and I still have a load to take there.
 talk.greet-friend	Friend, you find us with our load set down. This is good. We can talk.
-talk.self	I am Walks-To-Stormhold, a carrier. I share my home with my mate, Taxhu-Neel.
-talk.self	Taxhu-Neel says that I walk the Stormhold road more often than I pole the creek.
+talk.self	I am Walks-To-Stormhold, a carrier. I head my own house.
 talk.place	This is Jal-Veesa. My home is here, and Stormhold lies east of us, along the northern road.
-talk.place	To hear about the whole town, go to Vaxu-Teel of the levy. If you are looking for something to do, ask Taxhu-Neel.
+talk.place	To hear about the whole town, go to Vaxu-Teel of the levy.
 talk.work	I work for Sells-Dry-Fish. I carry rope and mats on my back, along the road to Stormhold.
 talk.work	There are buyers who will not come here on slack days, so I take the goods to them. I am paid by the load.
-talk.directions	If you need rope, Taxhu-Neel makes it in the lanes beside the creek, and Sheeluxa twists rope not far from there.
-talk.directions	Luxeela plaits mats down at the creek. For a boat-wright, find Dazhul-Tei.
+talk.directions	If you need rope, Sells-Dry-Fish sells it at the jetty market.
+talk.directions	For a boat-wright, find Dazhul-Tei.
 talk.news	Rope is fetching a good price in Stormhold this month. I carry it there myself, so I know. The buyers there call us stubborn fishers who will not obey a court, but they come back to our jetty every day.
