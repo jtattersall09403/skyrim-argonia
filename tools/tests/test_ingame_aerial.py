@@ -10,16 +10,36 @@ RECORDED = {"wait": "settled", "taken": "2026-12-04T12:00:15.1055037Z",
 TABLE = {"ANW_W_LakeUlaish_Fair": 0x3080B60, "ANW_W_LakeUlaish_Cloudy": 0x3080B61}
 
 
-def test_the_view_is_oblique_from_the_side_and_aimed_at_the_middle():
-    pts = [[x, y, 100.0] for x in range(0, 4001, 500) for y in range(0, 2001, 500)] + [[90000.0, 0.0, 0.0]]
-    v = A.view(pts, "se")
-    assert v["pitch"] == A.PITCH and v["heading"] == 315.0           # from the south-east, looking north-west, down
-    assert abs(v["mid"][0] - 2000) < 500 and abs(v["mid"][1] - 1000) < 100   # the lone far piece does not pull it
+def _b(x, y, z=100.0, kind="building"):
+    return {"pos": [x, y, z], "kind": kind}
+
+
+def test_the_view_is_aimed_at_the_buildings_from_the_way_in_and_kept_near():
+    refs = [_b(x, y) for x in range(0, 2001, 500) for y in range(0, 1001, 500)] + [_b(90000, 0)] + \
+           [_b(-30000, 0, kind="tree")]
+    vs = A.views(refs, {"x": 1000.0, "y": -20000.0})           # the way in is to the south
+    assert len(vs) == 1
+    v = vs[0]
+    assert abs(v["mid"][0] - 1000) < 1 and abs(v["mid"][1] - 500) < 1    # the far building and the tree do not pull it
     f, m = v["feet"], v["mid"]
-    assert f[0] > m[0] and f[1] < m[1] and f[2] > m[2]
-    eye = [f[0], f[1], f[2] + A.EYE]
-    slant = math.dist(eye, m)
-    assert slant * math.tan(math.radians(A.FOV / 2)) >= v["radius"]   # the footprint fits the view
+    assert f[1] < m[1] and abs(f[0] - m[0]) < 1 and v["heading"] % 360 == 0 and 30 <= v["pitch"] <= 40
+    assert math.hypot(f[0] - m[0], f[1] - m[1]) <= A.MAX_BACK
+    assert f[2] + A.EYE <= 100 + A.ROOF + A.MAX_OVER_ROOFS + 1
+
+
+def test_a_city_too_wide_for_a_frame_is_two_or_three_parts_never_higher():
+    refs = [_b(x, y) for x in range(0, 30001, 1000) for y in range(0, 3001, 1000)]
+    vs = A.views(refs, None, "s")
+    assert 2 <= len(vs) <= A.MAX_PARTS
+    for v in vs:
+        f, m = v["feet"], v["mid"]
+        assert math.hypot(f[0] - m[0], f[1] - m[1]) <= A.MAX_BACK + 1
+        assert f[2] + A.EYE <= 100 + A.ROOF + A.MAX_OVER_ROOFS + 1
+
+
+def test_a_small_camp_is_seen_from_over_its_trees():
+    v = A.views([_b(0, 0), _b(300, 0), _b(0, 300)], None, "se")[0]
+    assert v["feet"][2] + A.EYE - v["mid"][2] >= 1900
 
 
 def test_the_fair_weather_of_the_family_shown_with_the_games_load_index():
@@ -41,5 +61,6 @@ def test_dry_run_turns_collision_back_on_and_shows_the_hud(capsys):
     A.take(["jal-veesa"], dry=True)
     out = capsys.readouterr().out.splitlines()
     assert "aerial-tcl -Console tcl" in out[0] and "aerial-tcl-off -Console tcl" in out[-1]
-    assert sum("|tm" in ln or ln.endswith("-Console tm") for ln in out) == 2
+    n = sum("|tm" in ln or ln.endswith("-Console tm") for ln in out)
+    assert n >= 2 and n % 2 == 0     # each hide put back
     assert any("aerial-jal-veesa -Console fw" in ln and "-Wait" in ln for ln in out)

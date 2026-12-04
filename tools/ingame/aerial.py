@@ -8,9 +8,12 @@ middle, in first person (no body in view). The player, not a free camera, becaus
 cells round the player and the plugin's settle wait (every grid cell attached, the scene still) is measured there; a
 free camera leaves the player's cells behind and has no settle to wait on.
 
-The view: the middle and size of the place from its exterior pieces (the 5th to 95th percentile of their x and y,
-so a lone far piece does not pull it); the camera at an oblique PITCH degrees down, back along the chosen side, at a
-distance that fits the footprint in a FOV-degree view with MARGIN to spare. Midday. The weather: the region's own
+The view: aimed at the median of the place's buildings (its statics where it has none; a building further out than
+three times their median distance dropped), from the side the main way in faces (the arrival's bearing), at PITCH
+degrees down, back no more than MAX_BACK across and no more than MAX_OVER_ROOFS over the roofs: the game draws full
+detail only about two cells round the player, so the camera stays near enough for the buildings to be loaded. A place
+whose buildings are too wide for one such frame is taken in two or three parts along its length, never from higher.
+Midday. The weather: the region's own
 fair weather of the family the game is showing there (ANW_W_<Region>_Fair, its form id read from the world file and
 the load index from the game's state), forced (`fw`) and set at once (`sw`) in the console call whose settled still is the aerial (no move after it: a
 move lets the region's weather back). The HUD hidden (`tm`) for the still only. Every place's still is refused when the game reports the player fell (collision on), the weather is not the
@@ -34,18 +37,37 @@ from tools.ingame.look import EYE, HAND, PLACES, facing
 REPO = Path(__file__).resolve().parents[2]
 WORLD = REPO / "out" / "newworld" / "plugin" / "ArgoniaNewWorld.esm"
 AERIAL_DIR = Path.home() / ".argonia" / "state" / "stills" / "aerial"
-PITCH = 35.0        # degrees down
-FOV = 60.0          # the view the footprint is fitted to (Skyrim's horizontal 75 less its 16:9 crop and the sides)
+PITCH = 35.0        # degrees down (30 to 40)
+FOV = 60.0          # the view the buildings are fitted to (Skyrim's horizontal 75 less its 16:9 crop and the sides)
 MARGIN = 1.25
-MIN_RADIUS = 1500.0  # a small camp is still seen from a height where its ground reads
+MAX_BACK = 5000.0   # the camera (the player) this near the buildings' middle across: the game loads full detail
+                    # only about two cells round the player, so a camera further off sees far terrain and no building
+MAX_OVER_ROOFS = 3500.0
+ROOF = 800.0        # a building's roof over its reference
+MIN_SLANT = 3500.0  # a small camp is still seen from over its trees (2000 up), where its ground reads
 FALL = 100.0        # the player this far under where it was put has fallen: collision was on
+SPREAD = 0.8        # the frame holds this share of the buildings round their middle (the rest at its edges)
+MAX_PARTS = 3       # a place too wide for one frame is taken as this many parts at most, never from higher
 SIDES = {"n": 0, "ne": 45, "e": 90, "se": 135, "s": 180, "sw": 225, "w": 270, "nw": 315}
 
 
-def exterior(place: str, places: Path = PLACES) -> list[list[float]]:
+def exterior(place: str, places: Path = PLACES) -> list[dict]:
     from tools.places import edits
     sp = edits.load_place(places / place)["spaces"].get("exterior") or {}
-    return [[float(v) for v in r["pos"]] for r in sp.get("refs") or [] if r.get("pos") and not r.get("removed")]
+    return [r for r in sp.get("refs") or [] if r.get("pos") and not r.get("removed")]
+
+
+def buildings(refs: list[dict]) -> list[list[float]]:
+    """The place's buildings' positions (statics where it has none), the far outliers dropped: a building further from
+    the median than three times the median distance."""
+    pts = [[float(v) for v in r["pos"]] for r in refs if r.get("kind") == "building"] or \
+          [[float(v) for v in r["pos"]] for r in refs if r.get("kind") == "static"]
+    if len(pts) < 3:
+        return pts
+    mx, my = pct([p[0] for p in pts], .5), pct([p[1] for p in pts], .5)
+    d = [math.hypot(p[0] - mx, p[1] - my) for p in pts]
+    cut = 3 * max(pct(d, .5), 300.0)
+    return [p for p, k in zip(pts, d) if k <= cut]
 
 
 def pct(v: list[float], q: float) -> float:
@@ -55,20 +77,53 @@ def pct(v: list[float], q: float) -> float:
     return s[i] + (s[min(i + 1, len(s) - 1)] - s[i]) * (k - i)
 
 
-def view(pts: list[list[float]], side: str = "se") -> dict:
-    """The camera's feet, the middle it looks at, and (pitch, heading), from the place's exterior pieces."""
-    xs, ys, zs = [p[0] for p in pts], [p[1] for p in pts], [p[2] for p in pts]
-    x0, x1, y0, y1 = pct(xs, .05), pct(xs, .95), pct(ys, .05), pct(ys, .95)
-    mid = [(x0 + x1) / 2, (y0 + y1) / 2, pct(zs, .5)]
-    r = max(MIN_RADIUS, math.hypot(x1 - x0, y1 - y0) / 2)
-    slant = r * MARGIN / math.tan(math.radians(FOV / 2))
-    back, up = slant * math.cos(math.radians(PITCH)), slant * math.sin(math.radians(PITCH))
-    a = math.radians(SIDES[side])          # the side the camera stands on, a compass bearing from the middle
+def fits() -> float:
+    """The widest radius of buildings one frame holds within MAX_BACK across and MAX_OVER_ROOFS up."""
+    slant = min(MAX_BACK / math.cos(math.radians(PITCH)), MAX_OVER_ROOFS / math.sin(math.radians(PITCH)))
+    return slant * math.tan(math.radians(FOV / 2)) / MARGIN
+
+
+def parts(pts: list[list[float]], k: int) -> list[list[list[float]]]:
+    """The buildings split into k groups along their longest axis (equal counts), each a frame."""
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    axis = 0 if max(xs) - min(xs) >= max(ys) - min(ys) else 1
+    s = sorted(pts, key=lambda p: p[axis])
+    n = len(s)
+    return [s[i * n // k:(i + 1) * n // k] for i in range(k)]
+
+
+def frame(pts: list[list[float]], bearing: float, side: str) -> dict:
+    """One view of a group of buildings: aimed at their median, from `bearing` (degrees, compass, from the middle)."""
+    mid = [pct([p[0] for p in pts], .5), pct([p[1] for p in pts], .5), pct([p[2] for p in pts], .5)]
+    r = pct([math.hypot(p[0] - mid[0], p[1] - mid[1]) for p in pts], SPREAD) if pts else 0.0
+    slant = max(MIN_SLANT, r * MARGIN / math.tan(math.radians(FOV / 2)))
+    back = min(MAX_BACK, slant * math.cos(math.radians(PITCH)))
+    roofs = max(p[2] for p in pts) + ROOF
+    up = min(back * math.tan(math.radians(PITCH)), roofs + MAX_OVER_ROOFS - mid[2])
+    a = math.radians(bearing)
     eye = [mid[0] + back * math.sin(a), mid[1] + back * math.cos(a), mid[2] + up]
     feet = [eye[0], eye[1], eye[2] - EYE]
     pitch, heading = facing(feet, mid)
     return {"feet": [round(v, 1) for v in feet], "mid": [round(v, 1) for v in mid], "radius": round(r),
             "pitch": pitch, "heading": heading, "side": side}
+
+
+def views(refs: list[dict], arrival: dict | None = None, side: str | None = None) -> list[dict]:
+    """The frames of a place: from the side its main way in faces (the arrival's bearing from the buildings' middle)
+    unless `side` is named; one frame, or up to MAX_PARTS along its length when the buildings are too wide for one."""
+    pts = buildings(refs)
+    if not pts:
+        return []
+    mx, my = pct([p[0] for p in pts], .5), pct([p[1] for p in pts], .5)
+    if side:
+        bearing = SIDES[side]
+    elif arrival:
+        bearing = math.degrees(math.atan2(float(arrival["x"]) - mx, float(arrival["y"]) - my)) % 360
+    else:
+        bearing = SIDES["se"]
+    r = pct([math.hypot(p[0] - mx, p[1] - my) for p in pts], SPREAD)
+    k = min(MAX_PARTS, max(1, math.ceil(r / fits())))
+    return [frame(g, bearing, side or "way-in") for g in (parts(pts, k) if k > 1 else [pts])]
 
 
 def move(v: dict) -> str:
@@ -119,13 +174,18 @@ def hand(label: str, *args: str, dry: bool = False) -> Path | None:
     return Path(r.stdout.strip().splitlines()[-1])
 
 
-def take(places: list[str], side: str = "se", dry: bool = False, out: Path = AERIAL_DIR) -> int:
+def take(places: list[str], side: str | None = None, dry: bool = False, out: Path = AERIAL_DIR) -> int:
     table = {} if dry else weathers()
-    views = {p: view(exterior(p), side) for p in places}
+    shots = {}
+    for p in places:
+        arr = PLACES / p / "arrival.json"
+        vs = views(exterior(p), json.loads(arr.read_text()) if arr.exists() else None, side)
+        for i, v in enumerate(vs):
+            shots[p if i == 0 else f"{p}-{i + 1}"] = (p, v)
     bad = 0
     hand("aerial-tcl", "-Console", "tcl", dry=dry)
     try:
-        for p, v in views.items():
+        for p, (place, v) in shots.items():
             first = hand(f"aerial-{p}-arrive", "-Cmd", move(v), "-Wait", dry=dry)
             want = None
             if first:
@@ -159,7 +219,7 @@ def take(places: list[str], side: str = "se", dry: bool = False, out: Path = AER
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="tools/ingame/hand.sh aerial", description=__doc__.split("\n\n")[0])
     ap.add_argument("places", nargs="+")
-    ap.add_argument("--from", dest="side", default="se", choices=sorted(SIDES))
+    ap.add_argument("--from", dest="side", choices=sorted(SIDES), help="the side to look from (default: the main way in)")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args(argv)
     return take(a.places, a.side, a.dry)
