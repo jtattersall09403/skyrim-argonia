@@ -69,11 +69,25 @@ and tables.
 
 ## Faults back to the place
 
-A fault is a row: the still and tile, the thing, where it stands, and the spot and heading it was seen from. The
-rows go to the place's agent ordered by how soon a player meets them: the way in first, then the fronts on the main
-street, then each door, then each room. The agent mends each at its cause, by the skill that owns it (`place-check`,
-A failure). Its cure is checked by standing at the row's spot and heading again for one still, never by walking the
-place again. A fault ledger that keeps these rows is being built; until it lands, the rows live on the walk sheet.
+A fault is a row of the place's ledger (`python3 -m tools.ingame.faults`): the still and tile, the thing, where it
+stands, the spot and heading it was seen from (read from the still), and its origin. The origin is found before the
+row is added, by `faults propose` on the evidence it prints: `regression` (a change since the place's previous walk
+made it: the commit, and the row that commit cured), `missed` (there at the previous walk too), or `new-scope` (an
+owner ruling since); the row is added with `--origin` and `--origin-evidence`, and a person overrules it with `faults
+origin`. A cure that did not hold is not a new row: it is the old row reopened. Before a walk, its record holds the
+build it sees (`faults walk <day> --stills A-B --plugin-hash H --tree-hash T`: the plugin hash on the play machine
+and the tree's commit); a walk that saw another build has its judgements voided (`faults void-walk <day> --build
+<commit> --why`), which keeps the judgements of cures in that build and flags its new rows for a retake.
+
+The rows go to the place's agent ordered by how soon a player meets them: the way in first, then the fronts on the
+main street, then each door, then each room. The agent mends each at its cause, by the skill that owns it
+(`place-check`, A failure). Its cure is checked by standing at the row's spot and heading again for one still
+(`faults retakes`), never by walking the place again.
+
+After each round, `faults churn` says per place whether the cures are making progress: progressing, churning (it
+opens as many as it closes) or circling (its own cures make its faults). A place churning or circling gets no more
+cures of the same kind: the lead reads its regression rows with the commits that made them, and the next round
+changes the method (a narrower change, a check in the studio that catches the class) before any cure lands.
 
 Each fault class the game showed that a record or the studio could have shown gets a check there (a test, a place
 check, the studio drawing what the game draws), named in the hand-back, so the machine is kept for what only the

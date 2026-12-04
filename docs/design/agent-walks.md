@@ -134,6 +134,40 @@ naming the kind of place, the path for its reading). It cuts each still into enl
 or hangs from, fault. Its tables go with the walk sheet, one file per room, beside the capture column's paths; a
 room with no tables is not handed over.
 
+## Faults, their origins and churn
+
+Each fault is a row of the place's ledger, `newworld/places/<place>/walk-faults.jsonl`, kept by `python3 -m
+tools.ingame.faults` (its help lists every verb). A row's origin says where the fault came from:
+
+| Origin | Meaning | Evidence `faults propose` reads |
+|---|---|---|
+| regression | a change since the place's previous walk made it | a ref added, moved, turned, re-based, re-scaled or deleted, a world ref cleared or put back, or (for a fault of the ground) a paint stroke, in the window between the previous walk's last still and this still, in the still's view (its tile's column if named) within 43 m, or named by the row or the still's pointer; the commit, and the row that commit (or its studio save) says it cures |
+| missed | there at the previous walk too, and unseen | nothing in view changed; the previous walk's still from the same spot (within 9 m and 40 degrees) and the rows it gave |
+| new-scope | a new requirement | an owner ruling dated since the previous walk that shares three or more content words with the fault |
+
+Only changes inside the build the walk saw count: a walk's record (`newworld/places/walks.jsonl`) holds the plugin
+hash on the play machine and the tree's hash, or the commit its plugin was built from (`built_from`). A cure that did
+not hold is the state `reopened`, never a new row. A walk that saw an older build is voided with `faults void-walk
+<day> --build <commit> --why`: a seen or reopened judgement stands only where the row's cure commit is an ancestor of
+the build; the others stay in the log marked void and no longer set the row's state, and the walk's new rows are
+flagged for a retake.
+
+`faults churn [--json]` reports per place and walk round, and in total: rows found by origin, cures landed before
+the round, cures seen holding, cures reopened, the regression rate (regressions per cure landed), the hold rate
+(seen / (seen + reopened)) and net progress (seen minus rows found and reopened in the round). The verdict, by fixed
+thresholds:
+
+| Verdict | When |
+|---|---|
+| first walk | no cures landed before the round |
+| circling | one or more regressions, and at least one per four cures landed: its own cures make its faults |
+| churning | not circling, and net progress is zero or less: it opens as many as it closes |
+| progressing | net progress above zero, and not circling |
+| build not proven | the walk's record lacks the plugin and tree hashes, or the walk is void: not judged, not counted |
+
+A place churning or circling gets no more cures of the same kind: the lead reads its regression rows with the commits
+that made them and changes the method before the next round.
+
 ## The bench: a room or a place's outside in the real engine
 
 The bench shows a changed room or exterior in the running game with its real light, fire and shaders, for a look

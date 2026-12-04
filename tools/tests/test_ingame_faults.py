@@ -3,7 +3,10 @@ import json
 
 import pytest
 
+from tools.ingame import fault_origin as FO
 from tools.ingame import faults as F
+
+O = {"origin": "missed", "evidence": "the previous walk did not look here"}
 
 
 def _still(d, n, label, pos, cell="Wilderness 0A107C6A", ws="ArgoniaBlackMarsh 0A000800", day="2026-12-03"):
@@ -26,7 +29,7 @@ def env(tmp_path):
 
 def test_add_reads_the_spot(env):
     places, stills = env
-    r = F.add("town", 1, "a disc on its rim", "r2c2", "118.36", places=places, stills=stills)
+    r = F.add("town", 1, "a disc on its rim", "r2c2", "118.36", places=places, stills=stills, **O)
     assert r["id"] == "F001" and r["spot"]["pos"] == [0.0, 0.0, 10.0] and r["spot"]["heading"] == 90.0
     assert r["spot"]["pitch"] == 5.0 and r["spot"]["cell"].startswith("Wilderness") and r["owner_item"] == "118.36"
     assert F.read("town", places)[0]["name"] == "001-gate"
@@ -34,7 +37,7 @@ def test_add_reads_the_spot(env):
 
 def test_states_and_list(env):
     places, stills = env
-    F.add("town", 1, "a", places=places, stills=stills)
+    F.add("town", 1, "a", places=places, stills=stills, **O)
     with pytest.raises(SystemExit):
         F.move("town", "F001", "seen", n=5, places=places, stills=stills)   # only a cured row is seen
     with pytest.raises(SystemExit):
@@ -42,17 +45,17 @@ def test_states_and_list(env):
     F.move("town", "F001", "cured", "moved it", places=places, stills=stills)
     assert F.move("town", "F001", "seen", n=5, places=places, stills=stills)["state"] == "seen"
     F.move("town", "F001", "reopen", n=5, what="still there", places=places, stills=stills)
-    F.add("town", 2, "b", places=places, stills=stills)
+    F.add("town", 2, "b", places=places, stills=stills, **O)
     F.move("town", "F002", "not-a-fault", "a real shrine", places=places, stills=stills)
     rows = F.read("town", places)
-    assert [r["state"] for r in rows] == ["open", "not-a-fault"] and len(rows[0]["log"]) == 4
-    assert "F001  open" in F.table(rows)
+    assert [r["state"] for r in rows] == ["reopened", "not-a-fault"] and len(rows[0]["log"]) == 4
+    assert "F001  reopened    missed" in F.table(rows)
 
 
 def test_retakes_walk_order_and_rooms(env):
     places, stills = env
     for n in (1, 2, 3, 4):
-        F.add("town", n, f"f{n}", places=places, stills=stills)
+        F.add("town", n, f"f{n}", places=places, stills=stills, **O)
         F.move("town", f"F{n:03d}", "cured", "done", places=places, stills=stills)
     lines = F.retakes("town", places)
     assert [ln.split()[1] for ln in lines] == ["retake-town-F001", "retake-town-F003", "retake-town-F002",
@@ -63,9 +66,116 @@ def test_retakes_walk_order_and_rooms(env):
 
 def test_tally_by_session(env):
     places, stills = env
-    F.add("town", 1, "a", places=places, stills=stills)
+    F.add("town", 1, "a", places=places, stills=stills, **O)
     F.move("town", "F001", "cured", "x", places=places, stills=stills)
     F.move("town", "F001", "seen", n=5, places=places, stills=stills)
     t = F.tally(places)
     assert "town: 1 rows; open 0, cured 0, seen 1" in t
     assert "walk 2026-12-03: open 1" in t and "walk 2026-12-04: seen 1" in t
+
+
+def test_add_needs_an_origin(env):
+    places, stills = env
+    with pytest.raises(SystemExit):
+        F.add("town", 1, "a", places=places, stills=stills)
+    with pytest.raises(SystemExit):
+        F.add("town", 1, "a", places=places, stills=stills, origin="guess", evidence="x")
+    r = F.add("town", 1, "a", places=places, stills=stills, origin="new-scope", evidence="ruling 2026-12-03")
+    assert r["origin"]["kind"] == "new-scope"
+    F.set_origin("town", "F001", "missed", "the earlier still shows it", places=places)
+    assert F.read("town", places)[0]["origin"]["kind"] == "missed"
+
+
+def _repo(tmp_path):
+    """A git repo whose place has one ref, moved by a commit that says it cures F001; returns it and the first commit."""
+    import subprocess
+    repo = tmp_path / "repo"
+    sp = repo / "newworld" / "places" / "town" / "spaces" / "exterior"
+    sp.mkdir(parents=True)
+
+    def run(*a, at="2026-12-03T09:00:00Z"):
+        env = {"GIT_AUTHOR_DATE": at, "GIT_COMMITTER_DATE": at, "HOME": str(tmp_path), "PATH": "/usr/bin:/bin",
+               "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+        return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, text=True, env=env).stdout.strip()
+    run("init", "-q")
+    ref = {"id": "town.POST", "base": "X:1", "pos": [500.0, 1000.0, 0.0], "rot": [0, 0, 0], "scale": 1}
+    (sp / "refs.jsonl").write_text(json.dumps(ref) + "\n")
+    run("add", "-A"); run("commit", "-qm", "first")
+    old = run("rev-parse", "HEAD")
+    ref["pos"] = [500.0, 1200.0, 0.0]
+    (sp / "refs.jsonl").write_text(json.dumps(ref) + "\n")
+    run("add", "-A"); run("commit", "-qm", "town walk 1: the post moved, F001 cured", at="2026-12-03T15:00:00Z")
+    return repo, old
+
+
+def _rows(stills, n, label, what, heading):
+    _still(stills, n, label, [0.0, 0.0, 10.0], day="2026-12-04")
+    first = {"id": "F001", "still": 1, "name": "001-gate", "what": "a", "spot": F.still(1, stills)[1], "log": [{"at": "x", "state": "open"}]}
+    row = {"id": "F002", "still": n, "name": f"{n:03d}-{label}", "what": what, "tile": None, "spot": F.still(n, stills)[1],
+           "log": [{"at": "x", "state": "open"}]}
+    row["spot"]["heading"] = heading
+    return [first, row]
+
+
+def test_propose_names_the_commit_and_its_cure(tmp_path, env):
+    places, stills = env
+    repo, old = _repo(tmp_path)
+    rows = _rows(stills, 6, "post", "a post floats", 30.0)          # the post is 16 m north-east, in view
+    p = FO.propose("town", rows[1], rows, places, stills, repo=repo, tables=tmp_path)
+    assert p["origin"] == "regression" and p["cures"] == "F001", p
+    assert any("POST" in ln and "moved" in ln for ln in p["evidence"])
+    assert FO.propose("town", rows[1], rows, places, stills, repo=repo, tables=tmp_path, build=old)["origin"] == "missed"
+    rows[1]["spot"]["heading"] = 210.0                                # looking away: nothing changed in view
+    assert FO.propose("town", rows[1], rows, places, stills, repo=repo, tables=tmp_path)["origin"] == "missed"
+
+
+def test_new_scope_by_a_ruling(tmp_path, env):
+    places, stills = env
+    (places / "rulings.jsonl").write_text(json.dumps({"id": "door-out", "words": "A door out to the world reads Argonia.",
+                                                      "source": "owner, 2026-12-03", "touches": ["door"]}) + "\n")
+    rows = _rows(stills, 6, "door", "The door out reads Black Marsh, not Argonia, to the world", 90.0)
+    assert FO.propose("town", rows[1], rows, places, stills, repo=tmp_path, tables=tmp_path)["origin"] == "new-scope"
+
+
+def test_void_walk_keeps_judgements_of_cures_in_the_build(env, monkeypatch):
+    places, stills = env
+    for i, n in enumerate((1, 3), 1):
+        F.add("town", n, f"f{n}", places=places, stills=stills, **O)
+        F.move("town", f"F{i:03d}", "cured", "done", places=places, stills=stills)
+    rows = F.read("town", places)
+    rows[0]["log"][1]["at"], rows[1]["log"][1]["at"] = "2026-12-03T12:00:00Z", "2026-12-03T13:00:00Z"
+    F.write("town", rows, places)
+    F.move("town", "F001", "seen", n=5, places=places, stills=stills)
+    F.move("town", "F002", "reopen", n=5, what="still", places=places, stills=stills)
+    F.add("town", 5, "new", places=places, stills=stills, **O)
+    monkeypatch.setattr(F, "in_build", lambda sha, build, repo=None: sha == "early")
+    out = F.void_walk("2026-12-04", "old plugin", build="b", places=places,
+                      landed=lambda p, at: "early" if at.startswith("2026-12-03T12") else "late")
+    rows = F.read("town", places)
+    assert [r["state"] for r in rows] == ["seen", "cured", "open"] and out["town"] == 2
+    assert rows[1]["log"][-1]["void"].startswith("old plugin") and "retake" in rows[2] and "void" not in rows[0]["log"][-1]
+
+
+def test_churn_verdicts():
+    assert FO.rates(0, 0, 0, 0, 5)["verdict"] == "first walk"
+    assert FO.rates(2, 4, 3, 1, 2)["verdict"] == "circling"          # 2 regressions of 4 cures
+    assert FO.rates(0, 4, 2, 2, 1)["verdict"] == "churning"           # net 2 - 3 = -1
+    r = FO.rates(0, 4, 4, 0, 1)
+    assert r["verdict"] == "progressing" and r["net"] == 3 and r["hold_rate"] == 1.0
+
+
+def test_churn_counts_only_proven_walks(env):
+    places, stills = env
+    F.add("town", 1, "a", places=places, stills=stills, **O)
+    F.move("town", "F001", "cured", "x", places=places, stills=stills)
+    F.move("town", "F001", "seen", n=5, places=places, stills=stills)
+    rs = F.read("town", places)
+    rs[0]["log"][1]["at"] = "2026-12-03T12:00:00Z"
+    F.write("town", rs, places)
+    c = FO.churn(places, ["town"], [])
+    assert c["places"]["town"][-1]["verdict"] == "build not proven" and c["total"]["seen"] == 0
+    proven = [{"walk": d, "plugin_hash": "p", "tree_hash": "t"} for d in ("2026-12-03", "2026-12-04")]
+    c = FO.churn(places, ["town"], proven)
+    last = c["places"]["town"][-1]
+    assert last["cures"] == 1 and last["seen"] == 1 and last["verdict"] == "progressing" and c["total"]["verdict"] == "progressing"
+    assert "town" in FO.churn_text(c)
