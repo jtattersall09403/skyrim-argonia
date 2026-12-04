@@ -1,8 +1,14 @@
 {"walk": "2026-12-04", "stills": "798-891", "built_from": "2497a19ae", "note": "plugin built 2026-12-03 21:47 from Jal-Veesa's tree at 2497a19ae with main's plans of that hour; no plugin or tree hash recorded"}
+{"walk": "2026-12-04-karshnaal-bench2", "stills": "910-921", "plugin_hash": "63f443f7b30bab48f3c528f3b34f21ee6229277cfeafadda5629098ebe534172", "tree_hash": "6cef7e2195515461f00f252e729d67985cf3224a"}
+{"walk": "2026-12-04-karshnaal-bench3", "stills": "925-943", "plugin_hash": "fef65786d2268856fac2fbeb1e6134966c1aa8b55025f0ae18067a5b3a2b8c79", "tree_hash": "cdbd2e58a5945fbbcc34c67636787503a10a0f1f"}
+{"walk": "2026-12-04-karshnaal-bench4", "stills": "947-952", "plugin_hash": "0feb1129ea126952df3653779282c7af8ca1ab3ee4bb1373db202011bf6635a4", "tree_hash": "550b96fb1a6ba04bf0fe5bd80975bcb3a5aa67c7"}
+{"walk": "2026-12-04-outpost-m11-m63-bench1", "stills": "1011-1028", "plugin_hash": "f8fe38670c4dff2ce83aed1ba891783025110aa9f5f1d28b36b8912b1a7b70a2", "tree_hash": "fd96f4fc3"}
 {"walk": "2026-12-04-outpost-m13-m65-bench1", "stills": "1053-1077", "plugin_hash": "2c27fa201ceac7de6c373c8b918a7d20f93f2ad1f0b51454b1ff8dd8d119fb46", "tree_hash": "2326602ca"}
 {"walk": "2026-12-04-outpost-m13-m65-bench2", "stills": "1078-1092", "plugin_hash": "2c27fa201ceac7de6c373c8b918a7d20f93f2ad1f0b51454b1ff8dd8d119fb46", "tree_hash": "830f1451a"}
 {"walk": "2026-12-04-outpost-m13-m65-bench3", "stills": "1093-1101", "plugin_hash": "d57ccd4c0218c2eee664c7f48e6cb1d21567980fbefd272bb65c38d195e9c1ac", "tree_hash": "408399261"}
 {"walk": "2026-12-04-outpost-m13-m65-bench4", "stills": "1102-1113", "plugin_hash": "20360eefbec35ae898e8a0f07e4037ef3de8a59f15a0d41333e845011ffcb214", "tree_hash": "e8a26c084"}
+{"walk": "2026-12-04-outpost-m13-m65-bench5", "stills": "1200-1210", "plugin_hash": "8ca3a84f8d4e501e256ae3131d84bf8829656194483765a104a99f1951074ff5", "world_hash": "5612d25d424cebff0760fac83033a0da80dccdbe927cda59c0efa004b640ea11", "tree_hash": "a6b25615850b7bebf8496c5bda2e48f6988b48f4"}
+{"walk": "2026-12-04-outpost-m13-m65-bench6", "stills": "1242-1247", "plugin_hash": "8ca3a84f8d4e501e256ae3131d84bf8829656194483765a104a99f1951074ff5", "world_hash": "5612d25d424cebff0760fac83033a0da80dccdbe927cda59c0efa004b640ea11", "tree_hash": "e0c0a3a393c868297d7be2f60601ac8b9ff35753"}
 {"walk": "2026-12-04-outpost-m6-m66-bench1", "stills": "1029-1047", "plugin_hash": "ca88f226bbc147eb0a21b97eacc581c9583983444769f4c0bb612d8f19192362", "tree_hash": "de3ebd0dc"}
 {"walk": "2026-12-04-outpost-m11-m63-bench1", "stills": "1011-1028", "plugin_hash": "f8fe38670c4dff2ce83aed1ba891783025110aa9f5f1d28b36b8912b1a7b70a2", "tree_hash": "fd96f4fc3"}
 {"walk": "2026-12-04-karshnaal-bench2", "stills": "910-921", "plugin_hash": "63f443f7b30bab48f3c528f3b34f21ee6229277cfeafadda5629098ebe534172", "tree_hash": "6cef7e2195515461f00f252e729d67985cf3224a"}
