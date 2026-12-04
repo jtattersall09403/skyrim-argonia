@@ -763,3 +763,4 @@
 {"t": "phase", "at": 1796415804.31, "name": "tool fix: consistency people count", "note": "", "pass": "p1796413725"}
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "populations", "sub": "", "kind": "other", "start": 1796415937.93, "end": 1796415940.39, "secs": 2.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796413725", "args": "tribal-camp-m2-m68", "counts": {}}
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "life", "sub": "", "kind": "other", "start": 1796415949.71, "end": 1796415969.88, "secs": 20.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796413725", "args": "check tribal-camp-m2-m68", "counts": {}}
+{"t": "phase", "at": 1796416045.75, "name": "land: people count (lead first)", "note": "", "pass": "p1796413725"}
