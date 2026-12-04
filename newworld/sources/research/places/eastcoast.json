@@ -5,7 +5,7 @@
    "name": "Arorha",
    "status": "inhabited",
    "held_by": "Arorha village elders, answering to the Aroxhu council",
-   "population": 11,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "coast",
    "danger_band_id": "D1",
@@ -88,7 +88,7 @@
     },
     {
      "aspect": "people",
-     "text": "About eleven Argonians of the Oxhu-Teeleel, mostly clay-diggers, potters and boatmen. The elder is a pot-painter who knows every kiln and every flat boat by its maker. Two or three Dunmer traders from Thorn lodge here while they buy.",
+     "text": "About eight Argonians of the Oxhu-Teeleel, mostly clay-diggers, potters and boatmen. The elder is a pot-painter who knows every kiln and every flat boat by its maker. Two or three Dunmer traders from Thorn lodge here while they buy.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1161,7 +1161,7 @@
    "name": "Marshgate Watch",
    "status": "garrisoned",
    "held_by": "Archwardens, detachment from Fort Thornmoth",
-   "population": 6,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D1",
@@ -1232,7 +1232,7 @@
     },
     {
      "aspect": "present",
-     "text": "Six wardens rotate through from Fort Thornmoth. They take the customs toll on clay and salt and watch the shore for boats that avoid Thorn.",
+     "text": "Four wardens rotate through from Fort Thornmoth. They take the customs toll on clay and salt and watch the shore for boats that avoid Thorn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3717,7 +3717,7 @@
    "name": "Hollow Tide Camp",
    "status": "inhabited",
    "held_by": "Skeith smugglers, a hardened crew",
-   "population": 14,
+   "population": 7,
    "footprint_radius_m": 40,
    "siting": "coast",
    "danger_band_id": "D3",
@@ -3778,7 +3778,7 @@
     },
     {
      "aspect": "present",
-     "text": "About fourteen men and women live in lean-to huts above the shingle, with two hidden coves and a cache in the caves under the bluff. Their boats are hauled up in the coves.",
+     "text": "Seven men and women live in lean-to huts above the shingle, with two hidden coves and a cache in the caves under the bluff. Their boats are hauled up in the coves.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3932,7 +3932,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, New Zainab (CampNewZainab), is a Dunmer camp by water of 25 buildings with eight yurt interiors and twelve people. It fits a beach camp of fourteen. Its yurts are replaced with open lean-to huts of Argonian reed and hide from Bonestrewn Grove (King of the Murkmire). One yurt interior serves as the leader's hut. Still to add: the shingle beach, the two coves with snares, the boats hauled up on the shingle, the cook fire with its drying-rack and the bluff cave, a small interior built from Skyrim's cave pieces, holding the cache.",
+     "text": "Its main source, New Zainab (CampNewZainab), is a Dunmer camp by water of 25 buildings with eight yurt interiors and twelve people. It is bigger than a beach camp of seven needs, so most of its yurts are cut. Its yurts are replaced with open lean-to huts of Argonian reed and hide from Bonestrewn Grove (King of the Murkmire). One yurt interior serves as the leader's hut. Still to add: the shingle beach, the two coves with snares, the boats hauled up on the shingle, the cook fire with its drying-rack and the bluff cave, a small interior built from Skyrim's cave pieces, holding the cache.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3995,7 +3995,7 @@
    "name": "Marque Landing",
    "status": "inhabited",
    "held_by": "Bramman's Brethren: their outpost on the Archon coast, under Hasha-Jeen",
-   "population": 20,
+   "population": 7,
    "footprint_radius_m": 45,
    "siting": "coast",
    "danger_band_id": "D3",
@@ -4099,7 +4099,7 @@
     },
     {
      "aspect": "people",
-     "text": "About twenty pirates, mostly Argonian boat-crews with a few Dunmer and Khajiit seamen. Their master, Hasha-Jeen, an Argonian, sailed with the chartered crews before he came over to the Brethren.",
+     "text": "Seven pirates, mostly Argonian boat-crews with a few Dunmer and Khajiit seamen. Their master, Hasha-Jeen, an Argonian, sailed with the chartered crews before he came over to the Brethren.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5168,7 +5168,7 @@
    "name": "Aroxhu",
    "status": "inhabited",
    "held_by": "The council of village elders of the Oxhu-Teeleel, meeting under the Aroxhu Hist",
-   "population": 38,
+   "population": 31,
    "footprint_radius_m": 160,
    "siting": "inland",
    "danger_band_id": "D0",
@@ -5180,7 +5180,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The seat of the Oxhu-Teeleel confederacy, a mound-town of red clay with a Hist at its centre, nearly forty people, a small city by the standard of the interior. The confederacy was made from many interior tribes whose names outsiders do not know.",
+     "text": "The seat of the Oxhu-Teeleel confederacy, a mound-town of red clay with a Hist at its centre, about thirty people, a small city by the standard of the interior. The confederacy was made from many interior tribes whose names outsiders do not know.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5458,7 +5458,7 @@
    "name": "Inoja",
    "status": "inhabited",
    "held_by": "Inoja elders, under the Aroxhu council",
-   "population": 21,
+   "population": 13,
    "footprint_radius_m": 110,
    "siting": "riverbank",
    "danger_band_id": "D0",
@@ -5733,7 +5733,7 @@
    "name": "Joxhi",
    "status": "inhabited",
    "held_by": "Joxhi elders, under the Aroxhu council",
-   "population": 10,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "riverbank",
    "danger_band_id": "D3",
@@ -6009,7 +6009,7 @@
    "name": "Gaweja",
    "status": "inhabited",
    "held_by": "Gaweja elders, under the Aroxhu council",
-   "population": 11,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "lakeshore",
    "danger_band_id": "D3",
@@ -6107,7 +6107,7 @@
     },
     {
      "aspect": "people",
-     "text": "About eleven Argonians of the Oxhu-Teeleel, fishers and rice-growers, with a few Agaceph visitors on the landing.",
+     "text": "About eight Argonians of the Oxhu-Teeleel, fishers and rice-growers, with a few Agaceph visitors on the landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6330,7 +6330,7 @@
    "name": "Renhu",
    "status": "inhabited",
    "held_by": "Renhu elders, under the Aroxhu council",
-   "population": 12,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "coast",
    "danger_band_id": "D3",
@@ -6606,7 +6606,7 @@
    "name": "Khiar",
    "status": "inhabited",
    "held_by": "Khiar elders, under the Aroxhu council",
-   "population": 9,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "coast",
    "danger_band_id": "D1",
@@ -6689,7 +6689,7 @@
     },
     {
      "aspect": "people",
-     "text": "About nine Argonians of the Oxhu-Teeleel: fishers, net-makers and an old boat-wright.",
+     "text": "About eight Argonians of the Oxhu-Teeleel: fishers, net-makers and an old boat-wright.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6882,7 +6882,7 @@
    "name": "Redclay Watch",
    "status": "garrisoned",
    "held_by": "Aroxhu confederacy spear-watch",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 35,
    "siting": "inland",
    "danger_band_id": "D3",
@@ -7451,7 +7451,7 @@
    "name": "Seafalls",
    "status": "inhabited",
    "held_by": "The Spray-Folk of Seafalls, under their pilot-elder",
-   "population": 14,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "coast",
    "danger_band_id": "D1",
@@ -8898,7 +8898,7 @@
    "name": "Icalca",
    "status": "inhabited",
    "held_by": "The Agaceph of Icalca, a raft-folk",
-   "population": 8,
+   "population": 7,
    "footprint_radius_m": 40,
    "siting": "lakeshore",
    "danger_band_id": "D4",
@@ -9840,7 +9840,7 @@
    "culture_id": "rust",
    "status": "inhabited",
    "held_by": "The captain of the port, chosen by the ship-masters who winter there",
-   "population": 34,
+   "population": 31,
    "footprint_radius_m": 110,
    "siting": "lakeshore",
    "danger_band_id": "D1",
@@ -10054,7 +10054,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Murkmire (Black Marsh & Valenwood), is a town of 34 people on the water built of ship and Dunmer pieces, with docks and a ship interior. It is canon's Alten Corimont nearly as it stands, the ship serving as the beached hall and the Dunmer pieces as its outbuildings. Its Nordic pieces are replaced with Argonian stilt houses from King of the Murkmire. Alten Meerhleel (King of the Murkmire) lends its market hall and lodging house for the chandlery and the hedge-mage's rooms. Still to add: the stilt houses and plank walks, the figurehead on the quay, the enchanting table and alchemy bench in the hall, and the turned-out crew's camp on the far shore.",
+     "text": "Its main source, Murkmire (Black Marsh & Valenwood), is a town of 34 people on the water (ours holds 31) built of ship and Dunmer pieces, with docks and a ship interior. It is canon's Alten Corimont nearly as it stands, the ship serving as the beached hall and the Dunmer pieces as its outbuildings. Its Nordic pieces are replaced with Argonian stilt houses from King of the Murkmire. Alten Meerhleel (King of the Murkmire) lends its market hall and lodging house for the chandlery and the hedge-mage's rooms. Still to add: the stilt houses and plank walks, the figurehead on the quay, the enchanting table and alchemy bench in the hall, and the turned-out crew's camp on the far shore.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10143,7 +10143,9 @@
      "detail": "the turned-out crew's stash",
      "count": 1
     }
-   ]
+   ],
+   "place_kind_id": "town",
+   "symbol_id": "settlement.small-city-seat"
   },
   {
    "id": "outpost-22-m77",
@@ -10433,7 +10435,7 @@
    "name": "Seth-Alaxh Roost",
    "status": "inhabited",
    "held_by": "The Sarpa of the Seth-Alaxh roost",
-   "population": 8,
+   "population": 7,
    "footprint_radius_m": 45,
    "siting": "inland",
    "danger_band_id": "D3",

@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (23%), fern (12%), lily (11%)
 
 Naka-Desh river-folk, Lukiul traders and Paatru hunters; about 60 people. <!-- region_note:nha-enasa/people -->
 
-The places here belong to The Gideon Frontier (2 places, about 31 people), The Naka-Desh (Riverbacks) (2 places, about 10 people) and The Root-Folk of Helstrom (1 place, about 4 people); 6 places carry no culture in the data. <!-- place:region=nha-enasa -->
+The places here belong to The Gideon Frontier (2 places, about 21 people), The Naka-Desh (Riverbacks) (2 places, about 8 people) and The Root-Folk of Helstrom (1 place, about 4 people); 6 places carry no culture in the data. <!-- place:region=nha-enasa -->
 
 ## Its history, faith, trade and the present
 
@@ -40,13 +40,13 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Gul-Tej
 
-A town, about 220 m across, sited on riverbank, of The Gideon Frontier. In 4E 201 it is inhabited, held by a council of Lukiul and Naka-Desh trader families; 20 people live there. It is not built yet. <!-- place:gul-tej -->
+A town, about 220 m across, sited on riverbank, of The Gideon Frontier. In 4E 201 it is inhabited, held by a council of Lukiul and Naka-Desh trader families; 13 people live there. It is not built yet. <!-- place:gul-tej -->
 
-A town of stilt houses and a plank market on a river fork north-east of Gideon, the last settled stop before the Naka-Desh river stations. It is Gideon's eastern gate to the interior. <!-- place_note:gul-tej/overview --> About twenty people live here, and a market council of traders settles disputes. No Warden toll gate stands on the fork; the market council answers to Gideon's council. <!-- place_note:gul-tej/present --> Lukiul traders, Naka-Desh fishers who trade osheeja gar for salt and iron and a few Nibenese herb dealers. <!-- place_note:gul-tej/people --> Gul-Tej grew where the river east of Gideon forks, as the market where the Naka-Desh brought fish and clay from the interior and took away Gideon's salt and iron. The fork made it a meeting place long before the Empire came. <!-- place_note:gul-tej/history -->
+A town of stilt houses and a plank market on a river fork north-east of Gideon, the last settled stop before the Naka-Desh river stations. It is Gideon's eastern gate to the interior. <!-- place_note:gul-tej/overview --> About thirteen people live here, and a market council of traders settles disputes. No Warden toll gate stands on the fork; the market council answers to Gideon's council. <!-- place_note:gul-tej/present --> Lukiul traders, Naka-Desh fishers who trade osheeja gar for salt and iron and a few Nibenese herb dealers. <!-- place_note:gul-tej/people --> Gul-Tej grew where the river east of Gideon forks, as the market where the Naka-Desh brought fish and clay from the interior and took away Gideon's salt and iron. The fork made it a meeting place long before the Empire came. <!-- place_note:gul-tej/history -->
 
 A plank market on a river fork, reed-thatched stalls, red mud, boats tied in rows and chimes on the eaves. <!-- place_note:gul-tej/look --> Salt, iron and herbs for river fish and clay; a caravan yard; river boats for the Onkobra line. <!-- place_note:gul-tej/economy --> A Dibella wayside shrine and a Naka-Desh chime post where riddle-games are played. <!-- place_note:gul-tej/faith -->
 
-Built from: Its main source, Ivarstead (Skyrim), is a river town of twenty people and three interiors (an inn, a farm, a house); its Nordic and farm pieces are replaced with plank and reed stalls, and the inn serves as the cook-house with its loft. Alten Meerhleel (King of the Murkmire) fits the style better: an Argonian dock town with three interiors and dock pieces for the market landing. Still to add: the plank market, the caravan yard, the tanning rack and the Dibella wayside shrine. <!-- place_note:gul-tej/source -->
+Built from: Its main source, Ivarstead (Skyrim), is a river town of twenty people (ours holds thirteen) and three interiors (an inn, a farm, a house); its Nordic and farm pieces are replaced with plank and reed stalls, and the inn serves as the cook-house with its loft. Alten Meerhleel (King of the Murkmire) fits the style better: an Argonian dock town with three interiors and dock pieces for the market landing. Still to add: the plank market, the caravan yard, the tanning rack and the Dibella wayside shrine. <!-- place_note:gul-tej/source -->
 
 It promises the player: Boat stop: river boats at the market landing; General goods trader: a plank-market trader of salt, iron and cloth; Blacksmith trader: a smith who works Gideon's iron; Hunter buyer: a Naka-Desh hide-buyer at the boat rows; Apothecary: an herb-seller; Innkeeper or food seller: the caravan yard's cook-house; Rented room: a loft room above the cook-house; Coach stop: a carter at the caravan yard on the Gideon road; Tanning rack: by the hide-buyer's stall; Skill trainer: Journeyman Speech trainer, the market council's eldest trader. <!-- place_give:gul-tej/0; place_give:gul-tej/1; place_give:gul-tej/2; place_give:gul-tej/3; place_give:gul-tej/4; place_give:gul-tej/5; place_give:gul-tej/6; place_give:gul-tej/7; place_give:gul-tej/8; place_give:gul-tej/9 -->
 
@@ -58,9 +58,9 @@ It is to be built from Ivarstead in Skyrim.esm (a town: 83 buildings, 3 interior
 
 ### Armanias
 
-A village, about 120 m across, sited on inland, of The Gideon Frontier. In 4E 201 it is inhabited, held by a Lukiul village of potters and rice-growers under Gideon's council; 11 people live there. It is not built yet. <!-- place:armanias -->
+A village, about 120 m across, sited on inland, of The Gideon Frontier. In 4E 201 it is inhabited, held by a Lukiul village of potters and rice-growers under Gideon's council; 8 people live there. It is not built yet. <!-- place:armanias -->
 
-A small village of kilns and rice paddies on the coast road between Gideon and Soulrest. Its pots are famous for the red clay of the Onkobra delta. <!-- place_note:armanias/overview --> About eleven people live in clay-walled thatched huts, some raised on platforms,, fire their pots in the kilns by the road and send the best to Gideon's market. <!-- place_note:armanias/present --> Lukiul potters and rice-growers, with an Argonian elder who keeps the kiln-fires. <!-- place_note:armanias/people --> Armanias is one of the clay villages Gideon has always drawn on, and it digs the Onkobra delta's red clay that Gideon's pottery is known for. It lay south of the town, off Umbriel's path in 4E 48 and has kept its kilns lit since the Imperial years. <!-- place_note:armanias/history -->
+A small village of kilns and rice paddies on the coast road between Gideon and Soulrest. Its pots are famous for the red clay of the Onkobra delta. <!-- place_note:armanias/overview --> About eight people live in clay-walled thatched huts, some raised on platforms,, fire their pots in the kilns by the road and send the best to Gideon's market. <!-- place_note:armanias/present --> Lukiul potters and rice-growers, with an Argonian elder who keeps the kiln-fires. <!-- place_note:armanias/people --> Armanias is one of the clay villages Gideon has always drawn on, and it digs the Onkobra delta's red clay that Gideon's pottery is known for. It lay south of the town, off Umbriel's path in 4E 48 and has kept its kilns lit since the Imperial years. <!-- place_note:armanias/history -->
 
 Round clay kilns smoking along the road, red mud, drying pots on racks, thatched huts on raised platforms beyond. <!-- place_note:armanias/look --> Red-clay pottery, saltrice and a toll-free rest-house for Soulrest caravans. <!-- place_note:armanias/economy --> Dibella charms are pressed into the pots; Sithis is thanked at the kiln-opening. <!-- place_note:armanias/faith -->
 
@@ -184,9 +184,9 @@ It is to be built from Dragon Bridge Overlook in Skyrim.esm (a camp tribal: 0 bu
 
 ### Nahk-Zeel Station
 
-An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 5 people live there. It is not built yet. <!-- place:outpost-m20-m77 -->
+An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet. <!-- place:outpost-m20-m77 -->
 
-Nahk-Zeel Station is a reed-covered plank platform raised on posts with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh keep a lamp lit there for boats. <!-- place_note:outpost-m20-m77/overview --> A few Naka-Desh river-folk hold it and trade with the Paatru camps nearby, giving salt and iron for hides. They keep a lamp lit at night so boats can find the landing. <!-- place_note:outpost-m20-m77/present --> Five Naka-Desh: a salt-trader, two fishers, a lamp-keeper and a girl who runs messages to the Paatru camps. They are friendly to hunters and wary of anyone who comes with a blade drawn. <!-- place_note:outpost-m20-m77/people --> Nahk-Zeel Station stands at the northern edge of the Nha Enasa, where the channels thin out toward Gul-Tej. The Naka-Desh keep it as the place where Paatru hunters bring hides down to the river trade. <!-- place_note:outpost-m20-m77/history -->
+Nahk-Zeel Station is a reed-covered plank platform raised on posts with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh keep a lamp lit there for boats. <!-- place_note:outpost-m20-m77/overview --> A few Naka-Desh river-folk hold it and trade with the Paatru camps nearby, giving salt and iron for hides. They keep a lamp lit at night so boats can find the landing. <!-- place_note:outpost-m20-m77/present --> Four Naka-Desh: a salt-trader, a fisher, a lamp-keeper and a girl who runs messages to the Paatru camps. They are friendly to hunters and wary of anyone who comes with a blade drawn. <!-- place_note:outpost-m20-m77/people --> Nahk-Zeel Station stands at the northern edge of the Nha Enasa, where the channels thin out toward Gul-Tej. The Naka-Desh keep it as the place where Paatru hunters bring hides down to the river trade. <!-- place_note:outpost-m20-m77/history -->
 
 A reed-covered plank platform raised on posts at the channel's northern edge, with a lamp-post, a fish-rack and a boat landing. Hides hang drying on a frame beside the landing. <!-- place_note:outpost-m20-m77/look --> The Naka-Desh fish for gar and barter salt and iron with the Paatru camps for hides. <!-- place_note:outpost-m20-m77/economy --> The Naka-Desh hung the landing's chime-post for the Kothringi. The nearby Paatru camps follow another Hist, and the two peoples avoid talk of it. <!-- place_note:outpost-m20-m77/faith -->
 
@@ -202,7 +202,7 @@ It is to be built from Military Camp Reach Sons in Skyrim.esm (a camp military: 
 
 ### Sakeepa Station
 
-An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 5 people live there. It is not built yet. <!-- place:outpost-m18-m84 -->
+An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet. <!-- place:outpost-m18-m84 -->
 
 Sakeepa Station is a reed-thatched plank platform raised on posts at a bend of the Nha Enasa channel, with a long boat-landing and poled barges moored beneath. Five Naka-Desh keep it. <!-- place_note:outpost-m18-m84/overview --> A few Naka-Desh keep the station through the year and trade goods with Gul-Tej's boats. They exchange news with every boat and know who has gone up and down the channel. <!-- place_note:outpost-m18-m84/present --> Five Naka-Desh: a trader, a ferryman, two net-menders and a young one learning the channels. They talk with Gul-Tej's merchants in riddles and remember every debt without writing one down. <!-- place_note:outpost-m18-m84/people --> Sakeepa Station stands at a bend of the channel east of Gideon, where the river-folk meet the boats from Gul-Tej. It is older than the Archwardens, and the same few families have rebuilt it many times. <!-- place_note:outpost-m18-m84/history -->
 
@@ -251,7 +251,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Gul-Tej.**
 
 - A riddle contest with a prize, a trade dispute over salt, a caravan that has not come. <!-- place_note:gul-tej/hooks -->
-- About twenty people live here, and a market council of traders settles disputes. <!-- place_note:gul-tej/present -->
+- About thirteen people live here, and a market council of traders settles disputes. <!-- place_note:gul-tej/present -->
 
 **Armanias.**
 

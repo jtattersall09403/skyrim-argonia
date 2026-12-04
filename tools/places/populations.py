@@ -188,12 +188,38 @@ def measure(place_id: str, rec: dict | None = None, places: Path = PLACES, quest
     return Measure(place_id, rec.get("rule"), len(rows), len(q), len(spaces), round(outdoors, 1))
 
 
+# The drafted places whose people are over their kind's usual range and owed a cut by their place agents, by the
+# list in docs/research/skyrim/populations/<place>.md: {place: (people now, target, since)}. A place leaves this list
+# in the commit that cuts it; while on it, its findings are owed, never failing.
+OWED = {
+    "helstrom": (113, 108, "2026-12-04"),
+    "jal-veesa": (22, 13, "2026-12-04"),
+    "outpost-m13-m65": (8, 4, "2026-12-04"),
+    "outpost-m11-m63": (5, 3, "2026-12-04"),
+    "outpost-m6-m66": (5, 3, "2026-12-04"),
+    "tribal-camp-m2-m68": (12, 6, "2026-12-04"),
+}
+
+
+def owed(m: Measure) -> str | None:
+    """The owed line of a place on OWED, else None."""
+    if m.place_id not in OWED:
+        return None
+    now, target, since = OWED[m.place_id]
+    return (f"{m.place_id}: owed since {since}: {m.count} people (listed at {now}), to be cut to {target} by "
+            f"docs/research/skyrim/populations/{m.place_id}.md")
+
+
 def place_faults(m: Measure) -> list[str]:
-    """A drafted place's people against its rule: count, people per interior, outdoors by day."""
+    """A drafted place's people against its rule: over its usual range, people per interior, outdoors by day. A place
+    on OWED has none (its line is `owed`)."""
     r = m.rule
-    if r is None or m.count == 0:
+    if r is None or m.count == 0 or m.place_id in OWED:
         return []
     bad = []
+    if r.hi < m.count <= r.ceiling:
+        bad.append(f"{m.place_id}: {m.count} people ({m.people} of its own, {m.quest} placed by quests), over the "
+                   f"{r.id} usual range of {r.lo} to {r.hi}")
     if m.count > r.ceiling:
         bad.append(f"{m.place_id}: {m.count} people ({m.people} of its own, {m.quest} placed by quests), over the "
                    f"{r.id} ceiling of {r.ceiling} (usual {r.lo} to {r.hi})")
@@ -218,7 +244,8 @@ def _mentions(name: str, place_id: str) -> list[str]:
     records, another person's dialogue."""
     paths = [QUESTS, ROOT / "story" / "design" / "quests", ROOT / "story" / "design" / "story-lines",
              ROOT / "newworld" / "sources" / "research" / "places", TALK / place_id]
-    paths += [p for p in PLACES.iterdir() if p.is_dir() and "@" not in p.name and p.name != place_id]
+    from tools.places.variant import game_places
+    paths += [PLACES / p for p in game_places(PLACES) if p != place_id]
     paths = [str(p) for p in paths if p.exists()]
     out = subprocess.run(["grep", "-rlw", "--include=*.yaml", "--include=*.md", "--include=*.json", "--include=*.jsonl",
                           "--include=*.tsv", "-e", name, *paths], capture_output=True, text=True).stdout.split()
@@ -294,8 +321,12 @@ def main(argv: list[str]) -> int:
     recs = records()
     if a.check:
         bad = [f for rec in recs.values() if (f := record_fault(rec))]
-        for d in sorted(p.name for p in PLACES.iterdir() if p.is_dir() and "@" not in p.name and (p / "people.jsonl").exists()):
-            bad += place_faults(measure(d, recs.get(d, {})))
+        from tools.places.variant import game_places
+        for d in [p for p in game_places(PLACES) if (PLACES / p / "people.jsonl").exists()]:
+            m = measure(d, recs.get(d, {}))
+            bad += place_faults(m)
+            if (o := owed(m)):
+                print("owed:", o)
         print("\n".join(bad) or "every place within its kind's people rules")
         return 1 if bad else 0
     if not a.places:

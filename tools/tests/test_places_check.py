@@ -376,6 +376,9 @@ def broken(name):
         next(x for x in c["dump"]["factions"] if x["fk"] == k(30))["jail"] = ""
     elif name == "primitives":
         c = with_primitives(c, built=False)
+    elif name == "population":
+        from tools.places import populations as P
+        c["population_measure"] = P.Measure("x", P.RULES["outpost"], 8, 0, 0, 8.0)
     elif name == "parity":
         next(r for r in c["dump"]["refs"] if r["fk"] == k(1))["flags"] = 0x800   # the hut hidden at the start
     return c

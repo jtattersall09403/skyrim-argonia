@@ -11,6 +11,20 @@ player needs (a trader, an innkeeper, a smith, a travel operator, and one guard 
 household. Who goes first: people of no household, second guards, a second person of the same trade, then household
 members with the fewest mentions.
 
+## The kind before the number
+
+Before any town or small city was cut, its kind was checked against the lore and its record. Alten Corimont alone is a
+port of the province in the lore (story/lore/alten-corimont.md: canon's port town of eastern Shadowfen, a river-port
+freehold of smugglers and neutral traders with a working dock), so it is drawn as a small city and seat (its
+symbol and tier; its kind stays town, which keeps its music) and cut to 31. No lore page names any of the other nine towns, and their records call them market towns, tribal seats or stages
+on a road, so they stay towns. Aroxhu, Truowa and Tsonac stay small cities. No cut takes a travel operator: no travel
+stop at these places names a person, and each place keeps more people than its services. At Karsh-Naal, Druuz has a
+boat but is no travel operator (no travel stop at the camp) and the record's gives do not need him, so he goes.
+
+The six drafted places over their range are on the owed list (`OWED` in `tools/places/populations.py`): the check
+prints them as owed until the commit that cuts each takes it off the list, and fails any drafted place over its range
+that is not on it.
+
 ## The places nobody has drafted yet (96)
 
 Their people are counted but not named, and no quest names any of them at these places, so the cut is the record's

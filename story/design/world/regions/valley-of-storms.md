@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: boulder (14%), undergrowth (11%), 
 
 Argonians and the oldest Dunmer minority in the province, with Veesa-Teeleel reed-wardens to the west. <!-- region_note:valley-of-storms/people -->
 
-The places here belong to The Shadowfen Border (Stormhold) (6 places, about 121 people), The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (3 places, about 32 people) and The Warden Marches (1 place, about 10 people); 5 places carry no culture in the data. <!-- place:region=valley-of-storms -->
+The places here belong to The Shadowfen Border (Stormhold) (6 places, about 117 people), The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (3 places, about 21 people) and The Warden Marches (1 place, about 10 people); 5 places carry no culture in the data. <!-- place:region=valley-of-storms -->
 
 ## Its history, faith, trade and the present
 
@@ -58,7 +58,7 @@ It is to be built from Markarth in Skyrim.esm (a city: 8578 buildings, 30 interi
 
 ### Jal-Veesa
 
-A town, about 240 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by The Veesa-Teeleel elders; their own, not the Vicecanons; 22 people live there. It is drafted: its place files are in newworld/places/jal-veesa. <!-- place:jal-veesa -->
+A town, about 240 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by The Veesa-Teeleel elders; their own, not the Vicecanons; 13 people live there. It is drafted: its place files are in newworld/places/jal-veesa. <!-- place:jal-veesa -->
 
 Jal-Veesa is the one town of the Veesa-Teeleel, the northern Argonians of the valleys between Stormhold and the Barsaebic ruins. It sits on the road west of Stormhold. <!-- place_note:jal-veesa/overview --> A town of stilt houses round a Hist, with reed jetties on the creek a short walk off. The elders settle disputes themselves and refuse the Vicecanons' courts, but send men to the frontier screen for pay and trade every day with Stormhold. <!-- place_note:jal-veesa/present --> Veesa-Teeleel Argonians, courteous to Dunmer without trusting them. Elders and a tree-minder at the pool; a few Stormhold buyers lodge on market days. <!-- place_note:jal-veesa/people --> A Hist pool and sedge beds on high ground in an area ringed by Barsaebic ruins was settled early by Argonians; the Dunmer slave-raids of the Dres period came through this border country and are remembered here. <!-- place_note:jal-veesa/history -->
 
@@ -92,42 +92,6 @@ The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run fr
 
 It is to be built from Dawnguard Valley01 in Dawnguard.esm (a fort: 653 buildings, 4 interiors, 23 residents, 9 hostile, about 146 m across). The source reads: "Dawnguard Valley01: a fort built in imperial and nordic style with cave, mine, farm pieces. 23 people live there, 9 hostile. 4 interiors. By water." Similar sources: Whiterun Watchtower (fort, 48 buildings, 0 interiors), Cracked Tusk (fort, 254 buildings, 2 interiors) and Forth Isle (fort, 24 buildings, 1 interior). <!-- place_source:fort-willowmoth/0; source_place:dawnguard.marker.dlc1dawnguardmapmarkervalley01; place_source:fort-willowmoth/1; place_source:fort-willowmoth/2; place_source:fort-willowmoth/3 -->
 
-### Surkina
-
-A village, about 120 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 10 people live there. It is not built yet. <!-- place:surkina -->
-
-Surkina is a village in the Stormhold manner, a few miles south-east of the city, living on the city's farm trade. <!-- place_note:surkina/overview --> A dozen households of Argonians and Dunmer on stone mounds, linked to Stormhold by a causeway whose lower stretch lies under shallow black water that travellers wade through. <!-- place_note:surkina/present --> Mixed Argonian and Dunmer farm families; a headman who is also the Vicecanon's reeve. <!-- place_note:surkina/people --> The causeway farmsteads grew up under the Dunmer colonial period, when Stormhold needed food from raised ground and kept their stone footings through the generations since. <!-- place_note:surkina/history -->
-
-Low stone-footed houses with mud-plaster walls and reed roofs on raised platforms; stone causeways between the mounds and drying frames in the yards. <!-- place_note:surkina/look --> Saltrice, marsh greens and eels carried to Stormhold's market; a ferry stage on the river branch below the village. <!-- place_note:surkina/economy --> A small Hist-shoot shrine at the causeway head; Dunmer ancestor stones in the farmyards. <!-- place_note:surkina/faith -->
-
-Built from: Its main source, Left Hand Mine (Skyrim), gives the village layout of the right size with its interiors for the homes; its mine pieces and Nordic, Dwemer and Imperial pieces are replaced. The Argonian houses come from the pool. Seekhat Yol (King of the Murkmire) lends its houses, whose interiors serve as the headman's house and the farm wife's kitchen, and Dres village (Black Marsh North) gives the Dunmer stone-footed houses. Still to add: the raised mounds, the stone causeway with its drowned lower stretch, the saltrice paddies, the drying frames and the Hist-shoot shrine at the causeway head. <!-- place_note:surkina/source -->
-
-It promises the player: Common harvestables: saltrice paddies and marsh greens on the mounds (x3); Fish and clams: eels in the paddy ditches; Cooking pot: the headman's yard; Innkeeper or food seller: a farm wife selling saltrice cakes and smoked eel. <!-- place_give:surkina/0; place_give:surkina/1; place_give:surkina/2; place_give:surkina/3 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Wildlife on the causeway; crocodiles lie in the drowned stretch and take the odd goat. <!-- place_note:surkina/dangers --> <!-- place_law:surkina; place_danger:surkina -->
-
-The nearest stop is the boat stop at Stormhold, 680 m away by road. Roads run from it to Vandrel Farm (track, 200 m north-west) and Sedgeweir (track, 310 m south). <!-- travel_approach:surkina; road_node:place=surkina -->
-
-It is to be built from Left Hand Mine in Skyrim.esm (a village: 78 buildings, 4 interiors, 10 residents, 3 hostile, about 77 m across). The source reads: "Left Hand Mine: a village built in dwemer and nordic style with mine, cave, farm pieces. 10 people live there, 3 hostile. 4 interiors. Dry ground." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Dres village (village, 14 buildings, 0 interiors) and Root Whisper Village (village, 791 buildings, 8 interiors). <!-- place_source:surkina/0; source_place:skyrim.lefthandminelocation; place_source:surkina/1; place_source:surkina/2; place_source:surkina/3 -->
-
-### Tenmal
-
-A village, about 120 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 10 people live there. It is not built yet. <!-- place:tenmal -->
-
-Tenmal is a village in the Stormhold manner on the road east of the city. Its name is close to Ten-Maur-Wolk (Tenmar Wall), the road hinge that neighbours Stormhold and the village grew up along the same road. <!-- place_note:tenmal/overview --> A river-side village with a landing and a wayhouse, and a crystal pit above it worked by a few households. <!-- place_note:tenmal/present --> Argonian and Dunmer families of the river road; a ferryman and a pit-boss. <!-- place_note:tenmal/people --> The name echoes Ten-Maur-Wolk, a Boethiah-worshipping Dunmer settlement after 1E 700 turned slave camp; the villagers do not speak of it. <!-- place_note:tenmal/history -->
-
-Stone-footed stilt houses along the bank, a landing of timber stages, a long wayhouse with a stone chimney. <!-- place_note:tenmal/look --> Wayhouse trade on the road east, river landing fees and Stormhold Crystals dug in the nearby pits. <!-- place_note:tenmal/economy --> A Hist-shoot shrine and Dunmer ancestor stones; the villagers avoid the old shrine ground on the hill. <!-- place_note:tenmal/faith -->
-
-Built from: Its main source, Stendarr's Outpost (Wyrmstooth), gives a small riverside hamlet layout with one interior as the wayhouse; its Nordic pieces are replaced. The place is built from the pool for the rest. Seekhat Yol (King of the Murkmire), a riverside Argonian village with a dock, lends the stilt houses and the landing, and its guides' quarters serve as the long wayhouse with its rooms. Still to add: the timber landing stages, the stone chimney on the wayhouse, the Hist-shoot shrine and the ancestor stones. <!-- place_note:tenmal/source -->
-
-It promises the player: Innkeeper or food seller: the long wayhouse; Rented room: a room in the wayhouse; Jeweller: the pit-boss's wife, selling raw Stormhold Crystal (amethyst and garnet) bought from the pits; Cooking pot: the wayhouse hearth. <!-- place_give:tenmal/0; place_give:tenmal/1; place_give:tenmal/2; place_give:tenmal/3 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. Wildlife threatens travellers on the river road east of Stormhold, and the crystal pits above the village are worse, with rockfall traps and the wildlife in the old workings. <!-- place_note:tenmal/dangers --> <!-- place_law:tenmal; place_danger:tenmal -->
-
-The nearest stop is the boat stop at Stormhold, 650 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 550 m south-east), Causeway-Head Post (cart road, 610 m north-west), Nuxhal (track, 610 m south-east), Ranvos Landing (track, 940 m south) and Reeka-Veesa (track, 1.2 km south-east). <!-- travel_approach:tenmal; road_node:place=tenmal -->
-
-It is to be built from Stendarr's Outpost in Wyrmstooth.esp (a village: 10 buildings, 1 interior, 6 residents, 0 hostile, about 21 m across). The source reads: "Stendarr's Outpost: a village built in nordic style with farm, fort, mine pieces. 6 people live there, 0 hostile. 1 interiors (Stendarr's Outpost). By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Keeba Hollow (village, 203 buildings, 9 interiors). <!-- place_source:tenmal/0; source_place:wyrmstooth.cluster.stendarr-s-outpost.11.-5; place_source:tenmal/1; place_source:tenmal/2; place_source:tenmal/3 -->
-
 ### Karsh-Naal Camp
 
 A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by Tribeless Naga hired as guards by the Unbound, a sap-takers' cult; 8 people live there. It is drafted: its place files are in newworld/places/tribal-camp-m2-m68. <!-- place:tribal-camp-m2-m68 -->
@@ -145,6 +109,42 @@ Law: no law. It meets a visitor as hostile (held by people who attack on sight: 
 The nearest stop is the boat stop at Stormhold, 700 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m2-m68; road_node:place=tribal-camp-m2-m68 -->
 
 It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Kazmalgur (camp tribal, 30 buildings, 1 interior) and Dushnikh Yal (camp tribal, 257 buildings, 3 interiors). <!-- place_source:tribal-camp-m2-m68/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:tribal-camp-m2-m68/1; place_source:tribal-camp-m2-m68/2; place_source:tribal-camp-m2-m68/3 -->
+
+### Surkina
+
+A village, about 120 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 8 people live there. It is not built yet. <!-- place:surkina -->
+
+Surkina is a village in the Stormhold manner, a few miles south-east of the city, living on the city's farm trade. <!-- place_note:surkina/overview --> A few households of Argonians and Dunmer on stone mounds, linked to Stormhold by a causeway whose lower stretch lies under shallow black water that travellers wade through. <!-- place_note:surkina/present --> Mixed Argonian and Dunmer farm families; a headman who is also the Vicecanon's reeve. <!-- place_note:surkina/people --> The causeway farmsteads grew up under the Dunmer colonial period, when Stormhold needed food from raised ground and kept their stone footings through the generations since. <!-- place_note:surkina/history -->
+
+Low stone-footed houses with mud-plaster walls and reed roofs on raised platforms; stone causeways between the mounds and drying frames in the yards. <!-- place_note:surkina/look --> Saltrice, marsh greens and eels carried to Stormhold's market; a ferry stage on the river branch below the village. <!-- place_note:surkina/economy --> A small Hist-shoot shrine at the causeway head; Dunmer ancestor stones in the farmyards. <!-- place_note:surkina/faith -->
+
+Built from: Its main source, Left Hand Mine (Skyrim), gives the village layout of the right size with its interiors for the homes; its mine pieces and Nordic, Dwemer and Imperial pieces are replaced. The Argonian houses come from the pool. Seekhat Yol (King of the Murkmire) lends its houses, whose interiors serve as the headman's house and the farm wife's kitchen, and Dres village (Black Marsh North) gives the Dunmer stone-footed houses. Still to add: the raised mounds, the stone causeway with its drowned lower stretch, the saltrice paddies, the drying frames and the Hist-shoot shrine at the causeway head. <!-- place_note:surkina/source -->
+
+It promises the player: Common harvestables: saltrice paddies and marsh greens on the mounds (x3); Fish and clams: eels in the paddy ditches; Cooking pot: the headman's yard; Innkeeper or food seller: a farm wife selling saltrice cakes and smoked eel. <!-- place_give:surkina/0; place_give:surkina/1; place_give:surkina/2; place_give:surkina/3 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Wildlife on the causeway; crocodiles lie in the drowned stretch and take the odd goat. <!-- place_note:surkina/dangers --> <!-- place_law:surkina; place_danger:surkina -->
+
+The nearest stop is the boat stop at Stormhold, 680 m away by road. Roads run from it to Vandrel Farm (track, 200 m north-west) and Sedgeweir (track, 310 m south). <!-- travel_approach:surkina; road_node:place=surkina -->
+
+It is to be built from Left Hand Mine in Skyrim.esm (a village: 78 buildings, 4 interiors, 10 residents, 3 hostile, about 77 m across). The source reads: "Left Hand Mine: a village built in dwemer and nordic style with mine, cave, farm pieces. 10 people live there, 3 hostile. 4 interiors. Dry ground." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Dres village (village, 14 buildings, 0 interiors) and Root Whisper Village (village, 791 buildings, 8 interiors). <!-- place_source:surkina/0; source_place:skyrim.lefthandminelocation; place_source:surkina/1; place_source:surkina/2; place_source:surkina/3 -->
+
+### Tenmal
+
+A village, about 120 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 8 people live there. It is not built yet. <!-- place:tenmal -->
+
+Tenmal is a village in the Stormhold manner on the road east of the city. Its name is close to Ten-Maur-Wolk (Tenmar Wall), the road hinge that neighbours Stormhold and the village grew up along the same road. <!-- place_note:tenmal/overview --> A river-side village with a landing and a wayhouse, and a crystal pit above it worked by a few households. <!-- place_note:tenmal/present --> Argonian and Dunmer families of the river road; a ferryman and a pit-boss. <!-- place_note:tenmal/people --> The name echoes Ten-Maur-Wolk, a Boethiah-worshipping Dunmer settlement after 1E 700 turned slave camp; the villagers do not speak of it. <!-- place_note:tenmal/history -->
+
+Stone-footed stilt houses along the bank, a landing of timber stages, a long wayhouse with a stone chimney. <!-- place_note:tenmal/look --> Wayhouse trade on the road east, river landing fees and Stormhold Crystals dug in the nearby pits. <!-- place_note:tenmal/economy --> A Hist-shoot shrine and Dunmer ancestor stones; the villagers avoid the old shrine ground on the hill. <!-- place_note:tenmal/faith -->
+
+Built from: Its main source, Stendarr's Outpost (Wyrmstooth), gives a small riverside hamlet layout with one interior as the wayhouse; its Nordic pieces are replaced. The place is built from the pool for the rest. Seekhat Yol (King of the Murkmire), a riverside Argonian village with a dock, lends the stilt houses and the landing, and its guides' quarters serve as the long wayhouse with its rooms. Still to add: the timber landing stages, the stone chimney on the wayhouse, the Hist-shoot shrine and the ancestor stones. <!-- place_note:tenmal/source -->
+
+It promises the player: Innkeeper or food seller: the long wayhouse; Rented room: a room in the wayhouse; Jeweller: the pit-boss's wife, selling raw Stormhold Crystal (amethyst and garnet) bought from the pits; Cooking pot: the wayhouse hearth. <!-- place_give:tenmal/0; place_give:tenmal/1; place_give:tenmal/2; place_give:tenmal/3 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. Wildlife threatens travellers on the river road east of Stormhold, and the crystal pits above the village are worse, with rockfall traps and the wildlife in the old workings. <!-- place_note:tenmal/dangers --> <!-- place_law:tenmal; place_danger:tenmal -->
+
+The nearest stop is the boat stop at Stormhold, 650 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 550 m south-east), Causeway-Head Post (cart road, 610 m north-west), Nuxhal (track, 610 m south-east), Ranvos Landing (track, 940 m south) and Reeka-Veesa (track, 1.2 km south-east). <!-- travel_approach:tenmal; road_node:place=tenmal -->
+
+It is to be built from Stendarr's Outpost in Wyrmstooth.esp (a village: 10 buildings, 1 interior, 6 residents, 0 hostile, about 21 m across). The source reads: "Stendarr's Outpost: a village built in nordic style with farm, fort, mine pieces. 6 people live there, 0 hostile. 1 interiors (Stendarr's Outpost). By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Keeba Hollow (village, 203 buildings, 9 interiors). <!-- place_source:tenmal/0; source_place:wyrmstooth.cluster.stendarr-s-outpost.11.-5; place_source:tenmal/1; place_source:tenmal/2; place_source:tenmal/3 -->
 
 ### Tenmal Pits
 
@@ -182,42 +182,6 @@ The nearest stop is the boat stop at Stormhold, 480 m away across the marsh on f
 
 It is to be built from Ranmora in Nyhus.esp (a ruin ayleid: 360 buildings, 2 interiors, 12 residents, 38 hostile, about 46 m across). The source reads: "Ranmora: a ruin ayleid built in ayleid and imperial style with ruin, ship, camp pieces. 12 people live there, 38 hostile. 2 interiors (The Lower Sanctum, The Crown Sanctum). By water." Similar sources: BlackMarshNorth -16,16 (ruin ayleid, 71 buildings, 0 interiors), BlackMarsh 5,0 (ruin ayleid, 108 buildings, 1 interior) and near Teeth of Sithis (ruin ayleid, 15 buildings, 0 interiors). <!-- place_source:nenria/0; source_place:nyhus.cluster.ranmora.55.-43; place_source:nenria/1; place_source:nenria/2; place_source:nenria/3 -->
 
-### Sedge-Kal Camp
-
-An outpost, about 80 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel reed-cutters on rotation; 5 people live there. It is not built yet. <!-- place:outpost-m3-m60 -->
-
-Sedge-Kal Camp is where Veesa-Teeleel crews cut the northern plain's reed for Stormhold's mat-makers. Jal-Veesa lives on reed mats sold to the city, and the reed beds beyond it on the northern road are the nearest wide stand; the name is in the wardens' tongue. <!-- place_note:outpost-m3-m60/overview --> A cluster of lean-to huts and boat landings, where a crew of cutters lives among the bound reed stacks. A work barge lies moored at the landing, its hold shut by a door that locks from outside. <!-- place_note:outpost-m3-m60/present --> Veesa-Teeleel cutters and their families, with a watcher from Jal-Veesa. <!-- place_note:outpost-m3-m60/people --> The reed beds of the northern plain beyond Jal-Veesa have been cut for as long as there have been mats to sell. <!-- place_note:outpost-m3-m60/history -->
-
-Reed-thatched lean-tos on a mud bank, bundled reed stacked like haystacks and flat boats pulled up at the landing. <!-- place_note:outpost-m3-m60/look --> Cut reed is bundled at the camp and carried by flat boat to Jal-Veesa and on to Stormhold's mat-makers. <!-- place_note:outpost-m3-m60/economy --> A Hist-shoot is set on a post at the centre of the camp, the cutters' shrine. <!-- place_note:outpost-m3-m60/faith -->
-
-Built from: Its main source, Military Camp Winterhold Sons (Skyrim), is a Nordic camp of fourteen buildings with no interior, and its Nordic pieces are replaced with hide tents from Ree-An-Wo (King of the Murkmire) that serve as the lean-tos, with reed thatch laid over their roofs. Still to add: the mud bank, the bundled reed stacks, the flat boats, the work barge with a locking hatch on its hold, the gang-master's lean-to with its strongbox and the Hist-shoot on its post. <!-- place_note:outpost-m3-m60/source -->
-
-It promises the player: Common harvestables: sedge and swamp fungus on the cut beds (x2); Free bed: a lean-to; Cooking pot: the camp fire; Dangerous wildlife: mudcrabs on the mud bank and one young crocodile in the cut channels (x3); Lesser treasure: the gang-master's strongbox in his lean-to. <!-- place_give:outpost-m3-m60/0; place_give:outpost-m3-m60/1; place_give:outpost-m3-m60/2; place_give:outpost-m3-m60/3; place_give:outpost-m3-m60/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. The camp is safe. Mudcrabs work the mud bank, and one young crocodile lies in the cut channels. <!-- place_note:outpost-m3-m60/dangers --> <!-- place_law:outpost-m3-m60; place_danger:outpost-m3-m60 -->
-
-The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run from it to Causeway-Head Post (track, 280 m south-east), Stormhold (track, 320 m south) and Jal-Veesa (track, 760 m south-west). <!-- travel_approach:outpost-m3-m60; road_node:place=outpost-m3-m60 -->
-
-It is to be built from Military Camp Winterhold Sons in Skyrim.esm (a camp military: 14 buildings, 0 interiors, 15 residents, 7 hostile, about 68 m across). The source reads: "Military Camp Winterhold Sons: a camp military built in nordic style with camp, ruin, mine pieces. 15 people live there, 7 hostile. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Black Rose (hamlet, 8 buildings, 0 interiors). <!-- place_source:outpost-m3-m60/0; source_place:skyrim.marker.militarycampwinterholdsonsmapmarker; place_source:outpost-m3-m60/1; place_source:outpost-m3-m60/2; place_source:outpost-m3-m60/3 -->
-
-### Sedgeweir
-
-An outpost, about 80 m across, sited on riverbank, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel weir-wardens; 5 people live there. It is not built yet. <!-- place:outpost-1-m67 -->
-
-Sedgeweir is one of the Veesa-Teeleel fish-weirs that feed Stormhold. The reed-wardens of Jal-Veesa keep the creeks round the city, and the creek south-east of the city is where they set one of their weirs. The name is the wardens' plain word for it. <!-- place_note:outpost-1-m67/overview --> A few hide tents on cypress platforms and a drying-rack yard on the bank, with a boat landing and a weir across the creek. <!-- place_note:outpost-1-m67/present --> Veesa-Teeleel families on rotation from Jal-Veesa; a weir-warden who knows every trap. <!-- place_note:outpost-1-m67/people --> The weirs are older than Stormhold's modern city-state and have been kept by the Sedge-Wardens since before the Dunmer came. <!-- place_note:outpost-1-m67/history -->
-
-Pale hide tents on cypress platforms on a mud bank, a woven fish-weir across the creek, mats and fish drying on racks. <!-- place_note:outpost-1-m67/look --> Eels, gar and reed bundles sold up river to Stormhold; weir fees from passing boats. <!-- place_note:outpost-1-m67/economy --> A small Hist-shoot shrine fed with the first eel of each catch. <!-- place_note:outpost-1-m67/faith -->
-
-Built from: Its main source, Imperial Camp (Wyrmstooth), gives a small military camp layout of tents and a fire on the mud bank, with no interior, which is all the record holds. Its Imperial pieces are replaced, and the weir-wardens' homes are built from the pool. Ree-An-Wo (King of the Murkmire) supplies cypress walkways and platforms on posts, hide tents and hide fences, the same pieces its camp by water is made of. Still to add: the woven weir of stakes across the creek, the boat landing, the drying racks, the small Hist-shoot shrine and the drowned strongbox below the weir. <!-- place_note:outpost-1-m67/source -->
-
-It promises the player: Fish and clams: the weir: eels and gar; Cooking pot: by the drying racks; Tanning rack: on the bank; Dangerous wildlife: crocodiles in the weir pool (x3); Lesser treasure: a drowned trader's strongbox under the weir. <!-- place_give:outpost-1-m67/0; place_give:outpost-1-m67/1; place_give:outpost-1-m67/2; place_give:outpost-1-m67/3; place_give:outpost-1-m67/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles lie around the weir and hackwings swarm over the drying racks, though the camp itself is safe for the wardens' families. <!-- place_note:outpost-1-m67/dangers --> <!-- place_law:outpost-1-m67; place_danger:outpost-1-m67 -->
-
-The nearest stop is the boat stop at Stormhold, 990 m away by road. Roads run from it to Surkina (track, 310 m north). <!-- travel_approach:outpost-1-m67; road_node:place=outpost-1-m67 -->
-
-It is to be built from Imperial Camp in Wyrmstooth.esp (a camp military: 9 buildings, 0 interiors, 5 residents, 5 hostile, about 144 m across). The source reads: "Imperial Camp: a camp military built in imperial style with camp, mine, ship pieces. 5 people live there, 5 hostile. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Black Rose (hamlet, 8 buildings, 0 interiors). <!-- place_source:outpost-1-m67/0; source_place:wyrmstooth.marker.imperial-camp; place_source:outpost-1-m67/1; place_source:outpost-1-m67/2; place_source:outpost-1-m67/3 -->
-
 ### Causeway-Head Post
 
 An outpost, about 70 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a Vicecanon's reeve and two guards; 4 people live there. It is not built yet. <!-- place:outpost-m1-m61 -->
@@ -235,6 +199,42 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Stormhold, 240 m away across the marsh on foot. Roads run from it to Sedge-Kal Camp (track, 280 m north-west), Fort Willowmoth (track, 380 m south-east), Stormhold (cart road, 430 m south-west), Vandrel Farm (track, 540 m south) and Tenmal (cart road, 610 m south-east). <!-- travel_approach:outpost-m1-m61; road_node:place=outpost-m1-m61 -->
 
 It is to be built from Doomstone Tower in Skyrim.esm (a tower: 9 buildings, 0 interiors, 1 resident, 0 hostile, about 24 m across). The source reads: "Doomstone Tower: a tower built in nordic style with mine, ruin, shrine pieces. 1 people live there, 0 hostile. Dry ground." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), Lair of the Kraken (hamlet, 9 buildings, 0 interiors) and Black Rose (hamlet, 8 buildings, 0 interiors). <!-- place_source:outpost-m1-m61/0; source_place:skyrim.doomstonetowerlocation; place_source:outpost-m1-m61/1; place_source:outpost-m1-m61/2; place_source:outpost-m1-m61/3 -->
+
+### Sedge-Kal Camp
+
+An outpost, about 80 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel reed-cutters on rotation; 4 people live there. It is not built yet. <!-- place:outpost-m3-m60 -->
+
+Sedge-Kal Camp is where Veesa-Teeleel crews cut the northern plain's reed for Stormhold's mat-makers. Jal-Veesa lives on reed mats sold to the city, and the reed beds beyond it on the northern road are the nearest wide stand; the name is in the wardens' tongue. <!-- place_note:outpost-m3-m60/overview --> A cluster of lean-to huts and boat landings, where a crew of cutters lives among the bound reed stacks. A work barge lies moored at the landing, its hold shut by a door that locks from outside. <!-- place_note:outpost-m3-m60/present --> Veesa-Teeleel cutters and their families, with a watcher from Jal-Veesa. <!-- place_note:outpost-m3-m60/people --> The reed beds of the northern plain beyond Jal-Veesa have been cut for as long as there have been mats to sell. <!-- place_note:outpost-m3-m60/history -->
+
+Reed-thatched lean-tos on a mud bank, bundled reed stacked like haystacks and flat boats pulled up at the landing. <!-- place_note:outpost-m3-m60/look --> Cut reed is bundled at the camp and carried by flat boat to Jal-Veesa and on to Stormhold's mat-makers. <!-- place_note:outpost-m3-m60/economy --> A Hist-shoot is set on a post at the centre of the camp, the cutters' shrine. <!-- place_note:outpost-m3-m60/faith -->
+
+Built from: Its main source, Military Camp Winterhold Sons (Skyrim), is a Nordic camp of fourteen buildings with no interior, and its Nordic pieces are replaced with hide tents from Ree-An-Wo (King of the Murkmire) that serve as the lean-tos, with reed thatch laid over their roofs. Still to add: the mud bank, the bundled reed stacks, the flat boats, the work barge with a locking hatch on its hold, the gang-master's lean-to with its strongbox and the Hist-shoot on its post. <!-- place_note:outpost-m3-m60/source -->
+
+It promises the player: Common harvestables: sedge and swamp fungus on the cut beds (x2); Free bed: a lean-to; Cooking pot: the camp fire; Dangerous wildlife: mudcrabs on the mud bank and one young crocodile in the cut channels (x3); Lesser treasure: the gang-master's strongbox in his lean-to. <!-- place_give:outpost-m3-m60/0; place_give:outpost-m3-m60/1; place_give:outpost-m3-m60/2; place_give:outpost-m3-m60/3; place_give:outpost-m3-m60/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. The camp is safe. Mudcrabs work the mud bank, and one young crocodile lies in the cut channels. <!-- place_note:outpost-m3-m60/dangers --> <!-- place_law:outpost-m3-m60; place_danger:outpost-m3-m60 -->
+
+The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run from it to Causeway-Head Post (track, 280 m south-east), Stormhold (track, 320 m south) and Jal-Veesa (track, 760 m south-west). <!-- travel_approach:outpost-m3-m60; road_node:place=outpost-m3-m60 -->
+
+It is to be built from Military Camp Winterhold Sons in Skyrim.esm (a camp military: 14 buildings, 0 interiors, 15 residents, 7 hostile, about 68 m across). The source reads: "Military Camp Winterhold Sons: a camp military built in nordic style with camp, ruin, mine pieces. 15 people live there, 7 hostile. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Black Rose (hamlet, 8 buildings, 0 interiors). <!-- place_source:outpost-m3-m60/0; source_place:skyrim.marker.militarycampwinterholdsonsmapmarker; place_source:outpost-m3-m60/1; place_source:outpost-m3-m60/2; place_source:outpost-m3-m60/3 -->
+
+### Sedgeweir
+
+An outpost, about 80 m across, sited on riverbank, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel weir-wardens; 4 people live there. It is not built yet. <!-- place:outpost-1-m67 -->
+
+Sedgeweir is one of the Veesa-Teeleel fish-weirs that feed Stormhold. The reed-wardens of Jal-Veesa keep the creeks round the city, and the creek south-east of the city is where they set one of their weirs. The name is the wardens' plain word for it. <!-- place_note:outpost-1-m67/overview --> A few hide tents on cypress platforms and a drying-rack yard on the bank, with a boat landing and a weir across the creek. <!-- place_note:outpost-1-m67/present --> Veesa-Teeleel families on rotation from Jal-Veesa; a weir-warden who knows every trap. <!-- place_note:outpost-1-m67/people --> The weirs are older than Stormhold's modern city-state and have been kept by the Sedge-Wardens since before the Dunmer came. <!-- place_note:outpost-1-m67/history -->
+
+Pale hide tents on cypress platforms on a mud bank, a woven fish-weir across the creek, mats and fish drying on racks. <!-- place_note:outpost-1-m67/look --> Eels, gar and reed bundles sold up river to Stormhold; weir fees from passing boats. <!-- place_note:outpost-1-m67/economy --> A small Hist-shoot shrine fed with the first eel of each catch. <!-- place_note:outpost-1-m67/faith -->
+
+Built from: Its main source, Imperial Camp (Wyrmstooth), gives a small military camp layout of tents and a fire on the mud bank, with no interior, which is all the record holds. Its Imperial pieces are replaced, and the weir-wardens' homes are built from the pool. Ree-An-Wo (King of the Murkmire) supplies cypress walkways and platforms on posts, hide tents and hide fences, the same pieces its camp by water is made of. Still to add: the woven weir of stakes across the creek, the boat landing, the drying racks, the small Hist-shoot shrine and the drowned strongbox below the weir. <!-- place_note:outpost-1-m67/source -->
+
+It promises the player: Fish and clams: the weir: eels and gar; Cooking pot: by the drying racks; Tanning rack: on the bank; Dangerous wildlife: crocodiles in the weir pool (x3); Lesser treasure: a drowned trader's strongbox under the weir. <!-- place_give:outpost-1-m67/0; place_give:outpost-1-m67/1; place_give:outpost-1-m67/2; place_give:outpost-1-m67/3; place_give:outpost-1-m67/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles lie around the weir and hackwings swarm over the drying racks, though the camp itself is safe for the wardens' families. <!-- place_note:outpost-1-m67/dangers --> <!-- place_law:outpost-1-m67; place_danger:outpost-1-m67 -->
+
+The nearest stop is the boat stop at Stormhold, 990 m away by road. Roads run from it to Surkina (track, 310 m north). <!-- travel_approach:outpost-1-m67; road_node:place=outpost-1-m67 -->
+
+It is to be built from Imperial Camp in Wyrmstooth.esp (a camp military: 9 buildings, 0 interiors, 5 residents, 5 hostile, about 144 m across). The source reads: "Imperial Camp: a camp military built in imperial style with camp, mine, ship pieces. 5 people live there, 5 hostile. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Black Rose (hamlet, 8 buildings, 0 interiors). <!-- place_source:outpost-1-m67/0; source_place:wyrmstooth.marker.imperial-camp; place_source:outpost-1-m67/1; place_source:outpost-1-m67/2; place_source:outpost-1-m67/3 -->
 
 ### Vandrel Farm
 
@@ -342,6 +342,10 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A Dunmer trader's raft held at the gate for a cargo of slaves' shackles nobody will explain; a tower watchman who sees fires in the Morrowind hills and is not believed. <!-- place_note:fort-willowmoth/hooks -->
 
+**Karsh-Naal Camp.**
+
+- A Naga sap-drawer caged at the camp's edge for trying to leave; jars of Hist sap stacked by the longhouse, more than any camp would need. <!-- place_note:tribal-camp-m2-m68/hooks -->
+
 **Surkina.**
 
 - A family on the far mound whose causeway stones were pulled out by someone in the night, so their saltrice cannot reach market; a feud between the Argonian and Dunmer farm-holders over a water-right. <!-- place_note:surkina/hooks -->
@@ -350,10 +354,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A pit-boss who has found a vein that hums; a traveller who came by river with a sack of Dres slave-irons and has not left his room since. <!-- place_note:tenmal/hooks -->
 - The name echoes Ten-Maur-Wolk, a Boethiah-worshipping Dunmer settlement after 1E 700 turned slave camp; the villagers do not speak of it. <!-- place_note:tenmal/history -->
-
-**Karsh-Naal Camp.**
-
-- A Naga sap-drawer caged at the camp's edge for trying to leave; jars of Hist sap stacked by the longhouse, more than any camp would need. <!-- place_note:tribal-camp-m2-m68/hooks -->
 
 **Tenmal Pits.**
 
@@ -365,6 +365,10 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The Veesa-Teeleel call it sick ground and keep their own away. <!-- place_note:nenria/present -->
 - Once an outlying hall of the Ayleid settlement; now a source of loot for scavengers. <!-- place_note:nenria/economy -->
 
+**Causeway-Head Post.**
+
+- A cart with a nailed-shut crate that the reeve has been paid to wave through; a night guard who has seen lights on the northern road. <!-- place_note:outpost-m1-m61/hooks -->
+
 **Sedge-Kal Camp.**
 
 - The gang-master keeps a strongbox in his lean-to with the easiest of locks, and its key hangs on his belt. <!-- place_note:outpost-m3-m60/hooks -->
@@ -373,10 +377,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Sedgeweir.**
 
 - Someone is pulling up the weir stakes at night and leaving the crocodiles a way in; a boat of Dunmer traders asks to cross without paying. <!-- place_note:outpost-1-m67/hooks -->
-
-**Causeway-Head Post.**
-
-- A cart with a nailed-shut crate that the reeve has been paid to wave through; a night guard who has seen lights on the northern road. <!-- place_note:outpost-m1-m61/hooks -->
 
 **Vandrel Farm.**
 
