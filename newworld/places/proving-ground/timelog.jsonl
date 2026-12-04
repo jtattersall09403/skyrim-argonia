@@ -501,3 +501,5 @@
 {"t": "cmd", "place": "proving-ground", "verb": "look", "sub": "commit", "kind": "editing", "start": 1796385580.7, "end": 1796385580.89, "secs": 0.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796384511", "args": "proving-ground commit -m bench 1 F002: the seven crest banners left on posts 2, 4 and 6 to 10 swapped for the Argonian hide banner with a claw; the ground's 18 ", "counts": {}}
 {"t": "cmd", "place": "proving-ground", "verb": "look", "sub": "stop", "kind": "looking", "start": 1796385581.24, "end": 1796385581.28, "secs": 0.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796384511", "args": "proving-ground stop", "counts": {}}
 {"t": "pass", "at": 1796392128.17, "edge": "end", "what": "bench from the tree, prove the plugin, retake every row, wildlife, door, cure", "pass": "p1796384511"}
+{"t": "pass", "at": 1796400837.45, "edge": "start", "what": "reopen LOD and door-text rows", "id": "p1796400837", "tree": "/home/ubuntu/wt-pg9", "branch": "lane/pg-reopen"}
+{"t": "pass", "at": 1796400837.63, "edge": "end", "what": "reopen LOD and door-text rows", "pass": "p1796400837"}
