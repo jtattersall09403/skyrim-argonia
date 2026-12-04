@@ -68,6 +68,13 @@ static class NewWorld
         return File.Exists(p) ? p : Path.Combine(man.Dir, name);
     }
 
+    // The road paint patch's row of quadrants (tools/newworld/world/roadpatch.py) when one is written, else the fixed base's
+    static string TexRow(string texDir, string name)
+    {
+        var p = Path.Combine(Path.GetDirectoryName(texDir)!, "patch", "tex", name);
+        return File.Exists(p) ? p : Path.Combine(texDir, name);
+    }
+
     // The cells the ground patches change, each with its heights (units, [y from the south][x]) from its patched row
     static Dictionary<(int, int), float[]> PatchedHeights(Manifest man, int cx0)
     {
@@ -280,7 +287,7 @@ static class NewWorld
         {
             var cy = int.Parse(name[2..^4]);
             using (var f = File.OpenRead(LandRow(man, name))) f.ReadExactly(buf);   // a patched row over the base's
-            using (var f = File.OpenRead(Path.Combine(texDir, name))) f.ReadExactly(tbuf);
+            using (var f = File.OpenRead(TexRow(texDir, name))) f.ReadExactly(tbuf);   // a patched row over the base's
             for (var i = 0; i < nx; i++, k++)
             {
                 int cx = cx0 + i, o = i * (4 + V * V * 4);
@@ -1061,7 +1068,7 @@ static class NewWorld
                 {
                     int gx = cg.Point.X, gy = cg.Point.Y;
                     if (!shardRow.TryGetValue(gy, out var t))
-                        shardRow[gy] = t = File.ReadAllBytes(Path.Combine(texDirC, $"cy{(gy < 0 ? "-" : "+")}{Math.Abs(gy):000}.bin"));
+                        shardRow[gy] = t = File.ReadAllBytes(TexRow(texDirC, $"cy{(gy < 0 ? "-" : "+")}{Math.Abs(gy):000}.bin"));
                     int o = (gx - cx0) * 4 * qBytesC + Array.IndexOf(Quads, g.Key) * qBytesC;
                     var shard = RoadBase.Decode(t, o, maxLC);
                     var (wb, wa) = roadBaseC.Apply(shard);

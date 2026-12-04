@@ -131,6 +131,7 @@ PLACED = "out:newworld/plugin/placed/flora/manifest.json#key,shard_sha256"   # t
 FLORA = "out:newworld/plugin/refs/flora/manifest.json#key,shard_sha256"      # the same with the edits of single things applied
 EDITS_FILE = "newworld/sources/placed_edits.jsonl"                           # those edits, one row each
 GROUND_PATCHES = "newworld/sources/ground_patches.jsonl"   # the world's own local patches of ground, one row each
+PATCH_TEX = "out:newworld/plugin/patch/tex/manifest.json"  # the road paint patch's record: the quadrants repainted, the base's key
 PATCH_LAND = "out:newworld/plugin/patch/land/manifest.json"  # the patched rows' record: the cells patched, the base's key
 # The province's ground is a fixed base (owner, 2026-11-22): the stages marked `base` are never run, and their outputs
 # are held to the identity recorded in BASE_PIN. Only the owner can ask for the base to be made again, with the
@@ -339,11 +340,14 @@ STAGES: tuple[Stage, ...] = (
           gb=3.4, minutes=3.5),
     Stage("edits", "the edits of single placed things applied over the placement (nothing is placed again), the edited things judged",
           cmds=((PY, "-m", "tools.newworld.place", "edits", "apply", "--edits", EDITS_FILE),),
-          checks=((PY, "-m", "tools.newworld.place", "edits", "check", "--edits", EDITS_FILE),),
+          checks=((PY, "-m", "tools.newworld.place", "edits", "check", "--edits", EDITS_FILE),
+                  (PY, "-m", "tools.newworld.world.roadclear", "refs", "--plugin", PLUGIN)),
           reads=(*ORIGIN, PLACED, "out:newworld/plugin/placed/flora/bases.json", f"src:{EDITS_FILE}", LAID, "db:flora_base", "db:flora_family",
                  "src:newworld/sources/key.json", "src:tools/newworld/place/edits.py", "src:tools/newworld/place/__main__.py",
                  "src:tools/newworld/place/__init__.py", IDSPACE_EDITS),
-          check_reads=(LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "db:water_kind", "db:road", "db:road_class",
+          check_reads=("src:tools/newworld/world/roadclear.py", "src:tools/newworld/world/roadpatch.py",
+                       "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/world/texture.py",
+                       "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py", LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "db:water_kind", "db:road", "db:road_class",
                        "db:road_vertex", "src:tools/navmesh/placed.py", "src:tools/navmesh/solid.py", "src:tools/navmesh/params.py"),
           writes=("out:newworld/plugin/refs/flora/manifest.json", "out:newworld/plugin/refs/flora/bases.json",
                   "out:newworld/plugin/refs/flora/counts.json", "out:newworld/plugin/refs/flora/edits.json"),
@@ -387,6 +391,17 @@ STAGES: tuple[Stage, ...] = (
           writes=(PATCH_LAND,),
           agree=((PATCH_LAND + "#base_key", "out:newworld/plugin/land/manifest.json#key", "eq"),),
           gb=0.5, minutes=0.1),
+    Stage("road-paint", "the road paint patch over the fixed base: a road keeps its grassless paint to the water's edge, "
+                        "only the quadrants it reaches, rewritten in rows of their own beside the base's (tools/newworld/world/roadpatch.py)",
+          cmds=((PY, "-m", "tools.newworld.world.roadpatch", "apply", "--plugin", PLUGIN),),
+          checks=((PY, "-m", "tools.newworld.world.roadpatch", "check", "--plugin", PLUGIN),),
+          reads=(LAND, LANDCOVER, "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json",
+                 "src:tools/newworld/world/roadpatch.py", "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/world/texture.py",
+                 "src:tools/newworld/world/texcheck.py", "src:tools/newworld/world/roadclear.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
+                 "src:tools/newworld/frame.py"),
+          writes=(PATCH_TEX,),
+          agree=((PATCH_TEX + "#base_key", "out:newworld/plugin/tex/manifest.json#key", "eq"),),
+          gb=0.5, minutes=0.2),
     Stage("mist", "the low mist over marsh, swamp and pond, and the sea's wave markers on its waterline",
           cmds=((PY, "-m", "tools.newworld.world.mist", "--out", PLUGIN),
                 (PY, "-m", "tools.newworld.world.shore_sound", "--out", PLUGIN)),
@@ -491,7 +506,7 @@ STAGES: tuple[Stage, ...] = (
                   (PY, "-m", "tools.newworld.ecology.loot_check", "--esm", PLUGIN + "/ArgoniaNewWorld.esm"),
                   (PY, "-m", "tools.newworld.world.smithing", "check", "--out", PLUGIN),
                   (PY, "-m", "tools.newworld.world.groundtex", "--no-places", "--esm", PLUGIN + "/ArgoniaNewWorld.esm")),
-          reads=(LAND, "out:newworld/plugin/patch/land", "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json", CELLS,
+          reads=(LAND, "out:newworld/plugin/patch/land", PATCH_TEX, "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json", CELLS,
                  "out:newworld/plugin/atmosphere.json", FLORA, "out:newworld/plugin/refs/flora/bases.json",
                  "out:newworld/plugin/refs/mist", "out:newworld/plugin/refs/shore", "out:newworld/plugin/refs/signs",
                  "out:newworld/plugin/navmesh/build.json#sha256",

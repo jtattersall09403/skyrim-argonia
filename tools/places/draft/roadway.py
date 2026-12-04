@@ -1,0 +1,154 @@
+"""A place's ways in from a road, painted and clear: `draft check` step 14b, and the audit of every drafted place.
+
+    python3 -m tools.places.draft.roadway [place_id ...]     # one JSON line per place: each way's approach
+
+Each of a drafted place's ways in from a road (approaches.json, kind road) has a painted route from the nearest
+world road spine (of the way's road, else any) to its threshold: every sample of that straight line lies on a world
+road's surface (tools/newworld/world/roadclear.py) or on a painted path of the place (paths.jsonl, any style but
+`trodden`), grassless (a path's style paints grassless materials; the world's paint, read as the world file writes
+it, keeps no grassy opacity over roadclear.GRASS_MAX); and no plant (a world plant the place does not clear, or a
+plant the place adds) stands within the half width of the world road or the path under it.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from tools.newworld.world import roadpaint as rp
+from tools.newworld.world.roadclear import (DB, GRASS_MAX, PLANTS, PLUGIN, UPM, _jsonl, _tree, grassy_at,
+                                            on_world_road, world_refs)
+
+REPO = Path(__file__).resolve().parents[3]
+PLACES = REPO / "newworld/places"
+PLACE_PLANT_KINDS = {"tree", "plant", "groundcover"}   # a place's refs.jsonl kinds that are plants
+STEP = 64.0  # units between samples of an approach line
+
+
+def seg_dist(P: np.ndarray, a, b) -> np.ndarray:
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    ab = b - a
+    t = np.clip(((P - a) @ ab) / max(float(ab @ ab), 1e-9), 0, 1)
+    return np.linalg.norm(P - (a + t[:, None] * ab), axis=1)
+
+
+def path_dist(P: np.ndarray, path: dict) -> np.ndarray:
+    pts = [q[:2] for q in path["points"]]
+    d = np.full(len(P), np.inf)
+    for a, b in zip(pts, pts[1:]):
+        d = np.minimum(d, seg_dist(P, a, b))
+    if len(pts) == 1:
+        d = np.linalg.norm(P - np.asarray(pts[0], float), axis=1)
+    return d
+
+
+def painted_paths(paths: list[dict]) -> list[dict]:
+    return [p for p in paths if p.get("points") and str(p.get("style") or p.get("kind")) not in ("trodden",)]
+
+
+def style_grassless(style: str, mats: dict) -> bool | None:
+    """Whether a path style paints grassless on its surface: a road set's tracks, or a named world material; None when
+    the style names a texture by key (not ours to read here)."""
+    from tools.places.build import PATH_STYLE_LTEX
+    if ":" in style:
+        return None
+    if style in PATH_STYLE_LTEX:
+        m = mats.get(PATH_STYLE_LTEX[style])
+        return None if m is None else not m["grass"]
+    return all(not mats[t]["grass"] for s in rp.ROAD_SETS.values() for t in s[:2] if t in mats)
+
+
+def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Path = DB) -> dict:
+    """The place's ways in from a road: per way, its line from the nearest world road spine to the threshold, the
+    share of it painted (a world road's surface or a painted path), grassless, and the plants standing on it."""
+    pdir = places / place_id
+    ap = pdir / "approaches.json"
+    if not ap.exists():
+        return {"place": place_id, "ways": [], "note": "no approaches.json"}
+    ways = [w for w in json.loads(ap.read_text()).get("ways", []) if w.get("kind") == "road" and w.get("threshold")]
+    paths = painted_paths(_jsonl(pdir / "paths.jsonl"))
+    mats = {m["id"]: m for m in json.loads((plugin / "tex/materials.json").read_text())} if (plugin / "tex/materials.json").exists() else {}
+    T, H, R, P = _tree(db)
+    cleared = {tuple(round(v) for v in c["pos"][:2]) for c in _jsonl(pdir / "clear.jsonl") if c.get("pos")}
+    own = [r for r in _jsonl(pdir / "spaces/exterior/refs.jsonl") if r.get("kind") in PLACE_PLANT_KINDS and r.get("pos")]
+    out = []
+    for w in ways:
+        th = np.asarray(w["threshold"][:2], float)
+        cand = np.flatnonzero(R == str(w.get("road"))) if w.get("road") else np.array([], int)
+        if cand.size:
+            j = cand[np.argmin(np.linalg.norm(P[cand] - th, axis=1))]
+        else:
+            j = int(T.query(th)[1])
+        a = P[j]
+        L = float(np.linalg.norm(th - a))
+        n = max(1, int(L / STEP))
+        S = a + (th - a) * np.linspace(0, 1, n + 1)[:, None]
+        road = on_world_road(S, db=db) != ""
+        by_path = np.zeros(len(S), bool)
+        grassless_path = np.ones(len(S), bool)
+        for p in paths:
+            on = path_dist(S, p) <= float(p.get("width", 256)) / 2
+            gl = style_grassless(str(p.get("style") or p.get("kind")), mats)
+            by_path |= on
+            if gl is False:
+                grassless_path &= ~on
+        painted = road | by_path
+        # grass on the world's own paint where the line runs on a road (a place's paint replaces it on its paths)
+        gw = np.full(len(S), np.nan)
+        if (plugin / "tex/manifest.json").exists() and (road & ~by_path).any():
+            gw[road & ~by_path] = grassy_at(plugin, S[road & ~by_path])
+        grassless = painted & np.where(by_path, grassless_path, ~(gw > GRASS_MAX))
+        box = (*(np.minimum(a, th) - 600), *(np.maximum(a, th) + 600))
+        plants = []
+        for r in world_refs(plugin, box) if (plugin / "refs/flora").exists() else []:
+            if r.get("cls") in PLANTS and (round(r["x"]), round(r["y"])) not in cleared:
+                plants.append((r["x"], r["y"], r["cls"], "world"))
+        plants += [(r["pos"][0], r["pos"][1], r.get("kind"), "place") for r in own]
+        on_line = []
+        if plants:
+            Q = np.array([[x, y] for x, y, *_ in plants])
+            half = np.where(road, H[T.query(S)[1]], 0.0)
+            for p in paths:
+                half = np.maximum(half, np.where(path_dist(S, p) <= float(p.get("width", 256)) / 2, float(p.get("width", 256)) / 2, 0))
+            half = np.where(half > 0, half, rp.HALF_M["minor"] * UPM)
+            from scipy.spatial import cKDTree
+            d, k = cKDTree(S).query(Q)
+            on_line = [plants[i] for i in range(len(plants)) if d[i] <= half[k[i]]]
+        out.append({"way": w.get("id"), "road": w.get("road"), "from": [round(a[0]), round(a[1])], "threshold": [round(th[0]), round(th[1])],
+                    "length_m": round(L / UPM, 1), "painted": round(float(painted.mean()), 3), "grassless": round(float(grassless.mean()), 3),
+                    "unpainted_at": [[round(x), round(y)] for x, y in S[~painted][:3]],
+                    "plants": len(on_line), "plants_at": [[round(x), round(y), c, s] for x, y, c, s in on_line[:3]]})
+    return {"place": place_id, "ways": out}
+
+
+def place_faults(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Path = DB) -> list[str]:
+    """The place's approach faults (draft check): a way in from a road with an unpainted or grassy stretch or a plant
+    on it. Nothing when the world's outputs are not on this machine."""
+    if not (plugin / "tex/manifest.json").exists() or not (db / "road_vertex.jsonl").exists():
+        return []
+    A = approach(place_id, places, plugin, db)
+    bad = []
+    for w in A["ways"]:
+        if w["painted"] < 1:
+            bad.append(f"way {w['way']}: {round((1 - w['painted']) * w['length_m'])} m of its {w['length_m']} m from road "
+                       f"{w['road']} to the threshold is unpainted (first at {w['unpainted_at'][0]}): paint it as a path "
+                       "(paths.jsonl, a road style)")
+        elif w["grassless"] < 1:
+            bad.append(f"way {w['way']}: {round((1 - w['grassless']) * w['length_m'])} m of its approach is painted with grass")
+        if w["plants"]:
+            bad.append(f"way {w['way']}: {w['plants']} plants stand on its approach (first {w['plants_at'][0]})")
+    return bad
+
+
+def main(argv=None) -> int:
+    ids = (argv if argv is not None else sys.argv[1:]) or sorted(
+        p.name for p in PLACES.iterdir() if (p / "place.json").exists() and "@" not in p.name)
+    for pid in ids:
+        print(json.dumps(approach(pid)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

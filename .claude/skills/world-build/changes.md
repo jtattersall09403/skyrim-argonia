@@ -1,7 +1,7 @@
 # What a change makes stale
 
 The stages, in order: `tools`, `scope`, `regions`, `db`, `terrain`, `needs`, `water`, `db-water`, `land`, `relief`,
-`landcover`, `cells`, `landings`, `place`, `edits`, `signposts`, `paint`, `ground-patch`, `mist`, `atmosphere`, `height-fog`,
+`landcover`, `cells`, `landings`, `place`, `edits`, `signposts`, `paint`, `ground-patch`, `road-paint`, `mist`, `atmosphere`, `height-fog`,
 `navmesh`, `map`, `ecology`, `dressing`, `smithing`, `esm`, `readback`, `upload`. `tools/newworld/rebuild.sh plan`
 prints the order with what each stage waits for, and is the authority on what is stale; this table says what to
 expect and what follows on the other machines.
@@ -54,6 +54,7 @@ with the ArtifactData tool into a folder, then `python3 -m tools.newworld.water_
 |---|---|---|---|---|---|
 | Ground materials or painting rules | `tools/newworld/world/texture.py`; `roadpaint.py` (shared with a place's paths) | nothing: the base's paint stands; a place's paths take the rule at their next place build | nothing | every stage | each place built again after it |
 | The patches' rule | `tools/newworld/world/patches.py` | `ground-patch` | `esm`, `readback`, `upload` | every other stage | as a patch row |
+| The road paint patch's rule (a road grassless to the water's edge) | `tools/newworld/world/roadpatch.py` | `road-paint` | `esm`, `readback`, `upload` | every other stage | the terrain LOD of the repainted cells; the deploy |
 | Flora sets | `newworld/sources/flora/` | `db` | `place`, then `navmesh`, `mist`, `map`, `esm`, `upload` | the base, `atmosphere` | tree and object LOD (not terrain LOD); the deploy; each built place's `clearance` |
 | Placement rules | `tools/newworld/place/place.py`, `texsets.py`, `audit.py` (the seating rule by the mesh) | `place` | `navmesh` (it is cut round the placed objects), `mist`, `map`, `esm`, `upload` | as flora sets | as flora sets. Run the navmesh's fast test first ([checks.md](checks.md)) |
 | The placement's check | `tools/newworld/place/checks.py` | `place`'s check alone: the refs stand | nothing | all else | nothing |

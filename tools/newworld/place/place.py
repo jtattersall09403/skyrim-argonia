@@ -407,7 +407,8 @@ class World:
 
 
 class Roads:
-    """Road spines densified to 1 m (bridges over water left out, as the landcover does) and their surface edge."""
+    """Road spines densified to 1 m (bridges over water, segments both of whose ends lie on water, left out, as the
+    landcover leaves them out) and their surface edge."""
 
     def __init__(self):
         cls = {r["id"]: r for r in jsonl("road_class")}
@@ -420,7 +421,7 @@ class Roads:
             vs.sort(key=lambda v: v["seq"])
             c = cls[roads[rid]["road_class_id"]]
             for a, b in zip(vs, vs[1:]):
-                if a["on_water"] or b["on_water"]:
+                if a["on_water"] and b["on_water"]:
                     continue
                 p0 = np.array([a["world_x"], a["world_y"]]); p1 = np.array([b["world_x"], b["world_y"]])
                 n = max(1, int(np.linalg.norm(p1 - p0) / UPM))

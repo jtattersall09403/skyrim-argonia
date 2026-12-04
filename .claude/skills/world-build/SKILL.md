@@ -17,7 +17,10 @@ ground after the base is a **local patch** laid over it in a bounded area:
 - a place's own ground (its carried ground, `land.jsonl`, `paint.jsonl`, its paths) is patched by its place build
   (the skills `place-site` and `place-change`), in the place layer, over the cells the place covers;
 - ground outside any place (a road's bed, a landing) is a row of `newworld/sources/ground_patches.jsonl`, laid by
-  the `ground-patch` stage over the base's land, only in the cells the row reaches (section 3).
+  the `ground-patch` stage over the base's land, only in the cells the row reaches (section 3);
+- the road's paint over the base's paint follows one rule, laid by the `road-paint` stage
+  (`tools/newworld/world/roadpatch.py`): every vertex of a road's surface on land reads grassless, to the water's
+  edge, in rows of quadrants of its own beside the base's; its check holds every other quadrant to the base.
 
 A patch is re-run alone, and its staleness never reaches the base. The base is made again only when the owner asks
 for it in so many words (section 11).

@@ -221,6 +221,12 @@ def m_patched(e, d, path):          # out/newworld/plugin/patch/land/manifest.js
         _pair(e, c, path + ".cells[]", ("cx", "cy"))
 
 
+def m_patched_tex(e, d, path):      # out/newworld/plugin/patch/tex/manifest.json: the quadrants the road paint patch repaints (roadpatch.py)
+    for k in ("quadrants", "cannot"):
+        for c in d.get(k) or []:
+            _pair(e, c, f"{path}.{k}[]", ("cx", "cy"))
+
+
 def m_texcheck(e, d, path):         # out/newworld/plugin/tex/check.json: where each worst case lies, [cx, cy(, k)]
     for k, v in d.items():
         if k.endswith("_at") or k.endswith("_at_cell"):
@@ -541,6 +547,8 @@ STORES = (
     # the stages after the base: their outputs relabelled, so the rebuild has nothing to place again
     Store("patched land", O, "plugin/patch/land/manifest.json", m_patched, made=True, how="the patched cells; the shard names"),
     Store("patched land rows", O, "plugin/patch/land/cy*.bin", rows=True, made=True, how="renamed, bytes kept"),
+    Store("patched paint", O, "plugin/patch/tex/manifest.json", m_patched_tex, made=True, how="the repainted quadrants; the shard names"),
+    Store("patched paint rows", O, "plugin/patch/tex/cy*.bin", rows=True, made=True, how="renamed, bytes kept"),
     Store("placed refs", O, "plugin/placed/flora/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True,
           how="x, y, pos, cell; renamed"),
     Store("placed counts", O, "plugin/placed/flora/counts.json", m_cell_counts, made=True, how='"cx,cy" keys'),

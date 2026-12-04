@@ -463,6 +463,9 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     cleared = {c.get("ref") for c in io.read_jsonl(pdir / "clear.jsonl")}
     placed = [r for r in refs if r.get("kind") in geom.SOLID_KINDS]
     bad += clearmod.stray(world, cleared, placed, bases, paths)
+    # 14b. each way in from a road painted grassless from the world road to its threshold, no plant on it
+    from tools.places.draft import roadway
+    bad += roadway.place_faults(place_id, places)
 
     # 15. every fire as the camp fire recipe lays it: a hearth under its flame, never on bare planks nor in the air,
     # its pot and spit over it (tools/places/draft/fires.py); every banner hung clear of its post (signhang.faults)
