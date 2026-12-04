@@ -73,6 +73,58 @@ def swap_of(base_key: str | None) -> list[dict] | None:
                                  if a.get("textures") else None)} for a in alt), key=lambda a: (a["shape"], a["index"] or 0))
 
 
+_SKINNED: dict | None = None
+
+
+def _skinned_index() -> dict:
+    global _SKINNED
+    if _SKINNED is None:
+        f = cache.root() / "skinned.json"
+        try:
+            _SKINNED = json.loads(f.read_text())
+        except (OSError, ValueError):
+            _SKINNED = {}
+    return _SKINNED
+
+
+def skinned(key: str, k: str, raw: bytes | None = None) -> bool:
+    """Whether the source (its cache key, its data path) holds a skinned shape, read once and kept by key
+    (assets/skinned.json): such a model is converted under its own key (posed_key)."""
+    idx = _skinned_index()
+    if key not in idx:
+        try:
+            raw = resolver().read(k) if raw is None else raw
+            idx[key] = bool(raw and raw[:4] != b"glTF" and any(s.get("skinned") for s in _mesh.dump(raw)["shapes"]))
+        except Exception:  # noqa: BLE001  not read this time: the conversion says why; asked again next time
+            return False
+        cache.write(cache.root() / "skinned.json", json.dumps(idx).encode())
+    return bool(idx[key])
+
+
+def posed_key(key: str, k: str, raw: bytes | None = None) -> str:
+    """A skinned model's key carries the converter's pose version: it is drawn as the game rests it (nifglb), and a
+    conversion made in its bind pose is never served for it."""
+    return _key((key + f"|pose{_mesh.POSE_VERSION}").encode(), _mesh.VERSION) if skinned(key, k, raw) else key
+
+
+def pose_stamp(model: str) -> int:
+    """The pose version a model is converted under (0 for one with no skinned shape): part of what a kept shape of it
+    (tools/places/shape.py) is made from."""
+    k = norm(model, "meshes")
+    r = resolver()
+    ident = r.ident(k) if hasattr(r, "ident") else None
+    idx = _skinned_index()
+    tag = "i:" + json.dumps(list(ident)) if ident is not None else None
+    if tag not in idx:   # read once per source as it stands, then known without its bytes
+        key, raw = _source(k, _mesh.VERSION)
+        got = key is not None and skinned(key, k, raw)
+        if tag is None:
+            return _mesh.POSE_VERSION if got else 0
+        idx[tag] = got
+        cache.write(cache.root() / "skinned.json", json.dumps(idx).encode())
+    return _mesh.POSE_VERSION if idx[tag] else 0
+
+
 def stale(meta: dict) -> bool:
     """A cached model the converter would now write differently though its key is the same: one with an emissive
     material written under another EMIT_VERSION (a glow drawn as a flat grey light over a tree's leaves)."""
@@ -86,6 +138,8 @@ def mesh_info(model: str, level: int = 0, bounds=None, alt: str | None = None) -
     k = norm(model, "meshes")
     key, raw = _source(k, _mesh.VERSION)
     found = key is not None
+    if found:
+        key = posed_key(key, k, raw)
     swap = swap_of(alt)
     if not found:
         key = _key(("missing:" + k + json.dumps(bounds)).encode(), _mesh.VERSION)

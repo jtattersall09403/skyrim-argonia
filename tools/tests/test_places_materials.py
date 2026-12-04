@@ -99,3 +99,8 @@ def test_the_materials_check_reads_a_copied_rooms_carried_pieces(tmp_path):
     got = {(p["space"], p["id"], p["base"]) for p in materials.pieces("p", places, bundles)}
     assert got == {("exterior", "x1", "B:hut"), ("Hall", "ours1", "B:chair"), ("Hall", "src:1", "B:shell"),
                    ("Hall", "src:2", "B:table")}
+
+
+def test_a_skinned_shape_left_in_its_bind_pose_is_named():
+    got = materials.faults_of({"pose_not_shown": True, "materials": []}, lambda p: True, lambda p: 128)
+    assert [f["cause"] for f in got] == ["pose_not_shown"]

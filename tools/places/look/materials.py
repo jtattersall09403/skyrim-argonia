@@ -5,6 +5,8 @@ textures the profile holds.
 
 Causes (each a fault, the piece drawn wrong):
 - `placeholder`: the model could not be read; a magenta stand-in box is drawn.
+- `pose_not_shown`: a skinned shape the converter could not carry by its bones, drawn in its bind pose; the game
+  rests it otherwise, so its lean or droop in a still is not the game's.
 - `missing_texture`: the shape's diffuse (or glow map) is held by no plugin, archive or loose file; drawn in a plain
   colour of the piece's kind.
 - `no_texture`: a lit shape with neither a diffuse nor vertex colours; drawn in a plain colour.
@@ -60,7 +62,9 @@ def faults_of(meta: dict, held, avg) -> list[dict]:
     """A model's faults from its converter meta. `held(path) -> bool`; `avg(path) -> '#rrggbb' | None`."""
     if meta.get("placeholder"):
         return [{"cause": "placeholder", "why": meta.get("why", "")}]
-    out = [{"cause": "swap_missing", "shape": m.get("shape"), "texture": m.get("diffuse")} for m in meta.get("swap_missing") or []]
+    out = [{"cause": "pose_not_shown", "why": "a skinned shape drawn in its bind pose: the game hangs it by its bones"}] \
+        if meta.get("pose_not_shown") else []
+    out += [{"cause": "swap_missing", "shape": m.get("shape"), "texture": m.get("diffuse")} for m in meta.get("swap_missing") or []]
     for m in meta.get("materials") or []:
         for slot in ("diffuse", "glow"):
             if m.get(slot) and not held(m[slot]):

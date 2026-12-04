@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { pendingModels, drainAll } from './objects.js';
 import { shotPin } from './grass_rules.js';
 import { cutsCanopy } from './canopy.js';
+import { subjectBox, boxPlanes } from './land_clip.js';
 import { findState, defaultState } from './states.js';
 
 const css = `html.agent body > *:not(#stage) { display: none !important; }
@@ -172,6 +173,27 @@ function idPass(view, studio, c, w, h, subject, refW) {
         mats.forEach((mm, i) => m.setMatrixAt(i, mm)); m.frustumCulled = false; tmp.add(m); made.push(m);
       }
     }
+    // the land's depth under the subject, clipped to its plan box (land_clip.js): what of it lies under the land is
+    // hidden in this pass as in the picture, so only what stands above the land is counted
+    const parts = made.map((m) => {
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      const bb = m.geometry.boundingBox, ms = [];
+      for (let i = 0; i < m.count; i++) { const mm = new THREE.Matrix4(); m.getMatrixAt(i, mm); ms.push(mm.elements); }
+      return { box: { min: bb.min.toArray(), max: bb.max.toArray() }, matrices: ms };
+    });
+    const pb = subjectBox(parts, 8), landDepth = [];
+    if (pb && land) {
+      const planes = boxPlanes(pb).map(([a, b2, c2, d]) => new THREE.Plane(new THREE.Vector3(a, b2, c2), d));
+      const dm = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, clippingPlanes: planes });
+      land.updateMatrixWorld(true);
+      land.traverse((o) => {
+        if (!o.isMesh || !o.visible) return;
+        const lm = new THREE.Mesh(o.geometry, dm);
+        lm.matrixAutoUpdate = false; lm.matrix.copy(o.matrixWorld); lm.renderOrder = -1; lm.frustumCulled = false;
+        tmp.add(lm); landDepth.push(lm);
+      });
+      if (landDepth.length) landDepth.push({ dispose: () => dm.dispose() });
+    }
     let wc;
     if (c.isOrthographicCamera) { wc = c.clone(); for (const k of ['left', 'right', 'top', 'bottom']) wc[k] *= 3; }
     else { wc = c.clone(); wc.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(3 * Math.tan(THREE.MathUtils.degToRad(c.fov) / 2))); }
@@ -191,6 +213,7 @@ function idPass(view, studio, c, w, h, subject, refW) {
     for (let i = 0; i < rw * rh; i++) if (ab[i * 4] === 5) alone++;
     wide = { total: total * k, in_frame: centre * k, alone };
     for (const m of made) { m.material.dispose(); m.dispose(); }
+    for (const lm of landDepth) if (lm.isMesh) tmp.remove(lm); else lm.dispose();
   }
   for (const [o, mat, hid] of swap) { o.material = mat; if (hid === null) o.visible = true; }
   return { ids: b64(ids), ref: [rw, rh], table, id0: ID0, wide };

@@ -203,7 +203,10 @@ def _made_from(model: str) -> list | None:
         ident = resolver().ident(norm(model, "meshes"))
     except Exception:  # noqa: BLE001
         return None
-    return None if ident is None else [list(ident), nifglb.VERSION]
+    if ident is None:
+        return None
+    from tools.places import assets
+    return [list(ident), nifglb.VERSION] + ([assets.pose_stamp(model)] if assets.pose_stamp(model) else [])
 
 
 def _index_key(model: str) -> str | None:

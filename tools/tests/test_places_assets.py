@@ -290,6 +290,7 @@ def test_a_converted_source_is_not_read_again_and_a_passing_failure_is_not_kept(
     r = R()
     monkeypatch.setattr(A, "resolver", lambda: r)
     monkeypatch.setattr(A, "_hashed", {})
+    monkeypatch.setattr(A, "skinned", lambda *a: False)   # whether it is skinned is read apart (test below)
     fails = [nifglb.NotNow("nifdump ran out of time"), nifglb.MeshError("not a NIF")]
     monkeypatch.setattr(nifglb, "dump", lambda raw, tmp=None: (_ for _ in ()).throw(fails.pop(0)))
     first = A.mesh_info("a/b.nif")
@@ -301,3 +302,20 @@ def test_a_converted_source_is_not_read_again_and_a_passing_failure_is_not_kept(
     r.stamp = 2                                                                   # the source file changed
     monkeypatch.setattr(nifglb, "dump", lambda raw, tmp=None: (_ for _ in ()).throw(nifglb.MeshError("still not")))
     assert A.mesh_info("a/b.nif")["glb"] != second["glb"] and R.reads == reads + 1
+
+
+def test_a_skinned_model_is_converted_under_its_own_key(tmp_path, monkeypatch):
+    """A skinned model (a banner) is drawn as the game rests it: its conversion is kept under a key of its own, so a
+    copy made in its bind pose under the plain key is never served for it."""
+    monkeypatch.setenv("PLACES_OUT", str(tmp_path))
+    import tools.places.assets as A
+    monkeypatch.setattr(A, "_SKINNED", None)
+    monkeypatch.setattr(nifglb, "dump", lambda raw, tmp=None: {"shapes": [{"skinned": raw == b"banner"}]})
+
+    class R:
+        def read(self, k):
+            return b"banner" if "banner" in k else b"rock"
+    monkeypatch.setattr(A, "resolver", lambda: R())
+    assert A.posed_key("kb", "meshes/banner.nif") != "kb"
+    assert A.posed_key("kr", "meshes/rock.nif") == "kr"
+    assert A._skinned_index() == {"kb": True, "kr": False}

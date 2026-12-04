@@ -8,6 +8,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <unordered_map>
 
 using namespace nifly;
 
@@ -54,6 +55,41 @@ static std::string dump(const std::string& in, const std::string& out) {
 			if (!p->collisionRef.IsEmpty()) coll = true;
 			if (!coll && moved(p)) moves = true;
 		}
+		// a skinned shape as the game rests it: each vertex carried by its bones (their rest nodes in this file, to the
+		// root) through its skin-to-bone transforms, weighted; the shape's own transform is not used by the game then
+		const auto* n0 = nif.GetNormalsForShape(s);
+		std::vector<Vector3> nr;
+		if (n0 && n0->size() == v.size()) nr = *n0;
+		bool posed = false;
+		if (s->IsSkinned()) {
+			std::vector<std::string> bones;
+			nif.GetShapeBoneList(s, bones);
+			std::vector<Vector3> pv(v.size()), pn(v.size());
+			std::vector<float> ws(v.size(), 0.0f);
+			for (uint32_t b = 0; b < bones.size(); b++) {
+				MatTransform s2b, b2g;
+				if (!nif.GetShapeTransformSkinToBone(s, b, s2b) || !nif.GetNodeTransformToGlobal(bones[b], b2g)) continue;
+				MatTransform t = b2g.ComposeTransforms(s2b);
+				std::unordered_map<uint16_t, float> w;
+				nif.GetShapeBoneWeights(s, b, w);
+				for (auto& [i, wt] : w) {
+					if (i >= v.size() || wt <= 0) continue;
+					pv[i] += t.ApplyTransform(v[i]) * wt;
+					if (!nr.empty()) pn[i] += (t.rotation * nr[i]) * wt;
+					ws[i] += wt;
+				}
+			}
+			size_t got = 0;
+			for (auto w : ws) if (w > 0) got++;
+			if (got == v.size()) {
+				for (size_t i = 0; i < v.size(); i++) {
+					v[i] = pv[i] / ws[i];
+					if (!nr.empty()) { pn[i].Normalize(); nr[i] = pn[i]; }
+				}
+				posed = true;
+				x = MatTransform();
+			}
+		}
 		float m[12];
 		for (int c = 0; c < 3; c++) {
 			Vector3 e(c == 0, c == 1, c == 2);
@@ -65,8 +101,7 @@ static std::string dump(const std::string& in, const std::string& out) {
 		std::vector<uint32_t> idx; for (auto& tr : t) { idx.push_back(tr.p1); idx.push_back(tr.p2); idx.push_back(tr.p3); }
 		size_t opos = put(pos.data(), pos.size() * 4), oidx = put(idx.data(), idx.size() * 4);
 		long onrm = -1, ouv = -1, ocol = -1;
-		const auto* n = nif.GetNormalsForShape(s);
-		if (n && n->size() == v.size()) { std::vector<float> a; for (auto& q : *n) { a.push_back(q.x); a.push_back(q.y); a.push_back(q.z); } onrm = put(a.data(), a.size() * 4); }
+		if (!nr.empty()) { std::vector<float> a; for (auto& q : nr) { a.push_back(q.x); a.push_back(q.y); a.push_back(q.z); } onrm = put(a.data(), a.size() * 4); }
 		const auto* uv = nif.GetUvsForShape(s);
 		if (uv && uv->size() == v.size()) { std::vector<float> a; for (auto& q : *uv) { a.push_back(q.u); a.push_back(q.v); } ouv = put(a.data(), a.size() * 4); }
 		const auto* cl = nif.GetColorsForShape(s);
@@ -81,7 +116,7 @@ static std::string dump(const std::string& in, const std::string& out) {
 		first = false;
 		js << "{\"name\":\"" << esc(s->name.get()) << "\",\"block\":\"" << s->GetBlockName() << "\",\"verts\":" << v.size()
 		   << ",\"tris\":" << t.size() << ",\"hidden\":" << (hidden ? "true" : "false")
-		   << ",\"skinned\":" << (s->IsSkinned() ? "true" : "false") << ",\"moves\":" << (moves ? "true" : "false") << ",\"m\":[";
+		   << ",\"skinned\":" << (s->IsSkinned() ? "true" : "false") << ",\"posed\":" << (posed ? "true" : "false") << ",\"moves\":" << (moves ? "true" : "false") << ",\"m\":[";
 		for (int i = 0; i < 12; i++) js << (i ? "," : "") << m[i];
 		js << "],\"pos\":" << opos << ",\"idx\":" << oidx << ",\"nrm\":" << onrm << ",\"uv\":" << ouv << ",\"col\":" << ocol
 		   << ",\"tex\":[\"" << esc(tex[0]) << "\",\"" << esc(tex[1]) << "\"]";

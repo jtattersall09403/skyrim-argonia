@@ -12,7 +12,10 @@ the game draws it in its extras (`look`, below): an effect shader is unlit, its 
 an additive blend (destination ONE) adds its light; a lit surface with an environment map that is blended is
 glass; an opaque one is polished (`env`: its sheen); a glow map is the emissive texture and the shader's emissive colour the emissive factor. Hidden shapes (an
 editor marker's) are left out, and so are effect-shader shapes in a mesh that has solid ones (a campfire's flames); a skinned shape
-(a book, a banner, a bird: skinned for physics or animation) is drawn in its bind pose.
+(a book, a banner, a bird: skinned for physics or animation) is drawn as the game rests it: each vertex carried by its
+bones' rest nodes through its skin-to-bone transforms, weighted (nifdump), so a banner hangs plumb and never in its
+bind pose's lean; a skinned shape whose vertices could not all be carried is drawn in its bind pose and the model's
+meta says `pose_not_shown`.
 
 A texture is referenced, never embedded: its URI is the studio's texture route, `/api/asset/tex?path=<data path,
 lower case, forward slashes>&size=512` (256 for a normal map), so a texture shared by many meshes is fetched and
@@ -38,8 +41,9 @@ from tools.places.assets.glb import Builder
 
 NIFDUMP = Path(os.environ.get("ARGONIA_NIFDUMP", Path.home() / ".argonia" / "bin" / "nifdump"))
 VERSION = 11  # bump when the GLB this writes changes; it is part of every cache key
+POSE_VERSION = 1  # bump when only how a skinned shape is posed changes: part of a skinned model's key alone
 LIGHT_TRIS = 1500
-LIGHT_VERSION = 2  # bump when only the light (level 1) model changes: part of its file name, so level 0 is kept
+LIGHT_VERSION = 3  # bump when only the light (level 1) model changes: part of its file name, so level 0 is kept
 EMIT_VERSION = 2  # bump when only how an emissive material is written changes: a cached model with an emissive
 #                   material and another stamp is made again when next asked for (assets.mesh_info), every other kept
 ALPHA_BLEND, ALPHA_TEST = 0x1, 0x200
@@ -112,11 +116,18 @@ def _simplify(s: dict, ratio: float) -> dict:
     P, I = s["P"], s["I"].astype(np.int64)
     if ratio <= 0 or len(I) < 16:
         return s
-    _, _, coll = fs.simplify(P.astype(np.float32), I, target_reduction=ratio, return_collapses=True)
-    P2, I2, mp = fs.replay_simplification(P.astype(np.float32), I, coll)
+    # a vertex split at a UV seam or a hard edge is one point of the surface: welded first, so the seams stay shut
+    # (left split, each UV island is an open patch whose edges collapse apart, and a rock falls into plates)
+    _, first, weld = np.unique(np.round(P.astype(np.float64), 3), axis=0, return_index=True, return_inverse=True)
+    weld = weld.reshape(-1)
+    W = P[first].astype(np.float32)
+    IW = weld[I]
+    IW = IW[(IW[:, 0] != IW[:, 1]) & (IW[:, 1] != IW[:, 2]) & (IW[:, 0] != IW[:, 2])]
+    _, _, coll = fs.simplify(W, IW, target_reduction=ratio, return_collapses=True)
+    P2, I2, mp = fs.replay_simplification(W, IW, coll)
     pick = np.full(len(P2), -1, np.int64)
     order = np.arange(len(mp))[::-1]
-    pick[mp[order]] = order  # the first original vertex that maps onto each new one
+    pick[mp[order]] = first[order]  # the first original vertex that maps onto each new one
     pick[pick < 0] = 0
     t = dict(s)
     t["P"], t["I"] = np.asarray(P2, np.float32), np.asarray(I2, np.uint32).reshape(-1, 3)
@@ -307,6 +318,8 @@ def build(head: dict, level: int = 0, swap: list[dict] | None = None, held=None)
             "bounds": bounds(shapes), "materials": materials, "emit": EMIT_VERSION}
     if missing:
         meta["swap_missing"] = missing
+    if any(s.get("skinned") and not s.get("posed") for s in shapes):
+        meta["pose_not_shown"] = True
     return g.glb({"argonia": meta}), meta
 
 
