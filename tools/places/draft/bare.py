@@ -6,7 +6,7 @@ So under every deck, platform, floor, stair or step run, fire set, hearth, bedro
 grassless texture the place's streets use (`paint.jsonl`), as the streets keep their own ground bare: the place build
 lays the painted weight over the world's and stands every quadrant the paint reaches on a grassless base
 (build.plan_paths, groundtex.choose_base), and the studio grows no grass where grassless paint leads
-(paint_rule.js `bareCover`).
+(paint_rule.js `paintLeadAt`).
 
 A road's way in (approaches.json, kind road) is painted too, in the world road's own track texture: from its
 threshold to the nearest street at the road's width (the line the clearance keeps clear), so the road the world
