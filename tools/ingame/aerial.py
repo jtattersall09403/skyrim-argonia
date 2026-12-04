@@ -12,8 +12,8 @@ The view: the middle and size of the place from its exterior pieces (the 5th to 
 so a lone far piece does not pull it); the camera at an oblique PITCH degrees down, back along the chosen side, at a
 distance that fits the footprint in a FOV-degree view with MARGIN to spare. Midday. The weather: the region's own
 fair weather of the family the game is showing there (ANW_W_<Region>_Fair, its form id read from the world file and
-the load index from the game's state), forced (`fw`) and set at once (`sw`). The HUD hidden (`tm`) for the still
-only. Every place's still is refused when the game reports the player fell (collision on), the weather is not the
+the load index from the game's state), forced (`fw`) and set at once (`sw`) in the console call whose settled still is the aerial (no move after it: a
+move lets the region's weather back). The HUD hidden (`tm`) for the still only. Every place's still is refused when the game reports the player fell (collision on), the weather is not the
 fair one, or the scene did not settle; refused stills are kept with the reason. After the last place the HUD and
 collision are put back. The stills are candidates for tools/newworld/stills.py (`stills approve` after a `reader`
 agent reads each cold).
@@ -135,9 +135,9 @@ def take(places: list[str], side: str = "se", dry: bool = False, out: Path = AER
                     print(f"{p}: the weather there is {st.get('weather')!r}, no region family of ours: refused", file=sys.stderr)
                     bad += 1
                     continue
-            hand(f"aerial-{p}-weather", "-Console", f"fw {want or 'ID'}|sw {want or 'ID'}|tm", dry=dry)
-            try:
-                still = hand(f"aerial-{p}", "-Cmd", move(v), "-Wait", "-Width", "1920", dry=dry)
+            try:   # the still is the weather call's own, after its settle: a move after it lets the region's weather back
+                still = hand(f"aerial-{p}", "-Console", f"fw {want or 'ID'}|sw {want or 'ID'}|tm", "-Wait", "-Width", "1920",
+                             dry=dry)
             finally:
                 hand(f"aerial-{p}-hud", "-Console", "tm", dry=dry)
             if still:
