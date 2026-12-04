@@ -131,11 +131,11 @@ def _dump(out: Path) -> dict:
     """The built plugin's read-back (check.py keeps it by the plugin's and the world file's hashes)."""
     from tools.places import build as B
     esp = out / "plugin" / PLUGIN
+    B.build_tool()   # the answer is kept under the tool's own bytes: a fresh worktree builds its copy first
     kept = B.tool_cache("dump", [B.file_sha(esp), B.file_sha(B.WORLD_ESM)])
     if not kept.exists():
         tmp = out / "tmp" / "faces"
         tmp.mkdir(parents=True, exist_ok=True)
-        B.build_tool()
         B.tool("dump", str(esp), str(B.WORLD_ESM), str(tmp / "dump.json"))
         B.kept_answer(tmp / "dump.json", kept)
     return json.loads(kept.read_text())
