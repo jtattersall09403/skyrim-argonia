@@ -63,6 +63,11 @@ def test_ecology_critter_rows(tmp_path):
     rep = v.Report()
     v.ecology_rows(rep, tmp_path / "plugin", d)
     assert sum(r["result"] != "PASS" for r in rep.rows if "critter" in r["requirement"]) == 2, rep.md()
+    (eco / "critters/cy+001.jsonl").write_text('{"base":"Black Marsh.esm:01FleshFly1","fid":"F00002","x":4100.0,"y":10.0,"z":5.0}\n')
+    (d / "ecology.tsv").write_text(head + "1\t0\tF00002\t4100.5\t10\t5\t0\tK\tANW_CritterSpawn_01FleshFly1\tActivator\n")
+    rep = v.Report()
+    v.ecology_rows(rep, tmp_path / "plugin", d)
+    assert all(r["result"] == "PASS" for r in rep.rows if "critter" in r["requirement"]), rep.md()
 
 
 def test_every_npc_of_the_file_is_judged_for_a_player_level_multiplier(tmp_path):

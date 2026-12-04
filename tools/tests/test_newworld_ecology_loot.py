@@ -24,6 +24,19 @@ def test_a_calm_kind_made_unaggressive_may_differ_in_aggression_alone():
     assert any("AIDT" in f for f in faults) and any("template flags" in f for f in faults)
 
 
+def test_a_calm_kind_may_lose_its_ring_and_shy_prey_take_encdeers():
+    import struct
+    def aidt(agg, conf, ring, w, wa, at):
+        return bytes([agg, conf, 50, 0, 0, 1, ring, 0]) + struct.pack("<3I", w, wa, at)
+    src = npc(0x18, 0x10, INAM=b"\x01\0\0\0", AIDT=aidt(2, 3, 1, 500, 1000, 2000))
+    ringless = npc(0x08, 0x00, INAM=b"\x01\0\0\0", AIDT=aidt(0, 3, 0, 500, 1000, 2000))
+    shy = npc(0x08, 0x00, INAM=b"\x01\0\0\0", AIDT=aidt(0, 0, 1, 0, 0, 1500))
+    assert L.check({"X": src, "ANW_Eco_X_D2": ringless}) == ([], 1)
+    assert L.check({"X": src, "ANW_Eco_X_D2": shy}) == ([], 1)
+    odd = npc(0x08, 0x00, INAM=b"\x01\0\0\0", AIDT=aidt(0, 0, 1, 0, 0, 900))
+    assert any("AIDT" in f for f in L.check({"X": src, "ANW_Eco_X_D2": odd})[0])
+
+
 def test_summonable_a_lost_death_item_and_a_new_script_fail():
     src = npc(0x4018, INAM=b"\x01\0\0\0")
     faults, _ = L.check({"X": src, "ANW_Eco_X_D2": npc(0x4008, VMAD=b"s")})

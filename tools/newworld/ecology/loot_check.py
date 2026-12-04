@@ -29,9 +29,19 @@ TPL_AIDATA = 0x10
 
 def calmed(f: dict, src: dict) -> bool:
     """A benign or defensive kind's copy made unaggressive (NewWorld.cs): its AIDT is its source's but for the
-    aggression byte, set to 0 (Unaggressive)."""
+    aggression byte, set to 0 (Unaggressive), and its aggro ring: off (a calm kind), or, for shy prey, EncDeer's
+    (Cowardly, the ring on at warn 0, warn-or-attack 0, attack 1500)."""
+    import struct
     a, s = (f.get("AIDT") or [b""])[0], (src.get("AIDT") or [b""])[0]
-    return len(a) == len(s) > 0 and a[0] == 0 and a[1:] == s[1:]
+    if not (len(a) == len(s) > 0 and a[0] == 0):
+        return False
+    a, s = a.ljust(20, b"\0"), s.ljust(20, b"\0")
+    ring = (a[6], *struct.unpack_from("<3I", a, 8))
+    if a[1:6] + a[7:8] + a[20:] == s[1:6] + s[7:8] + s[20:] and (ring == (s[6], *struct.unpack_from("<3I", s, 8))
+                                                                  or a[6] == 0):
+        return True
+    shy = a[1] == 0 and ring == (1, 0, 0, 1500)
+    return shy and a[2:6] + a[7:8] + a[20:] == s[2:6] + s[7:8] + s[20:]
 
 
 def fields(r) -> dict:

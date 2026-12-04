@@ -901,12 +901,13 @@ def critter_rows(rep: Report, eco: Path, crit: dict) -> None:
                 ex.append(f"{fid} moved")
             if (int(r["cx"]), int(r["cy"])) != (math.floor(o["x"] / 4096), math.floor(o["y"] / 4096)):
                 wrong += 1
-            if r["base_edid"] != o["base"].split(":", 1)[1]:
+            # a critter no Skyrim spawner starts stands through a spawner of its own (NewWorld.cs SpawnerOf)
+            if r["base_edid"] not in (o["base"].split(":", 1)[1], "ANW_CritterSpawn_" + o["base"].split(":", 1)[1]):
                 base += 1
                 ex.append(f"{fid} base {r['base_edid']}")
     rep.row("ecology", "every critter shard ref stands as a REFR under its own form id, within 1 unit of its place",
             f"{n - miss - moved}/{n}", not miss and not moved, "; ".join(ex[:4]) if miss or moved else "")
-    rep.row("ecology", "every critter stands in the cell holding its x,y and on the base ACTI its shard names",
+    rep.row("ecology", "every critter stands in the cell holding its x,y and on the base ACTI its shard names, or that base's own spawner",
             f"{n - wrong - base}/{n}", not wrong and not base, "; ".join(ex[:4]) if base else "")
     out = [k for k in crit if not 0xF00000 <= int(k, 16) <= 0xFDFFFF]
     rep.row("ecology", "no ecology critter REFR outside 0xF00000..0xFDFFFF or that no shard names", len(out) + len(set(crit) - seen),
