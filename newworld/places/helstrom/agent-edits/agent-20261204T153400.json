@@ -1,0 +1,130 @@
+{
+ "save_id": "agent-20261204T153400",
+ "place_id": "helstrom",
+ "name": "the Pottery's two urns off the street to the west landing (one stood on its middle); a spare bed of Taleeka-Ma's house, no one's since Zeexa-Num moved to his hut, taken out so the floor past it is walked",
+ "at": "2026-12-04T15:34:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK148PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85352.0,
+     63881.0,
+     124.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85232.0,
+     63919.0,
+     124.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T15:34:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK149PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85285.0,
+     63950.0,
+     115.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 0.8,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85190.0,
+     63980.0,
+     115.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 0.8,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T15:34:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK670PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK670PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7242.0,
+     -3798.0,
+     5867.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T15:34:00Z"
+  }
+ ]
+}
