@@ -1681,6 +1681,11 @@ def copied_room_expected(I: dict, place_dir: Path, plan: dict, refs: list[dict] 
             return None
         refs = B.jsonl(rp)
     refs = [r for r in refs if r.get("kind") not in ("actor", "npc") and "pos" in r]
+    from tools.places import leftovers   # the copy drops the source's story leftovers no row of ours names
+    sbases = leftovers.bases_of(B.OUT / "bundles" / f"src.{src_id}")
+    named = {r["src"] for r in B.jsonl(place_dir / "spaces" / I["space"] / "refs.jsonl") if r.get("src")} \
+        if (place_dir / "spaces" / I["space"] / "refs.jsonl").exists() else set()
+    refs = [r for r in refs if r["id"] in named or not leftovers.why(r, sbases.get(r.get("base")))]
     cut = I.get("cut")
     if cut is None:   # the place's space file carries the cut of a room copied as only one part of its source cell
         sj = place_dir / "spaces" / I["space"] / "space.json"

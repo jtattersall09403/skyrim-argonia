@@ -22,6 +22,9 @@ ACTOR_TYPES = {"NPC_", "Npc", "LVLN", "LeveledNpc", "LeveledCharacter", "CREA", 
 DEAD = re.compile(r"corpse|deadbody|dead_?body|bodypart|body_?part|gore|gibs?\b|guts|severed|deadnpc", re.I)
 BLOOD = re.compile(r"blood|gore|guts", re.I)
 NOTE = re.compile(r"note|letter|journal|diary|orders|missive|bounty", re.I)
+# the game's library books (Book3ValuableCharwichKoniingeLettersBookI, Book3ValuableSaarthalNotes): titles a shelf holds,
+# never a quest's note, whatever words their titles carry
+LIBRARY = re.compile(r"(DLC\d)?Book\d", re.I)
 
 
 def why(row: dict, base: dict | None) -> str | None:
@@ -36,7 +39,7 @@ def why(row: dict, base: dict | None) -> str | None:
         return "a blood or gore decal"
     if DEAD.search(words):
         return "a dead body or remains"
-    if t in ("Book", "BOOK") and NOTE.search(edid):
+    if t in ("Book", "BOOK") and NOTE.search(edid) and not LIBRARY.match(edid):
         return "a source note"
     return None
 

@@ -21,6 +21,31 @@ def test_the_source_story_is_named_and_dropped_unless_a_row_of_ours_asks():
     assert leftovers.why({"base_type": "NPC_"}, None) == "a source actor"
 
 
+def test_a_library_book_is_no_source_note():
+    """Xeech-Leel's council house keeps its shelf of the Charwich-Koniinge Letters and the Saarthal notes."""
+    for e in ("Book3ValuableCharwichKoniingeLettersBookI", "Book3ValuableSaarthalNotes", "DLC2Book1SkillLetters"):
+        assert leftovers.why({"kind": "clutter"}, {"edid": e, "type": "Book"}) is None, e
+    assert leftovers.why({"kind": "clutter"}, {"edid": "MQ101BanditNote", "type": "Book"}) == "a source note"
+
+
+def test_the_rooms_check_expects_the_room_without_the_copys_leftovers(tmp_path, monkeypatch):
+    import json
+    from tools.places import build as B, check as C
+    monkeypatch.setattr(B, "OUT", tmp_path / "out")
+    bundle = tmp_path / "out" / "bundles" / "src.s"
+    bundle.mkdir(parents=True)
+    (bundle / "bases.jsonl").write_text("\n".join(json.dumps(b) for b in (
+        {"key": "n", "edid": "MQ101BanditNote", "type": "Book"},
+        {"key": "k", "edid": "Book3ValuableSaarthalNotes", "type": "Book"},
+        {"key": "c", "edid": "Chair", "type": "Furniture"})) + "\n")
+    refs = [{"id": i, "base": i, "kind": "clutter", "pos": [0, 0, 0]} for i in "nkc"]
+    pdir = tmp_path / "pl"
+    (pdir / "spaces" / "room").mkdir(parents=True)
+    (pdir / "spaces" / "room" / "refs.jsonl").write_text("")
+    want, _ = C.copied_room_expected({"space": "room", "copy": True, "copy_of": "s/cell"}, pdir, {}, refs)
+    assert set(want) == {"k", "c"}
+
+
 def test_a_row_of_ours_placing_a_leftover_with_no_reason_fails(tmp_path, monkeypatch):
     import json
     from tools.places import draft_bundle
