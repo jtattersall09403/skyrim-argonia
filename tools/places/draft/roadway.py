@@ -60,7 +60,31 @@ def style_grassless(style: str, mats: dict) -> bool | None:
     return all(not mats[t]["grass"] for s in rp.ROAD_SETS.values() for t in s[:2] if t in mats)
 
 
-def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Path = DB) -> dict:
+def line(pts) -> np.ndarray:
+    """Samples every STEP units along a polyline."""
+    out = [np.asarray(pts[0], float)]
+    for a, b in zip(pts, pts[1:]):
+        a, b = np.asarray(a, float), np.asarray(b, float)
+        n = max(1, int(np.linalg.norm(b - a) / STEP))
+        out += list(a + (b - a) * np.linspace(0, 1, n + 1)[1:, None])
+    return np.array(out)
+
+
+def water_at(S: np.ndarray, lc: Path | None = None) -> np.ndarray:
+    """[N] open water under each sample (the landcover's water flag); all False when the landcover is not here."""
+    from tools.newworld.world import texture as tx
+    lc = lc or tx.LC
+    if not (lc / "flags.npy").exists():
+        return np.zeros(len(S), bool)
+    lg = json.loads((lc / "legend.json").read_text())
+    ox, oy = lg["origin_world"]
+    fl = np.load(lc / "flags.npy", mmap_mode="r")
+    r = np.clip(np.rint((oy - S[:, 1]) / 128).astype(int), 0, fl.shape[0] - 1)
+    c = np.clip(np.rint((S[:, 0] - ox) / 128).astype(int), 0, fl.shape[1] - 1)
+    return (np.asarray(fl[r, c]) & 1) == 1
+
+
+def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Path = DB, lc: Path | None = None) -> dict:
     """The place's ways in from a road: per way, its line from the nearest world road spine to the threshold, the
     share of it painted (a world road's surface or a painted path), grassless, and the plants standing on it."""
     pdir = places / place_id
@@ -82,9 +106,21 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
         else:
             j = int(T.query(th)[1])
         a = P[j]
-        L = float(np.linalg.norm(th - a))
-        n = max(1, int(L / STEP))
-        S = a + (th - a) * np.linspace(0, 1, n + 1)[:, None]
+        S = line([a, th])
+        route = [np.asarray(q[:2], float) for q in w.get("route") or []]
+        if route:
+            # the way's own route: from its last point on a world road (else its first) through the rest to the threshold
+            on = on_world_road(np.array(route), slack=2 * STEP, db=db) != ""
+            k = int(np.flatnonzero(on)[-1]) if on.any() else 0
+            a = route[k]
+            S = line(route[k:] + [th])
+        L = float(np.linalg.norm(np.diff(S, axis=0), axis=1).sum())
+        wet = water_at(S, lc)
+        if wet.any():
+            out.append({"way": w.get("id"), "road": w.get("road"), "threshold": [round(th[0]), round(th[1])],
+                        "no_road_approach": True, "water_at": [round(v) for v in S[wet][0]],
+                        "length_m": round(L / UPM, 1)})
+            continue
         road = on_world_road(S, db=db) != ""
         by_path = np.zeros(len(S), bool)
         grassless_path = np.ones(len(S), bool)
@@ -100,7 +136,7 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
         if (plugin / "tex/manifest.json").exists() and (road & ~by_path).any():
             gw[road & ~by_path] = grassy_at(plugin, S[road & ~by_path])
         grassless = painted & np.where(by_path, grassless_path, ~(gw > GRASS_MAX))
-        box = (*(np.minimum(a, th) - 600), *(np.maximum(a, th) + 600))
+        box = (*(S.min(0) - 600), *(S.max(0) + 600))
         plants = []
         for r in world_refs(plugin, box) if (plugin / "refs/flora").exists() else []:
             if r.get("cls") in PLANTS and (round(r["x"]), round(r["y"])) not in cleared:
@@ -131,6 +167,9 @@ def place_faults(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db
     A = approach(place_id, places, plugin, db)
     bad = []
     for w in A["ways"]:
+        if w.get("no_road_approach"):
+            bad.append(f"way {w['way']}: no road approach: its route crosses open water at {w['water_at']} (a way over water is kind water)")
+            continue
         if w["painted"] < 1:
             bad.append(f"way {w['way']}: {round((1 - w['painted']) * w['length_m'])} m of its {w['length_m']} m from road "
                        f"{w['road']} to the threshold is unpainted (first at {w['unpainted_at'][0]}): paint it as a path "

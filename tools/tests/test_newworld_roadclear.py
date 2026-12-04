@@ -100,3 +100,24 @@ def test_road_paint_stage_patches_over_the_base():
     st = {s.name: s for s in R.STAGES}["road-paint"]
     assert not st.base and R.PATCH_TEX in st.writes
     assert any("roadclear" in " ".join(c) for c in {s.name: s for s in R.STAGES}["edits"].checks)
+
+
+def test_approach_follows_route_skips_other_kinds_and_names_water(tmp_path, monkeypatch):
+    db = tmp_path / "db"; db.mkdir()
+    (db / "road.jsonl").write_text(json.dumps({"id": "r1", "road_class_id": "major"}) + "\n")
+    (db / "road_vertex.jsonl").write_text("\n".join(json.dumps(
+        {"road_id": "r1", "seq": i, "world_x": x, "world_y": 0.0, "on_water": False}) for i, x in enumerate([0.0, 2000.0])) + "\n")
+    pdir = tmp_path / "places" / "p"; pdir.mkdir(parents=True)
+    ways = [{"id": "w", "kind": "road", "road": "r1", "threshold": [1000, 1000], "route": [[0, 0], [1000, 0], [1000, 500]]},
+            {"id": "tp", "kind": "travel-power", "threshold": [5000, 5000]}]
+    (pdir / "approaches.json").write_text(json.dumps({"ways": ways}))
+    (pdir / "paths.jsonl").write_text(json.dumps({"id": "p.path.road", "kind": "street", "style": "street", "width": 320,
+                                                  "points": [[1000, 0], [1000, 1000]]}) + "\n")
+    roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
+    monkeypatch.setattr(roadway, "water_at", lambda S, lc=None: np.zeros(len(S), bool))
+    A = roadway.approach("p", tmp_path / "places", tmp_path / "plugin", db)["ways"]
+    assert [w["way"] for w in A] == ["w"] and A[0]["painted"] == 1.0 and A[0]["from"] == [1000, 0]
+    monkeypatch.setattr(roadway, "water_at", lambda S, lc=None: S[:, 1] > 600)
+    W = roadway.approach("p", tmp_path / "places", tmp_path / "plugin", db)["ways"][0]
+    roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
+    assert W["no_road_approach"] and "painted" not in W
