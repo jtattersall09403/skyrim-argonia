@@ -207,3 +207,14 @@ def test_ready_rebases_the_lane_on_main(repo, tmp_path):
     other_lane_lands(repo, tmp_path)
     assert ready(repo, wt).returncode == 0
     assert g(wt, "merge-base", "--is-ancestor", "origin/main", "HEAD") == ""
+
+
+def test_ready_commits_what_the_build_regenerates(repo):
+    wt = lane(repo, "bw")
+    (wt / "a.txt").write_text("a from lane bw\n")
+    g(wt, "commit", "-qam", "lane bw")
+    env = {**ENV, "HOME": str(repo.parent), "LAND_READY_SKIP_BUILD": "0", "LAND_READY_REFRESH": "true",
+           "LAND_READY_STALE": "echo p1", "LAND_READY_BUILD": "f() { echo regenerated > b.txt; }; f"}
+    r = subprocess.run([str(repo / "tooling/land_ready.sh"), str(wt)], capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stderr
+    assert g(wt, "status", "--porcelain") == "" and "Regenerated for landing: b.txt" in g(wt, "log", "-1", "--format=%s")

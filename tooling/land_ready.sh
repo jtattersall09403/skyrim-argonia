@@ -12,7 +12,7 @@
 #      committed in the lane
 #   6. each place the branch changes has its built check current (tools.places.landing stale): a stale one is built
 #      and checked here (python -m tools.places refresh <places>)
-# LAND_READY_SKIP_BUILD=1 skips 5 and 6 (tests).
+# LAND_READY_SKIP_BUILD=1 skips 5 and 6; LAND_READY_REFRESH, LAND_READY_STALE and LAND_READY_BUILD stand in for them (tests).
 set -euo pipefail
 die() { echo "land_ready: $*" >&2; exit 1; }
 [ $# -eq 1 ] || die "usage: land_ready.sh <worktree>"
@@ -22,7 +22,7 @@ branch=$(git -C "$wt" symbolic-ref -q --short HEAD) || die "$wt is on no branch"
 PY=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || command -v python3)
 RUFF=$(ls "$HOME/.argonia/venv/bin/ruff" 2>/dev/null || command -v ruff || true)
 commit() {  # commit the named paths in the lane, by path
-  git -C "$wt" add -- "$@" && git -C "$wt" commit -q -m "Generated files refreshed for landing: $*" -- "$@"
+  git -C "$wt" add -- "$@" && git -C "$wt" commit -q -m "Regenerated for landing: $*" -- "$@"
 }
 
 [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
@@ -58,19 +58,22 @@ if [ -n "$RUFF" ] && [ ${#pyc[@]} -gt 0 ]; then
 fi
 
 if [ "${LAND_READY_SKIP_BUILD:-0}" != 1 ]; then
-  (cd "$wt" && "$PY" -m tools.newworld.refresh >/dev/null) || die "refused: python -m tools.newworld.refresh failed in $wt"
+  (cd "$wt" && bash -c "${LAND_READY_REFRESH:-$PY -m tools.newworld.refresh >/dev/null}") || die "refused: python -m tools.newworld.refresh failed in $wt"
   mapfile -t gen < <(git -C "$wt" status --porcelain | cut -c4-)
   if [ ${#gen[@]} -gt 0 ]; then
     commit "${gen[@]}"
     echo "land_ready: generated files were behind: refreshed and committed (${gen[*]})"
   fi
-  todo=$(cd "$wt" && "$PY" -m tools.places.landing stale origin/main) || die "refused: python -m tools.places.landing stale failed"
+  todo=$(cd "$wt" && bash -c "${LAND_READY_STALE:-$PY -m tools.places.landing stale origin/main}") || die "refused: python -m tools.places.landing stale failed"
   if [ -n "$todo" ]; then
     echo "land_ready: built checks stale for:" $todo "- building and checking them"
-    (cd "$wt" && "$PY" -m tools.places refresh $todo) \
+    (cd "$wt" && bash -c "${LAND_READY_BUILD:-$PY -m tools.places refresh} $todo") \
       || die "refused: the build or check of $todo failed; its report: python -m tools.places check <place>"
-    [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
-      die "refused: the build wrote tracked files (above); look at them, commit what is right, run again"; }
+    mapfile -t built < <(git -C "$wt" status --porcelain | cut -c4-)
+    if [ ${#built[@]} -gt 0 ]; then   # what the build regenerates (form ids and the like) lands with the place
+      commit "${built[@]}"
+      echo "land_ready: the build regenerated tracked files: committed (${built[*]})"
+    fi
   fi
 fi
 echo "land_ready: $branch is ready to land"
