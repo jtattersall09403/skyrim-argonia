@@ -61,8 +61,8 @@ def animated(data: bytes) -> bool:
 
 
 def _rests(pieces: list[dict], x: float, y: float, z: float, skip: str) -> bool:
-    """A surface of another piece within reach of z, at (x, y): a mesh top at the body's foot, not a wall rising past
-    it (a disc hung on a hut's wall has the wall's top far above it and nothing under it)."""
+    """A surface of another piece within reach of z, at (x, y): a mesh top or a floor at the body's foot, not a wall
+    rising past it (a disc hung on a hut's wall has the wall's top far above it and nothing under it)."""
     from tools.places import shape
     from tools.places.look import geom as lg
     for q in pieces:
@@ -71,23 +71,23 @@ def _rests(pieces: list[dict], x: float, y: float, z: float, skip: str) -> bool:
         lo, hi = lg.aabb(q)
         if not (lo[0] - 1 <= x <= hi[0] + 1 and lo[1] - 1 <= y <= hi[1] + 1 and lo[2] - REACH <= z <= hi[2] + REACH):
             continue
-        S = shape.posed(q)
-        for dx in (-shape.CELL, 0.0, shape.CELL):
-            for dy in (-shape.CELL, 0.0, shape.CELL):
-                for t in [S.at(x + dx, y + dy, "top")]:
-                    if t is not None and z - REACH <= t <= z + REACH:
-                        return True
+        # its top, or a floor it walks under its own roof (a hut's shell carries both), within reach of the foot
+        if shape.posed(q).surface_near(x, y, z, shape.CELL, REACH) is not None:
+            return True
     return False
 
 
-def faults(refs: list[dict], bases: dict, read=None, ground=None) -> list[str]:
-    """Each ref set to stay whose free moving body has nothing under it. `ground`: the place's Ground (None indoors)."""
+def faults(refs: list[dict], bases: dict, read=None, ground=None, support: list[dict] = ()) -> list[str]:
+    """Each ref set to stay whose free moving body has nothing under it. `ground`: the place's Ground (None indoors).
+    `support`: pieces that bear but are not judged (a copied room's source pieces as they stand: its floor, shelves
+    and tables, which the room's own refs file does not hold); their bases are in `bases`."""
     from tools.places.draft import obvious
     from tools.places.look import geom as lg
     from tools.places.own_bases import STILL_REPLACES
     rows = [(r, bases.get(STILL_REPLACES.get(r.get("base"), r.get("base"))) or {}) for r in refs
             if not r.get("removed") and "pos" in r]
-    pieces = [obvious.piece({**r, "base": "_"}, {"_": b}) for r, b in rows if b.get("model")]
+    held = [(r, bases.get(r.get("base")) or {}) for r in support if not r.get("removed") and "pos" in r]
+    pieces = [obvious.piece({**r, "base": "_"}, {"_": b}) for r, b in rows + held if b.get("model")]
     pieces = [p for p in pieces if p.get("resolved")]
     out = []
     for r, b in rows:

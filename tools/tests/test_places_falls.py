@@ -62,6 +62,31 @@ def test_a_lone_disc_hung_with_nothing_under_it_falls_and_one_on_the_ground_stay
     assert low == []                                           # the disc's foot is on the ground
 
 
+def test_a_body_on_a_copied_rooms_source_piece_stays(files):
+    from tools.places.look import geom as lg
+    from tools.places.draft import obvious
+    hung = {**DISC_A, "base": "X:1"}
+    lo, hi = lg.aabb(obvious.piece({**hung, "base": "_"}, {"_": _bases("held.nif")["X:1"]}))
+    under = {**hung, "id": "floor", "pos": [hung["pos"][0], hung["pos"][1], hung["pos"][2] - (hi[2] - lo[2])]}
+    assert [g.split(" ")[0] for g in falls.faults([hung], _bases("held.nif"), files.get)] == ["a"]
+    # the room's source piece under it (a floor or a table its refs file does not hold) bears it, and is not judged
+    assert falls.faults([hung], _bases("held.nif"), files.get, support=[under]) == []
+
+
+def test_a_floor_under_its_own_roof_bears(monkeypatch):
+    import numpy as np
+    from tools.places import shape, xform
+    monkeypatch.setattr(shape, "REAL", False)
+    # a hut's shell as King of the Murkmire's MurkmireHouse03intA is: floor and roof in one mesh, the roof its top
+    tris = np.concatenate([shape.box_tris(lo, hi) for lo, hi in
+                           (([-200, -200, 0], [200, 200, 4]), ([-200, -200, 300], [200, 200, 310]))])
+    shape.register("test/hutshell.nif", tris.reshape(-1, 3), np.arange(len(tris) * 3).reshape(-1, 3))
+    shell = {"id": "shell", "model": "test/hutshell.nif", "resolved": True,
+             "m": xform.matrix([0, 0, 0], [0, 0, 0], 1.0), "lo": [-200, -200, 0], "hi": [200, 200, 310]}
+    assert falls._rests([shell], 20.0, 20.0, 4.0, "barrel")          # an open barrel on the hut's floor
+    assert not falls._rests([shell], 20.0, 20.0, 150.0, "barrel")    # one in the air between floor and roof
+
+
 def test_still_copies_hung_stay(files):
     pair = [{**DISC_A, "base": "X:1"}, {**DISC_B, "base": "X:1"}]
     assert falls.faults(pair, _bases("copy.nif"), files.get, ground=_Flat(0.0)) == []

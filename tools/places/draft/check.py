@@ -112,7 +112,13 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     from tools.places.draft import falls                   # nothing set to stay put drops at cell load
     for spf in sorted((pdir / "spaces").glob("*/refs.jsonl")):
         sp_refs = io.read_jsonl(spf)
-        bad += falls.faults(sp_refs, falls.bases_of(sp_refs), ground=G if spf.parent.name == "exterior" else None)
+        sj = spf.parent / "space.json"
+        copied = io.copied_space(json.loads(sj.read_text()).get("copy_of") or "", src, bundles) \
+            if spf.parent.name != "exterior" and sj.exists() else None
+        gone = {r["src"] for r in sp_refs if r.get("src")}    # a copied room's source pieces as they stand bear too
+        support = [r for r in (copied.refs if copied else []) if r["id"] not in gone]
+        bad += falls.faults(sp_refs, falls.bases_of(sp_refs + support),
+                            ground=G if spf.parent.name == "exterior" else None, support=support)
     from tools.places import check as build_check          # one overlap rule and one accepted list with the build's check
     from tools.places import states as quest_states
     from tools.places.draft import overlap as ovl
