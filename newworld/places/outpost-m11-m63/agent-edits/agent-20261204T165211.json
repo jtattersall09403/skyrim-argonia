@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261204T165211",
+ "place_id": "outpost-m11-m63",
+ "name": "F006: the Owing's bed moved 115 south off the camp's walk",
+ "at": "2026-12-04T16:52:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115695.0,
+     166021.0,
+     60.853
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -115695.0,
+     165906.0,
+     60.853
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T16:52:11Z"
+  }
+ ]
+}

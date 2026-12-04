@@ -1,0 +1,604 @@
+{
+ "save_id": "agent-20261204T163800",
+ "place_id": "outpost-m11-m63",
+ "name": "F005: the cook's burner, its stand, seats and markers moved 80 west so its flames stand clear of the landing's end beam; F006: the Owing's bed a bare rustic bed turned 30 degrees, no twin of Nur-daro's bedroll",
+ "at": "2026-12-04T16:38:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK008PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115141.9,
+     165935.4,
+     37.256
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115221.9,
+     165935.4,
+     37.256
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK009PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115141.9,
+     165934.4,
+     83.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.77704
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 46.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115221.9,
+     165934.4,
+     83.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.77704
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 46.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK010PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115143.9,
+     165933.4,
+     145.006
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 108.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115223.9,
+     165933.4,
+     145.006
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 108.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK011PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115137.9,
+     165954.4,
+     41.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 1.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115217.9,
+     165954.4,
+     41.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 1.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK012PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115135.3,
+     165981.2,
+     103.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 55.7
+    }
+   },
+   "after": {
+    "pos": [
+     -115215.3,
+     165981.2,
+     103.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 55.7
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK013PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115135.3,
+     165981.2,
+     103.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 55.7
+    }
+   },
+   "after": {
+    "pos": [
+     -115215.3,
+     165981.2,
+     103.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 55.7
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK014PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115025.9,
+     165987.4,
+     48.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.97935
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115105.9,
+     165987.4,
+     48.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.97935
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK036PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115142.0,
+     165834.0,
+     11.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115222.0,
+     165834.0,
+     11.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK041PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115062.0,
+     165839.0,
+     8.688
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115142.0,
+     165839.0,
+     8.688
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK043PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115229.0,
+     165884.0,
+     30.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115309.0,
+     165884.0,
+     30.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK080PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115142.0,
+     165935.0,
+     70.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115222.0,
+     165935.0,
+     70.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.MRG830QZ3SP5H3X6CDB6GGM90P",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115141.81,
+     165935.2,
+     168.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m11-m63.LOOK012PLACE",
+     "dz": 65.5
+    }
+   },
+   "after": {
+    "pos": [
+     -115221.81,
+     165935.2,
+     168.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m11-m63.LOOK012PLACE",
+     "dz": 65.5
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
+   "call": "fault",
+   "before": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -115695.0,
+     166021.0,
+     63.043
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:036ED3"
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     -115695.0,
+     166021.0,
+     60.853
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "F006: the Owing's sentence bed a bare rustic mat, not a twin of Nur-daro's bedroll beside it",
+    "swapped_from": "Skyrim.esm:036ED3"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-04T16:38:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115695.0,
+     166021.0,
+     60.853
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -115695.0,
+     166021.0,
+     60.853
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-04T16:38:00Z"
+  }
+ ]
+}
