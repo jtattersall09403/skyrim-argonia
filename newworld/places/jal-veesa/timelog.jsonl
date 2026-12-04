@@ -668,3 +668,5 @@
 {"t": "cmd", "place": "jal-veesa", "verb": "look", "sub": "at", "kind": "looking", "start": 1796409380.92, "end": 1796409413.24, "secs": 32.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796408267", "args": "jal-veesa at LOOK141PLACE --stand  -85300,176230,620 --size 900x600", "counts": {}}
 {"t": "cmd", "place": "jal-veesa", "verb": "look", "sub": "commit", "kind": "editing", "start": 1796409419.08, "end": 1796409419.58, "secs": 0.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796408267", "args": "jal-veesa commit -m way-in gate: a painted woven disc (Mud Mother Grove) on the road face of each bunting pole at eye height, so the gate reads from the road (#", "counts": {}}
 {"t": "pass", "at": 1796409441.35, "edge": "end", "what": "#118 item 15 cause; way-in bunting; F010 ruling", "pass": "p1796408267"}
+{"t": "pass", "at": 1796411088.8, "edge": "start", "what": "record the #118 bench walk", "id": "p1796411088", "tree": "/home/ubuntu/wt-jalveesa-walk", "branch": "lane/jalveesa-walk"}
+{"t": "pass", "at": 1796411170.56, "edge": "end", "what": "record the #118 bench walk", "pass": "p1796411088"}
