@@ -329,7 +329,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             moved = None
             try:
                 c = framing.stand_camera(ps_, gr_, pt, th["lo"], th["hi"], w, h,
-                                         face=float(o["face"]) if o.get("face") is not None else None, eye_over=bool(o.get("eye")))
+                                         face=float(o["face"]) if o.get("face") is not None else None, eye_over=bool(o.get("eye")),
+                                         walk=sc.ground if inside else None)
             except ValueError as e:   # a blocked stand: the nearest free one offered, taken unless --stand-report
                 if len(pt) > 2:
                     raise
@@ -345,7 +346,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                                      f"(eye {got['stand'][2]:.0f}), heading {got['heading']:.0f}, pitch {got['pitch']:.0f}, "
                                      f"{got['in_view']:.0%} in view: --stand {got['stand'][0]:.0f},{got['stand'][1]:.0f}") from None
                 c = framing.stand_camera(ps_, gr_, got["stand"][:2], th["lo"], th["hi"], w, h,
-                                         face=float(o["face"]) if o.get("face") is not None else None)
+                                         face=float(o["face"]) if o.get("face") is not None else None,
+                                         walk=sc.ground if inside else None)
                 c["moved_stand"] = moved
             c |= {"grass": not o.get("no-grass"), "space": space}
             img, r = shot(c, th)

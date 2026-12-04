@@ -1014,9 +1014,13 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
                 if room is None:
                     problem(f"space {sid}: room {sp['room']} is not a door of {sp['copy_of']} that leads out of it "
                             f"(its doors: {sorted(part['rooms'])})")
+            from tools.places import leftovers
+            named_src = {x["src"] for x in S["refs"] if x.get("src")}
             for r in src["refs"]:
                 if "pos" not in r or r.get("deleted") or r.get("base_type") in ("NPC_", "LVLN"):
                     continue  # people are ours (people.jsonl), never the source's
+                if r["fk"] not in named_src and leftovers.why(r, None):
+                    continue  # the source's story leftovers (tools/places/leftovers.py) stay in the source
                 if room is not None and r["fk"] not in room["refs"]:
                     continue
                 if not in_cut(sp.get("cut"), r["pos"]):

@@ -82,6 +82,12 @@ def _rests(pieces: list[dict], x: float, y: float, z: float, skip: str) -> bool:
 
 def faults(refs: list[dict], bases: dict, read=None, ground=None) -> list[str]:
     """Each ref set to stay whose free moving body has nothing under it. `ground`: the place's Ground (None indoors)."""
+    return [msg for _i, msg in falling(refs, bases, read, ground)]
+
+
+def falling(refs: list[dict], bases: dict, read=None, ground=None) -> list[tuple[str, str]]:
+    """(id, finding) of each ref set to stay whose free moving body has nothing under it: the one test of whether a
+    thing is held up, shared by `draft check` and the interiors check's floaters."""
     from tools.places.draft import obvious
     from tools.places.look import geom as lg
     from tools.places.own_bases import STILL_REPLACES
@@ -99,7 +105,7 @@ def faults(refs: list[dict], bases: dict, read=None, ground=None) -> list[str]:
         h = ground.height(x, y) if ground is not None else None
         if (h is not None and h >= z - REACH) or _rests(pieces, x, y, z, r["id"]):
             continue
-        out.append(f"{r['id']} ({b.get('edid')}, {b['type']}, {b['model']}) {FALLS}")
+        out.append((r["id"], f"{r['id']} ({b.get('edid')}, {b['type']}, {b['model']}) {FALLS}"))
     return out
 
 

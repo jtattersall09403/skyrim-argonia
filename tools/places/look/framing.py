@@ -147,6 +147,21 @@ def floor_under(pieces: list[dict], ground, x: float, y: float, z: float, reach:
     return best
 
 
+def in_air(S, x: float, y: float, z: float) -> bool:
+    """The point lies in the air a piece's mesh encloses, not in its solid: the nearest surface of the mesh over the
+    point, in its column, faces down (a vault or a ceiling seen from under it), as a solid's top faces up."""
+    import numpy as np
+    from tools.places import shape
+    P = S.P
+    if not len(P):
+        return False
+    m = (np.abs(P[:, 0] - x) <= shape.CELL / 2) & (np.abs(P[:, 1] - y) <= shape.CELL / 2) & (P[:, 2] > z)
+    if not m.any():
+        return False
+    i = np.flatnonzero(m)[np.argmin(P[m, 2])]
+    return bool(S.N[i, 2] < 0)
+
+
 def inside_mesh(pieces: list[dict], pt) -> str | None:
     """The piece whose mesh holds the point (between its underside and its top there, not standing over a walked
     surface of it: a hut's own floor under its roof is room to stand in), else None."""
@@ -158,13 +173,16 @@ def inside_mesh(pieces: list[dict], pt) -> str | None:
         floors = [w for f in ("walk", "walk_low") if (w := S.at(x, y, f)) is not None and w <= z]
         if any(z - w <= STAND_EYE + 2 * geom.PERSON for w in floors):
             continue
+        if in_air(S, x, y, z):
+            continue   # under a ceiling of it (a root tunnel's vault), its floor another piece's: room to stand in
         return f"{p.get('edid') or p['id']} ({p['id']})"
     return None
 
 
 def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov: float = 60.0, face: float | None = None,
-                 eye_over: bool = False) -> dict:
-    """`at <subject> --stand x,y[,z]`: a camera at the eye (STAND_EYE) over the surface under (x, y) (stand_surface);
+                 eye_over: bool = False, walk=None) -> dict:
+    """`at <subject> --stand x,y[,z]`: a camera at the eye (STAND_EYE) over the surface under (x, y) (stand_surface;
+    in a room with `walk`, its walking floor, the floor a player walks there, never a cavity under a ramp);
     with z, at z; with z and `eye_over` (--eye: z names the floor), STAND_EYE over the floor truly under the point on
     z's level (floor_under: a split-level room's lower floor when z is over it), else over z, looking at the
     subject box's middle; with `face` (compass degrees, 0 north, 90 east, as the game's setangle z) looking level
@@ -176,6 +194,10 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
             eye, on = [x, y, f + STAND_EYE], fid or "ground"
         else:
             eye, on = [x, y, float(point[2]) + (STAND_EYE if eye_over else 0.0)], "asked"
+    elif walk is not None and walk.height(x, y) is not None:   # a room: the floor its walking mesh lies on there
+        h = float(walk.height(x, y))
+        f, fid = floor_under(pieces, None, x, y, h)
+        eye, on = [x, y, (f if f is not None and abs(f - h) <= 16.0 else h) + STAND_EYE], fid or "the walking floor"
     else:
         z, on = stand_surface(pieces, ground, x, y)
         if z is None:

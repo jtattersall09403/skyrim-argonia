@@ -84,6 +84,9 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     # the record is the brief: a plan against it, and nothing of the source's it does not bring
     bad += plan_checks(place, refs)
     bad += unplaceable(refs)
+    from tools.places import leftovers                      # no source actor, dead, blood or note left in a room
+    bad += leftovers.faults(place_id, places, bundles)
+    bad += unresolved(pdir, bases)
     from tools.places import design_table            # the place's design table names buildings and doors that stand
     bad += [f"design table: {b}" for b in design_table.faults(place_id, pdir)]
     from tools.places import promises as promise_list     # the promise list, met at plan time, not at hand-over
@@ -499,6 +502,24 @@ def land_bound(row: dict, place: dict) -> float:
 
 
 UNPLACEABLE = {"GRAS", "LAND", "WATR", "TXST", "LTEX"}   # records the game draws from the land, never as a placed ref
+
+
+def unresolved(pdir: Path, bases: dict, cat: dict | None = None) -> list[str]:
+    """A row of any space whose base names no record: in no bundle of the place, not in the asset catalogue or its
+    lights, not one of ours. The game places nothing there and the build has nothing to copy."""
+    if cat is None:
+        from tools.places import draft_bundle
+        cat = draft_bundle.catalogue()
+    from tools.places.interiors import light_table
+    lights = light_table()   # light records: the catalogue's lights table, apart from its placeable pieces
+    out = []
+    for f in sorted((pdir / "spaces").glob("*/refs.jsonl")):
+        for r in io.read_jsonl(f):
+            b = r.get("base")
+            if b and not r.get("removed") and b not in bases and b not in cat and b not in lights:
+                out.append(f"{f.parent.name}/{r['id']}: its base {b} names no record (no bundle, catalogue or base of "
+                           f"ours holds it): give it a base that exists")
+    return out
 
 
 def unplaceable(refs: list[dict], cat: dict | None = None) -> list[str]:

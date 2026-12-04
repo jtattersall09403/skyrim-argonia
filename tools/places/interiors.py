@@ -12,7 +12,8 @@ Furnishing and clutter): what a hand pass inside a room must leave true, measure
   python -m tools.places interiors <place> alike [--with P ...] the rooms that are near copies of each other: in this
                                                                place, and against the rooms of the places named
 
-- A FLOATER is a piece the probe finds held by nothing (look/geom.faults: no chain of resting reaches a floor).
+- A FLOATER is a piece the probe finds held by nothing (look/geom.faults: no chain of resting reaches a floor), or
+  one the game drops at cell load (draft/falls.py: a moving body with no surface within reach under it).
 - A BLEEDER is a hard thing (furniture, a container, clutter) whose mesh cuts into another hard thing or a wall by
   more than BLEED units. Soft things give: a sack, a pillow, a rug, a pelt, clothes, hay and straw may sink into what
   they lie on, and so may a bundle of reed in its heap; they are never counted.
@@ -628,6 +629,14 @@ def check_space(sc, mine: set | None = None) -> dict:
     and rows are of the hand's own pieces: a source's own arrangement (Bethesda hooks a chandelier into its beam and
     sets a counter into a wall) is read, not mended."""
     floats = [f for f in sc.faults() if f.get("fault") in ("floats", "floating")]
+    # what the game drops at cell load (draft/falls.py: a moving body with no surface within reach under it) is a
+    # floater here too: one test of whether a thing is held up
+    from tools.places.draft import falls
+    rows = [r for r in sc.refs.values() if r.get("pos")]
+    have = {f["id"] for f in floats}
+    floats += [{"id": i, "fault": "falls", "why": msg} for i, msg in
+               falls.falling(rows, falls.bases_of(rows), ground=None if sc.space != "exterior" else sc.ground)
+               if i not in have]
     bl, ln, rw = bleeders(sc.pieces), lone(sc.pieces), ruled(sc.pieces)
     types = {k: (b or {}).get("type") or "" for k, b in (getattr(sc, "bases", None) or {}).items()}
     name = ((getattr(sc, "info", None) or {}).get("name") or "") if sc.space != "exterior" else ""

@@ -189,15 +189,22 @@ def copy_src(info: dict, src: Path) -> Path:
     return other if other.is_dir() else src
 
 
-def copy_space(info: dict, rows: list[dict], src: Path) -> list[dict]:
-    """An interior: the source cell's refs (no actors; one room only when `room` names it, by the build's room_partition;
+def copy_space(info: dict, rows: list[dict], src: Path, dropped_out: list | None = None) -> list[dict]:
+    """An interior: the source cell's refs (none of the source's story leftovers, tools/places/leftovers.py, listed in
+    `dropped_out` when given; one room only when `room` names it, by the build's room_partition;
     only what lies in its `cut` box when it has one, the build's in_cut), with our rows over them: a row with `src`
     changes that ref (or drops it when `removed`), ignored when its src is outside the kept room; a row without `src`
     is added. The source is the bundle the room's copy_of names."""
     from tools.places.build import in_cut
     copied_from = info["copy_of"].split("/", 1)[1]
+    from tools.places import leftovers
     srows = [r for r in jsonl(copy_src(info, src) / "spaces" / copied_from / "refs.jsonl")
-             if r.get("kind") != "actor" and (not info.get("cut") or ("pos" in r and in_cut(info["cut"], r["pos"])))]
+             if not info.get("cut") or ("pos" in r and in_cut(info["cut"], r["pos"]))]
+    # the source's story stays in the source: its actors, dead, blood, notes (tools/places/leftovers.py)
+    from collections import ChainMap
+    srows, dropped = leftovers.split(srows, rows, ChainMap(leftovers.bases_of(copy_src(info, src)), catalogue()))
+    if dropped and dropped_out is not None:
+        dropped_out += dropped
     if info.get("room"):  # one room of a shared cell: exactly the room the build makes (Build, the room rule)
         from tools.places.build import room_partition
         rows_b = [{"fk": r["id"], "base": r["base"], "pos": r["pos"], "rot": r.get("rot"), "scale": r.get("scale"),
@@ -247,7 +254,11 @@ def build(place_id: str, places: Path = PLACES, bundles: Path = BUNDLES, force: 
         sid, rows = sdir.name, jsonl(sdir / "refs.jsonl")
         info = json.loads((sdir / "space.json").read_text(encoding="utf-8")) if (sdir / "space.json").exists() else {}
         if sid != "exterior" and info.get("copy_of"):
-            rows = copy_space(info, rows, src)
+            dropped: list = []
+            rows = copy_space(info, rows, src, dropped)
+            if dropped:
+                print(f"draft bundle {place_id}: room {sid}: the copy dropped {len(dropped)} source leftovers: "
+                      + ", ".join(sorted({f"{d['edid']} ({d['why']})" for d in dropped})), flush=True)
             if copy_src(info, src) != src:
                 others.append(copy_src(info, src))
         info = {"space_id": sid, "type": "exterior" if sid == "exterior" else "interior"} | info
