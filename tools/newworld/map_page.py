@@ -399,7 +399,7 @@ def place_maps() -> dict:
     import shutil
     from tools.places import draft_bundle, placemap
     out = {}
-    for d in ("places", "js", "css"):
+    for d in ("places", "js", "css", "stills"):
         shutil.rmtree(OUT / d, ignore_errors=True)
         (OUT / d).mkdir(parents=True)
     web = f.REPO / "tools" / "places" / "studio" / "web"
@@ -407,6 +407,8 @@ def place_maps() -> dict:
     shutil.copy(web / "css" / "placemap.css", OUT / "css" / "placemap.css")
     # the drafted places as committed (a place with its draft ledger), never what out/ happens to hold a bundle for
     places = f.REPO / "newworld" / "places"
+    from tools.newworld import stills   # each place's recent stills: pins on its map, its view from the air
+    shots = {e["place"]: e for e in stills.build(OUT / "stills", f.REPO)["places"]}
     for pid in sorted(p.name for p in places.iterdir() if (p / "place.json").exists() and (p / "ledger.jsonl").exists()):
         if "@" in pid:
             continue
@@ -417,8 +419,14 @@ def place_maps() -> dict:
         m = json.loads(Path(got["path"]).read_text())
         # the same committed inputs give the same bytes: the map is dated by the last commit of what it is drawn from
         m["built"] = committed_at(f.REPO, atlas_state.map_pathspecs(pid))
+        sh = shots.get(pid) or {}
+        m["stills"] = [{**x, "file": f"stills/{x['file']}", "role": role} for role in ("bad", "good")
+                       for x in sh.get(role, []) if x["outside"] and x["pos"]]
         (OUT / "places" / f"{pid}.json").write_text(json.dumps(m, separators=(",", ":"), sort_keys=True))
-        out[pid] = {"file": f"places/{pid}.json", "built": m["built"][:16].replace("T", " ") + " UTC", "key": m["key"]}
+        out[pid] = {"file": f"places/{pid}.json", "built": m["built"][:16].replace("T", " ") + " UTC", "key": m["key"],
+                    "stills": len(m["stills"])}
+        if sh.get("aerial"):
+            out[pid]["aerial"] = {**sh["aerial"], "file": f"stills/{sh['aerial']['file']}"}
         from tools.places.studio import held   # the owner's work the committed files do not hold yet
         said = held.unfinalised(pid, places, placemap.tree_root(""))
         if said:

@@ -275,7 +275,7 @@ stale beyond this build. The order keeps every long job on a world file that can
    and the lead runs `python3 tooling/pages.py owed` on the levelled main tree, which builds it and prints the
    changed files and the url, then publishes them and runs `python3 tooling/pages.py mark atlas --served <list_files
    answer>`. A change to the page's own code is checked in the lane like this before it lands; the publish stays the
-   lead's. The Atlas is a page and its files (index.html, js/, css/, places/, tiles/, the water files):
+   lead's. The Atlas is a page and its files (index.html, js/, css/, places/, stills/, tiles/, the water files):
    - build: `~/.argonia/venv/bin/python -m tools.newworld.map_page` (it refuses water rings that are open or off
      the map); `pytest tools/tests/test_atlas_*.py tools/tests/test_newworld_atlas_state.py` (the page's script
      parses);

@@ -1,0 +1,14 @@
+{
+ "jal-veesa": {
+  "from": "se",
+  "made": "2026-12-04T13:23:42Z",
+  "read": "reader, cold, 2026-12-04: two clusters of stilted huts with boardwalks on rocky mounds and three plank cabins; whole settlement as main subject; dim but readable; nothing floats or is cut off. USE.",
+  "sha256": "653914db5dc3405747077b73a7736f6e43f45116f57f73811bf40b8d94e9ae15"
+ },
+ "tribal-camp-m2-m68": {
+  "from": "nw",
+  "made": "2026-12-04T13:28:09Z",
+  "read": "reader, cold, 2026-12-04: aerial view of a riverside camp, whole site centred and recognisable; lit well enough; jagged shore edge minor. USE.",
+  "sha256": "afc6169738ea8e4f864baf271c2097d910288e28b26f669ae904ed044ea9bd65"
+ }
+}

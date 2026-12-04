@@ -560,6 +560,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         th = sc._of(place, "place", allp)
         c1 = geom.frame(th["lo"], th["hi"], side, "oblique", w, h, ground_z=sc.ground_under(th["lo"], th["hi"]), fill=0.95)
         c2 = geom.frame(th["lo"], th["hi"], "s", "top", w, h, fill=0.95)
+        if o.get("no-canopy"):   # the crowns over the place's ground cut away, as every view does when asked
+            c1, c2 = past_trees(c1, th), past_trees(c2, th)
         i1, r1 = shot(c1)
         i2, r2 = shot(c2)
         if not plain:

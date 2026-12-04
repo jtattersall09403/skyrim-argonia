@@ -22,6 +22,7 @@ import random
 import re
 import statistics
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -587,6 +588,25 @@ def render(d: dict) -> str:
     return page.replace("/*DATA*/null", data)
 
 
+def place_stills(out: Path) -> dict | None:
+    """Each place's recent stills and view from the air (tools/newworld/stills.py) written under out, their paths made
+    relative to the page; None when they cannot be made (the page then leaves the section out)."""
+    import shutil
+    shutil.rmtree(out, ignore_errors=True)
+    py = Path.home() / ".argonia" / "venv" / "bin" / "python"
+    r = subprocess.run([str(py) if py.exists() else sys.executable, "-m", "tools.newworld.stills", "build", "--out", str(out)],
+                       cwd=ROOT, capture_output=True, text=True)
+    if r.returncode or not (out / "manifest.json").exists():
+        print(f"projection: no stills section ({(r.stderr or r.stdout).strip()[-300:]})")
+        return None
+    man = json.loads((out / "manifest.json").read_text())
+    for e in man["places"]:
+        for x in [e["aerial"], *e["good"], *e["bad"]]:
+            if x:
+                x["file"] = f"stills/{x['file']}"
+    return man
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", help="folder for index.html")
@@ -605,9 +625,12 @@ def main(argv=None) -> int:
     if a.out:
         out = Path(a.out).expanduser()
         out.mkdir(parents=True, exist_ok=True)
+        d["stills"] = place_stills(out / "stills")
         (out / "index.html").write_text(render(d))
-        print(f"wrote {out / 'index.html'}; publish: mcp__claude-artifacts__publish_files slug={SLUG} "
-              f"files=[{{as: index.html, path: {out / 'index.html'}}}] (base_version from get_artifact)")
+        shots = sorted(p.relative_to(out).as_posix() for p in (out / "stills").rglob("*.jpg"))
+        print(f"wrote {out / 'index.html'} and {len(shots)} stills; publish every file of {out} "
+              f"(index.html and stills/...): mcp__claude-artifacts__publish_files slug={SLUG} mode=replace "
+              "(base_version from get_artifact)")
     return 0
 
 

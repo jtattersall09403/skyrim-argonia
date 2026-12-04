@@ -5,21 +5,21 @@
   --map-shore: #6f9b98; --map-road: #8a6a3e; --map-road-case: #f1e8cf; --map-street: #c9ae80; --map-roof: #7b5b3d;
   --map-roof-edge: #3e2c1c; --map-deck: #a88e68; --map-rock: #8f8c80; --map-label: #24180c; --map-halo: rgba(246, 241, 222, .9);
   --map-way: #b8661a; --map-quest: #6a4fb0; --map-hist: #2f7a4c; --map-service: #1f6f6a; --map-person: #9b3b5a;
-  --map-cam: #c0392b; --map-sel: #1fb5a8;
+  --map-cam: #c0392b; --map-sel: #1fb5a8; --map-still-bad: #c8102e; --map-still-good: #1d7a3a;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --map-land: #243028; --map-land-low: #1e2a24; --map-land-high: #2d3a30; --map-water: #173238; --map-water-deep: #10272c;
   --map-shore: #3e6b6a; --map-road: #c79a5c; --map-road-case: #12191a; --map-street: #8c7550; --map-roof: #b8936a;
   --map-roof-edge: #e9d3b0; --map-deck: #6e5d45; --map-rock: #5d5f58; --map-label: #f1e6cf; --map-halo: rgba(18, 26, 24, .88);
   --map-way: #f0a24a; --map-quest: #b7a3f0; --map-hist: #6fd39a; --map-service: #5fb3a9; --map-person: #e58aa8;
-  --map-cam: #ff6b5a; --map-sel: #5fe0d2;
+  --map-cam: #ff6b5a; --map-sel: #5fe0d2; --map-still-bad: #ff5468; --map-still-good: #5ed08a;
 } }
 :root[data-theme="dark"] {
   --map-land: #243028; --map-land-low: #1e2a24; --map-land-high: #2d3a30; --map-water: #173238; --map-water-deep: #10272c;
   --map-shore: #3e6b6a; --map-road: #c79a5c; --map-road-case: #12191a; --map-street: #8c7550; --map-roof: #b8936a;
   --map-roof-edge: #e9d3b0; --map-deck: #6e5d45; --map-rock: #5d5f58; --map-label: #f1e6cf; --map-halo: rgba(18, 26, 24, .88);
   --map-way: #f0a24a; --map-quest: #b7a3f0; --map-hist: #6fd39a; --map-service: #5fb3a9; --map-person: #e58aa8;
-  --map-cam: #ff6b5a; --map-sel: #5fe0d2;
+  --map-cam: #ff6b5a; --map-sel: #5fe0d2; --map-still-bad: #ff5468; --map-still-good: #5ed08a;
 }
 
 /* the map's own controls look the same in any page that hosts it (the studio, the Atlas) */
@@ -40,6 +40,7 @@
 .pmap-title span { font-size: 13px; opacity: .8; }
 .pmap-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 1; }
 .pmap-zoom button { background: var(--panel); box-shadow: var(--shadow); font-size: 22px; min-height: 44px; min-width: 44px; }
+.pmap-stills { position: absolute; left: 12px; bottom: 44px; z-index: 1; background: var(--panel); box-shadow: var(--shadow); min-height: 44px; padding: 0 14px; font-weight: 600; }
 .pmap-scale { position: absolute; left: 14px; bottom: 14px; z-index: 1; font-size: 12px; color: var(--map-label); pointer-events: none;
   text-shadow: 0 0 4px var(--map-halo); }
 .pmap-scale i { display: block; height: 6px; border: 2px solid var(--map-label); border-top: 0; margin-bottom: 2px; }

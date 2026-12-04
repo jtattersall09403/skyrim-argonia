@@ -1517,7 +1517,16 @@ with `&at=x,y`, `&room=<space>` or `&way=<n>`). The Atlas is behind (`tools/neww
 committed input changes: a place's committed folder or the map code at HEAD, never the generated maps under out/ or
 uncommitted edits, and a place a finalise has recorded as owed does not fail the check until its page is published; at each build the maps are drawn afresh from the committed place files. A published Artifact cannot read the studio's
 signed-in server, so the maps travel with the page.
-Tests: `tools/tests/test_places_placemap.py`.
+
+Recent stills on the Atlas's place maps: at each build `tools/newworld/stills.py` picks each place's latest judged
+stills from the game (the rule is in docs/design/projection.md, Recent stills) and writes them at web size under
+`stills/<place>/`; a place's map file carries those taken outside as `stills` (file, caption, position, heading,
+good or bad), and `reader()` draws each as a camera pin at its stand with a wedge the way the camera faced, red for a
+fault still to fix and green for one fixed and seen fixed. A tap opens the still large with its caption; the
+Hide the stills button and the Layers tab's Recent stills switch hide the pins. The place's panel offers See the
+place from the air when the place has an approved view from the air. The Atlas's state hashes what is picked
+(`stills.key()`, from the committed ledgers, never image bytes), so a new pick makes the Atlas behind.
+Tests: `tools/tests/test_places_placemap.py`, `tools/tests/test_newworld_stills.py`.
 
 ## Quest states in the studio
 

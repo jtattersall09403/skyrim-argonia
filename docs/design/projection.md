@@ -86,11 +86,33 @@ turned up". Since T = B / (1 - k), g = k x d: work is found at k times the finis
   same work as a fault row, distorts that chain.
 - Steps never timed (the SKSE build, the quest build) count as the longest timed final step until a run is recorded.
 
+## Recent stills
+
+Under the charts, one section per drafted place: its view from the air, then its latest bad stills and latest good
+stills from the game (side by side on a wide screen when it has both), each with a caption, enlarged on a tap.
+`tools/newworld/stills.py build` picks and writes them; the same pick pins them on the Atlas's place maps.
+
+- Only stills somebody judged. Bad: a walk-ledger row (`newworld/places/<place>/walk-faults.jsonl`) that is open or
+  reopened, shown by the still of its last event that has one. Good: a row seen fixed from its spot in the game, on a
+  proven walk (a `walks.jsonl` record with the plugin and tree hashes), shown by the still of that sighting. Up to
+  three of each, newest first; a still showing several rows is shown once.
+- The caption is the row's text in plain words (still numbers, tile names and the inspector's tag taken out), whether
+  it is still to fix or fixed, the day and "in the game".
+- The view from the air is the studio's oblique overview (`look <place> overview --plain --no-canopy`, the oblique
+  panel cut out), made by `stills.py aerial <place> [--from side] [--trees]`, then read cold by a `reader` agent (the
+  place whole as the main subject, readable, nothing broken). Only then does `stills.py approve <place> --note "<what
+  the reader said>"` record it in `newworld/stills/aerials.json` with its sha256; an image that no longer matches its
+  hash is not shown, and a place with none says so.
+- Images are web size (at most 1280 px wide, jpg under 200 KB), read from `~/.argonia/state/ingame-check` and
+  `~/.argonia/state/stills/aerial`, written beside the page under `stills/`, and published only as files of the two
+  private artifacts; never committed (decision 0003). Only `aerials.json` is committed.
+
 ## Running it
 
     tooling/projection_run.sh --out ~/.argonia/projection
 
 which runs `tooling/projection.py` from origin/main as it is, in a detached checkout of its own, so it never waits
-on the main tree levelling; with `--out` a folder the session may attach files from (its scratchpad), then publish that `index.html` to the
-dashboard artifact (slug in `SLUG`; the command prints the call)
+on the main tree levelling; with `--out` a folder the session may attach files from (its scratchpad), it writes
+`index.html` and the places' stills under `stills/`; publish every file of that folder to the dashboard artifact
+(slug in `SLUG`, mode replace; the command prints the call)
 and commit `docs/projection-history.jsonl`. `--dry-run` prints the estimate and writes nothing.

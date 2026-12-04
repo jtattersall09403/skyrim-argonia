@@ -36,6 +36,15 @@ th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)
 th{font-size:13px;color:var(--mute);font-weight:600}td.n{text-align:right;white-space:nowrap;width:5em}
 tr.tot td{font-weight:700;border-top:2px solid var(--ink)}.bar{height:8px;background:var(--red);border-radius:0 4px 4px 0}
 details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90ch}
+.place{border-top:2px solid var(--ink);padding-top:14px;margin-top:26px}.place h3{font-size:19px;margin:0 0 10px;font-weight:800}
+.shots h4{margin:14px 0 8px}@media(min-width:900px){.shots.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.shots.two .row{grid-template-columns:1fr}}.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px 20px}
+.shots h4{margin:0 0 8px;font-size:14px;font-weight:700}.shots h4 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.shot{margin:0 0 14px}.shot button{all:unset;cursor:zoom-in;display:block;width:100%}.shot img{display:block;width:100%;height:auto;background:var(--soft)}
+.shot figcaption{font-size:13px;color:var(--mute);margin-top:5px}.air{margin:0 0 6px;max-width:640px}
+.none{color:var(--mute);font-size:14px;margin:0}
+#box{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:14px}#box[hidden]{display:none}
+#box figure{margin:0;max-width:min(1280px,100%);display:flex;flex-direction:column;gap:8px}#box img{width:100%;height:auto;max-height:calc(100vh - 130px);object-fit:contain}
+#box figcaption{color:#eee;font-size:15px}#box button{align-self:flex-end;font:inherit;padding:6px 14px;background:#222;color:#eee;border:1px solid #666;cursor:pointer}
 @media(max-width:600px){.fig{height:420px}td.b,th.b{display:none}svg text{font-size:11px}}
 </style></head><body>
 <header class="band">
@@ -67,6 +76,12 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <table><thead><tr><th>Work</th><th style="text-align:right">Hours</th><th class="b" style="width:45%"></th></tr></thead><tbody id="tb"></tbody></table>
 <details><summary>How these numbers are made</summary><p id="how"></p><p id="places"></p></details>
 </section>
+<section class="band" id="stills" hidden>
+<h2>What the places look like now</h2>
+<p class="lede">For each place: a view of the whole place from the air, then the latest stills from the game. Bad stills show a fault still to fix. Good stills show a fault that was fixed and then seen fixed in the game, from the spot where it was found, on a build whose files are recorded. Only stills that someone has read and judged are shown. Tap a still to see it large.</p>
+<div id="places-shots"></div>
+</section>
+<div id="box" hidden role="dialog" aria-modal="true"><figure><img alt=""><figcaption></figcaption><button>Close</button></figure></div>
 <script>
 {
 const D=/*DATA*/null;
@@ -153,6 +168,15 @@ function table(){
  $('how').textContent=`Every number comes from the logs. An open fault costs ${(i.hours_per_fault[1]*60).toFixed(0)} minutes of place work; ${Math.round(i.reopen_share[1]*100)}% of fixes come back at the retake; each round adds a landing, a bench deploy and one still per fault, until under one fault is expected. Final steps are the longest measured run of each; the SKSE and quest builds have no timed run yet, so each counts as the longest step. The stretch is a Bayesian straight-line fit to how the estimates' finish dates have moved, starting from the usual finding that projects take about one and a half times their estimate. Walk 3 tested an old build, so its judgements are left out.`;
  $('places').textContent='Each place alone, in hours (two places are worked at once): '+Object.entries(bu.parts.chains).map(([k,v])=>k.replace(/-/g,' ')+' '+v.toFixed(1)).join(', ')+'.';
 }
-table();const draw=()=>{chart1();chart2()};draw();const ro=new ResizeObserver(draw);ro.observe($('f1'));
+function stills(){
+ const S=D.stills;if(!S||!S.places.length)return;$('stills').hidden=false;
+ const fig=(x,cls='')=>`<figure class="shot ${cls}"><button data-src="${esc(x.file)}" data-cap="${esc(x.caption)}" aria-label="See this still large"><img src="${esc(x.file)}" width="${x.w}" height="${x.h}" loading="lazy" alt="${esc(x.caption)}"></button><figcaption>${esc(x.caption)}</figcaption></figure>`;
+ const col=(t,dot,xs,none)=>`<h4><i style="background:${dot}"></i>${t}</h4>${xs.length?`<div class="row">${xs.map(x=>fig(x)).join('')}</div>`:`<p class="none">${none}</p>`}`;
+ $('places-shots').innerHTML=S.places.map(p=>`<div class="place"><h3>${esc(p.title)}</h3>${p.aerial?fig(p.aerial,'air'):'<p class="none">No view from the air has been read and approved yet.</p>'}<div class="shots${p.good.length&&p.bad.length?' two':''}"><div>${col('Bad: still to fix','var(--red)',p.bad,'No fault is open at this place.')}</div><div>${col('Good: fixed, and seen fixed in the game','#1d7a3a',p.good,'None yet.')}</div></div></div>`).join('');
+ const box=$('box'),bi=box.querySelector('img'),bc=box.querySelector('figcaption');
+ $('places-shots').onclick=e=>{const b=e.target.closest('button[data-src]');if(!b)return;bi.src=b.dataset.src;bi.alt=b.dataset.cap;bc.textContent=b.dataset.cap;box.hidden=false;box.querySelector('button').focus()};
+ box.onclick=e=>{if(e.target===box||e.target.tagName==='BUTTON')box.hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true});
+}
+stills();table();const draw=()=>{chart1();chart2()};draw();const ro=new ResizeObserver(draw);ro.observe($('f1'));
 }
 </script></body></html>

@@ -29,6 +29,12 @@ html, body { height: 100%; }
 #pm-overlay .pm-bar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
 #pm-overlay .pm-bar span { color: var(--muted); font-size: .88rem; flex: 1; min-width: 200px; }
 #pm-overlay .pm-close { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); cursor: pointer; }
+#still-box { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.94); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#still-box[hidden] { display: none; }
+#still-box figure { margin: 0; max-width: min(1280px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 8px; }
+#still-box img { width: 100%; height: auto; max-height: calc(100vh - 140px); object-fit: contain; background: #000; }
+#still-box figcaption { color: #eee; font-size: .95rem; line-height: 1.4; }
+#still-box .pm-close { align-self: flex-end; min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid #666; background: #222; color: #eee; cursor: pointer; }
 #pm-overlay .pm-host { position: relative; flex: 1; min-height: 0; }
 #pm-overlay .pm-wait { padding: 24px; color: var(--muted); }
 .pm-line { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -529,6 +535,7 @@ function wire() {
   body.querySelectorAll("[data-culture]").forEach(b => b.onclick = () => showCulture(b.dataset.culture));
   body.querySelectorAll("[data-home]").forEach(b => b.onclick = home);
   body.querySelectorAll("[data-placemap]").forEach(b => b.onclick = () => openPlaceMap(b.dataset.placemap));
+  body.querySelectorAll("[data-aerial]").forEach(b => b.onclick = () => showStill(D.placeMaps[b.dataset.aerial].aerial));
   body.querySelectorAll("[data-key]").forEach(b => b.onclick = showKey);
   wireLimit();
   wireWater();
@@ -559,7 +566,9 @@ function home() {
 function placeMapHtml(id) {
   const m = (D.placeMaps || {})[id];
   if (!m) return `<p class="pm-none">No place map yet: this place has not been drafted.</p>`;
-  return `<p class="pm-line"><button class="pm-open" data-placemap="${esc(id)}">Open the place map</button><span>Drawn ${esc(m.built)} from the place as committed then. The studio shows the place as it stands now, with any unsaved work.</span></p>${m.studio ? `<p class="pm-line pm-studio">${esc(m.studio)}</p>` : ""}`;
+  const air = m.aerial ? `<p class="pm-line"><button class="pm-open" data-aerial="${esc(id)}">See the place from the air</button><span>A view of the whole place from above, drawn in the studio.</span></p>` : "";
+  const pins = m.stills ? ` The map has a camera pin at ${m.stills === 1 ? "the spot of the latest still" : `each spot of the ${m.stills} latest stills`} from the game: red for a fault still to fix, green for one fixed and seen fixed. Tap a pin to see its still.` : "";
+  return `<p class="pm-line"><button class="pm-open" data-placemap="${esc(id)}">Open the place map</button><span>Drawn ${esc(m.built)} from the place as committed then. The studio shows the place as it stands now, with any unsaved work.${pins}</span></p>${air}${m.studio ? `<p class="pm-line pm-studio">${esc(m.studio)}</p>` : ""}`;
 }
 function openPlaceMap(id) {
   const m = (D.placeMaps || {})[id]; if (!m) return;
@@ -575,8 +584,23 @@ function openPlaceMap(id) {
   o.querySelector(".pm-bar span").textContent = `Place map, drawn ${m.built} from the place as committed then. The Studio button on any row opens the place in the studio as it stands now.`;
   const host = o.querySelector(".pm-host"); host.innerHTML = '<p class="pm-wait">Loading the map</p>';
   Promise.all([fetch(m.file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), import("./js/placemap.js")])
-    .then(([data, mod]) => { host.innerHTML = ""; mod.reader(host, data); })
+    .then(([data, mod]) => { host.innerHTML = ""; mod.reader(host, data, { showStill }); })
     .catch(e => { host.innerHTML = `<p class="pm-wait">The map could not be loaded (${esc(String(e.message || e))}).</p>`; });
+}
+// One still, large, with its caption: a pin's still on a place map, or a place's view from the air
+function showStill(x) {
+  if (!x) return;
+  let o = document.getElementById("still-box");
+  if (!o) {
+    o = document.createElement("div"); o.id = "still-box"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+    o.innerHTML = `<figure><img alt=""><figcaption></figcaption><button class="pm-close" aria-label="Close the still">Close</button></figure>`;
+    document.body.append(o);
+    const close = () => { o.hidden = true; };
+    o.querySelector(".pm-close").onclick = close; o.onclick = (e) => { if (e.target === o) close(); };
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !o.hidden) { e.stopImmediatePropagation(); close(); } }, true);
+  }
+  const img = o.querySelector("img"); img.src = x.file; img.width = x.w; img.height = x.h; img.alt = x.caption;
+  o.querySelector("figcaption").textContent = x.caption; o.hidden = false;
 }
 function showKey() {
   setBody(`<button class="back" data-home>← Overview</button><h2>The map key</h2><p>What each symbol on Project Tamriel's Black Marsh map means in our world, and why.</p>${D.symbols.map(s => `<div class="note"><h3>${esc(s.label)}</h3><p><i>${esc(s.glyph)}</i>${s.pt ? ` · Project Tamriel's key: ${esc(s.pt)}` : " · not in Project Tamriel's key"}</p><p>${esc(s.meaning)}</p><p style="color:var(--muted)">${esc(s.why)}</p><div class="meta">${tierTag(s.tier)} · ${D.places.filter(p => p.symid === s.id).length} on the map</div></div>`).join("")}`, "key");

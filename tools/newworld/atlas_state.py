@@ -28,7 +28,8 @@ TEMPLATE = Path("tools/newworld/map_page.html")
 NETWORK = Path("newworld/sources/travel/network.json")  # the fast travel layer's source (tools/newworld/travel.py)
 RECORD = Path(__file__).with_name("atlas.json")
 BUILD = Path("out/newworld/map")   # the built page and its files, as tools/newworld/map_page.py writes them
-MAP_CODE = ("tools/places/placemap.py", "tools/places/studio/web/js/placemap.js", "tools/places/studio/web/css/placemap.css")
+MAP_CODE = ("tools/places/placemap.py", "tools/places/studio/web/js/placemap.js", "tools/places/studio/web/css/placemap.css",
+            "tools/newworld/stills.py")
 PLACES = "newworld/places"   # each place's committed files: what its map on the page is drawn from
 
 
@@ -38,6 +39,7 @@ def sources_hash(root: Path = ROOT, skip=()) -> str:
         p = root / rel
         h.update(str(rel).encode() + b"\0" + (p.read_bytes() if p.exists() else b"") + b"\0")
     h.update(committed_maps(root, skip).encode())
+    h.update(stills_key(root).encode())
     return h.hexdigest()[:16]
 
 
@@ -59,6 +61,13 @@ def map_input(rel: list[str]) -> bool:
 def map_pathspecs(pid: str) -> list[str]:
     """The git pathspecs of a place's map inputs."""
     return [f"{PLACES}/{pid}/{f}" for f in (*MAP_FILES, *MAP_DIRS)]
+
+
+def stills_key(root: Path = ROOT) -> str:
+    """The recent stills each place map pins (tools/newworld/stills.py): picked from the committed walk ledgers and
+    the approved views from the air, never the image bytes; a new pick makes the Atlas behind."""
+    from tools.newworld import stills
+    return stills.key(root)
 
 
 def committed_maps(root: Path = ROOT, skip=()) -> str:

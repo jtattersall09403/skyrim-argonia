@@ -45,6 +45,7 @@ const ICON = {
   door: 'M6 21V4h12v17M14 12h.1',
   way: 'M4 12h13M12 6l6 6-6 6',
   person: 'M12 11a4 4 0 1 0 0-.1M5 21a7 7 0 0 1 14 0',
+  camera: 'M4 8h4l2-2h4l2 2h4v11H4zM12 16.5a3 3 0 1 0 0-.1',
 };
 const SVC_ICON = (k) => k === 'station' ? 'station' : k === 'law' ? 'law' : k === 'boat-stop' ? 'boat' : k === 'rootworm-stop' ? 'rootworm'
   : k === 'coach-stop' ? 'coach' : k === 'inn-room' ? 'inn' : k === 'trainer' ? 'trainer' : k === 'trader-blacksmith' ? 'smith'
@@ -60,6 +61,7 @@ const LAYERS = [
   ['structures', 'Buildings and structures', '--map-roof'], ['labels', 'Names', '--map-label'], ['services', 'Services', '--map-service'],
   ['doors', 'Doors', '--map-roof-edge'], ['notable', 'The Hist and notable things', '--map-hist'], ['people', "People's work spots", '--map-person'],
   ['quests', 'Quest spots', '--map-quest'], ['ways', 'Ways in', '--map-way'], ['trees', 'Trees and plants', '--map-hist'],
+  ['stills', 'Recent stills from the game', '--map-still-bad'],
 ];
 const LAYER_ON = { trees: false, people: false };
 const svg = (name, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[name]}"/></svg>`;
@@ -317,6 +319,13 @@ export class PlaceMap {
       const pos = q.space === 'exterior' ? (this.app.model.quests?.get?.(q.id)?.pos || q.pos) : q.outside; if (!pos) continue;
       marks.push({ type: 'quest', id: q.id, x: P.sx(pos[0]), y: P.sy(pos[1]), icon: 'quest', colour: this.col('--map-quest'), r: 7, hollow: q.space !== 'exterior' });
     }
+    if (L.stills && !mini) for (const [i, x] of (this.data?.stills || []).entries()) {
+      // a still's stand, with a wedge pointing where the camera looked (the game's heading: degrees clockwise from north)
+      const sx = P.sx(x.pos[0]), sy = P.sy(x.pos[1]), a = ((x.heading || 0) * Math.PI) / 180, colour = this.col(x.role === 'good' ? '--map-still-good' : '--map-still-bad');
+      g.fillStyle = colour; g.globalAlpha = 0.35; g.beginPath(); g.moveTo(sx, sy);
+      g.arc(sx, sy, 34, a - Math.PI / 2 - 0.45, a - Math.PI / 2 + 0.45); g.closePath(); g.fill(); g.globalAlpha = 1;
+      marks.push({ type: 'still', id: i, x: sx, y: sy, icon: 'camera', colour, r: 10 });
+    }
     if (L.ways) for (const [i, w] of (this.data?.ways_in || []).entries()) marks.push({ type: 'way', id: i, x: P.sx(w.at[0]), y: P.sy(w.at[1]), way: w, r: mini ? 6 : 11 });
     // labels: the bigger buildings first, never over one another
     const taken = [], late = [];
@@ -526,10 +535,12 @@ export class PlaceMap {
     if (h.type === 'quest') { const q = d.quests.find((x) => x.id === h.id); return `<b>${esc(questName(q))}</b><br><small>${esc(q.about || '')}</small>`; }
     if (h.type === 'notable') { const n = d.notable.find((x) => x.ref === h.id); return `<b>${esc(NOTABLE[n.what] || n.name)}</b>`; }
     if (h.type === 'person') { const p = this.byId.get(h.id); return `<b>${esc(p.name)}</b><br><small>${esc(p.role || '')}: works here</small>`; }
+    if (h.type === 'still') { const x = d.stills[h.id]; return `<b>${x.role === 'good' ? 'A fixed fault, seen fixed' : 'A fault still to fix'}</b><br><small>Tap to see the still from the game</small>`; }
     return '';
   }
   clickAt(x, y) {
-    const h = this.pick(this.big, x, y); this.sel = h; this.tab = 'here'; this.renderSide(); this.redraw();
+    const h = this.pick(this.big, x, y);
+    if (h?.type === 'still' && this.showStill) { this.showStill(this.data.stills[h.id]); return; } this.sel = h; this.tab = 'here'; this.renderSide(); this.redraw();
   }
   open(tab) {
     if (!this.app.model) return;
@@ -824,7 +835,7 @@ function gridTerrain(g) {
   };
   return { heightAt: (x, y) => at(H, x, y), waterAt: (x, y) => { const w = W[Math.max(0, Math.min(n - 1, Math.floor((y - g.y0) / g.step))) * n + Math.max(0, Math.min(n - 1, Math.floor((x - g.x0) / g.step)))]; return w === -32768 ? null : w; } };
 }
-export function reader(host, data, { studio = 'https://studio.jacktat-play.stream' } = {}) {
+export function reader(host, data, { studio = 'https://studio.jacktat-play.stream', showStill = null } = {}) {
   const refs = new Map((data.refs || []).map((r) => [r.id, r]));
   const app = {
     reader: true, place: { place_id: data.place_id, title: data.title },
@@ -833,7 +844,7 @@ export function reader(host, data, { studio = 'https://studio.jacktat-play.strea
     terrain: gridTerrain(data.ground), ground: { meta: { anchor: data.centre } }, toast() {}, nameOf: () => null, tools: null,
   };
   const pm = new PlaceMap(app, { host });
-  pm.data = data; pm.byId = new Map((data.people || []).map((p) => [p.id, p]));
+  pm.data = data; pm.byId = new Map((data.people || []).map((p) => [p.id, p])); pm.showStill = showStill;
   for (const [m, f] of Object.entries(data.models || {})) pm.fp.set(m, f);
   const url = (q) => `${studio}/?place=${encodeURIComponent(data.place_id)}&${q}`;
   pm.goTo = (pos) => pm.readerGo(url(`at=${Math.round(pos[0])},${Math.round(pos[1])}`));
@@ -843,6 +854,12 @@ export function reader(host, data, { studio = 'https://studio.jacktat-play.strea
   pm.goSpot = (q) => (q.space && q.space !== 'exterior' ? pm.goRoom(q.space) : pm.goTo(q.pos));
   pm.goService = (sv) => (sv.space && sv.space !== 'exterior' ? pm.goRoom(sv.space) : pm.servicePos(sv) && pm.goTo(pm.servicePos(sv)));
   pm.sheet.hidden = false; pm.big.resize(); pm.big.fit(pm.bounds(), 1.3); pm._fitted = true;
+  if (data.stills?.length) {   // the recent stills' pins: one button shows or hides them (the Layers tab has the same switch)
+    const b = document.createElement('button'); b.className = 'pmap-stills';
+    const say = () => { b.textContent = pm.layers.stills ? 'Hide the stills' : `Show the stills (${data.stills.length})`; b.setAttribute('aria-pressed', String(!!pm.layers.stills)); };
+    b.onclick = () => { pm.layers.stills = !pm.layers.stills; store.set('studio.map.layers.v1', JSON.stringify(pm.layers)); say(); pm.redraw(); };
+    say(); $('.pmap-main', pm.sheet).append(b);
+  }
   $('.pmap-title strong', pm.sheet).textContent = data.title;
   $('.pmap-title span', pm.sheet).textContent = summary(data);
   pm.renderSide(); pm.redraw();
