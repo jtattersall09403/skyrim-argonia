@@ -1,0 +1,256 @@
+{
+ "save_id": "agent-20261204T235501",
+ "place_id": "jal-veesa",
+ "name": "the south track's two lamp posts (lamp, lantern, light) set as a pair flanking the track at the town edge, nothing standing in the road (#118 item 59)",
+ "at": "2026-12-04T23:55:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK0110000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84417.92,
+     168035.54,
+     419.14
+    ],
+    "rot": [
+     0,
+     0,
+     1.5
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -84510.62,
+     168019.94,
+     419.14
+    ],
+    "rot": [
+     0,
+     0,
+     1.5
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T23:55:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK0120000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84419.84,
+     168037.82,
+     468.05
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "scale": 0.79,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -84512.54,
+     168022.22,
+     468.05
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "scale": 0.79,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T23:55:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK0130000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84407.74,
+     168048.37,
+     476.04
+    ],
+    "rot": [
+     0,
+     0,
+     2.4
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -84500.44,
+     168032.77,
+     476.04
+    ],
+    "rot": [
+     0,
+     0,
+     2.4
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T23:55:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK0140000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83917.92,
+     165635.54,
+     380.64
+    ],
+    "rot": [
+     0,
+     0,
+     1.5
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -84132.92,
+     168064.54,
+     419.14
+    ],
+    "rot": [
+     0,
+     0,
+     1.5
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T23:55:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK0150000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83919.84,
+     165637.82,
+     429.55
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "scale": 0.79,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -84134.84,
+     168066.82,
+     468.05
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "scale": 0.79,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T23:55:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK0160000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83907.74,
+     165648.37,
+     437.54
+    ],
+    "rot": [
+     0,
+     0,
+     2.4
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -84122.74,
+     168077.37,
+     476.04
+    ],
+    "rot": [
+     0,
+     0,
+     2.4
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T23:55:01Z"
+  }
+ ]
+}
