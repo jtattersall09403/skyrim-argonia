@@ -150,6 +150,20 @@ else
     echo "world $wsha" > "$state/bench-world"
   else rm -f "$state/bench-world"; fi
   step world
+  # the derived pieces the plugin's records name (the still and swaying copies of held models, the painted signs and
+  # banners: places_deploy.sh makes and sends them for a deploy) are laid as that deploy lays them, each folder sent
+  # when its content differs from the stamp the last send left on the machine: a sign disc names
+  # argonia/still/...wallhanging01.nif, and a bench without it shows the disc's ties and no disc
+  "$py" -m tools.newart.still build >/dev/null || echo "bench: tools.newart.still build failed: the still copies are not laid" >&2
+  for d in argonia-still argonia-sway argonia-signs argonia-banners; do
+    src="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/$d"; [ -d "$src" ] || continue
+    dsha=$(cd "$src" && find . -type f ! -name .stamp -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-64)
+    [ "$("$run" ps "Get-Content C:\\argonia\\ours\\derived-NewWorld\\$d\\.stamp -EA SilentlyContinue" | tr -d '\r' | tail -1)" = "$dsha" ] && continue
+    "$run" ps "Remove-Item C:\\argonia\\ours\\derived-NewWorld\\$d -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\\argonia\\ours\\derived-NewWorld\\$d | Out-Null" >/dev/null
+    for sub in meshes textures; do [ -d "$src/$sub" ] && "$run" put "$src/$sub" "C:/argonia/ours/derived-NewWorld/$d/" >/dev/null; done
+    "$run" ps "Set-Content C:\\argonia\\ours\\derived-NewWorld\\$d\\.stamp $dsha" >/dev/null; echo "bench: $d laid"
+  done
+  step derived
   out=$(DESKTOP_WAIT=600 "$run" desktop '$env:ARGONIA_KEEP = "1"; & C:\argonia\infra\stack.ps1 menu -World NewWorld -Hand -Bench C:\argonia\bench\ArgoniaNWPlaces.esp'"$bw"' -Coc '"$coc" | tr -d '\r')
   echo "$out" | grep -E "bench:|MAIN-MENU OK|STANDING|survival|data loaded|POPUP|CRASH|SAVE" || true
   echo "$out" | grep -q "MAIN-MENU OK" || { echo "bench: the game did not reach the main menu" >&2; exit 1; }

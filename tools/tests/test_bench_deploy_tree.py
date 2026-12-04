@@ -87,3 +87,14 @@ def test_a_plugin_stamped_for_another_place_is_never_sent(tmp_path):
     r = subprocess.run(["bash", str(SCRIPT), "tribal-camp-m2-m68", "--tree", str(tree), "--coc", "X"],
                        capture_output=True, text=True, env=env, timeout=60)
     assert r.returncode != 0 and "made for jal-veesa" in r.stderr and not puts.exists()
+
+
+def test_a_relaunch_lays_the_derived_pieces_the_plugin_names():
+    """A sign disc's base names the still copy argonia/still/.../wallhanging01.nif: a bench that sends only the plugin
+    shows the disc's ties and no disc, so the relaunch lays the derived folders before the game starts."""
+    s = SCRIPT.read_text()
+    start = s.index("stack.ps1 menu -World NewWorld -Hand -Bench")
+    laid = s.index("for d in argonia-still argonia-sway argonia-signs argonia-banners")
+    assert laid < start
+    assert "tools.newart.still build" in s[:laid]
+    assert "derived-NewWorld\\\\$d\\\\.stamp" in s[laid:start]
