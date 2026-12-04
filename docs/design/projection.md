@@ -88,8 +88,9 @@ turned up". Since T = B / (1 - k), g = k x d: work is found at k times the finis
 
 ## Running it
 
-    python3 tooling/projection.py --out ~/.argonia/projection
+    tooling/projection_run.sh --out ~/.argonia/projection
 
-with `--out` a folder the session may attach files from (its scratchpad), then publish that `index.html` to the
+which runs `tooling/projection.py` from origin/main as it is, in a detached checkout of its own, so it never waits
+on the main tree levelling; with `--out` a folder the session may attach files from (its scratchpad), then publish that `index.html` to the
 dashboard artifact (slug in `SLUG`; the command prints the call)
 and commit `docs/projection-history.jsonl`. `--dry-run` prints the estimate and writes nothing.
