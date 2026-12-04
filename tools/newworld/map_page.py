@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image
 
 from tools.argonia_world import db
-from tools.newworld import frame as f
+from tools.newworld import atlas_state, frame as f
 
 OUT = f.OUT / "map"
 TEMPLATE = f.REPO / "tools" / "newworld" / "map_page.html"
@@ -415,8 +415,8 @@ def place_maps() -> dict:
         if not got.get("path"):
             continue
         m = json.loads(Path(got["path"]).read_text())
-        # the same committed files give the same bytes: the map is dated by the place's last commit, never the clock
-        m["built"] = committed_at(places / pid)
+        # the same committed inputs give the same bytes: the map is dated by the last commit of what it is drawn from
+        m["built"] = committed_at(f.REPO, atlas_state.map_pathspecs(pid))
         (OUT / "places" / f"{pid}.json").write_text(json.dumps(m, separators=(",", ":"), sort_keys=True))
         out[pid] = {"file": f"places/{pid}.json", "built": m["built"][:16].replace("T", " ") + " UTC", "key": m["key"]}
         from tools.places.studio import held   # the owner's work the committed files do not hold yet
@@ -426,10 +426,10 @@ def place_maps() -> dict:
     return out
 
 
-def committed_at(d: Path) -> str:
-    """The UTC time of the last commit that touched the folder d, as 2026-12-04T05:06:07Z ("" when none)."""
+def committed_at(repo: Path, paths: list[str]) -> str:
+    """The UTC time of the last commit that touched any of the paths, as 2026-12-04T05:06:07Z ("" when none)."""
     import subprocess
-    t = subprocess.run(["git", "-C", str(d), "log", "-1", "--format=%ct", "--", "."], capture_output=True,
+    t = subprocess.run(["git", "-C", str(repo), "log", "-1", "--format=%ct", "--", *paths], capture_output=True,
                        text=True).stdout.strip()
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(int(t))) if t else ""
 

@@ -41,6 +41,26 @@ def sources_hash(root: Path = ROOT, skip=()) -> str:
     return h.hexdigest()[:16]
 
 
+# What a place's map on the page is drawn from, by its readers: the draft bundle (tools/places/draft_bundle.py: place.json,
+# spaces/, agent-edits/ and the FILES tables) and the map itself (tools/places/placemap.py: quests.jsonl, approaches.json
+# through tools/places/approach.py). Nothing else of a place's folder reaches the page: the rulings, the walk faults
+# and records, the time log, the ledger, the form ids, the promises and the notes are left out, so a commit of those
+# never makes the Atlas behind.
+MAP_FILES = ("place.json", "quests.jsonl", "approaches.json", "people.jsonl", "paths.jsonl", "clear.jsonl", "land.jsonl",
+             "walk.jsonl", "paint.jsonl", "states.jsonl")
+MAP_DIRS = ("spaces", "agent-edits")
+
+
+def map_input(rel: list[str]) -> bool:
+    """Whether a file of a place's folder (its path parts below the folder) is read by the place's map."""
+    return bool(rel) and (rel[0] in MAP_DIRS and len(rel) > 1 or len(rel) == 1 and rel[0] in MAP_FILES)
+
+
+def map_pathspecs(pid: str) -> list[str]:
+    """The git pathspecs of a place's map inputs."""
+    return [f"{PLACES}/{pid}/{f}" for f in (*MAP_FILES, *MAP_DIRS)]
+
+
 def committed_maps(root: Path = ROOT, skip=()) -> str:
     """The place maps' committed inputs: the git object id at HEAD of each file of each place's folder and of the
     map code. Never a place's `edits/` folder (the owner's saves and notes, which the studio commits as he works and
@@ -55,9 +75,8 @@ def committed_maps(root: Path = ROOT, skip=()) -> str:
             continue
         meta, path = ln.split(chr(9), 1)
         parts = path.split("/")
-        if path.startswith(PLACES + "/") and ("@" in parts[2] or "edits" in parts[3:4] or parts[-1] in ("rulings.jsonl", "walk-faults.jsonl", "walks.jsonl")
-                                                or parts[-1].startswith("timelog")):
-            continue   # a variant draft's folder, the owner's saves and notes, the rulings rows, the walk faults and walk records or the time log's parts (no map draws them)
+        if path.startswith(PLACES + "/") and ("@" in parts[2] or not map_input(parts[3:])):
+            continue   # a variant draft's folder, or a file no place map reads
         if path.startswith(PLACES + "/") and parts[2] in skip:
             continue   # a place whose page is owed (owe)
         rows.append(f"{meta.split()[2]} {path}")

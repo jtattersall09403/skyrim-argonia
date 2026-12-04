@@ -86,3 +86,28 @@ def test_an_owed_place_keeps_the_check_passing_until_anything_else_moves(tmp_pat
     (tmp_path / a.PLACES / "p2/place.json").write_text('{"y": 1}')
     git("add", "."), git("commit", "-qm", "another place")
     assert a.check(tmp_path, rec) and a.owe(["p1"], tmp_path, rec)   # anything else is behind, and owing is refused
+
+
+def test_only_what_a_place_map_reads_moves_the_atlas(tmp_path: Path):
+    """A rulings row, a walk fault, a walk record, the time log, the ledger or a note leave the page as it is; a
+    file the map is drawn from (a table, a room, an agent's edit) moves it."""
+    import subprocess
+    git = lambda *c: subprocess.run(["git", "-C", str(tmp_path), *c], check=True, capture_output=True)  # noqa: E731
+    pdir = tmp_path / a.PLACES / "p1"
+    (pdir / "spaces/s").mkdir(parents=True)
+    (pdir / "place.json").write_text("{}")
+    git("init", "-q"), git("config", "user.email", "t@t"), git("config", "user.name", "t")
+    git("add", "."), git("commit", "-qm", "init")
+    before = a.committed_maps(tmp_path)
+    for f in ("rulings.jsonl", "walk-faults.jsonl", "walks.jsonl", "timelog.jsonl", "ledger.jsonl", "STATE.md",
+              "promises.jsonl", "formids.json"):
+        (pdir / f).write_text("x\n")
+    (tmp_path / a.PLACES / "rulings.jsonl").write_text("x\n")
+    git("add", "."), git("commit", "-qm", "not drawn")
+    assert a.committed_maps(tmp_path) == before
+    for f in ("walk.jsonl", "spaces/s/refs.jsonl", "agent-edits/e.json"):
+        (pdir / f).parent.mkdir(parents=True, exist_ok=True)
+        (pdir / f).write_text("x\n")
+        git("add", "."), git("commit", "-qm", f)
+        assert a.committed_maps(tmp_path) != before
+        before = a.committed_maps(tmp_path)
