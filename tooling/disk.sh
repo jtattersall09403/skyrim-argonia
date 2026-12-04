@@ -10,7 +10,8 @@
 #                   or while it holds work not on main; a lane's own out/ goes with its worktree
 #       disk        job spools ended over two days ago, scratch untouched for two days (a session's only once the session has ended), superseded LOD step markers,
 #                   cached mod archives the bucket holds (stack.py evict)
-#                   subagent transcripts unwritten over 7 days (ended sessions only), VS Code servers but the newest and
+#                   Claude transcripts (~/.claude/projects/**/*.jsonl) unwritten over 7 days and the folders
+#                   they leave empty, never a live session's; subagent transcripts likewise; VS Code servers but the newest and
 #                   any in use, Claude CLI versions but the current and the newest other, the pip cache over 200 MB
 #                   place builder copies (out/tools/<tree>) of worktrees that are gone, navmesh samples' working
 #                   files (their check.json and build.json stay), the studio's old compressed copies (it keeps none),

@@ -574,3 +574,16 @@ def test_a_landed_lanes_own_out_goes_with_its_worktree(repo, monkeypatch):
     write(wt / "out/places/shards/p/check.json", "{}")
     tidy.tidy_worktrees(repo, False, True, lambda s: None)
     assert not wt.exists()
+
+
+def test_transcripts_over_a_week_go_never_a_live_sessions(tmp_path):
+    pr, now = tmp_path / "projects", time.time()
+    for f in ("p/old.jsonl", "p/old/subagents/a.jsonl", "p/live.jsonl", "p/live/subagents/b.jsonl", "p/new.jsonl"):
+        write(pr / f, "{}")
+    for f in ("p/old.jsonl", "p/old", "p/live.jsonl", "p/live"):
+        _age(pr / f, 8)
+    got = sorted(str(p.relative_to(pr)) for p, _ in tidy.old_transcripts(now, projects=pr, procs={"live"}))
+    assert got == ["p/old.jsonl", "p/old/subagents/a.jsonl"]
+    for p, _ in tidy.old_transcripts(now, projects=pr, procs={"live"}):
+        p.unlink()
+    assert tidy.empty_dirs(pr) == [pr / "p/old/subagents", pr / "p/old"]

@@ -561,6 +561,41 @@ def old_subagent_transcripts(now: float, days: float = SUB_DAYS, projects: Path 
     return out
 
 
+TRANSCRIPT_DAYS = float(os.environ.get("TIDY_TRANSCRIPT_DAYS", "7"))  # the owner: older than a week, always
+
+
+def old_transcripts(now: float, days: float = TRANSCRIPT_DAYS, projects: Path = None, procs: set[str] = None,
+                    live_days: float = SESSION_DAYS) -> list[tuple[Path, str]]:
+    """Every Claude transcript (<projects>/**/*.jsonl) not written for `days`, never one of a live session
+    (session_live: its id is the transcript's name or a folder above it)."""
+    projects = projects or HOME / ".claude/projects"
+    procs = session_procs() if procs is None else procs
+    out, live = [], {}
+    for f in projects.rglob("*.jsonl") if projects.is_dir() else ():
+        try:
+            if f.is_symlink() or now - f.stat().st_mtime < days * 86400:
+                continue
+        except OSError:
+            continue
+        rel = f.relative_to(projects).parts
+        sid = rel[1].removesuffix(".jsonl") if len(rel) > 1 else f.stem
+        if sid not in live:
+            live[sid] = session_live(sid, now, procs, live_days, projects)
+        if not live[sid]:
+            out.append((f, f"a Claude transcript unwritten over {days:g} days"))
+    return out
+
+
+def empty_dirs(root: Path) -> list[Path]:
+    """Folders under root left empty, deepest first (root itself stays)."""
+    out = []
+    for d, dirs, files in os.walk(root, topdown=False):
+        p = Path(d)
+        if p != root and not files and all(q in out for q in (p / x for x in dirs)):
+            out.append(p)
+    return out
+
+
 def _running_uses(root: Path) -> bool:
     """Does a live process run from, stand in or carry on its command line a path under `root`?"""
     r = str(root)
@@ -726,7 +761,7 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
         log(f"{verb} {p} ({what}, untouched over {JOB_DAYS:g} days, {n / 2**20:.0f} MB)")
         if not dry:
             _rm(p)
-    for what, items in (("subagent transcripts", old_subagent_transcripts(now)), ("VS Code servers", old_vscode_servers()),
+    for what, items in (("subagent transcripts", old_subagent_transcripts(now)), ("Claude transcripts", old_transcripts(now)), ("VS Code servers", old_vscode_servers()),
                         ("Claude CLI versions", old_claude_versions()), ("pip cache", big_pip_cache()),
                         ("navmesh input rasters", navmesh_rasters([main, *(w["path"] for w in _lanes(main))], now)),
                         ("studio compressed copies (the studio keeps none now)",
@@ -750,6 +785,11 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
         if not dry:
             for p, _ in items:
                 _rm(p)
+    gone = [] if dry else empty_dirs(HOME / ".claude/projects") if (HOME / ".claude/projects").is_dir() else []
+    for d in gone:
+        d.rmdir()
+    if gone:
+        log(f"deleted {len(gone)} empty transcript folders")
     # cached mod archives the bucket's mods/ holds: stack.py evict checks each against the manifest's hash, uploads
     # what the bucket lacks, then deletes the local copy; a restage fetches it back. Archives no manifest row names
     # stay. Only once they are worth it (EVICT_GB) or the disk is under its floor: a small cache saves refetching.
