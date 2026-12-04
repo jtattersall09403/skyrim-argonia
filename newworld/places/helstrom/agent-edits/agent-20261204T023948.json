@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T023948",
+ "place_id": "helstrom",
+ "name": "settled: 01ArgonianHouseinside.17",
+ "at": "2026-12-04T02:39:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.RPM17001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6980.5,
+     -5480.3,
+     5655
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08923
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6980.5,
+     -5480.3,
+     5658.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08923
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T02:39:48Z"
+  }
+ ]
+}
