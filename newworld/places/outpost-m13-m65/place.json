@@ -496,7 +496,8 @@
   "agent-20261203T043931",
   "agent-20261203T062158",
   "agent-20261204T043340",
-  "agent-20261204T043758"
+  "agent-20261204T043758",
+  "agent-20261204T044828"
  ],
  "draft": {
   "add": [
@@ -2073,6 +2074,26 @@
    "owner_save": "autosave-2026-12-02",
    "rows": [
     "outpost-m13-m65.7QB2GYXEVDD9ZP0A4440CZRQQJ"
+   ]
+  },
+  {
+   "save": "agent-20261204T044828",
+   "stroke": 1,
+   "answers": "g10",
+   "note": "tent position in way of path into camp, wood pile cluttered, bedroll placed awkwardly",
+   "owner_save": "autosave-2026-12-02",
+   "rows": [
+    "outpost-m13-m65.A2E7HBFXS74A82BH44N33ENMXQ"
+   ]
+  },
+  {
+   "save": "agent-20261204T044828",
+   "stroke": 2,
+   "answers": "g10",
+   "note": "tent position in way of path into camp, wood pile cluttered, bedroll placed awkwardly",
+   "owner_save": "autosave-2026-12-02",
+   "rows": [
+    "outpost-m13-m65.S3685Y2QVFEC79DQ58SMF3XAZC"
    ]
   }
  ],

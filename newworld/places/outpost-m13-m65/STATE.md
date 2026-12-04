@@ -34,10 +34,10 @@ unit (g16).
 - life: idle 6, seats 15 for 15 people; with the 8 of the people branch both floors pass.
 
 - The eight: beds, work spots, the scenes' stop markers in their routines, life floors met; point sounds by use
-  (boat lap at the jetty, the cook's fire). approaches.json (light: the barge, the Reed-Sill road, the landing);
-  arrival.json moved to the Reed-Sill road past the hut, facing west down the camp to the barge (looked at).
 
-## Last verdicts
-- jvkn-build4 2026-12-03 (rebased on the third round, people rows with voices): 18/18. A new game starts at
-  -131712,151296 (ground 344, dry) facing down the camp to the barge (teleports.landing from arrival.json).
-  The white Erut crown in stills is a studio drawing fault (leaves27.dds), with the tools lane.
+## Walk 1 (2026-12-04)
+- F001 sand glow: the owner's paper lantern carried the candle lantern's street light; now its own (answers g15). look swap fixed for all lanterns.
+- F002 stone house: Solstheim Dunmer house (JtBM), kept: not-a-fault. F003 fires: King of the Murkmire burning marsh fires.
+- F004 road route designed from 60 m out, plants cleared. F005 outside arrivals turned away from both doors; barge hold is the source's own.
+- F006 two bedrolls raised out of the ground (answers g10); 655/656/659 were walk viewpoint faults.
+- Next: land (blocked while Helstrom's rooms check is red on main); retake 651, 653, 657, 660, 661, 666, 671.

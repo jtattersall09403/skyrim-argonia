@@ -1,0 +1,106 @@
+{
+ "save_id": "agent-20261204T044828",
+ "place_id": "outpost-m13-m65",
+ "name": "the two bedrolls inside the small tent you moved out of the path into camp raised onto the ground under it: the tent went to higher ground and the bedrolls kept their old height, 57 units under the ground, where nobody could see or use them (walk F006, still 657); their place and turn in the tent as you set them",
+ "at": "2026-12-04T04:48:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.A2E7HBFXS74A82BH44N33ENMXQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -133659.72,
+     151915.05,
+     142.291
+    ],
+    "rot": [
+     0,
+     0.1,
+     -2.1323
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -57.286
+    }
+   },
+   "after": {
+    "pos": [
+     -133659.72,
+     151915.05,
+     199.577
+    ],
+    "rot": [
+     0,
+     0.1,
+     -2.1323
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T04:48:28Z",
+   "answers": "g10"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.S3685Y2QVFEC79DQ58SMF3XAZC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -133824.27,
+     152156.49,
+     116.666
+    ],
+    "rot": [
+     0,
+     0,
+     -2.1415
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -57.537
+    }
+   },
+   "after": {
+    "pos": [
+     -133824.27,
+     152156.49,
+     174.203
+    ],
+    "rot": [
+     0,
+     0,
+     -2.1415
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T04:48:28Z",
+   "answers": "g10"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g10",
+   "text": "tent position in way of path into camp, wood pile cluttered, bedroll placed awkwardly",
+   "at": "2026-12-04T04:48:28Z",
+   "by": "owner"
+  }
+ ]
+}
