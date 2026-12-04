@@ -10,7 +10,8 @@
 #      not change and whose check is stale only by code or shared records is owed a refresh, not rebuilt here
 #   3. those built once and checked once (python -m tools.places refresh <places>: one write of the plugin); the build
 #      takes the machine-wide heavy lock, so no two place builds ever run at once, from any tree
-#   4. refuse when a place the landing changes still has no current built check; the consistency stage
+#   4. refuse when a place the landing changes still has no current built check, or a stock source names an item
+#      items.json has not measured (stockdb unmeasured: the tables would not load); the consistency stage
 #      (python -m tools.newworld.consistency); red stops
 #   5. tooling/lane_land.sh: gate, push, the main tree levelled (the studio serves it), worktree and branch removed
 # Env (tests): PLACE_LAND_STALE, PLACE_LAND_BUILD (with {pid}), PLACE_LAND_UNPROVEN, PLACE_LAND_CONSISTENCY override
@@ -38,7 +39,7 @@ stale() {
 }
 unproven() {
   if [ -n "${PLACE_LAND_UNPROVEN:-}" ]; then (cd "$wt" && bash -c "$PLACE_LAND_UNPROVEN"); return; fi
-  (cd "$wt" && "$PY" -m tools.places.landing unproven origin/main)
+  (cd "$wt" && "$PY" -m tools.places.landing unproven origin/main && "$PY" -m tools.newworld.stockdb unmeasured)
 }
 build() {
   if [ -n "${PLACE_LAND_BUILD:-}" ]; then
@@ -79,7 +80,7 @@ for round in 1 2 3; do
     build $todo || rc=$?
   fi
   [ $rc -eq 0 ] && { bad=$(unproven) || { echo "$bad" >&2
-    die "refused: a place this landing changes has no built check current for the landing tree; nothing pushed"; }; }
+    die "refused: a place this landing changes has no built check current for the landing tree, or its stock names an unmeasured item; nothing pushed"; }; }
   [ $rc -eq 0 ] && { consistent || rc=$?; }
   [ $rc -eq 0 ] || die "refused: a build, check or the consistency stage failed in $wt (round $round); nothing pushed"
   [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2

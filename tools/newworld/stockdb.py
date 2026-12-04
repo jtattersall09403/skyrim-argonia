@@ -15,7 +15,8 @@ place.json's stations are read here only to tie each promise (place_give) to wha
 
     python3 -m tools.newworld.stockdb load         # rewrite these tables alone (build_db does it with the rest)
     python3 -m tools.newworld.stockdb items        # regenerate items.json for every item the sources name
-    python3 -m tools.newworld.stockdb power        # measure Skyrim's base gear per tier into power.json (before items)
+    python3 -m tools.newworld.stockdb unmeasured   # exit 1 when a source names an item items.json lacks (landing)
+    python3 -m tools.newworld.stockdb power      # measure Skyrim's base gear per tier into power.json (before items)
     python3 -m tools.newworld.stockdb promises <place_id>   # each promise and what delivers it
 """
 from __future__ import annotations
@@ -313,24 +314,41 @@ def reload() -> db.World:
     return w
 
 
-def items() -> int:
-    """items.json: every item the sources name (the scale's lists by editor id, the stock and ledger rows by key),
-    read from the plugins with their kind, value, material, tier and the split's verdict."""
-    from tools.places.stock import split
-    from tools.places.stock.records import Records
-    sc = _json(STOCK / "scale.json")
+def named(stock: Path) -> set[str]:
+    """Every item key the stock sources name by key: the places' containers, loose things, possessions and traders,
+    the unique items and the item materials."""
     keys: set[str] = set()
-    for p in (STOCK / "places").glob("*.json"):
+    for p in (stock / "places").glob("*.json"):
         doc = _json(p)
         for c in doc.get("containers", []):
             keys |= {i["item"] for i in c.get("items", [])}
         keys |= {lo["item"] for lo in doc.get("loose", [])}
         for h in doc.get("possessions", []) + doc.get("traders", []):
             keys |= {i["item"] for i in h.get("items", [])}
-    keys |= {u["item_id"] for u in _json(STOCK / "unique.json")["items"]}
-    im = _json(STOCK / "item_material.json")
-    keys |= {r["item"] for r in im["gear"] + im["wares"]}
-    order = ["Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm",
+    if (stock / "unique.json").exists():
+        keys |= {u["item_id"] for u in _json(stock / "unique.json")["items"]}
+    if (stock / "item_material.json").exists():
+        im = _json(stock / "item_material.json")
+        keys |= {r["item"] for r in im["gear"] + im["wares"]}
+    return keys
+
+
+def unmeasured(stock: Path = None) -> list[str]:
+    """The item keys a stock source names that items.json does not hold: the tables cannot be loaded until
+    `stockdb items` measures them."""
+    stock = stock or STOCK
+    have = {i["id"] for i in _json(stock / "items.json").get("items", [])} if (stock / "items.json").exists() else set()
+    return sorted(named(stock) - have)
+
+
+def items() -> int:
+    """items.json: every item the sources name (the scale's lists by editor id, the stock and ledger rows by key),
+    read from the plugins with their kind, value, material, tier and the split's verdict."""
+    from tools.places.stock import split
+    from tools.places.stock.records import Records
+    sc = _json(STOCK / "scale.json")
+    keys = named(STOCK)
+    order =["Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm",
              "Black Marsh.esm", "Black Marsh North.esp"]
     # and every other plugin a source names an item of (a person built on King of the Murkmire's villagers carries its gear)
     order += sorted({k.rsplit(":", 1)[0] for k in keys if ":" in k} - set(order))
@@ -474,6 +492,11 @@ def main(argv: list[str]) -> int:
         return 0
     if argv[:1] == ["items"]:
         return items()
+    if argv[:1] == ["unmeasured"]:
+        miss = unmeasured()
+        for k in miss:
+            print(f"stockdb: {k} is named by a stock source but not measured in items.json: run `stockdb items`")
+        return 1 if miss else 0
     if argv[:1] == ["power"]:
         return power()
     if argv[:1] == ["ladder"]:
