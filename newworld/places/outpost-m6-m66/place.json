@@ -163,7 +163,16 @@
     "why": "a scale-hide tent standing on the north cypress platform's deck, not on the ground"
    }
   ],
-  "accepted_checks": [],
+  "accepted_checks": [
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m6-m66.TF26FIRE",
+     "outpost-m6-m66.TF29POT"
+    ],
+    "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame licking up round it, as a cook fire is laid (place-dressing, A camp fire); seen from all four sides with the stand on the burner's rim (orbit 045225201-0001)"
+   }
+  ],
   "fit_tilt_kept": [
    {
     "id": "outpost-m6-m66.XSFH9JZ5B3CRHJQ21W8H0YGSQE",
@@ -253,7 +262,7 @@
  ],
  "ground": {
   "bundle": "ground.outpost-m6-m66",
-  "sha": "2371dc2a0238675a05a202781f44cb48bf68f0db269d7cc49e02f9be0bc4e08d",
+  "sha": "11c7620cfe413d7645197adb9489af7a3473cfc872c99f5b1d6a37a5893a77b9",
   "stamp": "1e55808f3184277b"
  },
  "radius_m": 65,
