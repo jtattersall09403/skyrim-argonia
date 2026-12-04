@@ -14,13 +14,13 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 - Shrine: the sap tap; gives 9 -> Jeshun-Tal, 10 -> Weeltul; law chest in AltenBunkhouse.
 - Signs: market reed-mat banner SIGNMARKET*; spells disc SIGNSPELLSDISC; elders' hide banner SIGNELDERS* (upright on
   its rod, scale 0.75) on the elders' hut's south wall; way in: a bunting gate LOOK136 on two poles across the north
-  road; stall disc SIGNSTALL* on post SIGNSTALLPOST. The woven disc's body falls in the game: never hang it alone.
+  road, a painted woven disc (scale 1.8, eye height) on each pole's road face LOOK140/141 (#118 item 4); stall disc SIGNSTALL* on post SIGNSTALLPOST. The woven disc's body falls in the game: never hang it alone.
 - Owing (native law): work spot M0EXWP and mat F4P5E at the west wall of house08; return spot G00TQ.
 - Windows: the Levy Bunkhouse inside on four walls; the elders' hut and the egg-tenders' quarters one each in the
   door wall, outside and inside (KotM house window 010642).
 - Arrival jal-veesa.ARRIVAL at the roads' meeting north of town, facing 189. Approaches in approaches.json.
 
-## Population cut (2026-12-04, lane/jalveesa-pop, worktree /home/ubuntu/wt-jalveesa-pop), committed, not landed
+## Population cut (2026-12-04), landed
 - 22 to 13 by the owner's ruling; gone with beds, stock, talk and scenes: Jaxeel-Ra, Ixheela, Hokaxu, Tsemeena,
   Sheeluxa, Taxhu-Neel, Okazhu, Tikaasi, Luxeela. No house left empty; SmithyHut is Walks-To-Stormhold's House.
 - The guest mat and elders' hut are Vosh-Leera's (promise p07); the old-days talk went (no give needs it); rope
@@ -30,10 +30,13 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   Vaxu-Teel's 17-19 round stands at the south way in (A7, Jaxeel-Ra's old post).
 - Tool fix: voices native share capped by the check (test). items.json is main's; main merged (2c9645e05).
 - Checks: draft check PASS (build), promises PASS, identities 2 old backstory-length notes, talk_check 0.
-- Landing by the land queue (no page: populations publishes first); jal-veesa off populations OWED.
 - Walk 3 retake (walks retake4, retake5, own bench, hash proved): F007 F008 F015 F024 seen; F005 not-a-fault
-  (decided sick look). F010 cured, to be seen at the next bench: built LAND = studio ground along the line (<15 u);
+  (decided sick look). F010 not-a-fault (1415-1417): built LAND = studio ground along the line (<15 u);
   4W48AB's west posts (54-112 over the slope) taken by a mud bank levelled at 630. Draft check PASS, 20/20 green.
+- #118 item 15 (people not to bed, FF packages): cause is the town scenes (quest per scene, started by the player's
+  box at any hour, no presence or hour condition): a scene whose other speaker is away holds its speakers with the
+  engine's scene package. Cure is the scene block's (tool lane); clean test: no box entered, hour passed by Wait.
+  Neexa-Sul stood on her patrol under its first point's deck (-82290,174560,1050): to be read again by that test.
 
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - The "pink land patch" west of the north landing walk is no texture: it is the studio's stand-in box for the
@@ -44,6 +47,3 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   no cure); both stall signs on their poles (25); elders' banner raised 35, tail 52 over the floor (4); no animal
   within 80 m of the arrival, Spike-Oxen 400 m north (8); night guard's torch with its heat card hidden: no plane
   from four sides at 22 and 02 (20; the A/B's coc crashed the game, so no before still).
-- Open: at 21:30-00:30 Weeltul, Dazhul-Tei, Walks-To-Stormhold and the guard stood still outside on runtime (FF)
-  packages and never went to bed (1370-1376) — to diagnose. F010 from its stand still reads as air (1414); east
-  and north angles show posts seated (1416, 1417).
