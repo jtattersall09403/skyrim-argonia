@@ -8,22 +8,26 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 ## Quest states (states.jsonl)
 - hist-sick (default, 4E 201), hist-healed (MN19 Use), hist-dead (MN19 Take/Give), on markers STATE.HEALED/DEAD/SICK.
 - Living tree and amber pool sap.7SWK are HEALED-only; SICKHIST and the foul pool SICKPOOL are SICK-only; both pools
-  at -87818,174006,498 scale 2 in a dish dug level at 476 (walk 1). Sap tap LOOK039 (scale 3.5) in sick and healed.
+  at -87818,174006,498 scale 2 in a dish dug level at 476 (radius 480). Sap tap LOOK039 (scale 3.5) in sick and healed.
 
 ## Standing
 - Shrine: the sap tap; gives 9 -> Jeshun-Tal, 10 -> Weeltul; law chest in AltenBunkhouse.
-- Signs: market reed-mat banner SIGNMARKET*; spells disc SIGNSPELLSDISC; elders' hide banner SIGNELDERS* west of the
-  elders' door; way-in banner SIGNWAYIN* east of the boardwalk head; stall disc SIGNSTALL* on post SIGNSTALLPOST.
+- Signs: market reed-mat banner SIGNMARKET*; spells disc SIGNSPELLSDISC; elders' hide banner SIGNELDERS* (upright on
+  its rod, scale 0.75) on the elders' hut's south wall; way in: a bunting gate LOOK136 on two poles across the north
+  road; stall disc SIGNSTALL* on post SIGNSTALLPOST. The woven disc's body falls in the game: never hang it alone.
+- Owing (native law): work spot M0EXWP and mat F4P5E at the west wall of house08; return spot G00TQ.
+- Windows: the Levy Bunkhouse inside on four walls; the elders' hut and the egg-tenders' quarters one each in the
+  door wall, outside and inside (KotM house window 010642).
 - Arrival jal-veesa.ARRIVAL at the roads' meeting north of town, facing 189. Approaches in approaches.json.
-- Life by household, routines, one thing per household: as of the 2026-12-03 integration pass (git log).
 
 ## Walk 1 (2026-12-03/04, lane/jalveesa-walk1, worktree /home/ubuntu/wt-jalveesa-walk1): ledger walk-faults.jsonl
-- Done (committed on the branch): fires on decks (burners, one smoke at the smoker's fire, fish on the racks);
-  sap pool (sheen darker, dish dug to full size, nests on the bank, eggs in sap accepted); spigot scale 3.5;
-  bunkhouse bunks and chests; doors (names, landings 110 in facing the room, outside facing the lane, market ramp;
-  adds.away fix + test); mud bank under the north walkway; deck ferns (12) gone; erut K3YK off the rope bridge.
-- Ledger: 12 cured, 2 not-a-fault (F013 porch doors, F014 door cross-bar); open F003, F009, F016-F020.
-- Next: group 8 signs (falls check, banners plumb, way-in banner, elders' banner, stall goods, bedroll), 9 other
-  culture, 10 mud paint, 11 windows, 12 scroll in the Fishers' hut; then land when the lead says (main red).
-- Waiting on the lead: the bare stage (grass through decks and pool); landing.
-- Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs held in sap accepted (3 rows).
+- All 21 rows closed: 16 cured, 5 not-a-fault (F003, F013, F014, F017, F019), each with its note or why.
+- Tool fixes on the branch: adds.away (outside landings face away from the door); classify ivy is wall-fixed;
+  falls counts a copied room's carried pieces as support. Each with its test.
+- draft check (fast phase) after the fixes: reds left that are not walk 1's (main's since 2026-12-03): R34 shop hours
+  (Jeshun-Tal, Keeshu-Ra, Sells-Dry-Fish), R32 four wanderers at CAK78, R29 bedroll in the elders' hut, and the
+  north road path path.add.n (-87122,176720 to -85300,175715) touching no other path.
+- Waiting on the lead: the bare stage (grass through decks and pool); landing (main red).
+- For a tool lane: a nest whose record is a plant kind holds nothing for the probe; no per-room light override in
+  the build (the elders' hut's hard shadows); the woven disc needs a still copy to hang alone.
+- Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted.
