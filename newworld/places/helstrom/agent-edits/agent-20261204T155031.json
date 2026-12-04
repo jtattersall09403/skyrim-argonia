@@ -1,0 +1,137 @@
+{
+ "save_id": "agent-20261204T155031",
+ "place_id": "helstrom",
+ "name": "Taleeka-Ma's house: three beds moved so its floor is walked from the door to every bed and up to the loft (Heetaxi's to the loft's west side, Xilsa-Jee's to the room's south-east, Jeenaxi's off the loft's head)",
+ "at": "2026-12-04T15:50:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK671PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7184.0,
+     -4069.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35816
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6934.0,
+     -4219.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35816
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T15:50:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK672PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7376.0,
+     -3909.0,
+     5868.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7676.0,
+     -4359.0,
+     5868.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T15:50:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK513SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7103.955,
+     -3923.758,
+     6105.885
+    ],
+    "rot": [
+     0,
+     0,
+     3.783191
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7043.955,
+     -3923.758,
+     6105.885
+    ],
+    "rot": [
+     0,
+     0,
+     3.783191
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T15:50:31Z"
+  }
+ ]
+}

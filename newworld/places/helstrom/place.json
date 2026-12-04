@@ -3593,20 +3593,6 @@
    {
     "check": "streets",
     "ids": [
-     "south-gate"
-    ],
-    "why": "the Hist is hidden from the south gate's stations by the world's own trees beyond the gate; accepted for this landing only by the lead's ruling, owed as fault F050 (a local clear of the view corridor)"
-   },
-   {
-    "check": "streets",
-    "ids": [
-     "xanmeer-gate"
-    ],
-    "why": "the Xanmeer is hidden from its gate's stations by the world's own trees beyond the gate, the lamp post moved out of the line; accepted for this landing only by the lead's ruling, owed as fault F050"
-   },
-   {
-    "check": "streets",
-    "ids": [
      "east-causeway"
     ],
     "why": "the Watch, the causeway's gatehouse, frames the causeway and hides the Hist at the first view until the walker passes it; accepted for this landing only by the lead's ruling, owed as fault F050 (check the Hist is seen within ten steps past the Watch)"
@@ -4493,7 +4479,8 @@
   "agent-20261204T150351",
   "agent-20261204T150834",
   "agent-20261204T151451",
-  "agent-20261204T153400"
+  "agent-20261204T153400",
+  "agent-20261204T155031"
  ],
  "wholesale": {
   "offset": 180.0,
