@@ -195,9 +195,17 @@ Place the palette's piece; the name comes with it.
   painted on its weave. A native mark at a door, a stall or a threshold: here is the smith, the sap seller, the lodge.
 - *Trade banner*: a hanging in leather, reed mat, crocodile hide or snakeskin carrying a trade's emblem. Says the
   same as the disc in a heavier, more public way; a market or a busy wharf reads it from further off.
-- *Argonian hangings*: the plain woven discs, the claw banner, totem, bone chimes and drum of Mud Mother Grove, King
-  of the Murkmire's Saxhleel tapestries, bunting and feathered baskets, the Xanmeer banners of Murkmire and Cipactli.
-  A household's, a tribe's or a festival's colours, or the old ruins' own; not a trade.
+- *Argonian hangings*: the plain woven discs, totem, bone chimes and drum of Mud Mother Grove, King of the
+  Murkmire's Saxhleel tapestries, bunting and feathered baskets, the Xanmeer banners of Murkmire and Cipactli.
+  A household's, a tribe's or a festival's colours, or the old ruins' own; not a trade. The clawed hide banner is
+  not among them: it has the one meaning below.
+
+**Signs of ours with one meaning.** Each is used for that and for nothing else; a place that needs another meaning
+takes another piece from the palette.
+
+| Sign | What it means | Where it hangs | Never used for |
+|---|---|---|---|
+| Clawed hide banner (`ArgonianLakeHouse.esl:00003F`, Mud Mother Grove's dark hide with a pale claw foot; our `SIGNELDERS*` set: banner, rod, two ties) | The elders' house of a tribe: the hut where the naheesh (the tribe's elders, keepers of the Root Talk) gather. | On the front of the elders' house of a native place (the building whose design row is the elders'), hung upright on its rod where a walker meets it first. One per tribe's elders' house. | Wardens, a way in, a weir, a camp's gate, a faction, a trade, a test rig; a place without an elders' house hangs none. |
 - *Dunmer shop banner*: Journey to Baan Malur's Morrowind-style cloth banners (smith, cornerclub, clothier,
   bookseller, alchemist, goods, pawn, welcome, danger, Telvanni), and Raven Rock's two trade banners. A Dunmer
   hall's way of naming a trade: cloth on the wall beside the door.
