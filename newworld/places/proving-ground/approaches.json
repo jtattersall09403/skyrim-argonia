@@ -1,0 +1,33 @@
+{
+ "idea": "A test ground reached only by the travel power's Proving ground button: the player lands on the posts road just west of post 1 and looks east down the numbered posts, the hall on the left of the road.",
+ "heart": [
+  -25768,
+  210236
+ ],
+ "landmarks": [
+  {
+   "id": "posts",
+   "name": "the numbered posts along the road",
+   "refs": []
+  }
+ ],
+ "ways": [
+  {
+   "id": "posts",
+   "name": "the posts road",
+   "kind": "travel-power",
+   "threshold": [
+    -27768,
+    210236
+   ],
+   "facing_deg": 90,
+   "streets": [
+    "proving-ground.path.posts",
+    "proving-ground.path.rows",
+    "proving-ground.path.posts-2"
+   ],
+   "landmark": "posts",
+   "why": "no world road reaches the proving ground (the nearest, road 371, is 260 m south-west across open marsh): the only way in is the travel power, landing on the posts road (arrival.json); the posts road is painted dirt, grassless, looked along from both ends"
+  }
+ ]
+}

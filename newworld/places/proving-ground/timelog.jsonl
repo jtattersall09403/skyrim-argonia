@@ -507,3 +507,5 @@
 {"t": "pass", "at": 1796400898.4, "edge": "end", "what": "reopen rows (stills)", "pass": "p1796400898"}
 {"t": "pass", "at": 1796405411.18, "edge": "start", "what": "reopen rows a player sees", "id": "p1796405411", "tree": "/home/ubuntu/wt-ro", "branch": "lane/reopen-lod"}
 {"t": "pass", "at": 1796405411.59, "edge": "end", "what": "reopen rows a player sees", "pass": "p1796405411"}
+{"t": "pass", "at": 1796425668.75, "edge": "start", "what": "the lead: an approaches.json for the posts road (roadway check, #118 item 59)", "id": "p1796425668", "tree": "/home/ubuntu/wt-rw", "branch": "lane/roadway-mine"}
+{"t": "cmd", "place": "proving-ground", "verb": "approach", "sub": "", "kind": "other", "start": 1796425672.12, "end": 1796425680.73, "secs": 8.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796425668", "args": "proving-ground --no-sight", "counts": {}}
