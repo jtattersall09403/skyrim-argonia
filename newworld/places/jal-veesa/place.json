@@ -23,8 +23,8 @@
     "why": "the dockmaster's house the place record names at the south edge; the door says what the building is to a player at the jetty (walk 1 F011)"
    },
    "SeekhatEldersHut": {
-    "name": "Elders' Hut",
-    "why": "the elders' hut the record names (its free bed, a mat in the elders' hut; Vosh-Leera heads the elders' household): the town's hall, so the door names its use (walk 1 F011)"
+    "name": "Vosh-Leera's House",
+    "why": "the elders' hut is Vosh-Leera's house (she heads the elders' household) and the main quest (MN02 to MN04) sends the player to the door showing \"Vosh-Leera's House\": the door keeps her name, as a Skyrim house is named for its head (walk 1 F011, the bunkhouse and the dockmaster's renamed, this one kept for the main quest)"
    }
   },
   "add": [
