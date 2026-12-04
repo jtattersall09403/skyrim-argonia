@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261204T205626",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "south-edge rocks sunk until their lowest rims are under ground or water all round (#118 item 29, lead)",
+ "at": "2026-12-04T20:56:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.FDBBBWQBFAWT4Y8Y6MJ15F7MR3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43648.3,
+     124045.57,
+     78.93
+    ],
+    "rot": [
+     0,
+     0,
+     6.03719
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43648.3,
+     124045.57,
+     -67.07
+    ],
+    "rot": [
+     0,
+     0,
+     6.03719
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T20:56:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.3FRCMMZ748NN1B7AGZ3GW8F3JG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -43565.29,
+     124587.5,
+     76.09
+    ],
+    "rot": [
+     6.19559,
+     6.19625,
+     4.26161
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -43565.29,
+     124587.5,
+     -1.91
+    ],
+    "rot": [
+     6.19559,
+     6.19625,
+     4.26161
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T20:56:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.XC80WV130S27MXYRTHYXZ9MGFB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44329.14,
+     123923.88,
+     13.97
+    ],
+    "rot": [
+     6.21299,
+     6.17872,
+     0.67813
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44329.14,
+     123923.88,
+     -7.03
+    ],
+    "rot": [
+     6.21299,
+     6.17872,
+     0.67813
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T20:56:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.CWJVR9QSCQ4ZVP1RP975RVJMGW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42444.54,
+     125308.83,
+     282.77
+    ],
+    "rot": [
+     0,
+     0,
+     5.63718
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -42444.54,
+     125308.83,
+     167.77
+    ],
+    "rot": [
+     0,
+     0,
+     5.63718
+    ],
+    "scale": 2.24,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T20:56:26Z"
+  }
+ ]
+}
