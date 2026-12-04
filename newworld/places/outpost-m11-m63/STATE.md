@@ -45,3 +45,6 @@ each post and light one unit. The travel landing moves to the new arrival when t
 - Cook fire: stand, pot and the stand's light on the burner's rim, hook over the flame; the hackle-lo plant at the
   burner cleared; bare ground under the fire set, decks, bedrolls and the road in (draft bare).
 - The Owing's mat beside Nur-daro's on the dry bank by the fire (was at the creek's wet edge).
+## Benches (2026-12-04)
+- bench1 (plugin f8fe3867, tree fd96f4fc3): F001-F004 seen, F005 (cook rack crossbar) and F006 (the Owing bed) not-a-fault; country wildlife 6/8; no doors.
+- Next: draft check PASS (people and clear rows rewritten canonically); land on the lead's word, then drop the place from the owed list.

@@ -1,0 +1,84 @@
+{
+ "save_id": "agent-20261204T121222",
+ "place_id": "outpost-m11-m63",
+ "name": "walk 3 F004: the way-in and weir-head banners swapped from the cross-stitch cloth to the Argonian hide banner with a claw, as Teel-Fen hangs",
+ "at": "2026-12-04T12:12:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWAYINBANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C057",
+    "pos": [
+     -114822.0,
+     167336.71,
+     372.76
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' woven banner at the camp's way in from the north road, where a walker first sees the decks",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -114822.0,
+     167336.71,
+     372.76
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F004: the cross-stitch banner is another culture's cloth; the Argonian hide banner with a claw, as the sister weir Teel-Fen hangs",
+    "swapped_from": "ArgoniaOwn.esp:00C057"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T12:12:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADBANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00C057",
+    "pos": [
+     -106955.3,
+     165982.3,
+     239.76
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' woven banner at the weir head, where the log walk comes ashore: the weir is theirs, kept from Jal-Veesa (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "pos": [
+     -106955.3,
+     165982.3,
+     239.76
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "walk 3 F004: the cross-stitch banner is another culture's cloth; the Argonian hide banner with a claw, as the sister weir Teel-Fen hangs",
+    "swapped_from": "ArgoniaOwn.esp:00C057"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T12:12:22Z"
+  }
+ ]
+}

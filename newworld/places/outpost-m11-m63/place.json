@@ -160,22 +160,6 @@
    {
     "check": "overlap",
     "ids": [
-     "outpost-m11-m63.LOOK037PLACE",
-     "outpost-m11-m63.6FVNJAGX5BA9R26921Y3DCDGXH"
-    ],
-    "why": "a warden's bedroll laid on the deck inside the tent, as a camp bed lies under its tent; the deck under it carries it"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK037PLACE",
-     "outpost-m11-m63.LOOK042PLACE"
-    ],
-    "why": "a warden's bedroll laid on the deck inside the tent, as a camp bed lies under its tent; the deck under it carries it"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "outpost-m11-m63.LOOK048PLACE",
      "outpost-m11-m63.LOOK0460000"
     ],
@@ -520,7 +504,9 @@
   "agent-20261204T040122",
   "agent-20261204T041729",
   "agent-20261204T041756",
-  "agent-20261204T041801"
+  "agent-20261204T041801",
+  "agent-20261204T090129",
+  "agent-20261204T121222"
  ],
  "agent_answers": [
   {
