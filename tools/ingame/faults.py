@@ -11,7 +11,8 @@
     python3 -m tools.ingame.faults tally [<place>]
     python3 -m tools.ingame.faults propose <place> [<id>...] [--set]             (the origin the evidence gives, printed)
     python3 -m tools.ingame.faults origin <place> <id> regression|missed|new-scope --why "..." [--commit C] [--cures F003]
-    python3 -m tools.ingame.faults walk <day> --stills 823-891 --plugin-hash H --tree-hash T   (the build a walk saw)
+    python3 -m tools.ingame.faults walk <day>-<place>-<label> --stills 823-891 --plugin-hash H --tree-hash T [--amend]
+                                     (the build a walk saw; an id is unique, an existing one changed only with --amend)
     python3 -m tools.ingame.faults void-walk <day | 823-891> --why "..."      (sets the walk's seen and reopen aside)
     python3 -m tools.ingame.faults churn [<place>] [--json]                     (progress per place and walk round)
 
@@ -154,19 +155,37 @@ def _span(s: str) -> tuple[int, int]:
     return int(a), int(b or a)
 
 
-def walk(day: str, stills: str | None = None, plugin: str | None = None, tree: str | None = None, note: str | None = None,
-         places: Path = PLACES) -> dict:
-    """Record (or add to) a walk's record: its stills and the build it saw (plugin hash on the play machine, tree hash)."""
+WALK_ID = re.compile(r"(\d{4}-\d{2}-\d{2})-([a-z0-9][a-z0-9-]*)-([a-z0-9][a-z0-9-]*)")
+
+
+def of_day(ws: list[dict], day: str, place: str | None = None) -> list[dict]:
+    """The walk records of a day (and of a place): ids `<day>-<place>-<label>`, and an old record named by its day alone."""
+    return [w for w in ws if w["walk"] == day or (w["walk"].startswith(day + "-") and
+                                                  (place is None or w["walk"].startswith(f"{day}-{place}-")))]
+
+
+def walk(wid: str, stills: str | None = None, plugin: str | None = None, tree: str | None = None, note: str | None = None,
+         places: Path = PLACES, amend: bool = False) -> dict:
+    """Record a walk: its id `<day>-<place>-<label>` (unique: an id that exists is refused unless `amend`), its stills
+    and the build it saw (plugin hash on the play machine, tree hash)."""
+    if not WALK_ID.fullmatch(wid):
+        raise SystemExit(f"faults: walk id {wid!r} is not <day>-<place>-<label> (2026-12-04-proving-ground-wildlife)")
     ws = walks(places)
-    w = next((x for x in ws if x["walk"] == day), None)
+    w = next((x for x in ws if x["walk"] == wid), None)
+    if w is not None and not amend:
+        raise SystemExit(f"faults: walk {wid} is recorded already ({json.dumps(w)}); --amend to change it")
     if w is None:
-        w = {"walk": day}
+        w = {"walk": wid}
         ws.append(w)
     for k, v in (("stills", stills), ("plugin_hash", plugin), ("tree_hash", tree), ("void", note)):
         if v:
             w[k] = v
-    (places / WALKS).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in sorted(ws, key=lambda x: x["walk"])))
+    _write_walks(ws, places)
     return w
+
+
+def _write_walks(ws: list[dict], places: Path) -> None:
+    (places / WALKS).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in sorted(ws, key=lambda x: x["walk"])))
 
 
 def git(*args: str, repo: Path = REPO) -> subprocess.CompletedProcess:
@@ -225,8 +244,12 @@ def void_walk(which: str, why: str, build: str | None = None, places: Path = PLA
         if n:
             write(p, rows, places)
             out[p] = n
-    if day and not build:
-        walk(day, note=why, places=places)
+    if day and not build:   # every walk of the day is void
+        ws = walks(places)
+        hit_ws = of_day(ws, day) or [ws.append({"walk": day}) or ws[-1]]
+        for w in hit_ws:
+            w["void"] = why
+        _write_walks(ws, places)
     return out
 
 
@@ -322,7 +345,7 @@ def main(argv: list[str]) -> int:
     og.add_argument("place"); og.add_argument("id"); og.add_argument("kind", choices=ORIGINS); og.add_argument("--why", required=True)
     og.add_argument("--commit"); og.add_argument("--cures")
     wk = sub.add_parser("walk")
-    wk.add_argument("day"); wk.add_argument("--stills"); wk.add_argument("--plugin-hash"); wk.add_argument("--tree-hash")
+    wk.add_argument("id", help="<day>-<place>-<label>, unique"); wk.add_argument("--amend", action="store_true"); wk.add_argument("--stills"); wk.add_argument("--plugin-hash"); wk.add_argument("--tree-hash")
     vw = sub.add_parser("void-walk")
     vw.add_argument("which", help="the walk's day or a still range such as 823-891"); vw.add_argument("--why", required=True)
     vw.add_argument("--build", help="the commit the walk's plugin was built from: judgements of cures in it stand")
@@ -348,7 +371,8 @@ def main(argv: list[str]) -> int:
         rows = read(o.place)
         last = max((r["spot"].get("session") or "" for r in rows), default="")
         for r in [r for r in rows if (r["id"] in o.ids if o.ids else r["spot"].get("session") == last)]:
-            built = next((w.get("built_from") for w in walks() if w["walk"] == r["spot"].get("session")), None)
+            built = next((w.get("built_from") for w in of_day(walks(), r["spot"].get("session") or "", o.place)
+                          if w.get("built_from")), None)
             p = FO.propose(o.place, r, rows, PLACES, STILLS, build=built)
             if r.get("retake"):
                 p["evidence"].append(r["retake"])
@@ -361,7 +385,7 @@ def main(argv: list[str]) -> int:
         set_origin(o.place, o.id, o.kind, o.why, o.commit, o.cures)
         print(f"{o.id} {o.kind}")
     elif o.verb == "walk":
-        print(json.dumps(walk(o.day, o.stills, o.plugin_hash, o.tree_hash)))
+        print(json.dumps(walk(o.id, o.stills, o.plugin_hash, o.tree_hash, amend=o.amend)))
     elif o.verb == "void-walk":
         print(json.dumps(void_walk(o.which, o.why, o.build)))
     elif o.verb == "churn":

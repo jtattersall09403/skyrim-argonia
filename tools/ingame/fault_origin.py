@@ -331,13 +331,13 @@ def proven(w: dict | None) -> bool:
     return bool(w and w.get("plugin_hash") and w.get("tree_hash") and not w.get("void"))
 
 
-def churn_place(rows: list[dict], walks: list[dict] | None = None) -> list[dict]:
+def churn_place(rows: list[dict], walks: list[dict] | None = None, place: str | None = None) -> list[dict]:
     """Per walk round of one place: rows found by origin, cures landed (before it), seen, reopened, the rates,
     net progress and the verdict; a round whose build is not proven is listed and not judged."""
     rows = [dict(r, log=[ev for ev in r["log"] if not ev.get("void")]) for r in rows]
     rs = rounds(rows)
     days = list(rs)
-    ws = {w["walk"]: w for w in walks or []}
+    from tools.ingame.faults import of_day
     out = []
     for i, day in enumerate(days):
         start = rs[day]["start"]
@@ -351,8 +351,10 @@ def churn_place(rows: list[dict], walks: list[dict] | None = None) -> list[dict]
         reo = sum(1 for r in rows for ev in r["log"] if ev["state"] == "reopened" and ev.get("session") == day)
         rec = dict(round=day, found=len(found), origin=by, cures=cures, seen=seen, reopened=reo,
                    **rates(by["regression"], cures, seen, reo, len(found)))
-        if not proven(ws.get(day)):
-            rec["verdict"] = "build not proven" + (f" (void: {ws[day]['void']})" if ws.get(day, {}).get("void") else "")
+        mine = of_day(walks or [], day, place)   # a round is proven when a walk record of its day and place is
+        if not any(proven(w) for w in mine):
+            void = next((w["void"] for w in mine if w.get("void")), None)
+            rec["verdict"] = "build not proven" + (f" (void: {void})" if void else "")
             rec["proven"] = False
         else:
             rec["proven"] = True
@@ -381,7 +383,7 @@ def churn(places: Path, names: list[str], walks: list[dict] | None = None) -> di
     out: dict = {"places": {}, "total": {}}
     tot = dict(found=0, cures=0, seen=0, reopened=0, origin={o: 0 for o in (*ORIGINS, "unset")})
     for p in names:
-        rs = churn_place(faults.read(p, places), walks)
+        rs = churn_place(faults.read(p, places), walks, p)
         out["places"][p] = rs
         for r in [r for r in rs if r["proven"]]:
             for k in ("found", "cures", "seen", "reopened"):

@@ -11,18 +11,37 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.places import door_reach  # noqa: E402
 
 
+EYE = 120.0     # the player's eye over the feet
+
+
+def aim(ref: dict, base: dict | None, arrival: list[float]) -> tuple[float, float, float]:
+    """Where the crosshair finds a door from its arrival: the middle of the model's bounds across (its x and y turned
+    with the door: a carried door's panel may sit off its origin), at the player's eye height held inside the bounds'
+    height. Never the bounds' mid-height: a mud hut's door model holds its arch (26..341), whose middle stands over
+    the panel and, from an arrival a step away, sends the look steeply up past the door."""
+    p, k = ref["pos"], float(ref.get("scale") or 1.0)
+    b = (base or {}).get("bounds")
+    if not b:
+        return p[0], p[1], door_reach.middle(ref, base)
+    cx, cy = (b[0][0] + b[1][0]) / 2 * k, (b[0][1] + b[1][1]) / 2 * k
+    t = float((ref.get("rot") or [0, 0, 0])[2])
+    x = p[0] + cx * math.cos(t) + cy * math.sin(t)       # Skyrim's z turn is clockwise seen from above
+    y = p[1] - cx * math.sin(t) + cy * math.cos(t)
+    lo, hi = p[2] + b[0][2] * k, p[2] + b[1][2] * k
+    z = min(max(arrival[2] + EYE, lo + 20.0), hi - 20.0)
+    return x, y, z
+
+
 def points(spaces: Path, tail: str) -> str:
     for line in (spaces / "exterior" / "refs.jsonl").open():
         r = json.loads(line)
         if r["id"].endswith(tail) and r.get("door") and not r.get("removed"):
             d, p = r["door"], r["pos"]
-            # aim at the door's middle from its model's bounds: a carried door's origin may be mid-height (a thatch
-            # hut door spans -75..73), where a fixed lift over the origin aims over the door at its lintel
-            mid = door_reach.middle(r, door_reach.bases().get(r.get("base")))
             a = d["arrival"]
+            x, y, z = aim(r, door_reach.bases().get(r.get("base")), a)
             rows = [json.loads(m) for m in (spaces / d["to_space"] / "refs.jsonl").open()]
             inner = next(q["pos"] for q in rows if d["to_ref"] in (q["id"], q.get("src")))
-            return f"{a[0]:.0f},{a[1]:.0f},{a[2]:.0f} {p[0]:.0f},{p[1]:.0f},{mid:.0f} {inner[0]:.0f},{inner[1]:.0f}"
+            return f"{a[0]:.0f},{a[1]:.0f},{a[2]:.0f} {x:.0f},{y:.0f},{z:.0f} {inner[0]:.0f},{inner[1]:.0f}"
     raise SystemExit(f"no door ending {tail} in {spaces}/exterior")
 
 

@@ -83,8 +83,8 @@ row is added, by `faults propose` on the evidence it prints: `regression` (a cha
 made it: the commit, and the row that commit cured), `missed` (there at the previous walk too), or `new-scope` (an
 owner ruling since); the row is added with `--origin` and `--origin-evidence`, and a person overrules it with `faults
 origin`. A cure that did not hold is not a new row: it is the old row reopened. Before a walk, its record holds the
-build it sees (`faults walk <day> --stills A-B --plugin-hash H --tree-hash T`: the plugin hash on the play machine
-and the tree's commit); a walk that saw another build has its judgements voided (`faults void-walk <day> --build
+build it sees (`faults walk <day>-<place>-<label> --stills A-B --plugin-hash H --tree-hash T`: one record a walk,
+its id unique and changed only with `--amend`; the plugin hash on the play machine and the tree's commit); a walk that saw another build has its judgements voided (`faults void-walk <day> --build
 <commit> --why`), which keeps the judgements of cures in that build and flags its new rows for a retake.
 
 The rows go to the place's agent ordered by how soon a player meets them: the way in first, then the fronts on the

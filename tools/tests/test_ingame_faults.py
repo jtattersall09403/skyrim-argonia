@@ -179,3 +179,28 @@ def test_churn_counts_only_proven_walks(env):
     last = c["places"]["town"][-1]
     assert last["cures"] == 1 and last["seen"] == 1 and last["verdict"] == "progressing" and c["total"]["verdict"] == "progressing"
     assert "town" in FO.churn_text(c)
+
+
+def test_a_walk_id_is_unique_and_names_its_place(env):
+    import pytest
+    places, stills = env
+    with pytest.raises(SystemExit):
+        F.walk("2026-12-04", "1-2", places=places)                       # a bare day is refused
+    w = F.walk("2026-12-04-town-wildlife", "957-971", "p", "t", places=places)
+    assert w["stills"] == "957-971"
+    with pytest.raises(SystemExit):
+        F.walk("2026-12-04-town-wildlife", "1-2", places=places)         # never overwritten in silence
+    assert F.walk("2026-12-04-town-wildlife", "957-972", places=places, amend=True)["plugin_hash"] == "p"
+    F.walk("2026-12-04-other-look", "1-2", "q", "u", places=places)
+    ws = F.walks(places)
+    assert len(ws) == 2 and [w["walk"] for w in F.of_day(ws, "2026-12-04", "town")] == ["2026-12-04-town-wildlife"]
+
+
+def test_churn_finds_a_rounds_walk_by_day_and_place(env):
+    places, stills = env
+    F.add("town", 1, "a", places=places, stills=stills, **O)
+    other = [{"walk": "2026-12-04-elsewhere-x", "plugin_hash": "p", "tree_hash": "t"}]
+    assert FO.churn(places, ["town"], other)["places"]["town"][-1]["verdict"] == "build not proven"
+    day = F.read("town", places)[0]["spot"]["session"]
+    mine = [{"walk": f"{day}-town-x", "plugin_hash": "p", "tree_hash": "t"}]
+    assert FO.churn(places, ["town"], mine)["places"]["town"][-1]["proven"]
