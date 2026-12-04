@@ -313,7 +313,11 @@ def test_a_live_sessions_scratch_is_never_removed(tmp_path):
 
 def test_session_procs_reads_this_process_tree(monkeypatch):
     sid = "test-session-of-tidy"
-    p = subprocess.Popen(["sleep", "30"], env={**os.environ, "CLAUDE_CODE_SESSION_ID": sid})
+    # the child says it is ready only once it runs with its own environment: a process read between its fork and
+    # its exec still shows its parent's
+    p = subprocess.Popen(["sh", "-c", "echo ready; exec sleep 30"], env={**os.environ, "CLAUDE_CODE_SESSION_ID": sid},
+                         stdout=subprocess.PIPE, text=True)
+    assert p.stdout.readline().strip() == "ready"
     try:
         assert sid in tidy.session_procs()
         assert tidy.session_live(sid, time.time(), tidy.session_procs(), projects=Path("/nonexistent"))
