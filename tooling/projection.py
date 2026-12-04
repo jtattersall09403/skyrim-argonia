@@ -84,6 +84,17 @@ def load_faults(places: Path, void: list[tuple[int, int]] | None = None) -> list
     return rows
 
 
+def churn_faults(repo: Path) -> list[dict] | None:
+    """The ledgers as `faults churn --json` reports them (only walks whose build was proven), once that verb is on
+    main; None until then, and the raw ledgers with the void ranges are read instead. To wire it: map each churn row
+    to {"place", "events": [(epoch, state), ...]} as load_faults does, and return the list."""
+    probe = subprocess.run(["python3", "-m", "tools.ingame.faults", "churn", "--help"], cwd=repo,
+                           capture_output=True, text=True)
+    if probe.returncode != 0 or "--json" not in probe.stdout:
+        return None
+    return None                                         # the verb exists: map its rows here (see the docstring)
+
+
 def load_worklog(places: Path) -> dict[str, list[tuple[float, float]]]:
     out = {}
     for f in sorted(places.glob("*/timelog.jsonl")):
@@ -480,12 +491,12 @@ def read_history(p: Path) -> list[dict]:
 
 def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Path = STILLS) -> dict:
     places = repo / "newworld" / "places"
-    faults, worklog = load_faults(places), load_worklog(places)
+    faults, worklog = (churn_faults(repo) or load_faults(places)), load_worklog(places)
     items, jobs, stills = load_items(repo), load_jobs(jobs_dir), load_stills(stills_dir)
     cur = bottom_up(now, faults, worklog, items, jobs, stills)
     if cur is None:
         raise SystemExit("projection: no fault has been cured yet, so no cost per fault is measured")
-    hist = [h for h in read_history(repo / "docs" / "projection-history.jsonl") if ts(h["at"]) < now - 60]
+    hist = [h for h in read_history(repo / "docs" / "projection-history.jsonl") if ts(h["at"]) < now - (1800 if "calibrated" in h else 60)]
     made = [{"at": ts(h["at"]), "central": h["central"], "low": h["low"],
              "high": h["high"], "kind": h.get("kind", "made"), "weight": 0.5 if h.get("kind") == "guess" else 1.0}
             for h in hist]
