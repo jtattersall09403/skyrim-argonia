@@ -1,0 +1,1459 @@
+{
+ "save_id": "agent-20261204T002721",
+ "place_id": "jal-veesa",
+ "name": "walk 1 groups 4 and 7: the Hist's sap pool's dish dug to its full size, its nests on the new bank; a fern out of the deck gone; an erut tree's crown off the rope bridge",
+ "at": "2026-12-04T00:27:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.JEXFYA00J8VEY7Y3SE8FAJ7A4S",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.JEXFYA00J8VEY7Y3SE8FAJ7A4S",
+    "base": "Skyrim.esm:0B8A6F",
+    "kind": "tree",
+    "pos": [
+     -83422.78,
+     174778.66,
+     1175.19
+    ],
+    "rot": [
+     0,
+     0,
+     4.78319
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:193A82",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b03"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002425",
+     "pos": [
+      -73582.4,
+      166274.8,
+      391.5
+     ],
+     "by": "agent",
+     "why": "a world erut tree whose red crown filled the rope bridge east of the guest house's walk (walk 1 F015, still 554)",
+     "ref": "ArgoniaNewWorld.esm:427F57"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.K3YKBK9GS8SHMRE4D1GAZMDSBQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82921.1,
+     174122.0,
+     791.57
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82921.1,
+     173942.0,
+     791.57
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002425",
+     "pos": [
+      -73582.4,
+      166274.8,
+      391.5
+     ],
+     "by": "agent",
+     "why": "a world erut tree whose red crown filled the rope bridge east of the guest house's walk (walk 1 F015, still 554)",
+     "ref": "ArgoniaNewWorld.esm:427F57"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    42
+   ],
+   "verts": [
+    [
+     12,
+     18,
+     43.0,
+     42.8
+    ],
+    [
+     13,
+     16,
+     57.1,
+     43.1
+    ],
+    [
+     13,
+     17,
+     46.3,
+     7.6
+    ],
+    [
+     13,
+     18,
+     37.2,
+     -2.3
+    ],
+    [
+     13,
+     19,
+     39.0,
+     8.0
+    ],
+    [
+     13,
+     20,
+     27.1,
+     22.0
+    ],
+    [
+     14,
+     15,
+     58.3,
+     46.8
+    ],
+    [
+     14,
+     16,
+     47.6,
+     -6.0
+    ],
+    [
+     14,
+     17,
+     15.0,
+     -12.0
+    ],
+    [
+     14,
+     18,
+     4.5,
+     -12.0
+    ],
+    [
+     14,
+     19,
+     20.4,
+     -12.0
+    ],
+    [
+     14,
+     20,
+     26.9,
+     -4.7
+    ],
+    [
+     14,
+     21,
+     16.6,
+     14.8
+    ],
+    [
+     15,
+     15,
+     51.9,
+     16.1
+    ],
+    [
+     15,
+     16,
+     24.7,
+     -20.0
+    ],
+    [
+     15,
+     17,
+     -31.0,
+     -12.0
+    ],
+    [
+     15,
+     18,
+     -59.5,
+     -12.0
+    ],
+    [
+     15,
+     19,
+     -21.0,
+     -12.0
+    ],
+    [
+     15,
+     20,
+     21.4,
+     -12.0
+    ],
+    [
+     15,
+     21,
+     24.4,
+     12.0
+    ],
+    [
+     16,
+     15,
+     48.3,
+     9.8
+    ],
+    [
+     16,
+     16,
+     25.6,
+     -20.0
+    ],
+    [
+     16,
+     17,
+     -32.3,
+     -12.0
+    ],
+    [
+     16,
+     18,
+     -64.7,
+     -12.0
+    ],
+    [
+     16,
+     19,
+     -22.4,
+     -12.0
+    ],
+    [
+     16,
+     20,
+     29.8,
+     -12.0
+    ],
+    [
+     16,
+     21,
+     26.3,
+     10.9
+    ],
+    [
+     17,
+     15,
+     44.5,
+     25.6
+    ],
+    [
+     17,
+     16,
+     31.9,
+     -19.7
+    ],
+    [
+     17,
+     17,
+     1.7,
+     -20.0
+    ],
+    [
+     17,
+     18,
+     -10.9,
+     -20.0
+    ],
+    [
+     17,
+     19,
+     11.3,
+     -20.0
+    ],
+    [
+     17,
+     20,
+     21.4,
+     -18.1
+    ],
+    [
+     17,
+     21,
+     22.2,
+     15.1
+    ],
+    [
+     18,
+     16,
+     32.0,
+     6.4
+    ],
+    [
+     18,
+     17,
+     24.8,
+     -17.2
+    ],
+    [
+     18,
+     18,
+     22.1,
+     -19.8
+    ],
+    [
+     18,
+     19,
+     23.7,
+     -15.8
+    ],
+    [
+     18,
+     20,
+     19.2,
+     4.0
+    ],
+    [
+     19,
+     17,
+     16.3,
+     11.7
+    ],
+    [
+     19,
+     18,
+     17.4,
+     8.6
+    ],
+    [
+     19,
+     19,
+     18.5,
+     15.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the Hist's sap pool's dish dug to the pool's full size (about 8 m across): the ground stood over the sap but for a 4 m middle, so the town's Hist pool read as a puddle (walk 1 F004, the lead's read of still 0209)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK019PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87600.0,
+     174189.0,
+     513.672
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87459.7,
+     174284.9,
+     513.672
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK022PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87610.0,
+     174195.0,
+     522.7
+    ],
+    "rot": [
+     2.132,
+     -0.337,
+     5.972
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87469.7,
+     174290.9,
+     522.7
+    ],
+    "rot": [
+     2.132,
+     -0.337,
+     5.972
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK023PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87588.0,
+     174181.0,
+     522.7
+    ],
+    "rot": [
+     2.019,
+     -0.217,
+     1.24
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87447.7,
+     174276.9,
+     522.7
+    ],
+    "rot": [
+     2.019,
+     -0.217,
+     1.24
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK020PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88086.0,
+     174103.0,
+     524.898
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88251.5,
+     174141.9,
+     524.898
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK024PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88096.0,
+     174109.0,
+     533.9
+    ],
+    "rot": [
+     1.967,
+     -0.037,
+     5.232
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -88261.5,
+     174147.9,
+     533.9
+    ],
+    "rot": [
+     1.967,
+     -0.037,
+     5.232
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK025PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88074.0,
+     174095.0,
+     533.9
+    ],
+    "rot": [
+     1.954,
+     -0.398,
+     2.304
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -88239.5,
+     174133.9,
+     533.9
+    ],
+    "rot": [
+     1.954,
+     -0.398,
+     2.304
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK021PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87744.0,
+     173731.0,
+     517.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.97419
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87704.4,
+     173565.7,
+     517.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.97419
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK026PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87754.0,
+     173737.0,
+     526.2
+    ],
+    "rot": [
+     2.412,
+     0.14,
+     2.153
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87714.4,
+     173571.7,
+     526.2
+    ],
+    "rot": [
+     2.412,
+     0.14,
+     2.153
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK027PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87732.0,
+     173723.0,
+     526.2
+    ],
+    "rot": [
+     2.051,
+     0.083,
+     4.809
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87692.4,
+     173557.7,
+     526.2
+    ],
+    "rot": [
+     2.051,
+     0.083,
+     4.809
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK019PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87459.7,
+     174284.9,
+     513.672
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87459.7,
+     174284.9,
+     545.672
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 32.0
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK022PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87469.7,
+     174290.9,
+     522.7
+    ],
+    "rot": [
+     2.132,
+     -0.337,
+     5.972
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87469.7,
+     174290.9,
+     554.7
+    ],
+    "rot": [
+     2.132,
+     -0.337,
+     5.972
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK023PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87447.7,
+     174276.9,
+     522.7
+    ],
+    "rot": [
+     2.019,
+     -0.217,
+     1.24
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87447.7,
+     174276.9,
+     554.7
+    ],
+    "rot": [
+     2.019,
+     -0.217,
+     1.24
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK020PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88251.5,
+     174141.9,
+     524.898
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88251.5,
+     174141.9,
+     570.898
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 46.0
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK024PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88261.5,
+     174147.9,
+     533.9
+    ],
+    "rot": [
+     1.967,
+     -0.037,
+     5.232
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -88261.5,
+     174147.9,
+     579.9
+    ],
+    "rot": [
+     1.967,
+     -0.037,
+     5.232
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK025PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88239.5,
+     174133.9,
+     533.9
+    ],
+    "rot": [
+     1.954,
+     -0.398,
+     2.304
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -88239.5,
+     174133.9,
+     579.9
+    ],
+    "rot": [
+     1.954,
+     -0.398,
+     2.304
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK020PLACE"
+    }
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK021PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87704.4,
+     173565.7,
+     517.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.97419
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87704.4,
+     173565.7,
+     549.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.97419
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 32.0
+    }
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK026PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87714.4,
+     173571.7,
+     526.2
+    ],
+    "rot": [
+     2.412,
+     0.14,
+     2.153
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87714.4,
+     173571.7,
+     558.2
+    ],
+    "rot": [
+     2.412,
+     0.14,
+     2.153
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK027PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87692.4,
+     173557.7,
+     526.2
+    ],
+    "rot": [
+     2.051,
+     0.083,
+     4.809
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87692.4,
+     173557.7,
+     558.2
+    ],
+    "rot": [
+     2.051,
+     0.083,
+     4.809
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK019PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87459.7,
+     174284.9,
+     545.672
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 32.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87459.7,
+     174284.9,
+     530.672
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 17.0
+    }
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK022PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87469.7,
+     174290.9,
+     554.7
+    ],
+    "rot": [
+     2.132,
+     -0.337,
+     5.972
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87469.7,
+     174290.9,
+     539.7
+    ],
+    "rot": [
+     2.132,
+     -0.337,
+     5.972
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK023PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87447.7,
+     174276.9,
+     554.7
+    ],
+    "rot": [
+     2.019,
+     -0.217,
+     1.24
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87447.7,
+     174276.9,
+     539.7
+    ],
+    "rot": [
+     2.019,
+     -0.217,
+     1.24
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK019PLACE"
+    }
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK021PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87704.4,
+     173565.7,
+     549.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.97419
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 32.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87704.4,
+     173565.7,
+     534.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.97419
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "above",
+     "dz": 17.0
+    }
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK026PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87714.4,
+     173571.7,
+     558.2
+    ],
+    "rot": [
+     2.412,
+     0.14,
+     2.153
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87714.4,
+     173571.7,
+     543.2
+    ],
+    "rot": [
+     2.412,
+     0.14,
+     2.153
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-12-04T00:27:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK027PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87692.4,
+     173557.7,
+     558.2
+    ],
+    "rot": [
+     2.051,
+     0.083,
+     4.809
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "after": {
+    "pos": [
+     -87692.4,
+     173557.7,
+     543.2
+    ],
+    "rot": [
+     2.051,
+     0.083,
+     4.809
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.LOOK021PLACE"
+    }
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-12-04T00:27:21Z"
+  }
+ ]
+}

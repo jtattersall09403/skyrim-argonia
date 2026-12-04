@@ -1197,6 +1197,21 @@
     "id": "jal-veesa.LOOK038PLACE",
     "fault": "floats",
     "why": "a basket of fish on the fish-smoker's stall: the section across the stall (2026-11-22) shows it resting on the stall's counter at about 452, 50 over the ground; the stall's counter is not a box the probe reads"
+   },
+   {
+    "id": "jal-veesa.LOOK005PLACE",
+    "fault": "floats",
+    "why": "an egg in the Hist's sap pool, its lowest point at 476 under the sap's surface at 498 and its crown showing: held in the sap as the ruling hist-pool-of-sap-with-eggs asks, not in the air; on the pool bed it would sink from sight under opaque sap (walk 1, 2026-12-03)"
+   },
+   {
+    "id": "jal-veesa.LOOK012PLACE",
+    "fault": "floats",
+    "why": "an egg in the Hist's sap pool, its lowest point at 476 under the sap's surface at 498 and its crown showing: held in the sap as the ruling hist-pool-of-sap-with-eggs asks, not in the air; on the pool bed it would sink from sight under opaque sap (walk 1, 2026-12-03)"
+   },
+   {
+    "id": "jal-veesa.LOOK013PLACE",
+    "fault": "floats",
+    "why": "an egg in the Hist's sap pool, its lowest point at 476 under the sap's surface at 498 and its crown showing: held in the sap as the ruling hist-pool-of-sap-with-eggs asks, not in the air; on the pool bed it would sink from sight under opaque sap (walk 1, 2026-12-03)"
    }
   ],
   "ways_through_accepted": [
@@ -2105,7 +2120,10 @@
   "agent-20261203T234022",
   "agent-20261203T234342",
   "agent-20261203T234353",
-  "agent-20261203T234403"
+  "agent-20261203T234403",
+  "agent-20261203T235635",
+  "agent-20261204T002721",
+  "agent-20261204T002831"
  ],
  "wholesale": {
   "offset": 470.0,

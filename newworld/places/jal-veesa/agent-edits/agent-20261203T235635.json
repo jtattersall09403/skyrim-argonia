@@ -1,0 +1,223 @@
+{
+ "save_id": "agent-20261203T235635",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 7: a mud bank under the north walkway's stilts, which stopped 1 to 3 m over the slope",
+ "at": "2026-12-03T23:56:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     25,
+     19,
+     250.1,
+     292.9
+    ],
+    [
+     25,
+     20,
+     248.3,
+     251.4
+    ],
+    [
+     26,
+     18,
+     126.5,
+     153.5
+    ],
+    [
+     26,
+     19,
+     145.5,
+     296.0
+    ],
+    [
+     26,
+     20,
+     191.4,
+     295.7
+    ],
+    [
+     27,
+     19,
+     76.5,
+     172.0
+    ]
+   ],
+   "call": "fault",
+   "note": "a mud bank under the north walkway's stilts, which stopped 1 to 3 m over the slope (walk 1 F010): the posts now stand sunk in it",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T23:56:35Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     25,
+     17,
+     245.2,
+     263.7
+    ],
+    [
+     25,
+     18,
+     243.3,
+     283.0
+    ],
+    [
+     26,
+     17,
+     116.0,
+     296.0
+    ],
+    [
+     26,
+     18,
+     153.5,
+     296.0
+    ],
+    [
+     27,
+     17,
+     35.4,
+     54.4
+    ],
+    [
+     27,
+     18,
+     46.3,
+     122.3
+    ]
+   ],
+   "call": "fault",
+   "note": "a mud bank under the north walkway's stilts, which stopped 1 to 3 m over the slope (walk 1 F010): the posts now stand sunk in it",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T23:56:35Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     25,
+     16,
+     191.6,
+     278.5
+    ],
+    [
+     26,
+     15,
+     80.5,
+     187.1
+    ],
+    [
+     26,
+     16,
+     109.5,
+     296.0
+    ],
+    [
+     27,
+     16,
+     39.5,
+     166.4
+    ]
+   ],
+   "call": "fault",
+   "note": "a mud bank under the north walkway's stilts, which stopped 1 to 3 m over the slope (walk 1 F010): the posts now stand sunk in it",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T23:56:35Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     25,
+     14,
+     196.0,
+     242.0
+    ],
+    [
+     25,
+     15,
+     196.6,
+     242.3
+    ],
+    [
+     26,
+     14,
+     74.8,
+     296.0
+    ],
+    [
+     26,
+     15,
+     187.1,
+     296.0
+    ],
+    [
+     27,
+     14,
+     22.8,
+     75.5
+    ],
+    [
+     27,
+     15,
+     34.6,
+     83.5
+    ]
+   ],
+   "call": "fault",
+   "note": "a mud bank under the north walkway's stilts, which stopped 1 to 3 m over the slope (walk 1 F010): the posts now stand sunk in it",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T23:56:35Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     26,
+     15,
+     296.0,
+     314.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the bank under the north walkway's west post (walk 1 F010)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T23:56:35Z"
+  }
+ ]
+}
