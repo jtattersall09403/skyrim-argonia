@@ -1,3 +1,4 @@
+import json
 import math
 
 from tools.ingame import aerial as A
@@ -64,3 +65,25 @@ def test_dry_run_turns_collision_back_on_and_shows_the_hud(capsys):
     n = sum("|tm" in ln or ln.endswith("-Console tm") for ln in out)
     assert n >= 2 and n % 2 == 0     # each hide put back
     assert any("aerial-jal-veesa -Console fw" in ln and "-Wait" in ln for ln in out)
+
+
+def test_the_guess_rises_over_a_tree_in_the_line_of_sight():
+    refs = [_b(0, 0), _b(300, 0), _b(0, 300)]
+    v = A.views(refs, None, "s")[0]
+    f, m = v["feet"], v["mid"]
+    tree = {"pos": [m[0], (f[1] + m[1]) / 2, m[2]], "kind": "tree", "scale": 1.0}
+    w = A.clear_of_trees(v, refs + [tree])
+    eye_z = w["feet"][2] + A.EYE
+    assert w["feet"][:2] == f[:2] and eye_z / 2 + m[2] / 2 >= m[2] + A.TREE_H     # over the tree half way along
+    assert A.clear_of_trees(v, refs) == v or A.clear_of_trees(v, refs)["feet"] == f      # no tree: unmoved
+
+
+def test_a_pose_is_taken_as_given_and_kept_for_later(tmp_path):
+    v = A.pose_view("100,200,3000,45,35")
+    assert v["feet"] == [100.0, 200.0, 3000.0 - A.EYE] and v["heading"] == 45 and A.as_pose(v) == [100.0, 200.0, 3000.0, 45, 35]
+    path = tmp_path / "aerials.json"
+    path.write_text('{"helstrom": {"sha256": "x"}}')
+    A.save_pose("helstrom-2", A.as_pose(v), path)
+    A.save_pose("helstrom", [1, 2, 3, 4, 5], path)
+    assert A.saved_poses(path) == {"helstrom-2": [100.0, 200.0, 3000.0, 45, 35], "helstrom": [1, 2, 3, 4, 5]}
+    assert json.loads(path.read_text())["helstrom"]["sha256"] == "x"

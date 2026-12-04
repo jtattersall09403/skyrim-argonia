@@ -284,7 +284,7 @@ def approve(place: str, note: str, root: Path = ROOT, aerial_dir: Path = AERIAL_
     cand.replace(dst)
     meta.unlink(missing_ok=True)
     rec = aerials(root)
-    rec[place] = {"sha256": _sha(dst), "from": side, "made": datetime.datetime.now(datetime.timezone.utc).strftime(
+    rec[place] = {**({"pose": rec[place]["pose"]} if rec.get(place, {}).get("pose") else {}), "sha256": _sha(dst), "from": side, "made": datetime.datetime.now(datetime.timezone.utc).strftime(
         "%Y-%m-%dT%H:%M:%SZ"), "read": note, "kind": "in game", "still": m.get("still"), **({"fault": fault} if fault else {})}
     p = root / AERIALS
     p.parent.mkdir(parents=True, exist_ok=True)
