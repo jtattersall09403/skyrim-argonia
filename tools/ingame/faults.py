@@ -8,6 +8,9 @@
     python3 -m tools.ingame.faults state <place> <id> reopen --still N --what "..."
 python3 -m tools.ingame.faults reopen <place> <id> --ruling "<the owner's or the lead's words>"   (no still)
     python3 -m tools.ingame.faults state <place> <id> not-a-fault --why "..."
+    python3 -m tools.ingame.faults stand <place> --what "..." --owner-item 118.28 --note "<the cure that landed>"
+                                     --at x,y[,z]@heading[,pitch][,hour] --at ...   (a cure of an owner item with no still yet:
+                                     a cured row whose stands are planned, each a retake spot; z read from the ground)
     python3 -m tools.ingame.faults retakes <place> [--sh FILE]                   (every cured row's spot, as hand.sh calls)
     python3 -m tools.ingame.faults tally [<place>]
     python3 -m tools.ingame.faults propose <place> [<id>...] [--set]             (the origin the evidence gives, printed)
@@ -494,6 +497,54 @@ def order(rows: list[dict]) -> list[dict]:
     return out
 
 
+WORLDSPACE = "ArgoniaBlackMarsh 0A000800"   # the new world's worldspace, as a still's sidecar names it
+
+
+def parse_at(text: str, ground=None) -> dict:
+    """A planned stand `x,y[,z]@heading[,pitch][,hour]` as a spot: z from `ground(x, y)` when left out (the retake
+    drops the player from OVER above it), pitch 0, hour 12 (a look at midday) unless given."""
+    where, _, look = text.partition("@")
+    xyz = [float(v) for v in where.split(",")]
+    hpl = [float(v) for v in look.split(",")] if look else []
+    if len(xyz) not in (2, 3) or not 1 <= len(hpl) <= 3:
+        raise SystemExit(f"faults: a stand is x,y[,z]@heading[,pitch][,hour], not {text!r}")
+    if len(xyz) == 2:
+        if ground is None:
+            raise SystemExit(f"faults: {text!r} has no z and no ground was given")
+        xyz.append(float(ground(xyz[0], xyz[1])))
+    return {"pos": xyz, "heading": hpl[0] % 360, "pitch": hpl[1] if len(hpl) > 1 else 0.0,
+            "hour": hpl[2] if len(hpl) > 2 else 12.0, "cell": None, "worldspace": WORLDSPACE, "planned": True}
+
+
+def place_ground(place: str):
+    """The studio's ground of the place (with its own land patch), as a height at x, y."""
+    from tools.places.look.scene import Scene
+    sc: list = []
+
+    def height(x: float, y: float) -> float:
+        if not sc:
+            sc.append(Scene(place, [], space="exterior"))
+        return sc[0].ground.height(x, y)
+    return height
+
+
+def stand(place: str, what: str, item: str, note: str, ats: list[str], places: Path = PLACES, ground=None) -> dict:
+    """A cure of an owner item that no walk still showed yet: a row cured at once, its stands the planned retake spots
+    (the first the row's own spot, the rest its `also`), so `retakes` takes them all and `state ... seen --still N`
+    judges them as any row."""
+    if not ats or not note or not item:
+        raise SystemExit("faults: stand needs --owner-item, --note and at least one --at")
+    rows = read(place, places)
+    spots = [parse_at(a, ground) for a in ats]
+    row = {"id": f"F{len(rows) + 1:03d}", "state": "cured", "what": what, "still": None, "name": None, "tile": None,
+           "spot": spots[0], "also": [{"still": None, "name": None, "spot": sp} for sp in spots[1:]], "owner_item": item,
+           "check": None, "origin": {"kind": "missed", "evidence": f"owner item {item}: the owner saw it in the game", "by": "stand",
+                                      "at": today()},
+           "log": [{"at": today(), "state": "cured", "note": note}]}
+    write(place, rows + [row], places)
+    return row
+
+
 def retakes(place: str, places: Path = PLACES) -> list[str]:
     """Every cured row's spot as the hand.sh calls that stand there and take one still: outside in walking order;
     then each room by its cell (a coc to it once), its spots in walking order."""
@@ -514,7 +565,8 @@ def retakes(place: str, places: Path = PLACES) -> list[str]:
     def shot(r: dict) -> str:
         s = r["spot"]
         x, y, z = s["pos"]
-        cmd = f"pos={x:.1f},{y:.1f},{z + OVER:.1f}|drop=1|angle={s['pitch']},{s['heading']}|view=first|hour=12"   # at midday, as a look is taken
+        hour = s.get("hour", 12) if s.get("planned") else 12   # at midday, as a look is taken, or a planned stand's hour
+        cmd = f"pos={x:.1f},{y:.1f},{z + OVER:.1f}|drop=1|angle={s['pitch']},{s['heading']}|view=first|hour={hour:g}"
         return f"tools/ingame/hand.sh retake-{place}-{r['id']} -Cmd '{cmd}' -Wait   # {r['what'][:60]}"
     for r in order(out_rows):
         lines.append(shot(r))
@@ -562,7 +614,10 @@ def main(argv: list[str]) -> int:
     s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
     ro = sub.add_parser("reopen", help="open a row again on a ruling, with no still")
     ro.add_argument("place"); ro.add_argument("id"); ro.add_argument("--ruling", required=True)
-    r = sub.add_parser("retakes")
+    st = sub.add_parser("stand", help="a cured row for an owner item, its stands planned (no still yet)")
+    st.add_argument("place"); st.add_argument("--what", required=True); st.add_argument("--owner-item", required=True)
+    st.add_argument("--note", required=True, help="the cure that landed"); st.add_argument("--at", action="append", required=True)
+    r = sub.add_parser("retakes", aliases=["retake"])
     r.add_argument("place"); r.add_argument("--sh", help="also write the calls to this file, to run with bash")
     t = sub.add_parser("tally")
     t.add_argument("place", nargs="?")
@@ -591,7 +646,10 @@ def main(argv: list[str]) -> int:
     elif o.verb == "reopen":
         row = reopen_by_ruling(o.place, o.id, o.ruling)
         print(f"{row['id']} {row['state']}")
-    elif o.verb == "retakes":
+    elif o.verb == "stand":
+        row = stand(o.place, o.what, o.owner_item, o.note, o.at, ground=place_ground(o.place))
+        print(f"{row['id']} cured, {1 + len(row['also'])} stands")
+    elif o.verb in ("retakes", "retake"):
         lines = retakes(o.place)
         text = "\n".join(lines)
         if o.sh:

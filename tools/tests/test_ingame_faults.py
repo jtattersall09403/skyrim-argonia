@@ -341,3 +341,18 @@ def test_a_change_sets_aside_only_the_stills_near_it(tmp_path):
     (d / "place.json").write_text(json.dumps({"agent_edits": ["a", "b"], "name": "a new name"}))
     git("add", "."), git("commit", "-qm", "the record itself")
     assert not F.stands(c, "town", {"pos": [50000.0, 100.0, 0.0], "worldspace": ws}, repo=tmp_path)
+
+
+def test_a_stand_row_for_an_owner_item_is_cured_and_retaken_from_every_planned_stand_at_its_hour(tmp_path):
+    places = tmp_path / "places"
+    (places / "p").mkdir(parents=True)
+    row = F.stand("p", "the cage sunk", "118.28", "cage seated, door hung",
+                  ["100,200,50@270", "300,400@0,5", "500,600,10@90,0,21"], places, ground=lambda x, y: 7.0)
+    assert row["state"] == "cured" and row["spot"]["pos"] == [100.0, 200.0, 50.0] and len(row["also"]) == 2
+    assert row["also"][0]["spot"]["pos"][2] == 7.0          # z from the ground where it is left out
+    lines = F.retakes("p", places)
+    assert len(lines) == 3
+    assert any("hour=21" in ln and "angle=0.0,90.0" in ln for ln in lines)
+    assert sum("hour=12" in ln for ln in lines) == 2
+    with pytest.raises(SystemExit):
+        F.parse_at("1,2,3")                                  # no heading

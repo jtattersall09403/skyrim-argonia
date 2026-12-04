@@ -115,7 +115,11 @@ state ... seen` and `... reopen`, and by `faults walk`: take it again on the cur
 The rows go to the place's agent ordered by how soon a player meets them: the way in first, then the fronts on the
 main street, then each door, then each room. The agent mends each at its cause, by the skill that owns it
 (`place-check`, A failure). Its cure is checked by standing at each of the row's stands again (`faults retakes` gives a call for the first stand and one
-for each further stand), never by walking the place again; a cure is seen only when no angle shows the fault.
+for each further stand), never by walking the place again; a cure is seen only when no angle shows the fault. A
+fault the owner saw that has no walk still gets its row when its cure lands, with planned stands
+(`faults stand <place> --owner-item N.K --note "<the cure>" --at x,y[,z]@heading[,pitch][,hour] ...`, two or more
+directions, each tried in the studio at eye height first, a deck's z its floor, a scene's stand at the scene's hour),
+so the one retake round after the deploy takes it with the rest.
 
 After each round, `faults churn` says per place whether the cures are making progress: progressing, churning (it
 opens as many as it closes) or circling (its own cures make its faults). A place churning or circling gets no more
