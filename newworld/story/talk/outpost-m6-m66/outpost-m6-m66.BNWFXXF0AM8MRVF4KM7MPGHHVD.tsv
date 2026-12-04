@@ -1,12 +1,11 @@
 talk.greet-stranger	Stop where you are. I am Hulzeeth, and I watch this weir by night. I count every stranger who comes up the creek, and I am counting you now.
 talk.greet-friend	I know your face now, and you are no stranger here. Speak, and I will listen. It is good that you came back.
 talk.self	I am Hulzeeth, a weir-warden. My people are the Veesa-Teeleel, out of Jal-Veesa.
-talk.self	I lead the wardens on watch. I am the head of my household, and my son Tsa-tah shares it.
+talk.self	I lead the wardens on watch, and I am the head of my household.
 talk.place	This is Teel-Fen Weir. Our dark tents stand on cypress platforms about the young Hist, which sprang from a root of Jal-Veesa's tree.
 talk.place	A reed hide stands by a lone dead tree at the edge of a pool. You will find it west of the weir, over a low rise.
 talk.place	The weirs here belong to the Sedge-Wardens. We are the Veesa-Teeleel, and we keep the traps for Jal-Veesa.
-talk.place	Ask the others about the place. Heem-Jasa for the Hist, Tsa-tah for our living, Vasha-Ree for the dangers, Paa-shei for the rest.
+talk.place	Ask Heem-Jasa about the Hist, and ask Paa-shei about our living and the rest. I can tell you of the dangers myself.
 talk.work	The night watch is mine. The creek is quiet then, and I like it so.
-talk.work	The day belongs to Vasha-Ree's watch. Tsa-tah works the traps.
-talk.directions	Heem-Jasa minds the young Hist, deals in fungus and remedies, and teaches alchemy. My son is at the weir with his eel traps.
-talk.directions	Vasha-Ree keeps the traps by day, and Paa-shei is at the cooking pot beside the drying rack.
+talk.directions	Heem-Jasa minds the young Hist, deals in fungus and remedies, and teaches alchemy.
+talk.directions	Paa-shei is at the cooking pot beside the drying rack.

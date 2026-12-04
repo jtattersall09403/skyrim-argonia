@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T123500",
+ "place_id": "outpost-m6-m66",
+ "name": "bench 1 F001: the burner's fire at full size and seated on the burner's bed, so its flame shows",
+ "at": "2026-12-04T12:35:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF26FIRE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76267.4,
+     142534.7,
+     103.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.783
+    ],
+    "scale": 0.51,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76267.4,
+     142534.7,
+     103.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.783
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T12:35:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF26FIRE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76267.4,
+     142534.7,
+     103.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.783
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76267.4,
+     142534.7,
+     108.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.783
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T12:35:00Z"
+  }
+ ]
+}

@@ -42,3 +42,7 @@ beside it). The family fire TF26: a crouch, warm hands, three seats; Paa-shei's 
 deck. Life R33 0 faults. The last built check had no parity finding (TF89 needs no acceptance).
 
 ## Walk 1 (2026-12-04): bare painted (28 rows), wardens' banner plumb (skinned banners hang at no tilt), cook stand on the burner with pot over the flame (F001); deck grass cured by bare (F002); sap pool green slab is art (F003, nw-art); F004 retake. Retake 672-685.
+
+## Benches (2026-12-04)
+- bench1 (plugin ca88f226, tree de3ebd0dc): F001, F002, F004 seen; F003, F005, F006 not-a-fault; F007 (the young Hist's root plate) cured by sinking the Hist 20 units, to be seen at the next bench; a mock turtle attacked in the country (the wildlife lane's).
+- Next: draft check PASS; bench when the machine is free after Jal-Veesa and Karsh-Naal; land on the lead's word, drop from the owed list.

@@ -10,11 +10,6 @@
    "name": null
   },
   {
-   "id": "outpost-m6-m66.household.exterior-b",
-   "home_space": "exterior",
-   "name": null
-  },
-  {
    "id": "outpost-m6-m66.household.exterior-f",
    "home_space": "exterior",
    "name": null
@@ -75,7 +70,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He watches the traps by night for the Sedge-Wardens of Jal-Veesa and counts every stranger who comes up the creek past the weir. His son Tsa-tah keeps the traps by day so that his father can sleep.",
+     "text": "He watches the traps by night for the Sedge-Wardens of Jal-Veesa and counts every stranger who comes up the creek past the weir.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m6-m66/people",
@@ -84,95 +79,7 @@
      ]
     }
    ],
-   "relations": [
-    {
-     "to": "outpost-m6-m66.1E488HDG6T5QBFE131SAZPE7BH",
-     "kind": "parent-of"
-    }
-   ],
-   "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
-  },
-  {
-   "id": "outpost-m6-m66.1E488HDG6T5QBFE131SAZPE7BH",
-   "name": "Tsa-tah",
-   "sex": "male",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "outpost-m6-m66.household.exterior",
-    "role": "grown child"
-   },
-   "role": "resident",
-   "trade": "eel-trapper at the weir",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "He sets and lifts the eel traps along the weir, standing on the log boom with his feet wide. He learned the work from his father Hulzeeth.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_give:outpost-m6-m66/0",
-      "place_note:outpost-m6-m66/dangers"
-     ]
-    },
-    {
-     "aspect": "news",
-     "text": "His father sleeps by day so that he can count strangers by night.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:outpost-m6-m66/conflict"
-     ]
-    }
-   ],
    "relations": [],
-   "age_band_why": "a grown child of the household",
-   "age_band": "young"
-  },
-  {
-   "id": "outpost-m6-m66.VH5KST5J9YZKCX5FDTFKQCG8CS",
-   "name": "Vasha-Ree",
-   "sex": "female",
-   "race": "ArgonianRace",
-   "culture_id": "jade",
-   "household": {
-    "id": "outpost-m6-m66.household.exterior-b",
-    "role": "head"
-   },
-   "role": "guard",
-   "trade": "weir-warden of the levy, day watch; works the eel traps and loads the catch",
-   "wealth": "W2",
-   "level": null,
-   "status": "alive",
-   "tier": "AGENT_INVENTED",
-   "notes": [
-    {
-     "aspect": "backstory",
-     "text": "She works the eel traps by day and loads the catch for Urvyn Farm. She clears the drift off the log boom with a pole.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:outpost-m6-m66/economy",
-      "place_note:outpost-m6-m66/dangers"
-     ]
-    },
-    {
-     "aspect": "news",
-     "text": "The catch goes to Urvyn Farm, and from there by cart to market.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:outpost-m6-m66/conflict"
-     ]
-    }
-   ],
-   "relations": [
-    {
-     "to": "outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82",
-     "kind": "parent-of"
-    }
-   ],
    "age_band_why": "a parent of a grown child",
    "age_band": "grown"
   },
@@ -183,8 +90,8 @@
    "race": "ArgonianRace",
    "culture_id": "jade",
    "household": {
-    "id": "outpost-m6-m66.household.exterior-b",
-    "role": "grown child"
+    "id": "outpost-m6-m66.household.exterior",
+    "role": "kin"
    },
    "role": "resident",
    "trade": "cook at the pot by the drying rack",

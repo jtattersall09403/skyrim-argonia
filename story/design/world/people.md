@@ -1,6 +1,6 @@
 # Who the new world already names
 
-The person table holds 152 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
+The person table holds 150 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
 
 ## Ashgate Landing (Barsaebica)
 
@@ -178,10 +178,8 @@ The person table holds 152 people. They are the people of the drafted places, gi
 
 | Name | Who | Household | Trade | Means | What the data says of them |
 |---|---|---|---|---|---|
-| Hulzeeth | male Argonian, guard | Hulzeeth's (head) | weir-warden of the levy, night watch; leads the wardens on watch | Poor | He watches the traps by night for the Sedge-Wardens of Jal-Veesa and counts every stranger who comes up the creek past the weir. His son Tsa-tah keeps the traps by day so that his father can sleep. | <!-- person:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD -->
-| Tsa-tah | male Argonian, resident | Hulzeeth's (grown child) | eel-trapper at the weir | Poor | He sets and lifts the eel traps along the weir, standing on the log boom with his feet wide. He learned the work from his father Hulzeeth. His father sleeps by day so that he can count strangers by night. | <!-- person:outpost-m6-m66.1E488HDG6T5QBFE131SAZPE7BH -->
-| Vasha-Ree | female Argonian, guard | Vasha-Ree's (head) | weir-warden of the levy, day watch; works the eel traps and loads the catch | Poor | She works the eel traps by day and loads the catch for Urvyn Farm. She clears the drift off the log boom with a pole. The catch goes to Urvyn Farm, and from there by cart to market. | <!-- person:outpost-m6-m66.VH5KST5J9YZKCX5FDTFKQCG8CS -->
-| Paa-shei | female Argonian, resident | Vasha-Ree's (grown child) | cook at the pot by the drying rack | Poor | She cooks the day's eels and gar in the pot by the drying rack for everyone on the platform. She puts the heads aside for the young Hist's pool. Heem-Jasa eats only what is carried to her at the tree, and has done since the scar closed. Paa-shei cooks for the camp and takes Heem-Jasa her food at the tree, because the minder will not leave it. | <!-- person:outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82 -->
+| Hulzeeth | male Argonian, guard | Hulzeeth's (head) | weir-warden of the levy, night watch; leads the wardens on watch | Poor | He watches the traps by night for the Sedge-Wardens of Jal-Veesa and counts every stranger who comes up the creek past the weir. | <!-- person:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD -->
+| Paa-shei | female Argonian, resident | Hulzeeth's (kin) | cook at the pot by the drying rack | Poor | She cooks the day's eels and gar in the pot by the drying rack for everyone on the platform. She puts the heads aside for the young Hist's pool. Heem-Jasa eats only what is carried to her at the tree, and has done since the scar closed. Paa-shei cooks for the camp and takes Heem-Jasa her food at the tree, because the minder will not leave it. | <!-- person:outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82 -->
 | Heem-Jasa | female Argonian, apothecary | Heem-Jasa's (head) | minder of the young Hist; sells swamp fungus and remedies; teaches alchemy | Poor | She has tended the weir's young Hist since it first broke from the roots of Jal-Veesa's tree, turns the wardens' clutch in its sap pool each morning, and sells remedies made from the fungus on its roots, but never its sap. She speaks bluntly to strangers and has not slept well since its scar closed over the grey paste. | <!-- person:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V -->
 
 ## Names the place notes give

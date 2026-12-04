@@ -194,8 +194,6 @@ def measure(place_id: str, rec: dict | None = None, places: Path = PLACES, quest
 OWED = {
     "helstrom": (113, 108, "2026-12-04"),
     "jal-veesa": (22, 13, "2026-12-04"),
-    "outpost-m13-m65": (8, 4, "2026-12-04"),
-    "outpost-m6-m66": (5, 3, "2026-12-04"),
     "tribal-camp-m2-m68": (12, 6, "2026-12-04"),
 }
 
