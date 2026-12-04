@@ -8,6 +8,10 @@ lays the painted weight over the world's and stands every quadrant the paint rea
 (build.plan_paths, groundtex.choose_base), and the studio grows no grass where grassless paint leads
 (paint_rule.js `bareCover`).
 
+A road's way in (approaches.json, kind road) is painted too, in the world road's own track texture: from its
+threshold to the nearest street at the road's width (the line the clearance keeps clear), so the road the world
+paints up to the place reads on to the streets with no grass grown over it.
+
 A piece's footprint is its mesh's real triangles in its pose, projected to the ground, never its box: only the
 triangles that stand lower over the ground than the tallest grass the place's land grows (TALL, measured from each
 land texture's grass models and their height range) can have grass through them. A deck, floor or stair none of
@@ -241,6 +245,40 @@ def plan(st, log=print) -> dict:
     return {"tall": tall, "pieces": out, "left": left}
 
 
+def road_texture(st, x: float, y: float) -> str:
+    """The world road's own track texture at a point: the first track of the ground province's road set there."""
+    from tools.places import build
+    bare = grassless(st.grd)
+    by_edid = {e.lower(): k for k, e in bare.items()}
+    for mid in build.path_road_set(float(x), float(y))[:2]:
+        k = by_edid.get((build.WORLD_LTEX_PREFIX + mid).lower())
+        if k:
+            return k
+    raise ValueError(f"no grassless road texture of the road set at {x:.0f},{y:.0f}")
+
+
+def road_ways_in(st) -> dict:
+    """Each road way of approaches.json inside the place: from its threshold to the nearest street (the line the
+    clearance keeps clear, stages.road_ways, without its route outside), at the road's width, as bare-ground pieces
+    painted in the world road's own texture. {"way.<id>": {kind: road, edid, texture, V, x0, y0, rings}}."""
+    from tools.places.draft.stages import ROAD_WIDTH, road_ways
+    out = {}
+    for w in road_ways(st):
+        a, b = np.asarray(w["points"][-2], float), np.asarray(w["points"][-1], float)
+        d = b - a
+        L = float(np.linalg.norm(d))
+        if L < 1.0:
+            continue
+        n = np.array([-d[1], d[0]]) / L * (ROAD_WIDTH / 2)
+        q = [a + n, b + n, b - n, a - n]
+        T = np.array([[[*q[0], 0], [*q[1], 0], [*q[2], 0]], [[*q[0], 0], [*q[2], 0], [*q[3], 0]]], float)
+        V, x0, y0 = lattice(T)
+        wid = w["id"].rsplit(".way.", 1)[-1]
+        out[f"way.{wid}"] = {"kind": "road", "edid": wid, "texture": road_texture(st, *a), "V": V, "x0": x0, "y0": y0,
+                             "rings": rings(V, x0, y0)}
+    return out
+
+
 def _hand_cover(hand: list[dict], V: np.ndarray, vx0: float, vy0: float) -> float:
     """The share of a piece's bared vertices that paint a hand laid already covers over half."""
     from tools.places import paint as pt
@@ -264,8 +302,10 @@ def apply(st, log=print) -> None:
             mine.setdefault(r.get("under"), []).append(r)
     hand = [r for r in rows if r.get("stage") != STAGE]
     got = plan(st, log)
-    want = got["pieces"]
-    tex = street_texture(st) if want else None
+    want = dict(got["pieces"])
+    roads = road_ways_in(st)
+    want.update(roads)
+    tex = street_texture(st) if got["pieces"] else None
     keep = [r for r in rows if r.get("stage") != STAGE]
     kept = added = skipped = 0
     for rid, rs in mine.items():
@@ -280,10 +320,12 @@ def apply(st, log=print) -> None:
             skipped += 1
             continue
         for k, ring in enumerate(p["rings"]):
+            why = (f"the road in ({p['edid']}) in its own texture at its width: the grass the land grows would "
+                   f"stand on it" if p["kind"] == "road" else
+                   f"bare ground under {p['edid']} ({p['kind']}): the grass the land grows would stand up through it")
             row = {"id": pt.next_id(keep), "brush": "hard", "size": 64.0, "softness": 0.0, "strength": 1.0,
-                   "texture": tex, "polygon": ring, "by": "agent", "stage": STAGE, "under": rid,
-                   "why": f"bare ground under {p['edid']} ({p['kind']}): the grass the land grows would stand up "
-                          f"through it"}
+                   "texture": p.get("texture") or tex, "polygon": ring, "by": "agent", "stage": STAGE, "under": rid,
+                   "why": why}
             if len(p["rings"]) > 1:
                 row["part"] = k
             pt.check_row(row)

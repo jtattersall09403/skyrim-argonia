@@ -55,7 +55,7 @@ def standing(tmp_path, monkeypatch, paint=()):
            {"id": "p.FIRE", "base": "fire", "kind": "clutter", "pos": [1000.0, 3000.0, 0.0], "rot": [0, 0, 0]},
            {"id": "p.BED", "base": "bed", "kind": "furniture", "pos": [3000.0, 3000.0, 0.0], "rot": [0, 0, 0.5]},
            {"id": "p.ROPE", "base": "rope", "kind": "clutter", "pos": [5000.0, 5000.0, 0.0], "rot": [0, 0, 0]}]
-    return SimpleNamespace(place_id="p", ext=ext, bases=bases, G=Flat(), grd=SimpleNamespace(path=tmp_path / "ground"),
+    return SimpleNamespace(place_id="p", pdir=tmp_path, ext=ext, bases=bases, G=Flat(), grd=SimpleNamespace(path=tmp_path / "ground"),
                            place={}, files={"paths": [], "paint": [dict(r) for r in paint]})
 
 
@@ -94,3 +94,18 @@ def test_a_second_run_changes_nothing_and_a_hands_paint_is_left(tmp_path, monkey
     st.ext = [r for r in st.ext if r["id"] != "p.FIRE"]                    # a piece gone takes its row with it
     bare.apply(st, log=lambda *_: None)
     assert "p.FIRE" not in {r.get("under") for r in st.files["paint"]}
+
+
+def test_a_road_way_in_is_painted_in_the_roads_own_texture_from_its_threshold_to_the_street(tmp_path, monkeypatch):
+    st = standing(tmp_path, monkeypatch)
+    (tmp_path / "approaches.json").write_text(json.dumps({"ways": [
+        {"id": "road", "kind": "road", "threshold": [8000, 0], "route": [[20000, 0], [12000, 0]]}]}))
+    st.files["paths"] = [{"id": "p.path.01", "points": [[6000.0, 0.0], [6000.0, 900.0]], "width": 128}]
+    bare.apply(st, log=lambda *_: None)
+    road = [r for r in st.files["paint"] if r["under"] == "way.road"]
+    assert len(road) == 1 and road[0]["texture"] == BARE_KEY
+    X, Y = np.array([7000.0, 7000.0, 7000.0, 9500.0]), np.array([0.0, 128 + 70.0, 600.0, 0.0])
+    assert pt.cover(road[0], X, Y).tolist() == [1.0, 1.0, 0.0, 0.0]   # on it, 1 m past its edge, well off it, outside
+    first = json.dumps(st.files["paint"], sort_keys=True)
+    bare.apply(st, log=lambda *_: None)
+    assert json.dumps(st.files["paint"], sort_keys=True) == first
