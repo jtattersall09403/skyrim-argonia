@@ -15,3 +15,12 @@ def test_the_ledger_only_grows_and_a_log_restores_a_missing_build(tmp_path, monk
     assert [r["commit"] for r in bench.ledger_from_log(log, world="w")] == ["c3"]
     rows = [json.loads(x) for x in led.read_text().splitlines()]
     assert [r["commit"] for r in rows] == ["c1", "c2", "c3"] and rows[2]["world_sha256"] == "w"
+
+
+def test_a_bench_lays_the_checked_walking_mesh_or_refuses(tmp_path):
+    checked = tmp_path / "plan.json"
+    checked.write_text(json.dumps({"navmesh": {"navm": [{"fk": "a"}, {"fk": "b"}]}}))
+    plan, how = bench.with_checked_navmesh("p", {"refs": [], "navmesh": {"navm": []}}, "whole place, no navmesh", checked)
+    assert bench.navm_rows(plan) == 2 and "checked build's navmesh" in how
+    checked.write_text(json.dumps({"navmesh": {"navm": []}}))
+    assert bench.with_checked_navmesh("p", {"navmesh": {}}, "x", checked)[0] is None

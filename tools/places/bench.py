@@ -4,14 +4,14 @@
     python -m tools.places bench <place> --live [--tree DIR]                     the edit file for the running game
 
 Build: the named place is planned from DIR's place files (a place agent's worktree: DIR is its root, or its
-newworld/places; read only, its form ids never written) with no navmesh and no check; every other place keeps the
+newworld/places; read only, its form ids never written) with no check, its walking mesh the checked build's; every other place keeps the
 checked build's plan (out/places/shards). With --room, when each named room already stands in the plan the game holds
 (the last bench plan of the place, else the checked one) only those rooms and the exterior doors into them are planned
 again and spliced into it; a room new to the plan, or a room whose splice cannot stand, plans the whole place (still
 without navmesh). The plugin is written to out/places/bench/plugin/ArgoniaNWPlaces.esp with bench.json beside it,
-`"bench": true`: places_deploy.sh refuses it and the machine's own start lays the checked plugin over it. A bench
-plugin holds no walking mesh at all (its write counts 0 NAVM, and it replaces the checked plugin that holds them), so
-people in a bench game cannot travel: their routines are judged only in the checked plugin's game.
+`"bench": true`: places_deploy.sh refuses it and the machine's own start lays the checked plugin over it. The bench
+plugin carries the checked build's walking mesh of the place, so its people walk as in the checked game; a place
+with no checked walking mesh is refused a bench until it is built and checked.
 
 Live: the difference between DIR's refs files and the files the running game's places were laid from (recorded with
 the plan of the plugin it loaded in ~/.argonia/bench/loaded/, with every live batch applied since), as the hand
@@ -155,6 +155,27 @@ def same_ids(fresh: dict, base: dict) -> dict:
     return json.loads(re.sub(r'"(ArgoniaNWPlaces\.esp:[0-9A-F]{6})"', fk, json.dumps(fresh)))
 
 
+def navm_rows(plan: dict) -> int:
+    return len(((plan or {}).get("navmesh") or {}).get("navm") or [])
+
+
+def with_checked_navmesh(pid: str, plan: dict, how: str, checked: Path | None = None) -> tuple[dict | None, str]:
+    """The bench plan with the checked build's walking mesh of the place (out/places/shards/<pid>/plan.json), so people
+    in a bench game walk as in the checked game. Refused (None) when the checked build has none to give but the place
+    needs one: a bench where nobody can walk judges no one."""
+    checked = B.OUT / "shards" / pid / "plan.json" if checked is None else checked
+    try:
+        nav = json.loads(checked.read_text()).get("navmesh") or {}
+    except (OSError, ValueError):
+        nav = {}
+    if navm_rows({"navmesh": nav}):
+        plan = {**plan, "navmesh": nav}
+        return plan, how.replace("no navmesh", "the checked build's navmesh")
+    print(f"bench: refused: {pid} has no checked walking mesh to lay ({checked}); build and check it first "
+          f"(python -m tools.places refresh {pid}), then bench", file=sys.stderr)
+    return None, how
+
+
 def build(pid: str, rooms: list[str], tree: str | None) -> int:
     t0 = time.time()
     root = places_root(tree)
@@ -177,6 +198,9 @@ def build(pid: str, rooms: list[str], tree: str | None) -> int:
         for m in B.PROBLEMS:
             print(f"{pid}: {m}")
     t_plan = time.time() - t0
+    plan, how = with_checked_navmesh(pid, plan, how)
+    if plan is None:
+        return 2
     nxt = shard / "plan.next.json"   # the plan the game will hold only once its plugin is written
     B.atomic_json(nxt, plan)
     from tools.places import variant
