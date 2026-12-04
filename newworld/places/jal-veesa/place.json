@@ -1212,6 +1212,21 @@
     "id": "jal-veesa.LOOK013PLACE",
     "fault": "floats",
     "why": "an egg in the Hist's sap pool, its lowest point at 476 under the sap's surface at 498 and its crown showing: held in the sap as the ruling hist-pool-of-sap-with-eggs asks, not in the air; on the pool bed it would sink from sight under opaque sap (walk 1, 2026-12-03)"
+   },
+   {
+    "id": "jal-veesa.LOOK154PLACE",
+    "fault": "floats",
+    "why": "stock on the fish-smoker's stall's north counter: seen lying on the counter's board at about 480 from the lane at eye level (walk 1, 2026-12-04, still 0357); that counter's mesh has holes the probe reads through, as for the baskets LOOK036-038"
+   },
+   {
+    "id": "jal-veesa.LOOK156PLACE",
+    "fault": "floats",
+    "why": "stock on the fish-smoker's stall's north counter: seen lying on the counter's board at about 480 from the lane at eye level (walk 1, 2026-12-04, still 0357); that counter's mesh has holes the probe reads through, as for the baskets LOOK036-038"
+   },
+   {
+    "id": "jal-veesa.LOOK1580000",
+    "fault": "floats",
+    "why": "stock on the fish-smoker's stall's north counter: seen lying on the counter's board at about 480 from the lane at eye level (walk 1, 2026-12-04, still 0357); that counter's mesh has holes the probe reads through, as for the baskets LOOK036-038"
    }
   ],
   "ways_through_accepted": [
@@ -2128,7 +2143,8 @@
   "agent-20261204T005720",
   "agent-20261204T005728",
   "agent-20261204T011012",
-  "agent-20261204T011250"
+  "agent-20261204T011250",
+  "agent-20261204T011344"
  ],
  "wholesale": {
   "offset": 470.0,

@@ -1,0 +1,179 @@
+{
+ "save_id": "agent-20261204T011344",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 8: the stall's counters stocked (fish, a basket, a net basket)",
+ "at": "2026-12-04T01:13:44Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK156PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -84460.0,
+     170205.0,
+     480.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    },
+    "why": "the fish-smoker's stall stocked: fish, baskets and a net basket on its counters, where one tub with one fish stood (walk 1 F018)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:13:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK157PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -84450.0,
+     170040.0,
+     480.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LOOK033PLACE"
+    },
+    "why": "the fish-smoker's stall stocked: fish, baskets and a net basket on its counters, where one tub with one fish stood (walk 1 F018)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T01:13:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK1580000",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84390.0,
+     170230.0,
+     487.0
+    ],
+    "rot": [
+     4.71239,
+     4.88692,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the fish-smoker's stall stocked: fish, baskets and a net basket on its counters, where one tub with one fish stood (walk 1 F018)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T01:13:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK1590000",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -84390.0,
+     170018.0,
+     487.0
+    ],
+    "rot": [
+     1.5708,
+     4.88693,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the fish-smoker's stall stocked: fish, baskets and a net basket on its counters, where one tub with one fish stood (walk 1 F018)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T01:13:44Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK1590000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84390.0,
+     170018.0,
+     487.0
+    ],
+    "rot": [
+     1.5708,
+     4.88693,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -84390.0,
+     170063.0,
+     487.0
+    ],
+    "rot": [
+     1.5708,
+     4.88693,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T01:13:44Z"
+  }
+ ]
+}
