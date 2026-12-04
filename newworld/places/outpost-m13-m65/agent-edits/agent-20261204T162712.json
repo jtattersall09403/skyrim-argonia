@@ -1,0 +1,247 @@
+{
+ "save_id": "agent-20261204T162712",
+ "place_id": "outpost-m13-m65",
+ "name": "F011: the cook's reed mat banner hung flat on the hold's bulkhead face under its rod (the first was tilted 27 degrees and buried in the wall); rod and ties brought out to the wall face",
+ "at": "2026-12-04T16:27:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "outpost-m13-m65.SIGNHOLDABANNER",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.SIGNHOLDABANNER",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "clutter",
+    "pos": [
+     2796.14,
+     5240.0,
+     7264.14
+    ],
+    "rot": [
+     0.0,
+     0.47124,
+     0.0
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 5: in the Nordic banner's place, the cook Okeeh's own mark, for she sells dried fish and lamp oil in this hold and sleeps here: a woven reed mat banner with the trader's mark (reed, as the camp cuts), on a rod let into the hold's bulkhead with two ties, as a ship hangs cloth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T16:27:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01dock3to4",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK004FLUSH",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "plant",
+    "pos": [
+     2811.12,
+     5238.59,
+     7255.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18318
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#118 item 5: the cook Okeeh's reed mat banner hung flat on the hold's bulkhead under its rod (F011: the first one was tilted through the wall)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T16:27:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "outpost-m13-m65.SIGNHOLDAROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     2804.19,
+     5240.0,
+     7265.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     2824.19,
+     5240.0,
+     7265.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T16:27:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "outpost-m13-m65.SIGNHOLDATIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     2797.05,
+     5205.41,
+     7270.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     2819.05,
+     5205.41,
+     7270.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T16:27:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "outpost-m13-m65.SIGNHOLDATIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     2797.05,
+     5274.59,
+     7270.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     2819.05,
+     5274.59,
+     7270.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T16:27:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "outpost-m13-m65.LOOK004FLUSH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     2811.12,
+     5238.59,
+     7255.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18318
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     2811.12,
+     5238.59,
+     7262.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18318
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T16:27:12Z"
+  }
+ ]
+}
