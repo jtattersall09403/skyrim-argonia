@@ -25,7 +25,15 @@ static class SeedForms
         var built = QuestForm.Build(mod, mods, forms, ids);
         // the places' talk (Talk.cs), when TALK_DIR names its store: its speakers are ArgoniaNWPlaces.esp's people
         var talkDir = Environment.GetEnvironmentVariable("TALK_DIR"); var talkPlaces = Environment.GetEnvironmentVariable("TALK_PLACES") ?? Path.Combine("newworld", "places");
-        if (talkDir != null) { Talk.AddPlaceQuest(mod); Talk.Place(mod, talkDir, talkPlaces, ids, Talk.PlaceQuest); }
+        // and the quests' rumours (RUMOUR_FORMS: the compiled quest forms; QUEST_WINDOWS: their start windows, which the
+        // Argonia.esp seed writes): their tellers are the places' people too
+        var rumourDir = Environment.GetEnvironmentVariable("RUMOUR_FORMS"); var windows = Environment.GetEnvironmentVariable("QUEST_WINDOWS");
+        var rumourForms = rumourDir != null && windows != null && File.Exists(windows) ? QuestForm.Load([rumourDir]) : null;
+        if (talkDir != null)
+        {
+            Talk.AddPlaceQuest(mod); Talk.Place(mod, talkDir, talkPlaces, ids, Talk.PlaceQuest);
+            if (rumourForms != null) Talk.Rumours(mod, rumourForms, talkPlaces, ids, Talk.LoadWindows(windows!), Talk.PlaceQuest);
+        }
         Survey.Lap("build");
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
         ids.Save();
@@ -46,6 +54,7 @@ static class SeedForms
         {
             var d = Talk.ReadBack(outPath, talkDir, talkPlaces);
             foreach (var x in d.Take(20)) Console.WriteLine($"talk read-back: {x}");
+            if (rumourForms != null) d.AddRange(Talk.RumoursBack(outPath, rumourForms, talkPlaces, Talk.LoadWindows(windows!)));
             Console.WriteLine($"talk read-back: {d.Count} difference(s)");
             if (d.Count > 0) return 1;
         }

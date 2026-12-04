@@ -24,5 +24,14 @@ def test_lod_leaves_scenes_out():
 def test_place_talk_is_built_into_the_scenes_plugin_not_argonia_esp():
     tools = GPU.parents[1] / "tools/ArgoniaPlugin"
     assert "Talk.Place(" not in (tools / "Generate.cs").read_text()
-    assert "TALK_DIR=newworld/story/talk tool seed-forms out/ArgoniaScenes.esp" in (tools / "plugin.sh").read_text()
+    s = (tools / "plugin.sh").read_text()
+    assert "TALK_DIR=newworld/story/talk" in s and "seed-forms out/ArgoniaScenes.esp" in s
     assert "Talk.ReadBack(" in (tools / "SeedForms.cs").read_text()
+
+
+def test_rumours_are_built_after_the_places_plugin():
+    tools = GPU.parents[1] / "tools/ArgoniaPlugin"
+    assert "Talk.Rumours(" not in (tools / "Generate.cs").read_text()
+    assert "Talk.SaveWindows(" in (tools / "Generate.cs").read_text()
+    s = (tools / "SeedForms.cs").read_text()
+    assert "Talk.Rumours(" in s and "Talk.RumoursBack(" in s

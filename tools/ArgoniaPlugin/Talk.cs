@@ -122,8 +122,46 @@ static class Talk
     /// GetIsReference to the person's placed ref and to the quest's start window (QuestForm.StartWindow), so the rumour is
     /// heard only while the quest can start. A quest not built (refused) carries no rumour; a person with no placed
     /// ref stops the build.
+    /// Each form-built quest's start window (QuestForm.StartWindow: stage conditions only), written by the Argonia.esp
+    /// seed for the quests' rumours, which are built after the places plugin (their tellers are its people).
+    public static void SaveWindows(string path, List<(string path, JsonElement form)> forms)
+    {
+        var o = new Dictionary<string, List<object>>();
+        foreach (var (_, f) in forms)
+        {
+            var edid = f.GetProperty("quest").GetProperty("editor_id").GetString()!;
+            if (QuestForm.StartWindow(edid) is not { } w) continue;
+            o[edid] = [.. w.Select(c => (object)(c.Data switch
+            {
+                IGetStageConditionDataGetter g => new { fn = "stage", quest = g.Quest.Link.FormKey.ToString(), stage = 0, op = c.CompareOperator.ToString(), value = c.ComparisonValue },
+                IGetStageDoneConditionDataGetter g => new { fn = "done", quest = g.Quest.Link.FormKey.ToString(), stage = g.Stage, op = c.CompareOperator.ToString(), value = c.ComparisonValue },
+                _ => throw new InvalidOperationException($"{edid}: a start window condition {c.Data.GetType().Name} is not a stage's"),
+            }))];
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+        File.WriteAllText(path, JsonSerializer.Serialize(o));
+    }
+
+    /// The windows SaveWindows wrote, as a window function for Rumours.
+    public static Func<string, List<ConditionFloat>?> LoadWindows(string path)
+    {
+        var d = JsonDocument.Parse(File.ReadAllText(path)).RootElement;
+        return edid =>
+        {
+            if (!d.TryGetProperty(edid, out var l)) return null;
+            return [.. l.EnumerateArray().Select(x =>
+            {
+                ConditionData data;
+                var q = FormKey.Factory(x.GetProperty("quest").GetString()!);
+                if (x.GetProperty("fn").GetString() == "stage") { var g = new GetStageConditionData(); g.Quest.Link.SetTo(q); data = g; }
+                else { var g = new GetStageDoneConditionData { Stage = x.GetProperty("stage").GetInt32() }; g.Quest.Link.SetTo(q); data = g; }
+                return new ConditionFloat { Data = data, CompareOperator = Enum.Parse<CompareOperator>(x.GetProperty("op").GetString()!), ComparisonValue = x.GetProperty("value").GetSingle() };
+            })];
+        };
+    }
+
     public static int Rumours(SkyrimMod mod, List<(string path, JsonElement form)> forms, string placesDir, FormIds ids,
-                              Func<string, List<ConditionFloat>?>? window = null)
+                              Func<string, List<ConditionFloat>?>? window = null, string quest = "ARG_Talk")
     {
         window ??= QuestForm.StartWindow;
         var rows = new List<(string edid, string person, FormKey who, List<string> lines)>();
@@ -143,7 +181,7 @@ static class Talk
             }
         }
         if (rows.Count == 0) return 0;
-        var q = mod.Quests.First(x => x.EditorID == "ARG_Talk");
+        var q = mod.Quests.First(x => x.EditorID == quest);
         FormKey Key(string name) => new(mod.ModKey, ids.Take("questform", "talk:" + name));
         const string prompt = "Have you heard any rumours?";
         var branch = new DialogBranch(Key("branch:talk.rumours"), SkyrimRelease.SkyrimSE) { EditorID = "ARG_Talk_RumoursBranch", Category = DialogBranch.CategoryType.Player, Flags = DialogBranch.Flag.TopLevel };
@@ -201,6 +239,14 @@ static class Talk
             var rum = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses).ToList();
             Check(rum.Count == 1 && rum[0].Responses[0].Text.String == "They say the weir is robbed." && rum[0].Conditions.Any(c => c.Data is IGetStageConditionDataGetter && c.CompareOperator == CompareOperator.LessThanOrEqualTo),
                   "the rumour is gated to its person and to the quest's start window");
+            // the windows file the Argonia.esp seed writes for the rumours built after the places plugin: the window
+            // read back from it gates the same, and the rumours read back against their forms to zero
+            var wf = Path.Combine(dir, "windows.json");
+            File.WriteAllText(wf, "{\"ARG_TEST\":[{\"fn\":\"stage\",\"quest\":\"000D62:Skyrim.esm\",\"stage\":0,\"op\":\"LessThanOrEqualTo\",\"value\":10}]}");
+            var lw = LoadWindows(wf)("ARG_TEST");
+            Check(lw is { Count: 1 } && lw[0].Data is GetStageConditionData && lw[0].CompareOperator == CompareOperator.LessThanOrEqualTo && lw[0].ComparisonValue == 10, "a saved start window loads back as its stage condition");
+            var rb = RumoursBack(path, [("fixture", rumourForm)], Path.Combine(fx, "places"), LoadWindows(wf));
+            Check(rb.Count == 0, $"the rumours read back to zero: {string.Join("; ", rb)}");
             var ana = FormKey.Factory("010001:" + PlacesEsp); var bo = FormKey.Factory("010002:" + PlacesEsp);
             static bool Gated(IDialogResponsesGetter r, FormKey who, CompareOperator? rank) =>
                 r.Conditions.Any(c => c.Data is IGetIsReferenceConditionDataGetter g && g.Target.Link.FormKey == who && c.CompareOperator == CompareOperator.EqualTo)
@@ -250,7 +296,7 @@ static class Talk
         var back = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE);
         var q = back.Quests.Single(x => x.EditorID == quest);
         var got = new HashSet<string>();
-        foreach (var t in back.DialogTopics.Where(t => t.Quest.FormKey == q.FormKey))
+        foreach (var t in back.DialogTopics.Where(t => t.Quest.FormKey == q.FormKey && t.EditorID != "ARG_Talk_Rumours"))
             foreach (var r in t.Responses)
             {
                 var who = r.Conditions.Select(c => c.Data).OfType<IGetIsReferenceConditionDataGetter>().Single().Target.Link.FormKey;
@@ -259,6 +305,23 @@ static class Talk
             }
         // a greeting's two standings share one Hello topic: compared as hello
         return [.. want.Except(got).Select(x => "store only: " + x).Concat(got.Except(want).Select(x => "built only: " + x)).Order()];
+    }
+
+    /// The rumours read back: every (teller's ref, text) the forms give is one response of ARG_Talk_Rumours, and nothing
+    /// else; a rumour whose quest has no window (not built) is told by nobody, on both sides.
+    public static List<string> RumoursBack(string esp, List<(string path, JsonElement form)> forms, string placesDir, Func<string, List<ConditionFloat>?> window)
+    {
+        var want = new HashSet<string>();
+        foreach (var (_, f) in forms)
+        {
+            if (!f.TryGetProperty("rumours", out var rs) || window(f.GetProperty("quest").GetProperty("editor_id").GetString()!) == null) continue;
+            foreach (var g in rs.EnumerateArray().GroupBy(r => (r.GetProperty("place").GetString()!, r.GetProperty("person").GetString()!)))
+                want.Add($"{new FormKey(ModKey.FromFileName(PlacesEsp), PlaceFormIds(Path.Combine(placesDir, g.Key.Item1))["actor:" + g.Key.Item2])}|{string.Join(" ", g.Select(r => r.GetProperty("text").GetString()!.Trim()))}");
+        }
+        var back = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE);
+        var got = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses)
+            .Select(r => $"{r.Conditions.Select(c => c.Data).OfType<IGetIsReferenceConditionDataGetter>().Single().Target.Link.FormKey}|{string.Join(" ", r.Responses.Select(x => x.Text.String))}").ToHashSet();
+        return [.. want.Except(got).Select(x => "forms only: " + x).Concat(got.Except(want).Select(x => "built only: " + x)).Order()];
     }
 
     public static void Add(SkyrimMod mod)

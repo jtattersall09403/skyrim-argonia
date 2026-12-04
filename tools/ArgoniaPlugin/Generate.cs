@@ -132,7 +132,7 @@ static class Generate
         var built = QuestForm.Build(mod, mods, forms, ids);
         if (refused.Count > 0) Console.WriteLine($"questform: {refused.Count} quests refused, not built ({string.Join(", ", refused)})");
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
-        Talk.Rumours(mod, forms, Environment.GetEnvironmentVariable("TALK_PLACES") ?? Path.Combine("newworld", "places"), ids); // the quests' rumours, in ARG_Talk
+        Talk.SaveWindows(Environment.GetEnvironmentVariable("QUEST_WINDOWS") ?? Path.Combine("out", "questform-windows.json"), forms); // each quest's start window, for its rumours in ArgoniaScenes.esp
         ids.Save();
         Magic.Build(mod, mods); // the magic patch: other mods' spells re-costed and re-tiered (Magic.cs)
         Talk.Voices(mod, mods); // every person we place has a voice, the quests' people too
