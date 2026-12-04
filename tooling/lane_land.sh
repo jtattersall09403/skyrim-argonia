@@ -19,6 +19,7 @@
 # deploy and a phase's close only; owner, 2026-11-21).
 # Never runs stash, reset --hard or a checkout of paths; never touches another lane's worktree.
 set -euo pipefail
+export LANE_LANDING=1   # its gate goes ahead of a lane's rehearsal for the processors (tooling/cpu_turn.py)
 die() { echo "lane_land: $*" >&2; exit 1; }
 [ $# -eq 1 ] || die "usage: lane_land.sh <worktree>"
 here=$(cd "$(dirname "$0")" && pwd)

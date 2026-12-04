@@ -735,6 +735,31 @@ def unused_pack_files() -> list[tuple[Path, str]]:
         return []
 
 
+def git_housekeeping(main: Path, dry: bool, log) -> None:
+    """The repository's own housekeeping, which `git gc --auto` gave up on (it leaves .git/gc.log and warns "too many
+    unreachable loose objects" until the log goes): the log removed and `git gc --prune=2.weeks.ago` run, when loose
+    objects pass git's own threshold or the log is there, and no tree is mid-rebase (safe with worktrees: every
+    worktree's HEAD, index and reflog count as reachable)."""
+    gd = main / ".git"
+    log_f = gd / "gc.log"
+    loose = 0
+    for ln in git(main, "count-objects", "-v", check=False).stdout.splitlines():
+        if ln.startswith("count:"):
+            loose = int(ln.split()[1])
+    if loose < 6700 and not log_f.exists():
+        return
+    mid = [d for d in (gd, *gd.glob("worktrees/*")) if (d / "rebase-merge").exists() or (d / "rebase-apply").exists()]
+    if mid:
+        log(f"git housekeeping waits: {len(mid)} tree(s) mid-rebase")
+        return
+    if dry:
+        log(f"would run git gc --prune=2.weeks.ago ({loose} loose objects{', and remove .git/gc.log' if log_f.exists() else ''})")
+        return
+    log_f.unlink(missing_ok=True)
+    r = git(main, "gc", "--quiet", "--prune=2.weeks.ago", check=False)
+    log(f"git gc --prune=2.weeks.ago: {'done' if r.returncode == 0 else 'failed: ' + r.stderr.strip()[:200]} ({loose} loose objects before)")
+
+
 def tidy_disk(main: Path, dry: bool, log) -> int:
     now, freed = time.time(), 0
     verb = "would delete" if dry else "deleted"
@@ -790,6 +815,7 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
         d.rmdir()
     if gone:
         log(f"deleted {len(gone)} empty transcript folders")
+    git_housekeeping(main, dry, log)
     # cached mod archives the bucket's mods/ holds: stack.py evict checks each against the manifest's hash, uploads
     # what the bucket lacks, then deletes the local copy; a restage fetches it back. Archives no manifest row names
     # stay. Only once they are worth it (EVICT_GB) or the disk is under its floor: a small cache saves refetching.

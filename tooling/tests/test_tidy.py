@@ -591,3 +591,14 @@ def test_transcripts_over_a_week_go_never_a_live_sessions(tmp_path):
     for p, _ in tidy.old_transcripts(now, projects=pr, procs={"live"}):
         p.unlink()
     assert tidy.empty_dirs(pr) == [pr / "p/old/subagents", pr / "p/old"]
+
+
+def test_git_housekeeping_clears_the_gc_log_and_waits_for_a_rebase(repo):
+    (repo / ".git/gc.log").write_text("warning: There are too many unreachable loose objects")
+    (repo / ".git/rebase-merge").mkdir()
+    said = []
+    tidy.git_housekeeping(repo, False, said.append)
+    assert (repo / ".git/gc.log").exists() and "mid-rebase" in said[0]
+    (repo / ".git/rebase-merge").rmdir()
+    tidy.git_housekeeping(repo, False, said.append)
+    assert not (repo / ".git/gc.log").exists() and "done" in said[-1]

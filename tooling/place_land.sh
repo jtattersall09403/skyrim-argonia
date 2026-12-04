@@ -17,6 +17,7 @@
 # Env (tests): PLACE_LAND_STALE, PLACE_LAND_BUILD (with {pid}), PLACE_LAND_UNPROVEN, PLACE_LAND_CONSISTENCY override
 # steps 2 to 4.
 set -euo pipefail
+export LANE_LANDING=1   # its gate goes ahead of a lane's rehearsal for the processors (tooling/cpu_turn.py)
 die() { echo "place_land: $*" >&2; exit 1; }
 [ $# -eq 1 ] || die "usage: place_land.sh <worktree>"
 here=$(cd "$(dirname "$0")" && pwd)

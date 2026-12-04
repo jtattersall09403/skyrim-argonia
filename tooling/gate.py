@@ -682,8 +682,11 @@ def _main_tree(repo: Path) -> "Path | None":
 
 def run(plan: Plan, all_tests: list[str]) -> int:
     link = _shared_out()
+    sys.path.insert(0, str(REPO / "tooling"))
+    import cpu_turn
     try:
-        return _run(plan, all_tests)
+        with cpu_turn.turn(f"gate in {REPO.name}" + (" (landing)" if os.environ.get("LANE_LANDING") == "1" else "")):
+            return _run(plan, all_tests)
     finally:
         if link is not None and link.is_symlink():
             link.unlink()
