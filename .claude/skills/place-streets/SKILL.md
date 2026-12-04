@@ -37,6 +37,10 @@ side of its deck").
   ladder). A world tree or rock in the way is cleared (`clear.jsonl`); never repaint or reshape the road to suit.
 - A walk that a stack, a fire or a tent now fills is laid again round it, over clear ground, never through it; a
   walk to a door starts at the door's own arrival.
+- One stepping through a door faces away from it: out of a house down its lane, into a room with the door behind.
+  An arrival's `to_rot` heading lies within 60 degrees of the heading from the door it leads to toward its `to_pos`
+  (`adds.away` sets an added door's so); where a lane bends just outside, turn it down the lane by hand. Draft check
+  fails one that faces back at its door (`python -m tools.places.draft.arrivals [<place>]` lists them).
 - A load door is linked to the walking mesh on its own side: the triangle holding its partner's arrival is the
   mesh's door triangle and the door's own navmesh door link, both written by the build; people path through a door
   only by that link. The `doors` check fails a door without it.

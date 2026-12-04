@@ -437,6 +437,10 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
             n_, lc = geom.turn(f, d["rot"][2]), geom.turn(pl["centre"], d["rot"][2])
             if n_[0] * (a[0] - d["pos"][0] - lc[0]) + n_[1] * (a[1] - d["pos"][1] - lc[1]) < 0:
                 bad.append(f"door {d['id']} faces in: its front is away from its arrival")
+    # 13b. one stepping through a door faces away from it: out of a house down its lane, into a room with the door
+    # behind (tools/places/draft/arrivals.py)
+    from tools.places.draft import arrivals
+    bad += arrivals.faults(arrivals.rows_of(pdir))
 
     # 7. nothing Nordic among what we add from elsewhere (the source place's own pieces are accepted as they come:
     # io.place_bases), and no levelled base placed

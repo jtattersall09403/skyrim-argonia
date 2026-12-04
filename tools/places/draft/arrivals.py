@@ -1,0 +1,73 @@
+"""Which way one faces on stepping through a door: away from the door just used.
+
+A door's arrival is its `to_pos` with the facing `to_rot` (z, the heading: 0 north, forward (sin z, cos z)), in the
+space of the door it leads to (`to_ref`). One who steps out of a house lands in front of its outside door and must face
+away from it, down the lane; one who steps in lands inside the room's door and faces into the room, the door behind.
+Both are the one rule: the facing is within LIMIT of the heading from the door led to toward the arrival point (as
+`adds.away` sets an added door's). An arrival standing on its door (within NEAR) has no way out to measure.
+
+    python -m tools.places.draft.arrivals [<place> ...]     each place's arrivals that face back at the door
+"""
+from __future__ import annotations
+
+import glob
+import json
+import math
+import sys
+from pathlib import Path
+
+LIMIT = 60.0     # degrees off the way out from the door
+NEAR = 16.0      # an arrival this close to its door has no way out to measure
+
+
+def off(door_pos, to_pos, heading: float) -> float | None:
+    """Degrees between a facing and the heading from the door to its arrival point; None when the point is on it."""
+    dx, dy = float(to_pos[0]) - float(door_pos[0]), float(to_pos[1]) - float(door_pos[1])
+    d = math.hypot(dx, dy)
+    if d < NEAR:
+        return None
+    c = (dx * math.sin(heading) + dy * math.cos(heading)) / d
+    return math.degrees(math.acos(max(-1.0, min(1.0, c))))
+
+
+def rows_of(pdir: Path) -> dict[str, dict]:
+    """Every placed row of a place's spaces, by id, with its space."""
+    out = {}
+    for f in sorted(glob.glob(str(pdir / "spaces" / "*" / "refs.jsonl"))):
+        sp = Path(f).parent.name
+        for ln in open(f, encoding="utf-8"):
+            if ln.strip():
+                r = json.loads(ln)
+                if "pos" in r and not r.get("removed"):
+                    out[r["id"]] = {**r, "space": sp}
+    return out
+
+
+def faults(rows: dict[str, dict]) -> list[str]:
+    """One line per door whose arrival faces back at the door it leads to."""
+    bad = []
+    for r in rows.values():
+        d = r.get("door") or {}
+        to = rows.get(d.get("to_ref") or "")
+        if not to or not d.get("to_pos") or to["space"] != d.get("to_space", to["space"]):
+            continue
+        a = off(to["pos"], d["to_pos"], float((d.get("to_rot") or [0, 0, 0])[2]))
+        if a is not None and a > LIMIT:
+            where = "out of" if d.get("to_space") == "exterior" else "into"
+            bad.append(f"door {r['id']}: one stepping {where} {d.get('to_space')} at {d['to_ref']} faces {a:.0f} degrees "
+                       f"off the way out from that door (at most {LIMIT:.0f}): turn its to_rot away from the door")
+    return sorted(bad)
+
+
+def main(argv: list[str]) -> int:
+    from tools.places.draft import io
+    places = argv or sorted(p.name for p in io.PLACES.iterdir() if (p / "place.json").exists() and "@" not in p.name)
+    for pid in places:
+        bad = faults(rows_of(io.PLACES / pid))
+        outside = sum(1 for b in bad if "out of exterior" in b)
+        print(f"{pid}: {len(bad)} arrivals face back at their door ({outside} outside, {len(bad) - outside} inside)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
