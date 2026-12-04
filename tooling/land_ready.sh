@@ -7,7 +7,7 @@
 #   2. merge commits on the branch: squashed into one commit on the newest main it merged (the tree kept exactly), so
 #      the rebase replays only the lane's own change
 #   3. a trial merge with origin/main (git merge-tree: nothing checked out, nothing moved): a conflict names its files
-#   4. ruff on the branch's changed Python files
+#   4. the branch rebased on origin/main (so what follows runs main's tools); ruff on its changed Python files
 #   5. the generated files current (tools.newworld.refresh: the tables, wealth, the story digest): rewritten files are
 #      committed in the lane
 #   6. each place the branch changes has its built check current (tools.places.landing stale): a stale one is built
@@ -45,6 +45,11 @@ if ! out=$(git -C "$wt" merge-tree --write-tree --name-only origin/main HEAD 2>&
     die "refused: $branch conflicts with origin/main in: $(echo $files); in the lane: git rebase origin/main, resolve those files, run again"
   fi
 fi
+
+# the merge is clean: rebase now, so the checks and builds below run main's tools on the lane's files
+git -C "$wt" -c merge.atlas-record.driver="python3 $here/atlas_merge.py %O %A %B" rebase -q origin/main >/dev/null 2>&1 \
+  || { git -C "$wt" rebase --abort >/dev/null 2>&1 || true
+       die "refused: $branch does not rebase on origin/main; in the lane: git rebase origin/main, resolve, run again"; }
 
 mapfile -t pyc < <(git -C "$wt" diff --name-only --diff-filter=d origin/main...HEAD -- '*.py')
 if [ -n "$RUFF" ] && [ ${#pyc[@]} -gt 0 ]; then

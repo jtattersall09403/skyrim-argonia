@@ -198,3 +198,12 @@ def test_a_pushed_landing_is_landed_though_a_shell_keeps_its_worktree(repo, tmp_
     assert r.returncode == 0, r.stderr
     assert "kept for now" in r.stdout and wt.is_dir()
     assert g(tmp_path / "o.git", "show", "main:a.txt") == "a from lane k"
+
+
+def test_ready_rebases_the_lane_on_main(repo, tmp_path):
+    wt = lane(repo, "rb")
+    (wt / "a.txt").write_text("a from lane rb\n")
+    g(wt, "commit", "-qam", "lane rb")
+    other_lane_lands(repo, tmp_path)
+    assert ready(repo, wt).returncode == 0
+    assert g(wt, "merge-base", "--is-ancestor", "origin/main", "HEAD") == ""
