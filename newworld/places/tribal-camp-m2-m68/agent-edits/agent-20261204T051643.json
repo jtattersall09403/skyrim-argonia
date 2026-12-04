@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T051643",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "The landing fire's cook stand and pot moved 25 u to the burner, so the pot hangs over its fire",
+ "at": "2026-12-04T05:16:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.717XTP3ZDHXTS87TWC4NTNFAHX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44088.33,
+     125786.11,
+     294.63
+    ],
+    "rot": [
+     0,
+     0,
+     4.75398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44113.33,
+     125790.11,
+     294.63
+    ],
+    "rot": [
+     0,
+     0,
+     4.75398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T05:16:43Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.K3DNKKSES21KS3A95F8Y371KHR",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44088.33,
+     125786.11,
+     294.63
+    ],
+    "rot": [
+     0,
+     0,
+     4.75398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44113.33,
+     125790.11,
+     294.63
+    ],
+    "rot": [
+     0,
+     0,
+     4.75398
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T05:16:43Z"
+  }
+ ]
+}

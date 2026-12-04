@@ -28,22 +28,15 @@ banner is the Veesa-Teeleel's); the Unbound are secret and have no banner (Sesk 
 is sold to strangers (hostile camp), so no trade mark; bunting, tapestries and feathered baskets belong to a
 settled tribe or a festival. Bone already marks the camp at every scale (trophy pole, totem, shrine).
 
-**Pass 2026-12-02 (#118).** Cage LOOK017PLACE: ground levelled at 133 (land patch), cage held `free` at 248
-(MetalCage01's origin is 115 over its floor; the `above` seat had buried the floor 60 to 120); thing.mn04.cage and
-Sesk raised with it (quest.edit). Fire LOOK008PLACE and its light LOOK009PLACE: ground levelled at 228, both lowered
-45 (the logs stood 14 to 45 over it). Rocks: six had underside rims out of the ground and were sunk until every rim is
-in it (north edge Y4RB.., creek-side LOOK021, GW05, 6AXF, 3FRC, XC80); looked at from the water and the north at
-eye height: no underside shows. arrival.json: south edge, facing the fire. Banners: none (no authored banner for
-the Unbound; a gap in our banner set).
-**Pass 2026-12-03 (#118).** Vuxalt and Hesseth work 8 to 12 at the fire's warm-hands marker (DNHP..); Sileeth's
-skulls (three deer skulls) at the bone shrine's foot and the trophy pole's. Life 0 faults. Cellar sacks accepted
-(parity, 4); point sounds by use; approaches.json (light: the longhouse, the camp's own south path).
-**Last verdicts (lvl-refresh4 2026-12-03, level with the rebuilt world).** 19/19. Druuz's boat LOOK007 moved 4.2 m
-north along the bank off the cell line y 126976 (its deck's mesh could not be joined across it). Nothing open.
-
 **Walk 1 pass (2026-12-04).** Ledger F001-F006 answered: F004 not a fault (the cage's hinged front panel is its
 door, on the ground); F001-F003, F005, F006 cured (notes in walk-faults.jsonl). Tools fixed: hostile rows built as
 Skyrim's bandits; a hostile place's rooms unowned; names never from a template; look --stand ignores trees. Record:
 combat-foes 5; the pay chest no one's. Hand work: trophy pole a head on a pike, shrine an Argonian totem, fire a
 stone-ringed campfire, north rock slab removed, moss cliff sunk, banks by the cage rounded, a burner at the
 longhouse door, stair fern removed, draft bare run. Next: the re-walk retakes (faults retakes).
+**Walk 2 pass (2026-12-04, lead's cold read).** Fire set (LOOK008 hearth, LOOK009 light, LOOK025 embers, bare
+row) moved 1.8 m south to (-43700,127560), 3.4 m clear of the shrub tree's roots, ring all round; its warm-hands
+and sitting markers with it; guard-1 to (-43820,127600); path.04 rounds the fire camp's north side so the paths are
+one network; the landing cook pot moved onto its burner. Stair ferns: gone since walk 1 (FSXFS785 deleted, a plant
+ref, not paint). Moss cliff HDSGW1: the game draws solid rock (stills 699, 700): a studio drawing fault, no change.
+Open: draft check's land vertex (4,23) of cell -12,31 (carried relief, the creek bank) crosses the waterline.
