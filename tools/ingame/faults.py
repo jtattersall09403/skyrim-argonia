@@ -532,7 +532,7 @@ def place_ground(place: str):
 
 def stand(place: str, what: str, item: str, note: str, ats: list[str], places: Path = PLACES, ground=None) -> dict:
     """A cure of an owner item that no walk still showed yet: a row cured at once, its stands the planned retake spots
-    (the first the row's own spot, the rest its `also`), so `retakes` takes them all and `state ... seen --still N`
+    (the first the row's own spot, the rest its `also`), so `retakes` lists them as where the walking agent starts, and `state ... seen --still N`
     judges them as any row."""
     if not ats or not note or not item:
         raise SystemExit("faults: stand needs --owner-item, --note and at least one --at")
@@ -600,7 +600,7 @@ def retake_stands(place: str, places: Path = PLACES) -> list[dict]:
 
 
 def retakes(place: str, places: Path = PLACES) -> list[str]:
-    """The stands as hand.sh calls, one still each (tools/ingame/batch.py takes them in one session instead)."""
+    """The stands as hand.sh calls, the list a walking agent starts from: it makes each move by hand and looks at each still before the next."""
     lines = []
     for st in retake_stands(place, places):
         a = st["args"]

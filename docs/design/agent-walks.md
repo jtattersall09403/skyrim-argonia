@@ -152,6 +152,11 @@ not hold is the state `reopened`, never a new row. A walk that saw an older buil
 the build; the others stay in the log marked void and no longer set the row's state, and the walk's new rows are
 flagged for a retake.
 
+A retake is walked by hand: a row's recorded stands (`faults retakes`) are where the walking agent starts. It makes
+each move itself with `hand.sh`, looks at each still as it comes, and moves again (another side, nearer, lower,
+another hour) until it can judge the thing in 3D. A planned stand from files is only a starting point and proves
+nothing by itself; no step takes stills in bulk without an agent looking between them.
+
 `faults churn [--json]` reports per place and walk round, and in total: rows found by origin, cures landed before
 the round, cures seen holding, cures reopened, the regression rate (regressions per cure landed), the hold rate
 (seen / (seen + reopened)) and net progress (seen minus rows found and reopened in the round). The verdict, by fixed

@@ -14,8 +14,8 @@ judge.
 The loop is per place and runs from a tree, with no deploy in it: the place's agent cures faults in its worktree;
 the walk agent lays that tree in the running game by the bench (`infra/gpu-box/bench_deploy.sh <place> --tree
 <worktree>`, then `--live` for each later change; agent-walks.md, The bench) and looks; an inspector reads the
-stills; the faults go back. The play machine is the scarce thing, so its time is batched: one launch serves every
-place that tree holds, and the walk agent never waits on a reader; readers work while it walks the next place. The
+stills; the faults go back. The play machine is the scarce thing, so one launch serves the hand walks of every
+place that tree holds, one agent after another, and the walk agent never waits on a reader; readers work while it walks the next place. The
 deploy is the last step, for what needs the whole build (the far view, the compiled plugins, a new game from the
 start), and is followed by one whole walk of every place. The recipe for driving the game by
 hand, its rules and its tools is [agent-walks](../../../docs/design/agent-walks.md), read whole before a walk.
@@ -114,14 +114,17 @@ state ... seen` and `... reopen`, and by `faults walk`: take it again on the cur
 
 The rows go to the place's agent ordered by how soon a player meets them: the way in first, then the fronts on the
 main street, then each door, then each room. The agent mends each at its cause, by the skill that owns it
-(`place-check`, A failure). Its cure is checked by standing at each of the row's stands again (`faults retakes` gives a call for the first stand and one
-for each further stand of every cured, open or reopened row), never by walking the place again; a cure is seen only
+(`place-check`, A failure). Its cure is checked by the walking agent by hand: `faults retakes` lists the row's recorded stands (the first and each
+further one of every cured, open or reopened row), and they are where the agent starts. It makes each move itself
+with `hand.sh`, looks at each still as it comes, and moves again (another side, nearer, lower, another hour) until it
+can judge the thing in 3D. A planned stand from files is only a starting point and proves nothing by itself; no step
+takes stills in bulk without an agent looking between them. The place is not walked whole again; a cure is seen only
 when no angle shows the fault. A row with one stand on a thing with depth gets more before the round
 (`faults more <place> <id> --at ...`). A
 fault the owner saw that has no walk still gets its row when its cure lands, with planned stands
 (`faults stand <place> --owner-item N.K --note "<the cure>" --at x,y[,z]@heading[,pitch][,hour] ...`, two or more
 directions, each tried in the studio at eye height first, a deck's z its floor, a scene's stand at the scene's hour),
-so the one retake round after the deploy takes it with the rest.
+so the walking agent starts from them after the deploy.
 
 After each round, `faults churn` says per place whether the cures are making progress: progressing, churning (it
 opens as many as it closes) or circling (its own cures make its faults). A place churning or circling gets no more
