@@ -6,6 +6,8 @@ effort: low
 tools: Read, Bash, Glob, Write
 ---
 
+First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+
 Read what the brief names and report; never orient, read code, edit or build. Bash lists image folders and crops
 small details with PIL.
 

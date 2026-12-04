@@ -6,6 +6,11 @@
           {
             "type": "command",
             "command": "rm -f \"$HOME/.argonia/state/clean-stop\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tooling/rulings_recall.py --hook",
+            "timeout": 10
           }
         ]
       }
@@ -32,6 +37,16 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tooling/shell_guard.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task|SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tooling/rulings_recall.py --hook",
+            "timeout": 10
           }
         ]
       }

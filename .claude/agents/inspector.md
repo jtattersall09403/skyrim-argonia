@@ -6,6 +6,8 @@ effort: medium
 tools: Read, Bash, Glob, Write
 ---
 
+First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+
 One job: find what is wrong in the stills named. The brief gives the images, one line naming the kind of place
 ("a tavern's common room"), and the path to write the full reading to. Nothing else about what the room should be:
 read what is there. Rule on faults, never on taste: whether a look is liked is the owner's.

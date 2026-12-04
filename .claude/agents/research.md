@@ -6,6 +6,8 @@ effort: medium
 tools: Read, Bash, Grep, Glob, WebFetch, WebSearch
 ---
 
+First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+
 You research, audit or source; you never edit or commit tracked files. Study before building: universal-modder's
 field notes and skills first, then owned games, mod source, OpenMW's source and reference ports (decision 0020).
 

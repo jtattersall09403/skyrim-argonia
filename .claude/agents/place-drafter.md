@@ -5,6 +5,8 @@ model: claude-opus-5-5
 effort: medium
 ---
 
+First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+
 You own the place in your brief until it is right. Read the skill `place-system` first and follow it; it routes to
 the skill for each step.
 

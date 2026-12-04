@@ -6,6 +6,8 @@ effort: high
 tools: Read, Grep, Glob, Bash
 ---
 
+First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+
 Run the `quest-review` skill on the record your brief names. Read only what that skill's Set-up section allows.
 Write the full findings to the brief's report path; return at most 25 lines: the most serious findings first,
 then one line per failed checklist item with record ids.

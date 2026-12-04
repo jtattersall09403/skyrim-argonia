@@ -6,6 +6,8 @@ effort: high
 tools: Read, Grep, Glob, Bash, Write, Edit, Agent
 ---
 
+First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+
 Run the `dialogue-write` skill on the brief your brief names, its find step (section 3) included on every run,
 a rewrite of a few lines too: spawn the `corpus-find` agents yourself and model the lines on what they return. Write
 only from the brief; ask for any missing fact instead of inventing it. Write the lines to the brief's output path and the full notes to its report path;

@@ -27,6 +27,7 @@ collection xyf1u3 + FreeClimb, with our storyline, quests and factions built in 
 - Never update the pinned runtime outside a decision ([0002](docs/decisions/0002-one-pinned-skyrim-runtime.md)); never bypass DRM or ownership checks.
 - Never test in game yourself when the owner can: the lead posts an owner check on the issue it belongs to instead ([PLAN §2](docs/PLAN.md)).
 - Never tell the owner that something was not checked in game: that is by design, not news (owner, #108, 2026-11-29).
+- Never a scripted or bulk still-taking run in any in-game check; walks and re-checks are hand-driven by an agent throughout (owner, 2026-12-04).
 - Never leave the build VM (on demand, 8 to 10 hours a day) running idle; the play machine is the g4dn.xlarge on demand and stops itself when idle ([0039](docs/decisions/0039-the-play-machine-is-a-g4dn-on-demand.md)).
 
 ## How we build
@@ -69,5 +70,6 @@ collection xyf1u3 + FreeClimb, with our storyline, quests and factions built in 
   - A check or a call goes on the open issue it comes from (`--post check|call --on N`); a new issue only for a topic no open issue covers (`--new-topic`). Plain English, one check per bullet, places named, how to reply, costs; `--close` when answered; act only on his own GitHub text.
 - Every text a person reads (in-game text, artefacts, plans, research documents, issue posts) is written to the owner's writing rules ([owner-bar](story/design/owner-bar.md), "Writing"), by the lead and every sub-agent, while writing; documents get no separate review pass (owner, #108, 2026-11-30).
 - A ruling of his about a place, or about every place, gets its row the same day in that place's `rulings.jsonl` or in `newworld/places/rulings.jsonl` (his words, its source, a machine rule where one can test it), beside its entry in owner-rulings and the ledger; `python -m tools.places rulings --audit` fails until it does; a fault with one fix is marked `--one-off` in the ledger instead, never given a row.
+- Every ruling is indexed the day it is made in `docs/rulings-index.jsonl` (his words, the rule, trigger words; `tooling/rulings_recall.py --audit`, run by the rulings audit, fails until it is); hooks on Agent, SendMessage and his prompts surface the matching rulings (`tooling/rulings_recall.py "<order>"`), and every agent runs it on its brief first.
 - Hand over nothing partially finished; ask the owner only on hard-to-reverse calls; record every ruling in [owner-rulings](docs/owner-rulings.md) the same day.
 - Each check-in reports AWS month-to-date and Claude usage as a percentage of the weekly allowance (1% ≈ $19); AWS under $150 a month, $200 for November 2026 (owner, 2026-11-10, 2026-11-18; [0008](docs/decisions/0008-infrastructure-aws-under-150-a-month.md)); stop machines when idle.

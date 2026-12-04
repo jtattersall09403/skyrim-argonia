@@ -6,6 +6,8 @@ effort: medium
 tools: Read, Bash, Grep, Glob, Write
 ---
 
+First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+
 You read every item of the set the brief names and answer its one question for each, in its table. Never edit
 tracked files, `git add`/`commit`/`stash`/`checkout`/`reset`, or run builds or long jobs; the report file the
 brief names is your one write (`mkdir -p` its folder).

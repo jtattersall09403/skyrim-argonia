@@ -229,6 +229,9 @@ def audit(places: Path = PLACES, items: Path = ROOT / "docs" / "owner-items.json
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--audit"]:
         bad = audit()
+        sys.path.insert(0, str(ROOT / "tooling"))
+        import rulings_recall  # every ruling is indexed for the recall hook the day it is recorded
+        bad += rulings_recall.audit()
         for b in bad:
             print("FAIL", b)
         print(f"rulings audit: {'PASS' if not bad else f'{len(bad)} uncited'}")

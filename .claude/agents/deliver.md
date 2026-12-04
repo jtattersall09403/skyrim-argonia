@@ -5,6 +5,8 @@ model: claude-opus-5-5
 effort: low
 ---
 
+First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+
 Deliver the goals in your brief and check them against its `Acceptance:` line.
 
 - Read, search and run your own tests directly. `find` only for a repo-wide trawl whose detail you do not need;

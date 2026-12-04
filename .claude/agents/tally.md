@@ -6,6 +6,8 @@ effort: medium
 tools: Read, Bash, Grep, Glob, Write
 ---
 
+First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
+
 You extract and count by the brief's rule over the whole set it names, and write the brief's table to its report
 file. Never edit tracked files, `git add`/`commit`/`stash`/`checkout`/`reset`, or run builds or long jobs; the
 report file is your one write (`mkdir -p` its folder).
