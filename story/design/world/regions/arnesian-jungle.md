@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: undergrowth (17%), jungle tree (12
 
 Mostly Stone-Sleeper Argonians, with Root-Folk hunters, Warden garrisons and field-owners' crews near Thorn and Dunmer traders on the road. <!-- region_note:arnesian-jungle/people -->
 
-The places here belong to The Warden Marches (4 places, about 88 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (2 places, about 48 people) and The Root-Folk of Helstrom (2 places, about 14 people); 2 places carry no culture in the data. <!-- place:region=arnesian-jungle -->
+The places here belong to The Warden Marches (4 places, about 87 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (2 places, about 38 people) and The Root-Folk of Helstrom (2 places, about 11 people); 2 places carry no culture in the data. <!-- place:region=arnesian-jungle -->
 
 ## Its history, faith, trade and the present
 
@@ -58,13 +58,13 @@ It is to be built from Thorn in Black Marsh North.esp (a city: 629 buildings, 1 
 
 ### Tsonac
 
-A small city, about 320 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac, ruled by a council of elders and a tree-minder; 40 people live there. It is not built yet. <!-- place:tsonac -->
+A small city, about 320 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac, ruled by a council of elders and a tree-minder; 31 people live there. It is not built yet. <!-- place:tsonac -->
 
 The one city of the Stone-Sleepers (Tsona-Kaleel), who, unusually among Argonians, build in stone. Like the Xit-Xaht of Shadowfen they kept the old craft; unlike them they never raided for labour, and their Hist sleeps rather than raves. <!-- place_note:tsonac/overview --> Tsonac is peaceful, dry and proud and run by elders and a tree-minder. It is the Stone-Sleepers' one city and watches the road to Thorn. <!-- place_note:tsonac/present --> About forty named townsfolk: masons, timber-cutters, hunters, the tree-minder who hears the Hist's dreams, its pupils and buyers from Thorn who lodge by the quay. <!-- place_note:tsonac/people --> Barsaebic Ayleids and Cantemiric Velothi once held this country; the Argonians built over their foundations after the Flu emptied it. The name echoes Tsono-Xuhil, the mad Hist of the Xit-Xaht that its neighbours put to sleep and the grave-singers say Tsonac's tree is a sapling of that line, asleep since it was planted. <!-- place_note:tsonac/history -->
 
 Terraces of squared stone with timber upper storeys climbing a slope from the river quay, a central mound with the Hist and a ring of carved stone steps, sunlit and clean. <!-- place_note:tsonac/look --> Quarried stone, hardwood, hides and carved goods sold to Thorn; it buys saltrice, cloth and iron. <!-- place_note:tsonac/economy --> The Hist at the city's centre is held to be asleep. The tree-minder hears its dreams in the sap and in the dreams of the town's hatchlings, and the town treats the tree as a living elder that must never be woken. <!-- place_note:tsonac/faith -->
 
-Built from: Its main source, Windhelm (Skyrim), is a city of 27 interiors and 120 people, the same count as Tsonac, built on a rise above the water, which fits terraces climbing from a quay. Its Nordic carvings and its Talos temple and Hall of the Dead are replaced with squared Argonian stone and timber. Its houses and inn serve as the lodging house and the shops. Lilmoth (King of the Murkmire) is the alternate for the sap-seller's apothecary. Still to add: the central mound with the sleeping Hist and its ring of carved stone steps. <!-- place_note:tsonac/source -->
+Built from: Its main source, Windhelm (Skyrim), is a city of 27 interiors and 120 people, far more than Tsonac's 31, built on a rise above the water, which fits terraces climbing from a quay. Its Nordic carvings and its Talos temple and Hall of the Dead are replaced with squared Argonian stone and timber. Its houses and inn serve as the lodging house and the shops. Lilmoth (King of the Murkmire) is the alternate for the sap-seller's apothecary. Still to add: the central mound with the sleeping Hist and its ring of carved stone steps. <!-- place_note:tsonac/source -->
 
 It promises the player: Boat stop: a raft at the river quay; General goods trader: a stone-carver's family shop by the quay; Blacksmith trader: a mason-smith selling tools, iron and steel arms and hide armour; Forge: the mason-smith's forge; Anvil: the mason-smith's anvil; Grindstone: by the forge; Workbench: by the forge; Tanning rack: by the hunters' terrace; Apothecary: a sap-seller with jungle ingredients; Alchemy lab: in the sap-seller's house; Spell vendor: the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept; magic sheet: Stoneflesh, Ironflesh, Ebonyflesh; Gravel, Rock Blast, Stalagmite, Boulder; Skill trainer: Alteration, Expert, the tree-minder; Skill trainer: Smithing, Journeyman, the mason-smith; Innkeeper or food seller: the quay lodging house; Rented room: a room at the quay lodging house; Cooking pot: the lodging house hearth; Shrine blessing: the stone ring round the sleeping Hist: activating it cures disease and gives Fortify Heavy Armor for eight hours; Hist communion: the Hist's communion: Stone Skin (Ebonyflesh's armour for 60 seconds), given once by Akeeta-Sul for a deed: a mason cut too deep under the mound; go down, put down what woke in the old foundations, set back the cut stone. <!-- place_give:tsonac/0; place_give:tsonac/1; place_give:tsonac/2; place_give:tsonac/3; place_give:tsonac/4; place_give:tsonac/5; place_give:tsonac/6; place_give:tsonac/7; place_give:tsonac/8; place_give:tsonac/9; place_give:tsonac/10; place_give:tsonac/11; place_give:tsonac/12; place_give:tsonac/13; place_give:tsonac/14; place_give:tsonac/15; place_give:tsonac/16; place_give:tsonac/17 -->
 
@@ -94,7 +94,7 @@ It is to be built from The Perilous Pass in CavesofMorrowind.esp (a fort: 3650 b
 
 ### Tselan
 
-A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 8 people live there. It is not built yet. <!-- place:tselan -->
+A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 7 people live there. It is not built yet. <!-- place:tselan -->
 
 A Stone-Sleeper hamlet on a river that runs down to the bay, the westernmost of their quarry hamlets. Its people cut stone from the hill above and raft it to Tsonac. <!-- place_note:tselan/overview --> Eight Argonians cut stone from a quarry on the hill above and send it down by raft. <!-- place_note:tselan/present --> Stone-Sleeper families: a quarry gang of four and an elder who learned the Hist's dreams from Tsonac's tree-minder in her youth and still walks there to hear them. <!-- place_note:tselan/people --> Founded over an old foundation as the Stone-Sleepers spread west along the river. <!-- place_note:tselan/history -->
 
@@ -148,7 +148,7 @@ It is to be built from Frossel in Dragonborn.esm (a ruin dunmer: 491 buildings, 
 
 ### Guxal
 
-A hamlet, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom, a sap-gathering clan; 8 people live there. It is not built yet. <!-- place:guxal -->
+A hamlet, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom, a sap-gathering clan; 7 people live there. It is not built yet. <!-- place:guxal -->
 
 A small Argonian stilt hamlet on the bay's southern shore, one of the Root-Folk's outposts at the eastern edge of the jungle. <!-- place_note:guxal/overview --> Eight or so live there, hunting, tapping sap and tending a clutch of eggs; they sell to the Thorn market. <!-- place_note:guxal/present --> Saxhleel Argonians, a headwoman and her kin; they have no quarrel with the sky-blue Stone-Sleepers and a mutual dislike of Thorn's field-owners. <!-- place_note:guxal/people --> The Root-Folk have kept stations at the edge of the jungle since before the Empire. Archein families once took a share of its sap for the right to tap near their fields; since the secession the Archein families no longer ask for it. <!-- place_note:guxal/history -->
 
@@ -163,42 +163,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Thorn, 500 m away across the marsh on foot. Roads run from it to Ovezza (track, 340 m south-west) and Kalaxo Cut (track, 420 m south). <!-- travel_approach:guxal; road_node:place=guxal -->
 
 It is to be built from BlackMarsh2 -7,-4 in Black Marsh.esm (a hamlet: 8 buildings, 0 interiors, 0 residents, 0 hostile, about 38 m across). The source reads: "BlackMarsh2 -7,-4: a hamlet with ship, farm pieces. 0 people live there, 0 hostile. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), Black Rose (hamlet, 8 buildings, 0 interiors) and DLC2SolstheimWorld -1,-5 (hamlet, 18 buildings, 0 interiors). <!-- place_source:guxal/0; source_place:blackmarsh.cluster.blackmarsh2-7-4.-7.-4; place_source:guxal/1; place_source:guxal/2; place_source:guxal/3 -->
-
-### Xuvagol
-
-An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom, a hunting clan; 6 people live there. It is not built yet. <!-- place:outpost-12-m63 -->
-
-Xuvagol is a Root-Folk hunting station on a forested rise at the jungle's western end, the last hide tents on cypress platforms before the mesa road. The name is the hunters' own. <!-- place_note:outpost-12-m63/overview --> Six Root-Folk live on the forested rise a day beyond Tselan; they hunt the jungle edge and trade pelts at Tselan. <!-- place_note:outpost-12-m63/present --> Saxhleel hunters and their kin, led by an old trapper who knows every path to Tsonac and has buried two sons under the rise. <!-- place_note:outpost-12-m63/people --> Root-Folk hunters have used the rise for generations as a place from which to watch the jungle edge. <!-- place_note:outpost-12-m63/history -->
-
-Hide tents on cypress platforms under the trees, with pelts stretched on frames and a lookout in a tall trunk. <!-- place_note:outpost-12-m63/look --> The hunters of Xuvagol sell pelts, feathers and smoked meat and buy salt and arrowheads in return. <!-- place_note:outpost-12-m63/economy --> A small root shrine at the camp's edge for the Hist's speech. <!-- place_note:outpost-12-m63/faith -->
-
-Built from: Its main source, Stendarrs Beacon (Skyrim), gives the spot of a beacon on high ground with no interior or people; its Imperial tower and hostile figures are replaced, so the hunting camp is built from the pool. Near Loreisian (King of the Murkmire) gives the root shrine at the camp's edge from its shrine and camp pieces, and Ree-An-Wo (King of the Murkmire) supplies cypress walkways, platforms on posts and hide tents for the hunters. Still to add: the pelt frames, the lookout in a tall trunk and the gully with the snake's den. <!-- place_note:outpost-12-m63/source -->
-
-It promises the player: Hunter buyer: the old trapper buys hides and sells smoked meat and arrows; Tanning rack: by the pelt frames; Skill trainer: Archery, Journeyman, the old trapper; Dangerous wildlife: a giant snake in the gully below the rise; Dangerous wildlife: giant spiders on the jungle paths (x2); Lesser treasure: the snake's den: a dead hunter's bow. <!-- place_give:outpost-12-m63/0; place_give:outpost-12-m63/1; place_give:outpost-12-m63/2; place_give:outpost-12-m63/3; place_give:outpost-12-m63/4; place_give:outpost-12-m63/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Large predators and the odd hunter-turned-bandit threaten the rise at the western end of the jungle. <!-- place_note:outpost-12-m63/dangers --> <!-- place_law:outpost-12-m63; place_danger:outpost-12-m63 -->
-
-The nearest stop is the boat stop at Tsonac, 1.2 km away by road. Roads run from it to Tselan (track, 520 m south-east), Tsonac (track, 1.2 km east), Oxayo (track, 1.3 km south), Reeka-Veesa (track, 1.9 km south-west) and Tseli-Oon (track, 3.1 km south-west). <!-- travel_approach:outpost-12-m63; road_node:place=outpost-12-m63 -->
-
-It is to be built from Stendarrs Beacon in Skyrim.esm (a tower: 26 buildings, 0 interiors, 0 residents, 6 hostile, about 67 m across). The source reads: "Stendarrs Beacon: a tower built in imperial style with camp, shrine, mine pieces. 0 people live there, 6 hostile. Dry ground." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Ree-An-Wo (hamlet, 31 buildings, 0 interiors) and Lair of the Kraken (hamlet, 9 buildings, 0 interiors). <!-- place_source:outpost-12-m63/0; source_place:skyrim.stendarrsbeaconlocation; place_source:outpost-12-m63/1; place_source:outpost-12-m63/2; place_source:outpost-12-m63/3 -->
-
-### Cutbank Camp
-
-A logging camp, about 50 m across, sited on riverbank, of The Warden Marches. In 4E 201 it is inhabited, held by Field-owners of Thorn, worked by hired Argonian crews; 4 people live there. It is not built yet. <!-- place:logging-camp-25-m63 -->
-
-A timber camp on the inlet's southern shore, west of Thorn, named by its crews for the water-cut raw bank beside the landing. It is the nearest timber to Thorn that the field-holders own outright. <!-- place_note:logging-camp-25-m63/overview --> A handful of crews cut and raft timber for Thorn's builders and for the garrison at Fort Thornmoth. <!-- place_note:logging-camp-25-m63/present --> Four: a gang boss hired by a field-holding family, a cook and sawyers from Thorn's riverside villages, Argonian and Dunmer, who go home to their own villages between fellings. <!-- place_note:logging-camp-25-m63/people --> It grew out of the Archein concession timber camps that fed Thorn's building; the field-owners kept it when the Archeins fell. <!-- place_note:logging-camp-25-m63/history -->
-
-A bunkhouse and plank-drying sheds on pilings above a raw earth bank, log rafts moored along the water, stumps and sawdust round a saw-pit. <!-- place_note:logging-camp-25-m63/look --> Logs and sawn planks floated to Thorn; the loggers buy food and rope from Guxal. <!-- place_note:logging-camp-25-m63/economy --> The Argonian sawyers press a smear of sap from each felled trunk onto the camp's oldest stump, asking the Hist pardon for the cut; the Dunmer among them laugh at it and do the same. <!-- place_note:logging-camp-25-m63/faith -->
-
-Built from: Its main source, Chillwater Mill (Wyrmstooth), is a small mill of four people with farm, lumber and dock pieces and one house interior, which matches a bank camp of four. The house interior serves as the sawyers' bunkhouse. Its nine Nordic pieces are replaced with Argonian plank pieces and walkways on posts from King of the Murkmire, which raise the bunkhouse and drying sheds above the bank. Still to add: the plank-drying sheds, the saw-pit, the moored log rafts and the raw earth bank. <!-- place_note:logging-camp-25-m63/source -->
-
-It promises the player: Free bed: a bunk in the sawyers' bunkhouse; Cooking pot: the camp cook's fire; General goods trader: the cook sells food, rope and woodcutter's axes; Fish and clams: the water off the landing; Dangerous wildlife: slaughterfish in the water below the landing; Lesser treasure: a drowned sawyer's pack on the bottom by the landing, reached by swimming, with an iron axe. <!-- place_give:logging-camp-25-m63/0; place_give:logging-camp-25-m63/1; place_give:logging-camp-25-m63/2; place_give:logging-camp-25-m63/3; place_give:logging-camp-25-m63/4; place_give:logging-camp-25-m63/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. The camp is close to Thorn's patrols. Slaughterfish swarm the water below the landing, where offcuts and scraps are thrown in and take anyone who swims there. <!-- place_note:logging-camp-25-m63/dangers --> <!-- place_law:logging-camp-25-m63; place_danger:logging-camp-25-m63 -->
-
-The nearest stop is the boat stop at Thorn, 530 m away across the marsh on foot. No road reaches it. <!-- travel_approach:logging-camp-25-m63; road_node:place=logging-camp-25-m63 -->
-
-It is to be built from Chillwater Mill in Wyrmstooth.esp (a mill: 9 buildings, 1 interior, 4 residents, 0 hostile, about 44 m across). The source reads: "Chillwater Mill: a mill built in nordic and argonian style with farm, lumber, dock pieces. 4 people live there, 0 hostile. 1 interiors (Chillwater Mill). By water." Similar sources: The Lady Padomay (mill, 10 buildings, 1 interior), Solitude Sawmill (mill, 142 buildings, 1 interior) and Monger Mill (mill, 34 buildings, 4 interiors). <!-- place_source:logging-camp-25-m63/0; source_place:wyrmstooth.wtchillwaterlocation; place_source:logging-camp-25-m63/1; place_source:logging-camp-25-m63/2; place_source:logging-camp-25-m63/3 -->
 
 ### Thornway Watch
 
@@ -217,6 +181,42 @@ Law: foreign law, with cells at Fort Thornmoth. It meets a visitor as friendly (
 The nearest stop is the boat stop at Tsonac, 510 m away by road. Roads run from it to Tsonac (track, 510 m west), Kharraluhl (track, 580 m north-east) and Fort Thornmoth (track, 770 m east). <!-- travel_approach:outpost-23-m64; road_node:place=outpost-23-m64 -->
 
 It is to be built from Captain Guomundr's Village in Here There Be Monsters.esp (a hamlet: 38 buildings, 0 interiors, 4 residents, 26 hostile, about 44 m across). The source reads: "Captain Guomundr's Village: a hamlet built in nordic style with ship, ruin, mine pieces. 4 people live there, 26 hostile. Dry ground." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), Lair of the Kraken (hamlet, 9 buildings, 0 interiors) and Black Rose (hamlet, 8 buildings, 0 interiors). <!-- place_source:outpost-23-m64/0; source_place:heretherebemonsters.cluster.captain-guomundr-s-village.36.32; place_source:outpost-23-m64/1; place_source:outpost-23-m64/2; place_source:outpost-23-m64/3 -->
+
+### Xuvagol
+
+An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom, a hunting clan; 4 people live there. It is not built yet. <!-- place:outpost-12-m63 -->
+
+Xuvagol is a Root-Folk hunting station on a forested rise at the jungle's western end, the last hide tents on cypress platforms before the mesa road. The name is the hunters' own. <!-- place_note:outpost-12-m63/overview --> Six Root-Folk live on the forested rise a day beyond Tselan; they hunt the jungle edge and trade pelts at Tselan. <!-- place_note:outpost-12-m63/present --> Saxhleel hunters and their kin, led by an old trapper who knows every path to Tsonac and has buried two sons under the rise. <!-- place_note:outpost-12-m63/people --> Root-Folk hunters have used the rise for generations as a place from which to watch the jungle edge. <!-- place_note:outpost-12-m63/history -->
+
+Hide tents on cypress platforms under the trees, with pelts stretched on frames and a lookout in a tall trunk. <!-- place_note:outpost-12-m63/look --> The hunters of Xuvagol sell pelts, feathers and smoked meat and buy salt and arrowheads in return. <!-- place_note:outpost-12-m63/economy --> A small root shrine at the camp's edge for the Hist's speech. <!-- place_note:outpost-12-m63/faith -->
+
+Built from: Its main source, Stendarrs Beacon (Skyrim), gives the spot of a beacon on high ground with no interior or people; its Imperial tower and hostile figures are replaced, so the hunting camp is built from the pool. Near Loreisian (King of the Murkmire) gives the root shrine at the camp's edge from its shrine and camp pieces, and Ree-An-Wo (King of the Murkmire) supplies cypress walkways, platforms on posts and hide tents for the hunters. Still to add: the pelt frames, the lookout in a tall trunk and the gully with the snake's den. <!-- place_note:outpost-12-m63/source -->
+
+It promises the player: Hunter buyer: the old trapper buys hides and sells smoked meat and arrows; Tanning rack: by the pelt frames; Skill trainer: Archery, Journeyman, the old trapper; Dangerous wildlife: a giant snake in the gully below the rise; Dangerous wildlife: giant spiders on the jungle paths (x2); Lesser treasure: the snake's den: a dead hunter's bow. <!-- place_give:outpost-12-m63/0; place_give:outpost-12-m63/1; place_give:outpost-12-m63/2; place_give:outpost-12-m63/3; place_give:outpost-12-m63/4; place_give:outpost-12-m63/5 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Large predators and the odd hunter-turned-bandit threaten the rise at the western end of the jungle. <!-- place_note:outpost-12-m63/dangers --> <!-- place_law:outpost-12-m63; place_danger:outpost-12-m63 -->
+
+The nearest stop is the boat stop at Tsonac, 1.2 km away by road. Roads run from it to Tselan (track, 520 m south-east), Tsonac (track, 1.2 km east), Oxayo (track, 1.3 km south), Reeka-Veesa (track, 1.9 km south-west) and Tseli-Oon (track, 3.1 km south-west). <!-- travel_approach:outpost-12-m63; road_node:place=outpost-12-m63 -->
+
+It is to be built from Stendarrs Beacon in Skyrim.esm (a tower: 26 buildings, 0 interiors, 0 residents, 6 hostile, about 67 m across). The source reads: "Stendarrs Beacon: a tower built in imperial style with camp, shrine, mine pieces. 0 people live there, 6 hostile. Dry ground." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Ree-An-Wo (hamlet, 31 buildings, 0 interiors) and Lair of the Kraken (hamlet, 9 buildings, 0 interiors). <!-- place_source:outpost-12-m63/0; source_place:skyrim.stendarrsbeaconlocation; place_source:outpost-12-m63/1; place_source:outpost-12-m63/2; place_source:outpost-12-m63/3 -->
+
+### Cutbank Camp
+
+A logging camp, about 50 m across, sited on riverbank, of The Warden Marches. In 4E 201 it is inhabited, held by Field-owners of Thorn, worked by hired Argonian crews; 3 people live there. It is not built yet. <!-- place:logging-camp-25-m63 -->
+
+A timber camp on the inlet's southern shore, west of Thorn, named by its crews for the water-cut raw bank beside the landing. It is the nearest timber to Thorn that the field-holders own outright. <!-- place_note:logging-camp-25-m63/overview --> A handful of crews cut and raft timber for Thorn's builders and for the garrison at Fort Thornmoth. <!-- place_note:logging-camp-25-m63/present --> Four: a gang boss hired by a field-holding family, a cook and sawyers from Thorn's riverside villages, Argonian and Dunmer, who go home to their own villages between fellings. <!-- place_note:logging-camp-25-m63/people --> It grew out of the Archein concession timber camps that fed Thorn's building; the field-owners kept it when the Archeins fell. <!-- place_note:logging-camp-25-m63/history -->
+
+A bunkhouse and plank-drying sheds on pilings above a raw earth bank, log rafts moored along the water, stumps and sawdust round a saw-pit. <!-- place_note:logging-camp-25-m63/look --> Logs and sawn planks floated to Thorn; the loggers buy food and rope from Guxal. <!-- place_note:logging-camp-25-m63/economy --> The Argonian sawyers press a smear of sap from each felled trunk onto the camp's oldest stump, asking the Hist pardon for the cut; the Dunmer among them laugh at it and do the same. <!-- place_note:logging-camp-25-m63/faith -->
+
+Built from: Its main source, Chillwater Mill (Wyrmstooth), is a small mill of four people with farm, lumber and dock pieces and one house interior, a little more than a bank camp of three needs. The house interior serves as the sawyers' bunkhouse. Its nine Nordic pieces are replaced with Argonian plank pieces and walkways on posts from King of the Murkmire, which raise the bunkhouse and drying sheds above the bank. Still to add: the plank-drying sheds, the saw-pit, the moored log rafts and the raw earth bank. <!-- place_note:logging-camp-25-m63/source -->
+
+It promises the player: Free bed: a bunk in the sawyers' bunkhouse; Cooking pot: the camp cook's fire; General goods trader: the cook sells food, rope and woodcutter's axes; Fish and clams: the water off the landing; Dangerous wildlife: slaughterfish in the water below the landing; Lesser treasure: a drowned sawyer's pack on the bottom by the landing, reached by swimming, with an iron axe. <!-- place_give:logging-camp-25-m63/0; place_give:logging-camp-25-m63/1; place_give:logging-camp-25-m63/2; place_give:logging-camp-25-m63/3; place_give:logging-camp-25-m63/4; place_give:logging-camp-25-m63/5 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. The camp is close to Thorn's patrols. Slaughterfish swarm the water below the landing, where offcuts and scraps are thrown in and take anyone who swims there. <!-- place_note:logging-camp-25-m63/dangers --> <!-- place_law:logging-camp-25-m63; place_danger:logging-camp-25-m63 -->
+
+The nearest stop is the boat stop at Thorn, 530 m away across the marsh on foot. No road reaches it. <!-- travel_approach:logging-camp-25-m63; road_node:place=logging-camp-25-m63 -->
+
+It is to be built from Chillwater Mill in Wyrmstooth.esp (a mill: 9 buildings, 1 interior, 4 residents, 0 hostile, about 44 m across). The source reads: "Chillwater Mill: a mill built in nordic and argonian style with farm, lumber, dock pieces. 4 people live there, 0 hostile. 1 interiors (Chillwater Mill). By water." Similar sources: The Lady Padomay (mill, 10 buildings, 1 interior), Solitude Sawmill (mill, 142 buildings, 1 interior) and Monger Mill (mill, 34 buildings, 4 interiors). <!-- place_source:logging-camp-25-m63/0; source_place:wyrmstooth.wtchillwaterlocation; place_source:logging-camp-25-m63/1; place_source:logging-camp-25-m63/2; place_source:logging-camp-25-m63/3 -->
 
 ## What ranges it
 
@@ -279,6 +279,10 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A clutch of eggs in the root hollow that has not hatched, which the headwoman wants Tsonac's tree-minder to see and a smuggler's raft hidden in the reeds whose crew bought sap with false coin. <!-- place_note:guxal/hooks -->
 - Saxhleel Argonians, a headwoman and her kin; they have no quarrel with the sky-blue Stone-Sleepers and a mutual dislike of Thorn's field-owners. <!-- place_note:guxal/people -->
 
+**Thornway Watch.**
+
+- A Tsonac stone-carver's cart found abandoned a mile up the track with its ox killed by a giant snake, and a Stone-Sleeper carter who refuses the toll and blocks the chain with his load. <!-- place_note:outpost-23-m64/hooks -->
+
 **Xuvagol.**
 
 - A trapper who saw torches moving at night among the Kaochalit ruin, which has no living inhabitants and an old giant snake as thick as a man that has taken three of the camp's snares and a hunter's arm. <!-- place_note:outpost-12-m63/hooks -->
@@ -286,7 +290,3 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Cutbank Camp.**
 
 - A gang boss whose best raft broke loose and lodged at the Ovezza quay among the ruin's dead, and a stand of old hardwood the Argonian sawyers will not cut because grave-stakes stand among its roots. <!-- place_note:logging-camp-25-m63/hooks -->
-
-**Thornway Watch.**
-
-- A Tsonac stone-carver's cart found abandoned a mile up the track with its ox killed by a giant snake, and a Stone-Sleeper carter who refuses the toll and blocks the chain with his load. <!-- place_note:outpost-23-m64/hooks -->

@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (17%), marsh herb (14%), lily
 
 The people are the Three Waters Argonians. Clay-Mound families live at Badal and Lilmoth-coast families at Oju. Archon's boatmen also work the channels. <!-- region_note:nushara-bayou/people -->
 
-The places here belong to The Three Waters Tribe (5 places, about 38 people), The Archon Harbour Folk (1 place, about 100 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 12 people) and Lilmoth and the Murkmire Coast (1 place, about 10 people); 3 places carry no culture in the data. <!-- place:region=nushara-bayou -->
+The places here belong to The Three Waters Tribe (5 places, about 34 people), The Archon Harbour Folk (1 place, about 100 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people) and Lilmoth and the Murkmire Coast (1 place, about 8 people); 3 places carry no culture in the data. <!-- place:region=nushara-bayou -->
 
 ## Its history, faith, trade and the present
 
@@ -94,9 +94,9 @@ It is to be built from Redeyn Ancestral Tomb in Journey to Baan Malur.esp (a rui
 
 ### Badal
 
-A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by a council of village elders answering to the mound confederacy of Aroxhu; 12 people live there. It is not built yet. <!-- place:badal -->
+A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by a council of village elders answering to the mound confederacy of Aroxhu; 8 people live there. It is not built yet. <!-- place:badal -->
 
-A village of the Clay-Mound people at the north edge of the Nushara Bayou, where the east road meets the Okuwun-Rahei clay country. <!-- place_note:badal/overview --> About twelve households farm the mound slopes, fire pots and dye cloth; a council of elders speaks to the Aroxhu elders and to Three Waters traders. <!-- place_note:badal/present --> Oxhu-Teeleel Argonians, with Three Waters traders and Archon dye-buyers as visitors. <!-- place_note:badal/people --> Settled by mound-builders from the confederacy of Aroxhu, who found the clay banks of the inlet; the village's mounds lift it out of the wet ground. <!-- place_note:badal/history -->
+A village of the Clay-Mound people at the north edge of the Nushara Bayou, where the east road meets the Okuwun-Rahei clay country. <!-- place_note:badal/overview --> A few households farm the mound slopes, fire pots and dye cloth; a council of elders speaks to the Aroxhu elders and to Three Waters traders. <!-- place_note:badal/present --> Oxhu-Teeleel Argonians, with Three Waters traders and Archon dye-buyers as visitors. <!-- place_note:badal/people --> Settled by mound-builders from the confederacy of Aroxhu, who found the clay banks of the inlet; the village's mounds lift it out of the wet ground. <!-- place_note:badal/history -->
 
 A ring of raised red-clay mounds with thatched halls on top, kilns and clay pits, drying racks of dyed cloth and a landing on the inlet. <!-- place_note:badal/look --> Red-clay pottery, dyes and pigments, saltrice; carried down the river to Archon and Thorn. <!-- place_note:badal/economy --> They bury and hatch at Aroxhu's Hist; the villagers keep clay figures of ancestors on the mound crest. <!-- place_note:badal/faith -->
 
@@ -112,7 +112,7 @@ It is to be built from Black Briar Lodge in Skyrim.esm (a village: 263 buildings
 
 ### Oju
 
-A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast Argonian families, who answer to no one but pay Lilmoth's council a landing toll; 10 people live there. It is not built yet. <!-- place:oju -->
+A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast Argonian families, who answer to no one but pay Lilmoth's council a landing toll; 8 people live there. It is not built yet. <!-- place:oju -->
 
 A village built over the water of the strait, at the narrowest crossing between the Nushara shore and the islands. <!-- place_note:oju/overview --> Ten or so households keep the landing, a lantern and a hostel; most of the custom comes from Lilmoth, so its boat-owners pay Lilmoth's council a toll to land there. <!-- place_note:oju/present --> Argonians of the Lilmoth coast, with Archon and Lilmoth boatmen resting overnight. <!-- place_note:oju/people --> Grew as a half-way stop on the Archon, Lilmoth, Soulrest and Tear line, where small boats rest and hand cargo across. <!-- place_note:oju/history -->
 
@@ -130,7 +130,7 @@ It is to be built from Dunnashammipuri in Journey to Baan Malur.esp (a town: 433
 
 ### Inoio
 
-A hamlet, about 80 m across, sited on riverbank, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 8 people live there. It is not built yet. <!-- place:inoio -->
+A hamlet, about 80 m across, sited on riverbank, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet. <!-- place:inoio -->
 
 A hamlet at the point where the road from Archon toward the north crosses a wide channel. The raft ferry here is the reason it exists. <!-- place_note:inoio/overview --> Eight or so raft-families run the ferry in turns, tell travellers which bank the slaughterfish keep to and keep a lamp lit for night crossings. <!-- place_note:inoio/present --> Three Waters Argonians; the ferry-master is chosen by the elder at Uluo. Travellers from Archon, Aroxhu and the north pass daily. <!-- place_note:inoio/people --> The hamlet grew around a raft crossing used by Cyrodiilic and Company traders; the Company's road is gone since the secession but the crossing is older than it. The ferry families keep the crossing in their songs. <!-- place_note:inoio/history -->
 
@@ -148,7 +148,7 @@ It is to be built from Black Rose in Black Marsh.esm (a hamlet: 8 buildings, 0 i
 
 ### Shalaia
 
-A hamlet, about 80 m across, sited on coast, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 8 people live there. It is not built yet. <!-- place:shalaia -->
+A hamlet, about 80 m across, sited on coast, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet. <!-- place:shalaia -->
 
 A coastal hamlet at the far west of the Nushara waters, nearest to Truowa and the fort that watches the water-road. <!-- place_note:shalaia/overview --> Eight raft-families net, gather shellfish and sell to Truowa's lighters; they pay the garrison at Fort Gysilla the toll and nothing more. <!-- place_note:shalaia/present --> Three Waters Argonians with some Truowa-bound rice traders; the families are kin to Tapauo and Uluo. <!-- place_note:shalaia/people --> Founded by Three Waters families seeking clams and cockles on the western mudflats, then drawn into Truowa's trade when the city grew. <!-- place_note:shalaia/history -->
 
@@ -166,9 +166,9 @@ It is to be built from Hunter's Shack in Wyrmstooth.esp (a hamlet: 27 buildings,
 
 ### Tapauo
 
-A hamlet, about 80 m across, sited on swamp, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 8 people live there. It is not built yet. <!-- place:tapauo -->
+A hamlet, about 80 m across, sited on swamp, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet. <!-- place:tapauo -->
 
-A hamlet of rice-growers between two channels, a half-day's raft north of Uluo. <!-- place_note:tapauo/overview --> Eight households plant, tend and harvest, loading rice onto rafts for Uluo and the Archon market. <!-- place_note:tapauo/present --> Three Waters Argonians; a rice-warden decides when to plant and how much saltrice the elder is owed. <!-- place_note:tapauo/people --> The tribe's rice grounds are older than the town; Tapauo's founders moved up the channel to find fresh silt. <!-- place_note:tapauo/history -->
+A hamlet of rice-growers between two channels, a half-day's raft north of Uluo. <!-- place_note:tapauo/overview --> A few households plant, tend and harvest, loading rice onto rafts for Uluo and the Archon market. <!-- place_note:tapauo/present --> Three Waters Argonians; a rice-warden decides when to plant and how much saltrice the elder is owed. <!-- place_note:tapauo/people --> The tribe's rice grounds are older than the town; Tapauo's founders moved up the channel to find fresh silt. <!-- place_note:tapauo/history -->
 
 Rafts of rice-bed in neat rows beside hide-tent storehouses on cypress platforms raised on posts, with drying racks, sacks and a long landing of poles. <!-- place_note:tapauo/look --> Saltrice, the main food crop of the bayou, with surplus sold to Archon and Lilmoth by raft. <!-- place_note:tapauo/economy --> Planting and harvest are marked by chanting to the Hist; the first sheaf is set on the water. <!-- place_note:tapauo/faith -->
 
@@ -184,9 +184,9 @@ It is to be built from Skjaldur in Northwatch Coast.esp (a hamlet: 67 buildings,
 
 ### Xi-Inou
 
-A hamlet, about 80 m across, sited on riverbank, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 8 people live there. It is not built yet. <!-- place:xi-inou -->
+A hamlet, about 80 m across, sited on riverbank, of The Three Waters Tribe. In 4E 201 it is inhabited, held by a Three Waters raft-master family under the elder of Uluo; 7 people live there. It is not built yet. <!-- place:xi-inou -->
 
-A hamlet on the west bank of the estuary just above Archon, where bayou rafts and harbour boats tie up side by side. <!-- place_note:xi-inou/overview --> Eight people hold the landing under the raft-master's family, sell to passing Archon boatmen and hear all that moves in the estuary. <!-- place_note:xi-inou/present --> Three Waters Argonians, with Archon pilots as regular visitors; one old pilot's widow keeps a lantern house. <!-- place_note:xi-inou/people --> Grew with Archon's trade. The Three Waters wanted a landing to sell from without entering the harbour and paying its customs. <!-- place_note:xi-inou/history -->
+A hamlet on the west bank of the estuary just above Archon, where bayou rafts and harbour boats tie up side by side. <!-- place_note:xi-inou/overview --> Seven people hold the landing under the raft-master's family, sell to passing Archon boatmen and hear all that moves in the estuary. <!-- place_note:xi-inou/present --> Three Waters Argonians, with Archon pilots as regular visitors; one old pilot's widow keeps a lantern house. <!-- place_note:xi-inou/people --> Grew with Archon's trade. The Three Waters wanted a landing to sell from without entering the harbour and paying its customs. <!-- place_note:xi-inou/history -->
 
 Stilt houses on the bank, a long plank landing, lanterns and boats; the hamlet's lights show from the harbour. <!-- place_note:xi-inou/look --> Rice, fish and reed sold on the water and a quiet trade in cargo that never goes through Archon's quay. <!-- place_note:xi-inou/economy --> Sailors drive a scrap of net into a mud post on the bank for the drowned of the estuary, as kin drive grave-stakes. <!-- place_note:xi-inou/faith -->
 

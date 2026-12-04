@@ -315,7 +315,7 @@
    "name": "Giovesse",
    "status": "inhabited",
    "held_by": "Gideon's poorer families and ghost-hunters, who squat below the ruined Castle Giovesse",
-   "population": 8,
+   "population": 7,
    "footprint_radius_m": 60,
    "siting": "inland",
    "danger_band_id": "D2",
@@ -372,7 +372,7 @@
     },
     {
      "aspect": "present",
-     "text": "About eight people live in lean-to hide tents on raised cypress platforms below the castle. They sell guided walks to the ruin, tend small yam beds and pay Gideon a gate-toll for the right to shelter under its guard.",
+     "text": "About seven people live in lean-to hide tents on raised cypress platforms below the castle. They sell guided walks to the ruin, tend small yam beds and pay Gideon a gate-toll for the right to shelter under its guard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -558,7 +558,7 @@
    "name": "Hixinoag",
    "status": "inhabited",
    "held_by": "A drifting community of Lukiul and Naka-Desh families under a headwoman",
-   "population": 10,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "swamp",
    "danger_band_id": "D1",
@@ -613,7 +613,7 @@
     },
     {
      "aspect": "present",
-     "text": "About ten people keep a ferry and a rest-house for caravans. They bargain with the Archein landholders for reed rights and with Gideon for salt, and send the Archwardens nothing, since no toll gate stands on their channels.",
+     "text": "About eight people keep a ferry and a rest-house for caravans. They bargain with the Archein landholders for reed rights and with Gideon for salt, and send the Archwardens nothing, since no toll gate stands on their channels.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -805,7 +805,7 @@
    "name": "Olvani",
    "status": "inhabited",
    "held_by": "A fishing community of Lukiul families, answering to Gideon's harbour officer",
-   "population": 12,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "coast",
    "danger_band_id": "D1",
@@ -861,7 +861,7 @@
     },
     {
      "aspect": "present",
-     "text": "About twelve people haul nets on the mudflats and ferry travellers to Aphon Isle. They report smugglers to Gideon when there is a reward and say nothing when there is not.",
+     "text": "About eight people haul nets on the mudflats and ferry travellers to Aphon Isle. They report smugglers to Gideon when there is a reward and say nothing when there is not.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1323,7 +1323,7 @@
    "name": "Armanias",
    "status": "inhabited",
    "held_by": "A Lukiul village of potters and rice-growers under Gideon's council",
-   "population": 11,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "inland",
    "danger_band_id": "D3",
@@ -1385,7 +1385,7 @@
     },
     {
      "aspect": "present",
-     "text": "About eleven people live in clay-walled thatched huts, some raised on platforms,, fire their pots in the kilns by the road and send the best to Gideon's market.",
+     "text": "About eight people live in clay-walled thatched huts, some raised on platforms,, fire their pots in the kilns by the road and send the best to Gideon's market.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1574,7 +1574,7 @@
    "name": "Gul-Tej",
    "status": "inhabited",
    "held_by": "A council of Lukiul and Naka-Desh trader families",
-   "population": 20,
+   "population": 13,
    "footprint_radius_m": 110,
    "siting": "riverbank",
    "danger_band_id": "D1",
@@ -1624,7 +1624,7 @@
     },
     {
      "aspect": "present",
-     "text": "About twenty people live here, and a market council of traders settles disputes. No Warden toll gate stands on the fork; the market council answers to Gideon's council.",
+     "text": "About thirteen people live here, and a market council of traders settles disputes. No Warden toll gate stands on the fork; the market council answers to Gideon's council.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1762,7 +1762,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ivarstead (Skyrim), is a river town of twenty people and three interiors (an inn, a farm, a house); its Nordic and farm pieces are replaced with plank and reed stalls, and the inn serves as the cook-house with its loft. Alten Meerhleel (King of the Murkmire) fits the style better: an Argonian dock town with three interiors and dock pieces for the market landing. Still to add: the plank market, the caravan yard, the tanning rack and the Dibella wayside shrine.",
+     "text": "Its main source, Ivarstead (Skyrim), is a river town of twenty people (ours holds thirteen) and three interiors (an inn, a farm, a house); its Nordic and farm pieces are replaced with plank and reed stalls, and the inn serves as the cook-house with its loft. Alten Meerhleel (King of the Murkmire) fits the style better: an Argonian dock town with three interiors and dock pieces for the market landing. Still to add: the plank market, the caravan yard, the tanning rack and the Dibella wayside shrine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4871,7 +4871,7 @@
    "name": "Ukeel Station",
    "status": "inhabited",
    "held_by": "Naka-Desh river-folk",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D4",
@@ -4955,7 +4955,7 @@
     },
     {
      "aspect": "people",
-     "text": "Five Naka-Desh: a net-boss, two fishers, a smoker of fish and a child who learns the river's ways. They love a riddle and give a good one in return for a gift of salt.",
+     "text": "Four Naka-Desh: a net-boss, a fisher, a smoker of fish and a child who learns the river's ways. They love a riddle and give a good one in return for a gift of salt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5138,7 +5138,7 @@
    "name": "Sakeepa Station",
    "status": "inhabited",
    "held_by": "Naka-Desh river-folk",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D2",
@@ -5395,7 +5395,7 @@
    "name": "Nahk-Zeel Station",
    "status": "inhabited",
    "held_by": "Naka-Desh river-folk",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D2",
@@ -5479,7 +5479,7 @@
     },
     {
      "aspect": "people",
-     "text": "Five Naka-Desh: a salt-trader, two fishers, a lamp-keeper and a girl who runs messages to the Paatru camps. They are friendly to hunters and wary of anyone who comes with a blade drawn.",
+     "text": "Four Naka-Desh: a salt-trader, a fisher, a lamp-keeper and a girl who runs messages to the Paatru camps. They are friendly to hunters and wary of anyone who comes with a blade drawn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5668,7 +5668,7 @@
    "name": "Teth-Kasa Station",
    "status": "inhabited",
    "held_by": "Naka-Desh river-folk",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D2",
@@ -5753,7 +5753,7 @@
     },
     {
      "aspect": "people",
-     "text": "Five Naka-Desh: a rope-maker, two fishers, a pilot who guides boats through the mangroves and a boy who cuts reed. They are cautious with strangers from the coast.",
+     "text": "Four Naka-Desh: a rope-maker, a fisher, a pilot who guides boats through the mangroves and a boy who cuts reed. They are cautious with strangers from the coast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6756,7 +6756,7 @@
    "name": "Banu-Veeth Post",
    "status": "inhabited",
    "held_by": "Mine-Burner tribes of the Banujha",
-   "population": 6,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D4",
@@ -7008,7 +7008,7 @@
    "name": "Jal-Resh Post",
    "status": "inhabited",
    "held_by": "Mine-Burner tribes of the Banujha",
-   "population": 6,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D4",
@@ -7260,7 +7260,7 @@
    "name": "Xul-Banu Post",
    "status": "inhabited",
    "held_by": "Mine-Burner tribes of the Banujha",
-   "population": 6,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D4",
@@ -7522,7 +7522,7 @@
    "name": "Deshaa Post",
    "status": "inhabited",
    "held_by": "Mine-Burner tribes of the Banujha",
-   "population": 6,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D2",
@@ -7789,7 +7789,7 @@
    "name": "Jarecai",
    "status": "inhabited",
    "held_by": "The Mine-Burner tribes' council of elders",
-   "population": 28,
+   "population": 13,
    "footprint_radius_m": 110,
    "siting": "riverbank",
    "danger_band_id": "D1",
@@ -7852,7 +7852,7 @@
     },
     {
      "aspect": "present",
-     "text": "About 28 people live in tiered halls behind a palisade of stakes. The elders judge disputes, take a toll from Soulrest Argonians who come inland to the hatching grounds and use the grounds as a lever on the port.",
+     "text": "About 13 people live in tiered halls behind a palisade of stakes. The elders judge disputes, take a toll from Soulrest Argonians who come inland to the hatching grounds and use the grounds as a lever on the port.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8110,7 +8110,7 @@
    "name": "Kharaxos",
    "status": "inhabited",
    "held_by": "Mine-Burner elders, under Jarecai",
-   "population": 22,
+   "population": 13,
    "footprint_radius_m": 110,
    "siting": "riverbank",
    "danger_band_id": "D1",
@@ -8173,7 +8173,7 @@
     },
     {
      "aspect": "present",
-     "text": "About 22 people live here. It is a trade stop for metal and fish and a muster point for the basin's war-bands.",
+     "text": "About 13 people live here. It is a trade stop for metal and fish and a muster point for the basin's war-bands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8427,7 +8427,7 @@
    "name": "Oeneas",
    "status": "inhabited",
    "held_by": "Chime-Keepers, Argonian resettlers of the Kothringi towns",
-   "population": 8,
+   "population": 7,
    "footprint_radius_m": 60,
    "siting": "island",
    "danger_band_id": "D4",
@@ -8489,7 +8489,7 @@
     },
     {
      "aspect": "present",
-     "text": "About eight people make chimes, boats and rope. The hamlet is orderly. Its people treat the Archwardens' officials coldly and Gideon's traders warmly.",
+     "text": "About seven people make chimes, boats and rope. The hamlet is orderly. Its people treat the Archwardens' officials coldly and Gideon's traders warmly.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8721,7 +8721,7 @@
    "name": "Redtimber Camp",
    "status": "inhabited",
    "held_by": "Soulrest's timber crew, paying the Mine-Burners in kind",
-   "population": 4,
+   "population": 3,
    "footprint_radius_m": 25,
    "siting": "inland",
    "danger_band_id": "D2",
@@ -9605,7 +9605,7 @@
    "name": "Bramman's Watch",
    "status": "occupied",
    "held_by": "Bramman's Brethren, the pirates' seat under Captain Wazei-Vos, called One-Eye",
-   "population": 12,
+   "population": 7,
    "footprint_radius_m": 40,
    "siting": "hilltop",
    "danger_band_id": "D1",
@@ -9688,7 +9688,7 @@
     },
     {
      "aspect": "present",
-     "text": "About twelve pirates live at the Watch. Their lookouts count every ship that comes into the bay for Gideon, and their boat crosses to Olvani.",
+     "text": "Seven pirates live at the Watch. Their lookouts count every ship that comes into the bay for Gideon, and their boat crosses to Olvani.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (25%), lily (21%), marsh herb
 
 The Chime-Keepers of Korydon, Nemeon and Myroleon, Tumnatu hunters and a few Root-Folk boatmen. <!-- region_note:ultherus-swamp/people -->
 
-The places here belong to The Chime-Keepers (Kothringi-named towns) (2 places, about 28 people) and The Root-Folk of Helstrom (1 place, about 5 people); 1 place carries no culture in the data. <!-- place:region=ultherus-swamp -->
+The places here belong to The Chime-Keepers (Kothringi-named towns) (2 places, about 19 people) and The Root-Folk of Helstrom (1 place, about 4 people); 1 place carries no culture in the data. <!-- place:region=ultherus-swamp -->
 
 ## Its history, faith, trade and the present
 
@@ -40,9 +40,9 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Korydon
 
-A town, about 220 m across, sited on island, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a council of craft-guild elders of the Chime-Keepers; 22 people live there. It is not built yet. <!-- place:korydon -->
+A town, about 220 m across, sited on island, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a council of craft-guild elders of the Chime-Keepers; 13 people live there. It is not built yet. <!-- place:korydon -->
 
-Korydon is a market town of about two dozen residents on a ring of dry ground surrounded by water, the chief of the Kothringi-named towns of the Ultherus country. The name is a Kothringi one, kept by the Argonians who moved in; no source describes the place itself. <!-- place_note:korydon/overview --> In 4E 201 Korydon is the most orderly town in the interior, run by a council of guild elders, cold toward the Archwardens and warm toward Gideon. Its chimes ring from every eave and the elders strike the great chime at dawn and dusk. <!-- place_note:korydon/present --> About 22 residents, nearly all Argonian with a few mixed families: chime-smiths, rope-weavers, boat-wrights, a tin trader and the elders. A few families keep a stone cairn for the old Kothringi dead whose houses they took. <!-- place_note:korydon/people --> A Kothringi town until the Knahaten Flu (2E 560–603) emptied it. Argonians, immune to the flu, moved into the empty houses and kept the old name because it belonged to the place. Over the centuries they took up Kothringi habits that the Hist did not forbid. Nativists elsewhere in Black Marsh called them half-foreign. <!-- place_note:korydon/history -->
+Korydon is a market town of about a dozen residents on a ring of dry ground surrounded by water, the chief of the Kothringi-named towns of the Ultherus country. The name is a Kothringi one, kept by the Argonians who moved in; no source describes the place itself. <!-- place_note:korydon/overview --> In 4E 201 Korydon is the most orderly town in the interior, run by a council of guild elders, cold toward the Archwardens and warm toward Gideon. Its chimes ring from every eave and the elders strike the great chime at dawn and dusk. <!-- place_note:korydon/present --> About 13 residents, nearly all Argonian with a few mixed families: chime-smiths, rope-weavers, boat-wrights, a tin trader and the elders. A few families keep a stone cairn for the old Kothringi dead whose houses they took. <!-- place_note:korydon/people --> A Kothringi town until the Knahaten Flu (2E 560–603) emptied it. Argonians, immune to the flu, moved into the empty houses and kept the old name because it belonged to the place. Over the centuries they took up Kothringi habits that the Hist did not forbid. Nativists elsewhere in Black Marsh called them half-foreign. <!-- place_note:korydon/history -->
 
 Stilt houses on stone footings, a Kothringi habit; chimes of tin and copper hung from every eave; a market square on the ring of ground; boats moored three deep in the surrounding channel. The air hums with metal. <!-- place_note:korydon/look --> It makes tuned chimes, metal-woven rope and shallow-draft sail-and-paddle boats and trades them up the channels to Helstrom, Truowa and Blackrose for tin, copper, sap and dragon's-tongue gathered in the swamp. <!-- place_note:korydon/economy --> Sithis and the Hist. The chime-smiths also keep a small chime-hung shrine to Z'en, the god of toil that the Kothringi worshipped, as a habit they took over with the houses. The town's tree-minder tends a village tree where eggs are laid. <!-- place_note:korydon/faith -->
 
@@ -94,7 +94,7 @@ It is to be built from Old Hroldan in Skyrim.esm (a hamlet: 10 buildings, 1 inte
 
 ### Orji-Hael
 
-An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 5 people live there. It is not built yet. <!-- place:outpost-2-m96 -->
+An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 4 people live there. It is not built yet. <!-- place:outpost-2-m96 -->
 
 Five Saxhleel of the Root-Folk of Helstrom keep huts and hide tents on platforms raised on posts round a boat-yard, with a wind chime at the landing. <!-- place_note:outpost-2-m96/overview --> Five Saxhleel keep the waystation, feeding boat crews bound south and watching the great water. They report to the tree-minder of Korydon at each full moon. <!-- place_note:outpost-2-m96/present --> About five Saxhleel live at the waystation south of Korydon, boatmen who lodge the crews and herb-gatherers who rack their harvest. <!-- place_note:outpost-2-m96/people --> A waystation of the Root-Folk in forest country south of Korydon. The Helstrom assembly hears of the Blackrose waters from its keepers. <!-- place_note:outpost-2-m96/history -->
 

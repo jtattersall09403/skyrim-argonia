@@ -5,7 +5,7 @@
    "name": "Helstrom",
    "status": "inhabited",
    "held_by": "The Helstrom assembly of interior naheesh and tree-minders; a tribal levy keeps the guard",
-   "population": 110,
+   "population": 108,
    "footprint_radius_m": 525.0,
    "siting": "riverbank",
    "danger_band_id": "D1",
@@ -380,7 +380,7 @@
    "name": "Korydon",
    "status": "inhabited",
    "held_by": "A council of craft-guild elders of the Chime-Keepers",
-   "population": 22,
+   "population": 13,
    "footprint_radius_m": 110,
    "siting": "island",
    "danger_band_id": "D0",
@@ -392,7 +392,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Korydon is a market town of about two dozen residents on a ring of dry ground surrounded by water, the chief of the Kothringi-named towns of the Ultherus country. The name is a Kothringi one, kept by the Argonians who moved in; no source describes the place itself.",
+     "text": "Korydon is a market town of about a dozen residents on a ring of dry ground surrounded by water, the chief of the Kothringi-named towns of the Ultherus country. The name is a Kothringi one, kept by the Argonians who moved in; no source describes the place itself.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -453,7 +453,7 @@
     },
     {
      "aspect": "people",
-     "text": "About 22 residents, nearly all Argonian with a few mixed families: chime-smiths, rope-weavers, boat-wrights, a tin trader and the elders. A few families keep a stone cairn for the old Kothringi dead whose houses they took.",
+     "text": "About 13 residents, nearly all Argonian with a few mixed families: chime-smiths, rope-weavers, boat-wrights, a tin trader and the elders. A few families keep a stone cairn for the old Kothringi dead whose houses they took.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -699,7 +699,7 @@
    "name": "Truowa",
    "status": "inhabited",
    "held_by": "A merchant council allied to Lilmoth's",
-   "population": 38,
+   "population": 31,
    "footprint_radius_m": 160,
    "siting": "lakeshore",
    "danger_band_id": "D0",
@@ -771,7 +771,7 @@
     },
     {
      "aspect": "people",
-     "text": "About 38 residents, mostly Argonian, with a few Imperial, Khajiit and Bosmer traders on the quay, come up the river from Lilmoth's coast. Council merchants, harbour watchmen, ferrymen, rice buyers and a tree-minder everyone knows.",
+     "text": "About 31 residents, mostly Argonian, with a few Imperial, Khajiit and Bosmer traders on the quay, come up the river from Lilmoth's coast. Council merchants, harbour watchmen, ferrymen, rice buyers and a tree-minder everyone knows.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1015,7 +1015,7 @@
    "name": "Marzai",
    "status": "inhabited",
    "held_by": "The elders of the Clay-Mound People",
-   "population": 10,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "lakeshore",
    "danger_band_id": "D4",
@@ -1087,7 +1087,7 @@
     },
     {
      "aspect": "people",
-     "text": "About ten residents of the Oxhu-Teeleel people: potters, fishers, a ferryman and an elder-woman who sings the story of the mound and its families.",
+     "text": "About eight residents of the Oxhu-Teeleel people: potters, fishers, a ferryman and an elder-woman who sings the story of the mound and its families.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3291,7 +3291,7 @@
    "name": "Tseli-Oon",
    "status": "inhabited",
    "held_by": "Root-Folk tree-minder of the nearest village tree",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D5",
@@ -3548,7 +3548,7 @@
    "name": "Gaxu-Reet",
    "status": "inhabited",
    "held_by": "Root-Folk tree-minder of the nearest village tree",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D5",
@@ -4071,7 +4071,7 @@
    "name": "Ixu-Maan",
    "status": "inhabited",
    "held_by": "Root-Folk tree-minder of the nearest village tree",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D5",
@@ -5117,7 +5117,7 @@
    "name": "Orji-Hael",
    "status": "inhabited",
    "held_by": "Root-Folk tree-minder of the nearest village tree",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D3",
@@ -5383,7 +5383,7 @@
    "name": "Tzel-Haar",
    "status": "inhabited",
    "held_by": "Hutan-Tzel naheesh",
-   "population": 6,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D3",
@@ -5625,7 +5625,7 @@
    "name": "Hutan-Ketu",
    "status": "inhabited",
    "held_by": "Hutan-Tzel naheesh",
-   "population": 6,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D5",
@@ -5891,7 +5891,7 @@
    "name": "Dry-Fang Camp",
    "status": "inhabited",
    "held_by": "A tribeless Naga band",
-   "population": 9,
+   "population": 7,
    "footprint_radius_m": 30,
    "siting": "swamp",
    "danger_band_id": "D5",
@@ -6232,7 +6232,7 @@
    "name": "Hiss-Bank Camp",
    "status": "inhabited",
    "held_by": "A tribeless Naga band",
-   "population": 8,
+   "population": 7,
    "footprint_radius_m": 30,
    "siting": "swamp",
    "danger_band_id": "D3",
@@ -6244,7 +6244,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Hiss-Bank Camp is a Naga camp on the western river bank. About eight Naga live in lean-tos under a root arch on a trampled bank, with a seer who reads bones.",
+     "text": "Hiss-Bank Camp is a Naga camp on the western river bank. About seven Naga live in lean-tos under a root arch on a trampled bank, with a seer who reads bones.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6568,7 +6568,7 @@
    "name": "Salt-Tooth Camp",
    "status": "inhabited",
    "held_by": "A tribeless Naga band",
-   "population": 10,
+   "population": 7,
    "footprint_radius_m": 30,
    "siting": "swamp",
    "danger_band_id": "D5",
@@ -6580,7 +6580,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Salt-Tooth Camp is a Naga camp in the marsh south-west of Helstrom. Ten Naga live in hide tents on a salt-crusted mound, led by a one-eyed male with a feather armband.",
+     "text": "Salt-Tooth Camp is a Naga camp in the marsh south-west of Helstrom. Seven Naga live in hide tents on a salt-crusted mound, led by a one-eyed male with a feather armband.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6909,7 +6909,7 @@
    "name": "Mud-Croak Camp",
    "status": "inhabited",
    "held_by": "A band of Paatru",
-   "population": 12,
+   "population": 7,
    "footprint_radius_m": 30,
    "siting": "swamp",
    "danger_band_id": "D4",
@@ -7194,7 +7194,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Largashbur (Skyrim), is an Orc and Nordic camp of 65 buildings with two interiors and twelve people, the size of twelve Paatru. Its interiors serve as the elder's den and a storehouse. Its Nordic pieces are replaced with the mud huts of Keeba Hollow and the cypress knees and bog beacons of near Loreisian (both King of the Murkmire). Still to add: the strings of knuckle-bones, the mere with the caravan's goods in the mud and the mudpot herbs round it.",
+     "text": "Its main source, Largashbur (Skyrim), is an Orc and Nordic camp of 65 buildings with two interiors and twelve people, more than the seven Paatru it holds. Its interiors serve as the elder's den and a storehouse. Its Nordic pieces are replaced with the mud huts of Keeba Hollow and the cypress knees and bog beacons of near Loreisian (both King of the Murkmire). Still to add: the strings of knuckle-bones, the mere with the caravan's goods in the mud and the mudpot herbs round it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

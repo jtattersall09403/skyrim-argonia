@@ -73,36 +73,72 @@ to 27) and `routines-and-locks.md`. The rules below are `town-life.md` rules 28 
    enterable doors (exterior load doors with a destination). A town's buildings carry a service in 39%, a city's 52%
    (town-life section 7), 86 to 88% a named person; services and signs are the player's reason to enter.
 
-## 2. Skyrim by kind of place (measured; min / median / max over the places of the kind)
+## 2. Skyrim by kind of place (measured 2026-12-04; people at game start)
 
-| Kind | Places | People (no hostiles; camps: all) | Of them named | Guards or soldiers | Enterable doors | Interiors | Bed spots | Seats | Idle markers out / in | Work furniture |
-|---|---|---|---|---|---|---|---|---|---|---|
-| City (Whiterun, Solitude, Windhelm, Markarth, Riften, Raven Rock) | 6 | 42 / 118 / 167 | 24 / 67 / 83 | 11 / 48 / 76 (both sides counted) | 12 / 34 / 44 | 13 / 27 / 33 | 33 / 95 / 150 | 133 / 372 / 659 | 21 / 34 / 52 ; 0 / 106 / 128 | 32 / 50 / 60 |
-| Hold capital (Dawnstar, Falkreath, Morthal, Winterhold) | 4 | 21 / 37 / 44 | 13 / 17 / 32 | 8 / 16 / 20 | 7 / 11 / 16 | 7 / 10 / 14 | 16 / 26 / 36 | 43 / 83 / 105 | 6 / 16 / 39 ; 19 / 24 / 35 | 12 / 23 / 39 |
-| Town (Riverwood, Ivarstead, Rorikstead, Dragon Bridge, Shor's Stone, Karthwasten, Skaal Village) | 7 | 10 / 13 / 20 | 4 / 9 / 14 | 0 / 4 / 8 | 4 / 5 / 10 | 4 / 5 / 8 | 5 / 13 / 17 | 21 / 37 / 56 | 0 / 12 / 21 ; 0 / 7 / 21 | 10 / 21 / 28 |
-| Village (Kynesgrove, Stonehills, Darkwater Crossing, Thirsk, Tel Mithryn, Old Hroldan) | 6 | 2 / 7 / 13 | 2 / 5 / 7 | 0 / 0 / 6 | 1 / 2 / 5 | 1 / 2 / 4 | 5 / 6 / 9 | 1 / 13 / 28 | 0 / 3 / 7 ; 0 / 1 / 25 | 3 / 12 / 18 |
-| Farm | 12 | 1 / 3 / 7 | 1 / 2 / 6 | 0 / 1 / 3 | 1 | 1 | 1 / 2 / 5 | 4 / 5 / 7 | 3 / 8 / 18 ; 0 / 0 / 2 | 2 / 4 / 6 |
-| Mill, sawmill | 4 | 1 / 3 / 5 | 1 / 2 / 3 | 0 / 1 / 2 | 1 / 2 / 2 | 1 / 2 / 2 | 2 / 4 / 5 | 2 / 7 / 16 | 0 / 2 / 2 ; 0 / 0 / 3 | 6 / 9 / 16 |
-| Mine | 4 | 3 / 5 / 8 (people) | 1 / 2 / 7 | 1 | 1 / 2 / 4 | 1 / 2 / 4 | 2 / 5 / 7 | 2 / 7 / 8 | 0 / 2 / 5 ; 0 / 4 / 11 | 7 / 10 / 21 |
-| Orc stronghold | 4 | 8 / 10 / 12 | 7 / 9 / 12 | 7 / 8 / 11 | 2 / 3 / 3 | 2 / 3 / 3 | 6 / 8 / 9 | 11 / 14 / 27 | 4 / 7 / 9 ; 1 / 3 / 3 | 12 / 17 / 35 |
-| Military camp (hold camps, one per side) | 16 | 10 / 11 / 18 | 0 | 9 / 10 / 10 (soldiers) | 0 (tents, no interior) | 0 | 4 / 4 / 8 (bedrolls) | 1 / 1 / 10 | 5 / 6 / 9 ; 0 | 5 / 8 / 11 |
-| Bandit camp | 35 | 1 / 6 / 32 | 0 / 0 / 1 | 0 | 0 / 1 / 5 | 0 / 1 / 4 | 0 / 6 / 14 | 1 / 10 / 41 | 0 / 0 / 6 | 2 / 7 / 33 |
-| Giant camp | 2 | 2 | 0 | 0 | 0 | 0 | 0 / 1 / 2 | 0 / 1 | 2 / 3 | 3 / 4 / 5 |
-| Fort (Imperial, Stormcloak, bandit) | 14 | 2 / 36 / 59 | 0 / 0 / 2 | 28 | 0 / 4 / 14 | 0 / 2 / 5 | 2 / 13 / 29 | 0 / 25 / 90 | 0 / 2 / 22 | 1 / 8 / 18 |
+Measured by `python -m tools.places.skyrim_populations` from Skyrim.esm, Update, Dawnguard, HearthFires and Dragonborn
+(a later file's record wins). A place is a location record and everything under it; a person is a placed actor of a
+person race that is not deleted, not disabled at the start and not dead. Each Civil War garrison is counted once, for
+the side that holds the hold at the start. Quest-gated people are dropped, and hostile people (bandits, Forsworn,
+vampires and the like) are counted only as a camp's occupants. Outdoors means placed in an exterior cell.
 
-Residents (everyone but guards, soldiers, bandits) against the settlement's size, from the same data: city median 71 (29 at
-Raven Rock to 93 at Riften); town 13 (Dragon Bridge 13, Rorikstead 11, Shor's Stone 10); village 7; farm 3.
-Smallest places with their numbers (people / enterable buildings / bed spots): Hlaalu Farm 1/1/1, Hollyfrost Farm 1/1/3,
-Brandy-Mug Farm 1/1/2, Battle-Born Farm 2/1/1, Mixwater Mill 1/2/5, Heartwood Mill 3/1/2, Thirsk Mead Hall 2/1/5, Old
-Hroldan Inn 3/1/5, Nightgate Inn 3/2/6, Kolskeggr Mine 3/2/3, Tel Mithryn 5/5/5, Stonehills 7/2/9, the hold military
-camps 10/0/4 to 5. **People per enterable building** are 1 to 3 in farms and mills, 1.5 to 3 in towns and villages, 3 to
-4 in cities; people per bed spot 0.7 to 1.0 throughout (a spare bed or two, in the inn). Ashgate Landing: 15 people / 3
-spaces (hut, barge, dock, no interiors beyond the hut and the hold) / 15 bedrolls (13 L, 2 R).
+| Kind of place | Places | People min / median / max | Middle half (the usual range) | Outdoors min / median / max | People per interior (median) |
+|---|---|---|---|---|---|
+| City (Whiterun, Solitude, Windhelm, Markarth, Riften, Raven Rock) | 6 | 37 / 103 / 112 | 89 to 108 | 14 / 36.5 / 41 | 3.4 |
+| Hold capital (Dawnstar, Falkreath, Morthal, Winterhold) | 4 | 15 / 27 / 37 | 22 to 31 | 3 / 10 / 13 | 2.6 |
+| Small town (Riverwood, Ivarstead, Rorikstead, Dragon Bridge, Shor's Stone, Karthwasten, Skaal Village) | 7 | 7 / 11 / 17 | 10 to 13 | 0 / 2 / 6 | 2.2 |
+| Village (Stonehills, Darkwater Crossing, Kynesgrove, Tel Mithryn, Thirsk) | 5 | 5 / 8 / 10 | 7 to 8 | 0 / 2 / 6 | 3.8 |
+| Orc stronghold | 4 | 7 / 8.5 / 12 | 8 to 10 | 0 / 0 / 0 | 3.2 |
+| Military camp (one side) | 16 | 10 / 10 / 11 | 10 to 11 | all outdoors | no interior |
+| Fort (soldiers) | 17 | 0 / 12 / 19 | 0 to 17 | 0 / 12 / 19 | |
+| Farm | 12 | 1 / 3 / 5 | 2 to 4 | 0 / 1 / 3 | 3.0 |
+| Mill or sawmill | 5 | 1 / 3 / 4 | 1 to 3 | 0 / 0 / 2 | 1.5 |
+| Mine | 4 | 3 / 4 / 8 | 3 to 6 | 1 / 1 / 1 | 1.8 |
+| Standalone inn | 2 | 3 / 3 / 3 | 3 | 0 | 2.2 |
+| Hunter's or fisher's camp | 4 | 1 / 2 / 2 | 1 to 2 | 0 / 1 / 2 | |
+| Bandit camp (all occupants) | 37 | 2 / 7 / 27 | 5 to 15 | 0 / 3 / 9 | 7.0 |
+| Forsworn camp (all occupants) | 9 | 2 / 11 / 21 | 7 to 15 | 2 / 6 / 19 | |
 
-Settlement kinds by name: docks (Solitude Docks, Raven Rock docks) and lighthouses (Solitude's) carry no location keyword
-and no people of their own (Solitude's lighthouse is a 1-person dwelling); Khajiit caravans are placed by the Khajiit
-caravan quest and are not keyed locations; hunter camps are not keyed; none of these three kinds is measured as a place.
-Say so rather than give a number: for a dock or landing use the farm/mill figures (1 to 5 people).
+Most people are indoors: the median share outdoors is 37% in a city, 36% in a hold capital, 18% in a small town, 29% in
+a village and 42% on a farm. Skyrim keeps 2 to 4 people per enterable interior. No settled place outside a city has a
+resident who attacks on sight; a camp of people who do is a bandit camp. The most people any small working place holds
+(a farm, a mill, an inn, a hunter's or fisher's camp) is 5, and the most of them outdoors is 3; Left Hand Mine's 8, over
+four interiors, is the most any place without a hall holds. Docks, lighthouses and caravans carry no people of their own.
+
+### The rule each of our kinds takes
+
+The table lives in code, `tools/places/populations.py` (RULES), and both checks read it: the record check fails a
+place record over its ceiling, and the place check fails a drafted place over its ceiling, over 4 people per interior,
+or with more people outdoors by day than its kind allows. A place's number is the top of its usual range unless a
+quest, a story or a service needs more, and it is never above the ceiling.
+
+| Our kind (by kind, drawn tier and disposition) | Skyrim type | Usual | Ceiling | Outdoors by day | Why this type |
+|---|---|---|---|---|---|
+| City, metropolis tier | City | 90 to 108 | 112 | at most 45% | a seat of power the size of Solitude or Windhelm |
+| City, large-city tier | City, its low end | 37 to 85 | 112 | at most 45% | Raven Rock to Windhelm |
+| City, small-city tier (and seat) | Hold capital | 22 to 31 | 37 | at most 45% | a regional city is what a hold capital is |
+| Town (and seat) | Small town | 10 to 13 | 17 | at most 45% | a market town of 4 to 8 interiors |
+| Village (and seat) | Village | 7 to 8 | 10 | at most 50% | a few households round one trade |
+| Hamlet | Village, its low end | 5 to 7 | 8 | at most 50% | a handful of houses |
+| Outpost, ferry, lighthouse, station, peak | Small working place | 3 to 4 (2 to 3 with no house) | 5 | at most 3 | a waystation, weir or landing is the size of a farm or a mill |
+| Farm, homestead, estate | Farm | 2 to 4 | 5 | at most 3 | one household and a hand or two; Skyrim has no bonded estate, so the farm is used |
+| Logging camp, quarry | Mill | 1 to 3 | 4 | at most 3 | worked like a mill |
+| Mine | Mine | 3 to 6 | 8 | at most 3 | most of its people underground |
+| Fort, keep, prison | Fort or military camp | 10 to 17 | 19 | not limited | soldiers only |
+| Camp, outpost, lookout or cave held by people who attack on sight | Bandit camp | 5 to 7 | 15 | at most 3 | the rest in the camp's building |
+| Tribal camp that is friendly or wary | Orc stronghold | 8 to 10 | 12 | at most 50% | a walled camp of one people, calm to a stranger |
+
+People per interior: at most 4, except in a hostile camp and a garrison. A quest person placed at the place when the
+game starts counts in its number, but a hostile quest person counts only at a hostile place.
+
+### Ours against it (2026-12-04, before the cuts)
+
+102 of our place records were over their kind's usual range, and 28 of them over the ceiling: all 10 towns (20 to 34),
+12 villages (11 to 14), the 3 small cities (38 to 40), 3 estates, Bell Station, Marque Landing and the outposts of 6.
+Of the drafted places, Helstrom held 113 with its quest people, over the ceiling by one; it has 54 interiors, so at 2.1
+people a room its density is in range (an earlier count of 13 interiors was wrong). Jal-Veesa held 22 against a ceiling
+of 17; Ashgate Landing 8 against 5; Reed-Sill Weir and Teel-Fen Weir 5 each, all of them outdoors, against at most 3;
+Karsh-Naal 12 with its quest people, 7 of them outdoors by day, against at most 3. The cut list, place by place, is in
+[populations-cuts](populations-cuts.md).
 
 ## 3. A person's package stack (Skyrim, measured)
 

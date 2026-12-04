@@ -20,8 +20,12 @@ export const HELPERS = [
 
 // Whether a ref is one of the helpers the Markers switch hides: a marker (never an invisible wall or a light, shown
 // with their own switch).
+// A base named like a marker whose model holds shapes the game draws (a mod's oven called ...OvenMarker) is a thing:
+// the models that loaded with such shapes are kept in DRAWN (objects.js fills it, editor-marker shapes left out).
+export const DRAWN = new Set();
 export function isHelper(ref, base) {
   if (ref.primitive || ref.kind === 'light') return false;
+  if (ref.kind !== 'marker' && base?.model && DRAWN.has(String(base.model).toLowerCase())) return false;
   return ref.kind === 'marker' || HELPERS.some(([t], i) => i < HELPERS.length - 1 && t(base || {})) || /marker/i.test(base?.edid || '');
 }
 export function helperWhat(base) { const hit = HELPERS.find(([t]) => t(base || {})); return hit ? hit[1] : HELPERS.at(-1)[1]; }

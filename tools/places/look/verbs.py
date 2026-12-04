@@ -578,6 +578,14 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         res["mesh"] = {k: v for k, v in mesh_facts.items() if k not in ("built", "build")}
     if counted and not keep:
         res["census"] = census(sc, counted, d)
+    th_ = locals().get("th")
+    if not keep and isinstance(th_, dict) and th_.get("pieces"):   # a subject piece the game draws and the still does not
+        from tools.places.look import undrawn
+        nothing = [{"id": p_["id"], "edid": p_.get("edid"), "why": w_} for p_ in th_["pieces"][:400] if (w_ := undrawn.why_undrawn(p_))]
+        if nothing:
+            res["undrawn"] = nothing
+            res["warning"] = (res.get("warning", "") + " " if res.get("warning") else "") + \
+                f"{len(nothing)} piece(s) of the subject are drawn as nothing in this still (undrawn): judge them in the game, not here"
     if not keep:
         res["timing"] = timing | spent | {"total_s": round(time.time() - t0, 2)}
         res["size"] = list(img.size)

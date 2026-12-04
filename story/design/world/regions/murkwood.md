@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: hanging moss (11%), bald cypress (
 
 The Root-Folk of Helstrom (Saxhleel) hold the heart; the Hutan-Tzel hold the west; tribeless Naga and the toad-like Paatru hold the camps at the margin. <!-- region_note:murkwood/people -->
 
-The places here belong to The Root-Folk of Helstrom (6 places, about 133 people), The Hutan-Tzel (2 places, about 12 people) and The Chime-Keepers (Kothringi-named towns) (1 place, about 6 people); 4 places carry no culture in the data. <!-- place:region=murkwood -->
+The places here belong to The Root-Folk of Helstrom (6 places, about 128 people), The Hutan-Tzel (2 places, about 8 people) and The Chime-Keepers (Kothringi-named towns) (1 place, about 6 people); 4 places carry no culture in the data. <!-- place:region=murkwood -->
 
 ## Its history, faith, trade and the present
 
@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Helstrom (also called The immortal capital of the Argonians)
 
-A metropolis, about 1050 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Helstrom assembly of interior naheesh and tree-minders; a tribal levy keeps the guard; 110 people live there. It is drafted: its place files are in newworld/places/helstrom. <!-- place:helstrom -->
+A metropolis, about 1050 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Helstrom assembly of interior naheesh and tree-minders; a tribal levy keeps the guard; 108 people live there. It is drafted: its place files are in newworld/places/helstrom. <!-- place:helstrom -->
 
 Helstrom is one of Black Marsh's great cities, in the reputedly inhospitable middle of the province and many call it the immortal capital of the Argonians. It meets the Root Talk and is run by its own people, not by any distant government. <!-- place_note:helstrom/overview --> In 4E 201 Helstrom is intact and the least Imperialised city in the province. The state's formal seat is lodged here and largely ignored. The assembly of naheesh and tree-minders decides by consensus. <!-- place_note:helstrom/present --> Overwhelmingly Argonian, drawn from the interior's exclusive breeds: Agaceph on tail-poled rafts, with Paatru and Naga visitors and a very small outsider presence of perhaps a handful, each there on a naheesh's word. The guard is a tribal levy answerable to the assembly, not to strangers. <!-- place_note:helstrom/people --> Helstrom was already active in the late First Era, during the Blackwater War. After the defeat at the Battle of Argonia in 1E 2811 the native armies retreated here. The Empire refused to follow and never besieged the city. In 1E 2836 the Argonians simply stopped fighting. In the Third Era it became an incorporated city-state, and villages were built around it. Umbriel's path in 4E 48 passed it by. <!-- place_note:helstrom/history -->
 
@@ -58,7 +58,7 @@ It is to be built from Helstrom in Black Marsh.esm (a town: 308 buildings, 2 int
 
 ### Hutan-Ketu
 
-An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by Hutan-Tzel naheesh; 6 people live there. It is not built yet. <!-- place:outpost-m7-m77 -->
+An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by Hutan-Tzel naheesh; 4 people live there. It is not built yet. <!-- place:outpost-m7-m77 -->
 
 Six Hutan-Tzel keep a reed palisade on the bank, totem posts and a long canoe shed. <!-- place_note:outpost-m7-m77/overview --> Six Hutan-Tzel keep the post on the Murkwood edge and carry word by mouth between Helstrom and the west. They house the go-betweens overnight and answer to their own naheesh. <!-- place_note:outpost-m7-m77/present --> About six Hutan-Tzel hold the post at the Murkwood edge, with a messenger who carries their naheesh's words to Helstrom. <!-- place_note:outpost-m7-m77/people --> The Hutan-Tzel sit between Helstrom and the Gideon country and act as go-betweens. <!-- place_note:outpost-m7-m77/history -->
 
@@ -76,7 +76,7 @@ It is to be built from Sadrith Kegran in Dwarfsphere.esp (a tower: 6781 building
 
 ### Tzel-Haar
 
-An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by Hutan-Tzel naheesh; 6 people live there. It is not built yet. <!-- place:outpost-m13-m79 -->
+An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by Hutan-Tzel naheesh; 4 people live there. It is not built yet. <!-- place:outpost-m13-m79 -->
 
 Six Hutan-Tzel keep a fenced bank with a reed palisade, rune-carved totems and a ferry. <!-- place_note:outpost-m13-m79/overview --> Six Hutan-Tzel keep the bank, watching the river and taking a small toll from boats. They answer to the naheesh at their own tree and not to Helstrom. They send a share of every toll to that naheesh. <!-- place_note:outpost-m13-m79/present --> About six Hutan-Tzel hold the fenced bank on the Panther River: watchers for the ferry and tolls, and a rune-carver who tends the totems. <!-- place_note:outpost-m13-m79/people --> The Hutan-Tzel keep fortified outposts along the Panther River, as the tribe is known to do. <!-- place_note:outpost-m13-m79/history -->
 
@@ -92,45 +92,9 @@ The nearest stop is the boat stop at Gul-Tej, 510 m away across the marsh on foo
 
 It is to be built from Shors Watchtower in Skyrim.esm (a tower: 1 building, 0 interiors, 9 residents, 0 hostile, about 5 m across). The source reads: "Shors Watchtower: a tower built in nordic and imperial style with farm, camp pieces. 9 people live there, 0 hostile. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Honningbrew Meadery (hamlet, 670 buildings, 3 interiors). <!-- place_source:outpost-m13-m79/0; source_place:skyrim.shorswatchtowerlocation; place_source:outpost-m13-m79/1; place_source:outpost-m13-m79/2; place_source:outpost-m13-m79/3 -->
 
-### Mud-Croak Camp
-
-A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a band of Paatru; 12 people live there. It is not built yet. <!-- place:tribal-camp-m13-m77 -->
-
-Mud-Croak Camp is a Paatru camp on the western edge of Murkwood's reach. The Paatru are toad-like Argonians found only in Middle Argonia. <!-- place_note:tribal-camp-m13-m77/overview --> About twelve Paatru hold it and kill outsiders on the spot, as the Paatru are known to do; they bargain only with Nacydes' chime-makers. <!-- place_note:tribal-camp-m13-m77/present --> About twelve toad-like Paatru, led by a croaking elder; a hostile tribe. <!-- place_note:tribal-camp-m13-m77/people --> The Paatru keep to the interior; this camp is one of their lasting grounds, used since before the Empire came. <!-- place_note:tribal-camp-m13-m77/history -->
-
-Mud huts with reed roofs at the edge of a mere, hung with strings of knuckle-bones. The Paatru croak at dusk. <!-- place_note:tribal-camp-m13-m77/look --> Hunting, frogspawn and mudpot herbs; they trade with the Chime-Keepers at Nacydes. <!-- place_note:tribal-camp-m13-m77/economy --> The Hist and Sithis, each in a mud-shrine; the Paatru believe the toad-forms of the dead stay in the pools. <!-- place_note:tribal-camp-m13-m77/faith -->
-
-Built from: Its main source, Largashbur (Skyrim), is an Orc and Nordic camp of 65 buildings with two interiors and twelve people, the size of twelve Paatru. Its interiors serve as the elder's den and a storehouse. Its Nordic pieces are replaced with the mud huts of Keeba Hollow and the cypress knees and bog beacons of near Loreisian (both King of the Murkmire). Still to add: the strings of knuckle-bones, the mere with the caravan's goods in the mud and the mudpot herbs round it. <!-- place_note:tribal-camp-m13-m77/source -->
-
-It promises the player: Hostile occupants: Paatru warriors (x11); Boss fight: the croaking elder; Boss chest: boss chest; Common harvestables: mudpot herbs (x4). <!-- place_give:tribal-camp-m13-m77/0; place_give:tribal-camp-m13-m77/1; place_give:tribal-camp-m13-m77/2; place_give:tribal-camp-m13-m77/3 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. Paatru kill unwary outsiders on sight; their mere is deep and brown. <!-- place_note:tribal-camp-m13-m77/dangers --> <!-- place_law:tribal-camp-m13-m77; place_danger:tribal-camp-m13-m77 -->
-
-The nearest stop is the boat stop at Gul-Tej, 450 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m13-m77; road_node:place=tribal-camp-m13-m77 -->
-
-It is to be built from Largashbur in Skyrim.esm (a camp tribal: 65 buildings, 2 interiors, 12 residents, 3 hostile, about 57 m across). The source reads: "Largashbur: a camp tribal built in orc and nordic style with cave, mine, farm pieces. 12 people live there, 3 hostile. 2 interiors. By water." Similar sources: Dushnikh Yal (camp tribal, 257 buildings, 3 interiors), Mor Khazgur (camp tribal, 219 buildings, 3 interiors) and near Loreisian (camp tribal, 8 buildings, 0 interiors). <!-- place_source:tribal-camp-m13-m77/0; source_place:skyrim.largashburlocation; place_source:tribal-camp-m13-m77/1; place_source:tribal-camp-m13-m77/2; place_source:tribal-camp-m13-m77/3 -->
-
-### Salt-Tooth Camp
-
-A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a tribeless Naga band; 10 people live there. It is not built yet. <!-- place:tribal-camp-m7-m80 -->
-
-Salt-Tooth Camp is a Naga camp in the marsh south-west of Helstrom. Ten Naga live in hide tents on a salt-crusted mound, led by a one-eyed male with a feather armband. <!-- place_note:tribal-camp-m7-m80/overview --> Ten Naga hunt the marsh toward Nacydes and Murkwood's edge, and sell Murkwood feathers that they should not have. <!-- place_note:tribal-camp-m7-m80/present --> About ten Naga, led by a one-eyed male with a feather armband. <!-- place_note:tribal-camp-m7-m80/people --> A band of Naga who retreated into the deep swamp when the Imperial roads ended and made their fires here. <!-- place_note:tribal-camp-m7-m80/history -->
-
-Hide tents on a salt-crusted mound, bones and feather bundles on poles, smoke from a hidden fire. <!-- place_note:tribal-camp-m7-m80/look --> The band lives by hunting and raiding, and sells stolen fellrunner feathers taken from the edge of Murkwood. <!-- place_note:tribal-camp-m7-m80/economy --> Sithis, above all. The band has no tree; its dead are sunk in the marsh south-west of Helstrom with a salt-crusted fang to mark the place. <!-- place_note:tribal-camp-m7-m80/faith -->
-
-Built from: Its main source, Sleeping Tree Camp (Skyrim), is a small camp of 18 buildings with one interior in cave pieces. The interior serves as the leader's den. Mor Khazgur (Skyrim) offers a larger Orc and Nordic camp as an alternate, but its Nordic pieces are replaced, so Argonian pieces from near Loreisian (King of the Murkmire) are used. Still to add: the leader's tent with the feather armband, bundles of feathers on poles and a hidden fire. <!-- place_note:tribal-camp-m7-m80/source -->
-
-It promises the player: Hostile occupants: Naga raiders (x9); Boss fight: the one-eyed leader; Boss chest: boss chest; Rare harvestable: fellrunner feathers in the leader's tent (x3). <!-- place_give:tribal-camp-m7-m80/0; place_give:tribal-camp-m7-m80/1; place_give:tribal-camp-m7-m80/2; place_give:tribal-camp-m7-m80/3 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses lethal ground; its loot is of the lethal band. Ambushes near Nacydes and the marsh crossing; Murkwood's medusas nearby are a danger to them too. <!-- place_note:tribal-camp-m7-m80/dangers --> <!-- place_law:tribal-camp-m7-m80; place_danger:tribal-camp-m7-m80 -->
-
-The nearest stop is the boat stop at Helstrom, 720 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m7-m80; road_node:place=tribal-camp-m7-m80 -->
-
-It is to be built from Sleeping Tree Camp in Skyrim.esm (a camp tribal: 18 buildings, 1 interior, 0 residents, 6 hostile, about 40 m across). The source reads: "Sleeping Tree Camp: a camp tribal with cave, mine, camp pieces. 0 people live there, 6 hostile. 1 interiors. By water." Similar sources: Mor Khazgur (camp tribal, 219 buildings, 3 interiors), Largashbur (camp tribal, 65 buildings, 2 interiors) and near Loreisian (camp tribal, 8 buildings, 0 interiors). <!-- place_source:tribal-camp-m7-m80/0; source_place:skyrim.sleepingtreecamplocation; place_source:tribal-camp-m7-m80/1; place_source:tribal-camp-m7-m80/2; place_source:tribal-camp-m7-m80/3 -->
-
 ### Dry-Fang Camp
 
-A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a tribeless Naga band; 9 people live there. It is not built yet. <!-- place:tribal-camp-m2-m71 -->
+A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a tribeless Naga band; 7 people live there. It is not built yet. <!-- place:tribal-camp-m2-m71 -->
 
 Dry-Fang Camp is a Naga camp north of Helstrom. About nine tribeless Naga live in hide-covered lean-tos on a dry mound, led by a scarred old female. <!-- place_note:tribal-camp-m2-m71/overview --> About nine Naga hold it in 4E 201, beyond the reach of Helstrom's assembly and prey on the north river arm. <!-- place_note:tribal-camp-m2-m71/present --> About nine tribeless Naga, adder-featured, seven to eight feet tall, led by a scarred old female. <!-- place_note:tribal-camp-m2-m71/people --> The Naga were road-robbers on Imperial plantation routes and retreated to the inner swamps when the roads failed; this camp is where one band settled. <!-- place_note:tribal-camp-m2-m71/history -->
 
@@ -148,9 +112,9 @@ It is to be built from Blizzard Rest in Skyrim.esm (a camp tribal: 0 buildings, 
 
 ### Hiss-Bank Camp
 
-A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a tribeless Naga band; 8 people live there. It is not built yet. <!-- place:tribal-camp-m12-m74 -->
+A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a tribeless Naga band; 7 people live there. It is not built yet. <!-- place:tribal-camp-m12-m74 -->
 
-Hiss-Bank Camp is a Naga camp on the western river bank. About eight Naga live in lean-tos under a root arch on a trampled bank, with a seer who reads bones. <!-- place_note:tribal-camp-m12-m74/overview --> Eight Naga hold a bend of the western river and raid the Hutan-Tzel's boats. <!-- place_note:tribal-camp-m12-m74/present --> About eight Naga, a few young ones and a seer who reads bones. <!-- place_note:tribal-camp-m12-m74/people --> A band of the Naga who left the Panther River road after the plantations ended and settled on this dry rise. <!-- place_note:tribal-camp-m12-m74/history -->
+Hiss-Bank Camp is a Naga camp on the western river bank. About seven Naga live in lean-tos under a root arch on a trampled bank, with a seer who reads bones. <!-- place_note:tribal-camp-m12-m74/overview --> Eight Naga hold a bend of the western river and raid the Hutan-Tzel's boats. <!-- place_note:tribal-camp-m12-m74/present --> About eight Naga, a few young ones and a seer who reads bones. <!-- place_note:tribal-camp-m12-m74/people --> A band of the Naga who left the Panther River road after the plantations ended and settled on this dry rise. <!-- place_note:tribal-camp-m12-m74/history -->
 
 Lean-tos under a root arch, fish-bone racks and a bank trampled bare. <!-- place_note:tribal-camp-m12-m74/look --> The band lives by raids on the Hutan-Tzel's boats, by hunting and by extorting payment from the ferry at Tzel-Haar. <!-- place_note:tribal-camp-m12-m74/economy --> Sithis, above all. This band keeps no village tree; it buries its dead at the water's edge on the western bank, each marked with a snake's fang pushed into the mud. <!-- place_note:tribal-camp-m12-m74/faith -->
 
@@ -163,6 +127,42 @@ Law: no law. It meets a visitor as hostile (held by people who attack on sight: 
 The nearest stop is the coach stop at Slough Point, 590 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m12-m74; road_node:place=tribal-camp-m12-m74 -->
 
 It is to be built from Brucas Leap Redoubt in Skyrim.esm (a camp tribal: 101 buildings, 1 interior, 0 residents, 7 hostile, about 42 m across). The source reads: "Brucas Leap Redoubt: a camp tribal with mine, cave, camp pieces. 0 people live there, 7 hostile. 1 interiors. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Largashbur (camp tribal, 65 buildings, 2 interiors) and Mor Khazgur (camp tribal, 219 buildings, 3 interiors). <!-- place_source:tribal-camp-m12-m74/0; source_place:skyrim.brucasleapredoubtlocation; place_source:tribal-camp-m12-m74/1; place_source:tribal-camp-m12-m74/2; place_source:tribal-camp-m12-m74/3 -->
+
+### Mud-Croak Camp
+
+A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a band of Paatru; 7 people live there. It is not built yet. <!-- place:tribal-camp-m13-m77 -->
+
+Mud-Croak Camp is a Paatru camp on the western edge of Murkwood's reach. The Paatru are toad-like Argonians found only in Middle Argonia. <!-- place_note:tribal-camp-m13-m77/overview --> About twelve Paatru hold it and kill outsiders on the spot, as the Paatru are known to do; they bargain only with Nacydes' chime-makers. <!-- place_note:tribal-camp-m13-m77/present --> About twelve toad-like Paatru, led by a croaking elder; a hostile tribe. <!-- place_note:tribal-camp-m13-m77/people --> The Paatru keep to the interior; this camp is one of their lasting grounds, used since before the Empire came. <!-- place_note:tribal-camp-m13-m77/history -->
+
+Mud huts with reed roofs at the edge of a mere, hung with strings of knuckle-bones. The Paatru croak at dusk. <!-- place_note:tribal-camp-m13-m77/look --> Hunting, frogspawn and mudpot herbs; they trade with the Chime-Keepers at Nacydes. <!-- place_note:tribal-camp-m13-m77/economy --> The Hist and Sithis, each in a mud-shrine; the Paatru believe the toad-forms of the dead stay in the pools. <!-- place_note:tribal-camp-m13-m77/faith -->
+
+Built from: Its main source, Largashbur (Skyrim), is an Orc and Nordic camp of 65 buildings with two interiors and twelve people, more than the seven Paatru it holds. Its interiors serve as the elder's den and a storehouse. Its Nordic pieces are replaced with the mud huts of Keeba Hollow and the cypress knees and bog beacons of near Loreisian (both King of the Murkmire). Still to add: the strings of knuckle-bones, the mere with the caravan's goods in the mud and the mudpot herbs round it. <!-- place_note:tribal-camp-m13-m77/source -->
+
+It promises the player: Hostile occupants: Paatru warriors (x11); Boss fight: the croaking elder; Boss chest: boss chest; Common harvestables: mudpot herbs (x4). <!-- place_give:tribal-camp-m13-m77/0; place_give:tribal-camp-m13-m77/1; place_give:tribal-camp-m13-m77/2; place_give:tribal-camp-m13-m77/3 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. Paatru kill unwary outsiders on sight; their mere is deep and brown. <!-- place_note:tribal-camp-m13-m77/dangers --> <!-- place_law:tribal-camp-m13-m77; place_danger:tribal-camp-m13-m77 -->
+
+The nearest stop is the boat stop at Gul-Tej, 450 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m13-m77; road_node:place=tribal-camp-m13-m77 -->
+
+It is to be built from Largashbur in Skyrim.esm (a camp tribal: 65 buildings, 2 interiors, 12 residents, 3 hostile, about 57 m across). The source reads: "Largashbur: a camp tribal built in orc and nordic style with cave, mine, farm pieces. 12 people live there, 3 hostile. 2 interiors. By water." Similar sources: Dushnikh Yal (camp tribal, 257 buildings, 3 interiors), Mor Khazgur (camp tribal, 219 buildings, 3 interiors) and near Loreisian (camp tribal, 8 buildings, 0 interiors). <!-- place_source:tribal-camp-m13-m77/0; source_place:skyrim.largashburlocation; place_source:tribal-camp-m13-m77/1; place_source:tribal-camp-m13-m77/2; place_source:tribal-camp-m13-m77/3 -->
+
+### Salt-Tooth Camp
+
+A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by a tribeless Naga band; 7 people live there. It is not built yet. <!-- place:tribal-camp-m7-m80 -->
+
+Salt-Tooth Camp is a Naga camp in the marsh south-west of Helstrom. Seven Naga live in hide tents on a salt-crusted mound, led by a one-eyed male with a feather armband. <!-- place_note:tribal-camp-m7-m80/overview --> Ten Naga hunt the marsh toward Nacydes and Murkwood's edge, and sell Murkwood feathers that they should not have. <!-- place_note:tribal-camp-m7-m80/present --> About ten Naga, led by a one-eyed male with a feather armband. <!-- place_note:tribal-camp-m7-m80/people --> A band of Naga who retreated into the deep swamp when the Imperial roads ended and made their fires here. <!-- place_note:tribal-camp-m7-m80/history -->
+
+Hide tents on a salt-crusted mound, bones and feather bundles on poles, smoke from a hidden fire. <!-- place_note:tribal-camp-m7-m80/look --> The band lives by hunting and raiding, and sells stolen fellrunner feathers taken from the edge of Murkwood. <!-- place_note:tribal-camp-m7-m80/economy --> Sithis, above all. The band has no tree; its dead are sunk in the marsh south-west of Helstrom with a salt-crusted fang to mark the place. <!-- place_note:tribal-camp-m7-m80/faith -->
+
+Built from: Its main source, Sleeping Tree Camp (Skyrim), is a small camp of 18 buildings with one interior in cave pieces. The interior serves as the leader's den. Mor Khazgur (Skyrim) offers a larger Orc and Nordic camp as an alternate, but its Nordic pieces are replaced, so Argonian pieces from near Loreisian (King of the Murkmire) are used. Still to add: the leader's tent with the feather armband, bundles of feathers on poles and a hidden fire. <!-- place_note:tribal-camp-m7-m80/source -->
+
+It promises the player: Hostile occupants: Naga raiders (x9); Boss fight: the one-eyed leader; Boss chest: boss chest; Rare harvestable: fellrunner feathers in the leader's tent (x3). <!-- place_give:tribal-camp-m7-m80/0; place_give:tribal-camp-m7-m80/1; place_give:tribal-camp-m7-m80/2; place_give:tribal-camp-m7-m80/3 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses lethal ground; its loot is of the lethal band. Ambushes near Nacydes and the marsh crossing; Murkwood's medusas nearby are a danger to them too. <!-- place_note:tribal-camp-m7-m80/dangers --> <!-- place_law:tribal-camp-m7-m80; place_danger:tribal-camp-m7-m80 -->
+
+The nearest stop is the boat stop at Helstrom, 720 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m7-m80; road_node:place=tribal-camp-m7-m80 -->
+
+It is to be built from Sleeping Tree Camp in Skyrim.esm (a camp tribal: 18 buildings, 1 interior, 0 residents, 6 hostile, about 40 m across). The source reads: "Sleeping Tree Camp: a camp tribal with cave, mine, camp pieces. 0 people live there, 6 hostile. 1 interiors. By water." Similar sources: Mor Khazgur (camp tribal, 219 buildings, 3 interiors), Largashbur (camp tribal, 65 buildings, 2 interiors) and near Loreisian (camp tribal, 8 buildings, 0 interiors). <!-- place_source:tribal-camp-m7-m80/0; source_place:skyrim.sleepingtreecamplocation; place_source:tribal-camp-m7-m80/1; place_source:tribal-camp-m7-m80/2; place_source:tribal-camp-m7-m80/3 -->
 
 ### Nemeon
 
@@ -184,7 +184,7 @@ It is to be built from Headwaters Of Harstrad in Dragonborn.esm (a hamlet: 16 bu
 
 ### Gaxu-Reet
 
-An outpost, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 5 people live there. It is not built yet. <!-- place:outpost-1-m81 -->
+An outpost, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 4 people live there. It is not built yet. <!-- place:outpost-1-m81 -->
 
 Five Saxhleel of the Root-Folk of Helstrom hold its platforms on posts over the junction and tend eggs in clay nest-pits. <!-- place_note:outpost-1-m81/overview --> Five Saxhleel hold the station where the river arms spread into the delta. They tend eggs, watch the water for strangers and send word to Helstrom's tree-minders at each new moon. <!-- place_note:outpost-1-m81/present --> About five egg-tenders and watchers; one is an old sap-speaker. <!-- place_note:outpost-1-m81/people --> The junction's old nest-pits are read as sites that the Root-Folk kept from before the Empire; the station is their watch on them. <!-- place_note:outpost-1-m81/history -->
 
@@ -199,42 +199,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Julo, 480 m away over water. Roads run from it to Ixu-Maan (track, 1.0 km north-west) and Helstrom (track, 1.3 km north-west). <!-- travel_approach:outpost-1-m81; road_node:place=outpost-1-m81 -->
 
 It is to be built from Southroad Pass in Wyrmstooth.esp (a tower: 365 buildings, 1 interior, 1 resident, 0 hostile, about 162 m across). The source reads: "Southroad Pass: a tower built in nordic and imperial style with mine, farm, cave pieces. 1 people live there, 0 hostile. 1 interiors (Fort Valus Common House). By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and DLC2SolstheimWorld -1,-5 (hamlet, 18 buildings, 0 interiors). <!-- place_source:outpost-1-m81/0; source_place:wyrmstooth.marker.southroad-pass; place_source:outpost-1-m81/1; place_source:outpost-1-m81/2; place_source:outpost-1-m81/3 -->
-
-### Ixu-Maan
-
-An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 5 people live there. It is not built yet. <!-- place:outpost-m2-m79 -->
-
-Five Saxhleel of the Root-Folk of Helstrom keep stilt huts round a clay nest-pit, with a signal pole on the crest. <!-- place_note:outpost-m2-m79/overview --> Five Saxhleel keep a night watch on the rise and tend a clutch of eggs. They light a lamp for travellers on the south road and report each dawn to a tree-minder in Helstrom. <!-- place_note:outpost-m2-m79/present --> About five Saxhleel, egg-tenders and night watchers, live on the rise south of Helstrom around the clay nest-pit. <!-- place_note:outpost-m2-m79/people --> A watch has been kept here since the Third Era settlements on Helstrom's approaches. It is now a Root-Folk station. <!-- place_note:outpost-m2-m79/history -->
-
-Stilt huts around a clay nest-pit on a low rise, a signal pole and a rope bridge to the next hummock. <!-- place_note:outpost-m2-m79/look --> Eggs, fish and a small toll for rafts passing between the south fork and Helstrom. <!-- place_note:outpost-m2-m79/economy --> The rise has no Hist; hatchlings are carried the short way to Helstrom's own tree. A small totem-post with a lamp-niche stands on the crest, and the keepers speak to it at dusk. <!-- place_note:outpost-m2-m79/faith -->
-
-Built from: Its main source, Hrodulfs House (Dragonborn), is a homestead of 119 buildings in Dwemer and Nordic style with one interior, which serves as the watch hut. Its Dwemer and Nordic pieces are replaced with Argonian pieces from near Loreisian (King of the Murkmire). Still to add: the clay nest-pit, the signal pole, the lamp-niche totem-post on the crest and the rope bridge to the next hummock. <!-- place_note:outpost-m2-m79/source -->
-
-It promises the player: Free bed: a watch hut; Cooking pot: the watch fire; Hostile occupants: Salt-Tooth Naga scouting the nest-pit at night (x3), 120 m west at the swamp edge south-west of the nest-pit, on the way from the Naga camp; Boss fight: the Naga scout-leader, 120 m west at the swamp edge south-west of the nest-pit, on the way from the Naga camp; Boss chest: boss chest. <!-- place_give:outpost-m2-m79/0; place_give:outpost-m2-m79/1; place_give:outpost-m2-m79/2; place_give:outpost-m2-m79/3; place_give:outpost-m2-m79/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are lethal (band 5 of 5, foes about level 50), as its record sets them; the calmest way in crosses deadly ground; its loot is of the lethal band. Naga raiders from the south-west camp and swamp predators; the watch is the city's first warning of anyone coming up from the south. <!-- place_note:outpost-m2-m79/dangers --> <!-- place_law:outpost-m2-m79; place_danger:outpost-m2-m79 -->
-
-The nearest stop is the boat stop at Helstrom, 620 m away over water. Roads run from it to Helstrom (track, 780 m north-west) and Gaxu-Reet (track, 1.0 km south-east). <!-- travel_approach:outpost-m2-m79; road_node:place=outpost-m2-m79 -->
-
-It is to be built from Hrodulfs House in Dragonborn.esm (a homestead: 119 buildings, 1 interior, 4 residents, 12 hostile, about 95 m across). The source reads: "DLC2SolstheimWorld 10,3: a homestead built in dwemer and nordic style with mine, farm, ruin pieces. 4 people live there, 12 hostile. 1 interiors. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Honningbrew Meadery (hamlet, 670 buildings, 3 interiors). <!-- place_source:outpost-m2-m79/0; source_place:dragonborn.marker.0143d6; place_source:outpost-m2-m79/1; place_source:outpost-m2-m79/2; place_source:outpost-m2-m79/3 -->
-
-### Tseli-Oon
-
-An outpost, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 5 people live there. It is not built yet. <!-- place:outpost-1-m75 -->
-
-Five Saxhleel of the Root-Folk of Helstrom keep it, tapping sap from the trees along the bank and answering to a tree-minder in Helstrom. <!-- place_note:outpost-1-m75/overview --> Five Saxhleel keep the station all year, tapping sap from the trees along the bank. They take the news to a tree-minder in Helstrom by boat and carry it in speech. <!-- place_note:outpost-1-m75/present --> About five Saxhleel sap-gatherers, a young egg-tender and a boy sent to learn the trees. <!-- place_note:outpost-1-m75/people --> A hunters' camp for Helstrom's market that grew into a station kept all year. The interior tribes never left in 4E 48, and the Root-Folk have used this bank for as long as their songs go back. <!-- place_note:outpost-1-m75/history -->
-
-Four hide tents on cypress platforms raised on posts and a drying frame of sap-skins on a firm bank, an eel-trap line across the shallows and a canoe landing wreathed in hanging moss. <!-- place_note:outpost-1-m75/look --> Sap tapped from the Hist-tended trees on the bank goes down to Helstrom's market; the station barters it for dried fish and cloth. <!-- place_note:outpost-1-m75/economy --> There is no Hist at the station; the keepers carry hatchlings and the dead to the nearest village tree. A small totem-post at the landing, carved with a sap-drop, is touched on leaving. <!-- place_note:outpost-1-m75/faith -->
-
-Built from: Its main source, Riften Military Camp (Skyrim), is a camp of 16 buildings with no interior, built in camp, Imperial and Nordic pieces. It lends its tents, chairs, tables and campfires and its Nordic pieces are replaced. Ree-An-Wo (King of the Murkmire), an Argonian camp by water of cypress walkways and platforms on posts, six hide tents and hide fences, is the closer kind and serves as the keeper's huts. Near Loreisian (King of the Murkmire), an Argonian camp of doomstone circles, cypress knees and bog beacons with no tents, serves as the totem. Still to add: the drying frame, the eel-trap line, the sap-skins on the bank trees, the station fire and spears at each door. <!-- place_note:outpost-1-m75/source -->
-
-It promises the player: Rare harvestable: Hist-sap from the bank trees (x3); Free bed: a keeper's hut; Cooking pot: the station fire; Dangerous wildlife: giant spiders in the bank roots (x3); Dangerous wildlife: a giant spider; Boss chest: boss chest. <!-- place_give:outpost-1-m75/0; place_give:outpost-1-m75/1; place_give:outpost-1-m75/2; place_give:outpost-1-m75/3; place_give:outpost-1-m75/4; place_give:outpost-1-m75/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are lethal (band 5 of 5, foes about level 50), as its record sets them; the calmest way in crosses deadly ground; its loot is of the lethal band. The Naga camp to the north hunts here; predators come to the sap-skins and the station keeps spears at each door. <!-- place_note:outpost-1-m75/dangers --> <!-- place_law:outpost-1-m75; place_danger:outpost-1-m75 -->
-
-The nearest stop is the boat stop at Helstrom, 670 m away over water. Roads run from it to Reeka-Veesa (track, 1.5 km north-east), Oxayo (track, 2.1 km north-east), Tselan (track, 2.7 km north-east), Xuvagol (track, 3.1 km north-east) and Tsonac (track, 3.1 km north-east). <!-- travel_approach:outpost-1-m75; road_node:place=outpost-1-m75 -->
-
-It is to be built from Riften Military Camp in Skyrim.esm (a camp military: 16 buildings, 0 interiors, 25 residents, 0 hostile, about 28 m across). The source reads: "Tamriel 41,-21: a camp military built in imperial and nordic style with camp, mine pieces. 25 people live there, 0 hostile. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Honningbrew Meadery (hamlet, 670 buildings, 3 interiors). <!-- place_source:outpost-1-m75/0; source_place:skyrim.marker.0ec195; place_source:outpost-1-m75/1; place_source:outpost-1-m75/2; place_source:outpost-1-m75/3 -->
 
 ### Hokal-Ush
 
@@ -253,6 +217,42 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Julo, 690 m away across the marsh on foot. Roads run from it to Icalca (track, 1.3 km east) and Aroxhu (track, 1.8 km east). <!-- travel_approach:outpost-6-m77; road_node:place=outpost-6-m77 -->
 
 It is to be built from Serpents Bluff Redoubt in Skyrim.esm (a camp tribal: 166 buildings, 1 interior, 0 residents, 16 hostile, about 90 m across). The source reads: "Serpents Bluff Redoubt: a camp tribal built in imperial and argonian style with ruin, cave, farm pieces. 0 people live there, 16 hostile. 1 interiors. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), Honningbrew Meadery (hamlet, 670 buildings, 3 interiors) and near Loreisian (camp tribal, 8 buildings, 0 interiors). <!-- place_source:outpost-6-m77/0; source_place:skyrim.serpentsbluffredoubtlocation; place_source:outpost-6-m77/1; place_source:outpost-6-m77/2; place_source:outpost-6-m77/3 -->
+
+### Ixu-Maan
+
+An outpost, about 80 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 4 people live there. It is not built yet. <!-- place:outpost-m2-m79 -->
+
+Five Saxhleel of the Root-Folk of Helstrom keep stilt huts round a clay nest-pit, with a signal pole on the crest. <!-- place_note:outpost-m2-m79/overview --> Five Saxhleel keep a night watch on the rise and tend a clutch of eggs. They light a lamp for travellers on the south road and report each dawn to a tree-minder in Helstrom. <!-- place_note:outpost-m2-m79/present --> About five Saxhleel, egg-tenders and night watchers, live on the rise south of Helstrom around the clay nest-pit. <!-- place_note:outpost-m2-m79/people --> A watch has been kept here since the Third Era settlements on Helstrom's approaches. It is now a Root-Folk station. <!-- place_note:outpost-m2-m79/history -->
+
+Stilt huts around a clay nest-pit on a low rise, a signal pole and a rope bridge to the next hummock. <!-- place_note:outpost-m2-m79/look --> Eggs, fish and a small toll for rafts passing between the south fork and Helstrom. <!-- place_note:outpost-m2-m79/economy --> The rise has no Hist; hatchlings are carried the short way to Helstrom's own tree. A small totem-post with a lamp-niche stands on the crest, and the keepers speak to it at dusk. <!-- place_note:outpost-m2-m79/faith -->
+
+Built from: Its main source, Hrodulfs House (Dragonborn), is a homestead of 119 buildings in Dwemer and Nordic style with one interior, which serves as the watch hut. Its Dwemer and Nordic pieces are replaced with Argonian pieces from near Loreisian (King of the Murkmire). Still to add: the clay nest-pit, the signal pole, the lamp-niche totem-post on the crest and the rope bridge to the next hummock. <!-- place_note:outpost-m2-m79/source -->
+
+It promises the player: Free bed: a watch hut; Cooking pot: the watch fire; Hostile occupants: Salt-Tooth Naga scouting the nest-pit at night (x3), 120 m west at the swamp edge south-west of the nest-pit, on the way from the Naga camp; Boss fight: the Naga scout-leader, 120 m west at the swamp edge south-west of the nest-pit, on the way from the Naga camp; Boss chest: boss chest. <!-- place_give:outpost-m2-m79/0; place_give:outpost-m2-m79/1; place_give:outpost-m2-m79/2; place_give:outpost-m2-m79/3; place_give:outpost-m2-m79/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are lethal (band 5 of 5, foes about level 50), as its record sets them; the calmest way in crosses deadly ground; its loot is of the lethal band. Naga raiders from the south-west camp and swamp predators; the watch is the city's first warning of anyone coming up from the south. <!-- place_note:outpost-m2-m79/dangers --> <!-- place_law:outpost-m2-m79; place_danger:outpost-m2-m79 -->
+
+The nearest stop is the boat stop at Helstrom, 620 m away over water. Roads run from it to Helstrom (track, 780 m north-west) and Gaxu-Reet (track, 1.0 km south-east). <!-- travel_approach:outpost-m2-m79; road_node:place=outpost-m2-m79 -->
+
+It is to be built from Hrodulfs House in Dragonborn.esm (a homestead: 119 buildings, 1 interior, 4 residents, 12 hostile, about 95 m across). The source reads: "DLC2SolstheimWorld 10,3: a homestead built in dwemer and nordic style with mine, farm, ruin pieces. 4 people live there, 12 hostile. 1 interiors. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Honningbrew Meadery (hamlet, 670 buildings, 3 interiors). <!-- place_source:outpost-m2-m79/0; source_place:dragonborn.marker.0143d6; place_source:outpost-m2-m79/1; place_source:outpost-m2-m79/2; place_source:outpost-m2-m79/3 -->
+
+### Tseli-Oon
+
+An outpost, about 80 m across, sited on riverbank, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by Root-Folk tree-minder of the nearest village tree; 4 people live there. It is not built yet. <!-- place:outpost-1-m75 -->
+
+Five Saxhleel of the Root-Folk of Helstrom keep it, tapping sap from the trees along the bank and answering to a tree-minder in Helstrom. <!-- place_note:outpost-1-m75/overview --> Five Saxhleel keep the station all year, tapping sap from the trees along the bank. They take the news to a tree-minder in Helstrom by boat and carry it in speech. <!-- place_note:outpost-1-m75/present --> About five Saxhleel sap-gatherers, a young egg-tender and a boy sent to learn the trees. <!-- place_note:outpost-1-m75/people --> A hunters' camp for Helstrom's market that grew into a station kept all year. The interior tribes never left in 4E 48, and the Root-Folk have used this bank for as long as their songs go back. <!-- place_note:outpost-1-m75/history -->
+
+Four hide tents on cypress platforms raised on posts and a drying frame of sap-skins on a firm bank, an eel-trap line across the shallows and a canoe landing wreathed in hanging moss. <!-- place_note:outpost-1-m75/look --> Sap tapped from the Hist-tended trees on the bank goes down to Helstrom's market; the station barters it for dried fish and cloth. <!-- place_note:outpost-1-m75/economy --> There is no Hist at the station; the keepers carry hatchlings and the dead to the nearest village tree. A small totem-post at the landing, carved with a sap-drop, is touched on leaving. <!-- place_note:outpost-1-m75/faith -->
+
+Built from: Its main source, Riften Military Camp (Skyrim), is a camp of 16 buildings with no interior, built in camp, Imperial and Nordic pieces. It lends its tents, chairs, tables and campfires and its Nordic pieces are replaced. Ree-An-Wo (King of the Murkmire), an Argonian camp by water of cypress walkways and platforms on posts, six hide tents and hide fences, is the closer kind and serves as the keeper's huts. Near Loreisian (King of the Murkmire), an Argonian camp of doomstone circles, cypress knees and bog beacons with no tents, serves as the totem. Still to add: the drying frame, the eel-trap line, the sap-skins on the bank trees, the station fire and spears at each door. <!-- place_note:outpost-1-m75/source -->
+
+It promises the player: Rare harvestable: Hist-sap from the bank trees (x3); Free bed: a keeper's hut; Cooking pot: the station fire; Dangerous wildlife: giant spiders in the bank roots (x3); Dangerous wildlife: a giant spider; Boss chest: boss chest. <!-- place_give:outpost-1-m75/0; place_give:outpost-1-m75/1; place_give:outpost-1-m75/2; place_give:outpost-1-m75/3; place_give:outpost-1-m75/4; place_give:outpost-1-m75/5 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are lethal (band 5 of 5, foes about level 50), as its record sets them; the calmest way in crosses deadly ground; its loot is of the lethal band. The Naga camp to the north hunts here; predators come to the sap-skins and the station keeps spears at each door. <!-- place_note:outpost-1-m75/dangers --> <!-- place_law:outpost-1-m75; place_danger:outpost-1-m75 -->
+
+The nearest stop is the boat stop at Helstrom, 670 m away over water. Roads run from it to Reeka-Veesa (track, 1.5 km north-east), Oxayo (track, 2.1 km north-east), Tselan (track, 2.7 km north-east), Xuvagol (track, 3.1 km north-east) and Tsonac (track, 3.1 km north-east). <!-- travel_approach:outpost-1-m75; road_node:place=outpost-1-m75 -->
+
+It is to be built from Riften Military Camp in Skyrim.esm (a camp military: 16 buildings, 0 interiors, 25 residents, 0 hostile, about 28 m across). The source reads: "Tamriel 41,-21: a camp military built in imperial and nordic style with camp, mine pieces. 25 people live there, 0 hostile. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Honningbrew Meadery (hamlet, 670 buildings, 3 interiors). <!-- place_source:outpost-1-m75/0; source_place:skyrim.marker.0ec195; place_source:outpost-1-m75/1; place_source:outpost-1-m75/2; place_source:outpost-1-m75/3 -->
 
 ### Vesh-Aneel
 
@@ -278,7 +278,7 @@ Medusas in the deep wood, Naga ambushes on the river arms, Paatru who kill on si
 
 Away from roads and towns its baseline is deadly (band 4 of 5, foes about level 35). Its ground, cell by cell: 2% safe, 1% wild, 16% dangerous, 40% deadly and 41% lethal. <!-- region:murkwood; cell:region=murkwood -->
 
-Places that fight a visitor: Mud-Croak Camp (hostile, lethal: a camp whose own people attack: Paatru warriors); Salt-Tooth Camp (hostile, lethal: a camp whose own people attack: Naga raiders); Dry-Fang Camp (hostile, lethal: a camp whose own people attack: Naga raiders); Hiss-Bank Camp (hostile, deadly: a camp whose own people attack: Naga raiders). <!-- place_danger:tribal-camp-m13-m77; place_danger:tribal-camp-m7-m80; place_danger:tribal-camp-m2-m71; place_danger:tribal-camp-m12-m74 -->
+Places that fight a visitor: Dry-Fang Camp (hostile, lethal: a camp whose own people attack: Naga raiders); Hiss-Bank Camp (hostile, deadly: a camp whose own people attack: Naga raiders); Mud-Croak Camp (hostile, lethal: a camp whose own people attack: Paatru warriors); Salt-Tooth Camp (hostile, lethal: a camp whose own people attack: Naga raiders). <!-- place_danger:tribal-camp-m2-m71; place_danger:tribal-camp-m12-m74; place_danger:tribal-camp-m13-m77; place_danger:tribal-camp-m7-m80 -->
 
 ## Hooks the data already holds
 
@@ -298,15 +298,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A totem has been moved and the beasts have come; the rune-carver can read the stolen one. <!-- place_note:outpost-m13-m79/hooks -->
 
-**Mud-Croak Camp.**
-
-- The elder wants a chime tuned and will let one trusted visitor in; a hunter vanished at the mere's edge; a lost caravan's goods rest in the mud. <!-- place_note:tribal-camp-m13-m77/hooks -->
-
-**Salt-Tooth Camp.**
-
-- A feather armband lies in the leader's tent; Nacydes would pay to see the band gone; the one-eyed leader seeks a boat. <!-- place_note:tribal-camp-m7-m80/hooks -->
-- The band lives by hunting and raiding, and sells stolen fellrunner feathers taken from the edge of Murkwood. <!-- place_note:tribal-camp-m7-m80/economy -->
-
 **Dry-Fang Camp.**
 
 - A Root-Folk sap-gatherer is held here for ransom; the camp hides the sap-skins stolen from Tseli-Oon; the old leader will bargain for a boat. <!-- place_note:tribal-camp-m2-m71/hooks -->
@@ -319,6 +310,15 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Eight Naga hold a bend of the western river and raid the Hutan-Tzel's boats. <!-- place_note:tribal-camp-m12-m74/present -->
 - The band lives by raids on the Hutan-Tzel's boats, by hunting and by extorting payment from the ferry at Tzel-Haar. <!-- place_note:tribal-camp-m12-m74/economy -->
 
+**Mud-Croak Camp.**
+
+- The elder wants a chime tuned and will let one trusted visitor in; a hunter vanished at the mere's edge; a lost caravan's goods rest in the mud. <!-- place_note:tribal-camp-m13-m77/hooks -->
+
+**Salt-Tooth Camp.**
+
+- A feather armband lies in the leader's tent; Nacydes would pay to see the band gone; the one-eyed leader seeks a boat. <!-- place_note:tribal-camp-m7-m80/hooks -->
+- The band lives by hunting and raiding, and sells stolen fellrunner feathers taken from the edge of Murkwood. <!-- place_note:tribal-camp-m7-m80/economy -->
+
 **Nemeon.**
 
 - A wrecked boat lies in the reeds with its goods unsold; a Kothringi cairn is hidden behind the houses; the lantern is lit from the water side at night and the family has not seen who does it. <!-- place_note:nemeon/hooks -->
@@ -327,6 +327,10 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A clutch is missing from the nest-pits; boats tie up here that did not come up the river; the old sap-speaker will name who took it for a price. <!-- place_note:outpost-1-m81/hooks -->
 
+**Hokal-Ush.**
+
+- A hunter went into Murkwood wearing a feather band and has not come back; a feather-trader will pay for a missing band recovered. <!-- place_note:outpost-6-m77/hooks -->
+
 **Ixu-Maan.**
 
 - A signal went up at night with no visitor in sight; an egg-tender claims the Hist spoke to her in the mud. <!-- place_note:outpost-m2-m79/hooks -->
@@ -334,10 +338,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Tseli-Oon.**
 
 - A sap-skin has been slashed and swapped for a skin of plain water; the young egg-tender wants a clutch carried to Helstrom without the Naga seeing. <!-- place_note:outpost-1-m75/hooks -->
-
-**Hokal-Ush.**
-
-- A hunter went into Murkwood wearing a feather band and has not come back; a feather-trader will pay for a missing band recovered. <!-- place_note:outpost-6-m77/hooks -->
 
 **Vesh-Aneel.**
 

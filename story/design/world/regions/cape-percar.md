@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: undergrowth (14%), boulder (13%), 
 
 Umber coast folk: Argonians, Khajiit coasters and Imperial-descended families, with Banujha watchers and a Naka-Desh river station at the edges. <!-- region_note:cape-percar/people -->
 
-The places here belong to Soulrest and the Topal Coast (13 places, about 130 people), The Warden Marches (2 places, about 0 people), The Mine-Burners of the Banujha (Banu-Jaleel) (1 place, about 6 people) and The Naka-Desh (Riverbacks) (1 place, about 5 people). <!-- place:region=cape-percar -->
+The places here belong to Soulrest and the Topal Coast (13 places, about 123 people), The Warden Marches (2 places, about 0 people), The Naka-Desh (Riverbacks) (1 place, about 4 people) and The Mine-Burners of the Banujha (Banu-Jaleel) (1 place, about 4 people). <!-- place:region=cape-percar -->
 
 ## Its history, faith, trade and the present
 
@@ -74,27 +74,9 @@ The nearest stop is the boat stop at Soulrest, 1000 m away across the marsh on f
 
 It is to be built from DLC01FalmerValley 3,0 in Dawnguard.esm (a landmark: 70 buildings, 0 interiors, 3 residents, 6 hostile, about 158 m across). The source reads: "DLC01FalmerValley 3,0: a landmark built in falmer style with cave, mine, ruin pieces. 3 people live there, 6 hostile. Dry ground." Similar sources: BlackMarsh -28,-9 (landmark, 157 buildings, 0 interiors), Southern Morrowind (landmark, 0 buildings, 0 interiors) and Road to Morrowind Coming Soon (landmark, 0 buildings, 0 interiors). <!-- place_source:percar-scar/0; source_place:dawnguard.marker.0088e0; place_source:percar-scar/1; place_source:percar-scar/2; place_source:percar-scar/3 -->
 
-### Chasepoint
-
-A village, about 120 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 12 people live there. It is not built yet. <!-- place:chasepoint -->
-
-Chasepoint is a spit of timber and stone stilt houses with carts under sheds and a salvage yard of ship timber. Soulrest's merchant council rules it and takes its toll. <!-- place_note:chasepoint/overview --> Chasepoint answers to Soulrest's merchant council, which takes a toll on the carts and goods that pass the village. <!-- place_note:chasepoint/present --> Argonian carters, wreck-salvagers and a few Imperial-descended families who run the inn and the yard. <!-- place_note:chasepoint/people --> A road stage of the Third Era timber trade, Soulrest's eastern neighbour. <!-- place_note:chasepoint/history -->
-
-Timber and stone stilt houses on a spit, carts under sheds, a salvage yard of ship timber. <!-- place_note:chasepoint/look --> Chasepoint lives by carting on the Percar road, salvage from wrecks, inns for travellers and the tolls that it collects. <!-- place_note:chasepoint/economy --> Chasepoint's Sithis shrine is a plain stone slab beside the carters' yard where drivers pour a drop of oil before a night run. Its hatchlings go inland by cart once a year to the Banujha tree, and the shrine keeper remembers every egg that went. <!-- place_note:chasepoint/faith -->
-
-Built from: Its main source, Docks (Black Marsh & Valenwood), is a town of 482 buildings with ship pieces and three interiors, a ship and two cabins, which serve as the inn and the yard smithy. Its ship pieces make the salvage yard of ship timber. Its Nordic pieces are replaced with Imperial and Argonian ones from Seekhat Yol (King of the Murkmire). Still to add: the carts under sheds, the plain stone shrine slab and the toll post. <!-- place_note:chasepoint/source -->
-
-It promises the player: General goods trader: salvage trader in the carters' yard; Innkeeper or food seller: road inn with rooms; Rented room: room at the road inn; Blacksmith trader: yard smith mending cart iron; Forge: yard forge with its anvil; Grindstone: grindstone at the yard forge; Cooking pot: cooking pot at the inn; Skill trainer: Journeyman Smithing trainer, the yard smith. <!-- place_give:chasepoint/0; place_give:chasepoint/1; place_give:chasepoint/2; place_give:chasepoint/3; place_give:chasepoint/4; place_give:chasepoint/5; place_give:chasepoint/6; place_give:chasepoint/7 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. Highwaymen on the Percar road, burn-scar gas east of the village. <!-- place_note:chasepoint/dangers --> <!-- place_law:chasepoint; place_danger:chasepoint -->
-
-The nearest stop is the boat stop at Soulrest, 640 m away across the marsh on foot. Roads run from it to Redgum Camp (cart road, 220 m south-west), Blackdrift (cart road, 320 m east), Redbank Quarry (cart road, 770 m south), Mistwatch (track, 1.1 km south), Acra-Tiin (cart road, 1.1 km south-west) and Xal-Tarek (track, 1.3 km south-east). <!-- travel_approach:chasepoint; road_node:place=chasepoint -->
-
-It is to be built from Docks in Black Marsh.esm (a town: 482 buildings, 3 interiors, 13 residents, 6 hostile, about 93 m across). The source reads: "Docks: a town built in nordic and imperial style with ship, mine, farm pieces. 13 people live there, 6 hostile. 3 interiors (Ship, House). Dry ground." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Keeba Hollow (village, 203 buildings, 9 interiors). <!-- place_source:chasepoint/0; source_place:blackmarsh.cluster.docks.10.-2; place_source:chasepoint/1; place_source:chasepoint/2; place_source:chasepoint/3 -->
-
 ### Acra-Tiin
 
-A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 9 people live there. It is not built yet. <!-- place:acra-tiin -->
+A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 8 people live there. It is not built yet. <!-- place:acra-tiin -->
 
 Acra-Tiin is a row of low stilt houses with drying racks and a boat slip. A reeve runs it for Soulrest's council. <!-- place_note:acra-tiin/overview --> Run by a reeve for the council, with little oversight from the council. <!-- place_note:acra-tiin/present --> Acra-Tiin's households are Argonian fishers and salters who work the south shore of the cape. <!-- place_note:acra-tiin/people --> Acra-Tiin was settled as a shore landing for the Soulrest port across the water, and has kept that role since. <!-- place_note:acra-tiin/history -->
 
@@ -110,9 +92,27 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 It is to be built from Longmont in Black Marsh.esm (a town: 8 buildings, 0 interiors, 3 residents, 7 hostile, about 54 m across). The source reads: "Longmont: a town with farm, camp pieces. 3 people live there, 7 hostile. By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Keeba Hollow (village, 203 buildings, 9 interiors) and Dres village (village, 14 buildings, 0 interiors). <!-- place_source:acra-tiin/0; source_place:blackmarsh.cluster.longmont.26.-6; place_source:acra-tiin/1; place_source:acra-tiin/2; place_source:acra-tiin/3 -->
 
+### Chasepoint
+
+A village, about 120 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 8 people live there. It is not built yet. <!-- place:chasepoint -->
+
+Chasepoint is a spit of timber and stone stilt houses with carts under sheds and a salvage yard of ship timber. Soulrest's merchant council rules it and takes its toll. <!-- place_note:chasepoint/overview --> Chasepoint answers to Soulrest's merchant council, which takes a toll on the carts and goods that pass the village. <!-- place_note:chasepoint/present --> Argonian carters, wreck-salvagers and a few Imperial-descended families who run the inn and the yard. <!-- place_note:chasepoint/people --> A road stage of the Third Era timber trade, Soulrest's eastern neighbour. <!-- place_note:chasepoint/history -->
+
+Timber and stone stilt houses on a spit, carts under sheds, a salvage yard of ship timber. <!-- place_note:chasepoint/look --> Chasepoint lives by carting on the Percar road, salvage from wrecks, inns for travellers and the tolls that it collects. <!-- place_note:chasepoint/economy --> Chasepoint's Sithis shrine is a plain stone slab beside the carters' yard where drivers pour a drop of oil before a night run. Its hatchlings go inland by cart once a year to the Banujha tree, and the shrine keeper remembers every egg that went. <!-- place_note:chasepoint/faith -->
+
+Built from: Its main source, Docks (Black Marsh & Valenwood), is a town of 482 buildings with ship pieces and three interiors, a ship and two cabins, which serve as the inn and the yard smithy. Its ship pieces make the salvage yard of ship timber. Its Nordic pieces are replaced with Imperial and Argonian ones from Seekhat Yol (King of the Murkmire). Still to add: the carts under sheds, the plain stone shrine slab and the toll post. <!-- place_note:chasepoint/source -->
+
+It promises the player: General goods trader: salvage trader in the carters' yard; Innkeeper or food seller: road inn with rooms; Rented room: room at the road inn; Blacksmith trader: yard smith mending cart iron; Forge: yard forge with its anvil; Grindstone: grindstone at the yard forge; Cooking pot: cooking pot at the inn; Skill trainer: Journeyman Smithing trainer, the yard smith. <!-- place_give:chasepoint/0; place_give:chasepoint/1; place_give:chasepoint/2; place_give:chasepoint/3; place_give:chasepoint/4; place_give:chasepoint/5; place_give:chasepoint/6; place_give:chasepoint/7 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. Highwaymen on the Percar road, burn-scar gas east of the village. <!-- place_note:chasepoint/dangers --> <!-- place_law:chasepoint; place_danger:chasepoint -->
+
+The nearest stop is the boat stop at Soulrest, 640 m away across the marsh on foot. Roads run from it to Redgum Camp (cart road, 220 m south-west), Blackdrift (cart road, 320 m east), Redbank Quarry (cart road, 770 m south), Mistwatch (track, 1.1 km south), Acra-Tiin (cart road, 1.1 km south-west) and Xal-Tarek (track, 1.3 km south-east). <!-- travel_approach:chasepoint; road_node:place=chasepoint -->
+
+It is to be built from Docks in Black Marsh.esm (a town: 482 buildings, 3 interiors, 13 residents, 6 hostile, about 93 m across). The source reads: "Docks: a town built in nordic and imperial style with ship, mine, farm pieces. 13 people live there, 6 hostile. 3 interiors (Ship, House). Dry ground." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Keeba Hollow (village, 203 buildings, 9 interiors). <!-- place_source:chasepoint/0; source_place:blackmarsh.cluster.docks.10.-2; place_source:chasepoint/1; place_source:chasepoint/2; place_source:chasepoint/3 -->
+
 ### Naxan
 
-A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 9 people live there. It is not built yet. <!-- place:naxan -->
+A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council through a village reeve; 8 people live there. It is not built yet. <!-- place:naxan -->
 
 Naxan has timber stilt houses, a log landing and drying racks at the western end of the Topal Bay road. A reeve governs it for Soulrest, and the ruined fort of Wrackmoth lies on the same coast. <!-- place_note:naxan/overview --> A reeve governs Naxan on behalf of Soulrest's merchant council and settles disputes between its fishers and loggers. <!-- place_note:naxan/present --> Naxan's people are Argonian fishers and loggers, many of whom do both in a year. <!-- place_note:naxan/people --> Naxan began as a shore village of the Third Era timber trade on the cape's north coast. The timber trade is still its main work. <!-- place_note:naxan/history -->
 
@@ -128,27 +128,9 @@ The nearest stop is the boat stop at Soulrest, 810 m away over water. Roads run 
 
 It is to be built from Silversand Trading Post in Skyrim Trading Posts.esp (a town: 3 buildings, 0 interiors, 6 residents, 2 hostile, about 70 m across). The source reads: "Silversand Trading Post: a town built in nordic style with camp, ship, mine pieces. 6 people live there, 2 hostile. By water." Similar sources: Dres village (village, 14 buildings, 0 interiors), Seekhat Yol (village, 160 buildings, 7 interiors) and Keeba Hollow (village, 203 buildings, 9 interiors). <!-- place_source:naxan/0; source_place:skyrimtradingposts.marker.silversand-trading-post; place_source:naxan/1; place_source:naxan/2; place_source:naxan/3 -->
 
-### Xal-Tarek
-
-An outpost, about 80 m across, sited on island, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is garrisoned, held by Banujha mine-burner watchers; 6 people live there. It is not built yet. <!-- place:outpost-m15-m112 -->
-
-A watch post of the mine-burning tribes, on stilts at the water's edge. <!-- place_note:outpost-m15-m112/overview --> Watchers man the platform day and night, taking turns at the lookout and the boat. <!-- place_note:outpost-m15-m112/present --> Six Banujha tribesmen live on the Xal-Tarek platform, sharing watches in turns. <!-- place_note:outpost-m15-m112/people --> The tribes placed the Xal-Tarek watch post after the 3E 427 uprising to keep an eye on Soulrest's approaches. <!-- place_note:outpost-m15-m112/history -->
-
-A tall stilt platform rises from the water with a lookout at the top and a boat tied below. <!-- place_note:outpost-m15-m112/look --> The watchers spend their days watching the approaches to Soulrest and fishing from the platform and the boat. <!-- place_note:outpost-m15-m112/economy --> The watchers keep a Banujha tree-token shrine on the platform. A token hangs at the lookout. <!-- place_note:outpost-m15-m112/faith -->
-
-Built from: Its main source, near Shrineof Boethiah (Skyrim), gives only its spot, since it is a dry camp; its Imperial and Nordic pieces are replaced. The stilt platform is built from the pool. Ree-An-Wo (King of the Murkmire), an Argonian camp on the water of cypress walkways and platforms on posts, hide tents and hide fences, gives the platform and the watchers' tents, with no interior. Still to add: the tall lookout platform, the boat tied below, the Banujha tree-token shrine and the watch leader's chest. <!-- place_note:outpost-m15-m112/source -->
-
-It promises the player: Hostile occupants: Banu-Jaleel watchers, hostile to Imperial-descended visitors (x6), only if its own people are provoked; Boss fight: the watch leader, only if its own people are provoked; Boss chest: the watch leader's chest on the platform; Fish and clams: fishing from the platform; Skill trainer: Expert Archery trainer, the watch leader, once the watchers are friendly. <!-- place_give:outpost-m15-m112/0; place_give:outpost-m15-m112/1; place_give:outpost-m15-m112/2; place_give:outpost-m15-m112/3; place_give:outpost-m15-m112/4 -->
-
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. The watchers are hostile to Imperial-descended visitors and turn them away from the platform. <!-- place_note:outpost-m15-m112/dangers --> <!-- place_law:outpost-m15-m112; place_danger:outpost-m15-m112 -->
-
-The nearest stop is the boat stop at Acra-Tiin, 830 m away over water. Roads run from it to Mistwatch (track, 340 m south-west), Stonecut Quarry (track, 800 m north), Redbank Quarry (track, 970 m north-west), Chasepoint (track, 1.3 km north-west), Redgum Camp (track, 1.3 km north-west) and Blackdrift (track, 1.4 km north). <!-- travel_approach:outpost-m15-m112; road_node:place=outpost-m15-m112 -->
-
-It is to be built from near Shrineof Boethiah in Skyrim.esm (a camp military: 40 buildings, 0 interiors, 8 residents, 1 hostile, about 115 m across). The source reads: "near Shrineof Boethiah: a camp military built in imperial and nordic style with camp, farm, mine pieces. 8 people live there, 1 hostile. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Honningbrew Meadery (hamlet, 670 buildings, 3 interiors). <!-- place_source:outpost-m15-m112/0; source_place:skyrim.marker.0ec193; place_source:outpost-m15-m112/1; place_source:outpost-m15-m112/2; place_source:outpost-m15-m112/3 -->
-
 ### Reek-Anu
 
-An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is garrisoned, held by Naka-Desh river-folk; 5 people live there. It is not built yet. <!-- place:outpost-m22-m98 -->
+An outpost, about 80 m across, sited on riverbank, of The Naka-Desh (Riverbacks). In 4E 201 it is garrisoned, held by Naka-Desh river-folk; 4 people live there. It is not built yet. <!-- place:outpost-m22-m98 -->
 
 Reek-Anu is a river station of the Naka-Desh near Naxan, on a bank at the northwest edge of the cape. <!-- place_note:outpost-m22-m98/overview --> A group of huts stands on the bank beside a fishing weir that traps gar in the river. <!-- place_note:outpost-m22-m98/present --> Five Naka-Desh live here, wide-webbed river-folk who love a good riddle. <!-- place_note:outpost-m22-m98/people --> The Naka-Desh have kept the station since they spread south, and it has passed down through their river families. <!-- place_note:outpost-m22-m98/history -->
 
@@ -163,6 +145,24 @@ Law: native law. It meets a visitor as wary (its people live there and fight onl
 The nearest stop is the boat stop at Jarecai, 500 m away over water. <!-- travel_approach:outpost-m22-m98 -->
 
 It is to be built from The Reaver's Respite in Journey to Baan Malur.esp (a hamlet: 48 buildings, 2 interiors, 3 residents, 13 hostile, about 40 m across). The source reads: "The Reaver's Respite: a hamlet built in nordic style with ship, mine, farm pieces. 3 people live there, 13 hostile. 2 interiors (Captain's Quarters, The Reaver's Respite). By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Honningbrew Meadery (hamlet, 670 buildings, 3 interiors). <!-- place_source:outpost-m22-m98/0; source_place:journeytobaanmalur.cluster.the-reaver-s-respite.-15.4; place_source:outpost-m22-m98/1; place_source:outpost-m22-m98/2; place_source:outpost-m22-m98/3 -->
+
+### Xal-Tarek
+
+An outpost, about 80 m across, sited on island, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is garrisoned, held by Banujha mine-burner watchers; 4 people live there. It is not built yet. <!-- place:outpost-m15-m112 -->
+
+A watch post of the mine-burning tribes, on stilts at the water's edge. <!-- place_note:outpost-m15-m112/overview --> Watchers man the platform day and night, taking turns at the lookout and the boat. <!-- place_note:outpost-m15-m112/present --> Six Banujha tribesmen live on the Xal-Tarek platform, sharing watches in turns. <!-- place_note:outpost-m15-m112/people --> The tribes placed the Xal-Tarek watch post after the 3E 427 uprising to keep an eye on Soulrest's approaches. <!-- place_note:outpost-m15-m112/history -->
+
+A tall stilt platform rises from the water with a lookout at the top and a boat tied below. <!-- place_note:outpost-m15-m112/look --> The watchers spend their days watching the approaches to Soulrest and fishing from the platform and the boat. <!-- place_note:outpost-m15-m112/economy --> The watchers keep a Banujha tree-token shrine on the platform. A token hangs at the lookout. <!-- place_note:outpost-m15-m112/faith -->
+
+Built from: Its main source, near Shrineof Boethiah (Skyrim), gives only its spot, since it is a dry camp; its Imperial and Nordic pieces are replaced. The stilt platform is built from the pool. Ree-An-Wo (King of the Murkmire), an Argonian camp on the water of cypress walkways and platforms on posts, hide tents and hide fences, gives the platform and the watchers' tents, with no interior. Still to add: the tall lookout platform, the boat tied below, the Banujha tree-token shrine and the watch leader's chest. <!-- place_note:outpost-m15-m112/source -->
+
+It promises the player: Hostile occupants: Banu-Jaleel watchers, hostile to Imperial-descended visitors (x6), only if its own people are provoked; Boss fight: the watch leader, only if its own people are provoked; Boss chest: the watch leader's chest on the platform; Fish and clams: fishing from the platform; Skill trainer: Expert Archery trainer, the watch leader, once the watchers are friendly. <!-- place_give:outpost-m15-m112/0; place_give:outpost-m15-m112/1; place_give:outpost-m15-m112/2; place_give:outpost-m15-m112/3; place_give:outpost-m15-m112/4 -->
+
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. The watchers are hostile to Imperial-descended visitors and turn them away from the platform. <!-- place_note:outpost-m15-m112/dangers --> <!-- place_law:outpost-m15-m112; place_danger:outpost-m15-m112 -->
+
+The nearest stop is the boat stop at Acra-Tiin, 830 m away over water. Roads run from it to Mistwatch (track, 340 m south-west), Stonecut Quarry (track, 800 m north), Redbank Quarry (track, 970 m north-west), Chasepoint (track, 1.3 km north-west), Redgum Camp (track, 1.3 km north-west) and Blackdrift (track, 1.4 km north). <!-- travel_approach:outpost-m15-m112; road_node:place=outpost-m15-m112 -->
+
+It is to be built from near Shrineof Boethiah in Skyrim.esm (a camp military: 40 buildings, 0 interiors, 8 residents, 1 hostile, about 115 m across). The source reads: "near Shrineof Boethiah: a camp military built in imperial and nordic style with camp, farm, mine pieces. 8 people live there, 1 hostile. By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Honningbrew Meadery (hamlet, 670 buildings, 3 interiors). <!-- place_source:outpost-m15-m112/0; source_place:skyrim.marker.0ec193; place_source:outpost-m15-m112/1; place_source:outpost-m15-m112/2; place_source:outpost-m15-m112/3 -->
 
 ### Old Goldseam
 
@@ -182,24 +182,6 @@ The nearest stop is the boat stop at Salaxul, 640 m away across the marsh on foo
 
 It is to be built from Darklight Tower in Skyrim.esm (a mine: 429 buildings, 2 interiors, 0 residents, 24 hostile, about 114 m across). The source reads: "Darklight Tower: a mine built in imperial and nordic style with ruin, mine, camp pieces. 0 people live there, 24 hostile. 2 interiors. Dry ground." Similar sources: Gloombound Mine (mine, 60 buildings, 1 interior), Ilinaltas Deep (mine, 488 buildings, 2 interiors) and Flooded Mine Shaft (mine, 31 buildings, 1 interior). <!-- place_source:mine-m12-m107/0; source_place:skyrim.darklighttowerlocation; place_source:mine-m12-m107/1; place_source:mine-m12-m107/2; place_source:mine-m12-m107/3 -->
 
-### Redgum Camp
-
-A logging camp, about 50 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a timber crew of Soulrest-quarter kin, cutting for the merchant council; 4 people live there. It is not built yet. <!-- place:logging-camp-m20-m107 -->
-
-Redgum Camp is a timber camp in the forest of the Percar hills, west of Chasepoint on the cape. <!-- place_note:logging-camp-m20-m107/overview --> The camp cuts for Soulrest, whose merchant council takes the logs and in return feeds and guards the crew. <!-- place_note:logging-camp-m20-m107/present --> Four Argonian loggers live and work at Redgum Camp, sharing a single bunk house. <!-- place_note:logging-camp-m20-m107/people --> Redgum Camp carries on the timber trade of the Third Era concession, cutting the same red gum stands. <!-- place_note:logging-camp-m20-m107/history -->
-
-A clearing in the forest holds a bunk house, a log yard stacked with red gum and the start of a haul track. <!-- place_note:logging-camp-m20-m107/look --> Redgum Camp fells red gum and hauls the logs along the track to Soulrest, which buys all it cuts. <!-- place_note:logging-camp-m20-m107/economy --> The loggers nail a gar jaw to the felling-post as a Sithis-token, and each man touches it before the first cut of the day. <!-- place_note:logging-camp-m20-m107/faith -->
-
-Built from: Its main source, The Lady Padomay (King of the Murkmire), gives only its spot and its Argonian pieces, since it is a moored ship and the camp is a forest clearing. The camp is built from the pool. Chillwater Mill (Wyrmstooth) lends its lumber pieces and its one interior as the bunk house, with its Nordic farm pieces replaced. Still to add: the log yard of red gum, the felling-post with its gar jaw, the haul track and the tanning rack. <!-- place_note:logging-camp-m20-m107/source -->
-
-It promises the player: General goods trader: the camp's foreman sells firewood and tools; Cooking pot: the camp cooking pot; Tanning rack: tanning rack by the bunkhouse; Free bed: a bunk in the loggers' bunkhouse; Dangerous wildlife: swamp predators in the forest round the clearing (x3); Lesser treasure: a lost logger's pack in the forest. <!-- place_give:logging-camp-m20-m107/0; place_give:logging-camp-m20-m107/1; place_give:logging-camp-m20-m107/2; place_give:logging-camp-m20-m107/3; place_give:logging-camp-m20-m107/4; place_give:logging-camp-m20-m107/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Predators prowl the forest around the clearing. <!-- place_note:logging-camp-m20-m107/dangers --> <!-- place_law:logging-camp-m20-m107; place_danger:logging-camp-m20-m107 -->
-
-The nearest stop is the boat stop at Soulrest, 520 m away across the marsh on foot. Roads run from it to Chasepoint (cart road, 220 m north-east), Blackdrift (cart road, 350 m east), Redbank Quarry (cart road, 790 m south-east), Mistwatch (track, 1.1 km south-east), Acra-Tiin (cart road, 1.1 km south) and Xal-Tarek (track, 1.3 km south-east). <!-- travel_approach:logging-camp-m20-m107; road_node:place=logging-camp-m20-m107 -->
-
-It is to be built from The Lady Padomay in King of the Murkmire.esp (a mill: 10 buildings, 1 interior, 4 residents, 1 hostile, about 30 m across). The source reads: "The Lady Padomay: a mill built in argonian style with ship, mine, dock pieces. 4 people live there, 1 hostile. 1 interiors (The Lady Padomay). Dry ground." Similar sources: Chillwater Mill (mill, 9 buildings, 1 interior), Monger Mill (mill, 34 buildings, 4 interiors) and Solitude Sawmill (mill, 142 buildings, 1 interior). <!-- place_source:logging-camp-m20-m107/0; source_place:kingofthemurkmire.cluster.tamriel-18-21.-18.21; place_source:logging-camp-m20-m107/1; place_source:logging-camp-m20-m107/2; place_source:logging-camp-m20-m107/3 -->
-
 ### Redbank Quarry
 
 A quarry, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a quarry crew of Soulrest-quarter kin; 3 people live there. It is not built yet. <!-- place:quarry-m18-m109 -->
@@ -217,6 +199,24 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Acra-Tiin, 610 m away across the marsh on foot. Roads run from it to Chasepoint (cart road, 770 m north), Redgum Camp (cart road, 790 m north-west), Mistwatch (track, 800 m south), Blackdrift (cart road, 890 m north), Xal-Tarek (track, 970 m south-east) and Acra-Tiin (cart road, 1.0 km south-west). <!-- travel_approach:quarry-m18-m109; road_node:place=quarry-m18-m109 -->
 
 It is to be built from Ironrock Mine in ExploreSkyrim-ES.esp (a mine: 157 buildings, 1 interior, 0 residents, 10 hostile, about 0 m across). The source reads: "Ironrock Mine: a mine with mine, cave pieces. 0 people live there, 10 hostile. 1 interiors (Ironrock Mine). Dry ground." Similar sources: Frostmoon Crag (mine, 0 buildings, 0 interiors), Gloombound Mine (mine, 60 buildings, 1 interior) and Scoundrel's Pass (mine, 2037 buildings, 5 interiors). <!-- place_source:quarry-m18-m109/0; source_place:exploreskyrimes.patironrockminelocation; place_source:quarry-m18-m109/1; place_source:quarry-m18-m109/2; place_source:quarry-m18-m109/3 -->
+
+### Redgum Camp
+
+A logging camp, about 50 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a timber crew of Soulrest-quarter kin, cutting for the merchant council; 3 people live there. It is not built yet. <!-- place:logging-camp-m20-m107 -->
+
+Redgum Camp is a timber camp in the forest of the Percar hills, west of Chasepoint on the cape. <!-- place_note:logging-camp-m20-m107/overview --> The camp cuts for Soulrest, whose merchant council takes the logs and in return feeds and guards the crew. <!-- place_note:logging-camp-m20-m107/present --> Four Argonian loggers live and work at Redgum Camp, sharing a single bunk house. <!-- place_note:logging-camp-m20-m107/people --> Redgum Camp carries on the timber trade of the Third Era concession, cutting the same red gum stands. <!-- place_note:logging-camp-m20-m107/history -->
+
+A clearing in the forest holds a bunk house, a log yard stacked with red gum and the start of a haul track. <!-- place_note:logging-camp-m20-m107/look --> Redgum Camp fells red gum and hauls the logs along the track to Soulrest, which buys all it cuts. <!-- place_note:logging-camp-m20-m107/economy --> The loggers nail a gar jaw to the felling-post as a Sithis-token, and each man touches it before the first cut of the day. <!-- place_note:logging-camp-m20-m107/faith -->
+
+Built from: Its main source, The Lady Padomay (King of the Murkmire), gives only its spot and its Argonian pieces, since it is a moored ship and the camp is a forest clearing. The camp is built from the pool. Chillwater Mill (Wyrmstooth) lends its lumber pieces and its one interior as the bunk house, with its Nordic farm pieces replaced. Still to add: the log yard of red gum, the felling-post with its gar jaw, the haul track and the tanning rack. <!-- place_note:logging-camp-m20-m107/source -->
+
+It promises the player: General goods trader: the camp's foreman sells firewood and tools; Cooking pot: the camp cooking pot; Tanning rack: tanning rack by the bunkhouse; Free bed: a bunk in the loggers' bunkhouse; Dangerous wildlife: swamp predators in the forest round the clearing (x3); Lesser treasure: a lost logger's pack in the forest. <!-- place_give:logging-camp-m20-m107/0; place_give:logging-camp-m20-m107/1; place_give:logging-camp-m20-m107/2; place_give:logging-camp-m20-m107/3; place_give:logging-camp-m20-m107/4; place_give:logging-camp-m20-m107/5 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Predators prowl the forest around the clearing. <!-- place_note:logging-camp-m20-m107/dangers --> <!-- place_law:logging-camp-m20-m107; place_danger:logging-camp-m20-m107 -->
+
+The nearest stop is the boat stop at Soulrest, 520 m away across the marsh on foot. Roads run from it to Chasepoint (cart road, 220 m north-east), Blackdrift (cart road, 350 m east), Redbank Quarry (cart road, 790 m south-east), Mistwatch (track, 1.1 km south-east), Acra-Tiin (cart road, 1.1 km south) and Xal-Tarek (track, 1.3 km south-east). <!-- travel_approach:logging-camp-m20-m107; road_node:place=logging-camp-m20-m107 -->
+
+It is to be built from The Lady Padomay in King of the Murkmire.esp (a mill: 10 buildings, 1 interior, 4 residents, 1 hostile, about 30 m across). The source reads: "The Lady Padomay: a mill built in argonian style with ship, mine, dock pieces. 4 people live there, 1 hostile. 1 interiors (The Lady Padomay). Dry ground." Similar sources: Chillwater Mill (mill, 9 buildings, 1 interior), Monger Mill (mill, 34 buildings, 4 interiors) and Solitude Sawmill (mill, 142 buildings, 1 interior). <!-- place_source:logging-camp-m20-m107/0; source_place:kingofthemurkmire.cluster.tamriel-18-21.-18.21; place_source:logging-camp-m20-m107/1; place_source:logging-camp-m20-m107/2; place_source:logging-camp-m20-m107/3 -->
 
 ### Stonecut Quarry
 
@@ -373,14 +373,14 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Sulphur and alchemical reagents are gathered from the vents and the burned soil of the scar. <!-- place_note:percar-scar/economy -->
 - Argonians avoid the scar as a place of Sithis's anger and will not camp on it. <!-- place_note:percar-scar/faith -->
 
-**Chasepoint.**
-
-- A cart gone missing, a salvage dispute, a smuggler's drop for Bramman's river. <!-- place_note:chasepoint/hooks -->
-
 **Acra-Tiin.**
 
 - A smuggler uses the landing after dark. <!-- place_note:acra-tiin/hooks -->
 - One of the village's boats has gone out and not come back. <!-- place_note:acra-tiin/hooks -->
+
+**Chasepoint.**
+
+- A cart gone missing, a salvage dispute, a smuggler's drop for Bramman's river. <!-- place_note:chasepoint/hooks -->
 
 **Naxan.**
 
@@ -388,15 +388,15 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The loggers need a crew to raft a load of timber down to the landing. <!-- place_note:naxan/hooks -->
 - A reeve governs Naxan on behalf of Soulrest's merchant council and settles disputes between its fishers and loggers. <!-- place_note:naxan/present -->
 
-**Xal-Tarek.**
-
-- A message must be carried to the council. <!-- place_note:outpost-m15-m112/hooks -->
-- One of the watchers has been wounded and needs help. <!-- place_note:outpost-m15-m112/hooks -->
-
 **Reek-Anu.**
 
 - A good riddle gains passage past the station. <!-- place_note:outpost-m22-m98/hooks -->
 - A message for Gideon needs carrying on. <!-- place_note:outpost-m22-m98/hooks -->
+
+**Xal-Tarek.**
+
+- A message must be carried to the council. <!-- place_note:outpost-m15-m112/hooks -->
+- One of the watchers has been wounded and needs help. <!-- place_note:outpost-m15-m112/hooks -->
 
 **Old Goldseam.**
 
@@ -404,14 +404,14 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Old Goldseam was a gold mine worked under the Soulrest concession until the tribes burned it in 3E 427. <!-- place_note:mine-m12-m107/economy -->
 - A crooked Hist-token on a pole at the mine mouth is the last shrine, put up by tribal raiders who burned the works in 3E 427. <!-- place_note:mine-m12-m107/faith -->
 
+**Redbank Quarry.**
+
+- A rival stone crew is breaking Redbank's sleds and cut blocks at night to drive it off the red face. <!-- place_note:quarry-m18-m109/hooks -->
+
 **Redgum Camp.**
 
 - One of the loggers has gone missing in the forest. <!-- place_note:logging-camp-m20-m107/hooks -->
 - A Banujha band has cut mine-burner signs into the best red gums and warns the camp off them. <!-- place_note:logging-camp-m20-m107/hooks -->
-
-**Redbank Quarry.**
-
-- A rival stone crew is breaking Redbank's sleds and cut blocks at night to drive it off the red face. <!-- place_note:quarry-m18-m109/hooks -->
 
 **Stonecut Quarry.**
 

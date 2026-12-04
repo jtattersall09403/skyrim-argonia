@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: mangrove (19%), reed (16%), fern (
 
 Majority Lukiul Argonians, Nibenese-descended families, Naka-Desh river-folk and a few Khajiit sailors. Perhaps 130 live in the region. <!-- region_note:kotherra-mangroves/people -->
 
-The places here belong to The Gideon Frontier (4 places, about 120 people), The Warden Marches (1 place, about 8 people) and The Naka-Desh (Riverbacks) (1 place, about 5 people); 3 places carry no culture in the data. <!-- place:region=kotherra-mangroves -->
+The places here belong to The Gideon Frontier (4 places, about 113 people), The Warden Marches (1 place, about 8 people) and The Naka-Desh (Riverbacks) (1 place, about 4 people); 3 places carry no culture in the data. <!-- place:region=kotherra-mangroves -->
 
 ## Its history, faith, trade and the present
 
@@ -74,29 +74,11 @@ The nearest stop is the boat stop at Olvani, 460 m away across the marsh on foot
 
 It is to be built from Cracked Tusk in Skyrim.esm (a fort: 254 buildings, 2 interiors, 7 residents, 1 hostile, about 110 m across). The source reads: "Cracked Tusk: a fort built in imperial and orc style with ruin, mine, camp pieces. 7 people live there, 1 hostile. 2 interiors. By water." Similar sources: Whiterun Watchtower (fort, 48 buildings, 0 interiors), Forth Isle (fort, 24 buildings, 1 interior) and Kintyra's Wall (fort, 16 buildings, 0 interiors). <!-- place_source:fort-silvermoth/0; source_place:skyrim.marker.crackedtuskmapmarker; place_source:fort-silvermoth/1; place_source:fort-silvermoth/2; place_source:fort-silvermoth/3 -->
 
-### Olvani
-
-A village, about 120 m across, sited on coast, of The Gideon Frontier. In 4E 201 it is inhabited, held by a fishing community of Lukiul families, answering to Gideon's harbour officer; 12 people live there. It is not built yet. <!-- place:olvani -->
-
-A village at the mouth of Gideon's estuary on Topal Bay's eastern shore. It is Gideon's fishing port and the landing for boats to Aphon Isle and the Topal Bay coast. <!-- place_note:olvani/overview --> About twelve people haul nets on the mudflats and ferry travellers to Aphon Isle. They report smugglers to Gideon when there is a reward and say nothing when there is not. <!-- place_note:olvani/present --> Lukiul families with Cyrodiilic names and a Khajiit sailor or two who came on a bay-boat and stayed. <!-- place_note:olvani/people --> Olvani grew up at the estuary landing where Gideon's Imperial-era trade met Topal Bay's boats. When the Imperial ships left at the secession the landing's trade ended. The families who stayed lived by fishing and by the ferry to Aphon Isle. <!-- place_note:olvani/history -->
-
-Stilt houses on a long mudflat, drying racks, upturned punts, grey light off the bay and a smell of brine and smoke. <!-- place_note:olvani/look --> Fish, salt-fish and dried eel go up to Gideon and the ferry to Aphon carries the Warden watch's supplies. Gideon's council takes a small toll from boats at the landing. <!-- place_note:olvani/economy --> Every boat is blessed before its first trip, with a prayer to Dibella for the Nibenese side of the family and a word to Sithis for the Argonian side. A shrine to the drowned stands at the water's edge, with a grave-stake for each one lost. <!-- place_note:olvani/faith -->
-
-Built from: Its main source, Morthal (Skyrim), gives the marsh-town layout and its interiors, and the inn serves as the fish-seller's alehouse; its Nordic and farm pieces are replaced by Argonian ones from the pool. Seekhat Yol (King of the Murkmire) lends Argonian huts on dock pieces for the landing. Still to add: the mudflat of stilt houses, the drying racks, the upturned punts, the jetty and the shrine to the drowned. <!-- place_note:olvani/source -->
-
-It promises the player: Boat stop: the ferry to Aphon Isle; Fish and clams: mudfish and slaughterfish off the jetty; clams on the flats; Innkeeper or food seller: a fish-seller selling salt-fish, dried eel and ale; Cooking pot: the drying-rack fire; Shrine blessing: the shrine of Dibella that Olvani's Nibenese-descended families keep at the boat-blessing post. <!-- place_give:olvani/0; place_give:olvani/1; place_give:olvani/2; place_give:olvani/3; place_give:olvani/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Bay pirates come ashore at night when no fighters are home, and slaughterfish crowd the deep channel off the end of the jetty. Anyone who swims out after a lost net is bitten. <!-- place_note:olvani/dangers --> <!-- place_law:olvani; place_danger:olvani -->
-
-It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Bramman's Watch (960 m, 20 gold, 1 hour). Roads run from it to Gideon (cart road, 530 m north). <!-- travel_stop:olvani/boat; travel_route:aphon-belvedere/olvani/boat; road_node:place=olvani -->
-
-It is to be built from Morthal in Skyrim.esm (a town: 162 buildings, 10 interiors, 82 residents, 8 hostile, about 126 m across). The source reads: "Morthal: a town built in nordic and argonian style with farm, mine, fort pieces. 82 people live there, 8 hostile. 10 interiors. By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Keeba Hollow (village, 203 buildings, 9 interiors) and Root Whisper Village (village, 791 buildings, 8 interiors). <!-- place_source:olvani/0; source_place:skyrim.morthallocation; place_source:olvani/1; place_source:olvani/2; place_source:olvani/3 -->
-
 ### Hixinoag
 
-A village, about 120 m across, sited on swamp, of The Gideon Frontier. In 4E 201 it is inhabited, held by a drifting community of Lukiul and Naka-Desh families under a headwoman; 10 people live there. It is not built yet. <!-- place:hixinoag -->
+A village, about 120 m across, sited on swamp, of The Gideon Frontier. In 4E 201 it is inhabited, held by a drifting community of Lukiul and Naka-Desh families under a headwoman; 8 people live there. It is not built yet. <!-- place:hixinoag -->
 
-A village of thatched huts on raised plank platforms and house-rafts moored to stakes on the northern caravan road above Gideon. The ring of rafts has been moored where it is for years. <!-- place_note:hixinoag/overview --> About ten people keep a ferry and a rest-house for caravans. They bargain with the Archein landholders for reed rights and with Gideon for salt, and send the Archwardens nothing, since no toll gate stands on their channels. <!-- place_note:hixinoag/present --> Lukiul and Naka-Desh families, headed by a river-headwoman who judges disputes over rafts and channel rights. <!-- place_note:hixinoag/people --> The Argonian Account names Hixinoag on the northern road in the Imperial era. The village outlasted the Empire, and when Gideon's Lukiul quarters burned under Umbriel in 4E 48 it took in families from the plantation country south of it. <!-- place_note:hixinoag/history -->
+A village of thatched huts on raised plank platforms and house-rafts moored to stakes on the northern caravan road above Gideon. The ring of rafts has been moored where it is for years. <!-- place_note:hixinoag/overview --> About eight people keep a ferry and a rest-house for caravans. They bargain with the Archein landholders for reed rights and with Gideon for salt, and send the Archwardens nothing, since no toll gate stands on their channels. <!-- place_note:hixinoag/present --> Lukiul and Naka-Desh families, headed by a river-headwoman who judges disputes over rafts and channel rights. <!-- place_note:hixinoag/people --> The Argonian Account names Hixinoag on the northern road in the Imperial era. The village outlasted the Empire, and when Gideon's Lukiul quarters burned under Umbriel in 4E 48 it took in families from the plantation country south of it. <!-- place_note:hixinoag/history -->
 
 Thatched huts on raised plank platforms, reed rafts roped end to end, black water, crows on the roof-poles and a long causeway of laid planks running out to the road. <!-- place_note:hixinoag/look --> Ferrying, reed-thatch, smoked eel and a trade in herbs for Gideon's dealers; caravan drivers pay for the dry sleeping platform on the road. <!-- place_note:hixinoag/economy --> A small Sithis shrine on a raft moored with the village; Dibella charms hang from the ferry post. <!-- place_note:hixinoag/faith -->
 
@@ -110,11 +92,29 @@ The nearest stop is the boat stop at Gideon, 580 m away across the marsh on foot
 
 It is to be built from Dragon Bridge in Skyrim.esm (a town: 37 buildings, 5 interiors, 17 residents, 0 hostile, about 99 m across). The source reads: "Dragon Bridge: a town built in nordic and imperial style with farm, mine, camp pieces. 17 people live there, 0 hostile. 5 interiors. By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Keeba Hollow (village, 203 buildings, 9 interiors) and Root Whisper Village (village, 791 buildings, 8 interiors). <!-- place_source:hixinoag/0; source_place:skyrim.dragonbridgelocation; place_source:hixinoag/1; place_source:hixinoag/2; place_source:hixinoag/3 -->
 
+### Olvani
+
+A village, about 120 m across, sited on coast, of The Gideon Frontier. In 4E 201 it is inhabited, held by a fishing community of Lukiul families, answering to Gideon's harbour officer; 8 people live there. It is not built yet. <!-- place:olvani -->
+
+A village at the mouth of Gideon's estuary on Topal Bay's eastern shore. It is Gideon's fishing port and the landing for boats to Aphon Isle and the Topal Bay coast. <!-- place_note:olvani/overview --> About eight people haul nets on the mudflats and ferry travellers to Aphon Isle. They report smugglers to Gideon when there is a reward and say nothing when there is not. <!-- place_note:olvani/present --> Lukiul families with Cyrodiilic names and a Khajiit sailor or two who came on a bay-boat and stayed. <!-- place_note:olvani/people --> Olvani grew up at the estuary landing where Gideon's Imperial-era trade met Topal Bay's boats. When the Imperial ships left at the secession the landing's trade ended. The families who stayed lived by fishing and by the ferry to Aphon Isle. <!-- place_note:olvani/history -->
+
+Stilt houses on a long mudflat, drying racks, upturned punts, grey light off the bay and a smell of brine and smoke. <!-- place_note:olvani/look --> Fish, salt-fish and dried eel go up to Gideon and the ferry to Aphon carries the Warden watch's supplies. Gideon's council takes a small toll from boats at the landing. <!-- place_note:olvani/economy --> Every boat is blessed before its first trip, with a prayer to Dibella for the Nibenese side of the family and a word to Sithis for the Argonian side. A shrine to the drowned stands at the water's edge, with a grave-stake for each one lost. <!-- place_note:olvani/faith -->
+
+Built from: Its main source, Morthal (Skyrim), gives the marsh-town layout and its interiors, and the inn serves as the fish-seller's alehouse; its Nordic and farm pieces are replaced by Argonian ones from the pool. Seekhat Yol (King of the Murkmire) lends Argonian huts on dock pieces for the landing. Still to add: the mudflat of stilt houses, the drying racks, the upturned punts, the jetty and the shrine to the drowned. <!-- place_note:olvani/source -->
+
+It promises the player: Boat stop: the ferry to Aphon Isle; Fish and clams: mudfish and slaughterfish off the jetty; clams on the flats; Innkeeper or food seller: a fish-seller selling salt-fish, dried eel and ale; Cooking pot: the drying-rack fire; Shrine blessing: the shrine of Dibella that Olvani's Nibenese-descended families keep at the boat-blessing post. <!-- place_give:olvani/0; place_give:olvani/1; place_give:olvani/2; place_give:olvani/3; place_give:olvani/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Bay pirates come ashore at night when no fighters are home, and slaughterfish crowd the deep channel off the end of the jetty. Anyone who swims out after a lost net is bitten. <!-- place_note:olvani/dangers --> <!-- place_law:olvani; place_danger:olvani -->
+
+It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Bramman's Watch (960 m, 20 gold, 1 hour). Roads run from it to Gideon (cart road, 530 m north). <!-- travel_stop:olvani/boat; travel_route:aphon-belvedere/olvani/boat; road_node:place=olvani -->
+
+It is to be built from Morthal in Skyrim.esm (a town: 162 buildings, 10 interiors, 82 residents, 8 hostile, about 126 m across). The source reads: "Morthal: a town built in nordic and argonian style with farm, mine, fort pieces. 82 people live there, 8 hostile. 10 interiors. By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Keeba Hollow (village, 203 buildings, 9 interiors) and Root Whisper Village (village, 791 buildings, 8 interiors). <!-- place_source:olvani/0; source_place:skyrim.morthallocation; place_source:olvani/1; place_source:olvani/2; place_source:olvani/3 -->
+
 ### Giovesse (also called Castle Giovesse)
 
-A hamlet, about 120 m across, sited on inland, of The Gideon Frontier. In 4E 201 it is inhabited, held by Gideon's poorer families and ghost-hunters, who squat below the ruined Castle Giovesse; 8 people live there. It is not built yet. <!-- place:giovesse -->
+A hamlet, about 120 m across, sited on inland, of The Gideon Frontier. In 4E 201 it is inhabited, held by Gideon's poorer families and ghost-hunters, who squat below the ruined Castle Giovesse; 7 people live there. It is not built yet. <!-- place:giovesse -->
 
-Castle Giovesse was the Imperial ducal seat above Gideon and the prison of Empress Tavia; the ruin stands on a rise, and a hamlet of a few families has grown at its foot. <!-- place_note:giovesse/overview --> About eight people live in lean-to hide tents on raised cypress platforms below the castle. They sell guided walks to the ruin, tend small yam beds and pay Gideon a gate-toll for the right to shelter under its guard. <!-- place_note:giovesse/present --> Poor Lukiul Argonian families and a few Nibenese diggers, led by an old woman who keeps the ruin's door-keys from the days when it was closed. <!-- place_note:giovesse/people --> Calvus Vanin was the first lord; Empress Tavia was held here from 1E 2899. The castle fell to ruin. By the modern era it is described as haunted. The name now belongs to the hamlet. <!-- place_note:giovesse/history -->
+Castle Giovesse was the Imperial ducal seat above Gideon and the prison of Empress Tavia; the ruin stands on a rise, and a hamlet of a few families has grown at its foot. <!-- place_note:giovesse/overview --> About seven people live in lean-to hide tents on raised cypress platforms below the castle. They sell guided walks to the ruin, tend small yam beds and pay Gideon a gate-toll for the right to shelter under its guard. <!-- place_note:giovesse/present --> Poor Lukiul Argonian families and a few Nibenese diggers, led by an old woman who keeps the ruin's door-keys from the days when it was closed. <!-- place_note:giovesse/people --> Calvus Vanin was the first lord; Empress Tavia was held here from 1E 2899. The castle fell to ruin. By the modern era it is described as haunted. The name now belongs to the hamlet. <!-- place_note:giovesse/history -->
 
 Grey, root-split castle walls on a low mound, half a dozen hide tents below on raised cypress platforms, a plank causeway to Gideon's gate and lamps burning all night. <!-- place_note:giovesse/look --> Guiding, scavenged stone and iron from the castle walls, eels and herbs sold at Gideon's gate. The ruin once housed a lord and a prison. Little of value is left in it beyond urns and a rotted strongbox. <!-- place_note:giovesse/economy --> They leave Dibella offerings at a roadside shrine for the dead of the castle, and keep Sithis's name for the nights when something moves on the rise. <!-- place_note:giovesse/faith -->
 
@@ -184,9 +184,9 @@ It is to be built from Old Laboratory in King of the Murkmire.esp (a ruin imperi
 
 ### Teth-Kasa Station
 
-An outpost, about 80 m across, sited on swamp, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 5 people live there. It is not built yet. <!-- place:outpost-m25-m90 -->
+An outpost, about 80 m across, sited on swamp, of The Naka-Desh (Riverbacks). In 4E 201 it is inhabited, held by Naka-Desh river-folk; 4 people live there. It is not built yet. <!-- place:outpost-m25-m90 -->
 
-Teth-Kasa Station is a platform on stilts among mangrove roots, with a rope-walk and a hidden landing. Five Naka-Desh keep it out of sight of the sea. <!-- place_note:outpost-m25-m90/overview --> A few Naka-Desh hold it and sell fish and reed rope to Gideon's boats. The mangroves hide it from the sea, and only people who know the channels find it. <!-- place_note:outpost-m25-m90/present --> Five Naka-Desh: a rope-maker, two fishers, a pilot who guides boats through the mangroves and a boy who cuts reed. They are cautious with strangers from the coast. <!-- place_note:outpost-m25-m90/people --> Teth-Kasa Station is the Naka-Desh's western-most post, among the mangrove channels south of Gideon. It gives the river-folk a landing on Gideon's delta trade, and Gideon's boatmen buy their fish and rope there. <!-- place_note:outpost-m25-m90/history -->
+Teth-Kasa Station is a platform on stilts among mangrove roots, with a rope-walk and a hidden landing. Five Naka-Desh keep it out of sight of the sea. <!-- place_note:outpost-m25-m90/overview --> A few Naka-Desh hold it and sell fish and reed rope to Gideon's boats. The mangroves hide it from the sea, and only people who know the channels find it. <!-- place_note:outpost-m25-m90/present --> Four Naka-Desh: a rope-maker, a fisher, a pilot who guides boats through the mangroves and a boy who cuts reed. They are cautious with strangers from the coast. <!-- place_note:outpost-m25-m90/people --> Teth-Kasa Station is the Naka-Desh's western-most post, among the mangrove channels south of Gideon. It gives the river-folk a landing on Gideon's delta trade, and Gideon's boatmen buy their fish and rope there. <!-- place_note:outpost-m25-m90/history -->
 
 A platform on stilts among mangrove roots, a rope-walk, a fish-rack and a hidden boat landing. Reed bundles and coils of rope are piled under the thatch. <!-- place_note:outpost-m25-m90/look --> The Naka-Desh fish for gar and gather mangrove bark, selling fish and rope to Gideon's boats. <!-- place_note:outpost-m25-m90/economy --> The river-folk set a chime-post at the landing for the Kothringi dead who lie in the mangroves nearby. The river-folk make the long trip to their tree for hatching and burial. <!-- place_note:outpost-m25-m90/faith -->
 
@@ -222,17 +222,17 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A trader who swears he paid the toll last time, a smuggler held in the stockade whom Gideon wants handed over and a captain whose family once owned the land under Gideon's south gardens. <!-- place_note:fort-silvermoth/hooks -->
 
-**Olvani.**
-
-- A ferry that never came back from Aphon, a crate of moon sugar left under the jetty for a buyer who did not come or a quarrel over a net that ends at Gideon's courthouse. <!-- place_note:olvani/hooks -->
-- They report smugglers to Gideon when there is a reward and say nothing when there is not. <!-- place_note:olvani/present -->
-- A shrine to the drowned stands at the water's edge, with a grave-stake for each one lost. <!-- place_note:olvani/faith -->
-
 **Hixinoag.**
 
 - A house-raft found cut from its stake with a passenger still aboard and its rope slashed, a caravan driver who will not let anyone near one crate or a feud between two clans over the same channel. <!-- place_note:hixinoag/hooks -->
 - Lukiul and Naka-Desh families, headed by a river-headwoman who judges disputes over rafts and channel rights. <!-- place_note:hixinoag/people -->
 - The village outlasted the Empire, and when Gideon's Lukiul quarters burned under Umbriel in 4E 48 it took in families from the plantation country south of it. <!-- place_note:hixinoag/history -->
+
+**Olvani.**
+
+- A ferry that never came back from Aphon, a crate of moon sugar left under the jetty for a buyer who did not come or a quarrel over a net that ends at Gideon's courthouse. <!-- place_note:olvani/hooks -->
+- They report smugglers to Gideon when there is a reward and say nothing when there is not. <!-- place_note:olvani/present -->
+- A shrine to the drowned stands at the water's edge, with a grave-stake for each one lost. <!-- place_note:olvani/faith -->
 
 **Giovesse.**
 

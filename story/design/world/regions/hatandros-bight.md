@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: boulder (16%), undergrowth (14%), 
 
 A mix of the clay-mound people of Arorha, the Stone-Sleepers of Tsonac at Ysan, a Root-Folk watch at Yuva-Goli, Warden Marches families at the posts and a Sarpa camp inland. <!-- region_note:hatandros-bight/people -->
 
-The places here belong to The Warden Marches (2 places, about 10 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 11 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (1 place, about 6 people) and The Root-Folk of Helstrom (1 place, about 5 people); 6 places carry no culture in the data. <!-- place:region=hatandros-bight -->
+The places here belong to The Warden Marches (2 places, about 8 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (1 place, about 6 people) and The Root-Folk of Helstrom (1 place, about 5 people); 6 places carry no culture in the data. <!-- place:region=hatandros-bight -->
 
 ## Its history, faith, trade and the present
 
@@ -40,9 +40,9 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Arorha
 
-A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Arorha village elders, answering to the Aroxhu council; 11 people live there. It is not built yet. <!-- place:arorha -->
+A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Arorha village elders, answering to the Aroxhu council; 8 people live there. It is not built yet. <!-- place:arorha -->
 
-Arorha is the north-eastern outlier of the Aroxhu clay-mound country, a village on the first raised ground south of Hatandros Bight where the road from Inoja meets the sea. It exists to move the confederacy's clay, dye and pottery onto coastal boats. <!-- place_note:arorha/overview --> A working village with a short stone-free quay of piled mud-brick and wattle where flat boats unload. Elders from Arorha sit on the Aroxhu council. The warden post at Marshgate Watch to the north takes a toll on goods bound for Thorn, and Arorha pays it. <!-- place_note:arorha/present --> About eleven Argonians of the Oxhu-Teeleel, mostly clay-diggers, potters and boatmen. The elder is a pot-painter who knows every kiln and every flat boat by its maker. Two or three Dunmer traders from Thorn lodge here while they buy. <!-- place_note:arorha/people --> The mounds were raised by the village's founders, a generation or two after the Knahaten Flu (2E 560-603) emptied the coast of Cantemiric Velothi, over ground the Velothi had left fallow. Until the secession East Empire Company boatmen called here for clay; in 4E 201 the landing is the same and the buyers are Argonian. <!-- place_note:arorha/history -->
+Arorha is the north-eastern outlier of the Aroxhu clay-mound country, a village on the first raised ground south of Hatandros Bight where the road from Inoja meets the sea. It exists to move the confederacy's clay, dye and pottery onto coastal boats. <!-- place_note:arorha/overview --> A working village with a short stone-free quay of piled mud-brick and wattle where flat boats unload. Elders from Arorha sit on the Aroxhu council. The warden post at Marshgate Watch to the north takes a toll on goods bound for Thorn, and Arorha pays it. <!-- place_note:arorha/present --> About eight Argonians of the Oxhu-Teeleel, mostly clay-diggers, potters and boatmen. The elder is a pot-painter who knows every kiln and every flat boat by its maker. Two or three Dunmer traders from Thorn lodge here while they buy. <!-- place_note:arorha/people --> The mounds were raised by the village's founders, a generation or two after the Knahaten Flu (2E 560-603) emptied the coast of Cantemiric Velothi, over ground the Velothi had left fallow. Until the secession East Empire Company boatmen called here for clay; in 4E 201 the landing is the same and the buyers are Argonian. <!-- place_note:arorha/history -->
 
 A ring of low red mounds, each carrying two or three mud huts with reed roofs, joined by raised plank walkways and stained rust-brown by the clay. Kilns smoke at the water's edge and the shore is crazed red mud. Gulls and swamp-herons crowd the quay at dawn. <!-- place_note:arorha/look --> Red clay, ochre and fired pots go out by boat; salt, dried fish and Thorn's saltrice come back. The tolls Arorha charges outsiders landing on its quay pay for the mound walls. Unfired clay is cheap here, finished glazed ware costs three times as much at Thorn. <!-- place_note:arorha/economy --> The village's hatching-tree is at Aroxhu, three days' walk inland and its eggs go there. A small clay shrine on the quay holds votive pots to the dead; broken ones are left on the shore. <!-- place_note:arorha/faith -->
 
@@ -128,24 +128,6 @@ The nearest stop is the boat stop at Arorha, 380 m away across the marsh on foot
 
 It is to be built from Broken Tower Redoubt in Skyrim.esm (a camp tribal: 307 buildings, 2 interiors, 0 residents, 11 hostile, about 110 m across). The source reads: "Broken Tower Redoubt: a camp tribal built in imperial and nordic style with ruin, mine, camp pieces. 0 people live there, 11 hostile. 2 interiors. Dry ground." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Mor Khazgur (camp tribal, 219 buildings, 3 interiors) and Kazmalgur (camp tribal, 30 buildings, 1 interior). <!-- place_source:tribal-camp-28-m76/0; source_place:skyrim.brokentowerredoubtlocation; place_source:tribal-camp-28-m76/1; place_source:tribal-camp-28-m76/2; place_source:tribal-camp-28-m76/3 -->
 
-### Marshgate Watch
-
-An outpost, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by Archwardens, detachment from Fort Thornmoth; 6 people live there. It is not built yet. <!-- place:outpost-29-m66 -->
-
-A small garrison post where the Thorn road crosses the neck of land at the bight's northern end. The name follows the Marches' habit of naming posts for what they watch. <!-- place_note:outpost-29-m66/overview --> Six wardens rotate through from Fort Thornmoth. They take the customs toll on clay and salt and watch the shore for boats that avoid Thorn. <!-- place_note:outpost-29-m66/present --> Six Argonian wardens of old Archein lines, in patched half-Imperial livery, led by a sergeant who owns the post's one cutlass. <!-- place_note:outpost-29-m66/people --> Built by the Imperial Commission as a toll and way-station for the Thorn-Archon road. It stood empty from the secession until the Archwardens' detachment took it back as a customs point on the east road. <!-- place_note:outpost-29-m66/history -->
-
-A square stone-and-timber blockhouse on a mud-brick plinth, a toll bar across the road, a signal pole and a few huts of reed round it. <!-- place_note:outpost-29-m66/look --> Tolls, a few septims per cart. The post buys fish and bread from Arorha and sells nothing. <!-- place_note:outpost-29-m66/economy --> None officially. The wardens go home to their village trees to hatch and bury. <!-- place_note:outpost-29-m66/faith -->
-
-Built from: No ranked source holds an interior or a blockhouse. Its main source, Lair of the Kraken (Here There Be Monsters), is a Dwemer and ship hamlet of nine buildings. Black Rose (Black Marsh) is eight buildings with ruin pieces and no interior. They lend only ground clutter, fences and stone. Still to add: the blockhouse and its single bunk room, an interior of Black Marsh & Valenwood's Imperial stone and timber pieces, then the mud-brick plinth, the toll bar, the signal pole and the reed huts. <!-- place_note:outpost-29-m66/source -->
-
-It promises the player: Free bed: wardens' bunks in the blockhouse; Cooking pot: garrison cook-fire; Dangerous wildlife: swamp-crocodiles in the ditch and giant snakes (x4); Lesser treasure: smugglers' dropped cargo by the shore. <!-- place_give:outpost-29-m66/0; place_give:outpost-29-m66/1; place_give:outpost-29-m66/2; place_give:outpost-29-m66/3 -->
-
-Law: foreign law, with cells at Fort Thornmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Giant snakes, swamp-crocodiles in the ditch and smugglers who camp on the shore and fight when asked to pay. <!-- place_note:outpost-29-m66/dangers --> <!-- place_law:outpost-29-m66; place_danger:outpost-29-m66 -->
-
-The nearest stop is the boat stop at Thorn, 450 m away by road. Roads run from it to Coldbrine Mine (track, 70 m north-west), Ysan (track, 390 m south-east), Ayiin (track, 610 m south-west), Balormaak (track, 930 m south), Yuva-Goli (track, 1.4 km south-east) and Zeeraxun Roost (track, 2.2 km south). <!-- travel_approach:outpost-29-m66; road_node:place=outpost-29-m66 -->
-
-It is to be built from Lair of the Kraken in Here There Be Monsters.esp (a hamlet: 9 buildings, 0 interiors, 3 residents, 8 hostile, about 41 m across). The source reads: "Lair of the Kraken: a hamlet built in dwemer style with ship pieces. 3 people live there, 8 hostile. Dry ground." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), Black Rose (hamlet, 8 buildings, 0 interiors) and DLC2SolstheimWorld -1,-5 (hamlet, 18 buildings, 0 interiors). <!-- place_source:outpost-29-m66/0; source_place:heretherebemonsters.cluster.lair-of-the-kraken.45.21; place_source:outpost-29-m66/1; place_source:outpost-29-m66/2; place_source:outpost-29-m66/3 -->
-
 ### Ysan
 
 A hamlet, about 80 m across, sited on coast, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by Stone-Sleepers of Tsonac, a landing held for Tsonac; 6 people live there. It is not built yet. <!-- place:ysan -->
@@ -199,6 +181,24 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Thorn, 380 m away by road. Roads run from it to Marshgate Watch (track, 70 m south-east) and Thorn (track, 380 m north-east). <!-- travel_approach:mine-28-m65; road_node:place=mine-28-m65 -->
 
 It is to be built from Broken Tusk Mine in Dragonborn.esm (a mine: 99 buildings, 1 interior, 5 residents, 18 hostile, about 156 m across). The source reads: "DLC2SolstheimWorld 4,18: a mine built in dunmer and nordic style with mine, cave, camp pieces. 5 people live there, 18 hostile. 1 interiors. By water." Similar sources: Gloombound Mine (mine, 60 buildings, 1 interior), Whistling Mine (mine, 81 buildings, 1 interior) and Frostmoon Crag (mine, 0 buildings, 0 interiors). <!-- place_source:mine-28-m65/0; source_place:dragonborn.marker.0143d4; place_source:mine-28-m65/1; place_source:mine-28-m65/2; place_source:mine-28-m65/3 -->
+
+### Marshgate Watch
+
+An outpost, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is garrisoned, held by Archwardens, detachment from Fort Thornmoth; 4 people live there. It is not built yet. <!-- place:outpost-29-m66 -->
+
+A small garrison post where the Thorn road crosses the neck of land at the bight's northern end. The name follows the Marches' habit of naming posts for what they watch. <!-- place_note:outpost-29-m66/overview --> Four wardens rotate through from Fort Thornmoth. They take the customs toll on clay and salt and watch the shore for boats that avoid Thorn. <!-- place_note:outpost-29-m66/present --> Six Argonian wardens of old Archein lines, in patched half-Imperial livery, led by a sergeant who owns the post's one cutlass. <!-- place_note:outpost-29-m66/people --> Built by the Imperial Commission as a toll and way-station for the Thorn-Archon road. It stood empty from the secession until the Archwardens' detachment took it back as a customs point on the east road. <!-- place_note:outpost-29-m66/history -->
+
+A square stone-and-timber blockhouse on a mud-brick plinth, a toll bar across the road, a signal pole and a few huts of reed round it. <!-- place_note:outpost-29-m66/look --> Tolls, a few septims per cart. The post buys fish and bread from Arorha and sells nothing. <!-- place_note:outpost-29-m66/economy --> None officially. The wardens go home to their village trees to hatch and bury. <!-- place_note:outpost-29-m66/faith -->
+
+Built from: No ranked source holds an interior or a blockhouse. Its main source, Lair of the Kraken (Here There Be Monsters), is a Dwemer and ship hamlet of nine buildings. Black Rose (Black Marsh) is eight buildings with ruin pieces and no interior. They lend only ground clutter, fences and stone. Still to add: the blockhouse and its single bunk room, an interior of Black Marsh & Valenwood's Imperial stone and timber pieces, then the mud-brick plinth, the toll bar, the signal pole and the reed huts. <!-- place_note:outpost-29-m66/source -->
+
+It promises the player: Free bed: wardens' bunks in the blockhouse; Cooking pot: garrison cook-fire; Dangerous wildlife: swamp-crocodiles in the ditch and giant snakes (x4); Lesser treasure: smugglers' dropped cargo by the shore. <!-- place_give:outpost-29-m66/0; place_give:outpost-29-m66/1; place_give:outpost-29-m66/2; place_give:outpost-29-m66/3 -->
+
+Law: foreign law, with cells at Fort Thornmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Giant snakes, swamp-crocodiles in the ditch and smugglers who camp on the shore and fight when asked to pay. <!-- place_note:outpost-29-m66/dangers --> <!-- place_law:outpost-29-m66; place_danger:outpost-29-m66 -->
+
+The nearest stop is the boat stop at Thorn, 450 m away by road. Roads run from it to Coldbrine Mine (track, 70 m north-west), Ysan (track, 390 m south-east), Ayiin (track, 610 m south-west), Balormaak (track, 930 m south), Yuva-Goli (track, 1.4 km south-east) and Zeeraxun Roost (track, 2.2 km south). <!-- travel_approach:outpost-29-m66; road_node:place=outpost-29-m66 -->
+
+It is to be built from Lair of the Kraken in Here There Be Monsters.esp (a hamlet: 9 buildings, 0 interiors, 3 residents, 8 hostile, about 41 m across). The source reads: "Lair of the Kraken: a hamlet built in dwemer style with ship pieces. 3 people live there, 8 hostile. Dry ground." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), Black Rose (hamlet, 8 buildings, 0 interiors) and DLC2SolstheimWorld -1,-5 (hamlet, 18 buildings, 0 interiors). <!-- place_source:outpost-29-m66/0; source_place:heretherebemonsters.cluster.lair-of-the-kraken.45.21; place_source:outpost-29-m66/1; place_source:outpost-29-m66/2; place_source:outpost-29-m66/3 -->
 
 ### Wreck of the Brindle Gull
 
@@ -292,11 +292,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The Sarpa want a stolen Velothi bone-flute back from an Arorha potter. <!-- place_note:tribal-camp-28-m76/hooks -->
 - The old female will trade safe passage across the Virtluush ground for it. <!-- place_note:tribal-camp-28-m76/hooks -->
 
-**Marshgate Watch.**
-
-- A warden has been letting Skeith smugglers' boats through for pay. <!-- place_note:outpost-29-m66/hooks -->
-- The sergeant wants the man caught before the blame falls on the sergeant. <!-- place_note:outpost-29-m66/hooks -->
-
 **Ysan.**
 
 - A load of carved lintel stones for a Thorn client has gone missing between Tsonac and the jetty. <!-- place_note:ysan/hooks -->
@@ -311,6 +306,11 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The old shaft was walled off after a collapse that killed bonded labourers; one of their descendants wants the bodies brought out and staked, and the overseer refuses. <!-- place_note:mine-28-m65/hooks -->
 - Something has broken through the walled-off gallery wall from the other side. <!-- place_note:mine-28-m65/hooks -->
+
+**Marshgate Watch.**
+
+- A warden has been letting Skeith smugglers' boats through for pay. <!-- place_note:outpost-29-m66/hooks -->
+- The sergeant wants the man caught before the blame falls on the sergeant. <!-- place_note:outpost-29-m66/hooks -->
 
 **Wreck of the Brindle Gull.**
 
