@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T150949",
+ "place_id": "jal-veesa",
+ "name": "the sweep marker 0.8 m clear of the burner's stones",
+ "at": "2026-12-04T15:09:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.NHT79H5HAZHFWDP00TG7FNQVDF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87493.7,
+     173008.93,
+     564.23
+    ],
+    "rot": [
+     0,
+     0,
+     0.6
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87468.7,
+     173011.93,
+     564.23
+    ],
+    "rot": [
+     0,
+     0,
+     0.6
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T15:09:49Z"
+  }
+ ]
+}
