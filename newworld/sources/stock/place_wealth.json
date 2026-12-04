@@ -752,7 +752,7 @@
    "band": "P5",
    "open_tier": "T1",
    "ceiling_tier": "T5",
-   "why": "score 105 = metropolis 40 + importance 5 25 + population 108 18 + trade 20 (3 roads, boat stop, 5 traders) + economy +2 (+trade +market -does not trade) -> P5 Rich; ceiling T5 (friendly: its people's own goods, its wealth's T5; reward band D0 T1)",
+   "why": "score 105 = metropolis 40 + importance 5 25 + population 105 18 + trade 20 (3 roads, boat stop, 5 traders) + economy +2 (+trade +market -does not trade) -> P5 Rich; ceiling T5 (friendly: its people's own goods, its wealth's T5; reward band D0 T1)",
    "owner": null
   },
   {
