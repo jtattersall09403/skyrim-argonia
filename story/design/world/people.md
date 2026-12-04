@@ -1,6 +1,6 @@
 # Who the new world already names
 
-The person table holds 154 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
+The person table holds 152 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
 
 ## Ashgate Landing (Barsaebica)
 
@@ -172,9 +172,7 @@ The person table holds 154 people. They are the people of the drafted places, gi
 |---|---|---|---|---|---|
 | Zee-nassa | female Argonian, guard | Zee-nassa's (head) | weir-warden of the levy, day watch; leads the wardens on their turn at the weir | Poor | She runs the eel and gar traps by day on her family's turn at the weir and carries the catch to Jal-Veesa's market. She has begun counting the traps each dusk, since they have been found empty at dawn. | <!-- person:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W -->
 | Dee-kai | male Argonian, resident | Zee-nassa's (lodger) | weir-warden of the levy; guts the catch at the landing | Poor | He guts the eels and gar at the landing and throws the offal in below the weir, where the young crocodiles wait for it. He says the thief is a stranger from downstream. The thief comes from downstream, and Nur-daro's counting will never catch him. | <!-- person:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T -->
-| Heeta-daro | female Argonian, resident | Zee-nassa's (lodger) | weir-warden of the levy; mends the woven weir's fences | Poor | She reweaves the weir's fences after each flood and knows which stakes the crocodile has worked loose. She keeps the moss on the fences for the tree-minders and lets no one strip it. The moss on the fences is for the tree-minders, and nobody strips it while she is at the weir. | <!-- person:outpost-m11-m63.2D8TRNXGV4ZTY70CR2RRSPKDNQ -->
 | Nur-daro | male Argonian, resident | Zee-nassa's (lodger) | weir-warden of the levy; counts the traps at dusk | Poor | He walked the slick log walk at dusk to count the traps. Then young crocodiles took the water under the weir, and now the wardens keep off the log walk and he counts the traps on the landing. He has fallen in twice this season, and the other wardens call him the eel for it. The count was short again this dawn, and Dee-kai cannot count past his own claws. Nur-daro counts the traps at dusk and Dee-kai guts the catch, and since the traps began to be robbed each one says that the other miscounts. | <!-- person:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD -->
-| Ula-ja | male Argonian, guard | Zee-nassa's (levy) | weir-warden of the levy, night watch | Poor | He keeps the night watch over the camp and throws the offal in below the weir at dawn. He leaves the first fish of the dawn at the Hist-shoot post's landing and eats afterwards. | <!-- person:outpost-m11-m63.01HWZ17E54W9YDV2CPHGS15WJJ -->
 
 ## Teel-Fen Weir (Barsaebica)
 
