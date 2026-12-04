@@ -5,15 +5,16 @@
 #   tooling/place_land.sh <worktree>     starts the job place-land.<worktree name> under job_guard and says how to wait
 # Inside the job, in order:
 #   1. refuse a dirty lane worktree; rebase its branch on origin/main (a conflict stops here, the rebase undone)
-#   2. the drafted places whose own files are not those their built check read (tools.places.handover's rule, by
-#      content: a check another tree built from identical files counts); a check stale only because code or shared
-#      records changed is owed, not failed (the consistency stage lists it; `python -m tools.places refresh` clears it
-#      before a deploy), so it is not rebuilt here
+#   2. the drafted places whose built check is stale (tools.places.landing): a place the landing changes needs a check
+#      current for its files and its code, since only such a check moves into the main tree's out/; a place it does
+#      not change and whose check is stale only by code or shared records is owed a refresh, not rebuilt here
 #   3. those built once and checked once (python -m tools.places refresh <places>: one write of the plugin); the build
 #      takes the machine-wide heavy lock, so no two place builds ever run at once, from any tree
-#   4. the consistency stage (python -m tools.newworld.consistency); red stops
+#   4. refuse when a place the landing changes still has no current built check; the consistency stage
+#      (python -m tools.newworld.consistency); red stops
 #   5. tooling/lane_land.sh: gate, push, the main tree levelled (the studio serves it), worktree and branch removed
-# Env (tests): PLACE_LAND_STALE, PLACE_LAND_BUILD (with {pid}), PLACE_LAND_CONSISTENCY override steps 2 to 4.
+# Env (tests): PLACE_LAND_STALE, PLACE_LAND_BUILD (with {pid}), PLACE_LAND_UNPROVEN, PLACE_LAND_CONSISTENCY override
+# steps 2 to 4.
 set -euo pipefail
 die() { echo "place_land: $*" >&2; exit 1; }
 [ $# -eq 1 ] || die "usage: place_land.sh <worktree>"
@@ -33,15 +34,11 @@ fi
 
 stale() {
   if [ -n "${PLACE_LAND_STALE:-}" ]; then (cd "$wt" && bash -c "$PLACE_LAND_STALE"); return; fi
-  (cd "$wt" && "$PY" -c 'import sys
-from pathlib import Path
-from tools.places import handover, variant
-root = Path.cwd()
-out = handover.out_root(root)
-for pid in variant.game_places(root / "newworld/places"):
-    chk, ok, _ = handover.current_check(root, out, pid)
-    if not ok and not handover.code_only_stale(chk, root, out, pid):
-        print(pid)')
+  (cd "$wt" && "$PY" -m tools.places.landing stale origin/main)
+}
+unproven() {
+  if [ -n "${PLACE_LAND_UNPROVEN:-}" ]; then (cd "$wt" && bash -c "$PLACE_LAND_UNPROVEN"); return; fi
+  (cd "$wt" && "$PY" -m tools.places.landing unproven origin/main)
 }
 build() {
   if [ -n "${PLACE_LAND_BUILD:-}" ]; then
@@ -81,6 +78,8 @@ for round in 1 2 3; do
     echo "round $round: built checks stale against this worktree's place files: building and checking" $todo
     build $todo || rc=$?
   fi
+  [ $rc -eq 0 ] && { bad=$(unproven) || { echo "$bad" >&2
+    die "refused: a place this landing changes has no built check current for the landing tree; nothing pushed"; }; }
   [ $rc -eq 0 ] && { consistent || rc=$?; }
   [ $rc -eq 0 ] || die "refused: a build, check or the consistency stage failed in $wt (round $round); nothing pushed"
   [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
