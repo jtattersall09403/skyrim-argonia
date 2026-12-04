@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261204T194721",
+ "place_id": "helstrom",
+ "name": "helstrom (#118 F041): five leeks lying on the Stew Pot's floor taken away",
+ "at": "2026-12-04T19:47:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:036052",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:036052",
+    "edid": null,
+    "base": "Skyrim.esm:10C0E3",
+    "kind": "clutter",
+    "pos": [
+     7970.406,
+     -3917.437,
+     5840.244
+    ],
+    "rot": [
+     0,
+     0,
+     0.7999996
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:036052",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T19:47:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:036053",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:036053",
+    "edid": null,
+    "base": "Skyrim.esm:10C0E3",
+    "kind": "clutter",
+    "pos": [
+     7906.616,
+     -3922.463,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     1.14533
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:036053",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T19:47:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:0360B1",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0360B1",
+    "edid": null,
+    "base": "Skyrim.esm:10C0E3",
+    "kind": "clutter",
+    "pos": [
+     7275.557,
+     -4103.549,
+     5839.914
+    ],
+    "rot": [
+     0,
+     0,
+     2.600001
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0360B1",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T19:47:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:0360B2",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0360B2",
+    "edid": null,
+    "base": "Skyrim.esm:10C0E3",
+    "kind": "clutter",
+    "pos": [
+     7277.158,
+     -4040.189,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     1.2000028
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0360B2",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T19:47:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "StewPot",
+   "id": "King of the Murkmire.esp:0360BD",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0360BD",
+    "edid": null,
+    "base": "Skyrim.esm:10C0E3",
+    "kind": "clutter",
+    "pos": [
+     6129.347,
+     -4093.847,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.9831972
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0360BD",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T19:47:21Z"
+  }
+ ]
+}

@@ -12,8 +12,8 @@
 {"id":"King of the Murkmire.esp:01ACDC","edid":null,"base":"King of the Murkmire.esp:0157EB","kind":"clutter","pos":[6946.046,-4122.411,5985.135],"rot":[0,0,3.1415925],"scale":1.13,"layer":"place","flags":[],"src":"King of the Murkmire.esp:01ACDC","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:01ACDD","edid":null,"base":"King of the Murkmire.esp:0157E6","kind":"clutter","pos":[6813.99,-4120.411,5963.715],"rot":[0,0,3.1415925],"scale":1.59,"layer":"place","flags":[],"src":"King of the Murkmire.esp:01ACDD","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:01ACDE","edid":null,"base":"King of the Murkmire.esp:0157EA","kind":"clutter","pos":[6895.715,-4120.411,5921.307],"rot":[0,0,3.1415925],"scale":1.33,"layer":"place","flags":[],"src":"King of the Murkmire.esp:01ACDE","seat":{"mode":"free"}}
-{"id":"King of the Murkmire.esp:036052","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[7970.406,-3917.437,5840.244],"rot":[0,0,0.7999996],"scale":0.8,"layer":"place","flags":[],"src":"King of the Murkmire.esp:036052","seat":{"mode":"free"}}
-{"id":"King of the Murkmire.esp:036053","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[7906.616,-3922.463,5839.798],"rot":[0,0,1.14533],"scale":0.8,"layer":"place","flags":[],"src":"King of the Murkmire.esp:036053","seat":{"mode":"free"}}
+{"id":"King of the Murkmire.esp:036052","src":"King of the Murkmire.esp:036052","removed":true}
+{"id":"King of the Murkmire.esp:036053","src":"King of the Murkmire.esp:036053","removed":true}
 {"id":"King of the Murkmire.esp:036054","src":"King of the Murkmire.esp:036054","removed":true}
 {"id":"King of the Murkmire.esp:036055","src":"King of the Murkmire.esp:036055","removed":true}
 {"id":"King of the Murkmire.esp:036056","src":"King of the Murkmire.esp:036056","removed":true}
@@ -36,13 +36,13 @@
 {"id":"King of the Murkmire.esp:0360AE","edid":null,"base":"Skyrim.esm:0C842B","kind":"clutter","pos":[7108.085,-4001.835,5867.211],"rot":[0,0,0.9],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360AE","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:0360AF","src":"King of the Murkmire.esp:0360AF","removed":true}
 {"id":"King of the Murkmire.esp:0360B0","src":"King of the Murkmire.esp:0360B0","removed":true}
-{"id":"King of the Murkmire.esp:0360B1","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[7275.557,-4103.549,5839.914],"rot":[0,0,2.600001],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360B1","seat":{"mode":"free"}}
-{"id":"King of the Murkmire.esp:0360B2","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[7277.158,-4040.189,5839.798],"rot":[0,0,1.2000028],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360B2","seat":{"mode":"free"}}
+{"id":"King of the Murkmire.esp:0360B1","src":"King of the Murkmire.esp:0360B1","removed":true}
+{"id":"King of the Murkmire.esp:0360B2","src":"King of the Murkmire.esp:0360B2","removed":true}
 {"id":"King of the Murkmire.esp:0360B3","src":"King of the Murkmire.esp:0360B3","removed":true}
 {"id":"King of the Murkmire.esp:0360B4","src":"King of the Murkmire.esp:0360B4","removed":true}
 {"id":"King of the Murkmire.esp:0360B8","edid":null,"base":"Skyrim.esm:075C32","kind":"light","pos":[6375.939,-3930.1882,6112.0],"rot":[0,0,3.9269907],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360B8","radius":321.58997,"why":"the light of the lantern helstrom.RP18327"}
 {"id":"King of the Murkmire.esp:0360BC","src":"King of the Murkmire.esp:0360BC","removed":true}
-{"id":"King of the Murkmire.esp:0360BD","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[6129.347,-4093.847,5839.798],"rot":[0,0,3.9831972],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360BD","seat":{"mode":"free"}}
+{"id":"King of the Murkmire.esp:0360BD","src":"King of the Murkmire.esp:0360BD","removed":true}
 {"id":"King of the Murkmire.esp:0360BE","edid":null,"base":"King of the Murkmire.esp:1573A2","kind":"static","pos":[6150.399,-4120.951,5925.914],"rot":[4.712389,0.21240133,1.570798],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360BE","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:0360FC","src":"King of the Murkmire.esp:0360FC","removed":true}
 {"id":"King of the Murkmire.esp:03614C","edid":null,"base":"Skyrim.esm:0C2C05","kind":"clutter","pos":[6527.906,-3089.959,5908.459],"rot":[0,0,4.683188],"scale":0.94,"layer":"place","flags":[],"src":"King of the Murkmire.esp:03614C","seat":{"mode":"free"}}

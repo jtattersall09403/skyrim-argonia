@@ -1,28 +1,26 @@
 # Helstrom: state (current truth)
 
 - The Root-Folk's capital, BMV Helstrom carried whole, built as a city to docs/design/places/helstrom-city.md (#118).
-  Worktree agent-a27dd905b93ea3da7 on branch lane/helstrom-2. The room agent (lane/helstrom-interiors-2) owns the
-  room files; merge its commits, set its arrivals outside.
-## On main (965dd9be5, 2026-12-04)
-- 54 door arrivals turned away from their doors; the Balm House's way out; four banners rehung plumb.
-## On the branch, committed, landing after the populations lane (lead's word)
-- Signs: woven discs at nine shop doors; the Stew Pot's board on its own post (the owner's way). Trade things at the
-  doors: tanning frames (Hide, Trappers), net frame (Net Loft), two big clay urns (Pottery), boat (Raftwrights),
-  totems (Carvers, Singing House), egg basket (Egg House); Weavers and Balm keep their discs.
-- Every stone dome, dwelling and entrance in our built mud; the tower entrance's arch rings in wet mud.
-- The owner's population cut: five residents out (105 people), with beds, stock, promises, ties and lines; the
-  stayers' 13 lines naming them rewritten. Tables refreshed; Atlas and explorer republished (redo after the merge).
-- F018 (brazier off the banner line), F024 (a square's stall moved to the bend inside the South Gate), F006 (a
-  Black Marsh watchtower beside the Causeway Watch) cured; F003 not a fault; F050: nine world trees thinned, the
-  south and Xanmeer gate sight lines pass the approach check.
+  Worktree agent-a27dd905b93ea3da7 on branch lane/helstrom-2. Rooms are this lane's too while the room agent is idle.
+## On main (landed 2026-12-04)
+- Signs: woven discs at nine shop doors, the Stew Pot's board on its post; trade things at the trades' doors.
+- Every stone dome, dwelling and entrance in our built mud. The owner's population cut (105 people).
+- Our own bases now cut the walking mesh (build.py place_collide; a tool fault in every place). The faults it
+  showed were fixed: the bend stall group off its path, the Pottery urns off the street, the lookout clear of the
+  dome, Taleeka-Ma's beds (a spare out, three moved), a lantern's light hung back, Chuxee's spot off a brazier.
+- Walk rows: F006, F018, F024, F050 cured (the Hist in sight 8 m past the Watch's arch; the accepted row says so);
+  F039 as built by the door names (re-read at the bench); F044 the Stew Pot's door out the same bamboo door as
+  outside; F049 and F003 not faults.
+- bench-118.sh: the first true bench's stills, item by item of #118, two or three stands for anything with depth.
 ## Checks
-- Built check at landing 965dd9be5: green. Approach A4: south and Xanmeer pass; east causeway's first view falls
-  inside the Watch entrance's arch (open, F050).
+- Last landing: 20/20 built checks green, land gate green, land_ready ready.
+- Bench 2026-12-04: 29 stills of signs and banners (1485-1513); the game crashed by the market cave (a person's
+  body in the engine's physics, on a bench with no walking mesh); the film fetched empty. No row opened (none
+  seen from two angles); the walk record was refused (the stills' world is older than this tree).
 ## Next
-- On the lead's word: merge main (drop helstrom from the population owed list), refresh, republish the Atlas and
-  explorer, place_land.
-- A first true bench decides which of F012, F013, F014, F031, F047, F048 (old-build stills) are still real.
-- F039 door prompts name the worldspace; the room rows (F041, F044, F049) with the room agent.
+- No more benches: every retake is on the deployed game (the lead's plan). Retake F001, F005, F011, F016, F017,
+  F041 there, and judge the rows still open: F004, F007, F008, F010, F012-F015, F019-F022, F031, F047, F048.
+- Banners: most bench stills saw them from below or edge-on; take them from the street at eye height.
 ## Decisions
 - A sign is judged as a walker meets it: view first, place second, size last (Skyrim's own scale).
 - A sign post: upright by the building, arm out toward the street, the face seen along the street (owner, every place).
@@ -31,3 +29,5 @@
 - Sight corridors are thinned, not cleared: only the trees in the line go, low growth stays.
 - The place's true ground is the bundle with land.jsonl applied.
 - End the time log pass before every landing: the landing's own build logs to it while a pass is open.
+- A bed's centre must sit within reach of the room's walked floor on the door's island (the people check).
+- A look call with negative coordinates puts its options first and its positionals after `--`.
