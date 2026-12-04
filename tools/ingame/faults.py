@@ -568,9 +568,9 @@ def more(place: str, fid: str, ats: list[str], cell: str | None = None, places: 
 RETAKEN = ("open", "reopened", "cured")   # every row not yet seen fixed nor ruled no fault
 
 
-def retakes(place: str, places: Path = PLACES) -> list[str]:
-    """Every open, reopened or cured row's stands as the hand.sh calls that stand there and take one still: outside in walking order;
-    then each room by its cell (a coc to it once), its spots in walking order."""
+def retake_stands(place: str, places: Path = PLACES) -> list[dict]:
+    """Every open, reopened or cured row's stands, each one still to take: outside in walking order; then each room by
+    its cell (a coc to it once), its spots in walking order. Each is {label, args (hand.ps1's), what}."""
     rows = []
     for r in read(place, places):
         if r["state"] in RETAKEN and (r.get("spot") or {}).get("pos"):
@@ -583,19 +583,29 @@ def retakes(place: str, places: Path = PLACES) -> list[str]:
     for r in rows:
         if r not in out_rows:
             rooms.setdefault(r["spot"]["cell"], []).append(r)
-    lines = []
 
-    def shot(r: dict) -> str:
+    def shot(r: dict) -> dict:
         s = r["spot"]
         x, y, z = s["pos"]
         hour = s.get("hour", 12) if s.get("planned") else 12   # at midday, as a look is taken, or a planned stand's hour
         cmd = f"pos={x:.1f},{y:.1f},{z + OVER:.1f}|drop=1|angle={s['pitch']},{s['heading']}|view=first|hour={hour:g}"
-        return f"tools/ingame/hand.sh retake-{place}-{r['id']} -Cmd '{cmd}' -Wait   # {r['what'][:60]}"
-    for r in order(out_rows):
-        lines.append(shot(r))
+        return {"label": f"retake-{place}-{r['id']}", "args": {"Cmd": cmd, "Wait": True}, "what": r["what"][:60],
+                "place": place, "row": r["id"], "state": r["state"], "room": None if outside(s) else s["cell"]}
+    out = [shot(r) for r in order(out_rows)]
     for cell, rs in sorted(rooms.items()):
-        lines.append(f"tools/ingame/hand.sh coc-{place}-{cell.split()[0]} -Console 'coc {cell.split()[0]}' -Wait   # room {cell}")
-        lines += [shot(r) for r in order(rs)]
+        out.append({"label": f"coc-{place}-{cell.split()[0]}", "args": {"Console": f"coc {cell.split()[0]}", "Wait": True},
+                    "what": f"room {cell}", "place": place, "move": True})
+        out += [shot(r) for r in order(rs)]
+    return out
+
+
+def retakes(place: str, places: Path = PLACES) -> list[str]:
+    """The stands as hand.sh calls, one still each (tools/ingame/batch.py takes them in one session instead)."""
+    lines = []
+    for st in retake_stands(place, places):
+        a = st["args"]
+        arg = f"-Cmd '{a['Cmd']}'" if "Cmd" in a else f"-Console '{a['Console']}'"
+        lines.append(f"tools/ingame/hand.sh {st['label']} {arg} -Wait   # {st['what']}")
     return lines
 
 
