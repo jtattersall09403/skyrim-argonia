@@ -5,8 +5,8 @@ import copy
 
 from tools.newworld import consistency as C
 
-TIERS = {"village": {"id": "village", "population_lo": 10, "population_hi": 30, "footprint_radius_m": 60.0},
-         "town": {"id": "town", "population_lo": 30, "population_hi": 60, "footprint_radius_m": 110.0},
+TIERS = {"village": {"id": "village", "population_lo": 5, "population_hi": 10, "footprint_radius_m": 60.0},
+         "town": {"id": "town", "population_lo": 10, "population_hi": 17, "footprint_radius_m": 110.0},
          "outpost": {"id": "outpost", "population_lo": 2, "population_hi": 25, "footprint_radius_m": 40.0}}
 SYMS = {"s.village": {"id": "s.village", "settlement_tier_id": "village"},
         "s.town": {"id": "s.town", "settlement_tier_id": "town"},
@@ -14,7 +14,7 @@ SYMS = {"s.village": {"id": "s.village", "settlement_tier_id": "village"},
         "s.camp": {"id": "s.camp"}}
 
 
-def place(pid, name, sym="s.village", pop=20, kind="village", **kw):
+def place(pid, name, sym="s.village", pop=8, kind="village", **kw):
     p = {"id": pid, "name": name, "symbol_id": sym, "place_kind_id": kind, "region_id": "r", "culture_id": "c",
          "cell_x": 0, "cell_y": 0, "px": 1, "py": 1, "on_water": False, "status": "inhabited", "held_by": "elders",
          "population": pop, "footprint_radius_m": 50.0, "siting": "inland", "importance": 1,
@@ -24,7 +24,7 @@ def place(pid, name, sym="s.village", pop=20, kind="village", **kw):
 
 
 def ctx(**over):
-    P = {"a": place("a", "Alpha"), "b": place("b", "Beta", sym="s.town", pop=40, kind="town")}
+    P = {"a": place("a", "Alpha"), "b": place("b", "Beta", sym="s.town", pop=13, kind="town")}
     c = {"places": P, "place_ev": {k: f"place.jsonl:{i}" for i, k in enumerate(P, 1)},
          "notes": {"a": {"look": ("Huts on posts. A Hist stands at the centre.", "place_note.jsonl:1"),
                          "source": ("Its main source, Keeba (KotM), is a hamlet. Still to add: the pool of Hist sap.",
@@ -55,7 +55,7 @@ def test_internal_clean_then_broken():
     c = ctx()
     c["danger"]["a"]["disposition_id"] = "hostile"
     c["gives"]["a"].append({"seq": 1, "give_kind_id": "combat-foes", "detail": "x", "_ev": "g:2"})
-    c["places"]["b"]["population"] = 15
+    c["places"]["b"]["population"] = 3
     got, R = causes(c, "internal")
     assert "a hostile or abandoned place offers a service" in got
     assert "population outside its settlement tier" in got
@@ -68,10 +68,10 @@ def test_internal_clean_then_broken():
 
 def test_peers_compare_true_settlements_only():
     c = ctx()
-    c["places"]["o"] = place("o", "Outpost", sym="s.outpost", pop=24, kind="outpost")
-    c["places"]["k"] = place("k", "Camp", sym="s.camp", pop=40, kind="tribal-camp")
+    c["places"]["o"] = place("o", "Outpost", sym="s.outpost", pop=12, kind="fort")
+    c["places"]["k"] = place("k", "Camp", sym="s.camp", pop=10, kind="tribal-camp")
     assert causes(c, "internal")[0] == set()  # an outpost or a camp outnumbering a village is no fault
-    c["places"]["b"]["population"] = 15  # a town below a village is
+    c["places"]["b"]["population"] = 3  # a town below a village is
     assert "population out of order with its peers" in causes(c, "internal")[0]
 
 
@@ -149,7 +149,7 @@ def test_story_against_records():
          "placements": [{"ref": "thing.x", "anchor": {"place": "a", "need": "on the quay by the market"}},
                         {"ref": "thing.y", "anchor": {"place": "zz-ruin-1-m2"}}]}
     text = "id: quest.main.mn99\nfaction.ghost\nNobody-Here\nref: thing.x\non the quay by the market\nzz-ruin-1-m2\n"
-    drafted = {"a": {"place": {}, "rel": "newworld/places/a/place.json", "people": 20, "spaces": [], "spots": set(),
+    drafted = {"a": {"place": {}, "rel": "newworld/places/a/place.json", "people": 8, "spaces": [], "spots": set(),
                      "check": None, "check_newer": True}}
     c = ctx(quests=[{"path": "newworld/story/quests/main/mn99.yaml", "text": text, "data": q}], drafts=drafted)
     got, R = causes(c, "story")
@@ -178,7 +178,7 @@ def test_drafts():
                                       "look": [{"line": "posts", "by": "posts"}],
                                       "structures": [{"structure": "walls", "what": "hall", "verdict": "kept",
                                                       "why": "the record's hall"}]}}},
-         "rel": "newworld/places/a/place.json", "people": 20, "spaces": [], "spots": set(),
+         "rel": "newworld/places/a/place.json", "people": 8, "spaces": [], "spots": set(),
          "check": {"results": {"nordic": {"ok": True}, "seat": {"ok": True}}}, "check_newer": True}
     assert causes(ctx(drafts={"a": d}), "draft")[0] == set()
     bad = copy.deepcopy(d)
@@ -221,7 +221,7 @@ def test_a_finding_fails_the_run(monkeypatch, capsys):
 
 def test_a_draft_of_another_source_fails_unless_marked_awaiting_its_redraft():
     d = {"place": {"source_id": "s1", "draft": {"plan": {"gives": [{"kind": "trader-general", "by": "the stall"}]}}},
-         "rel": "newworld/places/a/place.json", "people": 20, "spaces": [], "spots": set(),
+         "rel": "newworld/places/a/place.json", "people": 8, "spaces": [], "spots": set(),
          "check": {"results": {}}, "check_newer": True}
     assert "a draft from another source than its allocated one" not in causes(ctx(drafts={"a": d}), "draft")[0]
     old = copy.deepcopy(d)
@@ -266,3 +266,11 @@ def test_a_retired_name_fails_outside_its_allowed_sense_and_owed_paths_shrink(tm
         ("a retired name in a live file", "story/design/c.md:1"),
         ("an owed path with no retired name left", "story/design/retired-names.json")]
     assert [x.evidence.split(" ")[0] for x in R.owed] == ["plugin/q.yaml:1"]
+
+
+def test_a_record_over_skyrims_ceiling_for_its_kind_fails():
+    c = ctx()
+    c["places"]["a"]["population"] = 11  # a village: Skyrim's villages hold at most 10
+    TIERS_WIDE = dict(TIERS, village=dict(TIERS["village"], population_hi=30))
+    c["tiers"] = TIERS_WIDE
+    assert "population over Skyrim's ceiling for its kind" in causes(c, "internal")[0]

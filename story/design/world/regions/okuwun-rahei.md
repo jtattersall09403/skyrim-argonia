@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (14%), boulder (12%), lily (1
 
 Oxhu-Teeleel clay-mound people (the bulk), Agaceph raft-folk at Icalca, Xibcan and Yina, the mixed crews of the free port at Alten Corimont, Spray-Folk at Seafalls, Sarpa camps, a Root-Folk outpost. <!-- region_note:okuwun-rahei/people -->
 
-The places here belong to The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (8 places, about 140 people), The Spray-Folk of Seafalls (5 places, about 26 people), The Agaceph (3 places, about 21 people) and The Root-Folk of Helstrom (1 place, about 4 people); 5 places carry no culture in the data. <!-- place:region=okuwun-rahei -->
+The places here belong to The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (8 places, about 111 people), The Spray-Folk of Seafalls (5 places, about 20 people), The Agaceph (3 places, about 20 people) and The Root-Folk of Helstrom (1 place, about 4 people); 5 places carry no culture in the data. <!-- place:region=okuwun-rahei -->
 
 ## Its history, faith, trade and the present
 
@@ -40,9 +40,9 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Aroxhu
 
-A small city, about 320 m across, sited on inland, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the council of village elders of the Oxhu-Teeleel, meeting under the Aroxhu Hist; 38 people live there. It is not built yet. <!-- place:aroxhu -->
+A small city, about 320 m across, sited on inland, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the council of village elders of the Oxhu-Teeleel, meeting under the Aroxhu Hist; 31 people live there. It is not built yet. <!-- place:aroxhu -->
 
-The seat of the Oxhu-Teeleel confederacy, a mound-town of red clay with a Hist at its centre, nearly forty people, a small city by the standard of the interior. The confederacy was made from many interior tribes whose names outsiders do not know. <!-- place_note:aroxhu/overview --> A busy mound-town. The council meets under the Hist, the potters' kilns burn day and night and the Archwardens must bargain for any road or toll in Oxhu country. <!-- place_note:aroxhu/present --> About thirty-eight Argonians of the Oxhu-Teeleel: a council of seven elders (each from one village, with a speaker chosen yearly), potters, dyers, mound-farmers and boatmen and a few visiting Agaceph traders. <!-- place_note:aroxhu/people --> Raised over generations on a clay ridge above the low ground; it never held a stone wall. The Arorha and Inoja families moved up to its mounds when raiders burned their lowland villages, and it became the confederacy's centre. <!-- place_note:aroxhu/history -->
+The seat of the Oxhu-Teeleel confederacy, a mound-town of red clay with a Hist at its centre, about thirty people, a small city by the standard of the interior. The confederacy was made from many interior tribes whose names outsiders do not know. <!-- place_note:aroxhu/overview --> A busy mound-town. The council meets under the Hist, the potters' kilns burn day and night and the Archwardens must bargain for any road or toll in Oxhu country. <!-- place_note:aroxhu/present --> About thirty-eight Argonians of the Oxhu-Teeleel: a council of seven elders (each from one village, with a speaker chosen yearly), potters, dyers, mound-farmers and boatmen and a few visiting Agaceph traders. <!-- place_note:aroxhu/people --> Raised over generations on a clay ridge above the low ground; it never held a stone wall. The Arorha and Inoja families moved up to its mounds when raiders burned their lowland villages, and it became the confederacy's centre. <!-- place_note:aroxhu/history -->
 
 A hill of terraced red mounds topped with a great gnarled Hist, reed-thatched houses on each terrace, kilns with long streamers of smoke, drying racks of cloth in madder red and ochre yellow and a clay-paved moot-ground at the foot of the tree. <!-- place_note:aroxhu/look --> Pottery, red clay, ochre and madder dye go down the waterways to Archon and Thorn; Aroxhu takes salt, fish, metal tools and coin. The clay trade is the confederacy's wealth, and the Archwardens envy it. <!-- place_note:aroxhu/economy --> The Aroxhu Hist is a young tree grown on the central mound. The elders hold the hatching rite beneath it, and eggs are laid in warm clay-pits at its roots. The dead go into the mounds beneath their houses, with their stories carved on the stake. <!-- place_note:aroxhu/faith -->
 
@@ -58,13 +58,13 @@ It is to be built from South of Riverhold in moonpath.esp (a city: 846 buildings
 
 ### Alten Corimont (also called Corimont and Yulca)
 
-A town, about 220 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the captain of the port, chosen by the ship-masters who winter there; 34 people live there. It is not built yet. <!-- place:yulca -->
+A town, about 220 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the captain of the port, chosen by the ship-masters who winter there; 31 people live there. It is not built yet. <!-- place:yulca -->
 
 A small port town of smugglers and freebooters on the bank of a waterway that reaches the sea, as canon has it. It stands where the great lake's east shore meets the river country of the clay-mound people, and boats come down to it from every side. <!-- place_note:yulca/overview --> In 4E 201 Alten Corimont is a free port that no tribe, council or Archwarden owns. A captain of the port, chosen each wet season by the ship-masters who winter there, keeps its one peace. No side is taken inside the town. <!-- place_note:yulca/present --> Argonian boat-crews, a few Dunmer chandlers whose families came with the Dunmer outbuildings, a Khajiit fence and the crews of any ship in port. The ship-masters are mostly Argonian; their crews are of every race. <!-- place_note:yulca/people --> Its freebooters sailed with the All Flags Navy in the First Era and never came home. In the Second Era it was little more than a tavern, docks and a beached ship, run by the pirate Captain One-Eye, and by the late Third Era it had grown into a small town under a lord. The town tells that the pirate-king Red Bramman first beached a hull here. <!-- place_note:yulca/history -->
 
 Stilt houses and plank walks over the shallows, long docks, a few Dunmer-built outbuildings, and at the town's heart the beached ship, its hold opened up as hall and tavern. <!-- place_note:yulca/look --> Anything that floats is landed, sold on or hidden here: salvage, sap, contraband for the coast. The port takes a mooring fee from every hull and asks no questions, and the clay-mound villages sell it fish, clay and rice. <!-- place_note:yulca/economy --> No Hist grows here. Its Argonians ship their dead upriver to their own trees, and a figurehead on the quay stands for the ships that sailed to Thras and never returned. <!-- place_note:yulca/faith -->
 
-Built from: Its main source, Murkmire (Black Marsh & Valenwood), is a town of 34 people on the water built of ship and Dunmer pieces, with docks and a ship interior. It is canon's Alten Corimont nearly as it stands, the ship serving as the beached hall and the Dunmer pieces as its outbuildings. Its Nordic pieces are replaced with Argonian stilt houses from King of the Murkmire. Alten Meerhleel (King of the Murkmire) lends its market hall and lodging house for the chandlery and the hedge-mage's rooms. Still to add: the stilt houses and plank walks, the figurehead on the quay, the enchanting table and alchemy bench in the hall, and the turned-out crew's camp on the far shore. <!-- place_note:yulca/source -->
+Built from: Its main source, Murkmire (Black Marsh & Valenwood), is a town of 34 people on the water (ours holds 31) built of ship and Dunmer pieces, with docks and a ship interior. It is canon's Alten Corimont nearly as it stands, the ship serving as the beached hall and the Dunmer pieces as its outbuildings. Its Nordic pieces are replaced with Argonian stilt houses from King of the Murkmire. Alten Meerhleel (King of the Murkmire) lends its market hall and lodging house for the chandlery and the hedge-mage's rooms. Still to add: the stilt houses and plank walks, the figurehead on the quay, the enchanting table and alchemy bench in the hall, and the turned-out crew's camp on the far shore. <!-- place_note:yulca/source -->
 
 It promises the player: Boat stop: raft-masters at the town docks; General goods trader: a Dunmer chandler selling rope, salvage, rice and lake fish; Fence: a Khajiit fence in the beached ship's hold; Bookseller: the chandler's shelf of salvaged books and sea-charts; Spell vendor: the hall's hedge-mage: Illusion tomes to Adept, Alteration and Conjuration to Novice, scrolls, soul gems; magic sheet: adds the Adept marsh summons (Conjure Crocodile, Giant Centipede, Hackwing); Skill trainer: Illusion, Expert, the hedge-mage; Arcane enchanter: the hedge-mage's enchanting table in the hall; Alchemy lab: an alchemy bench in the hall; Innkeeper or food seller: the beached ship's tavern; Rented room: a berth in the beached ship; Fish and clams: lake fish and eels off the docks; Dangerous wildlife: lake crocodiles; Lesser treasure: the turned-out crew's stash. <!-- place_give:yulca/0; place_give:yulca/1; place_give:yulca/2; place_give:yulca/3; place_give:yulca/4; place_give:yulca/5; place_give:yulca/6; place_give:yulca/7; place_give:yulca/8; place_give:yulca/9; place_give:yulca/10; place_give:yulca/11; place_give:yulca/12 -->
 
@@ -76,7 +76,7 @@ It is to be built from Murkmire in Black Marsh.esm (a town: 156 buildings, 1 int
 
 ### Inoja
 
-A town, about 220 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Inoja elders, under the Aroxhu council; 21 people live there. It is not built yet. <!-- place:inoja -->
+A town, about 220 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Inoja elders, under the Aroxhu council; 13 people live there. It is not built yet. <!-- place:inoja -->
 
 A town of about twenty on the river fork where roads from Aroxhu, Arorha and the southern villages meet. It is where outsiders deal with the confederacy. <!-- place_note:inoja/overview --> A busy market. Dunmer clay-buyers from Thorn, Okuwun boatmen and now and then a Khajiit trader bargain here. The elders rule disputes between buyers and sellers. <!-- place_note:inoja/present --> About twenty-one Argonians of the Oxhu-Teeleel: traders, boatmen, ferrymen and inn-keepers, with a handful of visiting Dunmer and Khajiit. <!-- place_note:inoja/people --> Grew from a ferry crossing at a river fork into the confederacy's market. The Aroxhu elders do not want strangers inside their mounds, and Inoja is a day's walk away. <!-- place_note:inoja/history -->
 
@@ -94,7 +94,7 @@ It is to be built from Alten Meerhleel in King of the Murkmire.esp (a town: 72 b
 
 ### Seafalls
 
-A village, about 120 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by The Spray-Folk of Seafalls, under their pilot-elder; 14 people live there. It is not built yet. <!-- place:seafalls -->
+A village, about 120 m across, sited on coast, of The Spray-Folk of Seafalls. In 4E 201 it is inhabited, held by The Spray-Folk of Seafalls, under their pilot-elder; 8 people live there. It is not built yet. <!-- place:seafalls -->
 
 A coastal village at the falls where a river reaches the Padomaic, the reason cargo changes boats here. It lies north-north-east of Archon and is a falls-and-portage settlement. <!-- place_note:seafalls/overview --> A small, self-contained village. Its pilots take ships into Archon and off the Thorn road. The Archwardens charge the village nothing because no other crew will do the job. <!-- place_note:seafalls/present --> About fourteen Argonians of the Spray-Folk: pilots, portage-men and net-menders. The pilot-elder, an old woman who has taken a hundred ships through the surf, is the village's voice. <!-- place_note:seafalls/people --> The Spray-Folk came here from the Archon shore, beyond any Hist tree. Under the East Empire Company they ran the portage for Company boats. Since the secession the portage is theirs alone. <!-- place_note:seafalls/history -->
 
@@ -110,29 +110,11 @@ It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter w
 
 It is to be built from Seekhat Yol in King of the Murkmire.esp (a village: 160 buildings, 7 interiors, 18 residents, 1 hostile, about 139 m across). The source reads: "Seekhat Yol: a village built in argonian and nordic style with ship, dock, mine pieces. 18 people live there, 1 hostile. 7 interiors (Egg Tender's Quarters, Treeminder's Hut, Touba-Jei's Hut). By water." Similar sources: Keeba Hollow (village, 203 buildings, 9 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Tel Eyrith (village, 85 buildings, 5 interiors). <!-- place_source:seafalls/0; source_place:kingofthemurkmire.seekhatyollocation; place_source:seafalls/1; place_source:seafalls/2; place_source:seafalls/3 -->
 
-### Renhu
-
-A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Renhu elders, under the Aroxhu council; 12 people live there. It is not built yet. <!-- place:renhu -->
-
-A village between the inlet and the road to Seafalls, with a view of Skeith Isle on clear days. <!-- place_note:renhu/overview --> A tidy village with a small guesthouse and good fish. The elders watch for Skeith smugglers who sometimes buy their boats. <!-- place_note:renhu/present --> About twelve Argonians of the Oxhu-Teeleel, farmers and netters. A few Seafalls pilots lodge here. <!-- place_note:renhu/people --> People of Inoja settled it as a late daughter-village when the mounds filled. Seafalls-bound carts stop there because it lies on the road. <!-- place_note:renhu/history -->
-
-Reed-thatched stilt houses on three low mounds by a muddy inlet, nets draped over poles, boats at a clay landing and gulls overhead. <!-- place_note:renhu/look --> Estuary fish, eels and rice. The guesthouse earns from travellers on the Seafalls road. <!-- place_note:renhu/economy --> Renhu sends its eggs inland to the Hist at Aroxhu. Grave-stakes of drowned netters stand along the mound edge, carved by the elder's family, who also carve a clay fish for each good catch. <!-- place_note:renhu/faith -->
-
-Built from: Its main source, Kynesgrove (Skyrim), gives the layout of a coastal village around a landing and its two interiors as the houses; its Nordic and Imperial pieces are replaced with reed thatch on stilts. The stilt houses, dock pieces and the guesthouse come from the pool, from Seekhat Yol (King of the Murkmire), whose accommodation hut serves as the guesthouse among its hut interiors. Still to add: the three red mounds, the fish racks on the estuary shore, the lamp on the bluff and the smugglers' cache beneath it. <!-- place_note:renhu/source -->
-
-It promises the player: Innkeeper or food seller: grilled fish, eel and rice at the guesthouse; Rented room: a room in the guesthouse; Fish and clams: estuary fish, eels and clams; Common harvestables: shore reeds and inlet shellfish (x4); Dangerous wildlife: coastal crocodiles and mudcrabs (x3); Lesser treasure: a smugglers' cache on the bluff under the signal light. <!-- place_give:renhu/0; place_give:renhu/1; place_give:renhu/2; place_give:renhu/3; place_give:renhu/4; place_give:renhu/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Coastal crocodiles, mudcrabs on the inlet shore and smugglers camped on the inlet in the dark. <!-- place_note:renhu/dangers --> <!-- place_law:renhu; place_danger:renhu -->
-
-The nearest stop is the boat stop at Seafalls, 510 m away over water. Roads run from it to Redclay Watch (track, 200 m south-west). <!-- travel_approach:renhu; road_node:place=renhu -->
-
-It is to be built from Kynesgrove in Skyrim.esm (a village: 161 buildings, 2 interiors, 16 residents, 2 hostile, about 137 m across). The source reads: "Kynesgrove: a village built in nordic and imperial style with mine, farm, cave pieces. 16 people live there, 2 hostile. 2 interiors. By water." Similar sources: Root Whisper Village (village, 791 buildings, 8 interiors), Seekhat Yol (village, 160 buildings, 7 interiors) and Keeba Hollow (village, 203 buildings, 9 interiors). <!-- place_source:renhu/0; source_place:skyrim.kynesgrovelocation; place_source:renhu/1; place_source:renhu/2; place_source:renhu/3 -->
-
 ### Gaweja
 
-A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Gaweja elders, under the Aroxhu council; 11 people live there. It is not built yet. <!-- place:gaweja -->
+A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Gaweja elders, under the Aroxhu council; 8 people live there. It is not built yet. <!-- place:gaweja -->
 
-A village on the lake edge on the western side of the mound country, where the Oxhu-Teeleel meet the Agaceph. <!-- place_note:gaweja/overview --> A quiet village. Its elders keep good terms with the free port at Alten Corimont, which is rare. Agaceph rafters trade at its landing. <!-- place_note:gaweja/present --> About eleven Argonians of the Oxhu-Teeleel, fishers and rice-growers, with a few Agaceph visitors on the landing. <!-- place_note:gaweja/people --> The clay-mound people's furthest settlement toward Alten Corimont. It began as a fishing post and became the place where Oxhu and Agaceph rafters trade. <!-- place_note:gaweja/history -->
+A village on the lake edge on the western side of the mound country, where the Oxhu-Teeleel meet the Agaceph. <!-- place_note:gaweja/overview --> A quiet village. Its elders keep good terms with the free port at Alten Corimont, which is rare. Agaceph rafters trade at its landing. <!-- place_note:gaweja/present --> About eight Argonians of the Oxhu-Teeleel, fishers and rice-growers, with a few Agaceph visitors on the landing. <!-- place_note:gaweja/people --> The clay-mound people's furthest settlement toward Alten Corimont. It began as a fishing post and became the place where Oxhu and Agaceph rafters trade. <!-- place_note:gaweja/history -->
 
 Clay mounds and thatched huts on plank platforms along the lake edge, drying racks of eel, rice terraces with water-lilies, reed boats pulled up and a small stone cairn on the point. <!-- place_note:gaweja/look --> Dried fish, eel-paste and rice go to Alten Corimont and Aroxhu. Gaweja buys reed rafts and small illusion charms from the Agaceph. <!-- place_note:gaweja/economy --> Gaweja sends its eggs to the Hist at Aroxhu. A fishers' post of woven reeds stands on the point with a knotted cord for every boat lost. <!-- place_note:gaweja/faith -->
 
@@ -148,7 +130,7 @@ It is to be built from Darkwater Crossing in Skyrim.esm (a village: 82 buildings
 
 ### Joxhi
 
-A village, about 120 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Joxhi elders, under the Aroxhu council; 10 people live there. It is not built yet. <!-- place:joxhi -->
+A village, about 120 m across, sited on riverbank, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Joxhi elders, under the Aroxhu council; 8 people live there. It is not built yet. <!-- place:joxhi -->
 
 A village beside a river bend in the northern mounds, known for its red clay pits. <!-- place_note:joxhi/overview --> A working village, wary of the Sarpa camp to the west and of Thorn's buyers who offer too much. <!-- place_note:joxhi/present --> About ten Argonians of the Oxhu-Teeleel, mostly diggers and carriers. The elder is a former potter who still thumps every cartload to hear if it is sound. <!-- place_note:joxhi/people --> A hatchling of the first Inoja families found the red seam, and the diggers have worked it for generations. The village stands on its own spoil. <!-- place_note:joxhi/history -->
 
@@ -166,9 +148,9 @@ It is to be built from Saxhleel Camp in Journey to Baan Malur.esp (a village: 6 
 
 ### Khiar
 
-A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Khiar elders, under the Aroxhu council; 9 people live there. It is not built yet. <!-- place:khiar -->
+A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Khiar elders, under the Aroxhu council; 8 people live there. It is not built yet. <!-- place:khiar -->
 
-A cape village south of Seafalls, the confederacy's southern coastal outlier. <!-- place_note:khiar/overview --> A steady fishing village. Its boats lie moored at the breakwater and its fish sell at Seafalls. Its people dislike the Skeith smugglers' habit of landing at the cape. <!-- place_note:khiar/present --> About nine Argonians of the Oxhu-Teeleel: fishers, net-makers and an old boat-wright. <!-- place_note:khiar/people --> Founded as a fishing station to feed the mound country, then grew into a village. The Mazurath ruin on the next headland is older than the village and has stood empty since the Flu. <!-- place_note:khiar/history -->
+A cape village south of Seafalls, the confederacy's southern coastal outlier. <!-- place_note:khiar/overview --> A steady fishing village. Its boats lie moored at the breakwater and its fish sell at Seafalls. Its people dislike the Skeith smugglers' habit of landing at the cape. <!-- place_note:khiar/present --> About eight Argonians of the Oxhu-Teeleel: fishers, net-makers and an old boat-wright. <!-- place_note:khiar/people --> Founded as a fishing station to feed the mound country, then grew into a village. The Mazurath ruin on the next headland is older than the village and has stood empty since the Flu. <!-- place_note:khiar/history -->
 
 Reed houses on stilts on a low rise above a sandy cape, nets and fish-racks on every pole and a breakwater of piled clay. <!-- place_note:khiar/look --> Dried and salted fish, shellfish and boat-timber, traded for clay goods and for Seafalls pearls. <!-- place_note:khiar/economy --> Khiar sends its eggs inland to the Hist at Aroxhu. Fishers leave a clay fish on the cape stones for a good catch. <!-- place_note:khiar/faith -->
 
@@ -181,6 +163,24 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Seafalls, 570 m away over water. Roads run from it to Mazurath (track, 470 m east) and Saltmeadow Farm (track, 660 m north-east). <!-- travel_approach:khiar; road_node:place=khiar -->
 
 It is to be built from Tel Eyrith in Nyhus.esp (a village: 85 buildings, 5 interiors, 9 residents, 0 hostile, about 150 m across). The source reads: "Tel Eyrith: a village built in dunmer and nordic style with dock, ship, farm pieces. 9 people live there, 0 hostile. 5 interiors (The Mooring Mushroom, Tel Eyrith's Fresh Fish, Gwendle's Potions). By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Keeba Hollow (village, 203 buildings, 9 interiors) and Dres village (village, 14 buildings, 0 interiors). <!-- place_source:khiar/0; source_place:nyhus.cluster.tel-eyrith.16.1; place_source:khiar/1; place_source:khiar/2; place_source:khiar/3 -->
+
+### Renhu
+
+A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by Renhu elders, under the Aroxhu council; 8 people live there. It is not built yet. <!-- place:renhu -->
+
+A village between the inlet and the road to Seafalls, with a view of Skeith Isle on clear days. <!-- place_note:renhu/overview --> A tidy village with a small guesthouse and good fish. The elders watch for Skeith smugglers who sometimes buy their boats. <!-- place_note:renhu/present --> About twelve Argonians of the Oxhu-Teeleel, farmers and netters. A few Seafalls pilots lodge here. <!-- place_note:renhu/people --> People of Inoja settled it as a late daughter-village when the mounds filled. Seafalls-bound carts stop there because it lies on the road. <!-- place_note:renhu/history -->
+
+Reed-thatched stilt houses on three low mounds by a muddy inlet, nets draped over poles, boats at a clay landing and gulls overhead. <!-- place_note:renhu/look --> Estuary fish, eels and rice. The guesthouse earns from travellers on the Seafalls road. <!-- place_note:renhu/economy --> Renhu sends its eggs inland to the Hist at Aroxhu. Grave-stakes of drowned netters stand along the mound edge, carved by the elder's family, who also carve a clay fish for each good catch. <!-- place_note:renhu/faith -->
+
+Built from: Its main source, Kynesgrove (Skyrim), gives the layout of a coastal village around a landing and its two interiors as the houses; its Nordic and Imperial pieces are replaced with reed thatch on stilts. The stilt houses, dock pieces and the guesthouse come from the pool, from Seekhat Yol (King of the Murkmire), whose accommodation hut serves as the guesthouse among its hut interiors. Still to add: the three red mounds, the fish racks on the estuary shore, the lamp on the bluff and the smugglers' cache beneath it. <!-- place_note:renhu/source -->
+
+It promises the player: Innkeeper or food seller: grilled fish, eel and rice at the guesthouse; Rented room: a room in the guesthouse; Fish and clams: estuary fish, eels and clams; Common harvestables: shore reeds and inlet shellfish (x4); Dangerous wildlife: coastal crocodiles and mudcrabs (x3); Lesser treasure: a smugglers' cache on the bluff under the signal light. <!-- place_give:renhu/0; place_give:renhu/1; place_give:renhu/2; place_give:renhu/3; place_give:renhu/4; place_give:renhu/5 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Coastal crocodiles, mudcrabs on the inlet shore and smugglers camped on the inlet in the dark. <!-- place_note:renhu/dangers --> <!-- place_law:renhu; place_danger:renhu -->
+
+The nearest stop is the boat stop at Seafalls, 510 m away over water. Roads run from it to Redclay Watch (track, 200 m south-west). <!-- travel_approach:renhu; road_node:place=renhu -->
+
+It is to be built from Kynesgrove in Skyrim.esm (a village: 161 buildings, 2 interiors, 16 residents, 2 hostile, about 137 m across). The source reads: "Kynesgrove: a village built in nordic and imperial style with mine, farm, cave pieces. 16 people live there, 2 hostile. 2 interiors. By water." Similar sources: Root Whisper Village (village, 791 buildings, 8 interiors), Seekhat Yol (village, 160 buildings, 7 interiors) and Keeba Hollow (village, 203 buildings, 9 interiors). <!-- place_source:renhu/0; source_place:skyrim.kynesgrovelocation; place_source:renhu/1; place_source:renhu/2; place_source:renhu/3 -->
 
 ### Vicrium
 
@@ -256,7 +256,7 @@ It is to be built from Masvos in Journey to Baan Malur.esp (a shrine: 45 buildin
 
 ### Icalca
 
-A hamlet, about 80 m across, sited on lakeshore, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph of Icalca, a raft-folk; 8 people live there. It is not built yet. <!-- place:icalca -->
+A hamlet, about 80 m across, sited on lakeshore, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph of Icalca, a raft-folk; 7 people live there. It is not built yet. <!-- place:icalca -->
 
 An Agaceph hamlet on a lake in the west of Okuwun-Rahei. The Agaceph are a people of Middle Argonia and live nowhere else. <!-- place_note:icalca/overview --> A hamlet of raft-houses and platforms on posts, bounded by reed screens. The Agaceph keep to their lake and sell tomes and illusion-work to those who ask politely. <!-- place_note:icalca/present --> About eight Agaceph with rainbow scales and needle faces, who work razor-thin rafts; the eldest reads three languages. <!-- place_note:icalca/people --> The Agaceph looted the dead Maran mission at Umpholo for its books, and the books were shared out among their hamlets. Icalca keeps a shelf of them. <!-- place_note:icalca/history -->
 
@@ -274,7 +274,7 @@ It is to be built from near Masvos in Journey to Baan Malur.esp (a hamlet: 24 bu
 
 ### Seth-Alaxh Roost
 
-A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Seth-Alaxh roost; 8 people live there. It is not built yet. <!-- place:tribal-camp-19-m79 -->
+A tribal camp, about 90 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by The Sarpa of the Seth-Alaxh roost; 7 people live there. It is not built yet. <!-- place:tribal-camp-19-m79 -->
 
 A permanent Sarpa camp on a high mud-bank west of Aroxhu. The winged hunters roost in reed shelters on the bank's crown, where they can watch the clay-mound country around them. <!-- place_note:tribal-camp-19-m79/overview --> A camp of perches and tents; Aroxhu's spears and the Sarpa have traded blows here. Fish and clay beads have changed hands between fights. <!-- place_note:tribal-camp-19-m79/present --> About eight Sarpa live on the roost, led by a wing-chief with a scarred crest. <!-- place_note:tribal-camp-19-m79/people --> The Sarpa are winged and hostile to outsiders and live only in Middle Argonia; this camp stands on the edge of Oxhu country, where the confederacy clashes with them often. <!-- place_note:tribal-camp-19-m79/history -->
 
@@ -328,7 +328,7 @@ It is to be built from The Chaoskampf in Here There Be Monsters - Curse of Cipac
 
 ### Redclay Watch
 
-An outpost, about 70 m across, sited on inland, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is garrisoned, held by Aroxhu confederacy spear-watch; 5 people live there. It is not built yet. <!-- place:outpost-28-m86 -->
+An outpost, about 70 m across, sited on inland, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is garrisoned, held by Aroxhu confederacy spear-watch; 4 people live there. It is not built yet. <!-- place:outpost-28-m86 -->
 
 A watchpost of the Oxhu-Teeleel on a clay mound above the Renhu-Seafalls road. <!-- place_note:outpost-28-m86/overview --> Five spears keep the watch, with a bar across the road. They pass Seafalls folk and Aroxhu carts free and take a toll of outsiders. <!-- place_note:outpost-28-m86/present --> Five Argonians who rotate in from Renhu and Khiar, led by a woman of Khiar who knows the road. <!-- place_note:outpost-28-m86/people --> Built after Arorha's boatmen lost goods to coast robbers, and manned by volunteers from Renhu and Khiar. <!-- place_note:outpost-28-m86/history -->
 
@@ -471,13 +471,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A ship lies at the landing whose cargo does not match its master's story. <!-- place_note:seafalls/hooks -->
 - Archon's chartered privateer wants it quietly held. <!-- place_note:seafalls/hooks -->
 
-**Renhu.**
-
-- A boat sold to a stranger has turned up in Skeith's camp with the elder's mark burned into the keel. <!-- place_note:renhu/hooks -->
-- A signal light shows on the bluff at night. <!-- place_note:renhu/hooks -->
-- The elders watch for Skeith smugglers who sometimes buy their boats. <!-- place_note:renhu/present -->
-- Grave-stakes of drowned netters stand along the mound edge, carved by the elder's family, who also carve a clay fish for each good catch. <!-- place_note:renhu/faith -->
-
 **Gaweja.**
 
 - An Agaceph rafter has gone missing and the fishers found his raft empty in the reeds. <!-- place_note:gaweja/hooks -->
@@ -493,6 +486,13 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The boat-wright is building a ship for a stranger who paid in old bronze pieces from the headland ruin. <!-- place_note:khiar/hooks -->
 - The ruin glows after dark. <!-- place_note:khiar/hooks -->
 - Its people dislike the Skeith smugglers' habit of landing at the cape. <!-- place_note:khiar/present -->
+
+**Renhu.**
+
+- A boat sold to a stranger has turned up in Skeith's camp with the elder's mark burned into the keel. <!-- place_note:renhu/hooks -->
+- A signal light shows on the bluff at night. <!-- place_note:renhu/hooks -->
+- The elders watch for Skeith smugglers who sometimes buy their boats. <!-- place_note:renhu/present -->
+- Grave-stakes of drowned netters stand along the mound edge, carved by the elder's family, who also carve a clay fish for each good catch. <!-- place_note:renhu/faith -->
 
 **Vicrium.**
 

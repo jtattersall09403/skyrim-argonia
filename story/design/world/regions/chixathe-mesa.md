@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: boulder (18%), dry tree (15%), und
 
 No single culture: Stone-Sleepers, Root-Folk, Agaceph, Sedge-Wardens and Clay-Mound families, with Sarpa to the west. <!-- region_note:chixathe-mesa/people -->
 
-The places here belong to The Stone-Sleepers of Tsonac (Tsona-Kaleel) (2 places, about 16 people), The Root-Folk of Helstrom (2 places, about 10 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 12 people), The Warden Marches (1 place, about 10 people), The Agaceph (1 place, about 8 people) and The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (1 place, about 5 people); 8 places carry no culture in the data. <!-- place:region=chixathe-mesa -->
+The places here belong to The Stone-Sleepers of Tsonac (Tsona-Kaleel) (2 places, about 14 people), The Root-Folk of Helstrom (2 places, about 8 people), The Warden Marches (1 place, about 10 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people), The Agaceph (1 place, about 7 people) and The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (1 place, about 4 people); 8 places carry no culture in the data. <!-- place:region=chixathe-mesa -->
 
 ## Its history, faith, trade and the present
 
@@ -37,24 +37,6 @@ Law here, place by place: 10 under native law, 5 under no law and 1 under foreig
 ## Its places
 
 Each place below says what its record promises the player, how it is reached, and what it is to be built from: its allocated source place, quoted as the source mining describes it, and the next most similar sources. The mining counts a source's buildings, interiors and people and names its piece families; how many of each kind of building it holds the data does not say.
-
-### Noota Nara
-
-A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by a council of village elders; the Clay-Mound families; 12 people live there. It is not built yet. <!-- place:noota-nara -->
-
-Noota Nara is a village in Black Marsh and the original home of the Argonian Dreekius. It sits on the lake below Fort Chalkmoth. <!-- place_note:noota-nara/overview --> The village survives. It rebuilt its walls in timber and clay and still tells the story, with the head's loss as an old grievance. <!-- place_note:noota-nara/present --> A dozen or so households of Argonians who follow the Clay-Mound customs of the east, led by a council of elders; hunters, potters and spearsmiths. <!-- place_note:noota-nara/people --> Long ago, in the legend the villagers tell, a dragon burned the village's walls to the ground. The villagers heated their spear-tips in the dragonfire, took the enchantment and pierced it; In the telling, Dreekius carried the head to Stros M'Kai, to hang in the Draggin Tail Inn in Port Hunding. <!-- place_note:noota-nara/history -->
-
-A walled village of mounds and reed roofs, with a single burned-black post kept where the old gate stood. <!-- place_note:noota-nara/look --> Clay pots, spears with fire-hardened tips, fish and trade with the fort. <!-- place_note:noota-nara/economy --> A Hist tree grows in the village. A dragon-spear is displayed beside it as a relic. <!-- place_note:noota-nara/faith -->
-
-Built from: Its main source, Root Whisper Village (King of the Murkmire), is an Argonian village of 19 people, the same count as Noota Nara, with eight hut interiors among them a carpenter's, a hunter's and a treeminder's. They serve as the potters' houses and the spear-smiths' house. Seekhat Yol's elders' hut (King of the Murkmire) serves as the elders' hall, and its smithy hut, with an anvil, an armour workbench and a forge, as the spear-smiths' forge. Unlike Meris-Keth, an emptied ruin on the same village, Noota Nara is lived in behind rebuilt walls. Still to add: the timber and clay walls built from its cypress palisade pieces, the village Hist tree built from its Hist roots and flowers, the clay deposit on the bank, the raft at the landing from its boats, the burned-black post where the gate stood and the dragon-spear beside the village Hist. <!-- place_note:noota-nara/source -->
-
-It promises the player: Boat stop: a raft at the village landing; Blacksmith trader: the spear-smiths: they sell fire-hardened iron and steel weapons and arrows; Forge: the spear-smiths' forge; Anvil: the spear-smiths' anvil; Grindstone: by the forge; Skill trainer: Smithing, Journeyman, the master spear-smith; General goods trader: the potters sell clay pots, food and goods; Fish and clams: from the lake below the walls; Cooking pot: the potters' fire; Shrine blessing: the village Hist with the dragon-spear beside it: activating its sap cures disease and gives Resist Fire for eight hours; Hist communion: the Hist's communion: Burning Strikes (for 60 seconds your weapon burns for 15 more fire damage), given once by the spear-smith for a deed: take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge. <!-- place_give:noota-nara/0; place_give:noota-nara/1; place_give:noota-nara/2; place_give:noota-nara/3; place_give:noota-nara/4; place_give:noota-nara/5; place_give:noota-nara/6; place_give:noota-nara/7; place_give:noota-nara/8; place_give:noota-nara/9; place_give:noota-nara/10 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses dangerous ground; its loot is of the deadly band. The village is safe by day; the mesa edge above it is wilder. <!-- place_note:noota-nara/dangers --> <!-- place_law:noota-nara; place_danger:noota-nara -->
-
-It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Inoja (860 m, 15 gold, 1 hour). Roads run from it to Hirecan (track, 930 m west), Tazhul (track, 980 m south-east), Joxhi (track, 1.2 km south-east), Aroxhu (track, 1.4 km south-west), Yuvexa (track, 1.8 km east) and Inoja (track, 2.0 km south-east). <!-- travel_stop:noota-nara/boat; travel_route:inoja/noota-nara/boat; road_node:place=noota-nara -->
-
-It is to be built from Root Whisper Village in King of the Murkmire.esp (a village: 791 buildings, 8 interiors, 19 residents, 2 hostile, about 147 m across). The source reads: "Root Whisper Village: a village built in argonian and imperial style with ruin, mine, shrine pieces. 19 people live there, 2 hostile. 8 interiors (Treeminder Wustith's Hut, Iuheetz's Hut, Rumeekus' Hut). By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Keeba Hollow (village, 203 buildings, 9 interiors) and Dres village (village, 14 buildings, 0 interiors). <!-- place_source:noota-nara/0; source_place:kingofthemurkmire.rootwhispervillagelocation; place_source:noota-nara/1; place_source:noota-nara/2; place_source:noota-nara/3 -->
 
 ### Fort Chalkmoth
 
@@ -74,6 +56,24 @@ The nearest stop is the boat stop at Noota Nara, 170 m away across the marsh on 
 
 It is to be built from Fort Neugrad in Skyrim.esm (a fort: 533 buildings, 2 interiors, 0 residents, 100 hostile, about 141 m across). The source reads: "Fort Neugrad: a fort built in imperial and nordic style with ruin, cave, mine pieces. 0 people live there, 100 hostile. 2 interiors. Dry ground." Similar sources: Whiterun Watchtower (fort, 48 buildings, 0 interiors), Cracked Tusk (fort, 254 buildings, 2 interiors) and Ashfallow (fort, 275 buildings, 1 interior). <!-- place_source:fort-chalkmoth/0; source_place:skyrim.fortneugradlocation; place_source:fort-chalkmoth/1; place_source:fort-chalkmoth/2; place_source:fort-chalkmoth/3 -->
 
+### Noota Nara
+
+A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by a council of village elders; the Clay-Mound families; 8 people live there. It is not built yet. <!-- place:noota-nara -->
+
+Noota Nara is a village in Black Marsh and the original home of the Argonian Dreekius. It sits on the lake below Fort Chalkmoth. <!-- place_note:noota-nara/overview --> The village survives. It rebuilt its walls in timber and clay and still tells the story, with the head's loss as an old grievance. <!-- place_note:noota-nara/present --> A dozen or so households of Argonians who follow the Clay-Mound customs of the east, led by a council of elders; hunters, potters and spearsmiths. <!-- place_note:noota-nara/people --> Long ago, in the legend the villagers tell, a dragon burned the village's walls to the ground. The villagers heated their spear-tips in the dragonfire, took the enchantment and pierced it; In the telling, Dreekius carried the head to Stros M'Kai, to hang in the Draggin Tail Inn in Port Hunding. <!-- place_note:noota-nara/history -->
+
+A walled village of mounds and reed roofs, with a single burned-black post kept where the old gate stood. <!-- place_note:noota-nara/look --> Clay pots, spears with fire-hardened tips, fish and trade with the fort. <!-- place_note:noota-nara/economy --> A Hist tree grows in the village. A dragon-spear is displayed beside it as a relic. <!-- place_note:noota-nara/faith -->
+
+Built from: Its main source, Root Whisper Village (King of the Murkmire), is an Argonian village of 19 people, more than twice Noota Nara's 8, with eight hut interiors among them a carpenter's, a hunter's and a treeminder's. They serve as the potters' houses and the spear-smiths' house. Seekhat Yol's elders' hut (King of the Murkmire) serves as the elders' hall, and its smithy hut, with an anvil, an armour workbench and a forge, as the spear-smiths' forge. Unlike Meris-Keth, an emptied ruin on the same village, Noota Nara is lived in behind rebuilt walls. Still to add: the timber and clay walls built from its cypress palisade pieces, the village Hist tree built from its Hist roots and flowers, the clay deposit on the bank, the raft at the landing from its boats, the burned-black post where the gate stood and the dragon-spear beside the village Hist. <!-- place_note:noota-nara/source -->
+
+It promises the player: Boat stop: a raft at the village landing; Blacksmith trader: the spear-smiths: they sell fire-hardened iron and steel weapons and arrows; Forge: the spear-smiths' forge; Anvil: the spear-smiths' anvil; Grindstone: by the forge; Skill trainer: Smithing, Journeyman, the master spear-smith; General goods trader: the potters sell clay pots, food and goods; Fish and clams: from the lake below the walls; Cooking pot: the potters' fire; Shrine blessing: the village Hist with the dragon-spear beside it: activating its sap cures disease and gives Resist Fire for eight hours; Hist communion: the Hist's communion: Burning Strikes (for 60 seconds your weapon burns for 15 more fire damage), given once by the spear-smith for a deed: take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge. <!-- place_give:noota-nara/0; place_give:noota-nara/1; place_give:noota-nara/2; place_give:noota-nara/3; place_give:noota-nara/4; place_give:noota-nara/5; place_give:noota-nara/6; place_give:noota-nara/7; place_give:noota-nara/8; place_give:noota-nara/9; place_give:noota-nara/10 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses dangerous ground; its loot is of the deadly band. The village is safe by day; the mesa edge above it is wilder. <!-- place_note:noota-nara/dangers --> <!-- place_law:noota-nara; place_danger:noota-nara -->
+
+It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Inoja (860 m, 15 gold, 1 hour). Roads run from it to Hirecan (track, 930 m west), Tazhul (track, 980 m south-east), Joxhi (track, 1.2 km south-east), Aroxhu (track, 1.4 km south-west), Yuvexa (track, 1.8 km east) and Inoja (track, 2.0 km south-east). <!-- travel_stop:noota-nara/boat; travel_route:inoja/noota-nara/boat; road_node:place=noota-nara -->
+
+It is to be built from Root Whisper Village in King of the Murkmire.esp (a village: 791 buildings, 8 interiors, 19 residents, 2 hostile, about 147 m across). The source reads: "Root Whisper Village: a village built in argonian and imperial style with ruin, mine, shrine pieces. 19 people live there, 2 hostile. 8 interiors (Treeminder Wustith's Hut, Iuheetz's Hut, Rumeekus' Hut). By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Keeba Hollow (village, 203 buildings, 9 interiors) and Dres village (village, 14 buildings, 0 interiors). <!-- place_source:noota-nara/0; source_place:kingofthemurkmire.rootwhispervillagelocation; place_source:noota-nara/1; place_source:noota-nara/2; place_source:noota-nara/3 -->
+
 ### Vorannuhl
 
 A Cantemiric Velothi ruin, about 180 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Nothing living; the flu-dead and what they guard; nobody lives there. It is not built yet. <!-- place:velothi-ruin-23-m73 -->
@@ -92,9 +92,27 @@ The nearest stop is the boat stop at Noota Nara, 450 m away across the marsh on 
 
 It is to be built from near Northen Cage in DepthsOfSkyrim.esp (a ruin dunmer: 50 buildings, 0 interiors, 0 residents, 3 hostile, about 35 m across). The source reads: "near Northen Cage: a ruin dunmer built in dunmer and imperial style with ship, mine, ruin pieces. 0 people live there, 3 hostile. By water." Similar sources: Redeyn Ancestral Tomb (ruin dunmer, 18 buildings, 1 interior), Ashimmidarum (ruin daedric, 355 buildings, 1 interior) and Frossel (ruin dunmer, 491 buildings, 1 interior). <!-- place_source:velothi-ruin-23-m73/0; source_place:depthsofskyrim.cluster.tbpwreckoftheprovidence.4.31; place_source:velothi-ruin-23-m73/1; place_source:velothi-ruin-23-m73/2; place_source:velothi-ruin-23-m73/3 -->
 
+### Ayiin
+
+A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 7 people live there. It is not built yet. <!-- place:ayiin -->
+
+The Stone-Sleepers' eastern hamlet stands on a river below the mesa where the Kalaxo Cut quarry works. The road from it runs a day north to Thorn. <!-- place_note:ayiin/overview --> Eight live there, working the Kalaxo Cut quarry upstream and fishing the river. <!-- place_note:ayiin/present --> Stone-Sleeper families, a gang of quarrymen and an elder who knows every carter on the Thorn road by name and by debt. <!-- place_note:ayiin/people --> Founded as the Stone-Sleepers took the quarries of the east mesa after the Archeins' time. <!-- place_note:ayiin/history -->
+
+Squared stone houses with reed roofs on a riverbank, a stone jetty, mesa cliffs behind. <!-- place_note:ayiin/look --> Quarried stone and fish, sold to Thorn's builders; Ayiin buys grain and metal tools. <!-- place_note:ayiin/economy --> A cairn takes the place of a tree; the elder reports dreams to Tsonac. <!-- place_note:ayiin/faith -->
+
+Built from: Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian hamlet of 31 buildings and 16 people, twice Ayiin's 7, on the water with no interior. It holds no house to enter, so the elder's house is an interior from Seekhat Yol's elder's hut (King of the Murkmire). Unlike Karsh-Naal Camp, which keeps Ree-An-Wo's hide tents as a Naga camp dressed with bone totems, and Reed-Sill Weir, which keeps only Ree-An-Wo's low cypress decks by its weir, Ayiin replaces the tents with stone houses at a ford. Still to add: the squared stone walls under reed roofs, the stone jetty, the cairn, the cart in the ford with its locked chest and the crocodile's path along the bank. <!-- place_note:ayiin/source -->
+
+It promises the player: General goods trader: the elder's house sells food and quarry tools; Fish and clams: from the stone jetty; Free bed: a bed in the elder's house; Dangerous wildlife: a crocodile on the riverbank path; Lesser treasure: the locked chest under the cart in the ford. <!-- place_give:ayiin/0; place_give:ayiin/1; place_give:ayiin/2; place_give:ayiin/3; place_give:ayiin/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles prowl the river bank at Ayiin. The odd thief works the road toward Thorn. <!-- place_note:ayiin/dangers --> <!-- place_law:ayiin; place_danger:ayiin -->
+
+The nearest stop is the boat stop at Noota Nara, 870 m away across the marsh on foot. Roads run from it to Marshgate Watch (track, 610 m north-east), Balormaak (track, 730 m south-east), Ysan (track, 790 m east), Yuva-Goli (track, 1.2 km south-east), Zeeraxun Roost (track, 2.0 km south) and Arorha (track, 2.0 km south-east). <!-- travel_approach:ayiin; road_node:place=ayiin -->
+
+It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: Black Rose (hamlet, 8 buildings, 0 interiors), DLC2SolstheimWorld -1,-5 (hamlet, 18 buildings, 0 interiors) and Alten Merihall (hamlet, 38 buildings, 0 interiors). <!-- place_source:ayiin/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:ayiin/1; place_source:ayiin/2; place_source:ayiin/3 -->
+
 ### Hanaxi Roost
 
-A tribal camp, about 70 m across, sited on inland, whose culture the data does not say. In 4E 201 it is occupied, held by a Sarpa warband; 10 people live there. It is not built yet. <!-- place:tribal-camp-12-m71 -->
+A tribal camp, about 70 m across, sited on inland, whose culture the data does not say. In 4E 201 it is occupied, held by a Sarpa warband; 7 people live there. It is not built yet. <!-- place:tribal-camp-12-m71 -->
 
 Hanaxi Roost is a Sarpa camp on the western mesa edge. The Sarpa are winged Argonians found in Middle Argonia alone. They are hostile to outsiders. <!-- place_note:tribal-camp-12-m71/overview --> A permanent camp of a warband, watching the mesa and raiding the road to Tsonac. <!-- place_note:tribal-camp-12-m71/present --> A dozen Sarpa live on the shelf: a warband of hunters and a few elders. <!-- place_note:tribal-camp-12-m71/people --> The Sarpa have hunted the mesa's western edge as long as Oxayo's grave-singers remember; this warband's camp has stood on the shelf for three generations of Stone-Sleepers. <!-- place_note:tribal-camp-12-m71/history -->
 
@@ -110,27 +128,9 @@ The nearest stop is the boat stop at Noota Nara, 880 m away across the marsh on 
 
 It is to be built from Mor Khazgur in Skyrim.esm (a camp tribal: 219 buildings, 3 interiors, 9 residents, 0 hostile, about 61 m across). The source reads: "Mor Khazgur: a camp tribal built in orc and nordic style with mine, cave, farm pieces. 9 people live there, 0 hostile. 3 interiors. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Dushnikh Yal (camp tribal, 257 buildings, 3 interiors) and Largashbur (camp tribal, 65 buildings, 2 interiors). <!-- place_source:tribal-camp-12-m71/0; source_place:skyrim.morkhazgurlocation; place_source:tribal-camp-12-m71/1; place_source:tribal-camp-12-m71/2; place_source:tribal-camp-12-m71/3 -->
 
-### Ayiin
-
-A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 8 people live there. It is not built yet. <!-- place:ayiin -->
-
-The Stone-Sleepers' eastern hamlet stands on a river below the mesa where the Kalaxo Cut quarry works. The road from it runs a day north to Thorn. <!-- place_note:ayiin/overview --> Eight live there, working the Kalaxo Cut quarry upstream and fishing the river. <!-- place_note:ayiin/present --> Stone-Sleeper families, a gang of quarrymen and an elder who knows every carter on the Thorn road by name and by debt. <!-- place_note:ayiin/people --> Founded as the Stone-Sleepers took the quarries of the east mesa after the Archeins' time. <!-- place_note:ayiin/history -->
-
-Squared stone houses with reed roofs on a riverbank, a stone jetty, mesa cliffs behind. <!-- place_note:ayiin/look --> Quarried stone and fish, sold to Thorn's builders; Ayiin buys grain and metal tools. <!-- place_note:ayiin/economy --> A cairn takes the place of a tree; the elder reports dreams to Tsonac. <!-- place_note:ayiin/faith -->
-
-Built from: Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian hamlet of 31 buildings and 16 people, the same count as Ayiin, on the water with no interior. It holds no house to enter, so the elder's house is an interior from Seekhat Yol's elder's hut (King of the Murkmire). Unlike Karsh-Naal Camp, which keeps Ree-An-Wo's hide tents as a Naga camp dressed with bone totems, and Reed-Sill Weir, which keeps only Ree-An-Wo's low cypress decks by its weir, Ayiin replaces the tents with stone houses at a ford. Still to add: the squared stone walls under reed roofs, the stone jetty, the cairn, the cart in the ford with its locked chest and the crocodile's path along the bank. <!-- place_note:ayiin/source -->
-
-It promises the player: General goods trader: the elder's house sells food and quarry tools; Fish and clams: from the stone jetty; Free bed: a bed in the elder's house; Dangerous wildlife: a crocodile on the riverbank path; Lesser treasure: the locked chest under the cart in the ford. <!-- place_give:ayiin/0; place_give:ayiin/1; place_give:ayiin/2; place_give:ayiin/3; place_give:ayiin/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles prowl the river bank at Ayiin. The odd thief works the road toward Thorn. <!-- place_note:ayiin/dangers --> <!-- place_law:ayiin; place_danger:ayiin -->
-
-The nearest stop is the boat stop at Noota Nara, 870 m away across the marsh on foot. Roads run from it to Marshgate Watch (track, 610 m north-east), Balormaak (track, 730 m south-east), Ysan (track, 790 m east), Yuva-Goli (track, 1.2 km south-east), Zeeraxun Roost (track, 2.0 km south) and Arorha (track, 2.0 km south-east). <!-- travel_approach:ayiin; road_node:place=ayiin -->
-
-It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: Black Rose (hamlet, 8 buildings, 0 interiors), DLC2SolstheimWorld -1,-5 (hamlet, 18 buildings, 0 interiors) and Alten Merihall (hamlet, 38 buildings, 0 interiors). <!-- place_source:ayiin/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:ayiin/1; place_source:ayiin/2; place_source:ayiin/3 -->
-
 ### Hirecan
 
-A hamlet, about 80 m across, sited on riverbank, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph; 8 people live there. It is not built yet. <!-- place:hirecan -->
+A hamlet, about 80 m across, sited on riverbank, of The Agaceph. In 4E 201 it is inhabited, held by The Agaceph; 7 people live there. It is not built yet. <!-- place:hirecan -->
 
 A hamlet of the Agaceph, the Middle Argonian breed that is not a camp people. <!-- place_note:hirecan/overview --> Eight Agaceph live there; they ride their thin rafts to Icalca and to the docks of Alten Corimont. <!-- place_note:hirecan/present --> Agaceph with rainbow scales, readers and illusionists, wary of strangers and quick to freeze an intruder with a spell. <!-- place_note:hirecan/people --> A hamlet founded as the Agaceph spread along the mesa's rivers. <!-- place_note:hirecan/history -->
 
@@ -148,7 +148,7 @@ It is to be built from Dimfrost in Wyrmstooth.esp (a hamlet: 19 buildings, 0 int
 
 ### Oxayo
 
-A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 8 people live there. It is not built yet. <!-- place:oxayo -->
+A hamlet, about 80 m across, sited on riverbank, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is inhabited, held by The Stone-Sleepers of Tsonac; 7 people live there. It is not built yet. <!-- place:oxayo -->
 
 The Stone-Sleepers' hamlet nearest the Sarpa, on the river at the mesa's north-west. Its quarrymen work the Xanuc Diggings, and its horn warns the hamlets east of it when the Sarpa come. <!-- place_note:oxayo/overview --> Eight live there; they quarry the Xanuc Diggings and watch for Sarpa raiders. <!-- place_note:oxayo/present --> Stone-Sleeper families, quarry hands and a watch-elder who keeps the signal horn and has lost an eye to a Sarpa arrow. <!-- place_note:oxayo/people --> Founded over an old foundation as Tsonac's people spread south onto the mesa. <!-- place_note:oxayo/history -->
 
@@ -274,7 +274,7 @@ It is to be built from Dunnashammipuri in Journey to Baan Malur.esp (a ruin daed
 
 ### Nuxhal
 
-An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom; 5 people live there. It is not built yet. <!-- place:outpost-6-m65 -->
+An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom; 4 people live there. It is not built yet. <!-- place:outpost-6-m65 -->
 
 Nuxhal is a Root-Folk post at the mesa's north-west edge, the hunters' own name for it. Its hide tents on cypress platforms stand under a stand of trees, with a lookout built into a trunk. <!-- place_note:outpost-6-m65/overview --> Five or so people hunt and gather, trading with Tenmal and Tenmal Pits, the nearest settlements. <!-- place_note:outpost-6-m65/present --> Two Root-Folk families, an elder who names the post's hatchlings and a few youths from Helstrom who came for the hunting. <!-- place_note:outpost-6-m65/people --> Nuxhal is a Root-Folk hunters' post on the western part of the mesa, used for generations as a gathering station for hunts beyond Tenmal Pits. <!-- place_note:outpost-6-m65/history -->
 
@@ -292,7 +292,7 @@ It is to be built from Tumble Arch Pass in Skyrim.esm (a camp tribal: 0 building
 
 ### Reeka-Veesa
 
-An outpost, about 80 m across, sited on inland, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by The Sedge-Wardens of Jal-Veesa; 5 people live there. It is not built yet. <!-- place:outpost-7-m69 -->
+An outpost, about 80 m across, sited on inland, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by The Sedge-Wardens of Jal-Veesa; 4 people live there. It is not built yet. <!-- place:outpost-7-m69 -->
 
 Reeka-Veesa is the Sedge-Wardens' southernmost post, its name taken from Jal-Veesa, their town. Its hide tents on cypress platforms stand under a few trees on the mesa's west side, with drying racks of reed and feather. <!-- place_note:outpost-7-m69/overview --> Five or so people live here, hunting and gathering. They answer to Jal-Veesa's wardens. <!-- place_note:outpost-7-m69/present --> Sedge-Warden families from Jal-Veesa, one elder and a few youths who will go back north to marry. <!-- place_note:outpost-7-m69/people --> Reeka-Veesa is a Sedge-Warden post on the mesa's west side, used for generations to watch the road between Tenmal and Ranvos Landing and to gather reed and feather. <!-- place_note:outpost-7-m69/history -->
 
@@ -310,7 +310,7 @@ It is to be built from Military Camp Falkreath Sons in Skyrim.esm (a camp milita
 
 ### Yuvexa
 
-An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom; 5 people live there. It is not built yet. <!-- place:outpost-25-m71 -->
+An outpost, about 80 m across, sited on inland, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by The Root-Folk of Helstrom; 4 people live there. It is not built yet. <!-- place:outpost-25-m71 -->
 
 Yuvexa is a Root-Folk post on the mesa's south lip, its lookout trunk facing the ruins of Vorannuhl. <!-- place_note:outpost-25-m71/overview --> Five or so people live here, hunting and gathering and trading to Ayiin. A lookout post faces Vorannuhl. <!-- place_note:outpost-25-m71/present --> Two Root-Folk families from Helstrom's hunting clans, one elder and a few youths, one of whom guides travellers to the ruins for coin. <!-- place_note:outpost-25-m71/people --> Yuvexa is an old watch point on the southern lip of the mesa, used by Root-Folk hunters from Helstrom for generations to watch the Balormaak ruin and the Ayiin road. <!-- place_note:outpost-25-m71/history -->
 
@@ -342,32 +342,32 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The Cantemiric Velothi settled the east of Black Marsh before the Knahaten Flu of 2E 560-603 killed them; their ruins at Kaochalit, Balormaak and Vorannuhl stand on the mesa. <!-- region_note:chixathe-mesa/history -->
 
-**Noota Nara.**
-
-- A spear-smith's apprentice says she can make the dragonfire spear-tips again if someone brings her fire salts, and the elders speak of the dragon's head, lost across the sea and wish it home. <!-- place_note:noota-nara/hooks -->
-- Long ago, in the legend the villagers tell, a dragon burned the village's walls to the ground. <!-- place_note:noota-nara/history -->
-
 **Fort Chalkmoth.**
 
 - A garrison captain whose chalk cart and its driver vanished on the western road. <!-- place_note:fort-chalkmoth/hooks -->
 - The old Legion prison below the keep is kept locked, with a gaoler of the Toh-Reel-Ka, not of the garrison, at its door, and the carters say they hear moaning from it at night. <!-- place_note:fort-chalkmoth/hooks -->
 - A trapdoor in the yard behind the barracks, out of the walls' sight, opens on the prison's old passage, whose ladder comes up into the guardroom at the foot of the prison stair. <!-- place_note:fort-chalkmoth/hooks -->
 
+**Noota Nara.**
+
+- A spear-smith's apprentice says she can make the dragonfire spear-tips again if someone brings her fire salts, and the elders speak of the dragon's head, lost across the sea and wish it home. <!-- place_note:noota-nara/hooks -->
+- Long ago, in the legend the villagers tell, a dragon burned the village's walls to the ground. <!-- place_note:noota-nara/history -->
+
 **Vorannuhl.**
 
 - A Sarpa raider of the outer yard carries a key of Velothi bronze that opens the deep vault, and the hunters of Noota Nara will pay for the bronze arrowheads still racked in the high tower's armoury. <!-- place_note:velothi-ruin-23-m73/hooks -->
 - A Velothi town of the east, emptied by the Knahaten Flu in 2E 560-603; too far from any road to have been scavenged. <!-- place_note:velothi-ruin-23-m73/history -->
+
+**Ayiin.**
+
+- A quarry cart overturned in the ford with a locked chest under it, and an elder who wants to know who has been leaving shells at Balormaak's gate, since every family in Ayiin denies it. <!-- place_note:ayiin/hooks -->
+- Stone-Sleeper families, a gang of quarrymen and an elder who knows every carter on the Thorn road by name and by debt. <!-- place_note:ayiin/people -->
 
 **Hanaxi Roost.**
 
 - A Tsonac stone caravan lost three guards on the road below the shelf, and their bodies hang on the feather poles; a Sarpa elder who will parley for a gift of fresh fish. <!-- place_note:tribal-camp-12-m71/hooks -->
 - A permanent camp of a warband, watching the mesa and raiding the road to Tsonac. <!-- place_note:tribal-camp-12-m71/present -->
 - They hunt and raid the Tsonac road; they trade nothing. <!-- place_note:tribal-camp-12-m71/economy -->
-
-**Ayiin.**
-
-- A quarry cart overturned in the ford with a locked chest under it, and an elder who wants to know who has been leaving shells at Balormaak's gate, since every family in Ayiin denies it. <!-- place_note:ayiin/hooks -->
-- Stone-Sleeper families, a gang of quarrymen and an elder who knows every carter on the Thorn road by name and by debt. <!-- place_note:ayiin/people -->
 
 **Hirecan.**
 

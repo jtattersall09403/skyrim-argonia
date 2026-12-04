@@ -16,7 +16,7 @@ What grows commonest, by share of its plants: seabed rock (36%), seaweed (27%), 
 
 The sea floor has no residents. Divers and dreugh come here. <!-- region_note:benthic-yobesh/people -->
 
-The places here belong to The Warden Marches (1 place, about 8 people); 9 places carry no culture in the data. <!-- place:region=benthic-yobesh -->
+The places here belong to The Warden Marches (1 place, about 4 people); 9 places carry no culture in the data. <!-- place:region=benthic-yobesh -->
 
 ## Its history, faith, trade and the present
 
@@ -36,9 +36,9 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Bell Station
 
-A station, about 80 m across, sited on island, of The Warden Marches. In 4E 201 it is garrisoned, held by a salvage-and-watch crew sent out by Lilmoth's merchant council to dive the drowned spires, who owe it a share of each haul in kind; 8 people live there. It is not built yet. <!-- place:bell-station -->
+A station, about 80 m across, sited on island, of The Warden Marches. In 4E 201 it is garrisoned, held by a salvage-and-watch crew sent out by Lilmoth's merchant council to dive the drowned spires, who owe it a share of each haul in kind; 4 people live there. It is not built yet. <!-- place:bell-station -->
 
-A working station on a bare islet at sea, east of Lilmoth, named for the diving bell an Imperial salvage company worked here before the Knahaten Flu, long since sold for scrap; a lantern on the landing mast now calls the divers in. Its divers swim down to the drowned spires. No other settlement stands in Benthic Yobesh. <!-- place_note:bell-station/overview --> Eight crew live on the islet: divers, a boat-keeper, a cook and a steward who weighs every find, takes the council's share of each haul and sells potions of waterbreathing to divers. <!-- place_note:bell-station/present --> Argonian divers, still called bell-divers by the station's old name, a steward of the Archein line and a few hired Khajiit and Imperial specialists. <!-- place_note:bell-station/people --> Built in the generations after 4E 48, when divers working Lilmoth's ruined waterfront found the spires of the land that sank in the Dawn Era; Lilmoth's merchant council sent a crew of delta kin to the islet to bring the salvage up for it. <!-- place_note:bell-station/history -->
+A working station on a bare islet at sea, east of Lilmoth, named for the diving bell an Imperial salvage company worked here before the Knahaten Flu, long since sold for scrap; a lantern on the landing mast now calls the divers in. Its divers swim down to the drowned spires. No other settlement stands in Benthic Yobesh. <!-- place_note:bell-station/overview --> Four crew live on the islet: two divers, a cook and a steward who weighs every find, takes the council's share of each haul and sells potions of waterbreathing to divers. <!-- place_note:bell-station/present --> Argonian divers, still called bell-divers by the station's old name, a steward of the Archein line and a few hired Khajiit and Imperial specialists. <!-- place_note:bell-station/people --> Built in the generations after 4E 48, when divers working Lilmoth's ruined waterfront found the spires of the land that sank in the Dawn Era; Lilmoth's merchant council sent a crew of delta kin to the islet to bring the salvage up for it. <!-- place_note:bell-station/history -->
 
 Timber huts and a lantern mast on a bare rock islet, a plank landing with boats drawn up, diving gear drying on racks and the lantern mast at the landing. <!-- place_note:bell-station/look --> Salvage from the spires: bronze, vakka stones, jewellery and brass; Lilmoth merchants buy the finds, and the steward sets aside the council's share of each haul in kind before the crew sells the rest. <!-- place_note:bell-station/economy --> Divers pray to the Hist and the drowned before descent; none carry Hist amulets, for the tree cannot hear them here. <!-- place_note:bell-station/faith -->
 

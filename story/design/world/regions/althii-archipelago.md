@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (12%), boulder (11%), undergr
 
 Lilmoth-coast Argonians, tenants and labourers on the estates, garrison families of the Warden forts and the Three Waters Tribe. <!-- region_note:althii-archipelago/people -->
 
-The places here belong to Lilmoth and the Murkmire Coast (11 places, about 135 people), The Warden Marches (2 places, about 18 people) and The Three Waters Tribe (1 place, about 24 people); 8 places carry no culture in the data. <!-- place:region=althii-archipelago -->
+The places here belong to Lilmoth and the Murkmire Coast (11 places, about 119 people), The Warden Marches (2 places, about 18 people) and The Three Waters Tribe (1 place, about 13 people); 8 places carry no culture in the data. <!-- place:region=althii-archipelago -->
 
 ## Its history, faith, trade and the present
 
@@ -58,7 +58,7 @@ It is to be built from Lilmoth in King of the Murkmire.esp (a city: 4030 buildin
 
 ### Uluo
 
-A town, about 220 m across, sited on coast, of The Three Waters Tribe. In 4E 201 it is inhabited, held by the elder of the Three Waters Tribe and the tribe's council of raft-masters; 24 people live there. It is not built yet. <!-- place:uluo -->
+A town, about 220 m across, sited on coast, of The Three Waters Tribe. In 4E 201 it is inhabited, held by the elder of the Three Waters Tribe and the tribe's council of raft-masters; 13 people live there. It is not built yet. <!-- place:uluo -->
 
 The one town of the Three Waters Tribe, and the place the bayou hamlets send their catch, rice and reed. It matters as the tribe's seat and as a crossing point between Archon, Lilmoth and the Nushara waters. <!-- place_note:uluo/overview --> A market town of raft-houses and stilt halls, never taken by any power and untouched by Umbriel. The tribe is wary of the Xeech-Leel and sends its own to sit with Archon's merchants, so it is both neutral ground and a smuggler's door. <!-- place_note:uluo/present --> Three Waters Argonians: the elder, a council of raft-masters who know the channel routes, a handful of Archon and Lilmoth traders and traders from Aroxhu. <!-- place_note:uluo/people --> The tribe's Elder Nuetepa is remembered in Archon from long ago. Each family tells the tribe's first settlement on the islands differently; the town grew where the bayou channels meet the open strait, and the Flu that emptied the coast of other peoples left the Argonians alive. <!-- place_note:uluo/history -->
 
@@ -202,9 +202,9 @@ It is to be built from Huluxinoag in King of the Murkmire.esp (a ruin argonian: 
 
 ### Karketa
 
-A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot answering to Lilmoth's council; 12 people live there. It is not built yet. <!-- place:karketa -->
+A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot answering to Lilmoth's council; 8 people live there. It is not built yet. <!-- place:karketa -->
 
-A coastal village on the road between Lilmoth and Southwatch Keep, in the Lilmoth coast's orbit. <!-- place_note:karketa/overview --> Twelve households net, salt fish and keep boats and sell their catch to Lilmoth's council market. <!-- place_note:karketa/present --> Argonians of the Lilmoth coast; the headwoman's family has kept the boats for generations. <!-- place_note:karketa/people --> An old coast village on a shore the Lilmothiit left long before the Flu; it was spared when Umbriel fell on Lilmoth in 4E 48 and sent people to help the town's rebuilding. <!-- place_note:karketa/history -->
+A coastal village on the road between Lilmoth and Southwatch Keep, in the Lilmoth coast's orbit. <!-- place_note:karketa/overview --> A few households net, salt fish and keep boats and sell their catch to Lilmoth's council market. <!-- place_note:karketa/present --> Argonians of the Lilmoth coast; the headwoman's family has kept the boats for generations. <!-- place_note:karketa/people --> An old coast village on a shore the Lilmothiit left long before the Flu; it was spared when Umbriel fell on Lilmoth in 4E 48 and sent people to help the town's rebuilding. <!-- place_note:karketa/history -->
 
 Stilt houses on grey pilings facing the sea, drying racks, salt pans and a long jetty with a tower lamp. <!-- place_note:karketa/look --> Fresh and salted fish, sea salt, boat repair and ferry service to the northern island. <!-- place_note:karketa/economy --> They take their hatchlings to Lilmoth's third Hist and keep a prayer-post carved for the drowned. <!-- place_note:karketa/faith -->
 
@@ -220,9 +220,9 @@ It is to be built from Karthwasten in Skyrim.esm (a town: 248 buildings, 5 inter
 
 ### Nundi
 
-A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast families; 10 people live there. It is not built yet. <!-- place:nundi -->
+A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast families; 8 people live there. It is not built yet. <!-- place:nundi -->
 
-A coastal village on the south shore of the northern island, between Uluo and the east coast road. <!-- place_note:nundi/overview --> Ten households farm rice, net fish and trade with both Uluo and Lilmoth. <!-- place_note:nundi/present --> Argonians of the Lilmoth coast with some Three Waters in-laws. <!-- place_note:nundi/people --> Founded by Lilmoth-coast families who drained rice ground; its boundary with Three Waters land is fixed by custom and kin ties. <!-- place_note:nundi/history -->
+A coastal village on the south shore of the northern island, between Uluo and the east coast road. <!-- place_note:nundi/overview --> A few households farm rice, net fish and trade with both Uluo and Lilmoth. <!-- place_note:nundi/present --> Argonians of the Lilmoth coast with some Three Waters in-laws. <!-- place_note:nundi/people --> Founded by Lilmoth-coast families who drained rice ground; its boundary with Three Waters land is fixed by custom and kin ties. <!-- place_note:nundi/history -->
 
 Thatched huts on plank platforms raised on posts and reed-roofed mud huts beside paddies cut in low ground, sluice gates and a ferry pier. <!-- place_note:nundi/look --> Rice, fish and a ferry across the strait to the southern island. <!-- place_note:nundi/economy --> Hatching families take their eggs to Lilmoth or Uluo; a carved post stands on the rice dyke for the dead of the paddies. <!-- place_note:nundi/faith -->
 
@@ -238,9 +238,9 @@ It is to be built from Nzech in Black Marsh.esm (a town: 1390 buildings, 2 inter
 
 ### Sal-Axan
 
-A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast families, in the fort's shadow; 10 people live there. It is not built yet. <!-- place:sal-axan -->
+A village, about 120 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a village moot of Lilmoth-coast families, in the fort's shadow; 8 people live there. It is not built yet. <!-- place:sal-axan -->
 
-A village on the north shore of the northern island, by the road from Uluo to Fort Reedmoth. <!-- place_note:sal-axan/overview --> Ten households trade with the fort, the ferrymen and passing boats. <!-- place_note:sal-axan/present --> Argonians of the Lilmoth coast, some married into fort families of Archein descent. <!-- place_note:sal-axan/people --> Grew beside the Imperial fort; the villagers kept their houses after the secession, when the Legion left and the Archwardens' families took the fort in their name. <!-- place_note:sal-axan/history -->
+A village on the north shore of the northern island, by the road from Uluo to Fort Reedmoth. <!-- place_note:sal-axan/overview --> A few households trade with the fort, the ferrymen and passing boats. <!-- place_note:sal-axan/present --> Argonians of the Lilmoth coast, some married into fort families of Archein descent. <!-- place_note:sal-axan/people --> Grew beside the Imperial fort; the villagers kept their houses after the secession, when the Legion left and the Archwardens' families took the fort in their name. <!-- place_note:sal-axan/history -->
 
 Stilt houses on a low rise by the road, fish racks, a landing and the fort's tower visible to the east. <!-- place_note:sal-axan/look --> Fish, rice, laundry and labour for the fort; boat hire for the Archon crossing. <!-- place_note:sal-axan/economy --> Hatching families go to Lilmoth's tree; the fort families keep a few Imperial habits but go to Lilmoth's tree to hatch their young. <!-- place_note:sal-axan/faith -->
 
@@ -310,9 +310,9 @@ It is to be built from Tamriel 18,35 in DepthsOfSkyrim.esp (a ruin imperial: 10 
 
 ### Dunhallow Plantation
 
-An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a Lilmoth family that took over the empty planter house, worked by tenant kin; 8 people live there. It is not built yet. <!-- place:estate-15-m110 -->
+An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a Lilmoth family that took over the empty planter house, worked by tenant kin; 4 people live there. It is not built yet. <!-- place:estate-15-m110 -->
 
-A rice estate north-west of Lilmoth, built in an old planter's house and held by one Argonian family and their tenants. <!-- place_note:estate-15-m110/overview --> Eight people live in the great house and the huts beside it; paddies run toward the road. <!-- place_note:estate-15-m110/present --> Eight Argonians of two kin-lines: the landholder, her brothers and their mates and hatchlings. Tenant kin from Lilmoth come for the planting. <!-- place_note:estate-15-m110/people --> Breton planters laid out the paddies on the Hereguard model in the Third Era and were gone long before the secession, leaving the house to rot. In the generations after 4E 48 a family from rebuilt Lilmoth patched the roof, cleared the dykes and planted again. <!-- place_note:estate-15-m110/history -->
+A rice estate north-west of Lilmoth, built in an old planter's house and held by one Argonian family and their tenants. <!-- place_note:estate-15-m110/overview --> Four people live in the great house and the huts beside it; paddies run toward the road. <!-- place_note:estate-15-m110/present --> Eight Argonians of two kin-lines: the landholder, her brothers and their mates and hatchlings. Tenant kin from Lilmoth come for the planting. <!-- place_note:estate-15-m110/people --> Breton planters laid out the paddies on the Hereguard model in the Third Era and were gone long before the secession, leaving the house to rot. In the generations after 4E 48 a family from rebuilt Lilmoth patched the roof, cleared the dykes and planted again. <!-- place_note:estate-15-m110/history -->
 
 A long plank house on posts with a tiled roof, paddies like green mirrors, a boat landing and a lantern on a post. <!-- place_note:estate-15-m110/look --> Rice for Lilmoth's market and the lighters, with a little sugar-cane pressed for rum. The steward sells cooked rice and rice-wine from the veranda to travellers on the road. <!-- place_note:estate-15-m110/economy --> Hatchlings are carried to Lilmoth's young Hist tree for naming, though the people of Lilmoth watch that tree with open fear. On the veranda a post holds rice-wine poured out for the Breton dead, whose bones lie in the old cellar. <!-- place_note:estate-15-m110/faith -->
 
@@ -328,9 +328,9 @@ It is to be built from Cormar Crossing in Journey to Baan Malur.esp (a farm: 67 
 
 ### Mereweather Estate
 
-An estate, about 80 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by an Argonian family that settled the empty planter house, with tenant kin; 6 people live there. It is not built yet. <!-- place:estate-23-m106 -->
+An estate, about 80 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by an Argonian family that settled the empty planter house, with tenant kin; 4 people live there. It is not built yet. <!-- place:estate-23-m106 -->
 
-A rice estate on the south shore of the northern island, close to Fort Reedmoth. <!-- place_note:estate-23-m106/overview --> Six people live in the house and the quarters beside the landing. <!-- place_note:estate-23-m106/present --> An Argonian landholder, his mate and hatchlings, a steward and a few tenant kin. <!-- place_note:estate-23-m106/people --> The Archein planters left the house derelict in the Third Era, and Fort Reedmoth beside it passed from the Legion at the secession to ex-Archein families who keep it in the Archwardens' name. In the generations after 4E 48 a family from the Lilmoth coast moved into the house and replanted the paddies. <!-- place_note:estate-23-m106/history -->
+A rice estate on the south shore of the northern island, close to Fort Reedmoth. <!-- place_note:estate-23-m106/overview --> Four people live in the house and the quarters beside the landing. <!-- place_note:estate-23-m106/present --> An Argonian landholder, his mate and hatchlings, a steward and a few tenant kin. <!-- place_note:estate-23-m106/people --> The Archein planters left the house derelict in the Third Era, and Fort Reedmoth beside it passed from the Legion at the secession to ex-Archein families who keep it in the Archwardens' name. In the generations after 4E 48 a family from the Lilmoth coast moved into the house and replanted the paddies. <!-- place_note:estate-23-m106/history -->
 
 A square two-storey house of timber and brick with a veranda, a rice-barn, a landing and tall palms. <!-- place_note:estate-23-m106/look --> The rice goes by lighter to Archon and Lilmoth. The estate hires out its oarsmen to Fort Reedmoth's keepers. <!-- place_note:estate-23-m106/economy --> The tenants carry their eggs to Lilmoth's tree for hatching and naming. The lighter crews touch a post at the landing before each crossing, a habit older than the family. <!-- place_note:estate-23-m106/faith -->
 
@@ -343,24 +343,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Nundi, 500 m away across the marsh on foot. Roads run from it to Fort Lowmoth (track, 230 m north-west), Fort Reedmoth (cart road, 450 m north), Sal-Axan (track, 620 m north), Nundi (track, 870 m west) and Uluo (cart road, 1.0 km north-west). <!-- travel_approach:estate-23-m106; road_node:place=estate-23-m106 -->
 
 It is to be built from Ramshackle Trading Post in Dragonborn.esm (a homestead: 35 buildings, 0 interiors, 4 residents, 2 hostile, about 166 m across). The source reads: "DLC2SolstheimWorld 13,9: a homestead built in dwemer and imperial style with mine, camp, shrine pieces. 4 people live there, 2 hostile. By water." Similar sources: Cormar Crossing (farm, 67 buildings, 5 interiors), Goldenglow Estate (estate, 927 buildings, 4 interiors) and Ruined Farmhouse (farm, 37 buildings, 1 interior). <!-- place_source:estate-23-m106/0; source_place:dragonborn.marker.034ee4; place_source:estate-23-m106/1; place_source:estate-23-m106/2; place_source:estate-23-m106/3 -->
-
-### Silt-Orrel Estate
-
-An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by an Argonian family of Lilmoth that settled the empty planter house, worked by tenant kin; 6 people live there. It is not built yet. <!-- place:estate-16-m108 -->
-
-A rice and reed estate on the road north of Lilmoth, in an Archein planter's house that an Argonian family now holds. <!-- place_note:estate-16-m108/overview --> Six people live on the estate; the family hires out its boats to the harbour. <!-- place_note:estate-16-m108/present --> An Argonian landholder lives with his kin and the tenant families who cut the reeds and work the paddies. <!-- place_note:estate-16-m108/people --> The Archein planters who built the house left it empty in the Third Era. In the first generation after 4E 48 the family moved in, salvaging beams and fittings from the drowned Imperial quarter of Lilmoth to make it sound. <!-- place_note:estate-16-m108/history -->
-
-Low thatched halls on stilts, a large rice-barn and reed-lined channels. <!-- place_note:estate-16-m108/look --> The estate grows rice and reed and hires out its boats to the Lilmoth harbour. <!-- place_note:estate-16-m108/economy --> The family and its tenants carry their eggs to Lilmoth's tree for hatching and naming. A small post of woven reed at the channel landing holds offerings for the water-spirits, left before every cutting. <!-- place_note:estate-16-m108/faith -->
-
-Built from: Its main source, Goldenglow Estate (Skyrim), gives the estate's grounds and its interiors for the planter's house and the cellar that holds the salvage chest; its Nordic pieces are replaced by Argonian stilt and thatch pieces from the pool. Cormar Crossing (Journey to Baan Malur) lends its farmhouse and storehouse as pieces of that arrangement. Still to add: the low thatched halls on stilts, the rice-barn, the reed-lined channels and the woven reed post at the landing. <!-- place_note:estate-16-m108/source -->
-
-It promises the player: Common harvestables: rice and reed at the paddies and channels (x6); Dangerous wildlife: mudcrabs and slaughterfish in the reed channels (x4); Lesser treasure: salvage chest from the drowned quarter in the cellar. <!-- place_give:estate-16-m108/0; place_give:estate-16-m108/1; place_give:estate-16-m108/2 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Hired guards and dogs watch the barn, and the reed channels hide mudcrabs and slaughterfish. Thieves at night are the usual trouble, since the north road is busy. <!-- place_note:estate-16-m108/dangers --> <!-- place_law:estate-16-m108; place_danger:estate-16-m108 -->
-
-The nearest stop is the boat stop at Nundi, 430 m away across the marsh on foot. Roads run from it to Dunhallow Plantation (cart road, 340 m south-west), Fort Sallowmoth (track, 380 m west), Seeku Farm (track, 520 m south-west), Lilmoth (cart road, 520 m south) and Wattle-Pool Farm (track, 660 m south-east). <!-- travel_approach:estate-16-m108; road_node:place=estate-16-m108 -->
-
-It is to be built from Goldenglow Estate in Skyrim.esm (a estate: 927 buildings, 4 interiors, 33 residents, 8 hostile, about 161 m across). The source reads: "Goldenglow Estate: a estate built in nordic and imperial style with mine, ship, camp pieces. 33 people live there, 8 hostile. 4 interiors. By water." Similar sources: Cormar Crossing (farm, 67 buildings, 5 interiors), Riverside Shack (homestead, 23 buildings, 0 interiors) and Ruined Farmhouse (farm, 37 buildings, 1 interior). <!-- place_source:estate-16-m108/0; source_place:skyrim.goldenglowestatelocation; place_source:estate-16-m108/1; place_source:estate-16-m108/2; place_source:estate-16-m108/3 -->
 
 ### Seeku Farm
 
@@ -379,6 +361,24 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Lilmoth, 250 m away by road. Roads run from it to Ixa-Ruu Farm (track, 190 m south-west), Lilmoth (track, 250 m south-east), Dunhallow Plantation (track, 320 m north), Wattle-Pool Farm (track, 480 m east), Silt-Orrel Estate (track, 520 m north-east) and Fort Sallowmoth (track, 660 m north-west). <!-- travel_approach:farm-15-m111; road_node:place=farm-15-m111 -->
 
 It is to be built from Chillfurrow Farm Interior in Skyrim.esm (a farm: 105 buildings, 1 interior, 4 residents, 1 hostile, about 56 m across). The source reads: "Chillfurrow Farm Interior: a farm built in nordic and dwemer style with farm, mine, ruin pieces. 4 people live there, 1 hostile. 1 interiors. By water." Similar sources: Salvius Farm (farm, 5 buildings, 1 interior), Ruined Farmhouse (farm, 37 buildings, 1 interior) and Hlaalu Farm (farm, 16 buildings, 1 interior). <!-- place_source:farm-15-m111/0; source_place:skyrim.chillfurrowfarminteriorlocation; place_source:farm-15-m111/1; place_source:farm-15-m111/2; place_source:farm-15-m111/3 -->
+
+### Silt-Orrel Estate
+
+An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by an Argonian family of Lilmoth that settled the empty planter house, worked by tenant kin; 4 people live there. It is not built yet. <!-- place:estate-16-m108 -->
+
+A rice and reed estate on the road north of Lilmoth, in an Archein planter's house that an Argonian family now holds. <!-- place_note:estate-16-m108/overview --> Four people live on the estate; the family hires out its boats to the harbour. <!-- place_note:estate-16-m108/present --> An Argonian landholder lives with his kin and the tenant families who cut the reeds and work the paddies. <!-- place_note:estate-16-m108/people --> The Archein planters who built the house left it empty in the Third Era. In the first generation after 4E 48 the family moved in, salvaging beams and fittings from the drowned Imperial quarter of Lilmoth to make it sound. <!-- place_note:estate-16-m108/history -->
+
+Low thatched halls on stilts, a large rice-barn and reed-lined channels. <!-- place_note:estate-16-m108/look --> The estate grows rice and reed and hires out its boats to the Lilmoth harbour. <!-- place_note:estate-16-m108/economy --> The family and its tenants carry their eggs to Lilmoth's tree for hatching and naming. A small post of woven reed at the channel landing holds offerings for the water-spirits, left before every cutting. <!-- place_note:estate-16-m108/faith -->
+
+Built from: Its main source, Goldenglow Estate (Skyrim), gives the estate's grounds and its interiors for the planter's house and the cellar that holds the salvage chest; its Nordic pieces are replaced by Argonian stilt and thatch pieces from the pool. Cormar Crossing (Journey to Baan Malur) lends its farmhouse and storehouse as pieces of that arrangement. Still to add: the low thatched halls on stilts, the rice-barn, the reed-lined channels and the woven reed post at the landing. <!-- place_note:estate-16-m108/source -->
+
+It promises the player: Common harvestables: rice and reed at the paddies and channels (x6); Dangerous wildlife: mudcrabs and slaughterfish in the reed channels (x4); Lesser treasure: salvage chest from the drowned quarter in the cellar. <!-- place_give:estate-16-m108/0; place_give:estate-16-m108/1; place_give:estate-16-m108/2 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Hired guards and dogs watch the barn, and the reed channels hide mudcrabs and slaughterfish. Thieves at night are the usual trouble, since the north road is busy. <!-- place_note:estate-16-m108/dangers --> <!-- place_law:estate-16-m108; place_danger:estate-16-m108 -->
+
+The nearest stop is the boat stop at Nundi, 430 m away across the marsh on foot. Roads run from it to Dunhallow Plantation (cart road, 340 m south-west), Fort Sallowmoth (track, 380 m west), Seeku Farm (track, 520 m south-west), Lilmoth (cart road, 520 m south) and Wattle-Pool Farm (track, 660 m south-east). <!-- travel_approach:estate-16-m108; road_node:place=estate-16-m108 -->
+
+It is to be built from Goldenglow Estate in Skyrim.esm (a estate: 927 buildings, 4 interiors, 33 residents, 8 hostile, about 161 m across). The source reads: "Goldenglow Estate: a estate built in nordic and imperial style with mine, ship, camp pieces. 33 people live there, 8 hostile. 4 interiors. By water." Similar sources: Cormar Crossing (farm, 67 buildings, 5 interiors), Riverside Shack (homestead, 23 buildings, 0 interiors) and Ruined Farmhouse (farm, 37 buildings, 1 interior). <!-- place_source:estate-16-m108/0; source_place:skyrim.goldenglowestatelocation; place_source:estate-16-m108/1; place_source:estate-16-m108/2; place_source:estate-16-m108/3 -->
 
 ### Ixa-Ruu Farm
 
@@ -561,17 +561,17 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The steward hides a kinsman who ran from Fort Reedmoth's keepers and wants him gone before they ask. <!-- place_note:estate-23-m106/hooks -->
 - A lighter of rice has not reached Archon, and its crew say nothing. <!-- place_note:estate-23-m106/hooks -->
 
-**Silt-Orrel Estate.**
-
-- A salvage chest from the drowned quarter lies hidden in the cellar, and the family will not say whose it was. <!-- place_note:estate-16-m108/hooks -->
-- A cousin who left for the Warden fort has come back wanting a share of the boats. <!-- place_note:estate-16-m108/hooks -->
-- In the first generation after 4E 48 the family moved in, salvaging beams and fittings from the drowned Imperial quarter of Lilmoth to make it sound. <!-- place_note:estate-16-m108/history -->
-
 **Seeku Farm.**
 
 - A guar has not come back from the marsh edge. <!-- place_note:farm-15-m111/hooks -->
 - A stranger asks to rent the barn and will not say why. <!-- place_note:farm-15-m111/hooks -->
 - Beside the paddock gate a reed post holds the horns of guar killed by predators. <!-- place_note:farm-15-m111/faith -->
+
+**Silt-Orrel Estate.**
+
+- A salvage chest from the drowned quarter lies hidden in the cellar, and the family will not say whose it was. <!-- place_note:estate-16-m108/hooks -->
+- A cousin who left for the Warden fort has come back wanting a share of the boats. <!-- place_note:estate-16-m108/hooks -->
+- In the first generation after 4E 48 the family moved in, salvaging beams and fittings from the drowned Imperial quarter of Lilmoth to make it sound. <!-- place_note:estate-16-m108/history -->
 
 **Ixa-Ruu Farm.**
 

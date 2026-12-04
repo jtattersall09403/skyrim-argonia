@@ -2,3 +2,7 @@
 # pyflakes (F) and syntax errors (E9). Pinned here so a ruff upgrade never changes the gate.
 [lint]
 select = ["E9", "F"]
+
+[lint.per-file-ignores]
+# the Skyrim population reader is a chain of modules that share names by star import, kept as measured
+"tools/places/skyrim_populations/*" = ["F401", "F403", "F405"]

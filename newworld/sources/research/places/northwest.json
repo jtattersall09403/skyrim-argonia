@@ -346,7 +346,7 @@
    "name": "Jal-Veesa",
    "status": "inhabited",
    "held_by": "The Veesa-Teeleel elders; their own, not the Vicecanons",
-   "population": 22,
+   "population": 13,
    "footprint_radius_m": 120,
    "siting": "swamp",
    "danger_band_id": "D1",
@@ -914,7 +914,7 @@
    "name": "Surkina",
    "status": "inhabited",
    "held_by": "A council of farm-holders by the Vicecanons' leave",
-   "population": 10,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "inland",
    "danger_band_id": "D3",
@@ -978,7 +978,7 @@
     },
     {
      "aspect": "present",
-     "text": "A dozen households of Argonians and Dunmer on stone mounds, linked to Stormhold by a causeway whose lower stretch lies under shallow black water that travellers wade through.",
+     "text": "A few households of Argonians and Dunmer on stone mounds, linked to Stormhold by a causeway whose lower stretch lies under shallow black water that travellers wade through.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1205,7 +1205,7 @@
    "name": "Tenmal",
    "status": "inhabited",
    "held_by": "A council of farm-holders by the Vicecanons' leave",
-   "population": 10,
+   "population": 8,
    "footprint_radius_m": 60,
    "siting": "riverbank",
    "danger_band_id": "D3",
@@ -1783,7 +1783,7 @@
    "culture_id": "jade",
    "status": "inhabited",
    "held_by": "Veesa-Teeleel weir-wardens",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D3",
@@ -2567,7 +2567,7 @@
    "culture_id": "jade",
    "status": "inhabited",
    "held_by": "Veesa-Teeleel reed-cutters on rotation",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D1",
@@ -3846,7 +3846,7 @@
    "culture_id": "pale-green",
    "status": "inhabited",
    "held_by": "A council of Lukiul and Nibenese-descended families; Fort Rustmoth's garrison keeps the toll",
-   "population": 12,
+   "population": 8,
    "footprint_radius_m": 70,
    "siting": "riverbank",
    "danger_band_id": "D3",
@@ -5958,7 +5958,7 @@
    "culture_id": "jade",
    "status": "inhabited",
    "held_by": "Veesa-Teeleel weir-wardens",
-   "population": 5,
+   "population": 3,
    "footprint_radius_m": 55,
    "siting": "riverbank",
    "danger_band_id": "D1",
@@ -6012,7 +6012,7 @@
     },
     {
      "aspect": "present",
-     "text": "Five wardens live here in hide tents on cypress platforms beside a woven weir and a landing, running the eel and fish traps that supply Jal-Veesa's market.",
+     "text": "Three wardens live here in hide tents on cypress platforms beside a woven weir and a landing, running the eel and fish traps that supply Jal-Veesa's market.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6170,7 +6170,7 @@
     },
     {
      "aspect": "idea",
-     "text": "Five wardens keep a woven weir on their family's turn, their traps are being robbed at night, and young crocodiles wait under the log walk for the offal.",
+     "text": "Three wardens keep a woven weir on their family's turn, their traps are being robbed at night, and young crocodiles wait under the log walk for the offal.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6248,7 +6248,7 @@
    "culture_id": "stone-grey",
    "status": "inhabited",
    "held_by": "A Dunmer gang-master and his Owing reed-cutters",
-   "population": 8,
+   "population": 4,
    "footprint_radius_m": 50,
    "siting": "inland",
    "danger_band_id": "D2",
@@ -6297,7 +6297,7 @@
     },
     {
      "aspect": "present",
-     "text": "Six Argonians serving their months of the Owing and their cook work the reed beds along the river under a Dunmer gang-master. The barge's hold is where a new gang sleeps until the gang-master takes its names onto his roll.",
+     "text": "Two Argonians serving their months of the Owing and their cook work the reed beds along the river under a Dunmer gang-master. The barge's hold is where a new gang sleeps until the gang-master takes its names onto his roll.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6313,7 +6313,7 @@
     },
     {
      "aspect": "people",
-     "text": "A Dunmer gang-master, Dralin Uveran, a cook named Okeeh and six Argonian reed-hands, each serving months of the Owing.",
+     "text": "A Dunmer gang-master, Dralin Uveran, a cook named Okeeh and two Argonian reed-hands, each serving months of the Owing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6492,7 +6492,7 @@
    "culture_id": "forest-green",
    "status": "inhabited",
    "held_by": "Root-Folk sap-gatherers from the interior",
-   "population": 5,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D2",
@@ -6733,7 +6733,7 @@
    "culture_id": "jade",
    "status": "inhabited",
    "held_by": "Veesa-Teeleel weir-wardens",
-   "population": 5,
+   "population": 3,
    "footprint_radius_m": 65,
    "siting": "riverbank",
    "danger_band_id": "D3",
@@ -6803,7 +6803,7 @@
     },
     {
      "aspect": "people",
-     "text": "Five Veesa-Teeleel live here: two wardens, two kin of the wardens and Heem-Jasa, who minds the young Hist.",
+     "text": "Three Veesa-Teeleel live here: a warden, his kin Paa-shei and Heem-Jasa, who minds the young Hist.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7241,7 +7241,7 @@
    "name": "Ushaan Camp",
    "status": "inhabited",
    "held_by": "A band of tribeless Naga",
-   "population": 8,
+   "population": 7,
    "footprint_radius_m": 45,
    "siting": "swamp",
    "danger_band_id": "D3",
@@ -7760,7 +7760,7 @@
    "culture_id": "magenta",
    "status": "inhabited",
    "held_by": "The Hutan-Tzel under an elder styled naheesh",
-   "population": 6,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D2",
@@ -8007,7 +8007,7 @@
    "culture_id": "magenta",
    "status": "inhabited",
    "held_by": "The Hutan-Tzel under an elder styled naheesh",
-   "population": 6,
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D2",

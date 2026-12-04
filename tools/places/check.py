@@ -7,7 +7,7 @@ the place's shard plan (which records are this place's, and its place files' row
 place (ground, refs) and the world's own navmesh beside ours. Exit 1 when any check fails; every check is a
 function of one context dict, so tools/tests can feed it a small broken fixture each.
 
-Checks: seat, overlap, doors, people, navmesh, land, clear, services, nordic, rooms, levelled, plugin (masters, links),
+Checks: seat, overlap, doors, people, population (people against Skyrim's for the kind), navmesh, land, clear, services, nordic, rooms, levelled, plugin (masters, links),
 jail, primitives, stock and promises (a stocked place: tools/places/stock/verify.py), and parity (the game shows
 what the studio shows: enabled at the start, models and textures laid, load doors with teleports, sane scales).
 """
@@ -1562,6 +1562,20 @@ def service_rows(ctx) -> list[str]:
     return draft_people.service_problems(folk, ctx["gives"], dests)
 
 
+def check_population(ctx) -> list[str]:
+    """The place's people, with the quest people placed there at the start, against its kind's rule measured from
+    Skyrim (tools/places/populations.py): within the ceiling, at most four a room, no more outdoors by day than the
+    kind allows."""
+    from tools.places import populations as P
+    if ctx.get("population_measure"):   # a measure given whole (the check's fixture)
+        return P.place_faults(ctx["population_measure"])
+    pid = ctx.get("place_id")
+    if not pid:
+        return []
+    places = Path(ctx.get("place_dir") or B.PLACES / pid).parent
+    return P.place_faults(P.measure(pid, P.records().get(pid, {}), places=places))
+
+
 def check_services(ctx) -> list[str]:
     bad = service_rows(ctx)
     m = mine(ctx)
@@ -2248,6 +2262,7 @@ def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
 
 
 CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, "doors": check_doors, "people": check_people,
+          "population": check_population,
           "navmesh": check_navmesh, "streets": check_streets, "land": check_land, "clear": check_clear, "services": check_services,
           "nordic": check_nordic, "rulings": check_rulings, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
           "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity}

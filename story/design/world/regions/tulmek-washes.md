@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (17%), lily (12%), bald cypre
 
 Olive lake-folk, oxblood Chime-Keepers, rose delta farmers, umber carters, the Blackguards' heirs and Naga. <!-- region_note:tulmek-washes/people -->
 
-The places here belong to The Island of Blackrose (10 places, about 103 people), The Chime-Keepers (Kothringi-named towns) (3 places, about 22 people), Lilmoth and the Murkmire Coast (3 places, about 17 people), The Warden Marches (2 places, about 12 people) and Soulrest and the Topal Coast (2 places, about 36 people); 4 places carry no culture in the data. <!-- place:region=tulmek-washes -->
+The places here belong to The Island of Blackrose (10 places, about 95 people), The Chime-Keepers (Kothringi-named towns) (3 places, about 13 people), Lilmoth and the Murkmire Coast (3 places, about 16 people), The Warden Marches (2 places, about 12 people) and Soulrest and the Topal Coast (2 places, about 21 people); 4 places carry no culture in the data. <!-- place:region=tulmek-washes -->
 
 ## Its history, faith, trade and the present
 
@@ -76,7 +76,7 @@ It is to be built from Cracked Tusk in Skyrim.esm (a fort: 254 buildings, 2 inte
 
 ### Mir-Xal
 
-A town, about 220 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a reeve of the Soulrest merchant council; 26 people live there. It is not built yet. <!-- place:mir-xal -->
+A town, about 220 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by a reeve of the Soulrest merchant council; 13 people live there. It is not built yet. <!-- place:mir-xal -->
 
 A pentagon town on the road between Soulrest and the Blackrose lakes, on the only broad dry rise in the washes. <!-- place_note:mir-xal/overview --> It answers to Soulrest's merchant council, though its reeve hears the mine-burning tribes' complaints too. <!-- place_note:mir-xal/present --> Argonians, a few Khajiit teamsters and two Imperial-descended families who keep the toll house for Soulrest. <!-- place_note:mir-xal/people --> A waystation of the Third Era timber trade; it kept its trade when the mines burned in 3E 427 and grew as a toll town. <!-- place_note:mir-xal/history -->
 
@@ -94,7 +94,7 @@ It is to be built from Fort Frostmoth - Lost Quarters in Bloodmoon Dungeons Rest
 
 ### Toklea
 
-A town, about 220 m across, sited on riverbank, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a council of craft-masters; no Archwarden garrison; 22 people live there. It is not built yet. <!-- place:toklea -->
+A town, about 220 m across, sited on riverbank, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a council of craft-masters; no Archwarden garrison; 13 people live there. It is not built yet. <!-- place:toklea -->
 
 A market town named by the Kothringi, kept by Argonians who settled the empty Kothringi towns after the Knahaten Flu. <!-- place_note:toklea/overview --> A craft-masters' council governs and deals coldly with the Archwardens and warmly with Gideon. It is the best-ordered place for days around. <!-- place_note:toklea/present --> Argonians of the oxblood towns with a few mixed families: metalworkers, boatwrights, traders. <!-- place_note:toklea/people --> A Kothringi town before 2E 560; resettled by flu-immune Argonians, who kept the name; nativists in the generations since called its people half-foreign. <!-- place_note:toklea/history -->
 
@@ -128,63 +128,9 @@ The nearest stop is the boat stop at Delta Ferry, 1.0 km away across the marsh o
 
 It is to be built from Grondal Passage in Nyhus.esp (a hamlet: 91 buildings, 1 interior, 1 resident, 1 hostile, about 112 m across). The source reads: "Grondal Passage: a hamlet built in dwemer and nordic style with cave, ruin, mine pieces. 1 people live there, 1 hostile. 1 interiors (Grondal Passage). By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Teeth of Sithis (ruin argonian, 5729 buildings, 3 interiors). <!-- place_source:tarak-shan/0; source_place:nyhus.cluster.grondal-passage.38.-31; place_source:tarak-shan/1; place_source:tarak-shan/2; place_source:tarak-shan/3 -->
 
-### Lujei
-
-A village, about 120 m across, sited on lakeshore, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core for protection; 12 people live there. It is not built yet. <!-- place:lujei -->
-
-A lakeshore village on the west bank, with Lujei Ferry just to its west, facing Blackrose across the channel. <!-- place_note:lujei/overview --> Its elders pay the island core for protection and keep the ferry crew, who report to them. <!-- place_note:lujei/present --> Lujei's families are Argonian fishers on the west bank of the channel, among them a few descended from the old Imperial prison's inmates. <!-- place_note:lujei/people --> A fishing village that grew into the island's west landing after the late-3E rebellion, when the city could no longer keep a bridge there. <!-- place_note:lujei/history -->
-
-Stilt houses on a muddy shore, a fish-drying rack frame, a lantern post at the landing, a tarred pole-boat yard. <!-- place_note:lujei/look --> Lujei lives on fish, eels and cut reeds from the channel shallows and on the ferry fare and the hire of its pole-boats. <!-- place_note:lujei/economy --> Lujei's tree-minder knows every egg laid by the ferry families and carries the dead out by boat to the drowned Blackrose tree, a short pole across the lake. The elders pay a share of the crossing tolls to the island core as the price of that burial right. <!-- place_note:lujei/faith -->
-
-Built from: Its main source, Keeba Hollow (King of the Murkmire), is an Argonian stilt village with nine hut interiors, among them a fisher's hut that serves as the ferry families' cookhouse; a few of its huts on stilts are set on the muddy lakeshore and the rest are dropped. Arorha also uses Keeba Hollow, built up on red clay mounds; Lujei keeps the stilts low over mud and adds no mounds or kilns, and it is a third the size. Its Nordic pieces are replaced with King of the Murkmire's reed and plank. Still to add: the fish-drying rack frame, the lantern post at the landing and the tarred pole-boat yard. The Proving Ground also uses Keeba Hollow, but takes only Teiba's Hut, set alone in a clearing of its own with no village round it. <!-- place_note:lujei/source -->
-
-It promises the player: Innkeeper or food seller: ferry families' cookhouse selling fish and eel; Hunter buyer: gar-hide buyer at the landing; Cooking pot: cooking pot in the ferry families' cookhouse; Fish and clams: eel and fish traps in the channel shallows; Common harvestables: cut reeds and swamp fungus along the channel. <!-- place_give:lujei/0; place_give:lujei/1; place_give:lujei/2; place_give:lujei/3; place_give:lujei/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. Gar and crocodilians in the channel; bandits on the track; the washes beyond are wild. <!-- place_note:lujei/dangers --> <!-- place_law:lujei; place_danger:lujei -->
-
-The nearest stop is the boat stop at Lujei Ferry, 170 m away across the marsh on foot. Roads run from it to Blackrose (cart road, 650 m north-east), Ka-Asei (track, 1.3 km east), Kit Mounds (track, 1.4 km south), Amalaja (track, 1.5 km east) and Khariton (track, 1.8 km east). <!-- travel_approach:lujei; road_node:place=lujei -->
-
-It is to be built from Keeba Hollow in King of the Murkmire.esp (a village: 203 buildings, 9 interiors, 16 residents, 0 hostile, about 81 m across). The source reads: "Keeba Hollow: a village built in argonian and nordic style with mine, ship, lighthouse pieces. 16 people live there, 0 hostile. 9 interiors (Teiba's Hut, Eera-Tsei's Hut, Kujupan's Hut). By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Dres village (village, 14 buildings, 0 interiors) and Root Whisper Village (village, 791 buildings, 8 interiors). <!-- place_source:lujei/0; source_place:kingofthemurkmire.keebahollowlocation; place_source:lujei/1; place_source:lujei/2; place_source:lujei/3 -->
-
-### Natai
-
-A village, about 120 m across, sited on coast, of The Island of Blackrose. In 4E 201 it is inhabited, held by Village elders; the island core's protection is nominal; 10 people live there. It is not built yet. <!-- place:natai -->
-
-A coastal village on the south shore of the washes, at the tip where the land meets the Sea of Mists. <!-- place_note:natai/overview --> Under the island core's nominal protection, though it is a long way off; it governs itself. <!-- place_note:natai/present --> Natai's villagers are Argonian shellfish-gatherers who also strip the wreck off their shore for anything that washes loose. <!-- place_note:natai/people --> Settled by Blackrose fisherfolk who followed the southern channels to the coast; it has salvaged the wreck to its east for a generation. <!-- place_note:natai/history -->
-
-Low stilt houses along the beach, salt pans, drying racks, weathered salvage timber. <!-- place_note:natai/look --> Natai lives on shellfish, sea fish, salt from its pans and cargo salvaged from the wreck beyond its shore. <!-- place_note:natai/economy --> The Natai tree-minder keeps a driftwood shrine of Sithis on the beach above the salt pans; the dead are carried to the Blackrose Hist by boat once a year. <!-- place_note:natai/faith -->
-
-Built from: Its main source, Seekhat Yol (King of the Murkmire), is an Argonian village with seven hut interiors; here only a handful of its low stilt huts are strung in one line along the beach on its dock pieces, and its accommodation hut serves as the salvagers' longhouse. Seafalls keeps Seekhat Yol's cliff-and-shoal village and Jal-Veesa its ring of houses round an inland Hist, whereas Natai is the flat, salt-white beach version: no platforms climbing, weathered salvage timber patched into every wall. Its Nordic pieces are replaced. Still to add: the wreck offshore from Skyrim's sunken ship pieces, the salt pans, the drying racks, the driftwood shrine above the beach and the salvage store. <!-- place_note:natai/source -->
-
-It promises the player: General goods trader: salt-pan family trading salt, shellfish and Salt Heron salvage; Cooking pot: cooking pot by the drying racks; Free bed: a salvager's spare bed in the longhouse; Common harvestables: shellfish and salt from the pans; Fish and clams: sea fishing off the beach; Skill trainer: Journeyman Pickpocket trainer, a salvager who strips the wreck first. <!-- place_give:natai/0; place_give:natai/1; place_give:natai/2; place_give:natai/3; place_give:natai/4; place_give:natai/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the wild band. Sea-drakes and surf off the shore; the wreck's cargo draws scavengers. <!-- place_note:natai/dangers --> <!-- place_law:natai; place_danger:natai -->
-
-The nearest stop is the boat stop at Lujei Ferry, 580 m away across the marsh on foot. No road reaches it. <!-- travel_approach:natai; road_node:place=natai -->
-
-It is to be built from Seekhat Yol in King of the Murkmire.esp (a village: 160 buildings, 7 interiors, 18 residents, 1 hostile, about 139 m across). The source reads: "Seekhat Yol: a village built in argonian and nordic style with ship, dock, mine pieces. 18 people live there, 1 hostile. 7 interiors (Egg Tender's Quarters, Treeminder's Hut, Touba-Jei's Hut). By water." Similar sources: Keeba Hollow (village, 203 buildings, 9 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Dres village (village, 14 buildings, 0 interiors). <!-- place_source:natai/0; source_place:kingofthemurkmire.seekhatyollocation; place_source:natai/1; place_source:natai/2; place_source:natai/3 -->
-
-### Salaxul
-
-A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council reeve; 10 people live there. It is not built yet. <!-- place:salaxul -->
-
-Salaxul is a village on the south coast of the cape, below Mir-Xal, where the road from the interior reaches the sea. <!-- place_note:salaxul/overview --> Under the Soulrest merchant council; its reeve collects landing fees. <!-- place_note:salaxul/present --> Salaxul's villagers are Argonian boatmen, joined by a few Khajiit coasters who put in at the jetty. <!-- place_note:salaxul/people --> Salaxul began as a Third Era timber landing and kept its trade as a coastal boat stop after the mines burned. <!-- place_note:salaxul/history -->
-
-A wooden jetty runs out from the shore, with drying racks above the beach, low thatched huts on raised platforms and a salt pan behind them. <!-- place_note:salaxul/look --> Salaxul earns landing fees from the boats that put in, and sells salt, shellfish and coastal freight. <!-- place_note:salaxul/economy --> A Sithis shrine of piled conch shells stands at the top of the beach. Salaxul's eggs go inland to be hatched under a Banujha tree. <!-- place_note:salaxul/faith -->
-
-Built from: Its main source, Alten Merihall (Black Marsh & Valenwood), is a hamlet of 38 buildings with dock and ship pieces and no interior, which suits a landing with no room called for by the record. Its Nordic pieces are replaced with Argonian thatched huts on raised plank platforms from Seekhat Yol (King of the Murkmire). Still to add: the salt pan behind the houses, the drying racks above the beach, the shrine of piled conch shells and the wooden jetty from the dock pieces. <!-- place_note:salaxul/source -->
-
-It promises the player: Boat stop: a coastal boat at the jetty; General goods trader: landing trader in salt, shellfish and coastal freight; Cooking pot: cooking pot at the landing; Fish and clams: shellfish and fishing off the jetty; Dangerous wildlife: slaughterfish in the creeks behind the village (x3); Lesser treasure: a smuggler's purse hidden under the jetty. <!-- place_give:salaxul/0; place_give:salaxul/1; place_give:salaxul/2; place_give:salaxul/3; place_give:salaxul/4; place_give:salaxul/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Sea-drakes patrol the shallows, pirates work the Sea of Mists offshore and the deep creeks behind the village hold slaughterfish. <!-- place_note:salaxul/dangers --> <!-- place_law:salaxul; place_danger:salaxul -->
-
-It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Lilmoth (2.6 km, 30 gold, 2 hours) and Soulrest (2.7 km, 30 gold, 2 hours). Roads run from it to Mir-Xal (track, 730 m north-east) and Old Goldseam (track, 1.0 km north-west). <!-- travel_stop:salaxul/boat; travel_route:lilmoth/salaxul/boat; travel_route:salaxul/soulrest/boat; road_node:place=salaxul -->
-
-It is to be built from Alten Merihall in Black Marsh.esm (a hamlet: 38 buildings, 0 interiors, 14 residents, 0 hostile, about 110 m across). The source reads: "Alten Merihall: a hamlet built in nordic and dunmer style with farm, dock, ship pieces. 14 people live there, 0 hostile. By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Keeba Hollow (village, 203 buildings, 9 interiors). <!-- place_source:salaxul/0; source_place:blackmarsh.cluster.alten-merihall.14.-6; place_source:salaxul/1; place_source:salaxul/2; place_source:salaxul/3 -->
-
 ### Amalaja
 
-A village, about 120 m across, sited on coast, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core little for protection; 9 people live there. It is not built yet. <!-- place:amalaja -->
+A village, about 120 m across, sited on coast, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core little for protection; 8 people live there. It is not built yet. <!-- place:amalaja -->
 
 A village on a headland at the sea edge, one of the stage points between the lake and the delta. <!-- place_note:amalaja/overview --> Its elders pay little to the island core and trade freely with Lilmoth. <!-- place_note:amalaja/present --> Amalaja's households are Argonian fishers on the headland, with a few families born in the delta who came to marry or trade. <!-- place_note:amalaja/people --> Settled from Blackrose in the generations after 4E 48, when the delta villages were cleared again and has leaned toward Lilmoth in trade since. <!-- place_note:amalaja/history -->
 
@@ -202,7 +148,7 @@ It is to be built from Hjaalmarch Trading Post in Skyrim Trading Posts.esp (a to
 
 ### Ka-Asei
 
-A village, about 120 m across, sited on lakeshore, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core for protection; 9 people live there. It is not built yet. <!-- place:ka-asei -->
+A village, about 120 m across, sited on lakeshore, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core for protection; 8 people live there. It is not built yet. <!-- place:ka-asei -->
 
 A water-village on stilts in the channel southeast of the island core, on the route to Amalaja and the delta. <!-- place_note:ka-asei/overview --> It pays the island core a channel toll and takes its patrol boat's visits. <!-- place_note:ka-asei/present --> Ka-Asei's households are Argonian fishers who also build boats, on stilts over the channel southeast of the island core. <!-- place_note:ka-asei/people --> It grew from a fishing platform to a village as the Delta Ferry trade rose in the Fourth Era. <!-- place_note:ka-asei/history -->
 
@@ -218,9 +164,63 @@ The nearest stop is the boat stop at Blackrose, 580 m away across the marsh on f
 
 It is to be built from Pale Trading Post in Skyrim Trading Posts.esp (a town: 2 buildings, 0 interiors, 4 residents, 0 hostile, about 140 m across). The source reads: "Pale Trading Post: a town built in nordic style with mine, camp, ship pieces. 4 people live there, 0 hostile. By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Keeba Hollow (village, 203 buildings, 9 interiors) and Dres village (village, 14 buildings, 0 interiors). <!-- place_source:ka-asei/0; source_place:skyrimtradingposts.marker.pale-trading-post; place_source:ka-asei/1; place_source:ka-asei/2; place_source:ka-asei/3 -->
 
+### Lujei
+
+A village, about 120 m across, sited on lakeshore, of The Island of Blackrose. In 4E 201 it is inhabited, held by the village elders, paying the island core for protection; 8 people live there. It is not built yet. <!-- place:lujei -->
+
+A lakeshore village on the west bank, with Lujei Ferry just to its west, facing Blackrose across the channel. <!-- place_note:lujei/overview --> Its elders pay the island core for protection and keep the ferry crew, who report to them. <!-- place_note:lujei/present --> Lujei's families are Argonian fishers on the west bank of the channel, among them a few descended from the old Imperial prison's inmates. <!-- place_note:lujei/people --> A fishing village that grew into the island's west landing after the late-3E rebellion, when the city could no longer keep a bridge there. <!-- place_note:lujei/history -->
+
+Stilt houses on a muddy shore, a fish-drying rack frame, a lantern post at the landing, a tarred pole-boat yard. <!-- place_note:lujei/look --> Lujei lives on fish, eels and cut reeds from the channel shallows and on the ferry fare and the hire of its pole-boats. <!-- place_note:lujei/economy --> Lujei's tree-minder knows every egg laid by the ferry families and carries the dead out by boat to the drowned Blackrose tree, a short pole across the lake. The elders pay a share of the crossing tolls to the island core as the price of that burial right. <!-- place_note:lujei/faith -->
+
+Built from: Its main source, Keeba Hollow (King of the Murkmire), is an Argonian stilt village with nine hut interiors, among them a fisher's hut that serves as the ferry families' cookhouse; a few of its huts on stilts are set on the muddy lakeshore and the rest are dropped. Arorha also uses Keeba Hollow, built up on red clay mounds; Lujei keeps the stilts low over mud and adds no mounds or kilns, and it is a third the size. Its Nordic pieces are replaced with King of the Murkmire's reed and plank. Still to add: the fish-drying rack frame, the lantern post at the landing and the tarred pole-boat yard. The Proving Ground also uses Keeba Hollow, but takes only Teiba's Hut, set alone in a clearing of its own with no village round it. <!-- place_note:lujei/source -->
+
+It promises the player: Innkeeper or food seller: ferry families' cookhouse selling fish and eel; Hunter buyer: gar-hide buyer at the landing; Cooking pot: cooking pot in the ferry families' cookhouse; Fish and clams: eel and fish traps in the channel shallows; Common harvestables: cut reeds and swamp fungus along the channel. <!-- place_give:lujei/0; place_give:lujei/1; place_give:lujei/2; place_give:lujei/3; place_give:lujei/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. Gar and crocodilians in the channel; bandits on the track; the washes beyond are wild. <!-- place_note:lujei/dangers --> <!-- place_law:lujei; place_danger:lujei -->
+
+The nearest stop is the boat stop at Lujei Ferry, 170 m away across the marsh on foot. Roads run from it to Blackrose (cart road, 650 m north-east), Ka-Asei (track, 1.3 km east), Kit Mounds (track, 1.4 km south), Amalaja (track, 1.5 km east) and Khariton (track, 1.8 km east). <!-- travel_approach:lujei; road_node:place=lujei -->
+
+It is to be built from Keeba Hollow in King of the Murkmire.esp (a village: 203 buildings, 9 interiors, 16 residents, 0 hostile, about 81 m across). The source reads: "Keeba Hollow: a village built in argonian and nordic style with mine, ship, lighthouse pieces. 16 people live there, 0 hostile. 9 interiors (Teiba's Hut, Eera-Tsei's Hut, Kujupan's Hut). By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Dres village (village, 14 buildings, 0 interiors) and Root Whisper Village (village, 791 buildings, 8 interiors). <!-- place_source:lujei/0; source_place:kingofthemurkmire.keebahollowlocation; place_source:lujei/1; place_source:lujei/2; place_source:lujei/3 -->
+
+### Natai
+
+A village, about 120 m across, sited on coast, of The Island of Blackrose. In 4E 201 it is inhabited, held by Village elders; the island core's protection is nominal; 8 people live there. It is not built yet. <!-- place:natai -->
+
+A coastal village on the south shore of the washes, at the tip where the land meets the Sea of Mists. <!-- place_note:natai/overview --> Under the island core's nominal protection, though it is a long way off; it governs itself. <!-- place_note:natai/present --> Natai's villagers are Argonian shellfish-gatherers who also strip the wreck off their shore for anything that washes loose. <!-- place_note:natai/people --> Settled by Blackrose fisherfolk who followed the southern channels to the coast; it has salvaged the wreck to its east for a generation. <!-- place_note:natai/history -->
+
+Low stilt houses along the beach, salt pans, drying racks, weathered salvage timber. <!-- place_note:natai/look --> Natai lives on shellfish, sea fish, salt from its pans and cargo salvaged from the wreck beyond its shore. <!-- place_note:natai/economy --> The Natai tree-minder keeps a driftwood shrine of Sithis on the beach above the salt pans; the dead are carried to the Blackrose Hist by boat once a year. <!-- place_note:natai/faith -->
+
+Built from: Its main source, Seekhat Yol (King of the Murkmire), is an Argonian village with seven hut interiors; here only a handful of its low stilt huts are strung in one line along the beach on its dock pieces, and its accommodation hut serves as the salvagers' longhouse. Seafalls keeps Seekhat Yol's cliff-and-shoal village and Jal-Veesa its ring of houses round an inland Hist, whereas Natai is the flat, salt-white beach version: no platforms climbing, weathered salvage timber patched into every wall. Its Nordic pieces are replaced. Still to add: the wreck offshore from Skyrim's sunken ship pieces, the salt pans, the drying racks, the driftwood shrine above the beach and the salvage store. <!-- place_note:natai/source -->
+
+It promises the player: General goods trader: salt-pan family trading salt, shellfish and Salt Heron salvage; Cooking pot: cooking pot by the drying racks; Free bed: a salvager's spare bed in the longhouse; Common harvestables: shellfish and salt from the pans; Fish and clams: sea fishing off the beach; Skill trainer: Journeyman Pickpocket trainer, a salvager who strips the wreck first. <!-- place_give:natai/0; place_give:natai/1; place_give:natai/2; place_give:natai/3; place_give:natai/4; place_give:natai/5 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the wild band. Sea-drakes and surf off the shore; the wreck's cargo draws scavengers. <!-- place_note:natai/dangers --> <!-- place_law:natai; place_danger:natai -->
+
+The nearest stop is the boat stop at Lujei Ferry, 580 m away across the marsh on foot. No road reaches it. <!-- travel_approach:natai; road_node:place=natai -->
+
+It is to be built from Seekhat Yol in King of the Murkmire.esp (a village: 160 buildings, 7 interiors, 18 residents, 1 hostile, about 139 m across). The source reads: "Seekhat Yol: a village built in argonian and nordic style with ship, dock, mine pieces. 18 people live there, 1 hostile. 7 interiors (Egg Tender's Quarters, Treeminder's Hut, Touba-Jei's Hut). By water." Similar sources: Keeba Hollow (village, 203 buildings, 9 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Dres village (village, 14 buildings, 0 interiors). <!-- place_source:natai/0; source_place:kingofthemurkmire.seekhatyollocation; place_source:natai/1; place_source:natai/2; place_source:natai/3 -->
+
+### Salaxul
+
+A village, about 120 m across, sited on coast, of Soulrest and the Topal Coast. In 4E 201 it is inhabited, held by Soulrest merchant council reeve; 8 people live there. It is not built yet. <!-- place:salaxul -->
+
+Salaxul is a village on the south coast of the cape, below Mir-Xal, where the road from the interior reaches the sea. <!-- place_note:salaxul/overview --> Under the Soulrest merchant council; its reeve collects landing fees. <!-- place_note:salaxul/present --> Salaxul's villagers are Argonian boatmen, joined by a few Khajiit coasters who put in at the jetty. <!-- place_note:salaxul/people --> Salaxul began as a Third Era timber landing and kept its trade as a coastal boat stop after the mines burned. <!-- place_note:salaxul/history -->
+
+A wooden jetty runs out from the shore, with drying racks above the beach, low thatched huts on raised platforms and a salt pan behind them. <!-- place_note:salaxul/look --> Salaxul earns landing fees from the boats that put in, and sells salt, shellfish and coastal freight. <!-- place_note:salaxul/economy --> A Sithis shrine of piled conch shells stands at the top of the beach. Salaxul's eggs go inland to be hatched under a Banujha tree. <!-- place_note:salaxul/faith -->
+
+Built from: Its main source, Alten Merihall (Black Marsh & Valenwood), is a hamlet of 38 buildings with dock and ship pieces and no interior, which suits a landing with no room called for by the record. Its Nordic pieces are replaced with Argonian thatched huts on raised plank platforms from Seekhat Yol (King of the Murkmire). Still to add: the salt pan behind the houses, the drying racks above the beach, the shrine of piled conch shells and the wooden jetty from the dock pieces. <!-- place_note:salaxul/source -->
+
+It promises the player: Boat stop: a coastal boat at the jetty; General goods trader: landing trader in salt, shellfish and coastal freight; Cooking pot: cooking pot at the landing; Fish and clams: shellfish and fishing off the jetty; Dangerous wildlife: slaughterfish in the creeks behind the village (x3); Lesser treasure: a smuggler's purse hidden under the jetty. <!-- place_give:salaxul/0; place_give:salaxul/1; place_give:salaxul/2; place_give:salaxul/3; place_give:salaxul/4; place_give:salaxul/5 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Sea-drakes patrol the shallows, pirates work the Sea of Mists offshore and the deep creeks behind the village hold slaughterfish. <!-- place_note:salaxul/dangers --> <!-- place_law:salaxul; place_danger:salaxul -->
+
+It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Lilmoth (2.6 km, 30 gold, 2 hours) and Soulrest (2.7 km, 30 gold, 2 hours). Roads run from it to Mir-Xal (track, 730 m north-east) and Old Goldseam (track, 1.0 km north-west). <!-- travel_stop:salaxul/boat; travel_route:lilmoth/salaxul/boat; travel_route:salaxul/soulrest/boat; road_node:place=salaxul -->
+
+It is to be built from Alten Merihall in Black Marsh.esm (a hamlet: 38 buildings, 0 interiors, 14 residents, 0 hostile, about 110 m across). The source reads: "Alten Merihall: a hamlet built in nordic and dunmer style with farm, dock, ship pieces. 14 people live there, 0 hostile. By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Keeba Hollow (village, 203 buildings, 9 interiors). <!-- place_source:salaxul/0; source_place:blackmarsh.cluster.alten-merihall.14.-6; place_source:salaxul/1; place_source:salaxul/2; place_source:salaxul/3 -->
+
 ### Tei-Kur
 
-A village, about 120 m across, sited on riverbank, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a reed-lord council of the delta villages; 9 people live there. It is not built yet. <!-- place:tei-kur -->
+A village, about 120 m across, sited on riverbank, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a reed-lord council of the delta villages; 8 people live there. It is not built yet. <!-- place:tei-kur -->
 
 A village in the farmed land east of Blackrose, within Lilmoth's trade. <!-- place_note:tei-kur/overview --> Part of Lilmoth's trade network and hostile to the Archwardens. <!-- place_note:tei-kur/present --> Tei-Kur's people are Argonian rice farmers who live with their households among the paddies east of Blackrose. <!-- place_note:tei-kur/people --> A delta farming village cleared and rebuilt in the generations after 4E 48. <!-- place_note:tei-kur/history -->
 
@@ -517,6 +517,15 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Hunters from Amalaja will not stay a night. <!-- place_note:tarak-shan/people -->
 - Amalaja's minder leaves a reed offering at the old gate for the defenders whom the Third Legion killed. <!-- place_note:tarak-shan/faith -->
 
+**Amalaja.**
+
+- A rice-swap dispute, a lost boat or a message for Lilmoth's merchant council. <!-- place_note:amalaja/hooks -->
+- Amalaja's minder looks east, and eggs go with the salt-and-rice boats toward the delta trees, and drowned fishermen are given back to the sea at the point. <!-- place_note:amalaja/faith -->
+
+**Ka-Asei.**
+
+- A stolen boat, a hidden cargo under the platforms or a fisher's feud with Amalaja. <!-- place_note:ka-asei/hooks -->
+
 **Lujei.**
 
 - A missing ferryman, a toll quarrel with the island core, a night crossing with a passenger's sealed chest. <!-- place_note:lujei/hooks -->
@@ -531,15 +540,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A smuggler's boat lands by night on the Salaxul beach. <!-- place_note:salaxul/hooks -->
 - A shipment of salt has gone missing on its way to the jetty. <!-- place_note:salaxul/hooks -->
 - Salaxul began as a Third Era timber landing and kept its trade as a coastal boat stop after the mines burned. <!-- place_note:salaxul/history -->
-
-**Amalaja.**
-
-- A rice-swap dispute, a lost boat or a message for Lilmoth's merchant council. <!-- place_note:amalaja/hooks -->
-- Amalaja's minder looks east, and eggs go with the salt-and-rice boats toward the delta trees, and drowned fishermen are given back to the sea at the point. <!-- place_note:amalaja/faith -->
-
-**Ka-Asei.**
-
-- A stolen boat, a hidden cargo under the platforms or a fisher's feud with Amalaja. <!-- place_note:ka-asei/hooks -->
 
 **Tei-Kur.**
 

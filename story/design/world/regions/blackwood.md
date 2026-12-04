@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: boulder (14%), bald cypress (11%),
 
 Lukiul, Naka-Desh and Hutan-Tzel, with Nibenese-descended families. <!-- region_note:blackwood/people -->
 
-The places here belong to The Hutan-Tzel (2 places, about 12 people) and The Gideon Frontier (1 place, about 8 people); 4 places carry no culture in the data. <!-- place:region=blackwood -->
+The places here belong to The Hutan-Tzel (2 places, about 8 people) and The Gideon Frontier (1 place, about 8 people); 4 places carry no culture in the data. <!-- place:region=blackwood -->
 
 ## Its history, faith, trade and the present
 
@@ -58,7 +58,7 @@ It is to be built from Dres village in Black Marsh North.esp (a village: 14 buil
 
 ### Hutan-Aru
 
-An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 6 people live there. It is not built yet. <!-- place:outpost-m15-m73 -->
+An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 4 people live there. It is not built yet. <!-- place:outpost-m15-m73 -->
 
 Hutan-Aru is a Hutan-Tzel palisade on a river branch in the far west. The spine sets the Hutan-Tzel as river-folk of Blackwood who hold the crossings, and this palisade on the branch is one of their posts; the name is in their style. <!-- place_note:outpost-m15-m73/overview --> A palisade of dark posts surrounds a few hide tents, with a totem carved in runes standing inside. <!-- place_note:outpost-m15-m73/present --> Hutan-Tzel guards live at the outpost under a local naheesh, an elder of the tribe. <!-- place_note:outpost-m15-m73/people --> The Hutan-Tzel hold a chain of river outposts in the far west and have held them for generations; Hutan-Aru is one link. <!-- place_note:outpost-m15-m73/history -->
 
@@ -76,7 +76,7 @@ It is to be built from Military Camp Falkreath Imperial in Skyrim.esm (a camp mi
 
 ### Hutan-Veel
 
-An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 6 people live there. It is not built yet. <!-- place:outpost-m21-m74 -->
+An outpost, about 80 m across, sited on riverbank, of The Hutan-Tzel. In 4E 201 it is inhabited, held by The Hutan-Tzel under an elder styled naheesh; 4 people live there. It is not built yet. <!-- place:outpost-m21-m74 -->
 
 Hutan-Veel is the Hutan-Tzel post closest to the Cyrodiil border, where the tribe deals with Cyrodiilic traders at its gate rather than let them into the marsh. <!-- place_note:outpost-m21-m74/overview --> A palisade of dark posts holds a rune-carved totem on the Cyrodiil border. <!-- place_note:outpost-m21-m74/present --> Hutan-Tzel guards live at the outpost under the elder styled naheesh. <!-- place_note:outpost-m21-m74/people --> Another link in the Hutan-Tzel chain of river outposts, standing on the far-west edge by the Cyrodiil border. <!-- place_note:outpost-m21-m74/history -->
 

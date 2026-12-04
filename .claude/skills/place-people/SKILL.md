@@ -37,6 +37,28 @@ place is in the skill `place-system`.
   quest records, `newworld/story/quests/<line>/*.yaml` (its `ref`, `name`, and the `need` and `room` of its anchor),
   with what the record's stages, cast and lines say of them.
 
+## How many people the place holds
+
+The place's number is its record's population, and that is the number Skyrim puts in a place of its kind (the rule
+table in `tools/places/populations.py`, measured in docs/research/skyrim/people-in-places.md section 2). The quest
+people placed there at the start count in it. Run `python -m tools.places populations <place_id>`: it prints the
+place's count, its people per interior, how many are outdoors by day and the faults against its kind, and lists
+every person in the order they stay. The build's `population` check holds the same three rules: the count within the
+kind's ceiling, at most four people per interior, and no more outdoors by day than the kind allows (at most 3 at a
+small working place or a hostile camp, under half in a settlement). Most people are indoors: give the rest work and
+wander stops inside their own building.
+
+Who stays when there are more drafted people than the number: anyone a quest, a story line, another person's line or
+a place record names; the service givers a player needs (a trader, an innkeeper, a smith, a travel operator, one
+guard for the law); then one person per household. Who goes first: people of no household of their own, second
+guards, a second person of the same trade, then household members with the fewest mentions. Nobody is added to
+reach a number. A person who goes takes their row, bed, routine, talk file, stock rows and promise rows with them.
+
+In a camp whose people attack on sight, build it as Skyrim builds a bandit camp: the guards are Very Aggressive with
+Skyrim's aggro radius (warn at 2048, warn and attack at 1024, attack at 512) so they challenge a stranger at range;
+anyone there who does not fight (a caged prisoner, a paid hand) is Unaggressive and Cowardly, helps nobody, reports
+no crime and flees when a fight starts, and lives in the camp's building.
+
 ## The story's people come first
 
 A person a quest record places at the place is that place's person in that role: one person, never two. Before

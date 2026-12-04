@@ -316,6 +316,11 @@ def check_internal(ctx, R: Report, only=None):
                 R.add("internal", "a dead place with people", pid, f"status {p['status']} but population {pop}", ev)
             if pop == 0 and p.get("status") == "inhabited":
                 R.add("internal", "an inhabited place with nobody", pid, "status inhabited, population 0", ev)
+        from tools.places import populations as PP
+        sk = PP.record_fault(dict(p, rule=PP.rule_for(p.get("place_kind_id"), t["id"] if t else None, disp)))
+        if sk:
+            R.add("internal", "population over Skyrim's ceiling for its kind", pid, sk,
+                  f"{ev}; tools/places/populations.py RULES")
         if disp == "friendly" and p.get("place_kind_id") in LIVED_IN:
             bad = [g for g in G if g["give_kind_id"] in ("combat-boss", "combat-foes")]
             for g in bad:
@@ -777,7 +782,19 @@ def check_drafts(ctx, R: Report, only=None):
             R.add("draft", cause, pid, detail, f"{rel}; {ev}" if ev else rel)
         pop = p.get("population") or 0
         n = d["people"]
-        if n < pop or n > max(pop * 1.5, pop + 4):
+        from tools.places import populations as PP
+        pm = PP.measure(pid, PP.records().get(pid, {}))
+        if (o := PP.owed(pm)):
+            R.owe("draft", "the place's people are owed a cut to Skyrim's range for its kind", pid, o,
+                  f"newworld/places/{pid}/people.jsonl; tools/places/populations.py OWED")
+        for f in PP.place_faults(pm):
+            R.add("draft", "the place's people are over Skyrim's range for its kind", pid, f,
+                  f"newworld/places/{pid}/people.jsonl; tools/places/populations.py RULES")
+        if n > max(pop * 1.5, pop + 4):
+            # the record was cut to its kind's Skyrim range first: the place's agent owes the cut on its people
+            R.owe("draft", "the draft's people are over the population: cut them by docs/research/skyrim/populations/",
+                  pid, f"{n} people drafted, population {pop}", f"newworld/places/{pid}/people.jsonl; {ctx['place_ev'][pid]}")
+        elif n < pop:
             R.add("draft", "the draft's people differ from the population", pid, f"{n} people drafted, population {pop}",
                   f"newworld/places/{pid}/people.jsonl; {ctx['place_ev'][pid]}")
         ck = d["check"]
