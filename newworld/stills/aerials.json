@@ -1,9 +1,44 @@
 {
+ "helstrom": {
+  "fault": "large flat cream-coloured patches with stepped edges cover parts of the ground, about a quarter of the town.",
+  "from": "sw",
+  "made": "2026-12-04T14:09:05Z",
+  "read": "reader, cold, 2026-12-04: steep aerial of the whole settlement, huts, paths, bridge and rivers; layout reads clearly; only objection: large flat cream patches on the ground (seen from every side in five views).",
+  "sha256": "f809c39488b3cb6fcd21063b9e248ef7d459dfea9ed8b8d288faa2305a50db52"
+ },
  "jal-veesa": {
   "from": "se",
   "made": "2026-12-04T13:23:42Z",
   "read": "reader, cold, 2026-12-04: two clusters of stilted huts with boardwalks on rocky mounds and three plank cabins; whole settlement as main subject; dim but readable; nothing floats or is cut off. USE.",
   "sha256": "653914db5dc3405747077b73a7736f6e43f45116f57f73811bf40b8d94e9ae15"
+ },
+ "outpost-m11-m63": {
+  "fault": "flat pink and purple cloth squares lie on the ground by the platform.",
+  "from": "nw",
+  "made": "2026-12-04T14:02:53Z",
+  "read": "reader, cold, 2026-12-04: angled view of the raised bamboo platform on stilts with river and jetty; whole, main subject, readable; no breakage. USE.",
+  "sha256": "16360e72d13badfb0b9de665b42aa630491e0fd7def5bf97d64c33d46896cd3d"
+ },
+ "outpost-m13-m65": {
+  "fault": "the ship's stern and the rocks beside it look as if they sit above the water.",
+  "from": "se",
+  "made": "2026-12-04T14:02:53Z",
+  "read": "reader, cold, 2026-12-04: steep view of a camp on a river bend, ship at a small pier, tents, fire pits, hut; whole, light good. USE.",
+  "sha256": "45e8ffc7fcba4d8ba56b6e850f0516d66068987c41054d5b56531271187d4bab"
+ },
+ "outpost-m6-m66": {
+  "fault": "a boat at the shore stands upright and may float above the water.",
+  "from": "ne",
+  "made": "2026-12-04T14:02:53Z",
+  "read": "reader, cold, 2026-12-04: angled view of three platforms, boardwalk, two boats; whole, readable, good depth. USE.",
+  "sha256": "abf1ba3168bd9a8c20e4e4210a9f8e756e438b2853816edd9ec7d3d8647f9c24"
+ },
+ "proving-ground": {
+  "fault": "a flat glowing orange disc lies on the ground under the tree beside the hall.",
+  "from": "sw",
+  "made": "2026-12-04T14:09:05Z",
+  "read": "reader, cold, 2026-12-04: the hall (a clay dome with glowing windows), banner posts and tree, whole and central, readable; objection only that it is one building, which is what this landmark is; the closest of four tries.",
+  "sha256": "8b55b0c951b9fa57b263a082e16caef2b1c55d5903afbea44f5e11b0eb4bb85a"
  },
  "tribal-camp-m2-m68": {
   "from": "nw",

@@ -3,7 +3,7 @@ game, and one view of the whole place from the air.
 
     python3 -m tools.newworld.stills build --out DIR      # pick, resize to web size, write DIR/<place>/*.jpg and DIR/manifest.json
     python3 -m tools.newworld.stills picks                # what would be picked, as JSON (no images)
-    python3 -m tools.newworld.stills aerial PLACE [--from se|sw|ne|nw|...] [--trees]   # a candidate view from the air (studio)
+    python3 -m tools.newworld.stills aerial PLACE [--from se|sw|ne|nw|...] [--trees] [--high] [--distance k]   # a candidate view from the air (studio)
     python3 -m tools.newworld.stills approve PLACE --note "what the reader said"   # the candidate, read cold, is used
 
 What is picked (only stills somebody judged; never one nobody read):
@@ -209,7 +209,8 @@ def build(out: Path, root: Path = ROOT, stills: Path = STILLS, aerial_dir: Path 
                                "caption": f"{title} from the air, seen from the {WORDS.get(a.get('from'), a.get('from'))} "
                                           f"in the studio's drawing of the place as committed on {day(a['made'])}. "
                                           "The studio draws the ground and buildings; the game's own light and "
-                                          "weather are not in it."}
+                                          "weather are not in it." + (f" It also shows a fault still to fix: {a['fault']}"
+                                                                      if a.get("fault") else "")}
         for role, xs in pick(p, root, stills, spans).items():
             for x in xs:
                 rel = f"{p}/{x['still']}.jpg"
@@ -230,13 +231,15 @@ WORDS = {"n": "north", "s": "south", "e": "east", "w": "west", "ne": "north-east
 
 # ---- the view from the air ---------------------------------------------------------------------------------------
 
-def aerial(place: str, side: str = "se", trees: bool = False, root: Path = ROOT, aerial_dir: Path = AERIAL_DIR) -> Path:
+def aerial(place: str, side: str = "se", trees: bool = False, high: bool = False, distance: float = 1.0,
+           root: Path = ROOT, aerial_dir: Path = AERIAL_DIR) -> Path:
     """Render the studio's oblique overview, cut to its oblique panel without the commit stamp, as a candidate: the
     tree crowns over the place cut away (the canopy cut), unless `trees` keeps them where the cut slices a building."""
     from PIL import Image
     py = str(VENV) if VENV.exists() else sys.executable
     r = subprocess.run([py, "-m", "tools.places", "look", place, "overview", "--plain", "--from", side,
-                        *([] if trees else ["--no-canopy"])],
+                        *([] if trees else ["--no-canopy"]), *(["--high"] if high else []),
+                        *(["--distance", str(distance)] if distance != 1 else [])],
                        cwd=root, capture_output=True, text=True)
     m = re.search(r'"png":\s*"([^"]+)"', r.stdout)
     if not m:
@@ -247,11 +250,11 @@ def aerial(place: str, side: str = "se", trees: bool = False, root: Path = ROOT,
     aerial_dir.mkdir(parents=True, exist_ok=True)
     dst = aerial_dir / f"{place}.candidate.jpg"
     im.save(dst, "JPEG", quality=90)
-    (aerial_dir / f"{place}.candidate.json").write_text(json.dumps({"from": side, "trees": trees, "png": str(png)}))
+    (aerial_dir / f"{place}.candidate.json").write_text(json.dumps({"from": side, "trees": trees, "high": high, "distance": distance, "png": str(png)}))
     return dst
 
 
-def approve(place: str, note: str, root: Path = ROOT, aerial_dir: Path = AERIAL_DIR) -> dict:
+def approve(place: str, note: str, root: Path = ROOT, aerial_dir: Path = AERIAL_DIR, fault: str | None = None) -> dict:
     """The candidate, read cold by a reader, becomes the place's view from the air; recorded with its sha256."""
     cand, meta = aerial_dir / f"{place}.candidate.jpg", aerial_dir / f"{place}.candidate.json"
     if not cand.exists() or not note:
@@ -262,7 +265,7 @@ def approve(place: str, note: str, root: Path = ROOT, aerial_dir: Path = AERIAL_
     meta.unlink(missing_ok=True)
     rec = aerials(root)
     rec[place] = {"sha256": _sha(dst), "from": side, "made": datetime.datetime.now(datetime.timezone.utc).strftime(
-        "%Y-%m-%dT%H:%M:%SZ"), "read": note}
+        "%Y-%m-%dT%H:%M:%SZ"), "read": note, **({"fault": fault} if fault else {})}
     p = root / AERIALS
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(rec, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
@@ -279,9 +282,12 @@ def main(argv=None) -> int:
     a.add_argument("place")
     a.add_argument("--from", dest="side", default="se")
     a.add_argument("--trees", action="store_true", help="keep the tree crowns (no canopy cut)")
+    a.add_argument("--high", action="store_true", help="steeper, from higher (60 degrees, not 32)")
+    a.add_argument("--distance", type=float, default=1.0, help="stand this many times as far back")
     v = sub.add_parser("approve")
     v.add_argument("place")
     v.add_argument("--note", required=True)
+    v.add_argument("--fault", help="a real fault of the place the view shows, said in its caption")
     o = ap.parse_args(argv)
     if o.cmd == "build":
         try:
@@ -296,9 +302,9 @@ def main(argv=None) -> int:
     elif o.cmd == "picks":
         print(json.dumps({p: pick(p) for p in places()}, indent=1, ensure_ascii=False))
     elif o.cmd == "aerial":
-        print(aerial(o.place, o.side, o.trees))
+        print(aerial(o.place, o.side, o.trees, o.high, o.distance))
     else:
-        print(json.dumps(approve(o.place, o.note)))
+        print(json.dumps(approve(o.place, o.note, fault=o.fault)))
     return 0
 
 

@@ -558,7 +558,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         keep_c = [c for c, ps in cl.items() if not c.startswith("w") and c != "outside"] or list(cl)
         allp = [p for c in keep_c for p in cl[c]]
         th = sc._of(place, "place", allp)
-        c1 = geom.frame(th["lo"], th["hi"], side, "oblique", w, h, ground_z=sc.ground_under(th["lo"], th["hi"]), fill=0.95)
+        c1 = geom.frame(th["lo"], th["hi"], side, "high" if o.get("high") else "oblique", w, h,   # --high, --distance k: steeper, k times as far
+                        ground_z=sc.ground_under(th["lo"], th["hi"]), fill=0.95 / float(o.get("distance") or 1))
         c2 = geom.frame(th["lo"], th["hi"], "s", "top", w, h, fill=0.95)
         if o.get("no-canopy"):   # the crowns over the place's ground cut away, as every view does when asked
             c1, c2 = past_trees(c1, th), past_trees(c2, th)
