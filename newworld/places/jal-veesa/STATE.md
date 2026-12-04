@@ -33,11 +33,13 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   embers LOOK111 on the flame; brazier 5V57 with flame and light +20 x; pot CAK78 off the seat; a cook stand
   (King of the Murkmire 1AD604) with its light; SeekhatEldersHut "light" directional [40,36,30] fade 0.2 (the
   studio draws no cell light, judged by numbers only). Build check 19/19 green.
-- Last checks: fast phase one fault, SIGNELDERSBANNER's cloth crosses a deck piece at its swing; waits for the
-  rehang.
-- Next: after Reed-Sill's skinned-banner fix (027713940) is on origin/main, `signhang rehang` on banner rows with
-  rot x about 0.47, judged by the rule; land on the lead's word; republish the Atlas just before each landing.
-- For the lead: out/newworld/map is shared across trees and every build rehashes all pages, so Atlas publishes
-  race; a pink land patch west of the north landing walk predates this work.
+- Banners rehung (signhang rehang, skinned: plumb, no swing): market banner at its rod, 11 clear of its post. The
+  elders' rod sat inside the thatch, so a plumb cloth crossed the roof: rod and ties moved under the eave's lip
+  (y 173481, z 1268), set moved 90 west off the window onto plain wall, banner 0.7 so it clears the porch deck
+  (25 clear). Draft check fast phase PASS.
+- The "pink land patch" west of the north landing walk is no texture: it is the studio's stand-in box for the
+  warden's CrossedArmsIdleMarker LOOK107PLACE (-85450, 174600); the game draws nothing there.
+- Next: land on the lead's word; drop the branch's Atlas commit if main moved, rebuild, republish, mark, land.
+- For the lead: out/newworld/map is shared across trees and every build rehashes all pages, so Atlas publishes race.
 - Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
   a ramp, not a flight, where a walk's end stands 70 over the ground (no Murkmire flight that short walks).

@@ -1,0 +1,90 @@
+{
+ "save_id": "agent-20261204T055145",
+ "place_id": "jal-veesa",
+ "name": "banners hung plumb (each model's own lean taken out) and clear of the post each hangs by through its whole swing (signhang rehang)",
+ "at": "2026-12-04T05:51:45Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSBANNER",
+   "before": {
+    "pos": [
+     -83730.0,
+     173376.12,
+     1349.24
+    ],
+    "rot": [
+     5.81195,
+     0.0,
+     4.71239
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83730.0,
+     173484.16,
+     1347.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T05:51:45Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETBANNER",
+   "before": {
+    "pos": [
+     -84358.89,
+     169042.73,
+     528.59
+    ],
+    "rot": [
+     6.09458,
+     0.43447,
+     5.85747
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84358.87,
+     169042.74,
+     527.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89922
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T05:51:45Z"
+  }
+ ]
+}

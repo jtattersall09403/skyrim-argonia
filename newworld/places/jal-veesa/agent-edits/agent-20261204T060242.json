@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261204T060242",
+ "place_id": "jal-veesa",
+ "name": "the elders' hide banner at 0.7 so its cloth hangs clear of the porch deck under the eave",
+ "at": "2026-12-04T06:02:42Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83730.0,
+     173484.16,
+     1265.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.75,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83730.0,
+     173484.16,
+     1265.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T06:02:42Z"
+  }
+ ]
+}
