@@ -1062,3 +1062,22 @@ def test_a_flight_too_steep_for_the_walking_mesh_is_never_laid():
     steep = {"us": [-54, 58], "zs": [46, -63]}          # MurkmirePlatformStairs01: 109 up over 112
     walked = {"us": [249, -439], "zs": [514, 98]}        # MurkmireWalkwayStairs01: 416 up over 688
     assert hands.flight_slope(steep) > hands.FLIGHT_WALKED >= hands.flight_slope(walked)
+
+
+def test_a_lantern_swapped_for_another_kind_carries_the_new_kinds_light_on_the_old_lights_row():
+    """A candle lantern swapped for a paper lantern: the candle lantern's light row keeps its id and becomes the
+    paper lantern's own light, at its measured offset and seat (a street lamp's light left under a paper lantern lit
+    the sand under the table as a hot streak at midday)."""
+    from types import SimpleNamespace
+    from tools.places.look.verbs import relit
+    old = {"id": "p.L", "base": "Skyrim.esm:0B735D", "pos": [0.0, 0.0, 94.0],
+           "seat": {"mode": "on", "on": "p.LANTERN", "dz": -3.7}, "why": "the light Skyrim.esm:02D847 carries"}
+    lit = {"id": "p.LANTERNSWAPL", "base": "Dragonborn.esm:0336E8", "pos": [1.1, -4.9, 115.1],
+           "seat": {"mode": "on", "on": "p.LANTERN", "dz": 17.1}, "why": "the light X carries where the game places it"}
+    sc = SimpleNamespace(space="exterior")
+    ops = relit(sc, [old], lit)
+    assert len(ops) == 1 and ops[0]["id"] == "p.L" and ops[0]["op"] == "ref.move"
+    assert ops[0]["after"]["base"] == "Dragonborn.esm:0336E8" and ops[0]["after"]["pos"] == [1.1, -4.9, 115.1]
+    assert ops[0]["after"]["seat"]["dz"] == 17.1 and ops[0]["before"]["base"] == "Skyrim.esm:0B735D"
+    assert relit(sc, [dict(old, base=lit["base"], pos=lit["pos"])], lit) == []
+    assert relit(sc, [], lit) == []

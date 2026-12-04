@@ -1676,9 +1676,12 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
         from tools.places.light_pairs import light_row   # a lantern swapped in carries its light as the game places it
         lit = light_row(nr, f"{sc.place_id}.{re.sub(r'[^A-Za-z0-9]', '', nr['id'].split('.')[-1])}SWAPL", sc.space == "exterior")
         kept = [p for p in sc.pieces if p.get("kind") == "light" and math.dist(
-            (p["m"][0][3], p["m"][1][3], p["m"][2][3]), r["pos"]) <= 64]   # the old fixture's own light stays lit
+            (p["m"][0][3], p["m"][1][3], p["m"][2][3]), r["pos"]) <= 64]   # the old fixture's own light
         if lit and not kept:
             ops.append({"op": "ref.add", "space": sc.space, "call": "fault", "ref": lit})
+        elif lit:
+            own = {q["id"]: q for q in (sc.files["spaces"]["exterior"]["refs"] if sc.space == "exterior" else sc.refs.values())}
+            ops += relit(sc, [own[p["id"]] for p in kept if p.get("id") in own], lit)
         from tools.places import swap as swap_tool
         mo = swap_tool.markers((sc.piece(r) or {}).get("model")) if r.get("kind") == "furniture" else None
         mn = swap_tool.markers((sc.piece(nr) or {}).get("model")) if r.get("kind") == "furniture" else None
@@ -1689,6 +1692,21 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
     if ops:
         ops[0]["_swaps"] = report[:12]
     return ops
+
+
+def relit(sc, kept: list[dict], lit: dict) -> list[dict]:
+    """The old fixture's light, kept by its id, made the light the new fixture carries: its base, offset and seat as
+    the game places that fixture's light (a street lamp's light left under a paper lantern lights the ground below it
+    as a hot streak by day). The first kept light takes it; one already the new pair's light is left alone."""
+    keys = ("base", "pos", "seat", "why")
+    for q in kept[:1]:
+        if q.get("base") == lit["base"] and q.get("pos") == lit["pos"]:
+            return []
+        after = dict(base=lit["base"], pos=list(lit["pos"]), seat=copy.deepcopy(lit.get("seat")),
+                     why=lit["why"])
+        return [{"op": "ref.move", "space": sc.space, "id": q["id"], "call": "fault",
+                 "before": {k: copy.deepcopy(q.get(k)) for k in keys}, "after": after}]
+    return []
 
 
 def next_n(sc, sess, suffix: str) -> int:
