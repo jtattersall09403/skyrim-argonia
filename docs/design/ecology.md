@@ -223,6 +223,8 @@ Four rules hold the country to that:
   comes from the lore rows of some region, and a region's own row of a kind wins.
 - **Denser where the player walks.** The walked country, within `WALKED_KM` (2 km) of a built place's held ground,
   takes its class's calm rate times Skyrim's road-to-country ratio (`walked_factor`, 1.73).
+- **No swarm.** Critter spawners stand at `CRITTER_FACTOR` (2.1) times Skyrim's rate for their class. A road cell
+  takes that times Skyrim's road-to-country critter ratio (`road_critter_factor`, 0.72).
 - **Prey kept from predators.** A hostile kind keeps `PREY_GAP_M` (30 m) from the calm animals of its own cell and of
   the cells beside it, so no prey is dead before the player arrives. Skyrim keeps 8.7% of its calm creatures within
   30 m of a hostile one.
@@ -232,7 +234,9 @@ The ecology check fails in four cases:
 - when the share of calm animals within 30 m of a hostile one is over 8.7% (`prey_faults`);
 - when the road or country cells hold fewer critter spawners a cell than Skyrim's;
 - when their median of calm animals within 80 m is under Skyrim's;
-- when their median of calm life (animals and spawners) within 80 m is under Skyrim's (`country_faults`).
+- when their median of calm life (animals and spawners) within 80 m is under Skyrim's;
+- when their critter spawners a cell are over three times Skyrim's, or their upper quartile of calm life within 80 m
+  is over twice Skyrim's: a swarm (`country_faults`).
 
 The in-game proof is `python3 -m tools.newworld.ecology.country proof`, run with the bench loaded. It reads six road
 spots and six country spots (`proof_spots.json`, written by `country spots` from the build). Each spot fails under one

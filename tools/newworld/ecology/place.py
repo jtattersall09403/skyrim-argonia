@@ -93,6 +93,10 @@ FRESH = ("pond", "lake", "river", "stream", "green-marsh", "blackwater-swamp")
 SALT = ("ocean", "bay", "shallow-coast")
 BRACKISH = ("estuary", "bay", "shallow-coast")
 MARSH = ("reed_marsh", "cypress_swamp", "swamp_hummock", "drowned_forest", "mangrove_fringe")
+CRITTER_FACTOR = 2.1     # critter spawners at this times Skyrim's per class: the walked country then holds at least Skyrim's
+                         # country count (0.36 a cell) and no more than three times its road count (0.78); King of the
+                         # Murkmire's 9.1 is a hand-dressed town's, a swarm across a province
+ROAD_CELL_M = 8.0        # a cell with a road this near a sample is a road cell (country.ROAD_M)
 WALKED_KM = 2.0          # the country round a built place a player walks (calm animals at Skyrim's walked density)
 MARSH_SHORE = 0.3        # a cell over this share marsh ground is classed shore
 ROCK = ("rocky_outcrop", "cliff_face", "upland_scrub")
@@ -171,8 +175,8 @@ def critter_rows(bind: dict) -> dict:
 
 def critter_rates(bind: dict, meas: dict) -> dict:
     """function -> class -> critter spawners per cell: Skyrim's refs per 100 cells of the function's bases, summed, times
-    how many times denser the modder of this world's ground (King of the Murkmire) places them than Skyrim does."""
-    bases, factor = meas["critters"]["bases"], meas["critters"]["black_marsh"]["factor"]
+    CRITTER_FACTOR (Black Marsh's swarming small life, held between Skyrim's country floor and three times its count)."""
+    bases, factor = meas["critters"]["bases"], CRITTER_FACTOR
     res: dict = {}
     for fn, names in bind["critter_functions"].items():
         rate: Counter = Counter()
@@ -225,6 +229,15 @@ def walked_cells(by_place: dict) -> set:
     return out
 
 
+@functools.cache
+def road_critter_factor() -> float:
+    """How much sparser Skyrim places critter spawners in the cells its roads cross than in its country, measured
+    (skyrim_country.json): a road cell's critter rates are taken down by it."""
+    c = json.loads((SRC / "skyrim_country.json").read_text())["critters"]
+    return c["road"]["mean"] / c["country"]["mean"]
+
+
+@functools.cache
 def walked_factor() -> float:
     """How much denser Skyrim places its calm animals where the player walks (cells a road crosses) than in its open
     country, measured (skyrim_country.json): the walked country round a built place takes its class's rate times this."""
@@ -615,8 +628,9 @@ def critters(cv: Cellview, cl: str, rows: list, rates: dict, bind: dict, rng, wa
     lore kinds of that function whose ground the cell holds (signature rows twice as likely), on that ground. The
     base carries its hours (a night kind binds a night-only spawner); a swarm has none. No band thins them."""
     out: list[dict] = []
+    road_k = road_critter_factor() if float(cv.road.min()) < ROAD_CELL_M else 1.0
     for fn, by_cls in rates.items():
-        rate = by_cls.get(cl, 0.0)
+        rate = by_cls.get(cl, 0.0) * road_k
         cand = [r for r in rows if bind["critter_kinds"][r["kind"]]["function"] == fn and cv.mask(r).any()]
         if not rate or not cand:
             continue

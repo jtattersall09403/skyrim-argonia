@@ -40,9 +40,9 @@ def test_a_time_bound_row_never_takes_a_spawner_of_the_other_time():
                 assert b["time"] in (r["time"], "none"), (f.stem, r["kind"])
 
 
-def test_rates_are_skyrims_times_the_modders_factor():
+def test_rates_are_skyrims_times_the_critter_factor():
     rates = place.critter_rates(BIND, MEAS)
-    f = MEAS["critters"]["black_marsh"]["factor"]
+    f = place.CRITTER_FACTOR
     one = sum(MEAS["critters"]["bases"][n]["refs_per_100_cells_by_class"].get("shore", 0) for n in BIND["critter_functions"]["pond"]
               if n in MEAS["critters"]["bases"]) / 100 * f
     assert abs(rates["pond"]["shore"] - one) < 1e-9 and rates["pond"]["shore"] > rates["pond"].get("forest", 0)
@@ -51,6 +51,7 @@ def test_rates_are_skyrims_times_the_modders_factor():
 class FakeCell:
     def __init__(self, ground):
         self.ground = ground
+        self.road = np.full((33, 33), 1000.0)    # no road near
 
     def mask(self, row):
         return np.ones((32, 32), bool) if row["habitat"] == self.ground else np.zeros((32, 32), bool)

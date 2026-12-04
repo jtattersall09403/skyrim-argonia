@@ -39,6 +39,8 @@ ROAD_M = 8.0        # a cell holding landcover within this of a road is a road c
 ROAD_KM = 6.0
 COUNTRY_KM = 2.0
 COUNTRY_N = 300
+CRITTER_CEILING = 3.0   # critter spawners a cell at most this times Skyrim's
+LIFE_CEILING = 2.0      # calm life within SPOT_M: our upper quartile at most this times Skyrim's
 SPOT_M = 80.0       # the in-game proof's reading range (tools.ingame.wildlife --range)
 ROAD_TEX = re.compile(r"road|path|cobble", re.I)   # Skyrim paints its roads LDirtPath01, LDirtSnowPath01, LSnowCobble01
 
@@ -237,7 +239,8 @@ def spots(plugin: Path = PLUGIN, places: Path = PLACES, n: int = 6) -> list[dict
 def country_faults(plugin: Path = PLUGIN, places: Path = PLACES) -> list[str]:
     """The walked country round the built places against Skyrim: its critter spawners a cell no fewer on average, and
     its calm animals, and its calm life (animals and critter spawners), within SPOT_M of a cell no fewer at the median,
-    on the roads and in the country."""
+    on the roads and in the country; and no swarm: spawners a cell at most CRITTER_CEILING times Skyrim's, the upper
+    quartile of calm life within SPOT_M at most LIFE_CEILING times Skyrim's."""
     if not arrivals(places) or not (plugin / "ecology" / "actors.json").exists():
         return []
     sky, o = json.loads(SKYRIM_OUT.read_text()), ours(plugin, places)
@@ -248,6 +251,12 @@ def country_faults(plugin: Path = PLUGIN, places: Path = PLACES) -> list[str]:
         if o["critters"][k]["mean"] < sky["critters"][k]["mean"]:
             out.append(f"{k} cells round the built places hold {o['critters'][k]['mean']} critter spawners a cell, "
                        f"under Skyrim's {sky['critters'][k]['mean']}")
+        if o["critters"][k]["mean"] > CRITTER_CEILING * sky["critters"][k]["mean"]:
+            out.append(f"{k} cells round the built places hold {o['critters'][k]['mean']} critter spawners a cell, "
+                       f"over {CRITTER_CEILING} times Skyrim's {sky['critters'][k]['mean']}: a swarm")
+        if o["life_within_spot"][k]["q3"] > LIFE_CEILING * sky["life_within_spot"][k]["q3"]:
+            out.append(f"{k} cells round the built places: upper quartile {o['life_within_spot'][k]['q3']:g} of life within "
+                       f"{SPOT_M:.0f} m, over {LIFE_CEILING} times Skyrim's {sky['life_within_spot'][k]['q3']:g}: a swarm")
         for m in ("benign_within_spot", "life_within_spot"):
             if o[m][k]["median"] < sky[m][k]["median"]:
                 out.append(f"{k} cells round the built places: median {o[m][k]['median']:g} of {m.split('_')[0]} within "
