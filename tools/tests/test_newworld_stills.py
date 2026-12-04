@@ -22,7 +22,7 @@ def setup(tmp: Path):
     (root / "newworld/places/tp").mkdir(parents=True)
     sd.mkdir()
     for k in range(1, 8):
-        still(sd, f"10{k}-s", f"2026-12-0{k}T10:00:00Z")
+        still(sd, f"10{k}-s", f"2026-12-0{k}T10:00:00Z", pos=(k * 5000.0, 2.0, 3.0))
     rows = [
         row("F001", "open", 101, "101-s", [{"state": "open", "still": 101}]),
         row("F002", "open", 102, "102-s", [{"state": "open", "still": 102}]),
@@ -83,7 +83,7 @@ def test_manifest_has_captions_and_spots_not_bytes(tmp_path, monkeypatch):
     assert e["place"] == "tp" and e["aerial"] is None   # no approved view from the air
     x = e["bad"][0]
     assert x["w"] == 1280 and x["h"] == 640 and x["bytes"] < 200_000 and x["kind"] == "in game"
-    assert x["pos"] == [1.0, 2.0, 3.0] and x["heading"] == 90.0 and x["outside"]
+    assert x["pos"] == [30000.0, 2.0, 3.0] and x["heading"] == 90.0 and x["outside"]
     assert x["caption"].startswith("Still to fix, seen again after a fix: It came back.")
     text = (tmp_path / "out" / "manifest.json").read_text()
     assert json.loads(text) == man and "base64" not in text
@@ -113,3 +113,25 @@ def test_aerial_used_only_when_its_hash_is_approved(tmp_path):
     (root / stills.AERIALS).write_text(json.dumps(rec))
     Image.new("RGB", (1920, 1344), (255, 0, 0)).save(air / "tp.jpg")   # a new image nobody read
     assert stills.build(tmp_path / "o2", root, sd, air)["places"][0]["aerial"] is None
+
+
+def test_a_good_still_showing_an_open_fault_is_bad(tmp_path):
+    root, sd = setup(tmp_path)
+    still(sd, "107-s", "2026-12-07T10:00:00Z", pos=(20500.0, 2.0, 3.0), heading=100.0)   # 5 m from 104-s, same way
+    got = stills.pick("tp", root, sd)
+    assert got["good"] == []
+    x = next(x for x in got["bad"] if x["still"] == "107-s")
+    assert x["rows"] == ["F004"] and x["what"] == ["A crate floats"]
+
+
+def test_a_near_still_facing_away_stays_good(tmp_path):
+    root, sd = setup(tmp_path)
+    still(sd, "107-s", "2026-12-07T10:00:00Z", pos=(20500.0, 2.0, 3.0), heading=270.0)
+    assert [x["still"] for x in stills.pick("tp", root, sd)["good"]] == ["107-s"]
+
+
+def test_good_caption_is_short_and_says_fixed():
+    x = {"what": [stills.short("Black banners with white crests: holes showing sky (broken texture), seven unrelated")],
+         "taken": "2026-12-04T12:00:00Z", "state": "seen"}
+    c = stills.caption("P", x, "good")
+    assert c.startswith("Fixed, no longer seen here: black banners with white crests.") and "holes" not in c

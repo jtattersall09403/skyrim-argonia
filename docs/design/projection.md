@@ -107,8 +107,11 @@ stills from the game (side by side on a wide screen when it has both), each with
 
 - Only stills somebody judged. Bad: a walk-ledger row (`newworld/places/<place>/walk-faults.jsonl`) that is open or
   reopened, shown by the still of its last event that has one. Good: a row seen fixed from its spot in the game, on a
-  proven walk (a `walks.jsonl` record with the plugin and tree hashes), shown by the still of that sighting. Up to
-  three of each, newest first; a still showing several rows is shown once.
+  proven walk (a `walks.jsonl` record with the plugin and tree hashes), shown by the still of that sighting, and only
+  if no open fault shows in it: an open row that names the same still, or was seen from a stand within 15 m facing
+  within 45 degrees, puts it under still to fix with that row's words. Up to three of each, newest first; a still
+  showing several rows is shown once. A good still's caption is short: "Fixed, no longer seen here:" and the first
+  clause of the fault, in at most fourteen words.
 - The caption is the row's text in plain words (still numbers, tile names and the inspector's tag taken out), whether
   it is still to fix or fixed, the day and "in the game".
 - Every still is from the game; none is from the studio. The view from the air is taken by `tools/ingame/hand.sh

@@ -108,6 +108,26 @@ def _live(row: dict) -> list[dict]:
     return [e for e in row.get("log", []) if not e.get("void")]
 
 
+NEAR = 15 * 70.0      # game units: two stands this close ...
+SAME_WAY = 45.0       # ... facing within this many degrees see the same things
+
+
+def short(text: str, words: int = 14) -> str:
+    """The first clause of a note, at most `words` words, in plain words."""
+    s = re.split(r"[;:]|\s\(|, test\b", plain(text), maxsplit=1)[0].strip(" .,")
+    w = s.split()
+    s = " ".join(w[:words]) + ("..." if len(w) > words else "")
+    return (s[:1].upper() + s[1:]) if s else s
+
+
+def _same_view(a: dict, b: dict) -> bool:
+    if not a.get("pos") or not b.get("pos"):
+        return False
+    d = ((a["pos"][0] - b["pos"][0]) ** 2 + (a["pos"][1] - b["pos"][1]) ** 2) ** 0.5
+    turn = abs(((a.get("heading") or 0) - (b.get("heading") or 0) + 180) % 360 - 180)
+    return d <= NEAR and turn <= SAME_WAY
+
+
 def pick(place: str, root: Path = ROOT, stills: Path = STILLS, spans=None, committed: bool = False) -> dict:
     """{good: [...], bad: [...]} for one place, newest first, each with its rows, still, caption facts and spot."""
     spans = proven(root, committed) if spans is None else spans
@@ -122,7 +142,7 @@ def pick(place: str, root: Path = ROOT, stills: Path = STILLS, spans=None, commi
             if n is None or not any(a <= n <= b for a, b in spans):
                 continue
             name = ev.get("name") or r["name"]
-            into, what = good, plain(r["what"])
+            into, what = good, short(r["what"])
         elif state in ("open", "reopened"):
             ev = next((e for e in reversed(live) if e.get("still") is not None), None)
             name = (ev or {}).get("name") or r["name"]
@@ -135,6 +155,25 @@ def pick(place: str, root: Path = ROOT, stills: Path = STILLS, spans=None, commi
         got = into.setdefault(name, {"still": name, "rows": [], "what": [], "state": state, **sp})
         got["rows"].append(r["id"])
         got["what"].append(what)
+    # a still is good only if no open fault shows in it: no open row names it, or stands within NEAR facing the same way
+    open_rows = []
+    for r in rows:
+        live = _live(r)
+        if (live[-1]["state"] if live else "open") in ("open", "reopened"):
+            for e in live:
+                n = e.get("name") or (r["name"] if e.get("still") == r.get("still") else None)
+                sp = spot(n, stills) if n else None
+                if sp:
+                    open_rows.append((r, n, sp))
+    for name, g in list(good.items()):
+        hit = [(r, n) for r, n, sp in open_rows if n == name or _same_view(sp, g)]
+        if hit:
+            del good[name]
+            b = bad.setdefault(name, {**g, "rows": [], "what": [], "state": "open"})
+            for r, _ in hit:
+                if r["id"] not in b["rows"]:
+                    b["rows"].append(r["id"])
+                    b["what"].append(plain(r["what"]))
     order = lambda d: sorted(d.values(), key=lambda x: (x["taken"], x["still"]), reverse=True)[:PER]
     return {"good": order(good), "bad": order(bad)}
 
@@ -188,7 +227,9 @@ def day(iso: str) -> str:
 
 def caption(title: str, x: dict, role: str) -> str:
     what = "; ".join(dict.fromkeys(x["what"]))
-    head = "Fixed, and seen fixed in the game" if role == "good" else (
+    if role == "good":
+        return f"Fixed, no longer seen here: {what[:1].lower() + what[1:].rstrip('.')}. In the game, {day(x['taken'])}."
+    head = (
         "Still to fix, seen again after a fix" if x["state"] == "reopened" else "Still to fix")
     return f"{head}: {what.rstrip('.')}. In the game, {day(x['taken'])}."
 
