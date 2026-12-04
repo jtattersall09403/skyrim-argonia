@@ -35,8 +35,9 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   4W48AB's west posts (54-112 over the slope) taken by a mud bank levelled at 630. Draft check PASS, 20/20 green.
 - #118 item 15 (owner: routines in step, in and out of bed): the bench's night stood people still on FF packages,
   but the scenes cause is disproved (no scene quest is built) and a bench plugin holds 0 NAVM (job log), so the bench
-  proves no routine. Clean test ~/.argonia/scratch/jalveesa-i15/item15.sh: deployed plugin, clock set once at 17,
-  Wait menu hour by hour, player still 40 m up the north road; hand plugin now reads procedure, scene, AI.
+  proves no routine. Clean test, the driver's last step in the deployed game: `tools/ingame/routines.sh jal-veesa
+  -85560,176100,520` (clock at 17, Wait menu hour by hour). Driver's stills: `faults retakes jal-veesa` (53 stands,
+  rows F025-F029 for #118 items 22, 4, 25, 20, 8; one stand only on doors ATK39 FMXHG MFSTZ WCTG7, F001-F018).
 
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - The "pink land patch" west of the north landing walk is no texture: it is the studio's stand-in box for the
