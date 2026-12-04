@@ -1,6 +1,20 @@
 {"id":"helstrom.1F3K8WG2EYDYVR29XW270NVTKE","src":"King of the Murkmire.esp:B9DC72","removed":true}
 {"id":"helstrom.3F0FK3KN4CT3RXM9WZJKHF1GBA","src":"King of the Murkmire.esp:B9DC5B","removed":true}
 {"id":"helstrom.FPW3NWW2KZFAMKDRP88YNQ40P2","src":"King of the Murkmire.esp:B9DCD3","removed":true}
+{"id":"helstrom.RMB9DD37","src":"King of the Murkmire.esp:B9DD37","removed":true}
+{"id":"helstrom.RMB9DD39","src":"King of the Murkmire.esp:B9DD39","removed":true}
+{"id":"helstrom.RMB9DD3A","src":"King of the Murkmire.esp:B9DD3A","removed":true}
+{"id":"helstrom.RMB9DD52","src":"King of the Murkmire.esp:B9DD52","removed":true}
+{"id":"helstrom.RPHR40001","base":"King of the Murkmire.esp:1655F6","kind":"clutter","pos":[8846.67,-4557.78,6067.6],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a nest of gathered eggs on the gallery's rug, kept warm under the lamp","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR40002","base":"King of the Murkmire.esp:1655F6","kind":"clutter","pos":[8911.08,-4590.78,6068.49],"rot":[0.0,0.0,2.0944],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a second nest of eggs","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR40003","base":"King of the Murkmire.esp:1655EE","kind":"clutter","pos":[8878.28,-4531.72,6068.59],"rot":[0.0,0.0,0.5236],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a red-shelled egg in the nest","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR40004","base":"King of the Murkmire.esp:1655EC","kind":"clutter","pos":[8951.23,-4580.2,6068.59],"rot":[0.0,0.0,3.49066],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a blue-shelled egg in the nest","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR40005","base":"Skyrim.esm:02D847","kind":"clutter","pos":[8800.0,-4600.0,6045.01],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern on the floor by the nests, a tender's watch-light","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR40005L","base":"Skyrim.esm:0B735D","kind":"light","pos":[8802.6,-4599.2,6035.4],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
+{"id":"helstrom.RPHR40006","base":"King of the Murkmire.esp:01AA40","kind":"clutter","pos":[8760.0,-4570.0,6052.0],"rot":[0.0,0.0,1.74533],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the watching tender's stool beside the nests","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR40007","base":"King of the Murkmire.esp:1655F6","kind":"clutter","pos":[8999.35,-4843.16,5833.43],"rot":[0.0,0.0,1.0472],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a nest of eggs by the warm oven below","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR40008","base":"King of the Murkmire.esp:1655F6","kind":"clutter","pos":[9080.0,-4790.0,5836.21],"rot":[0.0,0.0,3.66519],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"another nest warming by the oven","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR40009","base":"King of the Murkmire.esp:1655EE","kind":"clutter","pos":[9040.0,-4860.0,5846.53],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"an egg near hatching, by the oven","tier":"AGENT_INVENTED"}
 {"id":"helstrom.SAHMH2K65Z4ZXQZXQEG73V92GK","src":"King of the Murkmire.esp:B9DD38","removed":true}
 {"id":"helstrom.V2EATNPESVDZ365FYMV919JDBY","src":"King of the Murkmire.esp:B9DCBC","removed":true}
 {"id":"helstrom.WA4SXGT5M73DP0NSRFBQ6Q7J3A","edid":null,"base":"King of the Murkmire.esp:089921","kind":"door","pos":[8901.153,-4432.6855,6065.1313],"rot":[0,0,0.20000266],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:B9DC12","door":{"to_space":"exterior","to_ref":"helstrom.WWK4GDJY7NYS7DR716CP2GD2S4","to_pos":[-75859.7,76862.5,164.37],"to_rot":[0.0,0.0,4.46559],"flags":"0"},"seat":{"mode":"free"}}

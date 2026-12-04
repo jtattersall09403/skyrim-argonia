@@ -32,8 +32,12 @@
   settle: a basket bears nothing, a flat feather bundle read as a hanging; stale "draws committed" warning.
 - Copied rooms keep the source's sky lighting; capture check strict in narrow entries.
 
+## Trade rooms done (arrival to send: spot, facing)
+- HR08 (9037,-6047,5840) 36; HR12 (4865,-7014,5839) 293; HR14 (7742,-3959,5728) 245; HR17 (8388,-3436,6871) 16;
+  HR20 (-115,31,4) 140; HR36 (7192,-3932,5728) 146; HR37 (6935,-5290,5657) 95 (a post at the right edge: walk).
+
 ## Next
-- The trade rooms: HR08, 11, 12, 14, 17, 20, 36, 37, 38, 39, 40 (unpaint, arrival, trade at the centre, settle).
+- The trade rooms: HR38, 39, 40, 11 (unpaint, arrival, trade at the centre, settle).
 - Mud Lane .8 .11 .12 .14 .17. Then draft check --no-build; send the Helstrom agent the room faults.
 
 ## Decisions
