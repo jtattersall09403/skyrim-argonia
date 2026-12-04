@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Land a lane: its branch onto origin/main, then its worktree and branch gone. The lead's one command per lane.
-#   tooling/lane_land.sh <worktree>
+# Land a lane: its branch onto origin/main, then its worktree and branch gone.
+#   tooling/land_queue.sh add [--place] <worktree>   the lead's one command per lane: landings run one at a time, in
+#                                                    order, so main never moves under a landing's gate
+#   tooling/lane_land.sh <worktree>                  one landing (what the queue runs)
 # Steps, each skipped when already done, so a rerun after an interrupt carries on from where it stopped:
 #   1. tooling/land_ready.sh: a dirty tree, a conflict or a ruff fault refuses before any long step, with the one
 #      thing to run; merge commits are squashed, generated files and stale built checks cured in the lane

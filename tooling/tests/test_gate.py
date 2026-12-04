@@ -351,3 +351,9 @@ def test_the_green_key_follows_the_tree_the_base_and_the_built_checks(tmp_path, 
     assert gate.green_stamp(k3) is None
     gate.write_green(k3, "gate: scoped")
     assert gate.green_stamp(k3)["scope"] == "gate: scoped"
+
+
+def test_a_ruff_rule_change_runs_only_the_lint():
+    """ruff.toml is read only by the lint, which runs over the whole tree at every gate: never a full run."""
+    plan = gate.pick(["ruff.toml"])
+    assert not plan.full and not plan.tests and not plan.stages

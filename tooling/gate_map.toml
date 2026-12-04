@@ -23,7 +23,6 @@ full = [
   "tooling/gate.py",
   "Makefile",
   "*conftest.py",
-  "ruff.toml",
   "pyproject.toml",
   "*requirements*.txt",
   "tooling/job_guard.sh",
@@ -147,9 +146,9 @@ tests = ["tools/tests"]
 [[rule]]
 globs = ["tools/*", "tooling/*", ".claude/*", "infra/*", "mods/*", ".github/*"]
 
-# Top-level prose and licences.
+# Top-level prose and licences; and ruff's rule set, read only by the lint, which runs on the whole tree every time.
 [[rule]]
-globs = ["README.md", "CLAUDE.md", "LICENSE*", ".gitignore"]
+globs = ["README.md", "CLAUDE.md", "LICENSE*", ".gitignore", "ruff.toml"]
 
 # The Atlas: the place and region tables, the fast travel network and the page it shows them in.
 [[rule]]
