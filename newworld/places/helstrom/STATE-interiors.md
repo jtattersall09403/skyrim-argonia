@@ -1,48 +1,34 @@
-# Helstrom: the interiors lane (current truth, 2026-12-03 20:30)
+# Helstrom: the interiors lane (current truth, 2026-12-04 03:00)
 
-- Lane: rooms 18 Stew Pot, 23 Carvers' Hall, 25 Balm House, 29 Root Talk House, 30 Sithis hut, 36 to 40, 42 Causeway
-  Watch; the Gate's five (HR01, 02, 03, 06, 10), Mud Lane .8 .11 .12 .14 .17 .20, the cures; the five gate rooms
-  (SGE1, SGW1, SGE2, ECN1, ECN2) and five new homes (SHUTDOOR05, 06, 10, 14, 19). Added rows RP<room>NNN.
-- Households of the ten small homes: the lead's table (#118, 2026-12-03); SGW1 is Mulaxi-Re the fish-smoker's.
+- Lane: the gate rooms and five homes; the Gate's five (HR01, 02, 03, 06, 10); the trade rooms HR08, 11, 12, 14,
+  17, 20, 36 to 40; Mud Lane .8 .11 .12 .14 .17 (".20" struck); the cures. Added rows RP<room>NNN.
+- Branch lane/helstrom-interiors-2 (from main c39dc9828); the Helstrom agent merges it into lane/helstrom-2.
 
 ## Done
-- 18 Stew Pot: door behind the arrival; rope lanterns over the five fire lights; a candle lantern beside the shell;
-  five solid 03B backs behind one-board walls between lit rooms; campfire under the pot; runner over the floor slot.
-- 23 Carvers' Hall, 25 Balm House: framed. 30 Sithis hut: serpent statue (3C904E) for the egg; plank door 093D0D.
-- SGW1, the proven mud hut block: check 0 floaters, 0 lone; walk one island; leaks 3 roof-apex rays, roof solid.
-- Tool fixed: `draft add` keeps a room added by hand while its outer door stands (test beside it).
+- Every room of the list dressed and settled; each trade lit at the centre of its first view.
+- Trade rooms: Net Loft menders' table; Singing House grave stakes down the ramp and at the first hall; Pottery
+  throwing table; Sap House skimming table at the boilers; Smokehouse fire off the doorway, barrels and pickling jars
+  for the unused beds; Zeexa-Num's lone hut; Raftwrights' bench off the way in; Weavers' dye tubs, mat frame, selling
+  table, clothier's banner; Ajum-Teel's balm table for a Hist shrine, his Alchemy book on it; Trappers' table of
+  feathers, the source's dead villagers out; Egg House nests on the gallery and by the oven.
+- Mud Lane: .11 snare table, .12 household table, .17 rolled mat, .8 woven rug at the door, .14 facing the hearth.
+- Books: helstrom.HR20SNEAKBOOK on the floor by the frog baskets; helstrom.HR38ALCHEMYBOOK on the balm table.
+- Tool fixed: draft check falls (a copied room's source pieces bear; a floor under its own roof bears; tests).
 
-## The mud hut block (copy recipe)
-- Empty shell: the room's own header cell, every source piece removed (door kept, base 093D0D), the source's other
-  doors too (SGW1's grotto trapdoor 056629). Shells (scratch mudblock.py SHELLS): Int03 0105DC 687x570, opening -Y
-  at plane -250.5; Int01 0105DA 974x698, opening +Y at y 300 (kit measure misses it: ray probes found it);
-  Int02 0105DB 1186x880, closed, door against the +Y wall at (130, 285) with no planks.
-- Frame MudHutDoorway02 00AF44 at the opening; square plank panel 0158D7 behind the door.
-- A household: 10 to 16 rows in local coords; the trade in view from the arrival; keep things 150 u off the
-  leaning wall below 1 m; no furniture into furniture.
-- Light: every light has its fixture in view (fire, lantern, candle). Windows (owner, 2026-12-03): a room has a
-  window where its building shows one outside, as a lit pane (MudHutWindow01/02 amber panes, MurkmireHouseWindow,
-  MurkmireHousePartionIntWall01/02Window); else its smoke hole, else fixture-lit dark. Never the sky.
-- Outsides: the five gate rooms are ArgoniaMudDwelling (stonewall, shingle roof, one door): no window, no smoke hole,
-  so fixture-lit dark.
+## Last check verdicts
+- draft check --no-build (3e1a23b9f): 54 problems, none in this lane's rooms (exterior, names, the agent's own).
+
+## Arrivals noted for the walk
+- HR10; Balm House; Root Talk House; Singing House (stakes ~800 u down a dark root tunnel); Weavers' Hall (a post
+  at the right edge).
 
 ## Faults open (tool lanes)
-- Copied rooms keep the source's ShowSky/UseSkyLighting (sun in the Cipactli copies): lead's tool lane, rooms to
-  default to no sky.
-- Capture check too strict on furniture in a small room and on a side wall at the frame's edge in a narrow entry:
-  lead's tool lane; until it lands such a red bar is not held against a still.
-- The studio does not draw ArgonianLakeHouse.esl 000047 (oven); the look draws committed files.
+- Look `at` aims up; look refuses a stand inside a doorway tunnel when another piece gives the floor.
+- Interiors floater check passed masks 27 u in the air that falls caught; it also passes a base id naming nothing.
+- Copied rooms keep source actors (stablehands, villagers, sap-speaker): removed by hand.
 
 ## Next
-- SGE1 (Int01, mat-keepers), SGE2 (Int02, hide), ECN2 (Int03 turned, snares), ECN1 (Alten kept, rafts); alike.
-- The five new homes (dome: round hut; 14 Keeba Snail-Minder; 19 a larger shell); 29 and 30 cures; the Gate's
-  five; 36 to 40; Mud Lane. Each: outside openings noted, windows matched.
-- The houses the ten households leave lose a bed and belongings each.
-- Report: SGW1 still named "Opaxi's House", SGE2 "Vexaa's House" (Helstrom agent's names).
+- Nothing on the list. The walk's notes above.
 
 ## Decisions
-- No more Cipactli huts; kept only where dressed (Sithis hut, HR03).
-- 29's inner door 9B6CBWETV7ZYACEKGZNQ8TPD84 is a plain door until RPOUTROOTTALKHOUSE exists.
-- Room names on HR01, 02, 03, 06, 10 are the Helstrom agent's.
-- Facing by trade and framed: dado boards, rail on each seam, the trade above; reed over boards.
-- The Watch keeps MudHutLDoor02 (only other, 089921, is an oval 1.9 x 3.2 m door).
+- Room names are the Helstrom agent's. No more Cipactli huts beyond those dressed.

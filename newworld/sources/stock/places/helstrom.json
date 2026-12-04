@@ -1098,6 +1098,22 @@
    "count": 1,
    "owner_person": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
    "why": "a second jar of Hist sap beside Wujeel's spigot, waiting to be carried to his stall (p021): owned by him, so taking it is stealing"
+  },
+  {
+   "id": "helstrom.HR20SNEAKBOOK",
+   "space": "HR20ZeexaNumHut",
+   "item": "Skyrim.esm:01B276",
+   "count": 1,
+   "owner_faction": "helstrom.household.HR20ZeexaNumHut",
+   "why": "the design's thing for the player in Zeexa-Num's hut: a Sneak skill book (Three Thieves) among the frog baskets of a catcher who stalks frogs by night; owned by his household, so taking it is stealing"
+  },
+  {
+   "id": "helstrom.HR38ALCHEMYBOOK",
+   "space": "HR38AjumTeelHouse",
+   "item": "Skyrim.esm:01AFC6",
+   "count": 1,
+   "owner_faction": "helstrom.household.HR38AjumTeelHouse",
+   "why": "the design's thing for the player in Ajum-Teel's house: his recipe notes, an Alchemy skill book (Song of the Alchemists), kept by the balm-maker who trades against his father; owned by his household"
   }
  ],
  "possessions": [

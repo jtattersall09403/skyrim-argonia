@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261204T012411",
+ "place_id": "helstrom",
+ "name": "settled: HR17Smokehouse",
+ "at": "2026-12-04T01:24:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR17Smokehouse",
+   "id": "helstrom.RPHR17001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8516.8,
+     -3160.9,
+     6845
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.27925
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8516.8,
+     -3160.9,
+     6850.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.27925
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR17Smokehouse",
+   "id": "helstrom.RPHR17004",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8150.0,
+     -3175.0,
+     6788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8150.0,
+     -3175.0,
+     6788.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR17Smokehouse",
+   "id": "helstrom.RPHR17005",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8190.0,
+     -3215.0,
+     6788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8190.0,
+     -3215.0,
+     6788.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:11Z"
+  }
+ ]
+}

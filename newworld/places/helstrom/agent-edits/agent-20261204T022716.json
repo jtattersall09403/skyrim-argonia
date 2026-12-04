@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261204T022716",
+ "place_id": "helstrom",
+ "name": "chimneys over the new hearths of the Smokehouse and the Trappers' Hut (Zeexa-Num's hut is a hollow tree of the world's: no chimney, its burner's smoke goes out by the bark windows)",
+ "at": "2026-12-04T02:27:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK001FLUSH",
+    "base": "King of the Murkmire.esp:01FA31",
+    "kind": "building",
+    "pos": [
+     -85839.35,
+     60593.46,
+     404.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smokehouse's chimney over its burner, on the roof's side toward the hearth within",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T02:27:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK003FLUSH",
+    "base": "King of the Murkmire.esp:01FA31",
+    "kind": "building",
+    "pos": [
+     -74335.83,
+     75536.92,
+     617.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the trappers' hut's chimney over the clay burner within, near the crown of the mound behind the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T02:27:16Z"
+  }
+ ]
+}

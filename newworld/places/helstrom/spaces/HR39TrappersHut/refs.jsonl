@@ -1,4 +1,35 @@
-{"id":"Here There Be Monsters - Curse of Cipactli.esp:468B68","edid":null,"base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[-104,220,0],"rot":[0,0,1.7453293],"scale":1,"layer":"place","flags":[],"src":"Here There Be Monsters - Curse of Cipactli.esp:468B68","why":"a plain woven basket in place of the native basket that held a levelled list"}
-{"id":"Here There Be Monsters - Curse of Cipactli.esp:468B6A","edid":null,"base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[213,-113,3],"rot":[0,0,2.6179938],"scale":1,"layer":"place","flags":[],"src":"Here There Be Monsters - Curse of Cipactli.esp:468B6A","why":"a plain woven basket in place of the native basket that held a levelled list"}
-{"id":"Here There Be Monsters - Curse of Cipactli.esp:468B6B","edid":null,"base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[-4,-224,4],"rot":[0,0,2.443461],"scale":1,"layer":"place","flags":[],"src":"Here There Be Monsters - Curse of Cipactli.esp:468B6B","why":"a plain woven basket in place of the native basket that held a levelled list"}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:468B68","edid":null,"base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[-86.0,180.0,19.06],"rot":[0,0,1.7453293],"scale":1,"layer":"place","flags":[],"src":"Here There Be Monsters - Curse of Cipactli.esp:468B68","why":"the basket off the wall","seat":{"mode":"free"}}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:468B6A","edid":null,"base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[173.0,-93.0,21.05],"rot":[0,0,2.6179938],"scale":1,"layer":"place","flags":[],"src":"Here There Be Monsters - Curse of Cipactli.esp:468B6A","why":"the basket off the wall","seat":{"mode":"free"}}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:468B6B","edid":null,"base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[-4.0,-180.0,21.05],"rot":[0,0,2.443461],"scale":1,"layer":"place","flags":[],"src":"Here There Be Monsters - Curse of Cipactli.esp:468B6B","why":"the basket off the wall","seat":{"mode":"free"}}
 {"id":"helstrom.JGB6W0320P6K09JAVK32XSF7NK","edid":null,"base":"Here There Be Monsters - Curse of Cipactli.esp:029DC6","kind":"door","pos":[-224,128,0],"rot":[0,0,5.2359877],"scale":1.3,"layer":"place","flags":["persistent"],"src":"Here There Be Monsters - Curse of Cipactli.esp:256E16","door":{"to_space":"exterior","to_ref":"helstrom.N1X3QZGZD9FMG8TAPZXVBBEKDZ","to_pos":[-74813.1,75011.5,115.16],"to_rot":[0.0,0.0,0.724],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"helstrom.RM256E07","src":"Here There Be Monsters - Curse of Cipactli.esp:256E07","removed":true}
+{"id":"helstrom.RM256E8F","src":"Here There Be Monsters - Curse of Cipactli.esp:256E8F","removed":true}
+{"id":"helstrom.RM256E90","src":"Here There Be Monsters - Curse of Cipactli.esp:256E90","removed":true}
+{"id":"helstrom.RM256E94","src":"Here There Be Monsters - Curse of Cipactli.esp:256E94","removed":true}
+{"id":"helstrom.RM7B4966","src":"Here There Be Monsters - Curse of Cipactli.esp:7B4966","removed":true}
+{"id":"helstrom.RM7B4967","src":"Here There Be Monsters - Curse of Cipactli.esp:7B4967","removed":true}
+{"id":"helstrom.RM7B4968","src":"Here There Be Monsters - Curse of Cipactli.esp:7B4968","removed":true}
+{"id":"helstrom.RM7B4969","src":"Here There Be Monsters - Curse of Cipactli.esp:7B4969","removed":true}
+{"id":"helstrom.RM7B496A","src":"Here There Be Monsters - Curse of Cipactli.esp:7B496A","removed":true}
+{"id":"helstrom.RM7B496B","src":"Here There Be Monsters - Curse of Cipactli.esp:7B496B","removed":true}
+{"id":"helstrom.RM7B496C","src":"Here There Be Monsters - Curse of Cipactli.esp:7B496C","removed":true}
+{"id":"helstrom.RM7B496D","src":"Here There Be Monsters - Curse of Cipactli.esp:7B496D","removed":true}
+{"id":"helstrom.RM7B496E","src":"Here There Be Monsters - Curse of Cipactli.esp:7B496E","removed":true}
+{"id":"helstrom.RM7B496F","src":"Here There Be Monsters - Curse of Cipactli.esp:7B496F","removed":true}
+{"id":"helstrom.RM7B4970","src":"Here There Be Monsters - Curse of Cipactli.esp:7B4970","removed":true}
+{"id":"helstrom.RM7B4971","src":"Here There Be Monsters - Curse of Cipactli.esp:7B4971","removed":true}
+{"id":"helstrom.RM7B4972","src":"Here There Be Monsters - Curse of Cipactli.esp:7B4972","removed":true}
+{"id":"helstrom.RM7B4973","src":"Here There Be Monsters - Curse of Cipactli.esp:7B4973","removed":true}
+{"id":"helstrom.RM7B4974","src":"Here There Be Monsters - Curse of Cipactli.esp:7B4974","removed":true}
+{"id":"helstrom.RM7B4975","src":"Here There Be Monsters - Curse of Cipactli.esp:7B4975","removed":true}
+{"id":"helstrom.RPHR39001","base":"King of the Murkmire.esp:1AD5CF","kind":"clutter","pos":[47.8,169.23,2.39],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a clay burner for the hut's hearth, where a giant's cold campfire lay","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR39002","base":"Skyrim.esm:033DA4","kind":"clutter","pos":[40.0,130.0,44.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the burner's fire","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR39002L","base":"King of the Murkmire.esp:025D3D","kind":"light","pos":[40.0,130.0,84.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:033DA4 carries"}
+{"id":"helstrom.RPHR39003","base":"King of the Murkmire.esp:08EAC8","kind":"clutter","pos":[154.0,-60.0,31.43],"rot":[0.0,0.0,2.0944],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Wahzeel and Nuxeeka's trading table across the hearth from the door","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR39004","base":"Here There Be Monsters - Curse of Cipactli.esp:0BDBA4","kind":"clutter","pos":[140.0,-40.0,58.0],"rot":[0.0,0.0,0.34907],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"serpent feathers Nuxeeka has trapped, for sale","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR39005","base":"Here There Be Monsters - Curse of Cipactli.esp:0B8A8F","kind":"clutter","pos":[158.0,-78.0,58.0],"rot":[0.0,0.0,1.39626],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"hackwing feathers","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR39006","base":"Skyrim.esm:02D847","kind":"clutter","pos":[170.0,-30.0,55.42],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern on the trading table","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR39006L","base":"Skyrim.esm:0B735D","kind":"light","pos":[172.6,-29.2,41.4],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
+{"id":"helstrom.RPHR39007","base":"King of the Murkmire.esp:0C1E5C","kind":"clutter","pos":[215.0,-60.0,150.0],"rot":[0.0,0.0,5.23599],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a bundle of feathers hung on the wall behind the table, the trappers' sign","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR39008","base":"ccBGSSSE001-Fish.esm:000D6F","kind":"clutter","pos":[195.0,10.0,0.0],"rot":[0.0,0.0,0.69813],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a basket of snares Wahzeel has made, beside the trading table","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR39009","base":"King of the Murkmire.esp:08EADD","kind":"clutter","pos":[110.0,-130.0,21.05],"rot":[0.0,0.0,3.49066],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a lidded basket of small game, kept shut from the flies","tier":"AGENT_INVENTED"}

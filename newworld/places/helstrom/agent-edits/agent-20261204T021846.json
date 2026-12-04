@@ -1,0 +1,307 @@
+{
+ "save_id": "agent-20261204T021846",
+ "place_id": "helstrom",
+ "name": "settled: 01ArgonianHouseinside.11",
+ "at": "2026-12-04T02:18:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK529SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7628.587,
+     -6564.281,
+     5882.811
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7652.127,
+     -6559.601,
+     5882.811
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK530SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7617.761,
+     -6392.315,
+     5663.15
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7628.851,
+     -6387.725,
+     5663.15
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK681PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7980.0,
+     -6564.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7946.06,
+     -6597.94,
+     5882.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.RPM11001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8142.1,
+     -6459.5,
+     5690
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03491
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8142.1,
+     -6459.5,
+     5690.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03491
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.RPM11002",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8151.3,
+     -6484.8,
+     5721
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.27089
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8151.3,
+     -6484.8,
+     5718.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.27089
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.RPM11004",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8130.4,
+     -6424.1,
+     5721
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7473
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8130.4,
+     -6424.1,
+     5722.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7473
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.RPM11005",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8140.0,
+     -6519.5,
+     5663
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03491
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8144.0,
+     -6519.5,
+     5662.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03491
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:46Z"
+  }
+ ]
+}

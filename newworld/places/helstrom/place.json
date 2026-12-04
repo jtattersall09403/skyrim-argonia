@@ -35,6 +35,114 @@
    "01ArgonianHouseinside.8": {
     "name": "Nesh-Deeka's House",
     "why": "the main quest names the quiet house by the city landing Nesh-Deeka's House (mn05, mn07, mn10, mn13); the Toh-Reel-Ka's handler lives there (AGENT_INVENTED)"
+   },
+   "BalmHouse": {
+    "name": "The Balm House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "CarversHall": {
+    "name": "The Carvers' Hall",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "CausewayWatch": {
+    "name": "The Causeway Watch",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "ECN1Raftwright": {
+    "name": "The Raftwrights' House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "ECN2Trappers": {
+    "name": "The Trappers' House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR01PilgrimsRest": {
+    "name": "The Pilgrims' Rest",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR02OfferingHouse": {
+    "name": "The Offering House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR03ScaleGroomer": {
+    "name": "The Scale-Groomer's Hut",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR06HideHouse": {
+    "name": "The Hide House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR08NetLoft": {
+    "name": "The Net Loft",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR10FeatherExchange": {
+    "name": "The Feather Exchange",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR11SingingHouse": {
+    "name": "The Singing House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR12Pottery": {
+    "name": "The Pottery",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR14SapHouse": {
+    "name": "The Sap House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR17Smokehouse": {
+    "name": "The Smokehouse",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR20ZeexaNumHut": {
+    "name": "Zeexa-Num's Hut",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR36RaftwrightsTower": {
+    "name": "The Raftwrights' Tower",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR37WeaversHall": {
+    "name": "The Weavers' Hall",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR38AjumTeelHouse": {
+    "name": "Ajum-Teel's House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR39TrappersHut": {
+    "name": "The Trappers' Hut",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "HR40EggHouse": {
+    "name": "The Egg House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "RootTalkHouse": {
+    "name": "The Root Talk House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "SGE1MatKeepers": {
+    "name": "The Mat-Keepers' House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "SGE2Hut": {
+    "name": "Gojeel-Mur's House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "SGW1NetMender": {
+    "name": "Mulaxi-Re's House",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "SithisHut": {
+    "name": "Sithis Hut",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
+   },
+   "StewPot": {
+    "name": "The Stew Pot",
+    "why": "the name the design gives the building (docs/design/places/helstrom-city.md), what it is to a player; the source's own name is another town's"
    }
   },
   "add": [
@@ -2858,14 +2966,6 @@
     "check": "overlap",
     "ids": [
      "helstrom.RP25448",
-     "helstrom.RP25452"
-    ],
-    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP25448",
      "helstrom.RP25458"
     ],
     "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
@@ -2875,14 +2975,6 @@
     "ids": [
      "helstrom.RP25448",
      "helstrom.RP25461"
-    ],
-    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP25449",
-     "helstrom.RP25453"
     ],
     "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
    },
@@ -2946,14 +3038,6 @@
     "check": "overlap",
     "ids": [
      "helstrom.RP25459",
-     "helstrom.RP25460"
-    ],
-    "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP25459",
      "helstrom.RP25461"
     ],
     "why": "Balm House: boards over the painted walls, with a low panel of boards below the rail and boards above it. Still 0188 shows them flat on the walls and clear of the doorway."
@@ -3000,13 +3084,6 @@
     "check": "overlap",
     "ids": [
      "helstrom.RP18201"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18202"
     ],
     "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
    },
@@ -3118,35 +3195,7 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.RP18218"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18219"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.RP18220"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18221"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18222"
     ],
     "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
    },
@@ -3160,35 +3209,7 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.RP18224"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18225"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.RP18226"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18227"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18228"
     ],
     "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
    },
@@ -3321,20 +3342,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.RP18227"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18228"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.RP18209"
     ],
     "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
@@ -3364,13 +3371,6 @@
     "check": "overlap",
     "ids": [
      "helstrom.RP18211"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18222"
     ],
     "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
    },
@@ -3413,24 +3413,8 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.RP18199",
-     "helstrom.RP18322"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.RP18200",
      "helstrom.RP18205"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18200",
-     "helstrom.RP18322"
     ],
     "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
    },
@@ -3445,24 +3429,8 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.RP18202",
-     "helstrom.RP18203"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.RP18203",
      "helstrom.RP18204"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18204",
-     "helstrom.RP18205"
     ],
     "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
    },
@@ -3479,14 +3447,6 @@
     "ids": [
      "helstrom.RP18208",
      "helstrom.RP18220"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18210",
-     "helstrom.RP18211"
     ],
     "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
    },
@@ -3541,40 +3501,8 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.RP18219",
-     "helstrom.RP18220"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18222",
-     "helstrom.RP18223"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18224",
-     "helstrom.RP18225"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.RP18226",
      "helstrom.RP18233"
-    ],
-    "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP18227",
-     "helstrom.RP18228"
     ],
     "why": "Stew Pot: board facings laid flat over the source's painted walls, in rows beside one another. Still 0187 from the door shows plain boards the length of the hall, none through a doorway or through another board."
    },
@@ -3613,41 +3541,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.RP23350"
-    ],
-    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP23351"
-    ],
-    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP23352"
-    ],
-    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP23353"
-    ],
-    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP23354"
-    ],
-    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.RP23355"
     ],
     "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
@@ -3656,13 +3549,6 @@
     "check": "overlap",
     "ids": [
      "helstrom.RP23356"
-    ],
-    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP23357"
     ],
     "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
    },
@@ -3683,40 +3569,8 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.RP23350",
-     "helstrom.RP23351"
-    ],
-    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP23352",
-     "helstrom.RP23353"
-    ],
-    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP23354",
-     "helstrom.RP23355"
-    ],
-    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.RP23355",
      "helstrom.RP23426"
-    ],
-    "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.RP23356",
-     "helstrom.RP23357"
     ],
     "why": "Carvers' Hall: board facings over the painted walls. Still 0185 shows them flat under the rail beam, none through another board or a doorway."
    },
@@ -3764,6 +3618,22 @@
      "east-causeway"
     ],
     "why": "the Watch, the causeway's gatehouse, frames the causeway and hides the Hist at the first view until the walker passes it; accepted for this landing only by the lead's ruling, owed as fault F050 (check the Hist is seen within ten steps past the Watch)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.STEWPOTSPIT",
+     "helstrom.STEWPOTSPITFRAME"
+    ],
+    "why": "the Stew Pot's pot hangs from its spit frame's bar over the fire, inside the frame as Skyrim hangs it (at, from the east, 2026-12-04)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23390",
+     "CarversHall/King of the Murkmire.esp:768312"
+    ],
+    "why": "a carved mask laid on the carvers' bench, its curved back resting in the bench top as a mask lies on wood; measured on the bench surface (the room agent, 2026-12-04)"
    }
   ],
   "accepted_faults": [
@@ -4587,7 +4457,28 @@
   "agent-20261203T220942",
   "agent-20261203T225205",
   "agent-20261203T233414",
-  "agent-20261203T233629"
+  "agent-20261203T233629",
+  "agent-20261204T002155",
+  "agent-20261204T010341",
+  "agent-20261204T010347",
+  "agent-20261204T012403",
+  "agent-20261204T012411",
+  "agent-20261204T012423",
+  "agent-20261204T012428",
+  "agent-20261204T015012",
+  "agent-20261204T015019",
+  "agent-20261204T015032",
+  "agent-20261204T015038",
+  "agent-20261204T015702",
+  "agent-20261204T021826",
+  "agent-20261204T021832",
+  "agent-20261204T021846",
+  "agent-20261204T021855",
+  "agent-20261204T022716",
+  "agent-20261204T023400",
+  "agent-20261204T023413",
+  "agent-20261204T023948",
+  "agent-20261204T025726"
  ],
  "wholesale": {
   "offset": 180.0,

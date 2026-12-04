@@ -1,0 +1,135 @@
+{
+ "save_id": "agent-20261204T012423",
+ "place_id": "helstrom",
+ "name": "settled: HR36RaftwrightsTower",
+ "at": "2026-12-04T01:24:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR36RaftwrightsTower",
+   "id": "helstrom.MV26FDAF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7645.6,
+     -3954.4,
+     5727.8
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7628.97,
+     -3943.29,
+     5727.8
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR36RaftwrightsTower",
+   "id": "helstrom.MV26FEE7",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7607.6,
+     -3895.7,
+     5791.1
+    ],
+    "rot": [
+     0,
+     0,
+     2.9831903
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7600.21,
+     -3892.64,
+     5791.12
+    ],
+    "rot": [
+     0,
+     0,
+     2.9831903
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR36RaftwrightsTower",
+   "id": "helstrom.RPHR36001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7520.0,
+     -4300.0,
+     5728.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7520.0,
+     -4300.0,
+     5720.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-04T01:24:23Z"
+  }
+ ]
+}

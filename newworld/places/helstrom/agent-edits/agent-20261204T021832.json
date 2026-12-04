@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T021832",
+ "place_id": "helstrom",
+ "name": "settled: HR38AjumTeelHouse",
+ "at": "2026-12-04T02:18:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR38AjumTeelHouse",
+   "id": "helstrom.RPHR38003",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8696.0,
+     -3345.0,
+     6854.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8696.0,
+     -3345.0,
+     6849.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:32Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR38AjumTeelHouse",
+   "id": "helstrom.RPHR38005",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8695.0,
+     -3255.0,
+     6850.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8695.0,
+     -3255.0,
+     6849.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:32Z"
+  }
+ ]
+}

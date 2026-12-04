@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261204T021855",
+ "place_id": "helstrom",
+ "name": "settled: 01ArgonianHouseinside.12",
+ "at": "2026-12-04T02:18:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.12",
+   "id": "helstrom.RPM12003",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6835.7,
+     -5530.3,
+     5708
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.61996
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6835.7,
+     -5530.3,
+     5707.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.61996
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.12",
+   "id": "helstrom.RPM12004",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6811.1,
+     -5519.5,
+     5708
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6811.1,
+     -5519.5,
+     5727.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.12",
+   "id": "helstrom.RPM12005",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6915.9,
+     -5525.1,
+     5650
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7473
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6915.9,
+     -5525.1,
+     5657.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7473
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.12",
+   "id": "helstrom.RPM12006",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6786.0,
+     -5520.6,
+     5650
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6057
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6786.0,
+     -5520.6,
+     5657.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6057
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:55Z"
+  }
+ ]
+}

@@ -427,7 +427,7 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
               and not (len(a) > 2 and G.water(a[0], a[1]) is not None and a[2] > G.water(a[0], a[1]))):
             bad.append(f"door {d['id']} arrival is in the water")
         pl = geom.plane(bases.get(d["base"]) or {})
-        if pl and math.dist(a[:2], d["pos"][:2]) > 16:
+        if pl and not geom.load_box(bases.get(d["base"]) or {}) and math.dist(a[:2], d["pos"][:2]) > 16:
             n_ = geom.turn((1.0, 0.0) if pl["axis"] == 0 else (0.0, 1.0), d["rot"][2])
             out = ((a[0] - d["pos"][0]) / math.dist(a[:2], d["pos"][:2]), (a[1] - d["pos"][1]) / math.dist(a[:2], d["pos"][:2]))
             if abs(n_[0] * out[0] + n_[1] * out[1]) < 0.5:

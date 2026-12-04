@@ -1,0 +1,94 @@
+{
+ "save_id": "agent-20261204T021826",
+ "place_id": "helstrom",
+ "name": "settled: HR20ZeexaNumHut",
+ "at": "2026-12-04T02:18:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR20ZeexaNumHut",
+   "id": "helstrom.HR20SNEAKBOOK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     55.0,
+     -96.0,
+     7.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.6
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     55.0,
+     -96.0,
+     5.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.6
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR20ZeexaNumHut",
+   "id": "helstrom.RPHR20004",
+   "call": "fault",
+   "before": {
+    "pos": [
+     0.0,
+     188.0,
+     58.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     0.0,
+     188.0,
+     57.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T02:18:26Z"
+  }
+ ]
+}

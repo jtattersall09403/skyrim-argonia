@@ -195,6 +195,16 @@ def plane(base: dict, scale: float = 1.0) -> dict | None:
             "width": max(ex, ey)}
 
 
+def load_box(base: dict) -> bool:
+    """A load door that is a box, not a leaf in a wall (AutoLoadDoor01, a ship's or a cave's trigger cube): its two
+    horizontal extents nearly equal, so it has no wall to open along and any side may face its way out."""
+    b = mesh_bounds(base)
+    if not b:
+        return False
+    ex, ey = b[1][0] - b[0][0], b[1][1] - b[0][1]
+    return min(ex, ey) >= 0.8 * max(ex, ey)
+
+
 def front(base: dict) -> tuple[float, float] | None:
     """A door's outward face as a unit normal in its own frame: a door modelled in place in its building has its
     origin inside, off the leaf, so its front is the face away from the origin. None when the origin is on the leaf

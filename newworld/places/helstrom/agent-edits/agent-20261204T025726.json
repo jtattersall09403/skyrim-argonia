@@ -1,0 +1,97 @@
+{
+ "save_id": "agent-20261204T025726",
+ "place_id": "helstrom",
+ "name": "the ground before Taxeel-Wan's door brought down to its sill",
+ "at": "2026-12-04T02:57:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    15
+   ],
+   "verts": [
+    [
+     14,
+     22,
+     -80.0,
+     -80.2
+    ],
+    [
+     14,
+     23,
+     -53.0,
+     -53.9
+    ],
+    [
+     15,
+     21,
+     -114.7,
+     -114.9
+    ],
+    [
+     15,
+     22,
+     -81.5,
+     -119.4
+    ],
+    [
+     15,
+     23,
+     -63.1,
+     -110.9
+    ],
+    [
+     15,
+     24,
+     -36.3,
+     -40.8
+    ],
+    [
+     16,
+     21,
+     -123.1,
+     -124.0
+    ],
+    [
+     16,
+     22,
+     -96.3,
+     -144.1
+    ],
+    [
+     16,
+     23,
+     -78.1,
+     -137.3
+    ],
+    [
+     16,
+     24,
+     -51.9,
+     -59.4
+    ],
+    [
+     17,
+     22,
+     -109.7,
+     -114.2
+    ],
+    [
+     17,
+     23,
+     -92.6,
+     -100.1
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground before Taxeel-Wan's door brought down to its sill, so the doorway stands clear and a walker steps in level; eased into the slope round it",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T02:57:26Z"
+  }
+ ]
+}

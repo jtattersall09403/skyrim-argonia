@@ -1,0 +1,305 @@
+{
+ "save_id": "agent-20261204T015019",
+ "place_id": "helstrom",
+ "name": "settled: HR39TrappersHut",
+ "at": "2026-12-04T01:50:19Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR39TrappersHut",
+   "id": "Here There Be Monsters - Curse of Cipactli.esp:468B68",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86,
+     180,
+     14
+    ],
+    "rot": [
+     0,
+     0,
+     1.7453293
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -86.0,
+     180.0,
+     19.06
+    ],
+    "rot": [
+     0,
+     0,
+     1.7453293
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:50:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR39TrappersHut",
+   "id": "Here There Be Monsters - Curse of Cipactli.esp:468B6A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     173,
+     -93,
+     17
+    ],
+    "rot": [
+     0,
+     0,
+     2.6179938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     173.0,
+     -93.0,
+     21.05
+    ],
+    "rot": [
+     0,
+     0,
+     2.6179938
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T01:50:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR39TrappersHut",
+   "id": "Here There Be Monsters - Curse of Cipactli.esp:468B6B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -4,
+     -180,
+     18
+    ],
+    "rot": [
+     0,
+     0,
+     2.443461
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -4.0,
+     -180.0,
+     21.05
+    ],
+    "rot": [
+     0,
+     0,
+     2.443461
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-04T01:50:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR39TrappersHut",
+   "id": "helstrom.RPHR39001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     40.0,
+     130.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     47.8,
+     169.23,
+     2.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-04T01:50:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR39TrappersHut",
+   "id": "helstrom.RPHR39003",
+   "call": "fault",
+   "before": {
+    "pos": [
+     150.0,
+     -60.0,
+     27.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     154.0,
+     -60.0,
+     31.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-04T01:50:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR39TrappersHut",
+   "id": "helstrom.RPHR39006",
+   "call": "fault",
+   "before": {
+    "pos": [
+     170.0,
+     -30.0,
+     58.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     170.0,
+     -30.0,
+     55.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-04T01:50:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR39TrappersHut",
+   "id": "helstrom.RPHR39009",
+   "call": "fault",
+   "before": {
+    "pos": [
+     110.0,
+     -130.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     110.0,
+     -130.0,
+     21.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-04T01:50:19Z"
+  }
+ ]
+}

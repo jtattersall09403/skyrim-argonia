@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T023413",
+ "place_id": "helstrom",
+ "name": "settled: HR37WeaversHall",
+ "at": "2026-12-04T02:34:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.RPHR37005",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7095.9,
+     -5410.4,
+     5715
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7095.9,
+     -5410.4,
+     5714.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T02:34:13Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.RPHR37006",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7102.3,
+     -5439.4,
+     5715
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7102.3,
+     -5439.4,
+     5713.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-04T02:34:13Z"
+  }
+ ]
+}

@@ -107,6 +107,23 @@ def world_rows(refs: list[dict], bases: dict) -> list[dict]:
             and (r.get("kind") or (bases.get(r["base"]) or {}).get("kind")) not in NO_SOLID]
 
 
+_EDITOR_ONLY: dict[str, bool] = {}
+
+
+def editor_only(model: str) -> bool:
+    """A model whose every shape is an editor marker (a furniture marker such as HammerTableMarker, where a worker
+    stands to hammer at a hull): the game draws nothing of it, so it can neither float nor be buried."""
+    m = model.lower()
+    if m not in _EDITOR_ONLY:
+        try:
+            from tools.places import assets
+            mats = assets.mesh_info(m).get("materials") or []
+        except Exception:
+            mats = []
+        _EDITOR_ONLY[m] = bool(mats) and all(str(x.get("shape") or "").lower().startswith("editormarker") for x in mats)
+    return _EDITOR_ONLY[m]
+
+
 def stage_made(p: dict) -> bool:
     """A piece the build makes whether or not the studio carries its base: a base of a master the game always loads
     (the jail's chest and mat), or a row a draft stage mints on its own (a Hist's sap pool, `<place>.sap.<tree>`)."""
@@ -485,7 +502,7 @@ def faults(pieces: list[dict], ground, world=()) -> list[dict]:
             out.append({"id": p["id"], "fault": "unresolved", "edid": p.get("edid"), "model": p.get("model"),
                         "cluster": p.get("cluster"), "why": "its model did not load: the studio shows a stand-in box"})
             continue
-        if not p.get("model") or p.get("kind") in ("light", "marker"):
+        if not p.get("model") or p.get("kind") in ("light", "marker") or editor_only(str(p["model"])):
             continue
         g = gr.get(p["id"])
         top = g["top"] if g else float(boxes[p["id"]][1][2])
