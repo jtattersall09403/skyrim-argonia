@@ -115,8 +115,9 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
                           (place.get("draft") or {}).get("accepted_faults") or [])
     from tools.places.draft import falls                   # nothing set to stay put drops at cell load
     for spf in sorted((pdir / "spaces").glob("*/refs.jsonl")):
-        sp_refs = io.read_jsonl(spf)
-        bad += falls.faults(sp_refs, falls.bases_of(sp_refs), ground=G if spf.parent.name == "exterior" else None)
+        sp_refs, sup = io.read_jsonl(spf), falls.carried(pdir, spf.parent.name)
+        bad += falls.faults(sp_refs, falls.bases_of(sp_refs + sup), ground=G if spf.parent.name == "exterior" else None,
+                            support=sup)
     from tools.places import check as build_check          # one overlap rule and one accepted list with the build's check
     from tools.places import states as quest_states
     from tools.places.draft import overlap as ovl

@@ -1,0 +1,55 @@
+{
+ "save_id": "agent-20261204T014929",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 12: the scroll's foot on the table's top",
+ "at": "2026-12-04T01:49:29Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "SeekhatFishersHut",
+   "id": "jal-veesa.LOOK044PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8186.0,
+     -3446.0,
+     6851.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:1BCAFC"
+    }
+   },
+   "after": {
+    "pos": [
+     8186.0,
+     -3446.0,
+     6855.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:1BCAFC"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:49:29Z"
+  }
+ ]
+}

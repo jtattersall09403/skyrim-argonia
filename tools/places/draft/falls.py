@@ -80,20 +80,28 @@ def _rests(pieces: list[dict], x: float, y: float, z: float, skip: str) -> bool:
     return False
 
 
-def faults(refs: list[dict], bases: dict, read=None, ground=None) -> list[str]:
-    """Each ref set to stay whose free moving body has nothing under it. `ground`: the place's Ground (None indoors)."""
-    return [msg for _i, msg in falling(refs, bases, read, ground)]
+def faults(refs: list[dict], bases: dict, read=None, ground=None, support: list[dict] | None = None) -> list[str]:
+    """Each ref set to stay whose free moving body has nothing under it. `ground`: the place's Ground (None indoors);
+    `support`: the other pieces of the space that can hold one (a copied room's carried table under our scroll),
+    never judged themselves."""
+    return [msg for _i, msg in falling(refs, bases, read, ground, support)]
 
 
-def falling(refs: list[dict], bases: dict, read=None, ground=None) -> list[tuple[str, str]]:
+def falling(refs: list[dict], bases: dict, read=None, ground=None,
+            support: list[dict] | None = None) -> list[tuple[str, str]]:
     """(id, finding) of each ref set to stay whose free moving body has nothing under it: the one test of whether a
     thing is held up, shared by `draft check` and the interiors check's floaters."""
     from tools.places.draft import obvious
     from tools.places.look import geom as lg
     from tools.places.own_bases import STILL_REPLACES
-    rows = [(r, bases.get(STILL_REPLACES.get(r.get("base"), r.get("base"))) or {}) for r in refs
-            if not r.get("removed") and "pos" in r]
-    pieces = [obvious.piece({**r, "base": "_"}, {"_": b}) for r, b in rows if b.get("model")]
+
+    def live(rs):
+        return [(r, bases.get(STILL_REPLACES.get(r.get("base"), r.get("base"))) or {}) for r in rs
+                if not r.get("removed") and "pos" in r]
+    rows = live(refs)
+    ours = {r["id"] for r, _ in rows}
+    held_by = rows + [rb for rb in live(support or []) if rb[0]["id"] not in ours]
+    pieces = [obvious.piece({**r, "base": "_"}, {"_": b}) for r, b in held_by if b.get("model")]
     pieces = [p for p in pieces if p.get("resolved")]
     out = []
     for r, b in rows:
@@ -119,6 +127,24 @@ def bases_of(refs: list[dict]) -> dict:
     return bases
 
 
+def carried(pdir: Path, space: str) -> list[dict]:
+    """A copied room's whole content as the draft bundle reads it (the source cell's refs with our rows over them),
+    the pieces that hold what we set in it; [] for the exterior or a room grown new."""
+    import json
+    from tools.places import draft_bundle
+    from tools.places.draft import io
+    sj = pdir / "spaces" / space / "space.json"
+    info = json.loads(sj.read_text()) if sj.exists() else {}
+    if not info.get("copy_of"):
+        return []
+    place = json.loads((pdir / "place.json").read_text())
+    src = io.BUNDLES / f"src.{place['source_id']}"
+    try:
+        return draft_bundle.copy_space(info, io.read_jsonl(pdir / "spaces" / space / "refs.jsonl"), src)
+    except FileNotFoundError:   # the source bundle is not on this machine: our rows alone
+        return []
+
+
 def place_refs(pdir: Path) -> list[dict]:
     from tools.places.draft import io
     return [r for f in sorted((pdir / "spaces").glob("*/refs.jsonl")) for r in io.read_jsonl(f)]
@@ -141,7 +167,8 @@ def tally(places: Path | None = None) -> dict[str, Counter]:
                     G = ground_for(pdir.name.split("@")[0])
                 except Exception:   # no ground built here: judged on the pieces alone
                     G = None
-            for x in faults(refs, bases_of(refs), ground=G):
+            sup = carried(pdir, f.parent.name)
+            for x in faults(refs, bases_of(refs + sup), ground=G, support=sup):
                 c[x.split(" (", 1)[1].split(") ", 1)[0]] += 1
         out[pdir.name] = c
     return out

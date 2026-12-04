@@ -16,6 +16,7 @@ from tools.places.draft import falls
 
 DISC = "GV_Meshes/ArgonianNest/WallHanging01.nif"
 LANTERN = "critters/firefly/fireflyinjar.nif"
+TABLE = "argonia/furniture/rustictable03.nif"   # King of the Murkmire's table in Jal-Veesa's Fishers' hut
 EGG = "King of the Murkmire.esp:1655EC"
 # Helstrom's South Gate lodging sign: the two disc faces, as the place files set them
 DISC_A = {"id": "a", "pos": [-75709.39, 55704.78, 375.88], "rot": [1.5708, 1.05592, 3.14159], "scale": 1.69}
@@ -108,3 +109,15 @@ def test_the_writer_sets_dont_havok_settle():
     r = subprocess.run(["dotnet", str(PB.TOOL), "flagtest", rows], env=PB.DOTNET_ENV, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     assert json.loads(r.stdout.strip().splitlines()[-1]) == [0x400, 0x20000800, 0]
+
+
+def test_a_thing_on_a_copied_rooms_carried_table_stays(files):
+    """Our scroll set on a table the room carries from its source (Jal-Veesa's Fishers' hut) is held by that table,
+    which is in the room's source cell, not in our rows; the table itself is never judged."""
+    _held(TABLE)
+    disc = {"id": "a", "base": "X:1", "pos": [0.0, 0.0, 26.33 - 27.2], "rot": [0, 0, 0], "scale": 1.0}   # its foot on the top
+    table = {"id": "t", "base": "T:1", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0}
+    bases = {**_bases("held.nif"), "T:1": {"edid": "ALPARusticTable03", "type": "STAT", "model": TABLE,
+                                           "bounds": [[-45, -43, -28], [43, 43, 27]]}}
+    assert [g.split(" ")[0] for g in falls.faults([disc], bases, files.get)] == ["a"]
+    assert falls.faults([disc], bases, files.get, support=[table]) == []
