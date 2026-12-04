@@ -34,17 +34,18 @@ step() { local n; n=$(date +%s.%N); printf 'step %s %.1f\n' "$1" "$(echo "$n - $
 s=$("$run" streaming)
 case "$s" in idle|stopped) ;; *) echo "bench: the play machine is $s: refused (only idle or stopped)" >&2; exit 3 ;; esac
 treearg=(); [ -n "$tree" ] && treearg=(--tree "$tree")
+outd=out; [ -n "$tree" ] && [ -f "$tree/tools/places/bench.py" ] && outd="$tree/out"   # where the place verbs write
 # the timelog of a place verb is never written for a bench (the place files may be another tree's, read only)
 # A lane's place files are planned and written by that lane's own tools (its bases of our own, its writer), never by
-# this tree's against them: the place verbs run in the tree. Every worktree's out/ is the one shared out/, so the plugin
-# lands where this script reads it.
+# this tree's against them: the place verbs run in the tree, and write the plugin into the tree's own out/ (each
+# tree's out/ is its own, tools/places/outlink.py): it is sent from there, and only with the stamp of this place and
+# this tree made by this run.
 places() {
   # a tree older than the bench (no tools/places/bench.py) is built by this tree's tools, said once
   if [ -n "$tree" ] && [ ! -f "$tree/tools/places/bench.py" ]; then
     [ -n "${told_old:-}" ] || { echo "bench: $tree has no bench of its own (older than it): built by this tree's tools" >&2; told_old=1; }
     ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@"
   elif [ -n "$tree" ]; then
-    [ "$(readlink -f "$tree/out")" = "$(readlink -f "$repo/out")" ] || { echo "bench: $tree/out is not the shared out/" >&2; return 1; }
     (cd "$tree" && ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@")
   else ARGONIA_PLACES_DIR=/nonexistent "$py" -m tools.places "$@"; fi
 }
@@ -88,7 +89,7 @@ fi
 if [ $mode = live ]; then
   places bench "$place" "${treearg[@]}" --live | tail -1
   step diff
-  "$run" put out/places/bench/live/hand-edit.txt C:/argonia/logs/hand-edit.txt >/dev/null; step send
+  "$run" put "$outd/places/bench/live/hand-edit.txt" C:/argonia/logs/hand-edit.txt >/dev/null; step send
   # one hand action: the plugin applies the edit file on the game's main thread, then the still once it has settled
   still=$("$hand" bench-live -Cmd 'edits=1' -Wait -Settle 2 | tail -1); step edit-and-still   # past the refs' fade-in
   "$run" ps 'Get-Content C:\argonia\logs\hand-edit-result.txt -Tail 1' | tr -d '\r'
@@ -97,10 +98,18 @@ if [ $mode = live ]; then
   printf 'total %.1f\n%s\n' "$(echo "$(date +%s.%N) - $t0" | bc)" "$still"; exit 0
 fi
 # a bench plugin: built under the machine-wide build lock (bench.py takes it as the build does)
-if [ -z "${BENCH_NO_BUILD:-}" ]; then places bench "$place" "${rooms[@]}" "${treearg[@]}" | grep -v "^write: \|^foreign copy: \|^items ladder"; fi; step build
-esp=out/places/bench/plugin/ArgoniaNWPlaces.esp
-"$py" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("bench") else 1)' "${esp%/*}/bench.json" \
-  || { echo "bench: $esp carries no bench stamp" >&2; exit 1; }
+if [ -z "${BENCH_NO_BUILD:-}" ]; then places bench "$place" "${rooms[@]}" "${treearg[@]}" | { grep -v "^write: \|^foreign copy: \|^items ladder" || true; }; fi; step build
+esp="$outd/places/bench/plugin/ArgoniaNWPlaces.esp"
+# the plugin sent is this run's of this place and tree, never another's left in an out/ (a stale plugin of another
+# place was sent for every bench of walk 3, and its stills showed none of the lanes' cures)
+"$py" -c '
+import json, sys, datetime
+s = json.load(open(sys.argv[1])); place, tree, t0, built = sys.argv[2], sys.argv[3], float(sys.argv[4]), sys.argv[5] == "1"
+sp, st, made = s.get("place"), s.get("tree"), s.get("made") or "1970-01-01T00:00:00"
+why = ("no bench stamp" if not s.get("bench") else f"made for {sp}, not {place}" if sp != place
+       else f"made from {st}, not {tree}" if tree and st != tree
+       else "made before this run" if built and datetime.datetime.fromisoformat(made).timestamp() < t0 - 5 else "")
+sys.exit(f"bench: {sys.argv[1]}: {why}: refused" if why else 0)' "${esp%/*}/bench.json" "$place" "${tree:+$tree/newworld/places}" "$t0" "$([ -z "${BENCH_NO_BUILD:-}" ] && echo 1 || echo 0)"
 [ -n "$coc" ] || coc=$(game_cell || true)
 [ -n "$coc" ] || coc=ANW$("$py" -c "import sys; print(''.join(w.title() for w in sys.argv[1].split('-')))" "$place")   # the place's marker, as places_deploy.sh enters it
 [ -n "$coc" ] || { echo "bench: no cell to enter: give --coc" >&2; exit 2; }
@@ -154,7 +163,7 @@ still=$("$hand" bench-ready -Cmd 'view=first' -Wait | tail -1); step enter-and-s
 if ! "$py" -c 'import json,sys; d=json.load(open(sys.argv[1])); s=d.get("state") or {}; sys.exit(1 if d.get("refused") or not s.get("worldspace") and str(s.get("cell","")).startswith("QASmoke") else 0)' "${still%.jpg}.json"; then
   echo "bench: NOT READY: the ready still ($still) was refused or stands in the test cell; relaunch without --reload" >&2; exit 4
 fi
-places bench "$place" "${treearg[@]}" --snapshot "out/places/bench/shards/$place/plan.json" >/dev/null
+places bench "$place" "${treearg[@]}" --snapshot "$outd/places/bench/shards/$place/plan.json" >/dev/null
 load_order; step load-order
 look "$still"
 printf 'total %.1f\n%s\n' "$(echo "$(date +%s.%N) - $t0" | bc)" "$still"

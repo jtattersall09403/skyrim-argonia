@@ -73,3 +73,25 @@ def test_a_look_is_taken_at_midday_unless_asked():
     run = lambda *a: subprocess.run([sys.executable, "-m", "tools.ingame.look", "--dry", *a, "--", "jal-veesa",  # noqa: E731
                                      "0,0,0", "100,0,0"], capture_output=True, text=True).stdout
     assert "|hour=12 " in run() and "hour=" not in run("--hour", "-1")
+
+
+def test_a_look_from_feet_of_unknown_height_is_never_pitched_from_z_0(monkeypatch, capsys):
+    """Karsh-Naal 868 and 903: a look from x,y with the ground unread pitched from z 0 at a fire on ground 217, 23
+    degrees up, and the fire fell out of the frame; feet of unknown height look level at the subject."""
+    monkeypatch.setattr(look, "ground_z", lambda place, x, y: None)
+    assert look.main(["--dry", "--", "tribal-camp-m2-m68", "-43700,127330", "-43700,127560,217"]) == 0
+    out = capsys.readouterr().out
+    assert "angle=0.0,0.0" in out
+
+
+def test_ground_z_without_numpy_asks_the_studios_python(monkeypatch):
+    import builtins
+    real = builtins.__import__
+
+    def no_seat(name, *a, **kw):
+        if name == "tools.places" and a and a[2] and "seat" in a[2]:
+            raise ImportError("No module named 'numpy'")
+        return real(name, *a, **kw)
+    monkeypatch.setattr(builtins, "__import__", no_seat)
+    monkeypatch.setattr(look, "_ground_z_in_venv", lambda place, x, y: 228.5)
+    assert look.ground_z("tribal-camp-m2-m68", -43700, 127330) == 228.5

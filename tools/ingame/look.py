@@ -78,7 +78,9 @@ def ground_z(place: str, x: float, y: float) -> float | None:
     try:
         from tools.places import seat
         g = seat.ground_for(place)
-    except (ImportError, OSError, ValueError, KeyError):   # no numpy here: the sky, as before
+    except ImportError:   # no numpy in this python: the studio's python reads the ground
+        return _ground_z_in_venv(place, x, y)
+    except (OSError, ValueError, KeyError):
         return None
     if not g.has(x, y):
         return None
@@ -87,6 +89,19 @@ def ground_z(place: str, x: float, y: float) -> float | None:
 
 
 PY = Path.home() / ".argonia" / "venv" / "bin" / "python"   # the studio's tools need numpy
+
+
+def _ground_z_in_venv(place: str, x: float, y: float) -> float | None:
+    """ground_z read by the studio's python (system python3 has no numpy); None when that python is missing or fails."""
+    if not PY.exists() or Path(sys.prefix).resolve() == PY.parent.parent.resolve():   # already the studio's python
+        return None
+    r = subprocess.run([str(PY), "-c", "import sys; from tools.ingame.look import ground_z; "
+                        "z = ground_z(sys.argv[1], float(sys.argv[2]), float(sys.argv[3])); print('' if z is None else z)",
+                        place, str(x), str(y)], capture_output=True, text=True, cwd=REPO)
+    try:
+        return float(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return None
 
 
 def studio_stand(place: str, at: str) -> tuple[list[float], list[float]]:
@@ -107,7 +122,10 @@ def studio_stand(place: str, at: str) -> tuple[list[float], list[float]]:
 
 def command(src: list[float], has_z: bool, dst: list[float], third: bool = False) -> str:
     start = src[2] + OVER if has_z else SKY
-    pitch, heading = facing(src, dst)
+    # feet of unknown height are taken at the subject's own level (a level look), never at z 0: from z 0 a look at a
+    # fire on ground 217 pitched 23 degrees up and the fire fell out of the frame (Karsh-Naal 868, 903)
+    pitch, heading = facing(src if has_z else [src[0], src[1], dst[2] - EYE], dst)
+    pitch += 0.0   # never -0.0
     return "|".join([f"pos={src[0]:.1f},{src[1]:.1f},{start:.1f}", "drop=1", f"angle={pitch},{heading}",
                      f"view={'third' if third else 'first'}"])
 
