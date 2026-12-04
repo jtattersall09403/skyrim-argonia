@@ -37,14 +37,20 @@ def fake_run(tmp_path, clients="", answer=None):
     Image.new("RGB", (64, 36), (40, 80, 40)).save(jpg)
     ans = tmp_path / "answer.json"
     ans.write_text(json.dumps(answer if answer is not None else {"state": GOOD, "wait": "settled"}))
+    # the machine's side of hand_move.ps1: one call a move, its args logged as the job it runs
+    log.touch()
     run.write_text(f"""#!/usr/bin/env bash
-echo "$*" >> {log}
 case "$1" in
   ps) case "$2" in
-        *Get-FileHash*) printf 'ArgoniaNWPlaces.esp {PLUGIN_SHA.upper()}\\r\\nArgoniaNewWorld.esm {WORLD_SHA.upper()}\\r\\n' ;;
-        *) printf '%s\\r\\n' "{clients}" ;;
+        *hand_move.ps1*) b=$(sed -n "s/.*-A '\\([^']*\\)'.*/\\1/p" <<<"$2")
+          printf 'HANDMOVE\\r\\n'
+          if [ -n "{clients}" ]; then printf 'STREAMING {clients}\\r\\n'; exit 0; fi
+          echo "desktop & C:\\argonia\\infra\\hand.ps1$(base64 -d <<<"$b")" >> {log}
+          printf 'STAMP ArgoniaNWPlaces.esp {PLUGIN_SHA.upper()}\\r\\nSTAMP ArgoniaNewWorld.esm {WORLD_SHA.upper()}\\r\\n'
+          printf 'JSON %s\\r\\nJPG %s\\r\\n' "$(base64 -w0 {ans})" "$(base64 -w0 {jpg})" ;;
+        *) echo "$*" >> {log} ;;
       esac ;;
-  get) cp {jpg} "$3/hand.jpg"; cp {ans} "$3/hand.json" ;;
+  *) echo "$*" >> {log} ;;
 esac
 """)
     run.chmod(run.stat().st_mode | stat.S_IEXEC)
@@ -96,12 +102,12 @@ def test_every_still_is_stamped_with_the_hashes_the_game_holds(tmp_path):
     still = Path(call(tmp_path, run, "gate", "-Keys", "W").stdout.strip())
     side = json.loads(still.with_suffix(".json").read_text())
     assert side["stamp"] == {"plugin": PLUGIN_SHA, "world": WORLD_SHA}
-    assert "Get-FileHash" in log.read_text()
+    assert log.read_text().count("desktop") == 1   # one remote call for the move, its stamp and its still
 
 
 def test_a_game_that_cannot_be_hashed_leaves_the_stamp_empty(tmp_path):
     run, _ = fake_run(tmp_path)
-    run.write_text(run.read_text().replace("*Get-FileHash*)", "*NoSuchThing*)"))
+    run.write_text(run.read_text().replace("STAMP Argonia", "NOSTAMP Argonia"))
     still = Path(call(tmp_path, run, "gate", "-Keys", "W").stdout.strip())
     assert json.loads(still.with_suffix(".json").read_text())["stamp"] == {"plugin": None, "world": None}
 
@@ -202,3 +208,13 @@ def test_inv_closes_the_console_after_its_still():
 def test_pointer_falls_back_to_the_selected_ref():
     src = Path(__file__).parents[2].joinpath("skse/ArgoniaHandState/src/main.cpp").read_text()
     assert "if (!r) r = RE::Console::GetSelectedRef();" in src
+
+
+def test_a_machine_without_the_move_script_is_sent_it_once(tmp_path):
+    run, log = fake_run(tmp_path)
+    flag = tmp_path / "sent"
+    run.write_text(run.read_text().replace("*hand_move.ps1*)", f"*hand_move.ps1*) [ -e {flag} ] || exit 1;", 1)
+                   .replace('\n  *) echo "$*" >> ', f'\n  put) touch {flag}; echo "$*" >> {log} ;;\n  *) echo "$*" >> ', 1))
+    r = call(tmp_path, run, "gate", "-Keys", "W")
+    assert r.returncode == 0, r.stderr
+    assert "hand_move.ps1" in log.read_text() and Path(r.stdout.strip()).exists()

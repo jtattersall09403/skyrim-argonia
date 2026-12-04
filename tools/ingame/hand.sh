@@ -20,23 +20,29 @@ label=$1; shift
 wf=${ARGONIA_STILLS:-$HOME/.argonia/state/ingame-check}/walkfilm
 [ -s "$wf/current" ] && printf '{"t": %s, "kind": "move", "label": "%s"}\n' "$(date +%s.%3N)" "${label//\"/}" \
   >> "$wf/$(cat "$wf/current")/log.jsonl" || true
-# A person connected (Sunshine or DCV client), not the traffic test: this tool's own stills trip that.
-c=$(ARGONIA_PEEK=1 "$run" ps '. C:\argonia\infra\stream-activity.ps1; (Get-StreamActivity -ClientsOnly).clients -join ","' | tr -d '\r')
-[ -n "$c" ] && { echo "owner is streaming ($c): refused" >&2; exit 3; }
-[ "${HAND_PUT:-0}" = 1 ] && "$run" put "$here/infra/gpu-box/hand.ps1" C:/argonia/infra/ >/dev/null
+# One remote call a move (infra/gpu-box/hand_move.ps1): the stream check (a person connected, Sunshine or DCV client,
+# not the traffic test: this tool's own stills trip that), the desktop job running hand.ps1, the still and its side
+# file, and the build the game holds (the places plugin's and the world file's sha256 as the running game's Data has
+# them, read once per game session on the machine and written in the sidecar as `stamp`: the only source of a build
+# hash for the fault ledger, tools/ingame/faults.py). A machine without hand_move.ps1 is sent it once.
+[ "${HAND_PUT:-0}" = 1 ] && "$run" put "$here/infra/gpu-box/hand.ps1" "$here/infra/gpu-box/hand_move.ps1" C:/argonia/infra/ >/dev/null
 dir=${HAND_DIR:-$HOME/.argonia/state/ingame-check}; mkdir -p "$dir"
+q=""; for a in "$@"; do case "$a" in -[A-Z]*) q+=" $a" ;; *) q+=" '${a//\'/\'\'}'" ;; esac; done
+b64=$(printf '%s' "$q" | base64 -w0)
+move() { "$run" ps "& C:\\argonia\\infra\\hand_move.ps1 -A '$b64' -WaitS ${DESKTOP_WAIT:-240}" | tr -d '\r'; }
+out=$(move || true)
+if ! grep -q '^HANDMOVE$' <<<"$out"; then
+  "$run" put "$here/infra/gpu-box/hand.ps1" "$here/infra/gpu-box/hand_move.ps1" C:/argonia/infra/ >/dev/null; out=$(move || true)
+fi
+c=$(sed -n 's/^STREAMING //p' <<<"$out")
+[ -n "$c" ] && { echo "owner is streaming ($c): refused" >&2; exit 3; }
+sed -n 's/^LOG //p' <<<"$out"
 # one past the highest number held, so a still deleted for a retake never has its number reused
 last=$(ls "$dir" 2>/dev/null | sed -n 's/^\([0-9][0-9]*\)-.*\.[pj][np]g$/\1/p' | sort -n | tail -1)
 n=$(printf '%03d' $(( 10#${last:-0} + 1 )))
-q=""; for a in "$@"; do case "$a" in -[A-Z]*) q+=" $a" ;; *) q+=" '${a//\'/\'\'}'" ;; esac; done
-DESKTOP_JOB=hand "$run" desktop "& C:\\argonia\\infra\\hand.ps1$q"
-# the still and the game's state at it (ArgoniaHandState), fetched in one copy; the state is written beside the still
-# and burnt into its caption strip
-t=$(mktemp -d); "$run" get 'C:/argonia/logs/hand.*' "$t" >/dev/null || true
-mv "$t/hand.jpg" "$dir/$n-$label.jpg"; mv "$t/hand.json" "$dir/$n-$label.answer" 2>/dev/null || : > "$dir/$n-$label.answer"; rm -rf "$t"
-# the build the game holds: the places plugin's and the world file's sha256 as the running game's Data has them, read
-# now and written in the sidecar (`stamp`): the only source of a build hash for the fault ledger (tools/ingame/faults.py)
-hs=$("$run" ps '$d="C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data"; foreach ($f in "ArgoniaNWPlaces.esp","ArgoniaNewWorld.esm") { "$f " + (Get-FileHash "$d\$f" -Algorithm SHA256 -EA SilentlyContinue).Hash }' 2>/dev/null | tr -d '\r' | tr 'A-Z' 'a-z' || true)
+sed -n 's/^JPG //p' <<<"$out" | base64 -d > "$dir/$n-$label.jpg"
+sed -n 's/^JSON //p' <<<"$out" | base64 -d > "$dir/$n-$label.answer"
+hs=$(sed -n 's/^STAMP //p' <<<"$out" | tr 'A-Z' 'a-z')
 hp=$(printf '%s\n' "$hs" | sed -n 's/^argonianwplaces\.esp \([0-9a-f]\{64\}\)$/\1/p' | tail -1)
 hw=$(printf '%s\n' "$hs" | sed -n 's/^argonianewworld\.esm \([0-9a-f]\{64\}\)$/\1/p' | tail -1)
 (cd "$here" && "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.state "$dir/$n-$label.jpg" "$dir/$n-$label.answer" --plugin "$hp" --world "$hw" >&2)
