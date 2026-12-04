@@ -184,15 +184,15 @@ scenes:
   near: ref:jal-veesa.LOOK107PLACE
   cites: place_note:jal-veesa/idea
   lines:
-  - - jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E
-    - The buyers have gone back up the road, Neexa-Sul. The town is yours until morning.
+  - - jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+    - The Stormhold buyers have gone back up the road. The town is yours until morning.
   - - jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK
     - Then I will start at the Hist, go round the mud banks and finish at the jetty, where the boat lanes are hardest to make
       out after dark.
-  - - jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E
-    - Look twice at the jetty, then. I will take the day round again after the morning.
+  - - jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+    - Look at the weirs on your way. A fisher who sets a trap at night thinks I will not see it, and pays me no fee for it.
   - - jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK
-    - Go and sleep, Vaxu-Teel. I have walked this round more nights than you have.
+    - I walk the town for thieves and fires, not for your fees. Count your own traps in the morning.
 - id: town-13
   kind: town
   near: ref:jal-veesa.EVXHJTP1GVZV6GPGGBBJ4QBRQZ
