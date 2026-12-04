@@ -243,3 +243,18 @@ def test_a_browse_marker_at_a_shops_crate_of_goods_plays_at_it():
     assert not life.marker_faults(x)
     refs[1]["pos"] = [400, 0, 0]
     assert life.marker_faults(x)
+
+
+def test_a_life_finding_is_accepted_by_a_row_naming_it_and_a_stale_row_fails(tmp_path):
+    """Jal-Veesa's elders keep a guest mat the record promises: R29 accepted by a `life` row of draft.accepted_checks
+    naming the room, as the build check's rows are; a row that names no finding fails."""
+    import json as _json
+    from tools.places import life as _life
+    why = "the record promises a traveller's mat in the elders' hut for a guest"
+    (tmp_path / "place.json").write_text(_json.dumps({"draft": {"accepted_checks": [
+        {"check": "life", "ids": ["SeekhatEldersHut"], "why": why},
+        {"check": "life", "ids": ["NoSuchRoom"], "why": why}]}}))
+    found = ["R29 beds: 1 bedroll(s) in the house SeekhatEldersHut: a house sleeps in beds", "R32 targets: 4 people wander at one spot x.A"]
+    fails, acc = _life.split_accepted(found, tmp_path)
+    assert len(acc) == 1 and "SeekhatEldersHut" in acc[0]
+    assert fails[0].startswith("R32") and any("stale accepted entry life ['NoSuchRoom']" in f for f in fails)

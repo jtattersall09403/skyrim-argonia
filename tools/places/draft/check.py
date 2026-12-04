@@ -154,8 +154,8 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     from tools.places import life
     kind = life.place_kind(place_id)[0] if places == io.PLACES else None
     # (the floors of idle markers and seats are dressing's, judged by hand after the draft: `life check` at hand-over)
-    bad += [f for f in life.faults(life.load(place_id, places, bases=dict(bases)), kind)[0]
-            if not f.startswith(("R33 idle markers", "R33 seats"))]
+    bad += life.split_accepted([f for f in life.faults(life.load(place_id, places, bases=dict(bases)), kind)[0]
+                                if not f.startswith(("R33 idle markers", "R33 seats"))], pdir)[0]
 
     # voices dealt so no one voice serves over 35% of a sex's Argonians and no household of three shares one
     from tools.places import voices

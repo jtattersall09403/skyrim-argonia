@@ -294,3 +294,8 @@
 {"t": "cmd", "place": "jal-veesa", "verb": "look", "sub": "at", "kind": "looking", "start": 1796350831.39, "end": 1796350920.5, "secs": 89.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796337610", "args": "jal-veesa at 1RYD28J0VMXTPFARVHHD8CK7VP --eye --from w --size 700x480", "counts": {}}
 {"t": "phase", "at": 1796350961.75, "name": "waiting on lead", "note": "", "pass": "p1796337610"}
 {"t": "pass", "at": 1796350961.86, "edge": "end", "what": "walk 1 faults: cure the 21 ledger rows in player order", "pass": "p1796337610"}
+{"t": "pass", "at": 1796351013.38, "edge": "start", "what": "walk 1 follow-up: cure the place's red checks (stock robe, R34, R32, R29, north road path, streets) and land", "id": "p1796351013", "tree": "/home/ubuntu/wt-jalveesa-walk1", "branch": "lane/jalveesa-walk1"}
+{"t": "phase", "at": 1796351013.55, "name": "stock: the guards' robe", "note": "", "pass": "p1796351013"}
+{"t": "phase", "at": 1796351051.03, "name": "routines: R34 shop hours, R32 wander spots", "note": "", "pass": "p1796351013"}
+{"t": "phase", "at": 1796351100.8, "name": "routines: R29 the elders' guest mat accepted", "note": "", "pass": "p1796351013"}
+{"t": "phase", "at": 1796351136.37, "name": "tool fix: life (accepted findings, as the other checks)", "note": "", "pass": "p1796351013"}

@@ -2223,7 +2223,7 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
 
 ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets")   # the checks a drafter may accept a finding of, after looking
 ACCEPT_ONLY = {"streets": re.compile(r"A\d ")}   # of these checks, only the findings this matches: the approach rows (approach.py)
-OWN_READER = ("spacing",)   # accepted rows another tool reads itself (tools/places/spacing.py): not this check's
+OWN_READER = ("spacing", "life")   # accepted rows another tool reads itself (tools/places/spacing.py, life.py): not this check's
 WHY_WORDS = 6                                           # an accepted finding's reason is at least a sentence
 
 

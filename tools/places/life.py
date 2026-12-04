@@ -379,6 +379,29 @@ def handwork(P: dict, kind: str | None) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+def split_accepted(found: list[str], place_dir) -> tuple[list[str], list[str]]:
+    """(failures, accepted) of this rule set's findings: place.json `draft.accepted_checks` rows of check `life`, each
+    naming every id or room its finding names and saying in a sentence what was seen (a room's promised guest mat),
+    as the build check's accepted rows; a row that names no finding now is a failure (the list must not rot)."""
+    from tools.places import check as build_check
+    rows = [a for a in build_check.accepted_checks({"place_dir": place_dir}) if a.get("check") == "life"]
+    fails, acc = list(found), []
+    for r in rows:
+        ids, why = [str(i) for i in (r.get("ids") or [])], str(r.get("why") or "").strip()
+        if not ids or len(why.split()) < build_check.WHY_WORDS:
+            fails.append(f"accepted entry life {ids} is invalid: the ids or rooms its finding names and a reason of at "
+                         f"least a sentence ({build_check.WHY_WORDS} words) are required")
+            continue
+        hit = [f for f in fails if all(build_check._names(f, i) for i in ids)]
+        if not hit:
+            fails.append(f"stale accepted entry life {ids}: no finding names them now; delete it")
+            continue
+        for f in hit:
+            fails.remove(f)
+            acc.append(f"accepted: {why} ({f})")
+    return fails, acc
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 2 or argv[0] not in ("check", "apply", "handwork"):
         print(__doc__)
@@ -395,8 +418,9 @@ def main(argv: list[str]) -> int:
             print("\n".join(f"- {x}" for x in handwork(P, kind)) or "- nothing")
             continue
         f, w = faults(P, kind)
-        print(f"{pid} ({kind}): {len(f)} faults, {len(w)} warnings")
-        for x in f + w:
+        f, acc = split_accepted(f, Path(P.get("pdir") or PLACES / pid))
+        print(f"{pid} ({kind}): {len(f)} faults, {len(w)} warnings, {len(acc)} accepted")
+        for x in f + w + acc:
             print("  " + x)
         rc |= bool(f)
     return rc

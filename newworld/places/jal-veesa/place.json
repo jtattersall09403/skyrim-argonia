@@ -1038,6 +1038,13 @@
      "jal-veesa.A3GJGKSP1WH9888JA294AS8FHA"
     ],
     "why": "an egg in its nest on the sap pool's north-east bank, among the stilts of the house over it, seen at eye level in the studio (walk 1, 2026-12-04)"
+   },
+   {
+    "check": "life",
+    "ids": [
+     "SeekhatEldersHut"
+    ],
+    "why": "the record promises a guest's sleeping mat in the elders' hut (gives: free-bed x1, a mat in the elders' hut): the mat jal-veesa.LOOK112PLACE is that promise, a traveller's place beside the elders' own bed,, put back as promised in 7e94f9378"
    }
   ],
   "sap": {
