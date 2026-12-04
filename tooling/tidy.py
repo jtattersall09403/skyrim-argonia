@@ -26,6 +26,8 @@ REF = os.environ.get("TIDY_REF", "origin/main")
 IDLE_H = float(os.environ.get("IDLE_H", "3"))          # a worktree untouched this long is idle
 LOUD_H = float(os.environ.get("TIDY_LOUD_H", "24"))    # a kept worktree older than this is shouted at session start
 JOB_DAYS = float(os.environ.get("TIDY_JOB_DAYS", "2"))  # job logs and scratch older than this go
+LOCK_IDLE_H = float(os.environ.get("TIDY_LOCK_IDLE_H", "6"))  # a locked worktree untouched this long, with no process or
+# job in it and everything on main, is done whatever its session: a lead's session lives for days after its lanes end
 SESSION_DAYS = float(os.environ.get("TIDY_SESSION_DAYS", "3"))  # a session whose transcript is this old has ended
 SUB_DAYS = float(os.environ.get("TIDY_SUBAGENT_DAYS", "7"))  # a subagent transcript this old is no longer read
 PIP_MB = float(os.environ.get("TIDY_PIP_MB", "200"))  # the pip cache goes once it holds this much
@@ -273,9 +275,8 @@ def _inside(p: Path, root: Path) -> bool:
 
 
 def busy(wt: Path, lock: str | None = None) -> str | None:
-    """Why a worktree is in use: its session's lock, a process standing in it, or a job started from it."""
-    if lock_live(lock):
-        return "its lane's session is live"
+    """Why a worktree is in use: a process standing in it, a job started from it, or its session's lock (which
+    tidy_worktrees overrides once the worktree has been idle LOCK_IDLE_H with everything in it on main)."""
     for p in Path("/proc").glob("[0-9]*"):
         try:
             if _inside(Path(os.readlink(p / "cwd")), wt):
@@ -285,6 +286,8 @@ def busy(wt: Path, lock: str | None = None) -> str | None:
     for name, cwd in job_cwds():
         if _inside(cwd, wt):
             return f"job {name} runs from it"
+    if lock_live(lock):
+        return "its lane's session is live"
     return None
 
 
@@ -348,10 +351,12 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
                 remove_worktree(main, w, lambda s: None)
             continue
         why = busy(wt, w["lock"])
-        if why:
+        idle = idle_hours(wt) if why == "its lane's session is live" else None
+        if why and not (idle is not None and idle >= LOCK_IDLE_H):
             say(f"keep {wt.name}: in use ({why})", always=False)
             continue
-        idle = idle_hours(wt)
+        if idle is None:
+            idle = idle_hours(wt)
         if idle < IDLE_H:
             say(f"keep {wt.name}: changed {idle:.1f} h ago (idle after {IDLE_H:g} h)", always=False)
             continue
@@ -359,6 +364,9 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
             left = unlanded(main, wt, ref)
         except RuntimeError as e:
             say(f"keep {wt.name}: could not be read ({e})")
+            continue
+        if left and why:   # a live session's worktree with work not on main: its lock holds, quietly
+            say(f"keep {wt.name}: in use ({why}; {len(left)} files not on main)", always=False)
             continue
         if left:
             age = f"{idle / 24:.1f} days" if idle >= 48 else f"{idle:.0f} h"
@@ -599,7 +607,68 @@ def big_pip_cache(cache: Path = None, mb: float = None) -> list[tuple[Path, str]
 # only by that build's own check, so a build's leftover rasters are rubbish once it has ended (300 MB each)
 NAV_RASTERS = ("out/places/draft_check/*/navmesh/in", "out/places/draft_check/*/navmesh/*/in", "out/places/navmesh/*/in", "out/places/plan/navmesh/*/in",
                "out/newworld/navmesh-samples/*/in", "out/newworld/navmesh-sample/*/in")
-ZCACHE_GB = float(os.environ.get("TIDY_ZCACHE_GB", "1.5"))  # the studio's compressed copies kept, newest first
+DAY = 86400
+
+
+def old_place_tools(main: Path, lanes: list[Path]) -> list[tuple[Path, str]]:
+    """Each tree's copy of the place builder (out/tools/<sha1 of the tree's path, 8 hex>/, tools/places/build.py
+    TREE; 28 MB each) but those of the main tree and of the worktrees that exist."""
+    import hashlib
+    import re
+    d = main / "out/tools"
+    live = {hashlib.sha1(str(t.resolve()).encode()).hexdigest()[:8] for t in lanes}
+    return [(e, "a place builder copy of a worktree that is gone") for e in sorted(d.iterdir()) if d.is_dir()
+            and e.is_dir() and not e.is_symlink() and re.fullmatch(r"[0-9a-f]{8}", e.name) and e.name not in live] \
+        if d.is_dir() else []
+
+
+def navmesh_sample_leftovers(main: Path, now: float, days: float = 1) -> list[tuple[Path, str]]:
+    """What a navmesh sample run (tools/navmesh sample) left beside its verdicts: every file and folder of a sample
+    but its check.json and build.json, untouched for `days` (the run prunes its own; this catches a cut-off one)."""
+    out = []
+    for d in (main / "out/newworld/navmesh-samples").glob("*"):
+        if d.is_dir() and not d.is_symlink():
+            out += [(e, "a navmesh sample's working files") for e in sorted(d.iterdir())
+                    if e.name not in ("check.json", "build.json") and now - _newest(e) > days * DAY]
+    return out
+
+
+def _last_use(p: Path) -> float:
+    st = p.stat()
+    return max(st.st_mtime, st.st_atime)
+
+
+def unused_keyed(cache: Path, now: float, days: float, what: str) -> list[tuple[Path, str]]:
+    """Files of a cache kept under a key of their inputs, neither read nor written for `days` (a file system with
+    relatime still marks a read once a day): their inputs moved on, so nothing asks for that key again."""
+    if not cache.is_dir() or cache.is_symlink():
+        return []
+    return [(f, what) for f in sorted(cache.iterdir()) if f.is_file() and now - _last_use(f) > days * DAY]
+
+
+def whole_if_idle(p: Path, now: float, days: float, what: str) -> list[tuple[Path, str]]:
+    """A folder its writer makes again on demand, nothing in it changed for `days`."""
+    return [(p, what)] if p.is_dir() and not p.is_symlink() and now - _newest(p) > days * DAY else []
+
+
+STILLS = (".png", ".jpg", ".jpeg", ".webp")
+
+
+def look_leftovers(main: Path, lanes: list[Path], now: float, days: float = 1) -> list[tuple[Path, str]]:
+    """Enlarged tiles cut from stills (`look tiles`, a folder <still>-tiles beside each; made again in a second) in
+    the in-game check folder and every tree's look folder, and a place lane's own look stills, untouched for `days`."""
+    out = []
+    for base in (HOME / ".argonia/state/ingame-check", main / "out/places/look", *(t / "out/places/look" for t in lanes)):
+        if base.is_dir() and not base.is_symlink():
+            out += [(d, "enlarged tiles of a still (look tiles makes them again)") for d in base.rglob("*-tiles")
+                    if d.is_dir() and now - _newest(d) > days * DAY]
+    for t in lanes:
+        look = t / "out/places/look"
+        if look.is_dir() and not look.is_symlink():
+            out += [(f, "a place lane's look still over a day old") for f in look.rglob("*")
+                    if f.suffix.lower() in STILLS and f.is_file() and not f.parent.name.endswith("-tiles")
+                    and now - f.stat().st_mtime > days * DAY]
+    return out
 
 
 def navmesh_rasters(trees: list[Path], now: float, days: float = JOB_DAYS) -> list[tuple[Path, str]]:
@@ -631,19 +700,6 @@ def unused_pack_files() -> list[tuple[Path, str]]:
         return []
 
 
-def capped_cache(cache: Path, gb: float) -> list[tuple[Path, str]]:
-    """A pure cache (made again on demand) cut to its newest `gb`: the oldest made go first."""
-    if not cache.is_dir() or cache.is_symlink():
-        return []
-    fs = sorted((f for f in cache.iterdir() if f.is_file()), key=lambda f: -f.stat().st_mtime)
-    kept, out = 0, []
-    for f in fs:
-        kept += f.stat().st_size
-        if kept > gb * 2**30:
-            out.append((f, f"over {gb:g} GB of {cache.name} (made again on demand)"))
-    return out
-
-
 def tidy_disk(main: Path, dry: bool, log) -> int:
     now, freed = time.time(), 0
     verb = "would delete" if dry else "deleted"
@@ -673,7 +729,18 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
     for what, items in (("subagent transcripts", old_subagent_transcripts(now)), ("VS Code servers", old_vscode_servers()),
                         ("Claude CLI versions", old_claude_versions()), ("pip cache", big_pip_cache()),
                         ("navmesh input rasters", navmesh_rasters([main, *(w["path"] for w in _lanes(main))], now)),
-                        ("studio compressed copies", capped_cache(HOME / ".argonia/cache/studio-z", ZCACHE_GB)),
+                        ("studio compressed copies (the studio keeps none now)",
+                         whole_if_idle(HOME / ".argonia/cache/studio-z", now, 0, "the studio's old compressed copies")),
+                        ("place builder copies", old_place_tools(main, [w["path"] for w in _lanes(main)])),
+                        ("navmesh sample working files", navmesh_sample_leftovers(main, now)),
+                        ("soundscape sources", whole_if_idle(HOME / ".argonia/cache/listen", now, 1,
+                                                             "the soundscape mixer's extracted sources (extracted again for the next render)")),
+                        ("questform base index answers", unused_keyed(HOME / ".argonia/cache/baseindex", now, JOB_DAYS,
+                                                                      "a base index answer of inputs since changed")),
+                        ("look tiles and lane stills", look_leftovers(main, [w["path"] for w in _lanes(main)], now)),
+                        ("lane scratch", [(d, "a lane's scratch folder untouched over two days")
+                                          for d in sorted((HOME / ".argonia/scratch").glob("*"))
+                                          if (HOME / ".argonia/scratch").is_dir() and now - _newest(d) > JOB_DAYS * DAY]),
                         ("unused mod-pack files", unused_pack_files())):
         if not items:
             continue

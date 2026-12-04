@@ -5,11 +5,17 @@
 #                                       the one tidy: deletes, never archives; safe to interrupt and to run twice.
 #       worktrees   a lane worktree goes with its branch when nothing works in it, nothing in it changed for IDLE_H
 #                   hours (default 3) and all its content is on origin/main, compared by content; one with content
-#                   that is not on main is kept and named, loudly once idle TIDY_LOUD_H hours (default 24)
+#                   that is not on main is kept and named, loudly once idle TIDY_LOUD_H hours (default 24); a live
+#                   session's lock keeps a worktree only while it is busy or under TIDY_LOCK_IDLE_H (default 6) idle,
+#                   or while it holds work not on main; a lane's own out/ goes with its worktree
 #       disk        job spools ended over two days ago, scratch untouched for two days (a session's only once the session has ended), superseded LOD step markers,
 #                   cached mod archives the bucket holds (stack.py evict)
 #                   subagent transcripts unwritten over 7 days (ended sessions only), VS Code servers but the newest and
 #                   any in use, Claude CLI versions but the current and the newest other, the pip cache over 200 MB
+#                   place builder copies (out/tools/<tree>) of worktrees that are gone, navmesh samples' working
+#                   files (their check.json and build.json stay), the studio's old compressed copies (it keeps none),
+#                   the soundscape mixer's sources idle a day, base index answers unused two days, look tiles and a
+#                   place lane's look stills over a day old, lane scratch (~/.argonia/scratch) untouched two days
 #       bucket      under nw/terrain, nw/plugin and nw/lod only what is referenced, or the newest, stays; once a day
 #                   (--bucket: now; --disk-only: never). mods/ and every other prefix are never touched.
 #       --dry-run prints exactly what would go and why, and what is kept and by which reference.
