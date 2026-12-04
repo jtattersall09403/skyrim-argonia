@@ -76,7 +76,9 @@ enlarged three times, `python -m tools.places look tiles <image>`) and read each
 each thing what it rests on and whether a person would have put it there. A thing on a seat, on the floor of a
 walkway, in the air, through another thing, or twice over is a fault until it is proven otherwise. The lists go
 with the stills at hand-over; a room or a view without them is not handed over. A room is read from at least three
-views: from its door, from the opposite corner, and close on its hearth, counter or other centre.
+views: from its door, from the opposite corner, and close on its hearth, counter or other centre. A thing with depth
+that is judged is seen from at least two directions about 90 degrees apart (and once from low or above where height
+matters) before it is called a fault or called fine.
 
 Ask of every thing and every surface in view:
 - **Would it be here?** An outdoor campfire of logs and field stones does not burn on a timber floor; a house has

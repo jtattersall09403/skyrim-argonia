@@ -1,6 +1,6 @@
 """A place's in-game walk faults: one row per fault, and a re-check is one still from the spot it was seen from.
 
-    python3 -m tools.ingame.faults add <place> --still N [--tile r1c2] --what "..." --origin regression|missed|new-scope
+    python3 -m tools.ingame.faults add <place> --still N [--also M ...] [--tile r1c2] --what "..." --origin regression|missed|new-scope
                                      --origin-evidence "..." [--owner-item 118.36] [--check ID]
     python3 -m tools.ingame.faults list <place> [--state open|cured|seen|reopened|not-a-fault]
     python3 -m tools.ingame.faults state <place> <id> cured --note "..."         (the place agent, after its change)
@@ -140,23 +140,34 @@ def today() -> str:
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def extra_stills(place: str, also: list | None, stills: Path, out: Path | None) -> list[dict]:
+    """The other stands a row was judged from (a thing with depth is judged from more than one): each a still of the
+    current build, kept with its spot. The row's own `still` and `spot` stay the first stand, the one a player would use."""
+    res = []
+    for n in also or []:
+        name, spot = still(n, stills)
+        prove_build(place, name, spot["worldspace"], stills, out)
+        res.append({"still": int(name.split("-")[0]), "name": name, "spot": spot})
+    return res
+
+
 def add(place: str, n: int, what: str, tile: str | None = None, item: str | None = None, check: str | None = None,
         places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None,
-        out: Path | None = None) -> dict:
+        out: Path | None = None, also: list | None = None) -> dict:
     if origin not in ORIGINS or not evidence:
         raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
     rows = read(place, places)
     name, spot = still(n, stills)
     prove_build(place, name, spot["worldspace"], stills, out)
     row = {"id": f"F{len(rows) + 1:03d}", "state": "open", "what": what, "still": int(name.split("-")[0]), "name": name, "tile": tile,
-           "spot": spot, "owner_item": item, "check": check,
+           "spot": spot, "also": extra_stills(place, also, stills, out), "owner_item": item, "check": check,
            "origin": {"kind": origin, "evidence": evidence, "by": "add", "at": today()}, "log": [{"at": today(), "state": "open", "still": int(name.split("-")[0])}]}
     write(place, rows + [row], places)
     return row
 
 
 def move(place: str, fid: str, to: str, note: str | None = None, n: int | None = None, what: str | None = None,
-         places: Path = PLACES, stills: Path = STILLS, out: Path | None = None) -> dict:
+         places: Path = PLACES, stills: Path = STILLS, out: Path | None = None, also: list | None = None) -> dict:
     rows = read(place, places)
     row = next((r for r in rows if r["id"] == fid), None)
     if row is None:
@@ -168,6 +179,8 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         name, spot = still(n, stills)
         prove_build(place, name, spot["worldspace"], stills, out)
         ev.update(still=int(name.split("-")[0]), name=name, session=spot["session"])
+        if also:
+            ev["also"] = extra_stills(place, also, stills, out)
     if to == "reopen":
         if not what:
             raise SystemExit("faults: reopen needs --what (what the new still shows)")
@@ -355,7 +368,13 @@ def order(rows: list[dict]) -> list[dict]:
 def retakes(place: str, places: Path = PLACES) -> list[str]:
     """Every cured row's spot as the hand.sh calls that stand there and take one still: outside in walking order;
     then each room by its cell (a coc to it once), its spots in walking order."""
-    rows = [r for r in read(place, places) if r["state"] == "cured" and (r.get("spot") or {}).get("pos")]
+    rows = []
+    for r in read(place, places):
+        if r["state"] == "cured" and (r.get("spot") or {}).get("pos"):
+            rows.append(r)
+            # each further stand the row was judged from is retaken too: a cure is seen only when no angle shows it
+            rows += [{**r, "id": f"{r['id']}-{chr(98 + i)}", "spot": e["spot"]} for i, e in enumerate(r.get("also") or [])
+                     if (e.get("spot") or {}).get("pos")]
     out_rows = [r for r in rows if outside(r["spot"])]
     rooms: dict[str, list[dict]] = {}
     for r in rows:
@@ -402,6 +421,7 @@ def main(argv: list[str]) -> int:
     sub = ap.add_subparsers(dest="verb", required=True)
     a = sub.add_parser("add")
     a.add_argument("place"); a.add_argument("--still", required=True, help="the still's number, or its name's start"); a.add_argument("--tile")
+    a.add_argument("--also", action="append", help="another still of the same thing from another stand (repeat for each)")
     a.add_argument("--what", required=True); a.add_argument("--owner-item"); a.add_argument("--check")
     a.add_argument("--origin", required=True, choices=ORIGINS)
     a.add_argument("--origin-evidence", required=True, help="what shows it: the commit and the row it cured, or the earlier still")
@@ -410,6 +430,7 @@ def main(argv: list[str]) -> int:
     s = sub.add_parser("state")
     s.add_argument("place"); s.add_argument("id"); s.add_argument("to", choices=("cured", "seen", "reopen", "not-a-fault"))
     s.add_argument("--note"); s.add_argument("--why"); s.add_argument("--still"); s.add_argument("--what")
+    s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
     r = sub.add_parser("retakes")
     r.add_argument("place"); r.add_argument("--sh", help="also write the calls to this file, to run with bash")
     t = sub.add_parser("tally")
@@ -429,12 +450,12 @@ def main(argv: list[str]) -> int:
     ch.add_argument("place", nargs="?"); ch.add_argument("--json", action="store_true")
     o = ap.parse_args(argv)
     if o.verb == "add":
-        row = add(o.place, o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence)
+        row = add(o.place, o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also)
         print(f"{row['id']} open: {row['name']}")
     elif o.verb == "list":
         print(table([x for x in read(o.place) if not o.state or x["state"] == o.state]))
     elif o.verb == "state":
-        row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what)
+        row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also)
         print(f"{row['id']} {row['state']}")
     elif o.verb == "retakes":
         lines = retakes(o.place)

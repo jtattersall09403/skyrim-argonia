@@ -1,6 +1,6 @@
 ---
 name: place-walk
-description: The agent's walk of a drafted place in the game, loaded from the place's tree by the bench, the loop that cures what only the game shows before the owner sees it - what the game shows that the studio cannot, the route planned from the place's files, the stills to take on each way in, at each building and through each door, stills read tile by tile by an inspector with no brief, faults sent back to the place's agent in the order a player meets them, each fault kept as a row with the spot it was seen from and re-checked by one still there, and the walk's honest tally. Use once a place's checks are green, and for every round of its fixes, until a walk is clean; and once more, whole, after the deploy.
+description: The agent's walk of a drafted place in the game, loaded from the place's tree by the bench, the loop that cures what only the game shows before the owner sees it - what the game shows that the studio cannot, the route planned from the place's files, the stills to take on each way in, at each building and through each door, stills read tile by tile by an inspector with no brief, faults sent back to the place's agent in the order a player meets them, each fault kept as a row with the spot it was seen from and re-checked by a still from each of its stands, and the walk's honest tally. Use once a place's checks are green, and for every round of its fixes, until a walk is clean; and once more, whole, after the deploy.
 ---
 
 # The walk in the game
@@ -62,7 +62,14 @@ By hand: `tools/ingame/hand.sh`.
    animal attacks the player, or when a placed critter spawner is absent or disabled. A fleeing kind reads hostile
    and in combat while it runs; its growing distance, and the stills, show it running away.
 
-A place is walked whole once, and whole again only before the owner sees it; between, a re-check is one still.
+**A thing is judged in 3D, from as many stands as its shape needs; the walker decides how many.** A flat sign or
+banner read face on needs one still. Anything with depth (a post meeting the ground, a piece through another, a fire
+in a burner, a floating or sunk piece, a door in its frame) is looked at from at least two directions about 90 degrees
+apart and, where height matters, once from low or from above. A thing can look wrong from one angle and be fine, or
+look fine and be wrong from another, so one still never decides it. The first stand stays the one a player would use
+(the recorded spot and heading); the others are added with `--also`.
+
+A place is walked whole once, and whole again only before the owner sees it; between, a re-check is a still from each stand the row was judged from.
 
 A still counts only once settled and only if it shows its subject; a refused or failed capture is never evidence of
 anything and is retaken.
@@ -77,8 +84,11 @@ and tables.
 
 ## Faults back to the place
 
-A fault is a row of the place's ledger (`python3 -m tools.ingame.faults`): the still and tile, the thing, where it
-stands, the spot and heading it was seen from (read from the still), and its origin. The origin is found before the
+A fault is opened only when a second angle agrees with the first; a thing that shows wrong from one stand alone is
+looked at again from another before it becomes a row, and is dropped if the other angle shows it right.
+
+A fault is a row of the place's ledger (`python3 -m tools.ingame.faults`): the still and tile, every other still of
+the thing from its other stands (`--also`, repeated), the thing, where it stands, the spot and heading it was seen from (read from the still), and its origin. The origin is found before the
 row is added, by `faults propose` on the evidence it prints: `regression` (a change since the place's previous walk
 made it: the commit, and the row that commit cured), `missed` (there at the previous walk too), or `new-scope` (an
 owner ruling since); the row is added with `--origin` and `--origin-evidence`, and a person overrules it with `faults
@@ -92,8 +102,8 @@ stamped plugin is not this tree's own build of the place, or that has no stamp, 
 
 The rows go to the place's agent ordered by how soon a player meets them: the way in first, then the fronts on the
 main street, then each door, then each room. The agent mends each at its cause, by the skill that owns it
-(`place-check`, A failure). Its cure is checked by standing at the row's spot and heading again for one still
-(`faults retakes`), never by walking the place again.
+(`place-check`, A failure). Its cure is checked by standing at each of the row's stands again (`faults retakes` gives a call for the first stand and one
+for each further stand), never by walking the place again; a cure is seen only when no angle shows the fault.
 
 After each round, `faults churn` says per place whether the cures are making progress: progressing, churning (it
 opens as many as it closes) or circling (its own cures make its faults). A place churning or circling gets no more

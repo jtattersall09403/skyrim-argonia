@@ -272,3 +272,17 @@ def test_no_hash_is_typed_on_the_command_line():
     assert "--plugin-hash" not in F.__doc__
     with pytest.raises(SystemExit):
         F.main(["walk", "2026-12-04-town-x", "--stills", "1-2", "--plugin-hash", "abc"])
+
+
+def test_a_row_keeps_every_stand_it_was_judged_from(env):
+    places, stills = env
+    r = F.add("town", 1, "a post in the ground", places=places, stills=stills, also=[3, 4], **O)
+    assert r["still"] == 1 and [e["still"] for e in r["also"]] == [3, 4]
+    with pytest.raises(SystemExit):   # an extra stand of another build is refused like the first
+        _still(stills, 6, "old", [0.0, 0.0, 10.0], stamp={"plugin": "0" * 64, "world": "0" * 64})
+        F.add("town", 2, "b", places=places, stills=stills, also=[6], **O)
+    F.move("town", "F001", "cured", "moved it", places=places, stills=stills)
+    lines = F.retakes("town", places)
+    assert sorted(ln.split()[1] for ln in lines if "retake-" in ln) == ["retake-town-F001", "retake-town-F001-b", "retake-town-F001-c"]
+    ev = F.move("town", "F001", "seen", n=5, also=[3], places=places, stills=stills)["log"][-1]
+    assert ev["also"][0]["still"] == 3

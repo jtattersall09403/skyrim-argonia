@@ -115,7 +115,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
     check does not stand for the worktree before it lands.
     The place goes to `place-people`.
 14. The walk in the game (`place-walk`), the place's tree laid by the bench: its faults come back here and are
-    mended by the table below, each re-checked by one still, until a walk is clean; after the deploy, one whole walk.
+    mended by the table below, each re-checked by a still from each stand it was judged from, until a walk is clean; after the deploy, one whole walk.
 
 ## Accepted findings
 
