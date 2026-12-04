@@ -1,0 +1,213 @@
+{
+ "save_id": "agent-20261204T012918",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 11: the Levy Bunkhouse's windows inside, wall by wall where the house has them outside",
+ "at": "2026-12-04T01:29:18Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "AltenBunkhouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK161PLACE",
+    "base": "King of the Murkmire.esp:010642",
+    "kind": "building",
+    "pos": [
+     7700.0,
+     -3600.0,
+     5900.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "trial",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:29:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "jal-veesa.LOOK161PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7700.0,
+     -3600.0,
+     5900.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7624.2,
+     -3708.2,
+     5878.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T01:29:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "AltenBunkhouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK162PLACE",
+    "base": "King of the Murkmire.esp:010642",
+    "kind": "building",
+    "pos": [
+     7848.0,
+     -3708.0,
+     5878.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a window on the inside of the wall where the building has windows outside (King of the Murkmire's own house window, its pane in the wall; walk 1 F020, ruling windows-inside-and-out)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T01:29:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "AltenBunkhouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK163PLACE",
+    "base": "King of the Murkmire.esp:010642",
+    "kind": "building",
+    "pos": [
+     7468.0,
+     -3624.0,
+     5878.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a window on the inside of the wall where the building has windows outside (King of the Murkmire's own house window, its pane in the wall; walk 1 F020, ruling windows-inside-and-out)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T01:29:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "AltenBunkhouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK164PLACE",
+    "base": "King of the Murkmire.esp:010642",
+    "kind": "building",
+    "pos": [
+     7860.0,
+     -3768.0,
+     5878.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a window on the inside of the wall where the building has windows outside (King of the Murkmire's own house window, its pane in the wall; walk 1 F020, ruling windows-inside-and-out)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T01:29:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "AltenBunkhouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK165PLACE",
+    "base": "King of the Murkmire.esp:010642",
+    "kind": "building",
+    "pos": [
+     7704.0,
+     -4292.0,
+     5878.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a window on the inside of the wall where the building has windows outside (King of the Murkmire's own house window, its pane in the wall; walk 1 F020, ruling windows-inside-and-out)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-04T01:29:18Z"
+  }
+ ]
+}

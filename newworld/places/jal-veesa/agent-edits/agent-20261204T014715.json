@@ -1,0 +1,203 @@
+{
+ "save_id": "agent-20261204T014715",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 11: the egg-tenders' window beside the deck door outside and inside, the ivy kept to the wall's west end",
+ "at": "2026-12-04T01:47:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK168PLACE",
+    "base": "King of the Murkmire.esp:010642",
+    "kind": "building",
+    "pos": [
+     -88972.0,
+     173245.5,
+     1139.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the egg-tenders' window: in the north wall west of the deck door outside, the same inside (King of the Murkmire's own house window on the hut's planks; walk 1 F020, ruling windows-inside-and-out)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:47:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SeekhatEggTendersQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK169PLACE",
+    "base": "King of the Murkmire.esp:010642",
+    "kind": "building",
+    "pos": [
+     8223.0,
+     -4291.5,
+     6798.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the egg-tenders' window: in the north wall west of the deck door outside, the same inside (King of the Murkmire's own house window on the hut's planks; walk 1 F020, ruling windows-inside-and-out)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T01:47:15Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.7D7TD3AH3BGHZKHYA8G16237G0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88951.93,
+     172994.0,
+     1303.4
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1.18,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88951.93,
+     172994.0,
+     1303.4
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T01:47:15Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.7D7TD3AH3BGHZKHYA8G16237G0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88951.93,
+     172994.0,
+     1303.4
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -89011.93,
+     172994.0,
+     1347.4
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T01:47:15Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK168PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88972.0,
+     173245.5,
+     1139.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88952.0,
+     173245.5,
+     1139.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-04T01:47:15Z"
+  }
+ ]
+}

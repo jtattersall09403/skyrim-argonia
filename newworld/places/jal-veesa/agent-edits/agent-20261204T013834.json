@@ -1,0 +1,160 @@
+{
+ "save_id": "agent-20261204T013834",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 11: the elders' hut's window, in its door wall outside and inside",
+ "at": "2026-12-04T01:38:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK166PLACE",
+    "base": "King of the Murkmire.esp:010642",
+    "kind": "building",
+    "pos": [
+     -83772.0,
+     173642.5,
+     1071.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut's window: one in its north wall beside the door outside, the same beside the door inside (King of the Murkmire's own house window on the hut's planks; walk 1 F020, ruling windows-inside-and-out)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T01:38:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SeekhatEldersHut",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK167PLACE",
+    "base": "King of the Murkmire.esp:010642",
+    "kind": "building",
+    "pos": [
+     8007.0,
+     -3246.5,
+     6779.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut's window: one in its north wall beside the door outside, the same beside the door inside (King of the Murkmire's own house window on the hut's planks; walk 1 F020, ruling windows-inside-and-out)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T01:38:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "jal-veesa.LOOK167PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8007.0,
+     -3246.5,
+     6779.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8007.0,
+     -3238.5,
+     6749.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T01:38:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "jal-veesa.LOOK167PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8007.0,
+     -3238.5,
+     6749.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8297.0,
+     -3238.5,
+     6769.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-04T01:38:34Z"
+  }
+ ]
+}

@@ -222,6 +222,8 @@ def test_wall_fixed_things_are_held_and_a_lantern_in_mid_air_is_not():
     assert {x["id"] for x in geom.faults([house, lamp, win, stray], g) if x["fault"] == "floats"} == {"stray"}
     tap = piece("tap", [0, -305, 150], [-3, -8, 0], [3, 8, 2], kind="activator", edid="dunSleepingTreeSapSpigot")  # driven in
     assert not [x for x in geom.faults([house, tap], g) if x["fault"] == "floats"]
+    ivy = piece("ivy", [0, -309, 250], [-60, -8, -45], [60, 8, 45], kind="static", edid="Ivy03")  # climbing the wall
+    assert not [x for x in geom.faults([house, ivy], g) if x["fault"] == "floats"]
 
 
 def test_a_plant_is_buried_only_when_most_of_it_is_under():
