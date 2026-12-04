@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T041756",
+ "place_id": "outpost-m11-m63",
+ "name": "the cook stand and pot kept on the burner's rim: their seat height over the ground set to where they stand",
+ "at": "2026-12-04T04:17:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK012PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115135.3,
+     165981.2,
+     91.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 44.5
+    }
+   },
+   "after": {
+    "pos": [
+     -115135.3,
+     165981.2,
+     103.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 55.7
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T04:17:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK013PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115135.3,
+     165981.2,
+     91.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 44.5
+    }
+   },
+   "after": {
+    "pos": [
+     -115135.3,
+     165981.2,
+     103.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 55.7
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T04:17:56Z"
+  }
+ ]
+}

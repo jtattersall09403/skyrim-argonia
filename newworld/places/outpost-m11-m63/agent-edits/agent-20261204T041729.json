@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261204T041729",
+ "place_id": "outpost-m11-m63",
+ "name": "the Owing's mat brought back within reach of the Owing's work spot (152 units; the law's rule is 256), still on the dry bank in the row of the wardens' mats, west of Nur-daro's",
+ "at": "2026-12-04T04:17:29Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115457.0,
+     166031.0,
+     63.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -115695.0,
+     166021.0,
+     63.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T04:17:29Z"
+  }
+ ]
+}

@@ -292,6 +292,14 @@
      "outpost-m11-m63.LOOK068PLACE"
     ],
     "why": "the land-end lantern post's own light hangs at its lantern, inside the post's mesh box; a light has no body (as the far-end one's)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.LOOK013PLACE",
+     "outpost-m11-m63.LOOK009PLACE"
+    ],
+    "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame's effect licking up round it, as a cook fire is laid (place-dressing, A camp fire); seen from E with the stand on the burner's rim (035720045-0015)"
    }
   ],
   "owing_chest": {
@@ -385,7 +393,7 @@
  },
  "ground": {
   "bundle": "ground.outpost-m11-m63",
-  "sha": "ae3cde529c7d29a51272f767c253b60dcaab5e0de52aa74b7d8eff76563a7f56",
+  "sha": "8a485458ba83475e5a42a819ace6cfcd01d27dc145367ce382ff0b8a7087c67a",
   "stamp": "622b5cd9568310bd"
  },
  "source": {
@@ -509,7 +517,10 @@
   "agent-20261204T035408",
   "agent-20261204T035735",
   "agent-20261204T035847",
-  "agent-20261204T040122"
+  "agent-20261204T040122",
+  "agent-20261204T041729",
+  "agent-20261204T041756",
+  "agent-20261204T041801"
  ],
  "agent_answers": [
   {

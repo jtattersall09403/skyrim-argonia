@@ -1,0 +1,55 @@
+{
+ "save_id": "agent-20261204T041801",
+ "place_id": "outpost-m11-m63",
+ "name": "the cook stand's light at its pair offset over the stand (65 units), its seat on the stand set to match",
+ "at": "2026-12-04T04:18:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.MRG830QZ3SP5H3X6CDB6GGM90P",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115141.81,
+     165935.2,
+     212.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m11-m63.LOOK012PLACE",
+     "dz": 109.8
+    }
+   },
+   "after": {
+    "pos": [
+     -115141.81,
+     165935.2,
+     168.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m11-m63.LOOK012PLACE",
+     "dz": 65.5
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T04:18:01Z"
+  }
+ ]
+}
