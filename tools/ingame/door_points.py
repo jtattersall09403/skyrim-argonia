@@ -36,7 +36,7 @@ def points(spaces: Path, tail: str) -> str:
     for line in (spaces / "exterior" / "refs.jsonl").open():
         r = json.loads(line)
         if r["id"].endswith(tail) and r.get("door") and not r.get("removed"):
-            d, p = r["door"], r["pos"]
+            d = r["door"]
             a = d["arrival"]
             x, y, z = aim(r, door_reach.bases().get(r.get("base")), a)
             rows = [json.loads(m) for m in (spaces / d["to_space"] / "refs.jsonl").open()]
