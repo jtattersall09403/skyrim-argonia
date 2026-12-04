@@ -105,11 +105,13 @@
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-93184.7,74279.5,357.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6E4085"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-91042.3,92820.4,401.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6C360E"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-90552.1,66382.7,320.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5FF17D"}
+{"base":"ArgoniaNewWorld.esm:0023AA","pos":[-85173.5,89397.7,294.2],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:568A39"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-83201.7,68236.1,285],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2D4A89"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-82501.1,67267.5,264.7],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:5B3788"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-81661.6,89879.1,262.5],"by":"agent","why":"sightline: it stood in the line from the Xanmeer Way, 40 m out, to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:32CC3E"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-81525,62820.3,282],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:40C3A4"}
 {"base":"ArgoniaNewWorld.esm:0023AA","pos":[-81336.9,65359.5,274.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:2ABD6F"}
+{"base":"ArgoniaNewWorld.esm:0023AA","pos":[-74736,51668.4,266.6],"by":"agent","why":"a world tree standing in the line from the south gate's road to the Hist (F050): thinned so the Hist is seen from the road","ref":"ArgoniaNewWorld.esm:558329"}
 {"base":"ArgoniaNewWorld.esm:0023AC","pos":[-89224.7,66066.4,514.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:223DA8"}
 {"base":"ArgoniaNewWorld.esm:0023AC","pos":[-85850.8,60423.5,397.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:44CC4D"}
 {"base":"ArgoniaNewWorld.esm:0023AC","pos":[-85253.6,63806.7,477.4],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:3776AA"}
@@ -190,6 +192,7 @@
 {"base":"ArgoniaNewWorld.esm:0023B1","pos":[-61122.8,48745.7,70.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5D5C17"}
 {"base":"ArgoniaNewWorld.esm:0023B1","pos":[-60669.4,49550.2,162.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:406CA4"}
 {"base":"ArgoniaNewWorld.esm:0023B2","pos":[-83896.6,65081.3,207.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3C9D9D"}
+{"base":"ArgoniaNewWorld.esm:0023B2","pos":[-83505.9,89613.2,198.5],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:203433"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-86912.3,64898.9,225.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:68E769"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-86546.3,59051.3,77.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:260D8E"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-86428,64392.3,244.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:253690"}
@@ -339,6 +342,7 @@
 {"base":"ArgoniaNewWorld.esm:0023DD","pos":[-90467.4,66181.5,334.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4A6494"}
 {"base":"ArgoniaNewWorld.esm:0023DD","pos":[-89200.9,93593.2,339.1],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:47B72F"}
 {"base":"ArgoniaNewWorld.esm:0023DD","pos":[-88969.9,74672.5,314.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:647B3B"}
+{"base":"ArgoniaNewWorld.esm:0023DD","pos":[-85778.1,89462.4,292.9],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:2858DB"}
 {"base":"ArgoniaNewWorld.esm:0023DD","pos":[-81980.3,61593.2,262.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2822C5"}
 {"base":"ArgoniaNewWorld.esm:0023DF","pos":[-96034.5,71840,287.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3C0E11"}
 {"base":"ArgoniaNewWorld.esm:0023DF","pos":[-88341.4,59784.9,218.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:387A4B"}
@@ -623,6 +627,7 @@
 {"base":"ArgoniaNewWorld.esm:0024BE","pos":[-86703.4,89760.6,322.1],"by":"agent","why":"sightline: it stood in the line from the Xanmeer Way, 40 m out, to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:5F6683"}
 {"base":"ArgoniaNewWorld.esm:0024BE","pos":[-85540.5,77645.6,246.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:62DD47"}
 {"base":"ArgoniaNewWorld.esm:0024BE","pos":[-82391.8,70649.9,252.8],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:317EB0"}
+{"base":"ArgoniaNewWorld.esm:0024BE","pos":[-74842.1,52020.9,251.1],"by":"agent","why":"a world tree standing in the line from the south gate's road to the Hist (F050): thinned so the Hist is seen from the road","ref":"ArgoniaNewWorld.esm:20B61D"}
 {"base":"ArgoniaNewWorld.esm:0024C9","pos":[-93190.8,75896.5,365.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:518189"}
 {"base":"ArgoniaNewWorld.esm:0024C9","pos":[-91900.2,84988.1,441.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4C82E0"}
 {"base":"ArgoniaNewWorld.esm:0024C9","pos":[-91254.8,84533.5,423.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:609CF1"}
@@ -887,6 +892,7 @@
 {"base":"ArgoniaNewWorld.esm:002509","pos":[-81640.7,70145.7,203.4],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:4A1597"}
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-96380.2,84346.5,432.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:2079EF"}
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-91249,78258.4,372.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:32F6AE"}
+{"base":"ArgoniaNewWorld.esm:00250A","pos":[-85876.2,90039.8,309.4],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:6A7ACF"}
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-84454,89179.1,274.1],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:356D3D"}
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-82463.3,72849.6,251.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3C7C34"}
 {"base":"ArgoniaNewWorld.esm:00250A","pos":[-81228.7,65106.2,271.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:40A4C6"}
@@ -927,10 +933,12 @@
 {"base":"ArgoniaNewWorld.esm:00250E","pos":[-85603.1,67154.5,646.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:214B23"}
 {"base":"ArgoniaNewWorld.esm:00250E","pos":[-84797.8,65925.4,617],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:254D07"}
 {"base":"ArgoniaNewWorld.esm:00250E","pos":[-84728.6,69926.6,560.5],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:27D57D"}
+{"base":"ArgoniaNewWorld.esm:00250E","pos":[-83770.3,90465.8,544.2],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:2AABBB"}
 {"base":"ArgoniaNewWorld.esm:00250F","pos":[-95312.7,78830,572],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:5E60D5"}
 {"base":"ArgoniaNewWorld.esm:00250F","pos":[-94062.8,81741.8,602.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3A480D"}
 {"base":"ArgoniaNewWorld.esm:00250F","pos":[-90007.5,93641,399.2],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6775E6"}
 {"base":"ArgoniaNewWorld.esm:00250F","pos":[-89534,91415.9,630.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:37EC7B"}
+{"base":"ArgoniaNewWorld.esm:00250F","pos":[-85732.3,90520,527.5],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:5F574C"}
 {"base":"ArgoniaNewWorld.esm:00250F","pos":[-85398.1,71273.5,434.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:589BD8"}
 {"base":"ArgoniaNewWorld.esm:00250F","pos":[-85160,88583.7,423],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:5BC303"}
 {"base":"ArgoniaNewWorld.esm:00250F","pos":[-82652,87949.4,447.7],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:65F86A"}
@@ -1225,6 +1233,7 @@
 {"base":"Black Marsh.esm:1B32DC","pos":[-79557.3,57108.2,322],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:49F445"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-79439.2,63097.5,310.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:665C8C"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-79280.2,64168,296.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:5EE41B"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-79038.9,51923.6,279.1],"by":"agent","why":"a world tree standing in the line from the south gate's road to the Hist (F050): thinned so the Hist is seen from the road","ref":"ArgoniaNewWorld.esm:6FD40B"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-78991.3,56963.4,314.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:51CEAE"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-78548.4,61237.4,323.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:507854"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-78284,57266.2,281.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:46EAE9"}
@@ -1316,12 +1325,3 @@
 {"base":"Update.esm:003082","pos":[-88264.2,83146.3,218.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:39155E"}
 {"base":"Update.esm:003082","pos":[-82178.9,62739.5,173.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2AF019"}
 {"base":"Update.esm:003082","pos":[-81330.9,66316.5,159],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:37D1BB"}
-{"base":"ArgoniaNewWorld.esm:0023B2","pos":[-83505.9,89613.2,198.5],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:203433"}
-{"base":"ArgoniaNewWorld.esm:0024BE","pos":[-74842.1,52020.9,251.1],"by":"agent","why":"a world tree standing in the line from the south gate's road to the Hist (F050): thinned so the Hist is seen from the road","ref":"ArgoniaNewWorld.esm:20B61D"}
-{"base":"ArgoniaNewWorld.esm:0023DD","pos":[-85778.1,89462.4,292.9],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:2858DB"}
-{"base":"ArgoniaNewWorld.esm:00250E","pos":[-83770.3,90465.8,544.2],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:2AABBB"}
-{"base":"ArgoniaNewWorld.esm:0023AA","pos":[-74736,51668.4,266.6],"by":"agent","why":"a world tree standing in the line from the south gate's road to the Hist (F050): thinned so the Hist is seen from the road","ref":"ArgoniaNewWorld.esm:558329"}
-{"base":"ArgoniaNewWorld.esm:0023AA","pos":[-85173.5,89397.7,294.2],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:568A39"}
-{"base":"ArgoniaNewWorld.esm:00250F","pos":[-85732.3,90520,527.5],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:5F574C"}
-{"base":"ArgoniaNewWorld.esm:00250A","pos":[-85876.2,90039.8,309.4],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:6A7ACF"}
-{"base":"Black Marsh.esm:1B32DC","pos":[-79038.9,51923.6,279.1],"by":"agent","why":"a world tree standing in the line from the south gate's road to the Hist (F050): thinned so the Hist is seen from the road","ref":"ArgoniaNewWorld.esm:6FD40B"}
