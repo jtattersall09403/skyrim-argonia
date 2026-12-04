@@ -93,3 +93,16 @@ def test_a_swaying_base_places_the_swaying_copy(monkeypatch):
     assert own_bases.still_model(DISC, key) == "argonia/sway/" + DISC.lower()
     assert own_bases.still_model(DISC, "ArgoniaOwn.esp:FFFFFF") == "argonia/still/" + DISC.lower()
     assert still.sway_bases() == {"ArgoniaOwn.esp:00D214"}                   # the spell-seller's disc, for the comparison
+
+
+def test_the_held_torch_copy_hides_only_its_heat_card():
+    held = _held("weapons/torch/torch.nif")
+    from tools.places.assets import nifglb
+    copy = still.hidden(held, ["HeatRefraction:0"])
+    assert len(copy) == len(held)
+    shapes = {s["name"]: s["hidden"] for s in nifglb.dump(copy)["shapes"]}
+    assert shapes == {"HeatRefraction:0": True, "GlowAddMesh": False, "Torch:0": False}
+    assert still.hidden(copy, ["HeatRefraction:0"]) == copy
+    with pytest.raises(ValueError):
+        still.hidden(held, ["NoSuchShape"])
+    assert still.hides()["weapons/torch/torch.nif"] == ["HeatRefraction:0"]

@@ -31,7 +31,14 @@ The swaying copies: a held model listed under still_models.json "sway" with its 
 body (collision the convex hull of what is seen, the board's mass and motion values) hangs on a limited hinge from a
 small fixed capsule hidden behind the pivot. A base of ours listed under "sway_bases" places it; the default is still.
 
-  python -m tools.newart.still build      make every still and swaying copy that is missing or not current
+The hidden-card copies: a held model listed under still_models.json "hide" with the names of some of its shapes is
+copied at its own path (derived folder argonia-still, meshes/<held path>, so it wins over the archive's) with those
+shapes hidden (NiAVObject flag 1), every other byte the held model's. The held torch (weapons/torch/torch.nif, which
+Torch01 equips) carries a two-sided heat-refraction card on a lag bone above its flame; in our stack the game draws it
+as a flat charcoal-grey plane trailing the night watch (#118), so its copy hides it and keeps the flame, embers, glow
+and light. A copy at a held model's own path changes that model everywhere the game draws it, the player's torch too.
+
+  python -m tools.newart.still build      make every still, swaying and hidden-card copy that is missing or not current
   python -m tools.newart.still check      each copy present and held (a swaying copy by its hinge)
   python -m tools.newart.still measure    every base of ours whose placed model falls (empty when the list is whole)
 """
@@ -355,6 +362,34 @@ def copy_path(model: str, root: Path | None = None, sway: bool = False) -> Path:
     return Path(root or DERIVED) / folder / "meshes" / (prefix + model.replace("\\", "/").lower())
 
 
+def hides() -> dict[str, list[str]]:
+    """{held model: [shape names hidden in its copy]} (still_models.json "hide")."""
+    return {m: v["shapes"] for m, v in _list().get("hide", {}).items()}
+
+
+def hidden(data: bytes, names: list[str]) -> bytes:
+    """The model with each named shape (a BSTriShape) hidden; ValueError when a name is not one of its shapes."""
+    head, types, idx, strings, groups, blocks, foot = _blocks(data)
+    want, seen = {n.encode() for n in names}, set()
+    for i, t in enumerate(idx):
+        if types[t] != "BSTriShape":
+            continue
+        blk = blocks[i]
+        name, extra = struct.unpack_from("<iI", blk, 0)
+        if name < 0 or strings[name] not in want:
+            continue
+        o = 8 + 4 * extra + 4   # name, extra data refs, controller, then the flags
+        struct.pack_into("<I", blk, o, struct.unpack_from("<I", blk, o)[0] | 1)
+        seen.add(strings[name])
+    if seen != want:
+        raise ValueError(f"no shape named {sorted(x.decode() for x in want - seen)}")
+    return _join(head, types, idx, strings, groups, blocks, foot)
+
+
+def hide_path(model: str, root: Path | None = None) -> Path:
+    return Path(root or DERIVED) / FOLDER / "meshes" / model.replace("\\", "/").lower()
+
+
 def _wanted() -> list[tuple[str, bool]]:
     return [(m, False) for m in models()] + [(m, True) for m in rigs()]
 
@@ -375,6 +410,17 @@ def build(root: Path | None = None) -> dict:
         f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
         tmp.write_bytes(want); os.replace(tmp, f)
         res[name] = "made"
+    for m, names in hides().items():
+        name = m + " hide"
+        held = r.read(norm(m, "meshes"))   # the archive's model, or this copy once made (hiding twice is the same)
+        if held is None:
+            res[name] = "missing"; continue
+        want = hidden(held, names); f = hide_path(m, root)
+        if f.exists() and f.read_bytes() == want:
+            res[name] = "kept"; continue
+        f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
+        tmp.write_bytes(want); os.replace(tmp, f)
+        res[name] = "made"
     return res
 
 
@@ -387,7 +433,7 @@ def ensure() -> bool:
     if _ensured.get("done"):
         return False
     _ensured["done"] = True
-    if all(copy_path(m, sway=s).exists() for m, s in _wanted()):
+    if all(copy_path(m, sway=s).exists() for m, s in _wanted()) and all(hide_path(m).exists() for m in hides()):
         return False
     try:
         return "made" in build().values()
@@ -407,6 +453,12 @@ def check(root: Path | None = None) -> list[str]:
             out.append(f"{m}: its {kind} copy carries a falling body")
         elif sway and [c["type"] for c in constraints(f.read_bytes())] != ["bhkLimitedHingeConstraint"]:
             out.append(f"{m}: its swaying copy carries no hinge")
+    for m, names in hides().items():
+        f = hide_path(m, root)
+        if not f.exists():
+            out.append(f"{m}: its hidden-card copy is missing ({f})")
+        elif hidden(f.read_bytes(), names) != f.read_bytes():
+            out.append(f"{m}: its copy still shows {names}")
     return out
 
 
