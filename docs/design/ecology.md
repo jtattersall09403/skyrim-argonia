@@ -206,7 +206,10 @@ cells' classes less three Poisson deviations; no cell over its band's cap; no ho
 sharing more than half their kinds; creatures per class within 0.5 to 1.6 of Skyrim's measure times band density
 where 20 or more are expected. For critters: every spawner on ground or water of its kind, on the base its kind
 binds, a night or day kind on a spawner of that time, 20 m clear of what a place built, ids once and in range, at most 8 a cell,
-no class over 1.6 times its rate, every region expected to hold critters holding some. The readback (`verify.py`, part `ecology`) proves each actor is in the written file
+no class over 1.6 times its rate, every region expected to hold critters holding some; and each critter base placed as
+Skyrim places its own (`critter_audit.py`): a spawner whose script Skyrim places as bare references, our reference
+lacking no field or flag all of Skyrim's carry; a critter a spawner starts (Black Marsh's Flesh Flies, a `Firefly`) is
+placed through a copy of Skyrim's critterSpawnInsects_Bees listing it alone, at every hour. The readback (`verify.py`, part `ecology`) proves each actor is in the written file
 at its id, place and cell, and each band actor's level is fixed and its band's; each actor of a benign kind is built
 Unaggressive with its own AI data and an aggro radius only when Cowardly (below); and each critter a REFR of its
 base at its id, place and cell.

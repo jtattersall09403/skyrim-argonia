@@ -52,7 +52,7 @@ int main() {
   assert(j.find("\"lock_level\":4") != std::string::npos && j.find("\"owner\":\"Hulzeeth 1B028092\"") != std::string::npos);
   assert(j.back() == '}');
   Sample q;
-  assert(json(q, true).find("\"pointer\":null,\"people\":[]}") != std::string::npos);
+  assert(json(q, true).find("\"pointer\":null,\"people\":[],\"spawners\":[]}") != std::string::npos);
   q.pointer = "Hesseth's House 0A0012AB"; q.pointer_base = "WRDoor 000123";
   Sample::Person pr; pr.name = "Neeba"; pr.id = "0A00AB12"; pr.cell = "ANP_Longhouse"; pr.package = "ANW_Sleep22";
   pr.pos[0] = 1; pr.sleeping = true; pr.furniture = "BedRoll 0001";
@@ -62,6 +62,14 @@ int main() {
   assert(k.find("{\"name\":\"Neeba\",\"id\":\"0A00AB12\",\"cell\":\"ANP_Longhouse\",\"package\":\"ANW_Sleep22\","
                 "\"furniture\":\"BedRoll 0001\",\"pos\":[1,0,0],\"sitting\":false,\"sleeping\":true") != std::string::npos);
   assert(k.find("},{\"name\"") != std::string::npos && k.back() == '}');
+  Sample w;
+  Sample::Person ox; ox.name = "Spike-Ox"; ox.base = "ANW_Eco_Trike_D1 0A012345"; ox.aggression = 0; ox.confidence = 0;
+  ox.combat = true; ox.targets_player = false;
+  Sample::Spawner sp; sp.id = "0AF00002"; sp.base = "critterSpawnFirefly24x7 000A3A5F"; sp.enabled = false;
+  w.people = {ox}; w.spawners = {sp};
+  auto wj = json(w, true);
+  assert(wj.find("\"base\":\"ANW_Eco_Trike_D1 0A012345\",\"race\":\"\",\"aggression\":0,\"confidence\":0,\"targets_player\":false}") != std::string::npos);
+  assert(wj.find("\"spawners\":[{\"id\":\"0AF00002\",\"base\":\"critterSpawnFirefly24x7 000A3A5F\",\"pos\":[0,0,0],\"enabled\":false}]}") != std::string::npos);
   std::puts("handstate ok");
   return 0;
 }

@@ -28,6 +28,7 @@ RE::FormID queryId = 0;     // what it resolved to (0: nothing)
 RE::ObjectRefHandle pointed;   // what the crosshair rests on (SKSE's crosshair event)
 int tick = 0;
 std::vector<Sample::Person> people;   // the last people reading, kept between readings
+std::vector<Sample::Spawner> spawners;   // the last spawner reading
 
 struct Crosshair : RE::BSTEventSink<SKSE::CrosshairRefEvent> {
   RE::BSEventNotifyControl ProcessEvent(const SKSE::CrosshairRefEvent* e,
@@ -91,7 +92,46 @@ std::vector<Sample::Person> People(RE::PlayerCharacter* p) {
     q.combat = a->IsInCombat();
     q.hostile = a->IsHostileToActor(p);
     q.dead = a->IsDead();
+    q.base = Key(a->GetActorBase());
+    q.race = Key(a->GetRace());
+    if (auto* av = a->AsActorValueOwner()) {
+      q.aggression = (int)av->GetActorValue(RE::ActorValue::kAggression);
+      q.confidence = (int)av->GetActorValue(RE::ActorValue::kConfidence);
+    }
+    if (auto t = a->GetActorRuntimeData().currentCombatTarget.get()) q.targets_player = t.get() == p;
     out.push_back(q);
+  }
+  return out;
+}
+
+// The activator references of the attached cells near the player: critter spawners are told apart by base downstream.
+std::vector<Sample::Spawner> Spawners(RE::PlayerCharacter* p) {
+  std::vector<Sample::Spawner> out;
+  auto* tes = RE::TES::GetSingleton();
+  if (!tes) return out;
+  const auto at = p->GetPosition();
+  auto take = [&](RE::TESObjectCELL* cell) {
+    if (!cell || !cell->IsAttached()) return;
+    cell->ForEachReference([&](RE::TESObjectREFR& r) {
+      if (out.size() >= SPAWNER_CAP) return RE::BSContainer::ForEachResult::kStop;
+      auto* b = r.GetBaseObject();
+      if (b && b->Is(RE::FormType::Activator) && r.GetPosition().GetDistance(at) <= SPAWNER_RANGE) {
+        Sample::Spawner q;
+        q.id = Key(&r);
+        q.base = Key(b);
+        auto rp = r.GetPosition();
+        q.pos[0] = rp.x; q.pos[1] = rp.y; q.pos[2] = rp.z;
+        q.enabled = !r.IsDisabled();
+        out.push_back(q);
+      }
+      return RE::BSContainer::ForEachResult::kContinue;
+    });
+  };
+  auto* here = p->GetParentCell();
+  if (here && !here->IsExteriorCell()) take(here);
+  else if (tes->gridCells) {
+    auto* g = tes->gridCells;
+    for (std::uint32_t i = 0; i < g->length * g->length; ++i) take(g->cells[i]);
   }
   return out;
 }
@@ -226,8 +266,9 @@ void Tick() {
   auto r = pointed.get();
   if (!r) r = RE::Console::GetSelectedRef();
   if (r) { s.pointer = Key(r.get()); s.pointer_base = Key(r->GetBaseObject()); }
-  if (tick++ % 8 == 0) people = People(p);   // every two seconds: a few dozen actors at most
+  if (tick++ % 8 == 0) { people = People(p); spawners = Spawners(p); }   // every two seconds
   s.people = people;
+  s.spawners = spawners;
   s.done = applied;
   bool ok = settle.feed(s, applied);
   auto tmp = DIR / "hand-state.tmp";

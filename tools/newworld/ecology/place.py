@@ -839,6 +839,11 @@ def check(out: Path) -> int:
             faults.append(f"density of {cl}: {got} placed against {e} by Skyrim's measure, outside {TOLERANCE}")
     wildlife = check_wildlife(res, in_grid(cells, g), by_place, carried, benign_at, benign_region, faults)
     cres = check_critters(d, res, bind, seen, held, cells, arr, kinds, g, faults, carried, clear_pts)
+    # each critter base placed as Skyrim places its own, so it spawns (critter_audit.py)
+    from tools.newworld.ecology import critter_audit
+    audit_rows, audit_faults = critter_audit.run(d.parent)
+    faults += audit_faults
+    cres["audit"] = audit_rows
     for f in sorted((d / "critters").glob("cy*.jsonl"), key=_frame.source_path_key):
         found += [(o["kind"], o["x"], o["y"]) for o in map(json.loads, filter(None, f.read_text().splitlines()))]
     walk = check_promises(out, cells, found, faults)

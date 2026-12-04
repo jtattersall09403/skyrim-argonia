@@ -263,7 +263,7 @@ static class NewWorld
         fc.Kind = "base";
         var refsByCell = Refs(plugDir, fc);
         var actorsByCell = Ecology(plugDir, fc, ids, mod);
-        var crittersByCell = Critters(plugDir, fc);
+        var crittersByCell = Critters(plugDir, fc, ids, mod);
         var harvestByCell = Harvest(plugDir, fc, ids, mod);
         var dressingByCell = Dressing(plugDir, fc);
         Smithing(plugDir, fc, ids, mod);
@@ -591,8 +591,12 @@ static class NewWorld
 
     // The ecology stage's critters (insects, fish, swarms): <plugin dir>/ecology/critters/cy<+NNN>.jsonl, one REFR a line
     // of the base a line names (a critter spawner of Skyrim.esm or a swarm of Black Marsh.esm: masters, linked as they
-    // are, with their own spawn script and hours).
-    static Dictionary<(int, int), List<(FormKey, P3Float, float, uint)>> Critters(string plugDir, ForeignCopy fc)
+    // are, with their own spawn script and hours). A base that is a critter itself, not a spawner (Black Marsh's Flesh
+    // Flies, a `Firefly`: a script of the critters Skyrim's spawners list in their CritterTypes) stands in Skyrim only
+    // as what a spawner starts (tools/newworld/ecology/critter_audit.py):
+    // it is placed through a spawner of ours, a copy of Skyrim's critterSpawnInsects_Bees whose CritterTypes is a list
+    // of that one critter and whose hours are the whole day.
+    static Dictionary<(int, int), List<(FormKey, P3Float, float, uint)>> Critters(string plugDir, ForeignCopy fc, FormIds ids, SkyrimMod mod)
     {
         var res = new Dictionary<(int, int), List<(FormKey, P3Float, float, uint)>>();
         var dir = Path.Combine(plugDir, "ecology", "critters");
@@ -610,6 +614,10 @@ static class NewWorld
                     var sp = src.Split(':', 2);
                     bases[src] = bk = fc.Get(sp[0], sp[1]);
                     if (!fc.IsAllowed(bk.ModKey)) throw new InvalidDataException($"critter base {src} is not a record of a master");
+                    var acti = fc.Plugin(sp[0]).Activators.FirstOrDefault(a => a.EditorID == sp[1]);
+                    var sc = acti?.VirtualMachineAdapter?.Scripts.FirstOrDefault()?.Name ?? "";
+                    if (acti != null && CritterScripts(fc).Contains(sc))
+                        bases[src] = bk = SpawnerOf(bk, sp[1], fc, ids, mod);
                 }
                 var pos = new P3Float(G("x"), G("y"), G("z"));
                 var cell = ((int)Math.Floor(pos.X / CELL), (int)Math.Floor(pos.Y / CELL));
@@ -617,6 +625,45 @@ static class NewWorld
                 l.Add((bk, pos, G("rz"), uint.Parse(o.GetProperty("fid").GetString()!, System.Globalization.NumberStyles.HexNumber)));
             }
         return res;
+    }
+
+    static HashSet<string>? critterScripts;
+    // The scripts of the critters Skyrim.esm's spawners start: each critterSpawn activator's CritterTypes list's members
+    static HashSet<string> CritterScripts(ForeignCopy fc)
+    {
+        if (critterScripts != null) return critterScripts;
+        var sky = fc.Plugin("Skyrim.esm");
+        var lists = sky.FormLists.ToDictionary(l => l.FormKey);
+        var actis = sky.Activators.ToDictionary(a => a.FormKey);
+        critterScripts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var a in sky.Activators)
+            foreach (var sc in a.VirtualMachineAdapter?.Scripts ?? Enumerable.Empty<IScriptEntryGetter>())
+                if (sc.Name.StartsWith("critterspawn", StringComparison.OrdinalIgnoreCase))
+                    foreach (var pr in sc.Properties.OfType<IScriptObjectPropertyGetter>().Where(p => p.Name == "CritterTypes"))
+                        if (lists.TryGetValue(pr.Object.FormKey, out var l))
+                            foreach (var it in l.Items)
+                                if (actis.TryGetValue(it.FormKey, out var c) && c.VirtualMachineAdapter?.Scripts.FirstOrDefault() is { } cs)
+                                    critterScripts.Add(cs.Name);
+        return critterScripts;
+    }
+
+    static FormKey SpawnerOf(FormKey critter, string edid, ForeignCopy fc, FormIds ids, SkyrimMod mod)
+    {
+        var list = new FormList(new FormKey(mod.ModKey, ids.Take("base", "critter-list:" + edid)), Rel) { EditorID = $"ANW_CritterList_{edid}" };
+        list.Items.Add(new FormLink<ISkyrimMajorRecordGetter>(critter));
+        mod.FormLists.Add(list);
+        var bees = fc.Plugin("Skyrim.esm").Activators.First(a => a.EditorID == "critterSpawnInsects_Bees");
+        var sp = (Mutagen.Bethesda.Skyrim.Activator)bees.Duplicate(new FormKey(mod.ModKey, ids.Take("base", "critter-spawner:" + edid)));
+        sp.EditorID = $"ANW_CritterSpawn_{edid}";
+        foreach (var pr in sp.VirtualMachineAdapter!.Scripts[0].Properties)
+            switch (pr)
+            {
+                case ScriptObjectProperty o when o.Name == "CritterTypes": o.Object.SetTo(list.FormKey); break;
+                case ScriptFloatProperty f when f.Name == "fStartSpawnTime": f.Data = 0; break;
+                case ScriptFloatProperty f when f.Name == "fEndSpawnTime": f.Data = 24; break;
+            }
+        mod.Activators.Add(sp);
+        return sp.FormKey;
     }
 
     // The ecology stage's harvestables (tools/newworld/ecology/harvest.py): <plugin dir>/ecology/harvest/records.json names

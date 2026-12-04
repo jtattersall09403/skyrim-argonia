@@ -114,9 +114,25 @@ struct Sample {
     std::string name, id, cell, package, furniture;
     double pos[3]{};
     bool sitting = false, sleeping = false, combat = false, hostile = false, dead = false;
+    // the actor's base and race, its aggression and confidence actor values (-1 unread), and whether its combat target
+    // is the player (a calm animal in combat with someone else is no fault)
+    std::string base, race;
+    int aggression = -1, confidence = -1;
+    bool targets_player = false;
   };
   std::vector<Person> people;
+  // the activator references of the attached cells within SPAWNER_RANGE of the player (critter spawners among them,
+  // told apart by their base): id, base, position, enabled
+  struct Spawner {
+    std::string id, base;
+    double pos[3]{};
+    bool enabled = true;
+  };
+  std::vector<Spawner> spawners;
 };
+
+constexpr double SPAWNER_RANGE = 2048.0;   // 29 m past the wildlife reading's 80 m (1143 units)
+constexpr std::size_t SPAWNER_CAP = 256;
 
 constexpr double CLOSE = 48.0;       // a ray this short that hits: the camera is walled in on that side
 constexpr int ENCLOSED = 5;          // walled in on this many of six sides: inside an object
@@ -173,7 +189,21 @@ inline std::string people_json(const std::vector<Sample::Person>& ps) {
       p.combat ? "true" : "false", p.hostile ? "true" : "false", p.dead ? "true" : "false");
     if (o.size() > 1) o += ",";
     o += "{\"name\":\"" + esc(p.name) + "\",\"id\":\"" + esc(p.id) + "\",\"cell\":\"" + esc(p.cell) +
-         "\",\"package\":\"" + esc(p.package) + "\",\"furniture\":\"" + esc(p.furniture) + "\"," + b + "}";
+         "\",\"package\":\"" + esc(p.package) + "\",\"furniture\":\"" + esc(p.furniture) + "\"," + b +
+         ",\"base\":\"" + esc(p.base) + "\",\"race\":\"" + esc(p.race) + "\",\"aggression\":" + std::to_string(p.aggression) +
+         ",\"confidence\":" + std::to_string(p.confidence) + ",\"targets_player\":" + (p.targets_player ? "true" : "false") + "}";
+  }
+  return o + "]";
+}
+
+// The spawner reading as a JSON array: one object per activator reference near the player.
+inline std::string spawners_json(const std::vector<Sample::Spawner>& ss) {
+  std::string o = "[";
+  for (const auto& r : ss) {
+    char b[96];
+    std::snprintf(b, sizeof b, "\"pos\":[%.0f,%.0f,%.0f],\"enabled\":%s", r.pos[0], r.pos[1], r.pos[2], r.enabled ? "true" : "false");
+    if (o.size() > 1) o += ",";
+    o += "{\"id\":\"" + esc(r.id) + "\",\"base\":\"" + esc(r.base) + "\"," + b + "}";
   }
   return o + "]";
 }
@@ -198,7 +228,7 @@ inline std::string json(const Sample& s, bool settled) {
            esc(s.ref_owner) + "\",\"cell_owner\":\"" + esc(s.ref_cell_owner) + "\"}") +
          ",\"pointer\":" + (s.pointer.empty() ? std::string("null") :
            "{\"ref\":\"" + esc(s.pointer) + "\",\"base\":\"" + esc(s.pointer_base) + "\"}") +
-         ",\"people\":" + people_json(s.people) + "}";
+         ",\"people\":" + people_json(s.people) + ",\"spawners\":" + spawners_json(s.spawners) + "}";
 }
 
 }  // namespace argonia::handstate
