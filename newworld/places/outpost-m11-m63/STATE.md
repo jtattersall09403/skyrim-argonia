@@ -37,3 +37,11 @@ carries an answer (g1 to g3). Never move a row of his. His saves name old LOOK i
 
 **Last verdicts (jvkn-build6 2026-12-03, over the owner's finalised save).** 18/18. Both trap-line lanterns lit,
 each post and light one unit. The travel landing moves to the new arrival when the teleports stage next runs.
+
+**Walk 1 cures (2026-12-04).** Ledger F001 to F003 cured, retakes owed at 639, 641, 642, 644, 646, 648.
+- Banners: both models are Skyrim's skinned GenericBannerRed01, which the game hangs plumb at no tilt; the studio
+  draws their 27-degree bind pose, so in the studio they lean though the game hangs them straight. All three hung
+  at rot x, y 0 (signhang fixed). Never tilt them to look straight in the studio.
+- Cook fire: stand, pot and the stand's light on the burner's rim, hook over the flame; the hackle-lo plant at the
+  burner cleared; bare ground under the fire set, decks, bedrolls and the road in (draft bare).
+- The Owing's mat beside Nur-daro's on the dry bank by the fire (was at the creek's wet edge).

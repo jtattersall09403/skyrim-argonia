@@ -1,0 +1,55 @@
+{
+ "save_id": "agent-20261204T035847",
+ "place_id": "outpost-m11-m63",
+ "name": "the stand's own light carried with it onto the burner's rim (a light belongs to its fixture)",
+ "at": "2026-12-04T03:58:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.MRG830QZ3SP5H3X6CDB6GGM90P",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115133.41,
+     165990.4,
+     123.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m11-m63.LOOK012PLACE",
+     "dz": 65.3
+    }
+   },
+   "after": {
+    "pos": [
+     -115141.81,
+     165935.2,
+     168.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m11-m63.LOOK012PLACE",
+     "dz": 109.8
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T03:58:47Z"
+  }
+ ]
+}

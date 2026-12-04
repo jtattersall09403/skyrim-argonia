@@ -1,0 +1,133 @@
+{
+ "save_id": "agent-20261204T040122",
+ "place_id": "outpost-m11-m63",
+ "name": "the Owing's sleeping mat moved from the creek's wet edge to lie beside Nur-daro's mat on the dry bank by the cook fire, turned with it, a row of the wardens' mats laid on purpose (walk F001, still 641; ruling bedrolls-by-intent)",
+ "at": "2026-12-04T04:01:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115614.0,
+     165876.0,
+     30.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -115457.0,
+     166031.0,
+     30.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T04:01:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115457.0,
+     166031.0,
+     30.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -115457.0,
+     166031.0,
+     30.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T04:01:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115457.0,
+     166031.0,
+     30.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -115457.0,
+     166031.0,
+     63.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-04T04:01:22Z"
+  }
+ ]
+}

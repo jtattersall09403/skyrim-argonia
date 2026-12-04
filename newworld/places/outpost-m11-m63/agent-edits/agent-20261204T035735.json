@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261204T035735",
+ "place_id": "outpost-m11-m63",
+ "name": "the wardens' cook stand and pot set on the burner's rim, the pot's hook over the flame (place-dressing, A camp fire): the stand stood a metre off beside the burner, the pot over nothing (walk F001)",
+ "at": "2026-12-04T03:57:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK012PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115126.9,
+     166036.4,
+     58.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115135.3,
+     165981.2,
+     103.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 44.5
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-04T03:57:35Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK013PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -115126.9,
+     166036.4,
+     58.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115135.3,
+     165981.2,
+     103.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1765
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 44.5
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-04T03:57:35Z"
+  }
+ ]
+}
