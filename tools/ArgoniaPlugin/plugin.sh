@@ -13,7 +13,8 @@
 #                      from the ESP alone (QuestFormRead.cs): <dir>/<quest id>.json
 #   plugin.sh pg-test [station...|changed]  the proving ground's stations seeded alone over the new world (seed-forms), read back,
 #                      compared with their forms, checked and held to the proven set (docs/design/block-test.md)
-#   plugin.sh scenes [place...]  every place's town and arrival scenes (tools.questform.scenes) seeded alone by the forms-only
+#   plugin.sh scenes [place...]  every place's town and arrival scenes (tools.questform.scenes) and its people's talk
+#                      (newworld/story/talk, ARG_PlaceTalk, read back against the store to zero) seeded alone by the forms-only
 #                      seed over the new world's load order (their speakers are ArgoniaNWPlaces.esp's people, so they
 #                      build into a plugin after it, out/ArgoniaScenes.esp), read back, compared with their forms to zero,
 #                      checked and questchecked; their form ids are kept in newworld/story/scenes/formids.json;
@@ -112,7 +113,8 @@ case "${1:-}" in
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
     "$py" -m tools.questform.scenes build --out "$tmp/forms" "${@:2}"
     ls "$tmp"/forms/*.json >/dev/null 2>&1 || { echo "scenes: no scene to build"; exit 0; }
-    tool seed-forms out/ArgoniaScenes.esp newworld/story/scenes/formids.json "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
+    TALK_DIR=newworld/story/talk tool seed-forms out/ArgoniaScenes.esp newworld/story/scenes/formids.json "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality|^talk"
+    [ "${PIPESTATUS[0]}" = 0 ] || { echo "scenes: the seed or the talk read-back failed (above)"; exit 1; }
     tool questform-read out/ArgoniaScenes.esp "$tmp/read" "${lo[@]}" | tail -1
     for f in "$tmp"/forms/*.json; do "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" | grep -v " 0 difference" || true
       "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" >/dev/null || diffs=1; done

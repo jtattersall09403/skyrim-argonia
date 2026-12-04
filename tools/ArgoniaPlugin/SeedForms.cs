@@ -23,6 +23,9 @@ static class SeedForms
         mod.ModHeader.Description = "Quest forms seeded over the new world by tools/ArgoniaPlugin seed-forms.";
         var ids = FormIds.Load(idsPath);
         var built = QuestForm.Build(mod, mods, forms, ids);
+        // the places' talk (Talk.cs), when TALK_DIR names its store: its speakers are ArgoniaNWPlaces.esp's people
+        var talkDir = Environment.GetEnvironmentVariable("TALK_DIR"); var talkPlaces = Environment.GetEnvironmentVariable("TALK_PLACES") ?? Path.Combine("newworld", "places");
+        if (talkDir != null) { Talk.AddPlaceQuest(mod); Talk.Place(mod, talkDir, talkPlaces, ids, Talk.PlaceQuest); }
         Survey.Lap("build");
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
         ids.Save();
@@ -39,6 +42,13 @@ static class SeedForms
         var order = mods.Select(m => m.ModKey).Append(key).ToList();
         mod.BeginWrite.ToPath(outPath).WithLoadOrder(order).WithNoDataFolder().WithExtraIncludedMasters([.. Overrides.Masters]).Write();
         Console.WriteLine($"wrote {outPath}: {mod.EnumerateMajorRecords().Count()} records");
+        if (talkDir != null)
+        {
+            var d = Talk.ReadBack(outPath, talkDir, talkPlaces);
+            foreach (var x in d.Take(20)) Console.WriteLine($"talk read-back: {x}");
+            Console.WriteLine($"talk read-back: {d.Count} difference(s)");
+            if (d.Count > 0) return 1;
+        }
         return 0;
     }
 }

@@ -80,8 +80,10 @@ person who is also in a quest's cast says nothing in their own talk that the que
    neighbours who sound alike); fix.
 7. **Build.** The lines are kept at `newworld/story/talk/<place id>/<person id>.tsv` (`<topic>\t<text>`, several lines
    of one topic are its responses in order; the topics and their menu prompts are `newworld/story/talk/topics.json`).
-   The seed (`tools/ArgoniaPlugin/Talk.cs`, `Talk.Place`) turns them into one INFO per person and topic in the running
-   quest `ARG_Talk`, gated GetIsReference to the person's placed ref (`actor:<person id>` of the place's
-   `formids.json`, in `ArgoniaNWPlaces.esp`); greetings go in one Hello topic by `GetRelationshipRank` (below 1
-   stranger, 1 or more friend). A person with no placed ref, or a topic outside `topics.json`, stops the seed.
-   `ArgoniaPlugin talk --selftest` proves the build and reads it back from the written plugin.
+   `bash tools/ArgoniaPlugin/plugin.sh scenes` (`tools/ArgoniaPlugin/Talk.cs`, `Talk.Place`) turns them into one INFO
+   per person and topic in the running quest `ARG_PlaceTalk` of `ArgoniaScenes.esp`, the plugin laid after
+   `ArgoniaNWPlaces.esp` (the speakers are its people), gated GetIsReference to the person's placed ref
+   (`actor:<person id>` of the place's `formids.json`); greetings go in one Hello topic by `GetRelationshipRank` (below
+   1 stranger, 1 or more friend). A person with no placed ref, or a topic outside `topics.json`, stops the build, and
+   the written plugin is read back against the store to zero differences. `ArgoniaPlugin talk --selftest` proves the
+   build on a fixture. The places deploy builds and sends the plugin (`infra/gpu-box/places_deploy.sh`).

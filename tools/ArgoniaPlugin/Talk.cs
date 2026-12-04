@@ -42,11 +42,11 @@ static class Talk
     /// Builds the place talk of `talkDir` into ARG_Talk; `placesDir` holds each place's formids.json. Nothing is built
     /// (0 returned) when the store is absent. A person with no ref in formids.json, an unknown topic or an empty line
     /// stops the build.
-    public static int Place(SkyrimMod mod, string talkDir, string placesDir, FormIds ids)
+    public static int Place(SkyrimMod mod, string talkDir, string placesDir, FormIds ids, string quest = "ARG_Talk")
     {
         if (!Directory.Exists(talkDir)) { Console.WriteLine($"talk: no place talk at {talkDir}"); return 0; }
         var prompts = JsonDocument.Parse(File.ReadAllText(Path.Combine(talkDir, "topics.json"))).RootElement.EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString()!);
-        var q = mod.Quests.FirstOrDefault(x => x.EditorID == "ARG_Talk") ?? throw new InvalidOperationException("talk: no ARG_Talk quest to hold the place talk");
+        var q = mod.Quests.FirstOrDefault(x => x.EditorID == quest) ?? throw new InvalidOperationException($"talk: no {quest} quest to hold the place talk");
         FormKey Key(string name) => new(mod.ModKey, ids.Take("questform", "talk:" + name));
         var rows = new List<(string topic, string person, FormKey who, List<string> lines)>();
         foreach (var dir in Directory.GetDirectories(talkDir).OrderBy(d => d, StringComparer.Ordinal))
@@ -219,6 +219,46 @@ static class Talk
         foreach (var f in fails) Console.WriteLine("FAIL " + f);
         Console.WriteLine(fails.Count == 0 ? "talk selftest: PASS" : $"talk selftest: {fails.Count} FAIL");
         return fails.Count == 0 ? 0 : 1;
+    }
+
+    /// The places' own talk quest, in the plugin built after ArgoniaNWPlaces.esp (plugin.sh scenes): ARG_Talk's shape
+    /// without the voice, which stays in Argonia.esp.
+    public const string PlaceQuest = "ARG_PlaceTalk";
+    public static void AddPlaceQuest(SkyrimMod mod)
+    {
+        var q = mod.Quests.AddNew(PlaceQuest);
+        q.Name = "Place talk"; q.Flags = Quest.Flag.StartGameEnabled; q.Priority = 20; q.Type = Quest.TypeEnum.Misc;
+        q.Stages.Add(new QuestStage { Index = 0, Flags = QuestStage.Flag.StartUpStage, LogEntries = { new QuestLogEntry { Flags = 0 } } });
+    }
+
+    /// The place talk read back from a written plugin and compared with the store: every (topic, person, text) of the
+    /// store is one response set of the quest gated to that person's ref, and nothing else; the differences, or none.
+    public static List<string> ReadBack(string esp, string talkDir, string placesDir, string quest = PlaceQuest)
+    {
+        var want = new HashSet<string>();
+        foreach (var dir in Directory.GetDirectories(talkDir))
+        {
+            var fids = PlaceFormIds(Path.Combine(placesDir, Path.GetFileName(dir)));
+            foreach (var f in Directory.GetFiles(dir, "*.tsv"))
+            {
+                var who = new FormKey(ModKey.FromFileName(PlacesEsp), fids["actor:" + Path.GetFileNameWithoutExtension(f)]);
+                foreach (var g in File.ReadAllLines(f).Where(l => l.Trim().Length > 0).Select(l => (t: l[..l.IndexOf('\t')].Trim(), x: l[(l.IndexOf('\t') + 1)..].Trim()))
+                    .GroupBy(r => r.t))
+                    want.Add($"{(g.Key.StartsWith("talk.greet-") ? "hello" : g.Key)}|{who}|{string.Join(" ", g.Select(r => r.x))}");
+            }
+        }
+        var back = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE);
+        var q = back.Quests.Single(x => x.EditorID == quest);
+        var got = new HashSet<string>();
+        foreach (var t in back.DialogTopics.Where(t => t.Quest.FormKey == q.FormKey))
+            foreach (var r in t.Responses)
+            {
+                var who = r.Conditions.Select(c => c.Data).OfType<IGetIsReferenceConditionDataGetter>().Single().Target.Link.FormKey;
+                var topic = t.Subtype == DialogTopic.SubtypeEnum.Hello ? "hello" : "talk." + Regex.Replace(t.EditorID!["ARG_Talk_".Length..], "(?<!^)([A-Z])", "-$1").ToLowerInvariant();
+                got.Add($"{topic}|{who}|{string.Join(" ", r.Responses.Select(x => x.Text.String))}");
+            }
+        // a greeting's two standings share one Hello topic: compared as hello
+        return [.. want.Except(got).Select(x => "store only: " + x).Concat(got.Except(want).Select(x => "built only: " + x)).Order()];
     }
 
     public static void Add(SkyrimMod mod)

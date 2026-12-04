@@ -19,3 +19,10 @@ def test_places_deploy_builds_and_sends_scenes():
 def test_lod_leaves_scenes_out():
     s = (GPU / "lod.ps1").read_text()
     assert "'\\ArgoniaScenes.esp'" in s and "ArgoniaScenes\\.esp" in s
+
+
+def test_place_talk_is_built_into_the_scenes_plugin_not_argonia_esp():
+    tools = GPU.parents[1] / "tools/ArgoniaPlugin"
+    assert "Talk.Place(" not in (tools / "Generate.cs").read_text()
+    assert "TALK_DIR=newworld/story/talk tool seed-forms out/ArgoniaScenes.esp" in (tools / "plugin.sh").read_text()
+    assert "Talk.ReadBack(" in (tools / "SeedForms.cs").read_text()

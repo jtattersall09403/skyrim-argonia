@@ -103,7 +103,7 @@ engine, all of it in hand:
 
 **The form.** A place's scenes are data, `newworld/story/scenes/<place id>.yaml`, and each scene is one small quest
 of the one form, made by `python3 -m tools.questform.scenes build` and built by `bash tools/ArgoniaPlugin/plugin.sh scenes` into a
-plugin of their own, `ArgoniaScenes.esp` (their speakers are `ArgoniaNWPlaces.esp`'s people, so it loads after that
+plugin of their own, `ArgoniaScenes.esp`, which also holds the places' talk (talk-write's lines, in `ARG_PlaceTalk`) (their speakers are `ArgoniaNWPlaces.esp`'s people, so it loads after that
 plugin), read back and compared with the forms to zero, started as Skyrim starts its town scenes: when the engine's Actor Dialogue event offers two of
 the place's people who stand together idle, awake and in no scene, and they are the scene's two speakers, both within
 1,024 units of the scene's spot (a marker of the quest at `near`, a placed ref of the place), in the hours both
