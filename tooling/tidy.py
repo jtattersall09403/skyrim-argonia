@@ -689,6 +689,32 @@ def whole_if_idle(p: Path, now: float, days: float, what: str) -> list[tuple[Pat
 STILLS = (".png", ".jpg", ".jpeg", ".webp")
 
 
+def raw_walk_films(films: Path = None) -> list[tuple[Path, str]]:
+    """The raw recording of a walk film (300 MB a walk) once its cut film was made after it, for every walk but the
+    current one (the cut film, captions and log stay)."""
+    films = films or HOME / ".argonia/state/ingame-check/walkfilm"
+    cur = (films / "current").read_text().strip() if (films / "current").is_file() else ""
+    out = []
+    for raw in sorted(films.glob("*/raw.mkv")) if films.is_dir() else []:
+        film = raw.parent / "film.mp4"
+        if raw.parent.name != cur and film.is_file() and film.stat().st_mtime >= raw.stat().st_mtime:
+            out.append((raw, "a walk's raw recording whose cut film exists"))
+    return out
+
+
+def system_caches(dry: bool, log) -> None:
+    """The system's own rubbish, by passwordless sudo where the machine allows it: crash dumps, the apt package
+    cache and the journal beyond 100 MB."""
+    for cmd, what in ((["sh", "-c", "rm -f /var/crash/*.crash"], "crash dumps"), (["apt-get", "clean"], "apt cache"),
+                      (["journalctl", "--vacuum-size=100M"], "journal over 100 MB")):
+        if dry:
+            log(f"would clear {what}")
+            continue
+        r = subprocess.run(["sudo", "-n", *cmd], capture_output=True, text=True)
+        if r.returncode:
+            log(f"{what} not cleared: {r.stderr.strip()[:120]}")
+
+
 def look_leftovers(main: Path, lanes: list[Path], now: float, days: float = 1) -> list[tuple[Path, str]]:
     """Enlarged tiles cut from stills (`look tiles`, a folder <still>-tiles beside each; made again in a second) in
     the in-game check folder and every tree's look folder, and a place lane's own look stills, untouched for `days`."""
@@ -706,7 +732,7 @@ def look_leftovers(main: Path, lanes: list[Path], now: float, days: float = 1) -
     return out
 
 
-def navmesh_rasters(trees: list[Path], now: float, days: float = JOB_DAYS) -> list[tuple[Path, str]]:
+def navmesh_rasters(trees: list[Path], now: float, days: float = 0.25) -> list[tuple[Path, str]]:
     """Height, water and flag rasters a place or sample navmesh build left, untouched for `days` (so no build that
     runs now is reading them). The world's own navmesh (out/newworld/plugin/navmesh) is the rebuild's and stays."""
     out = []
@@ -797,6 +823,8 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
                                                              "the soundscape mixer's extracted sources (extracted again for the next render)")),
                         ("questform base index answers", unused_keyed(HOME / ".argonia/cache/baseindex", now, JOB_DAYS,
                                                                       "a base index answer of inputs since changed")),
+                        ("raw walk films", raw_walk_films()),
+                        ("npm cache", whole_if_idle(HOME / ".npm/_cacache", now, JOB_DAYS, "the npm download cache (refetched on need)")),
                         ("look tiles and lane stills", look_leftovers(main, [w["path"] for w in _lanes(main)], now)),
                         ("lane scratch", [(d, "a lane's scratch folder untouched over two days")
                                           for d in sorted((HOME / ".argonia/scratch").glob("*"))
@@ -816,6 +844,8 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
     if gone:
         log(f"deleted {len(gone)} empty transcript folders")
     git_housekeeping(main, dry, log)
+    if HOME == Path(os.path.expanduser("~")):   # the real machine, never a test's home
+        system_caches(dry, log)
     # cached mod archives the bucket's mods/ holds: stack.py evict checks each against the manifest's hash, uploads
     # what the bucket lacks, then deletes the local copy; a restage fetches it back. Archives no manifest row names
     # stay. Only once they are worth it (EVICT_GB) or the disk is under its floor: a small cache saves refetching.

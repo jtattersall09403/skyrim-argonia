@@ -395,6 +395,16 @@ def test_pip_cache_only_when_big(tmp_path):
     assert tidy.big_pip_cache(tmp_path / "none", 200) == []
 
 
+def test_raw_walk_films_go_once_cut_but_never_the_current_walk(tmp_path):
+    for w in ("a", "b", "c"):
+        write(tmp_path / w / "raw.mkv", "raw")
+    for w in ("a", "c"):
+        write(tmp_path / w / "film.mp4", "cut")
+    write(tmp_path / "current", "c\n")
+    assert [p for p, _ in tidy.raw_walk_films(tmp_path)] == [tmp_path / "a" / "raw.mkv"]
+    assert tidy.raw_walk_films(tmp_path / "none") == []
+
+
 def test_tidy_disk_applies_the_four_rules(tmp_path, monkeypatch):
     home = tmp_path / "home"
     monkeypatch.setattr(tidy, "HOME", home)
