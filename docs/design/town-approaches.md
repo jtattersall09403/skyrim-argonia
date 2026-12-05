@@ -47,8 +47,8 @@ fast travel from the map land. Each is designed, built and checked the same way.
 5. **The outskirts announce the town before it is reached.** Farms, a stable, a mill, a shrine, fences and people at
    work line the last 150 to 300 m of every Skyrim city's road; the first building fronts the road 0 to 70 m from the
    gate. The town begins before its gate, so the threshold confirms what the outskirts promised.
-6. **The threshold is a pause.** A gate, a bridge or a pair of posts narrows the way, carries the place's banners and
-   a light, and has someone standing there. A gate is a way through a wall: it is built only where a real barrier
+6. **The threshold is a pause.** A gate, a bridge or a pair of posts narrows the way, carries the banner of the faction whose place it
+   is, where one holds it (never a mark of the town's own: discs are for trades, banners for factions), and a light, and has someone standing there. A gate is a way through a wall: it is built only where a real barrier
    runs from one natural barrier to the next (deep water, a steep bank, a building) so that nobody can walk round it,
    and the gate is its one way through. A place with no wall gets no gate and no stretch of stockade standing for
    one; its way in may be marked by a ceremonial arch, or posts and a lintel, whose piece fits the people who raised
@@ -63,7 +63,7 @@ fast travel from the map land. Each is designed, built and checked the same way.
    within 60 m; the first within 1 to 19 m). Ours put a lamp post, a brazier or a lantern at least every 30 m along a main street
    (A5), denser at the threshold and at junctions, so the way reads at night and from far off.
 9. **Services say what they are from the street.** A trader's, smith's, inn's or healer's door near a way's street
-   has its sign or banner within 10 m, facing the street, so a stranger can find them without asking. (A6.)
+   has its trade's sign (a disc, a trade banner or a board) within 10 m, facing the street, so a stranger can find them without asking. (A6.)
 10. **Sound marks the threshold.** Skyrim's walled cities play their town music inside their own world and nothing
     changes outside: the land's music and wind play up to the gate, so the change of music is the gate. A village's
     threshold has its own placed sound within 60 m (Riverwood's mill wheel at 27 m, Falkreath's tavern at 34 m,

@@ -165,13 +165,13 @@ of a village's or camp's outdoors.
 
 ## Banners and signs
 
-Signs and banners are a palette for identity at every scale: a place's (whose town, fort, camp or ship this is), a
-locale's within it (a quarter, a market, a wharf, a faction's hall, a camp ground, a hidden room) and a single
-thing's (this shop, this inn, this stall, this boat, this tent). Think about the place as a whole and at each of
-those scales, from its record, its people and its stories, and decide what it needs: where, when, which and how many
-is the drafter's design call, place by place and case by case. In a town, each way in's threshold carries the
-place's own banners, and each trader, smith, inn and healer by a way's street has its sign within 10 m of its door,
-facing the street (town-approaches.md; the approach check's A6).
+Signs and banners say who holds a ground and what a door offers. A faction's banner says whose ground, hall, camp or
+ship this is; a trade's sign (a woven disc, a trade banner or a board) says what a door offers. A town, fort, camp or
+ship has no mark of its own: no disc and no banner is ever hung as "the town's" or "the place's" mark. A way in's
+threshold carries the banner of the faction whose place it is, where one holds it, and none where none does; each
+trader, smith, inn and healer by a way's street has its trade's sign within 10 m of its door, facing the street
+(town-approaches.md; the approach check's A6). Decide where, which and how many case by case, from the record, its
+people and its stories.
 
 **Finding them.** `python -m tools.places search palette [--kind K]` lists every piece by kind with what it shows;
 `search query "<plain words>"` finds one ("smith sign", "inn sign", "Dunmer shop banner", "Argonian sign", "woven
@@ -196,12 +196,14 @@ Place the palette's piece; the name comes with it.
   that is found close to; a banner in the open tells the player what the story may want kept hidden. The
   Toh-Reel-Ka and the Shadowscales have no banner.
 - *Argonian trade mark on the woven disc*: Mud Mother Grove's round woven disc on a stick frame, a trade's mark
-  painted on its weave. A native mark at a door, a stall or a threshold: here is the smith, the sap seller, the lodge.
+  painted on its weave. A native sign at the door or stall of its trade: here is the smith, the sap seller, the lodge.
+  Only the six made discs (`ArgoniaSignDisc<Trade>`) are hung; the held disc with its own spiral
+  (`ArgonianLakeHouse.esl:000010`) stands for no trade and is never placed.
 - *Trade banner*: a hanging in leather, reed mat, crocodile hide or snakeskin carrying a trade's emblem. Says the
   same as the disc in a heavier, more public way; a market or a busy wharf reads it from further off.
-- *Argonian hangings*: the plain woven discs, totem, bone chimes and drum of Mud Mother Grove, King of the
+- *Argonian hangings*: the totem, bone chimes and drum of Mud Mother Grove, King of the
   Murkmire's Saxhleel tapestries, bunting and feathered baskets, the Xanmeer banners of Murkmire and Cipactli.
-  A household's, a tribe's or a festival's colours, or the old ruins' own; not a trade. The clawed hide banner is
+  Dressing: a household's or a festival's, or the old ruins' own; not a trade and not a place's mark. The clawed hide banner is
   not among them: it has the one meaning below.
 
 **Signs of ours with one meaning.** Each is used for that and for nothing else; a place that needs another meaning
@@ -235,6 +237,10 @@ held place's placed signs and banners by kind and space from its references (Riv
 camp; any `src.*` bundle). It shows how one comparable place did it; it is a reference, never a number to meet.
 
 **Practical facts.**
+- A disc's picture is upright when its model +Y points up: the disc lies flat in its model, so turned up by hand
+  with a pitch of +90 degrees its +Y points down and the picture hangs upside down (the spiral's stem at the top).
+  `signhang` turns it right; a disc turned by hand is checked with `xform.matrix(pos, rot)` applied to (0, 1, 0)
+  coming out as +Z, and looked at.
 - A banner hangs plumb as the game draws it. A skinned banner (Incaendo's model and the hide banner `00GV_Banner01`
   are both Skyrim's `GenericBannerRed01`, posed by its bones) hangs plumb with no X or Y turn, as Bethesda places
   it; its stored bind pose leans 27 degrees, and the studio draws that bind pose, so in the studio it leans though
