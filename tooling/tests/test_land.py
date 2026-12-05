@@ -45,7 +45,8 @@ def stamp(lane):
 
 
 def land(main, lane):
-    return subprocess.run(["bash", str(main / "tooling/land.sh"), str(lane)], capture_output=True, text=True, env=ENV)
+    return subprocess.run(["bash", str(main / "tooling/land.sh"), str(lane)], capture_output=True, text=True,
+                          env={**ENV, "ARGONIA_STATE": str(main.parent / "state")})   # the landings log stays the test's
 
 
 def main_moves(main, path, text):
