@@ -800,17 +800,17 @@ scenes:
   cites: place_note:helstrom/present
   lines:
   - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
-    - Elder, the egg-tender's boy opened the eel trap at the Net Loft to watch them swim away. The net-maker lost two days of catching.
+    - Elder, a boy of the city tore one of a net-maker's nets. He says that he did not mean to.
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
-    - Did he lose every eel, or only some of them?
+    - He tore it, whatever he meant. He takes on an Owing.
   - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
-    - Most of them. The boy does not deny it. He says they looked unhappy in the trap.
+    - He is young, Elder. He may not know the word.
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
-    - Then he owes two days. He works them at the Net Loft, mending nets for the net-maker, and when the two days are done the Owing is gone.
+    - Then tell him. An Owing is work owed to the one you wronged. He mends nets for the net-maker until the torn one is made good.
   - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
-    - And if he runs off to the water instead?
+    - And when he has done it?
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
-    - Then his mother brings him back, and he starts the two days again. Who is next?
+    - Then it is over, and nobody speaks of it again. Bring him to me if he does not go.
 - id: hearing-morning
   kind: hearing
   space: HelstromXanmeer
@@ -819,17 +819,17 @@ scenes:
   cites: place_note:helstrom/present
   lines:
   - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
-    - Elder, the pilgrim host and the pilgrim guide were shouting at each other by the South Way again this morning.
+    - Elder, the pilgrim host and the pilgrim guide are quarrelling again. Each says the other cheats the pilgrims.
   - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
-    - Is it about the price of a sleeping mat, as it was last time?
+    - Kuxeesh, the host, takes pilgrims in for the price of a mat. Meeja-Tsoi, the guide, finds them floor space. They both live by the same pilgrims.
   - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
-    - He says she steals the pilgrims he meets on the road. She says he charges them twice what a mat is worth.
+    - He says she steals pilgrims who should have slept at his house. She says he asks too much for a sleeping mat.
   - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
-    - Each of them may ask what they like, and the pilgrims will choose. Nobody is cheated by a price they agreed to.
+    - The pilgrims choose where they sleep. I will not set the price of a mat for anyone.
   - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
-    - They will keep shouting until the pilgrims turn round and go home, Elder.
+    - Then they will go on shouting at each other, Elder.
   - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
-    - Then send them both to me after the sitting. It is harder to shout at each other with me watching.
+    - Let them shout, as long as the pilgrims keep coming. Send them both to me when the sitting is over.
 - id: hearing-afternoon
   kind: hearing
   space: HelstromXanmeer
@@ -838,14 +838,10 @@ scenes:
   cites: place_note:helstrom/present
   lines:
   - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
-    - Elder, two porters came to blows at the landing over which of them reached a raft first.
+    - Elder, two porters fought at the landing today. Each of them says they reached the raft first.
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
-    - Was anybody hurt?
+    - Then neither of them carries from that raft. They will both wait until the next raft comes in, and the one who reaches it first carries from it.
   - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
-    - One has a split lip. A bundle of feathers went into the river while they fought over it.
+    - They will fight again tomorrow. Neither of them will give way.
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
-    - The one who struck first pays the trader for the feathers. Until the next raft comes in, the two of them carry together and share the pay.
-  - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
-    - Neither of them will like that.
-  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
-    - They do not have to like it. They only have to carry.
+    - If one strikes the other again, the one who struck first takes on an Owing.
