@@ -1,0 +1,50 @@
+{
+ "save_id": "agent-20261205T114726",
+ "place_id": "outpost-m13-m65",
+ "name": "F004: the road in painted sand track over its own width from the bend to the threshold, so no reed grass grows on it at its soft edges; seen bare from the threshold looking in and looking back out, verges kept",
+ "at": "2026-12-05T11:47:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0024",
+    "brush": "hard",
+    "by": "agent",
+    "why": "F004: the road in kept bare of the reed grass the game grows at its soft edges, sand track over the street's width from the bend to the threshold",
+    "texture": "ArgoniaNewWorld.esm:00096B",
+    "size": 224.0,
+    "strength": 1.0,
+    "points": [
+     [
+      -129500.0,
+      150380.0,
+      1.0
+     ],
+     [
+      -130402.0,
+      150826.0,
+      1.0
+     ],
+     [
+      -131050.0,
+      151088.0,
+      1.0
+     ],
+     [
+      -131700.0,
+      151350.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "F004: the road in kept bare of the reed grass the game grows at its soft edges, sand track over the street's width from the bend to the threshold",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T11:47:26Z"
+  }
+ ]
+}
