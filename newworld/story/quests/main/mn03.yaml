@@ -149,14 +149,14 @@ cast:
 - id: npc.mn03.sap-taker-1
   persona:
     status: invented
-    race: Argonian
+    race: Imperial
     role: Unbound sap-taker
   wants: to carry the jars on and be paid
   name: Unbound Sap-Taker
 - id: npc.mn03.sap-taker-2
   persona:
     status: invented
-    race: Dunmer
+    race: Bosmer
     role: Unbound sap-taker
   wants: the same
   name: Unbound Sap-Taker
@@ -219,8 +219,8 @@ placements:
   kind: thing
   base:
     kind: existing_base
-    id: 'Journey to Baan Malur.esp:0E5668'
-    about: Skyrim clutter, grey paste
+    id: 'Skyrim.esm:088897'
+    about: DweIchorGoo01, a small smear of thick oil, standing for the paste in the cut (its look is judged at the walk)
   name: Sealed Scar
   anchor:
     place: outpost-m6-m66
@@ -231,7 +231,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'new: Unbound sap-taker, light armour, a war axe'
+    id: 'Skyrim.esm:039CF6'
+    about: EncBandit01Melee1HImperialM, the weakest one-handed bandit (light armour, a one-handed weapon)
   name: Unbound Sap-Taker
   level: 4
   hostile: true
@@ -245,7 +246,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'new: Unbound sap-taker, a bow'
+    id: 'Skyrim.esm:039D66'
+    about: EncBandit01MissileWoodElfM, the weakest bandit archer
   name: Unbound Sap-Taker
   level: 4
   hostile: true
@@ -258,7 +260,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'new: Unbound sap-taker, a dagger'
+    id: 'Skyrim.esm:103512'
+    about: WEThiefArgonianM, an Argonian thief with a dagger
   name: Unbound Sap-Taker
   level: 3
   hostile: true
