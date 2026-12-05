@@ -166,7 +166,7 @@
     {
      "aspect": "backstory",
      "tier": "AGENT_INVENTED",
-     "text": "He came in with the new gang and sleeps in the barge's hold with the others until the gang-master frees them each morning. He counts the months he still owes on his fingers.",
+     "text": "He came in with the new gang and sleeps in the barge's hold with the others until the gang-master frees them each morning. He counts the days he still owes on his fingers.",
      "cites": [
       "place_note:outpost-m13-m65/hooks",
       "place_note:outpost-m13-m65/people",
@@ -237,7 +237,7 @@
     },
     {
      "aspect": "news",
-     "text": "Dralin Uveran marked two bundles short on the roll last month, and the two who cut them owe a week more for it.",
+     "text": "Dralin Uveran marked two bundles short on the roll last month, and the two who cut them owe seven more days for it.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m13-m65/conflict"
