@@ -85,6 +85,7 @@ if [ "${LAND_READY_SKIP_BUILD:-0}" != 1 ]; then
     echo "land_ready: generated files were behind: refreshed and committed (${gen[*]})"
   fi
   todo=$(cd "$wt" && bash -c "${LAND_READY_STALE:-$PY -m tools.places.landing stale origin/main}") || die "refused: python -m tools.places.landing stale failed"
+  todo=$(echo $todo)   # one line: the stale tool names a place a line, and bash -c runs each line as a command
   if [ -n "$todo" ]; then
     echo "land_ready: built checks stale for:" $todo "- building and checking them"
     (cd "$wt" && bash -c "${LAND_READY_BUILD:-$PY -m tools.places refresh} $todo") \
