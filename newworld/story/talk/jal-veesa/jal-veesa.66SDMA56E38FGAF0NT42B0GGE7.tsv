@@ -1,10 +1,8 @@
 talk.greet-stranger	Mind my load, traveller. I carry goods to Stormhold, and I still have a load to take there.
 talk.greet-friend	Friend, you find us with our load set down. This is good. We can talk.
 talk.self	I am Walks-To-Stormhold, a carrier. I head my own house.
-talk.place	This is Jal-Veesa. My home is here, and Stormhold lies east of us, along the northern road.
-talk.place	To hear about the whole town, go to Vaxu-Teel of the levy.
+talk.place	Our houses are built on stilts round the Hist. The reed jetties are on the creek, a short walk off.
 talk.work	I work for Sells-Dry-Fish. I carry rope and mats on my back, along the road to Stormhold.
 talk.work	There are buyers who will not come here on slack days, so I take the goods to them. I am paid by the load.
-talk.directions	If you need rope, Sells-Dry-Fish sells it at the jetty market.
-talk.directions	For a boat-wright, find Dazhul-Tei.
-talk.news	Rope is fetching a good price in Stormhold this month. I carry it there myself, so I know. The buyers there call us stubborn fishers who will not obey a court, but they come back to our jetty every day.
+talk.directions	Stormhold is east along the northern road. Take the east walk by Sells-Dry-Fish's House; then join the Stormhold road.
+talk.news	Rope sells well in Stormhold this month. I carry it there myself, so I know. The buyers there call us stubborn fishers who will not obey a court, but they come back to our jetty all the same.

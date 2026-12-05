@@ -1,10 +1,7 @@
 talk.greet-stranger	I have not seen you before, traveller. If there is something you need, ask me.
 talk.greet-friend	I am glad you are here, friend. Speak, and I will listen.
-talk.self	I am Neexa-Sul, of the town levy. We are Sedge-Wardens here, and we guard Jal-Veesa ourselves. I take the watch after dark. By day I sleep at the barracks.
+talk.self	I am Neexa-Sul, of the town levy. We are Sedge-Wardens here, and we guard the town ourselves. I take the watch after dark. By day I sleep at the barracks.
 talk.place	Jal-Veesa is a quiet town, and our own wardens patrol it. Stay watchful when you leave the road. There are crocodiles in the weir channels, where the fish are trapped.
 talk.place	On the track toward the ruins, you may meet looters and Naga brigands.
-talk.work	I walk the town by night for the levy. My round takes me along the mud banks by the Hist, the tree that is sacred to us.
+talk.work	I walk the town by night for the levy. On my round I walk the mud banks by the Hist, the tree that is sacred to us.
 talk.work	I also walk the lane down to the jetty. After dark, the boat lanes are hardest to make out there, so I watch the water with care.
-talk.directions	The Hist stands near my round, and Weeltul minds it at the pool.
-talk.directions	If you need a bed, ask Vosh-Leera at the elders' hut; there is a free mat in it.
-talk.directions	Mizeera's stall is on the jetty lane, if you want smoked fish.
