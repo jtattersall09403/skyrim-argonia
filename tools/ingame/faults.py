@@ -162,7 +162,33 @@ def record_deploy(out: Path | None = None, repo: Path = REPO, deploys: Path | No
     return row
 
 
-def deploy_of(plugin: str, place: str, deploys: Path | None = None) -> dict | None:
+def place_edids(place: str) -> tuple[bytes, bytes]:
+    """The two editor-id marks only a place's own build writes: 'ANP_<place>_' at the start of its people, quests and
+    dialogue, '_<Place>' at the end of its own records (ArgoniaHistSapPool_ProvingGround)."""
+    camel = "".join(w[:1].upper() + w[1:] for w in re.split(r"[-_]", place) if w)
+    return f"ANP_{place}_".encode(), f"_{camel}\0".encode()
+
+
+def plugin_holds(esp: Path, place: str) -> bool:
+    """Whether a places plugin holds `place`, read from the plugin's own bytes: an EDID of its records."""
+    try:
+        b = esp.read_bytes()
+    except OSError:
+        return False
+    head, tail = place_edids(place)
+    return b"EDID" in b and (head in b or tail in b)
+
+
+def deployed_plugins(repo: Path = REPO) -> list[Path]:
+    """The places plugin files on this machine a deploy may have shipped: this tree's and the main tree's."""
+    from tools.places import outlink
+    trees = [repo, *([m] if (m := outlink.main_tree(repo)) else [])]
+    return [t / "out" / "places" / "plugin" / "ArgoniaNWPlaces.esp" for t in trees]
+
+
+def deploy_of(plugin: str, place: str, deploys: Path | None = None, files: list[Path] | None = None) -> dict | None:
+    """The deploy whose plugin is `plugin` and holds `place`: named in its record, or proven from the plugin file of
+    that sha still on this machine (a record lists only the places its build rebuilt, never what the plugin holds)."""
     deploys = DEPLOYS if deploys is None else deploys
     try:
         lines = deploys.read_text().splitlines()
@@ -173,8 +199,13 @@ def deploy_of(plugin: str, place: str, deploys: Path | None = None) -> dict | No
             d = json.loads(ln)
         except ValueError:
             continue
-        if d.get("esp_sha256") == plugin and place in (d.get("places") or []):
+        if d.get("esp_sha256") != plugin:
+            continue
+        if place in (d.get("places") or []):
             return {**d, "world_sha256": d.get("world_sha256")}
+        for f in (deployed_plugins() if files is None else files):
+            if sha256(f) == plugin and plugin_holds(f, place):
+                return {**d, "world_sha256": d.get("world_sha256"), "proven_from": str(f)}
     return None
 
 

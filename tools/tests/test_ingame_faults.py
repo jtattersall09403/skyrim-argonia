@@ -390,6 +390,26 @@ def test_a_deployed_build_proves_its_stills_from_any_worktree(env, tmp_path):
     assert F.deploy_of(H(b"deployed"), "elsewhere") is None
 
 
+def test_a_deploy_proves_a_place_from_its_plugin_file_when_its_record_does_not_name_it(env, tmp_path, monkeypatch):
+    places, stills = env
+    esp = tmp_path / "ArgoniaNWPlaces.esp"
+    esp.write_bytes(b"TES4....EDID\x18\x00ANP_town_Guard1\x00CELL")
+    sha = F.sha256(esp)
+    _still(stills, 8, "proven", [0.0, 0.0, 10.0], day="2026-12-04", stamp={"plugin": sha, "world": H(b"dw")})
+    built = tmp_path / "built"
+    (built / "places" / "plugin").mkdir(parents=True)
+    (built / "places" / "plugin" / "build.json").write_text(json.dumps(
+        {"esp_sha256": sha, "world_sha256": H(b"dw"), "places": {"elsewhere": {}}}))
+    F.record_deploy(built)
+    monkeypatch.setattr(F, "deployed_plugins", lambda repo=None: [esp])
+    assert F.deploy_of(sha, "town")["proven_from"] == str(esp)
+    assert F.deploy_of(sha, "other-town") is None
+    assert F.add("town", 8, "x", places=places, stills=stills, **O)["name"] == "008-proven"
+    esp.write_bytes(b"changed")   # the file of that sha is gone: nothing proves it
+    assert F.deploy_of(sha, "town") is None
+    assert F.plugin_holds(esp, "town") is False
+
+
 def test_a_deploy_holds_every_place_its_plugin_was_written_from(env, tmp_path):
     places, stills = env
     _still(stills, 7, "held", [0.0, 0.0, 10.0], day="2026-12-04", stamp={"plugin": H(b"both"), "world": H(b"dw")})
