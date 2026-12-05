@@ -959,7 +959,7 @@ topics:
   essential: true
   intent: "Vosh-Leera. Tells: she hears it all: the Unbound, Cuts-the-Old-Knot, a draught, \"the Eye\", the seal. This
     is more than a herald can judge. The order's handler for this country is Nesh-Deeka, who passes in the city as the keeper of its runners, in the Runners' Room of the Xanmeer at Helstrom, the oldest city, far to the south, where the Xeech-Leel's council sits; that is where she sees the order's people. The road
-    there runs through deadly country, so the player is to ride the rootworm, and she tells them what it is: a worm about eight feet long, with clear flesh, that races through the tunnels of the Hist roots under the mud and the swamp water. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree's roots there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Here the root-tender is Weeltul, at the Hist in the middle of the town; the
+    there runs through deadly country, so the player is to ride the rootworm, and she tells them what it is: a worm about eight feet long, with clear flesh, that races through the tunnels of the Hist roots under the mud. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree's roots there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Here the root-tender is Weeltul, at the Hist in the middle of the town; the
     fare is twenty-five gold. At Helstrom it comes up under the city tree, and the root-tender there can
     point the way to the Xanmeer. She pays the player a hundred gold. Does: sets stage 40, whose start gives the
     gold. Checks: nothing."
@@ -973,7 +973,7 @@ topics:
   essential: false
   intent: 'Vosh-Leera, straight after her report (the report''s second part). Tells: not by the road, which runs through
     deadly country, but by the rootworm: a worm about eight feet long, with clear flesh, racing through the tunnels of the
-    Hist roots under the mud and the swamp water; it swallows a rider whole and digests so slowly that a rider could live
+    Hist roots under the mud; it swallows a rider whole and digests so slowly that a rider could live
     in its belly for months; the rider watches for bubbles, an air pocket, and pushes up through its soft skin there.
     Checks: nothing. Does: nothing.'
   new: true
