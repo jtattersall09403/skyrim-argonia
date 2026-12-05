@@ -306,6 +306,13 @@ STATUS = ROOT / "docs" / "work-status.jsonl"
 ALL = "all"
 
 
+def status_rows(f: Path) -> list[dict]:
+    """docs/work-status.jsonl's marks in time order: the file merges by union (.gitattributes), so two lanes' marks
+    may land in either order; the reader orders them, never the file."""
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+    return sorted(rows, key=lambda r: ts(r["at"]) if r.get("at") else 0.0)
+
+
 def load_pile(repo: Path = ROOT) -> dict:
     """tooling/work_pile.json with its groups expanded to items: {categories, faults, tail, owner_items, items}."""
     f = repo / "tooling" / "work_pile.json"
@@ -349,8 +356,7 @@ def pile_done(repo: Path, pile: dict) -> dict[str, float]:
     done: dict[str, float] = {}
     st = repo / "docs" / "work-status.jsonl"
     if st.exists():
-        for l in st.read_text().splitlines():
-            r = json.loads(l) if l.strip() else {}
+        for r in status_rows(st):
             if r.get("state") == "done":
                 done[r["item"]] = min(done.get(r["item"], math.inf), ts(r["at"]))
             elif r.get("state") == "open":
@@ -448,8 +454,7 @@ def status_durations(repo: Path, pile: dict) -> dict[str, list[float]]:
     kind = {i["id"]: i["like"] for i in pile["items"]}
     f, started, out = repo / "docs" / "work-status.jsonl", {}, {}
     if f.exists():
-        for l in f.read_text().splitlines():
-            r = json.loads(l) if l.strip() else {}
+        for r in status_rows(f):
             if r.get("state") == "start":
                 started[r["item"]] = ts(r["at"])
             elif r.get("state") == "done" and r.get("item") in started and kind.get(r["item"]):

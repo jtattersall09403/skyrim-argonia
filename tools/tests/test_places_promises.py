@@ -219,3 +219,19 @@ def test_a_state_hides_a_quest_person_by_its_quest_ref(world):
     assert "quest.q1/npc.q1.keeper" in S.resolve(world["pdir"], "gone")["hidden"]
     assert "quest.q1/npc.q1.keeper" not in S.resolve(world["pdir"], "start")["hidden"]
     assert S.faults(world["pdir"]) == []
+
+
+def test_a_reworded_quest_text_keeps_its_row_and_a_lost_one_still_fails(world):
+    """A quest's text is said by reference (its stage, topic or placement), never by a quoted copy: the quest's
+    lane may reword it and no place row goes stale; a stage that stops speaking of the place still fails the row."""
+    rows = full_rows(world)
+    write_rows(world, rows)
+    states_file(world)
+    rec = world["quests"] / "main" / "q1.yaml"
+    data = json.loads(rec.read_text())
+    data["stages"][0]["journalText"] = "I should seek the keeper in his hut by the pot. It is late."
+    rec.write_text(json.dumps(data))
+    assert faults(world) == []
+    data["stages"][0]["place"] = "elsewhere"
+    rec.write_text(json.dumps(data))
+    assert any("no longer said" in b for b in faults(world))

@@ -136,3 +136,32 @@ def test_main_moved_a_file_the_lane_check_read_reruns_only_its_checks(tmp_path):
     r = land(main, lane)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "re-ran the checks of 1 file(s)" in r.stdout and "tools/x.py" in r.stdout
+
+
+def test_two_lanes_appending_work_status_both_land(tmp_path, monkeypatch):
+    """docs/work-status.jsonl and the other append-only logs merge by union: two lanes that each append a mark both
+    land, with both marks kept (the reader orders them by time, never by line)."""
+    main, lane = setup(tmp_path)
+    monkeypatch.setitem(ENV, "PY", "python3")
+    logs = ("docs/work-status.jsonl", "docs/projection-history.jsonl", "newworld/places/fen/timelog.jsonl")
+    git(main, "pull", "-q", "origin", "main")
+    for f in logs:
+        (main / f).write_text('{"at": "2026-12-05T00:00:00Z"}\n')
+    git(main, "add", "-A"); git(main, "commit", "-qm", "logs"); git(main, "push", "-q", "origin", "main")
+    lanes = []
+    for name in ("la", "lb"):
+        wt = tmp_path / name
+        git(main, "worktree", "add", "-q", "-b", name, str(wt), "origin/main")
+        for f in logs:
+            with (wt / f).open("a") as h:
+                h.write(json.dumps({"at": "2026-12-05T01:00:00Z", "lane": name}) + "\n")
+        (wt / "Makefile").write_text("land:\n\t@true\n")
+        git(wt, "add", "-A"); git(wt, "commit", "-qm", name); stamp(wt)
+        lanes.append(wt)
+    for wt in lanes:
+        r = land(main, wt)
+        assert r.returncode == 0, r.stderr
+    git(main, "pull", "-q", "origin", "main")
+    for f in logs:
+        t = (main / f).read_text()
+        assert '"la"' in t and '"lb"' in t and t.count("\n") == 3, f

@@ -20,6 +20,11 @@ and a row may show a promise by a give (`show: give`).
                                                         [{"key": ...}] and let the tool copy the where and words)
   python -m tools.places promises <place_id> --check    the list's faults (also the build's and draft check's)
 
+A quest's text (a stage's journal or objective, a topic, a placement, a cast line, a thing, an ending) is gathered
+as one entry per reference, keyed by the reference alone (`MN04 stage 40 journal`), its words the quest's current
+ones: a quest lane may reword its text and no place's row goes stale; a quest that stops speaking of the place drops
+the reference, and the row that said it fails. `--fill` also moves a row's old per-sentence quest keys to these.
+
 The check fails a gathered sentence no row says (an accepted row with its reason is a row), a row that says a
 sentence no longer gathered (the words changed: judge them again), an open row, a built row with no evidence or with
 evidence the place files do not hold, a quest's state sentence not shown by a state, and a state with its faults.
@@ -78,7 +83,27 @@ def key(where: str, words: str) -> str:
     return hashlib.sha1(f"{where}|{words.strip().lower()}".encode()).hexdigest()[:10]
 
 
-def _cand(out: list, seen: set, where: str, text: str, kind: str = "thing", always: bool = False) -> None:
+def _cand(out: list, seen: set, where: str, text: str, kind: str = "thing", always: bool = False,
+          by_ref: bool = False) -> None:
+    """One candidate per sentence keyed by its words; `by_ref` (a quest's text: journal, objective, topic, placement)
+    one candidate per place in the quest, keyed by that reference alone, so the quest's lane may reword it without
+    making a quoting promise row stale: the words shown are the quest's current ones."""
+    if by_ref:
+        ss = [x for x in sentences(text) if always or GATHER.search(x)]
+        k = key(where, "")
+        if not ss:
+            return
+        old = next((c for c in out if c["key"] == k), None)
+        if old:
+            old["words"] = " ".join(dict.fromkeys(old["words_"] + ss))
+            old["words_"] = old["words_"] + ss
+            old["was"] = old["was"] + [key(where, x) for x in ss]
+            old["kind"] = "state" if kind == "state" else old["kind"]
+            return
+        seen.add(k)
+        out.append({"key": k, "where": where, "words": " ".join(dict.fromkeys(ss)), "kind": kind, "words_": ss,
+                    "was": [key(where, x) for x in ss]})
+        return
     for s in sentences(text):
         if not (always or GATHER.search(s)):
             continue
@@ -137,6 +162,8 @@ def gather(place_id: str, db: Path = DB, quests: Path = QUESTS) -> list[dict]:
             _cand(out, seen, f"trader {who}", f"{who} trades: {t.get('why') or ''}", always=True)
     for q in _records(quests):
         _quest(out, seen, q, rec, names)
+    for c in out:
+        c.pop("words_", None)
     return out
 
 
@@ -151,6 +178,10 @@ def _d(x) -> dict:
 
 def _dicts(x) -> list[dict]:
     return [d for d in x or [] if isinstance(d, dict)]
+
+
+def _qc(*a, **k) -> None:
+    _cand(*a, by_ref=True, **k)
 
 
 def _quest(out: list, seen: set, q: dict, rec: str, names: list[str]) -> None:
@@ -169,13 +200,13 @@ def _quest(out: list, seen: set, q: dict, rec: str, names: list[str]) -> None:
             bits.append(f"in {r['container']}")
         if r.get("lock"):
             bits.append(f"locked ({(r['lock'] or {}).get('level')})")
-        _cand(out, seen, f"{code} placement {r.get('ref')}", "; ".join(str(b) for b in bits if b).replace("; ", ", "),
+        _qc(out, seen, f"{code} placement {r.get('ref')}", "; ".join(str(b) for b in bits if b).replace("; ", ", "),
               always=True)
     homed = {c.get("id") for c in _dicts(q.get("cast")) if _d(c.get("persona")).get("home") == rec} | \
         {r for r in here if str(r).startswith("npc.")}
     for c in _dicts(q.get("cast")):
         if c.get("id") in homed and _d(c.get("persona")).get("role"):
-            _cand(out, seen, f"{code} cast {c.get('name') or c['id']}", f"{c.get('name') or c['id']}: {_d(c.get('persona'))['role']}",
+            _qc(out, seen, f"{code} cast {c.get('name') or c['id']}", f"{c.get('name') or c['id']}: {_d(c.get('persona'))['role']}",
                   always=True)
     for t in _dicts(q.get("things")):
         txt = " ".join(str(t.get(k) or "") for k in ("where", "source"))
@@ -183,7 +214,7 @@ def _quest(out: list, seen: set, q: dict, rec: str, names: list[str]) -> None:
             kind = "state" if STATE_RE.search(txt) and (t.get("states") or _names_place(txt, names)) else "thing"
             for k in ("where", "source"):
                 if t.get(k):
-                    _cand(out, seen, f"{code} thing {t['id']} {k}", t[k], kind=kind if k == "source" else "thing")
+                    _qc(out, seen, f"{code} thing {t['id']} {k}", t[k], kind=kind if k == "source" else "thing")
     for s in _dicts(q.get("stages")):
         at = s.get("place") == rec
         texts = [s.get("journalText")] + [o.get("objectiveText") for o in _dicts(s.get("objectives"))]
@@ -192,21 +223,21 @@ def _quest(out: list, seen: set, q: dict, rec: str, names: list[str]) -> None:
                 continue
             w = f"{code} stage {s.get('id')} {'journal' if i == 0 else 'objective'}"
             if at:
-                _cand(out, seen, w, txt)
+                _qc(out, seen, w, txt)
             else:
                 for sen in sentences(txt):
                     if _names_place(sen, names):
-                        _cand(out, seen, w, sen)
+                        _qc(out, seen, w, sen)
     for e in _dicts(q.get("endings")):
         world_here = [w for w in _dicts(e.get("world")) for k, v in w.items()
                       if k in ("enableRef", "disableRef", "moveRef") and (v if isinstance(v, str) else (v or [None])[0]) in here]
         for k in ("seen", "costs", "gives"):
             for sen in sentences(e.get(k) or ""):
                 if _names_place(sen, names):
-                    _cand(out, seen, f"{code} ending {e.get('id')} {k}", sen,
+                    _qc(out, seen, f"{code} ending {e.get('id')} {k}", sen,
                           kind="state" if STATE_RE.search(sen) else "thing", always=True)
         if world_here:
-            _cand(out, seen, f"{code} ending {e.get('id')} world", f"{e.get('when') or e.get('id')}: "
+            _qc(out, seen, f"{code} ending {e.get('id')} world", f"{e.get('when') or e.get('id')}: "
                   + ", ".join(json.dumps(w) for w in world_here), kind="state", always=True)
     for t in _dicts(q.get("topics")):
         if t.get("person") in homed:
@@ -214,7 +245,7 @@ def _quest(out: list, seen: set, q: dict, rec: str, names: list[str]) -> None:
                 if re.match(r"(Checks|Does): nothing", sen):
                     continue
                 if GATHER.search(sen) and (_names_place(sen, names) or re.search(rf"\b(?:{HOUR})\b|\b(?:{STATION})\b", sen, re.I)):
-                    _cand(out, seen, f"{code} topic {t.get('id')}", sen)
+                    _qc(out, seen, f"{code} topic {t.get('id')}", sen)
 
 
 # ---- the list and its check ------------------------------------------------------------------------------------
@@ -353,16 +384,24 @@ def main(argv: list[str]) -> int:
             have = {s.get("key") for r in load(pdir) for s in r.get("said") or []}
             cands = [c for c in cands if c["key"] not in have]
         for c in cands:
+            c.pop("was", None)
             print(json.dumps(c, ensure_ascii=False) if a.json else
                   f"{c['key']} [{c['kind']}] {c['where']}: {c['words']}")
         print(f"{len(cands)} sentences", file=sys.stderr)
         return 0
     if a.fill:
         cands = {c["key"]: c for c in gather(a.place_id)}
+        refkey = {w: c["key"] for c in cands.values() for w in c.get("was") or []}   # a quoted sentence's old key
         rows = load(pdir)
         for r in rows:
-            r["said"] = [{"key": s["key"], "where": cands[s["key"]]["where"], "words": cands[s["key"]]["words"]}
-                         if s.get("key") in cands else s for s in r.get("said") or []]
+            out, have = [], set()
+            for s in r.get("said") or []:   # a quest's text is said by its reference (where), never by a quoted copy
+                k = s.get("key") if s.get("key") in cands else refkey.get(s.get("key"), s.get("key"))
+                if k in have:
+                    continue
+                have.add(k)
+                out.append({"key": k, "where": cands[k]["where"], "words": cands[k]["words"]} if k in cands else s)
+            r["said"] = out
         (pdir / "promises.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         left = len({k for k in cands} - {s.get("key") for r in rows for s in r.get("said") or []})
         print(f"promises {a.place_id}: {len(rows)} rows filled; {left} gathered sentences no row says yet (--gather --new)")

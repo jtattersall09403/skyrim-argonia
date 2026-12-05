@@ -26,6 +26,10 @@ folder).
 
 When a sick-Hist register (`story/data/sick-hist-*.jsonl`) or a place's `states.jsonl` changed, it also runs `python -m tools.places.sick_hist` (under 1 s).
 
+A place's promise row says a quest's text by its reference (`MN04 stage 40 journal`, `MN04 topic <id>`), never by a
+quoted copy (`tools/places/promises.py`): a quest lane may reword its text and no other lane's place goes red; a quest
+that stops speaking of the place drops the reference, and the row that said it fails.
+
 Nothing in the lane check builds a place or a plugin. A place lane builds and checks its own place as its
 work (`python -m tools.places refresh <place_id>`). Each built check is stamped with the content of the files it
 read, and each of the eighteen checks with its own code, so an edit reruns only the checks that read what changed:
@@ -37,8 +41,10 @@ the time log, rulings rows, form ids) never makes a place stale.
 The lane's own agent lands it, in seconds. There is no queue and no runner.
 
 1. It refuses unless the worktree is clean and its HEAD's tree carries the lane check's green stamp.
-2. It fetches and rebases onto `origin/main`. Ledgers merge by union (`.gitattributes`); `walk-faults.jsonl` merges
-   by fault id (`tooling/jsonl_id_merge.py`). It runs the no-assets guard, a last look in milliseconds, and pushes.
+2. It fetches and rebases onto `origin/main`. Ledgers and append-only logs merge by union (`.gitattributes`:
+   `work-status.jsonl`, `projection-history.jsonl`, each place's `timelog.jsonl`, the rulings and owner items), so two
+   lanes' appended rows never conflict; their readers order rows by their own time stamps, never by line order.
+   `walk-faults.jsonl` merges by fault id (`tooling/jsonl_id_merge.py`). It runs the no-assets guard, a last look in milliseconds, and pushes.
    When another landing won the push, it fetches, rebases and pushes again. A true conflict is the only refusal, and
    it names the files.
 3. When the rebase brought in a change to something the lane check read, it runs the lane check again; otherwise
