@@ -33,7 +33,11 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 4. Build and check more than one place, or every place after a change of code, in one pass:
    `python3 -m tools.places refresh [<place_id> ...]` (default every place; under `tooling/job_guard.sh`) builds them
    all once (one write of the plugin) and then checks them all once, so every check reads the plugin the deploy sends;
-   a rerun skips what is current. Never build and check places one after another: each build rewrites the plugin, the
+   a rerun skips what is current. `refresh --dry-run` says for each place what a refresh would run (a build, its
+   checks again, or one check alone) and why. A place is built again only when a file the build reads changed:
+   promises and quest spots rerun the promises check alone. The costly steps of a build, the collision and the
+   outside walking mesh, are kept by what they were given and what they read, so a people change re-plans the
+   people and reuses them whole. Never build and check places one after another: each build rewrites the plugin, the
    earlier places' checks then read an older one, and the places deploy refuses them. A built check stale only
    because code or shared records changed (the place's own files as checked) is listed by the consistency stage as
    owed, not failed; `refresh` clears it before a deploy. For one place:

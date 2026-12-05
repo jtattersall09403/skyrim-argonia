@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-KEEP = 8
+KEEP = 16
 _rec: list[set] = []       # the read sets of the rows running now (a row inside a row records into both)
 _hooked = False
 
@@ -35,9 +35,11 @@ def _hook(event: str, args: tuple) -> None:
         return
     if event == "open":
         p, mode = args[0], args[1]
-        if isinstance(p, int) or (isinstance(mode, str) and any(c in mode for c in "wax+")):
+        if isinstance(p, int):
             return
-        what = ("f", os.fsdecode(p))
+        writes = (isinstance(mode, str) and any(c in mode for c in "wax+")) or \
+            (isinstance(args[2] if len(args) > 2 else None, int) and args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT))
+        what = ("w" if writes else "f", os.fsdecode(p))
     elif event in ("os.listdir", "os.scandir"):
         p = args[0]
         if isinstance(p, int):
@@ -98,15 +100,19 @@ def _load(d: Path) -> list[tuple[Path, dict]]:
     return out
 
 
-def cached(name: str, fn):
-    """`fn()`'s JSON-able result, kept by the stamps of what it read (the module's words)."""
+def cached(name: str, fn, args=None, pickled: bool = False):
+    """`fn()`'s result, kept by the stamps of what it read (the module's words) and by `args`, the values it was
+    given (hashed by their pickle): JSON, or any picklable value when `pickled`."""
     if os.environ.get("ARGONIA_DRAFT_NOCACHE"):
         return fn()
+    import base64
+    import pickle
+    given = hashlib.sha256(pickle.dumps(args, protocol=4)).hexdigest()[:24] if args is not None else None
     d = root() / name
     for f, e in _load(d) if d.is_dir() else []:
-        if _valid(e):
+        if e.get("args") == given and _valid(e):
             os.utime(f)
-            return e["result"]
+            return pickle.loads(base64.b64decode(e["result"])) if e.get("pickled") else e["result"]
     _install()
     reads: set = set()
     _rec.append(reads)
@@ -118,12 +124,14 @@ def cached(name: str, fn):
         _rec.remove(reads)
     # the code that ran: every module of ours loaded before the row began, as well as those it imported itself
     reads |= {("f", f) for f in before | after if f.startswith(str(REPO))}
-    kept = sorted({(k, n) for k, p in reads for n in [_norm(p)] if not _volatile(n)})
+    made = {_norm(p) for k, p in reads if k == "w"}      # what the row wrote is its output, never its input
+    kept = sorted({(k, n) for k, p in reads if k != "w" for n in [_norm(p)] if not _volatile(n)} - {("f", m) for m in made})
     stamped = [[k, p, stamp(k, p)] for k, p in kept]
     # a thing read that is gone now (a temporary file) is no input; one that never existed (a probe) must stay absent
-    entry = {"at": time.time(), "reads": stamped, "result": result}
+    entry = {"at": time.time(), "reads": stamped, "args": given, "pickled": pickled,
+             "result": base64.b64encode(pickle.dumps(result, protocol=4)).decode() if pickled else result}
     d.mkdir(parents=True, exist_ok=True)
-    key = hashlib.sha1(json.dumps(entry["reads"]).encode()).hexdigest()[:16]
+    key = hashlib.sha1(json.dumps([entry["reads"], given]).encode()).hexdigest()[:16]
     fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
     with os.fdopen(fd, "w") as h:
         json.dump(entry, h)
@@ -134,7 +142,8 @@ def cached(name: str, fn):
 
 
 # caches every place tool keeps by its own content key (meshes, shapes, footprints): derived, rewritten by others
-DERIVED = ("/out/places/assets/", "/out/places/shapes/", "/out/places/maps/", "/out/places/footprints.json")
+DERIVED = ("/out/places/assets/", "/out/places/shapes/", "/out/places/maps/", "/out/places/footprints.json",
+           "/out/places/cache/")
 
 
 def _volatile(p: str) -> bool:

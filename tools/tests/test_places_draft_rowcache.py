@@ -72,3 +72,22 @@ def test_a_repository_file_is_an_input_even_when_the_repository_stands_under_tmp
 
 def test_an_entry_that_kept_no_code_of_ours_is_never_valid():
     assert not rowcache._valid({"reads": [["d", "/home/ubuntu/.argonia", None]]})
+def test_a_row_is_kept_by_what_it_was_given_and_what_it_wrote_is_no_input(tmp_path, monkeypatch):
+    monkeypatch.setenv("ARGONIA_DRAFT_ROWS", str(tmp_path / "rows"))
+    monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)
+    monkeypatch.setattr(rowcache, "REPO", tmp_path)
+    monkeypatch.setattr(rowcache, "_volatile", lambda p: "rows" in p or "site-packages" in p)
+    made, code = tmp_path / "made.txt", tmp_path / "code.py"
+    code.write_text("x = 1\n")
+    runs = []
+
+    def row(n):
+        runs.append(n)
+        code.read_text()                         # the code that ran (an entry keeps it)
+        made.write_text(str(len(runs)))          # an output the row writes (and reads back)
+        return {"n": n, "back": made.read_text(), "set": {n}}
+
+    assert rowcache.cached("g", lambda: row(1), args=[1], pickled=True)["set"] == {1}
+    assert rowcache.cached("g", lambda: row(1), args=[1], pickled=True)["n"] == 1 and runs == [1]
+    assert rowcache.cached("g", lambda: row(2), args=[2], pickled=True)["n"] == 2 and runs == [1, 2]
+    assert rowcache.cached("g", lambda: row(1), args=[1], pickled=True)["n"] == 1 and runs == [1, 2]

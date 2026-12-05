@@ -214,7 +214,7 @@ def write_key(esp: Path, shards: list[str], world_sha: str) -> str:
 
 # build.py's functions that only key, stamp or judge staleness: no plan's content depends on them, so an edit of one
 # never makes a place stale (code_key hashes the rest of this file by its syntax tree)
-KEY_ONLY = {"code_key", "_build_src", "place_key", "key_stands", "built_name", "built_files", "plan_stale",
+KEY_ONLY = {"code_key", "_code_key", "_make_code_key", "_build_src", "place_key", "key_stands", "built_name", "built_files", "plan_stale",
             "formids_part", "shared_shard", "world_stands", "KEY_ONLY", "LEGACY_CODE_KEYS", "NOT_BUILT", "CHECKED_TOO",
             "CHECK_READS", "CHECK_ONLY_SUFFIX", "checked_files", "ONCE_BUILT", "key_parts", "plan_why"}
 # code keys of plans made before code_key read this file by its syntax tree: a plan of such a key and the same files
@@ -239,7 +239,17 @@ def _build_src() -> bytes:
     return "\n".join(keep).encode()
 
 
+_code_key: dict = {}
+
+
 def code_key() -> str:
+    """The build code's key, made once a run (it reads and parses this file: seconds each time)."""
+    if not _code_key:
+        _code_key["k"] = _make_code_key()
+    return _code_key["k"]
+
+
+def _make_code_key() -> str:
     h = hashlib.sha256()
     world = ROOT / "tools" / "newworld" / "world"  # the road rule and the ground's road sets the paths are painted by
     for p in sorted([Path(__file__), Path(__file__).with_name("people.py"), Path(__file__).with_name("carrynav.py"),
@@ -2342,7 +2352,8 @@ def collision_objects(refs: list[dict]):
                      "box": box})
     if not rows:
         return None, {"refs": 0}
-    return place_collide(rows)
+    from tools.places.draft import rowcache   # kept by the pieces it was given and the meshes it read
+    return rowcache.cached("build-collision", lambda: place_collide(rows), args=rows, pickled=True)
 
 
 def place_collide(rows: list[dict]):
@@ -2626,12 +2637,26 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
         walk_ext = [r for r in P["walk"] if (r.get("space") or "exterior") == "exterior"]
         touched |= walk_cells(walk_ext)
         if touched:
+            # the costly steps, kept by the content of what they were given and every file they read (rowcache):
+            # a change of the place that moves none of their inputs (a person's spot, a package) reuses them whole
+            from tools.places.draft import rowcache
             objects, tally = collision_objects(S["refs"])
             ways = drawn_ways(P["people"])
             polylines = navworld.road_polylines() + [[(x, y, False) for x, y, *_ in p["points"]] for p in P["paths"]] + ways
             carry = (lambda mine: carried_navmesh(mine, pid, pdir.parent, ways)) if source_navmesh(P) else None
-            ext, nav_info = exterior_navmesh(touched, objects, patched, polylines, out / "navmesh" / pid,
-                                              [r["pos"] for r in clear if not r.get("actor")], carry, walk_ext)
+            cleared_at = [r["pos"] for r in clear if not r.get("actor")]
+            def ext_mesh():
+                from tools.places import edits   # the place's people are read only where the mesh asks for them
+                edits.PEOPLE_LAZY = True
+                try:
+                    return exterior_navmesh(touched, objects, patched, polylines, out / "navmesh" / pid, cleared_at, carry,
+                                            walk_ext)
+                finally:
+                    edits.PEOPLE_LAZY = False
+            ext, nav_info = rowcache.cached(
+                f"build-navmesh/{pid}", ext_mesh,
+                args=[sorted(touched), objects, sorted(patched.items()), polylines, str(out), cleared_at, carry is not None,
+                      ways, walk_ext, file_sha(WORLD_ESM)], pickled=True)
             nav_info["collision"] = tally
             notes += [f"walking zone: {w}" for w in (nav_info.get("seam", {}).get("walk") or {}).get("refused", [])]
             navs += ext
