@@ -33,11 +33,16 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 - Walk 3 retake (walks retake4, retake5, own bench, hash proved): F007 F008 F015 F024 seen; F005 not-a-fault
   (decided sick look). F010 not-a-fault (1415-1417): built LAND = studio ground along the line (<15 u);
   4W48AB's west posts (54-112 over the slope) taken by a mud bank levelled at 630. Draft check PASS, 20/20 green.
-- #118 item 15 (owner: routines in step, in and out of bed): the bench's night stood people still on FF packages,
-  but the scenes cause is disproved (no scene quest is built) and a bench plugin holds 0 NAVM (job log), so the bench
-  proves no routine. Clean test, the driver's last step in the deployed game: `tools/ingame/routines.sh jal-veesa
-  -85560,176100,520` (clock at 17, Wait menu hour by hour). Driver's stills: `faults retakes jal-veesa` (53 stands,
-  rows F025-F029 for #118 items 22, 4, 25, 20, 8; one stand only on doors ATK39 FMXHG MFSTZ WCTG7, F001-F018).
+
+## Deploy walk 1 (2026-12-05, walk 2026-12-05-jal-veesa-deploy1, stills 1555-1704, film jal-veesa-1 23.4 MiB)
+- Seen cured: F001 F002 F004 F006 F009 F011 F012 F016 F018 F020 F021 F027 F028 F030 F031.
+- Reopened (cures owed, on the place files): F022 sand hump on the north walk's end; F023 black slats/rods;
+  F025 the three Alten doors proud of their walls; F026 elders' banner dark and small; F029 no animal near;
+  F035 door-out text 'Argonia' (world build: name the place's cells; location reads 1.00, map marker shown).
+- New: F032 tripod in south road; F033 east way under the deck, no way up; F034 bench in the north walk's mouth;
+  F036 Vaxu-Teel and Dazhul-Tei held all night in scene Town14 (0x8000BA). Item 15 otherwise staggered (in 18-01, out 7:30-9).
+- Owner (2026-12-05): no new rows unless really broken; burn down the known ones.
+- Next: cure the reopened and new rows narrowly (place-change), then a re-check of their stands.
 
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - The "pink land patch" west of the north landing walk is no texture: it is the studio's stand-in box for the

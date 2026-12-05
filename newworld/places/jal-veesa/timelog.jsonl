@@ -784,3 +784,15 @@
 {"t": "cmd", "place": "jal-veesa", "verb": "look", "sub": "stand", "kind": "other", "start": 1796428578.94, "end": 1796428579.33, "secs": 0.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796427972", "args": "jal-veesa stand --for  -84465,168898,420 --from  -83702,164352", "counts": {}}
 {"t": "cmd", "place": "jal-veesa", "verb": "look", "sub": "stand", "kind": "other", "start": 1796428579.51, "end": 1796428579.79, "secs": 0.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796427972", "args": "jal-veesa stand --for  -83702,164352,320 --from  -84420,168650", "counts": {}}
 {"t": "pass", "at": 1796428612.31, "edge": "end", "what": "south track braziers to its edge; approach stands", "pass": "p1796427972"}
+{"t": "pass", "at": 1796462812.4, "edge": "start", "what": "filmed hand walk of deployed Jal-Veesa", "id": "p1796462812", "tree": "/home/ubuntu/wt-jalveesa-walk", "branch": "lane/jalveesa-walk1"}
+{"t": "phase", "at": 1796462812.53, "name": "walk: start game", "note": "", "pass": "p1796462812"}
+{"t": "phase", "at": 1796463045.69, "name": "walk: south way in", "note": "", "pass": "p1796462812"}
+{"t": "phase", "at": 1796463318.1, "name": "walk: east way in", "note": "", "pass": "p1796462812"}
+{"t": "phase", "at": 1796463603.65, "name": "walk: north way in", "note": "", "pass": "p1796462812"}
+{"t": "phase", "at": 1796463856.0, "name": "walk: town, upper deck east", "note": "", "pass": "p1796462812"}
+{"t": "phase", "at": 1796464225.98, "name": "walk: town west, the Hist", "note": "", "pass": "p1796462812"}
+{"t": "phase", "at": 1796464589.54, "name": "walk: town south, market", "note": "", "pass": "p1796462812"}
+{"t": "phase", "at": 1796465332.79, "name": "walk: doors out, location read", "note": "", "pass": "p1796462812"}
+{"t": "phase", "at": 1796465607.04, "name": "walk: night, torch planes", "note": "", "pass": "p1796462812"}
+{"t": "phase", "at": 1796465750.33, "name": "walk: item 15, people at night by Wait", "note": "", "pass": "p1796462812"}
+{"t": "pass", "at": 1796466512.86, "edge": "end", "what": "filmed hand walk of deployed Jal-Veesa", "pass": "p1796462812"}
