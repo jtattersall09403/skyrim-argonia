@@ -79,7 +79,20 @@
    ],
    "relations": [],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he stands at the landing end of the road, where Stormhold's buyers come in, and settles who walks which round",
+    "attitude": "civil",
+    "cares": "the levy's rounds; keeping Stormhold's law out of a town that trades with it every day",
+    "register": "brisk",
+    "ties": [
+     {
+      "who": "Neexa-Sul",
+      "how": "walks the night round he sets"
+     }
+    ],
+    "why": "leads the town levy's day watch; used to giving short orders"
+   }
   },
   {
    "id": "jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK",
@@ -110,7 +123,20 @@
    ],
    "relations": [],
    "age_band_why": "the household's levy",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she walks the mud banks round the Hist and the lane to the jetty by night, and sleeps at the barracks by day",
+    "attitude": "civil",
+    "cares": "the boat lanes, hard to make out after dark; the sick tree she passes every night",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Vaxu-Teel",
+      "how": "sets her round"
+     }
+    ],
+    "why": "the levy's night watch, tired by day and quiet"
+   }
   },
   {
    "id": "jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF",
@@ -167,7 +193,28 @@
     }
    ],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she stands at her racks on the jetty lane calling to Stormhold's buyers, a few steps from Mizeera, who sells the same fish",
+    "attitude": "warm",
+    "cares": "selling reed boats, mats, rope and dried fish; keeping the buyers from Mizeera's racks",
+    "register": "salesman",
+    "ties": [
+     {
+      "who": "Mizeera",
+      "how": "her rival at the next racks; runs her fish down"
+     },
+     {
+      "who": "Walks-To-Stormhold",
+      "how": "carries her mats and rope to the buyers at Stormhold"
+     },
+     {
+      "who": "Dazhul-Tei",
+      "how": "builds the reed boats she sells"
+     }
+    ],
+    "why": "the jetty market's seller, named by the buyers for what she sells"
+   }
   },
   {
    "id": "jal-veesa.2W0S9FR08886SKP3HS2VPP27C9",
@@ -258,7 +305,24 @@
     }
    ],
    "age_band_why": "the row: 'Apprentice'",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "from the weirs at night he has seen lights among the ruins of Nenria, and he gathers the fee for each fish trap by day",
+    "attitude": "civil",
+    "cares": "the weirs on the creeks; the Water and Cure spells he sells; the lights at Nenria",
+    "register": "careful",
+    "ties": [
+     {
+      "who": "Mizeera",
+      "how": "his partner, who will not speak of the lights"
+     },
+     {
+      "who": "Pezuul-Ja",
+      "how": "pays the trap fee and grumbles at it every time"
+     }
+    ],
+    "why": "a young weir-warden and spell-trader; careful with words, uneasy about the ruins"
+   }
   },
   {
    "id": "jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV",
@@ -298,7 +362,24 @@
    ],
    "relations": [],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she dries and smokes fish at the racks on the jetty lane and walks home by the ruin road, saying nothing of the lights her partner sees",
+    "attitude": "curt",
+    "cares": "her smoke-fire, where the whole town eats; the buyers Sells-Dry-Fish takes from her",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Sells-Dry-Fish",
+      "how": "her rival at the next racks"
+     },
+     {
+      "who": "Jeshun-Tal",
+      "how": "her partner, who talks of lights at Nenria"
+     }
+    ],
+    "why": "the fish-smoker, sharp with her rival and closed about the ruins"
+   }
   },
   {
    "id": "jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q",
@@ -350,7 +431,20 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she is home between her turns watching the ruins at Gemin and teaches archery in the town",
+    "attitude": "civil",
+    "cares": "the bow and teaching it; the ruins the Veesa-Teeleel keep",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Azhuuk-Ma",
+      "how": "her friend, who takes turns at the ruins with her"
+     }
+    ],
+    "why": "a ruin-warden who lives alone and keeps her bowstrings in the rafters"
+   }
   },
   {
    "id": "jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6",
@@ -381,7 +475,20 @@
    ],
    "relations": [],
    "age_band_why": "the row: 'apprentice'",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she builds and caulks the reed boats that Sells-Dry-Fish sells, alone, with no apprentice",
+    "attitude": "civil",
+    "cares": "reed boats; the work her mother taught her",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Sells-Dry-Fish",
+      "how": "sells the boats she builds"
+     }
+    ],
+    "why": "a young boat-wright, quiet and given to her work"
+   }
   },
   {
    "id": "jal-veesa.66SDMA56E38FGAF0NT42B0GGE7",
@@ -433,7 +540,20 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he carries rope and mats on his back along the road to Stormhold for buyers who will not come on slack days",
+    "attitude": "warm",
+    "cares": "the road to Stormhold and what its buyers pay; being paid by the load",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Sells-Dry-Fish",
+      "how": "whose mats and rope he carries"
+     }
+    ],
+    "why": "the town's carrier, who talks easily of the road"
+   }
   },
   {
    "id": "jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33",
@@ -509,7 +629,15 @@
    ],
    "relations": [],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he poles out before dawn to cut sedge in the beds beyond the mud banks",
+    "attitude": "curt",
+    "cares": "the sedge beds; his father's cutting knife",
+    "register": "plain",
+    "ties": [],
+    "why": "a sedge cutter who keeps early hours and few words"
+   }
   },
   {
    "id": "jal-veesa.7W40EGBARBV6S6HWTT0D8284JX",
@@ -546,7 +674,24 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she was among those who took a looter with Ayleid goods at Loriasel, and she has not said what should be done with him",
+    "attitude": "civil",
+    "cares": "the ruins at Loriasel; the looter and what is owed for what he took",
+    "register": "careful",
+    "ties": [
+     {
+      "who": "Keeshu-Ra",
+      "how": "her friend, who shares the turns at the ruins"
+     },
+     {
+      "who": "Pezuul-Ja",
+      "how": "her partner"
+     }
+    ],
+    "why": "a ruin-warden home between turns, weighing a judgement she will not hurry"
+   }
   },
   {
    "id": "jal-veesa.PT329S5J02ND56EMP6XQYX391H",
@@ -598,7 +743,25 @@
     }
    ],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he fishes eels and gar from the weir channels and pays Jeshun-Tal's trap fee, grumbling at it each time",
+    "attitude": "curt",
+    "cares": "the eels and gar; the channels where crocodiles lie up after rain; the fee",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Jeshun-Tal",
+      "how": "takes a fee for each trap he thinks too high"
+     },
+     {
+      "who": "Azhuuk-Ma",
+      "how": "his partner"
+     }
+    ],
+    "plan": "complains that the trap fee is too high",
+    "why": "a fisher who says what he thinks of the fee to anyone"
+   }
   }
  ]
 }
