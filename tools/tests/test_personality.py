@@ -48,3 +48,19 @@ def test_by_cast(tmp_path):
 def test_long_sentence():
     assert pz.long_sentences("A", {"talk.self": "Short one. " + "word " * 40 + "end."})
     assert pz.long_sentences("A", {"talk.self": "Short one. Another short one."}) == []
+
+
+def test_ties():
+    a = {"name": "A", "personality": dict(SHEET, ties=[{"who": "B", "how": "works for"}])}
+    b = {"name": "B", "personality": dict(SHEET)}
+    assert pz.tie_faults([a, b], "x")
+    b["personality"]["ties"] = [{"who": "A", "how": "his cook"}]
+    assert pz.tie_faults([a, b], "x") == []
+    assert pz.sheet_faults({"id": "a", "personality": a["personality"]}) == []
+
+
+def test_frames():
+    rows = {"talk.directions": ["Loriasel is a short way south.", "Reed-Sill Weir is a fair way north."]}
+    assert pz.frames("A", rows, frozenset({"Loriasel", "Reed"}))
+    rows = {"talk.directions": ["Follow the road east to the hut.", "Loriasel is past the bridge."]}
+    assert pz.frames("A", rows) == []

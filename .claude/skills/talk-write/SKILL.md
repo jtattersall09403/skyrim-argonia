@@ -26,12 +26,14 @@ person who is also in a quest's cast says nothing in their own talk that the que
 
 ## The rules
 
-1. **Directions are told the Morrowind way.** Each direction names a way, a compass point, a landmark the place
-   really holds and a word for how far (`talk_route.BANDS`: "just" under 60 m, "a short way" under 200 m, "a fair
-   way" under 600 m, "a long walk" under 2 km, "far" beyond), never a count. The brief gives them; the writer
-   retells them in the person's voice and never adds a landmark. A person who works indoors is found at their
-   building's outer door, and the brief names the building; one who works in the same building as the speaker is
-   "with you" there.
+1. **Directions are routes, told the Morrowind way.** `talk.directions` answers what a stranger would ask this
+   person the way to: the people their sheet ties them to and the place's traders, the ways out and the places the
+   record names. The brief gives each as a route from the place's way in (`approaches.json`): the fixed things passed
+   in order, what the person is by or the room they keep to, the road or water a way out follows and where it leads,
+   and a word for how far (`talk_route.BANDS`). The writer tells each as a person would, in sentences of varied
+   shape: a plain compass word (north, south-east) only where it helps, never a sixteenth point, never a count,
+   never "from here" (the speaker moves), never a list of everyone's bearing, and no landmark the brief lacks. Other
+   residents are reached through `self`, ties and the person's own topics ("ask Naa-wulm, he has cut here longest").
 2. **Address follows standing.** Topic replies are said to a stranger: neutral or cool by temperament. Two
    greetings a person, `talk.greet-stranger` and `talk.greet-friend` (gated on GetRelationshipRank with the player,
    < 1 and >= 1, Skyrim's Hello way). At most two warm address terms in all of a person's lines, none to a stranger.
@@ -92,7 +94,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
 7. **Build.** The lines are kept at `newworld/story/talk/<place id>/<person id>.tsv` (`<topic>\t<text>`, several lines
    of one topic are its responses in order; the topics and their menu prompts are `newworld/story/talk/topics.json`).
    `bash tools/ArgoniaPlugin/plugin.sh scenes` (`tools/ArgoniaPlugin/Talk.cs`, `Talk.Place`) turns them into one INFO
-   per person and topic in the running quest `ARG_PlaceTalk` of `ArgoniaScenes.esp`, the plugin laid after
+   per person and topic (a response per row, shown one at a time; a greeting's rows are alternatives, one Random
+   INFO each) in the running quest `ARG_PlaceTalk` of `ArgoniaScenes.esp`, the plugin laid after
    `ArgoniaNWPlaces.esp` (the speakers are its people), gated GetIsReference to the person's placed ref
    (`actor:<person id>` of the place's `formids.json`); greetings go in one Hello topic by `GetRelationshipRank` (below
    1 stranger, 1 or more friend). A person with no placed ref, or a topic outside `topics.json`, stops the build, and

@@ -46,6 +46,7 @@ PLACES = NW / "places"
 QUESTS = NW / "story/quests"
 VOICES = db.REPO / ".claude/skills/dialogue-write/voices.md"
 UNITS_M = tr.UNITS_M
+PASS_M = 20              # metres: a thing within this of a walk's line is passed on the way
 LANDMARK_BY = 25          # metres: a person is "by" the named thing nearest their spot within this
 NEAR_THINGS = 4          # named things told round a person's work spot
 NEAR_PLACES = 4          # nearest places told
@@ -166,6 +167,9 @@ class Place:
     def _landmarks(self) -> list[dict]:
         bases = _bundle_bases(self.pid)
         out: list[dict] = []
+        f = PLACES / self.pid / "approaches.json"
+        named = {ref: lm["name"] for lm in (json.loads(f.read_text()).get("landmarks", []) if f.exists() else [])
+                 for ref in lm.get("refs", [])}
         for r in self.refs:
             mm = r.get("map_marker")
             if mm and mm.get("Name"):
@@ -178,6 +182,7 @@ class Place:
             if hit is None:
                 continue
             k, ph, wt = hit
+            ph = named.get(r["id"], ph)       # the place's own name for its landmark (approaches.json)
             x, y = r["pos"][0], r["pos"][1]
             if any(o["phrase"] == ph and math.hypot(o["x"] - x, o["y"] - y) < tr.SAME for o in out):
                 continue                      # one thing in pieces (a living and a dead twin, a dock's planks)
@@ -234,19 +239,65 @@ class Place:
                 break
         return out
 
-    def found_at(self, pid: str) -> tuple[tuple[float, float], str | None] | None:
-        """Where a walker finds a person: their spot outdoors, or for one who works (or else sleeps) indoors the
-        outer door of that building, with the room's name."""
-        xy = self.spot(pid)
-        if xy:
-            return xy, None
-        pl = self.placement.get(pid) or {}
-        names = ((self.draft or {}).get("room_names") or {})
-        for key in ("work", "bed"):
-            space = (pl.get(key) or {}).get("space")
-            door = next((r for r in self.refs if (r.get("door") or {}).get("to_space") == space), None) if space else None
-            if door:
-                return (door["pos"][0], door["pos"][1]), (names.get(space) or {}).get("name") or space
+    def ways(self) -> list[dict]:
+        f = PLACES / self.pid / "approaches.json"
+        return json.loads(f.read_text()).get("ways", []) if f.exists() else []
+
+    def passed(self, a: tuple[float, float], b: tuple[float, float]) -> list[str]:
+        """The named things a walker passes going from a to b, in order: those within PASS_M metres of the line,
+        beyond its first tenth and short of its last."""
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        ll = dx * dx + dy * dy or 1.0
+        out, seen = [], set()
+        for o in self.landmarks:
+            t = ((o["x"] - a[0]) * dx + (o["y"] - a[1]) * dy) / ll
+            px, py = a[0] + t * dx, a[1] + t * dy
+            if 0.1 < t < 0.9 and metres(o["x"] - px, o["y"] - py) < PASS_M and o["phrase"] not in seen:
+                out.append((t, o["phrase"]))
+                seen.add(o["phrase"])
+        return [p for _, p in sorted(out)][:3]
+
+    def routes(self, person: dict) -> list[str]:
+        """What a stranger would ask this person the way to, each a route from the place's way in: the people their
+        sheet ties them to and the place's traders (the fixed things passed in order, then what they are by or the
+        room they keep to); then each way out, and the places the record names."""
+        ways = self.ways()
+        if not ways:
+            return []
+        start = ways[0]
+        sx, sy = start["threshold"]
+        L = [f"- the way in: {start['name']}, which comes in {self.by_what((sx, sy))[2:] or 'at the edge of the place'}"]
+        tied = {t["who"] for t in (person.get("personality") or {}).get("ties", [])}
+        for o in self.people:
+            if o is person or not (o["name"] in tied or (self.placement.get(o["id"]) or {}).get("services")):
+                continue
+            oxy = self.spot(o["id"])
+            if not oxy:
+                continue
+            past = self.passed((sx, sy), oxy)
+            end = (f"in the {self.space_name(self.indoors(o['id']))}" if not self.outdoors(o["id"])
+                   else self.by_what(oxy)[2:] or "there")
+            L.append(f"- to {o['name']} ({o.get('trade')}): from {start['name']}, go "
+                     f"{tr.compass(oxy[0] - sx, oxy[1] - sy, 8)}" + (f" past {', '.join(past)}" if past else "")
+                     + f"; {o['name']} is {end}")
+        for w in ways:
+            to = self.way_to(w)
+            at = self.by_what(tuple(w["threshold"]))[2:]
+            L.append(f"- out by {w['name']} ({w['kind']})" + (f", to {to}" if to else "") + (f"; it leaves {at}" if at else ""))
+        named = f"{self.rec.get('summary') or ''} {' '.join(str(v) for v in self.notes().values())}"
+        for name, pt, m in self.nearest_places(50):
+            if name in named and not any(name == self.way_to(w) for w in ways):
+                L.append(f"- {name}, which the place's record names: to the {'-'.join(pt.split('-')[-2:])}, {how_far(m)}")
+        return L
+
+    def way_to(self, w: dict) -> str | None:
+        """The place a way's road leads to: the place whose name the road names."""
+        key = (w.get("road") or "").replace("-", " ").lower()
+        if not key:
+            return None
+        for name, _, _ in self.nearest_places(200):
+            if name.lower().replace("-", " ").startswith(key):
+                return name
         return None
 
     def by_what(self, xy: tuple[float, float]) -> str:
@@ -378,22 +429,10 @@ def brief(pl: Place, person: dict) -> str:
         L += [f"- near your work spot: {t}" for t in pl.around(xy)]
     else:
         L.append("- no placement for this person in people.jsonl")
-    L += ["", "## Directions you can give (retell in your own voice, every landmark named; add none)"]
-    if xy:
-        for o in pl.people:
-            if o is person:
-                continue
-            oxy = pl.spot(o["id"])
-            if oxy:
-                m = metres(oxy[0] - xy[0], oxy[1] - xy[1])
-                where = "works" if pl.outdoors(o["id"]) else f"keeps to the {pl.space_name(pl.indoors(o['id']))},"
-                L.append(f"- {o['name']} ({o.get('trade')}) {where} {how_far(m)} to the "
-                         f"{tr.compass(oxy[0] - xy[0], oxy[1] - xy[1])}{pl.by_what(oxy) if pl.outdoors(o['id']) else ''}")
-    for name, pt, m in pl.nearest_places():
-        L.append(f"- {name} lies {how_far(m)} to the {pt}")
-    for t in pl.travel():
-        other = t["to_place_id"] if t["from_place_id"] == pl.pid else t["from_place_id"]
-        L.append(f"- by {t['travel_mode_id']} to {other}: {t.get('why') or ''}".rstrip())
+    L += ["", "## Routes you can tell (talk.directions: what a stranger would ask you for, each told as a route by the "
+          "fixed things in order, a plain compass word only where it helps; never a list of everyone's bearing, never "
+          "\"from here\")"]
+    L += pl.routes(person) or ["- (no way into the place is recorded: say so, never invent one)"]
     L.append("")
     L += ["## The story here"]
     roles = pl.quest_roles(person)

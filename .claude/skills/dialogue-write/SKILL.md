@@ -77,6 +77,10 @@ prints it:
   or grand. Most are civil and plain; some warm, some curt; a few hostile or grand.
 - **cares:** what they know and care about through their trade, their people or their trouble; their own topics
   say it.
+- **ties:** named others of the place (kin, a rival, a creditor, a friend, someone they would send you to or warn
+  you off), true to the people source and households and known from both ends, so the place reads as people who know
+  one another: where one speaks of another, the other's lines can answer it.
+- **plan:** a plan or a complaint, where the place record gives one.
 - **register:** plain, careful, brisk, arch, salesman or official. Most are plain. It sets where their replies sit
   inside each kind's length (brisk toward the short end, careful, official and arch toward the long).
 
@@ -92,9 +96,14 @@ A line says one thing clearly in full, readable sentences, with no two facts pac
 fragments. A long reply is several clear sentences.
 
 **An answer is shown a response at a time.** The lengths above are an answer's total. The game shows it as
-Skyrim does, one response at a time, each one or two subtitle lines: write each response as its own row of the
-lines file (`<topic>\t<text>`, rows of one topic in order), one or two sentences each, cut where a sentence ends
-so each reads whole. The builder makes the rows of one topic one INFO with a response per row, and cuts a row
+Skyrim does, one response at a time: write each response as its own row of the lines file (`<topic>\t<text>`,
+rows of one topic in order), cut where a sentence ends so each reads whole. Skyrim's responses run 12 words at the
+median (a player-chosen topic's 19, with three sentences; a greeting's 11) and rarely over 50 (2% reach 60): a
+response is one to three sentences, about 12 to 20 words, and a Morrowind-size answer is two to four of them.
+
+**Greetings.** Each person has two or three greetings for each standing, each its own row of `talk.greet-stranger`
+or `talk.greet-friend`; the game picks one of a person's greetings at random each time, as Skyrim's are. A greeting
+carries the person's situation, attitude or a tie, never their name and trade. The builder makes the rows of one topic one INFO with a response per row, and cuts a row
 further at sentence ends to at most 150 characters (`QuestForm.Pieces`); a single sentence longer than that cannot
 be cut, and `personality lengths` fails it.
 

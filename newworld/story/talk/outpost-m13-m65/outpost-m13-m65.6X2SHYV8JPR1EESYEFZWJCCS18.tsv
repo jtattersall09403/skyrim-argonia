@@ -1,13 +1,19 @@
-talk.greet-stranger	I am Hara-Jeel, a reed-cutter of the new gang. Tell me your need.
-talk.greet-stranger	We are serving an Owing, a sentence of work owed month by month in place of a cell.
-talk.greet-friend	So you came to us again, friend. That pleases me.
-talk.self	I came here on the barge with the new gang.
-talk.self	At night we sleep in its hold. Each morning our gang-master lets us out. I want my months to be over.
-talk.place	The camp is safe, but be careful near the water.
-talk.place	Mudcrabs crawl on the river bank, and one young crocodile lies in the reed beds.
-talk.place	Our barge is still tied up at the landing. I look at it often.
-talk.place	Ask Dralin Uveran how matters stand here. Naa-wulm knows the old days, and he knows the people as well.
-talk.work	I cut reed for Dralin Uveran. He cuts none of it himself.
-talk.work	My mind is on my months. I count them on my fingers.
+talk.greet-stranger	Speak, then. My hands are still wet from the reed beds.
+talk.greet-stranger	You did not come on our barge. I will listen.
+talk.greet-stranger	I can stop cutting for a moment. Say what you need.
+talk.greet-friend	You came back, friend. It is good to see you.
+talk.greet-friend	Sit a while with me. The cutting can go on without me for a moment.
+talk.self	I am Hara-Jeel, a reed-cutter. I am serving an Owing here. An Owing is a debt that is paid in days of work.
+talk.self	I came in on the barge with the new gang. We all sleep together in its hold.
+talk.self	Each morning Dralin Uveran, the gang-master, comes down and lets us out. Okeeh was the first to feed me when I came off the barge.
+talk.self	At night I count the days I still owe on my fingers. I want them over.
+talk.place	This was a road post of the Vicecanons, the magistrates of Stormhold, on the road to Slough Point. The stone hut by the river is the old post.
+talk.place	When the toll moved to Slough Point, the post was given over to the reed gangs. Their barges can come up the river from the sea.
+talk.place	Now our hide tents stand round the hut, bundled reed is stacked by the landing and our barge is moored in the pool below the camp.
+talk.place	If you want to know how things go here now, Dralin Uveran is the one to ask. Naa-wulm knows the people, and what is dangerous.
+talk.work	I cut reed in the beds along the river and tie it into bundles. We stack the bundles by the landing.
+talk.work	When I came, I did not know one bank from another. Naa-wulm, who has cut here longest, showed me which bank to cut.
+talk.work	I work the beds for Dralin Uveran. Each day of cutting is one day fewer that I owe him.
+talk.work	Sedge and swamp fungus grow on the beds as well. You may pick them if you have need of them.
 talk.directions	Okeeh cooks for us at the pot in the barge's hold. Dralin Uveran keeps the hut on the rise.
 talk.directions	Loriasel is the nearest town, a short way down the road.

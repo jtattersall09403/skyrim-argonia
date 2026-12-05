@@ -1,7 +1,24 @@
-talk.greet-stranger	Speak, and we will listen. I am Okeeh, and I cook for the reed gang. You are at Ashgate Landing.
-talk.greet-friend	Welcome back, friend. I hope you have eaten today.
-talk.self	I am Okeeh. I cook at the spit pot in the barge's hold, and I sleep down there. Each new gang meets me first, at that pot, before the gang-master takes their names.
-talk.place	The cutters count the months they still owe. Dralin Uveran counts the bundles. He is the gang-master, so ask him how things stand.
-talk.work	I cook for the gang. I also keep a stall of dried fish and lamp oil, and I sell to whoever comes aboard the barge. We want the gang to eat and work without trouble.
-talk.directions	Hara-Jeel sleeps in the hold with the new gang. Dralin Uveran sits in his hut.
-talk.news	The barge is back, and its hold is locked again. There is a new one asleep down there. I have the pot on for them.
+talk.greet-stranger	Be welcome, traveller. Sit if you are hungry.
+talk.greet-stranger	Speak softly. The new ones are asleep below.
+talk.greet-stranger	Forgive me, I am busy. There are new mouths to feed.
+talk.greet-friend	Warm sun to you, friend. Come and eat.
+talk.greet-friend	Come and sit. I am cooking for Hara-Jeel and the new ones.
+talk.greet-friend	There you are again. The fish is still hot.
+talk.self	I am Okeeh. I cook for the reed gang here at Ashgate Landing.
+talk.self	My spit pot is down in the barge's hold.
+talk.self	Each new gang meets me before they meet anyone else. I feed them first, and then the gang-master, Dralin Uveran, takes their names.
+talk.place	The gang cuts reed on the beds along the river. When the barge is loaded, it carries the bundles downriver to the mat-makers of Stormhold.
+talk.place	I sell dried fish and lamp oil in the hold. I cook down there, and I sleep there as well.
+talk.place	Ask Dralin Uveran how things stand at the camp. Hara-Jeel knows its past.
+talk.work	I cook for the whole gang. A cutter who has eaten works well, and a hungry one makes trouble for everyone.
+talk.work	When a new gang comes in, their first meal is mine to make. They wake up tired in the hold, so I make sure that they eat something hot before anything else.
+talk.work	Hara-Jeel ate his first meal at my pot on the day he came off the barge. Every new cutter starts that way.
+talk.work	If you want dried fish for the road, or oil for a lamp, I can sell you some.
+talk.directions	Dralin Uveran, the gang-master, works just to the south-east of here, by the tent.
+talk.directions	Naa-wulm is also just south-east, by the cooking fire. He has cut reed here longer than anyone.
+talk.directions	Hara-Jeel, who came with the new gang, works just to the south, by the big ship.
+talk.directions	Loriasel is a short way to the south-south-east. Fort Rustmoth lies a fair way to the south.
+talk.directions	Reed-Sill Weir is a fair way to the north-east, and Agia Nero is a fair way to the south-west.
+talk.news	The barge is back at the landing, and its hold is locked again.
+talk.news	There is a new one asleep down there. I have the pot on, so there will be something hot when they wake.
+talk.news	When Dralin Uveran comes down to the hold, he will let them out.

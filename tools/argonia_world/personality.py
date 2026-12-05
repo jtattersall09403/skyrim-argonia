@@ -12,6 +12,10 @@ their lines (talk_place for place talk, quest-write/brief.py for quest lines):
 - attitude: to a stranger (ATTITUDES); most are civil.
 - cares: what they know and care about, through their trade, their people or their trouble.
 - register: how they speak (REGISTERS); most are plain. It sets where their replies sit in each kind's range.
+- ties (optional): named others of the place, `{"who": name, "how": kin, rival, creditor, friend, someone they
+  would send you to or warn you off}`, true to the people source and households; where A speaks of B, B's sheet
+  knows it.
+- plan (optional): a plan or a complaint the place record gives them.
 No trait scales, no habits, no pet subjects and no catchphrases: Morrowind's people have none (dialogue-write,
 "Who a person is").
 
@@ -64,6 +68,8 @@ def card(s: dict) -> list[str]:
             f"- register: {s['register']}; replies sit at the {REGISTER_AIM[s['register']]} of each kind's length "
             f"(a greeting about {KIND['greeting'][0]} words, a topic {KIND['local'][0]} to {KIND['local'][1]}, "
             f"directions about {KIND['directions'][0]}), in full plain sentences",
+            *[f"- tie: {t['who']}: {t['how']}" for t in s.get("ties", [])],
+            *([f"- plan or complaint: {s['plan']}"] if s.get("plan") else []),
             f"- why: {s['why']}"]
 
 
@@ -71,6 +77,20 @@ def brief_section(sheet: dict | None) -> list[str]:
     if not sheet:
         return ["## Who you are to talk to", "- no sheet yet: stop and ask for one (place-people gives it)", ""]
     return ["## Who you are to talk to (dialogue-write, \"Who a person is\")", *card(sheet), ""]
+
+
+def tie_faults(people: list[dict], label: str) -> list[str]:
+    """Every tie names a person of the place; a tie is known from both ends."""
+    names = {p["name"]: p for p in people}
+    out = []
+    for p in people:
+        for t in (p.get("personality") or {}).get("ties", []):
+            o = names.get(t.get("who"))
+            if o is None:
+                out.append(f"{label}: {p['name']}'s tie names {t.get('who')!r}, no one of the place")
+            elif not any(x.get("who") == p["name"] for x in (o.get("personality") or {}).get("ties", [])):
+                out.append(f"{label}: {p['name']} has a tie to {o['name']}, whose sheet does not know it")
+    return out
 
 
 def by_cast(cast_id: str, people: pathlib.Path = PEOPLE) -> dict | None:
@@ -92,7 +112,9 @@ def sheet_faults(p: dict) -> list[str]:
         out.append(f"{p['id']}: attitude {s.get('attitude')!r} is not one of {ATTITUDES}")
     if s.get("register") not in REGISTERS:
         out.append(f"{p['id']}: register {s.get('register')!r} is not one of {REGISTERS}")
-    extra = set(s) - {"situation", "attitude", "cares", "register", "why"}
+    extra = set(s) - {"situation", "attitude", "cares", "register", "why", "ties", "plan"}
+    if not isinstance(s.get("ties", []), list):
+        out.append(f"{p['id']}: ties is a list of {{who, how}}")
     if extra:
         out.append(f"{p['id']}: the sheet holds {sorted(extra)}: no traits, habits or pet subjects")
     return out
@@ -122,6 +144,15 @@ def replies(path: pathlib.Path) -> dict[str, str]:
     return {t: " ".join(xs) for t, xs in by.items()}
 
 
+def rows(path: pathlib.Path) -> dict[str, list[str]]:
+    by: dict[str, list[str]] = {}
+    for ln in path.read_text(encoding="utf-8").splitlines():
+        if "\t" in ln:
+            t, x = ln.split("\t", 1)
+            by.setdefault(t.strip(), []).append(x.strip())
+    return by
+
+
 def words(text: str) -> list[str]:
     return re.findall(r"[A-Za-z']+", text)
 
@@ -146,6 +177,32 @@ def long_sentences(name: str, by: dict[str, str]) -> list[str]:
     """Sentences too long for one response: the builder cuts an answer only at sentence ends."""
     return [f"{name} {t}: a sentence of {len(x)} characters (a response holds {PIECE}): {x[:60]}..."
             for t, a in by.items() for x in re.split(r"(?<=[.!?])\s+", a) if len(x) > PIECE]
+
+
+def frame(text: str, names: frozenset = frozenset()) -> str:
+    """A sentence's frame: its first three words, each run of names (capitalised words after the first) as N."""
+    out: list[str] = []
+    for i, x in enumerate(words(text)):
+        tok = "N" if (i and x[0].isupper() and x != "I") or (i == 0 and x in names) else x.lower()
+        if not (tok == "N" and out and out[-1] == "N"):
+            out.append(tok)
+        if len(out) == 3:
+            break
+    return " ".join(out)
+
+
+def frames(name: str, rows: dict[str, list[str]], names: frozenset = frozenset()) -> list[str]:
+    """One answer built of one shape: two sentences of a topic's responses with the same frame."""
+    out = []
+    for t, xs in rows.items():
+        seen: dict[str, int] = {}
+        for x in xs:
+            for sen in re.split(r"(?<=[.!?])\s+", x):
+                if len(words(sen)) >= 3:
+                    f = frame(sen, names)
+                    seen[f] = seen.get(f, 0) + 1
+        out += [f"{name} {t}: {n} sentences open '{f} ...'" for f, n in seen.items() if n > 1]
+    return out
 
 
 def gimmicks(name: str, by: dict[str, str]) -> list[str]:
@@ -175,6 +232,13 @@ def gimmicks(name: str, by: dict[str, str]) -> list[str]:
     return out
 
 
+def place_names() -> frozenset:
+    """Every word of the new world's place names, for telling a name at a sentence's head."""
+    from tools.argonia_world import db
+    w = db.open(ROOT / "newworld")
+    return frozenset(x for r in w.query("SELECT name FROM place WHERE name IS NOT NULL") for x in words(r["name"]))
+
+
 def places(talk: pathlib.Path = TALK) -> list[str]:
     return sorted(d.name for d in talk.iterdir() if d.is_dir())
 
@@ -201,7 +265,7 @@ def main() -> int:
             every += people
             for p in people:
                 faults += sheet_faults(p)
-            faults += spread_faults(people, pl)
+            faults += spread_faults(people, pl) + tie_faults(people, pl)
         if not a.place:
             faults += spread_faults(every, "all places")
     elif a.cmd == "lengths":
@@ -216,10 +280,11 @@ def main() -> int:
             for f in files(pl):
                 faults += long_sentences(names.get(f.stem, f.stem), replies(f))
     else:
+        known = frozenset(w for pl in places() for p in load(pl) for w in words(p["name"])) | place_names()
         for pl in ps:
             names = {p["id"]: p["name"] for p in load(pl)}
             for f in files(pl):
-                faults += gimmicks(names.get(f.stem, f.stem), replies(f))
+                faults += gimmicks(names.get(f.stem, f.stem), replies(f)) + frames(names.get(f.stem, f.stem), rows(f), known)
     for x in faults:
         print("FAIL " + x)
     print(f"personality {a.cmd}: {len(faults)} fault(s)")

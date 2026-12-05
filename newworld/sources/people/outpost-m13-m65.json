@@ -63,7 +63,21 @@
     "attitude": "curt",
     "cares": "the reed cut and his roll full",
     "register": "brisk",
-    "why": "the Dunmer gang-master over Owing cutters (mn01 voice: sour); cuts no reed and answers to the count"
+    "why": "the Dunmer gang-master over Owing cutters (mn01 voice: sour); cuts no reed and answers to the count",
+    "ties": [
+     {
+      "who": "Okeeh",
+      "how": "his cook, who feeds the gang he works"
+     },
+     {
+      "who": "Naa-wulm",
+      "how": "the longest-serving cutter, who knows the banks better than he does"
+     },
+     {
+      "who": "Hara-Jeel",
+      "how": "one of the new gang whose names he has to take"
+     }
+    ]
    }
   },
   {
@@ -119,7 +133,17 @@
     "attitude": "warm",
     "cares": "feeding the gang; her stall of dried fish and lamp oil; the newcomers' first meal",
     "register": "plain",
-    "why": "the cook every new gang meets first at her spit pot (mn01 voice: warm)"
+    "why": "the cook every new gang meets first at her spit pot (mn01 voice: warm)",
+    "ties": [
+     {
+      "who": "Dralin Uveran",
+      "how": "the gang-master she cooks for"
+     },
+     {
+      "who": "Hara-Jeel",
+      "how": "one of the new gang who sleep in her hold; she feeds them"
+     }
+    ]
    }
   },
   {
@@ -168,7 +192,21 @@
     "attitude": "civil",
     "cares": "the days he owes; how the cutting is done",
     "register": "plain",
-    "why": "a young Owing reed-cutter new to the camp (mn01 voice: tired)"
+    "why": "a young Owing reed-cutter new to the camp (mn01 voice: tired)",
+    "ties": [
+     {
+      "who": "Okeeh",
+      "how": "the cook who fed him first when he came off the barge"
+     },
+     {
+      "who": "Naa-wulm",
+      "how": "the old cutter who showed him which bank to cut"
+     },
+     {
+      "who": "Dralin Uveran",
+      "how": "the gang-master who lets them out each morning"
+     }
+    ]
    }
   },
   {
@@ -219,7 +257,17 @@
     "attitude": "civil",
     "cares": "the camp's past and its people; the reed banks; the cutters' days owed",
     "register": "careful",
-    "why": "the oldest, longest-serving cutter, who has seen two barges come and go"
+    "why": "the oldest, longest-serving cutter, who has seen two barges come and go",
+    "ties": [
+     {
+      "who": "Hara-Jeel",
+      "how": "a newcomer he shows the banks to"
+     },
+     {
+      "who": "Dralin Uveran",
+      "how": "the gang-master who found two cutters' bundles short; he says nothing to his face"
+     }
+    ]
    }
   }
  ]

@@ -13,9 +13,9 @@ using Mutagen.Bethesda.Skyrim;
 // topic are that topic's responses in order), the person id as in the place's people source; topics.json beside the
 // places holds each topic's menu prompt. Place builds it into ARG_Talk: the person's placed ref is `actor:<person id>` of
 // newworld/places/<place id>/formids.json (its local form id, in ArgoniaNWPlaces.esp). A greeting is one Hello INFO per
-// person and standing (GetRelationshipRank with the player below 1 for talk.greet-stranger, 1 or more for
+// person, standing and row (GetRelationshipRank with the player below 1 for talk.greet-stranger, 1 or more for
 // talk.greet-friend, as Skyrim.esm's own); any other topic is one top-level player topic of ARG_Talk with one INFO per
-// person. Each INFO is gated GetIsReference to the person's ref. Form ids come from the quest form registry, so they keep
+// person, its rows the responses shown one at a time. Each INFO is gated GetIsReference to the person's ref. Form ids come from the quest form registry, so they keep
 // for life. `talk --selftest` builds the fixture store tools/tests/fixtures/talk_place and reads it back.
 static class Talk
 {
@@ -96,13 +96,15 @@ static class Talk
                 t.Category = DialogTopic.CategoryEnum.Topic; t.Subtype = DialogTopic.SubtypeEnum.Custom; t.SubtypeName = new RecordType("CUST");
                 mod.DialogBranches.Add(branch); mod.DialogTopics.Add(t);
             }
-            foreach (var r in g.OrderBy(r => r.person, StringComparer.Ordinal))
+            // a topic's rows are one INFO, a response a row, shown one at a time; a greeting's rows are alternatives,
+            // one Random INFO each, as Skyrim's are: of a person's greetings whose conditions hold, the game picks one
+            foreach (var (r, i, lines) in g.OrderBy(r => r.person, StringComparer.Ordinal)
+                         .SelectMany(r => greet ? r.lines.Select((l, i) => (r, i, new List<string> { l })) : [(r, 0, r.lines)]))
             {
-                // a greeting is Random, as Skyrim's are: of a person's greetings whose conditions hold, the game picks one
-                var info = new DialogResponses(Key($"info:{g.Key}:{r.person}"), SkyrimRelease.SkyrimSE) { Flags = new DialogResponseFlags { Flags = greet ? DialogResponses.Flag.Random : 0 } };
+                var info = new DialogResponses(Key(i == 0 ? $"info:{g.Key}:{r.person}" : $"info:{g.Key}:{r.person}:{i}"), SkyrimRelease.SkyrimSE) { Flags = new DialogResponseFlags { Flags = greet ? DialogResponses.Flag.Random : 0 } };
                 if (!greet) info.Prompt = prompts[g.Key];
                 byte n = 1;
-                foreach (var piece in r.lines.SelectMany(QuestForm.Pieces)) info.Responses.Add(new DialogResponse { Text = piece, ResponseNumber = n++, Emotion = Emotion.Neutral });
+                foreach (var piece in lines.SelectMany(QuestForm.Pieces)) info.Responses.Add(new DialogResponse { Text = piece, ResponseNumber = n++, Emotion = Emotion.Neutral });
                 var d = new GetIsReferenceConditionData(); d.Target.Link.SetTo(r.who);
                 info.Conditions.Add(Cond(d, CompareOperator.EqualTo));
                 if (greet)
@@ -235,7 +237,7 @@ static class Talk
             mod.BeginWrite.ToPath(path).WithNoLoadOrder().WithExtraIncludedMasters([ModKey.FromFileName(PlacesEsp)]).Write();
             var back = (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE);
             var rec = back.DialogTopics.SelectMany(t => t.Responses.Select(r => (t, r))).ToList();
-            Check(infos == 4 && rumours == 1 && rec.Count == 5, $"5 responses, built {infos} + {rumours} read back {rec.Count}");
+            Check(infos == 5 && rumours == 1 && rec.Count == 6, $"6 responses, built {infos} + {rumours} read back {rec.Count}");
             var rum = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses).ToList();
             Check(rum.Count == 1 && rum[0].Responses[0].Text.String == "They say the weir is robbed." && rum[0].Conditions.Any(c => c.Data is IGetStageConditionDataGetter && c.CompareOperator == CompareOperator.LessThanOrEqualTo),
                   "the rumour is gated to its person and to the quest's start window");
@@ -252,7 +254,8 @@ static class Talk
                 r.Conditions.Any(c => c.Data is IGetIsReferenceConditionDataGetter g && g.Target.Link.FormKey == who && c.CompareOperator == CompareOperator.EqualTo)
                 && (rank == null || r.Conditions.Any(c => c.Data is IGetRelationshipRankConditionDataGetter && c.CompareOperator == rank && c is IConditionFloatGetter f && f.ComparisonValue == 1));
             var hello = rec.Where(x => x.t.EditorID == "ARG_Talk_Hello").Select(x => x.r).ToList();
-            Check(hello.Count == 2, "two Hello responses");
+            Check(hello.Count == 3, "three Hello responses: a greeting a row");
+            Check(hello.Any(r => Gated(r, ana, CompareOperator.LessThan) && r.Responses.Count == 1 && r.Responses[0].Text.String == "Second stranger line." && r.Flags!.Flags.HasFlag(DialogResponses.Flag.Random)), "Ana's second stranger greeting is its own Random INFO");
             Check(hello.Any(r => Gated(r, ana, CompareOperator.LessThan) && r.Responses[0].Text.String == "Stranger line."), "Ana's stranger greeting: her ref, rank < 1");
             Check(hello.Any(r => Gated(r, ana, CompareOperator.GreaterThanOrEqualTo) && r.Responses[0].Text.String == "Friend line."), "Ana's friend greeting: her ref, rank >= 1");
             var self = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Self").ToList();
@@ -290,7 +293,8 @@ static class Talk
                 var who = new FormKey(ModKey.FromFileName(PlacesEsp), fids["actor:" + Path.GetFileNameWithoutExtension(f)]);
                 foreach (var g in File.ReadAllLines(f).Where(l => l.Trim().Length > 0).Select(l => (t: l[..l.IndexOf('\t')].Trim(), x: l[(l.IndexOf('\t') + 1)..].Trim()))
                     .GroupBy(r => r.t))
-                    want.Add($"{(g.Key.StartsWith("talk.greet-") ? "hello" : g.Key)}|{who}|{string.Join(" ", g.Select(r => r.x))}");
+                    if (g.Key.StartsWith("talk.greet-")) foreach (var r in g) want.Add($"hello|{who}|{r.x}"); // a greeting a row
+                    else want.Add($"{g.Key}|{who}|{string.Join(" ", g.Select(r => r.x))}");
             }
         }
         var back = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE);
