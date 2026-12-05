@@ -1,0 +1,55 @@
+{
+ "save_id": "agent-20261205T162928",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the longhouse door seated onto its wall face and the brushed mound before it (doorfit)",
+ "at": "2026-12-05T16:29:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.9ADGNM2EKC8MKMWZBRBT1YFSCF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42231.18,
+     127736.39,
+     668.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.58825
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "on",
+     "on": "tribal-camp-m2-m68.QTQNYZ565SZ476EQS642TVNZHW",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -42263.17,
+     127737.25,
+     681.2
+    ],
+    "rot": [
+     0,
+     0,
+     1.58825
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "on",
+     "on": "tribal-camp-m2-m68.QTQNYZ565SZ476EQS642TVNZHW",
+     "dz": 13.2
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T16:29:28Z"
+  }
+ ]
+}
