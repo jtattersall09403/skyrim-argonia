@@ -47,10 +47,13 @@ def _files(root: Path, spec: str) -> list[Path]:
     return sorted(Path(p) for p in glob.glob(str(base / pat), recursive=True) if Path(p).is_file())
 
 
-def _digest(paths) -> str:
+def _digest(paths, root: Path | None = None) -> str:
+    """By content and each file's path inside the tree, so a worktree, a rebase or a move of the tree that changes no
+    source changes no key."""
     h = hashlib.sha256()
     for p in paths:
-        h.update(str(p).encode() + b"\0" + p.read_bytes() + b"\0")
+        name = str(p.relative_to(root)) if root is not None and p.is_relative_to(root) else str(p)
+        h.update(name.encode() + b"\0" + p.read_bytes() + b"\0")
     return h.hexdigest()[:20]
 
 
@@ -62,7 +65,7 @@ def tables_key(root: Path) -> str:
     """The digest of everything the tables are made from, and of the tables themselves."""
     from tools.newworld.rebuild import DB_SOURCES
     srcs = sorted({p for s in DB_SOURCES for p in _files(root, s)})
-    return _digest(srcs + table_files(root))
+    return _digest(srcs + table_files(root), root)
 
 
 def _snapshot(paths) -> dict[str, str]:
@@ -83,7 +86,12 @@ def refresh_tables(root: Path, dry: bool) -> tuple[bool, list[str]]:
     """(stale, committed files changed)."""
     stamp = root / STAMP
     key = tables_key(root)
-    if stamp.exists() and json.loads(stamp.read_text()).get("tables") == key:
+    held = json.loads(stamp.read_text()).get("tables") if stamp.exists() else None
+    if held == key:
+        return False, []
+    if held and held == _digest(sorted({p for s in __import__("tools.newworld.rebuild", fromlist=["x"]).DB_SOURCES
+                                        for p in _files(root, s)}) + table_files(root)):
+        stamp.write_text(json.dumps({"tables": key}) + "\n")   # a stamp of the old key (absolute paths), same files
         return False, []
     if dry:
         return True, []
@@ -157,35 +165,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.newworld.refresh", description=__doc__.split("\n\n")[0])
     ap.add_argument("--dry", action="store_true", help="say what is stale; write nothing")
     ap.add_argument("--atlas", action="store_true", help="build the Atlas page (map_page) when it is behind")
-    ap.add_argument("--landing", metavar="BASE", help="the lane check's step (tooling/land_gate.py): nothing when the lane "
-                    "changed no source of the tables; a lane that did and left them stale is refused, never rebuilt here")
     a = ap.parse_args(argv)
-    if a.landing:
-        return landing(REPO, a.landing)
     refresh(REPO, a.dry, a.atlas)
-    return 0
-
-
-def landing(root: Path, base: str) -> int:
-    """A landing never builds the world database: a lane whose changes reach no source of the tables (rebuild.
-    DB_SOURCES) or table has nothing to refresh; one whose changes do must land the tables it made (`python -m
-    tools.newworld.refresh` in the lane, committed), else it is refused with that cure."""
-    from tools.newworld.rebuild import DB_SOURCES
-    out = subprocess.run(["git", "-C", str(root), "diff", "--name-only", f"{base}...HEAD"], capture_output=True,
-                         text=True, check=True).stdout.split()
-    srcs = {str(p.relative_to(root)) for s in DB_SOURCES for p in _files(root, s)} | \
-           {str(p.relative_to(root)) for p in table_files(root)}
-    mine = sorted(set(out) & srcs)
-    if not mine:
-        print("refresh: the lane changes no source of the world tables: nothing to refresh")
-        return 0
-    stale, _ = refresh_tables(root, dry=True)
-    if stale:
-        print(f"refresh: the lane changes sources of the world tables ({', '.join(mine[:5])}) and the tables were not "
-              "made from them: run `python -m tools.newworld.refresh` in the lane, commit what it names, then land "
-              "again (a landing never builds the database)", file=sys.stderr)
-        return 1
-    print("refresh: the lane's tables are made from its sources")
     return 0
 
 

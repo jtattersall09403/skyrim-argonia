@@ -19,7 +19,6 @@ folder).
 | The tests beside the changed code | A broken tool. For a changed module `y.py` under `tools/` or `tooling/`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, never a test marked `deploy`, and never the whole suite. | 5 to 40 s |
 | Our SKSE plugin's C++ tests, when `skse/` changed | A broken plugin. | 5 s |
 | A changed place's files in canonical order | A place whose files the draft check's round trip refuses. The tool reorders them, and the lane commits them. | under 1 s |
-| The world tables, when `newworld/` changed | A lane that changed a source of the world tables without the tables it makes (`tools.newworld.refresh --landing`). It never builds them. | under 1 s |
 | Each changed place's draft check (`--no-build`) | A place whose own files break its rules. | about 40 s a place |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
 

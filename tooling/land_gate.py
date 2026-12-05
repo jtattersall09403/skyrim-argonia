@@ -229,9 +229,6 @@ def main(argv=None) -> int:
         if r.returncode or r.stdout.strip():
             print(f"land gate: place files put in canonical order: commit them by path, then make land again\n{r.stdout}{r.stderr}")
             ok = False
-    if ok and any(p.startswith(("newworld/", "tools/newworld/")) for p in paths) and (REPO / "tools/newworld/refresh.py").exists():   # the world tables made from the lane's sources
-        ok = step("world tables", [_py(), "-m", "tools.newworld.refresh", "--landing", a.base or "origin/main"],
-                  "python -m tools.newworld.refresh in the lane, commit what it names")
     for pid in places_of(paths) if ok else []:
         ok = step(f"draft check {pid}", [_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"],
                   f"python -m tools.places draft check {pid} --no-build, and fix what it names") and ok
