@@ -1,7 +1,0 @@
-{
- "rule": "every living Hist and sap pool has torchbugs (tools/places/draft/torchbugs.py)",
- "owed": [
-  "proving-ground.LOOK011PLACE: a Hist with no torchbugs within 12 m",
-  "proving-ground.sap.LOOK011PLACE: a sap pool with no torchbugs within 12 m"
- ]
-}
