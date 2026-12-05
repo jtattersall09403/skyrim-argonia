@@ -747,11 +747,13 @@ stages:
     - know: what the rootworm is and the fare
       by:
       - journal
+      - line:topic.mn04-vosh-report-2
       - line:topic.mn04-ride
       - ask:topic.mn-rootworm
     - know: ride and find Nesh-Deeka in the Xanmeer
       by:
       - journal
+      - line:topic.mn04-vosh-report
       - line:topic.mn04-ride
 - id: 95
   place: tribal-camp-m2-m68

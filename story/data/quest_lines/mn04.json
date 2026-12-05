@@ -107,7 +107,7 @@
     "lines": [
      "I walked south through the marsh by night, and I came here for the rafts.",
      "I am waiting for one that goes down the river, as far from the Unbound as the water runs.",
-     "I have not forgotten the cage. I owe you, and I will find a way to pay it before ten days are out."
+     "I have not forgotten the cage, and I will not forget it."
     ],
     "facts": []
    }
@@ -154,7 +154,7 @@
     "prompt": "How do I get to Helstrom?",
     "lines": [
      "Do not go by the road, because it runs through deadly country. Ride the rootworm instead.",
-     "The rootworm is a great worm with clear flesh, longer than a tall man. It races through the tunnels of the Hist roots, under the mud.",
+     "The rootworm is a worm about eight feet long, with clear flesh. It races through the tunnels of the Hist roots, under the mud.",
      "It swallows its rider whole. It digests so slowly that a rider could live in its belly for months.",
      "Watch through its clear flesh for bubbles, because where you see them there is an air pocket. Push up through its soft skin there to get off."
     ],
@@ -169,7 +169,7 @@
     "variant": "main",
     "prompt": "How do I get on a rootworm?",
     "lines": [
-     "Wherever its tunnels pass under a tree's roots, there is such a pocket. A root-tender waits at each one.",
+     "Wherever its tunnels pass under a tree's roots, there is a pocket of air. A root-tender waits at each one.",
      "The root-tender knows when a worm will pass, takes the fare and shows the rider where to go down.",
      "Here our root-tender is Weeltul, at the Hist in the middle of the town. The fare is twenty-five gold, and you pay it to her.",
      "At Helstrom the worm comes up under the city tree. Ask whoever tends its roots, and you will be shown the way to the Xanmeer."
@@ -233,10 +233,9 @@
     "variant": "main",
     "prompt": "What is the rootworm?",
     "lines": [
-     "It is a worm as long as two men laid end to end, with clear flesh. It moves fast through tunnels the Hist roots make under the mud.",
+     "It is a worm about eight feet long, with clear flesh. It moves fast through tunnels the Hist roots make under the mud.",
      "People call it the Underground Express. Traders have ridden it along the roots for longer than any road has stood.",
-     "Once it has swallowed someone, it is very slow to digest them. A rider could stay alive inside it for months. From here it runs to Helstrom.",
-     "Under our Hist's roots, bubbles rise through the mud from a pocket of air. I know when a worm will pass, and I show anyone who pays where to go down."
+     "I know when a worm will pass under our Hist, and I show anyone who pays where to go down."
     ],
     "facts": [
      "fact.mn04.rootworm"
