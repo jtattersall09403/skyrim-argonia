@@ -2353,7 +2353,7 @@ def plan_shrines(P: dict, S: dict, ids: Ids) -> list[dict]:
     stn = P["place"].get("stations") or {}
     shrine_ids = list(dict.fromkeys(list((stn.get("found") or {}).get("shrine") or [])
                                     + [r.get("id") for r in stn.get("added") or [] if r.get("station") == "shrine"]))
-    for sid in shrine_ids:
+    for i, sid in enumerate(shrine_ids):
         ref = S["by_id"].get(sid)
         if ref is None:
             problem(f"place.json: stations shrine {sid} is not a ref of the place")
@@ -2369,7 +2369,7 @@ def plan_shrines(P: dict, S: dict, ids: Ids) -> list[dict]:
                               {"name": "BlessingMessage", "type": "object", "value": mesg},
                               {"name": "AltarRemoveMsg", "type": "object", "value": SHRINE["remove_msg"]}]}]},
             "mgefs": [{"fk": mgef if k == 0 else ids(f"mgef:shrine:{ref['id']}:{e['actor_value']}"),
-                       "edid": f"ANP_{pid}_{e['actor_value']}FFSelf" + (f"_{n}" if k else ""), "from": SHRINE["mgef_from"],
+                       "edid": f"ANP_{pid}_{e['actor_value']}FFSelf" + (f"_{n}" if k or i else ""), "from": SHRINE["mgef_from"],
                        "actor_value": e["actor_value"], "name": e["name"], "description": e["text"],
                        "magnitude": e["magnitude"], "race": e.get("race"), "race_is": e.get("race_is")}
                       for k, e in enumerate(effects)],
