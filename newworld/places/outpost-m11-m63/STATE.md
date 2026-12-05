@@ -47,4 +47,4 @@ each post and light one unit. The travel landing moves to the new arrival when t
 - The Owing's mat beside Nur-daro's on the dry bank by the fire (was at the creek's wet edge).
 ## Benches (2026-12-04)
 - bench1 (plugin f8fe3867, tree fd96f4fc3): F001-F004 seen, F005 (cook rack crossbar) and F006 (the Owing bed) not-a-fault; country wildlife 6/8; no doors.
-- Next: draft check PASS (people and clear rows rewritten canonically); land on the lead's word, then drop the place from the owed list.
+- MN02 moss (2026-12-05): Sithis' beard raised 14.6 to 21.5 on the bank-end logs of the weir's log walk (its mesh's underside on the crests, 14.4), out of the stockade bridge (placecheck inside). Crocodiles and mudcrabs stand on open ground, nothing over them.
