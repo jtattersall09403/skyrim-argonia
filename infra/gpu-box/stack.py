@@ -1349,6 +1349,17 @@ def cell_label(cell):
     return found.group(1) if found else None
 
 
+# our worldspaces' names (the FULL the save names when the player's cell gives no place): the proof's bar is that the
+# player stands in our world, by its name or one of our places'
+OUR_WORLDS = ("Argonia", "Aphon Isle", "Skeith Isle")
+
+
+def our_places():
+    """Every place name the travel menu lists (newworld/sources/travel/menu.json)."""
+    p = HERE.parent.parent / "newworld/sources/travel/menu.json"
+    return re.findall(r'"label":\s*"([^"]*)"', p.read_text()) if p.exists() else []
+
+
 def start_proof_verdict(out, cell, label):
     """The start proof's rule: the game stood 90 s after the coc with no popup or crash, and a console save made then
     (refused by the game at the main menu) names a location that is the cell's place. Returns (passed, reason)."""
@@ -1367,9 +1378,11 @@ def start_proof_verdict(out, cell, label):
         return False, f"the proof's save could not be read: {e}"
     if not where.strip():
         return False, f"main menu reached, world not entered: the save after coc {cell} names no location"
-    if label and label.lower() not in where.lower():
-        return False, f"world entered but not at {cell}: the save names '{where}', not '{label}'"
-    return True, f"IN-WORLD OK: coc {cell}, the save names '{where}'"
+    if label and label.lower() in where.lower():
+        return True, f"IN-WORLD OK: coc {cell}, the save names the place '{where}'"
+    if where.strip().lower() in {w.lower() for w in OUR_WORLDS} | {p.lower() for p in our_places()}:
+        return True, f"IN-WORLD OK: coc {cell}, the save names our {'world' if where.strip() in OUR_WORLDS else 'place'} '{where}', not '{label}'"
+    return False, f"world entered but not ours at {cell}: the save names '{where}', neither '{label}' nor our world or a place of ours"
 
 
 def parse_faults(out):

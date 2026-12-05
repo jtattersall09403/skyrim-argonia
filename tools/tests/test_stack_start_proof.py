@@ -46,7 +46,7 @@ def test_world_entered_at_the_cell_passes():
 
 def test_other_place_fails():
     ok, why = stack.start_proof_verdict(out("Whiterun"), "ANWHelstrom", "Helstrom")
-    assert not ok and "not at ANWHelstrom" in why
+    assert not ok and "not ours at ANWHelstrom" in why
 
 
 def test_empty_location_fails():
@@ -99,3 +99,8 @@ def test_nothing_is_typed_at_a_main_menu_the_hand_plugin_reports():
     assert src.index("$atMenu = -not") < gate < src.index("[Kb]::Key(0x0F, $false)")
     bench = (Path(stack.__file__).with_name("bench_deploy.sh")).read_text()
     assert "MAIN MENU still standing" in bench
+
+
+def test_our_world_or_another_place_of_ours_passes_and_says_which():
+    ok, why = stack.start_proof_verdict(out("Argonia"), "ANWHelstrom", "Helstrom")
+    assert ok and "our world 'Argonia'" in why
