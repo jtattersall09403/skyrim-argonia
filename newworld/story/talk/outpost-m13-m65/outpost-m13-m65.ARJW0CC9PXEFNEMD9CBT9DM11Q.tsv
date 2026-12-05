@@ -14,8 +14,10 @@ talk.work	Nobody here says a word against him to his face. I keep quiet as well,
 talk.place	There is no danger in the camp itself. Down on the bank, mudcrabs come up out of the river, and a young crocodile has made its home among the reeds.
 talk.place	We are few. Our gang-master is Dralin Uveran, who is a Dunmer. Okeeh cooks for us. Hara-Jeel and I are the cutters, both of us Argonians with days still owed.
 talk.place	Dralin Uveran can tell you how things stand at the camp and what we keep to here. Hara-Jeel knows how it looks and how it came to be. For trade, or for any work going, go to Okeeh.
-talk.directions	Dralin Uveran works from the hut. Hara-Jeel sleeps in the barge's hold. Okeeh stirs her pot below decks.
-talk.directions	Ask Okeeh if you want fish or oil.
+talk.directions	Dralin Uveran is most often by the Gang-Master's Hut, where the road comes in. Keep south-west of Okeeh's cooking fire and you will see him.
+talk.directions	Okeeh will be in the Barge Hold, I think. To reach it, pass her cooking fire, then the big tent, then the other hut, in that order.
+talk.directions	The road to Reed-Sill Weir starts at the Gang-Master's Hut. Go back to that hut and follow the road away from the camp.
+talk.directions	The way out by water is from the work barge at the landing. Walk past the other hut, and the landing is just beyond it.
 talk.news	Last month Dralin Uveran found two bundles short, and he marked them so on his roll.
 talk.news	The two cutters who tied those bundles now owe seven more days of work for it.
 talk.news	I am sorry for them both. Seven days is a long time to add to an Owing.
