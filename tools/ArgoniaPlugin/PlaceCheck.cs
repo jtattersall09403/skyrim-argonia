@@ -210,12 +210,14 @@ static class PlaceCheck
     // Seed's last step: every object of ours that fails rests on the surface the check measured (same x, y; z only).
     public static void Settle(SkyrimMod mod, List<ISkyrimModGetter> mods, string[] paths)
     {
-        var fixes = Check([.. mods, mod], mod.ModKey, new Surface.Assets(paths)).Where(r => r.Fail != null && r.FixZ != null).ToDictionary(r => r.Ref, r => r.FixZ!.Value);
+        var first = Check([.. mods, mod], mod.ModKey, new Surface.Assets(paths)).ToList();
+        var fixes = first.Where(r => r.Fail != null && r.FixZ != null).ToDictionary(r => r.Ref, r => r.FixZ!.Value);
         foreach (var o in mod.EnumerateMajorRecords<PlacedObject>())
             if (fixes.TryGetValue(o.FormKey, out var z)) o.Placement!.Position = new P3Float(o.Placement.Position.X, o.Placement.Position.Y, MathF.Round(z));
         Console.WriteLine($"placecheck settle: {fixes.Count} objects rested on their surface");
         // an actor on a navmesh with no floor under it moves to the nearest triangle of that navmesh whose floor is proven
-        var moves = Check([.. mods, mod], mod.ModKey, new Surface.Assets(paths)).Where(r => r.Warn && r.MoveTo != null).ToDictionary(r => r.Ref, r => r.MoveTo!.Value);
+        // checked again only when an object was rested (a rested object can change a floor); else the first check stands
+        var moves = (fixes.Count > 0 ? Check([.. mods, mod], mod.ModKey, new Surface.Assets(paths)).ToList() : first).Where(r => r.Warn && r.MoveTo != null).ToDictionary(r => r.Ref, r => r.MoveTo!.Value);
         foreach (var a in mod.EnumerateMajorRecords<PlacedNpc>())
             if (moves.TryGetValue(a.FormKey, out var to)) a.Placement!.Position = to;
         Console.WriteLine($"placecheck settle: {moves.Count} actors moved off a navmesh with no floor ({string.Join(", ", moves.Keys.Select(k => k.IDString()))})");

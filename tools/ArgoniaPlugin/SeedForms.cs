@@ -21,18 +21,19 @@ static class SeedForms
         var mod = new SkyrimMod(key, SkyrimRelease.SkyrimSE);
         mod.ModHeader.Author = "Elder Souls: Argonia";
         mod.ModHeader.Description = "Quest forms seeded over the new world by tools/ArgoniaPlugin seed-forms.";
-        var ids = FormIds.Load(idsPath);
+        var ids = FormIds.Load(idsPath); List<string>? prebuilt = null;
         // SEED_DRY=1: every form's refusal in one pass, nothing written while any is refused: a refused form is named and left out, and the
         // rest are built again, until all that remain build (one refusal a quest a pass; the form check before the seed
         // names every load-order key that is in no plugin)
         if (Environment.GetEnvironmentVariable("SEED_DRY") == "1")
         {
-            var left = forms.ToList(); var refused = 0;
+            var left = forms.ToList(); var refused = 0; SkyrimMod? clean = null; FormIds? cleanIds = null; List<string>? cleanBuilt = null;
             while (left.Count > 0)
             {
                 var dry = new SkyrimMod(key, SkyrimRelease.SkyrimSE);
                 if (Environment.GetEnvironmentVariable("QUEST_TALK") == "1") Talk.Add(dry);
-                try { QuestForm.Build(dry, mods, left, FormIds.Load(idsPath)); break; }
+                var dryIds = FormIds.Load(idsPath);
+                try { var got = QuestForm.Build(dry, mods, left, dryIds); if (refused == 0) (clean, cleanIds, cleanBuilt) = (dry, dryIds, got); break; }
                 catch (QuestForm.Refused r)
                 {
                     Console.WriteLine(r.Message); refused++;
@@ -43,11 +44,13 @@ static class SeedForms
             }
             Console.WriteLine($"questform: dry seed, {refused} quest(s) refused, {forms.Count - refused} build");
             if (refused > 0) return 1;   // nothing written; with none refused the same load goes on to the seed
+            // with none refused, the dry pass's build is the seed's: it is kept, never built a second time
+            if (clean != null) { mod = clean; ids = cleanIds!; prebuilt = cleanBuilt; }
         }
         // QUEST_TALK=1: the plugin holds its quests' lines that stay open once a quest has ended (an ending's greetings)
         // in its own always-running ARG_Talk, as Argonia.esp's seed does (the new world's quests, plugin.sh quests)
-        if (Environment.GetEnvironmentVariable("QUEST_TALK") == "1") Talk.Add(mod);
-        var built = QuestForm.Build(mod, mods, forms, ids);
+        if (prebuilt == null && Environment.GetEnvironmentVariable("QUEST_TALK") == "1") Talk.Add(mod);
+        var built = prebuilt ?? QuestForm.Build(mod, mods, forms, ids);
         // the places' talk (Talk.cs), when TALK_DIR names its store: its speakers are ArgoniaNWPlaces.esp's people
         var talkDir = Environment.GetEnvironmentVariable("TALK_DIR"); var talkPlaces = Environment.GetEnvironmentVariable("TALK_PLACES") ?? Path.Combine("newworld", "places");
         // and the quests' rumours (RUMOUR_FORMS: the compiled quest forms; QUEST_WINDOWS: their start windows, which the
