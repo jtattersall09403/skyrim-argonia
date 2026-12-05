@@ -96,7 +96,10 @@ and tables.
 ## Faults back to the place
 
 A fault is opened only when a second angle agrees with the first; a thing that shows wrong from one stand alone is
-looked at again from another before it becomes a row, and is dropped if the other angle shows it right.
+looked at again from another before it becomes a row, and is dropped if the other angle shows it right. A stand is
+in open air on walked ground: a still that shows the backs of a door or of wall planks, dark slats or rods with
+nothing round them, was taken from inside a wall; the stand is moved (`look <place> stand --for <thing>`, then
+`faults more`) and the thing judged again from there.
 
 A fault is a row of the place's ledger (`python3 -m tools.ingame.faults`): the still and tile, every other still of
 the thing from its other stands (`--also`, repeated), the thing, where it stands, the spot and heading it was seen from (read from the still), and its origin. The origin is found before the

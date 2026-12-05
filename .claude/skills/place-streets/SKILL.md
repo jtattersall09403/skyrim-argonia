@@ -140,7 +140,10 @@ and again in the game:
 - **A door fills its doorway** at a person's height, with no backing showing round it (`place-rooms`, Fitting the
   building outside).
 - **The way up shows.** A watch tower shows its stair or ladder and a platform to watch from; a dock its steps to
-  the water; a deck its flight. A tower with no way up is not a tower: change it or call it what it is.
+  the water; a deck its flight. A tower with no way up is not a tower: change it or call it what it is. A road that
+  arrives under a raised deck or walk climbs onto it by a flight where the road meets the walk
+  (`look <place> steps <deck> <a point on the road>`), clear of the bridges, trunks and rocks beside it, so the
+  walker following the road ends on the walk and not among its posts.
 
 ## The source's mesh is the place's
 

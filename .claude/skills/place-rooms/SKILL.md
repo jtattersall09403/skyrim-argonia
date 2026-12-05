@@ -148,7 +148,11 @@ A room fits the building it is behind, judged early, once its shell is chosen an
   so the map's north is the world's.
 - **Doors sit in their frames.** Each inner and outer door fills its doorway, of a person's height, resting in its
   jamb with no gap at its edges, no backing showing round it and no cut into the frame; the leaf seen going in is
-  the leaf seen coming out. `look <place> in <room> at <door> --eye` from both sides.
+  the leaf seen coming out. `look <place> in <room> at <door> --eye` from both sides. An outer door carried from a
+  source comes with the pieces the source sets round it (its doorway frame, its steps), at the source's offset and
+  turn from the door, measured in the source (`look --source <source> measure`); a mud-hut door without its frame
+  stands proud of the wall with its back showing as a dark strip. Judge it along the wall from both sides and
+  square on.
 - **Nothing of outside shows.** No piece of the exterior, the void or another cell shows from inside: through a gap
   beside a door, between wall planks, past a cut edge. Each such gap is closed with the shell's own piece.
 

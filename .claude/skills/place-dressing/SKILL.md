@@ -205,7 +205,7 @@ takes another piece from the palette.
 
 | Sign | What it means | Where it hangs | Never used for |
 |---|---|---|---|
-| Clawed hide banner (`ArgonianLakeHouse.esl:00003F`, Mud Mother Grove's dark hide with a pale claw foot; our `SIGNELDERS*` set: banner, rod, two ties) | The elders' house of a tribe: the hut where the naheesh (the tribe's elders, keepers of the Root Talk) gather. | On the front of the elders' house of a native place (the building whose design row is the elders'), hung upright on its rod where a walker meets it first. One per tribe's elders' house. | Wardens, a way in, a weir, a camp's gate, a faction, a trade, a test rig; a place without an elders' house hangs none. |
+| Clawed hide banner (`ArgonianLakeHouse.esl:00003F`, Mud Mother Grove's dark hide with a pale claw foot; our `SIGNELDERS*` set: banner, rod, two ties) | The elders' house of a tribe: the hut where the naheesh (the tribe's elders, keepers of the Root Talk) gather. | On the front of the elders' house of a native place (the building whose design row is the elders'), hung upright on its rod at its own scale, clear of the wall, where a walker meets it first (`signhang --kind flat --rod`). One per tribe's elders' house. | Wardens, a way in, a weir, a camp's gate, a faction, a trade, a test rig; a place without an elders' house hangs none. |
 - *Dunmer shop banner*: Journey to Baan Malur's Morrowind-style cloth banners (smith, cornerclub, clothier,
   bookseller, alchemist, goods, pawn, welcome, danger, Telvanni), and Raven Rock's two trade banners. A Dunmer
   hall's way of naming a trade: cloth on the wall beside the door.
