@@ -787,3 +787,5 @@
 {"t": "phase", "at": 1796509216.56, "name": "draft check", "note": "", "pass": "p1796507401"}
 {"t": "cmd", "place": "outpost-m13-m65", "verb": "draft", "sub": "", "kind": "editing", "start": 1796509216.68, "end": 1796509229.21, "secs": 12.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796507401", "args": "check outpost-m13-m65 --no-build", "counts": {}}
 {"t": "phase", "at": 1796509258.47, "name": "land", "note": "", "pass": "p1796507401"}
+{"t": "cmd", "place": "outpost-m13-m65", "verb": "draft", "sub": "", "kind": "editing", "start": 1796509263.52, "end": 1796509265.58, "secs": 2.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796507401", "args": "check outpost-m13-m65 --no-build", "counts": {}}
+{"t": "pass", "at": 1796509291.88, "edge": "end", "what": "MN01 walk faults: barge to landing gangway; the bunk mat's facing", "pass": "p1796507401"}
