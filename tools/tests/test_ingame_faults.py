@@ -84,6 +84,13 @@ def test_retakes_walk_order_and_rooms(env):
     assert "pos=0.0,0.0,170.0|drop=1|angle=5.0,90.0|view=first" in lines[0] and "coc ANP_Hut" in lines[3]
 
 
+def test_retakes_of_a_name_with_no_place_folder_is_refused_not_empty(env):
+    places, _ = env
+    with pytest.raises(SystemExit, match="no place 'karsh-naal'"):
+        F.retakes("karsh-naal", places)
+    assert F.retakes("town", places) == []   # a real place with nothing to retake is still empty
+
+
 def test_tally_by_session(env):
     places, stills = env
     F.add("town", 1, "a", places=places, stills=stills, **O)

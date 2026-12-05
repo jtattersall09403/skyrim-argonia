@@ -67,7 +67,12 @@ def ledger(place: str, places: Path = PLACES) -> Path:
 
 
 def read(place: str, places: Path = PLACES) -> list[dict]:
+    """The place's rows; a place with no folder is refused by name, so a mistyped or short name never reads as a
+    place with nothing to retake."""
     p = ledger(place, places)
+    if not p.parent.is_dir():
+        raise SystemExit(f"faults: no place {place!r} under {places}: give the place id, its folder's name "
+                         f"(as tribal-camp-m2-m68), not its short name")
     return [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()] if p.exists() else []
 
 
