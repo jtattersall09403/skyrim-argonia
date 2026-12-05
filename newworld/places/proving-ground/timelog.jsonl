@@ -560,3 +560,6 @@
 {"t": "phase", "at": 1796513713.07, "name": "diagnose: pg20 pg36", "note": "", "pass": "p1796513340"}
 {"t": "phase", "at": 1796513770.58, "name": "tool fix: walk_ready", "note": "", "pass": "p1796513340"}
 {"t": "phase", "at": 1796513875.12, "name": "rebuild: pg-test", "note": "", "pass": "p1796513340"}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796514711.82, "end": 1796514712.97, "secs": 1.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796513340", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "phase", "at": 1796514720.07, "name": "waiting on lead", "note": "", "pass": "p1796513340"}
+{"t": "pass", "at": 1796514720.12, "edge": "end", "what": "fix batch: pg13 pg08 pg15 pg20 pg36 causes from the built records, walk_ready --proof, rebuild, re-walk with pg35", "pass": "p1796513340"}
