@@ -214,7 +214,7 @@ placements:
   anchor:
     place: outpost-m6-m66
     rule: navmesh
-    need: on the tent platform beside the young Hist, all day
+    need: at her kneel on the young Hist's west side, 8 to 20 (the place's routine); her bed under the tents by night
   enabled: true
 - ref: thing.mn03.sealed-scar
   kind: thing
@@ -226,7 +226,7 @@ placements:
   anchor:
     place: outpost-m6-m66
     rule: surface
-    need: low on the young Hist's trunk, on the platform side, where Heem-Jasa stands
+    need: low on the young Hist's trunk, its east side, over its sap pool
   enabled: true
 - ref: npc.mn03.sap-taker-1
   kind: person
@@ -922,7 +922,7 @@ topics:
   - 91
   - 92
   essential: false
-  intent: 'Vosh-Leera. Tells: five warden families on a tent platform at the weir south of the town, keeping eel traps;
+  intent: 'Vosh-Leera. Tells: a few wardens'' tents on platforms at the weir south of the town, where they work eel traps;
     their young tree rose from Jal-Veesa''s roots within living memory, and they are wary of strangers. Checks: nothing.
     Does: nothing.'
   new: true
@@ -942,7 +942,7 @@ topics:
   stages:
   - 40
   essential: true
-  intent: 'Heem-Jasa. Tells: she shows the player the young tree''s scar, low on the trunk on the platform side: three nights
+  intent: 'Heem-Jasa. Tells: she shows the player the young tree''s scar, low on the trunk''s east side above the sap pool: three nights
     ago it closed over a grey paste, and none of her people put it there. Something was pressed into the cut. The tree was
     drained, then sealed. Strangers come and go at the reed hide by the lone dead tree. It stands beside a pool west of
     the weir, over the rise. The wardens keep away from them. There are three. A warden heard one call the others "Unbound"; Heem-Jasa
