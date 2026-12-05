@@ -1,1 +1,107 @@
-{}
+{
+ "helstrom": {
+  "from": null,
+  "kind": "in game",
+  "made": "2026-12-05T12:07:14Z",
+  "pose": [
+   -76500,
+   51000,
+   7200,
+   0,
+   45
+  ],
+  "read": "reader, cold, 2026-12-05: settlement the main subject, lit, readable, nothing broken. USE.",
+  "sha256": "a66f19371cb6ae54f68df89047e2bdc3e13bafb372f54baee10e1ef88c3f757b",
+  "still": "1938-aerial-helstrom"
+ },
+ "jal-veesa": {
+  "from": null,
+  "kind": "in game",
+  "made": "2026-12-05T12:09:49Z",
+  "pose": [
+   -85600,
+   176000,
+   9500,
+   211,
+   62
+  ],
+  "read": "by hand 2026-12-05: stilt village under its own canopy; walkways and roofs show from straight above",
+  "sha256": "0060f38993fb2a1fae730fb7c14e73b985313ba82094432c91cc866769f5bb9c",
+  "still": "1963-aerial-jal-veesa"
+ },
+ "outpost-m11-m63": {
+  "from": null,
+  "kind": "in game",
+  "made": "2026-12-05T12:08:57Z",
+  "pose": [
+   -113500,
+   164500,
+   1800,
+   325,
+   52
+  ],
+  "read": "by hand 2026-12-05: platform and camp centred after reader's off-centre call",
+  "sha256": "a5d052ad5a76870e9d9459347494c994436cb22d72ee61a2ffccc7d7912337f9",
+  "still": "1958-aerial-outpost-m11-m63"
+ },
+ "outpost-m13-m65": {
+  "from": null,
+  "kind": "in game",
+  "made": "2026-12-05T12:07:14Z",
+  "pose": [
+   -130533,
+   150859,
+   3200,
+   293,
+   40
+  ],
+  "read": "reader, cold, 2026-12-05: settlement the main subject, lit, readable, nothing broken. USE.",
+  "sha256": "db1f6c291fc9920eb16eed38def0cf56845f49ceec1c6c4f9fcb7228a8d7e670",
+  "still": "1913-aerial-outpost-m13-m65"
+ },
+ "outpost-m6-m66": {
+  "from": null,
+  "kind": "in game",
+  "made": "2026-12-05T12:07:14Z",
+  "pose": [
+   -79894,
+   142448,
+   3000,
+   106,
+   40
+  ],
+  "read": "reader, cold, 2026-12-05: settlement the main subject, lit, readable, nothing broken. USE.",
+  "sha256": "4fda9e35cdaf6815c7dc79bc7ea6b04bd9f6bd4af0525ca13e530fadce4248fb",
+  "still": "1918-aerial-outpost-m6-m66"
+ },
+ "proving-ground": {
+  "from": null,
+  "kind": "in game",
+  "made": "2026-12-05T12:09:49Z",
+  "pose": [
+   -28771.8,
+   210392,
+   2360.9,
+   98.8,
+   35
+  ],
+  "read": "by hand 2026-12-05: the proving ground is a lone hut on a post-lined road; that is the place",
+  "sha256": "b15c6ed4a3794419566330cfc21c8eb04b69ede46a073c94cb32bd6bca7be31c",
+  "still": "1888-aerial-proving-ground"
+ },
+ "tribal-camp-m2-m68": {
+  "from": null,
+  "kind": "in game",
+  "made": "2026-12-05T12:07:15Z",
+  "pose": [
+   -47300,
+   127600,
+   3200,
+   105,
+   45
+  ],
+  "read": "reader, cold, 2026-12-05: settlement the main subject, lit, readable, nothing broken. USE.",
+  "sha256": "9c81a3c7cedbdca2931307a23d1f62e4ddfbfed4666a8b8c9297280dbc27e5e1",
+  "still": "1898-aerial-tribal-camp-m2-m68"
+ }
+}
