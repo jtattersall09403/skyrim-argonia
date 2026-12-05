@@ -213,7 +213,7 @@ question. When the player drinks it, the screen goes black and the vision is sho
 young Hist beside a platform of tents and a woven weir, and a reed hide beside a lone dead tree. The player tells
 Vosh-Leera what they saw, in dialogue, line by line. She knows the place. It is Teel-Fen Weir, south of the town, where a
 young tree grew from the roots of Jal-Veesa's own. The journal marks it. Heem-Jasa, the minder there, stands by her
-tree on the platform. Its scar closed three nights ago. She shows the player the grey paste in it. The hide from
+tree on the platform. Its scar closed a few nights ago. She shows the player the grey paste in it. The hide from
 the vision stands west of the weir, with a marker. Three drainers wait there with jars of sap (Skyrim's clay jars
 under our name). Heem-Jasa has heard them called the Unbound, which she takes to mean people with no tree and no kin.
 The player fights them, shoots them from cover or passes them by stealth to take the note that lies with the jars
