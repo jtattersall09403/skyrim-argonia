@@ -21,10 +21,10 @@
     "variant": "main",
     "prompt": "Vosh-Leera sent me. The Unbound are draining the trees.",
     "lines": [
-     "I know it already, but tell me all of it, from the sealed scar to Sesk's names. Good. Then Cuts-the-Old-Knot wants the Eye of Argonia.",
-     "The Eye is the lost jewel of the old priest-kings, who ruled the marsh before any history was written. They cut it from Hist amber.",
-     "Amber is the solid sap that the trees no longer make. The Eye lies at the Root, the place under the sea where the roots of every Hist meet.",
-     "The last king sealed its gate, and no living diver has found it. In the old songs a beast keeps the Root. What do you think her draught is for?"
+     "I know, but tell me anyway. They drain the trees and seal them, and Sesk named Cuts-the-Old-Knot. She wants the Eye of Argonia.",
+     "It is the lost jewel of the priest-kings, who ruled before any history was written. They cut it from Hist amber, solid sap that no tree makes now.",
+     "It lies at the Root, where the roots of every Hist meet under the sea. The last king sealed its gate, and no living diver has found the place.",
+     "They say a beast older than the kings keeps it. Nobody living has seen the beast. What do you think her draught is for?"
     ],
     "facts": [
      "fact.mn05.eye"
@@ -58,7 +58,7 @@
     "variant": "main",
     "prompt": "Tell me about the Eye of Argonia.",
     "lines": [
-     "The priest-kings cut it in the oldest days, when the Hist still made sap as hard as stone.",
+     "It was cut in the oldest days, when the Hist still made sap as hard as stone.",
      "People say it is the knot that joins every root to every other. Used where it sits, it could pour strength down every root at once.",
      "Relic-hunters have chased it for centuries. Most of them have chased glass."
     ],
@@ -90,9 +90,9 @@
     "prompt": "Tell me the order's history.",
     "lines": [
      "Toh-Reel-Ka is Jel for Secret Warriors. The Xeech-Leel made the order in the Void Nights, from 4E 98 to 100, when the moons vanished.",
-     "Every tribe was afraid that its trees were turning again. The order was sworn to guard the Root Talk, the great gathering of the tribes here.",
-     "It was sworn to guard Lilmoth's third tree as well. Its one charge has not changed. No tree, and nobody allied with one, may bring another Umbriel.",
-     "We answer to the council of the Xeech-Leel and to nobody else."
+     "People across the province feared that their trees were turning again. So the order was sworn to guard the Root Talk at Helstrom.",
+     "That is the great gathering of the tribes. Lilmoth's third tree was given into its care as well.",
+     "Its one charge has not changed. No tree, and nobody allied with one, may bring another Umbriel. We answer to the Xeech-Leel's council alone."
     ],
     "facts": []
    }
@@ -149,10 +149,10 @@
     "variant": "main",
     "prompt": "Here is Keel-Raa's jar.",
     "lines": [
-     "Good. You are Voh-Vastei now, an apprentice of the order, and our traders will deal with you. Take this armour and two hundred gold for the road.",
+     "You are Voh-Vastei now, an apprentice of the order, and our traders will deal with you. Take this armour and two hundred gold for the road.",
      "This key is to the Runners' Room. Use the chest by the table as your own. The other is to my house, and the spare mat there is yours to sleep on.",
-     "Find the Root before the Unbound, and use the Eye where it sits to heal the trees. My one lead is an 'Eye of Argonia' for sale in Gideon's market.",
-     "Most such eyes are glass, so find out where this one came from. Cheeval-Xu, the rootworm handler at the root landing, takes the fare to Gideon."
+     "Reach the Root before the Unbound, and heal the trees with the Eye where it sits. An 'Eye of Argonia' is for sale in Gideon. I doubt it is real.",
+     "Find out where it came from. The rootworm runs from the city tree to Gideon. Cheeval-Xu, the rootworm handler at the root landing, takes the fare."
     ],
     "facts": [
      "fact.mn05.aim",
@@ -171,7 +171,7 @@
      "The Hist are sickening one by one. The Unbound drain them and seal the scars with a grey paste.",
      "Their leader, Cuts-the-Old-Knot, brews the sap into a draught. I believe she wants the strength from it to kill the beast that guards the Root.",
      "The Root is the meeting place of all the trees' roots. There, behind a sealed gate, lies the priest-kings' jewel of Hist amber.",
-     "That jewel is the Eye of Argonia. We want you to reach it before her and heal the trees with it, there at the Root. My one lead is the eye in Gideon."
+     "That jewel is the Eye of Argonia. We want you to reach it before her and heal the trees with it there. Begin with the eye for sale in Gideon."
     ],
     "facts": [
      "fact.mn05.eye",
@@ -203,8 +203,9 @@
     "prompt": "Who are you?",
     "lines": [
      "I am Keel-Raa. I carry goods from the people who have them to the people who want them, and I take a share for the carrying.",
-     "I have a room at the Boatmen's Lodge while I find buyers. When my business in Helstrom is done, I will not stay a day longer.",
-     "Varus Atrius, the Imperial, and Ah-Meesei work for me. I hired them to stay close while I wait, and they earn their pay."
+     "For now I have a room here at the Boatmen's Lodge, while I find buyers.",
+     "The city's levy has let my people be so far. I would rather be gone from Helstrom before that changes.",
+     "Varus Atrius, the Imperial, and Ah-Meesei are my hired blades. I pay them by the day to stay close while I wait."
     ],
     "facts": [
      "fact.mn05.go-between"
@@ -258,8 +259,8 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "Varus Atrius. Keel-Raa pays me to stand at his elbow and look large.",
-     "So I stand there, and I look large. It's the easiest coin I've earned in this province.",
+     "Varus Atrius, sellsword. For now I stand by Keel-Raa and look large.",
+     "It's dull work, and I'd keep it dull if I could. A quiet day suits me.",
      "If you've business, it's with him, not with me."
     ],
     "facts": []
@@ -273,8 +274,9 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "Ah-Meesei. I guard Keel-Raa's back while he does his business, and he pays me for it.",
-     "Keep your hands where I can see them. I do not care who you are."
+     "I watch the lodge's door, and anyone who comes near Keel-Raa's pack. I am Ah-Meesei, his hired blade.",
+     "I do not trust Varus to watch the door, so I watch it myself.",
+     "Keep your hands where I can see them, and stay away from the pack."
     ],
     "facts": []
    }
