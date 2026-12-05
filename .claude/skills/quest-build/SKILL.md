@@ -5,7 +5,7 @@ description: Take Argonia's quest records into the game - compile every form, ch
 
 # Building quests into the game
 
-Before this: [quest-playtest](../quest-playtest/SKILL.md) after dialogue. After this: quest-playtest on the built
+Before this: the written lines checked against their intents ([dialogue-write](../dialogue-write/SKILL.md) section 6). After this: quest-playtest on the built
 plugin, then the owner's walk. The path is in [quest-system](../quest-system/SKILL.md); how a form becomes records is
 [quest-form](../../../docs/design/quest-form.md) "How a form becomes records". No quest has a builder or a script of
 its own: what goes wrong in a build is fixed in the record, or reported to the builder's lane, never worked round in
@@ -94,14 +94,24 @@ walk.
    source: the builder, a generic script or the form's rules. Never fix it in the station. Then run
    `plugin.sh pg-test`, and the seed if quests use the block. Never run a world rebuild for this. Post the one
    station to walk again on a new game.
-4. Repeat until it passes. Then the quests built on that block are walked as usual (section 6).
+4. Repeat until it passes. Then the quests built on that block are walked as usual (sections 6 and 7).
 
 ## 5. Play the built quest
 
-[quest-playtest](../quest-playtest/SKILL.md) moment 3: a fresh player on the read-back forms (`--source built`), graded milestone by milestone.
+[quest-playtest](../quest-playtest/SKILL.md) moment 2: a fresh player on the read-back forms (`--source built`), graded milestone by milestone.
 Commit `plugin/Argonia`, the records and the runs together, by path.
 
-## 6. The owner's walk check
+## 6. The agent's walk
+
+Before the owner sees a quest, an agent walks it in the deployed game by hand, as
+[agent-walks](../../../docs/design/agent-walks.md) "A quest's walk" sets out. The lane writes the walk plan from the
+read-back form, one row per stage: the stage with its journal entry and objective text, the player's action, the
+stand-in command that makes the game see that action (then the action itself done by hand), what must be seen on
+screen, and what is read from the state. `setstage` is used only where no stand-in exists; that row says "untested:
+setstage" and names the trigger it skips. The plan also names the proving-ground stations that must be green first
+(`python3 -m tools.questform proven`). The lead orders the deploy and the walk; the lane never walks.
+
+## 7. The owner's walk check
 
 Add the check to the phase's walk file in [phases](../../../docs/phases/README.md) and hand its text to the lead, who
 posts it on the owner's issue it comes from (`tooling/owner_inbox.py --post check --on N`). In plain English, assuming no context: whether a new game is needed, where to
@@ -113,7 +123,7 @@ every operation any quest uses at least once (a console `coc` to a cell or `sets
 the section with a two-column table, operation and the step that proves it, naming the operations no quest uses.
 The rest rests on the read-back, the comparison and the paper runs.
 
-## 7. Deploy
+## 8. Deploy
 
 `tooling/job_guard.sh run deploy -- make deploy`, then `tooling/job_guard.sh wait deploy`. It sends the plugin, its
 ini, the start-quest list and the compiled scripts to the play machine, and refuses while a stream is live: wait for

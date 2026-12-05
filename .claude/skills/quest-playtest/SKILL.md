@@ -1,6 +1,6 @@
 ---
 name: quest-playtest
-description: Play an Argonia quest on paper with a fresh headless player who knows nothing of it, milestone by milestone, to prove the player always knows what is going on, what they are expected to do next and what options they have. Run at three moments (the designed record before dialogue, after dialogue, the built plugin), grade each milestone against the record's information plan, send each miss back to the writer, and loop until a run passes. Use after quest-write writes or changes a record, after its dialogue is written, and after quest-build reads it back.
+description: Play an Argonia quest on paper with a fresh headless player who knows nothing of it, milestone by milestone, to prove the player always knows what is going on, what they are expected to do next and what options they have. Run at two moments (the designed record, whose line intents stand for the dialogue, and the built plugin), grade each milestone against the record's information plan, send each miss back to the writer, and loop until a run passes. Use after quest-write writes or changes a record, and after quest-build reads it back.
 ---
 
 # Playing a quest on paper
@@ -10,9 +10,9 @@ will do next. The test is one thing: **does the quest give the player what they 
 so they can follow the plot, understand what is happening and choose their own next step. It never judges whether
 the quest is good, fun or to anyone's taste, and the player plays as no persona: the owner judges those. It never
 tests navigation, looks, combat or timing either; the owner does those in game. The path is in
-[quest-system](../quest-system/SKILL.md). Before this: [quest-write](../quest-write/SKILL.md) (moment 1),
-[dialogue-write](../dialogue-write/SKILL.md) and [text-review](../text-review/SKILL.md) (moment 2),
-[quest-build](../quest-build/SKILL.md) (moment 3).
+[quest-system](../quest-system/SKILL.md). Before this: [quest-write](../quest-write/SKILL.md) (moment 1) and
+[quest-build](../quest-build/SKILL.md) (moment 2). The written dialogue is not played: its lines are checked against
+their intents (dialogue-write, section 6).
 
 ## 1. What a milestone is, and what is graded
 
@@ -51,17 +51,16 @@ A run **passes** when every milestone on the way it played passes; a run that on
 each milestone is graded. The quest passes when a run passes on each way
 through and at each choice (section 3).
 
-## 2. The three moments
+## 2. The two moments
 
-1. **The designed record, before dialogue**: `python3 -m tools.playtest record <record.yaml>`. The game plays the
-   record's YAML view directly, so a record whose places are not yet in the story database (the new world's) plays
-   too. Each topic's `intent` stands for its words, so `intent` says in plain words every fact the line will give.
-2. **After dialogue**: the compiled form with the written lines: `python3 -m tools.playtest run --forms <dir|files>`.
-3. **The built plugin**: the form read back (`bash tools/ArgoniaPlugin/plugin.sh questform-read <dir>`) after
+1. **The designed record**: `python3 -m tools.playtest record <record.yaml>`. The game plays the record's YAML view
+   directly. Each topic's `intent` stands for its words, so `intent` says in plain words every fact the line will
+   give; the written lines are later held to it (dialogue-write, section 6), never played again.
+2. **The built plugin**: the form read back (`bash tools/ArgoniaPlugin/plugin.sh questform-read <dir>`) after
    `python3 -m tools.questform diff <designed> <built>` shows no difference, played with `run --source built`.
 
 Run a moment again only when what the player meets has changed. The playtest is never part of `make check`. Before
-moments 2 and 3, `python3 -m tools.playtest reach <forms>` checks every stage and ending is reached by one of two
+moment 2, `python3 -m tools.playtest reach <forms>` checks every stage and ending is reached by one of two
 characters (one able in every skill, one new); an unreached stage is a finding before any player runs.
 
 ## 3. Run the player

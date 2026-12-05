@@ -184,6 +184,10 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - A reminder of a central fact is "an optional topic you can always ask if you forget", never forced "repetitively";
   a quest's first entry does not say again what was told before ("If I want to know again what they are I'll look
   back at the earlier journal entry") (OR 2026-11-18, story explorer notes).
+- The paper playtest runs once on the designed record with each topic's intent standing for its words; there is no
+  second playtest of the written dialogue: "It's not necessary. The playtest has already been done with the gist of the dialogue in, so as long as the written dialogue delivers what the gist intended, then this will be fine". Written lines are checked instead, topic by topic, by a reader who
+  is not the writer: each delivers its intent and the facts the stage's plan needs the player to learn there
+  (owner, session, 2026-12-05).
 - Beats invented in paper playtests ("she talks once the player hands her the sack", "says 'we listen' before the
   player asks") are dropped: "This feels pointless". A playtest finding is fixed by the plainest change; a new beat
   only when a player was lost without it (OR 2026-11-18, story explorer notes).

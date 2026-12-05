@@ -30,6 +30,44 @@ block and connection passes; a builder or generic-script change sends its shapes
 place is temporary, so its looks are not walked and no look fault is recorded for it. The rules of a walk above
 still hold: no scripted route, and no pass without the walker's eye on the screen as well as the log.
 
+## A quest's walk
+
+A quest is walked from a new game (the opening) or from a `coc` to its first place, after the proving-ground
+stations its shapes need have passed. The walker cannot play every step as a player would, so it makes the game
+see each action happen. A stand-in does what the player would do, and the quest's own trigger then moves the stage.
+That way the walk tests the trigger as well as the stage. `setstage` skips the trigger, so it is used only where no
+stand-in exists, and that step is then marked untested in the walk sheet.
+
+The walk is planned per stage from the read-back form (`plugin.sh questform-read`), one row per stage:
+
+| Column | What goes in it |
+|---|---|
+| stage | the stage number, and the journal entry and the objective text the player should read there, copied from the read-back form |
+| the player's action | what a player does to move the stage on: talk to someone, take a thing, open a door, kill someone, arrive somewhere |
+| the stand-in | the console or hand command that makes the game see that action, and then the action itself done by hand |
+| seen on screen | what the walker must see: the line said, the journal and objective, the marker on the compass and the map, what was given |
+| read from the state | what the eye cannot see, read once the screen has been judged: the stage, a lock, an item count, a number |
+
+The stand-ins, from nearest to the real action to furthest:
+
+- **Talk**: walk up to the person by hand (`-Keys`, short steps) and press E. This is the real action and is always
+  possible once the walker stands near the person. To get there, `-Cmd 'pos=...'` to a spot near them, never onto
+  them.
+- **Go through a door**: move to just inside the door (`-Cmd 'pos=...|drop=1'`), aim at it and press E. Never a
+  `coc` into the cell behind it, which would skip the door and its lock.
+- **Arrive at a place**: move to just outside the arrival box and walk into it by hand.
+- **Take a thing**: stand by it and press E on it. Where it is out of reach (deep water, a high shelf), `player.additem
+  <id> 1` stands in for the take, because the quest's take alias fires on the item reaching the player.
+- **A skill a level-one character lacks** (a lock, a pocket, a Speech check): raise the skill by console
+  (`player.setav lockpicking 100`), then do the action by hand. The check is still the game's.
+- **A fight**: `tgm` is on; fight by hand where the enemy is weak, or `kill` the picked enemy by console. The death
+  trigger is the game's own.
+- **A step no stand-in reaches**: `setstage <quest> <stage>`, written in the sheet as "untested: setstage" with the
+  reason. The trigger that should have moved it is listed among the untested.
+
+Each row is judged by eye from the still first, then the state is read. A row passes only when both agree with the
+plan. A miss is a fault for the quest's lane, with the still, the stage and what was seen.
+
 ## The machine and the start
 
 The play machine is the Windows game machine (`infra/gpu-box/run.sh`). One command takes it from stopped to a

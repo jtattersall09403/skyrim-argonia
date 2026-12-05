@@ -49,7 +49,7 @@ foundation: 'Built from main-plot.md §5 quest 1 (passed by the owner, 2026-11-1
   the Owing barge moored at Ashgate Landing; the hold''s door is locked. Okeeh, the gang''s cook, asks the player''s name
   (the "player''s name set from a conversation" block: the stage after her line opens the game''s own name entry) and their
   trade (a profession as in Morrowind: each answer sets a stage that raises five skills by five; one answer lets the player
-  name their own five, one at a time, each pick a stage that raises that skill by five). Each school of magic a trade raises also teaches its novice spell, one per school, from the
+  name their own five, one at a time, each pick a line that raises that skill by five). Each school of magic a trade raises also teaches its novice spell, one per school, from the
   table newworld/story/data/opening-school-spells.yaml (owner, #108); the player starts with no other spell. When the trade is given the door
   is unlocked from outside. Dralin Uveran, the gang-master, speaks first on the landing (the quest''s one speaks-first line),
   says the player''s name was struck from his roll this morning on Vosh-Leera''s order, and passes on her word: she will

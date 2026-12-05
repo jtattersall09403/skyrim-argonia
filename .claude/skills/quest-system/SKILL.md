@@ -108,9 +108,9 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
 | 3 | A fresh review of the record | [quest-review](../quest-review/SKILL.md) | findings; nothing blocking left |
 | 4 | The designed quest played on paper, milestone by milestone, until a run passes | [quest-playtest](../quest-playtest/SKILL.md), moment 1 | a passing run per way through; its notes carried to the next quest |
 | 5 | The quest's dialogue, then its review | [dialogue-write](../dialogue-write/SKILL.md), [text-review](../text-review/SKILL.md) (its style reader, and its truth reader against the speaker's measured surroundings) | lines in `story/data/quest_lines/`; review hits applied |
-| 6 | The written quest played on paper | quest-playtest, moment 2 | runs kept; findings answered |
+| 6 | The written lines checked against their intents | dialogue-write, section 6 (a reader, not the writer) | a row per topic: intent, delivered yes or no; every no answered |
 | 7 | Records into the game | [quest-build](../quest-build/SKILL.md) | the plugin seeded, read back, compared to zero, checked |
-| 8 | The built quest played on paper | quest-playtest, moment 3 | runs kept |
+| 8 | The built quest played on paper | quest-playtest, moment 2 | runs kept |
 | 9 | The owner's walk check, then deploy | quest-build, last steps | an owner check posted; deployed when no stream is live |
 
 - **A minor quest** (one place's people, no line) starts at step 2 from a premise; steps 3 to 9 are the same.

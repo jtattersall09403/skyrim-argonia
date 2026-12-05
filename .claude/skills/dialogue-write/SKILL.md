@@ -5,7 +5,7 @@ description: Write topic dialogue in Morrowind's voice, built as Skyrim topics, 
 
 # Writing dialogue for one person
 
-In the quest path ([quest-system](../quest-system/SKILL.md)) this comes after quest-write's briefs and the designed quest's paper playtest, and before text-review and the paper playtest of the written quest.
+In the quest path ([quest-system](../quest-system/SKILL.md)) this comes after quest-write's briefs and the designed quest's paper playtest, and before text-review, the intent check (section 6) and quest-build. The written quest is not played on paper again.
 
 The goal: lines that read as if they were Morrowind's, about our people
 and places in the new world; the lines become records made by the generic builder. Bans are in `bans.yaml`, voice evidence in
@@ -178,3 +178,11 @@ taken without their finds. Never paste Morrowind lines into the repo.
    line; a person's greeting opens in their own way, never a formula the settlement shares. A deliberate echo (a quest rumour two talkers tell so the
    player meets the hook) is named in `echoes.yaml` with its speakers and why.
 6. Return the lines with the fact ids each states, and any fact requests.
+
+## 6. The intent check
+
+The paper playtest was played on the record with each topic's intent standing for its words, so the written lines
+must deliver what the intent said. A reader who is not the writer (a `reader` agent, given the brief and the lines)
+writes one row per topic: the topic, its intent, the facts the stage's information plan (`information.carriers`
+with `line:<topic>`) needs the player to learn from it, delivered yes or no, and what is missing. Every "no" goes back
+to the writer, who rewrites the line and runs steps 4 and 5 again; the check is done when every row says yes.

@@ -5,7 +5,7 @@ description: Review player-visible or world-record prose (place records, quest r
 
 # Text review
 
-In the quest path ([quest-system](../quest-system/SKILL.md)) this follows dialogue-write and comes before the paper playtest of the written quest; its truth reader runs again once the quest is built.
+In the quest path ([quest-system](../quest-system/SKILL.md)) this follows dialogue-write and comes before the intent check (dialogue-write section 6); its truth reader runs again once the quest is built.
 One review per change set: one `reader` pass, the truth reader for quest and talker text, then the linter. The writer never reviews its own text.
 
 1. **Reader pass.** Spawn ONE `reader` over every changed prose file. Its brief (from `tooling/brief_template.py`)

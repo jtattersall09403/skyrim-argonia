@@ -13,7 +13,7 @@ as any change to the method; the quest skills carry it step by step, and their m
 | 4 | Edit the world lightly | the quest form's placements; clean-up per host place |
 | 5 | Build every quest from the one form | quest-build: the generic builder and scripts |
 | 6 | Give everyone something to say | talk-write |
-| 7 | Write the quest dialogue | dialogue-write, text-review, quest-playtest |
+| 7 | Write the quest dialogue | dialogue-write, text-review, the intent check |
 | 8 | Read back, integrate, deploy | quest-build |
 | 9 | Hand it to the owner | owner checks |
 | 10 | Run it as parallel work | lanes |
@@ -169,8 +169,9 @@ Per speaker from the record's briefs with [dialogue-write](../../.claude/skills/
 Morrowind lines as the model; the brief holding that speaker's sourced facts, the measured surroundings where they
 stand, each line's stage window, check and result, and what the others in the same place say. Then
 [text-review](../../.claude/skills/text-review/SKILL.md) by another agent: a style reader, and a truth reader who sets
-each line beside its speaker's measured surroundings and lists every claim the facts do not support. Then the paper
-player plays the written quest, milestone by milestone. Lines live in the story data (`story/data/quest_lines/<code>.json` beside the record) and nowhere else. A line tells; a question is a
+each line beside its speaker's measured surroundings and lists every claim the facts do not support. Then a reader who is not
+the writer checks each topic's lines against its intent and the facts its stage's plan needs told there (the paper
+player played the record with those intents, so the written quest is not played again). Lines live in the story data (`story/data/quest_lines/<code>.json` beside the record) and nowhere else. A line tells; a question is a
 choice with a topic per reply; a line offers only what its result delivers, and a line that moves a stage never
 refuses. A prompt is a sentence the player would say with what they know. Journal entries tell one step each, in the
 first person and the past tense, only what the player has done; objectives are imperatives with a target. Every
@@ -188,6 +189,10 @@ plays the game.
 
 ## 9. Hand it to the owner
 
+- **The agent's walk first:** an agent walks each built quest in the deployed game by hand, stage by stage, making
+  the game see each player action by a stand-in (a move, then the real press; an item added for a take out of
+  reach; a skill raised before a lock) so the quest's own triggers move it; `setstage` only where no stand-in
+  exists, named untested ([agent-walks](agent-walks.md) "A quest's walk").
 - **Owner checks:** the fewest checks that prove what was built (a new kind of result, one quest of each line, a
   death that shows the message), each in plain words with the place, what to do and what passing looks like, in
   the phase's walk file in [phases](../phases/README.md); ticked checks stay as the record.
