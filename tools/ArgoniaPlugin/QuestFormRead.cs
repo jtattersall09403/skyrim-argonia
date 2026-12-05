@@ -203,6 +203,13 @@ static class QuestFormRead
                 {
                     var b = c.Mod.Npcs.FirstOrDefault(n => n.FormKey == baseKey) ?? throw No($"{a.Name}'s base {baseKey} is not ours");
                     if (b.Template.IsNull) throw No($"{a.Name}'s base has no template");
+                    // a person stays where it is placed: no package from its template (a vanilla home elsewhere carries
+                    // it there), only its own sandbox at its editor location
+                    if (b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIPackages)
+                        || b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.DefPackList))
+                        throw No($"{a.Name} takes its template's packages: it would walk to the template's home");
+                    if (b.Packages.Any(p => c.Recs.GetValueOrDefault(p.FormKey) is not IPackageGetter pk || pk.EditorID != QuestForm.StayPackage))
+                        throw No($"{a.Name} has a package other than {QuestForm.StayPackage}: it would leave the place it stands in");
                     bas = new JsonObject { ["kind"] = "template_person", ["id"] = b.Template.FormKey.ToString() };
                     var hostile = !b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData) && b.AIData.Aggression >= Aggression.Aggressive;
                     if (hostile) j["hostile"] = true;

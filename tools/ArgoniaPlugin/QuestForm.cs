@@ -69,6 +69,7 @@ static class QuestForm
     public static readonly FormKey XMarker = FormKey.Factory("00003B:Skyrim.esm"), Player = FormKey.Factory("000014:Skyrim.esm"),
         Gold = FormKey.Factory("00000F:Skyrim.esm"), Achievements = FormKey.Factory("0FC85D:Skyrim.esm"),
         ForceGreetTemplate = FormKey.Factory("03C1C4:Skyrim.esm"), ForceGreetCopy = FormKey.Factory("01703F:Skyrim.esm"); // MS05InductionForcegreet
+    public const string StayPackage = "DefaultSandboxEditorLocation512";   // a new person's own package (Person)
     public const string StagesScript = "ARG_QuestStages", LineScript = "ARG_LineEffects", AliasScript = "ARG_AliasEffects";
     public static readonly string FormIdsPath = Environment.GetEnvironmentVariable("QUESTFORM_IDS") ?? "plugin/questform-formids.json";
     public const string Kind = "questform";
@@ -1261,7 +1262,14 @@ static class QuestForm
             | NpcConfiguration.TemplateFlag.AIData | NpcConfiguration.TemplateFlag.AIPackages | NpcConfiguration.TemplateFlag.ModelAnimation | NpcConfiguration.TemplateFlag.BaseData
             | NpcConfiguration.TemplateFlag.Inventory | NpcConfiguration.TemplateFlag.Script | NpcConfiguration.TemplateFlag.DefPackList | NpcConfiguration.TemplateFlag.AttackData
             | NpcConfiguration.TemplateFlag.Keywords;
-        n.Configuration.TemplateFlags = r.Hostile ? all & ~NpcConfiguration.TemplateFlag.AIData : all;
+        // never the template's AI packages: a vanilla template's home packages (Neetrenaza's Windhelm Assemblage) carry
+        // the new person there, at once while unloaded. Ours stays and sandboxes where it is placed, as Bethesda's
+        // placed NPCs do (DefaultSandboxEditorLocation512); an alias's packages (speaks first, follow) still come first
+        n.Configuration.TemplateFlags = (r.Hostile ? all & ~NpcConfiguration.TemplateFlag.AIData : all)
+            & ~NpcConfiguration.TemplateFlag.AIPackages & ~NpcConfiguration.TemplateFlag.DefPackList;
+        var stay = c.Mods[0].Packages.FirstOrDefault(p => p.EditorID == StayPackage)
+            ?? throw c.No("person", $"vanilla {StayPackage} is not in the load order");
+        n.Packages.Add(new FormLink<IPackageGetter>(stay.FormKey));
         // the name the player sees is the form's: base data (the name among it) is then ours, not the template's
         if (So(r.Json, "name") is { } name) { n.Name = name; n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.BaseData; }
         // a fixed level: the form's, else the template's own
