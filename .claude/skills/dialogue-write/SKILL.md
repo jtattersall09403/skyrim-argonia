@@ -88,7 +88,11 @@ path `$ARGONIA_PRIVATE/dialogue/morrowind/finds/<speaker ref6 or brief name>/<gr
 brief); rumours and advice; creatures and danger; quest arcs (offer, detail, directions, reminder, success,
 failure); topics in general. Each returns up to four lines per topic and wording. Check every id and quote against
 the corpus before using it, and name the ids each topic is modelled on in the return. A person's lines are not
-taken without their finds. Never paste Morrowind lines into the repo.
+taken without their finds. Never paste Morrowind lines into the repo. Skyrim's lines are a second corpus in the same group layout (`$ARGONIA_PRIVATE/dialogue/skyrim/groups/`, plus a
+`scenes` group; each row one INFO with its responses as `[1] [2]`, the subtitle unit), made by `ArgoniaPlacesBuild
+dialogue $ARGONIA_PRIVATE/dialogue/skyrim <Data>/Skyrim.esm <Data>/Update.esm <Data>/Dawnguard.esm
+<Data>/HearthFires.esm <Data>/Dragonborn.esm` then `skyrim_split.py`; a find agent is given the Skyrim group file
+beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its barks. Never paste Skyrim lines into the repo.
 
 ## 4. Voice rules
 

@@ -8,7 +8,8 @@ tools: Read, Grep, Write
 
 You are a find agent for the `dialogue-write` skill. The brief gives you one group file from
 `$ARGONIA_PRIVATE/dialogue/morrowind/groups/` (made from `morrowind-full.json` by
-`.claude/skills/dialogue-write/corpus_split.py`), the speaker (race, sex, role, chattiness, friendliness), the
+`.claude/skills/dialogue-write/corpus_split.py`), or the same group from `$ARGONIA_PRIVATE/dialogue/skyrim/groups/`
+(made by `skyrim_split.py`; its rows are whole INFOs, responses numbered `[1] [2]`), the speaker (race, sex, role, chattiness, friendliness), the
 topics with their disposition bands, and the report path
 (`$ARGONIA_PRIVATE/dialogue/morrowind/finds/<speaker>/<group>.txt`).
 
