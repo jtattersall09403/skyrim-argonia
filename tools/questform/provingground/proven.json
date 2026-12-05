@@ -400,6 +400,20 @@
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },
+  "trigger.arrive:marker@outside > trigger.line:topic:person@outside": {
+   "hash": "09893b3282db07c0",
+   "station": "pg36",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2999-3037; arrival at post 39 set 10, Give me lockpicks 15 (Lockpick (3)), TAB out of the lock left 15 and getlocked 1, picked by hand (Novice) set 20 (Tell Keeper 39 the trapdoor is open), The trapdoor is open: on-screen PASS Station 39",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.arrive:marker@outside > trigger.open:door@outside": {
+   "hash": "09893b3282db07c0",
+   "station": "pg36",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2999-3037; arrival at post 39 set 10, Give me lockpicks 15 (Lockpick (3)), TAB out of the lock left 15 and getlocked 1, picked by hand (Novice) set 20 (Tell Keeper 39 the trapdoor is open), The trapdoor is open: on-screen PASS Station 39",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "trigger.death:creature@outside": {
    "hash": "3d264251c7f04d36",
    "station": "pg08",
@@ -505,6 +519,13 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "trigger.line:topic:person@outside > trigger.open:door@outside": {
+   "hash": "09893b3282db07c0",
+   "station": "pg36",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2999-3037; arrival at post 39 set 10, Give me lockpicks 15 (Lockpick (3)), TAB out of the lock left 15 and getlocked 1, picked by hand (Novice) set 20 (Tell Keeper 39 the trapdoor is open), The trapdoor is open: on-screen PASS Station 39",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "trigger.line:topic:person@outside > trigger.take:container@outside": {
    "hash": "d8f022de495a4290",
    "station": "pg04",
@@ -523,6 +544,20 @@
    "hash": "4770617ac321c474",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.open:door@outside": {
+   "hash": "09893b3282db07c0",
+   "station": "pg36",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2999-3037; arrival at post 39 set 10, Give me lockpicks 15 (Lockpick (3)), TAB out of the lock left 15 and getlocked 1, picked by hand (Novice) set 20 (Tell Keeper 39 the trapdoor is open), The trapdoor is open: on-screen PASS Station 39",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.open:door@outside > trigger.line:topic:person@outside": {
+   "hash": "09893b3282db07c0",
+   "station": "pg36",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2999-3037; arrival at post 39 set 10, Give me lockpicks 15 (Lockpick (3)), TAB out of the lock left 15 and getlocked 1, picked by hand (Novice) set 20 (Tell Keeper 39 the trapdoor is open), The trapdoor is open: on-screen PASS Station 39",
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },

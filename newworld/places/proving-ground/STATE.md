@@ -39,5 +39,10 @@ Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's
   the path, pg09 thief turns by his line, pg13 witness-dead line, pg05 notes ownership) stale 38: pg01 (30) and
   pg18 (1) hold.
 - Plugin ready to lay: ~/.argonia/state/proof/ArgoniaProvingGround-0fca567cdc5f.esp (38 forms, all but pg35; pg05 now gives its mat indoors).
-- Next slot: pg11 pg13 pg05 pg08 pg09, then pg03 pg04 pg06 pg15 pg20 pg36; pg35 when a places deploy carries ref:mat-38 (lead says).
+- Walked on 0fca567cdc5f (film pgproof-0fca, stills 2764-3037): PASS and recorded pg11 pg05 pg09 pg03 pg04 pg06 pg36 (106 proven).
+- Fix batch owed, then re-walk only these: pg13 (witness kill after stage 20 still fails it, by 91, which completes
+  rather than fails); pg08 (Keeper 6's begin taught no spell 02B96B; the bandit died in a fight before he spoke);
+  pg15 (no black behind the hearing's message, no PASS box); pg20 (a running pass through post 24 missed the arrival).
+- Tool faults: walk_ready --new-game --proof answers Yes to the Survival popup and lands at ArgoniaNWStart.
+- pg35 when a places deploy carries ref:mat-38 (lead says).
 - Draft check 0 (torchbugs placed; rowcache poison fixed). Ashgate frame looked at and kept. Station files parse (test_station_files).
