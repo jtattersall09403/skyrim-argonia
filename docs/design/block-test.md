@@ -152,13 +152,14 @@ builder `QuestForm.cs` and the generic scripts of its family) and the walk log t
 
 ## The loop with the owner
 
-1. The owner walks the proving ground on a new game, or only the stations a change touched. Each station shows PASS
-   or FAIL on screen, and its log reaches the pool.
+1. An agent hand-drives the proving ground on a new game, or only the stations a change touched, and reads each
+   station's log and screen for its result. Each station shows PASS or FAIL on screen, and its log reaches the pool.
+   The proving ground is a temporary place: its looks are not walked or fixed, only the blocks and connections.
 2. An agent reads the logs from the pool and records the passes (`proven --record`).
 3. For each FAIL the agent changes the block at its source (the builder, a generic script or the form's rules)
    and rebuilds only the plugins: `plugin.sh pg-test` for the stations, and the quest plugin if quests use the
-   block. There is no world rebuild. The agent then posts the one station to walk again.
-4. The owner walks that one station again on a new game, until it passes.
+   block. There is no world rebuild. The agent then walks that one station again.
+4. The agent repeats on a new game until every station passes.
 
 ## Building it
 

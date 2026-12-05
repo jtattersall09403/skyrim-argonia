@@ -18,6 +18,14 @@ down what it found. This page is the recipe. The owner's ruling behind it is in
 - Build-time checks of the records are a gate on the build. They are never evidence that something was delivered
   in the game.
 
+## The proving ground's walk
+
+The proving ground's walk is the block proof ([block-test](block-test.md)): the walker hand-drives each block's
+station in game, reads the recorder's log and the screen for each result, and loops cure-and-retry until every
+block and connection passes; a builder or generic-script change sends its shapes back to their station. The
+place is temporary, so its looks are not walked and no look fault is recorded for it. The rules of a walk above
+still hold: no scripted route, and no pass without the walker's eye on the screen as well as the log.
+
 ## The machine and the start
 
 The play machine is the Windows game machine (`infra/gpu-box/run.sh`). One command takes it from stopped to a
