@@ -1,0 +1,133 @@
+{
+ "save_id": "agent-20261205T221930",
+ "place_id": "outpost-m13-m65",
+ "name": "the hold's bunk mat turned so a new game wakes facing out of the bunk into the hold",
+ "at": "2026-12-05T22:19:30Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC76",
+   "call": "fault",
+   "before": {
+    "pos": [
+     2797.343,
+     3584.1558,
+     7023.802
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     2797.343,
+     3584.156,
+     7023.802
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T22:19:30Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC76",
+   "call": "fault",
+   "before": {
+    "pos": [
+     2797.343,
+     3584.156,
+     7023.802
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     2797.343,
+     3604.156,
+     7023.802
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T22:19:30Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC76",
+   "call": "fault",
+   "before": {
+    "pos": [
+     2797.343,
+     3604.156,
+     7023.802
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     2797.343,
+     3604.156,
+     7023.802
+    ],
+    "rot": [
+     0,
+     0,
+     2.87979
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T22:19:30Z"
+  }
+ ]
+}

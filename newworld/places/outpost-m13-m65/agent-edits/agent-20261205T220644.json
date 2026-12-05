@@ -1,0 +1,431 @@
+{
+ "save_id": "agent-20261205T220644",
+ "place_id": "outpost-m13-m65",
+ "name": "a short board over the forecastle's edge bar onto the boarding plank",
+ "at": "2026-12-05T22:06:44Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK067PLACE",
+    "base": "King of the Murkmire.esp:0413EF",
+    "kind": "static",
+    "pos": [
+     -135070.0,
+     152529.0,
+     205.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a short board over the forecastle's edge bar, from the deck onto the boarding plank's end, so a player walks off the barge without stepping over the bar",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK067PLACE",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.LOOK067PLACE",
+    "base": "King of the Murkmire.esp:0413EF",
+    "kind": "static",
+    "pos": [
+     -135070.0,
+     152529.0,
+     205.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a short board over the forecastle's edge bar, from the deck onto the boarding plank's end, so a player walks off the barge without stepping over the bar",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK068PLACE",
+    "base": "Journey to Baan Malur.esp:057335",
+    "kind": "building",
+    "pos": [
+     -135070.0,
+     152529.0,
+     205.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "probe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK068PLACE",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.LOOK068PLACE",
+    "base": "Journey to Baan Malur.esp:057335",
+    "kind": "building",
+    "pos": [
+     -135070.0,
+     152529.0,
+     205.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "probe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK069PLACE",
+    "base": "Skyrim.esm:04F8EB",
+    "kind": "clutter",
+    "pos": [
+     -135070.0,
+     152529.0,
+     205.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "probe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK069PLACE",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.LOOK069PLACE",
+    "base": "Skyrim.esm:04F8EB",
+    "kind": "clutter",
+    "pos": [
+     -135070.0,
+     152529.0,
+     205.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "probe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK070PLACE",
+    "base": "King of the Murkmire.esp:198CE2",
+    "kind": "static",
+    "pos": [
+     -135070.0,
+     152529.0,
+     205.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "probe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK070PLACE",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.LOOK070PLACE",
+    "base": "King of the Murkmire.esp:198CE2",
+    "kind": "static",
+    "pos": [
+     -135070.0,
+     152529.0,
+     205.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "probe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK071PLACE",
+    "base": "King of the Murkmire.esp:0413EF",
+    "kind": "static",
+    "pos": [
+     -135060.0,
+     152529.0,
+     206.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a short board laid over the forecastle's edge bar, from its deck onto the boarding plank's end, so a player walks off the barge without stepping over the bar",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK071PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -135060.0,
+     152529.0,
+     206.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -135060.0,
+     152529.0,
+     206.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK071PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -135060.0,
+     152529.0,
+     206.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -135110.0,
+     152529.0,
+     202.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-05T22:06:44Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK071PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -135110.0,
+     152529.0,
+     202.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -135110.0,
+     152529.0,
+     202.0
+    ],
+    "rot": [
+     6.24828,
+     6.28319,
+     3.14159
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-05T22:06:44Z"
+  }
+ ]
+}

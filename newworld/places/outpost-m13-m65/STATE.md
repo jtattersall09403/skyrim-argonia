@@ -35,18 +35,16 @@ unit (g16).
 
 - The eight: beds, work spots, the scenes' stop markers in their routines, life floors met; point sounds by use
 
-## Walk 1 (2026-12-04)
-- F001 sand glow: the owner's paper lantern carried the candle lantern's street light; now its own (answers g15). look swap fixed for all lanterns.
-- F002 stone house: Solstheim Dunmer house (JtBM), kept: not-a-fault. F003 fires: King of the Murkmire burning marsh fires.
-- F004 road route designed from 60 m out, plants cleared. F005 outside arrivals turned away from both doors; barge hold is the source's own.
-- F006 two bedrolls raised out of the ground (answers g10); 655/656/659 were walk viewpoint faults.
-- Next: land (blocked while Helstrom's rooms check is red on main); retake 651, 653, 657, 660, 661, 666, 671.
-
-## Benches (2026-12-04)
-- bench1-4 (last plugin 20360eef, tree e8a26c084): F001, F003-F008 seen, F002 not-a-fault; F009 (cook's spit stand 0.9 m clear of the stones) and F010 (tent bedrolls and buckets seated on the slope) cured, to be seen at the next bench; the barge door reads Barge Hold and Black Marsh (Argonia); wildlife at arrival 1/1, country 6/8.
-- Next: draft check PASS; bench when the machine is free; land on the lead's word, drop from the owed list; Kee-tul's bedroll LOOK038/039 is the owner's.
+## Walks and benches (2026-12-04)
+- F001-F012: cured or seen (F002 not-a-fault); the barge door reads Barge Hold; Kee-tul's bedroll LOOK038/039 is the owner's.
 
 ## Hut door frame (2026-12-05)
-- VKJ395's frame LOOK013 (SOMRDoorframe02B) looked at from the lane (9 m) and face on (eye height): posts on the
-  wall face, lintel under the eave, door seated in it, sill on the ground. Kept as it stands; doorfit's "frame
-  proud 131" stays owed as a mismeasure (by eye the posts stand on the wall), sent to the lead for a tool lane.
+- VKJ395's frame LOOK013 kept as it stands; doorfit's "frame proud 131" owed as a mismeasure (tool lane).
+
+## MN01 walk 1 faults (2026-12-05)
+- F013 barge to landing: the way off is the forecastle's stair, the forecastle, the owner's plank (left as he laid it)
+  to the jetty; LOOK071 (a ship plank at 0.6) bridges the bar at the forecastle's edge; waist-join removed; walk zones
+  plank and plank-board on their surfaces. Cured; MN01's walker re-walks it after the next deploy.
+- F014 wake: the game faces the player at the bunk mat's turn plus 180 (mat 270 woke at 90); mat now 165, 20 north,
+  waking facing 345 out of the bunk into the hold. Okeeh's pot is behind the bunk's east partition and the door is up
+  on the deck: neither is in the very first sight from this mat. Cured.
