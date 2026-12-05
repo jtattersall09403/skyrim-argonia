@@ -27,16 +27,27 @@ JOB = "land-queue"
 
 
 @contextmanager
-def locked():
+def locked(write: bool = True):
+    """The queue under its lock; a reader (`write=False`: wait, status) never rewrites it."""
     STATE.mkdir(parents=True, exist_ok=True)
     with open(STATE / "land-queue.lock", "w") as f:
         fcntl.flock(f, fcntl.LOCK_EX)
         d = json.loads(QUEUE.read_text()) if QUEUE.exists() else {}
         d.setdefault("queue", []), d.setdefault("results", [])
         yield d
-        tmp = QUEUE.with_suffix(".tmp")
-        tmp.write_text(json.dumps(d, indent=1) + "\n")
-        tmp.replace(QUEUE)
+        if write:
+            tmp = QUEUE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(d, indent=1) + "\n")
+            tmp.replace(QUEUE)
+
+
+def main_tooling() -> Path:
+    """The main tree's tooling/: the runner and the landings run from it, never from a lane's worktree, which its own
+    landing removes."""
+    r = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                       capture_output=True, text=True)
+    main = Path(r.stdout.strip()).parent / "tooling" if r.returncode == 0 and r.stdout.strip() else HERE
+    return main if (main / "land_queue.py").exists() else HERE
 
 
 def _runner_alive(d: dict) -> bool:
@@ -65,15 +76,17 @@ def add(wt: str, place: bool, start=None) -> str:
 
 
 def _start() -> None:
-    subprocess.run(["bash", str(HERE / "job_guard.sh"), "run", JOB, "--", sys.executable, str(Path(__file__)), "run"],
+    t = main_tooling()
+    subprocess.run(["bash", str(t / "job_guard.sh"), "run", JOB, "--", sys.executable, str(t / "land_queue.py"), "run"],
                    cwd=str(Path.home()), check=False, stdout=subprocess.DEVNULL)
 
 
 def _land(e: dict) -> tuple[int, str]:
+    t = main_tooling()
     if e["place"]:
-        cmd, env = [str(HERE / "place_land.sh"), e["wt"]], {**os.environ, "PLACE_LAND_IN_JOB": "1"}
+        cmd, env = [str(t / "place_land.sh"), e["wt"]], {**os.environ, "PLACE_LAND_IN_JOB": "1"}
     else:
-        cmd, env = [str(HERE / "lane_land.sh"), e["wt"]], dict(os.environ)
+        cmd, env = [str(t / "lane_land.sh"), e["wt"]], dict(os.environ)
     if os.environ.get("LAND_QUEUE_CMD"):   # tests: a stand-in for the landing
         cmd = [*os.environ["LAND_QUEUE_CMD"].split(), e["wt"]]
     r = subprocess.run(cmd, env=env, capture_output=True, text=True)
@@ -103,7 +116,7 @@ def run() -> int:
 
 
 def status() -> int:
-    with locked() as d:
+    with locked(write=False) as d:
         if d.get("running"):
             print(f"landing: {d['running']['wt']}")
         for e in d["queue"]:
@@ -113,11 +126,14 @@ def status() -> int:
     return 0
 
 
-def wait(wt: str, poll=None) -> int:
-    """Block until wt has a result newer than this call (the runner's job log carries the detail)."""
+def wait(wt: str, poll=None, every: float = 2.0) -> int:
+    """Block until wt's landing has a result (landed or refused), then print its line and exit as it did. The queue
+    itself is read every few seconds, never the runner's job: the runner a lane's `add` started need not be the one
+    job_guard last named, and a finished job's wait returns at once (a waiter then spun on the lock and starved the
+    runner of it)."""
     wt = str(Path(wt).resolve())
     while True:
-        with locked() as d:
+        with locked(write=False) as d:
             pending = any(e["wt"] == wt for e in d["queue"]) or (d.get("running") or {}).get("wt") == wt
             res = [r for r in d["results"] if r["wt"] == wt]
             dead = pending and not _runner_alive(d)
@@ -127,10 +143,9 @@ def wait(wt: str, poll=None) -> int:
             if not res:
                 print(f"not queued: {wt}")
                 return 2
-            print(res[-1]["line"])
+            print(("landed: " if res[-1]["rc"] == 0 else "REFUSED: ") + res[-1]["line"])
             return res[-1]["rc"]
-        (poll or (lambda: subprocess.run(["bash", str(HERE / "job_guard.sh"), "wait", JOB],
-                                         stdout=subprocess.DEVNULL, check=False)))()
+        (poll or (lambda: time.sleep(every)))()
 
 
 def main(argv: list[str]) -> int:
