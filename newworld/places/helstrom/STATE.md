@@ -15,14 +15,18 @@
 - Xanmeer music: space.json music "place" (Write.RoomMusic honours music: place | dungeon).
 - Spare mat: people row owns_beds; Nesh-Deeka owns NESHSPAREMAT.
 - faults: owed ratchet files no longer set stills aside.
-## Doors and scale (in the look session, not committed)
-- Tower houses at 1.08 (lead approved): mouth 197, worst headroom 144, door and frame 1.0. Unit 03T7RT done in the
-  session: open_h 186, headroom 184, sill 0. Its stills: street, 45 degrees, porch out. Then the other units, each
-  looked at on every side for crowding (neighbours, lanes, steps, lamps, signs, mesh); streets and reach after.
-- Script: ~/.argonia/scratch/helstrom-walk3/unshrink.py <out> <scale> (ops; doors free-seated, then seatdoor or move).
-- Still to cure: sills (b) MHOUSE NT5H26 DN93N1 V4826H M6QV5S D2H9G6 SVGDVE PM306H; (c) JE5874 XSGMEE 8G52S8 11GR3E.
-- DRJJCS: the Raftwrights' Tower door; its row's why (Kuzuul-Se's) is stale, to correct.
-- Runners' Room: swap ledger or tally-cord dressing for parcels, letters, satchels when there (MN05).
+## Houses at 1.02 (landed 898c7e67f, Feather Exchange after)
+- Every tower unit (dome, entrance, door, frame) at 1.02, doors seated: open 135 x 188, headroom 184-185, sill 0
+  (Stew Pot leaf 119; Causeway Watch 183). Sap House set to the common door offset; Feather Exchange raised 17.
+- Council moved 360 east whole (back door had come out into the Hist's root); walks re-laid from both landings,
+  door guards' spot, a patrol point, the yards' paint; frames keep their entrance carrier.
+- Dressing round each grown house moved out with it (unshrink.py in scratch); lanterns back on posts; lookout and
+  boat clear; plants cleared again. Sill doors seated (6); doorfit owed: 4 left, the source's own load doors
+  (JE5874 Lilmoth-scale door 320, XSGMEE ship hatch, 8G52S8 the Xanmeer's great door, 11GR3E door in a mud mound).
+- Runners' Room: ledgers swapped for letters and parcels; chest A named "Runners' Chest" (MN05).
+- F014: the glow sits by a scale-8 source mud rock (cave rock model, 1 of 19); a matte pile swap was tried and is
+  the wrong shape; judged in game first. F007: the source's moss-post stockade; reads as built in the studio, judged
+  in game. F019: a palm behind a roof, judged in game.
 ## Decisions
 - The 2 Dec shrink answered owner item 118.36 (doors two or three times the player's height), F056: no return to 1.3.
 - The load-order theory for F059 was measured wrong: foreign bases are copied into the places plugin.
