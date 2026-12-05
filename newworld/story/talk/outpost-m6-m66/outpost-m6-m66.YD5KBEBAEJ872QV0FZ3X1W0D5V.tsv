@@ -1,11 +1,10 @@
-talk.greet-stranger	You stand before Heem-Jasa, the apothecary of this weir. I mind its young Hist, the tree we tend, and I have slept badly since its scar was sealed. Say what you need, and say it plainly.
+talk.greet-stranger	Say what you need, and say it plainly.
+talk.greet-stranger	I am watching my tree. Be quick.
+talk.greet-stranger	You stand at the young Hist. Do not touch it.
 talk.greet-friend	You again. Few faces ease me these days. Speak.
+talk.greet-friend	Come and stand with me by the tree.
 talk.self	I am Heem-Jasa, of the Veesa-Teeleel. I have tended the young Hist since it first broke from the roots of Jal-Veesa's tree.
-talk.self	Since the grey paste sealed its scar, I do not speak softly to strangers any more.
-talk.place	This is Teel-Fen Weir, the weir of the Veesa-Teeleel closest to Jal-Veesa, on the creek south of the town. A young Hist rose here, and the wardens' families tend it beside their traps.
-talk.place	The Hist stands on the west side of the camp, in a pool of its own sap. We hatch our eggs in that pool and worship at the Hist.
-talk.place	Three nights ago a grey paste covered its scar. The wardens did not put it there, and neither did I.
-talk.place	For how the camp looks and how it began, and for the dangers and the people, ask Hulzeeth. He keeps the night watch. Paa-shei at the cooking pot knows our trade and can tell you the rest.
-talk.work	I am the apothecary here. I sell swamp fungus, and remedies made from the fungus on the Hist's roots. I do not sell its sap, so do not ask me for it.
-talk.work	Every morning I turn the wardens' clutch in the sap pool. After that I trade. I also teach the finer points of alchemy to anyone who wants to learn it.
-talk.directions	Hulzeeth is close by. Paa-shei is at the pot by the drying rack.
+talk.place	The young Hist stands on the west side of the camp, in a pool of its own sap. We hatch our eggs in that pool and worship at the Hist.
+talk.place	The tree is unwell. I do not tell its troubles to strangers.
+talk.work	I sell swamp fungus, and remedies made from the fungus on the Hist's roots. I do not sell its sap, so do not ask me for it.
+talk.work	I teach alchemy as well, but only to those who deal straight with me.

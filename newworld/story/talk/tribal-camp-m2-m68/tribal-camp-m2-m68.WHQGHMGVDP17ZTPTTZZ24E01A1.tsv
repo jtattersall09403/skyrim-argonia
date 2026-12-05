@@ -1,7 +1,8 @@
-talk.greet-stranger	This is Karsh-Naal Camp, traveller, and you are a stranger in it. I am Mazh-Teel, a guard here. Be careful what you do.
-talk.greet-friend	You came back, friend. I am glad. Stay and talk with me.
-talk.self	I am Mazh-Teel. I took tolls once, on the road from Stormhold to Helstrom. Now I guard jars by night. I miss the travellers more than the coin from those tolls.
-talk.place	This is Karsh-Naal Camp. The guards here attack strangers on sight, so be careful. We are few, and we stay close to the fire, away from the cage at the edge of camp.
-talk.place	If you want something to do, ask Ozhi-Rak. Vuxalt knows our faith and our past.
-talk.work	I stand watch at night. We are a hired warband, and the Unbound pay us. They are a cult that takes sap from the Hist, the great trees. I guard their jars of sap until morning.
-talk.directions	Jeeta-Sakka has the key to the cage. Hesseth, Ozhi-Rak and Vuxalt work in the camp, and so do Sileeth the hunter, the fisher Nakhoo and the boatman Druuz.
+talk.greet-stranger	Be careful what you do here, traveller.
+talk.greet-stranger	Few travellers come this way now. Watch yourself.
+talk.greet-friend	You came back, friend. I am glad.
+talk.greet-friend	Good. Stay and talk with me a while.
+talk.self	I am Mazh-Teel. I took tolls once, on the Stormhold road. Now I guard jars by night, and I miss the travellers more than their coin.
+talk.place	The guards here attack strangers on sight, so be careful. We are few, and we keep close to the fire, away from the cage at the edge of camp.
+talk.place	A Naga who drew sap for the Unbound is locked in the cage at the edge of camp, for trying to leave. We hold more jars here than any camp would need.
+talk.work	I stand the night watch over the jars, and I keep it until morning.

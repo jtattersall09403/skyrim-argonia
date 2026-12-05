@@ -1,11 +1,11 @@
-talk.greet-stranger	Stop where you are. I am Hulzeeth, and I watch this weir by night. I count every stranger who comes up the creek, and I am counting you now.
-talk.greet-friend	I know your face now, and you are no stranger here. Speak, and I will listen. It is good that you came back.
+talk.greet-stranger	I watched you come up the creek, stranger.
+talk.greet-stranger	Stop there a moment, stranger. Let me look at you.
+talk.greet-stranger	Speak plainly. I have just come off the night watch.
+talk.greet-friend	I know your face now. Speak, and I will listen.
+talk.greet-friend	You are back. Good. Come out of the damp.
 talk.self	I am Hulzeeth, a weir-warden. My people are the Veesa-Teeleel, out of Jal-Veesa.
 talk.self	I lead the wardens on watch, and I am the head of my household.
-talk.place	This is Teel-Fen Weir. Our dark tents stand on cypress platforms about the young Hist, which sprang from a root of Jal-Veesa's tree.
-talk.place	A reed hide stands by a lone dead tree at the edge of a pool. You will find it west of the weir, over a low rise.
-talk.place	The weirs here belong to the Sedge-Wardens. We are the Veesa-Teeleel, and we keep the traps for Jal-Veesa.
-talk.place	Ask Heem-Jasa about the Hist, and ask Paa-shei about our living and the rest. I can tell you of the dangers myself.
-talk.work	The night watch is mine. The creek is quiet then, and I like it so.
-talk.directions	Heem-Jasa minds the young Hist, deals in fungus and remedies, and teaches alchemy.
-talk.directions	Paa-shei is at the cooking pot beside the drying rack.
+talk.place	Our dark scale-hide tents stand on cypress platforms round the head of the creek. Plank walkways join them to the young Hist, and the woven weir crosses the creek below.
+talk.place	Three of the Veesa-Teeleel live here: myself, my kin Paa-shei, and Heem-Jasa, who minds the young Hist.
+talk.place	We are wary of strangers just now. Strangers are waiting at a reed hide beside a lone dead tree, by a pool over the rise west of the weir.
+talk.work	The night watch on the traps is mine. I count every stranger who comes up the creek past the weir. The creek is quiet at night, and I like it so.

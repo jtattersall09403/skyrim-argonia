@@ -1,11 +1,11 @@
-talk.greet-stranger	You are a stranger here. I am Hesseth, and I count the sap jars. Say what you want from me.
-talk.greet-friend	You have come back to us. That is good. Speak, and I will hear you.
-talk.self	I am Hesseth. I am the head of my household, and Ozhi-Rak is my partner. No one leads this camp, but the others let me speak for it.
-talk.place	This is Karsh-Naal Camp, in the marsh south of Stormhold. We are Naga without a tribe or a chief. We sell our blades, and now we guard for the Unbound.
-talk.place	The Unbound are the sap-takers who hire them. Their crews draw sap from the Hist trees, and the jars are stored here. The Unbound pay the guards in coin.
-talk.place	Ask Jeeta-Sakka how the camp looks and how things stand now. Ask Mazh-Teel about the dangers. Vuxalt can tell you of our faith and our past. Ozhi-Rak may know of something that needs doing.
-talk.work	I stack the jars of sap by the longhouse, and I count them. I also count the coin that the Unbound leave. Each count goes into knots on a cord. The jars wait there until the crews carry them on.
-talk.directions	Jeeta-Sakka keeps the day watch beside the longhouse fire, and Mazh-Teel guards at night. Ozhi-Rak carries the jars.
-talk.directions	Vuxalt tends the bone shrine. Our hunter Sileeth works near the fire, and so do Nakhoo, who fishes, and Druuz, who poles the jars downriver.
-talk.directions	If you are leaving the camp, Nenria is a fair way to the north-north-west. Surkina is a fair way to the north-north-east. Sedgeweir is east-north-east of here, a fair way off. The road to Dry-Fang Camp runs south, and it is a fair way.
-talk.news	The Unbound pay on time. Vuxalt says that the Naga should guard for Sithis and not for coin. I have told him to be quiet about it. He should keep his mouth shut.
+talk.greet-stranger	You are a stranger here. Say what you want from me.
+talk.greet-stranger	Keep your voice down near the jars, traveller.
+talk.greet-stranger	Speak to me before you speak to the others.
+talk.greet-friend	You have come back to us. That is good.
+talk.greet-friend	Sit a while. The count can wait.
+talk.self	I am Hesseth. No one leads this camp, but the others let me speak for it.
+talk.place	We are Naga with no tribe and no chief. We sell our blades to whoever pays, and now the Unbound pay us to guard their crews' sap.
+talk.work	I stack the jars of sap by the longhouse, and I count them. I also count the coin that the Unbound leave. Each count goes into knots on a cord.
+talk.work	The jars wait by the longhouse until the crews carry them on.
+talk.news	The Unbound pay on time. That is all this camp needs to know.
+talk.news	Vuxalt should keep his mouth shut about the jars. Keeping quiet is what keeps this camp paid.

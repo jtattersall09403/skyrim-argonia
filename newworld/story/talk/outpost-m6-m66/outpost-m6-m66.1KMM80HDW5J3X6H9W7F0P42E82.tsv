@@ -1,9 +1,10 @@
-talk.greet-stranger	I am Paa-shei. I cook the day's catch for the camp, at this pot by the drying rack. Strangers are watched here just now, so do not take it ill.
-talk.greet-friend	Ah, it is you again. Come near the pot and talk. I am glad to see you.
+talk.greet-stranger	Come in out of the reeds. There is food in the pot.
+talk.greet-stranger	You are welcome at our weir, traveller. Mind the pot.
+talk.greet-stranger	The eels are nearly done, if you are hungry.
+talk.greet-friend	You came back. Sit by the pot with me.
+talk.greet-friend	It is good to see you again. The pot is still warm.
 talk.self	I am Paa-shei of the Veesa-Teeleel, from the town of Jal-Veesa. I cook for this camp. Heem-Jasa is my friend.
-talk.place	This is Teel-Fen Weir. The wardens built it round a young Hist, a tree sprung from Jal-Veesa's own. Heem-Jasa minds it, and she will tell you why we love it.
-talk.place	The young Hist is sick. A grey paste now covers its scar, and its sap no longer runs. West of the weir, beside a lone dead tree, there is a reed hide where strangers keep jars of sap. Ask Hulzeeth about the danger there.
-talk.work	I cook the day's eels and gar in the pot by the drying rack, for everyone on the platform. I put the heads aside for the young Hist's pool. If you want to know about the traps, ask Hulzeeth, who watches them by night.
-talk.directions	Heem-Jasa sells her fungus and remedies by the young Hist. Hulzeeth has the night watch.
-talk.directions	Mirasel lies a long walk north-west of camp, and Nenria a long walk east.
-talk.news	Heem-Jasa eats nothing but the food that is carried to her at the tree. She has done so since the scar closed, because she will not leave the tree. I carry her food myself.
+talk.place	The young Hist is sick. Someone sealed its scar with a grey paste, and its sap no longer runs. None of us saw who did it.
+talk.work	I cook the day's eels and gar in the pot by the drying rack, for everyone on the platform. I put the heads aside for the young Hist's pool.
+talk.work	The rest of the catch goes up river to Urvyn Farm, and from there it is carted to market.
+talk.news	Heem-Jasa will not leave the tree, so I carry her food to it myself. She has eaten nothing else since the scar closed.
