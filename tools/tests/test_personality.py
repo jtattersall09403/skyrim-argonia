@@ -93,3 +93,8 @@ def test_quest_lines_read_like_place_talk(tmp_path):
     out = pz.too_many_responses("q1", f)
     assert len(out) == 1 and "q1-a" in out[0] and "chain it to a follow-on player line" in out[0]
     assert pz.gimmicks("npc.x", pz.quest_replies(f)["npc.x"])   # the same scan reads both
+
+
+def test_of_persona():
+    assert pz.of_persona({"persona": {"personality": SHEET}}) == SHEET
+    assert pz.of_persona({"persona": {"race": "x"}}) is None and pz.of_persona({}) is None

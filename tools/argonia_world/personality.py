@@ -112,6 +112,19 @@ def by_cast(cast_id: str, people: pathlib.Path = PEOPLE) -> dict | None:
     return None
 
 
+def of_persona(cast: dict) -> dict | None:
+    """The sheet a quest record gives a person no place's people source holds (a quest-only person, such as a
+    prisoner the quest places): the `personality` of their cast `persona`, the same keys as a place person's."""
+    return (cast.get("persona") or {}).get("personality") or None
+
+
+def quest_cast(code: str) -> list[dict]:
+    """A quest record's cast rows (newworld/story/quests/<line>/<code>.yaml)."""
+    import yaml
+    f = next(iter(sorted((ROOT / "newworld" / "story" / "quests").glob(f"*/{code.lower().rsplit('.', 1)[-1]}.yaml"))), None)
+    return (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("cast", []) if f else []
+
+
 def sheet_faults(p: dict) -> list[str]:
     s = p.get("personality")
     if not s:
@@ -320,8 +333,12 @@ def main() -> int:
             for p in people:
                 faults += sheet_faults(p)
             faults += spread_faults(people, pl) + tie_faults(people, pl)
-        if not a.place:
+        if not a.place and not a.quest:
             faults += spread_faults(every, "all places")
+        if a.quest:     # the quest's cast: each a place person with a sheet, or a quest-only person whose persona has one
+            for c in quest_cast(a.quest):
+                if by_cast(c["id"]) is None:
+                    faults += sheet_faults({"id": c["id"], "personality": of_persona(c)})
     elif a.cmd == "lengths" and a.quest:
         for f in quest_files(a.quest):
             by: dict[str, list[int]] = {}

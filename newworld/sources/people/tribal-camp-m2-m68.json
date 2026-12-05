@@ -41,7 +41,14 @@
    "relations": [],
    "cast": "npc.mn04.jeeta-sakka",
    "age_band_why": "the household's levy",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "on day watch at the longhouse fire, the cage key on him; the Unbound's coin comes as long as the jars are guarded",
+    "attitude": "curt",
+    "cares": "his pay from the Unbound; the jars by the longhouse; keeping strangers away from the cage",
+    "register": "brisk",
+    "why": "the hired Naga who took the Unbound's coin first and carries the cage key"
+   }
   },
   {
    "id": "tribal-camp-m2-m68.WHQGHMGVDP17ZTPTTZZ24E01A1",

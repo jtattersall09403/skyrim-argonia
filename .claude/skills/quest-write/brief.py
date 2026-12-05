@@ -355,7 +355,7 @@ def main() -> int:
             L.append(f"- Backstory: {p['backstory']}")
         if p.get("invented"):
             L.append(f"- Invented, for 2.4 to write back to the registry: {', '.join(p['invented'])}")
-        L += ["", *personality.brief_section(personality.by_cast(c["id"]))]
+        L += ["", *personality.brief_section(personality.by_cast(c["id"]) or personality.of_persona(c))]
         L += ["## Voice", f"- {p['race']}: {voice_row(p['race'] or '')} (dialogue-write/voices.md)"]
         if v:
             L += [f"- Stance voice: chatter {v.get('chatter')}; contraction rate {v.get('contraction_rate')}; "

@@ -73,7 +73,8 @@ fact, the quest writer adds it to the record, and the brief is rebuilt.
 ## 2. Speaker and listener
 
 **Who a person is.** Morrowind's people differ the way people do, not by devices. Every person of a place has a
-sheet in the place's people source (`personality`, read through `tools/argonia_world/personality.py`), and the brief
+sheet in the place's people source (`personality`, read through `tools/argonia_world/personality.py`); a person only a
+quest places has it as their cast `persona`'s `personality`, the same keys (`personality check --quest <code>`). The brief
 prints it:
 
 - **situation:** what is going on with them here and now, true of the place, their trade, household and the quests'
