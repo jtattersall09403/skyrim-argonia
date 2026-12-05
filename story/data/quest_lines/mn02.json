@@ -72,7 +72,7 @@
      "Argonian eggs are laid in the pool among a Hist's roots. Through those roots the Hist keeps them warm and alive.",
      "If the bond between a tree and its eggs is cut, the young die in the shell.",
      "A village whose Hist dies has no future. Nothing in its pools will hatch again.",
-     "This pool is cooling. Every morning I turn the eggs. These days I turn them a second time before dark."
+     "The pool at our Hist's foot has lost much of its heat. Every morning I turn the eggs. These days I turn them a second time before dark."
     ],
     "facts": [
      "fact.mn02.loses"
@@ -138,7 +138,7 @@
     "variant": "main",
     "prompt": "What are you waiting for?",
     "lines": [
-     "I am waiting on Sithis' beard, a moss that warms the sap of my egg-pool. The pool is cooling.",
+     "Sithis' beard is what I am waiting for. It is a moss that warms the sap of my egg-pool. The water there grows colder each day.",
      "Vosh-Leera asked for it, so the moss goes to her first. She is our root-herald, and she speaks for the tree to outsiders.",
      "Reed-Sill Weir is a short walk west down the road, where the road meets the creek. It is the first camp east of Ashgate Landing.",
      "The moss hangs on the woven fences of the weir, over the water. Young crocodiles lie below the weir, so go armed."
@@ -154,8 +154,8 @@
     "variant": "main",
     "prompt": "Dralin Uveran said you would have work for me.",
     "lines": [
-     "I am Vosh-Leera, root-herald of Jal-Veesa. I speak for our elders to anyone from outside, and it was I who had your name struck from Dralin's roll. You will hear of work once you have helped Weeltul.",
-     "Weeltul, our tree-minder, tends the Hist, the sacred tree of this town. She needs Sithis' beard. It is a moss that hangs on the woven fences of Reed-Sill Weir, over the water.",
+     "It was I who had your name struck from Dralin's roll. I am Vosh-Leera, root-herald of Jal-Veesa, the one who speaks for our elders to anyone from outside.",
+     "You will hear of work once you have helped Weeltul, our tree-minder, who tends the Hist, the sacred tree of this town. She needs Sithis' beard, a moss that hangs on the woven fences of Reed-Sill Weir, over the water.",
      "The weir is a short way back west down the road, where the road meets the creek. Young crocodiles swim below its fences, close to the moss. Go armed, or go carefully.",
      "Pick some of the moss and bring it back here to Jal-Veesa. Then we will talk about work."
     ],
@@ -170,8 +170,8 @@
     "variant": "main",
     "prompt": "I brought the Sithis' beard, as you asked.",
     "lines": [
-     "So you have the moss. I am Vosh-Leera, the root-herald here, and it was my word that had your name struck from Dralin's roll. A root-herald speaks for a town's elders and its tree to outsiders.",
-     "The young crocodiles below the weir do not make that moss easy to pick. But it is not for me.",
+     "The young crocodiles below the weir do not make that moss easy to pick. I am Vosh-Leera, the root-herald here, and it was my word that had your name struck from Dralin's roll.",
+     "A root-herald speaks for a town's elders and its tree to outsiders. But the moss is not for me.",
      "Our Hist, the tall grey tree on its mound in the middle of the town, is sick. Weeltul, our tree-minder, needs the moss to warm the egg-pool at its foot.",
      "I give work only to those who help our tree-minder first. So take the moss to her at the Hist, and let her show you the tree. Then come back here to hear what you were freed for."
     ],
@@ -291,7 +291,7 @@
      "In Jel, our own tongue, Toh-Reel-Ka means 'Secret Warriors'. Toh is secret, as in xal-toh, a sacred secret. Reel-ka is warrior.",
      "The Xeech-Leel made them in the Void Nights, when the moons vanished and people feared their trees were turning again.",
      "They watch the trees and anyone who seeks their power. They answer only to the council at Helstrom. They wear no mark.",
-     "Their handlers work under plain covers. People like me pass on what we hear, without asking what they do with it. Do not name them aloud where others can hear."
+     "Their handlers work in the cities under plain covers. People like me pass on what we hear, without asking what they do with it. Do not name them aloud where others can hear."
     ],
     "facts": [
      "fact.mn02.order"
@@ -308,7 +308,7 @@
     "lines": [
      "Xeech-Leel means the People of the New Beginning. Xeech is the planting month. Leel is people.",
      "They took the province after Umbriel by being everything the An-Xileel were not. Their first promise is that no faction may speak alone with a tree.",
-     "Their council sits at Helstrom. Their Archwardens man the old forts and patrol the roads. Inland, we run our own affairs.",
+     "Their council sits at Helstrom, and they swore to govern in the open. Their Archwardens man the old forts, patrol the roads and collect the tolls. Inland, we run our own affairs.",
      "Most call them 'the Wardens', or 'the New Beginning'."
     ],
     "facts": []
