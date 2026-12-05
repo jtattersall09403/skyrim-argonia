@@ -955,7 +955,10 @@ class Compiler:
     def _name(self, o: dict, r) -> None:
         q = self.w.query
         key = r["form_key"] or r["base"]
-        own = r.get("name") or (self.things.get(o["id"]) or {}).get("name") or self._thing_name(o["id"])
+        # a place's own thing is named as the place names it: the place owns it, so a renaming there never fails a read-back
+        placed = (place_ref_name(r["place"], r["form_key"])
+                  if r["place"] and str(r["form_key"] or "").endswith(NW_PLACES_PLUGIN) else None)
+        own = placed or r.get("name") or (self.things.get(o["id"]) or {}).get("name") or self._thing_name(o["id"])
         got = [{"n": own}] if own else None
         if o["kind"] == "person" and not got:
             got = (q("SELECT name AS n FROM npc WHERE id = ?", o["id"])
@@ -1138,6 +1141,22 @@ def place_key(key: str, places: Path = NW_PLACES) -> str | None:
     from tools.places import formids     # every part of the place's form ids (formids.json, formids.1.json, ...)
     got = formids.read(places / place).get(local)
     return None if got is None else f"{got:06X}:{NW_PLACES_PLUGIN}"
+
+
+def place_ref_name(place: str, form_key: str, places: Path = NW_PLACES) -> str | None:
+    """The name a drafted place gives its own ref (its row's `name` in spaces/<space>/refs.jsonl), or None."""
+    from tools.places import formids
+    if not (places / place).is_dir():
+        return None
+    ids = formids.read(places / place)
+    local = int(form_key.split(":", 1)[0], 16)
+    rid = next((k[4:] for k, v in ids.items() if k.startswith("ref:") and v == local), None)
+    for f in sorted((places / place / "spaces").glob("*/refs.jsonl")) if rid else []:
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            row = json.loads(ln) if ln.strip() else {}
+            if row.get("id") == rid:
+                return row.get("name") or None
+    return None
 
 
 def place_ref_at(place: str, form_key: str, places: Path = NW_PLACES) -> dict | None:
