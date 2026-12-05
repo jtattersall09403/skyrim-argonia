@@ -124,7 +124,7 @@ STATIONS = [
     {"id": "pg05", "post": 11, "title": "The hall: a chest, a thing, a book, a recipe and a room of your own",
      "why": "the same blocks in an interior cell, where the builder lays aliases and markers in another cell",
      "covers": ["trigger.line:topic:person@inside", "trigger.use:container@inside", "trigger.take:container@inside",
-                "trigger.use:read:book@inside", "result.give_ownership:container@inside", "result.own_room",
+                "trigger.use:read:book@inside", "result.give_ownership:container@inside", "result.give_ownership:thing@inside", "result.own_room",
                 "result.open_recipe", "objective.marker:book",
                 "trigger.line:topic:person@inside > trigger.line:topic:person@inside",
                 "trigger.line:topic:person@inside > trigger.take:container@outside",
@@ -686,10 +686,11 @@ def _pg05(st):
     c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, True, dx=120, owner=k)
     item = ITEMS["garlic"]
     t = f.ref(f"thing.{f.sid}.garlic", "thing", "item", item, container=c)
-    b = f.ref(f"thing.{f.sid}.book", "thing", "item", ITEMS["note"], True, dx=-120,
+    b = f.ref(f"thing.{f.sid}.book", "thing", "item", ITEMS["note"], True, dx=-120, owner=k,
               text="Station 5: you read the notes.")
     f.stage(0, "", shown=False)
-    f.stage(10, "The keeper in the hall gave me her chest; the garlic in it is mine.", [{"do": "give_ownership", "ref": c}])
+    f.stage(10, "The keeper in the hall gave me her chest and her notes; the garlic in the chest is mine.",
+            [{"do": "give_ownership", "ref": c}, {"do": "give_ownership", "ref": b}])
     f.stage(20, "I opened the hall keeper's chest.", [_held(item, 30)])
     f.stage(30, "I have the garlic. The keeper left notes on the table.")
     f.stage(40, "I read the notes. The hall is mine to sleep in, and I can cook proving stew.",

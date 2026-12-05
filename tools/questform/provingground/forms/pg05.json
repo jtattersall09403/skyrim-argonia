@@ -30,9 +30,13 @@
     {
      "do": "give_ownership",
      "ref": "thing.pg05.chest"
+    },
+    {
+     "do": "give_ownership",
+     "ref": "thing.pg05.book"
     }
    ],
-   "journal": "The keeper in the hall gave me her chest; the garlic in it is mine."
+   "journal": "The keeper in the hall gave me her chest and her notes; the garlic in the chest is mine."
   },
   {
    "number": 20,
@@ -208,6 +212,7 @@
     "z": 5948.0,
     "rz": 0.0
    },
+   "owner": "person.pg05.keeper",
    "text": "Station 5: you read the notes."
   }
  ],
