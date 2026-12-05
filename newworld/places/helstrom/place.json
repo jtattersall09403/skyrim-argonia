@@ -1648,13 +1648,13 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -86212.6,
-     60581.83
+     -86212.56,
+     60581.03
     ],
     "rot_z": 1.52399,
     "scale": 1.0,
     "on": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
-    "dz": -101.27,
+    "dz": -111.97,
     "name": "The Smokehouse",
     "tier": "AGENT_INVENTED",
     "room": {
@@ -4513,7 +4513,8 @@
   "agent-20261205T203154",
   "agent-20261205T211237",
   "agent-20261205T212751",
-  "agent-20261205T212850"
+  "agent-20261205T212850",
+  "agent-20261205T213511"
  ],
  "wholesale": {
   "offset": 180.0,

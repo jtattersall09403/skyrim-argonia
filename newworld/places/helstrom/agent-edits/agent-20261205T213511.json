@@ -1,0 +1,98 @@
+{
+ "save_id": "agent-20261205T213511",
+ "place_id": "helstrom",
+ "name": "helstrom: the lookout on its ground; the last hut door's sill seated (3X8B4T)",
+ "at": "2026-12-05T21:35:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.99QZN4EEVST75HMD6JRZ3X8B4T",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86212.6,
+     60581.83,
+     28.848
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.52399
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
+     "dz": -101.27
+    }
+   },
+   "after": {
+    "pos": [
+     -86212.56,
+     60581.03,
+     18.148
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.52399
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
+     "dz": -111.97
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T21:35:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK150PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65667.0,
+     73402.0,
+     132.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65667.0,
+     73402.0,
+     112.175
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T21:35:11Z"
+  }
+ ]
+}
