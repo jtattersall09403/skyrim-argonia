@@ -1,0 +1,76 @@
+{
+ "save_id": "agent-20261205T122455",
+ "place_id": "helstrom",
+ "name": "Tally Room: the paper lantern standing by the table swapped for a lit wooden candle bowl on the table",
+ "at": "2026-12-05T12:24:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK822PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK822PLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     19000.0,
+     2420.0,
+     -124.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Tally Room's one lamp, on the tally table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T12:24:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYCANDLE",
+    "base": "Journey to Baan Malur.esp:2E4CB5",
+    "kind": "clutter",
+    "pos": [
+     19000.0,
+     2440.0,
+     -111.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.XANTALLYTABLE",
+     "dz": 0.0
+    },
+    "why": "the Tally Room's light at the table where the tallies are read: a lit wooden candle bowl under the room's light (LOOK822PLACEL)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T12:24:55Z"
+  }
+ ]
+}

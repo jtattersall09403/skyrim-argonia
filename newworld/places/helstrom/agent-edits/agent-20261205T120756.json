@@ -1,0 +1,202 @@
+{
+ "save_id": "agent-20261205T120756",
+ "place_id": "helstrom",
+ "name": "Six hand-added mud-dome doors given the source's door frame (MudHutDoorway02B) at Alten Meerhleel's offset from its door: the council house's back and front, Kuzuul-Se's house, the two house copies, the causeway watch; judged square on and from the street (lead, Jal-Veesa's walk lesson)",
+ "at": "2026-12-05T12:07:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FRAME2SF3W82D",
+    "base": "King of the Murkmire.esp:0CE602",
+    "kind": "static",
+    "pos": [
+     -65032.29,
+     54246.89,
+     232.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.433
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door's frame (MudHutDoorway02B) at the source's offset from its door (helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK): a door carried without its frame stands proud of the wall with a gap round it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T12:07:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FRAMEPJAB81V6",
+    "base": "King of the Murkmire.esp:0CE602",
+    "kind": "static",
+    "pos": [
+     -63702.0,
+     54280.39,
+     232.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65085
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door's frame (MudHutDoorway02B) at the source's offset from its door (helstrom.PJAB81V6GANARBBQNZ6H23Y39G): a door carried without its frame stands proud of the wall with a gap round it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-05T12:07:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FRAME9TYZ8CS8",
+    "base": "King of the Murkmire.esp:0CE602",
+    "kind": "static",
+    "pos": [
+     -79105.1,
+     73774.62,
+     184.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6068
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door's frame (MudHutDoorway02B) at the source's offset from its door (helstrom.9TYZ8CS88C0JHGPEF4SJDRJJCS): a door carried without its frame stands proud of the wall with a gap round it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-05T12:07:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FRAMEKRFMGHRB",
+    "base": "King of the Murkmire.esp:0CE602",
+    "kind": "static",
+    "pos": [
+     -74997.0,
+     68988.13,
+     299.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72361
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door's frame (MudHutDoorway02B) at the source's offset from its door (helstrom.KRFMGHRBE44WZEW2AACHM18WXD): a door carried without its frame stands proud of the wall with a gap round it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-05T12:07:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FRAMETJD70AZ0",
+    "base": "King of the Murkmire.esp:0CE602",
+    "kind": "static",
+    "pos": [
+     -79819.98,
+     70212.14,
+     266.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.3236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door's frame (MudHutDoorway02B) at the source's offset from its door (helstrom.TJD70AZ04VHV29TM3BQ4MV1QST): a door carried without its frame stands proud of the wall with a gap round it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-05T12:07:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FRAMERPOUTCAU",
+    "base": "King of the Murkmire.esp:0CE602",
+    "kind": "static",
+    "pos": [
+     -66685.17,
+     73915.55,
+     189.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08882
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door's frame (MudHutDoorway02B) at the source's offset from its door (helstrom.RPOUTCAUSEWAYWATCH): a door carried without its frame stands proud of the wall with a gap round it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-05T12:07:56Z"
+  }
+ ]
+}

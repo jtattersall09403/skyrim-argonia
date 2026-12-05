@@ -1,0 +1,98 @@
+{
+ "save_id": "agent-20261205T122511",
+ "place_id": "helstrom",
+ "name": "Tally Room: the candle bowl and the ledger seated on the table",
+ "at": "2026-12-05T12:25:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYCANDLE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     19000.0,
+     2440.0,
+     -111.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.XANTALLYTABLE",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     19000.0,
+     2440.0,
+     -112.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.XANTALLYTABLE",
+     "dz": -1.93
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T12:25:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYLEDGER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18955.0,
+     2515.0,
+     -111.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18955.0,
+     2515.0,
+     -113.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-05T12:25:11Z"
+  }
+ ]
+}

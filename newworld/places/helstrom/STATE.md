@@ -14,14 +14,18 @@
 - Owner's additions (p192-p198): bowl shrine, Owing paid to Raxeela-Hut, records shelf, built; the first-entry
   hearing owed to the scenes tool; no lizard fits; Tally chest A and Nesh-Deeka's spare mat await MN05's give_ownership.
 - Quest lane: door.mn.tally-room rows, markers XANTALLYNESH and XANTALLYOFFICER, promise rows p102, p103, p161-p174.
+- Door frames: the six hand-added mud-dome doors (council house front and back, Kuzuul-Se's house, two house copies,
+  the causeway watch) have the source's frame MudHutDoorway02B at its offset, each named its entrance's carrier.
+- Inspector (stills 0003-0008): fixed the Tally Room officer's mark (stood in the back desk; quest spot moved with
+  it), the ledger on the table, the paper lantern on the floor (now a lit candle bowl), Meeja-Tsoi's mark off the
+  table. Left: elders drawn in their benches (they sit in game); banners, textures and the mirrored hall are the
+  source's; the offering bowls stand empty.
 - Tools: named inner doors and hand-locked doors' keys (stock plan, Stock.cs, records reads DOOR); a second shrine's
-  editor ids; each with tests.
+  editor ids; look --hour; look op refuses an unknown op kind; each with tests.
 ## Checks
-- Fast draft check PASS; promises PASS; talk_check 0. Full draft check (build) rerun after the door, overlap, courier
-  and trader fixes.
+- Full draft check PASS (before the frames); promises PASS; talk_check 0. Fast check after the frames: see last run.
 ## Next
-- Full draft check green; stills at 10, 13 and 17 with people; a no-brief inspector reads them; land.
-- The three talk files' directions to Nesh-Deeka are rewritten by the talk step at the owner's finalise.
+- Land. The three talk files' directions to Nesh-Deeka are rewritten by the talk step at the owner's finalise.
 ## Decisions
 - The hall's fire is a pair off the axis, as a seat of power is seen from the door and the speaker's mat.
 - A sign is judged as a walker meets it: view first, place second, size last (Skyrim's own scale).
