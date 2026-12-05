@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261205T144521",
+ "place_id": "jal-veesa",
+ "name": "F025: the market apron's basket and crate on the porch boards",
+ "at": "2026-12-05T14:45:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK143PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84320.0,
+     168716.0,
+     350.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84289.4,
+     168727.8,
+     399.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 49.5
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T14:45:21Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK144PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84405.0,
+     168930.0,
+     370.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84375.9,
+     168941.0,
+     399.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 29.4
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T14:45:21Z"
+  }
+ ]
+}

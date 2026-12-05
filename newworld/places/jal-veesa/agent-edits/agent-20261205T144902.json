@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261205T144902",
+ "place_id": "jal-veesa",
+ "name": "F025: the market apron's crate fully on the porch",
+ "at": "2026-12-05T14:49:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK144PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84375.9,
+     168941.0,
+     399.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 29.4
+    }
+   },
+   "after": {
+    "pos": [
+     -84352.9,
+     168950.0,
+     399.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 29.4
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T14:49:02Z"
+  }
+ ]
+}

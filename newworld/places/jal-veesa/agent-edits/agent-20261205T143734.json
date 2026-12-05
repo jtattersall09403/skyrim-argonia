@@ -1,0 +1,237 @@
+{
+ "save_id": "agent-20261205T143734",
+ "place_id": "jal-veesa",
+ "name": "F025: the market house moved whole 110 east, off its smoker yard, now that it stands at the source's 1.3 scale",
+ "at": "2026-12-05T14:37:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84168.0,
+     169036.0,
+     306.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "ground",
+     "dz": -38.0,
+     "foot": [
+      -324.4,
+      -238.4,
+      330.4,
+      240.6
+     ]
+    }
+   },
+   "after": {
+    "pos": [
+     -84127.0,
+     168934.0,
+     306.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "ground",
+     "dz": -38.0,
+     "foot": [
+      -324.4,
+      -238.4,
+      330.4,
+      240.6
+     ]
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T14:37:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84416.1,
+     169044.8,
+     594.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89922
+    ],
+    "scale": 0.41,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84375.1,
+     168942.8,
+     594.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89922
+    ],
+    "scale": 0.41,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T14:37:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84408.4,
+     169047.9,
+     595.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84367.4,
+     168945.9,
+     595.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T14:37:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETTIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84409.0,
+     169026.8,
+     603.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84368.0,
+     168924.8,
+     603.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T14:37:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETTIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84423.5,
+     169062.6,
+     603.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84382.5,
+     168960.6,
+     603.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-05T14:37:34Z"
+  }
+ ]
+}

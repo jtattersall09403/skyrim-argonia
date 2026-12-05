@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261205T150100",
+ "place_id": "jal-veesa",
+ "name": "F025: the market apron's bench and basket by the porch's west corner, off the lane",
+ "at": "2026-12-05T15:01:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK145PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84393.0,
+     168578.0,
+     344.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18508
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84536.0,
+     169092.0,
+     344.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18508
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T15:01:00Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK146PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84569.0,
+     169014.0,
+     361.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84610.0,
+     169062.0,
+     361.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T15:01:00Z"
+  }
+ ]
+}

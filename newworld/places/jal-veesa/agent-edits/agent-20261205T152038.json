@@ -1,0 +1,200 @@
+{
+ "save_id": "agent-20261205T152038",
+ "place_id": "jal-veesa",
+ "name": "F025: the dockmaster's house sunk 22 so its floor stands where it stood at 1.0 (its porch joined the ground there); the house keeps the source's 1.3",
+ "at": "2026-12-05T15:20:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85468.0,
+     168936.0,
+     359.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.727
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "ground",
+     "dz": 23.9,
+     "foot": [
+      -339.1,
+      -369.2,
+      345.4,
+      361.0
+     ]
+    }
+   },
+   "after": {
+    "pos": [
+     -85468.0,
+     168936.0,
+     337.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.727
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "ground",
+     "dz": 1.9,
+     "foot": [
+      -339.1,
+      -369.2,
+      345.4,
+      361.0
+     ]
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T15:20:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.MFSTZXD2ETFP05RGHR25KX19F5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85324.3,
+     169080.4,
+     454.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.8686
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
+     "dz": 94.3
+    }
+   },
+   "after": {
+    "pos": [
+     -85324.3,
+     169080.4,
+     432.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.8686
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
+     "dz": 72.3
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T15:20:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK139PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85291.2,
+     169102.3,
+     533.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.86852
+    ],
+    "scale": 0.95,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
+     "dz": 174.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85291.2,
+     169102.3,
+     511.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.86852
+    ],
+    "scale": 0.95,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
+     "dz": 152.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T15:20:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.4AG1NBWX7FDHGBNKNKZCB3M7TR",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85531.2,
+     168865.0,
+     656.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.727
+    ],
+    "scale": 1.05,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
+     "dz": 296.6
+    }
+   },
+   "after": {
+    "pos": [
+     -85531.2,
+     168865.0,
+     634.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.727
+    ],
+    "scale": 1.05,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
+     "dz": 274.6
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T15:20:38Z"
+  }
+ ]
+}

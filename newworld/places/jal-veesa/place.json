@@ -32,22 +32,22 @@
     "base": "King of the Murkmire.esp:15731E",
     "kind": "building",
     "pos": [
-     -84168.0,
-     169036.0
+     -84127.0,
+     168934.0
     ],
     "rot_z": 1.1854,
     "tier": "AGENT_INVENTED",
     "why": "the jetty market's house (place record: trader-general 'at the jetty market'): Alten Meerhleel's market house (MurkmireHouse01) on the stream bank south of the town, where the town's road comes down to the water",
     "key": "0",
-    "scale": 1.0,
+    "scale": 1.3,
     "dz": -38.0
    },
    {
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -84354.6,
-     168949.9
+     -84313.6,
+     168847.9
     ],
     "rot_z": 1.1854,
     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
@@ -158,7 +158,7 @@
     "tier": "AGENT_INVENTED",
     "why": "the levy's bunkhouse (the town's two wardens of the levy sleep here: place record dangers 'its own wardens patrol'): Alten Meerhleel's bunkhouse (MurkmireHouse04)",
     "key": "8",
-    "scale": 1.0,
+    "scale": 1.3,
     "dz": -61.9
    },
    {
@@ -174,7 +174,7 @@
     "tier": "AGENT_INVENTED",
     "why": "the bunkhouse's lean-to (MurkmireHouse01Shorter), at Alten Meerhleel's offset",
     "key": "9",
-    "scale": 1.0
+    "scale": 1.3
    },
    {
     "base": "King of the Murkmire.esp:093D0D",
@@ -210,9 +210,9 @@
     "rot_z": 0.727,
     "tier": "AGENT_INVENTED",
     "why": "a fisher household's house above the jetty: Alten Meerhleel's dockmaster's house (MurkmireHouse03)",
-    "dz": 23.9,
+    "dz": 1.9,
     "key": "11",
-    "scale": 1.0
+    "scale": 1.3
    },
    {
     "base": "King of the Murkmire.esp:157397",
@@ -223,11 +223,11 @@
     ],
     "rot_z": 0.727,
     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
-    "dz": 296.6,
+    "dz": 274.6,
     "tier": "AGENT_INVENTED",
     "why": "the house's upper storey (MurkmireHouse01Shorter), at Alten Meerhleel's offset",
     "key": "12",
-    "scale": 1.0
+    "scale": 1.05
    },
    {
     "base": "King of the Murkmire.esp:093D0D",
@@ -238,7 +238,7 @@
     ],
     "rot_z": 3.8686,
     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
-    "dz": 94.3,
+    "dz": 72.3,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.altenmeerhleellocation/AltenDockmasterHouse",
@@ -2223,7 +2223,20 @@
   "agent-20261205T111122",
   "agent-20261205T111504",
   "agent-20261205T113343",
-  "agent-20261205T125333"
+  "agent-20261205T125333",
+  "agent-20261205T141832",
+  "agent-20261205T143312",
+  "agent-20261205T143734",
+  "agent-20261205T143747",
+  "agent-20261205T144020",
+  "agent-20261205T144521",
+  "agent-20261205T144902",
+  "agent-20261205T145208",
+  "agent-20261205T145328",
+  "agent-20261205T150100",
+  "agent-20261205T152038",
+  "agent-20261205T152244",
+  "agent-20261205T152621"
  ],
  "wholesale": {
   "offset": 470.0,

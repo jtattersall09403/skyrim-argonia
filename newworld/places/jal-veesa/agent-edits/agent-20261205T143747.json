@@ -1,0 +1,100 @@
+{
+ "save_id": "agent-20261205T143747",
+ "place_id": "jal-veesa",
+ "name": "F025: the market door and frame with their house",
+ "at": "2026-12-05T14:37:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84354.6,
+     168949.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    }
+   },
+   "after": {
+    "pos": [
+     -84313.6,
+     168847.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T14:37:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK130PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84395.0,
+     168945.9,
+     480.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18543
+    ],
+    "scale": 0.95,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 174.3
+    }
+   },
+   "after": {
+    "pos": [
+     -84354.0,
+     168843.9,
+     480.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18543
+    ],
+    "scale": 0.95,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 174.3
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T14:37:47Z"
+  }
+ ]
+}

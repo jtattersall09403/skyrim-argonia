@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261205T143312",
+ "place_id": "jal-veesa",
+ "name": "F025: the lantern post beside the dockmaster's house set off its grown wall, with its light",
+ "at": "2026-12-05T14:33:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK094PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85816.0,
+     168996.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85980.0,
+     169142.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T14:33:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK101PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85816.0,
+     168996.0,
+     582.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85980.0,
+     169142.0,
+     582.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T14:33:12Z"
+  }
+ ]
+}

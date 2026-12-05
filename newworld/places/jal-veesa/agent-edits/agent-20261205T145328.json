@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261205T145328",
+ "place_id": "jal-veesa",
+ "name": "F025: the market door's apron: a bench and a basket on the sand before its porch",
+ "at": "2026-12-05T14:53:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK145PLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     -84393.0,
+     168578.0,
+     344.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18508
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the jetty market's apron: a rustic bench on the sand before the porch, where buyers wait",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T14:53:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK146PLACE",
+    "base": "King of the Murkmire.esp:0FCD74",
+    "kind": "container",
+    "pos": [
+     -84569.0,
+     169014.0,
+     361.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the jetty market's apron: an empty reed basket set down on the sand before the porch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T14:53:28Z"
+  }
+ ]
+}

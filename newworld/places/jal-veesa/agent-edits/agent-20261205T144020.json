@@ -1,0 +1,117 @@
+{
+ "save_id": "agent-20261205T144020",
+ "place_id": "jal-veesa",
+ "name": "F025: the market door's apron dressed (fish basket, crate); the lantern post seated on its ground",
+ "at": "2026-12-05T14:40:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK143PLACE",
+    "base": "King of the Murkmire.esp:08EADB",
+    "kind": "container",
+    "pos": [
+     -84320.0,
+     168716.0,
+     350.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the jetty market's apron: a basket of the dried fish it sells on the porch beside its door (the house moved off its smoker yard)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T14:40:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK144PLACE",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -84405.0,
+     168930.0,
+     370.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the jetty market's apron: a weathered crate of its goods on the porch beside its door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T14:40:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK094PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85980.0,
+     169142.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85980.0,
+     169142.0,
+     355.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 3.4
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T14:40:20Z"
+  }
+ ]
+}

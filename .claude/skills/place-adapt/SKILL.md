@@ -121,7 +121,17 @@ additions, dressing and people's spots; `look <place> versus <other>` at hand-ov
 
 A building the record or a story needs (with its rooms) comes whole from one other source that has it, laid as that
 source lays it: a `draft.add` row per piece, the body first and each piece set on it with `on` and `dz` at the
-source's offsets and turn, the door carrying its `room` (`place-rooms`).
+source's offsets and turn, the door carrying its `room` (`place-rooms`). Every piece keeps the source's own `scale`
+(a row with no `scale` is laid at 1.0): the source's offsets were measured on its scaled pieces, so a house laid at
+1.0 under a door at the offsets of a 1.3 house leaves the door above the eave and proud of the wall. Read the
+source's scale off its refs for each piece, body, storeys, lean-tos, door and frame alike.
+
+**Its door fits its opening, measured against a person.** The door stands in the body's own door opening: its sill
+on the floor or porch it is entered from (no step), its head under the opening's lintel and the eave, its width
+within the opening, its face on the wall plane, all read from the body's triangles at its scale, and the opening
+taller than a person (about 128 units) with room over the head, as Bethesda's 176-unit house doors are. Judge it in
+the studio at eye height square on, at 45 degrees and from the side (`look at <door> --stand <x,y> --eye --figure
+<sill x,y,z>` stands the 1.8 m figure in the doorway).
 
 **Site it by whether it can be walked to**, beside the place and joined to it: its door faces the place, the ground
 from its arrival to the nearest walk is no steeper than a walk (a ramp graded with `look land` where a short rise
