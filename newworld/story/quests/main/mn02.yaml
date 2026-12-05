@@ -58,7 +58,7 @@ recordStatus: design
 foundation: 'Built from main-plot.md §5 quest 2 and §2. Starts as MN01 ends, with the player freed and sent to Vosh-Leera.
   The player picks Sithis'' beard at Reed-Sill Weir, past or through two young crocodiles (fight, shoot from the log
   walk, or sneak), and brings it to Vosh-Leera, who greets them and sends them on with it to Weeltul, Jal-Veesa''s
-  tree-minder, at the Hist pool (owner, 2026-11-18: one place at a time; Vosh-Leera is the early handler). Out of
+  tree-minder, at the Hist (owner, 2026-11-18: one place at a time; Vosh-Leera is the early handler). Out of
   order: a player who takes the moss straight to Weeltul skips ahead cleanly (Vosh-Leera greets them at the report); a
   player who goes to Vosh-Leera without the moss is greeted and sent back for it; Weeltul''s topics open only once the
   player holds the moss in Jal-Veesa. She shows the sick tree (dry dark
@@ -79,26 +79,26 @@ recordSources:
   - story/lore/topics/umbriel.md (lines 26-36)
   - story/lore/extrapolation/argonia-4e201-state.md §1, §2.5
   - story/design/retired-names.json
-centrepiece: GATHER
+centrepiece: COMBAT
 actionPlan:
 - skill: One-Handed
-  use: fight-creature
+  use: fight
   reason: two young crocodiles lie under the weir where the moss hangs
 - skill: Archery
-  use: shoot-from-cover
+  use: snipe
   reason: the log walk on top of the weir looks down on the crocodiles
 - skill: Destruction
-  use: fight-creature
+  use: fight
   reason: a mage burns them from the log walk
 - skill: Sneak
-  use: slip-past
+  use: sneak-past
   reason: the moss can be picked from the weir's bank end out of the crocodiles' sight
 truth:
 - id: t1
   when: this season
   who:
   - npc.mn.jal-veesa-minder
-  where: Jal-Veesa's Hist pool
+  where: Jal-Veesa's Hist
   what: Jal-Veesa's Hist fell sick. Its bark dried and darkened, its scar closed and gives no sap, and its egg-pool has
     cooled. Weeltul cannot find a cause. Sithis' beard, laid in the pool as a poultice, warms the sap for a while.
 - id: t2
@@ -146,8 +146,7 @@ cast:
     role: tree-minder of Jal-Veesa
     home: jal-veesa
     voice: tired
-    exact: null
-    tender with the tree: null
+    manner: exact, and tender with the tree
   wants: her tree to live
   fears: the egg-pool going cold for good
   knowledge:
@@ -161,8 +160,7 @@ cast:
     role: root-herald of Jal-Veesa
     home: jal-veesa
     voice: measured
-    courteous: null
-    careful of what she does not ask: null
+    manner: courteous, and careful of what she does not ask
   wants: the trees healed and her town left alone (main-plot §4)
   fears: her town learning what she passes on
   knowledge:
@@ -266,7 +264,7 @@ placements:
   anchor:
     place: jal-veesa
     rule: navmesh
-    need: on the mud bank at the edge of the Hist pool in the middle of the town, beside the sick tree (the tall grey tree
+    need: on the mound in the middle of the town, beside the sick tree (the tall grey tree
       with dry, dark bark and dead roots round it), at the tree-minder's seat by the sap tap; she works there from 8 to 20, eating at home at noon
   enabled: true
 - ref: npc.mn.vosh-leera
@@ -291,7 +289,7 @@ placements:
   anchor:
     place: jal-veesa
     rule: surface
-    need: one of the town's stilt houses on the ring of mud banks round the Hist, its door showing "Vosh-Leera's House";
+    need: the elders' hut, a short way east of the Hist, its door showing "Vosh-Leera's House";
       a house with a table and a bed inside
   enabled: true
   placeName: Vosh-Leera's House
@@ -305,7 +303,7 @@ placements:
   anchor:
     place: jal-veesa
     rule: surface
-    need: the tall grey tree in the pool at the middle of the town, its bark darkened by the recolour tool and dead roots
+    need: the tall grey tree on its mound at the middle of the town, its sap pool at its foot, its bark darkened by the recolour tool and dead roots
       set round it
   enabled: true
 conclusions:
@@ -342,6 +340,12 @@ clues:
   supports:
   - c1
 shapeData:
+  source: unknown to anyone in MN02; the cause is found in MN03
+  spread: trees along the river fall sick one at a time (Vosh-Leera)
+  sign: dry dark bark, a closed scar, a cooling egg-pool, dead roots round the tree
+  firstIllLastWell: Jal-Veesa's tree is the first the player sees sick; none is yet seen well again
+  misdiagnosis: none offered; Weeltul and every minder on the river say they do not know the cause
+  stakes: if the tree dies no egg in its pools hatches again and the town empties in a generation
   contaminant: unknown; the sick tree's scar is closed and its pool cooling (the cause is found in MN03)
   carrier: unknown
   cure: none yet; Sithis' beard only warms the pool
@@ -349,6 +353,14 @@ shapeData:
   predator: two young crocodiles below Reed-Sill Weir
   lair: the shallows under the weir where the offal goes in
   hunt: fight them, shoot them from the log walk or keep out of sight while picking the moss
+  habit: they lie in the shallows and on the mud below the weir where the wardens throw the offal, and go for anyone
+    who comes down to the water in their sight
+  whyUnsolved: the wardens keep off the slick log walk since the crocodiles took the weir, and nobody has gone down
+    to kill them
+  twist: none; they are young crocodiles fed fat on the offal
+  clueChoices: the rumour and the journal say they lie below the weir and that the bank side is out of their reach
+  nonCombat: pick the moss from the bank end of the log walk while they face the offal stones
+  weakSample: none; two young crocodiles of level 3 and two mudcrabs, beatable by a new character
 stages:
 - id: 10
   place: outpost-m11-m63
@@ -399,20 +411,20 @@ stages:
   - id: fight
     actions:
     - skill: One-Handed
-      use: fight-creature
+      use: fight
       target: the young crocodiles
     - skill: Destruction
-      use: fight-creature
+      use: fight
       target: the young crocodiles
   - id: shoot
     actions:
     - skill: Archery
-      use: shoot-from-cover
+      use: snipe
       target: the young crocodiles from the log walk
   - id: sneak
     actions:
     - skill: Sneak
-      use: slip-past
+      use: sneak-past
       target: the moss behind the crocodiles
       note: "If the player is caught in their sight, the crocodiles attack, and it becomes a fight; the moss can still be picked once
         they are dead or left behind."
@@ -441,15 +453,6 @@ stages:
       - hasItem:
         - thing.mn02.sithis-beard
         - 1
-  - to: 30
-    when:
-      all:
-      - topicHeardFrom:
-        - topic.mn02-give-moss
-        - npc.mn.jal-veesa-minder
-      - hasItem:
-        - thing.mn02.sithis-beard
-        - 1
   failForward:
   - to: 96
     when:
@@ -459,12 +462,12 @@ stages:
     when:
       not:
         npcAlive: npc.mn.vosh-leera
-  directions: Jal-Veesa is a short walk on east along the road from the weir. Vosh-Leera's House is one of the stilt
-    houses on the ring of mud banks round the town's Hist; its door bears her name.
+  directions: Jal-Veesa is a short walk on east along the road from the weir. Vosh-Leera's House is the elders' hut,
+    a short way east of the town's Hist; its door bears her name.
   information:
     going: I have the moss Vosh-Leera asked for; she will have work for me when I bring it.
     next: Bring the moss to Vosh-Leera's House in Jal-Veesa.
-    ways: One way, handing it to her. If I meet the tree-minder at the pool first, I may give it to her there.
+    ways: One way, handing it to her.
     carriers:
     - know: bring the moss to Vosh-Leera at her house
       by:
@@ -476,12 +479,12 @@ stages:
   place: jal-veesa
   journal: text.journal.mn02.25
   journalText: "Vosh-Leera greeted me in her house. She is the root-herald of Jal-Veesa, who speaks for the town's elders
-    and its tree to outsiders, and she had my name struck from the roll. The moss is not for her. The town's tree-minder, Weeltul, needs it for the sick Hist. Vosh-Leera asked me to take it to Weeltul at the Hist pool in the middle of the
-    town, the tall grey tree standing in the sap, and come back to her after."
+    and its tree to outsiders, and she had my name struck from the roll. The moss is not for her. The town's tree-minder, Weeltul, needs it for the sick Hist. Vosh-Leera asked me to take it to Weeltul at the Hist in the middle of the
+    town, the tall grey tree on its mound, and come back to her after."
   objectives:
   - id: give
     text: text.objective.mn02.give
-    objectiveText: Bring Sithis' beard to Weeltul at Jal-Veesa's Hist pool.
+    objectiveText: Bring Sithis' beard to Weeltul at Jal-Veesa's Hist.
     target: npc.mn.jal-veesa-minder
     completeWhen:
       questStage:
@@ -507,13 +510,13 @@ stages:
     when:
       not:
         npcAlive: npc.mn.vosh-leera
-  directions: The Hist is the tall grey tree standing in the pool at the middle of the town, ringed by stilt houses;
-    Weeltul tends it at the pool's edge.
+  directions: The Hist is the tall grey tree on its mound at the middle of the town, its sap pool at its foot;
+    Weeltul tends it at its foot.
   information:
     going: Vosh-Leera, root-herald of Jal-Veesa, freed me. She gives work only to one who helps the tree-minder first; the
       moss is for the town's sick Hist. A Hist is a great thinking tree; Jal-Veesa's stands on its mound in the middle
       of the town. Its pool is at its foot.
-    next: Bring the moss to Weeltul, the tree-minder, at the Hist pool, then go back to Vosh-Leera.
+    next: Bring the moss to Weeltul, the tree-minder, at the Hist, then go back to Vosh-Leera.
     ways: One way, handing it to her.
     carriers:
     - know: who Vosh-Leera is and why the moss goes to Weeltul
@@ -572,7 +575,7 @@ stages:
   learns:
   - fact.mn02.sick
   - fact.mn02.loses
-  directions: Vosh-Leera's House is one of the stilt houses on the ring of mud banks round the Hist; its door bears
+  directions: Vosh-Leera's House is the elders' hut, a short way east of the Hist; its door bears
     her name.
   information:
     going: Jal-Veesa's tree is sick (dry dark bark, a closed scar, a cooling egg-pool) for no known reason; if it dies the
@@ -674,12 +677,10 @@ stages:
       by:
       - journal
       - line:topic.mn02-join
-      - ask:topic.mn-toh-reel-ka
     - know: who rules and what Umbriel was
       by:
       - journal
       - line:topic.mn02-join
-      - ask:topic.mn-xeech-leel
       - ask:topic.mn-umbriel
     - know: a second task waits with her
       by:
@@ -796,9 +797,9 @@ topics:
   intent: "Vosh-Leera, in her house. Checks: hasItem [thing.mn02.sithis-beard, 1]. Tells: she greets the player: she is
     Vosh-Leera, root-herald of Jal-Veesa; a root-herald speaks for a town's elders and its tree to anyone from outside,
     so it was her order that struck the player's name from Dralin's roll. A little talk: she asks how they found the
-    weir, and says the town's Hist, the tall grey tree standing in the pool in the middle of the town, is sick this
+    weir, and says the town's Hist, the tall grey tree on its mound in the middle of the town, is sick this
     season. The moss is not for her: Weeltul, the tree-minder, needs it to warm the tree's egg-pool. She gives work only
-    to one who helps the tree-minder first, so take it to Weeltul at the Hist pool, let her show you the tree, then come
+    to one who helps the tree-minder first, so take it to Weeltul at the Hist, let her show you the tree, then come
     back here and Vosh-Leera will tell the player what they were freed for. Does: sets stage 25."
   uses: []
   new: true
@@ -807,14 +808,14 @@ topics:
   person: npc.mn.vosh-leera
   stages: [25]
   essential: false
-  intent: "Vosh-Leera, before the moss is given. Tells: Weeltul first; she is at the Hist pool in the middle of the town,
+  intent: "Vosh-Leera, before the moss is given. Tells: Weeltul first; she is at the Hist in the middle of the town,
     and she needs that moss more than Vosh-Leera needs to talk. Come back after. Checks: nothing. Does: nothing."
   uses: []
   new: true
 - id: topic.mn02-moss-what
   label: "What will you do with the moss?"
   person: npc.mn.jal-veesa-minder
-  stages: [20, 25]
+  stages: [25]
   essential: false
   intent: "Weeltul, while the player holds the moss. Tells: laid in an egg-pool as a poultice, Sithis' beard warms the
     sap for a few days; her pool is cooling and she has turned the eggs twice today. Give it to her and she will show
@@ -836,13 +837,14 @@ topics:
   essential: false
   intent: "Weeltul. Tells: she is Weeltul, tree-minder of Jal-Veesa: she tends the town's Hist, keeps its egg-pool and
     draws its sap; every hatchling of the town comes to her on its naming day. Before the player has the moss she adds
-    that she is waiting on Sithis' beard from Reed-Sill Weir, west down the road, for her cooling pool.
+    that she is waiting on Sithis' beard from Reed-Sill Weir, west down the road, for her cooling pool, and that
+    Vosh-Leera, who asked for it, will see it first.
     Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-give-moss
   label: I brought Sithis' beard from the weir.
   person: npc.mn.jal-veesa-minder
-  stages: [20, 25]
+  stages: [25]
   essential: true
   when:
     hasItem:
@@ -853,7 +855,7 @@ topics:
     the bark where she draws a little sap, has closed and gives nothing; its egg-pool, where the town''s eggs lie among
     the roots, is cooling. The moss warms the sap for a few days but does not open the scar. She does not know the cause;
     no minder on the river does. If the tree dies, no egg in its pools will ever hatch again, and in a generation Jal-Veesa
-    is empty. She asks the player to lay a hand on the bark at the pool''s edge: a tree gives its blessing to those its
+    is empty. She asks the player to lay a hand on the bark: a tree gives its blessing to those its
     people trust, and the player brought the moss (the town''s shrine-blessing: waterbreathing for a time, or, for an Argonian,
     who already breathes water, resist poison). Vosh-Leera is waiting in her house on the bank. Does: sets stage 30, whose
     start takes the moss.'
@@ -908,7 +910,7 @@ topics:
 - id: topic.mn02-vosh-who
   label: Who are you?
   person: npc.mn.vosh-leera
-  stages: [10, 20, 25, 30, 40, 90]
+  stages: [10, 20, 25, 30, 40]
   essential: false
   intent: 'Vosh-Leera. Tells: root-herald of Jal-Veesa: she speaks for the town''s elders and its tree to anyone from outside,
     Dunmer buyers and Stormhold''s halls and gang-masters among them. Checks: nothing. Does: nothing.'
@@ -973,7 +975,6 @@ topics:
   person: npc.mn.vosh-leera
   stages:
   - 40
-  - 90
   essential: false
   intent: 'Vosh-Leera. Tells: Toh-Reel-Ka is Jel for "Secret Warriors": toh, secret, as in xal-toh, sacred secret, and reel-ka,
     warrior. They are the Xeech-Leel''s order of spies and guards, made in the Void Nights, when the moons vanished and
@@ -989,7 +990,6 @@ topics:
   person: npc.mn.vosh-leera
   stages:
   - 40
-  - 90
   essential: false
   intent: 'Vosh-Leera. Tells: Xeech-Leel means the People of the New Beginning: Xeech, the planting month, and leel, people.
     They took the province in the generations after Umbriel by being everything the An-Xileel were not. Their first promise
@@ -1002,7 +1002,6 @@ topics:
   person: npc.mn.vosh-leera
   stages:
   - 40
-  - 90
   essential: false
   intent: 'Vosh-Leera. Tells: in 4E 48 the An-Xileel, who ruled Black Marsh then, sang to Lilmoth''s Hist in secret until
     it went mad, and through it called down Umbriel, a flying city, onto the marsh. The city''s dead killed the people of
