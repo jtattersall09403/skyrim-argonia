@@ -117,3 +117,24 @@ def test_a_place_keeps_only_its_latest_film(tmp_path, monkeypatch):
     assert wf.copy_latest(out)["jal-veesa"]["file"] == "jal-veesa.mp4" and (out / "jal-veesa.mp4").exists()
     monkeypatch.setattr(wf, "whole", lambda p: False)          # a later broken film keeps the good copy
     assert "jal-veesa" in wf.copy_latest(out, say=said.append) and "keeps its last copy" in said[-1]
+
+
+def test_start_files_the_walk_under_a_known_place(tmp_path, monkeypatch):
+    """A walk that names no known place is refused at start; --place names the place the Atlas will show."""
+    places = tmp_path / "newworld" / "places"
+    (places / "outpost-m13-m65").mkdir(parents=True)
+    (places / "outpost-m13-m65" / "place.json").write_text("{}")
+    monkeypatch.setattr(wf, "REPO", tmp_path)
+    monkeypatch.setattr(wf, "running", lambda: None)
+    monkeypatch.setattr(wf, "remote_start", lambda walk: None)
+    monkeypatch.setattr(wf, "CURRENT", tmp_path / "current")
+    events = []
+    monkeypatch.setattr(wf, "append", lambda walk, ev: events.append((walk, ev)))
+    assert wf.known_places() == {"outpost-m13-m65"}
+    with pytest.raises(SystemExit, match="names no known place"):
+        wf.main(["start", "2026-12-05-ashgate"])
+    assert events == []
+    assert wf.main(["start", "2026-12-05-ashgate", "--place", "outpost-m13-m65"]) == 0
+    assert events == [("2026-12-05-ashgate", {"kind": "start", "place": "outpost-m13-m65"})]
+    with pytest.raises(SystemExit, match="names no known place"):
+        wf.main(["start", "outpost-m13-m65-2", "--place", "not-a-place"])

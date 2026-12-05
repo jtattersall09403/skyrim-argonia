@@ -224,6 +224,23 @@ def place_of(walk: str, events: list[dict]) -> str:
     return head if head and tail.isdigit() else walk
 
 
+def known_places() -> set[str]:
+    """The drafted places of the new world: each a folder of newworld/places with its place.json."""
+    root = REPO / "newworld" / "places"
+    return {p.name for p in root.iterdir() if (p / "place.json").exists() and "@" not in p.name} if root.is_dir() else set()
+
+
+def place_for_start(walk: str, named: str | None) -> str:
+    """The place a walk films: --place, else the <place>-<n> walk id. Anything else is refused at start, so no film
+    can be filed under a name the Atlas does not know."""
+    head, _, tail = walk.rpartition("-")
+    place = named or (head if head and tail.isdigit() else None)
+    if place not in known_places():
+        raise SystemExit(f"walkfilm: {walk} names no known place ({place or 'none'}); start it with --place <place id>, "
+                         "as in --place outpost-m13-m65")
+    return place
+
+
 def load_index(path: Path | None = None) -> dict:
     try:
         return json.loads((path or FILMS / "index.json").read_text())
@@ -401,7 +418,8 @@ def main(argv=None) -> int:
             raise SystemExit(f"walkfilm: {running()} is still recording; stop it first")
         if not all(ch.isalnum() or ch in "-_" for ch in a.walk):
             raise SystemExit("walkfilm: a walk id is letters, digits, - and _")
-        append(a.walk, {"kind": "start", **({"place": a.place} if a.place else {})})
+        place = place_for_start(a.walk, a.place)
+        append(a.walk, {"kind": "start", "place": place})
         remote_start(a.walk)
         CURRENT.write_text(a.walk)
         print(f"walkfilm: recording {a.walk}")
