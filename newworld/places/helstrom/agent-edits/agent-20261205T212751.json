@@ -1,0 +1,121 @@
+{
+ "save_id": "agent-20261205T212751",
+ "place_id": "helstrom",
+ "name": "helstrom: the Runners' Room's ledgers swapped by hand for what the room handles (MN05): letters on the runners' table, a wrapped parcel on each shelf",
+ "at": "2026-12-05T21:27:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYLEDGER",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:106A68",
+    "pos": [
+     18955.0,
+     2515.0,
+     -113.21
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ledger on the runners' table (a ledger prop: to swap by hand)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:097788",
+    "pos": [
+     18955.0,
+     2515.0,
+     -116.048
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "letters waiting for the runners on the Runners' Room's table (the room is where word and parcels leave the city)",
+    "swapped_from": "Skyrim.esm:106A68"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T21:27:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYLEDGERN",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:106A68",
+    "pos": [
+     18705.0,
+     2798.0,
+     -4.6
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "wrapped loads and scrolls on the Runners' Room's shelves",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Valenwood.esp:0CD4F2",
+    "pos": [
+     18705.0,
+     2798.0,
+     -3.477
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a wrapped parcel waiting on the Runners' Room's shelf for a runner to carry",
+    "swapped_from": "Skyrim.esm:106A68"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T21:27:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYLEDGERS",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:106A68",
+    "pos": [
+     18705.0,
+     2194.0,
+     -4.6
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "wrapped loads and scrolls on the Runners' Room's shelves",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Valenwood.esp:0CD4F2",
+    "pos": [
+     18705.0,
+     2194.0,
+     -3.477
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a wrapped parcel waiting on the Runners' Room's shelf for a runner to carry",
+    "swapped_from": "Skyrim.esm:106A68"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T21:27:51Z"
+  }
+ ]
+}
