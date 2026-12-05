@@ -38,6 +38,7 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.places import lanes
 from tools.places.heavy_lock import heavy_lock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -619,7 +620,7 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             if None in keys:
                 problem(f"path {p['id']}: no world land texture for style {style!r} ({', '.join(want)})")
                 continue
-        specs.append((p, style, keys, rp.SCALE[rp.STYLE_CLASS.get(style, "minor")]))
+        specs.append((p, style, keys, lanes.scale_of(style)))
     from tools.places import paint as pt
     painted = pt.plan(paint_rows or [])
     paint_keys = {k for _, W in painted.values() for k in W}
@@ -820,7 +821,14 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
         order = sorted(range(len(keep)), key=lambda i: -float(flat[:, i].sum()))
         # a quadrant a road or a path reaches never stands on a grassy base (the engine grows the base's grass all
         # over the quadrant): groundtex.choose_base, the world file's own rule
-        order = gtx.choose_base(order, [edid_of.get(k, k) for k in keep], flat, grassy, road_edids,
+        # (a lane's weight is shared by its two tracks and its verge, so the road's whole weight is what reaches)
+        names = [edid_of.get(k, k) for k in keep]
+        roadish = set(road_edids) | {edid_of.get(k, k) for k in path_keys}
+        cols = [i for i, n in enumerate(names) if n in roadish]
+        reach = flat.copy()
+        if cols:
+            reach[:, cols] = flat[:, cols].sum(1, keepdims=True)
+        order = gtx.choose_base(order, names, reach, grassy, road_edids,
                                 extra_road=[edid_of.get(k, k) for k in path_keys])
         ops = tx.quad_opacities(flat, order)
         alpha = [{"texture": keep[order[k + 1]], "alpha": [[int(i), round(float(ops[k, i]), 4)] for i in np.flatnonzero(ops[k] > 1 / 512)]}

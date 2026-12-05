@@ -5,6 +5,7 @@ import { PULL_E, PULL_W, CORE_IN, CORE_OUT, TRACK_MIN, SCALE, STYLE_CLASS, ROAD_
   roadWeights, roadMix, pathLtexes, pathLtex, roadSetName, cellLayers } from '../js/path_paint.js';
 
 const rule = readFileSync(new URL('../../../../newworld/world/roadpaint.py', import.meta.url), 'utf8');
+const lanes = readFileSync(new URL('../../../lanes.py', import.meta.url), 'utf8');
 const build = readFileSync(new URL('../../../build.py', import.meta.url), 'utf8');
 // the Python rule's own numbers (tools/tests/test_newworld_ground.py proves the file is what roadpaint.py gives)
 const fixture = JSON.parse(readFileSync(new URL('./road_rule.json', import.meta.url), 'utf8'));
@@ -16,8 +17,10 @@ test('the studio paints paths by the world road rule: the ramp, the core, the cl
   assert.equal(CORE_IN, Number(rule.match(/^CORE_IN, CORE_OUT = (-?[\d.]+), (-?[\d.]+)/m)[1]));
   assert.equal(CORE_OUT, Number(rule.match(/^CORE_IN, CORE_OUT = (-?[\d.]+), (-?[\d.]+)/m)[2]));
   assert.equal(TRACK_MIN, pyNum('TRACK_MIN'));
-  assert.deepEqual(SCALE, JSON.parse(rule.match(/^SCALE = (\{[^}]*\})/m)[1]));
-  assert.deepEqual(STYLE_CLASS, JSON.parse(rule.match(/^STYLE_CLASS = (\{[^}]*\})/m)[1]));
+  // a place's paths take lanes.py's classes: the world's two and the lane (LANE_SCALE)
+  const ls = Number(lanes.match(/^LANE_SCALE = ([\d.]+)/m)[1]);
+  assert.deepEqual(SCALE, { ...JSON.parse(rule.match(/^SCALE = (\{[^}]*\})/m)[1]), lane: ls });
+  assert.deepEqual(STYLE_CLASS, JSON.parse(lanes.match(/^STYLE_CLASS = (\{[^}]*\})/m)[1]));
   for (const [name, set] of Object.entries(ROAD_SETS)) {
     const m = rule.match(new RegExp(`"${name}": \\(([^)]*)\\)`));
     assert.deepEqual(set, JSON.parse(`[${m[1]}]`), name);
@@ -29,8 +32,9 @@ test('the studio paints paths by the world road rule: the ramp, the core, the cl
 test('the ramp is full on the path, straight beyond it, and gone at its reach', () => {
   assert.equal(pull(-3, 1), 1); assert.ok(Math.abs(pull(4.05, 1) - 0.485) < 1e-9); assert.equal(pull(8.55, 1), 0);
   assert.ok(Math.abs(pull(4.05 * 0.8, 0.8) - 0.485) < 1e-9);
-  // one vertex (1.83 m) further out never costs more than 0.31 (Skyrim's mean road ramp), on either class
-  for (const scale of Object.values(SCALE)) for (let e = -5; e < 10; e += 0.25) assert.ok(Math.abs(pull(e, scale) - pull(e + 128 / 70, scale)) <= 0.31);
+  // one vertex (1.83 m) further out never costs a road more than 0.31 (Skyrim's mean road ramp), nor a place's lane
+  // more than 0.75 (texcheck's step_max: a lane hands over as Skyrim's village streets do)
+  for (const [cls, scale] of Object.entries(SCALE)) for (let e = -5; e < 10; e += 0.25) assert.ok(Math.abs(pull(e, scale) - pull(e + 128 / 70, scale)) <= (cls === 'lane' ? 0.75 : 0.31));
 });
 test('the along-road mix, the weights and the three layers are the Python rule\'s own numbers', () => {
   assert.ok(fixture.road_mix.length >= 5 && fixture.cases.length >= 50);
@@ -60,7 +64,7 @@ test('a cell gets the three layer opacities at its grid points; a boardwalk only
   const total = (i) => ops[0][i] + ops[1][i] + ops[2][i];  // the engine adds the layers
   assert.ok(total(16 * 33 + 5) > 0.97);       // on the line
   assert.ok(total(15 * 33 + 5) > 0.5);        // one grid step (128) off: still mostly path
-  assert.ok(total(14 * 33 + 5) > 0.2 && total(14 * 33 + 5) < total(15 * 33 + 5));  // two steps: the ramp
+  assert.equal(total(14 * 33 + 5), 0);        // two steps: the lane has handed over to the ground
   assert.equal(total(10 * 33 + 5), 0);        // far off
   assert.equal(cellLayers(p, [5, 5], t), null);
   const bw = cellLayers({ ...p, style: 'boardwalk' }, [0, 0], t);

@@ -1,7 +1,7 @@
 // How a drawn path is painted onto the land, by the one rule the world's roads and the place build share
 // (tools/newworld/world/roadpaint.py; tools/places/build.py plan_paths): from the path's edge (its half width) the road
-// holds its straight ramp (PULL_E/PULL_W: full on the path, 0 by 8.55 m out for a road or a street, 0.8 as long for a
-// path, a dirt track or a boardwalk ashore); its track core (two track materials of the ground's road set, shared by
+// holds its straight ramp (PULL_E/PULL_W: full on the path, 0 by 8.55 m out for a road, 0.3 as long for a street,
+// a lane, a path, a dirt track or a boardwalk ashore, as Skyrim's village streets hand over); its track core (two track materials of the ground's road set, shared by
 // the along-road noise roadMix) falls away over 6.5 m and the verge holds the rest. Drawn as three alpha layers over
 // the world's ground, bottom first (verge, track B, track A), whose composite is the build's weights. Pure, and node
 // tests it against numbers the Python rule wrote (test/road_rule.json).
@@ -9,8 +9,8 @@ export const M_PER_UNIT = 1 / 70;
 export const PULL_E = [-0.45, 8.55];
 export const PULL_W = [0.97, 0.0];
 export const CORE_IN = -3.45, CORE_OUT = 3.05, TRACK_MIN = 0.15;
-export const SCALE = { major: 1.0, minor: 0.8 };
-export const STYLE_CLASS = { road: 'major', street: 'major', path: 'minor', dirt: 'minor', track: 'minor', boardwalk: 'minor' };
+export const SCALE = { major: 1.0, minor: 0.8, lane: 0.3 };
+export const STYLE_CLASS = { road: 'major', street: 'lane', path: 'lane', dirt: 'lane', track: 'lane', boardwalk: 'lane' };
 // a style of one land texture (the world material's id, the end of its editor id); every other style takes the road set
 export const PATH_STYLE_LTEX = { skirt: 'verge', mud: 'swamp_mud', sand: 'sand', stone: 'rock' };
 // roadpaint.py ROAD_SETS: [track A, track B, verge]
@@ -106,7 +106,7 @@ export function pathLtex(style, ltex, setName = DEFAULT_ROAD) { return pathLtexe
 // h, cells) for the boardwalk rule.
 export function cellLayers(p, cell, t) {
   if (p.style === 'trodden') return null;   // a walk over ground that already reads as walked: never painted
-  const scale = SCALE[STYLE_CLASS[p.style] || 'minor'], half = (p.width ?? 256) / 2, reach = half + reachM(scale) / M_PER_UNIT;
+  const scale = SCALE[STYLE_CLASS[p.style] || 'lane'], half = (p.width ?? 256) / 2, reach = half + reachM(scale) / M_PER_UNIT;
   const g = t.grid, x0 = cell[0] * t.size, y0 = cell[1] * t.size, segs = [];
   for (let i = 1; i < p.points.length; i++) {
     const a = p.points[i - 1], b = p.points[i];

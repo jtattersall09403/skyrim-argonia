@@ -35,6 +35,8 @@ The recipe (numbers from research/nw-02-flora-rules.md, nw-02-ground-water-rules
    1 + Poisson(cluster - 1) scattered round the centre; guild partners (flora_guild) stamped beside an anchor.
    The first 20 m from water (shore distance) get 1.7 x the small-scatter density (vanilla 2.0-2.8 vs 1.3-1.5 per
    100 m2). Margin cells: canopy trees, palms, boulders and cliffs only, at 0.15 x.
+   A road's verge (VERGE_M past the surface edge) gets VERGE_BOOST x the small plants, and its trees stand on the
+   open ground's canopy from 2.5 m past the edge, whole at 4 m (Skyrim's verge: docs/design/road-edges.md).
 2. Refusals: another habitat under the point; a place pad; within the road surface edge (class paint_full_m) plus a
    clearance (trees 2.5 m, rocks 1.0 m, other flora 0.5 m, from the study's p5); anything whose collision at
    walking height comes within an actor's clearance of the road's walking width, whatever its position (step 6);
@@ -42,7 +44,7 @@ The recipe (numbers from research/nw-02-flora-rules.md, nw-02-ground-water-rules
    shrub or log; standing water only to the family's standing_water_max_m and trees only in the habitats where
    trees stand in water; water-only plants 0.2 m and deeper; seabed families in their depth band; slope windows
    (trees and palms 35 deg, shrubs 40, herbs 45, cliffs from 28); the canopy field thins trees (landcover glades,
-   verges, banks); dry trees keep 2 m from running water.
+   banks; a road's skirt is replaced by its verge, above); dry trees keep 2 m from running water.
 3. Seating: pivot z = ground - sink x scale, the sink drawn in the base's measured IQR (flora_base sink_lo/hi) or its
    median, the class value when unmeasured; rocks and cliffs sink their base's measured sink (class ratio x height
    when under 20 measured refs) and further when needed so the mesh bottom is under the lowest ground of its
@@ -138,6 +140,13 @@ TRUNK_SPACING_M = 2.2
 EDGE_BOOST = 1.7
 TWIST_MAX_M = 0.45  # a stem on a quad whose two triangulations differ more is refused (salvage: placer bounds)
 EDGE_BAND_DM = 200
+# a road's verge (docs/design/road-edges.md): Skyrim's shrubs, ferns and flowers are densest in the first 2 m past a
+# road's surface edge (2 to 15 times its open ground) and its trees stand from 2.3 m (p5) at the open ground's density
+VERGE_M = 3.0          # small plants on the samples this far past the surface edge get VERGE_BOOST
+VERGE_BOOST = 2.0
+TREE_VERGE = (2.5, 4.0)  # trees from ROAD_CLEAR to their full canopy at 4 m past the edge; the landcover's road skirt is undone
+CANOPY_FAR_M = 12.0    # the landcover thins canopy within this of a spine (its fixed base): past it the field is whole
+HALF_M = {1: 3.45, 2: 2.0}  # a sample's road class -> its surface half width (roadpaint.HALF_M)
 MARGIN_FACTOR = 0.15
 SEA_KINDS = ("ocean", "shallow-coast", "bay", "estuary")
 TREE_IN_WATER = ("cypress_swamp", "drowned_forest", "mangrove_fringe")
@@ -406,6 +415,17 @@ class World:
         return getattr(self, name)[r, c]
 
 
+def verge_canopy(canopy, road_m, clear, canopy_far):
+    """The canopy a tree is tested against by a road: the landcover's road skirt (nothing within 8 m of a spine,
+    whole at CANOPY_FAR_M) replaced by Skyrim's verge: the open ground's canopy (the cell's, past the skirt) from
+    TREE_VERGE[0] past the surface edge, whole at TREE_VERGE[1]."""
+    canopy = np.asarray(canopy, float).copy()
+    k = (np.asarray(road_m) < CANOPY_FAR_M) & (np.asarray(clear) < 1e8)
+    lo, hi = TREE_VERGE
+    canopy[k] = canopy_far * np.clip((np.asarray(clear)[k] - lo) / (hi - lo), 0, 1)
+    return canopy
+
+
 class Roads:
     """Road spines densified to 1 m (bridges over water, segments both of whose ends lie on water, left out, as the
     landcover leaves them out) and their surface edge."""
@@ -642,6 +662,11 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
     hab = np.asarray(W.habitat[r0:r0 + 32, c0:c0 + 32]); reg = np.asarray(W.region[r0:r0 + 32, c0:c0 + 32])
     shore = np.asarray(W.shore[r0:r0 + 32, c0:c0 + 32])
     canopy_s = np.asarray(W.canopy[r0:r0 + 32, c0:c0 + 32])
+    road_s = np.asarray(W.road[r0:r0 + 32, c0:c0 + 32]).astype(float) / 10
+    rcls_s = np.asarray(W.roadcls[r0:r0 + 32, c0:c0 + 32])
+    verge_s = (rcls_s > 0) & (road_s - np.where(rcls_s == 1, HALF_M[1], HALF_M[2]) < VERGE_M)
+    far = road_s >= CANOPY_FAR_M
+    canopy_far = float(canopy_s[far].mean()) / 255 if far.any() else float(canopy_s.mean()) / 255
     margin = (cx, cy) in _MARGIN
     x0, y1 = W.ox + c0 * SAMPLE, W.oy - r0 * SAMPLE  # west edge, north edge of the cell
     cand = []  # (x, y, bid, habitat idx)
@@ -662,8 +687,10 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
         if not rows:
             continue
         m = (reg == ri) & (hab == hi)
-        for edge_part in (True, False):
-            mm = m & ((shore >= 0) & (shore < EDGE_BAND_DM)) if edge_part else m & ~((shore >= 0) & (shore < EDGE_BAND_DM))
+        sh = (shore >= 0) & (shore < EDGE_BAND_DM)
+        for part in ("shore", "verge", "rest"):
+            mm = m & (sh if part == "shore" else verge_s & ~sh if part == "verge" else ~sh & ~verge_s)
+            edge_part = part == "shore"
             idx = np.flatnonzero(mm)
             if not len(idx):
                 continue
@@ -682,6 +709,8 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
                 lam = dens * area / k * (MARGIN_FACTOR if margin else 1.0) * _FACTOR.get(hi, 1.0)
                 if edge_part and c in SMALL:
                     lam *= EDGE_BOOST
+                if part == "verge" and c in SMALL:
+                    lam *= VERGE_BOOST
                 if c in TREES:
                     lam /= cmean
                 elif c == "understorey":
@@ -728,10 +757,13 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
     run = W.at("run", xs, ys)
     road = W.at("road", xs, ys)
     u = rng.random(len(cand))
+    rd_m = road.astype(float) / 10
     near = road < ROAD_NEAR_DM  # the landcover's distance to a road, decimetres
     clear = np.full(len(cand), 1e9)
     if near.any():
         clear[near] = R.clear(xs[near], ys[near])
+    ucanopy = np.where(rd_m < CANOPY_FAR_M, canopy_far, canopy)   # shrubs under the open ground's canopy to the edge
+    canopy = verge_canopy(canopy, rd_m, clear, canopy_far)
     for i, (b, c) in enumerate(zip(bids, classes)):
         if not keep[i]:
             continue
@@ -764,7 +796,7 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
             why = "slope"
         if why is None and c in TREES and u[i] > canopy[i]:
             why = "canopy"
-        elif why is None and c in ("understorey",) and u[i] > 0.5 + 0.5 * canopy[i]:
+        elif why is None and c in ("understorey",) and u[i] > 0.5 + 0.5 * ucanopy[i]:
             why = "canopy"
         if why:
             keep[i] = False

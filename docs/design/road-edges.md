@@ -70,3 +70,12 @@ walls `StoneWall01/02` and ends. Tropical Skyrim replaces none of these (only tr
 | shrubs at the edge | densest at 0-2 m | a quarter of background | understorey not cleared beyond the surface; verge enriched |
 | trees | from 0.5 m in villages, p5 2.3 m wild | none within 4 m, thin to 12 m from spine | canopy skirt to the surface edge + 2.3 m, ramp to + 4 m |
 | door | stands on the street's trodden ground, 1-2 clutter, a barrel or wood pile within 6 m | cleared 2.7 m, bare | apron: trodden paint to the step; 2+ held pieces within 6 m |
+
+## The cure as built
+
+| | rule | where |
+|---|---|---|
+| world roads' verge | small plants x2 within 3 m of the surface edge; shrubs under the open ground's canopy to the edge; trees from 2.5 m, whole at 4 m (the landcover's 8 m skirt undone in the placer; the ground stays as it is) | `tools/newworld/place/place.py` (VERGE_M, VERGE_BOOST, TREE_VERGE) |
+| world roads' paint and dressing | unchanged: the ramp is Skyrim's wild road's, the rock piles, boulders, cairns, fences and signposts already Skyrim's per km | `roadpaint.py`, `place.py` DRESS, `signposts.py` |
+| a place's street, lane, path or track | the `lane` ramp, gone 2.6 m past the edge (a place's `road` keeps the world's); a quadrant it reaches by its whole weight never keeps a grassy base | `tools/places/lanes.py`, `build.py`, studio `path_paint.js` |
+| a place's edges and aprons | by hand, to the table in `place-streets`; `draft check` 14c fails a 30 m bare side or a door with fewer than 2 pieces within 6 m | `tools/places/draft/edges.py` |

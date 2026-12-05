@@ -1,0 +1,173 @@
+"""A place's street edges and door aprons dressed as Skyrim's are (docs/design/road-edges.md): `draft check` step 14c.
+
+    python3 -m tools.places.draft.edges [place_id ...]     # each place's faults, one per line
+
+- A bare hard edge: along each side of a street, lane or path on the ground (paths.jsonl, any style but a boardwalk
+  or a walkway), the band from the surface edge to EDGE_M past it holds something (a plant, a tuft, a rock, a piece,
+  a building's wall, a world plant the place keeps) at least every BARE_MAX_M. Skyrim's village and town streets carry
+  3 to 40 pieces and 3 or more shrubs per 100 m of each side within 4 m; a 30 m side with nothing is a hard edge.
+  Where the band lies on another path (a junction, a square's mouth) it is not an edge.
+- An undressed door apron: within APRON_M of an outside door stand APRON_MIN or more placed pieces (not plants, not
+  the building itself). Skyrim's village doors have 1 to 2 small clutter, a barrel or two and a wood pile within 6 m.
+Nothing counted stands on the walking surface: a thing on the street is the streets check's fault, never dressing.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+UPM = 70.0
+EDGE_M = 4.0
+BARE_MAX_M = 30.0
+STEP_M = 2.0
+NEAR_M = 2.5                 # a thing this near a side's sample point (2 m past the edge) dresses it
+BUILDING_NEAR_M = 8.0        # a building's wall: its centre this near
+APRON_M = 6.0
+APRON_MIN = 2
+EDGE_STYLES = {"street", "path", "dirt", "track"}
+SKIP_KINDS = {"walkway", "boardwalk"}
+DRESS_KINDS = {"clutter", "tree", "plant", "groundcover", "rock", "static", "furniture", "container", "light",
+               "activator"}
+APRON_KINDS = {"clutter", "rock", "static", "furniture", "container", "light", "activator"}
+WORLD_PLANTS = {"tree", "plant", "groundcover", "rock"}
+
+
+def edge_paths(paths: list[dict]) -> list[dict]:
+    return [p for p in paths if p.get("style") in EDGE_STYLES and p.get("kind") not in SKIP_KINDS
+            and len(p.get("points") or []) >= 2]
+
+
+def _segs(paths: list[dict]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    A, B, H = [], [], []
+    for p in paths:
+        pts = [q[:2] for q in p["points"]]
+        for a, b in zip(pts, pts[1:]):
+            A.append(a); B.append(b); H.append(float(p.get("width", 256)) / 2)
+    return np.asarray(A, float).reshape(-1, 2), np.asarray(B, float).reshape(-1, 2), np.asarray(H, float)
+
+
+def _past_edge(Q: np.ndarray, segs) -> np.ndarray:
+    """[N] each point's distance past the nearest path surface edge (0 or less: on a path)."""
+    A, B, H = segs
+    if not len(A):
+        return np.full(len(Q), np.inf)
+    d = B - A
+    L2 = np.maximum((d * d).sum(1), 1e-9)
+    t = np.clip(((Q[:, None, :] - A[None]) * d[None]).sum(2) / L2[None], 0, 1)
+    P = A[None] + t[..., None] * d[None]
+    return (np.hypot(*(Q[:, None, :] - P).transpose(2, 0, 1)) - H[None]).min(1)
+
+
+def _longest_run(bare: np.ndarray) -> tuple[int, int]:
+    best, start, run = (0, 0), 0, 0
+    for i, b in enumerate(bare):
+        run = run + 1 if b else 0
+        if run == 1:
+            start = i
+        if run > best[0]:
+            best = (run, start)
+    return best
+
+
+def bare_edges(paths: list[dict], things: np.ndarray, buildings: np.ndarray) -> list[str]:
+    """things, buildings: [N, 2] positions (units) of what dresses an edge."""
+    from scipy.spatial import cKDTree
+    T = cKDTree(things) if len(things) else None
+    B = cKDTree(buildings) if len(buildings) else None
+    out = []
+    for p in edge_paths(paths):
+        half = float(p.get("width", 256)) / 2
+        pts = np.asarray([q[:2] for q in p["points"]], float)
+        others = _segs([o for o in paths if o is not p and o.get("kind") not in SKIP_KINDS])
+        for side, sgn in (("left", 1.0), ("right", -1.0)):
+            Q = []
+            for a, b in zip(pts, pts[1:]):
+                d = b - a
+                L = float(np.hypot(*d))
+                if L < 1:
+                    continue
+                n = np.array([-d[1], d[0]]) / L * sgn
+                t = np.arange(0, L, STEP_M * UPM)[:, None]
+                Q.append(a + d * (t / L) + n * (half + STEP_M * UPM))
+            if not Q:
+                continue
+            Q = np.concatenate(Q)
+            dressed = np.zeros(len(Q), bool)
+            if T is not None:
+                dressed |= T.query(Q)[0] <= NEAR_M * UPM
+            if B is not None:
+                dressed |= B.query(Q)[0] <= BUILDING_NEAR_M * UPM
+            bare = ~dressed & (_past_edge(Q, others) > 0)
+            n, i = _longest_run(bare)
+            if n * STEP_M > BARE_MAX_M:
+                x, y = Q[i]
+                out.append(f"path {p['id']} ({p.get('style')}): a bare hard edge on its {side}, {n * STEP_M:.0f} m "
+                           f"from ({x:.0f}, {y:.0f}) with nothing within {EDGE_M:.0f} m of the edge (Skyrim: a plant, "
+                           f"a rock or a piece at least every {BARE_MAX_M:.0f} m)")
+    return out
+
+
+def undressed_aprons(refs: list[dict], paths: list[dict]) -> list[str]:
+    doors = [r for r in refs if r.get("kind") == "door" and (r.get("door") or {}).get("to_space") not in (None, "exterior")]
+    pieces = [r for r in refs if r.get("kind") in APRON_KINDS and r.get("pos")]
+    P = np.asarray([r["pos"][:2] for r in pieces], float).reshape(-1, 2)
+    out = []
+    for d in doors:
+        at = np.asarray(d["pos"][:2], float)
+        k = np.hypot(*(P - at).T) <= APRON_M * UPM if len(P) else np.zeros(0, bool)
+        idx = np.flatnonzero(k)
+        on = idx[_past_edge(P[idx], _segs(paths)) > 0] if len(idx) and paths else idx
+        if len(on) < APRON_MIN:
+            out.append(f"door {d['id']}: an undressed apron, {len(on)} piece(s) within {APRON_M:.0f} m of the door "
+                       f"(Skyrim: {APRON_MIN} to 4: clutter, a barrel or crate, a wood pile, a bench or a lamp beside it)")
+    return out
+
+
+def faults(refs: list[dict], paths: list[dict], world: list[dict] = (), cleared: set = frozenset()) -> list[str]:
+    ground = [p for p in paths if p.get("kind") not in SKIP_KINDS]
+
+    gs = _segs(ground)
+    things = [r["pos"][:2] for r in refs if r.get("kind") in DRESS_KINDS and r.get("pos")]
+    things += [r["pos"][:2] for r in world if r.get("kind") in WORLD_PLANTS and r.get("pos") and r.get("id") not in cleared]
+    things = np.asarray(things, float).reshape(-1, 2)
+    if len(things) and len(gs[0]):    # nothing on a walk counts (and only what stands near one is tested)
+        lo, hi = np.r_[gs[0], gs[1]].min(0) - 4000, np.r_[gs[0], gs[1]].max(0) + 4000
+        things = things[((things >= lo) & (things <= hi)).all(1)]
+        things = things[np.concatenate([_past_edge(c, gs) > 0 for c in np.array_split(things, max(1, len(things) // 500))])] \
+            if len(things) else things
+    builds = [r["pos"][:2] for r in refs if r.get("kind") == "building" and r.get("pos")]
+    return bare_edges(paths, things, np.asarray(builds, float).reshape(-1, 2)) + \
+        undressed_aprons(refs, ground)
+
+
+def place_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
+    from tools.places.draft import io
+    places = places or io.PLACES
+    pdir = places / place_id
+    refs = io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl")
+    paths = io.read_jsonl(pdir / "paths.jsonl")
+    try:
+        grd = io.load(f"ground.{place_id}", bundles or io.BUNDLES)
+        world = [r for r in (grd.exterior.refs if grd.exterior else []) if r.get("layer", "world") == "world"]
+    except Exception:  # noqa: BLE001 - a place with no ground bundle yet is judged on its own refs
+        world = []
+    cleared = {c.get("ref") for c in io.read_jsonl(pdir / "clear.jsonl")}
+    return faults(refs, paths, world, cleared)
+
+
+def main(argv=None) -> int:
+    from tools.places.draft import io
+    ids = (argv if argv is not None else sys.argv[1:]) or sorted(
+        p.name for p in io.PLACES.iterdir() if (p / "paths.jsonl").exists() and "@" not in p.name)
+    for pid in ids:
+        f = place_faults(pid)
+        print(json.dumps({"place": pid, "bare_edges": sum("bare hard edge" in x for x in f),
+                          "undressed_aprons": sum("undressed apron" in x for x in f), "faults": f}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

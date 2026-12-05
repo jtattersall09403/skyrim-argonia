@@ -92,7 +92,7 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    at least every 30 m, its first services' signs facing it. A second street is narrower and lighter (192, `style`
    path). Lanes are 192, painted as paths, each serving several houses; a door's or an outlier's own walk is 128,
    painted as a path. Every street, lane and walk on the ground, every door's step and its yard, is grassless ground:
-   the game grows grass and reeds from the ground's own texture, so the cure is the paint under the street, to 2 m
+   the game grows grass and reeds from the ground's own texture, so the cure is the paint under the street, to 2.6 m
    beyond its edge, never a cleared plant. What stands low on the ground (a deck, a stair, a fire, a bedroll, a sap
    pool) gets the same paint under it from the `bare` stage (`place-dressing`, Bare ground). A road's way in
    (`approaches.json`, kind road) is kept clear of the world's plants by the `clearance` stage like a street, from its
@@ -149,6 +149,29 @@ and again in the game:
   until that edge meets the deck cleanly, read from both meshes' real triangles in a section along the walk
   (`look <place> place <base> <x,y,z> --rot <deg>`, then `move` by the gap); the ground is not regraded for it.
   Judge it from the road, from the side and from the deck.
+
+## Edges, aprons and lanes
+
+A street, lane or path is dressed along its edges as Skyrim's village and town streets are (the measures are in
+[road-edges](../../../docs/design/road-edges.md)). Nothing stands or grows on the walking surface itself.
+
+| | Skyrim's measure | what to lay by hand |
+|---|---|---|
+| the paint's edge | trodden 0.97 on the street, 0.04 to 0.13 one vertex (1.8 m) out | the path's own paint (a street, lane or path hands over within 2.6 m by itself); no wider grassless skirt |
+| plants at the edge | shrubs and ferns densest 0 to 2 m out (1.6 to 1.9 per 100 m²); trees from 0.5 m in a village | keep the world's plants beside the street; clear only what stands on it or across its walking width |
+| pieces within 4 m, per 100 m of each side | boulders 2.5 to 8, rock piles 1 to 4, wood piles 0.5 to 4, barrels and sacks 1 to 2.4, benches 0.6 to 1.5, lamps 0.4 to 2.2, fences 9 to 15 only by fields | the place's own held pieces of these sorts, in twos and threes, never in a row at even spacing |
+| a door's apron | the door 0.4 to 3 m from its street, on trodden ground; within 6 m 1 to 2 small clutter, a barrel or two, a wood pile, a bench or a lamp | paint to the step; two or more pieces against the wall either side of the door, clear of the door's swing and its walk |
+| a lane between buildings | the street's paint wall to wall; the walls are its edges | barrels, crates, a wood pile or a planter against a wall, the lane's middle open |
+| a junction | a signpost, 2 rock piles and a boulder within 15 m | a post and a stone at the corner, off both ways |
+| a bridge's end | fences or rails, a lamp, rock piles and boulders within 12 m | a lamp post or a pair of posts at each end, stones at the abutment |
+
+What the place has, it uses: the source's own clutter first, then held pieces of Black Marsh (the piece index, by
+synonyms), never Nordic ones. Lay it a stretch at a time in the studio and look along the street at eye height
+(`look <place> along <street>`).
+
+Enforced by `draft check` step 14c (`tools/places/draft/edges.py`): each side of a street, lane or path on the
+ground has a plant, rock or piece within 4 m of its edge at least every 30 m, and each outside door has two pieces
+or more within 6 m.
 
 ## The source's mesh is the place's
 

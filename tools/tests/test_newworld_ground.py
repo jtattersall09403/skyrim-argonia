@@ -7,6 +7,7 @@ import numpy as np
 
 from tools.newworld import landcover as lc
 from tools.newworld.world import roadpaint as rp
+from tools.places import lanes
 from tools.newworld.world import texcheck as tc
 from tools.newworld.world import texture as tx
 
@@ -22,7 +23,7 @@ def road_rule_fixture() -> dict:
     pts = [[0, 0], [-838680, -835251], [12345, -67890], [-344064, -385024], [5000, 77777]]
     mix = [float(tx.road_mix(np.array([int(np.floor(-y / 128 + 0.5))]), np.array([int(np.floor(x / 128 + 0.5))]))[0]) for x, y in pts]
     cases = []
-    for scale in sorted(set(rp.SCALE.values())):
+    for scale in sorted(set(rp.SCALE.values()) | {lanes.LANE_SCALE}):
         for e in (-4.0, -2.0, -0.45, 0.0, 1.0, 3.05, 5.0, 8.0, 9.0):
             for m in (-1.2, 0.0, 0.3, 2.0):
                 p, a, b, v = (float(x) for x in rp.road_weights(e, scale, m))
@@ -223,3 +224,15 @@ def test_a_signature_ground_is_brought_up_to_its_share_and_never_stacked_on_the_
         for h, cls in tx.HAB_CLASS.items():
             pal = (1 - tx.ACCENT) * tx.vec(tx.PALETTE[h]) + tx.ACCENT * tx.vec(tx.PROVINCES[tx.PROV[prov[r] - 1]]["accent"][cls])
             assert tx.signed(pal, tx.MI[tx.REGIONS[rn]["look"]]).max() < 0.45, (rn, h)
+
+
+def test_a_place_lane_hands_over_within_one_vertex_as_skyrims_village_streets_do():
+    """docs/design/road-edges.md: trodden ground 0.97 on a village street, 0.04-0.13 one vertex out; the lane ramp
+    stays under texcheck's step_max (0.75) and is gone 2.6 m past the edge; a place's road keeps the world's ramp."""
+    s = lanes.LANE_SCALE
+    e = np.arange(-4, 6, rp.VERTEX_M / 8)
+    assert np.abs(rp.pull(e + rp.VERTEX_M, s) - rp.pull(e, s)).max() <= 0.75
+    assert rp.pull(-0.2, s) >= 0.97 and rp.pull(rp.VERTEX_M, s) <= 0.3 and rp.reach_m(s) <= 2.6
+    for style in ("street", "path", "dirt", "track", "boardwalk"):
+        assert lanes.STYLE_CLASS[style] == "lane" and lanes.scale_of(style) == s
+    assert lanes.scale_of("road") == rp.SCALE["major"] and lanes.SCALE["minor"] == rp.SCALE["minor"]

@@ -62,7 +62,7 @@ def test_a_style_word_takes_its_grounds_road_set_and_never_more_than_six_texture
     assert all(1 + len(q["layers"]) <= 6 for quads in out.values() for q in quads)
 
 
-def test_the_path_ramps_over_two_vertices_or_more_and_is_full_on_its_line():
+def test_the_path_hands_over_within_a_vertex_as_a_skyrim_village_street_and_is_full_on_its_line():
     out = plan("dirt")
     q = next(q for q in out[(0, 0)] if q["quadrant"] == 0)  # BL of cell 0,0: the line runs along y = 100
     w = composite(q)
@@ -70,8 +70,8 @@ def test_the_path_ramps_over_two_vertices_or_more_and_is_full_on_its_line():
     col = road[:, 4]  # x = 512, y from the south: vertices 0 (y 0), 1 (y 128), 2 (256), 3 (384) ...
     assert col[1] > 0.95                                    # 28 units off the line: on the path
     steps = np.abs(np.diff(col))
-    assert steps.max() <= 0.31                              # no steeper than Skyrim's mean road ramp (texcheck)
-    assert 0 < col[4] < 0.3 and col[5] > 0 and col[6] == 0  # 412 and 540 units off: the ramp's tail; 668 off: past its reach (80 + 479)
+    assert steps.max() <= 0.75                              # texcheck's step_max (docs/design/road-edges.md)
+    assert 0 < col[2] < 0.75 and col[3] == 0                # 156 units off: the hand-over; 284 off: past its reach (80 + 180)
 
 
 def test_a_texture_picked_by_key_is_the_one_painted():
@@ -147,10 +147,10 @@ def test_a_crowded_quadrant_drops_its_lightest_and_every_shared_vertex_still_rea
 
 
 def test_the_cells_a_path_crosses_are_fewer_than_the_cells_its_paint_reaches():
-    # a path 300 units inside its cell's north edge: its paint (ramp to 479 units beyond its 80-unit half width)
+    # a path 200 units inside its cell's north edge: its paint (ramp to 180 units beyond its 80-unit half width)
     # reaches the cell to the north, the path itself (96 units beyond its half width) does not
     walked: set = set()
-    line = [[300.0, -300.0], [900.0, -300.0]]
+    line = [[300.0, -200.0], [900.0, -200.0]]
     out = build.plan_paths([{"id": "p.1", "kind": "path", "style": "dirt", "points": line, "width": 160}], facts(), walked)
     assert walked == {(0, -1)} and {(0, -1), (0, 0)} <= set(out)
 
@@ -169,7 +169,7 @@ def test_a_quadrant_a_path_reaches_never_stands_on_a_grassy_base_and_its_picture
     assert not build.PROBLEMS
     grassy = {KEY[n] for n in GRASSY}
     reached = [q for quads in out.values() for q in quads
-               if max(composite(q).get(KEY[n], np.zeros(289)).max() for n in rp.ROAD_SETS["forest"]) >= 0.5]
+               if sum(composite(q).get(KEY[n], np.zeros(289)) for n in rp.ROAD_SETS["forest"]).max() >= 0.5]
     assert reached and all(q["base"] not in grassy for q in reached)
     for q in reached:   # the grassy ground stays off the road, an alpha layer of its own weight
         w = composite(q)
