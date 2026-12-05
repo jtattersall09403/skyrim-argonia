@@ -95,10 +95,15 @@ def estimates(d: Path) -> dict:
 
 
 def estimate(d: Path, kind: str) -> float | None:
-    """The kind's expected peak in bytes: the largest of its last five measured runs, else today's seed, else None."""
-    runs = estimates(d).get(kind)
+    """The kind's expected peak in bytes: the median of its last three measured runs and 15 %, never above the largest of the last five; else today's seed, else None."""
+    e = estimates(d)
+    runs = e.get(kind)
+    code = os.environ.get("ARGONIA_HEAVY_CODE")
+    if code and e.get("_code", {}).get(kind) not in (None, code):
+        runs = None   # measured with another builder: today's seed until this builder is measured
     if runs:
-        return max(runs[-5:]) * GB
+        last = sorted(runs[-3:])
+        return min(max(runs[-5:]), last[len(last) // 2] * 1.15) * GB   # the median of the last three and 15 %: a cure counts at once
     return SEED_GB[kind] * GB if kind in SEED_GB else None
 
 
@@ -161,6 +166,7 @@ def acquire(kind: str) -> Path:
                     run.write_text(json.dumps({**me, "est": est or 0.0, "alone": est is None,
                                                "since": time.strftime("%H:%M:%S")}))
                     WAITED += time.time() - t0
+                    print(f"heavy: admitted {kind} (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
                     return run
             line = why if first else f"waiting in turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}; {why}"
             head = line.split(": running:")[-1] if "running:" in line else line   # said again only when the jobs change
@@ -176,7 +182,12 @@ def record(d: Path, kind: str, peak: float) -> None:
     with open(d / "admit.lock", "w") as m:
         fcntl.flock(m, fcntl.LOCK_EX)
         e = estimates(d)
-        e[kind] = (e.get(kind) or [])[-4:] + [round(peak / GB, 2)]
+        code = os.environ.get("ARGONIA_HEAVY_CODE")   # the kind's builder by content: a new builder's peaks start afresh
+        codes = e.setdefault("_code", {})
+        runs = [] if code and codes.get(kind) not in (None, code) else (e.get(kind) or [])
+        if code:
+            codes[kind] = code
+        e[kind] = runs[-4:] + [round(peak / GB, 2)]
         tmp = d / "estimates.json.tmp"
         tmp.write_text(json.dumps(e, indent=1, sort_keys=True) + "\n")
         tmp.replace(d / "estimates.json")
@@ -225,7 +236,7 @@ def main(argv=None) -> int:
         for s in ("running", "queue"):
             for _, e in _entries(d, s) if (d / s).is_dir() else []:
                 print(f"{s}: {e['kind']} pid {e['pid']} in {e['cwd']}")
-        for k in sorted(set(SEED_GB) | set(estimates(d))):
+        for k in sorted((set(SEED_GB) | set(estimates(d))) - {"_code"}):
             print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")
         return 0
     cmd = a.command[1:] if a.command[:1] == ["--"] else a.command

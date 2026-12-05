@@ -89,3 +89,20 @@ def test_a_stuck_job_ahead_never_holds_up_the_machine(tmp_path):
     env = {**_env(lock, 100), "ARGONIA_HEAVY_STUCK_S": "1"}
     p = subprocess.Popen([sys.executable, "-c", CODE, "0", "small"], cwd=ROOT, env=env, stdout=subprocess.PIPE, text=True)
     assert p.communicate(timeout=120)[0].startswith("got small")
+
+
+def test_an_estimate_follows_a_cure_within_three_runs(tmp_path):
+    from tools.places import heavy_lock as HL
+    d = tmp_path
+    (d / "estimates.json").write_text(json.dumps({"seed": [7.7, 4.7, 4.9, 4.6]}))
+    assert abs(HL.estimate(d, "seed") / HL.GB - 4.7 * 1.15) < 0.01
+
+
+def test_a_new_builder_starts_its_estimate_afresh(tmp_path, monkeypatch):
+    from tools.places import heavy_lock as HL
+    monkeypatch.setenv("ARGONIA_HEAVY_CODE", "old")
+    HL.record(tmp_path, "seed-forms X", 7.7 * HL.GB)
+    monkeypatch.setenv("ARGONIA_HEAVY_CODE", "new")
+    assert HL.estimate(tmp_path, "seed-forms X") is None            # no seed estimate: the first run of it runs alone
+    HL.record(tmp_path, "seed-forms X", 2.0 * HL.GB)
+    assert abs(HL.estimate(tmp_path, "seed-forms X") / HL.GB - 2.0) < 0.01   # never above its largest run
