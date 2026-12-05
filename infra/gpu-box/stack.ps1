@@ -213,7 +213,9 @@ switch ($Cmd) {
     # Derived folders (decision 0014: made at install on the build VM from the player's mods, sent by deploy.sh to
     # ours\derived\<name>, e.g. argonia-ground's textures with mips and normals): over every mod
     foreach ($d in @($Derived | % { Get-ChildItem $_ -Directory -EA SilentlyContinue })) {
-      foreach ($f in [IO.Directory]::EnumerateFiles($d.FullName, '*', 'AllDirectories')) { $want[$f.Substring($d.FullName.Length).ToLower()] = $f } }
+      # a folder's own send marks (.sent, .stamp) stay in the folder, never laid
+      foreach ($f in [IO.Directory]::EnumerateFiles($d.FullName, '*', 'AllDirectories')) { if ([IO.Path]::GetFileName($f) -in '.sent', '.stamp') { continue }
+        $want[$f.Substring($d.FullName.Length).ToLower()] = $f } }
     $vanilla = @{}; Get-Content "$Root\infra\vanilla-data-files.txt" | % { $vanilla[$_.ToLower()] = 1 }
     # what goes and what is laid are listed first, so the splash can count them (a file that goes is never wanted)
     $gone = @(foreach ($f in @([IO.Directory]::EnumerateFiles("\\?\$Data", '*', 'AllDirectories'))) {
@@ -377,7 +379,7 @@ switch ($Cmd) {
     # owner's own card command (play-newworld for NewWorld, play-modded for Argonia), and the start passes only when
     # SKSE reports the data loaded (the main menu) with the game still running, no SKSE DLL refused, no window other
     # than the game's own open (a plugin's fatal popup, SKSE's Address Library prompt) and no new crash log.
-    if (Get-Process SkyrimSE -EA SilentlyContinue) { Stop-Process -Name SkyrimSE -Force; Start-Sleep 3 }
+    Get-Process SkyrimSE -EA SilentlyContinue | % { $_.Kill(); $_.WaitForExit(60000) | Out-Null }
     $skse = "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\SKSE"
     Remove-Item "$skse\skse64.log" -EA SilentlyContinue
     $crashes = @(Get-ChildItem "$skse\crash-*.log" -EA SilentlyContinue).Count
@@ -618,7 +620,7 @@ public static class ParHash {
   { $_ -in 'play-vanilla', 'play-modded', 'play-newworld' } {
     # A bench game (bench_deploy.sh) is never handed on: it is closed, and `on` below lays the checked plugin back.
     if ((Test-Path "$State\bench") -and (Get-Process SkyrimSE -EA SilentlyContinue)) {
-      Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue; Start-Sleep 3; 'bench game closed' }
+      Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % { $_.Kill(); $_.WaitForExit(60000) | Out-Null }; 'bench game closed' }
     # Already running (a reconnect, or the other card): bring it to the front; never start a second copy.
     if (Focus-Skyrim) {
       'Skyrim already running: brought to the front'

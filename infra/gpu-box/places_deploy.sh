@@ -56,8 +56,17 @@ python3 -c 'import hashlib,json,sys; b=json.load(open(sys.argv[2])); sys.exit(ha
   || { echo "places deploy refused: out/places/plugin changed while it was copied (a build ran): run again" >&2; exit 1; }
 for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records_jobs.sh papyrus" >&2; exit 1; }; done
 # the places' scenes are built over exactly this places plugin, read back to zero and checked, or nothing is sent
-ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes \
-  || { echo "places deploy refused: plugin.sh scenes (above)" >&2; exit 1; }
+# built again only when an input changed: the two plugins under it, the rumours' windows, the scene, talk and quest
+# sources, and the builder's own code (deploy_keys.sh); the same inputs build the same plugin, already checked
+. "$(dirname "$0")/deploy_keys.sh"
+scenes_key=$(input_key "$esp" "$esm" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
+  -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus)
+if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
+  ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes \
+    || { echo "places deploy refused: plugin.sh scenes (above)" >&2; exit 1; }
+  key_mark scenes "$(input_key "$esp" "$esm" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
+    -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus)"
+fi
 [ -f "$scenes" ] || { echo "no $scenes: plugin.sh scenes built none" >&2; exit 1; }
 python3 - "$esm" "$esp" <<'PY' || [ -n "${PLACES_FORCE:-}" ]
 import json, sys
@@ -89,11 +98,11 @@ PY
 # Borders in the cells): a cell override without its border holds the player there ("You cannot go that way")
 borders=("$esm" "$esp"); [ -f out/ArgoniaProvingGround.esp ] && borders+=(out/ArgoniaProvingGround.esp)
 # checked once per set of plugins: the same files passed before need no second read
-border_key=$(sha256sum "${borders[@]}" out/tools/ArgoniaPlugin/sources.sha256 2>/dev/null | sha256sum | cut -c1-16)
-if [ "$(cat "$HOME/.argonia/state/places-deploy-borders.key" 2>/dev/null)" != "$border_key" ]; then
+border_key=$(input_key "${borders[@]}" -- tools/ArgoniaPlugin)
+if ! key_fresh borders "$border_key"; then
   DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwborders check "${borders[@]}" \
     || [ -n "${PLACES_FORCE:-}" ] || { echo "places deploy: a plugin's cells or markers miss their border (above)" >&2; exit 1; }
-  mkdir -p "$HOME/.argonia/state"; echo "$border_key" > "$HOME/.argonia/state/places-deploy-borders.key"
+  key_mark borders "$border_key"
 fi
 # never under the owner's stream: the lay restarts the stack. It waits for the stream to end (up to 4 hours),
 # re-reading every 5 minutes, unless DEPLOY_STREAM_WAITED=1 says the caller already waited.
@@ -110,7 +119,9 @@ fi
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 bin=out/tools/ArgoniaPlugin
 mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
-dotnet "$bin/ArgoniaPlugin.dll" seq "$esp" "$seq" || { echo "no start-game quest in $esp: no SEQ needed"; rm -f "$seq"; }
+seq_key=$(input_key "$esp" "$seq" -- tools/ArgoniaPlugin)
+key_fresh seq "$seq_key" || { dotnet "$bin/ArgoniaPlugin.dll" seq "$esp" "$seq" || { echo "no start-game quest in $esp: no SEQ needed"; rm -f "$seq"; }
+  key_mark seq "$(input_key "$esp" "$seq" -- tools/ArgoniaPlugin)"; }
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
 # every person's face (tools/places/faces.py, docs/design/appearances.md section 5, decision 0014): the copies of an
@@ -132,9 +143,12 @@ mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
 [ $dry = 1 ] && { echo "dry run: nothing sent"; exit 0; }
 run="$here/run.sh"
+. "$here/deploy_keys.sh"
 mark "faces, banners, signs, still copies (build VM)"
 "$run" up
 mark "machine up"
+t0=$(date +%s%3N); mt=$("$run" ps '[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()' | tr -dc 0-9); t1=$(date +%s%3N)
+echo "clock: the machine is $(( ${mt:-0} - (t0 + t1) / 2 )) ms ahead of the build VM (read within $(( t1 - t0 )) ms)"
 "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\ours\newworld\SEQ, C:\argonia\ours\scripts, C:\argonia\infra | Out-Null' >/dev/null
 "$run" put "$esp" C:/argonia/ours/newworld/ArgoniaNWPlaces.esp >/dev/null
 # the places' scenes (plugin.sh scenes), built over this places plugin, laid after it by stack.ps1
@@ -145,38 +159,31 @@ mark "machine up"
 # the Hist's sick and dead textures (tools/places/hist_states.py: made here from the player's own Hist textures,
 # decision 0014), laid by stack.ps1 over every mod from ours\derived-NewWorld\argonia-hist-states
 "$hs_py" -m tools.places.hist_states build
-"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-hist-states -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-hist-states | Out-Null' >/dev/null
-"$run" put "$hs_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-hist-states/ >/dev/null
+sync_dir "$hs_dir" C:/argonia/ours/derived-NewWorld/argonia-hist-states argonia-hist-states textures || { echo "places deploy: argonia-hist-states not sent" >&2; exit 1; }
 # the factions' banners (tools/newart/banners.py: painted here into the player's own Incaendo cloths, decision 0014),
 # laid by stack.ps1 over every mod from ours\derived-NewWorld\argonia-banners
 bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
 "$hs_py" -m tools.newart.banners build
 "$hs_py" -m tools.newart.banners check >/dev/null || { echo "places deploy refused: tools.newart.banners check" >&2; exit 1; }
-"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-banners -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-banners | Out-Null' >/dev/null
-"$run" put "$bn_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-banners/ >/dev/null
+sync_dir "$bn_dir" C:/argonia/ours/derived-NewWorld/argonia-banners argonia-banners textures || { echo "places deploy: argonia-banners not sent" >&2; exit 1; }
 # the made trade signs (tools/newart/signs.py: the woven discs, trade banners and the Company's board, painted here into
 # the player's own held pieces, decision 0014), laid the same way from ours\derived-NewWorld\argonia-signs
 sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
 "$hs_py" -m tools.newart.signs build
 "$hs_py" -m tools.newart.signs check >/dev/null || { echo "places deploy refused: tools.newart.signs check" >&2; exit 1; }
-"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-signs -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-signs | Out-Null' >/dev/null
-"$run" put "$sg_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-signs/ >/dev/null
+sync_dir "$sg_dir" C:/argonia/ours/derived-NewWorld/argonia-signs argonia-signs textures || { echo "places deploy: argonia-signs not sent" >&2; exit 1; }
 # the still copies (tools/newart/still.py: held models whose body the game drops at cell load, such as the woven sign
 # disc, copied here with every body fixed, decision 0014), laid the same way from ours\derived-NewWorld\argonia-still
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 "$hs_py" -m tools.newart.still build >/dev/null || { echo "places deploy refused: tools.newart.still build" >&2; exit 1; }
 "$hs_py" -m tools.newart.still check >/dev/null || { echo "places deploy refused: tools.newart.still check" >&2; exit 1; }
-"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-still -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-still | Out-Null' >/dev/null
-"$run" put "$st_dir/meshes" C:/argonia/ours/derived-NewWorld/argonia-still/ >/dev/null
+sync_dir "$st_dir" C:/argonia/ours/derived-NewWorld/argonia-still argonia-still meshes || { echo "places deploy: argonia-still not sent" >&2; exit 1; }
 # the swaying copies the same tool makes beside them (a base listed in still_models.json "sway_bases"), from argonia-sway
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
-"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-sway -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-sway | Out-Null' >/dev/null
-[ -d "$sw_dir/meshes" ] && "$run" put "$sw_dir/meshes" C:/argonia/ours/derived-NewWorld/argonia-sway/ >/dev/null
-send_faces() {
-  "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-faces -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-faces | Out-Null' >/dev/null
-  for d in meshes textures; do [ -d "$fc_dir/$d" ] && "$run" put "$fc_dir/$d" C:/argonia/ours/derived-NewWorld/argonia-faces/ >/dev/null; done
-  return 0
-}
+sync_dir "$sw_dir" C:/argonia/ours/derived-NewWorld/argonia-sway argonia-sway meshes || { echo "places deploy: argonia-sway not sent" >&2; exit 1; }
+# each made folder is sent by what changed since its last send (deploy_keys.sh sync_dir): an unchanged file keeps its
+# time on the machine, so stack.ps1 lays only the files that changed
+send_faces() { sync_dir "$fc_dir" C:/argonia/ours/derived-NewWorld/argonia-faces argonia-faces meshes textures; }
 # the one lay and read-back (readback.sh): the Data copy of each plugin must equal the build's
 . "$here/readback.sh"
 stack_on() { stack_on_world NewWorld && readback_all "$esm" "$esp" || { echo "places deploy: a plugin in the game's Data folder is not the build's (above)" >&2; exit 1; }; }
@@ -184,7 +191,7 @@ send_faces
 "$run" put "$here/stack.ps1" C:/argonia/infra/ >/dev/null
 python3 "$here/stack.py" pscheck stack.ps1   # parsed on the machine before it runs: a fault stops here by file and line
 mark "lay the plugins, scripts and made files"
-"$run" ps 'Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue; Start-Sleep 3' >/dev/null   # a game left open holds Data
+"$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % { $_.Kill(); $_.WaitForExit(60000) | Out-Null }' >/dev/null   # a game left open holds Data
 python3 "$here/stack.py" push --only argonia-skse || { echo "places deploy: the SKSE pack was not sent (above)" >&2; exit 1; }
 stack_on
 mark "SKSE pack and the stack laid, read back"
@@ -194,9 +201,9 @@ todo=$("$hs_py" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "
 if [ "$todo" != 0 ]; then
   FACES_BUILT=1 "$here/records_jobs.sh" facegen   # the faces were built above: not built twice
   send_faces
-  stack_on
-fi
-"$hs_py" -m tools.places.faces check | tail -40 || { echo "places deploy: faces still missing after the bake (above)" >&2; exit 1; }
+  stack_on_world NewWorld || { echo "places deploy: the baked faces were not laid (above)" >&2; exit 1; }   # the plugins were read back above and are unchanged
+  "$hs_py" -m tools.places.faces check | tail -40 || { echo "places deploy: faces still missing after the bake (above)" >&2; exit 1; }
+fi   # with nothing to bake, the check before the bake above is the one check
 mark "face bake (only faces whose inputs changed) and faces laid again"
 # the start proof (stack.py menu): the owner's card reaches the main menu with no DLL refused, no popup, no crash (#117)
 python3 "$here/stack.py" menu --world NewWorld --coc ANWHelstrom || { echo "places deploy: the game does not start (above)" >&2; exit 1; }

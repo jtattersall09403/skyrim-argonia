@@ -65,7 +65,7 @@ def test_places_are_read_from_a_plugins_own_records():
 
 
 def test_a_game_left_open_is_closed_after_the_stream_guard_and_before_the_push():
-    quit_ = SRC.index("Stop-Process -Name SkyrimSE, skse64_loader")
+    quit_ = SRC.index("Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % { $_.Kill(); $_.WaitForExit")
     assert SRC.index("stream_verdict") < quit_ < SRC.index("push --only argonia-skse")
 
 
@@ -85,5 +85,46 @@ def test_stage_and_borders_keyed_and_faces_built_once():
     from pathlib import Path
     s = Path("infra/gpu-box/places_deploy.sh").read_text()
     r = Path("infra/gpu-box/records_jobs.sh").read_text()
-    assert "places-deploy-stage.key" in s and "places-deploy-borders.key" in s
+    assert "places-deploy-stage.key" in s and "key_fresh borders" in s
     assert "FACES_BUILT=1" in s and "FACES_BUILT" in r
+
+
+def _keys(tmp_path, script):
+    import subprocess
+    return subprocess.run(["bash", "-c", f". infra/gpu-box/deploy_keys.sh; {script}"], capture_output=True, text=True,
+                          env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(tmp_path)}, check=True).stdout
+
+
+def test_sync_plan_sends_only_what_changed(tmp_path):
+    a = tmp_path / "a"
+    (a / "meshes").mkdir(parents=True); (a / "textures").mkdir()
+    (a / "meshes/x").write_text("1"); (a / "textures/y").write_text("2"); (a / "bake.json").write_text("{}")
+    old = _keys(tmp_path, f"tree_manifest {a} meshes textures")
+    assert "bake.json" not in old and "./meshes/x" in old
+    (tmp_path / "old").write_text(old)
+    (a / "meshes/x").write_text("3"); (a / "meshes/z").write_text("n"); (a / "textures/y").unlink()
+    (tmp_path / "new").write_text(_keys(tmp_path, f"tree_manifest {a} meshes textures"))
+    plan = _keys(tmp_path, f"sync_plan {tmp_path}/old {tmp_path}/new").split("\n")
+    assert plan[:3] == ["put ./meshes/x", "put ./meshes/z", "del ./textures/y"]
+    assert _keys(tmp_path, f"sync_plan {tmp_path}/new {tmp_path}/new") == ""
+
+
+def test_input_key_reads_content_not_path_and_marks(tmp_path):
+    f, g = tmp_path / "f", tmp_path / "g"
+    f.write_text("same"); g.write_text("same")
+    assert _keys(tmp_path, f"input_key {f}") == _keys(tmp_path, f"input_key {g}")
+    k = _keys(tmp_path, f"input_key {f}").strip()
+    assert _keys(tmp_path, f"key_fresh s {k} && echo fresh || echo stale").strip() == "stale"
+    assert _keys(tmp_path, f"key_mark s {k}; key_fresh s {k} && echo fresh").strip() == "fresh"
+    f.write_text("changed")
+    assert _keys(tmp_path, f"input_key {f}").strip() != k
+
+
+def test_deploy_keys_steps_and_waits_on_the_real_condition():
+    from pathlib import Path
+    s = Path("infra/gpu-box/places_deploy.sh").read_text()
+    for step in ("key_fresh scenes", "key_fresh seq", "key_fresh borders", "sync_dir \"$bn_dir\"", "argonia-faces meshes textures"):
+        assert step in s, step
+    assert "Start-Sleep 3" not in s and "Remove-Item C:\\argonia\\ours\\derived-NewWorld" not in s
+    assert s.count("faces check |") == 1 and "clock: the machine is" in s
+    assert "Start-Sleep 3 }" not in Path("infra/gpu-box/stack.ps1").read_text()

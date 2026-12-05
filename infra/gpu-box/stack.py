@@ -1465,7 +1465,7 @@ def cmd_install(a):
         cmd_fetch(argparse.Namespace(record=False, only=None))
     cmd_stage(a)
     # the game quits before the push: a running game holds its DLLs, so a mod the profile drops cannot be removed
-    run("ps", r"Get-Process SkyrimSE,skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3")
+    run("ps", r"Get-Process SkyrimSE,skse64_loader -EA SilentlyContinue | % { $_.Kill(); $_.WaitForExit(60000) | Out-Null }")
     cmd_push(a)
     print(run("ps", r"& C:\argonia\infra\stack.ps1 off", capture=True))  # bare Data first
     # Pandora runs over SSH with --auto_run --auto_close: no desktop session needed (a freshly booted machine has no
