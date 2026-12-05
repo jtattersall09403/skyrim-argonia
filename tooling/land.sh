@@ -36,11 +36,9 @@ for try in 1 2 3 4 5; do
     die "conflict with main in: ${files:-?} (nothing landed, rebase undone): in the lane, git rebase origin/main, resolve, make land, land again"
   fi
   (cd "$wt" && python3 "$here/guards/no_assets.py" --tree >/dev/null) || die "a game or mod file is in the lane: python3 tooling/guards/no_assets.py --tree names it"
-  if ! (cd "$wt" && "$PY" "$wt/tooling/land_gate.py" --holds origin/main >/dev/null); then
-    echo "land: main changed something the lane check read: the lane check again"
-    (cd "$wt" && make -s land GATE_BASE=origin/main) || die "the lane check is red over the new main (above): fix in the lane, land again"
-  fi
-  if git -C "$wt" push -q origin HEAD:main 2>/dev/null; then landed="pushed: origin/main is at $(git -C "$wt" rev-parse --short HEAD)"; break; fi
+  rerun=$(cd "$wt" && "$PY" "$wt/tooling/land_gate.py" --holds origin/main 2>&1) || { echo "$rerun" >&2; die "the lane check is red over the new main (above): fix in the lane, land again"; }
+  rerun=$(echo "$rerun" | grep -E "^re-ran" | head -1)
+  if git -C "$wt" push -q origin HEAD:main 2>/dev/null; then landed="pushed: origin/main is at $(git -C "$wt" rev-parse --short HEAD); $rerun"; break; fi
 done
 [ -n "$landed" ] || die "push refused five times (main kept moving): land again"
 echo "land: $landed ($(( $(date +%s) - t0 )) s)"

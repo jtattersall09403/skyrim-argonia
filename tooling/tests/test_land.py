@@ -8,7 +8,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 ENV = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
-       "GIT_COMMITTER_EMAIL": "t@t", "LANE_KEEP": "1", "LAND_NO_MAIN_CHECK": "1", "PY": "python3"}
+       "GIT_COMMITTER_EMAIL": "t@t", "LANE_KEEP": "1", "LAND_NO_MAIN_CHECK": "1", "PY": str(Path.home() / ".argonia/venv/bin/python")}
 
 
 def git(cwd, *a):
@@ -19,7 +19,7 @@ def setup(tmp):
     origin, main = tmp / "origin.git", tmp / "main"
     git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
     git(tmp, "clone", "-q", str(origin), str(main))
-    for f in ("land.sh", "land_gate.py", "jsonl_id_merge.py", "atlas_merge.py"):
+    for f in ("land.sh", "land_gate.py", "jsonl_id_merge.py", "atlas_merge.py", "cpu_turn.py"):
         (main / "tooling").mkdir(exist_ok=True)
         shutil.copy(REPO / "tooling" / f, main / "tooling" / f)
     shutil.copytree(REPO / "tooling/guards", main / "tooling/guards")
@@ -37,8 +37,11 @@ def setup(tmp):
 
 def stamp(lane):
     gd = Path(git(lane, "rev-parse", "--absolute-git-dir"))
-    (gd / "land-gate.json").write_text(json.dumps({"tree": git(lane, "rev-parse", "HEAD^{tree}"), "patch": "x",
-                                                   "main": git(lane, "rev-parse", "origin/main"), "inputs": [], "at": "t"}))
+    patch = subprocess.run(f"git -C {lane} diff origin/main...HEAD | git patch-id --stable", shell=True,
+                           capture_output=True, text=True, env=ENV).stdout.split(" ")[0]
+    (gd / "land-gate.json").write_text(json.dumps({"tree": git(lane, "rev-parse", "HEAD^{tree}"), "patch": patch,
+                                                   "main": git(lane, "rev-parse", "origin/main"),
+                                                   "inputs": git(lane, "diff", "--name-only", "origin/main...HEAD").split(), "at": "t"}))
 
 
 def land(main, lane):
@@ -97,3 +100,38 @@ def test_a_push_race_rebases_and_pushes_again(tmp_path):
     hook.chmod(0o755)
     r = land(main, lane)
     assert r.returncode == 0 and "pushed" in r.stdout, r.stderr
+
+
+def lane_check(lane):
+    r = subprocess.run([str(Path.home() / ".argonia/venv/bin/python"), "tooling/land_gate.py", "--base", "origin/main"],
+                       cwd=lane, capture_output=True, text=True, env={**ENV, "PAGES_DEFERRED": "1", "CPU_TURN_OFF": "1"})
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def py_lane(tmp):
+    main, lane = setup(tmp)
+    git(main, "pull", "-q", "origin", "main")
+    (main / "tools/tests").mkdir(parents=True)
+    (main / "tools/x.py").write_text("A = 1\n\n\n\n\nB = 2\n")
+    (main / "tools/tests/test_x.py").write_text("def test_x():\n    assert True\n")
+    git(main, "add", "-A"); git(main, "commit", "-qm", "x"); git(main, "push", "-q", "origin", "main")
+    git(lane, "pull", "-q", "--rebase", "origin", "main")
+    (lane / "tools/x.py").write_text("A = 10\n\n\n\n\nB = 2\n"); git(lane, "commit", "-qam", "lane x")
+    lane_check(lane)
+    return main, lane
+
+
+def test_main_moved_elsewhere_lands_with_nothing_rerun(tmp_path):
+    main, lane = py_lane(tmp_path)
+    main_moves(main, "b.txt", "main\n") if (main / "b.txt").exists() else None
+    (main / "c.txt").write_text("c\n"); git(main, "add", "c.txt"); git(main, "commit", "-qm", "c"); git(main, "push", "-q", "origin", "main")
+    r = land(main, lane)
+    assert r.returncode == 0 and "re-ran nothing" in r.stdout, r.stdout + r.stderr
+
+
+def test_main_moved_a_file_the_lane_check_read_reruns_only_its_checks(tmp_path):
+    main, lane = py_lane(tmp_path)
+    main_moves(main, "tools/x.py", "A = 1\n\n\n\n\nB = 3\n")
+    r = land(main, lane)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "re-ran the checks of 1 file(s)" in r.stdout and "tools/x.py" in r.stdout

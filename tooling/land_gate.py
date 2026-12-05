@@ -114,20 +114,34 @@ def stamp_path() -> Path:
     return Path(_git("rev-parse", "--absolute-git-dir")) / STAMP
 
 
-def holds(base: str) -> str | None:
-    """Why the last green gate still stands for this lane over `base` (its own change the same, and nothing main changed
-    since touching what it read), else None."""
+def carry(base: str) -> tuple[list[str] | None, str]:
+    """After the rebase onto `base`: (files to check again, why). [] when the green stamp carries over (main brought
+    in nothing the lane check read); some files when main changed some of what it read (only their checks run again);
+    None when the lane's own change is not what was checked (the whole lane check again)."""
     try:
         st = json.loads(stamp_path().read_text())
     except (OSError, ValueError):
-        return None
+        return None, "no green lane check"
     if st.get("tree") == _git("rev-parse", "HEAD^{tree}"):
-        return f"the gate passed this very tree at {st['at']}"
+        return [], "the lane check passed this very tree"
     if st.get("patch") != patch_id(base):
-        return None
+        return None, "the lane's own change differs from what the lane check passed"
     moved = [f for f in _git("diff", "--name-only", f"{st['main']}..{base}").split("\n") if f]
-    hit = [f for f in moved if any(f == i or (i.endswith("/") and f.startswith(i)) for i in st["inputs"])]
-    return None if hit else f"the gate passed this change at {st['at']} and main changed nothing it read since"
+    hit = sorted(f for f in moved if any(f == i or (i.endswith("/") and f.startswith(i)) for i in st["inputs"])
+                 and (REPO / f).is_file())
+    if not hit:
+        return [], f"main brought in {len(moved)} file(s), none the lane check read"
+    return hit, f"main brought in {len(hit)} file(s) the lane check read: {', '.join(hit[:4])}"
+
+
+def holds(base: str) -> str | None:
+    got, why = carry(base)
+    return why if got == [] else None
+
+
+def restamp(st: dict, base: str) -> None:
+    stamp_path().write_text(json.dumps({**st, "tree": _git("rev-parse", "HEAD^{tree}"), "main": _git("rev-parse", base),
+                                        "at": time.strftime("%H:%M:%S")}))
 
 
 def step(name: str, cmd: list[str], cure: str, budget: int | None = None) -> bool:
@@ -144,6 +158,29 @@ def step(name: str, cmd: list[str], cure: str, budget: int | None = None) -> boo
     return r.returncode == 0
 
 
+def after_rebase(base: str) -> int:
+    """land.sh's step after the rebase: the stamp carried over, or only the checks of what main brought in run again
+    (the whole lane check only when the lane's own change moved). Prints what re-ran and why."""
+    t0 = time.time()
+    files, why = carry(base)
+    if files == []:
+        st = json.loads(stamp_path().read_text())
+        restamp(st, base)
+        print(f"re-ran nothing: {why}")
+        return 0
+    if files is None:
+        print(f"re-ran the whole lane check: {why}", flush=True)
+        rc = main(["--base", base])
+    else:
+        st = json.loads(stamp_path().read_text())
+        print(f"re-ran the checks of {len(files)} file(s): {why}", flush=True)
+        rc = main(files)
+        if rc == 0:
+            restamp(st, base)
+    print(f"({time.time() - t0:.0f} s)")
+    return rc
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base")
@@ -151,9 +188,7 @@ def main(argv=None) -> int:
     ap.add_argument("--holds", metavar="BASE", help="exit 0 when the last green lane check still stands over BASE")
     a = ap.parse_args(argv)
     if a.holds:
-        why = holds(a.holds)
-        print(why or "the lane check does not stand: main changed something it read, or the lane's change moved")
-        return 0 if why else 1
+        return after_rebase(a.holds)
     if a.base and not a.paths and (why := holds(a.base)):
         print(f"LAND GATE GREEN (stands: {why})")
         return 0
@@ -175,7 +210,7 @@ def main(argv=None) -> int:
         if r.returncode or r.stdout.strip():
             print(f"land gate: place files put in canonical order: commit them by path, then make land again\n{r.stdout}{r.stderr}")
             ok = False
-    if ok and any(p.startswith(("newworld/", "tools/newworld/")) for p in paths):   # the world tables made from the lane's sources
+    if ok and any(p.startswith(("newworld/", "tools/newworld/")) for p in paths) and (REPO / "tools/newworld/refresh.py").exists():   # the world tables made from the lane's sources
         ok = step("world tables", [_py(), "-m", "tools.newworld.refresh", "--landing", a.base or "origin/main"],
                   "python -m tools.newworld.refresh in the lane, commit what it names")
     for pid in places_of(paths) if ok else []:
