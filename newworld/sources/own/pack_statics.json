@@ -16689,5 +16689,23 @@
    ]
   ],
   "name": null
+ },
+ "ArgoniaOwn.esp:00C3E3": {
+  "edid": "ArgoniaStillXanmeerThrone",
+  "model": "argonia/xanmeer/furniture/saxhleel_throne.nif",
+  "pack": "king-of-the-murkmire",
+  "bounds": [
+   [
+    -63,
+    -25,
+    -1
+   ],
+   [
+    63,
+    71,
+    110
+   ]
+  ],
+  "name": null
  }
 }

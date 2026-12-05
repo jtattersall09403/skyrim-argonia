@@ -48,6 +48,20 @@ static class Stock
             ctx.Localize(o);
             ctx.Mod.Containers.Add(o);
         }
+        // a door the place names (a room's inner door, as "Tally Room"): a copy of the ref's base under that name
+        if (stock.TryGetProperty("doors", out var named))
+            foreach (var d in named.EnumerateArray())
+            {
+                var from = ctx.Link(d.GetProperty("from").GetString()!);
+                IDoorGetter src = from.ModKey == ctx.Mod.ModKey
+                    ? (ctx.Fc.Copies.TryGetValue(from, out var own) && own is IDoorGetter od ? od : throw new InvalidDataException($"stock: {C.Key(from)} is not a door"))
+                    : People.Cache.Resolve<IDoorGetter>(from);
+                var o = (Door)src.Duplicate(C.Fk(d.GetProperty("fk").GetString()!));
+                o.EditorID = d.GetProperty("edid").GetString();
+                o.Name = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, d.GetProperty("name").GetString()!);
+                ctx.Localize(o);
+                ctx.Mod.Doors.Add(o);
+            }
         foreach (var f in stock.GetProperty("outfits").EnumerateArray())
         {
             var ot = new Outfit(C.Fk(f.GetProperty("fk").GetString()!), C.Rel) { EditorID = f.GetProperty("edid").GetString() };

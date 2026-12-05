@@ -1057,6 +1057,7 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
                    "primitive": ch.get("primitive", r.get("primitive")),
                    "src_enable_parent": r.get("enable_parent"), "lock": ch.get("lock", r.get("lock")),
                    "owner": ch.get("owner"), "door": ch.get("door"), "seat": ch.get("seat"), "persistent": bool(r.get("persistent")),
+                   "name": ch.get("name"), "key": ch.get("key"),   # a room's inner door the place names and keys
                    "disabled": is_disabled(ch) if "flags" in ch or "disabled" in ch else bool(int(r.get("flags") or 0) & 0x800),
                    "dont_havok_settle": "base" not in ch and dont_havok_settle(r, r.get("flags"))}
             row.update({"fk": ids(f"ref:{our_id}"), "space": sid})

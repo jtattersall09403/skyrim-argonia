@@ -303,3 +303,45 @@ def test_a_row_the_ladder_retiered_is_owed_not_failing_and_a_row_always_wrong_st
     X["person_items"]["t.head"].append((SF.EBONY, 1, False))
     X["built"]["npcs"]["t.head"]["inventory"].append((SF.EBONY, 1))
     assert verify.check_stock({"stock": X, "plan": {"refs": []}})      # no legacy tier that fits: it fails
+
+
+DOOR = "Skyrim.esm:0A0009"
+
+
+class DoorRec(Rec):
+    def sig(self, k):
+        return "DOOR" if k == DOOR else super().sig(k)
+
+
+def _door(**row):
+    P, S, people, st = place()
+    door = {"id": "t.door", "src": "X.esm:00000C", "fk": "P:4", "space": "house", "base": DOOR, "kind": "door",
+            "pos": [0, 0, 0], **row}
+    S["refs"].append(door)
+    S["by_id"][door["id"]] = door
+    st.locks = {"Novice": 1, "Adept": 50}
+    problems = []
+    out = stockplan.plan(P, S, people, Ids(), problems.append, [], st=st, rec=DoorRec())
+    return out, door, people, problems
+
+
+def test_a_named_inner_door_is_a_copy_of_its_base_under_the_name():
+    out, door, _people, problems = _door(name="Tally Room")
+    assert not problems, problems
+    d = out["doors"][0]
+    assert d["name"] == "Tally Room" and d["from"] == DOOR and door["base"] == d["fk"]
+    _out, _d, _people, problems = _door(name="Tally Room", door={"to_space": "elsewhere"})
+    assert problems and "inner door" in problems[0]
+
+
+def test_a_door_locked_by_hand_gets_one_key_a_copy_with_each_keeper():
+    out, door, people, problems = _door(name="Tally Room", lock={"level": "Adept"},
+                                        key={"name": "Tally Room Key", "people": ["t.head", "t.guard"]})
+    assert not problems, problems
+    k = out["keys"][-1]
+    assert k["name"] == "Tally Room Key" and k["opens"] == door["fk"] and door["lock"] == {"level": 50, "key": k["fk"]}
+    assert all({"item": k["fk"], "count": 1} in n["inventory"] for n in people["npcs"])
+    _out, _d, _people, problems = _door(lock={"level": "Adept"}, key={"name": "K", "person": "t.nobody"})
+    assert problems and "key holders" in problems[0]
+    _out, _d, _people, problems = _door(key={"name": "K", "person": "t.head"})
+    assert problems and "no lock" in problems[0]

@@ -247,9 +247,17 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
             out["taken_out"] += [{"holder": sref, "item": x} for x in source_sig]
             r["base"] = fk
             r["stock_base_from"] = base
+        elif r.get("name") and sig == "DOOR" and not (r.get("door") or r.get("src_door")):
+            # a room's inner door the place names ("Tally Room"): a copy of its base under that name; a door that
+            # leads elsewhere shows where it leads, never a name of ours
+            fk = ids(f"door:named:{r['space']}:{sref}")
+            out.setdefault("doors", []).append({"fk": fk, "edid": f"ANP_{pid}_Door{len(out.get('doors', [])) + 1:03d}",
+                                                "from": base, "name": r["name"], "ref": r["fk"]})
+            r["base"] = fk
+            r["stock_base_from"] = base
         elif r.get("name"):
-            problem(f"stock: {sref} in {r['space']}: named {r['name']!r}, but only a container carries a name of ours "
-                    f"(its base {base} is a {sig})")
+            problem(f"stock: {sref} in {r['space']}: named {r['name']!r}, but only a container or a room's inner door "
+                    f"carries a name of ours (its base {base} is a {sig})")
         elif (sig in ITEM_SIGS or sig == "LVLI") and r.get("kind") != "container":
             row = st.loose.get(sref)
             if row is None:
@@ -351,6 +359,30 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
             S["refs"].append(new)
             S["by_id"][lid] = new
             k["held"] = {"ref": new["fk"], "space": kr.space_id}
+
+    # a door the place locks by hand with its own key and keepers (its row's `lock` {level} and `key` {name, person}
+    # or {name, people}): the key made, a copy carried by each keeper, and set as the lock's key
+    for r in S["refs"]:
+        kd = r.get("key") if isinstance(r.get("key"), dict) else None
+        if not kd or rec.sig(r.get("stock_base_from") or r.get("base") or "") != "DOOR":
+            continue
+        where = f"door {stock_ref(r)} in {r['space']}"
+        lk = r.get("lock")
+        lvl = lk.get("level") if isinstance(lk, dict) else lk
+        if lvl is None:
+            problem(f"stock: {where}: has a key ({kd.get('name')!r}) but no lock")
+            continue
+        holders = kd.get("people") or [kd.get("person")]
+        if any(h not in npc_of for h in holders):
+            problem(f"stock: {where}: key holders {holders} are not all people of {pid}'s build")
+            continue
+        kfk = ids(f"keym:door:{r['space']}:{stock_ref(r)}")
+        out["keys"].append({"fk": kfk, "edid": f"ANP_{pid}_Key{len(out['keys']) + 1:03d}", "from": KEY_TEMPLATE,
+                            "name": kd["name"], "opens": r["fk"], "held": {"people": holders}})
+        for h in holders:
+            npc_of[h].setdefault("inventory", []).append({"item": kfk, "count": 1})
+        r["lock"] = {"level": st.locks.get(lvl, lvl), "key": kfk}
+        r["persistent"] = True
 
     # traders: the merchant chest holds exactly the row's list and gold
     for c in (people or {}).get("containers", []):
