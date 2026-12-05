@@ -67,7 +67,9 @@ static class Talk
                     if (!prompts.ContainsKey(topic)) throw new InvalidOperationException($"talk: {person}: topic '{topic}' is not in topics.json");
                     if (text.Length == 0) throw new InvalidOperationException($"talk: {person} {topic}: an empty line");
                     if (person.StartsWith('_') && topic.StartsWith("talk.greet-")) throw new InvalidOperationException($"talk: {place}: a greeting in {person}.tsv (greetings are a person's own)");
-                    if (rows.Count > 0 && rows[^1].person == person && rows[^1].topic == topic) rows[^1].lines.Add(text);
+                    // a topic's rows are one answer wherever they stand in the file
+                    var at = rows.FindIndex(r => r.topic == topic && r.who == who && r.person == (person.StartsWith('_') ? $"{person}:{place}" : person));
+                    if (at >= 0) rows[at].lines.Add(text);
                     else rows.Add((topic, person.StartsWith('_') ? $"{person}:{place}" : person, who, [text]));
                 }
             }
@@ -280,9 +282,12 @@ static class Talk
     /// The places' own talk quest, in the plugin built after ArgoniaNWPlaces.esp (plugin.sh scenes): ARG_Talk's shape
     /// without the voice, which stays in Argonia.esp.
     public const string PlaceQuest = "ARG_PlaceTalk";
-    public static void AddPlaceQuest(SkyrimMod mod)
+    public static void AddPlaceQuest(SkyrimMod mod, FormIds ids)
     {
-        var q = mod.Quests.AddNew(PlaceQuest);
+        // its form id is the registry's, as every record of the talk: a next-free id of the plugin can be one the
+        // registry hands to a talk record later in the same build
+        var q = new Quest(new FormKey(mod.ModKey, ids.Take("questform", "talk:quest:" + PlaceQuest)), SkyrimRelease.SkyrimSE) { EditorID = PlaceQuest };
+        mod.Quests.Add(q);
         q.Name = "Place talk"; q.Flags = Quest.Flag.StartGameEnabled; q.Priority = 20; q.Type = Quest.TypeEnum.Misc;
         q.Stages.Add(new QuestStage { Index = 0, Flags = QuestStage.Flag.StartUpStage, LogEntries = { new QuestLogEntry { Flags = 0 } } });
     }
