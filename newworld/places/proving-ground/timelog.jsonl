@@ -521,3 +521,7 @@
 {"t": "phase", "at": 1796487479.68, "name": "walk: new game with the stations laid", "note": "", "pass": "p1796486550"}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796488953.08, "end": 1796489153.85, "secs": 200.8, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796486550", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796489206.82, "end": 1796489289.84, "secs": 83.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796486550", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "pass", "at": 1796490918.13, "edge": "end", "what": "block proof: MN01's stations", "pass": "p1796486550"}
+{"t": "pass", "at": 1796490918.13, "edge": "start", "what": "block proof: MN01's stations", "id": "p1796490918", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796490918.37, "name": "walk: new game with the stations laid", "note": "", "pass": "p1796490918"}
+{"t": "phase", "at": 1796492306.67, "name": "tool fix: proof_plugin (SEQ)", "note": "", "pass": "p1796490918"}
