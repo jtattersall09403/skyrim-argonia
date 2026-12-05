@@ -27,10 +27,11 @@ person who is also in a quest's cast says nothing in their own talk that the que
 ## The rules
 
 1. **Directions are routes, told the Morrowind way.** `talk.directions` answers what a stranger would ask this
-   person the way to: the place's head and those who serve (trade, beds, food), the ways out and the places the
-   record names. The brief gives each as a route from the place's way in (`approaches.json`): the fixed things passed
-   in order, what the person is by or the room they keep to, the road or water a way out follows and where it leads,
-   and a word for how far (`talk_route.BANDS`). The writer tells each as a person would, in sentences of varied
+   person the way to: the place's head and those who serve (trade, beds, food), and the ways out. The brief gives each as a route from the place's way in (`approaches.json`): the fixed things passed
+   in order, what the person is by or the room they keep to, the road or water a way out follows and where it leads
+   (a far place no way leads to is left out). Its landmarks carry the names the place gives them: a building by the
+   name its door shows, a station by the one who works it ("Okeeh's cooking fire"), a landmark of `approaches.json`
+   by its name there. The writer tells each as a person would, in sentences of varied
    shape: a plain compass word (north, south-east) only where it helps, never a sixteenth point, never a count,
    never "from here" (the speaker moves), never a list of everyone's bearing, and no landmark the brief lacks. Other
    residents are reached through `self`, ties and the person's own topics ("ask Naa-wulm, he has cut here longest").

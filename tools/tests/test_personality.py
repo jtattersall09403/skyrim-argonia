@@ -64,3 +64,8 @@ def test_frames():
     assert pz.frames("A", rows, frozenset({"Loriasel", "Reed"}))
     rows = {"talk.directions": ["Follow the road east to the hut.", "Loriasel is past the bridge."]}
     assert pz.frames("A", rows) == []
+
+
+def test_tie_keys():
+    bad = dict(SHEET, ties=[{"to": "B", "how": "x"}])
+    assert pz.sheet_faults({"id": "a", "personality": bad})

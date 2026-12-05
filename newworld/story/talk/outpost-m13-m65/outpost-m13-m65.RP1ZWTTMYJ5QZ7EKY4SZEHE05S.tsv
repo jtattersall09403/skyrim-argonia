@@ -14,10 +14,9 @@ talk.work	I cook for the whole gang. A cutter who has eaten works well, and a hu
 talk.work	When a new gang comes in, their first meal is mine to make. They wake up tired in the hold, so I make sure that they eat something hot before anything else.
 talk.work	Hara-Jeel ate his first meal at my pot on the day he came off the barge. Every new cutter starts that way.
 talk.work	If you want dried fish for the road, or oil for a lamp, I can sell you some.
-talk.directions	Go in by the house and west, past the cooking fire and the big tent. The gang-master, Dralin Uveran, is by the tent.
-talk.directions	Hara-Jeel is by the work barge moored at the landing. Bear north-west from the house, past the fire and the tents.
-talk.directions	The road by the house goes to Reed-Sill Weir. By water, you leave off the barge at the landing, past the hut.
-talk.directions	Loriasel is a short way south-east, and Slough Point a fair way off on that side.
+talk.directions	Dralin Uveran is the gang-master. Walk on past my cooking fire, then past the big tent, and you will find him by the other hut, the one past the tents.
+talk.directions	If you came in on foot, you came by the road that leaves beside his hut. It runs back to Reed-Sill Weir.
+talk.directions	The work barge is moored at the landing, beyond that other hut. Anyone leaving by water goes off the barge and out onto the river.
 talk.news	The barge is back at the landing, and its hold is locked again.
 talk.news	There is a new one asleep down there. I have the pot on, so there will be something hot when they wake.
 talk.news	When Dralin Uveran comes down to the hold, he will let them out.

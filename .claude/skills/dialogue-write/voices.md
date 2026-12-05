@@ -34,6 +34,22 @@ of a reply's length and the speaker about a third: named speakers' mean topic re
 
 Greetings by race run from about 4.5 words (Argonian) to 7.6 (Redguard).
 
+Skyrim shows an answer a response at a time. Words per response (10th, 50th, 90th, 99th percentile) and responses
+per answer:
+
+| Kind | Words per response | Responses per answer |
+|---|---|---|
+| Greeting | 3 / 12 / 19 / 26 | always 1 |
+| Topic | 7 / 17 / 25 / 29 | 1 / 1 / 3 / 4 |
+| Quest line | 6 / 15 / 24 / 29 | 1 / 1 / 3 / 4 |
+| Directions | 8 / 17 / 24 / 29 | 1 / 2 / 3 / 5 |
+| Rumour | 13 / 20 / 24 / 26 | 1 / 1 / 1 / 2 |
+| Scene | 4 / 11 / 21 / 27 | 1 / 1 / 1 / 2 |
+
+A response is at most about 150 characters (topic answers 88 at the median, 131 at the 90th percentile), cut at a
+sentence end. Townspeople mostly greet from a shared pool of about three greetings (up to ten); named people with a
+role have their own.
+
 ## Speaker and listener
 
 - **The race name a speaker uses** for the player is the speaker's word, not always ours: Argonian speakers

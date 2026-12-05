@@ -46,6 +46,11 @@ PLACES = NW / "places"
 QUESTS = NW / "story/quests"
 VOICES = db.REPO / ".claude/skills/dialogue-write/voices.md"
 UNITS_M = tr.UNITS_M
+STATION_WORDS = {"cooking-pot": ("cooking fire", "cook"), "forge": ("forge", "smith"), "tanning-rack": ("tanning rack", "tann"),
+                 "smelter": ("smelter", "smith"), "alchemy-lab": ("alchemy table", "alchem"),
+                 "enchanting-table": ("enchanting table", "enchant"), "workbench": ("workbench", "smith"),
+                 "grindstone": ("grindstone", "smith")}   # a station's spoken word, and the trade of the one who works it
+OWN_NAME_R = 1400        # units (20 m): a generic piece this near a door or station the place names is that thing
 PASS_M = 20              # metres: a thing within this of a walk's line is passed on the way
 LANDMARK_BY = 25          # metres: a person is "by" the named thing nearest their spot within this
 NEAR_THINGS = 4          # named things told round a person's work spot
@@ -187,6 +192,40 @@ class Place:
             if any(o["phrase"] == ph and math.hypot(o["x"] - x, o["y"] - y) < tr.SAME for o in out):
                 continue                      # one thing in pieces (a living and a dead twin, a dock's planks)
             out.append({"ref": r["id"], "kind": k, "phrase": ph, "weight": wt, "x": x, "y": y})
+        # what the place itself calls its buildings and stations: a room's door by the name the door shows, a
+        # station by its worker; each stands in for the generic piece it sits in
+        refs = {r["id"]: r for r in self.refs}
+        own: list[dict] = []
+        for sp in sorted((PLACES / self.pid / "spaces").glob("*/space.json")):
+            d = json.loads(sp.read_text())
+            door = refs.get(d.get("door_from") or "")
+            if door and d.get("name"):
+                own.append({"ref": door["id"], "kind": "door", "phrase": f"the {d['name']}", "weight": 9,
+                            "x": door["pos"][0], "y": door["pos"][1]})
+        pj = PLACES / self.pid / "place.json"
+        found = (json.loads(pj.read_text()).get("stations") or {}).get("found", {}) if pj.exists() else {}
+        for kind, ids in found.items():
+            for sid in ids:
+                st = refs.get(sid)
+                if not st:
+                    continue
+                x, y = st["pos"][0], st["pos"][1]
+                word, trade = STATION_WORDS.get(kind, (kind.replace("-", " "), None))
+                who = [p for p in self.people if trade and trade in (p.get("trade") or "").lower()]
+                own.append({"ref": sid, "kind": "station", "phrase": f"{who[0]['name']}'s {word}" if len(who) == 1
+                            else f"the {word}", "weight": 8, "x": x, "y": y})
+        # a generic piece beside one the place names is that same thing: the place's name stands for it
+        out = [o for o in out if (o["ref"] in named or not any(math.hypot(o["x"] - n["x"], o["y"] - n["y"]) < OWN_NAME_R
+                                                                for n in own))
+               and not (o["ref"] not in named and any(n["kind"] == o["kind"] and n["ref"] in named
+                                                      and math.hypot(o["x"] - n["x"], o["y"] - n["y"]) < tr.SAME
+                                                      for n in out))] + own
+        # a generic piece of a kind the place names elsewhere is "the other" one ("the other hut")
+        for o in out:
+            word = o["phrase"].split()[-1].lower()
+            if o["kind"] not in ("door", "station") and o["ref"] not in named and any(
+                    n["phrase"].split()[-1].lower() == word for n in own):
+                o["phrase"] = f"the other {word}"
         return out
 
     def spot(self, pid: str) -> tuple[float, float] | None:
@@ -260,7 +299,8 @@ class Place:
     def routes(self, person: dict) -> list[str]:
         """What a stranger would ask this person the way to, each a route from the place's way in: the place's head
         (its wealthiest person) and those who serve (trade, beds, food), by the fixed things passed in order and what
-        they are by or the room they keep to; then each way out, and the places the record names."""
+        they are by or the room they keep to; then each way out by the road or water it follows and the place it leads to (a far place no way leads
+        to is left out)."""
         ways = self.ways()
         if not ways:
             return []
@@ -285,10 +325,6 @@ class Place:
             to = self.way_to(w)
             at = self.by_what(tuple(w["threshold"]))[2:]
             L.append(f"- out by {w['name']} ({w['kind']})" + (f", to {to}" if to else "") + (f"; it leaves {at}" if at else ""))
-        named = f"{self.rec.get('summary') or ''} {' '.join(str(v) for v in self.notes().values())}"
-        for name, pt, m in self.nearest_places(50):
-            if name in named and not any(name == self.way_to(w) for w in ways):
-                L.append(f"- {name}, which the place's record names: to the {'-'.join(pt.split('-')[-2:])}, {how_far(m)}")
         return L
 
     def way_to(self, w: dict) -> str | None:

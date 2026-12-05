@@ -113,8 +113,9 @@ def sheet_faults(p: dict) -> list[str]:
     if s.get("register") not in REGISTERS:
         out.append(f"{p['id']}: register {s.get('register')!r} is not one of {REGISTERS}")
     extra = set(s) - {"situation", "attitude", "cares", "register", "why", "ties", "plan"}
-    if not isinstance(s.get("ties", []), list):
-        out.append(f"{p['id']}: ties is a list of {{who, how}}")
+    ties = s.get("ties", [])
+    if not isinstance(ties, list) or any(not isinstance(t, dict) or set(t) != {"who", "how"} for t in ties):
+        out.append(f"{p['id']}: ties is a list of {{who, how}}, no other key")
     if extra:
         out.append(f"{p['id']}: the sheet holds {sorted(extra)}: no traits, habits or pet subjects")
     return out

@@ -41,7 +41,24 @@
    ],
    "relations": [],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "the traps have been found empty at dawn, so she has begun counting them at dusk on her family's turn at the weir",
+    "attitude": "civil",
+    "cares": "the eel and gar traps; carrying the catch to Jal-Veesa's market; keeping her two wardens at the work",
+    "register": "careful",
+    "ties": [
+     {
+      "who": "Nur-daro",
+      "how": "the warden who counts the traps at dusk; she trusts his count"
+     },
+     {
+      "who": "Dee-kai",
+      "how": "the warden who guts the catch; she lets him blame the stranger and says nothing"
+     }
+    ],
+    "why": "the grown warden who leads the levy's turn at the weir"
+   }
   },
   {
    "id": "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T",
@@ -81,7 +98,25 @@
    ],
    "relations": [],
    "age_band_why": "the row: 'young'",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "traps are being robbed and he is sure the thief is a stranger from downstream",
+    "attitude": "curt",
+    "cares": "gutting the catch at the landing; the young crocodiles that take the offal below the weir",
+    "register": "brisk",
+    "ties": [
+     {
+      "who": "Nur-daro",
+      "how": "his rival: says Nur-daro's counting will never catch the thief"
+     },
+     {
+      "who": "Zee-nassa",
+      "how": "leads their turn at the weir"
+     }
+    ],
+    "plan": "blames a stranger from downstream for the robbed traps",
+    "why": "a young warden, sure of himself and short with anyone who doubts the stranger"
+   }
   },
   {
    "id": "outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD",
@@ -134,7 +169,25 @@
     }
    ],
    "age_band_why": "the row: 'young'",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "three traps were missing at tonight's count, and since the crocodiles came he counts them from the landing, not the log walk",
+    "attitude": "warm",
+    "cares": "counting the traps; the slick log walk he has fallen off twice this season",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Dee-kai",
+      "how": "his rival: says Dee-kai cannot count past his own claws"
+     },
+     {
+      "who": "Zee-nassa",
+      "how": "leads their turn and trusts his count"
+     }
+    ],
+    "plan": "complains that the count is short again and no one believes him",
+    "why": "a young warden the others call the eel for falling in; friendly, and stung by the quarrel"
+   }
   }
  ]
 }
