@@ -208,3 +208,4 @@
 {"kind": "status", "issue": 118, "at": "2026-12-05T12:15:48Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7437809076"}
 {"kind": "item", "issue": 118, "k": 63, "comment": 0, "date": "", "item": "Spiral signs are upside down: the straight bit belongs at the bottom, it is at the top (session, 5 Dec)", "state": "doing", "commit": "", "confirm": ""}
 {"kind": "status", "issue": 119, "at": "2026-12-05T12:48:02Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/119#issuecomment-7438226046"}
+{"kind": "item", "issue": 118, "k": 64, "comment": 0, "date": "", "item": "Torchbugs at night in sufficient numbers where Skyrim uses them (inland swampy water and pools), and round Hist trees and sap pools (session, 5 Dec)", "state": "doing", "commit": "", "confirm": ""}
