@@ -27,7 +27,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
 ## The rules
 
 1. **Directions are routes, told the Morrowind way.** `talk.directions` answers what a stranger would ask this
-   person the way to: the people their sheet ties them to and the place's traders, the ways out and the places the
+   person the way to: the place's head and those who serve (trade, beds, food), the ways out and the places the
    record names. The brief gives each as a route from the place's way in (`approaches.json`): the fixed things passed
    in order, what the person is by or the room they keep to, the road or water a way out follows and where it leads,
    and a word for how far (`talk_route.BANDS`). The writer tells each as a person would, in sentences of varied

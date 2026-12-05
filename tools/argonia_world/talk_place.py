@@ -258,18 +258,19 @@ class Place:
         return [p for _, p in sorted(out)][:3]
 
     def routes(self, person: dict) -> list[str]:
-        """What a stranger would ask this person the way to, each a route from the place's way in: the people their
-        sheet ties them to and the place's traders (the fixed things passed in order, then what they are by or the
-        room they keep to); then each way out, and the places the record names."""
+        """What a stranger would ask this person the way to, each a route from the place's way in: the place's head
+        (its wealthiest person) and those who serve (trade, beds, food), by the fixed things passed in order and what
+        they are by or the room they keep to; then each way out, and the places the record names."""
         ways = self.ways()
         if not ways:
             return []
         start = ways[0]
         sx, sy = start["threshold"]
         L = [f"- the way in: {start['name']}, which comes in {self.by_what((sx, sy))[2:] or 'at the edge of the place'}"]
-        tied = {t["who"] for t in (person.get("personality") or {}).get("ties", [])}
+        wealth = {p["id"]: p.get("wealth") or "" for p in self.people}
+        head = max(self.people, key=lambda p: wealth[p["id"]])["id"] if self.people else None
         for o in self.people:
-            if o is person or not (o["name"] in tied or (self.placement.get(o["id"]) or {}).get("services")):
+            if o is person or not (o["id"] == head or (self.placement.get(o["id"]) or {}).get("services")):
                 continue
             oxy = self.spot(o["id"])
             if not oxy:
