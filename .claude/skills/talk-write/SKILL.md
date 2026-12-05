@@ -69,8 +69,10 @@ person who is also in a quest's cast says nothing in their own talk that the que
    hold, and the quest people placed there.
 2. **Names.** `python3 -m tools.argonia_world.talk_check --place P`: 0 problems; a name fault goes back to
    place-people.
-3. **Briefs.** `python3 -m tools.argonia_world.talk_place briefs --place P --out out/talk/P` (one per person;
-   `brief --person ID` for one). Each brief holds who the person is and their voice card, the place, the facts they
+3. **Briefs.** `python3 -m tools.argonia_world.personality check --place P` reads 0 faults first: every person
+   has a sheet (place-people gives it). `python3 -m tools.argonia_world.talk_place briefs --place P
+   --out out/talk/P` (one per person; `brief --person ID` for one). Each brief holds who the person is, their
+   sheet (situation, attitude, cares, register) and their voice card, the place, the facts they
    hold and those they leave to a holder, where they stand, the directions they can give, the story here and their
    part in it, the place's idea and quarrel from its record, the news they tell (`talk.news`), the topics they answer
    (both greetings, `talk.self`, the place, their work, directions, the news where they hold some; a rumour where
@@ -81,8 +83,12 @@ person who is also in a quest's cast says nothing in their own talk that the que
 5. **Echoes.** Within the place no two people share a fact, a seven-word run or a greeting's opening, and no one
    says a seven-word run in two topics: `python3 -m tools.argonia_world.echoes place --place P` reads 0 clusters;
    reword the later person's line.
-6. **Reader.** One `reader` pass over all the place's lines (style guide, bans, personification B01 and B24 and B25 (a noun butting against a noun, any verb) by name, and
-   neighbours who sound alike); fix.
+6. **Lengths, gimmicks and reader.** `python3 -m tools.argonia_world.personality gimmicks --place P` reads 0
+   faults, and `lengths --place P` flags no kind. Then one
+   `reader` pass over all the place's lines in the order a player meets them (style guide, bans, personification B01
+   and B24 and B25 (a noun butting against a noun, any verb) by name), asked: does everyone sound the same, in
+   length, rhythm or way of answering? Does anyone read as a gimmick or a caricature? Does any line squash too much
+   into too few words? Fix, and rerun steps 5 and 6.
 7. **Build.** The lines are kept at `newworld/story/talk/<place id>/<person id>.tsv` (`<topic>\t<text>`, several lines
    of one topic are its responses in order; the topics and their menu prompts are `newworld/story/talk/topics.json`).
    `bash tools/ArgoniaPlugin/plugin.sh scenes` (`tools/ArgoniaPlugin/Talk.cs`, `Talk.Place`) turns them into one INFO

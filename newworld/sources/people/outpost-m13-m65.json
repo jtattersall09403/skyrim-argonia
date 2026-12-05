@@ -57,7 +57,14 @@
    ],
    "relations": [],
    "age_band_why": "the row: 'new gang'",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "a new gang came in on the barge and he has their names to take onto his roll; he marked two bundles short last month",
+    "attitude": "curt",
+    "cares": "the roll, the bundle count, the strongbox in his hut",
+    "register": "brisk",
+    "why": "the Dunmer gang-master over Owing cutters (mn01 voice: sour); cuts no reed and answers to the count"
+   }
   },
   {
    "id": "outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S",
@@ -106,7 +113,14 @@
     }
    ],
    "age_band_why": "the row: 'new gang'",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "the barge is back with a new gang asleep in its locked hold, and she has the pot on for them",
+    "attitude": "warm",
+    "cares": "feeding the gang; her stall of dried fish and lamp oil; the newcomers' first meal",
+    "register": "plain",
+    "why": "the cook every new gang meets first at her spit pot (mn01 voice: warm)"
+   }
   },
   {
    "id": "outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18",
@@ -148,7 +162,14 @@
    ],
    "cast": "npc.mn.hara-jeel",
    "age_band_why": "the row: 'new gang'",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "just off the barge with the new gang, sleeping in its hold until the gang-master lets them out each morning",
+    "attitude": "civil",
+    "cares": "the months he owes, counted on his fingers; how the cutting is done",
+    "register": "plain",
+    "why": "a young Owing reed-cutter new to the camp (mn01 voice: tired)"
+   }
   },
   {
    "id": "outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q",
@@ -192,7 +213,14 @@
     }
    ],
    "age_band_why": "the backstory: 'more months than any'",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "two of the cutters owe a week more because Dralin marked their bundles short, and the newcomers come to him for which bank to cut",
+    "attitude": "civil",
+    "cares": "the camp's past and its people; the reed banks; the cutters' months",
+    "register": "careful",
+    "why": "the oldest, longest-serving cutter, who has seen two barges come and go"
+   }
   }
  ]
 }

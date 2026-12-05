@@ -8,7 +8,8 @@ description: Give every person of one drafted place of the new world a light ide
 You decide who each placed person is. The drafter decided where they sleep, work and walk. That stays in the
 place files. Everything you write goes into the place's people source, `newworld/sources/people/<place_id>.json`,
 one row per person of `newworld/places/<place_id>/people.jsonl` under the same id. A light identity holds no
-dialogue, no personality and no fixed level: the story casts those later, and may recast anyone. The file's shape
+dialogue and no fixed level, and a sheet of who they are to talk to (step 5b); the story casts
+the rest later, and may recast anyone. The file's shape
 and tables are in `docs/design/place-studio.md` (Stock: the people source). Where this step sits in the work on a
 place is in the skill `place-system`.
 
@@ -180,11 +181,29 @@ One note per person with `aspect: backstory`: one or two sentences, plain, in th
   or a database row (`place_note:<place>/<aspect>`, `place_give:<place>/<seq>`, `culture:<id>`, `region:<id>`).
 - The note's `tier` (its statement tier: how far the statement rests on canon) is `AGENT_INVENTED`, or `EXTRAPOLATED` where the cited lore gives the reasoning.
 
+## 5b. Give each person a sheet
+
+One `personality` row per person, the one source every brief of theirs reads (talk and quest lines alike), holding
+the kinds of difference Morrowind's people show: `{"situation", "attitude", "cares", "register", "why"}`
+(`tools/argonia_world/personality.py`).
+
+- `situation`: what is going on with them here and now, true of the place record, their trade, their household and
+  the quests' state.
+- `attitude` to a stranger: `warm`, `civil`, `curt`, `hostile` or `grand`. Most are civil, some warm, some curt, a
+  few hostile or grand. A quest persona's `voice` (warm, sour, tired) is kept.
+- `cares`: what they know and care about through their trade, their people or their trouble.
+- `register`: `plain`, `careful`, `brisk`, `arch`, `salesman` or `official`. Most are plain.
+- `why`: how the sheet follows from their trade, age, standing and backstory.
+
+Over a place of eight or more, at least two in five are civil and at least half plain. No trait scales, habits of
+speech or pet subjects. `python3 -m tools.argonia_world.personality check --place <place_id>` reads 0 faults;
+`table` prints the sheets.
+
 ## 6. Complete each row
 
 The source holds `{place_id, about, guard_body, households, people}`; each person's row is
 `{id, name, sex, race, culture_id, household: {id, role}, role, trade, wealth, level: null, status: "alive",
-tier: "AGENT_INVENTED", notes: [...], relations: [...]}`, and `cast` on the row of a person a quest record places
+tier: "AGENT_INVENTED", notes: [...], relations: [...], personality: {...}}`, and `cast` on the row of a person a quest record places
 here. `sex` and `race` are the built-on actor's. `culture_id` is
 the place's culture unless the backstory makes the person an outsider. `level` stays null.
 

@@ -19,6 +19,21 @@ paste them into the repo.
 | Orc | 46% | 4.1 (shortest) | I | Blunt and few words. |
 | Redguard | 87% | 6.5 | I | Brusque when busy; "greetings"; plain. |
 
+## Length by kind
+
+Words per response in Morrowind, by kind of line (median and 90th percentile). The kind of line explains about half
+of a reply's length and the speaker about a third: named speakers' mean topic reply runs from 16 to 58 words.
+
+| Kind | Median | 90th percentile |
+|---|---|---|
+| Greeting | 6 | 11 |
+| A topic of local knowledge (self, place, work, news) | 26 | 70 (15% are 60 or more) |
+| Directions | 52 | 84 (40% are 60 or more) |
+| Rumour | 36 | 72 |
+| Service | 23 | 74 |
+
+Greetings by race run from about 4.5 words (Argonian) to 7.6 (Redguard).
+
 ## Speaker and listener
 
 - **The race name a speaker uses** for the player is the speaker's word, not always ours: Argonian speakers

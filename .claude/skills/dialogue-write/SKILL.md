@@ -27,7 +27,7 @@ The writer works only from a brief built from a record, never from a hand-writte
   the `topic` rows, and says when the talk can happen (a hostile place's flips).
 
 A brief holds: what the player can see (race, sex, look, outfit); what they cannot (role, services,
-factions, wants, fears); the voice card and the stance voice (chatter, contraction rate, address term, quirk,
+factions, wants, fears); the person's sheet (situation, attitude, cares, register; section 2); the voice card and the stance voice (chatter, contraction rate, address term, quirk,
 never-mentions); the culture chain; the others the player may be sent to; the things lines may name, by id;
 and per topic the intent or opinion, the facts it may state and hide, the speaker's knowledge, the links it
 grants, and what the player already knows.
@@ -65,6 +65,40 @@ uses); the lines give what the player needs to do it: who, where, when, what dan
 fact, the quest writer adds it to the record, and the brief is rebuilt.
 
 ## 2. Speaker and listener
+
+**Who a person is.** Morrowind's people differ the way people do, not by devices. Every person of a place has a
+sheet in the place's people source (`personality`, read through `tools/argonia_world/personality.py`), and the brief
+prints it:
+
+- **situation:** what is going on with them here and now, true of the place, their trade, household and the quests'
+  state. It colours their greeting and their own topics, as a greeting in Morrowind changes with what is happening
+  to the person.
+- **attitude:** to a stranger and, through the friend greeting, to someone they know: warm, civil, curt, hostile
+  or grand. Most are civil and plain; some warm, some curt; a few hostile or grand.
+- **cares:** what they know and care about through their trade, their people or their trouble; their own topics
+  say it.
+- **register:** plain, careful, brisk, arch, salesman or official. Most are plain. It sets where their replies sit
+  inside each kind's length (brisk toward the short end, careful, official and arch toward the long).
+
+No trait scales, no habits of speech, no pet subjects and no catchphrases: a person who steers talk back to one
+subject or repeats a phrase reads as a gimmick, and Morrowind's people do neither (what recurs in their lines is
+their trade's or their faction's own words). An idiom of a race is the race card's (`voices.md`), never one person's.
+People of one place may give the place's own answer to a place topic in much the same terms where the one-teller
+rule allows; the person shows in their greeting, their own topics and their attitude.
+
+**Length by kind.** A reply's length follows its kind (`voices.md`, "Length by kind"), never a race average and
+never squashed: a greeting is a short hello coloured by the person's situation and attitude, and their name and trade wait for `self`; a topic answer commonly 20 to 70 words; directions and rumours longer still.
+A line says one thing clearly in full, readable sentences, with no two facts packed into one clause and no clipped
+fragments. A long reply is several clear sentences.
+
+Checks: `python3 -m tools.argonia_world.personality lengths --place P` flags a kind whose replies sit wholly under
+Morrowind's; `python3 -m tools.argonia_world.personality gimmicks --place P` fails a two-word opening or closing in
+two of a speaker's replies beyond the greetings, or a three-word phrase (not a name) in three. Two replies that open alike are varied by what the person
+would lead with in each, never by a synonym. No check scores a
+speaker on how recognisable they are from a few lines. The reader pass reads all of a place's talk in the order a
+player meets it (and later several places together) and answers, with examples: does everyone sound the same, in
+length, rhythm or way of answering? Does anyone read as a gimmick or a caricature?
+
 
 The speaker and the player can each be any of the ten races. Use the speaker's voice card in `voices.md`
 (contraction rate, sentence length, self-reference, address). Write listener variants where the line

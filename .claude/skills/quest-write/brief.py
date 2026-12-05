@@ -23,7 +23,7 @@ import yaml
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]))
-from tools.argonia_world import db, echoes, quest_record, records, surroundings, talk_route  # noqa: E402
+from tools.argonia_world import db, echoes, personality, quest_record, records, surroundings, talk_route  # noqa: E402
 from tools.questform.__main__ import terms_of  # noqa: E402
 VOICES = HERE.parent / "dialogue-write" / "voices.md"
 WEAPONS = ["one-handed", "two-handed", "archery"]   # what a record's `any-weapon` means
@@ -333,7 +333,8 @@ def main() -> int:
             L.append(f"- Backstory: {p['backstory']}")
         if p.get("invented"):
             L.append(f"- Invented, for 2.4 to write back to the registry: {', '.join(p['invented'])}")
-        L += ["", "## Voice", f"- {p['race']}: {voice_row(p['race'] or '')} (dialogue-write/voices.md)"]
+        L += ["", *personality.brief_section(personality.by_cast(c["id"]))]
+        L += ["## Voice", f"- {p['race']}: {voice_row(p['race'] or '')} (dialogue-write/voices.md)"]
         if v:
             L += [f"- Stance voice: chatter {v.get('chatter')}; contraction rate {v.get('contraction_rate')}; "
                   f"addresses the player as \"{v.get('address_term')}\"; favourite subject {v.get('favourite_subject')}",

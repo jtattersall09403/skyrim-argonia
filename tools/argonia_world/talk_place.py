@@ -30,13 +30,14 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import pathlib
 import re
 import sys
 from pathlib import Path
 
 import yaml
 
-from tools.argonia_world import db
+from tools.argonia_world import db, personality
 from tools.argonia_world import talk_route as tr
 
 NW = db.REPO / "newworld"
@@ -45,6 +46,7 @@ PLACES = NW / "places"
 QUESTS = NW / "story/quests"
 VOICES = db.REPO / ".claude/skills/dialogue-write/voices.md"
 UNITS_M = tr.UNITS_M
+LANDMARK_BY = 25          # metres: a person is "by" the named thing nearest their spot within this
 NEAR_THINGS = 4          # named things told round a person's work spot
 NEAR_PLACES = 4          # nearest places told
 RUMOUR_TELLERS = 2       # a quest rumour is carried by at most this many people of a place (talk-write rule 5)
@@ -70,8 +72,10 @@ def _bundle_bases(pid: str) -> dict[str, dict]:
     """The place's base records (model, editor id) from its draft bundle under out/ (this tree's, else the main
     tree's when run from a lane's worktree); empty when no bundle is built."""
     roots = [db.REPO]
-    if db.REPO.parent.name == "worktrees":
-        roots.append(db.REPO.parents[2])
+    common = db.REPO / ".git"
+    if common.is_file():   # a lane's worktree: its .git file names the main tree's git dir
+        gitdir = pathlib.Path(common.read_text().split("gitdir:", 1)[1].strip())
+        roots.append(gitdir.parents[2])
     for r in roots:
         p = r / "out/places/bundles" / f"draft.{pid}" / "bases.jsonl"
         if p.exists():
@@ -118,8 +122,6 @@ class Place:
         self.placement = {r["id"]: r for r in _jsonl(PLACES / pid / "people.jsonl")}
         self.refs = _jsonl(PLACES / pid / "spaces/exterior/refs.jsonl")
         self.quest_spots = _jsonl(PLACES / pid / "quests.jsonl")
-        pj = PLACES / pid / "place.json"
-        self.draft = json.loads(pj.read_text()).get("draft") if pj.exists() else None
         self.people = []
         for p in self.src.get("people", []):
             if p.get("status", "alive") != "alive":
@@ -183,15 +185,54 @@ class Place:
         return out
 
     def spot(self, pid: str) -> tuple[float, float] | None:
+        """Where the person is by day, in the exterior's units: their work spot, else the longest of their daytime
+        routine stops, else their bed, whichever is outside; for one who keeps indoors, their room's door (an indoor
+        position is in its room's own units and never measured against the exterior)."""
         pl = self.placement.get(pid) or {}
-        for key in ("work", "bed"):
-            at = pl.get(key) or {}
+        day = sorted((r for r in pl.get("routine") or [] if 6 <= r.get("start", 0) < 20),
+                     key=lambda r: -r.get("hours", 0))
+        for at in [pl.get("work") or {}, *(r.get("at") or {} for r in day), pl.get("bed") or {}]:
+            if at.get("space", "exterior") != "exterior":
+                continue
             if at.get("pos"):
                 return at["pos"][0], at["pos"][1]
             ref = next((r for r in self.refs if r["id"] == at.get("ref")), None)
             if ref:
                 return ref["pos"][0], ref["pos"][1]
-        return None
+        room = self.indoors(pid)
+        f = PLACES / self.pid / "spaces" / str(room) / "space.json"
+        door = json.loads(f.read_text()).get("door_from") if room and f.exists() else None
+        ref = next((r for r in self.refs if r["id"] == door), None)
+        return (ref["pos"][0], ref["pos"][1]) if ref else None
+
+    def outdoors(self, pid: str) -> bool:
+        pl = self.placement.get(pid) or {}
+        return any((a or {}).get("space", "exterior") == "exterior"
+                   for a in [pl.get("work"), pl.get("bed"), *(r.get("at") for r in pl.get("routine") or []
+                                                            if 6 <= r.get("start", 0) < 20)] if a)
+
+    def space_name(self, space: str) -> str:
+        f = PLACES / self.pid / "spaces" / space / "space.json"
+        return (json.loads(f.read_text()).get("name") if f.exists() else None) or space
+
+    def indoors(self, pid: str) -> str | None:
+        """The room a person keeps to by day when they have no outdoor spot: its space id."""
+        pl = self.placement.get(pid) or {}
+        return (pl.get("work") or pl.get("bed") or {}).get("space")
+
+    def around(self, xy: tuple[float, float], n: int = NEAR_THINGS) -> list[str]:
+        """The named things nearest a spot, each as a compass point from the spot and a word for how far."""
+        near = sorted(self.landmarks, key=lambda o: (math.hypot(o["x"] - xy[0], o["y"] - xy[1]), -o["weight"]))
+        out, seen = [], set()
+        for o in near:
+            if o["phrase"] in seen:
+                continue
+            seen.add(o["phrase"])
+            m = metres(o["x"] - xy[0], o["y"] - xy[1])
+            out.append(f"{o['phrase']} ({o['ref']}): {how_far(m)} to the {tr.compass(o['x'] - xy[0], o['y'] - xy[1])}")
+            if len(out) == n:
+                break
+        return out
 
     def found_at(self, pid: str) -> tuple[tuple[float, float], str | None] | None:
         """Where a walker finds a person: their spot outdoors, or for one who works (or else sleeps) indoors the
@@ -208,19 +249,13 @@ class Place:
                 return (door["pos"][0], door["pos"][1]), (names.get(space) or {}).get("name") or space
         return None
 
-    def around(self, xy: tuple[float, float], n: int = NEAR_THINGS) -> list[str]:
-        """The named things nearest a spot, each as a compass point from the spot and a word for how far."""
-        near = sorted(self.landmarks, key=lambda o: (math.hypot(o["x"] - xy[0], o["y"] - xy[1]), -o["weight"]))
-        out, seen = [], set()
-        for o in near:
-            if o["phrase"] in seen:
-                continue
-            seen.add(o["phrase"])
-            m = metres(o["x"] - xy[0], o["y"] - xy[1])
-            out.append(f"{o['phrase']} ({o['ref']}): {how_far(m)} to the {tr.compass(o['x'] - xy[0], o['y'] - xy[1])}")
-            if len(out) == n:
-                break
-        return out
+    def by_what(self, xy: tuple[float, float]) -> str:
+        """The named thing a spot is by, for a direction to a person (", by the hut"), or empty when none is
+        within LANDMARK_BY metres."""
+        near = min(self.landmarks, key=lambda o: math.hypot(o["x"] - xy[0], o["y"] - xy[1]), default=None)
+        if near is None or metres(near["x"] - xy[0], near["y"] - xy[1]) > LANDMARK_BY:
+            return ""
+        return f", by {near['phrase']}"
 
     # --- the story -------------------------------------------------------------------------------------------
     def _quests(self) -> list[dict]:
@@ -314,6 +349,7 @@ def brief(pl: Place, person: dict) -> str:
         if n.get("aspect") != "news":   # told under talk.news below
             L.append(f"- {n.get('aspect')}: {n.get('text')}")
     L += [f"- voice card: {voice_row(race)}", ""]
+    L += personality.brief_section(person.get("personality"))
     L += ["## The place", f"- {rec['name']} ({rec['place_kind_id']}, {rec['status']}, held by {rec.get('held_by')}):"
           f" {rec['summary']}",
           f"- region {reg.get('name', rec['region_id'])}: {reg.get('summary', '')}",
@@ -342,25 +378,17 @@ def brief(pl: Place, person: dict) -> str:
         L += [f"- near your work spot: {t}" for t in pl.around(xy)]
     else:
         L.append("- no placement for this person in people.jsonl")
-    L += ["", "## Directions you can give (retell in your own voice; add no landmark)"]
-    own = pl.found_at(person["id"])
-    if own and own[1]:
-        L.append(f"- (told from the door of {own[1]}, where you work)")
-    xy = own[0] if own else None
+    L += ["", "## Directions you can give (retell in your own voice, every landmark named; add none)"]
     if xy:
         for o in pl.people:
             if o is person:
                 continue
-            at = pl.found_at(o["id"])
-            if at:
-                (ox, oy), room = at
-                m = metres(ox - xy[0], oy - xy[1])
-                if room and own and room == own[1]:
-                    L.append(f"- {o['name']} ({o.get('trade')}) works in {room} with you")
-                    continue
-                inside = f" inside {room}," if room else ""
-                L.append(f"- {o['name']} ({o.get('trade')}) works{inside} {how_far(m)} to the "
-                         f"{tr.compass(ox - xy[0], oy - xy[1])}")
+            oxy = pl.spot(o["id"])
+            if oxy:
+                m = metres(oxy[0] - xy[0], oxy[1] - xy[1])
+                where = "works" if pl.outdoors(o["id"]) else f"keeps to the {pl.space_name(pl.indoors(o['id']))},"
+                L.append(f"- {o['name']} ({o.get('trade')}) {where} {how_far(m)} to the "
+                         f"{tr.compass(oxy[0] - xy[0], oxy[1] - xy[1])}{pl.by_what(oxy) if pl.outdoors(o['id']) else ''}")
     for name, pt, m in pl.nearest_places():
         L.append(f"- {name} lies {how_far(m)} to the {pt}")
     for t in pl.travel():

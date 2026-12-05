@@ -333,6 +333,11 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - Everyone the player can walk up to talks, with a light backstory grounded in their place, trade and spot, their
   own personality and their own knowledge, and their own true topics; people who all say the same things are
   "pretty boring" (walks 2 and 3, OR 2026-11-07, 2026-11-08).
+- People differ as Morrowind's do, by their situation, their attitude to the player, what they know and care about,
+  and their register; most are civil and plain, a few extreme; never by traits, habits of speech, pet subjects or
+  catchphrases, which read as "gimmicky" and "corny AI rubbish"; lines are full and readable, never squashed, and
+  run to the length Morrowind's do for their kind (OR 2026-12-05). No check rewards telling a person's personality
+  from a few of their lines (OR 2026-12-05).
 - People in one place do not repeat each other; the writer is aware of who else speaks there (walk 5,
   OR 2026-11-10). A lore fact said by two or three people is fine (OR 2026-11-08).
 - Directions are Morrowind's: a route by real landmarks from the world, in words, never a count of paces
