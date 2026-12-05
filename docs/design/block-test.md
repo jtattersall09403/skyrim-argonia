@@ -138,14 +138,22 @@ The logic (`core/expect.h`, `core/recorder.h`) is plain C++ and is tested on Lin
 
 ## The proven set
 
-`tools/questform/provingground/proven.json` lists every proven shape, with the hash of what builds it (the generic
-builder `QuestForm.cs` and the generic scripts of its family) and the walk log that proved it.
+`tools/questform/provingground/proven.json` lists every proven shape with its station, the walk that proved it, the
+walked plugin's name and sha, and the key of what the game ran: the hash of the station's built records in that
+plugin (every record whose editor id names the station, a topic's lines by their topic) and of each generic script
+those records attach.
 
-- `python3 -m tools.questform proven --record <ArgoniaProof-*.log>` records each passed station's shapes.
+- `python3 -m tools.questform proven --record <ArgoniaProof-*.log>` records each passed station's shapes, keyed from
+  the plugin the play machine holds (`~/.argonia/state/proof/latest.json`).
 - `python3 -m tools.questform proven <forms>` checks each quest's shapes against the set and names the station to
   walk for each shape that is missing. `plugin.sh questcheck`, the seed and `plugin.sh pg-test` all run it.
-- A change to the builder or to a generic script changes the hash. The shapes built from it then drop out of the set
-  by themselves, until their station is walked again.
+- `plugin.sh pg-test` keys every station it builds on today's builder (`proven --note-build`, kept in
+  `~/.argonia/state/pg-keys.json`). A shape is proven while its proof's key equals its station's key as built today.
+  A builder or script change that leaves a station's records and scripts as they were stales nothing; one that
+  changes them returns exactly that station's shapes to it. A station not yet built on this builder is not proven
+  until `plugin.sh pg-test <station>` builds it (minutes, never a walk).
+- `python3 -m tools.questform proven --rekey` re-keys proofs from the very plugin file each was walked on, while that
+  file is kept in `~/.argonia/state/proof/`.
 - `python3 -m tools.questform proven --hand <station> <evidence>` records a station the walker passed by hand: the
   film, the stills and the console reads it was judged from are kept with its shapes.
 - `python3 -m tools.questform proven` (or `--records MN01 ...`) lists each main-quest record's shapes and joints,

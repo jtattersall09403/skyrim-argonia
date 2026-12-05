@@ -26,25 +26,97 @@ def test_report_mode_never_refuses(capsys):
     assert any("trigger.take:thing@outside is not proven: walk station pg03" in b for b in bad)
 
 
-def test_proven_shapes_pass_and_a_changed_script_drops_them(tmp_path):
-    repo = tmp_path
-    for p in [proven.BUILDER] + sorted({s for v in proven.SCRIPTS.values() for s in v}):
-        (repo / p).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(proven.REPO / p, repo / p)
+import struct
+
+import pytest
+
+
+def _esp(recs: list[tuple[str, str, bytes]]) -> bytes:
+    """A plugin of (type, editor id, more data) records in one group, as the game lays them out."""
+    body = b""
+    for i, (typ, ed, more) in enumerate(recs):
+        e = ed.encode() + b"\0"
+        data = b"EDID" + struct.pack("<H", len(e)) + e + more
+        body += typ.encode() + struct.pack("<IIIII", len(data), 0, 0x800 + i, 0, 0) + data
+    return b"TES4" + struct.pack("<IIIII", 0, 0, 0, 0, 0) + b"GRUP" + struct.pack("<I4siI4s", 24 + len(body), b"QUST", 0, 0, b"\0" * 4) + body
+
+
+@pytest.fixture(autouse=True)
+def state(tmp_path, monkeypatch):
+    """The machine state (proof plugins, station keys) and the builder and scripts of a repo of the test's own."""
+    st = tmp_path / "state"
+    (st / "proof").mkdir(parents=True)
+    monkeypatch.setenv("ARGONIA_STATE", str(st))
+    repo = tmp_path / "repo"
+    (repo / "tools/ArgoniaPlugin").mkdir(parents=True)
+    (repo / "papyrus").mkdir()
+    (repo / "tools/ArgoniaPlugin/QuestForm.cs").write_text("builder 1")
+    (repo / "papyrus/ARG_LineEffects.psc").write_text("line 1")
+    (repo / "papyrus/ARG_AliasEffects.psc").write_text("alias 1")
+    esp = st / "proof/ArgoniaProvingGround-aaaaaaaaaaaa.esp"
+    esp.write_bytes(_esp(_recs()))
+    (st / "proof/latest.json").write_text(json.dumps({"esp": str(esp)}))
+    return st, repo, esp
+
+
+def _recs(pg03=b"chest 1"):
+    return [("QUST", "ARG_PG_PG01", b"VMADARG_LineEffects"), ("QUST", "ARG_PG_PG03", b"VMADARG_AliasEffects"),
+            ("CONT", "ARG_R_thing_pg03_chest_Cont", pg03), ("QUST", "ARG_PG_PG11A", b"x")]
+
+
+def _proven(doc, shape, repo):
+    r = doc["shapes"][shape]
+    return r["hash"] == proven.current_key(r["station"], repo)
+
+
+def test_a_builder_change_with_the_same_output_stales_nothing(state):
+    st, repo, esp = state
+    proven.note_build(esp, ["pg01", "pg03"], repo)
     doc = {"strict": True, "shapes": {}}
-    log = tmp_path / "ArgoniaProof-pg03-20261201T100000Z.log"
-    log.write_text("pg03 step 1 ok  alias x\npg03 PASS pg03\n")
-    assert proven.record([log], doc, repo) == ["pg03"]
-    form = _form("pg03")
-    left = [b for b in proven.faults(form, doc, repo) if "trigger.take:thing@outside" in b]
-    assert left == []
-    # a change to the take's generic script drops the take (and every shape of its family), never the gates
-    (repo / "papyrus/ARG_AliasEffects.psc").write_text("changed")
-    after = proven.faults(form, doc, repo)
-    assert any("trigger.take:thing@outside is its builder or scripts changed" in b for b in after)
-    # a change to the builder drops them all
-    (repo / proven.BUILDER).write_text("changed")
-    assert any("objective.marker:thing is its builder or scripts changed" in b for b in proven.faults(form, doc, repo))
+    proven.record_hand("pg01", "stills 1", doc, repo)
+    s = stations_first("pg01")
+    assert _proven(doc, s, repo) and doc["shapes"][s]["esp_sha"]
+    (repo / "tools/ArgoniaPlugin/QuestForm.cs").write_text("builder 2")
+    assert not _proven(doc, s, repo)                  # not built on this builder yet: not proven
+    proven.note_build(esp, ["pg01", "pg03"], repo)    # built again: the same records
+    assert _proven(doc, s, repo)
+
+
+def test_a_change_to_one_stations_output_stales_that_station_only(state):
+    st, repo, esp = state
+    proven.note_build(esp, ["pg01", "pg03"], repo)
+    doc = {"strict": True, "shapes": {}}
+    proven.record_hand("pg01", "stills 1", doc, repo)
+    proven.record_hand("pg03", "stills 3", doc, repo)
+    new = st / "new.esp"
+    new.write_bytes(_esp(_recs(pg03=b"chest 2")))
+    (repo / "tools/ArgoniaPlugin/QuestForm.cs").write_text("builder 2")
+    proven.note_build(new, ["pg01", "pg03"], repo)
+    assert _proven(doc, stations_first("pg01"), repo) and not _proven(doc, stations_first("pg03"), repo)
+
+
+def test_a_script_change_stales_only_the_stations_attaching_it(state):
+    st, repo, esp = state
+    proven.note_build(esp, ["pg01", "pg03"], repo)
+    doc = {"strict": True, "shapes": {}}
+    proven.record_hand("pg01", "stills 1", doc, repo)
+    proven.record_hand("pg03", "stills 3", doc, repo)
+    (repo / "papyrus/ARG_AliasEffects.psc").write_text("alias 2")
+    assert _proven(doc, stations_first("pg01"), repo) and not _proven(doc, stations_first("pg03"), repo)
+
+
+def test_an_old_proof_is_rekeyed_only_from_the_kept_file_it_was_walked_on(state):
+    st, repo, esp = state
+    proven.note_build(esp, ["pg01"], repo)
+    s = stations_first("pg01")
+    doc = {"strict": False, "shapes": {s: {"hash": "old", "station": "pg01", "log": "hand: plugin aaaaaaaaaaaa, stills"},
+                                       "x": {"hash": "old", "station": "pg01", "log": "hand: plugin bbbbbbbbbbbb"}}}
+    assert proven.rekey(doc, st / "proof", repo) == [s]
+    assert _proven(doc, s, repo) and doc["shapes"]["x"]["hash"] == "old"
+
+
+def stations_first(station):
+    return next(x for x in stations.STATIONS if x["id"] == station)["covers"][0]
 
 
 def test_record_never_turns_strict_and_a_failed_walk_proves_nothing(tmp_path):
@@ -68,7 +140,8 @@ def test_a_hand_pass_names_its_evidence(tmp_path):
         proven.record_hand("pg20", " ", doc)
 
 
-def test_the_main_quest_records_are_read_and_their_stations_named():
+def test_the_main_quest_records_are_read_and_their_stations_named(state):
+    proven.note_build(state[2], ["pg18"])
     by = proven.record_shapes(["MN01"])
     assert list(by) == ["MN01"] and "result.character_menu" in by["MN01"]
     doc = {"strict": False, "shapes": {}}

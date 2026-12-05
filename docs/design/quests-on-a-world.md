@@ -127,10 +127,11 @@ Every quest is one form built by one generic builder into the same shape of reco
 - **Each block shape is proved in the engine at the proving ground** ([block-test](block-test.md)): one small
   station per shape or per pair of shapes that meet in real quests, walked by the owner on a new game, with a
   recorder that writes each step's wanted and actual state to a log that reaches us with the saves. A passed
-  station's shapes enter the proven set with the hash of the builder and scripts they are built from.
+  station's shapes enter the proven set keyed by the station's built records and scripts in the walked plugin.
 - **A quest is built only from proven shapes:** `python3 -m tools.questform proven`, run by questcheck and the seed,
-  names the station to walk for every shape a quest uses that is not proven at its current hash; a change to the
-  builder or a generic script drops the shapes built from it until their station is walked again.
+  names the station to walk for every shape a quest uses that is not proven at its current key: the hash of its
+  station's built records and of the generic scripts they attach; a builder or script change that changes them drops
+  that station's shapes until it is walked again, and one that leaves them as they were drops nothing.
 - **A new block** changes the form, the builder, the reader and the paper game together, gets its station in
   `tools/questform/provingground/stations.py`, and is used by a quest only once the owner has walked that station.
 - **An arrival is a box at the place:** a record's `placeEntered` compiles to the quest's own trigger box

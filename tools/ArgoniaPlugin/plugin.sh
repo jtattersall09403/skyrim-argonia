@@ -118,6 +118,8 @@ case "${1:-}" in
     [ -z "${diffs:-}" ] || { echo "pg-test: the designed and built forms differ (above)"; exit 1; }
     "$py" -m tools.questform check "$tmp"/read/*.json
     tool questcheck out/ArgoniaProvingGround.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)"
+    # each built station's records and scripts keyed on this builder, so its proof holds while they stay the same
+    "$py" -m tools.questform proven --note-build out/ArgoniaProvingGround.esp $(ls "$tmp"/forms/*.json | xargs -n1 basename | sed 's/[a-z]*\.json$//; s/\.json$//' | sort -u)
     "$py" -m tools.questform proven "$tmp"/read
     "$py" -m tools.questform.provingground.stations green "$tmp/forms" ;;
   scenes)

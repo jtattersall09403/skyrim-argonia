@@ -85,8 +85,9 @@ whenever `papyrus/` changes). Then `tooling/job_guard.sh run papyrus -- bash
 infra/gpu-box/records_jobs.sh papyrus`, which compiles on the play machine with the Creation Kit's compiler and skips
 an unchanged set; the compiler can exit 0 having written nothing, so the step fails unless every `.psc` has its own
 non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save keeps its old
-code and property values. A changed script also drops every shape built from it out of the proven set; the stations
-that cover those shapes are walked again (below). A new operation gets its station in
+code and property values. A changed script drops out of the proven set the shapes of every station whose built records
+attach it, and a builder change those whose built records it changed; `plugin.sh pg-test` rekeys the stations on the
+new build, and the stations it names are walked again (below). A new operation gets its station in
 `tools/questform/provingground/stations.py` (`stations write`, `stations check`, `plugin.sh pg-test`), and no quest
 uses it before the owner has walked that station. Never compile or deploy while the owner streams.
 

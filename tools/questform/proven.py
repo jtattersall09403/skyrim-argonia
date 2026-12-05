@@ -1,10 +1,13 @@
 """The proven set: the block shapes an owner's walk of the proving ground has proved in the engine, and the check
 that a quest is built only from them.
 
-A shape is proved by a station's PASS in a walk log (`ArgoniaProof-<station>-<utc>.log`, written by ArgoniaRecorder
-on a new game and synced with the saves). Each proven shape keeps the hash of what it is built from: the generic
-builder (`tools/ArgoniaPlugin/QuestForm.cs`) and the generic scripts its engine shape runs. A change to any of them
-changes the hash, and the shape drops out of the set by itself: its station must be walked again.
+A shape is proved by a walk of its station in the game. Each proven shape keeps the key of what the game ran for its
+station: the station's built records in the walked plugin (every record whose editor id names the station, and each
+topic's lines; their bytes, canonical and hashed) and the content of every generic script those records attach. The
+check compares it with the same key of the station as built today (`plugin.sh pg-test` writes each built station's
+records hash, per builder, to the machine's `state/pg-keys.json`). A builder or script change that leaves a station's
+records and scripts as they were stales nothing; one that changes them returns exactly that station's shapes to it.
+A station not yet built on today's builder is not proven until `plugin.sh pg-test <station>` builds it.
 
     python3 -m tools.questform proven <form.json|dir> ...    a quest's shapes against the set
     python3 -m tools.questform proven [--records MN01 ...]   each main-quest record's shapes and joints, proven or not,
@@ -12,6 +15,8 @@ changes the hash, and the shape drops out of the set by itself: its station must
     python3 -m tools.questform proven --record <walk.log> ... record each passed station's shapes as proven
     python3 -m tools.questform proven --hand <station> <evidence>   record a station the walker passed by hand, the
                                                              evidence (film, stills, console reads) kept with it
+    python3 -m tools.questform proven --rekey               re-key proofs from the kept plugin files they were walked on
+    python3 -m tools.questform proven --note-build <esp> <station>...   key the stations a pg-test built (plugin.sh)
     python3 -m tools.questform proven --strict               turn the rule on
 
 The check reports while the set is in report mode (`"strict": false`) and refuses once it is strict. Recording a
@@ -63,13 +68,104 @@ def family(shape: str) -> str:
     return head.split(".")[0]
 
 
-def shape_hash(shape: str, repo: Path = REPO) -> str:
-    """The hash of what the shape is built from: the builder and its family's generic scripts."""
+def _records(esp: bytes):
+    """(type, editor id or the topic's for a line, data) of every record of a plugin, its compressed ones opened."""
+    import struct
+    import zlib
+    dial: dict[int, str] = {}
+
+    def walk(off: int, end: int, topic: int | None):
+        while off < end:
+            typ, size = esp[off:off + 4], struct.unpack_from("<I", esp, off + 4)[0]
+            if typ == b"GRUP":
+                label, gtype = struct.unpack_from("<Ii", esp, off + 8)
+                yield from walk(off + 24, off + size, label if gtype == 7 else topic)
+                off += size
+                continue
+            flags, fid = struct.unpack_from("<II", esp, off + 8)
+            data = esp[off + 24:off + 24 + size]
+            if flags & 0x40000:
+                data = zlib.decompress(data[4:])
+            ed, o = None, 0
+            while o + 6 <= len(data):
+                t, n = data[o:o + 4], struct.unpack_from("<H", data, o + 4)[0]
+                if t == b"EDID":
+                    ed = data[o + 6:o + 6 + n].rstrip(b"\0").decode("utf-8", "replace")
+                    break
+                o += 6 + n
+            if typ == b"DIAL" and ed:
+                dial[fid] = ed
+            if ed is None and typ == b"INFO" and topic is not None:
+                ed = dial.get(topic)
+            yield typ.decode(), ed, data
+            off += 24 + size
+    return list(walk(0, len(esp), None))
+
+
+def _station_re(station: str) -> re.Pattern:
+    tail = "" if station[-1].isalpha() else "[a-z]?"
+    return re.compile(rf"(?:^|_){re.escape(station)}{tail}(?:_|$)", re.I)
+
+
+def station_records(esp: bytes, station: str) -> tuple[str, list[str]]:
+    """(hash of the station's built records, the generic scripts they attach): the records whose editor id names
+    the station (a topic's lines by their topic), sorted by type and editor id."""
+    want = _station_re(station)
     h = hashlib.sha256()
-    for p in [BUILDER] + SCRIPTS.get(family(shape), []):
-        f = repo / p
-        h.update(p.encode() + b"\0" + (f.read_bytes() if f.exists() else b"missing") + b"\0")
+    scripts: set[str] = set()
+    for typ, ed, data in sorted((r for r in _records(esp) if r[0] != "TES4" and r[1] and want.search(r[1])),
+                                key=lambda r: (r[0], r[1], r[2])):
+        h.update(typ.encode() + b"\0" + ed.encode() + b"\0" + data)
+        scripts |= {m.decode() for m in re.findall(rb"ARG_[A-Za-z0-9_]+", data)}
+    return h.hexdigest()[:16], sorted(scripts)
+
+
+def scripts_hash(scripts: list[str], repo: Path = REPO) -> str:
+    h = hashlib.sha256()
+    for n in scripts:
+        f = repo / "papyrus" / f"{n}.psc"
+        if f.exists():
+            h.update(n.encode() + b"\0" + f.read_bytes())
     return h.hexdigest()[:16]
+
+
+def station_key(rec_hash: str, scripts: list[str], repo: Path = REPO) -> str:
+    return hashlib.sha256(f"{rec_hash}:{scripts_hash(scripts, repo)}".encode()).hexdigest()[:16]
+
+
+def builder_hash(repo: Path = REPO) -> str:
+    """The builder by its source (every file of tools/ArgoniaPlugin): which build's station keys hold for this tree."""
+    h = hashlib.sha256()
+    for f in sorted((repo / "tools/ArgoniaPlugin").glob("*.cs")):
+        h.update(f.name.encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def keys_path() -> Path:
+    import os
+    return Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / "pg-keys.json"
+
+
+def note_build(esp: Path, stations_built: list[str], repo: Path = REPO) -> dict[str, dict]:
+    """After `plugin.sh pg-test`: each built station's records hash and scripts, under today's builder."""
+    data = esp.read_bytes()
+    got = {}
+    for st in stations_built:
+        h, sc = station_records(data, st)
+        got[st] = {"records": h, "scripts": sc}
+    p = keys_path()
+    doc = json.loads(p.read_text()) if p.exists() else {}
+    doc.setdefault(builder_hash(repo), {}).update(got)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
+    return got
+
+
+def current_key(station: str, repo: Path = REPO) -> str | None:
+    """The station's key as built on this tree's builder, or None when it has not been built on it."""
+    p = keys_path()
+    row = (json.loads(p.read_text()) if p.exists() else {}).get(builder_hash(repo), {}).get(station)
+    return station_key(row["records"], row["scripts"], repo) if row else None
 
 
 class _Refs:
@@ -229,10 +325,12 @@ def faults(form: dict, doc: dict, repo: Path = REPO) -> list[str]:
     out = []
     for s in sorted(form_shapes(form)):
         row = doc["shapes"].get(s)
-        if row and row.get("hash") == shape_hash(s, repo):
+        now = current_key(row["station"], repo) if row and row.get("station") else None
+        if row and now and row.get("hash") == now:
             continue
         where = ", ".join(cov.get(s, [])) or "none (a shape no station covers: add one, docs/design/block-test.md)"
-        why = "its builder or scripts changed since it was proven" if row else "not proven"
+        why = ("its station is not built on this builder yet (plugin.sh pg-test " + row["station"] + ")" if row and not now
+               else "its station's built records or scripts changed since it was proven" if row else "not proven")
         out.append(f"{form['quest']['id']}: {s} is {why}: walk station {where}")
     return out
 
@@ -240,7 +338,41 @@ def faults(form: dict, doc: dict, repo: Path = REPO) -> list[str]:
 _LOG = re.compile(r"^(\S+) PASS (\S+)$")
 
 
-def record(logs: list[Path], doc: dict, repo: Path = REPO) -> list[str]:
+def walked_plugin() -> Path:
+    """The proof plugin the play machine holds now (infra/gpu-box/proof_plugin.sh keeps each in state/proof/)."""
+    d = keys_path().parent / "proof"
+    return Path(json.loads((d / "latest.json").read_text())["esp"])
+
+
+def walked_row(station: str, esp: Path, log: str, repo: Path = REPO) -> dict:
+    """The proof of a station walked on `esp`: its key from that very file, and the file's sha kept with it."""
+    data = esp.read_bytes()
+    h, sc = station_records(data, station)
+    return {"hash": station_key(h, sc, repo), "station": station, "log": log,
+            "esp": esp.name, "esp_sha": hashlib.sha256(data).hexdigest()[:16]}
+
+
+def rekey(doc: dict, proof_dir: Path | None = None, repo: Path = REPO) -> list[str]:
+    """Proofs re-keyed from the very plugin file that was walked, while it is kept (the same walk, never a computed
+    pass): the file named in the proof (`esp`, or "plugin <sha>" in a hand proof's evidence)."""
+    proof_dir = proof_dir or keys_path().parent / "proof"
+    done = []
+    for s, row in doc["shapes"].items():
+        name = row.get("esp")
+        m = re.search(r"plugin ([0-9a-f]{12})", row.get("log", ""))
+        if not name and m:
+            name = f"ArgoniaProvingGround-{m.group(1)}.esp"
+        f = proof_dir / name if name else None
+        if f and f.exists() and row.get("station"):
+            new = walked_row(row["station"], f, row.get("log", ""), repo)
+            if row.get("esp_sha") and row["esp_sha"] != new["esp_sha"]:
+                continue   # the file kept under that name is not the one walked
+            doc["shapes"][s] = new
+            done.append(s)
+    return done
+
+
+def record(logs: list[Path], doc: dict, repo: Path = REPO, esp: Path | None = None) -> list[str]:
     """Each station a log passes: its covered shapes proven at today's hashes, with the log that proved them."""
     from tools.questform.provingground import stations
     by = {st["id"]: st for st in stations.STATIONS}
@@ -254,12 +386,12 @@ def record(logs: list[Path], doc: dict, repo: Path = REPO) -> list[str]:
             if not st:
                 continue
             for s in st["covers"]:
-                doc["shapes"][s] = {"hash": shape_hash(s, repo), "station": st["id"], "log": log.name}
+                doc["shapes"][s] = walked_row(st["id"], esp or walked_plugin(), log.name, repo)
             done.append(st["id"])
     return done
 
 
-def record_hand(station: str, evidence: str, doc: dict, repo: Path = REPO) -> list[str]:
+def record_hand(station: str, evidence: str, doc: dict, repo: Path = REPO, esp: Path | None = None) -> list[str]:
     """A station the walker passed by hand, its shapes proven at today's hashes with the evidence named."""
     from tools.questform.provingground import stations
     st = next((x for x in stations.STATIONS if x["id"] == station), None)
@@ -268,7 +400,7 @@ def record_hand(station: str, evidence: str, doc: dict, repo: Path = REPO) -> li
     if not evidence.strip():
         raise SystemExit("proven: a hand pass names its evidence (film, stills, console reads)")
     for s in st["covers"]:
-        doc["shapes"][s] = {"hash": shape_hash(s, repo), "station": st["id"], "log": "hand: " + evidence.strip()}
+        doc["shapes"][s] = walked_row(st["id"], esp or walked_plugin(), "hand: " + evidence.strip(), repo)
     return list(st["covers"])
 
 
@@ -289,7 +421,8 @@ def records_report(doc: dict, codes: list[str] | None = None, repo: Path = REPO)
     cov = stations.coverage()
     lines = []
     for code, used in record_shapes(codes).items():
-        ok = [s for s in used if (doc["shapes"].get(s) or {}).get("hash") == shape_hash(s, repo)]
+        ok = [s for s in used if (r := doc["shapes"].get(s)) and r.get("hash")
+              and r.get("hash") == current_key(r.get("station", ""), repo)]
         lines.append(f"{code}: {len(ok)} of {len(used)} shapes and joints proven")
         for s in used:
             row = doc["shapes"].get(s)
@@ -315,6 +448,15 @@ def main(argv: list[str]) -> int:
         n = record_hand(argv[1], " ".join(argv[2:]), doc)
         save(doc)
         print(f"proven: {argv[1]} recorded by hand ({len(n)} shapes and joints); {len(doc['shapes'])} proven")
+        return 0
+    if argv and argv[0] == "--rekey":
+        n = rekey(doc)
+        save(doc)
+        print(f"proven: {len(n)} shapes re-keyed from the plugin files they were walked on")
+        return 0
+    if argv and argv[0] == "--note-build":
+        got = note_build(Path(argv[1]), argv[2:])
+        print(f"proven: {len(got)} station(s) keyed on builder {builder_hash()}")
         return 0
     if argv and argv[0] == "--strict":
         doc["strict"] = True
