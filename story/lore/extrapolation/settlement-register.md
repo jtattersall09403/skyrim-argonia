@@ -57,6 +57,8 @@ line for placement:
 | **Blackrose** | M5 | Whoever holds the island core | Three-river transit and tolls; whatever comes out of the Rose | **Drowned tree** in the lake | D0–D2 |
 | **Alten Corimont** | M4 | Captain of the port | Smuggling, transit, salvage, the northern trunk | **None** | D0–D2 |
 
+**Helstrom's runners** (extrapolation, kept small). Black Marsh has no roads a cart can use, so word and small loads move between Helstrom and the towns on foot and by skiff, carried by hired runners. The assembly that sits in the Xanmeer is the city's chief sender and receiver of word, so its runners take their loads and their pay in the Runners' Room behind the hall's throne. Nesh-Deeka keeps them; the Toh-Reel-Ka's handler uses the cover because runners come and go all day and nobody asks why (MN05).
+
 ---
 
 ## 3. Secondary settlements with canon substance

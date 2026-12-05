@@ -269,7 +269,7 @@ placements:
   placeName: Runners' Room
 - ref: thing.mn05.tally-chest
   kind: thing
-  formKey: helstrom.XANTALLYCHESTA, the Helstrom place's placed chest (newworld/places/helstrom/formids.json, ArgoniaNWPlaces.esp)
+  formKey: 'helstrom:ref:helstrom.XANTALLYCHESTA'
   owner: npc.mn.nesh-deeka
   anchor:
     place: helstrom
@@ -277,7 +277,7 @@ placements:
   enabled: true
 - ref: thing.mn05.spare-mat
   kind: thing
-  formKey: helstrom.NESHSPAREMAT, the Helstrom place's placed sleeping mat (newworld/places/helstrom/formids.json, ArgoniaNWPlaces.esp)
+  formKey: 'helstrom:ref:helstrom.NESHSPAREMAT'
   owner: npc.mn.nesh-deeka
   anchor:
     place: helstrom
@@ -428,8 +428,8 @@ stages:
     - unlocked
   journal: text.journal.mn05.10
   journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. She keeps the city's runners in the Runners' Room of the Xanmeer, the great stone hall at the far end of Helstrom's main street.
-    Weeltul can send me there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold. The worm comes up in the
-    root pool under Helstrom's city tree, and the root-tender there can point the way to the Xanmeer."
+    Weeltul can send me there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold. The worm comes up at the
+    root landing under Helstrom's city tree, and the rootworm handler there can point the way to the Xanmeer."
   objectives:
   - id: nesh
     text: text.objective.mn05.nesh
@@ -470,7 +470,7 @@ stages:
 - id: 20
   place: helstrom
   journal: text.journal.mn05.20
-  journalText: "Nesh-Deeka heard my report. The Eye is the Eye of Argonia, the old priest-kings' jewel of Hist amber. It lies at the Root, where every tree's roots meet under the sea, behind a gate the old kings sealed, and no living diver has found it. The old songs say a beast keeps the Root, and nobody living has seen it. I said the draught must be to kill that beast, and she agreed. To prove me, she wants a jar of stolen sap from Keel-Raa, an Unbound go-between lodging at the Boatmen's Lodge. He keeps it in his pack, with his two hired men beside him. They will fight me if they catch me at it, and the levy does not count a fight with his band as a crime. He will sell it for a hundred gold. She wants the jar brought to her."
+  journalText: "Nesh-Deeka heard my report. The Eye is the Eye of Argonia, the old priest-kings' jewel of Hist amber. It lies at the Root, where every tree's roots meet under the sea, behind a gate that the old kings sealed, and no living diver has found it. In the old songs a beast guards the Root, but nobody living has seen it. I said the draught must be to kill that beast, and she agreed. To prove me, she wants a jar of stolen sap from Keel-Raa, an Unbound go-between lodging at the Boatmen's Lodge. He keeps it in his pack, with his two hired men beside him. They will fight me if they catch me at it, and the levy does not count a fight with his band as a crime. He will sell it for a hundred gold. She wants the jar brought to her."
   objectives:
   - id: jar
     text: text.objective.mn05.jar
@@ -646,8 +646,8 @@ stages:
   journal: text.journal.mn05.90
   journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka, with the order's
     armour, two hundred gold and a key to the Runners' Room. A chest in that room is mine now, and she gave me a key to her house, where the spare mat is mine to sleep on; the order's traders will deal with me now. The order means to find the Root before the
-    Unbound, and she wants me to use the Eye where it sits to heal the trees. Her one lead: an \"Eye of Argonia\" is
-    for sale in Gideon's market. Cheeval-Xu, the root-tender at the pool under Helstrom's city tree, can send me there
+    Unbound, and she wants me to use the Eye where it sits to heal the trees. Her one lead is that an \"Eye of Argonia\" is
+    for sale in Gideon's market. Cheeval-Xu, the rootworm handler at the root landing under Helstrom's city tree, can send me there
     by the rootworm."
   onEnter:
   - takeItem:
@@ -767,7 +767,7 @@ topics:
   stages:
   - 10
   essential: false
-  intent: "Cheeval-Xu, the root-tender at the root pool under the city tree, where the rootworm comes up. Tells: he
+  intent: "Cheeval-Xu, the rootworm handler at the root landing under the city tree, where the rootworm comes up. Tells: he
     takes the rootworm's fares here and shows riders where to go down to it. Nesh-Deeka keeps the city's runners in the Xanmeer, the great stone hall at the far end of the main street: through the Lamp Walk, across the hall, and the east door behind the empty throne, named Runners' Room. Checks: nothing. Does:
     nothing."
   new: true
@@ -958,11 +958,11 @@ topics:
     - thing.mn.stolen-sap-jar
     - 1
   intent: "Nesh-Deeka. Checks: hasItem the jar. Tells: good. She makes the player a Voh-Vastei, an apprentice of the
-    order, and gives them the order's light armour and two hundred gold for the road; the order's traders will deal
+    order, and gives them the order's light armour and two hundred gold for the road, a key to the Runners' Room, where the chest by the table is now theirs, and a key to her house, where the spare mat is theirs to sleep on; the order's traders will deal
     with them now. The order's aim: the Root must be found before the Unbound find it, and the player is to use the Eye
     where it sits to heal the trees. She has one lead: an \"Eye of Argonia\" is for sale in Gideon's market, the
     relic-dealers' city to the west. Most such eyes are glass; find out where this one came from. The rootworm runs
-    from the root pool under Helstrom's city tree to Gideon; Cheeval-Xu, the root-tender at the pool, takes the fare. Does:
+    from the root landing under Helstrom's city tree to Gideon; Cheeval-Xu, the rootworm handler at the root landing, takes the fare. Does:
     sets stage 90. "
   uses:
   - fact.mn05.aim

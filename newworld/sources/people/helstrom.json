@@ -752,7 +752,24 @@
    ],
    "cast": "npc.mn.nesh-deeka",
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "by day she keeps the city's runners in the Runners' Room behind the Xanmeer's throne, handing out loads and taking back word from the towns; under that cover she is the Toh-Reel-Ka's handler, and the order's people bring their reports to the same table",
+    "attitude": "civil",
+    "cares": "that word gets through to the towns and back; that her runners come home alive; that the order stays unseen. Before the player joins the order she gives a stranger what a stranger asks and nothing more; once the player is one of the order she speaks plainly to them, with some dry humour, and tells them what to do",
+    "register": "brisk",
+    "ties": [
+     {
+      "who": "Never-Writes-Twice",
+      "how": "the order's officer over her, who lodges in her house and stands at the back of the Runners' Room when the order has work there"
+     },
+     {
+      "who": "Raxeela-Hut",
+      "how": "the Xanmeer's door-warden, who holds the other key to the Runners' Room"
+     }
+    ],
+    "why": "the main quest's handler at Helstrom, whose cover is the city's runners (owner, 2026-12-05)"
+   }
   },
   {
    "id": "helstrom.7Z7FD862R24F7SFGXB2226RMJ8",
