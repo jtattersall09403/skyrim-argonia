@@ -44,7 +44,10 @@ forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out
 # seed-forms (2 to 7 GB) starts only when its measured memory is free (tools/places/heavy_lock.py)
 tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin > "$HOME/.argonia/dotnet-build.out" \
   || { grep -E " error " "$HOME/.argonia/dotnet-build.out" | sort -u >&2; echo "plugin.sh: the build failed (above)" >&2; return 1; }
-  if [ "$1" = seed-forms ]; then python3 -m tools.places.heavy_lock run --kind "seed-forms $(basename "$2" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "$@"
+  if [ "$1" = seed-forms ]; then mkdir -p "$HOME/.argonia/state/seed-phases"
+    # workstation GC, conserving memory: a seed's live data is 2 to 3 GB, and server GC let its garbage reach 6 GB
+    DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ARGONIA_PHASES="$HOME/.argonia/state/seed-phases/$(basename "$2" .esp).jsonl" \
+      python3 -m tools.places.heavy_lock run --kind "seed-forms $(basename "$2" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "$@"
   else dotnet "$bin/ArgoniaPlugin.dll" "$@"; fi; }
 build() {
   mkdir -p out; "${spriggit[@]}" deserialize -i "$yaml" -o "$esp" "${spr[@]}" >/dev/null

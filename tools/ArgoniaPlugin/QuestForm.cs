@@ -1145,6 +1145,20 @@ static class QuestForm
         for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) if (grid.TryGetValue((world, gx + dx, gy + dy), out var k)) l.Add(k);
         return l;
     }
+    /// A navmesh's data read once into plain arrays: the binary overlay parses its vertices and triangles again at every
+    /// read, which made gigabytes of garbage and most of a seed's time when walks and nearest-point searches read them.
+    public sealed record NavLite(P3Float[] V, (int a, int b, int c, short e0, short e1, short e2, int flags)[] T, (FormKey mesh, int tri)[] L);
+    static readonly Dictionary<FormKey, NavLite?> navLite = [];
+    public static NavLite? Lite(FormKey k, INavigationMeshGetter? n)
+    {
+        if (navLite.TryGetValue(k, out var l)) return l;
+        if (n?.Data is not { } d) return navLite[k] = null;
+        var v = d.Vertices.ToArray();
+        var t = d.Triangles.Select(x => (x.Vertices.X, x.Vertices.Y, x.Vertices.Z, x.EdgeLink_0_1, x.EdgeLink_1_2, x.EdgeLink_2_0, (int)x.Flags)).ToArray();
+        var ls = d.EdgeLinks.Select(e => (e.Mesh.FormKey, (int)e.TriangleIndex)).ToArray();
+        return navLite[k] = new NavLite(v, t.Select(x => ((int)x.Item1, (int)x.Item2, (int)x.Item3, x.Item4, x.Item5, x.Item6, x.Item7)).ToArray(), ls);
+    }
+
     /// The winning navmesh of those cells with the triangle centre nearest the spot (in x and y), or null.
     public static FormKey? NearestMesh(List<ISkyrimModGetter> mods, List<FormKey> cells, P3Float p)
     {
@@ -1152,10 +1166,10 @@ static class QuestForm
         FormKey? best = null; var bd = float.MaxValue;
         foreach (var (k, n) in Survey.Navs(mods).Winners(meshes))
         {
-            if (n.Data is not { } d) continue;
-            foreach (var t in d.Triangles)
+            if (Lite(k, n) is not { } d) continue;
+            foreach (var t in d.T)
             {
-                var a = d.Vertices[t.Vertices.X]; var b = d.Vertices[t.Vertices.Y]; var e = d.Vertices[t.Vertices.Z];
+                var a = d.V[t.a]; var b = d.V[t.b]; var e = d.V[t.c];
                 float x = (a.X + b.X + e.X) / 3 - p.X, y = (a.Y + b.Y + e.Y) / 3 - p.Y, dd = x * x + y * y;
                 if (dd < bd) { bd = dd; best = k; }
             }
@@ -1173,11 +1187,11 @@ static class QuestForm
         (FormKey, P3Float, float)? best = null;
         foreach (var k in meshes)
         {
-            if (!navs.TryGetValue(k, out var n) || n.Data is not { } d) continue;
-            var v = d.Vertices;
-            foreach (var t in d.Triangles)
+            if (!navs.TryGetValue(k, out var n) || Lite(k, n) is not { } d) continue;
+            var v = d.V;
+            foreach (var t in d.T)
             {
-                P3Float a = v[t.Vertices.X], b = v[t.Vertices.Y], e = v[t.Vertices.Z];
+                P3Float a = v[t.a], b = v[t.b], e = v[t.c];
                 var (dist, z) = PlaceCheck.Nearest2D(a, b, e, p.X, p.Y);
                 if (MathF.Abs(z - p.Z) > dz || (best is { } bb && dist >= bb.Item3)) continue;
                 // the point itself: the spot when inside, else the nearest point of the edge (a step in from it)
@@ -1209,12 +1223,12 @@ static class QuestForm
     /// The triangle of a navmesh (the winning copy) whose centre is nearest the spot in x and y, and that distance.
     static (int tri, float dist) NearestTriangle(Ctx c, FormKey mesh, P3Float p)
     {
-        var d = Navs(c)[mesh].Data!; var v = d.Vertices;
+        var d = Lite(mesh, Navs(c)[mesh])!; var v = d.V;
         var best = (tri: -1, dist: float.PositiveInfinity);
-        for (var i = 0; i < d.Triangles.Count; i++)
+        for (var i = 0; i < d.T.Length; i++)
         {
-            var t = d.Triangles[i].Vertices;
-            float x = (v[t.X].X + v[t.Y].X + v[t.Z].X) / 3 - p.X, y = (v[t.X].Y + v[t.Y].Y + v[t.Z].Y) / 3 - p.Y, dd = MathF.Sqrt(x * x + y * y);
+            var t = d.T[i];
+            float x = (v[t.a].X + v[t.b].X + v[t.c].X) / 3 - p.X, y = (v[t.a].Y + v[t.b].Y + v[t.c].Y) / 3 - p.Y, dd = MathF.Sqrt(x * x + y * y);
             if (dd < best.dist) best = (i, dd);
         }
         return best;
@@ -1237,14 +1251,14 @@ static class QuestForm
         {
             var (m, i) = queue.Dequeue();
             if ((m, i) == to) return true;
-            if (!navs.TryGetValue(m, out var nv) || nv.Data is not { } d || i < 0 || i >= d.Triangles.Count) continue;
-            var t = d.Triangles[i];
-            var e = new[] { (int)t.EdgeLink_0_1, (int)t.EdgeLink_1_2, (int)t.EdgeLink_2_0 };   // flag bits 0-2: that edge is a link to another navmesh
+            if (!navs.TryGetValue(m, out var nv) || Lite(m, nv) is not { } d || i < 0 || i >= d.T.Length) continue;
+            var t = d.T[i];
+            var e = new[] { (int)t.e0, (int)t.e1, (int)t.e2 };   // flag bits 0-2: that edge is a link to another navmesh
             for (var k = 0; k < 3; k++)
             {
                 if (e[k] < 0) continue;
-                (FormKey, int) n = ((int)t.Flags & (1 << k)) != 0
-                    ? (e[k] < d.EdgeLinks.Count ? (d.EdgeLinks[e[k]].Mesh.FormKey, (int)d.EdgeLinks[e[k]].TriangleIndex) : default)
+                (FormKey, int) n = (t.flags & (1 << k)) != 0
+                    ? (e[k] < d.L.Length ? d.L[e[k]] : default)
                     : (m, e[k]);
                 if (n != default && seen.Add(n)) queue.Enqueue(n);
             }

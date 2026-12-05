@@ -313,8 +313,36 @@ static class PlaceCheck
         Surface.AddBases(containerModels); // a barrel's lid is a surface too
         Survey.Lap("check: bases");
 
-        // The winning navmeshes that carry data, by parent (world or interior cell).
-        var navs = all.SelectMany(m => m.EnumerateMajorRecords<INavigationMeshGetter>().Where(r => r.Data != null)).GroupBy(r => r.FormKey).Select(g => g.Last())
+        // The winning navmeshes that carry data, by parent (world or interior cell), of the cells our refs stand in and
+        // the cells round them only: every check reads navmesh within 1200 units of one of ours, and the whole world's
+        // triangles held as lists were most of a seed's memory
+        var nearGrid = new HashSet<(FormKey, int, int)>(); var nearCells = new HashSet<FormKey>();
+        void Near(FormKey w, float x, float y)
+        {
+            int gx = (int)MathF.Floor(x / 4096), gy = (int)MathF.Floor(y / 4096);
+            for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) nearGrid.Add((w, gx + dx, gy + dy));
+        }
+        foreach (var om in all.Where(m => m.ModKey == ours))
+        {
+            foreach (var w in om.Worldspaces)
+            {
+                var wcells = (w.TopCell is { } tc ? new[] { tc } : []).Concat(w.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items));
+                foreach (var c in wcells)
+                {
+                    if (c.Grid != null) Near(w.FormKey, c.Grid.Point.X * 4096 + 2048, c.Grid.Point.Y * 4096 + 2048);
+                    foreach (var r in c.Persistent.Concat(c.Temporary))
+                        if (r.FormKey.ModKey == ours && ((r as IPlacedObjectGetter)?.Placement ?? (r as IPlacedNpcGetter)?.Placement) is { } pl) Near(w.FormKey, pl.Position.X, pl.Position.Y);
+                }
+            }
+            foreach (var c in om.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells)) nearCells.Add(c.FormKey);
+        }
+        bool NearNav(INavigationMeshGetter n) => n.Data!.Parent switch
+        {
+            IWorldspaceNavmeshParentGetter w => nearGrid.Contains((w.Parent.FormKey, w.Coordinates.X, w.Coordinates.Y)) || nearGrid.Contains((w.Parent.FormKey, w.Coordinates.Y, w.Coordinates.X)),
+            ICellNavmeshParentGetter c => nearCells.Contains(c.Parent.FormKey),
+            _ => false,
+        };
+        var navs = all.SelectMany(m => m.EnumerateMajorRecords<INavigationMeshGetter>().Where(r => r.Data != null && NearNav(r))).GroupBy(r => r.FormKey).Select(g => g.Last())
             .Select(n =>
             {
                 var d = n.Data!; var v = d.Vertices;

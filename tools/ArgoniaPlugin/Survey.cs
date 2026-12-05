@@ -11,8 +11,17 @@ static class Survey
 
     /// With ARGONIA_MEMLOG set, one stderr line per step: seconds since start, the managed heap and the process's peak.
     static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew();
+    /// Every run also appends each step to ARGONIA_PHASES (a JSONL file: plugin.sh names one per plugin under
+    /// ~/.argonia/state/seed-phases), so the real runs carry their own phase table.
+    static readonly string? Phases = Environment.GetEnvironmentVariable("ARGONIA_PHASES");
+    static readonly string RunAt = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
     public static void Lap(string step)
     {
+        if (Phases != null)
+        {
+            var pr = System.Diagnostics.Process.GetCurrentProcess();
+            try { File.AppendAllText(Phases, $"{{\"run\":\"{RunAt}\",\"step\":{System.Text.Json.JsonSerializer.Serialize(step)},\"s\":{Clock.Elapsed.TotalSeconds:F1},\"heap_mb\":{GC.GetTotalMemory(false) >> 20},\"rss_mb\":{pr.WorkingSet64 >> 20},\"peak_mb\":{pr.PeakWorkingSet64 >> 20}}}\n"); } catch (IOException) { }
+        }
         if (Environment.GetEnvironmentVariable("ARGONIA_MEMLOG") == null) return;
         if (Environment.GetEnvironmentVariable("ARGONIA_MEMLOG") == "gc") GC.Collect();   // the live heap, not what waits to be collected
         var p = System.Diagnostics.Process.GetCurrentProcess();

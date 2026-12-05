@@ -136,7 +136,8 @@ def acquire(kind: str) -> Path:
     d = lock_dir()
     for sub in ("queue", "running"):
         (d / sub).mkdir(parents=True, exist_ok=True)
-    prio = "0" if os.environ.get("ARGONIA_HEAVY_PRIORITY") == "1" else "1"
+    # 0: what the play machine or the landing waits on; 1: work; 2: a measurement, which never goes ahead of work
+    prio = {"1": "0", "2": "2"}.get(os.environ.get("ARGONIA_HEAVY_PRIORITY", ""), "1")
     name = f"{prio}-{time.time_ns():020d}-{os.getpid()}"
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd()}
     ticket = d / "queue" / name
