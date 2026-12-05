@@ -157,10 +157,21 @@ KEEP_DEPLOYED = 3
 
 
 def places_in(esp: Path) -> list[str]:
-    """The places a places plugin holds, read from the plugin itself: each place's own records carry ANP_<place>_."""
-    import re
+    """The places a places plugin holds, read from the plugin itself: a place's own records carry ANP_<place>_ or end
+    in _<Place> (ArgoniaHistSapPool_ProvingGround), and its cell is ANW<Place>."""
     from tools.argonia_world import esm
-    return sorted({m.group(1) for r in esm.Plugin.read(esp).records() if (m := re.match(r"ANP_([a-z0-9-]+)_", r.edid or ""))})
+    return held_of({r.edid for r in esm.Plugin.read(esp).records() if r.edid})
+
+
+def held_of(edids: set, places: list[str] | None = None) -> list[str]:
+    from tools.places import variant
+    places = places if places is not None else variant.game_places(PLACES)
+    out = []
+    for pid in places:
+        camel = "".join(w[:1].upper() + w[1:] for w in pid.split("-"))
+        if any(e.startswith(f"ANP_{pid}_") or e.endswith("_" + camel) or e == "ANW" + camel for e in edids):
+            out.append(pid)
+    return sorted(out)
 
 
 def stage_from_machine(dest: Path, get=None) -> Path:

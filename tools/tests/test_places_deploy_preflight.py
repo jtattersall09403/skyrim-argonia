@@ -56,3 +56,9 @@ def test_a_record_from_the_machine_reads_hash_and_places_from_the_laid_plugin(tm
     out = faults.stage_from_machine(tmp_path / "m", get=lambda p: p.write_bytes(b"laid"))
     row = faults.record_deploy(out, deploys=tmp_path / "state/deploys.jsonl")
     assert row["esp_sha256"] == hashlib.sha256(b"laid").hexdigest() and row["places"] == ["a", "b"]
+
+
+def test_places_are_read_from_a_plugins_own_records():
+    from tools.ingame import faults
+    edids = {"ANP_helstrom_X", "ArgoniaHistSapPool_ProvingGround", "ANWKarsh"}
+    assert faults.held_of(edids, ["helstrom", "proving-ground", "jal-veesa"]) == ["helstrom", "proving-ground"]
