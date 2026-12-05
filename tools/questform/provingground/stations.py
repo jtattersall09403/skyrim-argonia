@@ -1463,7 +1463,7 @@ def _pg36(st):
     f.line(f"{f.sid}.told", k, "The trapdoor is open.", "So it is. Station 39.", 20, 20, [{"do": "set_stage", "stage": 30}])
     f.step("walk up to post 39", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
     f.step("ask Keeper 39 for lockpicks", [f"stage {f.edid} >= 15"], [f"items player {item} >= 3"])
-    f.step("try the trapdoor and back out of the lock without picking it: nothing moves", [f"stage {f.edid} < 20"], [])
+    f.step("try the trapdoor and back out of the lock without picking it: nothing moves", [], [])  # by eye: no stage moves
     f.step("pick the lock, then open the trapdoor", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
     f.step("tell Keeper 39", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
     return [f]

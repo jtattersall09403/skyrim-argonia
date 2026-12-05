@@ -1,4 +1,313 @@
 {
  "strict": false,
- "shapes": {}
+ "shapes": {
+  "gate.alive": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "gate.gold": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "gate.item": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "gate.number": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "gate.skill": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "gate.stage": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "line.results": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "objective.marker:book": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "objective.marker:marker": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "objective.marker:person": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.add_number": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.change_regard:person@outside": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.give_gold": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.give_item": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.give_ownership:container@inside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.join_faction": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.leave_faction": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.make_enemy": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.make_peace": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.mark_on_map:marker@outside": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.own_room": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.raise_skill": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.set_bounty": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.set_number": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.set_rank": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.set_stage": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.show_message": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.take_gold": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.take_item": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "start.line": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "start.line > trigger.line:topic:person@outside": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.line:topic:person@inside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.line:topic:person@inside > trigger.line:topic:person@inside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.line:topic:person@inside > trigger.take:container@outside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.line:topic:person@inside > trigger.take:thing@outside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.line:topic:person@outside": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.line:topic:person@outside > trigger.line:topic:person@outside": {
+   "hash": "932b90e723644b3f",
+   "station": "pg01",
+   "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.take:container@inside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.take:thing@inside > trigger.use:container@inside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.take:thing@inside > trigger.use:read:book@inside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.take:thing@outside > trigger.line:topic:person@inside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.use:container@inside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.use:container@inside > trigger.take:container@inside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.use:read:book@inside": {
+   "hash": "d026b682c2b895cc",
+   "station": "pg05",
+   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  }
+ }
 }
