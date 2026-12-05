@@ -39,5 +39,5 @@ Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's
   the path, pg09 thief turns by his line, pg13 witness-dead line, pg05 notes ownership) stale 38: pg01 (30) and
   pg18 (1) hold.
 - Plugin ready to lay: ~/.argonia/state/proof/ArgoniaProvingGround-f79521c86023.esp (pg-test green, 38 forms).
-- Next slot (MN02-05 need): pg11 pg13 pg05 pg03 pg04 pg06 pg15 pg20 pg36, pg35 once main's places plugin holds ref:mat-38 (LOOK016).
+- Next slot: pg11 pg13 pg05 pg08 pg09, then pg03 pg04 pg06 pg15 pg20 pg36; pg35 when a places deploy carries ref:mat-38 (lead says).
 - Draft check 0 (torchbugs placed; rowcache poison fixed). Ashgate frame looked at and kept. Station files parse (test_station_files).
