@@ -55,8 +55,11 @@ PIECE = 150
 # Responses in one info: Skyrim's answers to a player-chosen topic or quest line run 1 / 1 / 3 / 4 responses at the
 # 10th / 50th / 90th / 99th percentile (docs/research/skyrim/dialogue-measures.md); the 99th is the most one info holds.
 MAX_RESPONSES = 4
-# A place sits wholly under Morrowind when the median of a kind's replies is under this share of Morrowind's median.
+# A kind is flagged when the median of its replies is under this share of Skyrim's (SKYRIM).
 UNDER = 0.6
+# Skyrim's words per answer by kind (its responses run 17 words at the median, a directions answer two of them):
+# the measure a place's lines are flagged under; Morrowind's is shown beside it, never padded to
+SKYRIM = {"greeting": 12, "local": 17, "directions": 34, "rumour": 17, "service": 17}
 STOP = set("""a an the and or but if so of to in on at by for from with into is was are were be been am do does did
 have has had i me my you your we us our he him his she her it its they them their this that there here then not no
 will would can could""".split())
@@ -199,14 +202,14 @@ def too_many_responses(name: str, path: pathlib.Path) -> list[str]:
 
 
 def lengths(place: str, talk: pathlib.Path = TALK) -> tuple[dict[str, list[int]], list[str]]:
-    """Words per reply by kind over a place, and a flag per kind whose median sits wholly under Morrowind's."""
+    """Words per reply by kind over a place, and a flag per kind whose median sits under Skyrim's measure."""
     by: dict[str, list[int]] = {}
     for f in files(place, talk):
         for t, x in replies(f).items():
             if t in TOPIC_KIND:
                 by.setdefault(TOPIC_KIND[t], []).append(len(words(x)))
-    flags = [f"{place}: {k} replies run {statistics.median(v):.0f} words (Morrowind {KIND[k][0]})"
-             for k, v in by.items() if statistics.median(v) < UNDER * KIND[k][0]]
+    flags = [f"{place}: {k} replies run {statistics.median(v):.0f} words (Skyrim {SKYRIM[k]}, Morrowind {KIND[k][0]})"
+             for k, v in by.items() if statistics.median(v) < UNDER * SKYRIM[k]]
     return by, flags
 
 
