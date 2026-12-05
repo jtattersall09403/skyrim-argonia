@@ -835,3 +835,5 @@
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "status", "kind": "looking", "start": 1796474058.99, "end": 1796474059.44, "secs": 0.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796463525", "args": "helstrom status", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796474044.51, "end": 1796474144.23, "secs": 99.7, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796463525", "args": "check helstrom --no-build", "counts": {}}
 {"t": "pass", "at": 1796474491.05, "edge": "end", "what": "lead: the Xanmeer hall populated and dressed (owner's order)", "pass": "p1796463525"}
+{"t": "pass", "at": 1796483581.34, "edge": "start", "what": "walk Helstrom in game after deploy a4e7cf2f415f, film it, burn down known rows, measure six reframed doors, read location names", "id": "p1796483581", "tree": "/home/ubuntu/.argonia/wt/helstrom-walk3", "branch": "lane/helstrom-walk3"}
+{"t": "phase", "at": 1796484120.68, "name": "walk loop", "note": "", "pass": "p1796483581"}
