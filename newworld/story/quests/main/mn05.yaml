@@ -355,7 +355,6 @@ placements:
     id: 'Skyrim.esm:08632A'
     about: Skyrim clay jar
   container: thing.mn05.keel-raa-pack
-  owner: npc.mn.keel-raa
   enabled: true
 - ref: npc.mn.varus-atrius
   kind: person
