@@ -330,7 +330,10 @@ def build(plugin: Path, scope_dir: Path = None) -> dict:
     music_cells = {k: v["cells"] for k, v in json.loads(mc.read_text())["places"].items()} if mc.exists() else {}
     locs = place_locations(rows, PLACES, markers, tele["teleports"], music_cells)
     (out / "locations.json").write_text(json.dumps({"build_id": g.build_id, "locations": locs}, indent=1))
-    lodplan.build(plugin)
+    # the plan over the built places plugin as lod.sh map plans it, so the world file the rebuild writes and the one
+    # the LOD reads are one (the small world's cut has none)
+    esp = REPO / "out/places/plugin/ArgoniaNWPlaces.esp"
+    lodplan.build(plugin, places=esp if plugin.resolve() == (REPO / "out/newworld/plugin").resolve() and esp.exists() else None)
     return mp
 
 
