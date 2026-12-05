@@ -657,15 +657,11 @@ static class QuestFormRead
             {
                 if (stages.OfType<JsonObject>().FirstOrDefault(x => (int)x["number"]! == start) is not { } ss) throw No($"scene {sid}: the start stage {start} is not a stage");
                 ((JsonArray)ss["results"]!).Insert(0, new JsonObject { ["do"] = "play_scene", ["scene"] = sid });
-                var reach = (int)((IConditionFloatGetter)eventAliases[0].Conditions.First(x => x.Data is IGetDistanceConditionDataGetter)).ComparisonValue;
                 if (sc.Actors.Any(x => x.BehaviorFlags != (SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause)))
                     throw No($"scene {sid}: a town scene's actor does not end on a death or a fight");
-                foreach (var ph in sc.Phases)
-                    if (ph.CompletionConditions.Count != 3 || ph.CompletionConditions.Take(2).Any(x => x.Data is not IHasLoaded3DConditionDataGetter || x.Flags != Mutagen.Bethesda.Skyrim.Condition.Flag.OR || ((IConditionFloatGetter)x).ComparisonValue != 0)
-                        || ph.CompletionConditions[2].Data is not IGetDistanceConditionDataGetter || ((IConditionFloatGetter)ph.CompletionConditions[2]).ComparisonValue != reach)
-                        throw No($"scene {sid}: phase {ph.Name} does not end when a speaker is away");
             }
-            else if (sc.Phases.Any(ph => ph.CompletionConditions.Count > 0)) throw No($"scene {sid}: a phase with completion conditions");
+            // no phase has completion conditions (Skyrim's 264 of 271 Dialogue scenes): each phase ends when its line is said
+            if (sc.Phases.Any(ph => ph.CompletionConditions.Count > 0)) throw No($"scene {sid}: a phase with completion conditions");
             var acts = sc.Actions.OrderBy(a => a.StartPhase).ToList();
             if (sc.Phases.Count != acts.Count || acts.Select((a, i) => a.StartPhase == i && a.EndPhase == i).Any(x => !x)) throw No($"scene {sid}: not one dialogue per phase in order");
             var mine = lines.Where(l => (string?)l!["scene"] == sid).ToList();

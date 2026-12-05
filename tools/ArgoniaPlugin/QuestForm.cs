@@ -1518,7 +1518,8 @@ static class QuestForm
         var sc = new Scene(c.Key($"scene:{b.Qid}:{sid}"), SkyrimRelease.SkyrimSE) { EditorID = $"{b.Edid}_Scene_{Slug(sid)}", Flags = 0 };
         sc.Quest.SetTo(b.Q.FormKey);
         // a town scene: begins with its quest and stops it as it ends; a death or a fight ends it (Skyrim's town scenes'
-        // actor flags); each phase ends at once when a speaker is unloaded or the two stand apart, so it holds no one
+        // actor flags). No phase has completion conditions, as none of Skyrim's town chat scenes has: a phase with them
+        // holds until they are true, so each phase ends when its one line is said and the scene lasts its lines' time
         var town = b.Begins == sid;
         if (town) sc.Flags = Mutagen.Bethesda.Skyrim.Scene.Flag.BeginOnQuestStart | Mutagen.Bethesda.Skyrim.Scene.Flag.StopQuestOnEnd;
         var behave = town ? SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause
@@ -1529,7 +1530,6 @@ static class QuestForm
             var who = b.Refs[S(l, "speaker")];
             if (!sc.Actors.Any(x => x.ID == who.Alias)) sc.Actors.Add(new SceneActor { ID = who.Alias, Flags = 0, BehaviorFlags = behave });
             var ph = new ScenePhase { Name = $"line {i + 1}" };
-            if (town) ph.CompletionConditions.AddRange(Away(c, b));
             sc.Phases.Add(ph);
             var act = new SceneAction { Type = SceneAction.TypeEnum.Dialog, Name = S(l, "id"), ActorID = (int)who.Alias, Index = (uint)(i + 1), StartPhase = (uint)i, EndPhase = (uint)i };
             act.Topic.SetTo(t.FormKey);
@@ -1569,24 +1569,6 @@ static class QuestForm
                 Cond(new HasLoaded3DConditionData(), CompareOperator.EqualTo, 1)]);
             b.Q.Aliases.Add(a);
         }
-    }
-
-    /// A town scene's phase ends at once when either speaker is unloaded or the two stand more than the reach apart
-    /// (Skyrim's phases end on HasLoaded3D and GetDistance the same way).
-    static List<ConditionFloat> Away(Ctx c, Built b)
-    {
-        var start = b.F.GetProperty("quest").GetProperty("start");
-        var sp = A(start, "speakers").Select(x => RefOf(c, b, x.GetString()!, "speaker")).ToList();
-        var l = new List<ConditionFloat>();
-        foreach (var r in sp)
-        {
-            var d = new HasLoaded3DConditionData { RunOnType = Mutagen.Bethesda.Skyrim.Condition.RunOnType.QuestAlias, RunOnTypeIndex = (int)r.Alias };
-            var cd = Cond(d, CompareOperator.EqualTo, 0); cd.Flags = Mutagen.Bethesda.Skyrim.Condition.Flag.OR; l.Add(cd);
-        }
-        var g = new GetDistanceConditionData { RunOnType = Mutagen.Bethesda.Skyrim.Condition.RunOnType.QuestAlias, RunOnTypeIndex = (int)sp[0].Alias };
-        g.Target.Link.SetTo(sp[1].Placed);
-        l.Add(Cond(g, CompareOperator.GreaterThan, I(start, "reach")));
-        return l;
     }
 
     /// The Story Manager nodes of the town scenes: one branch of ours under the Actor Dialogue event node, after its

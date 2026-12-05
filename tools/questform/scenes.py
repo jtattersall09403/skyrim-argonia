@@ -17,8 +17,10 @@ Story Manager quests on the Actor Dialogue event): the engine offers the event w
 awake, idle and not in a scene stand together and are about to chat; the quest starts only when those two are the
 scene's speakers, both within `REACH` of the scene's spot, inside the hours both speakers' routines put them outdoors
 and awake (`hours`), and not within a day of the last time it played. Its start stage plays the scene, which begins
-with the quest and stops it as it ends (its last line sets stage 20); each line's phase ends at once when a speaker is unloaded or the two stand
-more than `REACH` apart, so the scene never holds anyone. Every stage is hidden: a scene is overheard, never a
+with the quest and stops it as it ends (its last line sets stage 20). As in every town chat scene of Skyrim.esm, each
+line is one phase with one dialogue action and no completion conditions: a phase ends when its line is said, so the
+scene lasts its lines' time and holds no one; a death or a fight ends it. `held` reads a built plugin and names any
+scene with a phase that has completion conditions (a phase with them waits until they are true, whatever was said). Every stage is hidden: a scene is overheard, never a
 journal entry. Its speakers are the place's own placed people (`actor:<id>`); the spot is a marker of the quest at
 `near`.
 
@@ -29,12 +31,15 @@ any.
     python3 -m tools.questform.scenes check [place ...]     # every scene's rules; 0 when all pass
     python3 -m tools.questform.scenes build [--out out/questform] [place ...]   # one form per scene
     python3 -m tools.questform.scenes count                 # scenes per place, by kind
+    python3 -m tools.questform.scenes held out/ArgoniaScenes.esp   # built scenes a phase could hold; 0 when none
 """
 from __future__ import annotations
 
 import json
 import re
+import struct
 import sys
+import zlib
 from pathlib import Path
 
 import yaml
@@ -192,6 +197,44 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
             "objectives": [], "refs": refs, "lines": lines, "triggers": [], "must_live": []}
 
 
+def held(esp: Path) -> list[str]:
+    """The editor ids of the built plugin's scenes with a phase that has completion conditions (CTDA after a phase's
+    NEXT, between its two HNAM markers)."""
+    d, out = Path(esp).read_bytes(), []
+
+    def walk(off: int, end: int):
+        while off < end:
+            tag, size = d[off:off + 4], struct.unpack_from("<I", d, off + 4)[0]
+            if tag == b"GRUP":
+                yield from walk(off + 24, off + size)
+                off += size
+                continue
+            if tag == b"SCEN":
+                body = d[off + 24:off + 24 + size]
+                yield zlib.decompress(body[4:]) if struct.unpack_from("<I", d, off + 8)[0] & 0x40000 else body
+            off += 24 + size
+
+    for body in walk(0, len(d)):
+        o, edid, inside, after_next, bad = 0, "", False, False, False
+        while o < len(body):
+            t, n = body[o:o + 4], struct.unpack_from("<H", body, o + 4)[0]
+            v = body[o + 6:o + 6 + n]
+            if t == b"EDID":
+                edid = v.rstrip(b"\0").decode()
+            elif t == b"HNAM":
+                inside, after_next = not inside, False
+            elif t == b"NEXT" and inside:
+                after_next = True
+            elif t == b"CTDA" and inside and after_next:
+                bad = True
+            elif t == b"ALID" and not inside:
+                break
+            o += 6 + n
+        if bad:
+            out.append(edid)
+    return out
+
+
 def places(root: Path = REPO) -> list[str]:
     return sorted(p.stem for p in (root / "newworld/story/scenes").glob("*.yaml"))
 
@@ -202,6 +245,12 @@ def main(argv: list[str]) -> int:
     if "--out" in rest:
         i = rest.index("--out")
         out_dir, rest = Path(rest[i + 1]), rest[:i] + rest[i + 2:]
+    if cmd == "held":
+        h = held(Path(rest[0]))
+        for x in h:
+            print(f"SCENE held: {x}: a phase has completion conditions, so it waits on them after its line")
+        print(f"held: {len(h)} scenes")
+        return 1 if h else 0
     pl = rest or places()
     if cmd == "count":
         for p in pl:

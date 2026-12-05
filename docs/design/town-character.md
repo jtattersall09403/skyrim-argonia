@@ -108,8 +108,8 @@ plugin), read back and compared with the forms to zero, started as Skyrim starts
 the place's people who stand together idle, awake and in no scene, and they are the scene's two speakers, both within
 1,024 units of the scene's spot (a marker of the quest at `near`, a placed ref of the place), in the hours both
 their routines (`people.jsonl`) have them outdoors and awake, and the scene has not played in the last 24 hours. Its
-start stage plays the scene, which stops the quest as it ends (its last line sets stage 20); it ends at once if a
-speaker is unloaded or walks away, so it never holds anyone. Every stage is hidden: a scene is overheard, never a
+start stage plays the scene, which stops the quest as it ends (its last line sets stage 20); each line is one
+phase that ends when the line is said, so the scene lasts its lines' time and never holds anyone. Every stage is hidden: a scene is overheard, never a
 journal entry. Its speakers are the place's own placed people, so nothing is added to the world but the marker. A
 scene whose speakers' routines never have them both outdoors and awake at one hour could never play: `scenes check`
 names it and the build leaves it out until its pair or a routine changes. A scene is four to six lines between two

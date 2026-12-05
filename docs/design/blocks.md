@@ -207,8 +207,10 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   child, holds the hours as GetCurrentTime conditions and the quest with `reset_hours` (Skyrim's: 24). The start stage's
   `play_scene` is the scene's Begin on Quest Start, with Stop Quest on End, so the quest stops as the scene ends and can
   start again after the reset. The scene's actors end it on a death or a fight (DeathEnd, CombatEnd, DialoguePause, as
-  Skyrim's town scenes), and every phase ends at once when either speaker is unloaded (HasLoaded3D 0) or the two stand
-  more than `reach` apart (GetDistance), so the scene never holds anyone where they stand. The reader reads the start
+  Skyrim's town scenes). Each line is one phase with one dialogue action and no completion conditions, as in every
+  town chat scene of Skyrim.esm: a phase with completion conditions waits until they are true, whatever was said, so
+  only a phase without them ends when its line is said and the scene holds no one past its lines' time; `scenes held
+  <plugin>` names any built scene that breaks this. The reader reads the start
   back from the event aliases and the node, and the start stage's `play_scene` from the scene's flags.
 - **An arrival** (`placeEntered`, `arrive` trigger; station 23). A trigger box of the quest at the place: a ref of
   the form on `defaultSetStageTRIG` (033F50, the base of 288 of Skyrim.esm's 330 set-stage boxes), a box primitive

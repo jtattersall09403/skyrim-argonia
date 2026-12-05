@@ -157,7 +157,7 @@ place's arrival moment and its town scenes are its scene data (`newworld/story/s
 `tools.questform.scenes` as a small quest of the one form, started as Skyrim's town scenes are: when its two speakers
 meet near the scene's spot, awake, in no other scene and in the hours both their routines have them outdoors
 (`start: {by: actor_dialogue}`, blocks.md "A town scene"); the two-person scene (`scene` lines, `play_scene`) of the
-place's own people is read as subtitles, ends at once if a speaker walks away, and can play again a day later. A
+place's own people is read as subtitles, ends when its last line is said (each line a phase that ends when it is said), and can play again a day later. A
 scene whose speakers' routines never have them both outdoors and awake at one hour is named by `scenes check` and
 not built: its pair or its people's routines change.
 

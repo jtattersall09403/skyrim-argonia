@@ -1,5 +1,9 @@
 """A place's overheard scenes (tools/questform/scenes.py): their rules, and each built as a form that passes the form's rules."""
 import json
+import struct
+from pathlib import Path
+
+import pytest
 
 import yaml
 
@@ -76,3 +80,28 @@ def test_each_rule_fires(tmp_path):
     f = " | ".join(scenes.faults(doc, root))
     for want in ("is no placed ref", "3 lines", "take turns", "p.c is not a person"):
         assert want in f
+
+
+def _scen(edid, phase_conds):
+    sub = lambda t, v=b"": t + struct.pack("<H", len(v)) + v  # noqa: E731
+    body = sub(b"EDID", edid.encode() + b"\0") + sub(b"FNAM", struct.pack("<I", 3))
+    for conds in phase_conds:
+        body += sub(b"HNAM") + sub(b"NAM0", b"line\0") + sub(b"NEXT") + b"".join(sub(b"CTDA", bytes(32)) for _ in range(conds)) + sub(b"HNAM")
+    body += sub(b"ALID", bytes(4))
+    rec = b"SCEN" + struct.pack("<IIIII", len(body), 0, 0, 0, 0) + body
+    return b"GRUP" + struct.pack("<I", 24 + len(rec)) + b"SCEN" + bytes(12) + rec
+
+
+def test_held_names_a_scene_whose_phase_waits_on_completion_conditions(tmp_path):
+    esp = tmp_path / "s.esp"
+    esp.write_bytes(_scen("ARG_SC_Ok", [0, 0, 0, 0]) + _scen("ARG_SC_Held", [0, 3]))
+    assert scenes.held(esp) == ["ARG_SC_Held"]
+
+
+BUILT = Path(__file__).resolve().parents[2] / "out/ArgoniaScenes.esp"
+
+
+@pytest.mark.skipif(not BUILT.exists(), reason="no built scenes plugin here")
+def test_no_built_town_scene_can_hold_its_speakers():
+    """Every built scene's phases end when their line is said, as Skyrim.esm's town chat scenes do."""
+    assert scenes.held(BUILT) == []
