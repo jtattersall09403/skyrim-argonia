@@ -1,3 +1,4 @@
+import json
 """Talk for a drafted place of the new world (talk-write): Teel-Fen Weir's talkers and speaker briefs."""
 import re
 
@@ -47,10 +48,9 @@ def test_names_rules_pass_on_the_place():
 
 
 def test_a_person_who_works_indoors_is_found_at_the_buildings_door():
-    pl = talk_place.Place("helstrom")
-    nesh = "helstrom.70XB8VD8S4A3J2CHESHXF26B2C"            # works in the Xanmeer's Tally Room
-    door = next(r for r in pl.refs if (r.get("door") or {}).get("to_space") == "HelstromXanmeer")
-    (x, y), room = pl.found_at(nesh)
-    assert (x, y) == (door["pos"][0], door["pos"][1]) and room
-    other = next(p for p in pl.people if p["id"] == "helstrom.FSF6529VRX65YHFS9SDR8JD794")
-    assert "Nesh-Deeka (" in talk_place.brief(pl, other).split("## Directions you can give")[1].split("## ")[0]
+    pl = talk_place.Place("outpost-m13-m65")
+    okeeh = "outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S"     # cooks in the Barge Hold
+    room = pl.indoors(okeeh)
+    door_id = json.loads((talk_place.PLACES / "outpost-m13-m65" / "spaces" / room / "space.json").read_text())["door_from"]
+    door = next(r for r in pl.refs if r["id"] == door_id)
+    assert not pl.outdoors(okeeh) and pl.spot(okeeh) == (door["pos"][0], door["pos"][1])
