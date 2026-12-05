@@ -53,8 +53,10 @@ tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" 
   run() { env DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ${1:+DOTNET_GCHeapHardLimit=$1} ARGONIA_HEAVY_CODE="$(sha256sum "$bin/ArgoniaPlugin.dll" | cut -c1-16)" \
       ARGONIA_PHASES="${ARGONIA_PHASES:-$HOME/.argonia/state/seed-phases/$(basename "$3" .esp).jsonl}" \
       python3 -m tools.places.heavy_lock run --kind "$2 $(basename "$3" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "${@:2}" 2> >(tee "$err" >&2); }
-  local rc=0; run "${ARGONIA_SEED_HEAP:-0xA0000000}" "$@" || rc=$?
-  if [ "$rc" != 0 ] && grep -qE "OutOfMemory|Out of memory" "$err"; then
+  # questcheck's form checks peak at 4 GB in a burst (full proving ground) and outgrow the bound: they run unbounded
+  local bound="${ARGONIA_SEED_HEAP:-0xA0000000}"; case "$1" in questcheck|placecheck) bound="" ;; esac
+  local rc=0; run "$bound" "$@" || rc=$?
+  if [ "$rc" != 0 ] && [ -n "$bound" ] && grep -qE "OutOfMemory|Out of memory" "$err"; then
     echo "plugin.sh: $1 outgrew its heap bound (ARGONIA_SEED_HEAP): run again unbounded (measure it: ARGONIA_MEMLOG=gc)" >&2
     rc=0; run "" "$@" || rc=$?
   fi
