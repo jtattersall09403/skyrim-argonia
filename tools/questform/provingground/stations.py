@@ -261,6 +261,15 @@ STATIONS = [
             "own accord when they stand together awake, near their spot and in their hours; walk away and the scene "
             "ends; a day later they can talk again",
      "covers": ["start.actor_dialogue"]},
+    {"id": "pg34", "post": 37, "title": "A hearing heard the first time you come in",
+     "why": "an overheard scene in a room started as Understone Keep's court is: a quest hidden from the game's start, "
+            "a set-stage box just inside the hall's door sets the stage that plays the scene, the two people speak in "
+            "turn where they stand, and coming in again plays nothing",
+     "covers": ["trigger.arrive:marker@outside > result.play_scene"]},
+    {"id": "pg35", "post": 38, "title": "A chest and a mat given to you",
+     "why": "a line's stage makes the keeper's chest and the place's sleeping mat by post 38 the player's, as a quest "
+            "gives a room's chest and bed: taking from the chest is no theft, and sleeping on the mat is allowed",
+     "covers": ["result.give_ownership:container@outside", "result.give_ownership:thing@outside"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
      "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
@@ -1374,6 +1383,46 @@ def _pg33(st):
     f.step("stand by Keeper 36 and Fisher 36 and wait: they talk of their own accord, in turn", [f"stage {f.edid} >= 20"],
            [f"done {f.edid} 20"])
     f.step("walk well away while they talk: the scene ends and nobody stands frozen", [], [])
+    return [f]
+
+
+def _pg34(st):
+    f = Form(st); k = f.keeper(inside=True)
+    o = f.ref(f"person.{f.sid}.elder", "person", "template_person", PERSON, True, side="beside", name="Elder 37")
+    z = f.ref(f"zone.{f.sid}.door", "marker", "existing_base", ZONE_BASE, True, side="things")
+    sc = f"{f.sid}.hearing"
+    f.stage(0, "", shown=False)
+    f.stage(10, "", [{"do": "play_scene", "scene": sc}], shown=False)
+    f.stage(20, "", shown=False)
+    f.trigger("arrive", z, 0, 10)
+    for i, (who, text) in enumerate([(k, "Elder, a matter for you. Station 37: the keeper speaks first."),
+                                     (o, "Say it, then. The elder answers."),
+                                     (k, "It was heard as you came in. Station 37: the hearing plays once."),
+                                     (o, "Then it is settled. Station 37: the last line ends the scene.")]):
+        f.line(f"{f.sid}.hearing{i + 1}", who, None, text, 10, 10, [{"do": "set_stage", "stage": 20}] if i == 3 else [],
+               kind="scene")
+        f.form["lines"][-1]["scene"] = sc
+    f.step("walk into the hall at post 37: Keeper 37 and Elder 37 speak in turn where they stand", [f"stage {f.edid} >= 20"],
+           [f"done {f.edid} 20"])
+    f.step("walk out and in again: nothing plays a second time", [], [])
+    return [f]
+
+
+def _pg35(st):
+    f = Form(st); k = f.keeper()
+    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, dx=200, owner=k)
+    m = f.existing(f"thing.{f.sid}.mat", "thing", "ref:mat-38", False, owner=k)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 38 has a chest and a sleeping mat to give me.")
+    f.stage(20, "Keeper 38 gave me his chest and the sleeping mat by post 38.",
+            [{"do": "give_ownership", "ref": c}, {"do": "give_ownership", "ref": m}], ending="completed")
+    f.objective(10, "Ask Keeper 38 for the chest and the mat.", [10], [20], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.give", k, "Give me the chest and the mat.", "They are yours. Station 38.", 10, 10,
+           [{"do": "set_stage", "stage": 20}])
+    f.step("ask Keeper 38 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("ask for the chest and the mat", [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
+    f.step("open the chest: the prompt says Open, not Steal; lie down on the mat: it lets you rest", [], [])
     return [f]
 
 

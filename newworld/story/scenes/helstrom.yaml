@@ -791,3 +791,61 @@ scenes:
     - It is the assembly that worries me. When the naheesh quarrel, every household takes a side.
   - - helstrom.ETTKJD26YX7XDKFXRPAAG9Z1H6
     - Then twist your cords and keep out of it. I am going back to the reed beds.
+- id: hearing-first-entry
+  kind: hearing
+  space: HelstromXanmeer
+  near: ref:helstrom.XANSPEAKERSPOT
+  start: first_entry
+  enter: ref:helstrom.XANCOURIERMAT
+  cites: place_note:helstrom/present
+  lines:
+  - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
+    - Elder, the egg-tender's boy opened the eel trap at the Net Loft to watch them swim away. The net-maker lost two days of catching.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - Did he lose every eel, or only some of them?
+  - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
+    - Most of them. The boy does not deny it. He says they looked unhappy in the trap.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - Then he owes two days. He works them at the Net Loft, mending nets for the net-maker, and when the two days are done the Owing is gone.
+  - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
+    - And if he runs off to the water instead?
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - Then his mother brings him back, and he starts the two days again. Who is next?
+- id: hearing-morning
+  kind: hearing
+  space: HelstromXanmeer
+  near: ref:helstrom.XANSPEAKERSPOT
+  at: 10
+  cites: place_note:helstrom/present
+  lines:
+  - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
+    - Elder, the pilgrim host and the pilgrim guide were shouting at each other by the South Way again this morning.
+  - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+    - Is it about the price of a sleeping mat, as it was last time?
+  - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
+    - He says she steals the pilgrims he meets on the road. She says he charges them twice what a mat is worth.
+  - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+    - Each of them may ask what they like, and the pilgrims will choose. Nobody is cheated by a price they agreed to.
+  - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
+    - They will keep shouting until the pilgrims turn round and go home, Elder.
+  - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+    - Then send them both to me after the sitting. It is harder to shout at each other with me watching.
+- id: hearing-afternoon
+  kind: hearing
+  space: HelstromXanmeer
+  near: ref:helstrom.XANSPEAKERSPOT
+  at: 16
+  cites: place_note:helstrom/present
+  lines:
+  - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
+    - Elder, two porters came to blows at the landing over which of them reached a raft first.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - Was anybody hurt?
+  - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
+    - One has a split lip. A bundle of feathers went into the river while they fought over it.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - The one who struck first pays the trader for the feathers. Until the next raft comes in, the two of them carry together and share the pay.
+  - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
+    - Neither of them will like that.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - They do not have to like it. They only have to carry.

@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg35",
+  "editor_id": "ARG_PG_PG35",
+  "name": "Proving Ground 38: A chest and a mat given to you",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 38 has a chest and a sleeping mat to give me."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "give_ownership",
+     "ref": "thing.pg35.chest"
+    },
+    {
+     "do": "give_ownership",
+     "ref": "thing.pg35.mat"
+    }
+   ],
+   "journal": "Keeper 38 gave me his chest and the sleeping mat by post 38."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Ask Keeper 38 for the chest and the mat.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg35.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg35.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "name": "Keeper 38"
+  },
+  {
+   "id": "thing.pg35.chest",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "06B30E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "contents": [],
+   "owner": "person.pg35.keeper"
+  },
+  {
+   "id": "thing.pg35.mat",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "existing": "000000:ArgoniaNWPlaces.esp"
+   },
+   "owner": "person.pg35.keeper"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg35.begin",
+   "speaker": "person.pg35.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 38.",
+   "text": "Station 38: A chest and a mat given to you.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg35.give",
+   "speaker": "person.pg35.keeper",
+   "kind": "topic",
+   "prompt": "Give me the chest and the mat.",
+   "text": "They are yours. Station 38.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  }
+ ],
+ "triggers": [],
+ "must_live": []
+}

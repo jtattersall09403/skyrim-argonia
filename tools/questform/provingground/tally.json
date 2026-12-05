@@ -320,6 +320,16 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
+  "result.give_ownership:container@outside": {
+   "used_by": [
+    "MN05"
+   ]
+  },
+  "result.give_ownership:thing@outside": {
+   "used_by": [
+    "MN05"
+   ]
+  },
   "result.join_faction": {
    "used_by": [],
    "planned_by": [
@@ -556,6 +566,7 @@
   "result.unlock_door:door@outside": {
    "used_by": [
     "MN01",
+    "MN05",
     "MN18"
    ],
    "planned_by": [
@@ -906,6 +917,12 @@
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.arrive:marker@outside > result.play_scene": {
+   "used_by": [],
+   "planned_by": [
+    "newworld/story/scenes/*.yaml: a hearing heard the first time the player comes in (scenes.py, start: first_entry)"
    ]
   },
   "trigger.arrive:marker@outside > trigger.line:topic:person@inside": {

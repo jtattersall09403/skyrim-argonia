@@ -6,13 +6,24 @@ A place's scenes are data, kept as `newworld/story/scenes/<place id>.yaml`:
     place: jal-veesa
     scenes:
     - id: arrival                 # unique in the place
-      kind: arrival               # arrival (the moment at a way in) or town (a scene between two people at their work)
+      kind: arrival               # arrival (the moment at a way in), town (two people at their work outdoors) or
+                                  # hearing (a matter put to an elder inside a hall: `space`, and `at` or `start`)
       near: <a key of the place's formids.json: a placed ref the trigger box stands at>
       cites: place_note:jal-veesa/arrival      # the record row the scene says: the arrival, the conflict, a news note
       lines:                      # four to six, two speakers taking turns, each a person of the place's people source
       - [<person id>, <text>]
 
-Each scene is built as one quest form started as Skyrim starts its town scenes (Whiterun's market and house scenes:
+A hearing is spoken where its two speakers' routines put them in the room `space` (a space of the place's
+people.jsonl), and is started one of two ways. With `at: <hour>` it is a town scene of that room started in that one
+hour, as the Blue Palace's court scenes are (Skyrim.esm: DialogueSolitudePalaceScene5 to 10, Actor Dialogue quests
+gated on the time). With `start: first_entry` and `enter: <a key of the place's formids.json>` it is heard the first
+time the player comes in, as Understone Keep's court is (Skyrim.esm: DialogueMarkarthKeepIntroCourtScene, set to its
+stage 10 by the set-stage box MarkarthCourtSceneTrigger on the way in; the scene begins with that stage and its end
+ends the quest): the quest runs hidden from the game's start, an `arrive` box of the quest at `enter` sets stage 10,
+which plays the scene once, and the last line sets stage 20, after which nothing
+moves it again (an ending would show in the journal, and an overheard scene never does).
+
+Each other scene is built as one quest form started as Skyrim starts its town scenes (Whiterun's market and house scenes:
 Story Manager quests on the Actor Dialogue event): the engine offers the event when two of its people who are loaded,
 awake, idle and not in a scene stand together and are about to chat; the quest starts only when those two are the
 scene's speakers, both within `REACH` of the scene's spot, inside the hours both speakers' routines put them outdoors
@@ -52,7 +63,8 @@ PLACES_ESP = "ArgoniaNWPlaces.esp"
 SPOT_BASE = "00003B:Skyrim.esm"           # XMarker: the scene's spot
 REACH = 1024                              # units: how far from the spot, and from each other, the speakers may stand
 RESET_HOURS = 24                          # game hours before a scene may play again (Skyrim's town scenes: 24)
-CITE = re.compile(r"^(place_note:[\w-]+/(arrival|conflict|idea)|person_note:[\w.-]+/(news|relationships))$")
+CITE = re.compile(r"^(place_note:[\w-]+/(arrival|conflict|idea|present)|person_note:[\w.-]+/(news|relationships))$")
+ZONE_BASE = "033F50:Skyrim.esm"          # defaultSetStageTRIG: a first-entry hearing's box (the arrive trigger)
 MIN_LINES, MAX_LINES = 4, 6
 
 
@@ -79,8 +91,18 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
         if not sid or sid in seen:
             out.append(f"{where}: no id, or an id used twice")
         seen.add(sid)
-        if s.get("kind") not in ("arrival", "town"):
-            out.append(f"{where}: kind is arrival or town")
+        if s.get("kind") not in ("arrival", "town", "hearing"):
+            out.append(f"{where}: kind is arrival, town or hearing")
+        if s.get("kind") == "hearing":
+            if not s.get("space"):
+                out.append(f"{where}: a hearing names its room (space)")
+            first = s.get("start") == "first_entry"
+            if first == ("at" in s) or (not first and s.get("start") not in (None, "first_entry")):
+                out.append(f"{where}: a hearing has an hour (at) or start: first_entry, not both")
+            if "at" in s and not (isinstance(s["at"], int) and 0 <= s["at"] < 24):
+                out.append(f"{where}: at is a whole hour, 0 to 23")
+            if first and s.get("enter") not in ids:
+                out.append(f"{where}: enter {s.get('enter')!r} is no placed ref of the place (formids.json)")
         if s.get("near") not in ids:
             out.append(f"{where}: near {s.get('near')!r} is no placed ref of the place (formids.json)")
         if not CITE.match(s.get("cites") or ""):
@@ -106,11 +128,11 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
     return out
 
 
-def routine_hours(person: dict) -> set[int]:
-    """The hours a person's routine has them outdoors and awake."""
+def routine_hours(person: dict, space: str = "exterior") -> set[int]:
+    """The hours a person's routine has them awake in a space (outdoors unless another is named)."""
     out: set[int] = set()
     for r in person.get("routine") or []:
-        if r.get("kind") != "sleep" and (r.get("at") or {}).get("space") == "exterior":
+        if r.get("kind") != "sleep" and (r.get("at") or {}).get("space") == space:
             out |= {(r["start"] + i) % 24 for i in range(r["hours"])}
     return out
 
@@ -128,8 +150,11 @@ def shared_hours(doc: dict, s: dict, root: Path = REPO) -> set[int] | None:
     for pid in dict.fromkeys(ln[0] for ln in s["lines"]):
         if not (people.get(pid) or {}).get("routine"):
             return None
-        sets.append(routine_hours(people[pid]))
-    return set.intersection(*sets)
+        sets.append(routine_hours(people[pid], s.get("space") or "exterior"))
+    hours = set.intersection(*sets)
+    if "at" in s:
+        return hours & {s["at"]}
+    return hours
 
 
 def window(hours: set[int]) -> list[int] | None:
@@ -158,7 +183,9 @@ def never(doc: dict, root: Path = REPO) -> list[str]:
         if h is None:
             out.append(f"{doc['place']}/{s['id']}: a speaker has no routine (people.jsonl)")
         elif not h:
-            out.append(f"{doc['place']}/{s['id']}: its speakers' routines never have them both outdoors and awake")
+            where = f"in {s['space']}" if s.get("space") else "outdoors"
+            when = f" at {s['at']}" if "at" in s else ""
+            out.append(f"{doc['place']}/{s['id']}: its speakers' routines never have them both {where} and awake{when}")
     return out
 
 
@@ -180,13 +207,34 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
     refs.append({"id": spot, "kind": "marker", "enabled": True,
                  "placement": {"base": {"kind": "existing_base", "id": SPOT_BASE},
                                "anchor": {"near": key(s["near"]), "rule": "surface"}}})
+    first = s.get("start") == "first_entry"
+    played = 10 if first else 0
     lines = [{"id": f"{scene}.{i + 1}", "speaker": alias[pid], "kind": "scene", "prompt": None,
               "text": str(text).strip(), "written": True, "conditions": [],
               "results": [{"do": "set_stage", "stage": 20}] if i == len(s["lines"]) - 1 else [],
-              "first_stage": 0, "last_stage": 0, "answers": [], "scene": scene}
+              "first_stage": played, "last_stage": played, "answers": [], "scene": scene}
              for i, (pid, text) in enumerate(s["lines"])]
+    edid = f"ARG_SC_{slug(place)}_{slug(sid)}"[:60]
+    if first:
+        # heard once, the first time the player comes in (Understone Keep's court): hidden from the game's start, the
+        # box at `enter` sets 10, which plays the scene; its last line completes the quest
+        box = f"zone.scene.{place}.{sid}"
+        refs = [r for r in refs if r["id"] != spot]
+        refs.append({"id": box, "kind": "marker", "enabled": True,
+                     "placement": {"base": {"kind": "existing_base", "id": ZONE_BASE},
+                                   "anchor": {"near": key(s["enter"]), "rule": "surface"}}})
+        return {"version": 1,
+                "quest": {"id": qid, "editor_id": edid, "name": f"{place} {sid}", "kind": "minor",
+                          "start": {"by": "game", "stage": 0}},
+                "stages": [{"number": 0, "shown": False, "ending": "none", "results": [], "journal": None},
+                           {"number": 10, "shown": False, "ending": "none",
+                            "results": [{"do": "play_scene", "scene": scene}], "journal": None},
+                           {"number": 20, "shown": False, "ending": "none", "results": [], "journal": None}],
+                "objectives": [], "refs": refs, "lines": lines,
+                "triggers": [{"id": f"arrive.{box}.0-10", "kind": "arrive", "ref": box, "prerequisite": 0, "sets": 10}],
+                "must_live": []}
     return {"version": 1,
-            "quest": {"id": qid, "editor_id": f"ARG_SC_{slug(place)}_{slug(sid)}"[:60],
+            "quest": {"id": qid, "editor_id": edid,
                       "name": f"{place} {sid}", "kind": "minor",
                       "start": {"by": "actor_dialogue", "stage": 0, "speakers": [alias[p] for p in speakers],
                                 "spot": spot, "reach": REACH, "hours": window(shared_hours(doc, s, root) or set()),
@@ -255,7 +303,8 @@ def main(argv: list[str]) -> int:
     if cmd == "count":
         for p in pl:
             ss = load(p)["scenes"]
-            print(f"{p}: {sum(s['kind'] == 'arrival' for s in ss)} arrival, {sum(s['kind'] == 'town' for s in ss)} town")
+            print(f"{p}: {sum(s['kind'] == 'arrival' for s in ss)} arrival, {sum(s['kind'] == 'town' for s in ss)} town, "
+                  f"{sum(s['kind'] == 'hearing' for s in ss)} hearing")
         return 0
     bad = 0
     for p in pl:

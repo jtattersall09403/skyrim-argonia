@@ -105,3 +105,41 @@ BUILT = Path(__file__).resolve().parents[2] / "out/ArgoniaScenes.esp"
 def test_no_built_town_scene_can_hold_its_speakers():
     """Every built scene's phases end when their line is said, as Skyrim.esm's town chat scenes do."""
     assert scenes.held(BUILT) == []
+
+
+def _hall(tmp_path, **start):
+    root, doc = _root(tmp_path, GOOD)
+    hall = {"kind": "work", "at": {"space": "hall"}}
+    rows = {"p.a": [{"start": 9, "hours": 8, **hall}], "p.b": [{"start": 10, "hours": 2, **hall}]}
+    (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
+                                                                 for k, v in rows.items()))
+    doc["scenes"].append({"id": "hearing", "kind": "hearing", "space": "hall", "near": "ref:p.post",
+                          "cites": "place_note:p/present", "lines": GOOD, **start})
+    return root, doc
+
+
+def test_a_timed_hearing_is_a_town_scene_of_its_room_in_its_hour(tmp_path):
+    root, doc = _hall(tmp_path, at=10)
+    assert scenes.faults(doc, root) == []
+    form = scenes.form_of(doc, doc["scenes"][1], root)
+    assert rules.check(form) == []
+    assert form["quest"]["start"]["by"] == "actor_dialogue" and form["quest"]["start"]["hours"] == [10, 11]
+    doc["scenes"][1]["at"] = 14                  # p.b has left the hall by then
+    assert scenes.never(doc, root)[-1:] == ["p/hearing: its speakers' routines never have them both in hall and awake at 14"]
+
+
+def test_a_first_entry_hearing_is_played_once_by_a_box_at_the_way_in(tmp_path):
+    root, doc = _hall(tmp_path, start="first_entry", enter="ref:p.post")
+    assert scenes.faults(doc, root) == []
+    form = scenes.form_of(doc, doc["scenes"][1], root)
+    assert rules.check(form) == []
+    assert form["quest"]["start"] == {"by": "game", "stage": 0}
+    box = next(r for r in form["refs"] if r["kind"] == "marker")
+    assert box["placement"]["base"]["id"] == scenes.ZONE_BASE
+    assert form["triggers"] == [{"id": f"arrive.{box['id']}.0-10", "kind": "arrive", "ref": box["id"],
+                                 "prerequisite": 0, "sets": 10}]
+    assert form["stages"][1]["results"] == [{"do": "play_scene", "scene": form["lines"][0]["scene"]}]
+    assert all(ln["first_stage"] == 10 for ln in form["lines"])
+    assert not any(s["shown"] or s["ending"] != "none" for s in form["stages"])
+    doc["scenes"][1]["at"] = 10
+    assert any("not both" in f for f in scenes.faults(doc, root))

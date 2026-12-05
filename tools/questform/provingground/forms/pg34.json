@@ -1,0 +1,165 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg34",
+  "editor_id": "ARG_PG_PG34",
+  "name": "Proving Ground 37: A hearing heard the first time you come in",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": false,
+   "ending": "none",
+   "results": [
+    {
+     "do": "play_scene",
+     "scene": "pg34.hearing"
+    }
+   ],
+   "journal": null
+  },
+  {
+   "number": 20,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  }
+ ],
+ "objectives": [],
+ "refs": [
+  {
+   "id": "person.pg34.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "name": "Keeper 37"
+  },
+  {
+   "id": "person.pg34.elder",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "name": "Elder 37"
+  },
+  {
+   "id": "zone.pg34.door",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "033F50:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg34.hearing1",
+   "speaker": "person.pg34.keeper",
+   "kind": "scene",
+   "prompt": null,
+   "text": "Elder, a matter for you. Station 37: the keeper speaks first.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [],
+   "scene": "pg34.hearing"
+  },
+  {
+   "id": "pg34.hearing2",
+   "speaker": "person.pg34.elder",
+   "kind": "scene",
+   "prompt": null,
+   "text": "Say it, then. The elder answers.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [],
+   "scene": "pg34.hearing"
+  },
+  {
+   "id": "pg34.hearing3",
+   "speaker": "person.pg34.keeper",
+   "kind": "scene",
+   "prompt": null,
+   "text": "It was heard as you came in. Station 37: the hearing plays once.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [],
+   "scene": "pg34.hearing"
+  },
+  {
+   "id": "pg34.hearing4",
+   "speaker": "person.pg34.elder",
+   "kind": "scene",
+   "prompt": null,
+   "text": "Then it is settled. Station 37: the last line ends the scene.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [],
+   "scene": "pg34.hearing"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "arrive.zone.pg34.door.0-10",
+   "kind": "arrive",
+   "ref": "zone.pg34.door",
+   "prerequisite": 0,
+   "sets": 10
+  }
+ ],
+ "must_live": []
+}

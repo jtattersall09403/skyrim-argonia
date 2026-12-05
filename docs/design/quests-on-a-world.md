@@ -159,7 +159,9 @@ meet near the scene's spot, awake, in no other scene and in the hours both their
 (`start: {by: actor_dialogue}`, blocks.md "A town scene"); the two-person scene (`scene` lines, `play_scene`) of the
 place's own people is read as subtitles, ends when its last line is said (each line a phase that ends when it is said), and can play again a day later. A
 scene whose speakers' routines never have them both outdoors and awake at one hour is named by `scenes check` and
-not built: its pair or its people's routines change.
+not built: its pair or its people's routines change. A hall's hearings are scenes of the same data (kind `hearing`,
+blocks.md "A hearing in a hall"): one at an hour is a town scene of that room in that hour, and one heard on the
+player's first coming in is played once by an `arrive` box at the room's way in.
 
 ## 7. Write the quest dialogue
 

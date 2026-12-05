@@ -126,6 +126,13 @@ work spot; the arrival pair is given a stop at the spot for the hours the `arriv
 placed by eye.
 The lines are written by dialogue-writers from a brief of the pair, their notes and the cited row.
 
+A seat of power is seen deciding, so a hall where elders sit has **hearings** (kind `hearing`, its room as `space`):
+someone of the city puts a small matter to an elder and the elder answers, four to six lines, an ordinary quarrel of
+the city that is never a quest and never settled for good. A hearing is heard daily at an hour (`at`) and, in a hall
+the player meets early, once on the player's first coming in (`start: first_entry`, `enter` a ref at the room's way
+in), both by blocks.md "A hearing in a hall". Its two speakers are people whose routines put them in the room at that
+hour, within reach of its spot (the speaker's mat); it cites the place's `present` note.
+
 ## Planned, with costs (not started: each needs a new block)
 
 1. **Work for coin** at a place's trade: a generic favour block (a station, an hour, a pay), as Skyrim's

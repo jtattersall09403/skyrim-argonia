@@ -29,7 +29,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
 1. **Directions are told the Morrowind way.** Each direction names a way, a compass point, a landmark the place
    really holds and a word for how far (`talk_route.BANDS`: "just" under 60 m, "a short way" under 200 m, "a fair
    way" under 600 m, "a long walk" under 2 km, "far" beyond), never a count. The brief gives them; the writer
-   retells them in the person's voice and never adds a landmark.
+   retells them in the person's voice and never adds a landmark. A person who works indoors is found at their
+   building's outer door, and the brief names the building; one who works in the same building as the speaker is
+   "with you" there.
 2. **Address follows standing.** Topic replies are said to a stranger: neutral or cool by temperament. Two
    greetings a person, `talk.greet-stranger` and `talk.greet-friend` (gated on GetRelationshipRank with the player,
    < 1 and >= 1, Skyrim's Hello way). At most two warm address terms in all of a person's lines, none to a stranger.

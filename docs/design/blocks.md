@@ -212,6 +212,18 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   only a phase without them ends when its line is said and the scene holds no one past its lines' time; `scenes held
   <plugin>` names any built scene that breaks this. The reader reads the start
   back from the event aliases and the node, and the start stage's `play_scene` from the scene's flags.
+- **A hearing in a hall** (a place's scene of kind `hearing`; stations 36 and 37). A matter put to an elder,
+  spoken where the two speakers' routines put them in one room. Heard daily at an hour (`at`), it is a town scene of
+  that room started in that hour, as the Blue Palace's court scenes are (Skyrim.esm `DialogueSolitudePalaceScene5` to
+  `10`: Actor Dialogue quests gated on the time; station 36). Heard the first time the player comes in
+  (`start: first_entry`), it is Understone Keep's court (Skyrim.esm `DialogueMarkarthKeepIntroCourtScene`: not running
+  until its set-stage box `MarkarthCourtSceneTrigger` on the way in sets stage 10, its scene begins with that stage, five
+  phases with no conditions, and the scene's end ends it): ours runs hidden from the game's start, an `arrive` box of
+  the quest at the room's way in sets stage 10, whose `play_scene` plays the scene once, and its last line sets stage
+  20, where the quest rests (station 37).
+- **A chest and a bed given** (`give_ownership`; station 38). The ref's owner set to the player
+  (`SetActorOwner` of the player's base), as a quest gives a room's chest and bed: taking from it is no theft, and
+  the bed may be slept in.
 - **An arrival** (`placeEntered`, `arrive` trigger; station 23). A trigger box of the quest at the place: a ref of
   the form on `defaultSetStageTRIG` (033F50, the base of 288 of Skyrim.esm's 330 set-stage boxes), a box primitive
   1,200 by 1,200 by 900 units, and vanilla's `defaultSetStageTrigScript` on the box with `myQuest`, `stage` and
