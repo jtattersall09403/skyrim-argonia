@@ -49,7 +49,3 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   warden's CrossedArmsIdleMarker LOOK107PLACE (-85450, 174600); the game draws nothing there.
 - Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
   a ramp, not a flight, where a walk's end stands 70 over the ground (no Murkmire flight that short walks).
-- #118 bench 2026-12-04 (stills 1251-1417, plugin 0d041495): 12 doors in walls or frames from 2-3 angles (item 22,
-  no cure); both stall signs on their poles (25); elders' banner raised 35, tail 52 over the floor (4); no animal
-  within 80 m of the arrival, Spike-Oxen 400 m north (8); night guard's torch with its heat card hidden: no plane
-  from four sides at 22 and 02 (20; the A/B's coc crashed the game, so no before still).
