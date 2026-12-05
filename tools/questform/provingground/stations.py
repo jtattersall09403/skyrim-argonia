@@ -1607,9 +1607,13 @@ def faults() -> list[str]:
     NEEDS.clear()
     for st in STATIONS:
         build(st)
-    out += [f"stations: {n} (the place agent seats it by hand)" for n in sorted(set(NEEDS))]
     seeding = bool(__import__("os").environ.get("PG_SEEDING"))     # pg-test, which assigns the missing ids
-    return out + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults() + spot_faults()
+    needs = [f"stations: {n} (the place agent seats it by hand)" for n in sorted(set(NEEDS))]
+    if seeding:    # pg-test builds every placed station; one still waiting for its spots is left out, never blocks
+        for n in needs:
+            print(n.replace("stations: ", "stations: waits: ", 1), file=sys.stderr)
+        needs = []
+    return out + needs + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults() + spot_faults()
 
 
 def _draft_spots() -> None:
@@ -1639,6 +1643,26 @@ def _draft_spots() -> None:
 
 
 GREEN = tl.REPO / "out" / "pg-test-green.json"   # each form's hash at its last green pg-test (this machine only)
+# every green stations plugin, kept outside any worktree (a landing removes the worktree and its out/), keyed by its
+# inputs; latest.json names the last one and the stations it holds (infra/gpu-box/proof_plugin.sh lays it)
+KEPT = Path(__import__("os").environ.get("ARGONIA_PROOF_KEPT", Path.home() / ".argonia/state/proof"))
+
+
+def keep(esp: Path, forms: Path) -> Path:
+    """A green stations plugin copied to KEPT as <key>.esp, the key the hash of the plugin and the forms it was
+    built from, and named in latest.json with those forms' stations."""
+    import hashlib
+    import shutil
+    h = hashlib.sha256(esp.read_bytes())
+    built = sorted(forms.glob("*.json"))
+    for f in built:
+        h.update(f.name.encode() + f.read_bytes())
+    KEPT.mkdir(parents=True, exist_ok=True)
+    to = KEPT / f"ArgoniaProvingGround-{h.hexdigest()[:12]}.esp"
+    shutil.copyfile(esp, to)
+    (KEPT / "latest.json").write_text(json.dumps({"esp": str(to), "forms": [f.stem for f in built],
+                                                  "tree": str(tl.REPO)}, indent=1) + "\n")
+    return to
 
 
 def _hash(f: Path) -> str:
@@ -1681,6 +1705,9 @@ def main(argv=None) -> int:
         done = json.loads(GREEN.read_text()) if GREEN.exists() else {}
         done.update({f.name: _hash(f) for f in sorted(Path(a.out).glob("*.json"))})
         GREEN.write_text(json.dumps(done, indent=1, sort_keys=True) + "\n")
+        esp = tl.REPO / "out" / "ArgoniaProvingGround.esp"
+        if esp.exists():
+            print(f"stations: the green plugin kept as {keep(esp, Path(a.out))}")
         return 0
     if a.cmd == "ready":     # the forms whose every thing has its spot (the hall's wait on the place's draft)
         out = Path(a.out); out.mkdir(parents=True, exist_ok=True)

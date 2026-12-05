@@ -54,3 +54,36 @@ def test_walk_ready_stages_and_lays_the_proof_only_when_asked():
     p = (GPU / "proof_plugin.sh").read_text()
     assert "ours\\derived-proof" in p and "ours/proof/ArgoniaProvingGround.esp" in p
     assert "SKSE_TARGET=ArgoniaRecorder" in p
+
+
+def test_a_green_stations_plugin_is_kept_outside_the_tree(tmp_path, monkeypatch):
+    from tools.questform.provingground import stations
+    monkeypatch.setattr(stations, "KEPT", tmp_path / "kept")
+    esp = tmp_path / "ArgoniaProvingGround.esp"
+    esp.write_bytes(b"TES4 stations")
+    forms = tmp_path / "forms"
+    forms.mkdir()
+    (forms / "pg01.json").write_text("{}")
+    to = stations.keep(esp, forms)
+    assert to.parent == tmp_path / "kept" and to.read_bytes() == b"TES4 stations"
+    latest = json.loads((tmp_path / "kept/latest.json").read_text())
+    assert latest["esp"] == str(to) and latest["forms"] == ["pg01"]
+    assert "latest.json" in (GPU / "proof_plugin.sh").read_text()
+
+
+def test_a_station_waiting_for_its_spots_never_blocks_the_build(monkeypatch, capsys):
+    from tools.questform.provingground import stations
+    monkeypatch.setenv("PG_SEEDING", "1")
+    for name in ("site_faults", "base_faults", "existing_faults", "spot_faults"):
+        monkeypatch.setattr(stations, name, lambda: [])
+    real = stations.build
+
+    def build(st):
+        if st["id"] == "pg01":
+            stations.NEEDS.append("post 99 has no `at` spot in posts.json")
+        return real(st)
+    monkeypatch.setattr(stations, "build", build)
+    assert not [f for f in stations.faults() if "post 99" in f]
+    assert "waits: post 99" in capsys.readouterr().err
+    monkeypatch.delenv("PG_SEEDING")
+    assert [f for f in stations.faults() if "post 99" in f]

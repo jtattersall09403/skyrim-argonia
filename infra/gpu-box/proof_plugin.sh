@@ -9,9 +9,12 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd)
 run="${HAND_RUN:-$here/run.sh}"
-esp="${PROOF_ESP:-$repo/out/ArgoniaProvingGround.esp}"
+# the last green stations plugin (plugin.sh pg-test keeps each under ~/.argonia/state/proof, outside any worktree)
+kept="${ARGONIA_PROOF_KEPT:-$HOME/.argonia/state/proof}"
+esp="${PROOF_ESP:-$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["esp"])' "$kept/latest.json" 2>/dev/null || echo "$repo/out/ArgoniaProvingGround.esp")}"
 exp="$repo/tools/questform/provingground/expect"
 [ -f "$esp" ] || { echo "proof plugin: $esp is missing: bash tools/ArgoniaPlugin/plugin.sh pg-test" >&2; exit 1; }
+echo "proof plugin: stations plugin $esp ($(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(len(d["forms"]), "forms")' "$kept/latest.json" 2>/dev/null || echo "no kept list"))"
 to='C:\argonia\ours\derived-proof'
 want="$(cd "$repo" && git rev-parse HEAD:skse/ArgoniaRecorder)+esp:$(sha256sum "$esp" | cut -c1-12)+expect:$(cat "$exp"/*.txt | sha256sum | cut -c1-12)"
 have=$("$run" ps "Get-Content $to\\stamp -EA SilentlyContinue" 2>/dev/null | tr -d '\r\n ' || true)
