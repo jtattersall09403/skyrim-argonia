@@ -190,6 +190,34 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "result.speaker_hostile": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.switch_on:creature@outside": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.switch_on:person@outside": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.switch_on:person@outside + trigger.line:speaks_first:person@outside": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
   "result.take_gold": {
    "hash": "932b90e723644b3f",
    "station": "pg01",
@@ -204,6 +232,20 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "result.teach_spell:load_order_spell": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.teach_spell:load_order_spell + trigger.death:person@outside": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
   "start.line": {
    "hash": "932b90e723644b3f",
    "station": "pg01",
@@ -215,6 +257,34 @@
    "hash": "932b90e723644b3f",
    "station": "pg01",
    "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.death:creature@outside": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.death:person@outside": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.death:person@outside > trigger.take:thing@outside": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.line:answer:person@outside > trigger.death:person@outside": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
@@ -250,6 +320,13 @@
    "hash": "932b90e723644b3f",
    "station": "pg01",
    "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.line:topic:person@outside > trigger.death:person@outside": {
+   "hash": "3d264251c7f04d36",
+   "station": "pg08",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
