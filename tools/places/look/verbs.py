@@ -18,7 +18,8 @@ from tools.places.look.scene import LOOK_OUT
 
 VIEWS = ("at", "orbit", "walk", "section", "overview", "along", "strip")
 PACE = 160.0   # a walk in a room ends this far short of its end, so its last frame shows where it arrived
-HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "flush", "op", "land", "paint")
+HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "flush", "op", "land", "paint",
+         "seatdoor")
 
 
 def _opts(args: list[str], flags: dict) -> tuple[list[str], dict]:
@@ -147,6 +148,8 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
         return playwalk.run(d, place, sess["strokes"], args, space)
     if verb == "stand":
         return stand(d.scene(place, sess["strokes"], space), args, space != "exterior")
+    if verb == "doorfit":
+        return doorfit_read(d.scene(place, sess["strokes"], space), args)
     if verb == "measure":
         from tools.places.look import measure
         return measure.run(d.scene(place, sess["strokes"], space), place)
@@ -1609,6 +1612,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         return _steps(sc, pos, o, sess)
     if verb == "place":
         return _place(sc, pos, o, sess)
+    if verb == "seatdoor":
+        return seatdoor_ops(sc, pos, o)
     if verb == "op":
         return _raw_ops(pos)
     if verb == "land":
@@ -1799,8 +1804,70 @@ def next_n(sc, sess, suffix: str) -> int:
 SURFACE_KINDS = {"marker", "furniture", "idle", "sound"}   # `place --above` seats these on a deck over the ground
 
 
+def _door_rows(sc) -> list[dict]:
+    return [r for r in (sc.refs.values() if isinstance(sc.refs, dict) else sc.refs) if not r.get("removed")]
+
+
+def doorfit_read(sc, args: list[str]) -> dict:
+    """`doorfit [door id ...]`: each outside load door (all of them when none is named) against its building and a
+    person: sill, head, width, height, wall-plane offset, frame proudness, opening, eave, headroom, the person-relative
+    numbers, the scales against the sources', and pass or fail by the draft check's limits (draft/doorfit.py)."""
+    from tools.places.draft import doorfit, scales
+    rows = _door_rows(sc)
+    doors = doorfit.load_doors(rows)
+    if args:
+        doors = [r for r in doors if r["id"] in args or any(r["id"].endswith(a) for a in args)]
+    if not doors:
+        raise ValueError("doorfit [door id ...]: no outside load door by that id")
+    out = []
+    by_id = {r["id"]: r for r in rows}
+    for d in doors:
+        m = doorfit.measure(d, rows, sc.bases, sc.ground)
+        if m is None:
+            out.append({"door": d["id"], "unread": True})
+            continue
+        pose = m.pop("_pose")
+        sc_f = scales.faults([by_id[i] for i in (d["id"], pose["frame"], pose["building"]) if i in by_id])
+        f = doorfit.findings(m)
+        out.append(m | {"scales": sc_f, "findings": f, "pass": not f and not sc_f,
+                        "seat_move": doorfit.seat_shift(dict(m, _pose=pose))})
+    return {"doors": out, "limits": doorfit.limits()}
+
+
+def seatdoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
+    """`seatdoor <door id> --why "<why>"`: the door and its frame moved together so the door's foot is on the floor
+    it is entered from, its plane on its building's wall face and its middle on the opening's middle, read from the
+    meshes (draft/doorfit.py). It never scales: a door too big for its house is a house off its source's scale
+    (`doorfit` names it) or a smaller door."""
+    from tools.places.draft import doorfit
+    why = str(o.get("why") or "").strip()
+    if not pos or not why:
+        raise ValueError('seatdoor <door id> --why "<why>"')
+    rows = _door_rows(sc)
+    d = next((r for r in doorfit.load_doors(rows) if r["id"] == pos[0] or r["id"].endswith(pos[0])), None)
+    if d is None:
+        raise ValueError(f"{pos[0]} is no outside load door")
+    m = doorfit.measure(d, rows, sc.bases, sc.ground)
+    mv = doorfit.seat_shift(m) if m else None
+    if mv is None:
+        raise ValueError(f"{d['id']}: no building found beside the door to seat it in")
+    ids = [d["id"]] + ([m["_pose"]["frame"]] if m["_pose"]["frame"] else [])
+    by_id = {r["id"]: r for r in rows}
+    return [_move_op(by_id[i], _shift(by_id[i], *mv, moved=set(ids))) for i in ids]
+
+
+def _source_scale(base: str) -> float:
+    """The scale the sources place a base at when they all agree (a house the source stands at 1.3 is placed at 1.3,
+    so its door and frame at the source's offsets fit it); 1 otherwise."""
+    from tools.places.draft import scales
+    try:
+        return scales.source_scale(base) or 1.0
+    except OSError:
+        return 1.0
+
+
 def _place(sc, pos, o, sess) -> list[dict]:
-    """`place <base> <x,y[,z]> [--rot deg] [--scale s] [--above dz [--on surface|ground]] [--kind k] [--within id] --why "<why>"`: one piece of
+    """`place <base> <x,y[,z]> [--rot deg] [--scale s (default: the sources' own scale for the base)] [--above dz [--on surface|ground]] [--kind k] [--within id] --why "<why>"`: one piece of
     any base, by hand, as one ref.add: at z as given (seat free), or `--above dz` over the ground there (seat above); a marker or furniture `--above` sits on the walked surface of a deck or platform over the ground there (seat on it, `--on ground` for the terrain). Its
     kind is the base's own (the catalogue's, as the source's rows of that base have it: an effect is `other`, a basket of
     fish `clutter`), `--kind` over it; `--within` names what it rests in (an egg in its nest or a sap pool, a basket on a
@@ -1844,7 +1911,7 @@ def _place(sc, pos, o, sess) -> list[dict]:
     next_n(sc, sess, "PLACE")
     row = {"id": f"{sc.place_id}.LOOK{sess['n']:03d}PLACE", "base": pos[0], "kind": o.get("kind") or own or "static",
            "pos": [round(xyz[0], 2), round(xyz[1], 2), round(z, 2)],
-           "rot": [0.0, 0.0, round(math.radians(float(o.get("rot") or 0.0)), 5)], "scale": float(o.get("scale") or 1), "layer": "place",
+           "rot": [0.0, 0.0, round(math.radians(float(o.get("rot") or 0.0)), 5)], "scale": float(o.get("scale") or _source_scale(pos[0])), "layer": "place",
            "flags": [], "seat": seat, "why": why, "tier": "AGENT_INVENTED"}
     if o.get("radius") is not None:   # a sound marker heard to this many units (the ref's radius), over its base's own
         row["radius"] = float(o["radius"])

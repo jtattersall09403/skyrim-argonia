@@ -471,6 +471,12 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     # 14c. each street's edges dressed and each door's apron dressed as Skyrim's are (tools/places/draft/edges.py)
     from tools.places.draft import edges
     bad += edges.ratchet(edges.faults(refs, paths, world, cleared), pdir)
+    # 14d. each outside load door fits its building and a person, read from the meshes (tools/places/draft/doorfit.py)
+    from tools.places.draft import doorfit
+    bad += doorfit.ratchet(doorfit.faults(refs, bases, grd.ground), pdir)
+    # 14e. every piece at its source's scale; a building added by hand at the sources' (tools/places/draft/scales.py)
+    from tools.places.draft import scales
+    bad += scales.ratchet(scales.place_faults(place_id, places, bundles), pdir)
 
     # 15. every fire as the camp fire recipe lays it: a hearth under its flame, never on bare planks nor in the air,
     # its pot and spit over it (tools/places/draft/fires.py); every banner hung clear of its post (signhang.faults)

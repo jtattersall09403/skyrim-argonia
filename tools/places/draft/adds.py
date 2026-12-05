@@ -1,7 +1,7 @@
 """Things the agent adds to a place by hand: place.json `draft.add`, one row per thing.
 
 A row: {base, pos: [x, y] outside | [x, y, z] in a room, space? (a room's space id; default the exterior), rot_z?,
-scale?, kind?, dz?, on?, walk?, stop?, lock?, name?, need?, map_marker?, room?, pair?, arrival?, why, tier?}. Outside
+scale? (default: the sources' own scale for the base, when they agree), kind?, dz?, on?, walk?, stop?, lock?, name?, need?, map_marker?, room?, pair?, arrival?, why, tier?}. Outside
 the thing is seated on the ground (its true footprint, `dz` over the lowest ground under it), or with `on` (a placed
 row's id, an added row's minted id included) `dz` over that row's origin, carried with it (moss on a fence, a door on
 its building); in a room it stands where `pos` puts it (a room's floor is the source's, so its height is measured off
@@ -37,6 +37,15 @@ from tools.places.edits import expand
 FIELDS = ("name", "need", "tier", "lock")
 
 
+
+
+def _source_scale(base: str) -> float:
+    """A row naming no scale stands at the scale the sources place its base at when they all agree, else 1."""
+    from tools.places.draft import scales
+    try:
+        return scales.source_scale(base) or 1.0
+    except OSError:
+        return 1.0
 
 def away(door_pos, landing, fallback: float) -> float:
     """The heading of one who steps out of a door onto its landing: from the door toward the landing, so the player
@@ -132,7 +141,7 @@ def rows(place_id: str, dec: dict, bases: dict) -> list[tuple[str, dict]]:
                 seat["carrier"] = a["within"]
         row = {"id": ident(place_id, a, k), "base": a["base"], "kind": a.get("kind", "furniture"),
                "pos": [float(a["pos"][0]), float(a["pos"][1]), z], "rot": [0.0, 0.0, float(a.get("rot_z", 0.0))],
-               "scale": float(a.get("scale", 1.0)), "layer": "place", "flags": list(a.get("flags") or []),
+               "scale": float(a["scale"]) if a.get("scale") is not None else _source_scale(a["base"]), "layer": "place", "flags": list(a.get("flags") or []),
                "src": None, "seat": seat, "why": a.get("why", "")}
         row.update({f: a[f] for f in FIELDS if a.get(f) is not None})
         if a.get("map_marker"):

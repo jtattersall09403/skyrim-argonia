@@ -153,6 +153,20 @@ A room fits the building it is behind, judged early, once its shell is chosen an
   turn from the door, measured in the source (`look --source <source> measure`); a mud-hut door without its frame
   stands proud of the wall with its back showing as a dark strip. Judge it along the wall from both sides and
   square on.
+- **Each outer door fits its house and a person.** The door and its frame stand below the eave and inside the
+  house's own doorway, the frame's posts no prouder of the wall than the source sets them, the leaf on the wall's
+  plane, its sill level with the floor or porch it is entered from, and a person (128 units tall, 48 across) walks
+  in under every lintel, porch roof and eave on the way. A house carried or added at a scale other than its
+  source's leaves its door, set at the source's offsets, too big, too high and off its wall: every piece stands at
+  its source's scale (a hand-placed building at the scale the sources place its base at, which `place` and
+  `draft add` give when no scale is named). `look <place> doorfit [<door>]` reads each door against its building
+  and a person from the meshes (sill, head against eave and lintel, opening, wall plane, frame proudness,
+  headroom, the scales against the sources'), with pass or fail by the draft check's limits; `look <place>
+  seatdoor <door> --why "<why>"` moves the door and its frame together onto the floor, the wall face and the
+  opening's middle; a door too big for its house is cured at the house's scale or by a smaller door, never by
+  scaling the door. Then judge it from the street, square on and at 45 degrees, the door against the eave and the
+  wall beside it: a door that reaches the eave, a frame wider than the wall is thick or a leaf standing off the
+  wall reads at once.
 - **Nothing of outside shows.** No piece of the exterior, the void or another cell shows from inside: through a gap
   beside a door, between wall planks, past a cut edge. Each such gap is closed with the shell's own piece.
 
