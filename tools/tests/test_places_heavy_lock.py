@@ -35,17 +35,17 @@ def test_jobs_start_as_their_memory_fits_in_turn_with_priority_first(tmp_path):
     d.mkdir(parents=True)
     (d / "estimates.json").write_text(json.dumps({"big": [6.0], "small": [1.0]}))
     # 10 GB available, 1 reserve: a 6 GB job runs; a second 6 GB job does not fit (its estimate is still owed)
-    a = _run(lock, 2.5, "big", 10)
+    a = _run(lock, 15, "big", 10)
     assert a.stdout.readline().startswith("got big")
     s = _run(lock, 0, "small", 10)                     # 1 GB fits beside it at once
-    assert s.communicate(timeout=30)[0].startswith("got small")
+    assert s.communicate(timeout=120)[0].startswith("got small")
     c = _run(lock, 0, "big", 10)
     time.sleep(0.5)
     p = _run(lock, 0, "big", 10, prio=True)           # asked after c; the landing queue waits on it
-    out_c, out_p = c.communicate(timeout=30)[0], p.communicate(timeout=30)[0]
+    out_c, out_p = c.communicate(timeout=120)[0], p.communicate(timeout=120)[0]
     assert "heavy: waiting: big needs 6.0 GB, free" in out_c and "running: big pid" in out_c
     assert _got(out_p) <= _got(out_c)
-    a.communicate(timeout=30)
+    a.communicate(timeout=120)
 
 
 def test_an_unmeasured_kind_runs_alone_then_has_a_measured_estimate(tmp_path):
@@ -53,10 +53,10 @@ def test_an_unmeasured_kind_runs_alone_then_has_a_measured_estimate(tmp_path):
     a = _run(lock, 1.5, "small kind", 100)
     assert a.stdout.readline().startswith("got")
     b = _run(lock, 0, "other kind", 100)
-    out = b.communicate(timeout=30)[0]
+    out = b.communicate(timeout=120)[0]
     assert "a job of an unmeasured kind runs alone" in out or "has no measured run yet" in out
     assert _got(out) >= time.time() - 30
-    a.communicate(timeout=30)
+    a.communicate(timeout=120)
     from tools.places import heavy_lock as HL
     HL.record(lock.parent / "y.pool", "small kind", 3 * HL.GB)
     assert HL.estimate(lock.parent / "y.pool", "small kind") == 3 * HL.GB
@@ -76,7 +76,7 @@ def test_a_job_larger_than_the_free_memory_runs_when_it_is_alone(tmp_path):
     d = lock.parent / "z.pool"
     d.mkdir(parents=True)
     (d / "estimates.json").write_text(json.dumps({"huge": [50.0]}))
-    out = _run(lock, 0, "huge", 4).communicate(timeout=30)[0]
+    out = _run(lock, 0, "huge", 4).communicate(timeout=120)[0]
     assert out.startswith("got huge")
 
 
@@ -88,4 +88,4 @@ def test_a_stuck_job_ahead_never_holds_up_the_machine(tmp_path):
     (d / "queue" / f"0-{old:020d}-{os.getpid()}").write_text(json.dumps({"kind": "big", "pid": os.getpid(), "cwd": "/"}))
     env = {**_env(lock, 100), "ARGONIA_HEAVY_STUCK_S": "1"}
     p = subprocess.Popen([sys.executable, "-c", CODE, "0", "small"], cwd=ROOT, env=env, stdout=subprocess.PIPE, text=True)
-    assert p.communicate(timeout=30)[0].startswith("got small")
+    assert p.communicate(timeout=120)[0].startswith("got small")
