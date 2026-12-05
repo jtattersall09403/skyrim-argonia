@@ -330,6 +330,14 @@ static class NewWorldMap
         bool On(string k) => b.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.True;
         return $"{m},{(On("lod8") ? m : "None")},{(On("lod16") ? m : "None")}";
     }
+    static string ModelMask(JsonElement b) => b.GetProperty("model").GetString()!.Replace('/', '\\').ToLowerInvariant();
+    // A landmark whose reference rule draws it (an object or a LOD model) and whose base has no LOD models of its own
+    // (DynDOLOD's catch-all draws one that has): its model needs a model rule too
+    static bool Carried(JsonElement b) => b.TryGetProperty("mask", out var m) && m.ValueKind == JsonValueKind.String
+        && b.GetProperty("mech").GetString() is "object" or "lodmodel"
+        && !(b.TryGetProperty("distant_lod", out var dl) && dl.ValueKind == JsonValueKind.True);
+    // The model rule a landmark's model gets: its full model, or its derived LOD model, at LOD4 alone
+    static string CarrierLevels(JsonElement b) => $"{(b.GetProperty("mech").GetString() == "lodmodel" ? "Level0" : "Full")},None,None";
     static string Squash(string file) => new string(file.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
 
     static (int, int, int) LodPlan(SkyrimMod mod, string mapDir, string data)
@@ -386,6 +394,14 @@ static class NewWorldMap
                 // a landmark's reference rule goes ahead of every model rule: DynDOLOD takes a reference's first match
                 if (!rules.Any(r => r.StartsWith(mask + ","))) { if (mask.Contains(';')) rules.Insert(rules.Count(r => r.Split(',')[0].Contains(';')), rule); else rules.Add(rule); }
             }
+        }
+        // a reference rule only overrides the rule DynDOLOD gave the reference's base: a base no model rule draws (no LOD
+        // models of its own, no rule naming its model) is passed over whole, reference rules and all. Each landmark's
+        // model gets its model rule (LOD4 alone), unless a rule names that model already
+        foreach (var b in d.GetProperty("bases").EnumerateArray().Where(Carried))
+        {
+            var model = ModelMask(b);
+            if (!rules.Any(r => r.StartsWith(model + ","))) rules.Add($"{model},{CarrierLevels(b)},None,FarLOD,Unchanged,0");
         }
         // One order of the STAT group, whatever the file held before: our statics as written, then our overrides of
         // masters' statics by load order and form id, highest first. The group is emptied and filled again, because a
@@ -512,6 +528,7 @@ static class NewWorldMap
             var rf = Path.Combine(mapDir, $"DynDOLOD_SSE_{Squash(mod.ModKey.FileName)}.ini");
             var objs = plan.Where(b => Mech(b) == "object" || Mech(b) == "lodmodel").GroupBy(RuleMask)
                 .ToDictionary(g => g.Key, g => RuleLevels(g.First()));
+            foreach (var b in plan.Where(Carried)) objs.TryAdd(ModelMask(b), CarrierLevels(b));
             if (!File.Exists(rf)) fails.Add("no DynDOLOD rule file: nwmap apply owed");
             else
             {

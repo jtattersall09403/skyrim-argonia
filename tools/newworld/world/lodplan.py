@@ -83,6 +83,7 @@ PLACE_FLORA = ("\\trees\\", "\\plants\\", "\\vurt\\", "\\flora\\")
 # has distant LOD) is a landmark: its own reference rule, at LOD4, LOD8 and LOD16 as Skyrim's landmark LOD models are
 # (HighHrothgarTower01, SBluePalace, Windhelmbridge: MNAM at levels 4, 8, 16; none at 32), within the LOD4/LOD8 budget.
 VISIBLE_WHEN_DISTANT = 0x8000
+HAS_DISTANT_LOD = 0x8000  # a STAT base's Has Distant LOD flag: with its LOD models (MNAM), DynDOLOD's catch-all rule draws it
 
 
 def initials(file: str) -> str:
@@ -253,7 +254,8 @@ def place_refs(esp: Path, data: Path | None = None) -> list[dict]:
                 continue
             m, o = r.zstr("MODL"), r.sub("OBND")
             if m and o and len(o) == 12:
-                bases[r.key] = {"edid": r.edid, "model": m, "obnd": list(struct.unpack("<6h", o)), "sig": r.sig}
+                bases[r.key] = {"edid": r.edid, "model": m, "obnd": list(struct.unpack("<6h", o)), "sig": r.sig,
+                                "distant_lod": r.sig == "STAT" and bool(r.flags & HAS_DISTANT_LOD) and bool(r.sub("MNAM"))}
     for name in p.masters:
         f = meshes.plugin_file(name, data)
         if f is not None:
@@ -310,8 +312,8 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
                "sig": r.get("sig", "STAT"), "cls": "place", "refs": n[src], "magnitude": round(mag), "model": r["model"],
                "mech": mech, "why": why, "triangles": triangles(model, read) if mech == "object" else None,
                "lod_model": lm, "lod8": mark and mech == "object"}
-        if mark:
-            row.update(landmark=True, mask=r["mask"], lod16=mech == "object")
+        if mark:  # a base with LOD models of its own is drawn by DynDOLOD's catch-all rule; one without needs a model rule
+            row.update(landmark=True, mask=r["mask"], lod16=mech == "object", distant_lod=bool(r.get("distant_lod")))
         rows.append(row)
     return rows, blocks
 
@@ -545,14 +547,12 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
         print("  FAIL far form:", x)
     bb, obj, own = read_back(logs, names)
     got = collections.Counter()
-    miss, open_landmarks = [], []
+    miss = []
     for r in plan["bases"]:
         e = r["edid"].lower()
         have = "tree" if bb.get(e) else ("object" if e in obj else "none")
         got[(r["mech"], have)] += r["refs"]
-        if r.get("landmark") and r["mech"] in ("object", "lodmodel") and have == "none" and r["refs"]:
-            open_landmarks.append(r["edid"])
-        elif r["mech"] in ("tree", "object", "lodmodel", "own") and have == "none" and r["refs"]:
+        if r["mech"] in ("tree", "object", "lodmodel", "own") and have == "none" and r["refs"]:
             miss.append(f"{r['edid']} ({r['refs']} refs) planned {r['mech']}, got none")
         elif r["mech"] == "tree" and have != "tree":
             miss.append(f"{r['edid']} ({r['refs']} refs) planned a tree billboard, got {have}")
@@ -578,12 +578,48 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
         print("  FAIL rule matched no reference:", m)
     for m in unlisted:  # drawn from LOD models of its own, better than the plan's full model: the list is owed the row
         print(f"  note: DynDOLOD found LOD models of {m}; add it to {OWN_LOD.name}")
-    if open_landmarks:  # one named open fault, reported and not refused while its cure is in work (lead, 2026-12-05)
-        print(f"OPEN FAULT: {len(open_landmarks)} landmarks have no far model; cure in work: {', '.join(sorted(open_landmarks))}")
     print(f"large bases planned for LOD that got none: {len(miss)}")
     for m in miss[:40]:
         print("  FAIL", m)
     return 1 if miss or dead or stale or far or absent else 0
+
+
+def _model(r: dict) -> str:
+    return r["model"].replace("/", "\\").lower()
+
+
+def carried(r: dict) -> bool:
+    """A landmark drawn by its reference rule whose base has no LOD models of its own: its model needs a model rule."""
+    return bool(r.get("mask")) and r["mech"] in ("object", "lodmodel") and not r.get("distant_lod")
+
+
+def rule_masks(rows: list[dict]) -> dict[str, dict]:
+    """The rule file's masks, each with the row it draws: one per planned object or LOD-model model, one per landmark's
+    reference, and each landmark's model (DynDOLOD applies a reference rule only over the model rule that drew the
+    reference's base: a base with no LOD models of its own and no model rule is passed over, reference rules and all)."""
+    want = {(r.get("mask") or _model(r)).lower(): r for r in rows if r["mech"] in ("object", "lodmodel")}
+    for r in rows:
+        if carried(r):
+            want.setdefault(_model(r), r)
+    return want
+
+
+def reference_rule_faults(rows: list[dict], masks: list[str], places: Path | None = None) -> list[str]:
+    """Each reference rule of the file draws a reference DynDOLOD will apply it to: its plugin is the places plugin
+    (the one that adds the reference, as DynDOLOD reads "<plugin>;<form id>"), its form id is a planned landmark's,
+    and a model rule for that landmark's model lies in the file (the base drawn first, the reference rule over it)."""
+    faults, marks = [], {r["mask"].lower(): r for r in rows if r.get("mask")}
+    models = {m.lower() for m in masks if ";" not in m}
+    for m in (m for m in masks if ";" in m):
+        plugin = m.split(";", 1)[0]
+        if places is not None and plugin.lower() != places.name.lower():
+            faults.append(f"the reference rule {m} names {plugin}, not the places plugin {places.name} that adds its reference")
+        r = marks.get(m.lower())
+        if r is None:
+            faults.append(f"the reference rule {m} names no planned landmark (lod.sh map)")
+        elif carried(r) and _model(r) not in models:
+            faults.append(f"the reference rule {m} ({r['edid']}) has no model rule for {_model(r)}: DynDOLOD passes its base over")
+    return faults
 
 
 def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = None) -> int:
@@ -608,13 +644,14 @@ def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = No
     ini = m / "DynDOLOD_SSE_argonianewworldesm.ini"
     rules = [ln.split("=", 1)[1] for ln in ini.read_text().splitlines() if ln.startswith("LODGen")] if ini.exists() else []
     # each rule names a model, or a landmark's own reference (its mask)
-    want = {(r.get("mask") or r["model"]).replace("/", "\\").lower(): r for r in rows if r["mech"] in ("object", "lodmodel")}
+    want = rule_masks(rows)
     if {x.split(",")[0].lower() for x in rules} != set(want):
         faults.append(f"the rule file names {len(rules)} models, the plan {len(want)} (lod.sh map)")
     for x in rules:
         r = want.get(x.split(",")[0].lower())
         if r and (x.split(",")[1] == "Level0") != (r["mech"] == "lodmodel"):
             faults.append(f"the rule of {x.split(',')[0]} does not draw what the plan says ({r['mech']})")
+    faults += reference_rule_faults(rows, [x.split(",")[0] for x in rules], places)
     read = read or resolver()
     made = json.loads(lodmodels.read_text())["models"] if lodmodels.exists() else {}
     names = collections.defaultdict(set)

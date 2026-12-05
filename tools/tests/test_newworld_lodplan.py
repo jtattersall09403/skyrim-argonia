@@ -1,5 +1,6 @@
 """Which placed bases get LOD and how (tools/newworld/world/lodplan.py), on Skyrim's and DynDOLOD's measured rules."""
 import collections
+from pathlib import Path
 
 from tools.newworld.world import lodplan
 
@@ -184,7 +185,7 @@ def test_preflight_matches_a_landmarks_reference_rule_and_plans_with_the_places(
             {"edid": "Hut", "mech": "object", "model": "h\\hut.nif", "refs": 3}]
     (plugin / "map" / "lodplan.json").write_text(json.dumps({"build_id": "b", "bases": rows}))
     (plugin / "map" / "DynDOLOD_SSE_argonianewworldesm.ini").write_text(
-        "[Skyrim LODGen]\nLODGen1=argonianwplaces.esp;00012345,Full,Full,Full,None\nLODGen2=h\\hut.nif,Full,None,None,None\n")
+        "[Skyrim LODGen]\nLODGen1=argonianwplaces.esp;00012345,Full,Full,Full,None\nLODGen2=h\\hut.nif,Full,None,None,None\nLODGen3=h\\hist.nif,Full,None,None,None\n")
     seen = []
     monkeypatch.setattr(lodplan, "build_rows", lambda p, read, lm, places=None: seen.append(places) or rows)
     places = tmp_path / "ArgoniaNWPlaces.esp"
@@ -205,3 +206,16 @@ def test_far_form_expects_a_places_own_tree_billboards_and_lod_models(tmp_path):
     stale, far = L.far_form(plan, tmp_path, read=lambda m: b"", extent=lambda m, r: (100.0, 200.0), names=["W"])
     assert stale == ["Gone: a billboard is drawn, the plan has no such base"]   # the world's own stale tree still fails
     assert far == []
+
+
+def test_a_landmarks_model_gets_a_model_rule_so_dyndolod_draws_its_base():
+    # DynDOLOD applies a reference rule only over the model rule that drew the base: the landmark's model needs one
+    rows = [{"edid": "Hist", "mech": "object", "model": "H\\Hist.nif", "refs": 1, "mask": "ArgoniaNWPlaces.esp;00012345"},
+            {"edid": "Hut", "mech": "own", "model": "h\\hut.nif", "refs": 3}]
+    assert set(lodplan.rule_masks(rows)) == {"argonianwplaces.esp;00012345", "h\\hist.nif"}
+    places = Path("ArgoniaNWPlaces.esp")
+    assert lodplan.reference_rule_faults(rows, ["ArgoniaNWPlaces.esp;00012345", "h\\hist.nif"], places) == []
+    f = lodplan.reference_rule_faults(rows, ["ArgoniaNWPlaces.esp;00012345"], places)
+    assert len(f) == 1 and "passes its base over" in f[0]
+    f = lodplan.reference_rule_faults(rows, ["ArgoniaNewWorld.esm;00012345", "h\\hist.nif"], places)
+    assert any("not the places plugin" in x for x in f) and any("no planned landmark" in x for x in f)
