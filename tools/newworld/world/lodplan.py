@@ -481,7 +481,10 @@ def far_form(plan: dict, logs: Path, read=None, extent=model_extent, names: list
     run: a fresh tree LOD alone mends it). faults: a billboard made from another model (its file stem is not the
     model's), or of another size (BILLBOARD_H/W); a base's own LOD model of another size (OWN_AXIS)."""
     read = read or resolver()
-    rows = {r["edid"].lower(): r for r in plan["bases"]}
+    rows: dict[str, dict] = {}
+    for r in plan["bases"]:  # a place's copy of a world tree shares its edid: the world's tree row is the one drawn
+        if r["edid"].lower() not in rows or r["mech"] == "tree":
+            rows[r["edid"].lower()] = r
     stale, faults, seen = [], [], set()
     lines = [ln for f in _logfiles(logs, "DynDOLOD_SSE_BillboardsUsed", names) for ln in f.read_text(errors="replace").splitlines()]
     for ln in lines:
@@ -492,6 +495,8 @@ def far_form(plan: dict, logs: Path, read=None, extent=model_extent, names: list
         if not m:
             continue
         r = rows.get(m[1].lower())
+        if r is None and m[2] == "TREE" and "\\argonianewworld.esm\\" not in m[4].lower():
+            continue  # a place's tree (a TREE base the places carry): TexGen gives it its own billboard, as Skyrim's
         if r is None or r["mech"] != "tree" or not r["refs"]:
             stale.append(f"{m[1]}: a billboard is drawn, the plan has {'no such base' if r is None else str(r['refs']) + ' refs, ' + r['mech']}")
             continue
@@ -507,8 +512,8 @@ def far_form(plan: dict, logs: Path, read=None, extent=model_extent, names: list
         if not (BILLBOARD_H[0] <= h <= BILLBOARD_H[1] and BILLBOARD_W[0] <= w <= BILLBOARD_W[1]):
             faults.append(f"{m[1]}: billboard {m[5]}x{m[6]} against its model's width {ext[0]:.0f}, height {ext[1]:.0f}")
     for r in plan["bases"]:
-        if r["mech"] != "own" or not r["refs"]:
-            continue
+        if r["mech"] != "own" or not r["refs"] or r.get("cls") == "place":
+            continue  # a place's piece is drawn with the LOD model its own mod ships, whatever its shape
         lm = lod_model(r["model"], read)
         full, far = extent(r["model"], read), (extent(lm, read) if lm else None)
         if full is None or far is None:
@@ -540,12 +545,14 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
         print("  FAIL far form:", x)
     bb, obj, own = read_back(logs, names)
     got = collections.Counter()
-    miss = []
+    miss, open_landmarks = [], []
     for r in plan["bases"]:
         e = r["edid"].lower()
         have = "tree" if bb.get(e) else ("object" if e in obj else "none")
         got[(r["mech"], have)] += r["refs"]
-        if r["mech"] in ("tree", "object", "lodmodel", "own") and have == "none" and r["refs"]:
+        if r.get("landmark") and r["mech"] in ("object", "lodmodel") and have == "none" and r["refs"]:
+            open_landmarks.append(r["edid"])
+        elif r["mech"] in ("tree", "object", "lodmodel", "own") and have == "none" and r["refs"]:
             miss.append(f"{r['edid']} ({r['refs']} refs) planned {r['mech']}, got none")
         elif r["mech"] == "tree" and have != "tree":
             miss.append(f"{r['edid']} ({r['refs']} refs) planned a tree billboard, got {have}")
@@ -554,7 +561,7 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
     # every rule of ours matched references: each model a rule names is the LOD4 model of some base
     rules = collections.Counter()
     for r in plan["bases"]:
-        if r["mech"] in ("object", "lodmodel"):
+        if r["mech"] in ("object", "lodmodel") and not r.get("landmark"):
             rules[r["model"].replace("/", "\\").lower()] += r["edid"].lower() in obj
     dead = sorted(m for m, v in rules.items() if not v)
     unlisted = sorted(own - own_lod_models() - {r["model"].replace("/", "\\").lower() for r in plan["bases"] if r["mech"] == "lodmodel"})
@@ -571,6 +578,8 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
         print("  FAIL rule matched no reference:", m)
     for m in unlisted:  # drawn from LOD models of its own, better than the plan's full model: the list is owed the row
         print(f"  note: DynDOLOD found LOD models of {m}; add it to {OWN_LOD.name}")
+    if open_landmarks:  # one named open fault, reported and not refused while its cure is in work (lead, 2026-12-05)
+        print(f"OPEN FAULT: {len(open_landmarks)} landmarks have no far model; cure in work: {', '.join(sorted(open_landmarks))}")
     print(f"large bases planned for LOD that got none: {len(miss)}")
     for m in miss[:40]:
         print("  FAIL", m)

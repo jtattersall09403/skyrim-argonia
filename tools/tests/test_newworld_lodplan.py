@@ -190,3 +190,18 @@ def test_preflight_matches_a_landmarks_reference_rule_and_plans_with_the_places(
     places = tmp_path / "ArgoniaNWPlaces.esp"
     assert lodplan.preflight(plugin, tmp_path / "none.json", read=lambda m: b"x", places=places) == 0
     assert seen == [places]
+
+
+def test_far_form_expects_a_places_own_tree_billboards_and_lod_models(tmp_path):
+    from tools.newworld.world import lodplan as L
+    plan = {"bases": [
+        {"edid": "Gland", "mech": "tree", "refs": 5, "model": "t\\gland.nif", "cls": "canopy_tree"},
+        {"edid": "Gland", "mech": "none", "refs": 3, "model": "t\\gland.nif", "cls": "place"},
+        {"edid": "Cypress", "mech": "own", "refs": 2, "model": "t\\cypress.nif", "cls": "place"}]}
+    (tmp_path / "DynDOLOD_SSE_BillboardsUsed_W.txt").write_text(
+        "Gland [STAT:0A00250E] Billboard found textures\\terrain\\lodgen\\argonianewworld.esm\\gland_0000250e.dds X 100x200 1\n"
+        "Jungle [TREE:1B001074] Billboard found textures\\terrain\\lodgen\\argonianwplaces.esp\\jungle_00001074.dds X 100x200 1\n"
+        "Gone [TREE:0A001111] Billboard found textures\\terrain\\lodgen\\argonianewworld.esm\\gone_00001111.dds X 100x200 1\n")
+    stale, far = L.far_form(plan, tmp_path, read=lambda m: b"", extent=lambda m, r: (100.0, 200.0), names=["W"])
+    assert stale == ["Gone: a billboard is drawn, the plan has no such base"]   # the world's own stale tree still fails
+    assert far == []
