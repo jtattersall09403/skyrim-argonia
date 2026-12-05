@@ -62,3 +62,14 @@ def test_places_are_read_from_a_plugins_own_records():
     from tools.ingame import faults
     edids = {"ANP_helstrom_X", "ArgoniaHistSapPool_ProvingGround", "ANWKarsh"}
     assert faults.held_of(edids, ["helstrom", "proving-ground", "jal-veesa"]) == ["helstrom", "proving-ground"]
+
+
+def test_a_game_left_open_is_closed_after_the_stream_guard_and_before_the_push():
+    quit_ = SRC.index("Stop-Process -Name SkyrimSE, skse64_loader")
+    assert SRC.index("stream_verdict") < quit_ < SRC.index("push --only argonia-skse")
+
+
+def test_walkfilm_stop_closes_the_game():
+    src = (Path(__file__).resolve().parents[2] / "tools/ingame/walkfilm.py").read_text()
+    stop = src.index('a.cmd == "stop"')
+    assert "quit_game()" in src[stop:src.index('a.cmd == "index"')]

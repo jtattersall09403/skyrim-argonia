@@ -62,6 +62,12 @@ def append(walk: str, ev: dict) -> None:
         f.write(json.dumps({"t": round(time.time(), 3), **ev}) + "\n")
 
 
+def quit_game() -> None:
+    """Close the game the walk ran on the play machine (never fails the stop)."""
+    subprocess.run([str(RUN), "ps", "Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue"],
+                   capture_output=True)
+
+
 def running() -> str | None:
     return CURRENT.read_text().strip() or None if CURRENT.exists() else None
 
@@ -437,6 +443,7 @@ def main(argv=None) -> int:
         CURRENT.unlink()
         t_video = remote_stop(w, FILMS / w)
         append(w, {"kind": "start", "t_video": t_video})
+        quit_game()   # the walk's game is closed with its film: a deploy after it finds Data free
         try:
             cut(w)
         except subprocess.CalledProcessError as e:
