@@ -121,17 +121,22 @@ additions, dressing and people's spots; `look <place> versus <other>` at hand-ov
 
 A building the record or a story needs (with its rooms) comes whole from one other source that has it, laid as that
 source lays it: a `draft.add` row per piece, the body first and each piece set on it with `on` and `dz` at the
-source's offsets and turn, the door carrying its `room` (`place-rooms`). Every piece keeps the source's own `scale`
-(a row with no `scale` is laid at 1.0): the source's offsets were measured on its scaled pieces, so a house laid at
-1.0 under a door at the offsets of a 1.3 house leaves the door above the eave and proud of the wall. Read the
-source's scale off its refs for each piece, body, storeys, lean-tos, door and frame alike.
+source's offsets and turn, the door carrying its `room` (`place-rooms`). Every piece keeps its source's own scale
+(a row with no `scale` takes the scale the sources place its base at): the source's offsets were measured on its
+scaled pieces, so a house laid at 1.0 under a door at the offsets of a 1.3 house leaves the door above the eave and
+proud of the wall. The source's scale holds unless the door arithmetic below says otherwise; then the body and all
+that stands on it (storeys, lean-tos, frames) take the chosen scale together, and the door and its frame stay at
+Skyrim's 1.0.
 
 **Its door fits its opening, measured against a person.** The door stands in the body's own door opening: its sill
 on the floor or porch it is entered from (no step), its head under the opening's lintel and the eave, its width
-within the opening, its face on the wall plane, all read from the body's triangles at its scale, and the opening
-taller than a person (about 128 units) with room over the head, as Bethesda's 176-unit house doors are. Judge it in
-the studio at eye height square on, at 45 degrees and from the side (`look at <door> --stand <x,y> --eye --figure
-<sill x,y,z>` stands the 1.8 m figure in the doorway).
+within the opening, its face on the wall plane, all read from the body's triangles (`look <place> doorfit <door>`;
+`seatdoor` moves door and frame onto the floor and wall). Choose the house's scale by arithmetic against a person
+(128 units) and Skyrim's houses (`python3 -m tools.places.draft.doorfit --norm`): the opening's height and the
+headroom grow straight with the house's scale, so read them at one scale and solve for the scale at which the mouth
+is the door's 176-unit leaf plus up to 24 and the headroom over the way in is 144 or more. Judge it in the studio at
+eye height square on, at 45 degrees and from the side (`look at <door> --stand <x,y> --eye --figure <sill x,y,z>`
+stands the 1.8 m figure in the doorway).
 
 **Site it by whether it can be walked to**, beside the place and joined to it: its door faces the place, the ground
 from its arrival to the nearest walk is no steeper than a walk (a ramp graded with `look land` where a short rise

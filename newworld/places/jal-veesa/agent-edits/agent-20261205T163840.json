@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261205T163840",
+ "place_id": "jal-veesa",
+ "name": "F025: walk-edge rocks at a boulder's size",
+ "at": "2026-12-05T16:38:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK153PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86915.0,
+     171068.0,
+     406.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79449
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86915.0,
+     171068.0,
+     406.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79449
+    ],
+    "scale": 0.35,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T16:38:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK158PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87061.0,
+     171338.0,
+     414.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.24312
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87061.0,
+     171338.0,
+     414.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.24312
+    ],
+    "scale": 0.35,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T16:38:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK159PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87208.0,
+     171607.0,
+     419.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     8.69174
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87208.0,
+     171607.0,
+     419.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     8.69174
+    ],
+    "scale": 0.35,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T16:38:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK160PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87357.0,
+     171704.0,
+     422.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     10.14036
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87357.0,
+     171704.0,
+     422.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     10.14036
+    ],
+    "scale": 0.35,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T16:38:40Z"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261205T163834",
+ "place_id": "jal-veesa",
+ "name": "F025: rocks along the bunkhouse walk's west edge",
+ "at": "2026-12-05T16:38:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK153PLACE",
+    "base": "King of the Murkmire.esp:03A899",
+    "kind": "rock",
+    "pos": [
+     -86915.0,
+     171068.0,
+     406.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79449
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    },
+    "why": "a rock at the bunkhouse walk's edge as Skyrim's streets keep one",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T16:38:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK158PLACE",
+    "base": "King of the Murkmire.esp:03A899",
+    "kind": "rock",
+    "pos": [
+     -87061.0,
+     171338.0,
+     414.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.24312
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    },
+    "why": "a rock at the bunkhouse walk's edge as Skyrim's streets keep one",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T16:38:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK159PLACE",
+    "base": "King of the Murkmire.esp:03A899",
+    "kind": "rock",
+    "pos": [
+     -87208.0,
+     171607.0,
+     419.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     8.69174
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    },
+    "why": "a rock at the bunkhouse walk's edge as Skyrim's streets keep one",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T16:38:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK160PLACE",
+    "base": "King of the Murkmire.esp:03A899",
+    "kind": "rock",
+    "pos": [
+     -87357.0,
+     171704.0,
+     422.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     10.14036
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    },
+    "why": "a rock at the bunkhouse walk's edge as Skyrim's streets keep one",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T16:38:34Z"
+  }
+ ]
+}

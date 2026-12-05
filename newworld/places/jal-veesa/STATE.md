@@ -44,7 +44,9 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 - F025 reopened (owner: doors outsized, raised): cause, plan add rows had no scale, adds.py rows() laid 1.0. Cured: source
   scales (houses 1.3, upper 1.05, lean-to 1.3, frames 0.95, doors 1.0); market house moved whole 110 local x, signs with it;
   dockmaster sunk 22 to its old floor; arrivals on porches; walks re-laid round houses; apron bench+basket W corner.
-  Next: one draft check (stopped for VM swap), dock/bunk door stills, land; in-game still after next deploy closes F025.
+  doorfit at 1.3 all pass (sill ~0; mouth 186/192; headroom 174/150/175; window 1.25-1.35). Dock spur re-laid to the
+  bunk walk (old line doubled it through the closed gap); bunk walk round its east side; porch starts reasoned; edge rocks.
+  Next: land; in-game still after next deploy closes F025.
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
   a ramp, not a flight, where a walk's end stands 70 over the ground (no Murkmire flight that short walks).
