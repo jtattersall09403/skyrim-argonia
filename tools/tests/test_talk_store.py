@@ -25,3 +25,11 @@ def test_missing_news_tie_and_bad_name(tmp_path):
     root = _root(tmp_path, "talk.self\tI am Ana.\ntalk.gossip\tHm.\n")
     (root / "newworld/story/talk/p/a.tsv").write_text("talk.self\tHello.\n")
     assert check_place_store("p", root) == 2
+
+
+def test_shared_place_answers_need_the_town_faction_and_no_greeting(tmp_path):
+    root = _root(tmp_path, "talk.self\tI am Ana. Bo cheats.\ntalk.news\tThe weir is low.\n")
+    (root / "newworld/story/talk/p/_place.tsv").write_text("talk.self\tThis is the weir camp.\n")
+    assert check_place_store("p", root) == 1
+    (root / "newworld/places/p/formids.json").write_text(json.dumps({"actor:p.a": 1, "actor:p.b": 2, "fact:town": 3}))
+    assert check_place_store("p", root) == 0

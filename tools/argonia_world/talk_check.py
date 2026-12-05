@@ -291,7 +291,11 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
         pid, why = f.stem, []
         lines = [l.split("\t", 1) for l in f.read_text().splitlines() if l.strip()]
         p = people.get(pid)
-        if p is None:
+        if pid == "_place":  # the place's shared answers, told by its town faction: no greetings, no person
+            why += ["a greeting (greetings are a person's own)" for t, *_ in lines if t.startswith("talk.greet-")]
+            if refs and "fact:town" not in refs:
+                why.append("no town faction (fact:town) in formids.json")
+        elif p is None:
             why.append("not a person of the people source (the file is named by the person's id)")
         elif refs and f"actor:{pid}" not in refs:
             why.append("no placed ref in formids.json")

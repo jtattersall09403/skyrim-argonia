@@ -69,3 +69,12 @@ def test_frames():
 def test_tie_keys():
     bad = dict(SHEET, ties=[{"to": "B", "how": "x"}])
     assert pz.sheet_faults({"id": "a", "personality": bad})
+
+
+def test_ask_closings_across_a_place_are_a_gimmick():
+    from tools.argonia_world.personality import referrals
+    by = {"Ana": {"talk.place": "The weir is old. Ask Bo.", "talk.greet-stranger": "Ask Bo."},
+          "Bo": {"talk.work": "I mend nets. Ask Cee about the eels."}}
+    assert referrals("p", by) == []
+    by["Cee"] = {"talk.directions": "The road runs south. Ask the Hist-Speaker."}
+    assert len(referrals("p", by)) == 1

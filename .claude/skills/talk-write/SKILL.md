@@ -33,8 +33,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
    name its door shows, a station by the one who works it ("Okeeh's cooking fire"), a landmark of `approaches.json`
    by its name there. The writer tells each as a person would, in sentences of varied
    shape: a plain compass word (north, south-east) only where it helps, never a sixteenth point, never a count,
-   never "from here" (the speaker moves), never a list of everyone's bearing, and no landmark the brief lacks. Other
-   residents are reached through `self`, ties and the person's own topics ("ask Naa-wulm, he has cut here longest").
+   never "from here" (the speaker moves), never a list of everyone's bearing, and no landmark the brief lacks. A person
+   gives directions only where they know a way of their own (the ferry from the ferryman); the place's shared answer
+   gives the rest.
 2. **Address follows standing.** Topic replies are said to a stranger: neutral or cool by temperament. Two
    greetings a person, `talk.greet-stranger` and `talk.greet-friend` (gated on GetRelationshipRank with the player,
    < 1 and >= 1, Skyrim's Hello way). At most two warm address terms in all of a person's lines, none to a stranger.
@@ -44,9 +45,13 @@ person who is also in a quest's cast says nothing in their own talk that the que
 4. **Names** (`story/design/quests/35-cast.md` §54, `86-never-reuse-names.md`) are place-people's; talk_check
    holds them: at most a third of a place Verb-the-Noun, an image (water, reed, root, stone...) once a place, no
    canon or never-reuse name for a nobody, nothing Nordic.
-5. **One holder per fact.** The place is one echo window: the player hears its people one after another. Each told
-   note of the place has one holder, the person whose work or standing it is (`talk_place` assigns them, spread
-   over the people); the others point to the holder in a few words and never tell it.
+5. **One holder per fact; a topic only where there is something to say.** The place is one echo window: the player
+   hears its people one after another. Each told note of the place has one holder, the person whose work, stake or
+   sheet makes it theirs (`talk_place` assigns them, spread over the people); the others never tell it, and name the
+   holder only where a player would otherwise be stuck. Greetings and `talk.self` are everyone's; `talk.place`,
+   `talk.work` and `talk.directions` are written for a person only where they have something of their own to say.
+   The rest of the place gives the **shared answer**: `newworld/story/talk/<place id>/_place.tsv`, one entry per
+   topic (no greetings), plain and short, said by anyone of the place's town faction who has no entry of their own.
 6. **Rumours are retold, never copied.** A quest anchored at the place that none of its people is cast in is carried
    as a rumour by at most two people, each from where they stand, in their own words, and never tells how the quest
    ends. A rumour line is the quest's: the writer puts it in its own file beside the lines (`<person>.rumours.tsv`), and
@@ -59,10 +64,11 @@ person who is also in a quest's cast says nothing in their own talk that the que
 8. **The place's idea is the frame.** Every person's lines sit inside the record's `idea` and `conflict` notes
    (the brief quotes them). Each person's `news` notes are theirs alone, told under `talk.news` (menu "Local news")
    in their own voice, from what they saw or were told; news never starts a quest (that is a rumour, rule 6). A person
-   speaks of their ties (friend, rival, debt) as their own notes say. The two people of the record's `arrival` note carry its quarrel in their greetings, so the player
-   hears it from either.
+   speaks of their ties (friend, rival, debt) as their own notes say. A quarrel is told from each side by the people in
+   it, each from where they stand, never three times the same way; the two people of the record's `arrival` note carry
+   it in their greetings, so the player hears it from either.
 9. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
-   greeting most of all).
+   greeting most of all), and no "ask X" closing recurs across the place (`personality gimmicks` flags both).
 
 **A village's sick Hist.** A line that names a village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from; that village's tree is in `story/data/sick-hist-schedule.jsonl` and built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
 
@@ -78,8 +84,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
    sheet (situation, attitude, cares, register) and their voice card, the place, the facts they
    hold and those they leave to a holder, where they stand, the directions they can give, the story here and their
    part in it, the place's idea and quarrel from its record, the news they tell (`talk.news`), the topics they answer
-   (both greetings, `talk.self`, the place, their work, directions, the news where they hold some; a rumour where
-   they carry one, for the quest record), and **Already said near you**.
+   (both greetings and `talk.self`; the place, their work and directions where they have their own to say; the news
+   where they hold some; a rumour where they carry one, for the quest record), and **Already said near you**. The
+   shared answer, `_place.tsv`, is written once by the lead writer of the place from the record, after the people.
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One
    `dialogue-writer` agent per person, in parallel (at most 20 at once), each given its brief and an output path
    (TSV `<topic>\t<text>`); each runs its own find step (dialogue-write section 3) and lint with `--race`.
@@ -98,7 +105,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
    per person and topic (a response per row, shown one at a time; a greeting's rows are alternatives, one Random
    INFO each) in the running quest `ARG_PlaceTalk` of `ArgoniaScenes.esp`, the plugin laid after
    `ArgoniaNWPlaces.esp` (the speakers are its people), gated GetIsReference to the person's placed ref
-   (`actor:<person id>` of the place's `formids.json`); greetings go in one Hello topic by `GetRelationshipRank` (below
+   (`actor:<person id>` of the place's `formids.json`); the shared answers of `_place.tsv` are gated GetInFaction to the
+   place's town faction (`fact:town`) and laid after every person's own entry of the topic, so a person's own answer
+   is said first; greetings go in one Hello topic by `GetRelationshipRank` (below
    1 stranger, 1 or more friend). A person with no placed ref, or a topic outside `topics.json`, stops the build, and
    the written plugin is read back against the store to zero differences. `ArgoniaPlugin talk --selftest` proves the
    build on a fixture. The places deploy builds and sends the plugin (`infra/gpu-box/places_deploy.sh`).

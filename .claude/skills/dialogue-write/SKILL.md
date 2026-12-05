@@ -52,10 +52,16 @@ windows from the data and `tools/argonia_world/talk_place.py` a place's, and eve
 topic that states it, in the order the player meets them (the quest record's topic order; quest people; talkers).
 The brief's **Already said near you** lists who else speaks in the person's windows, what they answer and which
 facts they own; a fact this person shares with an owner is listed under **Facts you leave to their owner** (in a
-quest brief, under the topic as "Said by its owner near you"; in a talk brief, a pointer fact "Ask <owner> about
-it"). The writer says what only this person would say (their work, their stake, what they saw) and, where the player
-needs the fact, points to the owner in a few words ("ask Wuleen-Sei about the months"), never tells it and never
-reuses a neighbour's wording. Every person still answers every topic.
+quest brief, under the topic as "Said by its owner near you"; in a talk brief, under **Facts you leave to their
+holder**). The writer says what only this person would say (their work, their stake, what they saw), never tells
+an owner's fact and never reuses a neighbour's wording. A person names the owner ("Wuleen-Sei keeps the count")
+only where a player would otherwise be stuck, and never as the same closing other people use.
+
+**A person answers only what they have something to say on.** Greetings and `self` are everyone's; any other topic
+is answered by a person only when their work, stake or sight gives them something of their own on it. Everyone
+else gives the place's shared answer: one short entry per topic in the place's `_place.tsv`, said by anyone of the
+place who has none of their own. A quarrel is told from each side by the people in it, each from where they stand,
+never three times the same way.
 
 **Lines set up the action.** A quest brief lists what the player does at each topic's stages (the skill
 uses); the lines give what the player needs to do it: who, where, when, what danger, what they will need

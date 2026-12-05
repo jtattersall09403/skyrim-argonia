@@ -233,6 +233,19 @@ def gimmicks(name: str, by: dict[str, str]) -> list[str]:
     return out
 
 
+ASK_CLOSE = re.compile(r"\b[Aa]sk\s+(?:the\s+)?([A-Z][\w'-]*)[^.!?]*[.!?]?\s*$")
+ASK_MOST = 2
+
+
+def referrals(place: str, by: dict[str, dict[str, str]]) -> list[str]:
+    """An "ask X" closing across a place: a reply (beyond the greetings) whose last sentence sends the player to
+    someone. A place may close at most two replies so, where a player would otherwise be stuck."""
+    hits = [f"{who} {t} (ask {m.group(1)})" for who, rs in sorted(by.items()) for t, x in rs.items()
+            if t not in GREETS and (m := ASK_CLOSE.search(x))]
+    return [f"{place}: {len(hits)} replies close by sending the player to ask someone: {'; '.join(hits)}"] \
+        if len(hits) > ASK_MOST else []
+
+
 def place_names() -> frozenset:
     """Every word of the new world's place names, for telling a name at a sentence's head."""
     from tools.argonia_world import db
@@ -286,6 +299,7 @@ def main() -> int:
             names = {p["id"]: p["name"] for p in load(pl)}
             for f in files(pl):
                 faults += gimmicks(names.get(f.stem, f.stem), replies(f)) + frames(names.get(f.stem, f.stem), rows(f), known)
+            faults += referrals(pl, {names.get(f.stem, f.stem): replies(f) for f in files(pl)})
     for x in faults:
         print("FAIL " + x)
     print(f"personality {a.cmd}: {len(faults)} fault(s)")

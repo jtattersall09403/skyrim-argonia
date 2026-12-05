@@ -455,7 +455,8 @@ def brief(pl: Place, person: dict) -> str:
     L += ["## Facts you hold (yours to tell)"]
     L += [f"- place.{a}: {tr.in_words(notes[a])}" for a in mine if a in notes] or ["- (none of the place's; your own"
                                                                                   " work and story only)"]
-    L += ["", "## Facts you leave to their holder (point to them in a few words, never tell)"]
+    L += ["", "## Facts you leave to their holder (never tell them; name the holder only where a player would otherwise"
+          " be stuck)"]
     for a, h in hold.items():
         if h != person["id"] and a in notes:
             L.append(f"- place.{a}: ask {pl.by_id[h]['name']}")
@@ -490,7 +491,9 @@ def brief(pl: Place, person: dict) -> str:
         L += ["## News you tell (talk.news; yours alone in this place, told from where you stand, one item a line)"]
         L += [f"- {n}" for n in news]
         L.append("")
-    L += ["## Topics you answer", *[f"- {t}" for t in TOPICS]]
+    L += ["## Topics you answer (both greetings and talk.self always; talk.place, talk.work and talk.directions only "
+          "where you have something of your own to say: the place's shared answer, _place.tsv, speaks for everyone "
+          "else)", *[f"- {t}" for t in TOPICS]]
     if news:
         L.append("- talk.news (the news above)")
     if any(person["id"] in v for v in rum.values()):
