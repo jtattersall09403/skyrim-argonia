@@ -42,7 +42,8 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   LOOK146STEPS from the east bridge's foot platform (s03) down to the Stormhold road; F034 bench moved off the mouth.
 - Closed: F023 not-a-fault (stand inside the market wall; stands added outside, -84503,168988@104); F035 not-a-fault
   (Riverwood does the same). Left: F029 (wildlife lane), F036 (scenes builder lane; facts sent).
-- Next: the same recorded stands looked at again by hand after the next places deploy (deploy last).
+- Deploy walk 2 (plugin 010f161fcd2b, f14344609; stills 1992-2027, film jal-veesa-2): seen F025 x3, F032, F033, F034,
+  stall trader; F022 steps and gate discs not in it. Rows unclosed: deploy record names 8034429344a2. Steps walk zone added.
 
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
