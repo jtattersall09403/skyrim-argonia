@@ -43,6 +43,7 @@ essentialTopics:
 - topic.mn03-tell-weir
 - topic.mn03-tell-hide
 - topic.mn03-heem-scar
+- topic.mn03-heem-where
 - topic.mn03-heem-ask
 startWhen:
   questStage:
@@ -532,7 +533,7 @@ stages:
   - to: 50
     when:
       topicHeardFrom:
-      - topic.mn03-heem-scar
+      - topic.mn03-heem-where
       - npc.mn.heem-jasa
   failForward:
   - to: 96
@@ -913,15 +914,26 @@ topics:
   - 40
   essential: true
   intent: 'Heem-Jasa. Tells: she shows the player the young tree''s scar, low on the trunk''s east side above the sap pool: a few nights
-    ago it closed over a grey paste, and none of her people put it there. Something was pressed into the cut. The tree was
-    drained, then sealed. Strangers come and go at the reed hide by the lone dead tree. It stands beside a pool west of
-    the weir, over the rise. The wardens keep away from them. There are three. A warden heard one call the others "Unbound"; Heem-Jasa
-    takes it to mean people with no tree and no kin to answer to, and knows nothing more of them. The player can go at
-    them or shoot them from the reeds east of them on the rise''s far slope. A player who would rather not fight can creep
-    round to the hide''s open west side by the pool, where they stack their jars. She teaches alchemy and sells swamp fungus and remedies, but only to kin and to those who are straight with her. Does: sets stage 50. Checks:
-    nothing.'
+    ago it closed over a grey paste, and none of her people put it there. Someone cut the tree, drained it and sealed the cut.
+    Three strangers keep jars of sap at a reed hide, and the wardens keep away from them. A warden heard one call the others
+    "Unbound"; Heem-Jasa takes it to mean people with no tree and no kin to answer to, and knows nothing more of them. The player
+    asks where the strangers are (a question; its answer is topic.mn03-heem-where). Does: nothing. Checks: nothing.'
+  replies:
+  - topic.mn03-heem-where
   uses:
   - fact.mn03.paste
+  new: true
+- id: topic.mn03-heem-where
+  label: Where are these strangers?
+  person: npc.mn.heem-jasa
+  stages:
+  - 40
+  essential: true
+  intent: 'Heem-Jasa. Tells: the reed hide stands by a lone dead tree at the edge of a pool, a short way west of the weir, over
+    the low rise; the platform cannot be seen from there. Her advice to someone who would come on them unseen: go down through
+    the reeds on the rise''s east slope; the hide stands open on its west side, by the pool, where they stack their jars.
+    Does: sets stage 50. Checks: nothing.'
+  uses:
   - fact.mn03.hide
   new: true
 - id: topic.mn03-heem-ask

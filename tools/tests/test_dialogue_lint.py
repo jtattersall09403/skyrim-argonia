@@ -55,3 +55,13 @@ def test_examples_in_bans_yaml(ban_id):
     bad = [r for r in ban["bad"] if ban_id != "B01-personification" or r.startswith("The ")]
     assert all(hits(ban_id, r) for r in bad)
     assert not any(hits(ban_id, r) for r in ban["good"])
+
+
+@pytest.mark.parametrize("row", ["Then they pressed the paste into the cut and sealed it.", "The scar sealed over in a night."])
+def test_b10_sealed_wound_does_not_hit(row):
+    assert not hits("B10-bureaucratic-dressing", row)
+
+
+@pytest.mark.parametrize("row", ["She handed me sealed orders.", "A sealed packet came up the river."])
+def test_b10_sealed_document_hits(row):
+    assert hits("B10-bureaucratic-dressing", row)
