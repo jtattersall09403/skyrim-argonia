@@ -325,7 +325,7 @@ def main(argv: list[str]) -> int:
         bad += faults(json.loads(f.read_text()), doc)
     for b in bad:
         print(("FAIL " if doc["strict"] else "report ") + b)
-    mode = "refuses" if doc["strict"] else "reports (strict once the owner's first walk is recorded)"
+    mode = "refuses" if doc["strict"] else "reports (strict once `proven --strict` turns it on)"
     print(f"proven: {len(files)} quest(s), {len(bad)} shape(s) not proven; the check {mode}")
     if not files:     # a check over no quest proves nothing: the caller pointed it at the wrong place
         print("FAIL proven: no quest form to check in " + " ".join(argv))
