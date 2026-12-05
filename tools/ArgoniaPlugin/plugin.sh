@@ -99,7 +99,7 @@ case "${1:-}" in
     "$py" -m tools.questform check "$tmp"/read/*.json
     tool questcheck "$tmp/Argonia.esp" papyrus "${lo[@]}" | tail -3 ;;
   pg-test)
-    export ARGONIA_HEAVY_PRIORITY=1   # the play machine waits on it: admitted ahead of waiting jobs
+    export ARGONIA_HEAVY_PRIORITY="${ARGONIA_HEAVY_PRIORITY:-1}"   # the play machine waits on it: ahead of waiting jobs (a measurement passes 2)
     # the proving ground's stations (docs/design/block-test.md): seeded alone over the new world's load order by the
     # forms-only seed, read back, compared with their forms, checked, and their shapes held to the proven set; the
     # plugin is out/ArgoniaProvingGround.esp, deployed only for a walk

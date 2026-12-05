@@ -954,7 +954,10 @@ static class QuestForm
         var cont = src.Duplicate(k);
         cont.EditorID = $"ARG_R_{Slug(r.Id)}_Cont";
         cont.Flags &= ~Container.Flag.Respawns;
-        if (So(r.Json, "name") is { } shown) cont.Name = shown;
+        // the copy's name is the form's alone: the base's own is game text, which never reaches our plugin (decision
+        // 0003) and which an overlay without strings read back sometimes as its text and sometimes as nothing, so two
+        // builds of the same tree differed
+        cont.Name = So(r.Json, "name") is { } shown ? shown : null;
         cont.Items = contents is not { } items ? null : items.EnumerateArray()
             .Select(x => new ContainerEntry { Item = new ContainerItem { Item = new FormLink<IItemGetter>(ItemIn(c, b, S(x, "item"), r)), Count = I(x, "count") } })
             .ToExtendedList();
