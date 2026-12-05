@@ -296,7 +296,7 @@ placements:
   enabled: true
 - ref: door.mn.tally-room
   kind: door
-  formKey: '013451:ArgoniaNWPlaces.esp'
+  formKey: 'helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C'
   anchor:
     place: helstrom
     need: the east door behind the throne in the Xanmeer (HelstromXanmeer), named "Runners' Room", Adept lock, key on Raxeela-Hut; the room behind it has a table with two seats, shelves and chests (from MN10 Never-Writes-Twice stands at the back of the same room); nothing in it marks the order
