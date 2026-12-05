@@ -1034,7 +1034,7 @@
    "tier": "T1",
    "gold": 0,
    "items": [],
-   "why": "the spare chest of the Tally Room, Nesh-Deeka's and empty: from MN05 the main story makes it the player's to keep things in (give_ownership at stage 90); it never respawns",
+   "why": "the spare chest of the Runner Room, Nesh-Deeka's and empty: from MN05 the main story makes it the player's to keep things in (give_ownership at stage 90); it never respawns",
    "cites": [
     "docs/design/places/helstrom-city.md",
     "person:helstrom.70XB8VD8S4A3J2CHESHXF26B2C"
@@ -1056,7 +1056,7 @@
      "why": "a garnet paid in at the Levy's Post in place of coin"
     }
    ],
-   "why": "the assembly's dues chest in the Tally Room (W3, the city's common purse between counts): owned by the town, behind an Adept lock, the lock of its best tier",
+   "why": "the assembly's dues chest in the Runner Room (W3, the city's common purse between counts): owned by the town, behind an Adept lock, the lock of its best tier",
    "cites": [
     "docs/design/places/helstrom-city.md",
     "place_wealth:helstrom"
@@ -1071,7 +1071,7 @@
    "tier": "T1",
    "gold": 0,
    "items": [],
-   "why": "the chest of old tally cords in the Tally Room: owned by the town and unlocked; the cords are dressing, nothing of value",
+   "why": "the chest of old wrapping cords in the Runner Room: owned by the town and unlocked; the cords are dressing, nothing of value",
    "cites": [
     "docs/design/places/helstrom-city.md"
    ]
@@ -1739,7 +1739,7 @@
      "item": "King of the Murkmire.esp:08667A",
      "count": 1,
      "worn": true,
-     "why": "handler of the Toh-Reel-Ka, known in the city as a tally-keeper of goods landed at the river fork: Grey Tunic with Sash (a clerk's sashed tunic (kit clerk)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+     "why": "handler of the Toh-Reel-Ka, known in the city as the keeper of the city's runners: Grey Tunic with Sash (a clerk's sashed tunic (kit clerk)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -1748,7 +1748,7 @@
      "worn": false
     }
    ],
-   "why": "Nesh-Deeka: resident, handler of the Toh-Reel-Ka, known in the city as a tally-keeper of goods landed at the river fork, W3 Modest"
+   "why": "Nesh-Deeka: resident, handler of the Toh-Reel-Ka, known in the city as the keeper of the city's runners, W3 Modest"
   },
   {
    "person": "helstrom.7Z7FD862R24F7SFGXB2226RMJ8",

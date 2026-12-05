@@ -48,7 +48,7 @@ static class Stock
             ctx.Localize(o);
             ctx.Mod.Containers.Add(o);
         }
-        // a door the place names (a room's inner door, as "Tally Room"): a copy of the ref's base under that name
+        // a door the place names (a room's inner door, as "Runner Room"): a copy of the ref's base under that name
         if (stock.TryGetProperty("doors", out var named))
             foreach (var d in named.EnumerateArray())
             {

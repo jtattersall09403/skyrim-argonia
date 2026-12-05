@@ -128,8 +128,8 @@ placements:
   anchor:
     place: helstrom
     rule: surface
-    need: the east door behind the throne in Helstrom's Xanmeer, named "Tally Room"
-  placeName: Tally Room
+    need: the east door behind the throne in Helstrom's Xanmeer, named "Runner Room"
+  placeName: Runner Room
 - ref: marker.mn07.place
   kind: marker
   name: Wreck of the Pale Harvest
@@ -143,9 +143,9 @@ placements:
   name: Nesh-Deeka
   anchor:
     place: helstrom
-    room: Tally Room
+    room: Runner Room
     rule: navmesh
-    need: Nesh-Deeka in the Tally Room of the Xanmeer
+    need: Nesh-Deeka in the Runner Room of the Xanmeer
 - ref: door.mn07.hull
   kind: door
   anchor:

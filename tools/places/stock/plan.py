@@ -248,7 +248,7 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
             r["base"] = fk
             r["stock_base_from"] = base
         elif r.get("name") and sig == "DOOR" and not (r.get("door") or r.get("src_door")):
-            # a room's inner door the place names ("Tally Room"): a copy of its base under that name; a door that
+            # a room's inner door the place names ("Runner Room"): a copy of its base under that name; a door that
             # leads elsewhere shows where it leads, never a name of ours
             fk = ids(f"door:named:{r['space']}:{sref}")
             out.setdefault("doors", []).append({"fk": fk, "edid": f"ANP_{pid}_Door{len(out.get('doors', [])) + 1:03d}",

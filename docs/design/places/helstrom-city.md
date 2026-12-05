@@ -107,7 +107,7 @@ while its people work in it. "Find" is what rewards going in.
 | 28 | The Market Smithy | Meshu-Ka trains Smithing |
 | 31 | The Boatmen's Lodge | None |
 | 34 | Wujeel's House | None: apothecary at his stall by day, Alchemy training |
-| 45 | The Xanmeer | The city's seat, open 8 to 20: the assembly's sittings morning and afternoon with a hearing at 10 and at 16, the courier, the offering stand, the Name Room and the Tally Room. Its own section, below, is the plan |
+| 45 | The Xanmeer | The city's seat, open 8 to 20: the assembly's sittings morning and afternoon with a hearing at 10 and at 16, the courier, the offering stand, the Name Room and the Runner Room. Its own section, below, is the plan |
 
 ## The Xanmeer: the city's seat
 
@@ -152,7 +152,7 @@ The city's power, law and learning sit behind four doors, each with one job:
 
 | Door | Whose | What a player does there |
 |---|---|---|
-| The Xanmeer | the assembly of elders and tree-minders; the Xeech-Leel's open sittings; the tally | is vouched for, learns how the city runs, hears the province's news, trains Speech, buys offerings and, as planned below, reports to the main quest's handler |
+| The Xanmeer | the assembly of elders and tree-minders; the Xeech-Leel's open sittings; the city's runners | is vouched for, learns how the city runs, hears the province's news, trains Speech, buys offerings and, as planned below, reports to the main quest's handler |
 | The Council House (24) | the Xeech-Leel's closed business: its wardens and strongroom | the thieves' line; nothing moves from it |
 | The Levy's Post (16) | the guard | the law in practice, One-handed training |
 | The Tree-Minders' Hall (13) | the tree-minders | spells, healing, the communion: by the lore the tree matters more than any office, so its hall stays at the tree |
@@ -167,20 +167,20 @@ emptied or closed.
 The owner's suggestion (2026-12-05): "perhaps the Toh-Reel Ka themselves should be based there rather than in some
 random mud huts". The call: yes for the handler's work under her cover; no for anything that names the order.
 
-- **Taken.** Nesh-Deeka is known in the city as a tally-keeper. Her work moves to the Tally Room, the room behind
-  the throne, as the assembly's tally-keeper, and the main quest's meetings with her move there from her house.
+- **Taken.** Nesh-Deeka is known in the city as the keeper of runners. Her work moves to the Runner Room, the room behind
+  the throne, as the keeper of the city's runners, and the main quest's meetings with her move there from her house.
   The main quest sends the player to the handler in quests 5 to 13 and 17, so this is what brings a player back to
   the Xanmeer through the whole game, as the main quest does with Dragonsreach. The room has a door that shuts, so
   the reports stay private.
-- **Kept as it is.** The order stays secret: no banner, no mark and no name on the door but "Tally Room"
+- **Kept as it is.** The order stays secret: no banner, no mark and no name on the door but "Runner Room"
   (`story/lore/extrapolation/argonia-4e201-state.md:309-312`, "its members wear no mark"; the sign table of the
-  skill `place-dressing`). Her house in Mud Lane stays her home and Never-Writes-Twice's lodging at night (both work in the Tally Room by day, 9 to 18; Nesh-Deeka gives the player a key to the room at main quest 5, stage 90), plain as a
-  tally-keeper's would be.
+  skill `place-dressing`). Her house in Mud Lane stays her home and Never-Writes-Twice's lodging at night (both work in the Runner Room by day, 9 to 18; Nesh-Deeka gives the player a key to the room at main quest 5, stage 90), plain as a
+  runner-keeper's would be.
 - **Cost, by what is built.** The meetings are built at the house: 13 placement rows in the place's `quests.jsonl`,
   promise rows p102, p103 and p162 to p169, about 96 lines in 15 main-quest records, and five passages of
   [main-plot](../../../story/design/quests/lines/main-plot.md) (lines 121, 261, 272-275, 715) with one in the
   thieves' line. That change is the quest lane's, made through the quest skills and rebuilt with the quests. Until
-  it lands, her rows and the quests stand as built, and the Tally Room is dressed and stands locked.
+  it lands, her rows and the quests stand as built, and the Runner Room is dressed and stands locked.
 
 ### Who is there
 
@@ -194,11 +194,11 @@ All are existing people; ids are in `newworld/sources/people/helstrom.json`.
 | Tsaxi-Rei, rootworm courier | the courier's mat, by the hall's north door | 9 to 12 and 16 to 19 | news from the villages (rumours); later, the place where work is given out |
 | Xilsa-Jee, the tree-minders' learner | the back bench | 9 to 11 | what the tree-minders allow; she sends the sick and the curious to the Tree-Minders' Hall |
 | Meeja-Tsoi, pilgrim guide | the offering stand in the Lamp Walk | 9 to 12 | offerings for the Hist and the lore book on the Root Talk (her trade list); the hall explained |
-| Nesh-Deeka, tally-keeper | the Tally Room, its door open while she works | 9 to 18, as planned, with the quest lane | the main quest's handler |
-| Never-Writes-Twice, the order's officer (known as a raft-pilot) | the back of the Tally Room, from main quest 10 | 9 to 18, as Nesh-Deeka; at night she lodges in Nesh-Deeka's house | takes the main quest's reports from quest 10 |
+| Nesh-Deeka, keeper of runners | the Runner Room, its door open while she works | 9 to 18, as planned, with the quest lane | the main quest's handler |
+| Never-Writes-Twice, the order's officer (known as a raft-pilot) | the back of the Runner Room, from main quest 10 | 9 to 18, as Nesh-Deeka; at night she lodges in Nesh-Deeka's house | takes the main quest's reports from quest 10 |
 | One of the city, by turn | the speaker's mat | 10 to 11 and 16 to 17 | a hearing to listen to (below) |
 
-Against the measure: two elders in the ruler's place, a guard in the housecarl's, the courier and the tally-keeper
+Against the measure: two elders in the ruler's place, a guard in the housecarl's, the courier and the keeper of runners
 in the steward's, one trainer and one trader. An elder is in the hall for ten of its twelve open hours.
 
 **The hearings.** A seat of power is seen deciding. At 10 and at 16 someone of the city stands on the speaker's mat
@@ -223,7 +223,7 @@ Murkmire's `TeethofSithisInt03`). No room is added.
 | **The Lamp Walk** (north, from the outer door to the hall's north door, about 30 m long) | passage, lamps, two seats | where people with business wait | Meeja-Tsoi's offering stand (a low table with baskets and bowls) by the inner door; two more waiting seats; a records shelf. The Lamp Walk is open to the hall with no door of its own, so no door carries its name |
 | **The hall** (about 45 m across; the throne on its raised floor in the middle, six stone benches in two arcs on the west side, ten lights) | all of it | the sitting | a speaker's mat on the floor before the benches; the courier's mat by the north door; four of the Xanmeer banners that mark the city's ways in, two each side of the throne; a carved totem post at each end of the bench arcs; two braziers with their fires in the court, one each side of the walk from the stone door, so that nothing stands between the speaker's mat and the throne; the throne stays empty and is not a seat that can be used |
 | **The Name Room** (south door, about 15 m deep) | bare | where a young Argonian of the city waits out the night before being given an adult name (`topics/material-culture.md:230`, naheesh hold the naming secrets; `:170`, the necklaces) | two sleeping mats, a sap bowl on a low stand, pegs with necklaces of teeth, one lamp; the door shows "Name Room" |
-| **The Tally Room** (east door behind the throne, about 15 m deep) | bare | the assembly's tallies and dues | a table with two seats, shelves of tally cords and ledgers, three chests of dues (one behind an Adept lock, at W3), reed bundles, one lamp; the door shows "Tally Room", has an Adept lock and its key on Raxeela-Hut |
+| **The Runner Room** (east door behind the throne, about 15 m deep) | bare | where the city's runners collect their loads and their pay, and bring back word from the towns | a table with two seats, shelves of parcels and sealed letters, three chests of loads (one behind an Adept lock, at W3), reed bundles, one lamp; the door shows "Runner Room", has an Adept lock and its key on Raxeela-Hut |
 | The stone door (west) | built, locked | shut; nothing is planned behind it | none |
 
 Outside, within 10 m of the door: the clawed hide banner, which by the sign table is the sign of the house where a
@@ -241,7 +241,7 @@ The owner approved these on 2026-12-05 ("Yes add these, plus the chest"). Each h
 | Paying an Owing | Raxeela-Hut, the guard at the stone door from 8 to 20, takes payment the way any guard takes a fine under Helstrom's law (`helstrom.crime`). Ooxa-Leet explains the Owing in words | nothing |
 | A records shelf to read | `helstrom.XANRECORDSHELF` in the Lamp Walk holds Children of the Root, the History of Lilmoth, the Blackwater War volume one, the songs of the Stone-Nest people and The Buying Game (a Speech skill book), each seated on a board | nothing |
 | The Helstrom Ancestor Lizard | Not placed: no creature we hold fits. Black Marsh's blue and horned lizards are hostile, spitting draglings built on the skeever race, the cipactli is a dangerous beast, and the bindings hold only mudskippers | new art (nw-art), if wanted |
-| A Tally Room chest that is the player's from main quest 5 | `helstrom.XANTALLYCHESTA`: Nesh-Deeka's, empty and never refilled. The other two chests are the town's (the dues, Adept lock) and the old cords | MN05's record: `give_ownership` on the chest at stage 90 |
+| A Runner Room chest that is the player's from main quest 5 | `helstrom.XANTALLYCHESTA`: Nesh-Deeka's, empty and never refilled. The other two chests are the town's (the dues, Adept lock) and the old cords | MN05's record: `give_ownership` on the chest at stage 90 |
 | A bed for the player at Nesh-Deeka's house from main quest 5 | `helstrom.NESHSPAREMAT`, a spare sleeping mat beside the household's two in `01ArgonianHouseinside.8` | MN05's record: `give_ownership` on the mat at stage 90 |
 
 ### Why a player comes
@@ -261,7 +261,7 @@ The owner approved these on 2026-12-05 ("Yes add these, plus the chest"). Each h
    Meeja-Tsoi, each a routine block in `HelstromXanmeer` at a marker or a bench; Raxeela-Hut as built.
 2. Services: Hixee-Ra a Speech trainer; Meeja-Tsoi's trade list served at the stand as at the Offering House.
 3. Dressing: the table above, by the piece index, each thing seated on real geometry; lights with fixtures.
-4. Names and locks: the three door names; the Tally Room's lock and key; the throne made unusable.
+4. Names and locks: the three door names; the Runner Room's lock and key; the throne made unusable.
 5. Outside: the elders' banner and two lamp posts at the door.
 6. Promise rows p179 to p189 are held as owed; each turns to built with its evidence.
 7. The three hearings as scenes at the speaker's mat, their lines by `talk-write`.
@@ -273,8 +273,8 @@ Three fresh readers took the plan as a player's visit (a new player, a Morrowind
 the afternoon) and answered why they would come, what they could do and whether they would come back.
 
 - **Round 1.** All three liked the empty throne and would come once. The faults: the hall emptied after 14; nobody
-  was seen deciding anything, so it read as an information desk; the Tally Room's hours were not said. *Changed:* a
-  second sitting, the courier's evening hours, the hearings at 10 and 16, the Tally Room's hours and open door, the
+  was seen deciding anything, so it read as an information desk; the Runner Room's hours were not said. *Changed:* a
+  second sitting, the courier's evening hours, the hearings at 10 and 16, the Runner Room's hours and open door, the
   guard's hours matched to the hall's.
 - **Round 2,** three fresh readers. All three would come and come back, for the hearings first and the handler
   second; the afternoon reader found four people and a hearing at four. No new fault of understanding. What they

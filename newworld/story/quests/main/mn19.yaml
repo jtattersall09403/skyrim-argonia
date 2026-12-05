@@ -200,7 +200,7 @@ placements:
   anchor:
     place: helstrom
     rule: navmesh
-    need: at the back of the Tally Room in the Xanmeer, behind Nesh-Deeka's table; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka's house at night; the marker is on her, and no stage needs her at night
+    need: at the back of the Runner Room in the Xanmeer, behind Nesh-Deeka's table; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka's house at night; the marker is on her, and no stage needs her at night
   enabled: true
   name: Never-Writes-Twice
 hooks:
@@ -329,7 +329,7 @@ stages:
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.30
   journalText: "I used the Eye where it sits. I saw the trees of the marsh heal, every one. Cuts-the-Old-Knot died of it in the guardian's hall. She had drunk the sap, and it carried the Eye's power through her. The Kings' Gate gave the three
-    stones back to me as it closed. Never-Writes-Twice wants them back, in the Tally Room of Helstrom's Xanmeer."
+    stones back to me as it closed. Never-Writes-Twice wants them back, in the Runner Room of Helstrom's Xanmeer."
   onEnter:
   - endingScene: use
     messages:
@@ -355,7 +355,7 @@ stages:
   objectives:
   - id: stones
     text: text.objective.mn19.stones
-    objectiveText: Bring the three seal-stones to Never-Writes-Twice in the Tally Room of the Xanmeer, Helstrom.
+    objectiveText: Bring the three seal-stones to Never-Writes-Twice in the Runner Room of the Xanmeer, Helstrom.
     target: npc.mn.never-writes-twice
     completeWhen:
       questStage:
@@ -394,7 +394,7 @@ stages:
   journal: text.journal.mn19.31
   journalText: "I used the Eye where it sits. I saw every tree of the marsh heal, and the order's dreamers will see
     through them again. The Kings' Gate gave the three stones back to me as it closed. Never-Writes-Twice wants them
-    back, in the Tally Room of Helstrom's Xanmeer."
+    back, in the Runner Room of Helstrom's Xanmeer."
   onEnter:
   - endingScene: use
     messages:
@@ -419,7 +419,7 @@ stages:
   objectives:
   - id: stones
     text: text.objective.mn19.stones
-    objectiveText: Bring the three seal-stones to Never-Writes-Twice in the Tally Room of the Xanmeer, Helstrom.
+    objectiveText: Bring the three seal-stones to Never-Writes-Twice in the Runner Room of the Xanmeer, Helstrom.
     target: npc.mn.never-writes-twice
     completeWhen:
       questStage:

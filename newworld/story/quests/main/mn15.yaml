@@ -338,11 +338,11 @@ stages:
 - id: 90
   place: gemin
   journal: text.journal.mn15.90
-  journalText: "I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. Never-Writes-Twice wants all three brought to her in the Tally Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map."
+  journalText: "I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. Never-Writes-Twice wants all three brought to her in the Runner Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. Never-Writes-Twice wants all three brought to her in the Tally Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map.
+    going: I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. Never-Writes-Twice wants all three brought to her in the Runner Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map.
     next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:
