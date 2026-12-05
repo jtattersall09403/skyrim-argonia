@@ -646,6 +646,9 @@ def main(argv: list[str]) -> int:
         else:
             rows = trade_banner(a.place, a.tag, a.sign, cloth_tris(bases[a.sign]), a.lean, at,
                                 a.facing, depth, bounds, a.why, a.scale or 0.55)
+    for r in rows:   # the beam or rod let into the post or wall: that piece carries it
+        if r["id"].endswith("BEAM") or (a.kind == "flat" and r["id"].endswith("ROD")):
+            r["seat"]["carrier"] = post["id"]
     ops = [{"op": "ref.add", "space": a.space, "call": "fault", "ref": r} for r in rows]
     text = json.dumps(ops, indent=1)
     if a.out:

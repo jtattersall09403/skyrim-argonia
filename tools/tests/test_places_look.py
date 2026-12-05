@@ -1055,6 +1055,19 @@ def test_an_egg_rests_in_its_carrier_nest_whatever_the_nests_kind():
     assert not [x for x in geom.faults([nest, held], g) if x["fault"] == "floats"]
 
 
+def test_a_rod_let_into_its_carrier_wall_is_held_by_it():
+    """A banner's rod let into a hut's wall high over the ground has nothing under it; named the wall as its carrier
+    and set into the wall's mesh it is held, and the same rod clear of the wall still floats."""
+    g = Flat(0)
+    hut = piece("hut", [0, 0, 0], [-200, -200, 0], [200, 200, 400], kind="building", edid="Hut")
+    rod = piece("rod", [0, 195, 300], [-30, -5, -4], [30, 5, 4], kind="static", edid="Woodbeam04")
+    held = dict(rod, seat={"mode": "free", "carrier": "hut"})
+    assert not [x for x in geom.faults([hut, held], g) if x["fault"] == "floats" and x["id"] == "rod"]
+    away = piece("rod", [0, 260, 300], [-30, -5, -4], [30, 5, 4], kind="static", edid="Woodbeam04")
+    away = dict(away, seat={"mode": "free", "carrier": "hut"})
+    assert {x["id"] for x in geom.faults([hut, away], g) if x["fault"] == "floats"} == {"rod"}
+
+
 def test_a_flight_too_steep_for_the_walking_mesh_is_never_laid():
     """Jal-Veesa's north road ended at a 44-degree platform stair the build's walking mesh read as a wall: steps
     take a flight whose tread line rises at most FLIGHT_WALKED per unit of run."""
