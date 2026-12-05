@@ -94,3 +94,12 @@ def test_the_proof_lay_carries_the_stations_seq_file():
     staged = (GPU / "proof_plugin.sh").read_text()
     assert "plugin.sh seq" in staged and "argonia-proof/SEQ/" in staged and "+seq+" in staged
     assert re.search(r'^\s*seq\) tool seq "\$2" "\$3"', (REPO / "tools/ArgoniaPlugin/plugin.sh").read_text(), re.M)
+
+
+def test_every_station_file_step_has_a_when_the_recorder_waits_on():
+    # the recorder refuses a step with no `when`; a look-only step is written as a comment the walker reads
+    for f in sorted((REPO / "tools/questform/provingground/expect").glob("*.txt")):
+        steps = [ln for ln in f.read_text().splitlines() if ln.startswith(("step ", "when ", "expect "))]
+        for i, ln in enumerate(steps):
+            if ln.startswith("step "):
+                assert i + 1 < len(steps) and steps[i + 1].startswith("when "), f"{f.name}: {ln}"

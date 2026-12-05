@@ -542,6 +542,10 @@ class Form:
     def expect_text(self) -> str:
         out = [f"station {self.sid} {self.edid} Station {self.st['post']}: {self.st['title']}"]
         for i, (does, when, expect) in enumerate(self.steps, 1):
+            if not when:  # nothing for the recorder to wait on: the walker's eyes judge it, from his stills
+                assert not expect, f"{self.sid} step {i}: an expect with no when the recorder could wait on"
+                out.append(f"# step {i}, by eye: {does}")
+                continue
             out.append(f"step {i} {does}")
             out += [f"when {w}" for w in when] + [f"expect {e}" for e in expect]
         return "\n".join(out) + "\n"

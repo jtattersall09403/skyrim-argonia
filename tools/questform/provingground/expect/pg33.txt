@@ -2,4 +2,4 @@ station pg33 ARG_PG_PG33 Station 36: Two townsfolk talk when they meet
 step 1 stand by Keeper 36 and Fisher 36 and wait: they talk of their own accord, in turn
 when stage ARG_PG_PG33 >= 20
 expect done ARG_PG_PG33 20
-step 2 walk well away while they talk: the scene ends and nobody stands frozen
+# step 2, by eye: walk well away while they talk: the scene ends and nobody stands frozen

@@ -32,3 +32,11 @@ Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's
 ## Benches (2026-12-04)
 - bench1 and bench2 (plugin b244b10f, tree 9627b9006): every row seen or not-a-fault; doors read "Open Proving Hall" and "Black Marsh (Argonia)" (not a city, so the door-names plugin leaves it); country wildlife 3/3, its fleshfly spawners disabled (the wildlife lane's).
 - Next: draft check PASS; land on the lead's word, then drop the place from the populations lane's owed list.
+
+## Block proof (2026-12-05)
+- Walk by hand on a new game (walk_ready --new-game --proof, film per sitting), `proven --hand <st> "<did; game showed; stills>"`.
+- Order: pg01 pg05 pg08 pg09 pg11 pg18 (+pg02 pg06 by my reader) then pg13; then pg03 pg15 pg20 pg04 pg32 pg33 pg26; then 37/38.
+- Fault found and cured: no SEQ for ArgoniaProvingGround.esp in the proof lay, so Keeper 1 said hello and offered no
+  topics on a new game (12c1487be, proof_plugin.sh stages it). Keepers sandbox: `setav speedmult 0` to talk.
+- Open: recorder refuses pg33/34/35 (a step with no `when`); posts 37/38 place work (mat-38, torchbugs, promises);
+  push pg-proof2 after the lane check lands; Ashgate VKJ395 frame look; station 34 not proven.

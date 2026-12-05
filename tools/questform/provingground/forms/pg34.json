@@ -55,6 +55,13 @@
      "rule": "navmesh"
     }
    },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7450.0,
+    "y": -4100.0,
+    "z": 5868.0
+   },
    "name": "Keeper 37"
   },
   {
@@ -71,6 +78,13 @@
      "rule": "navmesh"
     }
    },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7560.0,
+    "y": -4000.0,
+    "z": 5868.0
+   },
    "name": "Elder 37"
   },
   {
@@ -86,6 +100,13 @@
      "place": "proving-ground",
      "rule": "surface"
     }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7408.0,
+    "y": -3720.0,
+    "z": 5868.0
    }
   }
  ],
