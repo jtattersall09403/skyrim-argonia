@@ -1,0 +1,151 @@
+{
+ "save_id": "agent-20261205T125333",
+ "place_id": "jal-veesa",
+ "name": "F022 (owner, 2026-12-05): a short plank steps piece (MurkmirePlatformStairs02) at the north walkway's end, sunk so its top edge meets the deck; the north gate's two woven discs taken off (discs are trade signs only), the bunting kept",
+ "at": "2026-12-05T12:53:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK148PLACE",
+    "base": "King of the Murkmire.esp:157333",
+    "kind": "building",
+    "pos": [
+     -85235.0,
+     175649.0,
+     559.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.16617
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F022 (owner, 2026-12-05): a short plank steps piece of the town's own kit (MurkmirePlatformStairs02) at the north walkway's end, sunk in the ground so its top edge meets the walkway's deck; the ground is not regraded for it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T12:53:33Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK148PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85235.0,
+     175649.0,
+     559.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.16617
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85235.0,
+     175649.0,
+     556.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.16617
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T12:53:33Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK140PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK140PLACE",
+    "base": "ArgonianLakeHouse.esl:000010",
+    "kind": "building",
+    "pos": [
+     -85505.4,
+     175665.1,
+     640.0
+    ],
+    "rot": [
+     1.5708,
+     0.89012,
+     0.0
+    ],
+    "scale": 1.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the way-in threshold carries the tribe's colours: a painted woven disc on each gate pole at eye height, facing the road in, so the bunting gate reads from the road (#118 item 4)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T12:53:33Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK141PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK141PLACE",
+    "base": "ArgonianLakeHouse.esl:000010",
+    "kind": "building",
+    "pos": [
+     -85288.4,
+     175928.1,
+     640.0
+    ],
+    "rot": [
+     1.5708,
+     0.89012,
+     0.0
+    ],
+    "scale": 1.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the way-in threshold carries the tribe's colours: a painted woven disc on each gate pole at eye height, facing the road in, so the bunting gate reads from the road (#118 item 4)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T12:53:33Z"
+  }
+ ]
+}

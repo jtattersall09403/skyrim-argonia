@@ -143,7 +143,12 @@ and again in the game:
   the water; a deck its flight. A tower with no way up is not a tower: change it or call it what it is. A road that
   arrives under a raised deck or walk climbs onto it by a flight where the road meets the walk
   (`look <place> steps <deck> <a point on the road>`), clear of the bridges, trunks and rocks beside it, so the
-  walker following the road ends on the walk and not among its posts.
+  walker following the road ends on the walk and not among its posts. Where the ground meets a walkway's or deck's
+  end a little below it, the end takes a short plank steps piece of the place's own kit (King of the Murkmire's
+  `MurkmirePlatformStairs02`), laid on the walk's line with its top edge on the deck's edge and sunk in the ground
+  until that edge meets the deck cleanly, read from both meshes' real triangles in a section along the walk
+  (`look <place> place <base> <x,y,z> --rot <deg>`, then `move` by the gap); the ground is not regraded for it.
+  Judge it from the road, from the side and from the deck.
 
 ## The source's mesh is the place's
 

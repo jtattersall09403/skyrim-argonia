@@ -102,9 +102,8 @@ and walkway end against what it meets.
 - **Posts short of our ground**: a mud mound under them with the land brush, `look <place> land <x,y> <radius> <dz>
   --why "<why>"` (eased to nothing at the radius, inside the footprint, within the land bound `fit.patch_max`;
   carried ground is bounded by `draft.ground_cap`). Where a mound would need more, bring the unit down instead.
-  A walkway's end meets the ground at its tread: ground that rises over the end or its ramp (a hump the walker
-  climbs over) is brought down beside it and levelled at the tread's height (`land <x,y> <r> --level <z>`), judged in
-  a section along the walk.
+  Ground that meets a walkway's or deck's end a little below it (a sand heap at the end) is left as it is: the end
+  takes a short plank steps piece (`place-streets`, The way up shows).
 - **A road or causeway over ground too steep to walk**: grade its bed along the course you lay by hand, `look <place>
   land <x,y> <x,y> [...] --grade --width <w> --shoulder <s> [--ends <z0>,<z1>] --why "<why>"` (level across, an even
   grade end to end, shoulders blended back to the ground; `place-streets`), never a row of round brush dabs.

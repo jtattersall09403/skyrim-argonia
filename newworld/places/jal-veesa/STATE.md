@@ -13,7 +13,7 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 - Shrine: the sap tap; gives 9 -> Jeshun-Tal, 10 -> Weeltul; law chest in AltenBunkhouse.
 - Signs: market reed-mat banner SIGNMARKET*; spells disc SIGNSPELLSDISC; elders' hide banner SIGNELDERS* (upright on
   its rod, scale 0.75) on the elders' hut's south wall; way in: a bunting gate LOOK136 on two poles across the north
-  road, a painted woven disc (scale 1.8, eye height) on each pole's road face LOOK140/141 (#118 item 4); stall disc SIGNSTALL* on post SIGNSTALLPOST. The woven disc's body falls in the game: never hang it alone.
+  road (its two woven discs taken off, owner 2026-12-05: discs are trade signs only); stall disc SIGNSTALL* on post SIGNSTALLPOST. The woven disc's body falls in the game: never hang it alone.
 - Owing (native law): work spot M0EXWP and mat F4P5E at the west wall of house08; return spot G00TQ.
 - Windows: the Levy Bunkhouse inside on four walls; the elders' hut and the egg-tenders' quarters one each in the
   door wall, outside and inside (KotM house window 010642).
@@ -36,7 +36,7 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 ## Deploy walk 1 (2026-12-05, walk 2026-12-05-jal-veesa-deploy1, stills 1555-1704, film jal-veesa-1 23.4 MiB)
 - Seen cured: F001 F002 F004 F006 F009 F011 F012 F016 F018 F020 F021 F027 F028 F030 F031.
 - Cured in the studio (2026-12-05, landed --place): stall trader Mizeera works 8-18 at the stall LOOK033 (item 25);
-  F022 sand lowered and levelled at the north walk's end; F025 each Alten door with its source frame MudHutDoorway02B
+  F022 short plank steps LOOK148 sunk at the north walk's end (owner ruling 2026-12-05; sand left); F025 each Alten door with its source frame MudHutDoorway02B
   (LOOK130/139/142, set on the door's house) at Alten Meerhleel's offset, doors back where the source sets them;
   F026 elders' banner rehung by signhang at scale 1.0, rod carried by the hut wall; F032 tripod deleted; F033 flight
   LOOK146STEPS from the east bridge's foot platform (s03) down to the Stormhold road; F034 bench moved off the mouth.
