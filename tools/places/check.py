@@ -1103,10 +1103,55 @@ def check_people(ctx) -> list[str]:
             if nd is None:
                 bad.append(f"{who}: {p['edid']} stop {[round(v) for v in w[1]]} in {w[0]} is off the navmesh")
                 continue
+            if (allrefs.get(tgt) or {}).get("base_type") != "FURN":
+                bad += stop_on_main(ctx, comp, who, p, *w)
             if prev is not None and comp.get(prev) != comp.get(nd):
                 bad.append(f"{who}: {p['edid']} is not reachable from the stop before")
             prev = nd
     return bad
+
+
+
+
+_MAIN: dict = {}
+
+
+def _main_comp(comp: dict):
+    """The main island: the component with the most triangles (answered once for each components map)."""
+    got = _MAIN.get(id(comp))
+    if got is None or got[0] is not comp:
+        n = Counter(comp.values())
+        got = _MAIN[id(comp)] = (comp, n.most_common(1)[0][0] if n else None)
+    return got[1]
+
+
+def stop_on_main(ctx, comp: dict, who: str, pkg: dict, space: str, pos) -> list[str]:
+    """A person's stop (a marker or a scene's mark, at the height the build gave it) stands on the main walking-mesh
+    island within a step's height (STOP_LEVEL), on the triangle under it: one built at the land's height under a deck
+    is matched by the deck a step or more over it, and the game's person stands off it all the hours of the package."""
+    main = _main_comp(comp)
+    for n in nav_index(ctx).around(space, pos):
+        t, _ = n.near(pos, STOP_PLAN_TOL, STOP_LEVEL)
+        if t >= 0 and comp.get((n.fk, t)) == main:
+            return []
+    best, bd = None, float("inf")
+    for n in nav_index(ctx).around(space, pos, 2048.0):
+        a, b, c, _, _ = n._geom()
+        if not len(a):
+            continue
+        cen = (a + b + c) / 3
+        on = np.array([comp.get((n.fk, i)) == main for i in range(len(cen))])
+        if not on.any():
+            continue
+        d = np.linalg.norm(cen[on] - np.asarray(pos[:3], float), axis=1)
+        i = int(np.argmin(d))
+        if d[i] < bd:
+            best, bd = cen[on][i], float(d[i])
+    h = pkg.get("hour")
+    when = f"from {int(h):02d}:00 for {round((pkg.get('minutes') or 0) / 60, 1)} h" if h is not None and h >= 0 else "at any hour"
+    near = f"; the nearest main mesh point is {[round(v) for v in best]}, {round(bd)} units off" if best is not None else ""
+    return [f"{who}: {pkg['edid']} ({when}) stop {[round(v) for v in pos[:3]]} in {space} does not stand on the main "
+            f"walking mesh within a step ({STOP_LEVEL:g} units) of its height{near}"]
 
 
 def held_triangles(ctx, navs: dict) -> dict:

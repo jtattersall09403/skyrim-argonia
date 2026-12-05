@@ -145,14 +145,22 @@ def find(place: str, out: Path) -> tuple[Path | None, Path | None]:
         except Exception:  # noqa: BLE001  an unbuilt or half-built tree is just not a candidate
             p = None
         if p is not None and p.exists():
-            # the newer BUILD wins (its plan's time), never the newer export: an old shared build's mesh is exported
-            # again whenever asked and would otherwise outrank a fresh draft-check build
-            plan = o / "shards" / place / "plan.json"
-            got.append((plan.stat().st_mtime if plan.exists() else p.stat().st_mtime, p, o))
+            # a build of the place files as they stand wins, then the newer BUILD (its plugin's build.json, written by
+            # every build), never the newer export or the plan's time: a draft check that takes its plan unchanged or
+            # from another tree keeps the plan's old time, and an old shared build's mesh is exported again whenever
+            # asked; either would otherwise outrank a fresh draft-check build
+            from tools.places import build as B
+            plan, bj = o / "shards" / place / "plan.json", o / "plugin" / "build.json"
+            try:
+                current = not B.plan_stale(B.PLACES / place, o / "shards" / place)
+            except Exception:  # noqa: BLE001  a plan that cannot be read is not current
+                current = False
+            t = bj.stat().st_mtime if bj.exists() else plan.stat().st_mtime if plan.exists() else p.stat().st_mtime
+            got.append((current, t, str(p), str(o)))
     if not got:
         return None, None
-    _, p, o = max(got)
-    return p, o
+    _, _, p, o = max(got)
+    return Path(p), Path(o)
 
 
 def stale(place_dir: Path, build: Path, place: str) -> dict:

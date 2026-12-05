@@ -898,3 +898,13 @@ def test_a_hostile_place_s_fighter_is_built_as_skyrim_s_bandits():
         n, {**bandit, "crime_faction": "ArgoniaNWPlaces.esp:038772"}))
     assert any("IsGuardFaction" in b for b in C.hostility_problems(
         n, {**bandit, "faction_keys": [C.IS_GUARD_FACTION]}))
+
+
+def test_a_stop_built_under_a_deck_a_step_or_more_below_the_mesh_fails_people():
+    c = copy.deepcopy(ctx())
+    c["dump"]["refs"][4]["pos"] = [2500.0, 1500.0, 700.0]   # the land under a deck: the mesh is 100 units over it
+    c["dump"]["packages"][1]["hour"], c["dump"]["packages"][1]["minutes"] = 18, 240
+    f = [x for x in C.run(c)["people"] if "does not stand on the main walking mesh" in x]
+    assert len(f) == 1 and "t.person" in f[0] and "from 18:00 for 4.0 h" in f[0] and "nearest main mesh point" in f[0]
+    c["dump"]["refs"][4]["pos"] = [2500.0, 1500.0, 780.0]   # within a step: stands on it
+    assert not [x for x in C.run(c)["people"] if "does not stand" in x]
