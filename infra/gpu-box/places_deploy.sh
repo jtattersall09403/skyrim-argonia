@@ -18,6 +18,18 @@ dry=0
 for a in "$@"; do case "$a" in --dry-run) dry=1 ;; *) sed -n '2,13p' "$0"; exit 2 ;; esac; done
 esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp
 seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=(out/gpu/papyrus/TIF_ARG_BoatTravel.pex out/gpu/papyrus/TIF_ARG_NoSurrender.pex)
+hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
+# the places plugin and every place's check current for main's place files, before anything reaches the play machine:
+# what the refresh names stale (a check of another plugin, place files changed since) is built and checked here
+stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
+if [ -n "$stale" ] || [ ! -f "$esp" ]; then
+  echo "places deploy: refreshing first: ${stale:-the plugin is missing}"
+  "$hs_py" -m tools.places refresh $stale || echo "places deploy: the refresh names reds (above); the deploy holds to its own rule below"
+fi
+# our own SKSE pack (argonia-skse: door and sign names, the dodge buffer) staged here at its recorded sha256, pushed
+# below before the stack is laid, so a deploy of the places carries the pack main records
+python3 "$(dirname "$0")/stack.py" fetch --only argonia-skse >/dev/null || { echo "places deploy refused: stack.py fetch argonia-skse" >&2; exit 1; }
+python3 "$(dirname "$0")/stack.py" stage >/dev/null || { echo "places deploy refused: stack.py stage" >&2; exit 1; }
 # and every compiled script of ours the world file's records name (ANW_*: the travel, unlock and light powers ...),
 # so the start proof's Papyrus read finds them bound before a full deploy has run
 for s in papyrus/ANW_*.psc papyrus/TIF_ARG_*.psc; do   # a script with no compiled copy, or an older one, is compiled first
@@ -40,6 +52,9 @@ b = json.loads((esp.parent / "build.json").read_text())
 from tools.places import refresh, worldparts
 REFUSE = ("faces",)   # every person's face and dress: a fault here is seen by every player
 bad = refresh.deploy_faults(esp.parent.parent)   # a check of exactly this plugin, nothing else (owed or not)
+from tools.places import variant
+bad += [f"{pid}: not in the plugin (its plan reads world records that moved): python -m tools.places refresh {pid}"
+        for pid in sorted(set(variant.game_places(Path("newworld/places"))) - set(b.get("held") or []))]
 for pid in sorted(b.get("places") or {}):
     bad += [f"{pid}: {w}" for w in worldparts.stale(pid, esm.resolve())]
     c = Path("out/places/shards") / pid / "check.json"
@@ -144,6 +159,7 @@ stack_on() { stack_on_world NewWorld && readback_all "$esm" "$esp" || { echo "pl
 send_faces
 "$run" put "$here/stack.ps1" C:/argonia/infra/ >/dev/null
 python3 "$here/stack.py" pscheck stack.ps1   # parsed on the machine before it runs: a fault stops here by file and line
+python3 "$here/stack.py" push --only argonia-skse || { echo "places deploy: the SKSE pack was not sent (above)" >&2; exit 1; }
 stack_on
 # the bake: the Creation Kit exports the faces of everyone still listed from the plugin just laid (records_jobs.sh
 # facegen: keyed per person, so a rerun bakes only the rest), then the faces are laid again and checked in full

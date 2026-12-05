@@ -107,6 +107,8 @@ def main(argv: list[str]) -> int:
         sha = esp_sha(out)
         for pid in ids:
             ok, why = current(root, out, pid, sha)
+            if ok and not B.world_stands(pid, out / "shards" / pid):
+                ok, why = False, "its plan reads world records the world file no longer holds as they were (a build leaves it out)"
             behind = "; the world moved under its ground: extract --ground and clearance first" if ground_behind(pid) else ""
             print(f"{pid}: {'current' if ok and not behind else 'to refresh: ' + why + behind}")
         return 0
