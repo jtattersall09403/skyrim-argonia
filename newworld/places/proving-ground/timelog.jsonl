@@ -519,3 +519,5 @@
 {"t": "phase", "at": 1796486551.11, "name": "pg-test: stations plugin from main", "note": "", "pass": "p1796486550"}
 {"t": "phase", "at": 1796487403.28, "name": "walk: new game with the stations laid", "note": "", "pass": "p1796486550"}
 {"t": "phase", "at": 1796487479.68, "name": "walk: new game with the stations laid", "note": "", "pass": "p1796486550"}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796488953.08, "end": 1796489153.85, "secs": 200.8, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796486550", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796489206.82, "end": 1796489289.84, "secs": 83.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796486550", "args": "check proving-ground --no-build", "counts": {}}

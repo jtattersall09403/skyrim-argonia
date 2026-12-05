@@ -1609,10 +1609,11 @@ def faults() -> list[str]:
         build(st)
     seeding = bool(__import__("os").environ.get("PG_SEEDING"))     # pg-test, which assigns the missing ids
     needs = [f"stations: {n} (the place agent seats it by hand)" for n in sorted(set(NEEDS))]
-    if seeding:    # pg-test builds every placed station; one still waiting for its spots is left out, never blocks
-        for n in needs:
+    if seeding:    # pg-test builds every placed station; one still waiting for its spots is left out, never blocks,
+        # and a station that covers a shape no record uses any more still builds (the gate's check names it)
+        for n in needs + [o for o in out if "which no quest uses" in o]:
             print(n.replace("stations: ", "stations: waits: ", 1), file=sys.stderr)
-        needs = []
+        needs, out = [], [o for o in out if "which no quest uses" not in o]
     return out + needs + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults() + spot_faults()
 
 
