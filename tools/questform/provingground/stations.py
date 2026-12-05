@@ -1694,19 +1694,67 @@ def placed(form: dict) -> bool:
         "at" in r or "container" in r["placement"] or "carried_by" in r["placement"] for r in form["refs"])
 
 
+HALL_WHY = ("the station stands it at its hall post's `at` or `beside` in posts.json, on the ground floor's walking mesh, "
+            "looked at from the hall's door; the stations keep no quests row for a thing in the hall")
+
+
+def _promise_rows(forms: list) -> int:
+    """A promise row for each station placement no row says yet, keyed by its reference (`PGnn placement <ref>`):
+    shown by its spot in the place's quests.jsonl (built), or, for a thing in the hall, by its post (accepted)."""
+    from tools.places import promises, quest_spots
+    d = tl.REPO / "newworld/places" / PLACE
+    rows = promises.load(d)
+    said = {s.get("key") for r in rows for s in r.get("said") or []}
+    spots = {r["id"] for r in quest_spots.read(d)}
+    n = max((int(r["id"][1:]) for r in rows if str(r.get("id", "")).startswith("p") and r["id"][1:].isdigit()), default=0)
+    new = []
+    for st, f in forms:
+        for r in f.form["refs"]:
+            if "at" not in r and "existing" not in r["placement"]:
+                continue
+            where = f"{f.sid.upper()} placement {r['id']}"
+            k = promises.key(where, "")
+            if k in said:
+                continue
+            said.add(k)
+            n += 1
+            sid = quest_spots.spot_id(f.qid, r["id"])
+            name = r.get("name") or r["id"]
+            row = {"id": f"p{n:02d}", "said": [{"key": k, "where": where}], "show": "quest"}
+            if "existing" in r["placement"]:
+                row = {"id": row["id"], "what": f"{name} ({r['id']}): station {st['post']} ({st['title']}) uses the "
+                       f"place's own piece", **{k2: v for k2, v in row.items() if k2 != "id"}, "verdict": "accepted",
+                       "why": "the station names a piece the place's draft lays (its formids ref), used as it stands"}
+            elif sid in spots:
+                row = {"id": row["id"], "what": f"{name} ({r['id']}): station {st['post']} ({st['title']}), its spot in "
+                       f"quests.jsonl", **{k2: v for k2, v in row.items() if k2 != "id"}, "quest": [sid],
+                       "verdict": "built", "why": "a spot of the place's quests stage, from its post in posts.json"}
+            else:
+                row = {"id": row["id"], "what": f"{name} ({r['id']}) in the hall, at its post's spot in posts.json",
+                       **{k2: v for k2, v in row.items() if k2 != "id"}, "verdict": "accepted", "why": HALL_WHY}
+            new.append(row)
+    if new:
+        with (d / "promises.jsonl").open("a", encoding="utf-8") as fh:
+            for row in new:
+                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return len(new)
+
+
 def write() -> int:
     for d in (FORMS, EXPECT):
         d.mkdir(exist_ok=True)
         for f in d.iterdir():
             f.unlink()
     _draft_spots()
-    n = 0
+    n, forms = 0, []
     for st in STATIONS:
         for f in build(st):
             (FORMS / f"{f.sid}.json").write_text(json.dumps(f.form, indent=1, ensure_ascii=False) + "\n")
             if f.steps:
                 (EXPECT / f"{f.sid}.txt").write_text(f.expect_text())
+            forms.append((st, f))
             n += 1
+    _promise_rows(forms)
     return n
 
 
