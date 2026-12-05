@@ -120,6 +120,8 @@ std::string ReadState(const Check& c) {
     case Kind::Quest: {
       auto* q = QuestOf(a[0]);
       if (!q) return "no quest";
+      // a failed ending (a log entry flagged Fail Quest) also completes the quest: the failed flag says which it was
+      if (q->data.flags.any(RE::QuestFlag::kFailed)) return "failed";
       if (q->IsCompleted()) return "completed";
       if (q->IsRunning()) return "running";
       return q->IsStopped() ? "stopped" : "stopped";

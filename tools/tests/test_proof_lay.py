@@ -51,6 +51,9 @@ def test_walk_ready_stages_and_lays_the_proof_only_when_asked():
     w = (REPO / "tools/ingame/walk_ready.sh").read_text()
     assert '[ -z "$proof" ] || "$gpu/proof_plugin.sh"' in w
     assert w.count("--hand $proof") == 2
+    # the new game wakes at the opening's start for every lay; the proof's walk is then taken to the proving ground
+    assert "if [ -z \"$proof\" ]; then\n    hand ng-menu" not in w and "hand ng-menu -Console showracemenu" in w
+    assert "-Console 'coc anwprovingground'" in w
     p = (GPU / "proof_plugin.sh").read_text()
     assert "ours\\derived-proof" in p and "ours/proof/ArgoniaProvingGround.esp" in p
     assert "SKSE_TARGET=ArgoniaRecorder" in p

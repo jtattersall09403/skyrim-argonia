@@ -32,7 +32,7 @@
      "if_held": "034CDF:Skyrim.esm"
     }
    ],
-   "journal": "Hall Keeper 15 says the salt by her decides my case."
+   "journal": "Keeper 15 says the salt by her decides my case."
   },
   {
    "number": 20,
@@ -106,7 +106,7 @@
  "objectives": [
   {
    "number": 10,
-   "text": "Take the salt by Hall Keeper 15.",
+   "text": "Take the salt by Keeper 15.",
    "shown_at": [
     10
    ],

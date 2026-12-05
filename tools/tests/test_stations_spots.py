@@ -106,3 +106,18 @@ def test_a_hall_spot_is_posts_jsons_every_time(place):
                                 "ref": "person.pg20.hall", "space": "hall", "pos": [9.0, 9.0, 9.0], "rot": [0, 0, 0]}])
     bad = S.spot_faults()
     assert any("hall spot person.pg20.hall is not posts.json's" in b for b in bad)
+
+
+def _arrival_form(zone_x):
+    f = {"refs": [{"id": "person.k", "at": {"x": 0.0, "y": 0.0, "interior": False}},
+                  {"id": "zone.z", "at": {"x": zone_x, "y": 0.0, "interior": False}}],
+         "triggers": [{"kind": "arrive", "ref": "zone.z", "prerequisite": 10, "sets": 20}],
+         "lines": [{"speaker": "person.k", "results": [{"do": "set_stage", "stage": 10}]}]}
+    return type("F", (), {"sid": "pgx", "form": f})()
+
+
+def test_an_arrival_box_holding_the_speaker_who_opens_it_is_a_fault():
+    # 400 east of the speaker: the 1,200-unit box holds him and the player talking to him, who then never enters it
+    assert S.arrival_faults([_arrival_form(400.0)])
+    assert not S.arrival_faults([_arrival_form(900.0)])
+    assert not S.arrival_faults()    # every station as built

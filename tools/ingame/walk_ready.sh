@@ -3,7 +3,8 @@
 #   walk_ready.sh [--coc ANWHelstrom]     into the world by the console from the main menu, as the deploy's start proof
 #   walk_ready.sh --new-game [--name Walker]   a real new game instead: New, yes, the race menu (Argonian), a name
 #   walk_ready.sh --new-game --proof      the proving ground's block proof: the stations plugin and the recorder laid
-#                                         too (proof_plugin.sh; the recorder records only on a new game)
+#                                         too (proof_plugin.sh; the recorder records only on a new game), then the
+#                                         new game taken to the proving ground (coc anwprovingground)
 # Refuses unless `run.sh streaming` says idle or stopped. It chains existing hand actions only: start the machine, stage
 # the hand plugin (hand_plugin.sh), start the New World card with the hand plugin laid (stack.py menu --hand, the game
 # kept running), into the world, then one still whose caption (tools/ingame/state.py) is printed. It drives no route
@@ -37,16 +38,19 @@ else
   hand ng-new -Keys S -Settle 2
   hand ng-enter -Keys ENTER -Settle 2
   hand ng-yes -Keys ENTER -Settle 25
-  # with the quests plugin laid (every lay but the block proof's), a new game wakes in the opening quest's start, in
-  # first person, and its race menu waits on a line of the quest: the console's showracemenu stands in for that line
-  if [ -z "$proof" ]; then
-    hand ng-menu -Console showracemenu -Settle 4
-  fi
+  # a new game wakes in the opening quest's start (ArgoniaNWStart), in first person, and its race menu waits on a line
+  # of the quest: the console's showracemenu stands in for that line
+  hand ng-menu -Console showracemenu -Settle 4
   hand ng-race -Keys 'W,W,W,W,W,W' -Settle 2
   hand ng-done -Keys R -Settle 2
   hand ng-ok -Keys ENTER -Settle 2
   hand ng-name -Type "$name" -Settle 1
   hand ng-accept -Keys ENTER -Settle 10
+  # the block proof walks at the proving ground: the recorder is armed by the new game, so the console takes the player
+  # there (lower case: a capital letter in the console's text can open a mod's panel)
+  if [ -n "$proof" ]; then
+    hand ng-coc -Console 'coc anwprovingground' -Settle 15
+  fi
 fi
 # the start leaves the console or a menu open (the start proof's typing): the console closed by its own key, a menu by
 # Tab (Escape would open the pause menu), until the plugin reports neither

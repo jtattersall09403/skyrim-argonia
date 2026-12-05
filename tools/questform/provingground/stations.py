@@ -79,6 +79,13 @@ TOME_SUMMON, SPELL_SUMMON = "900029:Argonia.esp", "900028:Argonia.esp"
 POTION_MAGICKA = "03EAF7:Skyrim.esm"           # FortifyMagicka01, Potion of Extra Magicka: more magicka for a minute
 SPELL = "02B96B:Skyrim.esm"                    # Frostbite: a load-order spell taught under our name
 SPELL_NAME = "Proving Frost"
+
+
+def taught(spell):
+    """The spell the player holds once SPELL is taught under SPELL_NAME: the builder's copy carrying that name, by its
+    key in the stations' formids.json (`spell:<form key>`), so the recorder asks for the spell the player learns."""
+    ids = json.loads(Path(__file__).with_name("formids.json").read_text())
+    return f"{int(ids['ids']['questform']['spell:' + spell], 16) & 0xFFFFFF:06X}:{PLUGIN}"
 BOUNTY_FACTION = "10CEE9:Skyrim.esm"
 ENEMY_FACTION = "039F26:Skyrim.esm"
 
@@ -769,17 +776,17 @@ def _pg08(st):
     # switched on outside by a line inside the hall: across the line between inside and outside (the ceiling's away)
     f = Form(st); k = f.keeper(inside=True)
     b = f.ref(f"person.{f.sid}.bandit", "person", "template_person", PERSON, dy=1800, enabled=False, name="Proving Bandit")
-    # the crab is switched on with the bandit, while the player is in the hall (away), and stands far up the path, out of
-    # reach of the bandit and the keepers: within it, it fights them and drags the bandit off his spot
+    # the crab stands far up the path and is switched on only once the bandit is dead: a hostile creature on at the
+    # bandit's stage walks down the path into him and the keepers and kills him before the player arrives
     cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, dy=5000, enabled=False, hostile=True)
     item = ITEMS["lockpick"]
     key = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=b)
     f.form["names"][SPELL] = SPELL_NAME
     f.stage(0, "", shown=False)
     f.stage(10, "Hall Keeper 6 taught me a frost spell and sent me to the bandit up the path outside.",
-            [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}, {"do": "switch_on", "ref": cr}])
+            [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}])
     f.stage(20, "The bandit spoke to me first.")
-    f.stage(30, "I killed the bandit.", [_held(item, 40)])
+    f.stage(30, "I killed the bandit.", [{"do": "switch_on", "ref": cr}, _held(item, 40)])
     f.stage(40, "I took the bandit's pick. A mudcrab waits further up the path.")
     f.stage(50, "I killed the mudcrab by the bandit's spot.", ending="completed")
     f.objective(10, "Meet the bandit up the path.", [10], [20], [b])
@@ -795,7 +802,7 @@ def _pg08(st):
            [{"do": "speaker_hostile"}], kind="answer")
     f.trigger("death", b, 20, 30, choice=True); f.trigger("take", key, 30, 40); f.trigger("death", cr, 40, 50)
     f.step("ask Hall Keeper 6 in the hall to begin", [f"stage {f.edid} >= 10"],
-           [f"spell {SPELL} known", f"enabled {f.a(b)} yes", f"objective {f.edid} 10 shown"])
+           [f"spell {taught(SPELL)} known", f"enabled {f.a(b)} yes", f"objective {f.edid} 10 shown"])
     f.step("walk out and up the path to the bandit (he speaks first)", [f"stage {f.edid} >= 20"],
            [f"objective {f.edid} 20 shown"])
     f.step("answer him Never, and kill him", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
@@ -951,7 +958,7 @@ def _pg13(st):
     f.line(f"{f.sid}.dead", k, "Is the witness dead?", "She is. Station 10: dead holds.", 20, 20,
            conditions=[{"is": "dead", "ref": w}])
     f.form["must_live"] = [{"ref": k, "fail_stage": 90, "main_message": True, "from": 10},
-                           {"ref": w, "fail_stage": 91, "main_message": False, "from": 10, "to": 20}]
+                           {"ref": w, "fail_stage": 91, "main_message": False, "from": 10, "to": 10}]
     f.step("ask Keeper 10 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
     f.step("speak with the witness", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
     f.step("kill the witness, who has vouched: the quest goes on; ask Keeper 10 whether she is dead", [], [])
@@ -967,7 +974,7 @@ def _pg15(st):
     t = f.ref(f"thing.{f.sid}.salt", "thing", "item", ITEMS["salt"], True, dx=160)
     n = f"{f.sid}.heard"
     f.stage(0, "", shown=False)
-    f.stage(10, "Hall Keeper 15 says the salt by her decides my case.", [_held(ITEMS["salt"], 20)])
+    f.stage(10, "Keeper 15 says the salt by her decides my case.", [_held(ITEMS["salt"], 20)])
     f.stage(20, "", [
         {"do": "choice", "text": "Station 15: how do you plead?", "buttons": [
             {"label": "Ask for a hearing", "stage": 30, "conditions": []},
@@ -978,9 +985,9 @@ def _pg15(st):
         {"do": "show_message", "text": "Station 15: the hearing, behind the black."}, {"do": "fade", "to": "clear"}],
         ending="completed")
     f.stage(31, "I walked away.", ending="completed")
-    f.objective(10, "Take the salt by Hall Keeper 15.", [10], [20], [t])
+    f.objective(10, "Take the salt by Keeper 15.", [10], [20], [t])
     f.begin(k); f.trigger("take", t, 10, 20)
-    f.step("ask Hall Keeper 15 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("ask Keeper 15 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
     f.step("take the salt: a box with two buttons opens (Ask for a hearing, Walk away)", [f"stage {f.edid} >= 20"],
            [f"done {f.edid} 20"])
     f.step("press Ask for a hearing: the screen goes black, the hearing's message shows, the screen comes back",
@@ -1149,7 +1156,7 @@ def _pg23(st):
     f.form["names"][SPELL] = SPELL_NAME
     f.step("ask Keeper 26 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
     f.step("ask him for the power: the word wall's light and sound, then the power is yours", [f"stage {f.edid} >= 20"],
-           [f"spell {SPELL} known", f"quest {f.edid} completed"])
+           [f"spell {taught(SPELL)} known", f"quest {f.edid} completed"])
     return [f]
 
 
@@ -1617,6 +1624,30 @@ def spot_faults() -> list[str]:
     return out
 
 
+ZONE_HALF, TALK_REACH = 600, 200   # the builder's arrival box (half its side) and how far a talking player stands
+
+
+def arrival_faults(forms=None) -> list[str]:
+    """An arrival the player must walk into after a line: the box (the builder's, 1,200 units square) must not hold the
+    speaker of the line that opens it, or the player talking there is already inside when it opens and never enters."""
+    out = []
+    for f in forms if forms is not None else [f for st in STATIONS for f in build(st)]:
+        at = {r["id"]: r.get("at") for r in f.form["refs"]}
+        for t in f.form.get("triggers", []):
+            z = at.get(t["ref"]) if t["kind"] == "arrive" and t["prerequisite"] > 0 else None
+            if not z:
+                continue
+            for ln in f.form["lines"]:
+                if not any(r.get("do") == "set_stage" and r.get("stage") == t["prerequisite"] for r in ln["results"]):
+                    continue
+                sp = at.get(ln["speaker"])
+                if sp and not sp.get("interior") and abs(sp["x"] - z["x"]) < ZONE_HALF + TALK_REACH \
+                        and abs(sp["y"] - z["y"]) < ZONE_HALF + TALK_REACH:
+                    out.append(f"{f.sid}: {ln['speaker']} opens the arrival {t['ref']} standing inside its box (or "
+                               f"within {TALK_REACH} of it): a player talking there never enters it")
+    return out
+
+
 def faults() -> list[str]:
     t = tl.tally()
     have = set(t["shapes"]) | set(t["adjacencies"])
@@ -1633,7 +1664,7 @@ def faults() -> list[str]:
         for n in needs + [o for o in out if "which no quest uses" in o]:
             print(n.replace("stations: ", "stations: waits: ", 1), file=sys.stderr)
         needs, out = [], [o for o in out if "which no quest uses" not in o]
-    return out + needs + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults() + spot_faults()
+    return out + needs + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults() + spot_faults() + arrival_faults()
 
 
 def _draft_spots() -> None:

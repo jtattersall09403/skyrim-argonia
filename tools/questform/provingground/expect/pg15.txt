@@ -1,5 +1,5 @@
 station pg15 ARG_PG_PG15 Station 15: A choice on a message box, then a hearing after a fade
-step 1 ask Hall Keeper 15 to begin
+step 1 ask Keeper 15 to begin
 when stage ARG_PG_PG15 >= 10
 expect objective ARG_PG_PG15 10 shown
 step 2 take the salt: a box with two buttons opens (Ask for a hearing, Walk away)

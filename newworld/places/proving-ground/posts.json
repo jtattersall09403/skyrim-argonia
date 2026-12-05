@@ -698,13 +698,13 @@
   "at": {
    "cell": "000800:ArgoniaNewWorld.esm",
    "interior": false,
-   "x": -25568.0,
+   "x": -25068.0,
    "y": 209136.0,
    "z": 216.0,
    "rz": 0.0
   },
   "radius": 200,
-  "why": "clear ground 400 units east of post 23, between it and post 24, for a station's trigger box"
+  "why": "clear ground 900 units east of post 23, just past post 24, for a station's trigger box: the box (1,200 units square) clears post 23 and a player talking there, so the walk east enters it"
  },
  "brawl": {
   "post": 24,
