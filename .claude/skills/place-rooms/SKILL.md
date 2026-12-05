@@ -189,6 +189,9 @@ A room is a cell, and its cell carries settings the player feels at once:
 - **Private or public.** A home or a shop is private (sleeping in its beds or staying after hours is a crime); an
   inn, a guard room or a temple is public: set by the build from who lives there (A room inside another, a back door, above), a
   space's own `public` standing over it.
+- **Music.** A room plays its place's own piece, and a room copied from a dungeon cell plays the world's dungeon
+  type. A room whose use differs from its source cell's (a council hall or a temple made from a dungeon, a dark cellar
+  made from a house) says its use in `space.json`: `"music": "place"` or `"music": "dungeon"`.
 - **Water.** A flooded room or a grotto has the cell's water at the height of the water outside against its door;
   a room with no water has none.
 - **How much.** A room holds what it needs and no more: nine in ten of Skyrim's interiors hold under about 1,000

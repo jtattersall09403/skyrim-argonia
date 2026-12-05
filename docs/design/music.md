@@ -211,6 +211,8 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
   land's), never its source cell's type: those carry Skyrim's tracks or King of the Murkmire's copy of them. A room
   copied from a dungeon cell (Skyrim's MUSDungeon, MUSDungeonCave, MUSDungeonFort, MUSDungeonIce or MUSDread) plays
   `ANW_MUSDungeon` (records.json `dungeon`: explore-night and explore-hist, Skyrim's MUSDungeon as the template). A
+  room whose use differs from its source cell's says it in its `space.json` (`"music": "place"` for a hall or temple
+  copied from a dungeon, as Helstrom's Xanmeer; `"music": "dungeon"` for a dark room copied from a house). A
   traders' holding cell has none, as Skyrim's. `python3 -m tools.places.room_music` and the place check fail on any
   room of ours on another type or none;
 - a new game opens on the theme: `ANW_MUSStart` (records.json `start`, Skyrim's MUSSpecialIntro as the template:

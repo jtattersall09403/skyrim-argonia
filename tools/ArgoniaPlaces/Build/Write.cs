@@ -282,6 +282,7 @@ static class Write
                 }
                 nRefs++;
             }
+            RoomsAndPortals(ctx, plan, refByKey);
             RoomLocations(plan, interiors, worldCells);
             RoomMusic(plan, interiors, worldCells, world, srcMusic);
             // cleared world refs: the world's ref, Initially Disabled (each once, whatever the plans repeat)
@@ -455,12 +456,17 @@ static class Write
     /// King of the Murkmire's tracks, vanilla music the new world keeps out). A room takes the music of the region its
     /// place stands in, as the world's cells list it: the place's own music region (a city or town piece, the region of
     /// highest sound priority) for a home, shop, hall or any room, the world's dungeon type ANW_MUSDungeon (our own dark
-    /// pieces) for a room copied from a dungeon. A place no music region covers leaves its rooms on the land's type.
+    /// pieces) for a room copied from a dungeon. A room whose space names its use (`music`: "place" for a hall, temple or
+    /// home made from a dungeon cell, "dungeon" for a dark room made from a house) takes that one instead. A place no
+    /// music region covers leaves its rooms on the land's type.
     public static void RoomMusic(JsonElement plan, Dictionary<string, Cell> interiors, Dictionary<(int, int), ICellGetter> worldCells,
         ISkyrimModGetter world, Dictionary<string, FormKey> srcMusic)
     {
         var regions = world.Regions.ToDictionary(r => r.FormKey);
         var spaces = plan.GetProperty("interiors").EnumerateArray().Select(i => i.GetProperty("space").GetString()!).ToHashSet();
+        var use = plan.GetProperty("interiors").EnumerateArray()
+            .Where(i => i.TryGetProperty("music", out var m) && m.ValueKind == JsonValueKind.String)
+            .ToDictionary(i => i.GetProperty("space").GetString()!, i => i.GetProperty("music").GetString()!);
         var found = new List<(int pri, FormKey music)>();
         foreach (var r in plan.GetProperty("refs").EnumerateArray())
         {
@@ -476,7 +482,8 @@ static class Write
         foreach (var space in spaces)
         {
             if (!interiors.TryGetValue(space, out var cell)) continue;
-            var dungeon = srcMusic.TryGetValue(space, out var sm) && sm.ModKey.FileName == "Skyrim.esm" && DungeonMusic.Contains(sm.ID);
+            var dungeon = use.TryGetValue(space, out var u) ? u == "dungeon"
+                : srcMusic.TryGetValue(space, out var sm) && sm.ModKey.FileName == "Skyrim.esm" && DungeonMusic.Contains(sm.ID);
             cell.Music.SetTo(dungeon ? land : place);
         }
     }
@@ -553,6 +560,37 @@ static class Write
         using var d = JsonDocument.Parse(rows);
         Console.WriteLine(JsonSerializer.Serialize(d.RootElement.EnumerateArray().Select(RefFlags).ToList()));
         return 0;
+    }
+
+    /// A copied room's rooms and portals as its source cell joins them: each portal's two rooms (XPOD), each room
+    /// marker's half extents (XMBO), the rooms it sees into (XLRM) and its room data (XRMR), each link turned to our
+    /// copy of the source ref. Without them a portal joins nothing and the engine never draws a room the player is not inside.
+    /// A link to a source ref the copy does not keep is left out.
+    static void RoomsAndPortals(Ctx ctx, JsonElement plan, Dictionary<string, PlacedObject> refByKey)
+    {
+        var ours = new Dictionary<FormKey, PlacedObject>();
+        foreach (var r in plan.GetProperty("refs").EnumerateArray())
+            if (S(r, "src") is { } sk && TryKey(sk, out var sfk) && ctx.Source.ContainsKey(sfk)
+                && refByKey.TryGetValue(r.GetProperty("fk").GetString()!, out var o))
+                ours[sfk] = o;
+        foreach (var (sfk, o) in ours)
+        {
+            var src = ctx.Source[sfk];
+            if (src.BoundHalfExtents is { } be) o.BoundHalfExtents = be;
+            if (src.Portals is { Count: > 0 } ps)
+            {
+                o.Portals = new();
+                foreach (var p in ps)
+                    if (ours.TryGetValue(p.Origin.FormKey, out var a) && ours.TryGetValue(p.Destination.FormKey, out var b))
+                    {
+                        var q = new Portal(); q.Origin.SetTo(a.FormKey); q.Destination.SetTo(b.FormKey); o.Portals.Add(q);
+                    }
+            }
+            if (src.LinkedRooms is { Count: > 0 } lr)
+                foreach (var l in lr)
+                    if (ours.TryGetValue(l.FormKey, out var x)) o.LinkedRooms.Add(x.FormKey);
+            if (src.RoomPortal is { } rp) o.RoomPortal = rp.DeepCopy();
+        }
     }
 
     static PlacedObject MakeRef(Ctx ctx, JsonElement r)
