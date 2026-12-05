@@ -281,8 +281,10 @@ def main(argv=None) -> int:
         # the world tables made from the lane's changed sources, by the tool (people or stock alone: stockdb load, a
         # second; anything else: build_db under admission), so no reader ever reads tables older than their sources
         t = time.time()
-        r = subprocess.run([_py(), "-c", "from pathlib import Path; from tools.newworld import refresh as R; "
-                            "print(*R.refresh_tables(Path('.').resolve(), False)[1])"], cwd=REPO, capture_output=True, text=True)
+        src = [p for p in paths if tables_sources_changed([p])]
+        r = subprocess.run([_py(), "-c", "import sys; from pathlib import Path; from tools.newworld import refresh as R; "
+                            "print(*R.refresh_tables(Path('.').resolve(), False, sys.argv[1:])[1])", *src],
+                           cwd=REPO, capture_output=True, text=True)
         made = r.stdout.split()
         print(f"land gate: world tables {'RED' if r.returncode or made else 'ok'} ({time.time() - t:.0f}s)", flush=True)
         if r.returncode:

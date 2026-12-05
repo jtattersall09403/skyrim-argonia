@@ -111,3 +111,16 @@ def test_a_people_source_change_reloads_the_stock_tables_alone(tmp_path, monkeyp
     R.refresh_tables(root, False)
     assert ran[0] == "tools.newworld.build_db"
     assert json.loads((root / R.STAMP).read_text())["files"]
+
+
+def test_a_lanes_changed_paths_choose_the_reload(tmp_path, monkeypatch):
+    from tools.newworld import refresh as R
+    ran = []
+    (tmp_path / R.WEALTH).parent.mkdir(parents=True)
+    (tmp_path / R.WEALTH).write_text("{}")
+    monkeypatch.setattr(R, "_run", lambda *a, root: ran.append(a[0]))
+    R.refresh_tables(tmp_path, False, ["newworld/sources/people/a.json", "newworld/places/x/people.jsonl"])
+    assert ran == ["tools.newworld.stockdb"]
+    ran.clear()
+    R.refresh_tables(tmp_path, False, ["newworld/sources/key.json"])
+    assert ran == ["tools.newworld.build_db", "tools.newworld.wealth", "tools.newworld.stockdb"]

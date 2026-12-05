@@ -92,9 +92,20 @@ def _file_shas(root: Path) -> dict[str, str]:
             for p in sorted({p for s in DB_SOURCES for p in _files(root, s)}) if p.is_relative_to(root)}
 
 
-def refresh_tables(root: Path, dry: bool) -> tuple[bool, list[str]]:
-    """(stale, committed files changed)."""
+def refresh_tables(root: Path, dry: bool, changed_paths: list[str] | None = None) -> tuple[bool, list[str]]:
+    """(stale, committed files changed). `changed_paths` (a lane's or a range's changed files, from git) stands in for
+    the stamp, which a fresh worktree lacks: people or stock sources alone reload their tables, anything else rebuilds."""
     stamp = root / STAMP
+    if changed_paths is not None and not dry:
+        before = _snapshot(table_files(root) + [root / WEALTH])
+        if all(m.startswith(STOCK_ONLY) for m in changed_paths):
+            print(f"tables: only people or stock sources changed ({len(changed_paths)}): stockdb load alone", flush=True)
+            _run("tools.newworld.stockdb", "load", root=root)
+            return True, _changed(before, _snapshot(table_files(root) + [root / WEALTH]), root)
+        _run("tools.newworld.build_db", root=root)
+        _run("tools.newworld.wealth", "derive", root=root)
+        _run("tools.newworld.stockdb", "load", root=root)
+        return True, _changed(before, _snapshot(table_files(root) + [root / WEALTH]), root)
     key = tables_key(root)
     held = json.loads(stamp.read_text()).get("tables") if stamp.exists() else None
     if held == key:
