@@ -231,6 +231,35 @@ def clear(tree: Path, rows: list[dict]) -> None:
         git(tree, "update-index", "-q", "--refresh", check=False)
 
 
+# append-only logs that jobs run from the main tree add rows to (a place's time log): never in the way of a level;
+# their unlanded rows are kept aside, the file levelled, and the rows appended again (de-duplicated)
+APPEND_ONLY = ("timelog.jsonl",)
+
+
+def appended(tree: Path, rows: list[dict]) -> dict[str, list[str]]:
+    """The rows of each append-only file in the tree that neither HEAD nor origin/main holds."""
+    keep = {}
+    for r in rows:
+        p = r["path"]
+        if not p.endswith(APPEND_ONLY) or not (tree / p).is_file():
+            continue
+        have = set()
+        for ref in ("HEAD", "origin/main"):
+            have |= set(git(tree, "show", f"{ref}:{p}", check=False).stdout.splitlines())
+        keep[p] = [ln for ln in (tree / p).read_text().splitlines() if ln.strip() and ln not in have]
+    return keep
+
+
+def refold(tree: Path, keep: dict[str, list[str]]) -> None:
+    for p, lines in keep.items():
+        f = tree / p
+        cur = f.read_text() if f.exists() else ""
+        have = set(cur.splitlines())
+        add = [ln for ln in dict.fromkeys(lines) if ln not in have]
+        if add:
+            f.write_text(cur + ("" if not cur or cur.endswith("\n") else "\n") + "\n".join(add) + "\n")
+
+
 def places_of(paths: list[str]) -> list[str]:
     return sorted({p.split("/")[2] for p in paths if p.startswith("newworld/places/") and p.count("/") >= 3})
 
@@ -313,6 +342,16 @@ def level(tree: Path, mode: str, auto: bool) -> dict:
         (JOBS / PENDING).write_text(str(tree) + "\n")
         res.update(code=4, deferred=", ".join(jobs))
         return res
+    keep = appended(tree, real)
+    if keep:   # set aside, levelled with the rest, appended again after the fast-forward
+        logs = [r for r in real if r["path"] in keep]
+        for r in logs:
+            r["fix"] = "head" if blob_at(tree, "HEAD", r["path"]) else "unstage"
+        stale = stale + logs
+        res["collide"] = [r for r in res["collide"] if r["path"] not in keep]
+        real = [r for r in real if r["path"] not in keep]   # job rows, kept in the tree: never work in the way
+        res["real"] = [r["path"] for r in real]
+        res["real_lines"] = [ln for ln in res["real_lines"] if ln.split(" (")[0] not in keep]
     clear(tree, stale)
     res["cleared"] = res["stale"]
     hook = os.environ.get("LEVEL_MAIN_TEST_HOOK")   # the tests write the owner's autosave here, mid-level
@@ -323,10 +362,12 @@ def level(tree: Path, mode: str, auto: bool) -> dict:
             res.update(code=1, why="real unlanded work collides with what landed")
             return res
         m = git(tree, "merge", "-q", "--ff-only", target, check=False)
+        refold(tree, keep)
         if m.returncode:
             busy = "index.lock" in m.stderr or "Unable to create" in m.stderr
             res.update(code=5 if busy else 1, why=m.stderr.strip()[-400:])
             return res
+    refold(tree, keep)
     res["code"] = 3 if real else 0
     res["head"] = out(tree, "rev-parse", "HEAD")
     if (JOBS / PENDING).exists() and (JOBS / PENDING).read_text().strip() == str(tree):

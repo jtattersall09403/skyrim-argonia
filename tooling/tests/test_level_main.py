@@ -214,3 +214,16 @@ def test_a_lanes_job_started_from_the_main_folder_does_not_hold_main():
     assert level_main.lane_job("infra/gpu-box/bench_deploy.sh p --tree /home/u/repo/.claude/worktrees/karshnaal-walk3", lanes)
     assert not level_main.lane_job("make check", lanes)
     assert not level_main.lane_job("bash -c cd wt-ashgate-walk3x", lanes)
+
+
+def test_a_jobs_time_log_rows_never_hold_the_main_tree(scene):
+    env, main, other, tmp = scene
+    log = "newworld/places/p1/timelog.jsonl"
+    commit_in(env, other, {log: '{"a": 1}\n'}, "log base")
+    g(env, main, "pull", "-q", "origin", "main")
+    commit_in(env, other, {log: '{"a": 1}\n{"lane": 2}\n'}, "a lane's rows landed")
+    (main / log).write_text('{"a": 1}\n{"job": 3}\n')   # a job run from the main tree appended its row
+    r = level(env, main, "--auto")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
+    assert (main / log).read_text() == '{"a": 1}\n{"lane": 2}\n{"job": 3}\n'   # every row kept, none twice
