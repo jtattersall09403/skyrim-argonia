@@ -313,7 +313,6 @@ placements:
 - ref: thing.mn05.spare-mat
   kind: thing
   formKey: 'helstrom:ref:helstrom.NESHSPAREMAT'
-  owner: npc.mn.nesh-deeka
   anchor:
     place: helstrom
     need: the spare sleeping mat in Nesh-Deeka's house, 01ArgonianHouseinside.8 (promise p198)
