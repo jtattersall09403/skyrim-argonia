@@ -289,16 +289,6 @@ placements:
       a house with a table and a bed inside
   enabled: true
   placeName: Vosh-Leera's House
-- ref: thing.mn02.sick-hist
-  kind: thing
-  formKey: jal-veesa:ref:jal-veesa.STATE.SICKHIST
-  name: Jal-Veesa's Hist
-  anchor:
-    place: jal-veesa
-    rule: surface
-    need: the tall grey tree on its mound at the middle of the town, its sap pool at its foot, its bark darkened by the recolour tool and dead roots
-      set round it
-  enabled: true
 conclusions:
 - id: c1
   statement: The trees are sick for a reason nobody yet knows, and the town dies with its tree.

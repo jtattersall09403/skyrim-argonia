@@ -159,7 +159,7 @@ case "${1:-}" in
     "$py" -m tools.questform check out/questform-nw-read/*.json | grep -v ": passes$" || true
     ok=0
     tool questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)" || ok=1
-    tool placecheck out/ArgoniaQuests.esp "${lo[@]}" | grep -E "^(FAIL|placecheck)" || ok=1
+    tool placecheck out/ArgoniaQuests.esp "${lo[@]}" | grep -E "^ *(FAIL|placecheck)" || ok=1
     "$py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)"
     [ "$ok" = 0 ] || { echo "quests: questcheck or placecheck failed (above)" >&2; exit 1; } ;;
   seed)
