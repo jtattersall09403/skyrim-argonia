@@ -82,7 +82,10 @@ def stamp(kind: str, path: str) -> str | None:
 
 
 def _valid(entry: dict) -> bool:
-    return all(stamp(k, p) == s for k, p, s in entry["reads"])
+    """Every thing it read stands as it was; and it kept the code that ran (an entry that kept no file of ours knew
+    nothing of what it read)."""
+    return any(p.startswith("@/") and p.endswith(".py") for _k, p, _s in entry["reads"]) \
+        and all(stamp(k, p) == s for k, p, s in entry["reads"])
 
 
 def _load(d: Path) -> list[tuple[Path, dict]]:
@@ -115,7 +118,7 @@ def cached(name: str, fn):
         _rec.remove(reads)
     # the code that ran: every module of ours loaded before the row began, as well as those it imported itself
     reads |= {("f", f) for f in before | after if f.startswith(str(REPO))}
-    kept = sorted({(k, _norm(p)) for k, p in reads if not _volatile(p)})
+    kept = sorted({(k, n) for k, p in reads for n in [_norm(p)] if not _volatile(n)})
     stamped = [[k, p, stamp(k, p)] for k, p in kept]
     # a thing read that is gone now (a temporary file) is no input; one that never existed (a probe) must stay absent
     entry = {"at": time.time(), "reads": stamped, "result": result}
@@ -136,6 +139,9 @@ DERIVED = ("/out/places/assets/", "/out/places/shapes/", "/out/places/maps/", "/
 
 def _volatile(p: str) -> bool:
     """What a row reads that is no input: the interpreter's own files, /proc, /dev, temporary files, the derived
-    caches (DERIVED) and this cache."""
+    caches (DERIVED) and this cache. A repository file (`@/...`) is an input wherever the repository stands, a
+    worktree under /tmp too (else a row run there keeps nothing it read and stands for the place for ever)."""
+    if p.startswith("@/"):
+        return any(x in p for x in DERIVED) or "__pycache__" in p
     return any(x in p or p.startswith("@" + x) for x in DERIVED) or p.startswith(("/proc", "/dev", "/sys", "/tmp", sys.prefix, sys.base_prefix, tempfile.gettempdir())) \
         or "__pycache__" in p or p.startswith((str(root()), str(Path.home() / ".argonia" / "cache"))) or "site-packages" in p

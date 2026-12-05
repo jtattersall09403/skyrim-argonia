@@ -14,10 +14,13 @@ def test_a_row_reruns_only_when_what_it_read_moved(tmp_path, monkeypatch):
     read.write_text('{"n": 1}')
     other.write_text("x")
     d.mkdir()
+    code = tmp_path / "row.py"                    # the row's code, as a module of ours it ran
+    code.write_text("")
     runs = []
 
     def row():
         runs.append(1)
+        code.read_text()
         return {"n": json.loads(read.read_text())["n"], "names": sorted(p.name for p in d.iterdir())}
 
     assert rowcache.cached("t", row) == {"n": 1, "names": []}
@@ -50,3 +53,22 @@ def test_the_people_files_are_read_only_when_a_place_row_asks(tmp_path, monkeypa
     assert "people" in lazy._load
     assert lazy["people"] == full["people"] == [{"id": "a"}, {"id": "b"}]
     assert dict(lazy.items()) == full
+
+
+def test_a_check_of_another_places_dir_is_never_kept_for_the_real_place(tmp_path):
+    """PLACES_DIR at a test's or an audit's copy: its reads are outside the repository, so a kept result would stand
+    for the real place however its files change."""
+    from tools.places.draft import check, io
+    assert check.cacheable(io.ROOT / "newworld" / "places", io.ROOT / "out" / "places" / "bundles")
+    assert not check.cacheable(tmp_path / "places", io.ROOT / "out" / "places" / "bundles")
+    assert not check.cacheable(io.ROOT / "newworld" / "places", tmp_path / "bundles")
+
+
+def test_a_repository_file_is_an_input_even_when_the_repository_stands_under_tmp():
+    assert not rowcache._volatile("@/newworld/places/x/spaces/exterior/refs.jsonl")
+    assert rowcache._volatile("@/out/places/assets/x.json") and rowcache._volatile("@/tools/__pycache__/x.pyc")
+    assert rowcache._volatile("/tmp/scratch.json")
+
+
+def test_an_entry_that_kept_no_code_of_ours_is_never_valid():
+    assert not rowcache._valid({"reads": [["d", "/home/ubuntu/.argonia", None]]})

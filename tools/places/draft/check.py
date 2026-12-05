@@ -56,13 +56,20 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     """The fast phase's faults in two parts: the place's rows (pieces, ground, rooms, paths, beds, lights, plan),
     kept by `rowcache` against every file they read, so they rerun only when one of those changed; and the people
     rows (people, promises, stations, life, voices, worn gear), which run each time and cost seconds."""
-    if places != io.PLACES or bundles != io.BUNDLES:
+    if not cacheable(places, bundles):
         return _check(place_id, bundles, places, gives, "all")
     from tools.places.draft import rowcache
     geo = rowcache.cached(f"draft-place/{place_id}", lambda: _place_rows(place_id, bundles, places))
     summary.clear()
     summary.update(geo["summary"])
     return geo["bad"] + _check(place_id, bundles, places, gives, "people", geo)
+
+
+def cacheable(places: Path, bundles: Path) -> bool:
+    """The place rows are kept (shared by every worktree, under the place's name) only for the repository's own
+    places and bundles: a check pointed elsewhere (PLACES_DIR at a test's or an audit's copy) reads files the cache
+    does not keep, and its result would stand for the real place."""
+    return Path(places) == io.ROOT / "newworld" / "places" and Path(bundles) == io.ROOT / "out" / "places" / "bundles"
 
 
 def _place_rows(place_id: str, bundles: Path, places: Path) -> dict:
