@@ -147,7 +147,6 @@
   },
   "objective.marker:container": {
    "used_by": [
-    "MN05",
     "MN06",
     "MN07",
     "MN08",
@@ -207,6 +206,7 @@
    "used_by": [
     "MN02",
     "MN03",
+    "MN05",
     "MN12",
     "MN15"
    ]
@@ -307,14 +307,13 @@
   },
   "result.give_ownership:container@inside": {
    "used_by": [
-    "MN05",
     "MN14"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
-  "result.give_ownership:container@outside": {
+  "result.give_ownership:thing@inside": {
    "used_by": [
     "MN05"
    ]
@@ -427,6 +426,7 @@
   },
   "result.set_rank": {
    "used_by": [
+    "MN05",
     "MN13",
     "MN17",
     "MN19"
