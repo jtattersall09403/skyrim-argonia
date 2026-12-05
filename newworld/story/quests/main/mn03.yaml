@@ -178,7 +178,6 @@ things:
   where: given by Vosh-Leera
 - id: thing.mn03.sealed-scar
   kind: thing
-  name: Sealed Scar
   source: 'new: a small activator of ours on the young Hist''s trunk, grey paste filling a closed cut (Skyrim''s clutter
     under our name); look only, no trigger'
   where: Teel-Fen Weir, the young Hist on the platform

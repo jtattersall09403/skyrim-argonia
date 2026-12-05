@@ -66,7 +66,7 @@ static class QuestForm
     public const int DoorStand = 150;    // a person placed by a load door stands within this many units of where the player comes out
     public const int GreetReach = 500;   // a speaks-first person greets a player within this many units   // a Papyrus array made by `new` holds 128; no vanilla property array exceeds 35
 
-    public static readonly FormKey XMarker = FormKey.Factory("00003B:Skyrim.esm"), Player = FormKey.Factory("000014:Skyrim.esm"),
+    public static readonly FormKey XMarker = FormKey.Factory("00003B:Skyrim.esm"), MapMarker = FormKey.Factory("000010:Skyrim.esm"), Player = FormKey.Factory("000014:Skyrim.esm"),
         Gold = FormKey.Factory("00000F:Skyrim.esm"), Achievements = FormKey.Factory("0FC85D:Skyrim.esm"),
         ForceGreetTemplate = FormKey.Factory("03C1C4:Skyrim.esm"), ForceGreetCopy = FormKey.Factory("01703F:Skyrim.esm"); // MS05InductionForcegreet
     public const string StayPackage = "DefaultSandboxEditorLocation512";   // a new person's own package (Person)

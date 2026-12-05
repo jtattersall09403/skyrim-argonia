@@ -192,7 +192,7 @@ static class QuestFormRead
             var baseKey = rec switch { IPlacedNpcGetter n => n.Base.FormKey, IPlacedObjectGetter o => o.Base.FormKey, _ => FormKey.Null };
             var isNew = k.ModKey == c.Mod.ModKey && k.ID >= 0x800000 && k.ID <= 0x8FFFFF;
             var isDoor = c.All.Any(m => m.Doors.Any(d => d.FormKey == baseKey));
-            j["kind"] = npc ? "person" : isDoor ? "door" : baseKey == QuestForm.XMarker || baseKey == QuestForm.ZoneBase ? "marker" : "thing";
+            j["kind"] = npc ? "person" : isDoor ? "door" : baseKey == QuestForm.XMarker || baseKey == QuestForm.MapMarker || baseKey == QuestForm.ZoneBase ? "marker" : "thing";
             if (!isNew) j["placement"] = new JsonObject { ["existing"] = k.ToString() };
             else
             {
