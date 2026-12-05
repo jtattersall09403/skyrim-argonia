@@ -1,0 +1,707 @@
+{
+ "topic.mn01-where": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Where am I?",
+    "lines": [
+     "You are in the hold of the work barge, moored at Ashgate Landing, a reed-cutters' camp on the river in Black Marsh.",
+     "This gang came up from the sea to serve the Owing, days of owed work in place of a cell, cutting reed for the mat-makers of Stormhold.",
+     "The door is locked from outside until the gang-master, a Dunmer named Dralin Uveran, takes your name. It will not be long.",
+     "I do not know your face. What is your name?"
+    ],
+    "facts": [
+     "fact.mn01.where",
+     "fact.mn01.owing",
+     "fact.mn01.locked"
+    ]
+   }
+  ]
+ },
+ "topic.mn01-name": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "My name? I'll tell you.",
+    "lines": [
+     "That is a good name. I will call it across the barge at every meal, so you know the pot is ready.",
+     "Every gang has a fighter, a hunter, a thief and someone who knows a poultice.",
+     "What were you before the marsh caught you?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-trade": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you mean, my trade?",
+    "lines": [
+     "What you did before is what you will be good at here. Its five skills come a little easier from today.",
+     "Each school of magic among them brings its first spell, one for each school.",
+     "A warrior has One-Handed, Two-Handed, Block, Heavy Armour and Smithing.",
+     "A hunter has Archery, Sneak, Light Armour, Alchemy and One-Handed.",
+     "A thief has Sneak, Lockpicking, Pickpocket, Speech and Light Armour.",
+     "A battlemage has Destruction, Alteration, Conjuration, One-Handed and Heavy Armour.",
+     "A healer has Restoration, Alchemy, Illusion, Alteration and Speech.",
+     "A nightblade has Illusion, Sneak, One-Handed, Destruction and Light Armour.",
+     "If you are none of those, you may name your own five."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-trade-warrior": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a warrior.",
+    "lines": [
+     "Then you can carry a blade and a shield.",
+     "The bar is off the door now. Go out onto the landing, where the gang-master waits for your name."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-trade-hunter": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a hunter.",
+    "lines": [
+     "There is game enough in the reeds for a hunter.",
+     "I hear the bar lift outside. The door is open, so go out to the landing. Dralin Uveran is waiting to take your name."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-trade-thief": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a thief.",
+    "lines": [
+     "Then keep your hands off my stall and my pot. I will be watching both.",
+     "The door is open, I heard the bar go. Out on the landing, Dralin Uveran will want your name."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-trade-battlemage": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a battlemage.",
+    "lines": [
+     "You are a mage with a blade, and now you are on a reed gang. Flames, Oakflesh and Conjure Familiar are yours to keep.",
+     "Now the bar is gone from the door. Go up onto the landing, and give the gang-master your name."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-trade-healer": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a healer.",
+    "lines": [
+     "The gang will want you when the reed cuts their hands. Healing, Clairvoyance and Oakflesh are yours to keep.",
+     "That is the bar lifting. You may go out to the landing now, and Dralin Uveran will ask your name."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-trade-nightblade": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a nightblade.",
+    "lines": [
+     "I will not ask what you did by night. Clairvoyance and Flames are yours to keep.",
+     "The bar is lifting. Go out on the landing, where the Dunmer gang-master is waiting to take your name."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-trade-own": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "None of those. I'll name my own five.",
+    "lines": [
+     "Then name them, one at a time, and tell me when that is all.",
+     "Every skill that you name will rise by five from today.",
+     "I will not take the same one twice."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-one-handed": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "One-Handed.",
+    "lines": [
+     "One-Handed. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-two-handed": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Two-Handed.",
+    "lines": [
+     "Two-Handed. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-archery": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Archery.",
+    "lines": [
+     "Archery. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-block": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Block.",
+    "lines": [
+     "Block. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-heavy-armor": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Heavy Armor.",
+    "lines": [
+     "Heavy armour. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-light-armor": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Light Armor.",
+    "lines": [
+     "Light armour. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-smithing": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Smithing.",
+    "lines": [
+     "Smithing. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-destruction": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Destruction.",
+    "lines": [
+     "Destruction. I have it.",
+     "Flames, its first spell, is yours to keep.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-alteration": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Alteration.",
+    "lines": [
+     "Alteration. I have it.",
+     "Oakflesh, its first spell, is yours to keep.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-illusion": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Illusion.",
+    "lines": [
+     "Illusion. I have it.",
+     "Clairvoyance, its first spell, is yours to keep.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-conjuration": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Conjuration.",
+    "lines": [
+     "Conjuration. I have it.",
+     "Conjure Familiar, its first spell, is yours to keep.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-restoration": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Restoration.",
+    "lines": [
+     "Restoration. I have it.",
+     "Healing, its first spell, is yours to keep.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-enchanting": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Enchanting.",
+    "lines": [
+     "Enchanting. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-alchemy": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Alchemy.",
+    "lines": [
+     "Alchemy. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-sneak": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Sneak.",
+    "lines": [
+     "Sneak. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-lockpicking": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Lockpicking.",
+    "lines": [
+     "Lockpicking. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-pickpocket": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Pickpocket.",
+    "lines": [
+     "Pickpocket. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-speech": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Speech.",
+    "lines": [
+     "Speech. I have it.",
+     "Name the next one, or tell me that is all."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-five": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "That is all five.",
+    "lines": [
+     "Then it is settled. Five is plenty for a reed gang.",
+     "The bar is off the door. Go out onto the landing, and give Dralin Uveran your name."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-owing@npc.mn.okeeh": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is the Owing?",
+    "lines": [
+     "Black Marsh has no jails in its own towns. A debtor, a thief or a stranger who broke the peace is given days of owed work instead.",
+     "A broker sells those days to a gang-master, such as Dralin Uveran, who feeds the gang and works it until the days are served.",
+     "Most of this gang owe two or three hundred days. They will cut reed here to pay them.",
+     "Nobody counts a stranger's days kindly, and I would rather you knew it now."
+    ],
+    "facts": [
+     "fact.mn01.owing"
+    ]
+   }
+  ]
+ },
+ "topic.mn-hist@npc.mn.okeeh": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is a Hist?",
+    "lines": [
+     "A Hist is one of the great trees of Black Marsh, and it thinks. It is tall as a tower, with pale grey bark.",
+     "Its roots stand out of the water, and the eggs lie in a pool at its foot. Every Argonian village is built round its own Hist.",
+     "On its naming day a hatchling licks its tree's sap, and the sap shapes it for life. My own tree is far south, and I still dream of it.",
+     "All the Hist are joined at the root, so what one knows the others can know. An Argonian with a hand on the bark can hear them.",
+     "If a village's tree dies, no egg in its pools will hatch again."
+    ],
+    "facts": [
+     "fact.mn01.hist"
+    ]
+   }
+  ]
+ },
+ "topic.mn-jal-veesa@npc.mn.okeeh": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Jal-Veesa?",
+    "lines": [
+     "Jal-Veesa is the town of the Veesa-Teeleel, the Sedge-Wardens. Follow the road east from the camp.",
+     "The first camp on the road is Reed-Sill Weir, a short walk off, where the road meets the creek. Jal-Veesa is a little further on, past the weir.",
+     "Stilt houses stand on mud banks round the tall grey tree on its mound, which is its Hist. A lane runs down to the jetty on the creek.",
+     "Nets hang everywhere in the town, and fish dry on racks. That is where I buy the gang's dried fish."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-okeeh-who": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I am Okeeh, the gang's cook. I owe no days, because I am paid, and I have cooked for Dralin Uveran's gangs these four seasons.",
+     "I sell dried fish and lamp oil here in the hold of the barge, where I cook and sleep.",
+     "The pot is on for the new gang, so there will be a meal for you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-owing@npc.mn.dralin-uveran": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is the Owing?",
+    "lines": [
+     "In the marsh, a person who commits a crime owes days of work instead of a cell.",
+     "I buy those days from the broker at Stormhold, and my cutters work them off on the reed beds.",
+     "I paid for your days as well, and now they are gone. That is my loss and not yours."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-hist@npc.mn.dralin-uveran": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is a Hist?",
+    "lines": [
+     "A Hist is a great tree, as tall as a tower, with pale grey bark and roots that stand out of the water.",
+     "There is a pool of eggs at its foot, and every Argonian village is built round one.",
+     "They say the trees think. I have seen a man stand with a hand on one for an hour.",
+     "The Hist of Jal-Veesa is the tall grey tree in the pool at the middle of the town. It has looked poorly since the rains."
+    ],
+    "facts": [
+     "fact.mn01.hist"
+    ]
+   }
+  ]
+ },
+ "topic.mn-jal-veesa@npc.mn.dralin-uveran": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Jal-Veesa?",
+    "lines": [
+     "Jal-Veesa is the town up the road to the east. Follow the road to Reed-Sill Weir, a short walk, and go on a little way past it.",
+     "The houses stand on stilts round a pool, with their Hist in the middle.",
+     "Its elders answer to nobody in Stormhold. Vosh-Leera speaks for them to outsiders, and her house is in the town.",
+     "Anyone there will point you to it."
+    ],
+    "facts": [
+     "fact.mn01.go-to-vosh"
+    ]
+   }
+  ]
+ },
+ "topic.mn01-dralin-free": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You, off the barge. I am Dralin Uveran, gang-master. I struck your name from my roll, so you owe no days. You must have friends in high places.",
+     "Vosh-Leera, who speaks for Jal-Veesa to outsiders, ordered it. I cannot refuse her, and I have lost the days I paid for.",
+     "She will have work for you if you bring her Sithis' beard, a grey moss that hangs at Reed-Sill Weir. Mind the crocodiles under the weir.",
+     "Cutters the fever killed left flint weapons of the old Naga make. I can spare you one: a warhammer, a sword, a bow with a knife, or a Sparks tome."
+    ],
+    "facts": [
+     "fact.mn01.struck",
+     "fact.mn01.moss",
+     "fact.mn01.gear"
+    ]
+   }
+  ]
+ },
+ "topic.mn01-pick-warhammer": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I will take the warhammer.",
+    "lines": [
+     "The warhammer. The cutter who carried it called it a cuauololli.",
+     "It is heavy, but with a strong arm behind it the flint will crack a crocodile's skull.",
+     "Take it. I will put the rest away."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-sword": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I will take the sword.",
+    "lines": [
+     "The sword. Its owner called it a macana.",
+     "Keep the flint edge off stone, because it chips.",
+     "Take it. I will put the rest away."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-bow": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I will take the bow, the arrows and the knife.",
+    "lines": [
+     "The bow and the knife, then. The cutter who carried them called the arrows yaomitl and the knife a tecpatl.",
+     "The arrows will not last, so pick them up after you shoot.",
+     "Take the lot. I will put the rest away."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-tome": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I will take the spell tome.",
+    "lines": [
+     "The tome. It is Sparks, a lightning spell.",
+     "I never read it, and better you than the damp.",
+     "Take it. I will put the rest away."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-pick-none": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I will manage without.",
+    "lines": [
+     "Suit yourself. I will put it all away.",
+     "Follow the road east and you will reach the weir."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-dralin-who": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I am the gang-master of Ashgate Landing, a Dunmer from the city of Stormhold.",
+     "I buy Owing days, and my cutters work them off on the reed.",
+     "I have nothing more to tell you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-root-herald": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who is Vosh-Leera?",
+    "lines": [
+     "She is the root-herald of Jal-Veesa. A root-herald speaks for the town's elders and its tree to anyone from outside.",
+     "Her order is the town's order, so I could not refuse it. She walked down this morning, gave it and went back."
+    ],
+    "facts": [
+     "fact.mn01.struck"
+    ]
+   }
+  ]
+ },
+ "topic.mn01-moss": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Sithis' beard?",
+    "lines": [
+     "Sithis' beard is a long grey moss that hangs on the woven weir at Reed-Sill Weir, the weir-wardens' camp where the road east meets the creek.",
+     "The tree-minders, who tend the Hist, use it for something. I do not know why Vosh-Leera wants it.",
+     "Crocodiles live under the weir, where the wardens throw their offal. Kill them, shoot them from the log walk on top, or keep out of sight."
+    ],
+    "facts": [
+     "fact.mn01.moss"
+    ]
+   }
+  ]
+ },
+ "topic.mn01-hara-who": {
+  "speaker": "npc.mn.hara-jeel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I am Hara-Jeel, a reed-cutter of this gang. I owe three hundred days of work for a debt in the city of Stormhold.",
+     "I came up on the barge beside you, so I know no more of you than you do of me.",
+     "The door of this hold is barred from outside. It will open when Dralin Uveran, the gang-master, wants it to.",
+     "I want only to see my days done. Until then I cut where I am told."
+    ],
+    "facts": [
+     "fact.mn01.locked"
+    ]
+   }
+  ]
+ }
+}
