@@ -1607,6 +1607,12 @@
      "why": "trodh fisher: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:4A12F1",
+     "count": 1,
+     "worn": true,
+     "why": "trodh fisher: a bamboo hat against the sun on open water and reed beds (each person of the city dressed as their own, not a copy of a neighbour's)"
+    },
+    {
      "item": "King of the Murkmire.esp:57AA3C",
      "count": 1,
      "why": "a Saxhleel fishing knife of knapped flint, for gutting and cutting cord (kit fisher)",
@@ -1991,6 +1997,12 @@
      "why": "grave-stake carver: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:4A12F1",
+     "count": 1,
+     "worn": true,
+     "why": "grave-stake carver: a bamboo hat against the sun (each person of the city dressed as their own, not a copy of a neighbour's)"
+    },
+    {
      "item": "Skyrim.esm:02F2F4",
      "count": 1,
      "why": "an axe for cutting grave-stakes",
@@ -2205,6 +2217,12 @@
      "count": 1,
      "worn": true,
      "why": "fisher; serves turns in the levy: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:4A12F1",
+     "count": 1,
+     "worn": true,
+     "why": "fisher; serves turns in the levy: a bamboo hat against the sun on open water and reed beds (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "King of the Murkmire.esp:57AA3C",
@@ -2531,6 +2549,12 @@
      "why": "river fisher: Orange Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "river fisher: fibre boots for the wet ground of the work (each person of the city dressed as their own, not a copy of a neighbour's)"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 22,
      "why": "carried gold, 8-25 for W3 Modest",
@@ -2595,6 +2619,12 @@
      "count": 1,
      "why": "a naheesh's chain (W3: one piece of jewellery)",
      "worn": true
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "naheesh of the assembly: a leather hat, worn out of doors (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "King of the Murkmire.esp:0AD638",
@@ -2877,6 +2907,12 @@
      "count": 1,
      "worn": true,
      "why": "bark-shingle cutter: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "bark-shingle cutter: a leather hat, worn out of doors (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "Skyrim.esm:02F2F4",
@@ -3335,6 +3371,12 @@
      "why": "reed-basket weaver: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "reed-basket weaver: fibre boots for the wet ground of the work (each person of the city dressed as their own, not a copy of a neighbour's)"
+    },
+    {
      "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
@@ -3435,6 +3477,12 @@
      "count": 1,
      "worn": true,
      "why": "egg-carrier at the market: Orange Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "egg-carrier at the market: fibre boots for the wet ground of the work (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -3539,10 +3587,10 @@
    "person": "helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX",
    "items": [
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
      "count": 1,
      "worn": true,
-     "why": "leather-lacer: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+     "why": "leather-lacer: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone) (another weave of it, so as not to dress as a neighbour)"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
@@ -3791,6 +3839,12 @@
      "why": "cook of lumberry cakes: Blue Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "cook of lumberry cakes: sandals, what a modest household buys at the market (each person of the city dressed as their own, not a copy of a neighbour's)"
+    },
+    {
      "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
@@ -3917,6 +3971,12 @@
      "why": "sinker-stone shaper: Purple Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "sinker-stone shaper: sandals, what a modest household buys at the market (each person of the city dressed as their own, not a copy of a neighbour's)"
+    },
+    {
      "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
@@ -3971,10 +4031,16 @@
    "person": "helstrom.VT71KAR18C85YJV38BTMS9WE2X",
    "items": [
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
      "count": 1,
      "worn": true,
-     "why": "fish-gutter, learning the nets: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+     "why": "fish-gutter, learning the nets: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone) (another weave of it, so as not to dress as a neighbour)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:4A12F1",
+     "count": 1,
+     "worn": true,
+     "why": "fish-gutter, learning the nets: a bamboo hat against the sun (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
@@ -4035,6 +4101,12 @@
      "count": 1,
      "worn": true,
      "why": "raft-builder's apprentice: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:4A12F1",
+     "count": 1,
+     "worn": true,
+     "why": "raft-builder's apprentice: a bamboo hat against the sun on open water and reed beds (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "PrvtI_HeavyArmory.esp:314EFD",
@@ -4143,6 +4215,12 @@
      "count": 1,
      "worn": true,
      "why": "dyer of reed mats: Brown Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "dyer of reed mats: sandals, what a modest household buys at the market (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "Skyrim.esm:03B97C",
