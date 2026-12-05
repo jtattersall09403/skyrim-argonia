@@ -165,12 +165,13 @@ def test_report_and_check_change_nothing(scene):
     assert r.returncode == 0 and "main tree is level with origin/main" in r.stdout
 
 
-def test_a_landing_while_a_job_runs_from_the_main_tree_is_levelled_when_the_job_ends(scene):
+def test_a_landing_while_a_job_runs_from_the_main_tree_is_levelled_when_the_job_ends(scene, request):
     env, main, other, tmp = scene
     (main / "a.txt").write_text("a2\n")   # a stale leftover in the way of the fast-forward
     gate = tmp / "release"
+    request.addfinalizer(lambda: gate.write_text(""))   # the stand-in job ends even when the test fails
     jg = str(main / "tooling/job_guard.sh")
-    job = f"import os,time\nwhile not os.path.exists({str(gate)!r}): time.sleep(0.05)"
+    job = f"import os,time\nt=time.time()\nwhile not os.path.exists({str(gate)!r}) and time.time()-t<120: time.sleep(0.05)"
     subprocess.run([jg, "run", "build", "--", sys.executable, "-c", job], cwd=main, env=env, check=True,
                    capture_output=True)
     wt = main / ".claude/worktrees/x"
