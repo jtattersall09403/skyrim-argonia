@@ -1,23 +1,13 @@
 talk.greet-stranger	You are a stranger here. Speak, and I will listen.
-talk.greet-stranger	Speak, stranger. Two of the cutters have had bad news.
+talk.greet-stranger	Two of the cutters have had bad news today, stranger. Mind how you speak to them.
 talk.greet-stranger	You are not one of our gang. Say what you need.
 talk.greet-friend	You have come back to us. That is good to see.
-talk.greet-friend	Welcome back. I have been showing Hara-Jeel the reed banks.
-talk.self	I am Naa-wulm. I cut reed here at Ashgate Landing, and I am serving an Owing.
-talk.self	An Owing is work that a person gives in place of a cell, counted out in days. I owe mine to the gang-master, Dralin Uveran.
+talk.self	I am Naa-wulm. I cut reed here, and I owe my days to the gang-master, like the rest.
 talk.self	No other cutter at this camp has served as long as I have. I have watched two barges come in and go away again.
-talk.self	So when new cutters arrive, they come to me and ask which bank they should cut.
 talk.work	Most days I am out on the reed beds along the river, cutting reed and tying it into bundles for the barge.
 talk.work	Hara-Jeel came with the new gang, and I am showing him the banks, so that he learns where the cutting is good.
-talk.work	Dralin Uveran counts every bundle that we bring in. When he finds one short, the cutter who tied it owes more days.
-talk.work	Nobody here says a word against him to his face. I keep quiet as well, and I cut.
+talk.work	Nobody here says a word against the gang-master to his face. I have learned to keep quiet as well, and to go on cutting.
 talk.place	There is no danger in the camp itself. Down on the bank, mudcrabs come up out of the river, and a young crocodile has made its home among the reeds.
-talk.place	We are few. Our gang-master is Dralin Uveran, who is a Dunmer. Okeeh cooks for us. Hara-Jeel and I are the cutters, both of us Argonians with days still owed.
-talk.place	Dralin Uveran can tell you how things stand at the camp and what we keep to here. Hara-Jeel knows how it looks and how it came to be. For trade, or for any work going, go to Okeeh.
-talk.directions	Dralin Uveran is most often by the Gang-Master's Hut, where the road comes in. Keep south-west of Okeeh's cooking fire and you will see him.
-talk.directions	Okeeh will be in the Barge Hold, I think. To reach it, pass her cooking fire, then the big tent, then the other hut, in that order.
-talk.directions	The road to Reed-Sill Weir starts at the Gang-Master's Hut. Go back to that hut and follow the road away from the camp.
-talk.directions	The way out by water is from the work barge at the landing. Walk past the other hut, and the landing is just beyond it.
-talk.news	Last month Dralin Uveran found two bundles short, and he marked them so on his roll.
+talk.news	Last month Dralin Uveran found two bundles short, and he marked them so on his roll, with both of the cutters standing there to watch him do it.
 talk.news	The two cutters who tied those bundles now owe seven more days of work for it.
 talk.news	I am sorry for them both. Seven days is a long time to add to an Owing.

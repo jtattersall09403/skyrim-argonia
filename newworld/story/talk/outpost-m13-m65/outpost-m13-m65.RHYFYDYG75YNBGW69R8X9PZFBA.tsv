@@ -4,16 +4,9 @@ talk.greet-stranger	Not now. I have names to take down.
 talk.greet-friend	Back again. I can spare a few moments.
 talk.greet-friend	I suppose we can talk while the gang cuts.
 talk.greet-friend	It is you. Mind the cutters on your way through.
-talk.self	Dralin Uveran. I am the gang-master here, and every cutter at Ashgate Landing works under me.
-talk.self	They are serving the Owing, a sentence paid off in days of work rather than in a cell.
-talk.self	I live in the old stone hut, and the key to its strongbox stays on my belt.
-talk.place	This is Ashgate Landing, a camp of reed-cutters on the river west of Loriasel. It is named for the old road post.
-talk.place	Two cutters and a cook work the reed beds now. A new gang sleeps in the barge's hold until I have taken their names.
-talk.place	Hara-Jeel can tell you about the camp's past. Naa-wulm knows the people and the dangers better than I do.
-talk.work	I run the gang's days, and I count every bundle that comes off the beds.
-talk.work	I cut no reed myself. Naa-wulm knows the banks better than I do, so I leave the new cutters to him.
+talk.self	Dralin Uveran. Gang-master. Every cutter at Ashgate Landing works under me, and the old stone hut is mine.
+talk.place	This was a road post of the Vicecanons, the magistrates of Stormhold, on the road to Slough Point. My hut was the post.
+talk.place	When the toll moved to Slough Point, the post was given over to the reed gangs. Their barges can come up the river from the sea.
+talk.work	I run the gang's days. Every bundle off the beds is counted. When one comes up short, I add days to the cutter who tied it.
 talk.work	When a new gang comes up the river, I put their names on my roll before they cut a single reed.
-talk.work	For fish, oil or news, see Okeeh, the cook.
-talk.directions	Okeeh keeps her stall in the Barge Hold. Go north-west past her cooking fire and the big tent, then on past the other hut.
-talk.directions	The road out leaves by the Gang-Master's Hut. It leads to Reed-Sill Weir.
-talk.directions	Going by water? The landing lies just past the other hut, and you leave from the work barge moored there.
+talk.directions	The new gang is in the barge's hold. I let them out at first light, not before. Until then nobody goes down but Okeeh with her pot.

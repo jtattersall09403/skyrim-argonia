@@ -1,4 +1,4 @@
-talk.greet-stranger	Speak, then. My hands are still wet from the reed beds.
+talk.greet-stranger	You are off the road. What is it? My hands are still wet from the beds.
 talk.greet-stranger	You did not come on our barge. I will listen.
 talk.greet-stranger	I can stop cutting for a moment. Say what you need.
 talk.greet-friend	You came back, friend. It is good to see you.
@@ -7,15 +7,6 @@ talk.self	I am Hara-Jeel, a reed-cutter. I am serving an Owing here. An Owing is
 talk.self	I came in on the barge with the new gang. We all sleep together in its hold.
 talk.self	Each morning Dralin Uveran, the gang-master, comes down and lets us out. Okeeh was the first to feed me when I came off the barge.
 talk.self	At night I count the days I still owe on my fingers. I want them over.
-talk.place	This was a road post of the Vicecanons, the magistrates of Stormhold, on the road to Slough Point. The stone hut by the river is the old post.
-talk.place	When the toll moved to Slough Point, the post was given over to the reed gangs. Their barges can come up the river from the sea.
-talk.place	Now our hide tents stand round the hut, bundled reed is stacked by the landing and our barge is moored in the pool below the camp.
-talk.place	If you want to know how things go here now, Dralin Uveran is the one to ask. Naa-wulm knows the people, and what is dangerous.
 talk.work	I cut reed in the beds along the river and tie it into bundles. We stack the bundles by the landing.
 talk.work	When I came, I did not know one bank from another. Naa-wulm, who has cut here longest, showed me which bank to cut.
-talk.work	I work the beds for Dralin Uveran. Each day of cutting is one day fewer that I owe him.
-talk.work	Sedge and swamp fungus grow on the beds as well. You may pick them if you have need of them.
-talk.directions	Dralin Uveran, the gang-master, works by the Gang-Master's Hut. Come in by the road and go south-west past Okeeh's cooking fire to find him.
-talk.directions	Okeeh is in the Barge Hold. Take the same way past her fire and the big tent, and beyond the other hut you will find the hold.
-talk.directions	If you are going on to Reed-Sill Weir, take the road that leaves by the Gang-Master's Hut.
-talk.directions	If you want the river, go past the other hut to the landing. You leave from the work barge that is moored there.
+talk.work	Each day of cutting is one day fewer that I owe. Sedge and swamp fungus grow on the beds as well, if you have need of them.

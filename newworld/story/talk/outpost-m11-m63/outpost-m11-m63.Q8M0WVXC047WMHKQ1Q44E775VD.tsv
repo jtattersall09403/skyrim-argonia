@@ -1,19 +1,11 @@
-talk.greet-stranger	Welcome, stranger. You find us three traps short tonight.
+talk.greet-stranger	Welcome, stranger. Mind the traps.
 talk.greet-stranger	Mind the log walk, stranger. It is slicker than it looks.
-talk.greet-stranger	You are welcome at the weir, though our count is short again.
-talk.greet-friend	You came back. Dee-kai still says I cannot count.
-talk.greet-friend	Good to see you. Zee-nassa believes my count, at least.
+talk.greet-stranger	You are welcome at the weir.
+talk.greet-friend	You came back. Good.
+talk.greet-friend	Good to see you. The creek is quiet tonight.
 talk.self	I am Nur-daro, a weir-warden of the Veesa-Teeleel. On our family's turn at this weir, I count the traps at dusk.
-talk.self	The other wardens call me the eel. I have fallen off the log walk into the creek twice this season, and they have not let me forget it.
-talk.self	Zee-nassa leads our turn here, and she trusts my count. Ask her about the rest of us.
-talk.place	This is Reed-Sill Weir. Three of us live here in hide tents, up on cypress platforms beside the woven weir and the landing.
-talk.place	We run the eel and fish traps. The eels and gar are sold at the market in Jal-Veesa, and some are sold on from there to Stormhold.
-talk.place	Zee-nassa knows the weir's history and its dangers. If you want to know about our faith, go to Dee-kai.
-talk.work	Every dusk I count the traps. I used to walk out along the log walk to do it, but the logs are slick, and I went into the water twice.
-talk.work	Then young crocodiles came to live in the water under the weir. None of us goes out on the log walk now, so I count from the landing.
-talk.work	Since someone began robbing the traps, Dee-kai says that I miscount. He is the one who guts the catch, and I say that he is the one who miscounts.
-talk.directions	You come in by the lane from the north road. It brings you in by the cooking fire.
-talk.directions	If you want Zee-nassa, walk south-west from the lane and past the cooking fire. She leads us, and she keeps close to that fire.
-talk.directions	When you leave, take the same lane back out by the cooking fire. It leads you back to the north road.
+talk.self	I have gone off the log walk into the creek twice this season, and the others have not let me forget it.
+talk.work	I stay off the log walk now, so I count from the landing.
+talk.work	The catch goes to the gutting table first, and Dee-kai is the one who guts it. I will not say more without proof.
 talk.news	The count was short again this dawn. I told the others, and still no one believes me.
-talk.news	Dee-kai cannot count past his own claws. Yet when he says that I counted wrong, the others listen to him and not to me.
+talk.news	Three traps were gone tonight. Dee-kai says I counted wrong.
