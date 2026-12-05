@@ -112,7 +112,7 @@ def code_only_stale(report: dict | None, root: Path, out: Path, pid: str) -> boo
     if not stamp:
         return False
     why = C.stamp_stale(stamp, root / "newworld/places" / pid, outlink.place_out(out, pid) / "places/shards" / pid)
-    return bool(why) and all(w in C.CODE_ONLY for w in why)
+    return bool(why) and all(w.startswith(C.CODE_ONLY) for w in why)
 
 
 def main_owes(root: Path, out: Path, pid: str, base: str = "origin/main") -> bool:

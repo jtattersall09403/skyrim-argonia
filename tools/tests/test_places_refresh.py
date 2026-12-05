@@ -112,7 +112,7 @@ def test_code_only_staleness_is_owed_and_a_place_file_change_is_not(tmp_path, mo
     out = root / "out"
     rep = json.loads((out / "places/shards/fen/check.json").read_text())
     assert not handover.code_only_stale(rep, root, out, "fen")                 # current: nothing owed
-    monkeypatch.setattr(C, "check_code_key", lambda: "other")                   # check.py edited
+    monkeypatch.setattr(C, "check_codes", lambda: {**rep["stamp"]["check_codes"], "doors": "other"})   # one check edited
     assert handover.code_only_stale(rep, root, out, "fen")
     ok, line = handover.built_check_current(root, out, "fen")
     assert not ok and "places refresh fen" in line

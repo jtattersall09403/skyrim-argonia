@@ -20,7 +20,7 @@ def setup(tmp_path, monkeypatch):
     shard.mkdir(parents=True)
     (shard / "world.json").write_text(json.dumps({"cells": []}))
     monkeypatch.setattr(B, "world_stamp", lambda pid, cells: {"key": "w"})
-    monkeypatch.setattr(B, "place_key", lambda pdir, wk: "K:" + json.dumps(B.built_files(pdir), sort_keys=True))
+    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False: "K:" + json.dumps(B.built_files(pdir, legacy), sort_keys=True))
     (shard / "key.txt").write_text(B.place_key(pdir, "w"))
     (shard / "check.json").write_text(json.dumps({"stamp": C.check_stamp(pdir, shard)}))
     return root, pdir
@@ -79,3 +79,43 @@ def test_each_tree_is_judged_by_the_check_of_its_own_content(tmp_path, monkeypat
     (pdir / "spaces/exterior/refs.jsonl").write_text('{"id":"fen.a","pos":[9,0,0]}\n')   # A changes again: no check
     ok, line = handover.built_check_current(root, out, "fen")
     assert not ok and "refs.jsonl: changed" in line
+
+
+def test_a_check_built_with_an_owed_file_in_its_key_still_stands_and_the_owed_file_never_stales_it(tmp_path, monkeypatch):
+    """A plan and check made while `*_owed` files were keyed as built files stand by the old key for the same files
+    (no place goes stale by the change of key itself); an edit of the owed file never makes the check stale."""
+    root = tmp_path / "repo"
+    pdir = root / "newworld/places/fen"
+    pdir.mkdir(parents=True)
+    (pdir / "place.json").write_text('{"id": "fen"}\n')
+    (pdir / "edges_owed.jsonl").write_text('{"a":1}\n')
+    shard = root / "out/places/shards/fen"
+    shard.mkdir(parents=True)
+    (shard / "world.json").write_text(json.dumps({"cells": []}))
+    monkeypatch.setattr(B, "world_stamp", lambda pid, cells: {"key": "w"})
+    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False: "K:" + json.dumps(B.built_files(pdir, legacy), sort_keys=True))
+    old_key = B.place_key(pdir, "w", legacy=True)          # the key as it was made
+    files = {**B.checked_files(pdir), "edges_owed.jsonl": B.built_files(pdir, True)["edges_owed.jsonl"]}
+    (shard / "key.txt").write_text(old_key)
+    (shard / "plan.json").write_text("{}")
+    (shard / "files.json").write_text(json.dumps(B.built_files(pdir, True)))
+    (shard / "check.json").write_text(json.dumps({"stamp": {"plan_key": old_key, "files": files,
+                                                            "check_code": C.check_code_key()}}))
+    ok, line = handover.built_check_current(root, root / "out", "fen")
+    assert ok, line
+    assert B.key_stands(old_key, pdir, "w") == B.place_key(pdir, "w")
+    (pdir / "edges_owed.jsonl").write_text('{"a":2}\n')     # the owed list edited after
+    assert B.plan_stale(pdir, shard) == []
+    assert C.stamp_stale(json.loads((shard / "check.json").read_text())["stamp"], pdir, shard) == []
+    assert (shard / "key.txt").read_text() == B.place_key(pdir, "w")      # migrated in place
+
+
+def test_a_promise_edit_reruns_the_promises_check_alone(tmp_path, monkeypatch):
+    root, pdir = setup(tmp_path, monkeypatch)
+    shard = root / "out/places/shards/fen"
+    stamp = json.loads((shard / "check.json").read_text())["stamp"]
+    assert C.rechecks(stamp, pdir, shard) == ()
+    (pdir / "promises.jsonl").write_text('{"id":"p1","what":"three people"}\n')
+    assert C.rechecks(stamp, pdir, shard) == ("promises",)
+    (pdir / "place.json").write_text('{"id": "fen", "x": 1}\n')    # a built file too: a build is owed
+    assert C.rechecks(stamp, pdir, shard) is None

@@ -124,9 +124,17 @@ def main(argv: list[str]) -> int:
         return rc
     sha = esp_sha(out)
     todo = [pid for pid in ids if not current(root, out, pid, sha)[0]]
+    # a check stale only by files the checks alone read (a promise list's edit): those checks alone, on this plugin
+    for pid in list(todo):
+        if exact(out, pid, sha):
+            names = C.rechecks(check_of(out, pid).get("stamp"), pdir / pid, out / "shards" / pid)
+            if names:
+                print(f"refresh {pid}: only {', '.join(names)} read what changed: run again alone", flush=True)
+                rc = C.recheck(pid, out, pdir, names) or rc
+                todo.remove(pid)
     if todo:
         print(f"refresh: checking {len(todo)} of {len(ids)}: {' '.join(todo)}", flush=True)
-        rc = C.main([*todo, "--keep-going", "--out", str(out), "--places-dir", str(pdir)])
+        rc = C.main([*todo, "--keep-going", "--out", str(out), "--places-dir", str(pdir)]) or rc
     else:
         print(f"refresh: every check of {len(ids)} reads this plugin and stands", flush=True)
     behind = [pid for pid in every if pid not in ids and not exact(out, pid, sha)]

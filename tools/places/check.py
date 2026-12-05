@@ -2399,11 +2399,53 @@ def check_code_key() -> str:
     return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
 
 
+# check.py's whole-file keys of stamps made before each check had its own key, of a file whose checks are those of
+# this one: such a stamp takes per-check keys in place (nothing is checked again for the change of key alone)
+LEGACY_CHECK_CODES = ("e58dbd41fdd25ce8",)
+_CODES: dict = {}
+
+
+def check_codes() -> dict[str, str]:
+    """{check: the key of its code}: the check's function and every function, class and name of this module it reaches,
+    by their source's syntax tree (comments, blank lines and the rest of the file never count), so an edit of one check
+    reruns that check alone."""
+    if _CODES:
+        return dict(_CODES)
+    import ast
+    tree = ast.parse(Path(__file__).read_text())
+    defs: dict[str, ast.AST] = {}
+    for n in tree.body:
+        if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)):
+            defs[n.name] = n
+        elif isinstance(n, (ast.Assign, ast.AnnAssign)):
+            for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
+                if isinstance(t, ast.Name):
+                    defs[t.id] = n
+    def strip(node):
+        node = ast.parse(ast.unparse(node)).body[0]
+        for x in ast.walk(node):
+            if isinstance(x, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)) and x.body and \
+                    isinstance(x.body[0], ast.Expr) and isinstance(getattr(x.body[0], "value", None), ast.Constant):
+                x.body = x.body[1:] or [ast.Pass()]   # docstrings never count
+        return ast.dump(node)
+    for name, fn in CHECKS.items():
+        seen, todo = set(), [fn.__name__]
+        while todo:
+            k = todo.pop()
+            if k in seen or k not in defs or k == "CHECKS":
+                continue
+            seen.add(k)
+            todo += [x.id for x in ast.walk(defs[k]) if isinstance(x, ast.Name)]
+        _CODES[name] = hashlib.sha256("".join(strip(defs[k]) for k in sorted(seen)).encode()).hexdigest()[:16]
+    return dict(_CODES)
+
+
 def check_stamp(pdir: Path, shard: Path) -> dict:
     """What a built check stands on, by content: the plan's key (the place files the build reads, the code, the stock,
     travel and world records: build.place_key), each file the build or the checks read by its sha256, and this code."""
     kp = shard / "key.txt"
-    return {"plan_key": kp.read_text() if kp.exists() else None, "files": B.checked_files(pdir), "check_code": check_code_key()}
+    return {"plan_key": kp.read_text() if kp.exists() else None, "files": B.checked_files(pdir), "check_code": check_code_key(),
+            "check_codes": check_codes()}
 
 
 CHECK_CODE_CHANGED = "the checks' code changed (tools/places/check.py)"
@@ -2417,21 +2459,118 @@ def stamp_stale(stamp: dict | None, pdir: Path, shard: Path) -> list[str]:
     if not stamp:
         return ["the built check carries no content stamp (made before stamps): build and check once"]
     now = B.checked_files(pdir)
-    was = stamp.get("files") or {}
+    was = {f: h for f, h in (stamp.get("files") or {}).items() if B.built_name(f) or f in B.CHECKED_TOO}
     why = [f"{f}: {'added' if f not in was else 'gone' if f not in now else 'changed'}"
            for f in sorted(set(now) | set(was)) if now.get(f) != was.get(f)]
     if why:
         return why
-    if stamp.get("check_code") != check_code_key():
-        return [CHECK_CODE_CHANGED]
+    codes = stamp.get("check_codes")
+    if codes is None and stamp.get("check_code") in LEGACY_CHECK_CODES:
+        codes = check_codes()   # a stamp of the same checks under the whole-file key: per-check keys, in place
+        _stamp_codes(shard, stamp.get("check_code"), codes)
+    if codes is None:
+        if stamp.get("check_code") != check_code_key():
+            return [CHECK_CODE_CHANGED]
+    else:
+        changed = sorted(n for n, k in check_codes().items() if codes.get(n) != k)
+        if changed:
+            return [f"{CHECK_CODE_CHANGED}: {', '.join(changed)}"]
     wj = shard / "world.json"
     if not wj.exists():
         return ["the built plan is gone"]
     was_cells = json.loads(wj.read_text())["cells"]
-    key = B.place_key(pdir, B.world_stamp(pdir.name, was_cells)["key"])
-    if stamp.get("plan_key") not in (key, key + ":nonav"):
+    wk = B.world_stamp(pdir.name, was_cells)["key"]
+    held = stamp.get("plan_key")
+    now_key = B.key_stands(held, pdir, wk) or B.key_stands(held, pdir, wk, ":nonav")
+    if now_key is None:
         return [PLAN_CODE_CHANGED]
+    if now_key != held:
+        migrate_key(shard, held, now_key)
     return []
+
+
+def _stamp_codes(shard: Path, legacy: str | None, codes: dict) -> None:
+    try:
+        cj = shard / "check.json"
+        r = json.loads(cj.read_text())
+        if (r.get("stamp") or {}).get("check_code") == legacy and "check_codes" not in r["stamp"]:
+            r["stamp"]["check_codes"] = codes
+            cj.write_text(json.dumps(r, indent=1, sort_keys=True) + "\n")
+    except (OSError, ValueError):
+        pass
+
+
+def migrate_key(shard: Path, held: str, key: str) -> None:
+    """A plan and check made under the old key of the same files take the new key in place (the shard's key.txt and
+    its check's stamp), so a later edit of a file no build reads never makes them stale. Another tree's shard is
+    left as it is (it is read-only here, and judged again by the old key)."""
+    try:
+        kp = shard / "key.txt"
+        if kp.exists() and kp.read_text() == held:
+            kp.write_text(key)
+        cj = shard / "check.json"
+        if cj.exists():
+            r = json.loads(cj.read_text())
+            st = r.get("stamp") or {}
+            if st.get("plan_key") == held:
+                st["plan_key"] = key
+                st["files"] = {f: h for f, h in (st.get("files") or {}).items() if B.built_name(f) or f in B.CHECKED_TOO}
+                cj.write_text(json.dumps(r, indent=1, sort_keys=True) + "\n")
+    except OSError:
+        pass
+
+
+def rechecks(stamp: dict | None, pdir: Path, shard: Path) -> tuple[str, ...] | None:
+    """The checks to run again, alone, when the built check is stale only by files the checks alone read
+    (build.CHECK_READS: a promise list's edit reruns the promises check); None when anything else is stale."""
+    why = stamp_stale(stamp, pdir, shard)
+    if not why:
+        return ()
+    if len(why) == 1 and why[0].startswith(CHECK_CODE_CHANGED + ": "):   # one check's code edited: that check alone
+        return tuple(why[0].split(": ", 1)[1].split(", "))
+    names = [w.split(":", 1)[0] for w in why]
+    if all(n in B.CHECK_READS for n in names):
+        fresh = {**stamp, "files": {**stamp["files"], **{n: B.checked_files(pdir).get(n) for n in names}}}
+        rest = stamp_stale(fresh, pdir, shard)
+        if rest == [] or (len(rest) == 1 and rest[0].startswith(CHECK_CODE_CHANGED + ": ")):
+            more = rest[0].split(": ", 1)[1].split(", ") if rest else []
+            return tuple(dict.fromkeys([*(c for n in names for c in B.CHECK_READS[n]), *more]))
+    return None
+
+
+def recheck(place_id: str, out: Path, places_dir: Path, names: tuple[str, ...], shared: dict | None = None) -> int:
+    """Run only `names` of the checks on the built plugin the place's check read, fold their results into its
+    check.json and stamp the files they read: seconds, never a build or the other checks."""
+    shard = out / "shards" / place_id
+    report = json.loads((shard / "check.json").read_text())
+    ctx = load(place_id, out, shared if shared is not None else {})
+    ctx["place_dir"] = places_dir / place_id
+    NOTES.clear()
+    res = {n: CHECKS[n](ctx) for n in names}
+    res, acc = apply_accepted(res, accepted_checks(ctx))
+    for k, v in res.items():
+        report["results"][k] = {"ok": not v, "failures": v[:REPORT_MAX], "n": len(v), "accepted": acc.get(k, []),
+                                "n_accepted": len(acc.get(k, []))}
+        (shard / "check_failures").mkdir(parents=True, exist_ok=True)
+        (shard / "check_failures" / f"{k}.txt").write_text("".join(f"{f}\n" for f in v))
+    st = report["stamp"]
+    st.setdefault("check_codes", {}).update({n: check_codes()[n] for n in names})
+    if set(st["check_codes"]) >= set(CHECKS) and all(st["check_codes"][n] == k for n, k in check_codes().items()):
+        st["check_code"] = check_code_key()
+    now = B.checked_files(places_dir / place_id)
+    for f, cs in B.CHECK_READS.items():
+        if set(cs) <= set(names):
+            if f in now:
+                report["stamp"]["files"][f] = now[f]
+            else:
+                report["stamp"]["files"].pop(f, None)
+    (shard / "check.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+    for k, v in res.items():
+        print(f"{'ok  ' if not v else 'FAIL'} {k}" + ("" if not v else f" ({len(v)})"))
+        for f in v[:20]:
+            print(f"     {f}")
+    print(f"recheck {place_id}: {', '.join(names)} run again on the built plugin")
+    return 0 if not any(res.values()) else 1
 
 
 def run(ctx: dict) -> dict[str, list[str]]:

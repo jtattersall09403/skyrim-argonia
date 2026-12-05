@@ -283,16 +283,31 @@ def read_place(pdir: Path) -> dict:
             "paint": jsonl(pdir / "paint.jsonl")}
 
 
-def place_key(pdir: Path, world_key: str) -> str:
+def place_key(pdir: Path, world_key: str, legacy: bool = False) -> str:
     """The key of one place's plan: its files, the code, its stock and travel, and the key of the world records it
-    stands on (`world_stamp`), never the world file's own hash."""
+    stands on (`world_stamp`), never the world file's own hash. `legacy`: the key as plans made before the checks'
+    own files (`*_owed.json[l]`) left the build's files were keyed, so such a plan of the same files still stands."""
     from tools.places.stock import plan as stockplan
     h = hashlib.sha256((world_key + code_key() + stockplan.key(pdir.name)).encode())
     h.update(json.dumps([[s for s in jsonl(DB / "travel_stop.jsonl") if s["place_id"] == pdir.name],
                          travel_routes(pdir.name)], sort_keys=True).encode())  # the network's part in the place
-    for rel, sha in built_files(pdir).items():
+    for rel, sha in built_files(pdir, legacy).items():
         h.update(f"{rel}:{sha}".encode())
     return h.hexdigest()
+
+
+def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "") -> str | None:
+    """The plan's key now when the held key is it, or the key the same files had before the checks' own files left
+    the build's (the plan stands; nothing is rebuilt for the change of key alone); None when the plan is stale."""
+    if not held:
+        return None
+    key = place_key(pdir, world_key) + suffix
+    if held == key:
+        return key
+    if any(p.name.endswith(CHECK_ONLY_SUFFIX) for p in pdir.iterdir() if p.is_file()) \
+            and held == place_key(pdir, world_key, legacy=True) + suffix:
+        return key
+    return None
 
 
 # the place's files no build step reads: the time log, the promise list (the checks read it: checked_files), the
@@ -305,15 +320,29 @@ def formids_part(name: str) -> bool:
     from tools.places import formids
     return formids.is_part(name)
 CHECKED_TOO = ("promises.jsonl",)
+# files of a place folder only the checks read, each with the checks that read it: a change to one reruns those checks
+# on the built plugin (check.recheck), never a build; a draft-check row's list of owed findings (`*_owed.json[l]`) is
+# read by the draft check alone, so no built check stands on it
+CHECK_READS = {"promises.jsonl": ("promises",)}
+CHECK_ONLY_SUFFIX = ("_owed.json", "_owed.jsonl")
 
 
-def built_files(pdir: Path) -> dict[str, str]:
-    """{path in the place folder: sha256} of every place file the build reads, by content (never by time)."""
+def built_name(rel: str) -> bool:
+    """Whether the build reads this file of a place folder (its path inside the folder)."""
+    parts = Path(rel).parts
+    name = parts[-1]
+    return not (name in NOT_BUILT or name.startswith("timelog") or formids_part(name) or "edits" in parts
+                or name.endswith(".md") or name.endswith(CHECK_ONLY_SUFFIX))
+
+
+def built_files(pdir: Path, legacy: bool = False) -> dict[str, str]:
+    """{path in the place folder: sha256} of every place file the build reads, by content (never by time); `legacy`:
+    with the checks' own files too, as plans were keyed before (key_stands)."""
     out = {}
     for p in sorted(pdir.rglob("*")):
-        rel = p.relative_to(pdir)
-        if p.is_file() and p.name not in NOT_BUILT and not p.name.startswith("timelog") and not formids_part(p.name) and "edits" not in rel.parts and p.suffix != ".md":
-            out[str(rel)] = hashlib.sha256(p.read_bytes()).hexdigest()
+        rel = str(p.relative_to(pdir))
+        if p.is_file() and (built_name(rel) or (legacy and p.name.endswith(CHECK_ONLY_SUFFIX))):
+            out[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 
 
@@ -325,7 +354,7 @@ def plan_stale(pdir: Path, shard: Path) -> list[str]:
         return ["no plan of the build"]
     if not fj.exists():
         return ["the plan carries no list of the files it read (planned before lists): build once"]
-    was, now = json.loads(fj.read_text()), built_files(pdir)
+    was, now = {f: h for f, h in json.loads(fj.read_text()).items() if built_name(f)}, built_files(pdir)
     return [f"{f}: {'added' if f not in was else 'gone' if f not in now else 'changed'}"
             for f in sorted(set(was) | set(now)) if was.get(f) != now.get(f)]
 
@@ -2629,8 +2658,7 @@ def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool) -> Path | No
         try:
             held = (src / "key.txt").read_text()
             was = json.loads((src / "world.json").read_text())
-            key = place_key(pdir, world_stamp(pid, was["cells"])["key"]) + (":nonav" if no_navmesh else "")
-            if held != key:
+            if key_stands(held, pdir, world_stamp(pid, was["cells"])["key"], ":nonav" if no_navmesh else "") is None:
                 continue
             dst = out / "shards" / pid
             dst.mkdir(parents=True, exist_ok=True)
@@ -2722,9 +2750,12 @@ def main(argv: list[str]) -> int:
         shard = out / "shards" / pid
         # the plan stands while the world records its last build read are the world file's still (world.json)
         was = None if a.force or a.plan or not (shard / "world.json").exists() else json.loads((shard / "world.json").read_text())
-        key = was and place_key(pdir, world_stamp(pid, was["cells"])["key"]) + (":nonav" if a.no_navmesh else "")
         kp = shard / "key.txt"
-        if key and kp.exists() and kp.read_text() == key and (shard / "plan.json").exists():
+        key = was and kp.exists() and key_stands(kp.read_text(), pdir, world_stamp(pid, was["cells"])["key"],
+                                                 ":nonav" if a.no_navmesh else "")
+        if key and (shard / "plan.json").exists():
+            if kp.read_text() != key:   # the same files under the old key: the plan takes the new key in place
+                kp.write_text(key)
             report["places"][pid] = {"rebuilt": False}
             log(f"build {pid}: unchanged")
             if not kept_problems(pid, shard, a.keep_going):
