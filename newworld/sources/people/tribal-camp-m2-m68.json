@@ -47,7 +47,13 @@
     "attitude": "curt",
     "cares": "his pay from the Unbound; the jars by the longhouse; keeping strangers away from the cage",
     "register": "brisk",
-    "why": "the hired Naga who took the Unbound's coin first and carries the cage key"
+    "why": "the hired Naga who took the Unbound's coin first and carries the cage key",
+    "ties": [
+     {
+      "who": "Hesseth",
+      "how": "she counts the jars he is paid to guard"
+     }
+    ]
    }
   },
   {
@@ -79,7 +85,15 @@
    ],
    "relations": [],
    "age_band_why": "the household's levy",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she guards the jars by night and misses the road",
+    "attitude": "civil",
+    "cares": "the travellers she once tolled on the Stormhold road",
+    "register": "plain",
+    "why": "a hired Naga guard who preferred tolls to jars",
+    "ties": []
+   }
   },
   {
    "id": "tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR",
@@ -118,7 +132,24 @@
    ],
    "relations": [],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she counts the crews' jars and the Unbound's coin, and speaks for the camp though no one leads it",
+    "attitude": "civil",
+    "cares": "the coin coming on time and the camp keeping quiet",
+    "register": "careful",
+    "why": "the camp's counter of jars, knots on a cord; at odds with Vuxalt",
+    "ties": [
+     {
+      "who": "Vuxalt",
+      "how": "her rival, who says the jars bring nothing good"
+     },
+     {
+      "who": "Jeeta-Sakka",
+      "how": "the guard who brought the Unbound's coin"
+     }
+    ]
+   }
   },
   {
    "id": "tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY",
@@ -170,7 +201,20 @@
     }
    ],
    "age_band_why": "the household's elder",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "the oldest of the camp, he keeps the bone shrine and takes his share of the coin he scorns",
+    "attitude": "curt",
+    "cares": "Sithis, and the Naga guarding for Sithis and not for coin",
+    "register": "arch",
+    "why": "the camp's elder and shrine-keeper; his quarrel with Hesseth is the camp's",
+    "ties": [
+     {
+      "who": "Hesseth",
+      "how": "his rival, who tells him to keep quiet about the jars"
+     }
+    ]
+   }
   }
  ]
 }

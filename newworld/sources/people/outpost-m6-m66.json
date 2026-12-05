@@ -94,7 +94,15 @@
    ],
    "relations": [],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he leads the night watch on the traps and has just come off it",
+    "attitude": "civil",
+    "cares": "the traps and who comes up the creek past the weir",
+    "register": "plain",
+    "why": "a weir-warden of the Sedge-Wardens on his night turn; the record's camp is quiet but watched",
+    "ties": []
+   }
   },
   {
    "id": "outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82",
@@ -146,7 +154,20 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she cooks for the platform and carries Heem-Jasa's food to the tree, because the minder will not leave it",
+    "attitude": "warm",
+    "cares": "the pot, the camp fed, and the minder who will not eat unless food is brought",
+    "register": "plain",
+    "why": "the camp's cook and the minder's friend; her news is the minder's vigil since the scar closed",
+    "ties": [
+     {
+      "who": "Heem-Jasa",
+      "how": "her friend, the minder she takes food to at the tree"
+     }
+    ]
+   }
   }
  ]
 }
