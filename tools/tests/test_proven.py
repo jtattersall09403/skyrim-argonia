@@ -1,6 +1,5 @@
 """The proven set and its check (tools/questform/proven.py), the tally and the stations' cover."""
 import json
-import shutil
 from pathlib import Path
 
 from tools.questform import proven
