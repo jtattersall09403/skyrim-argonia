@@ -23,7 +23,8 @@ PERSISTENT = 0x400
 # stack.ps1 $OursPlugins: (name, path under out/) per card, laid after the profile's plugins
 OURS = {"NewWorld": [("Argonia.esp", "Argonia.esp"), ("ArgoniaNewWorld.esm", "newworld/plugin/ArgoniaNewWorld.esm"),
                      ("ArgoniaNWPlaces.esp", "places/plugin/ArgoniaNWPlaces.esp"),
-                     ("ArgoniaScenes.esp", "ArgoniaScenes.esp")]}   # built by the places deploy over its places plugin
+                     ("ArgoniaScenes.esp", "ArgoniaScenes.esp"),    # built by the places deploy over its places plugin
+                     ("ArgoniaQuests.esp", "ArgoniaQuests.esp")]}   # and the new world's quests (plugin.sh quests)
 WANT = {"NewWorld": "the new world's start (ArgoniaNWStartMarker, ArgoniaNewWorld.esm)"}
 
 
@@ -107,7 +108,7 @@ def card(profile: str, out: Path, stack: Path, game: Path) -> tuple[str, list[st
     for name, rel in OURS[profile]:
         order.append(name)
         paths[name] = out / rel if (out / rel).exists() else None
-    faults = [f"{n}: not found" for n, p in paths.items() if p is None and n not in ("ArgoniaNWPlaces.esp", "ArgoniaScenes.esp")]
+    faults = [f"{n}: not found" for n, p in paths.items() if p is None and n not in ("ArgoniaNWPlaces.esp", "ArgoniaScenes.esp", "ArgoniaQuests.esp")]
     winner, facts = None, {}
     for name in order:
         if paths.get(name) is None:
@@ -116,7 +117,8 @@ def card(profile: str, out: Path, stack: Path, game: Path) -> tuple[str, list[st
         facts[name] = s
         if "mq101" in s:
             winner = (name, s["mq101"])
-    if not winner or winner != ("Argonia.esp", "ARG_QF_MQ101"):
+    # Argonia.esp's MQ101, or the quests plugin's override of it that fills the opening (StartMarker, Opening)
+    if not winner or winner[1] != "ARG_QF_MQ101" or winner[0] not in ("Argonia.esp", "ArgoniaQuests.esp"):
         faults.append(f"MQ101's winner is {winner}: not Argonia.esp's ARG_QF_MQ101")
         return "not ours (the winner's own start)", faults
     nw = facts.get("ArgoniaNewWorld.esm")

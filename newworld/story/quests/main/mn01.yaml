@@ -44,6 +44,8 @@ essentialTopics:
 - topic.mn01-five
 - topic.mn01-dralin-free
 start: 10
+# a new game wakes on the hold's bunk mat (the place's own ref) and opens with this quest (ARG_QF_MQ101)
+opening: 'outpost-m13-m65:ref:01dock3to4/Black Marsh.esm:1BEC76'
 recordStatus: design
 foundation: 'Built from main-plot.md §5 quest 1 (passed by the owner, 2026-11-17) and §1. The game opens in the hold of
   the Owing barge moored at Ashgate Landing; the hold''s door is locked. Okeeh, the gang''s cook, asks the player''s name

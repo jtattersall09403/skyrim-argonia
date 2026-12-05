@@ -276,7 +276,12 @@ static class QuestForm
         // a town scene (blocks.md "A town scene"): a Story Manager quest on the Actor Dialogue event, as Skyrim's
         // DialogueWhiterun...Scene quests are; it runs again after its node's reset hours, so it is never RunOnce
         var byEvent = S(start, "by") == "actor_dialogue";
-        q.Flags = byEvent ? 0 : Mutagen.Bethesda.Skyrim.Quest.Flag.RunOnce | (byGame ? Mutagen.Bethesda.Skyrim.Quest.Flag.StartGameEnabled : 0);
+        // the game's opening (start.opening, a place's ref): MQ101's fragment (ARG_QF_MQ101) moves a new game's player
+        // to the ref and starts this quest, which opens the character menu itself, as MQ101 starts Skyrim's own opening;
+        // the quest is then not started by the game on its own
+        var opening = byGame && start.TryGetProperty("opening", out var op) ? FormKey.Factory(op.GetString()!) : (FormKey?)null;
+        if (opening is { } at) Opening(c, q, at);
+        q.Flags = byEvent ? 0 : Mutagen.Bethesda.Skyrim.Quest.Flag.RunOnce | (byGame && opening == null ? Mutagen.Bethesda.Skyrim.Quest.Flag.StartGameEnabled : 0);
         if (byEvent) { q.Event = ActorDialogue; q.Priority = 30; }
         var stages = A(f, "stages").ToList();
         if (stages.Count > 0 && !stages.Any(s => I(s, "number") == b.Start)) throw c.No("start", $"the start stage {b.Start} is not a stage");
@@ -1348,6 +1353,23 @@ static class QuestForm
         foreach (var sentence in System.Text.RegularExpressions.Regex.Split(text.Trim(), @"(?<=[.!?])\s+"))
             if (lines.Count > 0 && lines[^1].Length + 1 + sentence.Length <= 150) lines[^1] += " " + sentence; else lines.Add(sentence);
         return lines;
+    }
+
+    public static readonly FormKey MQ101 = FormKey.Factory("03372B:Skyrim.esm");
+
+    // MQ101 overridden over the load order's winner (Argonia.esp's, whose fragment is ARG_QF_MQ101) with the opening's two
+    // properties filled: where a new game wakes and the quest it opens with
+    static void Opening(Ctx c, Quest q, FormKey at)
+    {
+        if (c.Mod.Quests.Any(x => x.FormKey == MQ101)) throw c.No("opening", "two quests open the game");
+        var win = c.Mods.Select(m => m.Quests.FirstOrDefault(x => x.FormKey == MQ101)).LastOrDefault(x => x != null)
+            ?? throw c.No("opening", "MQ101 is in no plugin of the load order");
+        var mq = c.Mod.Quests.GetOrAddAsOverride(win);
+        var s = (mq.VirtualMachineAdapter as QuestAdapter)?.Scripts.FirstOrDefault(x => x.Name == "ARG_QF_MQ101")
+            ?? throw c.No("opening", "MQ101's winner has no ARG_QF_MQ101 (Argonia.esp's opening)");
+        s.Properties.RemoveAll(p => p.Name is "StartMarker" or "Opening");
+        s.Properties.Add(new ScriptObjectProperty { Name = "StartMarker", Flags = ScriptProperty.Flag.Edited, Object = new FormLink<ISkyrimMajorRecordGetter>(at) });
+        s.Properties.Add(new ScriptObjectProperty { Name = "Opening", Flags = ScriptProperty.Flag.Edited, Object = q.ToLink<ISkyrimMajorRecordGetter>() });
     }
 
     static void Lines(Ctx c, Built b)

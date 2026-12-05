@@ -10,14 +10,26 @@ button. Every card of ours loads that plugin, so the start is unconditional.}
 Int Property NWMarkerId = 0x802 AutoReadOnly
 Int Property NWGiveId = 0x90000 AutoReadOnly
 
+; The opening, as data: a quest plugin that holds the game's opening quest overrides MQ101 and fills these. StartMarker
+; is where a new game wakes (unfilled: ArgoniaNWStartMarker); Opening is the quest the game opens with, started once the
+; player is there, which opens the character menu itself (unfilled: the menu opens at once).
+ObjectReference Property StartMarker Auto
+Quest Property Opening Auto
+
 ;BEGIN FRAGMENT Fragment_0
 Function Fragment_0()
 	Actor player = Game.GetPlayer()
 	player.RemoveAllItems()
-	ObjectReference nwMarker = Game.GetFormFromFile(NWMarkerId, "ArgoniaNewWorld.esm") as ObjectReference
+	ObjectReference nwMarker = StartMarker
+	If !nwMarker
+		nwMarker = Game.GetFormFromFile(NWMarkerId, "ArgoniaNewWorld.esm") as ObjectReference
+	EndIf
 	ANW_TravelGive nwGive = Game.GetFormFromFile(NWGiveId, "ArgoniaNewWorld.esm") as ANW_TravelGive
 	player.MoveTo(nwMarker)
-	nwGive.BeginNewGame()
+	nwGive.BeginNewGame(!Opening)
+	If Opening
+		Opening.Start()
+	EndIf
 	Stop()
 EndFunction
 ;END FRAGMENT

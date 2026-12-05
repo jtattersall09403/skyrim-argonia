@@ -386,7 +386,16 @@ static class QuestFormRead
         }
         void Obj(Dictionary<int, List<int>> d, int o, int stage) { if (!d.TryGetValue(o, out var l)) throw No($"a row names objective {o}, which the quest has not"); l.Add(stage); }
         JsonObject startJ;
+        // the game's opening: the plugin's MQ101 override names this quest as its Opening, and the ref a new game wakes at
+        var mqs = c.Mod.Quests.FirstOrDefault(x => x.FormKey == QuestForm.MQ101)?.VirtualMachineAdapter?.Scripts.FirstOrDefault(x => x.Name == "ARG_QF_MQ101");
+        var opens = mqs?.Properties.OfType<IScriptObjectPropertyGetter>().FirstOrDefault(p => p.Name == "Opening")?.Object.FormKey == q.FormKey;
+        if (opens)
+        {
+            byGame = true;
+            if (start == 0) start = q.Stages.Where(s => s.Flags.HasFlag(QuestStage.Flag.StartUpStage)).Select(s => (int)s.Index).FirstOrDefault();
+        }
         if (byGame) startJ = new JsonObject { ["by"] = "game", ["stage"] = start };
+
         else if (byEvent) startJ = ActorDialogueStart(c, q, eventAliases, start, RefName, No);
         else
         {
@@ -398,6 +407,7 @@ static class QuestFormRead
             else if (by.Count != 1) throw No($"started by {by.Count} other quests' stages, and not from a new game");
             else startJ = new JsonObject { ["by"] = "quest_stage", ["quest"] = by[0].qid, ["quest_stage"] = by[0].Key, ["stage"] = by[0].Item3 };
         }
+        if (opens) startJ["opening"] = mqs!.Properties.OfType<IScriptObjectPropertyGetter>().First(p => p.Name == "StartMarker").Object.FormKey.ToString();
         start = startJ["stage"]!.GetValue<int>();   // the start stage, however the quest starts
         var objectives = new JsonArray();
         foreach (var o in objs)

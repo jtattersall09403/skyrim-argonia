@@ -505,6 +505,12 @@ class Compiler:
         if sw is None:
             if any(True for _ in self._started_by()):    # another quest's setStage of it: its start_quest result
                 return {"by": "start_quest", "stage": first}
+            if q.get("opening"):                # the game's opening: a new game wakes at this place ref, and starts it
+                fk = place_key(q["opening"])
+                if fk is None:
+                    self.refuse("opening", "the quest", f"{q['opening']} is no ref of a drafted place")
+                    return {"by": "game", "stage": first}
+                return {"by": "game", "stage": first, "opening": fk}
             if q.get("start") is not None:      # a first stage and nothing that starts it: running from a new game
                 return {"by": "game", "stage": first}
             self.refuse("start", "the quest", "the record does not say how the quest starts: a startWhen, or "
@@ -1049,7 +1055,7 @@ class Compiler:
 
     def _at(self, r):
         if r["place"] and (NW_PLACES / r["place"]).is_dir():
-            if r["form_key"]:                    # the place's own ref: where the place's files stand it
+            if str(r["form_key"]).endswith(NW_PLACES_PLUGIN):                  # the place's own ref: where the place's files stand it
                 return place_ref_at(r["place"], r["form_key"])
             if r["kind"] == "person" and _cast_actor(r["place"], r["ref"]):
                 return cast_at(r["place"], r["ref"])
@@ -1086,10 +1092,14 @@ def _place_faction(place: str, kind: str, places: Path = NW_PLACES) -> str | Non
     return None if local is None else f"{local:06X}:{NW_PLACES_PLUGIN}"
 
 
+# Bethesda's masters keep their names in string tables, which the read-back does not read: their items stay unnamed
+LOCALIZED = {"Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm"}
+
+
 def _load_order_name(key: str) -> str | None:
     """The name the game shows for an item of the new world's load order named by its form key (a new-world
     record's items are the load order's own), from the base index; None for any other id."""
-    if not re.fullmatch(r"[0-9A-F]{6}:.+\.es[mpl]", str(key)):
+    if not re.fullmatch(r"[0-9A-F]{6}:.+\.es[mpl]", str(key)) or key.split(":", 1)[1] in LOCALIZED:
         return None
     from tools.questform import baseindex
     return (baseindex.new_world().get(key) or {}).get("name")

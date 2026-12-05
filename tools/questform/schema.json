@@ -47,7 +47,7 @@
               "type": "object",
               "additionalProperties": false,
               "required": ["by", "stage"],
-              "properties": {"by": {"const": "game"}, "stage": {"$ref": "#/$defs/stage"}}
+              "properties": {"by": {"const": "game"}, "stage": {"$ref": "#/$defs/stage"}, "opening": {"$ref": "#/$defs/id"}}
             },
             {
               "type": "object",

@@ -20,8 +20,12 @@ as any change to the method; the quest skills carry it step by step, and their m
 
 ## 1. Make the world the game's world
 
-- **A new game starts in the world**, through a start quest of our own that replaces the vanilla opening; character
-  creation happens there. The player's base record carries no starting spell; the start quest's trade teaches one
+- **A new game starts in the world**, through a start quest of our own that replaces the vanilla opening: MQ101's
+  stage-0 fragment (`ARG_QF_MQ101`) moves the player to the start and stops, as Live Another Life's does. The story's
+  first quest is the opening: its record names a place's own ref as `opening`, the quest plugin overrides MQ101 with
+  that ref as the start and the quest as the one it starts, and the quest opens the character menu itself
+  (`character_menu`); until then the view is first person, as Skyrim's cart ride hides the default body. With no
+  opening built, the start is the world's start marker and the menu opens at once. The player's base record carries no starting spell; the start quest's trade teaches one
   novice spell for each school of magic it raises, from one table (`newworld/story/data/opening-school-spells.yaml`),
   each the game's own spell under its own name, so a tome of it later teaches nothing new.
 - **The base game is quarantined:** its main quest, radiant and courier quests, world events and start-game quests
@@ -134,8 +138,12 @@ Every quest is one form built by one generic builder into the same shape of reco
   spots give it its spot like any quest thing; the box is made by the form, never by the place.
 - **Quests of the new world are seeded forms-only** over the new world's load order (`seed-forms`, the game's masters,
   `ArgoniaNewWorld.esm` and `ArgoniaNWPlaces.esp`, `tools/questform/provingground/loadorder.py`): the proving
-  ground's stations into `ArgoniaProvingGround.esp` (`plugin.sh pg-test`), and the opening act and every quest after
-  it the same way into the quest plugin.
+  ground's stations into `ArgoniaProvingGround.esp` (`plugin.sh pg-test`), and every quest record of the new world
+  (`newworld/story/quests/<line>/*.yaml`) into the quest plugin, `ArgoniaQuests.esp`, by `plugin.sh quests [ids]`: a dry
+  seed first names every quest's refusal in one pass, then the seed, its SEQ, the read-back compared to zero, the
+  quest and placement checks and the proven set. Its form ids stay in `newworld/story/quests/formids.json`; the places
+  deploy builds and lays it after `ArgoniaScenes.esp`. A quest's person or thing that is a place's own (a cast person,
+  a door, a key) is named `<place>:<its formids key>` and built as that existing ref.
 
 A step needing anything outside the form is rewritten. The gate (`make check`) compiles and checks every quest
 record that fits the form, holds the ones that do not on a list that only shrinks, walks every compiled quest to a

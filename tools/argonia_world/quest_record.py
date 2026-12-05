@@ -185,7 +185,7 @@ def _covered(node):
 # room, a base's about, a cast member's persona) and terms the quest compiler reads from the record itself (its
 # hooks, rumours, a topic's replies, an ending's gives and costs). They are kept in the YAML view, which is the
 # record's source (VIEWS), and never stored as rows.
-VIEW_ONLY = {"placements.anchor.need", "placements.anchor.room", "placements.base.about", "cast.name", "cast.persona",
+VIEW_ONLY = {"opening", "placements.anchor.need", "placements.anchor.room", "placements.base.about", "cast.name", "cast.persona",
              "cast.hides", "clues.note", "endings.gives", "endings.costs", "topics.replies",
              "hooks", "rumours"}
 VIEW_ACTIONS = {"topics.grants"}     # a list whose entries may be actions (a topic's grants), read by the compiler

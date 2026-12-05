@@ -8,7 +8,8 @@ from tools.newworld import start_check as S
 def test_our_plugins_follow_stack_ps1():
     ps1 = (S.REPO / "infra/gpu-box/stack.ps1").read_text()
     names = re.findall(r"name = '([^']+)'", ps1.split("$OursPlugins = ", 1)[1].split("# derived folders", 1)[0])
-    assert [n for n, _ in S.OURS["NewWorld"]] == names
+    # the proving ground's plugin is laid only for a block proof (-Proof), never on a player's card
+    assert [n for n, _ in S.OURS["NewWorld"]] == [n for n in names if n != "ArgoniaProvingGround.esp"]
 
 
 def _rec(sig, flags, fid, body=b""):

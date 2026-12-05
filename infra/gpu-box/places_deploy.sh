@@ -68,6 +68,14 @@ if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes 
     -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus)"
 fi
 [ -f "$scenes" ] || { echo "no $scenes: plugin.sh scenes built none" >&2; exit 1; }
+# the new world's quests (plugin.sh quests), built over this places plugin, read back to zero and checked, with their SEQ
+quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq
+quests_key=$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus)
+if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"; else
+  ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh quests \
+    || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
+  key_mark quests "$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus)"
+fi
 python3 - "$esm" "$esp" <<'PY' || [ -n "${PLACES_FORCE:-}" ]
 import json, sys
 sys.path.insert(0, "")
@@ -155,6 +163,8 @@ echo "clock: the machine is $(( ${mt:-0} - (t0 + t1) / 2 )) ms ahead of the buil
 "$run" put "$scenes" C:/argonia/ours/newworld/ArgoniaScenes.esp >/dev/null
 "$run" ps 'Remove-Item C:\argonia\ours\newworld\SEQ\*.seq -Force -EA SilentlyContinue' >/dev/null
 [ -f "$seq" ] && "$run" put "$seq" C:/argonia/ours/newworld/SEQ/ >/dev/null
+[ -f "$quests" ] && "$run" put "$quests" C:/argonia/ours/newworld/ArgoniaQuests.esp >/dev/null
+[ -f "$quests_seq" ] && "$run" put "$quests_seq" C:/argonia/ours/newworld/SEQ/ >/dev/null
 "$run" put "${pex[@]}" C:/argonia/ours/scripts/ >/dev/null
 # the Hist's sick and dead textures (tools/places/hist_states.py: made here from the player's own Hist textures,
 # decision 0014), laid by stack.ps1 over every mod from ours\derived-NewWorld\argonia-hist-states

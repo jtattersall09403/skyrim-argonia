@@ -33,6 +33,12 @@ are seeded alone into `ArgoniaProvingGround.esp` by `plugin.sh pg-test` and depl
 ([block-test](../../../docs/design/block-test.md)). The seed runs `python3 -m tools.questform proven` on every form:
 a shape no walk has proven is named with the station to walk, and once the proven set is strict the seed refuses it.
 
+- **The new world's quests are built apart**: `tooling/job_guard.sh run quests -- bash tools/ArgoniaPlugin/plugin.sh
+  quests [ids]` compiles each record of `newworld/story/quests/`, names every quest's refusal in one dry pass (fix
+  them all, then run again), seeds `out/ArgoniaQuests.esp` over the new world's load order, reads it back, compares
+  it with the forms to zero and runs the quest and placement checks and the proven set. A place's own ref (a cast
+  person, door or key) is named `<place>:<its formids key>`; an item is named by its form key in the new world's load
+  order. The quest that opens the game names its start ref as `opening`.
 - **The places' scenes are built apart**: `bash tools/ArgoniaPlugin/plugin.sh scenes` seeds every place's town and
   arrival scenes into `out/ArgoniaScenes.esp` over the new world's load order (their speakers are
   `ArgoniaNWPlaces.esp`'s people, which loads after `Argonia.esp`), reads them back, compares them with their forms to

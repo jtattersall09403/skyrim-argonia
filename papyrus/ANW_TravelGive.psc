@@ -16,19 +16,29 @@ Event OnInit()
 	EndIf
 EndEvent
 
-Function BeginNewGame()
+Bool showMenu = True
+
+; showsMenu False: the opening quest opens the character menu itself; until it does the player sees the hold in first
+; person, as Skyrim's cart ride hides the default body, and keeps what the opening gives
+Function BeginNewGame(Bool showsMenu = True)
+	showMenu = showsMenu
 	; an update runs only in game mode, so the race menu opens once the cell around the marker is loaded
 	RegisterForSingleUpdate(0.5)
 EndFunction
 
 Event OnUpdate()
 	Actor player = Game.GetPlayer()
-	Game.ForceThirdPerson()
-	player.UnequipAll()
-	player.RemoveAllItems()
-	Game.PrecacheCharGen()
-	Game.ShowRaceMenu()
-	Utility.Wait(0.1) ; game time only: returns after the race menu closes
+	If showMenu
+		Game.ForceThirdPerson()
+		player.UnequipAll()
+		player.RemoveAllItems()
+		Game.PrecacheCharGen()
+		Game.ShowRaceMenu()
+		Utility.Wait(0.1) ; game time only: returns after the race menu closes
+	Else
+		Game.ForceFirstPerson()
+		Game.PrecacheCharGen()
+	EndIf
 	player.AddItem(Tunic, 1, True)
 	player.AddItem(Footwraps, 1, True)
 	player.EquipItem(Tunic, False, True)
@@ -40,7 +50,9 @@ Event OnUpdate()
 		player.AddSpell(Unlock, False)
 	EndIf
 	player.EquipSpell(Power, 2) ; slot 2 is the voice slot: the shout button casts the power
-	Game.ForceThirdPerson()
+	If showMenu
+		Game.ForceThirdPerson()
+	EndIf
 	StartSound()
 EndEvent
 
