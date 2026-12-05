@@ -752,7 +752,7 @@ def look_leftovers(main: Path, lanes: list[Path], now: float, days: float = 1) -
     return out
 
 
-def navmesh_rasters(trees: list[Path], now: float, days: float = 0.25) -> list[tuple[Path, str]]:
+def navmesh_rasters(trees: list[Path], now: float, days: float = 1 / 24) -> list[tuple[Path, str]]:
     """Height, water and flag rasters a place or sample navmesh build left, untouched for `days` (so no build that
     runs now is reading them). The world's own navmesh (out/newworld/plugin/navmesh) is the rebuild's and stays."""
     out = []
