@@ -20,11 +20,13 @@ folder).
 | Our SKSE plugin's C++ tests, when `skse/` changed | A broken plugin. | 5 s |
 | A changed place's files in canonical order | A place whose files the draft check's round trip refuses. The tool reorders them, and the lane commits them. | under 1 s |
 | Each changed place's draft check (`--no-build`) | A place whose own files break its rules: only faults the lane made block; a fault the same check finds on origin/main prints as "already red on main" (main_check owns it). A lane that changed only people, stock, story or promise files skips the geometry rows. | 28 s a place (proving ground); 12 s for a people-only change; a red check runs once more on main (about 30 s) |
+| The world tables (`newworld/story/data/db`), when the lane changed one of their sources | A reader (a quest brief, a talk brief, the promises check, the explorer) reading tables older than their sources. The tool remakes them and the lane commits them. | 1 s for people or stock sources alone; 104 s for any other source |
+| The block-shape tally, when the lane changed a main-quest record, `planned.json` or the tally | A stale `tally.json`. The tool remakes it and the lane commits it. | 2 s |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
 
 When a sick-Hist register (`story/data/sick-hist-*.jsonl`) or a place's `states.jsonl` changed, it also runs `python -m tools.places.sick_hist` (under 1 s).
 
-Nothing in the lane check builds a place, a plugin or world data. A place lane builds and checks its own place as its
+Nothing in the lane check builds a place or a plugin. A place lane builds and checks its own place as its
 work (`python -m tools.places refresh <place_id>`). Each built check is stamped with the content of the files it
 read, and each of the eighteen checks with its own code, so an edit reruns only the checks that read what changed:
 a promise row reruns the promises check, and nothing else. A file no build reads (a draft-check row's `*_owed` file,
