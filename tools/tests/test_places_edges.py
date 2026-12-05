@@ -29,3 +29,11 @@ def test_a_door_needs_two_pieces_beside_it_off_the_street():
     assert len(got) == 1 and "undressed apron" in got[0]
     two = one + [{"id": "c", "kind": "clutter", "pos": [3400, 750, 0]}]
     assert edges.faults(side + [door()] + two, [STREET]) == []
+
+
+def test_the_check_fails_only_on_a_finding_the_place_does_not_owe(tmp_path):
+    bare = edges.faults([], [STREET])
+    assert len(bare) == 2 and edges.ratchet(bare, tmp_path) == bare
+    (tmp_path / edges.OWED).write_text('{"key": "edge s left"}\n')
+    assert edges.ratchet(bare, tmp_path) == [bare[1]] and "on its right" in bare[1]
+    assert edges.key_of("door d: an undressed apron, 0 piece(s)") == "apron d"

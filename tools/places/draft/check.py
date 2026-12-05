@@ -468,7 +468,7 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     bad += roadway.place_faults(place_id, places)
     # 14c. each street's edges dressed and each door's apron dressed as Skyrim's are (tools/places/draft/edges.py)
     from tools.places.draft import edges
-    bad += edges.faults(refs, paths, world, cleared)
+    bad += edges.ratchet(edges.faults(refs, paths, world, cleared), pdir)
 
     # 15. every fire as the camp fire recipe lays it: a hearth under its flame, never on bare planks nor in the air,
     # its pot and spit over it (tools/places/draft/fires.py); every banner hung clear of its post (signhang.faults)

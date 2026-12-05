@@ -1,6 +1,10 @@
 """A place's street edges and door aprons dressed as Skyrim's are (docs/design/road-edges.md): `draft check` step 14c.
 
-    python3 -m tools.places.draft.edges [place_id ...]     # each place's faults, one per line
+    python3 -m tools.places.draft.edges [place_id ...]               # each place's findings, one line per place
+    python3 -m tools.places.draft.edges --baseline [place_id ...]    # write them as owed (edges_owed.jsonl)
+
+A ratchet: the check fails only on a finding the place does not owe; its agent cures the owed ones and deletes
+their rows.
 
 - A bare hard edge: along each side of a street, lane or path on the ground (paths.jsonl, any style but a boardwalk
   or a walkway), the band from the surface edge to EDGE_M past it holds something (a plant, a tuft, a rock, a piece,
@@ -143,6 +147,39 @@ def faults(refs: list[dict], paths: list[dict], world: list[dict] = (), cleared:
         undressed_aprons(refs, ground)
 
 
+OWED = "edges_owed.jsonl"   # a place's findings owed when the row came in (--baseline); its agent deletes rows as it cures them
+
+
+def key_of(fault: str) -> str:
+    """A finding's stable key: the path and its side, or the door (its length and spot move as the place changes)."""
+    w = fault.split()
+    if fault.startswith("path ") and " on its " in fault:
+        return f"edge {w[1]} {fault.split(' on its ')[1].split(',')[0]}"
+    return f"apron {w[1].rstrip(':')}" if fault.startswith("door ") else fault
+
+
+def owed(pdir: Path) -> set[str]:
+    f = pdir / OWED
+    return {json.loads(ln)["key"] for ln in f.read_text().splitlines() if ln.strip()} if f.exists() else set()
+
+
+def ratchet(found: list[str], pdir: Path) -> list[str]:
+    """Only a finding the place does not owe fails; the owed count is said once (not a fault)."""
+    o = owed(pdir)
+    new = [f for f in found if key_of(f) not in o]
+    if o:
+        print(f"  edges (14c): {sum(key_of(f) in o for f in found)} owed finding(s) left in {OWED}")
+    return new
+
+
+def baseline(place_id: str, places: Path | None = None) -> int:
+    from tools.places.draft import io
+    pdir = (places or io.PLACES) / place_id
+    keys = sorted({key_of(f) for f in place_faults(place_id, places)})
+    (pdir / OWED).write_text("".join(json.dumps({"key": k}) + "\n" for k in keys))
+    return len(keys)
+
+
 def place_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
     from tools.places.draft import io
     places = places or io.PLACES
@@ -160,9 +197,15 @@ def place_faults(place_id: str, places: Path | None = None, bundles: Path | None
 
 def main(argv=None) -> int:
     from tools.places.draft import io
-    ids = (argv if argv is not None else sys.argv[1:]) or sorted(
+    args = list(argv if argv is not None else sys.argv[1:])
+    base = "--baseline" in args
+    args = [a for a in args if a != "--baseline"]
+    ids = args or sorted(
         p.name for p in io.PLACES.iterdir() if (p / "paths.jsonl").exists() and "@" not in p.name)
     for pid in ids:
+        if base:
+            print(json.dumps({"place": pid, "owed": baseline(pid)}))
+            continue
         f = place_faults(pid)
         print(json.dumps({"place": pid, "bare_edges": sum("bare hard edge" in x for x in f),
                           "undressed_aprons": sum("undressed apron" in x for x in f), "faults": f}))

@@ -171,7 +171,8 @@ synonyms), never Nordic ones. Lay it a stretch at a time in the studio and look 
 
 Enforced by `draft check` step 14c (`tools/places/draft/edges.py`): each side of a street, lane or path on the
 ground has a plant, rock or piece within 4 m of its edge at least every 30 m, and each outside door has two pieces
-or more within 6 m.
+or more within 6 m. What a place owed when the row came in is listed in its `edges_owed.jsonl`: cure those
+by hand and delete each row as it is cured; any other finding fails.
 
 ## The source's mesh is the place's
 
