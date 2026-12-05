@@ -28,3 +28,22 @@ def test_refresh_dry_run_names_a_place_whose_plan_no_longer_stands_on_the_world(
     monkeypatch.setattr(build, "world_stands", lambda pid, shard: False)
     refresh.main(["--dry-run", "--places-dir", str(tmp_path / "p" / "q"), "--out", str(tmp_path)])
     assert "x: to refresh: its plan reads world records" in capsys.readouterr().out
+
+
+def test_the_deploy_lays_and_records_one_staged_copy():
+    copy = SRC.index('esp="$stg/places/plugin/ArgoniaNWPlaces.esp"')
+    assert copy < SRC.index('"$run" put "$esp"')
+    assert 'faults deployed --out "$stg"' in SRC
+
+
+def test_the_record_is_the_staged_copy_not_what_out_holds_later(tmp_path):
+    import hashlib
+    import json
+    from tools.ingame import faults
+    stg = tmp_path / "stg/places/plugin"
+    stg.mkdir(parents=True)
+    (stg / "ArgoniaNWPlaces.esp").write_bytes(b"laid")
+    sha = hashlib.sha256(b"laid").hexdigest()
+    (stg / "build.json").write_text(json.dumps({"esp_sha256": sha, "held": ["a", "b"]}))
+    row = faults.record_deploy(tmp_path / "stg", deploys=tmp_path / "state/deploys.jsonl")
+    assert row["esp_sha256"] == sha and row["places"] == ["a", "b"]

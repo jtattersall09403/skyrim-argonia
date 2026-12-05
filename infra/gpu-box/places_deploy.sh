@@ -38,6 +38,14 @@ for s in papyrus/ANW_*.psc papyrus/TIF_ARG_*.psc; do   # a script with no compil
 done
 for f in out/gpu/papyrus/ANW_*.pex; do [ -f "papyrus/$(basename "$f" .pex).psc" ] && pex+=("$f"); done
 [ -f "$esp" ] || { echo "no $esp: run python -m tools.places build" >&2; exit 1; }
+# the deploy lays a copy taken now, with its build.json: a landing that rebuilds out/places meanwhile changes neither
+# what is laid nor what the record names (the record is this copy, whose readback must match)
+stg=$(mktemp -d); trap 'rm -rf "$stg"' EXIT
+mkdir -p "$stg/places/plugin"; cp out/places/plugin/ArgoniaNWPlaces.esp out/places/plugin/build.json "$stg/places/plugin/"
+ln -s "$(pwd)/out/places/shards" "$stg/places/shards"
+esp="$stg/places/plugin/ArgoniaNWPlaces.esp"
+python3 -c 'import hashlib,json,sys; b=json.load(open(sys.argv[2])); sys.exit(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest() != b["esp_sha256"])' "$esp" "$stg/places/plugin/build.json" \
+  || { echo "places deploy refused: out/places/plugin changed while it was copied (a build ran): run again" >&2; exit 1; }
 for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records_jobs.sh papyrus" >&2; exit 1; }; done
 # the places' scenes are built over exactly this places plugin, read back to zero and checked, or nothing is sent
 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes \
@@ -173,5 +181,5 @@ fi
 # the start proof (stack.py menu): the owner's card reaches the main menu with no DLL refused, no popup, no crash (#117)
 python3 "$here/stack.py" menu --world NewWorld --coc ANWHelstrom || { echo "places deploy: the game does not start (above)" >&2; exit 1; }
 # the deploy's record (tools/ingame/faults.py DEPLOYS): the walks' stills of this game prove its build from any worktree
-"$hs_py" -m tools.ingame.faults deployed
+"$hs_py" -m tools.ingame.faults deployed --out "$stg"
 echo "PLACES DEPLOY OK"

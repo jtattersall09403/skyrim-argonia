@@ -738,7 +738,8 @@ def main(argv: list[str]) -> int:
     a.add_argument("--what", required=True); a.add_argument("--owner-item"); a.add_argument("--check")
     a.add_argument("--origin", required=True, choices=ORIGINS)
     a.add_argument("--origin-evidence", required=True, help="what shows it: the commit and the row it cured, or the earlier still")
-    sub.add_parser("deployed", help="record the places deploy of out/places/plugin (places_deploy.sh runs it)")
+    sub.add_parser("deployed", help="record the places deploy of out/places/plugin (places_deploy.sh runs it)").add_argument(
+        "--out", help="the folder whose places/plugin was laid (places_deploy.sh's staged copy)")
     li = sub.add_parser("list")
     li.add_argument("place"); li.add_argument("--state", choices=STATES)
     s = sub.add_parser("state")
@@ -777,7 +778,7 @@ def main(argv: list[str]) -> int:
         row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also)
         print(f"{row['id']} open: {row['name'] or 'unseen'}")
     elif o.verb == "deployed":
-        r = record_deploy()
+        r = record_deploy(Path(o.out) if o.out else None)
         print(f"places deploy recorded: plugin {r['esp_sha256'][:12]}, world {(r['world_sha256'] or '')[:12]}, {len(r['places'])} places, {r['commit'][:9]}")
     elif o.verb == "list":
         print(table([x for x in read(o.place) if not o.state or x["state"] == o.state]))
