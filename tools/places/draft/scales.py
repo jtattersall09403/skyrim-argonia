@@ -17,6 +17,8 @@ from __future__ import annotations
 import json
 import sys
 from collections import Counter
+import hashlib
+import os
 from pathlib import Path
 
 TOL = 0.01
@@ -31,16 +33,36 @@ def _index(bundles: Path | None = None) -> None:
         return
     from tools.places.draft import io
     root = bundles or io.BUNDLES
-    for bdir in sorted(root.iterdir()) if root.exists() else []:
-        if not bdir.name.startswith("src."):
-            continue
-        for f in (bdir / "spaces").glob("*/refs.jsonl"):
+    files = [f for bdir in (sorted(root.iterdir()) if root.exists() else []) if bdir.name.startswith("src.")
+             for f in sorted((bdir / "spaces").glob("*/refs.jsonl"))]
+    # the index is kept on disk, keyed by every refs file's size and time: a run that changed none reads it whole
+    key = hashlib.sha256(json.dumps([(str(f), f.stat().st_size, f.stat().st_mtime_ns) for f in files]).encode()).hexdigest()[:16]
+    cache = Path(os.environ.get("ARGONIA_CACHE", Path.home() / ".argonia/cache")) / f"scales-{key}.json"
+    try:
+        got = json.loads(cache.read_text())
+        _BY_ID.update(got["id"])
+        _BY_BASE.update({b: Counter({float(k): n for k, n in c.items()}) for b, c in got["base"].items()})
+        return
+    except (OSError, ValueError, KeyError):
+        pass
+    for f in files:
+        bdir = f.parents[2]
+        if True:
             for r in io.read_jsonl(f):
                 s = round(float(r.get("scale") or 1.0), 4)
                 if r.get("id"):
                     _BY_ID.setdefault(r["id"], {"scale": s, "bundle": bdir.name, "base": r.get("base")})
                 if r.get("base"):
                     _BY_BASE.setdefault(r["base"], Counter())[s] += 1
+    try:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        for old in cache.parent.glob("scales-*.json"):
+            old.unlink(missing_ok=True)
+        tmp = cache.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"id": _BY_ID, "base": _BY_BASE}))
+        tmp.replace(cache)
+    except OSError:
+        pass
 
 
 def source_scale(base: str, bundles: Path | None = None) -> float | None:
