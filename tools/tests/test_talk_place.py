@@ -17,7 +17,7 @@ def test_every_person_of_the_place_is_a_talker_with_a_brief():
         text = talk_place.brief(pl, p)
         assert text.startswith(f"# Talk brief: {p['name']} of Teel-Fen Weir")
         for head in ("## Who you are", "## The place", "## Facts you hold", "## Where you stand",
-                     "## Directions you can give", "## The story here", "## Topics you answer",
+                     "## Routes you can tell", "## The story here", "## Topics you answer",
                      "## Already said near you"):
             assert head in text, (p["name"], head)
         assert not re.search(r"\d+ ?(m|metres|paces)\b", text.split("## Where you stand")[1]), "a count reached the writer"
