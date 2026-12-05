@@ -1180,7 +1180,8 @@ _ACTORS: dict[str, dict[int, tuple]] = {}
 
 
 def _built_actors(plugin: Path) -> dict[int, tuple]:
-    """The places plugin's placed people: local form id -> (x, y, z, rz, local id of the cell holding it)."""
+    """The places plugin's placed people: local form id -> (x, y, z, rz, local id of the cell holding it, whether that
+    cell is an interior: no world's children group above it)."""
     key = f"{plugin}:{plugin.stat().st_mtime_ns}" if plugin.exists() else ""
     if key not in _ACTORS:
         import struct
@@ -1189,7 +1190,7 @@ def _built_actors(plugin: Path) -> dict[int, tuple]:
         for r in Plugin.read(plugin, {"CELL", "WRLD"}).records("ACHR") if key else []:
             x, y, z, _, _, rz = struct.unpack("<6f", r.sub("DATA"))
             cell = next((lab for t, lab in reversed(r.parents) if t in (6, 8, 9)), 0)
-            out[r.formid & 0xFFFFFF] = (x, y, z, rz, cell & 0xFFFFFF)
+            out[r.formid & 0xFFFFFF] = (x, y, z, rz, cell & 0xFFFFFF, not any(t == 1 for t, _ in r.parents))
         _ACTORS[key] = out
     return _ACTORS[key]
 
@@ -1206,8 +1207,8 @@ def cast_at(place: str, ref: str, places: Path = NW_PLACES) -> dict | None:
     local = ids.get(f"actor:{_cast_person(place, ref)}")
     got = _built_actors(PLACES_ESP).get(local) if local is not None else None
     if got:
-        x, y, z, rz, cell = got
-        if cell in {v for k, v in ids.items() if k.startswith("space:")}:
+        x, y, z, rz, cell, interior = got
+        if interior:      # a room of the place's own, or a source cell it carries whole (Helstrom's)
             return {"cell": f"{cell:06X}:{NW_PLACES_PLUGIN}", "interior": True, "x": x, "y": y, "z": z}
         from tools.newworld import worldspaces
         wc, x, y = worldspaces.exterior(x, y)

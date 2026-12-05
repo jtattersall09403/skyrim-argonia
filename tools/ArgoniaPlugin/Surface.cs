@@ -234,13 +234,13 @@ static class Surface
     static readonly Dictionary<string, List<(P3Float, P3Float, P3Float)>?> meshCache = new(StringComparer.OrdinalIgnoreCase);
     // The plugin paths of the load order, set by the command that loaded them (seed), for the asset reader.
     public static string[] Paths = [];
-    public static List<Hit> Under(List<ISkyrimModGetter> mods, Assets assets, FormKey world, float x, float y, float radius = 3000)
+    public static List<Hit> Under(List<ISkyrimModGetter> mods, Assets assets, FormKey world, float x, float y, float radius = 3000, bool everyCrossing = false)
     {
         var t0 = System.Diagnostics.Stopwatch.GetTimestamp();
-        try { return UnderImpl(mods, assets, world, x, y, radius); }
+        try { return UnderImpl(mods, assets, world, x, y, radius, everyCrossing); }
         finally { Survey.Spend("under", t0); }
     }
-    static List<Hit> UnderImpl(List<ISkyrimModGetter> mods, Assets assets, FormKey world, float x, float y, float radius)
+    static List<Hit> UnderImpl(List<ISkyrimModGetter> mods, Assets assets, FormKey world, float x, float y, float radius, bool everyCrossing)
     {
         if (!ReferenceEquals(prepFor, mods) || prepWorld != world)
         {
@@ -249,7 +249,7 @@ static class Surface
             allRefs = new PlacedTable(mods, world, r => r is IPlacedObjectGetter o && o.Placement != null);
             Survey.Lap("under: refs");
         }
-        var hits = UnderRefs(allRefs!.Near(x, y, radius).Cast<IPlacedObjectGetter>(), assets, x, y);
+        var hits = UnderRefs(allRefs!.Near(x, y, radius).Cast<IPlacedObjectGetter>(), assets, x, y, everyCrossing);
         if (Land(mods, world, x, y) is float lz) hits.Add(new Hit("land", FormKey.Null, FormKey.Null, null, "", lz, lz));
         return hits;
     }

@@ -159,6 +159,18 @@ static class QuestFormTest
         R("an ingredient learned", null, f => f["stages"]![0]!["results"] = JsonNode.Parse($$"""[{"do":"learn_ingredient","item":"{{ingr.FormKey}}"}]"""));
         R("a food learned as an ingredient", "item", f => f["stages"]![0]!["results"] = JsonNode.Parse($$"""[{"do":"learn_ingredient","item":"{{food.FormKey}}"}]"""));
         Console.WriteLine(bad == 0 ? "questform selftest: PASS" : $"questform selftest: FAIL ({bad} wrong)");
+        // a thing settles onto the first real surface beneath it: seated by hand on a bridge's logs it stays there; in the air
+        // over bare ground it drops to the land; just under the land it comes up onto it
+        foreach (var (name, hits, z, want) in new (string, (float, bool)[], float, float)[] {
+            ("on a bridge", [(14.4f, true), (8f, false)], 21.5f, 21.5f),
+            ("in the air over the ground", [(8f, false)], 200f, 8f),
+            ("in the air over a bridge", [(14.4f, true), (8f, false)], 200f, 14.4f),
+            ("just under the land", [(8f, false)], 5f, 8f) })
+        {
+            var got = QuestForm.Settle(hits, z);
+            if (MathF.Abs(got - want) > 0.01f) { bad++; Console.WriteLine($"FAIL settle {name}: {got} (want {want})"); }
+            else Console.WriteLine($"ok settle {name}: {got}");
+        }
         return bad == 0 ? 0 : 1;
     }
 }

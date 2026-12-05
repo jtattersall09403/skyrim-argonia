@@ -205,8 +205,8 @@ things:
   where: Jeeta-Sakka
 - id: thing.mn04.sap-stack
   kind: thing
-  name: Stacked Jars of Sap
-  source: Skyrim's clay jars as clutter by the longhouse wall (look only)
+  name: Glazed Urn
+  source: the camp's own glazed urns of sap by the longhouse wall, the middle one of three (look only)
   where: Karsh-Naal Camp, by the longhouse
 - id: thing.mn.unbound-note
   kind: item
@@ -247,7 +247,6 @@ placements:
     kind: template_person
     id: 'new: Naga guard, hide armour, a spear'
   name: Jeeta-Sakka
-  level: 5
   anchor:
     place: tribal-camp-m2-m68
     rule: navmesh
@@ -276,14 +275,7 @@ placements:
   enabled: true
 - ref: thing.mn04.sap-stack
   kind: thing
-  base:
-    kind: existing_base
-    id: 'Skyrim.esm:08632A'
-    about: Skyrim clay jars, clutter
-  anchor:
-    place: tribal-camp-m2-m68
-    rule: surface
-    need: jars of sap stacked by the longhouse wall, many more than a camp would need
+  formKey: tribal-camp-m2-m68:ref:tribal-camp-m2-m68.LOOK015PLACE
   enabled: true
 - ref: marker.mn04.karsh-naal
   kind: marker
@@ -307,10 +299,7 @@ placements:
   enabled: false
 - ref: door.mn02.vosh-leera-house
   kind: door
-  base:
-    kind: existing_base
-    id: 'Dragonborn.esm:03ABD2'
-    about: the source town's house door
+  formKey: jal-veesa:door:SeekhatEldersHut
   anchor:
     place: jal-veesa
     rule: surface

@@ -426,9 +426,11 @@ static class QuestFormRead
 
         // ---- triggers: vanilla's alias scripts, and rows in other form quests; the labels give their ids
         var trigLabels = labels.Where(l => l.StartsWith("trigger=")).Select(l => l[8..].Split('|')).ToList();
-        string TrigId(string kindT, string subject, int pre, int sets, out bool choice)
+        string TrigId(string kindT, string subject, int pre, int sets, out bool choice, int? stage = null)
         {
-            var hit = trigLabels.FirstOrDefault(p => p[1] == kindT && p[2] == subject && p[^3] == pre.ToString() && p[^2] == sets.ToString())
+            // a quest_stage trigger's label carries the other quest's stage (p[3]): two endings that set the same stage are two triggers
+            var hit = trigLabels.FirstOrDefault(p => p[1] == kindT && p[2] == subject && p[^3] == pre.ToString() && p[^2] == sets.ToString()
+                                                     && (stage is null || p[3] == stage.ToString()))
                 ?? throw No($"a {kindT} trigger on {subject} ({pre} to {sets}) has no label");
             choice = hit[^1] == "choice";
             return hit[0];
@@ -587,7 +589,7 @@ static class QuestFormRead
                     {
                         if (i + 1 >= to || orows[i + 1].Op != QuestForm.Op.SetStageIfRunning || orows[i + 1].What != q.FormKey) throw No($"{oqid} stage {st}: a guard without its stage");
                         int pre = (int)orows[i].Num, sets = (int)orows[i + 1].Num;
-                        triggers.Add(new JsonObject { ["id"] = TrigId("quest_stage", oqid, pre, sets, out _), ["kind"] = "quest_stage", ["quest"] = oqid, ["quest_stage"] = st, ["prerequisite"] = pre, ["sets"] = sets });
+                        triggers.Add(new JsonObject { ["id"] = TrigId("quest_stage", oqid, pre, sets, out _, st), ["kind"] = "quest_stage", ["quest"] = oqid, ["quest_stage"] = st, ["prerequisite"] = pre, ["sets"] = sets });
                     }
         // order the triggers as the labels list them (the form's order)
         var order = trigLabels.Select(p => p[0]).ToList();

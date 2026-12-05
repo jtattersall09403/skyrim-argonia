@@ -1119,10 +1119,23 @@ static class QuestForm
             Console.WriteLine($"questform {c.Q}: {r.Id} stands at its spot {stand.X:F0},{stand.Y:F0},{stand.Z:F0} on {floor.EditorId ?? floor.Kind} in {cell}: {why}, so they will not walk");
             return (cell, world, interior, stand);
         }
-        var hits = Surfaces(c, cell, world, interior, p);
+        var hits = Surfaces(c, cell, world, interior, p, everyCrossing: true);
         if (hits.Count == 0) throw c.No("placement", $"{r.Id}: no surface under {p.X:F0},{p.Y:F0}");
-        var top = hits.MinBy(h => MathF.Abs(h.Top - p.Z))!;
-        return (cell, world, interior, new P3Float(MathF.Round(p.X), MathF.Round(p.Y), MathF.Round(top.Top)));
+        return (cell, world, interior, new P3Float(MathF.Round(p.X), MathF.Round(p.Y), MathF.Round(Settle(hits.Select(h => (h.Top, h.Kind == "mesh")), p.Z))));
+    }
+
+    /// A thing on a surface settles onto the first real surface beneath its spot, every crossing of every mesh under it
+    /// counted (a bridge's logs, a deck, a floor), never only the land: a spot seated by hand on a structure (a surface
+    /// within SettleDrop below it) keeps its height; a spot in the air drops to the highest surface under it; one under
+    /// every surface goes to the nearest.
+    public const float SettleDrop = 24;
+    public static float Settle(IEnumerable<(float top, bool mesh)> surfaces, float z)
+    {
+        var l = surfaces.ToList();
+        if (l.Count == 0) return z;
+        if (l.Any(h => h.top <= z + 1 && h.top >= z - SettleDrop)) return z;
+        var below = l.Where(h => h.top <= z + 4).Select(h => h.top).ToList();
+        return below.Count > 0 ? below.Max() : l.MinBy(h => MathF.Abs(h.top - z)).top;
     }
 
     /// A thing on a surface rests on the highest surface under its footprint (its bounds' corners, a few units in, and its
@@ -1141,10 +1154,10 @@ static class QuestForm
     }
 
     /// Every modelled surface (and the land, outdoors) under a spot.
-    static List<Surface.Hit> Surfaces(Ctx c, FormKey cell, FormKey world, bool interior, P3Float p)
+    static List<Surface.Hit> Surfaces(Ctx c, FormKey cell, FormKey world, bool interior, P3Float p, bool everyCrossing = false)
     {
         var assets = new Surface.Assets(Surface.Paths);
-        if (!interior) return Surface.Under(c.Mods, assets, world, p.X, p.Y);
+        if (!interior) return Surface.Under(c.Mods, assets, world, p.X, p.Y, everyCrossing: everyCrossing);
         Surface.Bases(c.Mods);
         var refs = c.Mods.SelectMany(m => m.Cells.Records.SelectMany(x => x.SubBlocks).SelectMany(x => x.Cells)).Where(x => x.FormKey == cell)
             .SelectMany(x => x.Persistent.Concat(x.Temporary)).OfType<IPlacedObjectGetter>().GroupBy(o => o.FormKey).Select(g => g.Last()).Where(o => o.Placement != null);
