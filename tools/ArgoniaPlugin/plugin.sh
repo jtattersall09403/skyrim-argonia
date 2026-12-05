@@ -76,6 +76,7 @@ loadorder() {  # the staged profile's plugins after the game's, as stack.py lays
 }
 case "${1:-}" in
   build) build ;;
+  seq) tool seq "$2" "$3" ;;   # seq <esp> <out.seq>: a plugin's SEQ file (Seq.cs), its start-game quests
   check)
     build
     rt=$(mktemp -d); trap 'rm -rf "$rt"' EXIT

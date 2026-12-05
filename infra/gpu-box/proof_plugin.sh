@@ -2,7 +2,8 @@
 # The proving ground's block proof onto the play machine (docs/design/block-test.md, "Building it"): the stations
 # plugin out/ArgoniaProvingGround.esp (plugin.sh pg-test) staged as C:\argonia\ours\proof\ArgoniaProvingGround.esp,
 # and the recorder (skse/ArgoniaRecorder, built for Windows by skse_build.sh, its own target alone) with the station
-# files (tools/questform/provingground/expect/*.txt) staged as C:\argonia\ours\derived-proof\argonia-proof\. Only
+# files (tools/questform/provingground/expect/*.txt) and the plugin's SEQ file (its start-game stations, whose
+# dialogue a new game offers only when a SEQ names them: Seq.cs) staged as C:\argonia\ours\derived-proof\argonia-proof\. Only
 # `stack.ps1 on -Hand -Proof` lays them (walk_ready.sh --proof); without -Proof (the owner's cards) `on` takes them
 # off again, so his game never holds them. The machine must be up and no game running (the lay is by hard link).
 #   proof_plugin.sh     prints "proof plugin: staged (<stamp>)" or "proof plugin: current (<stamp>)"; exit 1 on a fault
@@ -16,7 +17,7 @@ exp="$repo/tools/questform/provingground/expect"
 [ -f "$esp" ] || { echo "proof plugin: $esp is missing: bash tools/ArgoniaPlugin/plugin.sh pg-test" >&2; exit 1; }
 echo "proof plugin: stations plugin $esp ($(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(len(d["forms"]), "forms")' "$kept/latest.json" 2>/dev/null || echo "no kept list"))"
 to='C:\argonia\ours\derived-proof'
-want="$(cd "$repo" && git rev-parse HEAD:skse/ArgoniaRecorder)+esp:$(sha256sum "$esp" | cut -c1-12)+expect:$(cat "$exp"/*.txt | sha256sum | cut -c1-12)"
+want="$(cd "$repo" && git rev-parse HEAD:skse/ArgoniaRecorder)+seq+esp:$(sha256sum "$esp" | cut -c1-12)+expect:$(cat "$exp"/*.txt | sha256sum | cut -c1-12)"
 have=$("$run" ps "Get-Content $to\\stamp -EA SilentlyContinue" 2>/dev/null | tr -d '\r\n ' || true)
 if [ "$have" = "$want" ]; then echo "proof plugin: current ($want)"; exit 0; fi
 rec="$(cd "$repo" && git rev-parse HEAD:skse/ArgoniaRecorder)"
@@ -32,6 +33,12 @@ p="$to\\argonia-proof\\SKSE\\Plugins"
   || { echo "proof plugin: $dll not built or not copied (a running game holds the staged copy?)" >&2; exit 1; }
 "$run" put "$exp"/*.txt "C:/argonia/ours/derived-proof/argonia-proof/SKSE/Plugins/ArgoniaRecorder/" >/dev/null \
   || { echo "proof plugin: the station files not sent" >&2; exit 1; }
+seqf=$(mktemp -d)/ArgoniaProvingGround.seq
+(cd "$repo" && bash tools/ArgoniaPlugin/plugin.sh seq "$esp" "$seqf") >/dev/null \
+  || { echo "proof plugin: the stations plugin's SEQ file not made (plugin.sh seq)" >&2; exit 1; }
+"$run" ps "New-Item -ItemType Directory -Force -Path $to\\argonia-proof\\SEQ | Out-Null" >/dev/null
+"$run" put "$seqf" "C:/argonia/ours/derived-proof/argonia-proof/SEQ/" >/dev/null \
+  || { echo "proof plugin: the SEQ file not sent" >&2; exit 1; }
 "$run" put "$esp" C:/argonia/ours/proof/ArgoniaProvingGround.esp >/dev/null \
   || { echo "proof plugin: the stations plugin not sent (a running game holds it?)" >&2; exit 1; }
 "$run" ps "if ((Get-FileHash -Algorithm SHA256 C:\\argonia\\ours\\proof\\ArgoniaProvingGround.esp).Hash -ne '$(sha256sum "$esp" | cut -d' ' -f1 | tr a-f A-F)') { exit 2 }; Set-Content -NoNewline -Path $to\\stamp -Value '$want'" >/dev/null \

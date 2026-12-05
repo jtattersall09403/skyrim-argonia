@@ -87,3 +87,10 @@ def test_a_station_waiting_for_its_spots_never_blocks_the_build(monkeypatch, cap
     assert "waits: post 99" in capsys.readouterr().err
     monkeypatch.delenv("PG_SEEDING")
     assert [f for f in stations.faults() if "post 99" in f]
+
+
+def test_the_proof_lay_carries_the_stations_seq_file():
+    # a start-game station's dialogue is offered on a new game only when a SEQ file names its quest (Seq.cs)
+    staged = (GPU / "proof_plugin.sh").read_text()
+    assert "plugin.sh seq" in staged and "argonia-proof/SEQ/" in staged and "+seq+" in staged
+    assert re.search(r'^\s*seq\) tool seq "\$2" "\$3"', (REPO / "tools/ArgoniaPlugin/plugin.sh").read_text(), re.M)
