@@ -79,3 +79,11 @@ def test_no_changed_face_means_no_creation_kit_run_and_every_step_is_timed():
     bake = SRC.index('"$here/records_jobs.sh" facegen')
     assert 'if [ "$todo" != 0 ]; then' in SRC[SRC.rindex("todo=", 0, bake):bake]
     assert SRC.count('\nmark "') >= 7
+
+
+def test_stage_and_borders_keyed_and_faces_built_once():
+    from pathlib import Path
+    s = Path("infra/gpu-box/places_deploy.sh").read_text()
+    r = Path("infra/gpu-box/records_jobs.sh").read_text()
+    assert "places-deploy-stage.key" in s and "places-deploy-borders.key" in s
+    assert "FACES_BUILT=1" in s and "FACES_BUILT" in r

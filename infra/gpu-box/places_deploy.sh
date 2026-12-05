@@ -31,7 +31,12 @@ fi
 # our own SKSE pack (argonia-skse: door and sign names, the dodge buffer) staged here at its recorded sha256, pushed
 # below before the stack is laid, so a deploy of the places carries the pack main records
 python3 "$(dirname "$0")/stack.py" fetch --only argonia-skse >/dev/null || { echo "places deploy refused: stack.py fetch argonia-skse" >&2; exit 1; }
-python3 "$(dirname "$0")/stack.py" stage >/dev/null || { echo "places deploy refused: stack.py stage" >&2; exit 1; }
+# staged again only when the pack or its row changed (the push below sends that row alone)
+stage_key=$(cat mods/dependencies.json "$HOME/.argonia/mods/built-argonia-skse.tar" "$(dirname "$0")/stack.py" | sha256sum | cut -c1-16)
+if [ "$(cat "$HOME/.argonia/state/places-deploy-stage.key" 2>/dev/null)" != "$stage_key" ]; then
+  python3 "$(dirname "$0")/stack.py" stage >/dev/null || { echo "places deploy refused: stack.py stage" >&2; exit 1; }
+  mkdir -p "$HOME/.argonia/state"; echo "$stage_key" > "$HOME/.argonia/state/places-deploy-stage.key"
+fi
 # and every compiled script of ours the world file's records name (ANW_*: the travel, unlock and light powers ...),
 # so the start proof's Papyrus read finds them bound before a full deploy has run
 for s in papyrus/ANW_*.psc papyrus/TIF_ARG_*.psc; do   # a script with no compiled copy, or an older one, is compiled first
@@ -82,8 +87,13 @@ PY
 # file does, and every marker a player is moved to lies inside its border and bounds (docs/design/worldspaces.md,
 # Borders in the cells): a cell override without its border holds the player there ("You cannot go that way")
 borders=("$esm" "$esp"); [ -f out/ArgoniaProvingGround.esp ] && borders+=(out/ArgoniaProvingGround.esp)
-DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwborders check "${borders[@]}" \
-  || [ -n "${PLACES_FORCE:-}" ] || { echo "places deploy: a plugin's cells or markers miss their border (above)" >&2; exit 1; }
+# checked once per set of plugins: the same files passed before need no second read
+border_key=$(sha256sum "${borders[@]}" out/tools/ArgoniaPlugin/sources.sha256 2>/dev/null | sha256sum | cut -c1-16)
+if [ "$(cat "$HOME/.argonia/state/places-deploy-borders.key" 2>/dev/null)" != "$border_key" ]; then
+  DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwborders check "${borders[@]}" \
+    || [ -n "${PLACES_FORCE:-}" ] || { echo "places deploy: a plugin's cells or markers miss their border (above)" >&2; exit 1; }
+  mkdir -p "$HOME/.argonia/state"; echo "$border_key" > "$HOME/.argonia/state/places-deploy-borders.key"
+fi
 # never under the owner's stream: the lay restarts the stack. It waits for the stream to end (up to 4 hours),
 # re-reading every 5 minutes, unless DEPLOY_STREAM_WAITED=1 says the caller already waited.
 if [ $dry = 0 ] && [ -z "${DEPLOY_STREAM_WAITED:-}" ]; then
@@ -181,7 +191,7 @@ mark "SKSE pack and the stack laid, read back"
 # facegen: keyed per person, so a rerun bakes only the rest), then the faces are laid again and checked in full
 todo=$("$hs_py" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$fc_dir/bake.json")
 if [ "$todo" != 0 ]; then
-  "$here/records_jobs.sh" facegen
+  FACES_BUILT=1 "$here/records_jobs.sh" facegen   # the faces were built above: not built twice
   send_faces
   stack_on
 fi

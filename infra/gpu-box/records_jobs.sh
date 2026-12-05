@@ -18,7 +18,7 @@ case "$stage" in papyrus|bsarch|all|facegen) ;; *) sed -n '2,8p' "$0"; exit 2 ;;
 if [ "$stage" = facegen ]; then
   py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
   cd "$repo"
-  "$py" -m tools.places.faces build >/dev/null   # the copies made, bake.json written
+  [ -n "${FACES_BUILT:-}" ] || "$py" -m tools.places.faces build >/dev/null   # the copies made, bake.json written (places_deploy built them already)
   list="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-faces/bake.json"
   mapfile -t fks < <("$py" -c 'import json,sys; [print(k) for k in sorted(json.load(open(sys.argv[1])))]' "$list")
   [ "${2:-}" = --one ] && fks=("${fks[@]:0:1}")
