@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261205T212252",
+ "place_id": "proving-ground",
+ "name": "station 38's sleeping mat at its post",
+ "at": "2026-12-05T21:22:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK016PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     -25060.0,
+     208740.0,
+     284.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "station 38's sleeping mat, which Keeper 38 gives the player (ref:mat-38): on the post's north edge beside his chest",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T21:22:52Z"
+  }
+ ]
+}
