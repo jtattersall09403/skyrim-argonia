@@ -771,7 +771,8 @@ def _lock_owner_contents(fm: Form):
         for x in res:
             if x["do"] == "give_ownership" and x["ref"] in fm.refs:
                 r = fm.refs[x["ref"]]
-                if r["kind"] != "thing" or "owner" not in r:
+                # a thing with an owner: the form's, or an existing reference's own (a place's, read by the builder)
+                if r["kind"] != "thing" or ("owner" not in r and "existing" not in r["placement"]):
                     out.append(("owner", f"{where} gives the player {x['ref']}, which is not a thing with an owner"))
     return out
 

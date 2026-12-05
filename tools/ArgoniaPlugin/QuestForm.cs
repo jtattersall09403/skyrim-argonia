@@ -540,8 +540,12 @@ static class QuestForm
     static FormKey OwnedRef(Ctx c, Built b, string id)
     {
         var r = RefOf(c, b, id, "give_ownership");
-        if (r.Kind != "thing" || !r.Json.TryGetProperty("owner", out _)) throw c.No("owner", $"give_ownership names {id}, which is no thing with an owner");
-        return PlacedRef(c, b, id, "give_ownership");
+        var k = PlacedRef(c, b, id, "give_ownership");
+        // the form's owner, or an existing reference's own (a place's thing its owner already holds)
+        var owned = r.Json.TryGetProperty("owner", out _)
+            || (c.Placed.TryGetValue(k, out var src) && src.rec is IPlacedObjectGetter po && !po.Owner.IsNull);
+        if (r.Kind != "thing" || !owned) throw c.No("owner", $"give_ownership names {id}, which is no thing with an owner");
+        return k;
     }
     // A door a result locks or unlocks; one that is unlocked starts locked (requires a key, none given), as vanilla's quest doors.
     static FormKey DoorRef(Ctx c, Built b, string id, bool unlocked)
