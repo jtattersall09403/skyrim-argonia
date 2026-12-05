@@ -59,9 +59,8 @@ foundation: 'Built from main-plot.md §5 quest 2 and §2. Starts as MN01 ends, w
   The player picks Sithis'' beard at Reed-Sill Weir, past or through two young crocodiles (fight, shoot from the log
   walk, or sneak), and brings it to Vosh-Leera, who greets them and sends them on with it to Weeltul, Jal-Veesa''s
   tree-minder, at the Hist (owner, 2026-11-18: one place at a time; Vosh-Leera is the early handler). Out of
-  order: a player who takes the moss straight to Weeltul skips ahead cleanly (Vosh-Leera greets them at the report); a
-  player who goes to Vosh-Leera without the moss is greeted and sent back for it; Weeltul''s topics open only once the
-  player holds the moss in Jal-Veesa. She shows the sick tree (dry dark
+  order: a player who meets Weeltul first is told the moss goes to Vosh-Leera first; a player who goes to Vosh-Leera
+  without the moss is greeted and sent back for it; Weeltul takes the moss once Vosh-Leera has sent the player. She shows the sick tree (dry dark
   bark, a closed scar, a cooling egg-pool), makes a poultice that warms the pool but does not open the scar, says what the
   town loses if the tree dies, and has the player lay a hand on the bark for the tree''s blessing (the town''s own shrine-blessing:
   waterbreathing, or resist poison for an Argonian). Vosh-Leera then tells the player who they now work for, how the An-Xileel
@@ -927,10 +926,8 @@ topics:
   stages:
   - 30
   essential: true
-  intent: "Vosh-Leera, in her house, privately: nobody names the order aloud in company. Tells: if this is the first
-    time the player has spoken to her (they took the moss straight to Weeltul), she greets them first: she is
-    Vosh-Leera, root-herald of Jal-Veesa, who had their name struck, and she is glad they helped the tree-minder before
-    anything else. The player has seen the tree. Trees are falling sick, one at a time, along the river, and nobody
+  intent: "Vosh-Leera, in her house, privately: nobody names the order aloud in company. Tells: she is glad the player helped the
+    tree-minder before anything else. The player has seen the tree. Trees are falling sick, one at a time, along the river, and nobody
     knows why. She answers to people who want it found. They are the Toh-Reel-Ka, the Secret Warriors: the elite order
     of the Xeech-Leel, the People of the New Beginning, who have ruled the province since the An-Xileel fell. In 4E 48
     the An-Xileel, who ruled then, used the mad Hist of Lilmoth to call down the flying city Umbriel, and its dead
