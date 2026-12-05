@@ -37,16 +37,11 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 - Seen cured: F001 F002 F004 F006 F009 F011 F012 F016 F018 F020 F021 F027 F028 F030 F031.
 - Cured (landed --place): stall trader Mizeera 8-18 at LOOK033; F022 steps LOOK148 sunk; F025 frames LOOK130/139/142;
   F026 banner rehung; F032 tripod gone; F033 flight LOOK146STEPS to the Stormhold road; F034 bench off the mouth.
-- Closed: F023 not-a-fault (stand inside the market wall; stands added outside, -84503,168988@104); F035 not-a-fault
-  (Riverwood does the same). Left: F029 (wildlife lane), F036 (scenes builder lane; facts sent).
-- Deploy walk 2 (plugin 010f161fcd2b, f14344609; stills 1992-2027, film jal-veesa-2): seen F025 x3, F032, F033, F034,
-  stall trader; F022 steps and gate discs not in it. Rows unclosed: deploy record names 8034429344a2. Steps walk zone added.
-- F025 reopened (owner: doors outsized, raised): cause, plan add rows had no scale, adds.py rows() laid 1.0. Cured: source
-  scales (houses 1.3, upper 1.05, lean-to 1.3, frames 0.95, doors 1.0); market house moved whole 110 local x, signs with it;
-  dockmaster sunk 22 to its old floor; arrivals on porches; walks re-laid round houses; apron bench+basket W corner.
-  doorfit at 1.3 all pass (sill ~0; mouth 186/192; headroom 174/150/175; window 1.25-1.35). Dock spur re-laid to the
-  bunk walk (old line doubled it through the closed gap); bunk walk round its east side; porch starts reasoned; edge rocks.
-  Lamps LOOK094 + 170-175 (units lantern.g-i) on the bunk walk. Landed 2026-12-05; lane check green.
+- Closed: F023, F035 not-a-fault. Left: F029 (wildlife lane), F036 (scenes builder lane; facts sent).
+- Deploy walk 2 (film jal-veesa-2): seen F025 x3, F032-F034, stall trader. Steps walk zone added.
+- F025 (owner: doors outsized, raised; cause: add rows with no scale laid 1.0): source scales back (houses 1.3, upper
+  1.05, lean-to 1.3, frames 0.95, doors 1.0); market house moved whole, dockmaster sunk 22; doorfit at 1.3 all pass
+  (window 1.25-1.35). Dock spur ends on the bunk walk; bunk walk round its east side; edge rocks; lamps 170-175.
   Next: filmed re-walk at the next deploy that holds it (F022 steps, F025 three doors, the sign) closes F025.
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
