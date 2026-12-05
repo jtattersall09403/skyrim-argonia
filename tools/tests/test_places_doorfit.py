@@ -53,19 +53,22 @@ def test_a_raised_door_is_a_step_up_and_the_seat_move_brings_it_down():
     assert abs(mv[2] + 40) <= 8 and abs(mv[0]) <= 16 and abs(mv[1]) <= 16
 
 
-def test_a_shrunk_house_leaves_its_door_bigger_than_its_doorway():
-    refs = place(house_scale=0.8)        # its doorway 80 wide and 152 high round a door 100 by 180
+def test_a_shrunk_house_leaves_no_headroom_and_a_door_before_it_shows_its_excess():
+    refs = place(house_scale=0.7)        # its doorway 70 wide and 133 high round a door 100 by 180
     m = doorfit.measure(refs[0], refs, BASES)
     got = " | ".join(doorfit.findings(m))
-    assert "height 180 over the opening 15" in got and abs(m["open_w"] - 80) <= 16, got
+    assert "headroom" in got and "over the opening" not in got, got     # the leaf behind the wall hides its excess
+    refs[0]["pos"] = [0, -24, 0]         # the door stood out in front of the wall face: its excess shows round the hole
+    got = " | ".join(doorfit.findings(doorfit.measure(refs[0], refs, BASES)))
+    assert "height 180 over the opening 13" in got, got
 
 
 def test_a_low_porch_roof_on_the_way_in_is_under_a_person():
-    _reg("t/porch.nif", ((-100, -150, 120), (200, -10, 130)))
+    _reg("t/porch.nif", ((-100, -150, 90), (200, -10, 100)))
     refs = place() + [{"id": "p1", "base": "porch", "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1}]
     m = doorfit.measure(refs[0], refs, dict(BASES, porch={"model": "t/porch.nif", "edid": "PorchRoof"}))
-    assert abs(m["headroom"] - 120) <= 8 and m["person"]["headroom_x"] < 1
-    assert any(f.startswith("headroom 12") for f in doorfit.findings(m))
+    assert abs(m["headroom"] - 90) <= 8 and m["person"]["headroom_x"] < 1
+    assert any(f.startswith("headroom 9") for f in doorfit.findings(m))
 
 
 def test_the_check_fails_only_on_a_finding_the_place_does_not_owe(tmp_path):

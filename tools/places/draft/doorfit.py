@@ -37,22 +37,24 @@ import numpy as np
 
 # The limits (units; 70 a metre), from the norm (`--norm`): the 191 house-sized outside load doors (leaf 140 to 260
 # tall, a building found) of Skyrim.esm's towns and the source mods' places as authored, 44 of them Skyrim's. Each
-# limit is that spread's 90th percentile rounded up to the cloud's 8-unit error; a door past it sits worse than nine
-# in ten of the sources' own. (90th percentiles: head over eave 76, width over opening 29, height over opening 21,
-# frame proud 32, plane off 58, sill 3; leaf height 165 to 223 (5th to max), width 96 to 198, headroom 5th 154.)
-HEAD_OVER = 80.0      # a door or frame head this far above the eave or lintel at its spot
+# limit is that spread's 90th percentile (5th for headroom) plus the cloud's 8-unit error: a door past it sits worse
+# than nine in ten of the sources' own. (90th percentiles: head over eave 85, frame proud 37, door in front of its
+# wall 48, sill 2; width and height over a shown opening 29 and 9; leaf height 165 to 223 (5th to max), width 96 to
+# 198; headroom 5th percentile 109.)
+HEAD_OVER = 93.0      # a door or frame head this far above the eave or lintel at its spot
 OPEN_W_OVER = 32.0    # a door this much wider than its building's own opening
 OPEN_H_OVER = 24.0    # a door this much taller than its building's own opening
-PROUD_MAX = 32.0      # a frame standing this far proud of the wall face
-PLANE_OFF = 64.0      # a door's plane this far off the wall face (either way)
-SILL_MAX = 12.0       # a sill this high above the floor it is entered from
+PROUD_MAX = 45.0      # a frame standing this far proud of the wall face
+PLANE_OFF = 56.0      # a door's plane this far off the wall face (either way)
+SILL_MAX = 10.0       # a sill this high above the floor it is entered from
 PERSON_H = 128.0      # the player standing: Skyrim's skeleton at race height 1.0 (a man's 1.83 m at 70 units a metre)
 PERSON_W = 48.0       # the player's body across the shoulders
 APPROACH = 128.0      # the way to the door: this far out past the wall face
 HEIGHT_MIN, HEIGHT_MAX = 160.0, 232.0   # a door's leaf: the norm's 5th percentile to its tallest, less and plus 8
 WIDTH_MIN, WIDTH_MAX = 88.0, 208.0
-HEADROOM_MIN = 144.0  # the lowest built thing over the way in, above the floor: the norm's 5th percentile less 8
+HEADROOM_MIN = 101.0  # the lowest built thing over the way in, above the floor: the norm's 5th percentile (109) less 8
 
+STEP_NEAR = 400.0     # a loose piece this near may be the step a door is entered from
 BUILT = {"building", "static"}   # what a door is set in and walked under (never clutter, a tree or furniture)
 FRAME_RE = re.compile(r"doorway|doorframe|door_frame|frame", re.I)
 FRAME_NEAR = 160.0
@@ -131,17 +133,21 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None) -> dict | No
     u0, u1 = np.percentile(D[:, 0], [1, 99])
     W, H = float(u1 - u0), float(np.percentile(D[:, 2], 99))
     nd = float(np.median(D[:, 1]))
-    near, frame, fname, frame_id = [], None, None, None
+    near, under_foot, frame, fname, frame_id = [], [], None, None, None
     for r in refs:
-        if r is door or not r.get("pos") or r.get("door") or r.get("kind") not in BUILT:
+        if r is door or not r.get("pos") or r.get("door"):
             continue
-        if np.hypot(r["pos"][0] - o[0], r["pos"][1] - o[1]) > NEAR:
+        dist = np.hypot(r["pos"][0] - o[0], r["pos"][1] - o[1])
+        if dist > NEAR or (r.get("kind") not in BUILT and dist > STEP_NEAR):
             continue
         b = bases.get(r.get("base")) or {}
         g = _pose_pts(r, b)
         if g is None:
             continue
         L = _local(g[0], o, yaw)
+        if r.get("kind") not in BUILT:     # a step stone, a rock or a crate: stood on at the threshold, never a wall
+            under_foot.append((r, b, L, g[1]))
+            continue
         name = f"{b.get('edid') or ''} {b.get('model') or ''}"
         if FRAME_RE.search(name) and np.hypot(r["pos"][0] - o[0], r["pos"][1] - o[1]) <= FRAME_NEAR:
             frame, fname, frame_id = (L, g[1]), b.get("edid") or b.get("model"), r["id"]
@@ -157,7 +163,11 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None) -> dict | No
     else:
         bld = best
     out_sign = 1.0
-    if bld is not None:                    # the street is the side away from the building's mass
+    arr = (door.get("door") or {}).get("arrival")
+    if arr and len(arr) >= 2:              # the street is where one steps out of the door
+        a = _local(np.asarray([[arr[0], arr[1], arr[2] if len(arr) > 2 else o[2]]], float), o, yaw)[0]
+        out_sign = 1.0 if a[1] > nd else -1.0
+    elif bld is not None:                  # else the side away from the building's mass
         out_sign = -1.0 if np.median(bld[2][:, 1]) > nd else 1.0
     m = {"door": door["id"], "door_model": dbase.get("edid") or dbase.get("model"), "frame": fname,
          "building": (bld[1].get("edid") or bld[1].get("model")) if bld else None,
@@ -166,7 +176,9 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None) -> dict | No
     if bld is not None:
         L, N = bld[2].copy(), bld[3]
         L[:, 1] = (L[:, 1] - nd) * out_sign          # n: 0 at the door's plane, + out to the street
-        side = (np.abs(L[:, 1]) < WALL_SEEK) & (L[:, 2] > 0.3 * H) & (L[:, 2] < 0.7 * H)
+        c_, s_ = np.cos(yaw), np.sin(yaw)
+        facing = np.abs(-s_ * N[:, 0] + c_ * N[:, 1]) > 0.6     # a surface facing the street or the room: a wall's face
+        side = facing & (np.abs(L[:, 1]) < WALL_SEEK) & (L[:, 2] > 0.3 * H) & (L[:, 2] < 0.7 * H)
         side &= (np.abs(L[:, 0] - uc) > W / 2 + 8) & (np.abs(L[:, 0] - uc) < W / 2 + 96)
         layers = _wall_layers(L[side, 1]) if side.sum() >= 4 else None
         if layers:
@@ -181,7 +193,8 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None) -> dict | No
                 if gap > 0.5 * W:
                     m["open_w"] = round(gap, 1)
                     m["open_mid"] = round((float(rights.min()) + float(lefts.max())) / 2 - uc, 1)
-            col = band & (np.abs(L[:, 0] - uc) < min(W, m.get("open_w", W)) / 3) & (L[:, 2] > 32)
+            mid_u = uc + float(m.get("open_mid") or 0.0)     # the opening's own middle: an arch's crown, never a jamb
+            col = band & (np.abs(L[:, 0] - mid_u) < 12) & (L[:, 2] > 32)
             if col.any() and "open_w" in m:
                 m["open_h"] = round(float(L[col, 2].min()), 1)
         else:
@@ -197,7 +210,7 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None) -> dict | No
             m["frame_proud"] = round(float(np.percentile(F[:, 1], 99)) - face, 1)
     # the floor it is entered from: any piece's up-facing surface, or the ground, just in front
     tops = []
-    for r, b, L, N in near + ([(None, None, frame[0], frame[1])] if frame is not None else []):
+    for r, b, L, N in near + under_foot + ([(None, None, frame[0], frame[1])] if frame is not None else []):
         n = (L[:, 1] - nd) * out_sign
         k = (N[:, 2] > 0.7) & (n > 16) & (n < 96) & (np.abs(L[:, 0] - uc) < W / 2) & (L[:, 2] < 48) & (L[:, 2] > -200)
         if k.any():
@@ -215,7 +228,7 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None) -> dict | No
     # the headroom a person has on the way to the door: the lowest of anything (a porch roof, an eave, a lintel, the
     # frame's head) over the approach, from the door's plane to APPROACH out, above the floor
     floor = -m.get("sill", 0.0)
-    front = max(-(m.get("plane_off") or 0.0), 0.0) + 8.0      # past the wall face: the doorway's own jambs are not over the way
+    front = -8.0          # from the door's plane out: the lintel, a passage's soffit, a porch roof, an eave
     low = []
     for r, b, L, N in near + ([(None, None, frame[0], frame[1])] if frame is not None else []):
         n = (L[:, 1] - nd) * out_sign
@@ -257,15 +270,16 @@ def findings(m: dict) -> list[str]:
     head = max(m["height"], m.get("frame_head") or 0.0)
     if "eave" in m and head - m["eave"] > HEAD_OVER:
         out.append(f"head {head:.0f} above the eave {m['eave']:.0f} by {head - m['eave']:.0f} (limit {HEAD_OVER:.0f})")
-    if "open_w" in m and m["width"] - m["open_w"] > OPEN_W_OVER:
+    shows = (m.get("plane_off") or 0.0) > 8.0     # a leaf behind or in its wall hides what passes its opening
+    if shows and "open_w" in m and m["width"] - m["open_w"] > OPEN_W_OVER:
         out.append(f"width {m['width']:.0f} over the opening {m['open_w']:.0f} by {m['width'] - m['open_w']:.0f} "
                    f"(limit {OPEN_W_OVER:.0f})")
-    if "open_h" in m and m["height"] - m["open_h"] > OPEN_H_OVER:
+    if shows and "open_h" in m and m["height"] - m["open_h"] > OPEN_H_OVER:
         out.append(f"height {m['height']:.0f} over the opening {m['open_h']:.0f} by {m['height'] - m['open_h']:.0f} "
                    f"(limit {OPEN_H_OVER:.0f})")
     if (m.get("frame_proud") or 0) > PROUD_MAX:
         out.append(f"frame proud of the wall by {m['frame_proud']:.0f} (limit {PROUD_MAX:.0f})")
-    if abs(m.get("plane_off") or 0) > PLANE_OFF:
+    if (m.get("plane_off") or 0) > PLANE_OFF:      # standing out in front of its wall (set back in a passage is not)
         out.append(f"door plane {m['plane_off']:+.0f} off the wall face (limit {PLANE_OFF:.0f})")
     if (m.get("sill") or 0) > SILL_MAX:
         out.append(f"sill {m['sill']:.0f} above the floor (limit {SILL_MAX:.0f})")
@@ -300,14 +314,86 @@ def with_catalogue(refs: list[dict], bases: dict) -> dict:
         return bases
 
 
-def faults(refs: list[dict], bases: dict, ground=None) -> list[str]:
+METRIC = {"eave": lambda m: max(m["height"], m.get("frame_head") or 0.0) - m["eave"] if "eave" in m else None,
+          "opening-width": lambda m: m["width"] - m["open_w"] if "open_w" in m else None,
+          "opening-height": lambda m: m["height"] - m["open_h"] if "open_h" in m else None,
+          "frame": lambda m: m.get("frame_proud"), "plane": lambda m: m.get("plane_off"),
+          "sill": lambda m: m.get("sill"), "tall": lambda m: m["height"], "wide": lambda m: m["width"],
+          "headroom": lambda m: -m["headroom"] if "headroom" in m else None,
+          "building": lambda m: 0.0 if m.get("building") is None else None}
+AS_SOURCE = 16.0      # a reading within this of the source's own for the same door is the source's arrangement
+
+
+def kind_of(finding: str) -> str:
+    return next((k for k, pat in KINDS if re.search(pat, finding)), finding.split()[0])
+
+
+def _src_index(bundles: Path | None = None) -> dict:
+    """Every source bundle's exterior door refs by id, with what measuring one in its own place needs."""
+    from tools.places.draft import io
+    if "ix" not in _SRC:
+        ix = {}
+        root = bundles or io.BUNDLES
+        for bdir in sorted(root.iterdir()) if root.exists() else []:
+            f = bdir / "spaces" / "exterior" / "refs.jsonl"
+            if bdir.name.startswith("src.") and f.exists():
+                for r in io.read_jsonl(f):
+                    if r.get("door") and r.get("id"):
+                        ix.setdefault(r["id"], bdir.name)
+        _SRC["ix"] = ix
+    return _SRC["ix"]
+
+
+_SRC: dict = {}
+
+
+def source_measure(door: dict, bundles: Path | None = None) -> dict | None:
+    """The same door measured where its source place stands it, among the source's own pieces (None when the door
+    was not carried from a source place)."""
+    from tools.places.draft import io
+    bid = _src_index(bundles).get(door.get("src") or "")
+    if not bid:
+        return None
+    if bid not in _SRC:
+        b = io.load(bid, bundles or io.BUNDLES)
+        try:
+            g = b.ground
+        except Exception:  # noqa: BLE001 - a bundle with no ground is measured on its pieces alone
+            g = None
+        _SRC[bid] = (b.exterior.refs, b.bases, g)
+    refs, bases, g = _SRC[bid]
+    sd = next((r for r in refs if r.get("id") == door["src"]), None)
+    return measure(sd, refs, with_catalogue(refs, bases), g) if sd else None
+
+
+def as_source(finding: str, m: dict, sm: dict | None) -> bool:
+    """A finding the source's own door shows the same (its reading within AS_SOURCE of ours): the source's
+    arrangement, carried as it stands, never ours to cure."""
+    if sm is None:
+        return False
+    k = kind_of(finding)
+    f = METRIC.get(k)
+    if f is None:
+        return False
+    a, b = f(m), f(sm)
+    if a is not None and b is not None:
+        return a - b <= AS_SOURCE
+    # the source's leaf, no bigger than the source has it, where the source's own reading cannot be taken
+    same_leaf = m["height"] - sm["height"] <= 8 and m["width"] - sm["width"] <= 8
+    return same_leaf and k in ("eave", "tall", "wide")
+
+
+def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = None) -> list[str]:
     bases = with_catalogue(refs, bases)
     out = []
     for d in load_doors(refs):
         m = measure(d, refs, bases, ground)
         if m is None:
             continue
+        sm = source_measure(d, bundles) if d.get("src") else None
         for f in findings(m):
+            if as_source(f, m, sm):
+                continue
             out.append(f"door {d['id']} ({m['door_model']} to {d['door']['to_space']}, frame {m['frame']}, "
                        f"building {m['building']}): {f}")
     return out
@@ -323,7 +409,7 @@ def key_of(fault: str) -> str:
     """A finding's stable key: the door and the kind of misfit (its numbers move as the place changes)."""
     w = fault.split()
     f = fault.split("): ", 1)[1] if "): " in fault else fault
-    kind = next((k for k, pat in KINDS if re.search(pat, f)), f.split()[0])
+    kind = kind_of(f)
     return f"doorfit {w[1]} {kind}"
 
 
@@ -402,8 +488,12 @@ def main(argv=None) -> int:
         refs, bases, ground = place_inputs(pid)
         for d in load_doors(refs):
             m = measure(d, refs, bases, ground)
-            print(json.dumps({"place": pid, **(m or {"door": d["id"], "unread": True}),
-                              "findings": findings(m) if m else []}))
+            sm = source_measure(d) if m and d.get("src") else None
+            got = findings(m) if m else []
+            print(json.dumps({"place": pid, **(m or {"door": d["id"], "unread": True}), "src": d.get("src"),
+                              "source": {k: v for k, v in (sm or {}).items() if not k.startswith("_")} or None,
+                              "findings": [f for f in got if not as_source(f, m, sm)],
+                              "as_source": [f for f in got if as_source(f, m, sm)]}, default=str))
     return 0
 
 
