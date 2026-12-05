@@ -236,10 +236,10 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -63833.07,
-     54283.33
+     -63375.96,
+     54293.8
     ],
-    "rot_z": 3.08005,
+    "rot_z": 4.65085,
     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
     "dz": 0.0,
     "need": 6,
@@ -258,7 +258,7 @@
     },
     "why": "the council house's front door (MudHutLDoor02, where Lilmoth sets it on the house, without Lilmoth's door frame, which the door would stand inside), into a copy of Dragonthorn Manor's interior (King of the Murkmire's Lilmoth: a Murkmire house with its hall, writing desks, stair to an upper room and partition doors), the hall open by day",
     "key": "7",
-    "scale": 0.7199
+    "scale": 1.02
    },
    {
     "base": "King of the Murkmire.esp:1616CD",
@@ -336,10 +336,10 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -64901.37,
-     54253.94
+     -65356.35,
+     54208.68
     ],
-    "rot_z": 6.14539,
+    "rot_z": 1.433,
     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
     "dz": 0.0,
     "pair": "helstrom.EB2QYX38HZMAZ8YJJ19YG4ETDG",
@@ -356,7 +356,7 @@
     },
     "why": "the council house's back door, outside, in the house's back wall towards the wardens' quarters, locked at Expert (thieves.md:350)",
     "key": "12",
-    "scale": 0.7199
+    "scale": 1.02
    },
    {
     "base": "Skyrim.esm:0163F0",
@@ -616,12 +616,12 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -74040.96,
-     64227.28
+     -74041.38,
+     64226.6
     ],
     "rot_z": 2.12399,
     "scale": 1.0,
-    "dz": -101.27,
+    "dz": -135.07,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
@@ -644,12 +644,12 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -74572.0,
-     62870.41
+     -74572.19,
+     62869.63
     ],
     "rot_z": 1.80718,
     "scale": 1.0,
-    "dz": -101.27,
+    "dz": -130.77,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
@@ -672,12 +672,12 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -74963.27,
-     69009.7
+     -75042.39,
+     68940.83
     ],
     "rot_z": 0.72361,
-    "scale": 1.0,
-    "dz": -146.53,
+    "scale": 1.02,
+    "dz": 0.0,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothMerchantManor02Barracks",
@@ -700,12 +700,12 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -79797.31,
-     70245.14
+     -79831.9,
+     70147.04
     ],
     "rot_z": 0.3236,
-    "scale": 1.0,
-    "dz": -153.46,
+    "scale": 1.02,
+    "dz": 0.0,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatAccommodationHut",
@@ -1348,13 +1348,13 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -84131.68,
-     56280.77
+     -84016.76,
+     56322.82
     ],
     "rot_z": 4.32342,
     "on": "helstrom.AMQA0G6QNRE38ZA62770J1CK24",
-    "dz": -153.0,
-    "scale": 1.0,
+    "dz": 0.0,
+    "scale": 1.02,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPlantationStorehouse",
@@ -1575,13 +1575,13 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -79144.54,
-     73781.5
+     -79041.94,
+     73781.34
     ],
     "rot_z": 4.6068,
-    "scale": 1.0,
+    "scale": 1.02,
     "on": "helstrom.KJ4DW42808037NNRSSCCQS2JRW",
-    "dz": -146.54,
+    "dz": 0.0,
     "name": "The Raftwrights' Tower",
     "tier": "AGENT_INVENTED",
     "room": {
@@ -1599,13 +1599,13 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -81805.52,
-     62213.83
+     -81800.05,
+     62318.43
     ],
     "rot_z": 2.72361,
-    "scale": 1.0,
+    "scale": 1.02,
     "on": "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ",
-    "dz": -146.54,
+    "dz": 0.0,
     "name": "The Singing House",
     "tier": "AGENT_INVENTED",
     "room": {
@@ -1623,13 +1623,13 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -70594.82,
-     66764.89
+     -70618.88,
+     66908.35
     ],
     "rot_z": 2.89441,
-    "scale": 1.0,
+    "scale": 1.02,
     "on": "helstrom.QA2WNJT0E0W20EB0W8SHYYE6ND",
-    "dz": -146.54,
+    "dz": 0.0,
     "name": "The Root Talk House",
     "tier": "AGENT_INVENTED",
     "room": {
@@ -1745,13 +1745,13 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -84959.54,
-     64900.06
+     -84879.61,
+     64715.14
     ],
     "rot_z": 5.8068,
-    "scale": 1.0,
+    "scale": 1.02,
     "on": "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X",
-    "dz": -146.54,
+    "dz": 0.0,
     "name": "The Sap House",
     "tier": "AGENT_INVENTED",
     "room": {
@@ -4509,7 +4509,8 @@
   "agent-20261205T120756",
   "agent-20261205T122455",
   "agent-20261205T122511",
-  "agent-20261205T130133"
+  "agent-20261205T130133",
+  "agent-20261205T203154"
  ],
  "wholesale": {
   "offset": 180.0,
