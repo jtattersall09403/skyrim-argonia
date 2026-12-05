@@ -34,3 +34,15 @@ def test_a_green_gate_stands_until_main_changes_what_it_read(tmp_path, monkeypat
     git(tmp_path, "commit", "-qam", "main changed the lane's file"); git(tmp_path, "checkout", "-q", "lane")
     git(tmp_path, "rebase", "-q", "base")
     assert G.holds("base") is None
+
+
+def test_a_draft_fault_already_red_on_main_does_not_block(monkeypatch, capsys):
+    import land_gate as L
+    seen = {"lane": {"FAIL a", "FAIL b"}, "main": {"FAIL a"}}
+    monkeypatch.setattr(L, "_git", lambda *a: "")
+    monkeypatch.setattr(L, "_faults", lambda pid, cwd: (1, seen["lane" if cwd == L.REPO else "main"], ""))
+    monkeypatch.setattr(L.Path, "exists", lambda self: True)
+    assert not L.draft_check("p", "origin/main")            # b is the lane's own fault
+    seen["lane"] = {"FAIL a"}
+    assert L.draft_check("p", "origin/main")                # a was red on main already
+    assert "already red on main" in capsys.readouterr().out

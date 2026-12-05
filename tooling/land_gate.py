@@ -20,7 +20,9 @@ import argparse
 import json
 import re
 import os
+import shutil
 import subprocess
+import tempfile
 import sys
 import time
 from pathlib import Path
@@ -171,6 +173,40 @@ def tables_sources_changed(paths: list[str]) -> bool:
     return any(fnmatch.fnmatch(p, pat.replace("**/", "*")) or fnmatch.fnmatch(p, pat) for p in paths for pat in pats)
 
 
+def _faults(pid: str, cwd: Path) -> tuple[int, set[str], str]:
+    r = subprocess.run([_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"], cwd=cwd, capture_output=True, text=True)
+    return r.returncode, {ln for ln in r.stdout.splitlines() if ln.startswith("FAIL ")}, r.stdout + r.stderr
+
+
+def draft_check(pid: str, base: str | None) -> bool:
+    """The place's draft check judges the lane's change: a fault the same check finds on `base` (origin/main) is
+    reported as already red on main and does not block (main_check owns it); only a fault the lane's diff made blocks."""
+    t = time.time()
+    code, mine, out = _faults(pid, REPO)
+    if not code:
+        print(f"land gate: draft check {pid} ok ({time.time() - t:.0f}s)", flush=True)
+        return True
+    old: set[str] = set()
+    if base and mine:
+        tmp = Path(tempfile.mkdtemp(prefix="land-main-"))
+        try:
+            _git("worktree", "add", "-q", "--detach", str(tmp / "t"), base)
+            if (tmp / "t/newworld/places" / pid / "place.json").exists():
+                old = _faults(pid, tmp / "t")[1]
+        finally:
+            subprocess.run(["git", "worktree", "remove", "--force", str(tmp / "t")], cwd=REPO, capture_output=True)
+            shutil.rmtree(tmp, ignore_errors=True)
+    new = sorted(mine - old)
+    for f in sorted(mine & old):
+        print(f"  already red on main (not this lane's): {f}")
+    if mine and not new:
+        print(f"land gate: draft check {pid} ok for this lane: {len(mine & old)} faults already red on main ({time.time() - t:.0f}s)", flush=True)
+        return True
+    print(f"land gate: draft check {pid} RED ({time.time() - t:.0f}s)\n" + ("\n".join(new) if new else out[-3000:]))
+    print(f"land gate: fix: python -m tools.places draft check {pid} --no-build, and fix what it names", flush=True)
+    return False
+
+
 def step(name: str, cmd: list[str], cure: str, budget: int | None = None) -> bool:
     """Run one step; a step past its budget is stopped and passes with a line saying so (never a refusal)."""
     t = time.time()
@@ -253,8 +289,7 @@ def main(argv=None) -> int:
                   f"again: {' '.join(made)}")
             ok = False
     for pid in places_of(paths) if ok else []:
-        ok = step(f"draft check {pid}", [_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"],
-                  f"python -m tools.places draft check {pid} --no-build, and fix what it names") and ok
+        ok = draft_check(pid, a.base) and ok
     if ok and any(p.startswith("story/data/sick-hist-") or p.endswith("/states.jsonl") for p in paths):
         ok = step("sick Hist", [_py(), "-m", "tools.places.sick_hist"],
                   "python -m tools.places.sick_hist names the line or village; fix the line's stage or build the state")
