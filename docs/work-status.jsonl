@@ -12,3 +12,4 @@
 {"item": "talk:helstrom:built", "state": "done", "evidence": "0f45afabb: plugin.sh scenes read back 0 differences", "at": "2026-12-05T17:40:14Z"}
 {"item": "quest:MN04:fit", "state": "done", "evidence": "8522693a0..dab17de3d", "at": "2026-12-05T18:07:26Z"}
 {"item": "quest:MN04:dialogue", "state": "start", "evidence": "writers started on deae8343b", "at": "2026-12-05T18:07:31Z"}
+{"item": "quest:MN04:intents", "state": "done", "evidence": "intent rounds 1-5, round 5 clean, aeaed5905", "at": "2026-12-05T18:47:57Z"}
