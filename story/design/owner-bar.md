@@ -35,6 +35,12 @@ reads this first; a new ruling is added here the day it is made, as well as to o
   left asking why it is done that way; the twist answers. The player works it out, never their employer (OR 2026-11-16, story explorer notes).
 - The owner likes a side that does "something fundamentally bad but for a good reason", an enemy it "legitimately
   wronged", and someone on the player's side tied to that enemy by what they did to her, who lies about it (OR 2026-11-16, story explorer notes).
+- A place's own story meets the same bar. Helstrom's first city design was "boring" in its story and conflicts and
+  did not "feel very lore consistent". A place's story comes from "a deeper dive into the lore and vibe" of that
+  place, read with the quest rules and the main plot; it does not copy the main quest "but it should be
+  complementary", and it fits the buildings and people already planned so that changes are cheap (#119, 2026-12-04).
+- A place's design says what is inside its most notable building. Helstrom's said "nothing about what's actually in
+  the Xanmeer despite the fact that it will be the city's most notable building" (#119, 2026-12-04).
 
 
 ## Action and the player's skills

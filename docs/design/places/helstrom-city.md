@@ -31,9 +31,12 @@ Morrowind towns (a German fan almanac; the English wiki refused our fetches).
 
 ## What Helstrom is
 
-The record's idea: a city that never needed a wall, whose dangers are its own: a levy that answers to no outsider,
-an assembly that quarrels over whom to let in, a city that watches whose word let the stranger in. It receives
-the river's goods and shares them out, and sends nothing away. Its 105 people all have trades, and until now the
+The record's idea: no army has ever taken the city, and its people never let a visitor forget it. Nobody may sit
+on the throne in its one stone building, the old Xanmeer. Its dangers are its own: a levy that answers to no
+outsider, two elders whose quarrel over strangers runs deeper than it looks and a pride with something buried
+under it. The city's story, its secret and what is inside the Xanmeer room by room are in
+[the seat and the stake](../../../story/design/quests/lines/helstrom.md); the lore behind them is in
+[helstrom-lore](helstrom-lore.md). It receives the river's goods and shares them out, and sends nothing away. Its 105 people all have trades, and until now the
 trades had no buildings: 17 homes, 7 working buildings and 22 empty shells.
 
 The design turns the 22 shells into the buildings of those trades and of the city's public life, staffed by day
@@ -50,7 +53,7 @@ neighbourhood, not a street: 32 and 33 both stand on the West Road.
 | The Gate | 1, 2, and Mound Lane 3, 6, 10 | What a pilgrim meets first: a bed, offerings, hides and feathers |
 | Mud Lane | 8, 11, 12, 14, 17, 20 | The working quarter: nets, jars, sap, smoke, and the house of the dead |
 | The Hist Square and the Landing | 5, 13, 16, 19, 21, 24, 28, 31 | The heart: the tree, the market stalls, the smithy, the council, the lodge |
-| Root Lane and Dome Lane | 4, 7, 9, 15, 23, 29, 30 | Old families, the carvers, the tribes' hall, and a hut nobody speaks of |
+| Root Lane and Dome Lane | 4, 7, 9, 15, 23, 29, 30 | Old families, the carvers, the tribes' hall, and the hut kept for passing preachers of Sithis |
 | Market Street | 18, 22, 25, 26, 27, 32, 34, 41 | The second market: the cave, an eating house, two rival balm sellers |
 | The East Causeway | 36, 39, 40, 42 | The watch on the causeway, the raftwrights, the trappers, the egg pool |
 | The Heights | 33, 35, 37, 38, 43, 44, 46 | Better homes and the weavers; the road on to the Xanmeer (45) |
@@ -72,12 +75,12 @@ while its people work in it. "Find" is what rewards going in.
 | No. | Name on the door | What it is | Who works it (all existing people) | Open | Find | Ref | Door |
 |---|---|---|---|---|---|---|---|
 | 1 | The Pilgrims' Rest | Lodging hall: a mat for the night, cheaper than the lodge | Kuxeesh (host); Lumeexa cooks | All hours | A mat to rent; a stew pot; the mat-keepers' quarrel with the guides, heard indoors | `C5WWYN4F2Z79097WNBZABE3EVP` | `CXXX1XT5NDP6E76T932ZDN93N1` |
-| 2 | The Offering House | Shop: baskets, offerings for the Hist, reed goods | Meeja-Tsoi (guide), Opaxi and Epeela (baskets) | 8 to 20 | A trader; directions to every way in and to the Xanmeer; a lore book on the Root Talk | `YQ4VQ8QDT8V377ETEAPJ6P39G9` | `1Z5V73MWGV0Y3KDG5R2WM6QV5S` |
+| 2 | The Offering House | Shop: baskets, offerings for the Hist, reed goods | Meeja-Tsoi (guide), Opaxi and Epeela (baskets) | 8 to 20 | A trader; offerings for the Hist and for the lizard on the Xanmeer's throne, which Meeja-Tsoi carries up each day; directions to every way in and to the Xanmeer; a lore book on the Root Talk | `YQ4VQ8QDT8V377ETEAPJ6P39G9` | `1Z5V73MWGV0Y3KDG5R2WM6QV5S` |
 | 3 | The Scale-Groomer's Hut | A poor hut where scales are oiled and scraped | Paxu-Lei | 9 to 18 | Balms and combs for sale; city gossip (she grooms both elders) | `SS1KFGWGFKR3KXP1FMPJR860KR` | `5JTQ5FPWGNNAYJ2TJ5XZNT5H26` |
 | 6 | The Hide House | Tannery and leather shop | Xaleet-Ur, Ruzeel-Ai, Gojeel-Mur; Neeshal | 8 to 20 | Leather and hide goods; a tanning rack indoors; a Light Armour skill book | `RGHRRBKJKQ0WKF0M4Z8FM9W11D` | `M5Z4A01FB2NX358B14XAJR4ZEB` |
 | 10 | The Feather Exchange | The feather trade's tower; fletcher | Beelum-Sah, Dru-Kaleel, Nuexa-Lei; Ishaxa (fletcher) | 8 to 20 | Arrows and bows; Ishaxa trains Archery; a locked chest of rare plumes upstairs (Adept) | `AMQA0G6QNRE38ZA62770J1CK24` | `7GVCZB56TBJC683HT92Z03T7RT` |
 | 8 | The Net Loft | Workplace: nets made and mended | Okaw-Neesa, Ohanga-Tsei, Ooleesha | 7 to 17 | The fishers' talk of the river fork; nothing sold | `7SMEQZM4CHWFQFKY2V8KQFA3DK` | `V5KWV2X7EAXHGH9ETVJ9HT6TY3` |
-| 11 | The Singing House | The house of the dead: where the dead are sung and their stakes carved | Ekaneesh (grave-singer), Huzeel-Tan (carver) | All hours | A public hall, never locked; the grave stakes of Helstrom's dead with their marks; a Restoration skill book | `WF93Y0XV5YST3AFDJZB1TY8EMQ` | `JMJN4SBHFB65J8HBCVPK9P5PC2` |
+| 11 | The Singing House | The house of the dead: where the dead are sung and their stakes carved | Ekaneesh (grave-singer), Huzeel-Tan (carver) | All hours | A public hall, never locked; the grave stakes of Helstrom's dead with their marks, and one gap in the oldest row; Huzeel-Tan, who carved the five stakes of the living; a Restoration skill book | `WF93Y0XV5YST3AFDJZB1TY8EMQ` | `JMJN4SBHFB65J8HBCVPK9P5PC2` |
 | 12 | The Pottery | Workplace: sap jars thrown, fired and sealed | Yeelu, Soorka; Eleexa-Bur (Heart-Mud) | 7 to 17 | Heart-Mud and jars; Yeelu's order she cannot fill | `74HBCHK593YJEXTHC8W0RM2RFR` | `9BXBRRTP76A38FDH8AMHE5MJC2` |
 | 14 | The Sap House | Where the city's sap is boiled and stored | Aleesh-Ta, Jaxuul-Em, Veexa-Oon, Heeshu | 7 to 18 | An alchemy bench indoors; the sap store behind an Adept lock (sap is dear: the tree-minders allow little) | `V8C5N1RP6KG3RDKK2AV344DS1X` | `Y9TQ5C9ZZBRRM3HH0Z1PQ2A36D` |
 | 17 | The Smokehouse | Food seller: smoked fish, pickled frog's eyes | Mulaxi-Re (smoker), Juxee-Meen (pickler) | 8 to 19 | A food trader; hidden from the lane, found by its smoke | `FYBWE5666G7NAJDCAN5B2X7K1R` | `99QZN4EEVST75HMD6JRZ3X8B4T` |
@@ -86,7 +89,7 @@ while its people work in it. "Find" is what rewards going in.
 | 25 | The Balm House | Shop: Ajum-Teel's scale balm and fleshfly emollient, half the price of his father Wujeel's salve | Ajum-Teel | 8 to 20 | A second, cheaper potion seller; a son set up against his father, and the player chooses whom to buy from | `LOOK791PLACE` | `RPOUTBALMHOUSE` |
 | 23 | The Carvers' Hall | Shop: bone needles, depth-sticks, charms of bone and feather | Fuleeka, Oleeka-Tsun | 8 to 19 | Charms and trinkets (the jeweller's place in this city) | `GAHGA55A8A818SRSA8G351BX69` | `RPOUTCARVERSHALL` |
 | 29 | The Root Talk House | The tribes' hall: where visiting elders lodge in the holy month, open the rest of the year | Hixee-Ra (elder of the assembly), from 13 to 19 | 8 to 20 | The marks of the tribes on its posts; Hixee-Ra, who vouches for outsiders, and trains Speech; a free mat for one she vouches for | `QA2WNJT0E0W20EB0W8SHYYE6ND` | `MVK3WWE2X046Y8B82GA7986EWG` |
-| 30 | (no name on the door) | A hut at the lane's end by the water, kept for Sithis | Nobody | All hours, unlocked, empty | A quiet shrine; offerings; a note that says who comes. Nobody in the city gives directions to it | `ZHQC0GM9R182NGG535M4HWPY90` | `RPOUTSITHISHUT` |
+| 30 | (no name on the door) | A hut at the lane's end by the water, kept for Sithis: the lodging of whichever Nisswo, a travelling preacher of the god of change, is passing through | Nobody | All hours, unlocked, empty | A quiet shrine; offerings; a note left by the last Nisswo, Uta-Tei. Sithis is honoured openly here, as everywhere in the marsh, and anyone will give directions to it | `ZHQC0GM9R182NGG535M4HWPY90` | `RPOUTSITHISHUT` |
 | 36 | The Raftwrights' Tower | Workplace: rafts built, poles whittled, rope twisted | Hameel-Jo, Xuhal-Teeus, Nobu-Seeth, Pessa-Kur, Rilsa-Wen, Teexu-Ri, Aweeta | 7 to 18 | A half-built raft; the rivalry of Rilsa-Wen and the child apprentice Teexu-Ri; the raft that did not come back from the fork | `KJ4DW42808037NNRSSCCQS2JRW` | `9TYZ8CS88C0JHGPEF4SJDRJJCS` |
 | 37 | The Weavers' Hall | Shop and dye works: reed mats, dyed cloth, thatch | Dasheel-Ko, Hurixa-Pen (dyer), Kuzuul-Se, Lassi-Oom | 8 to 19 | Clothing and mats (the clothier's place); dye vats | `4SCDT2PHR2XAN65B5BHQSJ296K` | `CSQRG2ANC6DDW2S7SPG3EKJ4ZN` |
 | 38 | Ajum-Teel's House | The home of Wujeel's son, who has left his father's crowded house (34, 60 m away) to trade against him | - | When he is in | Private; Novice lock; his recipe notes (an Alchemy skill book) | `E8B99MX1CJD8QZ0TCWV8SW3WV4` | `TCX0KT533TTYPRVFM7WA3QN5CB` |
@@ -105,7 +108,7 @@ while its people work in it. "Find" is what rewards going in.
 | 28 | The Market Smithy | Meshu-Ka trains Smithing |
 | 31 | The Boatmen's Lodge | None |
 | 34 | Wujeel's House | None: apothecary at his stall by day, Alchemy training |
-| 45 | The Xanmeer | The assembly sits here every morning, 9 to 12: Hixee-Ra and Ooxa-Leet on their benches, the guard at the door, and whoever has business that day. The hall is open 8 to 20. The stone door at the back stays locked |
+| 45 | The Xanmeer | The elders sit here every morning, 9 to 12: Hixee-Ra and Ooxa-Leet on their benches, Raxeela-Hut on guard at the stone door, and whoever has business that day. The Xeech-Leel's council uses the same benches for its open sittings. The hall is open 8 to 20. Nobody sits on the throne. The stone door in the west wall stays locked. Its rooms, built and to build, are in the story page, section 4 |
 
 ## Homes
 
@@ -179,7 +182,7 @@ Evenings divide between the lodge (the south) and the Stew Pot (the north).
 
 | | Buildings | Open at 14:00 |
 |---|---|---|
-| Public, never locked (lodge, Pilgrims' Rest, Singing House, Tree-Minders' Hall, Levy's Post, Causeway Watch, the shrine hut) | 7 | 7 |
+| Public, never locked (lodge, Pilgrims' Rest, Singing House, Tree-Minders' Hall, Levy's Post, Causeway Watch, the hut kept for Sithis) | 7 | 7 |
 | Open by day (Stew Pot, Council House, Xanmeer, Root Talk House) | 4 | 4 |
 | Shops and food sellers (2, 3, 6, 10, 17, 22, 23, 25, 28, 37, 39) | 11 | 11 |
 | Workplaces (8, 12, 14, 36) | 4 | 4 |

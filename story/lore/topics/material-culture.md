@@ -303,8 +303,9 @@ neighbour you have to be able to hear.
   and untouched**: a warning that is kept, never a material that is used. The old
   Xanmeers are left alone as the ancients' work and their stone is never quarried;
   the An-Xileel's taking of Xanmeers as seats was held against them, and the
-  Xeech-Leel council now sits in Helstrom's, one more way in which they grow like
-  the party they replaced (`extrapolation/argonia-4e201-state.md` §1).
+  Xeech-Leel council now holds its open sittings in Helstrom's, on the benches
+  where the city's own elders sit each morning, one more way in which they grow
+  like the party they replaced (`extrapolation/argonia-4e201-state.md` §1).
 - **Forbidden here** — reed weave, stilt platforms over open water, and
   wattle-and-daub panels. Those are the two coastal kits and they do not belong
   inland; if a record needs one, it needs a stated reason (below).
