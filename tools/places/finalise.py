@@ -8,7 +8,7 @@ what the studio reads (`read_run`); run.log is the log. `start` launches the cha
 Record writes the save into the place files and build seats, builds and checks them, both without a commit; commit
 then puts the place files, the save and the sources into main in one commit that the normal gate passes, because the
 built check is current by then. A commit of place files moves the Atlas behind: the atlas step builds its page again
-and, since only an agent can publish it, asks one (state/agent-wake-pending) to publish and mark it.
+and, since only an agent can publish it, asks one (a notice in state/notices.jsonl, read by the tick) to publish and mark it.
 
 A conflict in the save stops the chain at record (nothing is applied; the save is untouched). A failed build or
 check does not: the edits stay recorded and the report says what failed and what it means. A lessons agent that
@@ -294,12 +294,12 @@ def step_commit(run: Run) -> dict:
 
 # ---------- 4. atlas ----------
 
-WAKE = Path.home() / ".argonia/state/agent-wake-pending"
+WAKE = Path.home() / ".argonia/state/notices.jsonl"   # read by the tick (tooling/tick_jobs.py); it wakes no one
 
 
 def step_atlas(run: Run) -> dict:
     """The Atlas draws each place from its committed files, so its page is built after the commit; publishing it to
-    its url takes an agent's artifact tools, so the step asks one (state/agent-wake-pending) to publish every changed
+    its url takes an agent's artifact tools, so the step asks one (a notice in state/notices.jsonl, read by the tick) to publish every changed
     file of out/newworld/map and mark it (tools/newworld/atlas_state.py), which clears the owed entry. Main stays
     green meanwhile: the commit recorded the place as owed."""
     if not (run.repo / "tools/newworld/atlas_state.py").exists():
@@ -316,7 +316,7 @@ def step_atlas(run: Run) -> dict:
     if os.environ.get("FINALISE_PLAIN_COMMIT") != "1":   # a test repo wakes no agent
         WAKE.parent.mkdir(parents=True, exist_ok=True)
         with open(WAKE, "a") as f:
-            f.write(f"{now()} {ask}\n")
+            f.write(json.dumps({"at": now(), "by": "finalise", "what": ask}) + "\n")
     return {"status": "owed" if r.returncode == 0 else "failed", "why": ask if r.returncode == 0 else
             "the Atlas page could not be built: " + ((r.stderr or r.stdout).strip().splitlines() or [""])[-1][:300]}
 

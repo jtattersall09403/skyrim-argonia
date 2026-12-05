@@ -143,7 +143,7 @@ from the console. `infra/build-vm/resume.sh` (run by `argonia-resume.service` at
 died without a reboot) picks a mode from the clean-stop marker and the inbox: `resume` (work was part-way), `wake`
 (the owner wrote, or a job ended, after a clean stop) or `idle` (nothing to do; Claude waits at its prompt, reading
 nothing). A studio start never resumes. While Claude is alive, `owner-wake.sh` types the wake prompt into the live
-session instead (`tmux argonia:0`), and a chain's end reaches it through `state/agent-wake-pending`.
+session instead (`tmux argonia:0`), and the end of a chain that asked for a wake reaches it through `state/agent-wake-pending` (`agent-wake.sh <job>`); other notices go to `state/notices.jsonl`, read by the tick.
 
 A resume or a wake then starts a **fresh** session with its prompt (`infra/build-vm/prompts/resume.md` or `wake.md`):
 read `~/.argonia/state/handover.md`, the wake-pending file and CLAUDE.md's session start. It continues the last

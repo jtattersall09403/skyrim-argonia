@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# A background chain that ends leaves a line in state/agent-wake-pending and the syslog (2026-11-03: round 5 close-8
-# failed at 20:39 and sat 90 minutes; only owner comments woke the agent). The live session arms a Monitor on that
-# file when it launches a chain; the next session reads it at start. owner-wake.sh keeps its own path.
-msg="${*:-a background job ended}"
-mkdir -p "$HOME/.argonia/state"; echo "$(date -u +%FT%TZ) $msg" >> "$HOME/.argonia/state/agent-wake-pending"
-logger -t argonia-agent-wake "$msg"; echo "agent-wake: queued in state/agent-wake-pending"
+# The one wake a job may ask for: a background chain started with a wake asked of it calls this at its end, good or
+# bad, with its job name. The line in state/agent-wake-pending wakes the session (owner-wake.sh), unless a session is
+# waiting on that job in the foreground (job_guard.sh wait). Any other notice (level_main, a landing, the tidy, a
+# finalise step) goes to state/notices.jsonl, which the tick reads (tooling/tick_jobs.py), and wakes no one.
+#   agent-wake.sh <job name> [what happened]
+job="${1:-}"; shift || true
+[ -n "$job" ] || { echo "usage: agent-wake.sh <job name> [what happened]" >&2; exit 2; }
+msg="${*:-ended}"
+mkdir -p "$HOME/.argonia/state"; echo "$(date -u +%FT%TZ) job $job: $msg" >> "$HOME/.argonia/state/agent-wake-pending"
+logger -t argonia-agent-wake "job $job: $msg"; echo "agent-wake: queued in state/agent-wake-pending"

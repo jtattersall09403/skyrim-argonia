@@ -8,24 +8,38 @@
 #   owner-wake.sh --dry   print what it would do, send nothing
 set -euo pipefail
 DRY=0; [ "${1:-}" = "--dry" ] && DRY=1
-REPO="$HOME/skyrim-argonia"; STATE="$HOME/.argonia/state"
+REPO="${OWNER_WAKE_REPO:-$HOME/skyrim-argonia}"; STATE="${OWNER_WAKE_STATE:-$HOME/.argonia/state}"
+JOBS="${JOBS_DIR:-$HOME/.argonia/jobs}"; INBOX="${OWNER_WAKE_INBOX:-python3 -I tooling/owner_inbox.py --unread --peek}"
 export PATH="$HOME/.local/bin:$PATH"
 cd "$REPO"
-latest=$(python3 -I tooling/owner_inbox.py --unread --peek 2>/dev/null | grep -oE '\(20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z\)' | tr -d '()' | sort | tail -1 || true)
+# Two things wake, nothing else: a new comment or issue of the owner's own (owner_inbox.py: his login, not our posts,
+# not an edit, not a bot), and the end of a job chain that asked for a wake when it was started (agent-wake.sh: a
+# "job <name>:" line in state/agent-wake-pending), unless a session is waiting on that job in the foreground
+# (job_guard.sh wait marks <name>.waited). Every other notice is in state/notices.jsonl, read by the tick.
+line=$($INBOX 2>/dev/null | grep -E '^--- ' | sort -t'(' -k2 | tail -1 || true)
+latest=$(printf '%s' "$line" | grep -oE '\(20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z\)' | tr -d '()' || true)
+why=$(printf '%s' "$line" | grep -oE 'https://[^ ]+' | tail -1 || true)
+pl=$(grep -E '^20[0-9-]{8}T[0-9:]{8}Z job [^ :]+:' "$STATE/agent-wake-pending" 2>/dev/null | tail -1 || true)
+if [ -n "$pl" ]; then
+  pt=${pl:0:20}; job=$(printf '%s' "$pl" | sed -E 's/^[^ ]+ job ([^ :]+):.*/\1/')
+  w="$JOBS/$job.waited"
+  if [ -f "$w" ] && [ $(( $(date +%s) - $(stat -c %Y "$w") )) -lt 300 ]; then
+    : # a session waits on it in the foreground: it sees the end itself
+  elif [ "$pt" \> "$latest" ]; then latest=$pt; why="job ${pl#* job }"; fi
+fi
 sent=$(cat "$STATE/owner-wake-sent" 2>/dev/null || echo "")
-# a background chain that ended (agent-wake.sh) wakes the session the same way (owner, 2026-11-03 22:20, #37: close-8 sat 90 min)
-pend=$(tail -1 "$STATE/agent-wake-pending" 2>/dev/null | cut -c1-20 || true)
-if [ -n "$pend" ] && [ "$pend" \> "$latest" ]; then latest=$pend; fi
 if [ -z "$latest" ] || [ ! "$latest" \> "$sent" ]; then [ $DRY = 1 ] && echo "nothing new (latest '$latest', sent '$sent')"; exit 0; fi
+prompt="Woken by: $why. $(tr '\n' ' ' < infra/build-vm/prompts/wake.md)"
+[ $DRY = 1 ] && { echo "would wake: $why"; exit 0; }
 if pgrep -u "$(id -u)" -f '(^|/)claude( |$)' >/dev/null && tmux has-session -t argonia 2>/dev/null; then
   what="wake prompt typed into tmux argonia:0"
   if [ $DRY = 0 ]; then
-    tmux send-keys -t argonia:0 -l "$(tr '\n' ' ' < infra/build-vm/prompts/wake.md)"; tmux send-keys -t argonia:0 Enter
+    tmux send-keys -t argonia:0 -l "$prompt"; tmux send-keys -t argonia:0 Enter
   fi
 else
   what="no Claude Code: resume.sh"
   [ $DRY = 0 ] && "$REPO/infra/build-vm/resume.sh"
 fi
 [ $DRY = 0 ] && echo "$latest" > "$STATE/owner-wake-sent"
-logger -t argonia-owner-wake "owner comment $latest: $what"
-echo "owner comment $latest: $what"
+logger -t argonia-owner-wake "$why ($latest): $what"
+echo "$why ($latest): $what"

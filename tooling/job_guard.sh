@@ -165,6 +165,7 @@ case "$cmd" in
   wait)
     name=$1; end=$((SECONDS + 270))
     while [ $SECONDS -lt $end ]; do
+      touch "$JOBS/$name.waited"   # a session waits on it in the foreground: its end wakes no one (owner-wake.sh)
       if [ -f "$JOBS/$name.rc" ]; then rc=$(cat "$JOBS/$name.rc"); tail -5 "$JOBS/$name.log"; [ "$rc" = 0 ] && exit 0 || exit 1; fi
       if ! kill -0 "$(cat "$JOBS/$name.pid" 2>/dev/null || echo 0)" 2>/dev/null; then
         # The job may have written its result and exited between the two checks: look once more before calling it dead.

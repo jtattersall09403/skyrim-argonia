@@ -9,7 +9,7 @@
   --line     one line: whether the served tree is level (the session-start output)
   --auto     an automatic caller (lane_land, lane_commit, job end, the studio): a running job from the main tree
              defers the level to that job's end (job_guard runs it); a level that cannot be done tells an agent
-             (state/agent-wake-pending) and posts or updates one owner-inbox issue, closed once the tree is level
+             (a notice in state/notices.jsonl, read by the tick)
   --json     a last line of JSON: {code, head, origin, behind, places_behind, stale, cleared, real, deferred}
 
 A dirty file is a stale leftover, cleared, only when it is provably a copy of committed work: its content equals the
@@ -292,7 +292,7 @@ def places_of(paths: list[str]) -> list[str]:
 
 
 def notify(tree: Path, res: dict, real_lines: list[str]) -> None:
-    """Tell an agent (agent-wake-pending), once only per state. It is the agents' matter to clear: the owner is never
+    """Tell an agent (a notice in state/notices.jsonl, read by the tick), once only per state. It is the agents' matter to clear: the owner is never
     posted an issue for it, and the studio's start sheet already marks a place that is behind."""
     STATE.mkdir(parents=True, exist_ok=True)
     mark = STATE / "level-main-issue.json"
@@ -306,10 +306,10 @@ def notify(tree: Path, res: dict, real_lines: list[str]) -> None:
     if res["collide"] and all(in_flight(tree, r["path"]) for r in res["collide"]):
         return   # a commit in flight owns every colliding file: no wake, and the state is not marked as told
     places = res["places_behind"]
-    with open(STATE / "agent-wake-pending", "a") as w:
-        w.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ} level_main: the studio's tree {tree} is behind "
-                f"origin/main ({', '.join(places) or 'no place'}): unlanded files collide; land or delete them, then "
-                f"tooling/level_main.sh\n")
+    with open(STATE / "notices.jsonl", "a") as w:   # read by the tick (tooling/tick_jobs.py); it wakes no one
+        w.write(json.dumps({"at": f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}", "by": "level_main",
+                            "what": f"the studio's tree {tree} is behind origin/main ({', '.join(places) or 'no place'}): "
+                                    "unlanded files collide; land or delete them, then tooling/level_main.sh"}) + "\n")
     mark.write_text(json.dumps({"key": key}))
 
 

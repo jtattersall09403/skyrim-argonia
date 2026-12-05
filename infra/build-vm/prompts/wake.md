@@ -1,4 +1,4 @@
-The owner wrote on GitHub (a new issue or a comment), or a background job ended, which woke the build VM. This may be a fresh session: nothing of the last conversation is here, and everything needed is in the files. Following CLAUDE.md:
+The owner wrote on GitHub (a new issue or a comment), or a job chain that asked for a wake when it was started ended; the "Woken by" line before this names which (the comment's url, or the job). This may be a fresh session: nothing of the last conversation is here, and everything needed is in the files. Following CLAUDE.md:
 
 1. Read `~/.argonia/state/handover.md` (open lanes, jobs, the last lead's notes), then `cat ~/.argonia/state/agent-wake-pending`, act on it and delete the file.
 2. Run `python3 tooling/owner_inbox.py --unread` and read every new owner comment, whatever it says; then the rest of CLAUDE.md's session start (PLAN, PROGRESS, the current phase file, `--items`, the studio notes, skill-fixes).

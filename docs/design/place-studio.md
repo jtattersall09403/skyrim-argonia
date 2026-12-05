@@ -1312,7 +1312,7 @@ git). No agent works in it: place agents work in their own worktrees and land wi
 - when a level cannot be done (real work collides with what landed), the start sheet marks each place that is
   behind "(not the latest version yet)" and, when it is opened, says in plain words that finished changes have
   landed, unfinished files are in the way, his saves and unsaved work are safe and an agent has been told; the tool
-  appends a line to `~/.argonia/state/agent-wake-pending` (once while the same files block) and posts the owner
+  appends a notice to `~/.argonia/state/notices.jsonl` (read by the tick; it wakes no one) (once while the same files block) and posts the owner
   nothing: clearing the files is the agents' work.
 - when landed code the service runs changed (any module it loaded from the repository), the service restarts itself
   under systemd once no request is in flight, nothing waits to be committed, nothing was written in the last minute,
@@ -2067,7 +2067,7 @@ about 70 s. Two costs remain, each a known next step:
    refused when the Atlas was already behind). A refused commit stops the chain here, and a rerun commits again.
 4. **Atlas**: the Atlas draws each place from its committed files (never `edits/`), so its page is built after the
    commit (`tools.newworld.map_page`). Publishing takes an agent's artifact tools, so the step asks one through
-   `~/.argonia/state/agent-wake-pending` to publish the changed files to its url, mark it (`atlas_state
+   `~/.argonia/state/notices.jsonl` (read by the tick) to publish the changed files to its url, mark it (`atlas_state
    mark-published`, which clears the owed entry) and commit `atlas.json`. A finalise at night with nobody awake is
    the same: main stays green and the page waits for the next agent.
 5. **Learn**: a headless agent (`.claude/agents/place-lessons.md`, `claude -p`, capped at $30 and 60 turns) runs

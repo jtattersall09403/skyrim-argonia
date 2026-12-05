@@ -23,7 +23,7 @@ and method.
      read of a window or a log line; the window text is a progress signal and is re-read until it is there.
    - Finished work is never discarded by a driver's doubt: the step marker is written when the output is proven,
      and a rerun accepts proven output instead of remaking it.
-   - Every end of a chain, good or bad, calls `infra/build-vm/agent-wake.sh`, and the session that launched the
+   - Every end of a chain, good or bad, calls `infra/build-vm/agent-wake.sh <job name>`, and the session that launched the
      chain also watches its log. A chain that can stop silently is a defect in the chain.
 5. **A resumed chain never repeats finished work**: a pre-batch is keyed by its inputs and skipped whole when they
    hold, a deploy is keyed by the build the machine already holds and skipped whole when it matches, and a batch

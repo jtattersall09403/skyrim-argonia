@@ -112,7 +112,7 @@ def test_real_work_in_the_way_is_named_nothing_is_lost_and_an_agent_is_told_once
     assert g(env, main, "rev-parse", "HEAD") == head
     assert (main / "d.txt").read_text() == "d1 with real unlanded edits\n"
     assert (main / "newworld/places/p1/edits/owner.json").exists()
-    pending = tmp / "home/.argonia/state/agent-wake-pending"
+    pending = tmp / "home/.argonia/state/notices.jsonl"
     assert "behind" in pending.read_text() and "p1" in pending.read_text()
     assert not (tmp / "inbox.py.log").exists()   # the owner is posted nothing: it is the agents' to clear
     level(env, main, "--auto")   # the same state again: the agent is not told twice
@@ -136,7 +136,7 @@ def test_a_collision_a_commit_in_flight_owns_wakes_no_one(scene):
     old = time.time() - 3600
     os.utime(main / "d.txt", (old, old))
     os.utime(jobs / "finalise-p1.cmd", (old - 10, old - 10))   # the job started before it wrote d.txt and still runs
-    pending = tmp / "home/.argonia/state/agent-wake-pending"
+    pending = tmp / "home/.argonia/state/notices.jsonl"
     r = level({**env, "LEVEL_MAIN_GRACE_S": "300"}, main, "--auto")
     assert r.returncode == 1, r.stdout + r.stderr
     assert not pending.exists()
@@ -244,5 +244,5 @@ def test_a_dirty_file_a_queued_lane_holds_is_no_collision_and_wakes_no_one(scene
     r = level(env, main, "--auto")
     assert r.returncode == 0, r.stdout + r.stderr
     assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
-    assert not (st / "agent-wake-pending").exists()
+    assert not (st / "notices.jsonl").exists()
     assert g(env, lane, "show", "HEAD:d.txt") == "the lane's d"   # its content is safe in the lane

@@ -48,3 +48,17 @@ except Exception:
 m = open("/proc/meminfo").read()
 g = lambda k: int(re.search(rf"{k}:\s+(\d+)", m).group(1)) // 1024
 print(f"\nmemory available {g('MemAvailable')} MB, swap free {g('SwapFree')} of {g('SwapTotal')} MB, load {os.getloadavg()[0]:.1f}")
+# the notices that wake no one (level_main, finalise, landings): the tick reads the ones of these hours
+NOTICES = os.path.expanduser("~/.argonia/state/notices.jsonl")
+if os.path.exists(NOTICES):
+    import json
+    cut = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - hours * 3600))
+    got = []
+    for ln in open(NOTICES, errors="ignore"):
+        try:
+            d = json.loads(ln)
+        except ValueError:
+            continue
+        if d.get("at", "") >= cut:
+            got.append(f"{d['at']} {d.get('by', '?')}: {d.get('what', '')}")
+    print("\nnotices (they wake no one; act on each):\n" + ("\n".join(got[-20:]) or "none"))
