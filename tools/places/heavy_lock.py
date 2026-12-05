@@ -32,6 +32,7 @@ GB = 2**30
 RESERVE = float(os.environ.get("ARGONIA_HEAVY_RESERVE_GB", "2.0")) * GB
 SEED_GB = {"place build": 7.0, "seed-forms ArgoniaProvingGround": 4.4, "seed-forms ArgoniaScenes": 2.9, "place check": 1.0,
            "build_db": 1.0}
+STUCK_S = float(os.environ.get("ARGONIA_HEAVY_STUCK_S", "30"))
 _depth = 0
 _held = None
 WAITED = 0.0   # seconds this process has waited to be admitted: a build's report subtracts it from its own time
@@ -147,6 +148,11 @@ def acquire(kind: str) -> Path:
                 fcntl.flock(m, fcntl.LOCK_EX)
                 q = _entries(d, "queue")
                 first = bool(q) and q[0][0] == ticket
+                if not first and q and not _entries(d, "running"):
+                    # the jobs ahead have waited STUCK_S with nothing running: they run older admission code that
+                    # never admits them (a lane's own worktree), so they never hold up the machine
+                    ahead = q[:[f for f, _ in q].index(ticket)] if ticket in [f for f, _ in q] else q
+                    first = all(time.time_ns() - int(f.name.split("-")[1]) > STUCK_S * 1e9 for f, _ in ahead)
                 ok, why = _fits(d, kind)
                 if first and ok:
                     est = estimate(d, kind)
@@ -214,7 +220,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     d = lock_dir()
     if a.cmd == "status":
-        print(f"available {mem_available() / GB:.1f} GB, reserve {RESERVE / GB:.1f} GB")
+        print(f"admission {VERSION} ({__file__}); available {mem_available() / GB:.1f} GB, reserve {RESERVE / GB:.1f} GB")
         for s in ("running", "queue"):
             for _, e in _entries(d, s) if (d / s).is_dir() else []:
                 print(f"{s}: {e['kind']} pid {e['pid']} in {e['cwd']}")
@@ -225,6 +231,39 @@ def main(argv=None) -> int:
     with heavy_lock(a.kind):
         return subprocess.run(cmd).returncode
 
+
+# One program for the machine: a lane's worktree runs the main tree's copy of this file, so a rule change reaches every
+# lane at once, without a rebase (ARGONIA_HEAVY_OWN=1 runs this copy: tests, and the main tree itself)
+VERSION = __import__("hashlib").sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+
+
+def _machine_copy() -> Path | None:
+    if os.environ.get("ARGONIA_HEAVY_OWN") == "1":
+        return None
+    try:
+        common = subprocess.run(["git", "-C", str(Path(__file__).parent), "rev-parse", "--path-format=absolute",
+                                 "--git-common-dir"], capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    main_copy = Path(common).parent / "tools" / "places" / "heavy_lock.py"
+    return main_copy if common and main_copy.is_file() and main_copy.resolve() != Path(__file__).resolve() else None
+
+
+if (_mc := _machine_copy()) is not None:
+    import importlib.util as _iu
+    _spec = _iu.spec_from_file_location("argonia_heavy_lock_machine", _mc)
+    _m = _iu.module_from_spec(_spec)
+    os.environ["ARGONIA_HEAVY_OWN"] = "1"      # the machine copy runs as itself
+    _spec.loader.exec_module(_m)
+    heavy_lock, acquire, record, estimate, estimates, lock_dir, mem_available, tree_rss, VERSION = (
+        _m.heavy_lock, _m.acquire, _m.record, _m.estimate, _m.estimates, _m.lock_dir, _m.mem_available, _m.tree_rss,
+        getattr(_m, "VERSION", "main-before-versions"))
+    _entries, _holders_of, main = _m._entries, getattr(_m, "_holders", None), _m.main
+    globals().update({k: getattr(_m, k) for k in ("SLOTS", "RESERVE", "SEED_GB") if hasattr(_m, k)})
+    del WAITED   # read through the machine copy (module __getattr__ below), which counts it
+
+    def __getattr__(name):
+        return getattr(_m, name)
 
 if __name__ == "__main__":
     sys.exit(main())

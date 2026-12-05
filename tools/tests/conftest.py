@@ -2,6 +2,10 @@
 and it never reads or writes the tree's own build outputs (out/), which change with every build and are absent in a
 worktree. A module's path constant under out/ points into a tmp dir for the whole session; out/tools (the compiled
 tools the dotnet tests run) stays."""
+import os
+
+os.environ.setdefault("ARGONIA_HEAVY_OWN", "1")   # tests judge this tree's admission code, not the machine's
+
 import sys
 from pathlib import Path
 
@@ -35,3 +39,4 @@ def _own_out(_own_out_session):
 @pytest.fixture(autouse=True)
 def _isolated_pass_ledger(monkeypatch, tmp_path):
     monkeypatch.setenv("ARGONIA_PASSES", str(tmp_path / "passes.jsonl"))
+

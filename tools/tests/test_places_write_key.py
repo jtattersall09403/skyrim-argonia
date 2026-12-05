@@ -88,7 +88,7 @@ def test_a_plan_is_shared_only_under_its_own_key(tmp_path, monkeypatch, capsys):
     (src / "files.json").write_text("{}")
     monkeypatch.setattr(build, "shard_homes", lambda pid: [other])
     monkeypatch.setattr(build, "world_stamp", lambda pid, cells: {"key": "w"})
-    monkeypatch.setattr(build, "place_key", lambda pdir, wk: f"K:{wk}")
+    monkeypatch.setattr(build, "place_key", lambda pdir, wk, legacy=False, code=None: f"K:{wk}")
     (src / "key.txt").write_text("K:old")
     assert build.shared_shard("p", pdir, mine, False) is None                 # planned under another key: not taken
     (src / "key.txt").write_text("K:w")
