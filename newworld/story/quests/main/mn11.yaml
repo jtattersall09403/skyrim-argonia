@@ -410,7 +410,7 @@ stages:
 - id: 35
   place: shipwreck-36-m82
   journal: text.journal.mn11.35
-  journalText: "The wounded scout is dead. I should search her. Never-Writes-Twice will want the marker stone, in the Tally Room of Helstrom's Xanmeer. Arorha's boat waits on the beach where I landed."
+  journalText: "The wounded scout is dead. I should search her. Never-Writes-Twice, in the Tally Room of Helstrom's Xanmeer, will want the marker stone. Arorha's boat waits on the beach where I landed."
   objectives:
   - id: report35
     text: text.objective.mn11.report35
@@ -429,7 +429,7 @@ stages:
     when:
       not: {npcAlive: npc.mn.never-writes-twice}
   learns: [fact.mn11.cellar-words]
-  directions: Boat from Skeith Isle to Arorha, then to Archon and up the rivers to Helstrom; Nesh-Deeka works in the Tally Room, the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street, and Never-Writes-Twice stands at its back.
+  directions: Boat from Skeith Isle to Arorha, then to Archon and up the rivers to Helstrom; Nesh-Deeka works in the Tally Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street, and Never-Writes-Twice stands at its back.
   information:
     going: I have the marker stone. The Unbound's leader wants the order's people to ask what moans in the cellar of Fort
       Chalkmoth.
@@ -443,7 +443,7 @@ stages:
   journal: text.journal.mn11.40
   journalText: "The wounded scout, Tah-Leesh, told me that her leader, Cuts-the-Old-Knot, says whoever serves the
     Toh-Reel-Ka, my order, should ask what moans in the cellar of Fort Chalkmoth. She did not know what it meant.
-    Never-Writes-Twice will want the marker stone, in the Tally Room of Helstrom's Xanmeer. Arorha's boat waits on the beach
+    Never-Writes-Twice, in the Tally Room of Helstrom's Xanmeer, will want the marker stone. Arorha's boat waits on the beach
     where I landed."
   objectives:
   - id: report40

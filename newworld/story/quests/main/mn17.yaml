@@ -460,7 +460,7 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   directions: Boats go up to Helstrom from Blackrose by Korydon, and from Noota Nara by Inoja, Archon, Uluo and Truowa;
-    the rootworm runs from Jal-Veesa's Hist pool to Helstrom's city tree. Never-Writes-Twice stands in the Tally Room, the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street.
+    the rootworm runs from Jal-Veesa's Hist pool to Helstrom's city tree. Never-Writes-Twice stands in the Tally Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street.
   information:
     going: I hold all three seal-stones of the Kings' Gate, and the order wants them.
     next: bring them to Never-Writes-Twice in the Tally Room of the Xanmeer, Helstrom
@@ -509,7 +509,7 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   directions: Boats go up to Helstrom from Blackrose by Korydon, and from Noota Nara by Inoja, Archon, Uluo and Truowa; the rootworm runs from Jal-Veesa's Hist pool to
-    Helstrom's city tree. Never-Writes-Twice stands in the Tally Room, the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street.
+    Helstrom's city tree. Never-Writes-Twice stands in the Tally Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street.
   information:
     going: The Eye of Argonia, the old kings' jewel, sits at the Root under Teku-Sul, where the roots of every Hist meet;
       used there it heals every sick tree. The Kings' Gate shuts it in and opens only with three seal-stones. I have all

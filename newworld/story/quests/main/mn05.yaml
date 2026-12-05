@@ -59,7 +59,7 @@ startWhen:
 start: 10
 recordStatus: design
 foundation: 'Built from main-plot.md §5 quest 5 and the rank table. The player rides the rootworm from Jal-Veesa''s pool
-  (the travel network''s fare line, 25 gold) to Helstrom''s city tree, where Cheeval-Xu works the rootworm, and finds Nesh-Deeka in the Tally Room, the east door behind the throne of the Xanmeer, where she keeps the assembly''s tallies under her cover; the main quest unlocks its door at stage 10. Nesh-Deeka hears the report and tells the
+  (the travel network''s fare line, 25 gold) to Helstrom''s city tree, where Cheeval-Xu works the rootworm, and finds Nesh-Deeka in the Tally Room, behind the east door at the back of the Xanmeer's throne hall, where she keeps the assembly''s tallies under her cover; the main quest unlocks its door at stage 10. Nesh-Deeka hears the report and tells the
   player what the Eye of Argonia is and where it lies; the player says what the draught must be for and she agrees. To prove
   the player she sends them for a jar of stolen sap kept by Keel-Raa, an Unbound go-between who lodges at the Boatmen''s
   Lodge (Helstrom''s inn, a ship''s hold interior kept by Sleeps-Last) with two hired men beside him, none hostile, in a
@@ -234,14 +234,9 @@ placements:
     room: Tally Room
   enabled: true
 - ref: door.mn.tally-room
-  kind: door
-  base:
-    kind: existing_base
-    id: 'Black Marsh.esm:1DE5DF'
-    about: Helstrom's Argonian house door
+  kind: door  formKey: King of the Murkmire.esp:84072C, the Tally Room's door in Helstrom's HelstromXanmeer, at its quests.jsonl row
   anchor:
     place: helstrom
-    rule: surface
     need: the east door behind the throne in the Xanmeer (HelstromXanmeer), named "Tally Room", Adept lock, key on Raxeela-Hut; the room behind it has a table with two seats, shelves and chests (from MN10 Never-Writes-Twice stands at the back of the same room); nothing in it marks the order
   enabled: true
   placeName: Tally Room
@@ -395,7 +390,7 @@ stages:
     - door.mn.tally-room
     - unlocked
   journal: text.journal.mn05.10
-  journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, who keeps the assembly's tallies in the Xanmeer at Helstrom, the oldest city.
+  journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. She keeps the tallies of the city's assembly of elders in the Tally Room of the Xanmeer, the great stone hall at the far end of Helstrom's main street.
     Weeltul can send me there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold. The worm comes up in the
     root pool under Helstrom's city tree, and the root-tender there can point the way to the Xanmeer."
   objectives:
@@ -419,7 +414,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.nesh-deeka
-  directions: The rootworm comes up at the root landing under Helstrom's city tree. Nesh-Deeka works by day in the Tally Room, the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street, through the Lamp Walk and across the hall; she goes home to her house by the city landing at night.
+  directions: The rootworm comes up at the root landing under Helstrom's city tree. Nesh-Deeka works in the Tally Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street. The way in is through the Lamp Walk and across the hall.
   information:
     going: I carry the Unbound's names, their draught for "the Eye" and the seal to the order's handler.
     next: Ride the rootworm to Helstrom and speak to Nesh-Deeka in the Tally Room.
@@ -728,7 +723,7 @@ topics:
   - 10
   essential: false
   intent: "Cheeval-Xu, the root-tender at the root pool under the city tree, where the rootworm comes up. Tells: he
-    takes the rootworm's fares here and shows riders where to go down to it. Nesh-Deeka keeps the assembly's tallies in the Xanmeer, the great stone hall at the far end of the main street: through the Lamp Walk, across the hall, and the east door behind the empty throne, named Tally Room. She works there by day and goes home to her house by the city landing at night. Checks: nothing. Does:
+    takes the rootworm's fares here and shows riders where to go down to it. Nesh-Deeka keeps the assembly's tallies in the Xanmeer, the great stone hall at the far end of the main street: through the Lamp Walk, across the hall, and the east door behind the empty throne, named Tally Room. Checks: nothing. Does:
     nothing."
   new: true
 - id: topic.mn05-nesh-who
@@ -843,8 +838,7 @@ topics:
   - 30
   - 90
   essential: false
-  intent: 'Nesh-Deeka. Tells: the party that rules the province, the People of the New Beginning; their council sits here
-    in Helstrom, a few streets from her door. They swore to govern in the open. She says it without a smile. Checks: nothing.
+  intent: 'Nesh-Deeka. Tells: the party that rules the province, the People of the New Beginning; their council sits here in Helstrom, and holds its open sittings in the hall outside this room. They swore to govern in the open. She says it without a smile. Checks: nothing.
     Does: nothing.'
   new: true
 - id: topic.mn-umbriel

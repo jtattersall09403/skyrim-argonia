@@ -648,7 +648,7 @@ stages:
   place: jal-veesa
   journal: text.journal.mn04.40
   journalText: "Vosh-Leera says this is more than a herald can judge, and paid me a hundred gold. She is sending me to
-    the order's handler, Nesh-Deeka, who keeps the assembly's tallies in the Xanmeer at Helstrom, far to the south through deadly country. She told me to
+    the order's handler, Nesh-Deeka. She keeps the assembly's tallies in the Xanmeer at Helstrom, far to the south through deadly country. She told me to
     ride the rootworm, a worm with clear flesh that races through the tunnels made by the Hist roots, swallows its rider
     whole and lets them off where an air pocket lies under a tree's root pool. A root-tender at each pool takes the
     fare. Here the tender is Weeltul, at the Hist pool in the middle of the town, and the fare is twenty-five gold. I
@@ -969,7 +969,7 @@ topics:
   person: npc.mn.nesh-deeka
   stages: [10, 15, 20, 30]
   essential: false
-  intent: "Nesh-Deeka, met in the Tally Room or at her house before Vosh-Leera sends the player (the rootworm is open to anyone). Tells: she
+  intent: "Nesh-Deeka, met at her house or in the street before Vosh-Leera sends the player (the rootworm is open to anyone). Tells: she
     is, and she takes no business from strangers who come with no word from anyone she knows. Checks: nothing. Does:
     nothing."
   uses: []
