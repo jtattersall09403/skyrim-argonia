@@ -167,6 +167,7 @@ stack_on() { stack_on_world NewWorld && readback_all "$esm" "$esp" || { echo "pl
 send_faces
 "$run" put "$here/stack.ps1" C:/argonia/infra/ >/dev/null
 python3 "$here/stack.py" pscheck stack.ps1   # parsed on the machine before it runs: a fault stops here by file and line
+"$run" ps 'Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue; Start-Sleep 3' >/dev/null   # a game left open holds Data
 python3 "$here/stack.py" push --only argonia-skse || { echo "places deploy: the SKSE pack was not sent (above)" >&2; exit 1; }
 stack_on
 # the bake: the Creation Kit exports the faces of everyone still listed from the plugin just laid (records_jobs.sh
