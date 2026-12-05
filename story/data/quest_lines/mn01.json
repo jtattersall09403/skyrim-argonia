@@ -6,10 +6,10 @@
     "variant": "main",
     "prompt": "Where am I?",
     "lines": [
-     "You are in the hold of the work barge, moored at Ashgate Landing, a reed-cutters' camp on the river in Black Marsh.",
-     "This gang came up from the sea to serve the Owing, days of owed work in place of a cell, cutting reed for the mat-makers of Stormhold.",
-     "The door is locked from outside until the gang-master, a Dunmer named Dralin Uveran, takes your name. It will not be long.",
-     "I do not know your face. What is your name?"
+     "This is the hold of the work barge, at Ashgate Landing, a reed camp on the river west of Loriasel, in Black Marsh, the Argonians' country.",
+     "This gang came up from the sea to serve the Owing, days of work owed in place of a cell. We cut reed for the mat-makers of the city of Stormhold.",
+     "I am Okeeh, the gang's cook. The door is locked from outside, as for every new gang, until Dralin Uveran, the Dunmer gang-master, takes the names.",
+     "It will not be long. I do not know your face. Who are you?"
     ],
     "facts": [
      "fact.mn01.where",
@@ -26,9 +26,7 @@
     "variant": "main",
     "prompt": "My name? I'll tell you.",
     "lines": [
-     "That is a good name. I will call it across the barge at every meal, so you know the pot is ready.",
-     "Every gang has a fighter, a hunter, a thief and someone who knows a poultice.",
-     "What were you before the marsh caught you?"
+     "Say it loud, so everyone in the hold can hear."
     ],
     "facts": []
    }
@@ -41,15 +39,10 @@
     "variant": "main",
     "prompt": "What do you mean, my trade?",
     "lines": [
-     "What you did before is what you will be good at here. Its five skills come a little easier from today.",
-     "Each school of magic among them brings its first spell, one for each school.",
-     "A warrior has One-Handed, Two-Handed, Block, Heavy Armour and Smithing.",
-     "A hunter has Archery, Sneak, Light Armour, Alchemy and One-Handed.",
-     "A thief has Sneak, Lockpicking, Pickpocket, Speech and Light Armour.",
-     "A battlemage has Destruction, Alteration, Conjuration, One-Handed and Heavy Armour.",
-     "A healer has Restoration, Alchemy, Illusion, Alteration and Speech.",
-     "A nightblade has Illusion, Sneak, One-Handed, Destruction and Light Armour.",
-     "If you are none of those, you may name your own five."
+     "What you did before is what you will be good at here. A warrior: One-Handed, Two-Handed, Block, Heavy Armour, Smithing.",
+     "A hunter: Archery, Sneak, Light Armour, Alchemy, One-Handed. A thief: Sneak, Lockpicking, Pickpocket, Speech, Light Armour.",
+     "A battlemage: Destruction, Alteration, Conjuration, One-Handed, Heavy Armour. A healer: Restoration, Alchemy, Illusion, Alteration, Speech.",
+     "A nightblade: Illusion, Sneak, One-Handed, Destruction, Light Armour. Your five come easier from today, and each school brings its first spell."
     ],
     "facts": []
    }
@@ -63,7 +56,7 @@
     "prompt": "I was a warrior.",
     "lines": [
      "Then you can carry a blade and a shield.",
-     "The bar is off the door now. Go out onto the landing, where the gang-master waits for your name."
+     "The bar is off the door now. Go out to the landing. Dralin Uveran is waiting there."
     ],
     "facts": []
    }
@@ -77,7 +70,7 @@
     "prompt": "I was a hunter.",
     "lines": [
      "There is game enough in the reeds for a hunter.",
-     "I hear the bar lift outside. The door is open, so go out to the landing. Dralin Uveran is waiting to take your name."
+     "I hear the bar lift outside. The door is open, and Dralin Uveran waits on the landing to hear your name."
     ],
     "facts": []
    }
@@ -90,8 +83,8 @@
     "variant": "main",
     "prompt": "I was a thief.",
     "lines": [
-     "Then keep your hands off my stall and my pot. I will be watching both.",
-     "The door is open, I heard the bar go. Out on the landing, Dralin Uveran will want your name."
+     "Then I will count my spoons.",
+     "The door is open, I heard the bar go. Dralin Uveran is out on the landing, and he will ask what you are called."
     ],
     "facts": []
    }
@@ -104,8 +97,8 @@
     "variant": "main",
     "prompt": "I was a battlemage.",
     "lines": [
-     "You are a mage with a blade, and now you are on a reed gang. Flames, Oakflesh and Conjure Familiar are yours to keep.",
-     "Now the bar is gone from the door. Go up onto the landing, and give the gang-master your name."
+     "So you are a mage with a blade, and now you are on a reed gang. Flames, Oakflesh and Conjure Familiar are yours.",
+     "Now the bar is gone from the door. Go up to the Dunmer on the landing, and tell him what to call you."
     ],
     "facts": []
    }
@@ -118,8 +111,8 @@
     "variant": "main",
     "prompt": "I was a healer.",
     "lines": [
-     "The gang will want you when the reed cuts their hands. Healing, Clairvoyance and Oakflesh are yours to keep.",
-     "That is the bar lifting. You may go out to the landing now, and Dralin Uveran will ask your name."
+     "The gang will want you when the reed cuts their hands. Healing, Clairvoyance and Oakflesh will be yours from today.",
+     "That is the bar lifting. You may go out now, and Dralin Uveran will ask after you."
     ],
     "facts": []
    }
@@ -132,8 +125,8 @@
     "variant": "main",
     "prompt": "I was a nightblade.",
     "lines": [
-     "I will not ask what you did by night. Clairvoyance and Flames are yours to keep.",
-     "The bar is lifting. Go out on the landing, where the Dunmer gang-master is waiting to take your name."
+     "I will not ask what you did by night. Clairvoyance and Flames come to you now.",
+     "The bar is lifting. Go out on the landing, where the Dunmer waits to see you."
     ],
     "facts": []
    }
@@ -146,7 +139,7 @@
     "variant": "main",
     "prompt": "None of those. I'll name my own five.",
     "lines": [
-     "Then name them, one at a time, and tell me when that is all.",
+     "Then name them, one at a time, and say when you have finished.",
      "Every skill that you name will rise by five from today.",
      "I will not take the same one twice."
     ],
@@ -161,8 +154,8 @@
     "variant": "main",
     "prompt": "One-Handed.",
     "lines": [
-     "One-Handed. I have it.",
-     "Name the next one, or tell me that is all."
+     "One-Handed. That serves for cutting reed too.",
+     "Say another, or say you have your five."
     ],
     "facts": []
    }
@@ -175,8 +168,8 @@
     "variant": "main",
     "prompt": "Two-Handed.",
     "lines": [
-     "Two-Handed. I have it.",
-     "Name the next one, or tell me that is all."
+     "Two-Handed. You swing the heavy axe and the great sword.",
+     "Is there one more to put with it, or is that the end?"
     ],
     "facts": []
    }
@@ -189,8 +182,8 @@
     "variant": "main",
     "prompt": "Archery.",
     "lines": [
-     "Archery. I have it.",
-     "Name the next one, or tell me that is all."
+     "Archery. It brings down the game in the reeds.",
+     "Which skill follows it? Or have you finished?"
     ],
     "facts": []
    }
@@ -203,8 +196,8 @@
     "variant": "main",
     "prompt": "Block.",
     "lines": [
-     "Block. I have it.",
-     "Name the next one, or tell me that is all."
+     "Block. A shield is a good friend on any barge.",
+     "Tell me your next, or tell me you are through."
     ],
     "facts": []
    }
@@ -217,8 +210,8 @@
     "variant": "main",
     "prompt": "Heavy Armor.",
     "lines": [
-     "Heavy armour. I have it.",
-     "Name the next one, or tell me that is all."
+     "Heavy armour, then. You have the back for it.",
+     "Another one, or are you done naming?"
     ],
     "facts": []
    }
@@ -231,8 +224,8 @@
     "variant": "main",
     "prompt": "Light Armor.",
     "lines": [
-     "Light armour. I have it.",
-     "Name the next one, or tell me that is all."
+     "Light armour. It carries easily through the reeds.",
+     "What is the one after it, if there is one?"
     ],
     "facts": []
    }
@@ -245,8 +238,8 @@
     "variant": "main",
     "prompt": "Smithing.",
     "lines": [
-     "Smithing. I have it.",
-     "Name the next one, or tell me that is all."
+     "Smithing. Someone must mend our blades.",
+     "I will take the next whenever you say it, or stop if you are content."
     ],
     "facts": []
    }
@@ -259,9 +252,8 @@
     "variant": "main",
     "prompt": "Destruction.",
     "lines": [
-     "Destruction. I have it.",
-     "Flames, its first spell, is yours to keep.",
-     "Name the next one, or tell me that is all."
+     "Destruction. Flames, the first of its spells, is now yours.",
+     "Give me the next skill, or finish the list."
     ],
     "facts": []
    }
@@ -274,9 +266,8 @@
     "variant": "main",
     "prompt": "Alteration.",
     "lines": [
-     "Alteration. I have it.",
-     "Oakflesh, its first spell, is yours to keep.",
-     "Name the next one, or tell me that is all."
+     "Alteration, and with it Oakflesh, which you may cast from today.",
+     "Which will you add, or is the list complete?"
     ],
     "facts": []
    }
@@ -289,9 +280,8 @@
     "variant": "main",
     "prompt": "Illusion.",
     "lines": [
-     "Illusion. I have it.",
-     "Clairvoyance, its first spell, is yours to keep.",
-     "Name the next one, or tell me that is all."
+     "Illusion. Clairvoyance comes with it, and it is yours now.",
+     "Speak the next, or tell me you are done."
     ],
     "facts": []
    }
@@ -304,9 +294,8 @@
     "variant": "main",
     "prompt": "Conjuration.",
     "lines": [
-     "Conjuration. I have it.",
-     "Conjure Familiar, its first spell, is yours to keep.",
-     "Name the next one, or tell me that is all."
+     "Conjuration. Conjure Familiar comes to you with it.",
+     "Name another, or stop here."
     ],
     "facts": []
    }
@@ -319,9 +308,8 @@
     "variant": "main",
     "prompt": "Restoration.",
     "lines": [
-     "Restoration. I have it.",
-     "Healing, its first spell, is yours to keep.",
-     "Name the next one, or tell me that is all."
+     "Restoration, and Healing along with it, for your own use.",
+     "Do you have another, or is that the lot?"
     ],
     "facts": []
    }
@@ -334,8 +322,8 @@
     "variant": "main",
     "prompt": "Enchanting.",
     "lines": [
-     "Enchanting. I have it.",
-     "Name the next one, or tell me that is all."
+     "I have Enchanting down.",
+     "Another to follow, or are we finished?"
     ],
     "facts": []
    }
@@ -348,8 +336,8 @@
     "variant": "main",
     "prompt": "Alchemy.",
     "lines": [
-     "Alchemy. I have it.",
-     "Name the next one, or tell me that is all."
+     "Alchemy. With it you can make the poultices and the pots.",
+     "What is left in you to name? Say so if nothing."
     ],
     "facts": []
    }
@@ -362,8 +350,8 @@
     "variant": "main",
     "prompt": "Sneak.",
     "lines": [
-     "Sneak. I have it.",
-     "Name the next one, or tell me that is all."
+     "Sneak. You keep a quiet step.",
+     "Say what else, or say no more."
     ],
     "facts": []
    }
@@ -376,8 +364,8 @@
     "variant": "main",
     "prompt": "Lockpicking.",
     "lines": [
-     "Lockpicking. I have it.",
-     "Name the next one, or tell me that is all."
+     "Lockpicking. Stubborn latches give way to you.",
+     "Is that everything, or is there more?"
     ],
     "facts": []
    }
@@ -390,8 +378,8 @@
     "variant": "main",
     "prompt": "Pickpocket.",
     "lines": [
-     "Pickpocket. I have it.",
-     "Name the next one, or tell me that is all."
+     "Pickpocket. I will keep my purse close.",
+     "Go on with the rest, or leave it there."
     ],
     "facts": []
    }
@@ -404,8 +392,8 @@
     "variant": "main",
     "prompt": "Speech.",
     "lines": [
-     "Speech. I have it.",
-     "Name the next one, or tell me that is all."
+     "Speech. You have a ready tongue.",
+     "Tell me another, or tell me that ends it."
     ],
     "facts": []
    }
@@ -419,7 +407,7 @@
     "prompt": "That is all five.",
     "lines": [
      "Then it is settled. Five is plenty for a reed gang.",
-     "The bar is off the door. Go out onto the landing, and give Dralin Uveran your name."
+     "The bar is off the door. Go out and let Dralin Uveran take down who has come."
     ],
     "facts": []
    }
@@ -450,11 +438,10 @@
     "variant": "main",
     "prompt": "What is a Hist?",
     "lines": [
-     "A Hist is one of the great trees of Black Marsh, and it thinks. It is tall as a tower, with pale grey bark.",
-     "Its roots stand out of the water, and the eggs lie in a pool at its foot. Every Argonian village is built round its own Hist.",
+     "A Hist is a great thinking tree of Black Marsh, tall as a tower, with pale grey bark and roots that stand out of the water.",
+     "The eggs lie in a pool at its foot, and every Argonian village is built round one. If a village's tree dies, no egg in its pools will hatch again.",
      "On its naming day a hatchling licks its tree's sap, and the sap shapes it for life. My own tree is far south, and I still dream of it.",
-     "All the Hist are joined at the root, so what one knows the others can know. An Argonian with a hand on the bark can hear them.",
-     "If a village's tree dies, no egg in its pools will hatch again."
+     "All the Hist are joined at the root, so what one knows the others can know, and an Argonian with a hand on the bark can hear them."
     ],
     "facts": [
      "fact.mn01.hist"
@@ -501,7 +488,7 @@
     "prompt": "What is the Owing?",
     "lines": [
      "In the marsh, a person who commits a crime owes days of work instead of a cell.",
-     "I buy those days from the broker at Stormhold, and my cutters work them off on the reed beds.",
+     "I buy those days from the broker in the city of Stormhold, and my cutters work them off on the reed beds.",
      "I paid for your days as well, and now they are gone. That is my loss and not yours."
     ],
     "facts": []
@@ -518,7 +505,7 @@
      "A Hist is a great tree, as tall as a tower, with pale grey bark and roots that stand out of the water.",
      "There is a pool of eggs at its foot, and every Argonian village is built round one.",
      "They say the trees think. I have seen a man stand with a hand on one for an hour.",
-     "The Hist of Jal-Veesa is the tall grey tree in the pool at the middle of the town. It has looked poorly since the rains."
+     "The Hist of Jal-Veesa, the town up the road, stands in the pool at the middle of it. It has looked poorly since the rains."
     ],
     "facts": [
      "fact.mn01.hist"
@@ -551,10 +538,10 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "You, off the barge. I am Dralin Uveran, gang-master. I struck your name from my roll, so you owe no days. You must have friends in high places.",
-     "Vosh-Leera, who speaks for Jal-Veesa to outsiders, ordered it. I cannot refuse her, and I have lost the days I paid for.",
-     "She will have work for you if you bring her Sithis' beard, a grey moss that hangs at Reed-Sill Weir. Mind the crocodiles under the weir.",
-     "Cutters the fever killed left flint weapons of the old Naga make. I can spare you one: a warhammer, a sword, a bow with a knife, or a Sparks tome."
+     "You, off the barge. I am Dralin Uveran, gang-master. This morning I struck your name from my roll. You owe no days. You have friends in high places.",
+     "Vosh-Leera, who speaks for the town of Jal-Veesa, sent the order down the road. I cannot refuse her, and the days I paid for are lost.",
+     "She has work for you if you bring her Sithis' beard, a grey moss at Reed-Sill Weir, by the creek. Mind the crocodiles.",
+     "Look after yourself on the road. Cutters who died of the fever left flint weapons. Take your pick, or a book that teaches a spark-spell."
     ],
     "facts": [
      "fact.mn01.struck",
@@ -573,7 +560,7 @@
     "lines": [
      "The warhammer. The cutter who carried it called it a cuauololli.",
      "It is heavy, but with a strong arm behind it the flint will crack a crocodile's skull.",
-     "Take it. I will put the rest away."
+     "Take it. I will stow the other three."
     ],
     "facts": []
    }
@@ -588,7 +575,7 @@
     "lines": [
      "The sword. Its owner called it a macana.",
      "Keep the flint edge off stone, because it chips.",
-     "Take it. I will put the rest away."
+     "It is yours now. I will put the rest back."
     ],
     "facts": []
    }
@@ -603,7 +590,7 @@
     "lines": [
      "The bow and the knife, then. The cutter who carried them called the arrows yaomitl and the knife a tecpatl.",
      "The arrows will not last, so pick them up after you shoot.",
-     "Take the lot. I will put the rest away."
+     "Take the lot, and I will see to the others."
     ],
     "facts": []
    }
@@ -701,6 +688,20 @@
     "facts": [
      "fact.mn01.locked"
     ]
+   }
+  ]
+ },
+ "topic.mn01-name-heard": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "That is a good name. I will shout it across the barge at every meal, so you know the pot is ready.",
+     "Every gang has a fighter, a hunter, a thief and someone who knows a poultice. What were you?"
+    ],
+    "facts": []
    }
   ]
  }

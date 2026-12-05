@@ -1343,10 +1343,19 @@ topics:
   stages:
   - 10
   essential: true
-  intent: 'Okeeh. Tells: she listens and says the name back, so she can shout it at mealtimes. Does: sets stage 20, whose
-    start opens the game''s name entry; then she asks what the player did before the marsh caught them: "Every gang has
-    a fighter, a hunter, a thief and someone who knows a poultice. What were you?" (a question; its answers are the seven
-    trade topics). Checks: nothing.'
+  intent: 'Okeeh. Tells: say it, then, and say it loud. Does: sets stage 20, whose start opens the game''s name entry
+    (as Skyrim''s opening asks "Who are you?" and opens the menu before anyone answers the name). Checks: nothing.'
+  uses: []
+  new: true
+- id: topic.mn01-name-heard
+  label: (greeting)
+  person: npc.mn.okeeh
+  kind: greeting
+  stages: [20]
+  essential: false
+  intent: 'Okeeh, once the name is given. Tells: she says the name is a good one, she will shout it at mealtimes; then
+    she asks what the player did before the marsh caught them: "Every gang has a fighter, a hunter, a thief and someone
+    who knows a poultice. What were you?" (its answers are the seven trade topics). Checks: nothing. Does: nothing.'
   uses: []
   new: true
 - id: topic.mn01-trade
