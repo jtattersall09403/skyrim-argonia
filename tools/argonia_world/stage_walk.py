@@ -171,7 +171,7 @@ class Report:
 
 
 def walk(w, quest_id: str) -> Report:
-    return walk_record(quest_record.export(w, quest_id))
+    return walk_record(quest_record.load(w, quest_id))
 
 
 def walk_record(q: dict) -> Report:

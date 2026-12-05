@@ -101,7 +101,7 @@ def plans(forms: list[dict], use_db: bool) -> dict:
         for f in forms:
             qid = f["quest"]["id"]
             try:
-                q = QR.export(w, qid)
+                q = QR.load(w, qid)
             except KeyError:
                 continue
             out[qid] = {str(s["id"]): M.plan_of(s, q.get("terms")) for s in q.get("stages") or []}

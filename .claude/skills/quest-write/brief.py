@@ -3,14 +3,14 @@
 
 Usage: python3 brief.py QUEST_ID OUT_DIR [--place-facts EXTRA.json ...]
 
-Reads the world database through tools/argonia_world/db.py (decision 0030): the quest's record rows (exported as
-the YAML view by quest_record.py; import a record first), the `npc` rows for each cast member's race, sex, role,
+Reads the world database through tools/argonia_world/db.py (decision 0030): the quest's record (quest_record.load), the `npc` rows for each cast member's race, sex, role,
 look and home, the `stance` rows for voice and culture chain, the `culture_sheet` rows named in the chain, the
 place's facts (`fact` rows of the settlement and each anchor place), the `topic` rows and the condition
-vocabulary (`condition_term`). Every reference must resolve, every condition and action must be a vocabulary
-term, the record must hold the `shapeData` sections its shapes require (shapes.yaml), every skill action must be a
-use in skill-uses.yaml, and the record must compile to a quest form that passes its rules (docs/design/quest-form.md),
-or no brief is written.
+vocabulary (`condition_term`). The record (the new world's YAML view of the quest, else its database rows) must
+compile to a quest form that passes its rules (docs/design/quest-form.md), every topic's speaker must be in the cast
+and every cast member an npc row or an invented persona, or no brief is written; every other finding (an unresolved
+reference, a term outside the database's vocabulary, a `shapeData` section its shapes ask for, a skill use missing
+from skill-uses.yaml) is printed for the quest writer.
 """
 import argparse
 import dataclasses
@@ -132,22 +132,25 @@ def load_world(w, q, extra):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("quest", help="a quest id (quest.local.lh38); import the record first with quest_record.py")
+    ap.add_argument("quest", help="a quest id (quest.main.mn01: the new world's YAML view of it, else the database's "
+                                  "record) or a YAML view's path")
     ap.add_argument("out")
     ap.add_argument("--place-facts", nargs="*", default=[])
     a = ap.parse_args()
 
     w = db.open()
     try:
-        q = quest_record.export(w, a.quest)
+        q = quest_record.load(w, a.quest)
     except KeyError as e:
-        print(f"{e.args[0]}; import the record first (python3 -m tools.argonia_world.quest_record import ...)")
+        print(f"{e.args[0]}: no YAML view under newworld/story/quests and no record in the database")
         return 1
     # The export leaves out a list with no rows; the record's lists are read as empty, not as a crash.
     for k in ("cast", "things", "truth", "clues", "conclusions", "topics", "endings", "facts", "stages"):
         q.setdefault(k, [])
     for c in q["cast"]:
         c.setdefault("knowledge", {})
+        if not (c.get("persona") or {}).get("race") and (got := quest_record.shared_persona(c["id"])):
+            c.update({k: v for k, v in got.items() if k not in c or k == "persona"})
     npcs, claims, stance, sheets = load_world(w, q, a.place_facts)
     # Who else the player hears in each stage's place: this record's topics, the quest people and the talkers there.
     # A greeting has no prompt: it is keyed by its topic.
@@ -277,8 +280,15 @@ def main() -> int:
         check_condition(q["startWhen"], preds, "startWhen", missing)
     for n in notes:
         print(f"note: {n}")
-    if missing:
-        print("record is not whole; no briefs written:\n  " + "\n  ".join(missing))
+    # The record's rules are the quest form's (the compiler the gate runs) and quest-review's; a brief is refused only
+    # for what the form refuses or what a brief cannot be written without (a speaker who is not in the cast, a cast
+    # member with no npc row and no persona). The rest is said to the quest writer and the briefs are written.
+    hard = [m for m in missing if m.startswith(("quest form:", "cast ")) or (m.startswith("topic ") and ": person " in m)]
+    for m in missing:
+        if m not in hard:
+            print(f"for the quest writer: {m}")
+    if hard:
+        print("record is not whole; no briefs written:\n  " + "\n  ".join(hard))
         return 1
 
     def knows_at(stage):
@@ -302,6 +312,9 @@ def main() -> int:
              "visible": f"{r.get('notes') or ''} Outfit: {outfit}".strip(),
              "factions": r.get("factions", []), "home": r.get("home")}
         p.update({k: v for k, v in over.items() if v is not None})
+        # a new-world record names its person on the cast row or on their placement
+        p["name"] = p.get("name") or cast[cid].get("name") or next(
+            (x.get("name") for x in q.get("placements") or [] if x.get("ref") == cid and x.get("name")), cid)
         return p
 
     out = pathlib.Path(a.out)
@@ -315,7 +328,7 @@ def main() -> int:
              "## What the player can see", f"- {p['race']}, {p['sex']}; {p['visible']}", "",
              "## What the player cannot see", f"- Role: {p['role']} (npc)",
              f"- Factions: {', '.join(p['factions']) or 'none'}",
-             f"- Wants: {c['wants']}", f"- Fears: {c['fears']}"]
+             f"- Wants: {c.get('wants', 'unknown')}", f"- Fears: {c.get('fears', 'unknown')}"]
         if p.get("backstory"):
             L.append(f"- Backstory: {p['backstory']}")
         if p.get("invented"):
@@ -347,14 +360,18 @@ def main() -> int:
             here = next(s_.windows for s_ in said if s_.key == t["id"] and s_.source.startswith("record"))
             others = {f: o for f in t.get("uses", []) for x in sorted(here)
                       if (o := owner.get((x, f))) is not None and o.speaker != echoes.ident(p["name"])}
-            L += ["- May state:"] + [f"  - `{f}`: {claims[f]}" for f in t.get("uses", []) if f not in others]
+            L += ["- May state:"] + [f"  - `{f}`: {claims.get(f, f)}" for f in t.get("uses", []) if f not in others]
             if others:
                 L += ["- Said by its owner near you (point to them in a few words; never restate it):"]
-                L += [f"  - `{f}`: {o.name} says it ({claims[f]})" for f, o in others.items()]
+                L += [f"  - `{f}`: {o.name} says it ({claims.get(f, f)})" for f, o in others.items()]
             if t.get("hides"):
-                L += ["- Hides (until the intent says otherwise):"] + [f"  - `{f}`: {claims[f]}" for f in t["hides"]]
-            if t.get("grants"):
-                L.append(f"- Words that become topic links: {', '.join(t['grants'])}")
+                L += ["- Hides (until the intent says otherwise):"] + [f"  - `{f}`: {claims.get(f, f)}" for f in t["hides"]]
+            links = [g for g in t.get("grants") or [] if isinstance(g, str)]
+            does = [g for g in t.get("grants") or [] if isinstance(g, dict)]
+            if links:
+                L.append(f"- Words that become topic links: {', '.join(links)}")
+            if does:
+                L.append("- Saying the line does: " + "; ".join(f"{k} {v}" for g in does for k, v in g.items()))
             acts = [x for s_ in q["stages"] if s_["id"] in t["stages"] for x in stage_actions(s_) if "skill" in x]
             if acts:
                 L += ["- What the player does at these stages (set it up: who, where, what danger, what they need):"]
@@ -365,7 +382,7 @@ def main() -> int:
                   f"{talk_route.in_words(d)}" for d in dirs]
             L += [f"- {p['name']}'s knowledge at stage {first}:"] + [f"  - `{f}`: {v_}" for f, v_ in column(c, first).items()]
             L += [f"- The player already knows at stage {first} (anything else is explained when first named):"]
-            L += [f"  - `{f}`: {claims[f]}" for f in knows_at(first)]
+            L += [f"  - `{f}`: {claims.get(f, f)}" for f in knows_at(first)]
             L.append("")
         L += surroundings_section(c["id"])
         L += echoes.brief_section(said, p["name"], all_claims)

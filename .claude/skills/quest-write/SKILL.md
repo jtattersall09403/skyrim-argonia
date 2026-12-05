@@ -299,11 +299,18 @@ as `id: L<n>`, `severity: lore`, with `answer` `sourced: <file §>`, `gap: <QA i
 
 Run until all pass, before anyone else reads the quest:
 
-1. `python3 -m tools.argonia_world.quest_record import <quest>.yaml --dry-run`, then without `--dry-run`. It refuses
-   the whole record on any unknown field, wrong type, dangling key or unknown lookup value.
-2. `python3 -m tools.questform compile <quest id> --out out/<lane>/questform` (for a record kept as its YAML view,
-   `compile <view.yaml>`): each refused term is printed with where it stands and a hint; re-author it, never work
-   round it.
+1. A quest of the new world is its YAML view, `newworld/story/quests/<line>/<code>.yaml`, and nothing else: every
+   reader (the compiler, `brief.py`, the paper game, the stage walk) takes it by its quest id through
+   `quest_record.load`. `python3 -m tools.argonia_world.quest_record import <quest>.yaml --dry-run` checks it against
+   the view's fields: an unknown field, a wrong type or a string the YAML parser split at a colon (quote it) is a
+   fault of the record. The writers' words that have no rows (a placement's `need` and `room`, a base's `about`, a
+   cast member's `name` and `persona`) and the terms the compiler reads from the view itself (`hooks`, `rumours`, a
+   topic's `replies` and `grants`, an ending's `gives` and `costs`) are fields of the view (`VIEW_ONLY`).
+2. `python3 -m tools.questform compile <quest id> --out out/<lane>/questform`: each refused term is printed with
+   where it stands and a hint; re-author it, never work round it. A topic's `grants` actions (`raiseSkill`,
+   `setFlag`, `addCounter`, `takeGold` and the rest of the stage vocabulary) are what saying its line does besides
+   moving a stage: a choice the player makes several times over (naming skills one at a time) is lines with
+   `grants`, gated on flags and a counter, never a stage per choice.
 3. `python3 -m tools.questform check --set out/<lane>/questform/<quest id>.json` with the forms of the quests it
    chains to (a quest another starts is judged with its starter's form): each failed rule is one line naming the rule ([quest-form](../../../docs/design/quest-form.md) "The
    rules" says what each means). A `base-key` line means a load-order key is in no plugin or is the wrong kind of

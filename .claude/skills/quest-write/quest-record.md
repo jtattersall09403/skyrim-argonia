@@ -1,6 +1,8 @@
 # The quest record
 
-A quest's record is rows in the story data (`story/data`), the only source of truth for that quest: the `quest` row and its `quest_*` child tables, its facts as `fact` rows (`quest_id`, in `ord`
+A quest of the new world is its YAML view, `newworld/story/quests/<line>/<code>.yaml`, the only source of truth for
+that quest, read by every tool through `quest_record.load` (the view of that id, else the rows below). A quest of the
+story database is rows in the story data (`story/data`): the `quest` row and its `quest_*` child tables, its facts as `fact` rows (`quest_id`, in `ord`
 order), its conditions and actions as `condition*` and `action*` rows. This file describes its **YAML view**,
 the form a writer edits: **the imported quest object plus the record's sections**. The object's fields are the
 `quest` row's (the import's names), and the record adds the sections below them. There is no second quest

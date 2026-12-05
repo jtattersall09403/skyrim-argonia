@@ -118,6 +118,35 @@ def export(w: db.World, quest_id: str) -> dict:
     return _ordered(q, VIEW["order"])
 
 
+def view_path(quest_id: str) -> Path | None:
+    """The new world's YAML view of a quest, by its id (newworld/story/quests/<line>/<code>.yaml), or None."""
+    for p in sorted(VIEWS.glob("*/*.yaml")):
+        with p.open(encoding="utf-8") as f:
+            head = "".join(next(f, "") for _ in range(8))
+        if re.search(rf"^id: {re.escape(quest_id)}\s*$", head, re.M):
+            return p
+    return None
+
+
+def load(w: db.World, quest: str) -> dict:
+    """A quest's record from its one source: a YAML view's path, the new world's view of that id, else the world
+    database's rows (KeyError when there are none)."""
+    if quest.endswith(".yaml"):
+        return load_yaml(Path(quest))
+    p = view_path(quest)
+    return load_yaml(p) if p else export(w, quest)
+
+
+def shared_persona(person_id: str) -> dict | None:
+    """A person a line of quests shares is given their persona once, in the first record that casts them: that
+    cast row's persona (and name), from the new world's YAML views, or None."""
+    for p in sorted(VIEWS.glob("*/*.yaml")):
+        for c in (load_yaml(p).get("cast") or []):
+            if isinstance(c, dict) and c.get("id") == person_id and (c.get("persona") or {}).get("race"):
+                return {"persona": c["persona"], **({"name": c["name"]} if c.get("name") else {})}
+    return None
+
+
 def dump(q: dict) -> str:
     head = (f"# {q.get('code', '')} {q.get('title', '')}: the quest record's YAML view, exported from the world database\n"
             f"# (python3 -m tools.argonia_world.quest_record export {q['id']}). Edit and import it; the rows are the source.\n")
@@ -152,9 +181,26 @@ def _covered(node):
     return set(rels) | {tuple(ch["rel"]) for ch in node["children"]}
 
 
+# A new-world record's fields that have no rows: words for its writers and the place agents (a placement's need and
+# room, a base's about, a cast member's persona) and terms the quest compiler reads from the record itself (its
+# hooks, rumours, a topic's replies, an ending's gives and costs). They are kept in the YAML view, which is the
+# record's source (VIEWS), and never stored as rows.
+VIEW_ONLY = {"placements.anchor.need", "placements.anchor.room", "placements.base.about", "cast.name", "cast.persona",
+             "cast.hides", "clues.note", "endings.gives", "endings.costs", "topics.replies",
+             "hooks", "rumours"}
+VIEW_ACTIONS = {"topics.grants"}     # a list whose entries may be actions (a topic's grants), read by the compiler
+VIEWS = Path(__file__).resolve().parents[2] / "newworld/story/quests"   # the new world's records, as YAML views
+
+
 def _unknown(obj, node, path, extra=()):
-    """Every key of obj the view does not hold (it would be dropped silently)."""
+    """Every key of obj the view does not hold (it would be dropped silently), apart from the VIEW_ONLY fields."""
     cov = _covered(node) | {(k,) for k in extra}
+    where = ".".join(re.sub(r"\[\d+\]", "", path).split(".")[3:]) if path.count(".") >= 3 else ""
+    if where in VIEW_ACTIONS:
+        return []
+    skip = {tuple(v[len(where) + 1:].split(".")) if where else tuple(v.split("."))
+            for v in VIEW_ONLY if (not where and "." not in v) or v.startswith(where + ".")}
+    cov |= skip
     out = []
 
     def walk(d, pre):

@@ -90,3 +90,18 @@ def test_the_blocks_once_owed_now_fit(world, tmp_path, mn04):
     _first(rec)["onEnter"].append({"setPlayerName": True})
     refused, owed = lint(world, tmp_path, rec)
     assert refused == [] and owed == []
+
+
+def test_a_view_is_the_quest_its_id_names(world):
+    """Every reader takes a new-world quest by its id from its YAML view: its placements and things are the view's,
+    the place's cast person is the place's built actor, and a topic's `grants` are what its line does."""
+    from tools.argonia_world import quest_record
+    assert quest_record.view_path("quest.main.mn01").name == "mn01.yaml"
+    assert not quest_record.to_rows(quest_record.load(world, "quest.main.mn01")).errors
+    form, refused = qc.compile_quest(world, "quest.main.mn01")
+    assert form is not None and not [r for r in refused if r[0] == "placement"]
+    okeeh = next(r for r in form["refs"] if r["id"] == "npc.mn.okeeh")
+    assert okeeh["placement"]["existing"].endswith(":ArgoniaNWPlaces.esp")
+    pick = next(ln for ln in form["lines"] if ln["id"].startswith("topic.mn01-pick-one-handed@"))
+    assert {"do": "raise_skill", "skill": "OneHanded", "by": 5} in pick["results"]
+    assert {"do": "add_number", "number": "counter.mn01.picked", "value": 1} in pick["results"]

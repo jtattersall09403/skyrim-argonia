@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from tools.argonia_world import db
+from tools.argonia_world import quest_record
 from tools.argonia_world.quest_record import export
 from tools.questform import rules
 
@@ -176,6 +177,12 @@ class Compiler:
         self.rows = {r["ref"]: dict(r) for r in w.query("SELECT * FROM quest_placement WHERE quest_id = ? ORDER BY ord",
                                                          qid)}
         self.things = {r["id"]: dict(r) for r in w.query("SELECT * FROM quest_thing WHERE quest_id = ? ORDER BY ord", qid)}
+        if rec is not None and not self.rows:     # a new-world record is its YAML view: its rows come from the view
+            view = quest_record.to_rows(rec).rows
+            cols = {t: [c["name"] for c in w.query(f"PRAGMA table_info({t})")] for t in ("quest_placement", "quest_thing")}
+            self.rows = {r["ref"]: {c: r.get(c) for c in cols["quest_placement"]}
+                         for r in view.get("quest_placement", [])}
+            self.things = {r["id"]: {c: r.get(c) for c in cols["quest_thing"]} for r in view.get("quest_thing", [])}
         self.movers: dict[tuple[str, str, int], list[tuple[int, list]]] = {}
         self.triggers: list[dict] = []
         self.must_live: dict[str, int] = {}
@@ -777,6 +784,11 @@ class Compiler:
                 made.append({**base, "conditions": list(when), "results": [], "first_stage": a, "last_stage": b})
                 if when:
                     fall.append((a, b, [when]))
+            # what saying the line does besides a stage: its `grants` actions (a bare topic id there grants a topic,
+            # which the line's stage window already opens)
+            grants = self.results([g for g in t.get("grants") or [] if isinstance(g, dict)], f"{where} grants")
+            for m in made:
+                m["results"] = grants + m["results"]
             for a, b, gate_sets in fall:
                 hard = any(_bare_hard(gs, gate_sets) for gs in gate_sets)
                 fb = self._text(written, t, fail=True)
@@ -851,7 +863,10 @@ class Compiler:
         for ref in sorted(self.rows):
             r = self.rows[ref]
             where = f"placement {ref}"
-            if r["form_key"]:
+            cast = _cast_actor(r["place"], ref) if r["kind"] == "person" and r["place"] and not r["form_key"] else None
+            if cast:      # the place's own person, cast as the quest's (quests-on-a-world.md §4): its built actor
+                placement = {"existing": cast}
+            elif r["form_key"]:
                 placement = {"existing": r["form_key"]}
             else:
                 placement = {"base": {"kind": r["base_kind"], "id": r["base"]}}
@@ -944,6 +959,9 @@ class Compiler:
                     and self._cell(r) == cell), None)
         if own:
             out = {**out, "name": own}
+        if out and "interior" not in out:      # a new-world cell the census does not hold: as its spots say
+            at = next((a for r in self.rows.values() if (a := self._at(r)) and a["cell"] == cell), None)
+            out = {**out, "interior": bool(at and at["interior"])}
         return out
 
     def _door_to(self, key, r=None) -> dict | None:
@@ -1023,6 +1041,8 @@ class Compiler:
 
     def _at(self, r):
         if r["place"] and (NW_PLACES / r["place"]).is_dir():
+            if r["kind"] == "person" and _cast_actor(r["place"], r["ref"]):
+                return cast_at(r["place"], r["ref"])
             return spot_at(self.qid, r["ref"], r["place"])
         if r["cell"] is not None and r["x"] is not None:
             return {"cell": r["cell"], "interior": bool(r["interior"]), "x": r["x"], "y": r["y"], "z": r["z"]}
@@ -1054,6 +1074,46 @@ def _place_faction(place: str, kind: str, places: Path = NW_PLACES) -> str | Non
     except (OSError, ValueError):
         return None
     return None if local is None else f"{local:06X}:{NW_PLACES_PLUGIN}"
+
+
+def _cast_person(place: str, ref: str) -> str | None:
+    """The id of the place's person its people source casts as a quest's person (`cast: <ref>`), or None."""
+    from tools.places import quest_spots
+    row = quest_spots._cast(place, quest_spots.SOURCES).get(ref)
+    return row.get("id") if row else None
+
+
+def _cast_actor(place: str, ref: str, places: Path = NW_PLACES) -> str | None:
+    """The form key of the built actor of the place's person cast as a quest's person, or None (not cast, or the
+    place not drafted yet)."""
+    pid = _cast_person(place, ref)
+    try:
+        local = json.loads((places / place / "formids.json").read_text()).get(f"actor:{pid}") if pid else None
+    except (OSError, ValueError):
+        return None
+    return None if local is None else f"{local:06X}:{NW_PLACES_PLUGIN}"
+
+
+def cast_at(place: str, ref: str, places: Path = NW_PLACES) -> dict | None:
+    """Where the place's person cast as a quest's person stands at work (people.jsonl, moved with the People tool):
+    the form's `at`, or None where the spot has no height (an exterior spot given on the ground plan alone)."""
+    from tools.places import quest_spots
+    spot = quest_spots._person_spot(places / place, _cast_person(place, ref))
+    if not spot or len(spot["pos"]) != 3:
+        return None
+    x, y, z = (float(v) for v in spot["pos"])
+    if spot["space"] == "exterior":
+        from tools.newworld import worldspaces
+        cell, x, y = worldspaces.exterior(x, y)
+        return {"cell": cell, "interior": False, "x": x, "y": y, "z": z, "rz": 0.0}
+    try:
+        from tools.places import formids
+        local = formids.read(places / place).get(f"space:{spot['space']}")
+    except (OSError, ValueError):
+        local = None
+    if local is None:
+        return None
+    return {"cell": f"{local:06X}:{NW_PLACES_PLUGIN}", "interior": True, "x": x, "y": y, "z": z, "rz": 0.0}
 
 
 def spot_at(qid: str, ref: str, place: str, places: Path = NW_PLACES) -> dict | None:
@@ -1120,7 +1180,9 @@ def _runs(stages, order):
 
 
 def compile_quest(w: db.World, qid: str) -> tuple[dict | None, list[tuple[str, str, str]]]:
-    c = Compiler(w, qid)
+    """A quest's form from its one source (quest_record.load: the new world's YAML view, else the database's rows)."""
+    view = quest_record.view_path(qid)
+    c = Compiler(w, qid, quest_record.load_yaml(view) if view else None)
     form = c.compile()
     return form, c.refused
 
