@@ -46,7 +46,8 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   dockmaster sunk 22 to its old floor; arrivals on porches; walks re-laid round houses; apron bench+basket W corner.
   doorfit at 1.3 all pass (sill ~0; mouth 186/192; headroom 174/150/175; window 1.25-1.35). Dock spur re-laid to the
   bunk walk (old line doubled it through the closed gap); bunk walk round its east side; porch starts reasoned; edge rocks.
-  Next: land; in-game still after next deploy closes F025.
+  Lamps LOOK094 + 170-175 (units lantern.g-i) on the bunk walk. Landed 2026-12-05; lane check green.
+  Next: filmed re-walk at the next deploy that holds it (F022 steps, F025 three doors, the sign) closes F025.
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
   a ramp, not a flight, where a walk's end stands 70 over the ground (no Murkmire flight that short walks).
