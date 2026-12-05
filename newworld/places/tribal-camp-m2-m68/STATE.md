@@ -45,5 +45,5 @@ caps read as moss, not water, in bench 5 stills 1187-1195. Bench limit: no navme
 - 29 north rock | -45900,129100 (water) | E; -44300,129100 (camp) | W
 - 29 bank | -46400,128900 | E; -46700,128900 | E; -47000,128300 | NE; -46950,127000 | NE
 - 29 south bank | -44750,123500 (water, low) | NE; -44950,124924 | SW; -43000,125100 (east cliff) | E
-- Walk 2026-12-05 (deploy of the morning): F014, F015, F016, F018 seen cured; F017 reopened: Hesseth and Vuxalt come out together 20-23 but stand on the rock shelf at -43520,126158 (~770 NE of the fire), 22:05-23:08 unmoved; their wander marker is at z 188, under the landing deck (z 295): put it on the deck's top, reachable on the mesh
+- Walk 2026-12-05: F014, F015, F016, F018 seen cured. F017 cured after it: the 20-23 stop now names the scene's own deck mark (DNHPW, z 295, main mesh island with the longhouse door; was z 188 under the deck). Re-look at 21:00 after the next places deploy
 - boat | -46868,127456 | from above
