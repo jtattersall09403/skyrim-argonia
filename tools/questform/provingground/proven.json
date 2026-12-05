@@ -1,6 +1,20 @@
 {
  "strict": false,
  "shapes": {
+  "ending.completed": {
+   "hash": "ef9c0c682d133f8f",
+   "station": "pg11",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 8: 'Begin station 8.' -> 11A stage 10, 11B started at 10. 'Move the second quest on.' -> 11A stage 20 then 30 and completed; 11B moved to 20 by 11A's stage 20; 11C's stage 10 done. FAULT (builder, batched): 11B stayed at 20, never 30, so Keeper 8B offers no 'Close the second quest.' (it wants 11B at 30). Cause: 11A's stage 20 runs its own set_stage 30 before the row that moves 11B to 20; SetStage runs stage 30's rows at once, where 'if 11B has done 20' is still false. Cure: a stage's own onward set_stage runs after every other row of that stage. quest_stage > quest_stage and quest_stage > line are left unproven until the re-lay. Stills 2507, 2510, 2512, 2515, 2517.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "ending.failed": {
+   "hash": "53559871f9eac5ef",
+   "station": "pg13",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 10: 'Begin station 10.' -> stage 10, 'Speak with the witness.' E on the Proving Witness: 'Vouch for me.' -> stage 20. Killed Keeper 10 by command -> the must-live box: 'With this death the root of what was to come is cut: this faction's story can no longer be finished...' Ok; stage 90 done, the quest ended (failed ending, journal 'Keeper 10 is dead...'). FAULT (station, batched): the witness's 'Is the keeper dead?' line is gated to stage 20, but the death moves the quest to 90 at once, so the line can never show; gate.dead needs its own step before the death ends the quest. must_live.until (the witness may die after stage 20) was not walked. Stills 2531, 2534, 2536, 2540, 2543, 2545.",
+   "esp": "ArgoniaProvingGround-5e653c92e114.esp",
+   "esp_sha": "33d4d6bf1a79b1ea"
+  },
   "gate.alive": {
    "hash": "932b90e723644b3f",
    "station": "pg01",
@@ -50,6 +64,20 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "must_live.fail": {
+   "hash": "53559871f9eac5ef",
+   "station": "pg13",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 10: 'Begin station 10.' -> stage 10, 'Speak with the witness.' E on the Proving Witness: 'Vouch for me.' -> stage 20. Killed Keeper 10 by command -> the must-live box: 'With this death the root of what was to come is cut: this faction's story can no longer be finished...' Ok; stage 90 done, the quest ended (failed ending, journal 'Keeper 10 is dead...'). FAULT (station, batched): the witness's 'Is the keeper dead?' line is gated to stage 20, but the death moves the quest to 90 at once, so the line can never show; gate.dead needs its own step before the death ends the quest. must_live.until (the witness may die after stage 20) was not walked. Stills 2531, 2534, 2536, 2540, 2543, 2545.",
+   "esp": "ArgoniaProvingGround-5e653c92e114.esp",
+   "esp_sha": "33d4d6bf1a79b1ea"
+  },
+  "objective.marker:activator": {
+   "hash": "0f3c7406f70730c9",
+   "station": "pg09",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
   "objective.marker:book": {
    "hash": "d026b682c2b895cc",
    "station": "pg05",
@@ -82,6 +110,13 @@
    "hash": "932b90e723644b3f",
    "station": "pg01",
    "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.character_menu": {
+   "hash": "ed03a23ddc1aa88b",
+   "station": "pg18",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 21: 'Begin station 21.' -> stage 10. 'I will give my name.' -> stage 20: the character menu opened (Race, Body, Head; name Prover). Done (R), 'Finish and name your character?' Ok, typed the name, Enter -> back in the world, stage 20, quest completed. Stills 2518, 2521, 2523, 2524, 2525, 2528.",
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
@@ -197,10 +232,38 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "result.start_quest": {
+   "hash": "ef9c0c682d133f8f",
+   "station": "pg11",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 8: 'Begin station 8.' -> 11A stage 10, 11B started at 10. 'Move the second quest on.' -> 11A stage 20 then 30 and completed; 11B moved to 20 by 11A's stage 20; 11C's stage 10 done. FAULT (builder, batched): 11B stayed at 20, never 30, so Keeper 8B offers no 'Close the second quest.' (it wants 11B at 30). Cause: 11A's stage 20 runs its own set_stage 30 before the row that moves 11B to 20; SetStage runs stage 30's rows at once, where 'if 11B has done 20' is still false. Cure: a stage's own onward set_stage runs after every other row of that stage. quest_stage > quest_stage and quest_stage > line are left unproven until the re-lay. Stills 2507, 2510, 2512, 2515, 2517.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.switch_off:activator@inside": {
+   "hash": "0f3c7406f70730c9",
+   "station": "pg09",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
   "result.switch_on:creature@outside": {
    "hash": "3d264251c7f04d36",
    "station": "pg08",
    "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.switch_on:person@inside": {
+   "hash": "0f3c7406f70730c9",
+   "station": "pg09",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "result.switch_on:person@inside + trigger.death:person@inside": {
+   "hash": "0f3c7406f70730c9",
+   "station": "pg09",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
@@ -260,10 +323,24 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "start.quest_stage": {
+   "hash": "ef9c0c682d133f8f",
+   "station": "pg11",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 8: 'Begin station 8.' -> 11A stage 10, 11B started at 10. 'Move the second quest on.' -> 11A stage 20 then 30 and completed; 11B moved to 20 by 11A's stage 20; 11C's stage 10 done. FAULT (builder, batched): 11B stayed at 20, never 30, so Keeper 8B offers no 'Close the second quest.' (it wants 11B at 30). Cause: 11A's stage 20 runs its own set_stage 30 before the row that moves 11B to 20; SetStage runs stage 30's rows at once, where 'if 11B has done 20' is still false. Cure: a stage's own onward set_stage runs after every other row of that stage. quest_stage > quest_stage and quest_stage > line are left unproven until the re-lay. Stills 2507, 2510, 2512, 2515, 2517.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
   "trigger.death:creature@outside": {
    "hash": "3d264251c7f04d36",
    "station": "pg08",
    "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.death:person@inside": {
+   "hash": "0f3c7406f70730c9",
+   "station": "pg09",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
@@ -337,6 +414,13 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "trigger.quest_stage": {
+   "hash": "ef9c0c682d133f8f",
+   "station": "pg11",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 8: 'Begin station 8.' -> 11A stage 10, 11B started at 10. 'Move the second quest on.' -> 11A stage 20 then 30 and completed; 11B moved to 20 by 11A's stage 20; 11C's stage 10 done. FAULT (builder, batched): 11B stayed at 20, never 30, so Keeper 8B offers no 'Close the second quest.' (it wants 11B at 30). Cause: 11A's stage 20 runs its own set_stage 30 before the row that moves 11B to 20; SetStage runs stage 30's rows at once, where 'if 11B has done 20' is still false. Cure: a stage's own onward set_stage runs after every other row of that stage. quest_stage > quest_stage and quest_stage > line are left unproven until the re-lay. Stills 2507, 2510, 2512, 2515, 2517.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
   "trigger.take:container@inside": {
    "hash": "d026b682c2b895cc",
    "station": "pg05",
@@ -362,6 +446,20 @@
    "hash": "d026b682c2b895cc",
    "station": "pg05",
    "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.use:activator@inside": {
+   "hash": "0f3c7406f70730c9",
+   "station": "pg09",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
+   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
+   "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.use:activator@inside > trigger.death:person@inside": {
+   "hash": "0f3c7406f70730c9",
+   "station": "pg09",
+   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
