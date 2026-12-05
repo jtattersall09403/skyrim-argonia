@@ -20,7 +20,7 @@ for a in "$@"; do case "$a" in --dry-run) dry=1 ;; *) sed -n '2,13p' "$0"; exit 
 # each step's time, as deploy.sh prints its "== N s" lines
 mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
 esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp
-seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=(out/gpu/papyrus/TIF_ARG_BoatTravel.pex out/gpu/papyrus/TIF_ARG_NoSurrender.pex)
+seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=()
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # the places plugin and every place's check current for main's place files, before anything reaches the play machine:
 # what the refresh names stale (a check of another plugin, place files changed since) is built and checked here
@@ -40,11 +40,11 @@ if [ "$(cat "$HOME/.argonia/state/places-deploy-stage.key" 2>/dev/null)" != "$st
 fi
 # and every compiled script of ours the world file's records name (ANW_*: the travel, unlock and light powers ...),
 # so the start proof's Papyrus read finds them bound before a full deploy has run
-for s in papyrus/ANW_*.psc papyrus/TIF_ARG_*.psc; do   # a script with no compiled copy, or an older one, is compiled first
+for s in papyrus/*.psc; do   # the quests plugin names the generic quest scripts and MQ101's opening too   # a script with no compiled copy, or an older one, is compiled first
   c=out/gpu/papyrus/$(basename "$s" .psc).pex; [ -f "$c" ] && [ "$c" -nt "$s" ] && continue
   echo "papyrus: $s not compiled: records_jobs.sh papyrus"; "$(dirname "$0")/records_jobs.sh" papyrus || exit 1; break
 done
-for f in out/gpu/papyrus/ANW_*.pex; do [ -f "papyrus/$(basename "$f" .pex).psc" ] && pex+=("$f"); done
+for f in out/gpu/papyrus/*.pex; do [ -f "papyrus/$(basename "$f" .pex).psc" ] && pex+=("$f"); done
 [ -f "$esp" ] || { echo "no $esp: run python -m tools.places build" >&2; exit 1; }
 # the deploy lays a copy taken now, with its build.json: a landing that rebuilds out/places meanwhile changes neither
 # what is laid nor what the record names (the record is this copy, whose readback must match)
