@@ -1,0 +1,161 @@
+{
+ "save_id": "agent-20261205T175249",
+ "place_id": "jal-veesa",
+ "name": "F025: lantern posts on the bunkhouse walk round its east side",
+ "at": "2026-12-05T17:52:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK094PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85980.0,
+     169142.0,
+     355.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85460.0,
+     169650.0,
+     355.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T17:52:49Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK101PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85980.0,
+     169142.0,
+     582.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85460.0,
+     169650.0,
+     582.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T17:52:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK1700000",
+    "base": "Journey to Baan Malur.esp:0489DF",
+    "kind": "rock",
+    "pos": [
+     -85204.0,
+     169650.0,
+     365.092
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "unit": "lantern.b",
+    "why": "a second lantern post on the bunkhouse walk round its east side (a light every 30 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T17:52:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK1710000",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "static",
+    "pos": [
+     -85204.0,
+     169650.0,
+     582.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "unit": "lantern.b",
+    "why": "a second lantern post on the bunkhouse walk round its east side (a light every 30 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T17:52:49Z"
+  }
+ ]
+}

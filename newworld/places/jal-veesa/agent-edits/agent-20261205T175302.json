@@ -1,0 +1,94 @@
+{
+ "save_id": "agent-20261205T175302",
+ "place_id": "jal-veesa",
+ "name": "F025: the second lantern post at the bunkhouse walk's north-east turn",
+ "at": "2026-12-05T17:53:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK1700000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85204.0,
+     169650.0,
+     365.092
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85560.0,
+     170200.0,
+     365.092
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T17:53:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK1710000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85204.0,
+     169650.0,
+     582.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -85560.0,
+     170200.0,
+     582.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T17:53:02Z"
+  }
+ ]
+}
