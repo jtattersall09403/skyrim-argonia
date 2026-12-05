@@ -1,0 +1,215 @@
+{
+ "save_id": "agent-20261205T164950",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the fire pot by the longhouse door, its fire and light, a pace north-west off the threshold (its kindling reached the door's corner)",
+ "at": "2026-12-05T16:49:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0280000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42300.82,
+     127828.96,
+     721.05
+    ],
+    "rot": [
+     0,
+     0,
+     7.35398
+    ],
+    "scale": 0.51,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42324.82,
+     127884.96,
+     721.05
+    ],
+    "rot": [
+     0,
+     0,
+     7.35398
+    ],
+    "scale": 0.51,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T16:49:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0290000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42301.34,
+     127831.41,
+     783.26
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42325.34,
+     127887.41,
+     783.26
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T16:49:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0270000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42299.51,
+     127829.65,
+     675.03
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42299.51,
+     127829.65,
+     667.013
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T16:49:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0270000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42299.51,
+     127829.65,
+     667.013
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42323.51,
+     127885.65,
+     667.013
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T16:49:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK0270000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42323.51,
+     127885.65,
+     667.013
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -42323.51,
+     127885.65,
+     667.013
+    ],
+    "rot": [
+     0,
+     0,
+     1.8708
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-05T16:49:50Z"
+  }
+ ]
+}
