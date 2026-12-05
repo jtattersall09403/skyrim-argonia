@@ -1,7 +1,19 @@
-talk.greet-stranger	I do not know you, stranger. I am Dee-kai, a warden here at Reed-Sill Weir. Speak, and I will listen.
-talk.greet-friend	We are glad to see you, friend. You are welcome at our weir.
-talk.self	I am Dee-kai, a weir-warden. I keep the woven weir here on my family's turn, and I gut the catch at the landing.
-talk.place	This is Reed-Sill Weir. A Hist-shoot post stands at the landing, and we wardens give it the first catch. The Hist are the sacred trees of our people. For danger, and for anyone who needs help, go to Zee-nassa. She leads our turn here.
-talk.work	I gut the eels and gar at the landing. I throw the offal into the water below the weir. Young crocodiles wait there for it.
-talk.directions	Zee-nassa and Nur-daro work by the landing, as I do. Mirasel lies a long walk east-south-east of the weir, and Gemin a long walk north.
-talk.news	Our traps are being robbed at night. I say that the thief is a stranger from downstream. Nur-daro will never catch him by counting the traps.
+talk.greet-stranger	Another stranger at our weir. Keep your hands off the traps.
+talk.greet-stranger	I have eels to gut. Say what you want, and quickly.
+talk.greet-stranger	You do not come from downstream, I hope.
+talk.greet-friend	Good. You are back, and you are no trap-robber.
+talk.greet-friend	Sit by the fire, if you like. I will finish this eel first.
+talk.greet-friend	Zee-nassa will be glad you came. So am I.
+talk.self	I am Dee-kai, a warden of this weir. I gut the catch at the landing, and that is my share of the work on our turn.
+talk.self	Zee-nassa leads our turn at the weir. If you want to know who we are and why we came, she can tell you better than I can.
+talk.place	This is Reed-Sill Weir. Our tents stand on cypress platforms over the mud bank, and the woven weir runs across the creek with a log walk along its top.
+talk.place	The post at the landing is a shoot of the Hist, the sacred trees of our people. We wardens give it the first catch.
+talk.place	Someone robs our traps at night, and we want the thief found. Nur-daro will tell you how the traps and the market stand.
+talk.place	The grey moss hanging on the weir fences is Sithis' beard. The tree-minders have a use for it. It hangs over the shallows where the crocodile lies.
+talk.work	The eels and gar come off the traps to the landing. I open and clean every one of them before it can spoil.
+talk.work	The offal goes into the water below the weir. Two young crocodiles wait under the log walk for it.
+talk.work	Zee-nassa can tell you what else bites along this bank. I only know the two that I feed.
+talk.directions	Come in by the lane from the north road and walk south-west to the cooking fire. Zee-nassa keeps her watch by that fire through the day.
+talk.directions	To leave, go back to the cooking fire and take the same lane out to the north road.
+talk.news	The thief is a stranger from downstream. No warden would rob the traps on his own weir.
+talk.news	Nur-daro counts the traps on the landing at dusk, and then he says that I miscount. His counting will never catch a thief.
