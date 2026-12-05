@@ -230,9 +230,10 @@ placements:
   base:
     kind: template_person
     id: 'Skyrim.esm:0C3C9F'
-    about: EncBandit01MagicArgonianM, the weakest Argonian bandit, in its own kit
+    about: EncBandit01MagicArgonianM, the weakest Argonian bandit, in its own kit, with a Saxhleel axe
   name: Unbound Sap-Taker
   level: 4
+  weapons: '020827:ArgoniaNewWorld.esm'
   hostile: true
   anchor:
     place: outpost-m6-m66
@@ -245,9 +246,10 @@ placements:
   base:
     kind: template_person
     id: 'Skyrim.esm:0C3C9F'
-    about: EncBandit01MagicArgonianM, the weakest Argonian bandit, in its own kit
+    about: EncBandit01MagicArgonianM, the weakest Argonian bandit, in its own kit, with a Saxhleel bow and iron arrows
   name: Unbound Sap-Taker
   level: 4
+  weapons: '0205A0:ArgoniaNewWorld.esm, 01397D:Skyrim.esm'
   hostile: true
   anchor:
     place: outpost-m6-m66

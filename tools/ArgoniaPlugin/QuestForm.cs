@@ -1351,11 +1351,22 @@ static class QuestForm
         n.Configuration.Flags = NpcConfiguration.Flag.AutoCalcStats | (t.Configuration.Flags & NpcConfiguration.Flag.Female);
         // the person's own kit, as Skyrim dresses any NPC: an outfit the load order holds, worn in place of the
         // template's, and the weapons it carries then (the template's inventory, outfit with it, is no longer taken)
+        var arms = A(r.Json, "weapons").Select(w => Arm(c, w.GetString()!)).ToList();
         if (So(r.Json, "outfit") is { } outfit)
         {
             n.DefaultOutfit.SetTo(Exists<IOutfitGetter>(c, outfit, "outfit"));
             n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Inventory;
-            n.Items = [.. A(r.Json, "weapons").Select(w => new ContainerEntry { Item = new ContainerItem { Item = new FormLink<IItemGetter>(Exists<IWeaponGetter>(c, w.GetString()!, "weapon")), Count = 1 } })];
+            n.Items = [.. arms];
+        }
+        else if (arms.Count > 0)
+        {
+            // weapons alone: the template's own kit kept (its outfit and inventory, copied from where its chain takes
+            // them) and the named weapons carried beside it
+            var (o, items) = TemplateKit(x => c.Npcs.TryGetValue(x, out var w) ? w.rec : null, t)
+                ?? throw c.No("person", $"{r.Id}: its template's inventory comes from a levelled list, so weapons cannot be added to it");
+            if (o is { } of) n.DefaultOutfit.SetTo(of);
+            n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Inventory;
+            n.Items = [.. items.Select(e => new ContainerEntry { Item = new ContainerItem { Item = new FormLink<IItemGetter>(e.item), Count = e.count } }), .. arms];
         }
         if (r.Hostile)
             n.AIData = new AIData { Aggression = Aggression.VeryAggressive, Confidence = Confidence.Brave, Responsibility = Responsibility.NoCrime, Assistance = Assistance.HelpsAllies };
@@ -1379,6 +1390,31 @@ static class QuestForm
     }
 
     /// The factions a template's people carry: its own, or its template's where it takes them from it.
+    // A weapon a person carries, or the arrows a bow of theirs shoots (a quiver's worth)
+    static ContainerEntry Arm(Ctx c, string key)
+    {
+        FormKey k;
+        try { k = FormKey.Factory(key); } catch (Exception) { throw c.No("form-key", $"weapon {key} is no form key"); }
+        var ammo = c.Mods.Any(m => m.EnumerateMajorRecords<IAmmunitionGetter>().Any(x => x.FormKey == k));
+        if (!ammo) Exists<IWeaponGetter>(c, key, "weapon");
+        return new ContainerEntry { Item = new ContainerItem { Item = new FormLink<IItemGetter>(k), Count = ammo ? 24 : 1 } };
+    }
+
+    // The kit a template gives: its default outfit and inventory, from the first base up its chain that does not take
+    // its inventory from its own template; null where that chain reaches a levelled list
+    public static (FormKey? outfit, List<(FormKey item, int count)> items)? TemplateKit(Func<FormKey, INpcGetter?> npc, INpcGetter t)
+    {
+        for (var i = 0; i < 16; i++)
+        {
+            if (!t.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Inventory) || t.Template.IsNull)
+                return (t.DefaultOutfit.IsNull ? null : t.DefaultOutfit.FormKey,
+                        [.. (t.Items ?? []).Select(x => (x.Item.Item.FormKey, x.Item.Count))]);
+            if (npc(t.Template.FormKey) is not { } up) return null;
+            t = up;
+        }
+        return null;
+    }
+
     public static List<(FormKey faction, sbyte rank)> TemplateFactions(Func<FormKey, INpcGetter?> npc, INpcGetter t)
     {
         for (var i = 0; i < 16 && t.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Factions) && !t.Template.IsNull && npc(t.Template.FormKey) is { } up; i++) t = up;

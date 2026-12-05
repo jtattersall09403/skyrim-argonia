@@ -50,7 +50,7 @@ a shape no walk has proven is named with the station to walk, and once the prove
   race, sex and kit fit), held at the form's fixed `level` and given the form's name; it takes no packages from its
   template; a template described in words is refused by the dry seed. Where the template's kit is wrong for the person,
   the placement names its own `outfit` (an outfit the load order holds; a place's people wear `<place>:otft:stock:<person
-  id>`, so a hired blade of Helstrom can wear what Helstrom's people wear) and `weapons`, set on the built NPC and read back. A key is written `ID:Plugin` or `Plugin:ID`; the compiler reads both. The quest that opens the game names its
+  id>`, so a hired blade of Helstrom can wear what Helstrom's people wear) and `weapons`, set on the built NPC and read back. Where only the hands are wrong, `weapons` alone keeps the template's outfit and inventory and adds the named weapons (and a bow's arrows, named as ammunition) beside them. A key is written `ID:Plugin` or `Plugin:ID`; the compiler reads both. The quest that opens the game names its
   start ref as `opening`. A cast person stands where the built places plugin holds them, indoors or out.
 - **The places' scenes are built apart**: `bash tools/ArgoniaPlugin/plugin.sh scenes` seeds every place's town and
   arrival scenes into `out/ArgoniaScenes.esp` over the new world's load order (their speakers are

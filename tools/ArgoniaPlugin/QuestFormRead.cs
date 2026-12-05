@@ -212,10 +212,20 @@ static class QuestFormRead
                         throw No($"{a.Name} has a package other than {QuestForm.StayPackage}: it would leave the place it stands in");
                     bas = new JsonObject { ["kind"] = "template_person", ["id"] = b.Template.FormKey.ToString() };
                     // its own kit: an outfit of its own in place of the template's inventory, and the weapons it carries
-                    if (!b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Inventory) && !b.DefaultOutfit.IsNull)
+                    if (!b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Inventory))
                     {
-                        j["outfit"] = b.DefaultOutfit.FormKey.ToString();
-                        j["weapons"] = new JsonArray([.. (b.Items ?? []).Select(x => (JsonNode)x.Item.Item.FormKey.ToString()!)]);
+                        // the template's kit copied whole (weapons alone) reads back as the weapons past it
+                        var kit = c.Recs.GetValueOrDefault(b.Template.FormKey) is INpcGetter tn0
+                            ? QuestForm.TemplateKit(x => c.Recs.GetValueOrDefault(x) as INpcGetter, tn0) : null;
+                        var own = (b.Items ?? []).Select(x => x.Item.Item.FormKey).ToList();
+                        if (kit is { } k0 && (b.DefaultOutfit.IsNull ? k0.outfit == null : k0.outfit == b.DefaultOutfit.FormKey)
+                            && k0.items.Count <= own.Count && k0.items.Select(x => x.item).SequenceEqual(own.Take(k0.items.Count)))
+                            j["weapons"] = new JsonArray([.. own.Skip(k0.items.Count).Select(x => (JsonNode)x.ToString())]);
+                        else if (!b.DefaultOutfit.IsNull)
+                        {
+                            j["outfit"] = b.DefaultOutfit.FormKey.ToString();
+                            j["weapons"] = new JsonArray([.. own.Select(x => (JsonNode)x.ToString())]);
+                        }
                     }
                     var hostile = !b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData) && b.AIData.Aggression >= Aggression.Aggressive;
                     if (hostile) j["hostile"] = true;

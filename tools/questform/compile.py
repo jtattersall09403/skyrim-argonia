@@ -925,9 +925,9 @@ class Compiler:
                 o["level"] = r["level"]
             if r.get("outfit"):
                 o["outfit"] = place_key(r["outfit"]) or form_key_of(r["outfit"])
+            if r.get("outfit") or r.get("weapons"):
+                # with an outfit, the person's own kit; alone, carried beside the template's kit
                 o["weapons"] = [place_key(w.strip()) or form_key_of(w.strip()) for w in (r.get("weapons") or "").split(",") if w.strip()]
-            elif r.get("weapons"):
-                self.refuse("placement", where, f"{ref}: weapons go with an outfit (a person's own kit replaces its template's)")
             at = self._at(r)
             if at:
                 o["at"] = at

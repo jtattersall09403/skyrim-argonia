@@ -108,3 +108,12 @@ def test_the_boundary_the_last_failing_stage_cannot_also_move(world):
         _moves_at(50)(stages)
     c = _mn03(world, edit_after)
     assert not [r for r in c.refused if r[0] == "death both ways"] and max(c.must_live_at[HEEM]) == 40
+
+
+# -- a person's weapons stand alone: the template's kit kept, the weapons carried beside it ---------------------------
+def test_weapons_without_an_outfit_keep_the_templates_kit(world):
+    form, refused = qc.compile_quest(world, "quest.main.mn03")
+    assert refused == []
+    axe = ref(form, "npc.mn03.sap-taker-1")
+    assert axe["weapons"] == ["020827:ArgoniaNewWorld.esm"] and "outfit" not in axe
+    assert "weapons" not in ref(form, "npc.mn03.sap-taker-3")
