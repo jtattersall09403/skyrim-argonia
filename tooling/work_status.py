@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Mark a step of the work pile done (or open again) in docs/work-status.jsonl, which the time-left dashboard reads.
 
+    python3 tooling/work_status.py start <item> --evidence "<the lane or job>"   when the step begins (its real
+                                                    duration, start to done, then times its kind)
     python3 tooling/work_status.py done <item> --evidence "<what shows it: a commit, a job, a walk sheet>"
     python3 tooling/work_status.py open <item> --evidence "<why it is open again>"
     python3 tooling/work_status.py list [category]      each item of the pile with its state
@@ -34,7 +36,7 @@ def mark(item: str, state: str, evidence: str, repo: Path = P.ROOT, at: str | No
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("done", "open", "list"))
+    ap.add_argument("verb", choices=("start", "done", "open", "list"))
     ap.add_argument("item", nargs="?")
     ap.add_argument("--evidence", default="")
     a = ap.parse_args(argv)

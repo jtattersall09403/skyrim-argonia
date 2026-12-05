@@ -148,8 +148,12 @@ the ledgers do not list (each main quest's steps, the block proof's stations, ea
 groups expanded item by item. A new category is a new row there. An owner item the pile breaks down is counted by
 its breakdown, not again on its own. A pile item is done when `docs/work-status.jsonl` holds a done row for it
 (`tooling/work_status.py`, written by the quest and talk skills as each step finishes), when its station is recorded
-in `proven.json`, or when its named path is first committed. Its hours come from the median measured run of its
-`like` job kind; with none it is "not yet estimated", shown and counted apart with no hours. The curve and each
+in `proven.json`, or when its named path is first committed. Its hours come from its `like` kind, measured as the pile's
+`kinds` say: the kind's own finished items (work-status `start` to `done`) first, then job records, finished agent
+runs by type and description (their transcripts' first and last timestamps), place time-log passes, and walks read
+from the stills; the median of all, times the item's scale (a place's people written in batches of at most 20
+writers). Under three samples it is marked thin (n=...). A kind with no like work is "not yet estimated", listed by
+name and counted apart with no hours. The page shows each kind's sample: n, median and where from. The curve and each
 history row keep totals by category (`by`, `by_cat`); rows made before them count only under "all". The page's
 filter (`#cat=<id>`) redraws the burn-up, the tiles and the tables for one category, its finish stretched by the
 same slip as the whole.

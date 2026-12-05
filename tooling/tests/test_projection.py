@@ -230,12 +230,33 @@ def test_curve_keeps_totals_by_category_that_sum_to_all():
         assert c[k] == sum(b[k] for b in c["by"].values())
 
 
-def test_unmeasured_like_work_is_not_estimated_and_measured_work_shows_its_arithmetic():
-    h, how = P.like_hours([], "deploy", NOW)
-    assert h is None and how.startswith("not yet estimated")
+def test_like_work_is_measured_from_jobs_agents_timelogs_and_finished_items():
+    pile = {"kinds": {"dep": {"measure": [{"jobs": "deploy"}]},
+                      "talk": {"measure": [{"agents": "dialogue-writer", "says": "writers"}]},
+                      "proof": {"measure": [{"timelog": "block proof"}]},
+                      "none": {"measure": [{"jobs": "quest"}]}}}
     jobs = [{"kind": "deploy", "end": NOW - 1, "start": NOW - 3601, "secs": 3600.0, "rc": 0, "stem": "d"}]
-    h, how = P.like_hours(jobs, "deploy", NOW)
-    assert h == 1.0 and "3600 s" in how
+    agents = [{"type": "dialogue-writer", "desc": "x", "start": NOW - 600 * k, "end": NOW - 1} for k in (1, 2, 3)]
+    passes = [{"what": "block proof of the stations", "start": NOW - 900, "end": NOW - 100}]
+    s = P.like_samples(pile, NOW, jobs, agents, passes, [], {"proof": [300.0, 500.0]})
+    assert s["dep"]["n"] == 1 and s["dep"]["thin"] and s["dep"]["median_s"] == 3600
+    assert s["talk"]["n"] == 3 and not s["talk"]["thin"]
+    assert s["proof"]["n"] == 3 and s["proof"]["median_s"] == 500 and "finished items" in s["proof"]["from"][0]
+    assert s["none"]["median_s"] is None
+    h, how = P.like_hours(s, {"like": "dep"})
+    assert h == 1.0 and how.startswith("thin (n=1)") and "3600 s" in how
+    h, how = P.like_hours(s, {"like": "talk", "scale": "batches20", "count": 105})
+    assert abs(h - 6 * s["talk"]["median_s"] / 3600) < 1e-9 and "6 batches" in how
+    assert P.like_hours(s, {"like": "none"})[0] is None
+
+
+def test_finished_items_give_their_real_durations(tmp_path):
+    pile = _pile(tmp_path, [{"category": "quest", "each": ["MN01"],
+                             "steps": [{"id": "quest:{x}:fit", "what": "f", "like": "record_fit"}]}])
+    (tmp_path / "docs" / "work-status.jsonl").write_text("".join(json.dumps(r) + "\n" for r in [
+        {"item": "quest:MN01:fit", "state": "start", "at": "2026-12-05T10:00:00Z"},
+        {"item": "quest:MN01:fit", "state": "done", "at": "2026-12-05T12:30:00Z"}]))
+    assert P.status_durations(tmp_path, pile) == {"record_fit": [9000.0]}
 
 
 def test_categories_for_the_filter_come_from_the_data():

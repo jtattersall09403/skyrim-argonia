@@ -180,8 +180,8 @@ changes no skill. Every skill stays a clean recipe: the rule is stated, never th
 
 ## Recording progress
 
-Each step of a main quest, as it finishes, is marked done in the work pile the time-left dashboard reads:
-`python3 tooling/work_status.py done <item> --evidence "<commit, job or walk sheet>"`, committed with the step's own
+Each step of a main quest is marked in the work pile the time-left dashboard reads, `start` as it begins and `done`
+as it finishes, so its real duration times the next like step: `python3 tooling/work_status.py done <item> --evidence "<commit, job or walk sheet>"`, committed with the step's own
 change. The items are `quest:<MN0N>:<step>`, the steps in order `fit` (the record fitted to the built places),
 `dialogue` (written by dialogue-write), `intents` (lines checked against their intents), `built` (quest-build's
 read-back at zero), `deployed`, `walked` (an agent's hand walk in the deployed game, judged by eye with captures on a

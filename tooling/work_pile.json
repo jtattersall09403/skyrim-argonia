@@ -1,5 +1,5 @@
 {
- "_about": "The work pile's categories and the items the logs do not list. Read by tooling/projection.py. A new category is a new row of categories and a category value on items; no code changes. Done-ness: every item is done when docs/work-status.jsonl holds a done row for its id (tooling/work_status.py); an item's 'done' names an extra signal read from data the lanes already write. 'like' names the measured work its hours come from (a job kind of the job records); an item without one is counted as not yet estimated.",
+ "_about": "The work pile's categories and the items the logs do not list. Read by tooling/projection.py. A new category is a new row of categories and a category value on items; no code changes. Done-ness: every item is done when docs/work-status.jsonl holds a done row for its id (tooling/work_status.py); an item's 'done' names an extra signal read from data the lanes already write. 'like' names the measured work its hours come from (a job kind of the job records); an item without one is counted as not yet estimated. Each kind of 'kinds' says how its like work is measured: job records (jobs), finished agent runs by type and description (agents), place time-log passes (timelog), walks read from the stills (walks); finished pile items (work-status start and done rows) count first. A kind with under three samples is shown as thin.",
  "categories": [
   {
    "id": "place",
@@ -95,19 +95,23 @@
    "steps": [
     {
      "id": "quest:{x}:fit",
-     "what": "{x}: the record fitted to the built places"
+     "what": "{x}: the record fitted to the built places",
+     "like": "record_fit"
     },
     {
      "id": "quest:{x}:dialogue",
-     "what": "{x}: dialogue written by the dialogue skills"
+     "what": "{x}: dialogue written by the dialogue skills",
+     "like": "quest_dialogue"
     },
     {
      "id": "quest:{x}:intents",
-     "what": "{x}: lines checked against their intents"
+     "what": "{x}: lines checked against their intents",
+     "like": "intents"
     },
     {
      "id": "quest:{x}:built",
-     "what": "{x}: built into the plugin"
+     "what": "{x}: built into the plugin",
+     "like": "quest_build"
     },
     {
      "id": "quest:{x}:deployed",
@@ -116,7 +120,8 @@
     },
     {
      "id": "quest:{x}:walked",
-     "what": "{x}: walked in the game by an agent, by hand"
+     "what": "{x}: walked in the game by an agent, by hand",
+     "like": "hand_walk"
     },
     {
      "id": "quest:{x}:confirmed",
@@ -132,7 +137,8 @@
    "steps": [
     {
      "id": "quest:plumbing",
-     "what": "The first new-world quest build's plumbing (MN01's lane)"
+     "what": "The first new-world quest build's plumbing (MN01's lane)",
+     "like": "plumbing"
     }
    ]
   },
@@ -154,7 +160,8 @@
      "what": "Block proof, station {x} (used by MN01 to MN05)",
      "done": {
       "station": "{x}"
-     }
+     },
+     "like": "station"
     }
    ]
   },
@@ -177,7 +184,8 @@
      "what": "Block proof, station {x} (second wave)",
      "done": {
       "station": "{x}"
-     }
+     },
+     "like": "station"
     }
    ]
   },
@@ -209,7 +217,8 @@
      "what": "Block proof, station {x} (the remaining stations)",
      "done": {
       "station": "{x}"
-     }
+     },
+     "like": "station"
     }
    ]
   },
@@ -229,19 +238,25 @@
      "what": "{label}: its people's dialogue sheets written",
      "done": {
       "files": "newworld/story/talk/{x}"
-     }
+     },
+     "like": "talk_batch",
+     "scale": "batches20"
     },
     {
      "id": "talk:{x}:rewrite",
-     "what": "{label}: its people's dialogue rewritten"
+     "what": "{label}: its people's dialogue rewritten",
+     "like": "talk_batch",
+     "scale": "batches20"
     },
     {
      "id": "talk:{x}:built",
-     "what": "{label}: its people's dialogue built into the plugin"
+     "what": "{label}: its people's dialogue built into the plugin",
+     "like": "talk_build"
     },
     {
      "id": "talk:{x}:seen",
-     "what": "{label}: its people's dialogue seen in the game"
+     "what": "{label}: its people's dialogue seen in the game",
+     "like": "hand_walk"
     }
    ],
    "labels": {
@@ -251,7 +266,117 @@
     "outpost-m13-m65": "Outpost M13 M65 (4 people)",
     "outpost-m6-m66": "Outpost M6 M66 (3 people)",
     "tribal-camp-m2-m68": "Tribal camp M2 M68 (4 people)"
+   },
+   "counts": {
+    "helstrom": 105,
+    "jal-veesa": 13,
+    "outpost-m11-m63": 3,
+    "outpost-m13-m65": 4,
+    "outpost-m6-m66": 3,
+    "tribal-camp-m2-m68": 4
    }
   }
- ]
+ ],
+ "kinds": {
+  "record_fit": {
+   "label": "Fitting a quest record to the built world",
+   "measure": [
+    {
+     "agents": "deliver",
+     "desc": "fix quest records|move main-quest meetings|xanmeer hearing scene|opening into the game",
+     "says": "agent runs that fitted quest records"
+    }
+   ]
+  },
+  "quest_dialogue": {
+   "label": "A quest's dialogue, one batch of writers",
+   "measure": [
+    {
+     "agents": "dialogue-writer",
+     "says": "dialogue-writer runs"
+    }
+   ]
+  },
+  "intents": {
+   "label": "Checking lines against their intents (a fresh reader's review)",
+   "measure": [
+    {
+     "agents": "quest-reviewer",
+     "says": "quest-reviewer runs"
+    }
+   ]
+  },
+  "quest_build": {
+   "label": "Building quests into the plugin",
+   "measure": [
+    {
+     "jobs": "quest",
+     "says": "quest and station builds to green, red tries counted"
+    },
+    {
+     "jobs": "scenes",
+     "says": "scenes builds to green by the same builder (plugin.sh)"
+    }
+   ]
+  },
+  "deploy": {
+   "label": "A deploy to the play machine",
+   "measure": [
+    {
+     "jobs": "deploy",
+     "says": "deploys to green, red tries counted"
+    }
+   ]
+  },
+  "hand_walk": {
+   "label": "An agent's hand walk in the game",
+   "measure": [
+    {
+     "walks": true,
+     "says": "walks read from the in-game stills"
+    },
+    {
+     "timelog": "hand walk",
+     "says": "hand walks in the places' time logs"
+    }
+   ]
+  },
+  "plumbing": {
+   "label": "Quest-build plumbing",
+   "measure": [
+    {
+     "agents": "deliver",
+     "desc": "quest blocks|owed quest block|opening into the game",
+     "says": "agent runs that built quest machinery"
+    }
+   ]
+  },
+  "station": {
+   "label": "Proving one station of the block proof",
+   "measure": [
+    {
+     "timelog": "block proof",
+     "says": "block-proof passes in the proving ground's time log"
+    }
+   ]
+  },
+  "talk_batch": {
+   "label": "A place's people's lines, one batch of up to 20 writers",
+   "measure": [
+    {
+     "agents": "dialogue-writer",
+     "says": "dialogue-writer runs"
+    }
+   ]
+  },
+  "talk_build": {
+   "label": "Building a place's talk into the plugin",
+   "measure": [
+    {
+     "jobs": "scenes",
+     "says": "scenes builds to green"
+    }
+   ]
+  }
+ }
 }

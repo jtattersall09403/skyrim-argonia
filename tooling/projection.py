@@ -207,7 +207,7 @@ def load_items(repo: Path) -> list[dict]:
 
 JOB_KINDS = [
     ("landing", r"tooling/land\.sh"), ("bench", r"bench_deploy\.sh"), ("rebuild", r"tools/newworld/rebuild\.sh"),
-    ("lod", r"gpu-box/lod\.sh"), ("skse", r"skse_build"), ("quest", r"quest_build|tools\.questbuild|questform build"),
+    ("lod", r"gpu-box/lod\.sh"), ("skse", r"skse_build"), ("quest", r"quest_build|tools\.questbuild|questform build|plugin\.sh (quests|pg-test)"), ("scenes", r"plugin\.sh scenes"),
     ("deploy", r"places_deploy\.sh|gpu-box/deploy\.sh|tooling/deploy\.sh"), ("gate", r"make (-C \S+ )?check"),
 ]
 
@@ -316,7 +316,8 @@ def load_pile(repo: Path = ROOT) -> dict:
             sub = lambda s: s.replace("{x}", x).replace("{label}", g.get("labels", {}).get(x, x))
             for s in g["steps"]:
                 items.append({"id": sub(s["id"]), "what": sub(s["what"]), "category": s.get("category", g["category"]),
-                              "like": s.get("like"),
+                              "like": s.get("like"), "scale": s.get("scale"),
+                              "count": g.get("counts", {}).get(x),
                               "done_by": {k: sub(v) for k, v in (s.get("done") or {}).items()}})
     d["items"] = items
     return d
@@ -380,13 +381,127 @@ def pile_items(repo: Path, pile: dict, now: float) -> list[dict]:
     return [{**it, "added": added, "done": done.get(it["id"])} for it in pile["items"]]
 
 
-def like_hours(jobs: list[dict], kind: str | None, t: float) -> tuple[float | None, str]:
-    """Hours of one item from measured like work: the median of the job kind's runs to green, red tries counted."""
-    seq = sequences(jobs, kind, t) if kind else []
-    if not seq:
+AGENT_LOGS = Path(os.environ.get("ARGONIA_AGENT_LOGS",
+                                  Path.home() / ".claude" / "projects" / "-home-ubuntu-skyrim-argonia"))
+
+
+def _span(f: Path) -> tuple[float, float] | None:
+    """First and last timestamp of an agent's transcript, read from its head and its tail only."""
+    def stamp(line):
+        try:
+            v = json.loads(line).get("timestamp")
+        except ValueError:
+            return None
+        return ts(v) if v else None
+    try:
+        with f.open("rb") as h:
+            first = next((x for x in (stamp(l) for l in h.read(65536).splitlines()) if x), None)
+            h.seek(max(0, f.stat().st_size - 262144))
+            last = next((x for x in (stamp(l) for l in reversed(h.read().splitlines())) if x), None)
+    except OSError:
+        return None
+    return (first, last) if first and last else None
+
+
+def load_agents(d: Path = None) -> list[dict]:
+    """Each finished agent run of this project: its type, description, start and end (its transcript's first and last
+    timestamps). A run whose transcript changed in the last ten minutes may still be running and is left out."""
+    d = d or AGENT_LOGS
+    out, fresh = [], dt.datetime.now(dt.timezone.utc).timestamp() - 600
+    for m in glob.glob(str(d / "*" / "subagents" / "**" / "*.meta.json"), recursive=True):
+        j = Path(m[:-len(".meta.json")] + ".jsonl")
+        try:
+            meta = json.loads(Path(m).read_text())
+            if j.stat().st_mtime > fresh:
+                continue
+        except (OSError, ValueError):
+            continue
+        sp = _span(j)
+        if sp:
+            out.append({"type": meta.get("agentType"), "desc": meta.get("description", ""), "start": sp[0],
+                        "end": sp[1]})
+    return out
+
+
+def timelog_passes(places: Path) -> list[dict]:
+    """Every closed pass of the places' time logs: its words, start and end."""
+    out = []
+    for f in sorted(places.glob("*/timelog.jsonl")):
+        open_ = {}
+        for line in f.read_text().splitlines():
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            if e.get("t") != "pass":
+                continue
+            if e.get("edge") == "start":
+                open_[e.get("id")] = e
+            elif e.get("pass") in open_:
+                s0 = open_.pop(e["pass"])
+                out.append({"what": s0.get("what", ""), "start": s0["at"], "end": e["at"], "place": f.parent.name})
+    return out
+
+
+def status_durations(repo: Path, pile: dict) -> dict[str, list[float]]:
+    """Real durations of finished pile items, from a start row and the done row after it, by the item's like kind."""
+    kind = {i["id"]: i["like"] for i in pile["items"]}
+    f, started, out = repo / "docs" / "work-status.jsonl", {}, {}
+    if f.exists():
+        for l in f.read_text().splitlines():
+            r = json.loads(l) if l.strip() else {}
+            if r.get("state") == "start":
+                started[r["item"]] = ts(r["at"])
+            elif r.get("state") == "done" and r.get("item") in started and kind.get(r["item"]):
+                out.setdefault(kind[r["item"]], []).append(ts(r["at"]) - started.pop(r["item"]))
+    return out
+
+
+def like_samples(pile: dict, t: float, jobs, agents, passes, stills, done_secs) -> dict[str, dict]:
+    """Each like kind of tooling/work_pile.json measured from what the logs hold: its samples (seconds), their median
+    and where they come from. A kind's finished pile items (work-status start and done) count first."""
+    out = {}
+    for name, k in pile.get("kinds", {}).items():
+        xs, src = list(done_secs.get(name, [])), []
+        if xs:
+            src.append(f"{len(xs)} finished items of the pile")
+        for m in k.get("measure", []):
+            got = []
+            if "jobs" in m:
+                got = sequences(jobs, m["jobs"], t)
+            elif "agents" in m:
+                rx = re.compile(m.get("desc", ""), re.I)
+                got = [a["end"] - a["start"] for a in agents if a["end"] <= t and
+                       (not m["agents"] or a["type"] == m["agents"]) and rx.search(a["desc"])]
+            elif "timelog" in m:
+                rx = re.compile(m["timelog"], re.I)
+                got = [p["end"] - p["start"] for p in passes if p["end"] <= t and rx.search(p["what"])]
+            elif "walks" in m:
+                got = [w["end"] - w["start"] for w in walks([s for s in stills if s <= t])]
+            got = [g for g in got if g > 0]
+            if got:
+                xs += got
+                src.append(f"{len(got)} {m.get('says', 'runs')}")
+        if xs:
+            v = med(xs)
+            out[name] = {"n": len(xs), "median_s": round(v), "from": src, "thin": len(xs) < 3,
+                         "label": k.get("label", name)}
+        else:
+            out[name] = {"n": 0, "median_s": None, "from": [], "thin": True, "label": k.get("label", name)}
+    return out
+
+
+def like_hours(samples: dict, item: dict) -> tuple[float | None, str]:
+    """Hours of one item: its like kind's median, times its scale (batches of at most 20 writers for a place's
+    people)."""
+    k = samples.get(item.get("like") or "")
+    if not k or k["median_s"] is None:
         return None, "not yet estimated: no like work measured"
-    m = med(seq)
-    return m / 3600, f"median of {len(seq)} measured {kind} runs to green = {m:.0f} s = {m / 3600:.2f} h"
+    mult = math.ceil(item["count"] / 20) if item.get("scale") == "batches20" and item.get("count") else 1
+    h = k["median_s"] / 3600 * mult
+    thin = f"thin (n={k['n']}) " if k["thin"] else ""
+    return h, (f"{thin}median of {k['n']} measured ({'; '.join(k['from'])}) = {k['median_s']} s"
+               + (f" x {mult} batches of writers" if mult > 1 else "") + f" = {h:.2f} h")
 
 
 # ---- (b) the bottom-up estimate ----------------------------------------------------------------------------------
@@ -427,7 +542,7 @@ def lanes(chains: list[float], n: int = 2) -> float:
     return max(ls)
 
 
-def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles=None) -> dict | None:
+def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles=None, like=None) -> dict | None:
     places: dict[str, dict] = {}
     reopen = seen = 0
     for r in faults:
@@ -507,20 +622,22 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles
             c = cat(i.get("category", "tools"))
             c["open"] += 1
             c["hours"] += 1 / rate if rate > 0 else 0.0
-    pile_h, unest = 0.0, []
+    samples = like_samples(like["pile"], t, jobs, like["agents"], like["passes"], stills, like["done"]) \
+        if like else {}
+    pile_h, unest, item_h = 0.0, [], {}
     for i in pile_its:
         if i["added"] > t or (i["done"] is not None and i["done"] <= t):
             continue
         c = cat(i["category"])
         c["open"] += 1
-        h, how = like_hours(jobs, i["like"], t)
+        h, how = like_hours(samples, i)
         if h is None:
             c["unestimated"] += 1
             unest.append(i["id"])
         else:
             c["hours"] += h
             pile_h += h
-            c["how"].append(f"{i['id']}: {how}")
+        item_h[i["id"]] = [round(h, 2) if h is not None else None, how]
 
     tail, measured = {}, {}
     for kind in ("rebuild", "lod", "gate", "deploy", "skse", "quest"):
@@ -559,7 +676,7 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles
                    "landing_s": round(land), "bench_s": round(bench), "per_still_s": round(per_still, 1),
                    "walk_stills": walk_n, "items_per_hour": round(rate, 3),
                    "tail_s": {k: round(v) for k, v in tail.items()}, "tail_measured": measured},
-        "by_cat": by_cat, "unestimated": unest,
+        "by_cat": by_cat, "unestimated": unest, "samples": samples, "item_hours": item_h,
         "parts": {"place loop": round(loop_c, 2), "items": round(items_h, 2), "pile": round(pile_h, 2),
                   "tail": round(tail_h, 2),
                   "chains": dict(dominant)},
@@ -747,7 +864,9 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
     broken = set(pile.get("owner_items", {}).get("broken_down", {}))
     items = [{**i, "category": item_category(pile, i["k"])} for i in items if str(i["k"]) not in broken]
     pits = pile_items(repo, pile, now)
-    cur = bottom_up(now, faults, worklog, items, jobs, stills, pits, roles)
+    like = {"pile": pile, "agents": load_agents(), "passes": timelog_passes(places),
+            "done": status_durations(repo, pile)}
+    cur = bottom_up(now, faults, worklog, items, jobs, stills, pits, roles, like)
     if cur is None:
         raise SystemExit("projection: no fault has been cured yet, so no cost per fault is measured")
     hist = [h for h in read_history(repo / "docs" / "projection-history.jsonl") if ts(h["at"]) < now - 60]
@@ -766,7 +885,7 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         if inslot:
             fit.append(min(inslot, key=lambda m: (rank.get(m["kind"], 2), abs(m["at"] - t))))
         else:
-            b = bottom_up(t, faults, worklog, items, jobs, stills, pits, roles)
+            b = bottom_up(t, faults, worklog, items, jobs, stills, pits, roles, like)
             if b:
                 p = {"at": t, "central": b["central"], "low": b["low"], "high": b["high"], "kind": "backcast",
                      "weight": 0.5, "by": {k: v["hours"] for k, v in b["by_cat"].items()}}
