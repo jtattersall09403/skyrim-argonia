@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261205T112722",
+ "place_id": "outpost-m6-m66",
+ "name": "F008 (#118:2): the Owing's mat off the open sand by the Hist onto the north tent's deck, at the tent's side, clear of the barrel and the crate; seen from SW and SE at eye height",
+ "at": "2026-12-05T11:27:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK039PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76791.0,
+     141155.0,
+     98.741
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88692
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76050.0,
+     141760.0,
+     95.741
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88692
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T11:27:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK039PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76050.0,
+     141760.0,
+     95.741
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88692
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76050.0,
+     141760.0,
+     138.741
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88692
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 40.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T11:27:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK039PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76050.0,
+     141760.0,
+     138.741
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88692
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 40.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75995.0,
+     141735.0,
+     138.741
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88692
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 40.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T11:27:22Z"
+  }
+ ]
+}

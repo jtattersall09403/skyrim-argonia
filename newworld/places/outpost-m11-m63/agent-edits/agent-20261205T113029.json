@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261205T113029",
+ "place_id": "outpost-m11-m63",
+ "name": "F006: the south deck's pale hide tent and its mat turned half round, so the two decks' tents no longer stand as twins facing one way; seen from S above, NE at eye height and the row's own stand",
+ "at": "2026-12-05T11:30:29Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK049PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114548.9,
+     165900.4,
+     195.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.84685
+    ],
+    "scale": 0.82,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -114548.9,
+     165900.4,
+     195.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.70526
+    ],
+    "scale": 0.82,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T11:30:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK039PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -114548.9,
+     165900.4,
+     197.543
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.84685
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -114548.9,
+     165900.4,
+     197.543
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.70526
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T11:30:29Z"
+  }
+ ]
+}
