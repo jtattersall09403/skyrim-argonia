@@ -76,6 +76,13 @@ hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
 # place's check `faces`, judged at its landing and read above; the people whose own look needs a bake are baked after
 # the lay below
 fc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-faces"
+# a folder with no baked face stamped (lost or new) is first restored from the newest bake kept in the bucket: each
+# face stands by its own signature, so only the people whose face inputs changed are baked again
+if ! grep -q '"bake:' "$fc_dir/stamps.json" 2>/dev/null; then
+  last=$(aws s3 ls s3://argonia-private-050977237313/nw/faces/ | sort | tail -1 | awk '{print $4}')
+  [ -n "$last" ] && mkdir -p "$(dirname "$fc_dir")" && aws s3 cp --only-show-errors "s3://argonia-private-050977237313/nw/faces/$last" - \
+    | tar -C "$(dirname "$fc_dir")" -xf - && echo "faces: restored the bake of $last"
+fi
 "$hs_py" -m tools.places.faces build
 "$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
