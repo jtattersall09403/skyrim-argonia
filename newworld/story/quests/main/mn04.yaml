@@ -1045,8 +1045,9 @@ topics:
   person: npc.mn.jal-veesa-minder
   stages: [40]
   essential: false
-  intent: 'Weeltul. Tells: a worm about eight feet long, with clear flesh, that races through the Hist roots'' own tunnels under the mud and the swamp water; people call it the Underground Express. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree''s roots there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Traders by the Hist roots have used it for longer than any road
-    has stood. From here it runs to Helstrom. Anyone who pays rides it.
+  intent: 'Weeltul. Tells: a worm about eight feet long, with clear flesh, that moves fast through tunnels the Hist
+    roots make under the mud; people call it the Underground Express; traders have ridden it along the roots for longer
+    than any road has stood; she knows when a worm will pass under the Hist and shows anyone who pays where to go down.
     Checks: nothing. Does: nothing.'
   uses:
   - fact.mn04.rootworm
