@@ -465,7 +465,20 @@
    "relations": [],
    "cast": "npc.mn.vosh-leera",
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "the root-herald, who speaks for the elders and the sick Hist to outsiders; she has just taken the freed stranger into the Toh-Reel-Ka's work, which she keeps from her town",
+    "attitude": "civil",
+    "cares": "the town's Hist healed and the town left alone; the trees joined at the root",
+    "register": "official",
+    "why": "a herald's formality when she speaks for the elders, plain when she speaks for herself; courteous to the stranger she freed and now must trust; never asks what the order does with what she tells it (main-plot §4)",
+    "ties": [
+     {
+      "who": "Weeltul",
+      "how": "respects her and defers to her on the tree"
+     }
+    ]
+   }
   },
   {
    "id": "jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK",
