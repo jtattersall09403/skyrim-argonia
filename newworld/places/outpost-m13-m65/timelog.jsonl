@@ -647,3 +647,4 @@
 {"t": "pass", "at": 1796468955.35, "edge": "start", "what": "ledger proof from the plugin; enter verdicts; cure AG F004, RS F006, TF F008", "id": "p1796468955", "tree": "/home/ubuntu/wt-walk", "branch": "lane/walk-four"}
 {"t": "phase", "at": 1796468955.42, "name": "tool fix: faults deploy proof", "note": "", "pass": "p1796468955"}
 {"t": "cmd", "place": "outpost-m13-m65", "verb": "refresh", "sub": "", "kind": "other", "start": 1796469002.06, "end": 1796469135.21, "secs": 133.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796468955", "args": "outpost-m13-m65", "counts": {"dotnet_s": 35, "refs": 659, "checks_green": 21, "checks": 21}}
+{"t": "cmd", "place": "outpost-m13-m65", "verb": "draft", "sub": "", "kind": "editing", "start": 1796469225.07, "end": 1796469235.83, "secs": 10.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796468955", "args": "check outpost-m13-m65 --no-build", "counts": {}}
