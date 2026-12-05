@@ -587,7 +587,8 @@ class Compiler:
                             "stage and may move it on only from the stage after; never both at one stage")
         self._held(stages)
         lines = self.lines(q)
-        triggers = [{"id": f"{t['kind']}.{t.get('ref') or t['quest']}.{t['prerequisite']}-{t['sets']}", **t}
+        triggers = [{"id": f"{t['kind']}.{t.get('ref') or t['quest']}"
+                           f"{'@' + str(t['quest_stage']) if 'quest_stage' in t else ''}.{t['prerequisite']}-{t['sets']}", **t}
                     for t in self._one_per_ref(start)]
         triggers += [self.casts[n] for n in sorted(self.casts)]
         kind = q["group"] if q["group"] in ("main", "faction") else "minor"

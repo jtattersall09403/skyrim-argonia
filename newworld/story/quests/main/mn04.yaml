@@ -91,8 +91,7 @@ actionPlan:
   reason: the cage key is on Jeeta-Sakka at the fire
 - skill: Sneak
   use: slip-past
-  reason: the guards stand at the fire
-  away from the cage at the camp's edge: null
+  reason: the guards stand at the fire, away from the cage at the camp's edge
 - skill: One-Handed
   use: fight-people
   reason: three Naga guards at fixed levels
@@ -297,8 +296,6 @@ placements:
     need: outdoors at Helstrom's city landing, on the planks by the water a few steps from where the raft-master
       Poles-Upriver works, at the end away from the Boatmen's Lodge door, facing
       the river
-  note: built as a move of npc.mn.sesk's one reference when the ending switches her off at the camp; listed so the place
-    has the spot
   enabled: false
 - ref: door.mn02.vosh-leera-house
   kind: door
@@ -334,6 +331,19 @@ placements:
     place: jal-veesa
     rule: navmesh
     need: 'as MN02: at the edge of the Hist pool'
+  enabled: true
+- ref: npc.mn.nesh-deeka
+  kind: person
+  base:
+    kind: template_person
+    id: 'Helstrom''s own person (helstrom.70XB8VD8S4A3J2CHESHXF26B2C, cast npc.mn.nesh-deeka in its people source)'
+  name: Nesh-Deeka
+  anchor:
+    place: helstrom
+    rule: navmesh
+    need: at her table in the Runners' Room of the Xanmeer (HelstromXanmeer, helstrom.XANTALLYNESH) from 9 to 18, at her
+      house by the city landing (01ArgonianHouseinside.8) at night, as Helstrom's people.jsonl has her
+    room: Runners' Room
   enabled: true
 conclusions:
 - id: c1
