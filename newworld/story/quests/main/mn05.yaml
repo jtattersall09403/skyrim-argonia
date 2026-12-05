@@ -305,7 +305,6 @@ placements:
 - ref: thing.mn05.tally-chest
   kind: thing
   formKey: 'helstrom:ref:helstrom.XANTALLYCHESTA'
-  owner: npc.mn.nesh-deeka
   anchor:
     place: helstrom
     need: the empty, non-respawning chest of the Runners' Room that the place keeps for the player (promise p197)
