@@ -59,6 +59,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
 9. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
    greeting most of all).
 
+**A village's sick Hist.** A line that names a village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from; that village's tree is in `story/data/sick-hist-schedule.jsonl` and built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
+
 ## The loop
 
 1. **Talkers.** `python3 -m tools.argonia_world.talk_place talkers --place P`: every person with the facts they

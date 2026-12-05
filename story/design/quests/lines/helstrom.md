@@ -7,6 +7,11 @@
 > and the promise list no longer state any of it. The 21 older one-line Helstrom premises in the story database
 > are untouched and unbuilt, and wait on the same later authoring.
 
+> **Owner rule for whenever this is authored (2026-12-05).** A hearing, rumour or line that names a village's sick Hist
+> is true of the built game: that village's own tree is a sick state of that place at the main-quest stage the line
+> speaks from, and the line is a row in `story/data/sick-hist-lines.jsonl` (schedule: `story/data/sick-hist-schedule.jsonl`;
+> check: `python3 -m tools.places.sick_hist`).
+
 This page is the plot of Helstrom's own story: what the city is about, what is inside its Xanmeer and the four
 quests that carry its conflicts. It was written on 2026-12-04 to the owner's note on issue 119, in which he called
 the city's first story boring and thin on lore and pointed out that the Xanmeer's inside had not been described. It

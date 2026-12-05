@@ -207,6 +207,11 @@ pilgrims; the sap-seller Wujeel and his son Ajum-Teel over the price of balm; th
 a raft. Each is a short scene of a few lines, written with the city's talk by the skill `talk-write`; none is a
 quest, and none is settled for good.
 
+**Later: hearings that follow the sickness.** When the owner authors the hearings, they may change as the main quest's
+Hist sickness worsens. Every hearing that names a village's sick tree is true of the game: that village's own tree falls
+sick at the stage the hearing speaks from (`story/data/sick-hist-schedule.jsonl`, `story/data/sick-hist-lines.jsonl`,
+checked by `python3 -m tools.places.sick_hist`).
+
 ### The rooms, as built
 
 Sizes are read from the built cell (`newworld/places/helstrom/spaces/HelstromXanmeer`, a cut of King of the

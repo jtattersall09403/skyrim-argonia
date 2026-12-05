@@ -20,3 +20,19 @@ Implement the rest of the quests for the main quest and the faction quests, in t
 ## New art in this phase (added by the lead)
 
 - Main quests 6 and 19 name the made Eye, its setting and the glass copy in place of the garnet and the pedestal (A9). The rows are in [nw-art](nw-art.md).
+
+## Sick Hist in the villages (owner, 2026-12-05)
+
+Planned, trigger: when Helstrom's stories and hearings are authored, and whenever a main-quest stage or any line names
+a village's sick Hist. The owner's words: "the actual trees in the actual villages they say they are from will need to
+fall sick in game as well as the main quest progresses to fit with this."
+
+- **The schedule** is `story/data/sick-hist-schedule.jsonl`: each village whose Hist is sick, and the main-quest stage
+  from which it is. As built: Jal-Veesa and Teel-Fen Weir's young Hist are sick from the game's start (their default
+  states). A village whose tree falls sick later is a row naming the quest and stage, with a sick state of that place
+  set by that stage (`place-story`, Quest states), carried by the main quest's stages and the one generic builder.
+- **Every line** of talk, hearing, rumour or journal that names a village's sick tree is a row in
+  `story/data/sick-hist-lines.jsonl` with the stage it speaks from, and is said only from that stage on.
+- **The check** is `python3 -m tools.places.sick_hist` (test `tools/tests/test_sick_hist.py`): it fails on a scheduled
+  village without its sick state, a line for a village that is not scheduled, and a line before its tree is sick.
+- Helstrom's hearings, once the owner authors them, change with this schedule; they never carry a quest's weight.

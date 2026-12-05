@@ -278,6 +278,8 @@ The sections are those of [quest-record.md](quest-record.md) §2.
       they stand then; everyone an ending leaves standing has a greeting for that ending;
     - within one place and stage window a fact has one speaker; warm and cool wordings only after a regard change.
 
+**A village's sick Hist.** A line that names a village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from; that village's tree is in `story/data/sick-hist-schedule.jsonl` and built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
+
 ## 5. Check it against the lore and the vibe
 
 Every lore source read goes in `recordSources.lore` (`"<path> §<section>"`); every claim's verdict in `review.findings`

@@ -121,6 +121,8 @@ one row per state, exactly one `default` (the game's start):
 
 `{id, name, default?, set_by: {quest, stage | ending(s), flag}, parents: {<enable parent ref>: true|false}, hide: [people or quest refs switched off], moves: {<id>: [x, y, z]}, key: [refs], why}`
 
+A village whose Hist falls sick during the main quest has its sick state set by that stage and a row in `story/data/sick-hist-schedule.jsonl`; talk that names the sick tree is only said from that stage on (`python3 -m tools.places.sick_hist`).
+
 1. The promise list's `[state]` sentences say which states the quests need, and the quest record
    says what each does to the people and their talk: who leaves, dies or arrives, what opens or closes. The quest record keeps what sets each.
 2. Show a state by enable parents, as the game does: the source's own living/dead parent where it has one (King of

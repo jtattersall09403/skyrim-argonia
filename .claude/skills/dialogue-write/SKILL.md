@@ -155,6 +155,8 @@ taken without their finds. Never paste Morrowind lines into the repo.
 - **The briefing is four short paragraphs at most**; the rest is told by the people on the spot.
 - **One topic per speaker**: a line several people share is one topic each.
 
+**A village's sick Hist.** A line that names a village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from; that village's tree is in `story/data/sick-hist-schedule.jsonl` and built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
+
 ## 5. Process
 
 1. Read the brief, `voices.md` and the whole of `bans.yaml`.

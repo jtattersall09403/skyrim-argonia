@@ -373,3 +373,12 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass.
+
+## A sick Hist named in talk is sick in the game
+
+A hearing, a piece of talk, a rumour or a journal line that names a village's sick Hist is true of the built game
+(owner, 2026-12-05: "the actual trees in the actual villages they say they are from will need to fall sick in game as
+well as the main quest progresses to fit with this"). That village's own tree is built as a sick state of that place,
+set at the main-quest stage the line speaks from, and no line speaks before it. Each such line is a row in
+`story/data/sick-hist-lines.jsonl`, the villages and their stages are in `story/data/sick-hist-schedule.jsonl`, and
+`python3 -m tools.places.sick_hist` fails on a break.
