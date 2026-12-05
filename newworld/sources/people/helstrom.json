@@ -918,7 +918,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She is a naheesh and sits with the city's assembly of elders and tree-minders. She knows the sacred croaks of the Root Talk by heart.",
+     "text": "She is a naheesh and sits with the city's assembly of elders and tree-minders. She knows the sacred croaks of the Root Talk by heart. From nine until two she sits on her bench in the Xanmeer's hall, where she speaks for strangers, tells a newcomer how the city is run and teaches Speech to those who ask.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/lore/topics/material-culture.md",
@@ -1235,7 +1235,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She is learning the tree-minder's work from her mother. She clears rot and creepers from the roots of the grove.",
+     "text": "She is learning the tree-minder's work from her mother. She clears rot and creepers from the roots of the grove. From nine until eleven she sits at the back of the Xanmeer's hall to listen for the tree-minders, and says what they will and will not allow.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/lore/topics/material-culture.md",
@@ -1460,7 +1460,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She serves the day watch of the levy and lodges with Kuxeesh's household. At the landing she searches every outsider's pack.",
+     "text": "She serves the day watch of the levy and lodges with Kuxeesh's household. At the landing she searches every outsider's pack. Her post is inside the Xanmeer's hall, at the stone door in its west wall, from eight in the morning until eight at night.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/people",
@@ -1584,7 +1584,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She meets the pilgrims who come for the Root Talk in Hist-Tsoko and finds them floor space in the city. Out of season she hires out as a river guide.",
+     "text": "She meets the pilgrims who come for the Root Talk in Hist-Tsoko and finds them floor space in the city. Out of season she hires out as a river guide. From nine until noon she keeps an offering stand in the Lamp Walk of the Xanmeer, where she sells offerings for the Hist and shows pilgrims the hall.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/faith",
@@ -1830,7 +1830,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She is a naheesh of the assembly and holds the naming secrets of the Chukka-Sei. She gives the city's young their names at their maturity trials.",
+     "text": "She is a naheesh of the assembly and holds the naming secrets of the Chukka-Sei. She gives the city's young their names at their maturity trials. From nine until noon and again from three until eight she sits on her bench in the Xanmeer's hall, where she states the city's law to anyone who asks what an Owing is.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/lore/topics/material-culture.md",
@@ -2056,7 +2056,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He rides the rootworms through the tunnels of the Hist roots to the villages of the basin. He brings back orders for the stall.",
+     "text": "He rides the rootworms through the tunnels of the Hist roots to the villages of the basin. He brings back orders for the stall. From nine until noon and again from four until seven he waits on the courier's mat in the Xanmeer's hall for the assembly's messages, and tells what he has heard in the villages.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/lore/regions/middle-argonia.md",

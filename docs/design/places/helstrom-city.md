@@ -55,7 +55,7 @@ neighbourhood, not a street: 32 and 33 both stand on the West Road.
 | Root Lane and Dome Lane | 4, 7, 9, 15, 23, 29, 30 | Old families, the carvers, the tribes' hall, and the hut kept for passing preachers of Sithis |
 | Market Street | 18, 22, 25, 26, 27, 32, 34, 41 | The second market: the cave, an eating house, two rival balm sellers |
 | The East Causeway | 36, 39, 40, 42 | The watch on the causeway, the raftwrights, the trappers, the egg pool |
-| The Heights | 33, 35, 37, 38, 43, 44, 46 | Better homes and the weavers; the road on to the Xanmeer (45) |
+| The Heights and the Seat | 33, 35, 37, 38, 43, 44, 46, and the Xanmeer (45) | Better homes and the weavers, and at the head of the main street the Xanmeer, the city's seat |
 
 A player who passes a gate sees roofs, light and work, and something to walk to next:
 
@@ -74,7 +74,7 @@ while its people work in it. "Find" is what rewards going in.
 | No. | Name on the door | What it is | Who works it (all existing people) | Open | Find | Ref | Door |
 |---|---|---|---|---|---|---|---|
 | 1 | The Pilgrims' Rest | Lodging hall: a mat for the night, cheaper than the lodge | Kuxeesh (host); Lumeexa cooks | All hours | A mat to rent; a stew pot; the mat-keepers' quarrel with the guides, heard indoors | `C5WWYN4F2Z79097WNBZABE3EVP` | `CXXX1XT5NDP6E76T932ZDN93N1` |
-| 2 | The Offering House | Shop: baskets, offerings for the Hist, reed goods | Meeja-Tsoi (guide), Opaxi and Epeela (baskets) | 8 to 20 | A trader; directions to every way in and to the Xanmeer; a lore book on the Root Talk | `YQ4VQ8QDT8V377ETEAPJ6P39G9` | `1Z5V73MWGV0Y3KDG5R2WM6QV5S` |
+| 2 | The Offering House | Shop: baskets, offerings for the Hist, reed goods | Opaxi and Epeela (baskets); Meeja-Tsoi (guide) from 12, after her morning at the Xanmeer | 8 to 20 | A trader; directions to every way in and to the Xanmeer; a lore book on the Root Talk | `YQ4VQ8QDT8V377ETEAPJ6P39G9` | `1Z5V73MWGV0Y3KDG5R2WM6QV5S` |
 | 3 | The Scale-Groomer's Hut | A poor hut where scales are oiled and scraped | Paxu-Lei | 9 to 18 | Balms and combs for sale; city gossip (she grooms both elders) | `SS1KFGWGFKR3KXP1FMPJR860KR` | `5JTQ5FPWGNNAYJ2TJ5XZNT5H26` |
 | 6 | The Hide House | Tannery and leather shop | Xaleet-Ur, Ruzeel-Ai, Gojeel-Mur; Neeshal | 8 to 20 | Leather and hide goods; a tanning rack indoors; a Light Armour skill book | `RGHRRBKJKQ0WKF0M4Z8FM9W11D` | `M5Z4A01FB2NX358B14XAJR4ZEB` |
 | 10 | The Feather Exchange | The feather trade's tower; fletcher | Beelum-Sah, Dru-Kaleel, Nuexa-Lei; Ishaxa (fletcher) | 8 to 20 | Arrows and bows; Ishaxa trains Archery; a locked chest of rare plumes upstairs (Adept) | `AMQA0G6QNRE38ZA62770J1CK24` | `7GVCZB56TBJC683HT92Z03T7RT` |
@@ -87,7 +87,7 @@ while its people work in it. "Find" is what rewards going in.
 | 18 | The Stew Pot | Eating house on the Market Cave Square: the city's second hearth | Leeshaa (stew-pot keeper), Oomee-Tal (lumberry cakes), Bakheel-Ne (fruit) | 7 to 24 | Food and drink; rumours; where the north of the city spends its evenings | `HB02QFEQDTRGVS7ATGK2TN9E4K` | `RPOUTSTEWPOT` |
 | 25 | The Balm House | Shop: Ajum-Teel's scale balm and fleshfly emollient, half the price of his father Wujeel's salve | Ajum-Teel | 8 to 20 | A second, cheaper potion seller; a son set up against his father, and the player chooses whom to buy from | `LOOK791PLACE` | `RPOUTBALMHOUSE` |
 | 23 | The Carvers' Hall | Shop: bone needles, depth-sticks, charms of bone and feather | Fuleeka, Oleeka-Tsun | 8 to 19 | Charms and trinkets (the jeweller's place in this city) | `GAHGA55A8A818SRSA8G351BX69` | `RPOUTCARVERSHALL` |
-| 29 | The Root Talk House | The tribes' hall: where visiting elders lodge in the holy month, open the rest of the year | Hixee-Ra (elder of the assembly), from 13 to 19 | 8 to 20 | The marks of the tribes on its posts; Hixee-Ra, who vouches for outsiders, and trains Speech; a free mat for one she vouches for | `QA2WNJT0E0W20EB0W8SHYYE6ND` | `MVK3WWE2X046Y8B82GA7986EWG` |
+| 29 | The Root Talk House | The tribes' hall: where visiting elders lodge in the holy month, open the rest of the year | Hixee-Ra (elder of the assembly), from 14 to 19 | 8 to 20 | The marks of the tribes on its posts; Hixee-Ra, who vouches for outsiders, and trains Speech; a free mat for one she vouches for | `QA2WNJT0E0W20EB0W8SHYYE6ND` | `MVK3WWE2X046Y8B82GA7986EWG` |
 | 30 | (no name on the door) | A hut at the lane's end by the water, kept for Sithis: the lodging of whichever Nisswo, a travelling preacher of the god of change, is passing through | Nobody | All hours, unlocked, empty | A quiet shrine; offerings; a note that says who comes. Sithis is honoured openly here, as everywhere in the marsh, and anyone will give directions to it | `ZHQC0GM9R182NGG535M4HWPY90` | `RPOUTSITHISHUT` |
 | 36 | The Raftwrights' Tower | Workplace: rafts built, poles whittled, rope twisted | Hameel-Jo, Xuhal-Teeus, Nobu-Seeth, Pessa-Kur, Rilsa-Wen, Teexu-Ri, Aweeta | 7 to 18 | A half-built raft; the rivalry of Rilsa-Wen and the child apprentice Teexu-Ri; the raft that did not come back from the fork | `KJ4DW42808037NNRSSCCQS2JRW` | `9TYZ8CS88C0JHGPEF4SJDRJJCS` |
 | 37 | The Weavers' Hall | Shop and dye works: reed mats, dyed cloth, thatch | Dasheel-Ko, Hurixa-Pen (dyer), Kuzuul-Se, Lassi-Oom | 8 to 19 | Clothing and mats (the clothier's place); dye vats | `4SCDT2PHR2XAN65B5BHQSJ296K` | `CSQRG2ANC6DDW2S7SPG3EKJ4ZN` |
@@ -101,13 +101,166 @@ while its people work in it. "Find" is what rewards going in.
 | No. | Building | Change |
 |---|---|---|
 | 13 | Tree-Minders' Hall | None to its use. It stays the temple of this city: spells, Restoration training, the communion, the enchanter, the order's urn |
-| 16 | The Levy's Post | Tzalun, who leads the levy, trains One-handed here from 15 to 19 (his outdoor watch is 9 to 15). Ooxa-Leet, the elder who would shut the landing, sits here from 13 to 19: the player meets the quarrel's other side indoors |
+| 16 | The Levy's Post | Tzalun, who leads the levy, trains One-handed here from 15 to 19 (his outdoor watch is 9 to 15). Ooxa-Leet, the elder who would shut the landing, sits here from 12 to 15, between her two sittings at the Xanmeer: the player meets the quarrel's other side indoors |
 | 22 | The Market Cave | None |
 | 24 | The Council House | Hall open 8 to 20 as the thieves' line needs; the rest as that line states |
 | 28 | The Market Smithy | Meshu-Ka trains Smithing |
 | 31 | The Boatmen's Lodge | None |
 | 34 | Wujeel's House | None: apothecary at his stall by day, Alchemy training |
-| 45 | The Xanmeer | The elders sit here every morning, 9 to 12: Hixee-Ra and Ooxa-Leet on their benches, Raxeela-Hut on guard at the stone door, and whoever has business that day. The Xeech-Leel's council uses the same benches for its open sittings. The hall is open 8 to 20. A player can walk in: the lamp-lit entrance passage, the hall with the empty throne and the elders' benches, a side room on the south and a room behind the throne, both bare. The stone door in the west wall stays locked |
+| 45 | The Xanmeer | The city's seat, open 8 to 20: the assembly's sittings morning and afternoon with a hearing at 10 and at 16, the courier, the offering stand, the Name Room and the Tally Room. Its own section, below, is the plan |
+
+## The Xanmeer: the city's seat
+
+The owner's order (2026-12-05): the Xanmeer is "an important seat of power building, or something other major thing
+like one of Vivec's cantons", with "people and services in it", planned "as part of the overall holistic city
+design" and "integrated in the city properly from now"; side quests come later. No earlier plan gave it services:
+as planned before, the elders sat there each morning with one guard, the hall was open 8 to 20
+([consistency](../../../story/design/quests/lines/consistency.md), line 12, has the Xeech-Leel's open sittings
+there). This section keeps that and adds the rest. It plans no story and no quest.
+
+### How Bethesda did it
+
+Measured in Skyrim.esm with `tools/argonia_world/esm.py` (Dragonsreach, the Blue Palace, Falkreath's longhouse,
+Morthal's Highmoon Hall); what is marked M is from memory of the game, not measured.
+
+- Three to five named people of the court stand in the hall: the ruler, a steward and a housecarl everywhere, and
+  in a capital a court wizard and family or servants. The ruler is in the hall 16 hours of the day.
+- One of them sells or trains (the court wizard: Farengar sells spells, Sybille trains Destruction). The rest give
+  the hold's business in talk: bounties, a house, a title, work (M).
+- The hall has a throne, banners that grow with the hold (2 in Morthal, 24 in Whiterun), a fire, seats for 15 to
+  22 in a capital, and private rooms behind doors off the hall. It is public by day (M).
+- It stands at the far end of the city from the gate, and the main quest sends the player to it in the first hour
+  and again later (M).
+- A canton of Vivec (M, Morrowind) is one great building that holds a faction's seat, its offices, shops and
+  trainers on its levels, so that one door serves many errands.
+
+Helstrom's lore differs in one way that the plan keeps: elders are respected and are not in power
+(`story/lore/topics/material-culture.md:230`), the assembly decides by agreement
+(`story/lore/extrapolation/argonia-4e201-state.md:392-413`), and the stone seats of the priest-kings are kept as
+warnings (`story/lore/topics/sithis-nisswo-shadowscales.md:29-32`). So the throne is left empty and the court is
+the sitting itself (extrapolated).
+
+### What it is in the city
+
+The Xanmeer stands where road 266 from the north reaches the city, at the head of the West Road, which is the main
+street and runs from there to the South Gate (`newworld/places/helstrom/streets.md:20-27`). A player from the north
+enters the city under it. A player from the landing or the South Gate walks the main street towards it, past the
+lodge, the Hist Square with the tree, the Council House and the market, then Market Street and the Heights. It is
+the seat at the far end, as in Skyrim's cities.
+
+The city's power, law and learning sit behind four doors, each with one job:
+
+| Door | Whose | What a player does there |
+|---|---|---|
+| The Xanmeer | the assembly of elders and tree-minders; the Xeech-Leel's open sittings; the tally | is vouched for, learns how the city runs, hears the province's news, trains Speech, buys offerings and, as planned below, reports to the main quest's handler |
+| The Council House (24) | the Xeech-Leel's closed business: its wardens and strongroom | the thieves' line; nothing moves from it |
+| The Levy's Post (16) | the guard | the law in practice, One-handed training |
+| The Tree-Minders' Hall (13) | the tree-minders | spells, healing, the communion: by the lore the tree matters more than any office, so its hall stays at the tree |
+
+What moves to the Xanmeer, and what that leaves: the elders' sitting becomes two, so that an elder is in the hall from 9 to 14 and from 15 to 20 (Hixee-Ra reaches
+the Root Talk House at 14, and Ooxa-Leet is at the Levy's Post from 12 to 15); Meeja-Tsoi's mornings (the Offering House keeps its two basket weavers);
+Tsaxi-Rei's mornings and early evenings (the root landing keeps its handler, Cheeval-Xu); Xilsa-Jee's first two hours. No building is
+emptied or closed.
+
+### The Toh-Reel-Ka
+
+The owner's suggestion (2026-12-05): "perhaps the Toh-Reel Ka themselves should be based there rather than in some
+random mud huts". The call: yes for the handler's work under her cover; no for anything that names the order.
+
+- **Taken.** Nesh-Deeka is known in the city as a tally-keeper. Her work moves to the Tally Room, the room behind
+  the throne, as the assembly's tally-keeper, and the main quest's meetings with her move there from her house.
+  The main quest sends the player to the handler in quests 5 to 13 and 17, so this is what brings a player back to
+  the Xanmeer through the whole game, as the main quest does with Dragonsreach. The room has a door that shuts, so
+  the reports stay private.
+- **Kept as it is.** The order stays secret: no banner, no mark and no name on the door but "Tally Room"
+  (`story/lore/extrapolation/argonia-4e201-state.md:309-312`, "its members wear no mark"; the sign table of the
+  skill `place-dressing`). Her house in Mud Lane stays her home and Never-Writes-Twice's lodging, plain as a
+  tally-keeper's would be.
+- **Cost, by what is built.** The meetings are built at the house: 13 placement rows in the place's `quests.jsonl`,
+  promise rows p102, p103 and p162 to p169, about 96 lines in 15 main-quest records, and five passages of
+  [main-plot](../../../story/design/quests/lines/main-plot.md) (lines 121, 261, 272-275, 715) with one in the
+  thieves' line. That change is the quest lane's, made through the quest skills and rebuilt with the quests. Until
+  it lands, her rows and the quests stand as built, and the Tally Room is dressed and stands locked.
+
+### Who is there
+
+All are existing people; ids are in `newworld/sources/people/helstrom.json`.
+
+| Who | Where | Hours | What a player gets |
+|---|---|---|---|
+| Hixee-Ra, elder | her bench, the north arc | 9 to 14 | vouching and directions for a newcomer; how the city is run; Speech training |
+| Ooxa-Leet, elder | her bench, the south arc | 9 to 12 and 15 to 20 | the city's law in words: what an Owing is and how it is worked off |
+| Raxeela-Hut, day watch | the stone door in the west wall | 8 to 20, the hall's open hours (built as 9 to 21) | a guard: a fine or an Owing is settled with her as with any guard; she says that the old halls behind the door are dark and shut |
+| Tsaxi-Rei, rootworm courier | the courier's mat, by the hall's north door | 9 to 12 and 16 to 19 | news from the villages (rumours); later, the place where work is given out |
+| Xilsa-Jee, the tree-minders' learner | the back bench | 9 to 11 | what the tree-minders allow; she sends the sick and the curious to the Tree-Minders' Hall |
+| Meeja-Tsoi, pilgrim guide | the offering stand in the Lamp Walk | 9 to 12 | offerings for the Hist and the lore book on the Root Talk (her trade list); the hall explained |
+| Nesh-Deeka, tally-keeper | the Tally Room, its door open while she works | 9 to 18, as planned, with the quest lane | the main quest's handler |
+| One of the city, by turn | the speaker's mat | 10 to 11 and 16 to 17 | a hearing to listen to (below) |
+
+Against the measure: two elders in the ruler's place, a guard in the housecarl's, the courier and the tally-keeper
+in the steward's, one trainer and one trader. An elder is in the hall for ten of its twelve open hours.
+
+**The hearings.** A seat of power is seen deciding. At 10 and at 16 someone of the city stands on the speaker's mat
+with a matter, the elders answer, and anyone may listen. The matters are the small quarrels that the city already
+has, brought by the people who already have them: the pilgrim host and the pilgrim guide over who cheats the
+pilgrims; the sap-seller Wujeel and his son Ajum-Teel over the price of balm; the two porters over who was first to
+a raft. Each is a short scene of a few lines, written with the city's talk by the skill `talk-write`; none is a
+quest, and none is settled for good.
+
+### The rooms, as built
+
+Sizes are read from the built cell (`newworld/places/helstrom/spaces/HelstromXanmeer`, a cut of King of the
+Murkmire's `TeethofSithisInt03`). No room is added.
+
+| Room | Built | What it is for | Dressing to add |
+|---|---|---|---|
+| **The Lamp Walk** (north, from the outer door to the hall's north door, about 30 m long) | passage, lamps, two seats | where people with business wait | Meeja-Tsoi's offering stand (a low table with baskets and bowls) by the inner door; two more waiting seats; the door shows "Lamp Walk" |
+| **The hall** (about 45 m across; the throne on its raised floor in the middle, six stone benches in two arcs on the west side, ten lights) | all of it | the sitting | a speaker's mat on the floor before the benches; the courier's mat by the north door; four of the Xanmeer banners that mark the city's ways in, two each side of the throne; a carved totem post at each end of the bench arcs; a brazier with its fixture before the raised floor; the throne stays empty and is not a seat that can be used |
+| **The Name Room** (south door, about 15 m deep) | bare | where a young Argonian of the city waits out the night before being given an adult name (`topics/material-culture.md:230`, naheesh hold the naming secrets; `:170`, the necklaces) | two sleeping mats, a sap bowl on a low stand, pegs with necklaces of teeth, one lamp; the door shows "Name Room" |
+| **The Tally Room** (east door behind the throne, about 15 m deep) | bare | the assembly's tallies and dues | a table with two seats, shelves of tally cords and ledgers, three chests of dues (one behind an Adept lock, at W3), reed bundles, one lamp; the door shows "Tally Room", has an Adept lock and its key on Raxeela-Hut |
+| The stone door (west) | built, locked | shut; nothing is planned behind it | none |
+
+Outside, within 10 m of the door: the clawed hide banner, which by the sign table is the sign of the house where a
+tribe's elders gather, and a lamp post each side.
+
+### Why a player comes
+
+- **In the first hour:** the main street leads to it and the northern road enters under it. Hixee-Ra is the person
+  who tells a newcomer how the city works and who sells what, and the main quest's handler is there (as planned).
+- **Mid-game:** reports to the handler, Speech training, the courier's news, offerings.
+- **Late:** the handler again; the Root Talk, which the lore holds here in Hist-Tsoko.
+- **Hooks for later, none written:** the courier's mat as the place where work is given out; the Xeech-Leel's open
+  sittings for the faction lines; an adult name of the city as the city's honour, given in the Name Room; the
+  thieves' line next door at the Council House; the drowned hall of Teku-Sul in the main quest, which is this hall
+  in ruin.
+
+### The brief for the place's agent
+
+1. People rows: the hours and places of the table above for Hixee-Ra, Ooxa-Leet, Tsaxi-Rei, Xilsa-Jee and
+   Meeja-Tsoi, each a routine block in `HelstromXanmeer` at a marker or a bench; Raxeela-Hut as built.
+2. Services: Hixee-Ra a Speech trainer; Meeja-Tsoi's trade list served at the stand as at the Offering House.
+3. Dressing: the table above, by the piece index, each thing seated on real geometry; lights with fixtures.
+4. Names and locks: the three door names; the Tally Room's lock and key; the throne made unusable.
+5. Outside: the elders' banner and two lamp posts at the door.
+6. Promise rows p179 to p189 are held as owed; each turns to built with its evidence.
+7. The three hearings as scenes at the speaker's mat, their lines by `talk-write`.
+8. Nothing of Nesh-Deeka's is moved by the place's agent: that follows the quest lane.
+
+### Read as a visit
+
+Three fresh readers took the plan as a player's visit (a new player, a Morrowind player, one arriving at four in
+the afternoon) and answered why they would come, what they could do and whether they would come back.
+
+- **Round 1.** All three liked the empty throne and would come once. The faults: the hall emptied after 14; nobody
+  was seen deciding anything, so it read as an information desk; the Tally Room's hours were not said. *Changed:* a
+  second sitting, the courier's evening hours, the hearings at 10 and 16, the Tally Room's hours and open door, the
+  guard's hours matched to the hall's.
+- **Round 2,** three fresh readers. All three would come and come back, for the hearings first and the handler
+  second; the afternoon reader found four people and a hearing at four. No new fault of understanding. What they
+  still asked for is left for the later authoring: to speak at a hearing and sway it, work from the courier, and
+  something behind the shut stone door. One judgement stays with the owner: by the lore the elders command nobody,
+  so readers called this a seat of talk and placed the real force in the Council House. Seating the province's
+  rulers in the hall would need councillors, and the Xeech-Leel's council has no people among the city's 105.
 
 ## Homes
 
@@ -182,7 +335,7 @@ Evenings divide between the lodge (the south) and the Stew Pot (the north).
 | | Buildings | Open at 14:00 |
 |---|---|---|
 | Public, never locked (lodge, Pilgrims' Rest, Singing House, Tree-Minders' Hall, Levy's Post, Causeway Watch, the hut kept for Sithis) | 7 | 7 |
-| Open by day (Stew Pot, Council House, Xanmeer, Root Talk House) | 4 | 4 |
+| Open by day (Stew Pot, Council House, the Xanmeer, Root Talk House) | 4 | 4 |
 | Shops and food sellers (2, 3, 6, 10, 17, 22, 23, 25, 28, 37, 39) | 11 | 11 |
 | Workplaces (8, 12, 14, 36) | 4 | 4 |
 | The Egg House | 1 | 0 |
