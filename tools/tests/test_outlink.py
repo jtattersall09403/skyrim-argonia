@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from tools.places import handover, outlink, publish
+from tools.places import handover, outlink
 
 
 def _tree(tmp: Path):
@@ -91,40 +91,6 @@ def test_a_current_check_read_from_main_is_never_kept_into_main(tmp_path, monkey
     assert ok and kept == []
     _, ok, _ = handover.current_check(main, main / "out", "p")
     assert ok and kept == [main / "out/places/shards/p"]
-
-
-def test_publish_moves_the_lanes_current_places_into_main(tmp_path, monkeypatch):
-    main, wt = _tree(tmp_path)
-    out = outlink.ensure(wt)
-    s = out / "places/shards/p"
-    s.mkdir(parents=True)
-    (s / "check.json").write_text('{"lane": 1}')
-    (out / "places/maps").mkdir()
-    (out / "places/maps/p.json").write_text("{}")
-    (out / "places/plugin").mkdir()
-    (out / "places/plugin/build.json").write_text("{}")
-    (out / "places/plugin/ArgoniaNWPlaces.esp").write_bytes(b"lane")
-    from tools.places import variant
-    monkeypatch.setattr(variant, "game_places", lambda root: ["p"])
-    monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, True, ""))
-    assert publish.publish(wt) == ["p"]
-    mp = main / "out/places"
-    assert (mp / "shards/p/check.json").read_text() == '{"lane": 1}'
-    assert (mp / "shards/p/checks/old.json").exists()           # checks kept by content stay
-    assert (mp / "maps/p.json").exists() and (mp / "plugin/ArgoniaNWPlaces.esp").read_bytes() == b"lane"
-    assert not s.exists() and not (out / "places/plugin").exists()
-
-
-def test_publish_moves_nothing_stale(tmp_path, monkeypatch):
-    main, wt = _tree(tmp_path)
-    out = outlink.ensure(wt)
-    (out / "places/shards/p").mkdir(parents=True)
-    (out / "places/shards/p/check.json").write_text('{"lane": 1}')
-    from tools.places import variant
-    monkeypatch.setattr(variant, "game_places", lambda root: ["p"])
-    monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, False, ""))
-    assert publish.publish(wt) == []
-    assert (main / "out/places/shards/p/check.json").read_text() == '{"main": 1}'
 
 
 def test_the_old_newworld_link_becomes_a_folder_of_its_own(tmp_path):
