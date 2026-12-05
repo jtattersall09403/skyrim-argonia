@@ -42,6 +42,25 @@ def test_a_lone_sleepers_bed_is_their_own():
     assert bed["owner"] == out["npcs"][0]["fk"]
 
 
+def test_a_spare_bed_nobody_sleeps_in_is_owned_by_the_person_who_keeps_it_and_a_slept_in_one_is_refused():
+    bed = {"id": "t.bed", "fk": f"{P}:000F00", "space": "house", "kind": "furniture", "pos": [0.0, 0.0, 0.0]}
+    spare = {"id": "t.spare", "fk": f"{P}:000F01", "space": "house", "kind": "furniture", "pos": [90.0, 0.0, 0.0]}
+    one = {"id": "t.a", "base_from": "Skyrim.esm:000001", "role": "resident", "bed": {"space": "house", "ref": "t.bed"},
+           "owns_beds": [{"space": "house", "ref": "t.spare"}],
+           "routine": [{"start": 0, "hours": 24, "kind": "sleep", "at": {"space": "house", "pos": [0, 0, 0]}}]}
+    B.PROBLEMS.clear()
+    out = people.plan({"place": {"place_id": "t"}, "people": [one]},
+                      {"refs": [bed, spare], "by_id": {"t.bed": bed, "t.spare": spare}}, Ids(), facts(), [])
+    npc = out["npcs"][0]["fk"]
+    assert spare["owner"] == npc and bed["owner"] == npc
+    assert {o["bed"] for o in out["owned_beds"]} == {bed["fk"], spare["fk"]}
+    b2, s2 = dict(bed), dict(spare)
+    B.PROBLEMS.clear()
+    people.plan({"place": {"place_id": "t"}, "people": [dict(one, owns_beds=[{"space": "house", "ref": "t.bed"}])]},
+                {"refs": [b2, s2], "by_id": {"t.bed": b2, "t.spare": s2}}, Ids(), facts(), [])
+    assert any("slept in" in str(p) for p in B.PROBLEMS)
+
+
 def test_a_thing_taken_out_takes_its_links_and_enable_parent_with_it():
     refs = [{"id": "trigger", "linked": [{"ref": "K:1", "keyword": ""}, {"ref": "K:2", "keyword": "kw"}],
              "enable_parent": "K:1", "enable_parent_flags": 0}]

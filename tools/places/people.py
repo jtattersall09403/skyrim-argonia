@@ -355,7 +355,19 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
             bed["persistent"] = True
             if not any(o["bed"] == bed["fk"] for o in out["owned_beds"]):
                 out["owned_beds"].append({"bed": bed["fk"], "owner": owner})
-        factions = [{"faction": out["crime_faction"]["fk"], "rank": 0}]
+        for spare in p.get("owns_beds", []):
+            # a bed the person owns and nobody sleeps in (a spare mat kept until a quest gives it away): theirs, so it
+            # reads as owned to anyone else
+            bed = find_ref(spare) if isinstance(spare, dict) else by_id.get(spare)
+            if bed is None:
+                raise Bad(f"people.jsonl: {who}: owned bed {spare} is not in the place")
+            if bed["id"] in sleepers:
+                raise Bad(f"people.jsonl: {who}: owned bed {bed['id']} is slept in; owns_beds names a bed nobody sleeps in")
+            bed["owner"] = npc_fk
+            bed["persistent"] = True
+            if not any(o["bed"] == bed["fk"] for o in out["owned_beds"]):
+                out["owned_beds"].append({"bed": bed["fk"], "owner": npc_fk})
+        factions =[{"faction": out["crime_faction"]["fk"], "rank": 0}]
         if p.get("bed") and by_id.get(p["bed"]) is not None and by_id[p["bed"]]["id"] in shared:
             factions.append({"faction": shared[by_id[p["bed"]]["id"]]["fk"], "rank": 0})
         for fr in p.get("faction_ranks", []):

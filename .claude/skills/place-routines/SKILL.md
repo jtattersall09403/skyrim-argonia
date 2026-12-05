@@ -57,7 +57,9 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    and bedrolls), until the place holds its record's population, each with a routine. A place short of beds is given
    them (`place-adapt`, then `draft add` and `draft people`).
 2. One household per house: a family headed by the working person who lives there, then a partner, then kin;
-   never strangers together. A couple shares a double bed owned by their household's faction.
+   never strangers together. A couple shares a double bed owned by their household's faction. A spare bed nobody
+   sleeps in (a guest's mat a quest later gives the player) is owned by the person who keeps it: their people row's
+   `owns_beds` names it, so it reads as owned until the quest hands it over.
 3. An inn that rents a room keeps one bed unowned (`stations.rent_bed`); the innkeeper keeps the inn day and night
    and owns no bed.
 4. Guards keep two 12-hour shifts on the streets and sleep in a barracks or their camp's beds, one to a bed, never in
