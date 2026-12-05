@@ -193,9 +193,9 @@ placements:
   kind: thing
   base:
     kind: template_item
-    id: 'Here There Be Monsters - Curse of Cipactli.esp:516172'
-    about: Here There Be Monsters hanging moss ingredient
-  name: Sithis' Beard
+    id: '020399:ArgoniaNewWorld.esm'
+    about: Here There Be Monsters' grey hanging moss ingredient, its copy in the new world
+  name: Grey Sithis' Beard
   anchor:
     place: outpost-m11-m63
     rule: surface
@@ -206,7 +206,7 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: young crocodile of our ecology bindings
+    id: '020076:ArgoniaNewWorld.esm'
   name: Young Crocodile
   level: 3
   hostile: true
@@ -219,7 +219,7 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: young crocodile of our ecology bindings
+    id: '020076:ArgoniaNewWorld.esm'
   name: Young Crocodile
   level: 3
   hostile: true
@@ -232,7 +232,7 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: mudcrab of our ecology bindings
+    id: '0209FA:ArgoniaNewWorld.esm'
   name: Mudcrab
   level: 2
   hostile: true
@@ -245,7 +245,7 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: mudcrab of our ecology bindings
+    id: '0209FA:ArgoniaNewWorld.esm'
   name: Mudcrab
   level: 2
   hostile: true
@@ -281,10 +281,7 @@ placements:
   enabled: true
 - ref: door.mn02.vosh-leera-house
   kind: door
-  base:
-    kind: existing_base
-    id: 'Dragonborn.esm:03ABD2'
-    about: the source town's house door
+  formKey: jal-veesa:door:SeekhatEldersHut
   anchor:
     place: jal-veesa
     rule: surface
@@ -294,10 +291,7 @@ placements:
   placeName: Vosh-Leera's House
 - ref: thing.mn02.sick-hist
   kind: thing
-  base:
-    kind: existing_base
-    id: 'ArgoniaOwn.esp:000A0B'
-    about: the town's sick Hist tree (the place's sick state, jal-veesa.STATE.SICKHIST)
+  formKey: jal-veesa:ref:jal-veesa.STATE.SICKHIST
   name: Jal-Veesa's Hist
   anchor:
     place: jal-veesa
