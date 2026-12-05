@@ -796,3 +796,6 @@
 {"t": "phase", "at": 1796465607.04, "name": "walk: night, torch planes", "note": "", "pass": "p1796462812"}
 {"t": "phase", "at": 1796465750.33, "name": "walk: item 15, people at night by Wait", "note": "", "pass": "p1796462812"}
 {"t": "pass", "at": 1796466512.86, "edge": "end", "what": "filmed hand walk of deployed Jal-Veesa", "pass": "p1796462812"}
+{"t": "pass", "at": 1796461537.75, "edge": "start", "what": "filmed hand walk of deployed Jal-Veesa", "id": "p1796461537", "tree": "/home/ubuntu/skyrim-argonia", "branch": "main"}
+{"t": "phase", "at": 1796461537.83, "name": "waiting on lead", "note": "", "pass": "p1796461537"}
+{"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796466828.12, "end": 1796466852.15, "secs": 24.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796461537", "args": "check jal-veesa --no-build", "counts": {}}
