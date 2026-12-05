@@ -3,7 +3,8 @@
     python -m tools.places.canonical <place_id> ...      rewrites what differs; prints each file it changed
 
 The draft check's round trip (tools/places/draft/check.py round_trip) refuses a place whose files are not so;
-tooling/land_ready.sh runs this on every place a lane changes, so a landing never fails on order alone.
+the lane check (tooling/land_gate.py) runs this on every place a lane changes and asks for the reordered files to be
+committed, so a landing never fails on order alone.
 """
 from __future__ import annotations
 

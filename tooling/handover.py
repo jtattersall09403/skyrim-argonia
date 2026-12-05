@@ -141,7 +141,7 @@ def render(session, lane_rows, jobs, stop, notes):
     if not lane_rows:
         o.append("None.")
     for r in lane_rows:
-        state = "handed back: land it (tooling/lane_land.sh)" if r["handed_back"] else \
+        state = "handed back: land it (tooling/land.sh)" if r["handed_back"] else \
             "not handed back: start a new agent of the same type on this worktree with its brief, told to continue from the branch"
         o += [f"- {r['what']} ({r['type']}, agent {r['agent']}): {state}",
               f"  worktree {r['worktree']}, branch {r['branch']}, last active {r['last_active']}",

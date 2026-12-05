@@ -48,7 +48,7 @@ git worktree add -q -b worktree-lane "$t/lane" origin/main
 cd "$t/lane"; echo lane > lane.txt
 before=$(git -C "$t/o.git" rev-parse main)
 out=$("$script" -m "from a lane" -- lane.txt 2>&1) && fail "a lane's worktree was let through"
-echo "$out" | grep -q "lane_land.sh" || fail "the refusal does not name lane_land.sh: $out"
+echo "$out" | grep -q "land.sh" || fail "the refusal does not name land.sh: $out"
 [ "$(git -C "$t/o.git" rev-parse main)" = "$before" ] || fail "a lane pushed to main"
 git worktree remove --force "$t/lane"
 

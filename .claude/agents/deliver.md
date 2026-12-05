@@ -21,7 +21,7 @@ Deliver the goals in your brief and check them against its `Acceptance:` line.
 - Report path: the brief's; the return is at most 25 lines. Numbers and test output, never an unmeasured claim.
 - Commit only your paths, by pathspec: `git pull --rebase`, then `git commit -- <paths>`.
 - Long jobs: `tooling/job_guard.sh run <name> -- <cmd>` in the background, then `tooling/job_guard.sh wait <name>`; never `sleep` or poll.
-- Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad (every agent of the session is handed that one folder, and clearing it deletes the others' work). Before returning: delete that folder of yours, nothing else, and leave your worktree clean and committed (no uncommitted or untracked file); the lead lands it with `tooling/lane_land.sh`, and the tidy removes what is landed.
+- Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad (every agent of the session is handed that one folder, and clearing it deletes the others' work). Before returning: delete that folder of yours, nothing else, and leave your worktree clean and committed (no uncommitted or untracked file); when its lane check is green (`make land GATE_BASE=origin/main`) land it yourself with `tooling/land.sh <worktree>`.
 
 **Read-only diagnosis** (the brief says `Mode: diagnose`): edit and commit nothing. List every candidate
 mechanism, verify each against code, data and tools, and stop only when the set explains every symptom. Propose

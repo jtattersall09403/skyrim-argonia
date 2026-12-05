@@ -1295,7 +1295,7 @@ everything. `notes done` refuses an unsent note.
 open (the draft bundle is rebuilt whenever its key moves; nothing of a place is cached past that). The main tree
 holds only what has landed on `origin/main` plus the owner's own work: his named saves and notes (each place's
 `edits/`, committed by path as he makes them) and his session (the autosave, `out/places/autosave/`, ignored by
-git). No agent works in it: place agents work in their own worktrees and land with `tooling/place_land.sh`.
+git). No agent works in it: place agents work in their own worktrees and land with `tooling/land.sh`.
 `tooling/level_main.sh` keeps it level with `origin/main`:
 - it fetches, clears only provably stale leftovers (a file whose content equals the committed version at HEAD, at
   `origin/main` or any earlier committed version of that path, put back to HEAD; an untracked file or a deletion
@@ -1304,7 +1304,7 @@ git). No agent works in it: place agents work in their own worktrees and land wi
   with when it was last written and by which job (or a session in the main tree), and the tool exits non-zero.
   `--report` says what a level would do and changes nothing; `--check` fails when stale leftovers stand (the gate
   runs it for every commit, an owner's save excepted); `--line` is one line, printed at every session start.
-- it runs by itself: at the end of `tooling/lane_land.sh` (and of `place_land.sh`, which ends in it), after
+- it runs by itself: at the end of `tooling/land.sh`, after
   `tooling/lane_commit.sh` pushes from the main tree (the studio's own save commits included), at the end of any
   job that ran from the main tree when a level was put off for it (`job_guard.sh` runs the waiting level once no
   job runs from that tree), at the studio's start, every minute after, and before the start sheet or a place's

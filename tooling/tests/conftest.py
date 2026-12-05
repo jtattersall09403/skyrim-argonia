@@ -1,6 +1,6 @@
 """The tooling tests run as if started by hand: a landing's own settings (LANE_KEEP keeps the worktree, LANE_GATE
 swaps the gate, LANE_ALLOW_REVERT lets a revert through, LANE_LANDING marks a landing's turn) never reach a test of
-lane_land, place_land or level_main from the landing whose gate runs them."""
+land.sh or level_main from the lane check that runs them."""
 import os
 
 import pytest

@@ -193,15 +193,15 @@ with builds and checks run beside his editing:
   built checks, plugin, maps and navmesh land there and never in the main tree's, and a place it has not built is
   judged by the main tree's built check; only the heavy caches no tree's files change (converted models and shapes,
   the asset catalogue, source bundles, the world's build) are links to the main tree's (`tools/places/outlink.py`,
-  laid out on every run). Landing moves the lane's current built places into the main tree's `out/`.
+  laid out on every run). Nothing of a lane's `out/` moves into the main tree's at landing.
 - **Commit the place files by path on the lane's branch**, in small steps, and leave the worktree clean.
-- **Check you are ready**, `tooling/land_ready.sh <worktree>`, before saying so: in seconds it refuses a dirty tree,
-  a conflict with main (naming the files) or a ruff fault, and cures itself merge commits, generated files and stale
-  built checks.
-- **Land with one command**, `tooling/land_queue.sh add --place <worktree>`, then `tooling/land_queue.sh wait
-  <worktree>`: landings run one at a time, in order. Each runs `tooling/place_land.sh`, which rebases the branch on `origin/main`, builds and checks in one pass
-  (`python -m tools.places refresh`) every drafted place whose own files are not those its built check read, runs
-  the consistency stage and lands the lane (`tooling/lane_land.sh`); a refused landing rebases and goes round again.
+- **Build and check the place as your own work** (`python -m tools.places refresh <place_id>`) before landing a
+  change that moves what the build reads: the built check of your tree is the place's proof, and nothing builds or
+  checks it again at landing.
+- **Land with two commands**: `make land GATE_BASE=origin/main` in the worktree (the lane check: the guard, ruff, the
+  tests beside changed code, the changed place's draft check, data parses; it stamps the tree green), then
+  `tooling/land.sh <worktree>` (seconds: rebase on `origin/main`, push, the studio's tree levelled, the worktree
+  removed). A conflict is the only refusal; it names the files. Main is checked after, by `tooling/main_check.sh`.
   A built check is judged by content against the tree that asks: one built from identical files by another tree
   counts, and a build from a tree with other files never makes yours stale. A check stale only because code or
   shared records changed is owed, not failed: the consistency stage lists it with its command.

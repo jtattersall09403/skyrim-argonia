@@ -50,8 +50,10 @@ def scene(tmp_path):
     g(env, tmp_path, "clone", "-q", str(origin), str(main))
     g(env, main, "checkout", "-q", "-B", "main")
     (main / "tooling").mkdir()
-    for f in ("level_main.py", "level_main.sh", "tidy.py", "lane_land.sh", "land_ready.sh", "job_guard.sh"):
+    for f in ("level_main.py", "level_main.sh", "tidy.py", "land.sh", "land_gate.py", "jsonl_id_merge.py",
+              "atlas_merge.py", "job_guard.sh"):
         shutil.copy(TOOLING / f, main / "tooling" / f)
+    shutil.copytree(TOOLING / "guards", main / "tooling/guards")
     files = {".gitignore": "out/\n", "a.txt": "a1\n", "b.txt": "b1\n", "c.txt": "c0\n", "d.txt": "d1\n",
              "newworld/places/p1/place.json": "{\"v\": 1}\n"}
     for f, t in files.items():
@@ -176,8 +178,12 @@ def test_a_landing_while_a_job_runs_from_the_main_tree_is_levelled_when_the_job_
     g(env, main, "worktree", "add", "-q", "-b", "worktree-x", str(wt), "origin/main")
     (wt / "b.txt").write_text("b from lane x\n")
     g(env, wt, "commit", "-qam", "lane x")
-    r = subprocess.run([str(main / "tooling/lane_land.sh"), str(wt)], capture_output=True, text=True,
-                       env={**env, "LANE_GATE": "true", "LAND_READY_SKIP_BUILD": "1"})
+    gd = Path(g(env, wt, "rev-parse", "--absolute-git-dir"))
+    (gd / "land-gate.json").write_text(json.dumps({"tree": g(env, wt, "rev-parse", "HEAD^{tree}"), "patch": subprocess.run(
+        f"git -C {wt} diff origin/main...HEAD | git patch-id --stable", shell=True, capture_output=True, text=True,
+        env=env).stdout.split(" ")[0], "main": g(env, wt, "rev-parse", "origin/main"), "inputs": ["b.txt"], "at": ""}))
+    r = subprocess.run(["bash", str(main / "tooling/land.sh"), str(wt)], capture_output=True, text=True,
+                       env={**env, "LAND_NO_MAIN_CHECK": "1", "PY": sys.executable})
     assert r.returncode == 0, r.stdout + r.stderr
     assert "job build runs from it" in r.stdout
     assert g(env, main, "rev-parse", "HEAD") != g(env, main, "rev-parse", "origin/main")
@@ -209,7 +215,7 @@ def test_a_deliberate_revert_is_not_stale_and_is_not_cleared(scene):
 def test_a_lanes_job_started_from_the_main_folder_does_not_hold_main():
     import level_main
     lanes = [Path("/home/u/wt-ashgate-walk3"), Path("/home/u/repo/.claude/worktrees/karshnaal-walk3")]
-    assert level_main.lane_job("tooling/lane_land.sh /home/u/wt/look-street", lanes)
+    assert level_main.lane_job("tooling/land.sh /home/u/wt/look-street", lanes)
     assert level_main.lane_job("bash -c for x in a:wt-ashgate-walk3; do cd /home/u/${x##*:}; done", lanes)
     assert level_main.lane_job("infra/gpu-box/bench_deploy.sh p --tree /home/u/repo/.claude/worktrees/karshnaal-walk3", lanes)
     assert not level_main.lane_job("make check", lanes)
@@ -229,20 +235,3 @@ def test_a_jobs_time_log_rows_never_hold_the_main_tree(scene):
     assert (main / log).read_text() == '{"a": 1}\n{"lane": 2}\n{"job": 3}\n'   # every row kept, none twice
 
 
-def test_a_dirty_file_a_queued_lane_holds_is_no_collision_and_wakes_no_one(scene):
-    env, main, other, tmp = scene
-    commit_in(env, other, {"d.txt": "d2\n"}, "d landed")
-    lane = tmp / "lane"
-    g(env, tmp, "clone", "-q", str(tmp / "o.git"), str(lane))
-    (lane / "d.txt").write_text("the lane's d\n")
-    g(env, lane, "commit", "-qam", "lane d")
-    (main / "d.txt").write_text("the lane's d\n")          # an agent wrote the lane's file into the main tree
-    st = tmp / "home/.argonia/state"
-    st.mkdir(parents=True, exist_ok=True)
-    (st / "land-queue.json").write_text(json.dumps({"queue": [{"wt": str(lane), "place": False, "at": "13:25"}],
-                                                    "running": None, "results": []}))
-    r = level(env, main, "--auto")
-    assert r.returncode == 0, r.stdout + r.stderr
-    assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
-    assert not (st / "notices.jsonl").exists()
-    assert g(env, lane, "show", "HEAD:d.txt") == "the lane's d"   # its content is safe in the lane

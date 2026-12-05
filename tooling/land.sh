@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# tooling/land.sh <worktree>: land a lane on main, in seconds, run by the lane's own agent.
+#
+#   1. the worktree is clean and its HEAD's tree carries the lane check's green stamp (`make land` in the lane,
+#      tooling/land_gate.py), else refused: run make land, commit, land again;
+#   2. fetch, rebase onto origin/main (ledgers merge by union or by id: .gitattributes), the no-assets guard on what
+#      the lane adds, push; a push race fetches, rebases and pushes again; a true conflict is the only refusal and
+#      names its files;
+#   3. when the rebase brought in a change to something the lane check read, the lane check again (only then);
+#   4. the pages main now owes recorded (tooling/pages.py owe), the main tree levelled (level_main.sh), the worktree
+#      and its branch removed (LANE_KEEP=1 keeps them).
+# Nothing is built, checked or published here: main is checked after, by tooling/main_check.sh (docs/design/gate.md).
+set -uo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="${PY:-$HOME/.argonia/venv/bin/python}"; [ -x "$PY" ] || PY=python3
+die() { echo "land: $*" >&2; exit 1; }
+[ $# -eq 1 ] || die "usage: tooling/land.sh <worktree>"
+wt="$(cd "$1" 2>/dev/null && pwd)" || die "no worktree $1"
+branch=$(git -C "$wt" rev-parse --abbrev-ref HEAD)
+main="$(dirname "$(git -C "$wt" rev-parse --path-format=absolute --git-common-dir)")"
+[ "$wt" != "$main" ] || die "the main tree never lands itself: land from a lane's worktree"
+[ -z "$(git -C "$wt" status --porcelain --untracked-files=no)" ] || die "the worktree has uncommitted changes: commit them by path, run make land, land again"
+stamp="$(git -C "$wt" rev-parse --absolute-git-dir)/land-gate.json"
+tree=$(git -C "$wt" rev-parse 'HEAD^{tree}')
+[ "$("$PY" -c 'import json,sys;print(json.load(open(sys.argv[1])).get("tree",""))' "$stamp" 2>/dev/null)" = "$tree" ] \
+  || die "no green lane check for this commit: (cd $wt && make land GATE_BASE=origin/main), then land again"
+t0=$(date +%s)
+merge=(-c merge.atlas-record.driver="python3 $here/atlas_merge.py %O %A %B" -c merge.jsonl-id.driver="python3 $here/jsonl_id_merge.py %O %A %B")
+landed=""
+for try in 1 2 3 4 5; do
+  git -C "$wt" fetch -q origin || die "fetch failed"
+  if [ -z "$(git -C "$wt" rev-list -n1 origin/main..HEAD)" ]; then landed="nothing left to land: $branch is on origin/main"; break; fi
+  if ! git -C "$wt" "${merge[@]}" rebase -q origin/main >/dev/null 2>&1; then
+    files=$(git -C "$wt" diff --name-only --diff-filter=U | tr '\n' ' ')
+    git -C "$wt" rebase --abort >/dev/null 2>&1
+    die "conflict with main in: ${files:-?} (nothing landed, rebase undone): in the lane, git rebase origin/main, resolve, make land, land again"
+  fi
+  (cd "$wt" && python3 "$here/guards/no_assets.py" --tree >/dev/null) || die "a game or mod file is in the lane: python3 tooling/guards/no_assets.py --tree names it"
+  if ! (cd "$wt" && "$PY" "$wt/tooling/land_gate.py" --holds origin/main >/dev/null); then
+    echo "land: main changed something the lane check read: the lane check again"
+    (cd "$wt" && make -s land GATE_BASE=origin/main) || die "the lane check is red over the new main (above): fix in the lane, land again"
+  fi
+  if git -C "$wt" push -q origin HEAD:main 2>/dev/null; then landed="pushed: origin/main is at $(git -C "$wt" rev-parse --short HEAD)"; break; fi
+done
+[ -n "$landed" ] || die "push refused five times (main kept moving): land again"
+echo "land: $landed ($(( $(date +%s) - t0 )) s)"
+"$PY" "$here/pages.py" owe "$wt" >/dev/null 2>&1 || echo "land: recording the owed pages failed: python3 tooling/pages.py owe $wt" >&2
+"$here/level_main.sh" --tree "$main" --auto || true   # the studio tree fast-forwards (while a job runs from it: at its end)
+if [ "${LANE_KEEP:-0}" != 1 ]; then
+  "$PY" "$here/tidy.py" remove "$wt" >/dev/null 2>&1 || echo "land: the worktree $wt is kept for now (tidy removes it once nothing uses it)"
+fi
+[ -n "${LAND_NO_MAIN_CHECK:-}" ] || "$here/main_check.sh" --start >/dev/null 2>&1 || true

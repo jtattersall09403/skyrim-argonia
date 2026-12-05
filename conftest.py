@@ -10,6 +10,8 @@ _turn = None
 
 def pytest_configure(config):
     global _turn
+    config.addinivalue_line("markers", "deploy: too slow for the lane check (tooling/land_gate.py runs -m 'not deploy'); "
+                                       "run by the deploy check")
     if hasattr(config, "workerinput"):
         return
     _turn = cpu_turn.turn("pytest " + " ".join(config.invocation_params.args)[:100])

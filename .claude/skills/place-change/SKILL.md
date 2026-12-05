@@ -152,7 +152,7 @@ rest (`docs/design/place-studio.md`, Lessons as you go).
    - Work in your own worktree, never in the main tree the studio serves. His session is the autosave
      (`out/places/autosave/<place_id>.json` under the shared `out/`, read through the worktree's `out` link), which
      runs on past his last named save; his named saves and notes are committed in the place's `edits/` folder, so a
-     worktree rebased on `origin/main` has them. Land the answer with `tooling/land_queue.sh add --place <worktree>`; the studio
+     worktree rebased on `origin/main` has them. Land the answer with `make land GATE_BASE=origin/main` in the worktree, then `tooling/land.sh <worktree>`; the studio
      takes it by itself and his open tab replays his session over it on reload.
    - An answer's row is the row as his session leaves it plus the fix. A row his ops touched under several notes is
      answered once per note (`look commit --answers <note>` each; the real change rides the last, the others keep

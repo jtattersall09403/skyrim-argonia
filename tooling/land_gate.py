@@ -90,6 +90,46 @@ def parse_faults(paths: list[str]) -> list[str]:
     return bad
 
 
+STAMP = "land-gate.json"   # in the lane's git dir: what the last green gate passed
+
+
+def _git(*a: str) -> str:
+    return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True).stdout.strip()
+
+
+def patch_id(base: str) -> str:
+    """The lane's own change, by content: the same after a rebase that moved nothing of its own."""
+    diff = subprocess.run(["git", "-C", str(REPO), "diff", f"{base}...HEAD"], capture_output=True).stdout
+    return subprocess.run(["git", "patch-id", "--stable"], input=diff, capture_output=True).stdout.decode().split(" ")[0]
+
+
+def inputs_of(paths: list[str], tests: list[str]) -> list[str]:
+    """What the gate's verdict read (paths or folder prefixes): the changed files, the tests run, the guard and the
+    gate, and for a changed place the place tools its draft check runs."""
+    return sorted({*paths, *tests, "tooling/guards/", "tooling/land_gate.py", "Makefile",
+                   *(["tools/places/"] if places_of(paths) else []), *(["skse/"] if any(p.startswith("skse/") for p in paths) else [])})
+
+
+def stamp_path() -> Path:
+    return Path(_git("rev-parse", "--absolute-git-dir")) / STAMP
+
+
+def holds(base: str) -> str | None:
+    """Why the last green gate still stands for this lane over `base` (its own change the same, and nothing main changed
+    since touching what it read), else None."""
+    try:
+        st = json.loads(stamp_path().read_text())
+    except (OSError, ValueError):
+        return None
+    if st.get("tree") == _git("rev-parse", "HEAD^{tree}"):
+        return f"the gate passed this very tree at {st['at']}"
+    if st.get("patch") != patch_id(base):
+        return None
+    moved = [f for f in _git("diff", "--name-only", f"{st['main']}..{base}").split("\n") if f]
+    hit = [f for f in moved if any(f == i or (i.endswith("/") and f.startswith(i)) for i in st["inputs"])]
+    return None if hit else f"the gate passed this change at {st['at']} and main changed nothing it read since"
+
+
 def step(name: str, cmd: list[str], cure: str, budget: int | None = None) -> bool:
     """Run one step; a step past its budget is stopped and passes with a line saying so (never a refusal)."""
     t = time.time()
@@ -108,7 +148,15 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base")
     ap.add_argument("paths", nargs="*")
+    ap.add_argument("--holds", metavar="BASE", help="exit 0 when the last green lane check still stands over BASE")
     a = ap.parse_args(argv)
+    if a.holds:
+        why = holds(a.holds)
+        print(why or "the lane check does not stand: main changed something it read, or the lane's change moved")
+        return 0 if why else 1
+    if a.base and not a.paths and (why := holds(a.base)):
+        print(f"LAND GATE GREEN (stands: {why})")
+        return 0
     paths = a.paths or changed(a.base)
     ok = step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
               "remove the game or mod file it names from the commit (git rm --cached <file>)")
@@ -118,10 +166,18 @@ def main(argv=None) -> int:
         ok = step("ruff", [str(ruff) if ruff.exists() else "ruff", "check", "-q", *py], f"ruff check --fix {' '.join(py)}")
     tests = tests_for(paths)
     if ok and tests:
-        ok = step(f"tests ({len(tests)} files)", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *tests],
+        ok = step(f"tests ({len(tests)} files)", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "-m", "not deploy", *tests],
                   f"{_py()} -m pytest -q {' '.join(tests)}", budget=TEST_BUDGET)
     if ok and any(p.startswith("skse/") for p in paths):
         ok = step("skse", ["bash", "skse/check.sh"], "bash skse/check.sh, and fix the C++ test it names")
+    if ok and places_of(paths):   # the place files in canonical order (the draft check's round trip demands it)
+        r = subprocess.run([_py(), "-m", "tools.places.canonical", *places_of(paths)], cwd=REPO, capture_output=True, text=True)
+        if r.returncode or r.stdout.strip():
+            print(f"land gate: place files put in canonical order: commit them by path, then make land again\n{r.stdout}{r.stderr}")
+            ok = False
+    if ok and any(p.startswith(("newworld/", "tools/newworld/")) for p in paths):   # the world tables made from the lane's sources
+        ok = step("world tables", [_py(), "-m", "tools.newworld.refresh", "--landing", a.base or "origin/main"],
+                  "python -m tools.newworld.refresh in the lane, commit what it names")
     for pid in places_of(paths) if ok else []:
         ok = step(f"draft check {pid}", [_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"],
                   f"python -m tools.places draft check {pid} --no-build, and fix what it names") and ok
@@ -133,6 +189,9 @@ def main(argv=None) -> int:
         print("land gate: data files do not parse:\n  " + "\n  ".join(bad[:20]))
         ok = False
     print("LAND GATE " + ("GREEN" if ok else "RED") + f" ({len(paths)} changed files)")
+    if ok and a.base and not a.paths and not _git("status", "--porcelain", "--untracked-files=no"):
+        stamp_path().write_text(json.dumps({"tree": _git("rev-parse", "HEAD^{tree}"), "patch": patch_id(a.base), "main": _git("rev-parse", a.base),
+                                            "inputs": inputs_of(paths, tests), "at": time.strftime("%H:%M:%S")}))
     return 0 if ok else 1
 
 

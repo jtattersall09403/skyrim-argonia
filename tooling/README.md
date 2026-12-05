@@ -12,10 +12,9 @@
 | `session_tidy.sh` | Closes tmux windows with no Claude under them and no client attached (the watchdog, resume.sh) |
 | `handover.py` | The lead's handover for the fresh session a wake starts (open lanes, jobs, notes) and the wake rule: fresh, or continue while the prompt cache is warm |
 | `worktree.sh` | A clean worktree at origin/main for a parallel agent |
-| `land_ready.sh` | Is a lane ready to land: clean tree, merges squashed, a trial merge naming conflicts, ruff, generated files and stale built checks cured; seconds, no gate |
-| `land_queue.sh` | One landing at a time, in order: `add [--place] <worktree>`, `status`, `wait <worktree>` |
+| `land.sh` | Lands a lane in seconds, run by its own agent: needs the lane check's green stamp for its tree (`make land`), rebases on main (ledgers merge by union or id), pushes, levels the main tree, removes the worktree; nothing rebuilt |
+| `main_check.sh` | Checks main after landing (the lane check over every commit since the last green); a red one is named in a notice for the tick; never blocks a landing |
 | `pages.py` | The published pages (Atlas, story explorer): what landings owe, built and marked by the lead only |
-| `lane_land.sh` | Lands a lane: land_ready first, rebase on main, the gate (skipped when this very tree ran green: its stamp), push, the main tree fast-forwarded, the worktree and branch removed |
 | `disk.sh`, `tidy.py` | What fills the build VM's disk, and the one tidy of disk, lane worktrees and bucket; runs by itself (docs/machine-moves.md) |
 | `owner_inbox.py` | The lead's only way to post to, ack, confirm and close owner issues, and the ledger of his items (`docs/owner-items.jsonl`) |
 | `session_tokens.py` | Tokens and list-price dollars per model from the transcripts (`--brief`, `--last N`) |

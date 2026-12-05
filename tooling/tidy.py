@@ -373,7 +373,7 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
         if left:
             age = f"{idle / 24:.1f} days" if idle >= 48 else f"{idle:.0f} h"
             head = "; ".join(f"{f} ({why})" for f, why in left[:3]) + (f"; and {len(left) - 3} more" if len(left) > 3 else "")
-            loud = f"ABANDONED WORK, idle {age}: decide it (land it with tooling/lane_land.sh, or delete it). " if idle >= LOUD_H else ""
+            loud = f"ABANDONED WORK, idle {age}: decide it (land it with tooling/land.sh, or delete it). " if idle >= LOUD_H else ""
             say(f"{loud}keep {wt.name} (idle {age}): {len(left)} files not on main: {head}")
         elif dry:
             say(f"would remove worktree {wt.name} and branch {w['branch']} (idle {idle:.0f} h, everything in it is on main)")

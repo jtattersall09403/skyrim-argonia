@@ -1,79 +1,81 @@
 # The gates
 
-There are two gates and nothing else. Each one guards against one kind of harm, has a time budget, and carries
-only the checks that have a real fault to their name. Neither gate holds work back for anything else. A check that
-only says the process is behind (a page not yet published, a file not yet regenerated) is never a refusal. The
-tool cures it, or the lead does after the landing.
+There are two gates and nothing else: the lane check, before a lane lands, and the deploy check, before a deploy.
+Each one guards against one kind of harm, has a time budget, and carries only the checks that have a real fault to
+their name. Main itself is checked after landing, never before. Landing rebuilds nothing, rechecks nothing and waits
+on nobody (owner, #117, 2026-12-05: "do absolutely whatever is necessary ... to clear this bottleneck").
 
-## The landing gate: `make land` (and `make check`)
+## The lane check: `make land GATE_BASE=origin/main` (and `make check`)
 
-This gate protects main from harm that is costly to undo. It must finish in under two minutes, every time.
-`tooling/land_gate.py` holds it, and `tooling/lane_land.sh`, `tooling/place_land.sh` and `tooling/lane_commit.sh`
-run it. It has six steps:
+This check runs in the lane's own worktree, beside other lanes, before the lane lands. It must finish in under two
+minutes and prints each step's seconds. `tooling/land_gate.py` holds it. `tooling/lane_commit.sh` runs it for a
+main-tree commit. When it is green on a clean tree, it stamps that tree as passed (`land-gate.json` in the lane's git
+folder).
 
 | Step | The fault it stops | Typical time |
 |---|---|---|
 | The no-assets guard | A game or mod file committed to our repository (decision 0003). This is the one fault that cannot be undone, because history keeps it. | 2 s |
 | Ruff on the changed Python files | A syntax error or an undefined name, which breaks every tool that imports the file. | under 1 s |
-| The tests beside the changed code | A broken tool. For a changed module `y.py` under `tools/` or `tooling/`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, and never the whole suite. | 5 to 40 s |
+| The tests beside the changed code | A broken tool. For a changed module `y.py` under `tools/` or `tooling/`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, never a test marked `deploy`, and never the whole suite. | 5 to 40 s |
 | Our SKSE plugin's C++ tests, when `skse/` changed | A broken plugin. | 5 s |
+| A changed place's files in canonical order | A place whose files the draft check's round trip refuses. The tool reorders them, and the lane commits them. | under 1 s |
+| The world tables, when `newworld/` changed | A lane that changed a source of the world tables without the tables it makes (`tools.newworld.refresh --landing`). It never builds them. | under 1 s |
 | Each changed place's draft check (`--no-build`) | A place whose own files break its rules. | about 40 s a place |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
 
-When a sick-Hist register (`story/data/sick-hist-*.jsonl`) or a place's `states.jsonl` changed, it also runs `python -m tools.places.sick_hist` (under 1 s); the deploy check runs it as the `sickhist` stage.
+When a sick-Hist register (`story/data/sick-hist-*.jsonl`) or a place's `states.jsonl` changed, it also runs `python -m tools.places.sick_hist` (under 1 s).
 
-It never checks the following. Each belongs to the deploy check, or is not a fault at all:
-- whether a page is published;
-- cross-place consistency;
-- the story stages;
-- the built checks of places the change did not touch;
-- whether a file generated elsewhere is current.
+Nothing in the lane check builds a place, a plugin or world data. A place lane builds and checks its own place as its
+work (`python -m tools.places refresh <place_id>`). Each built check is stamped with the content of the files it
+read, and each of the eighteen checks with its own code, so an edit reruns only the checks that read what changed:
+a promise row reruns the promises check, and nothing else. A file no build reads (a draft-check row's `*_owed` file,
+the time log, rulings rows, form ids) never makes a place stale.
 
-No configuration file forces a full run, because a full run does not exist.
+## Landing: `tooling/land.sh <worktree>`
 
-Before landing, a lane runs `tooling/land_ready.sh <worktree>`. In seconds, without any gate, it:
-- refuses a dirty tree;
-- squashes merge commits;
-- does a trial merge with main and names any conflicting files;
-- runs ruff;
-- refreshes generated files and commits them in the lane;
-- builds any stale built check of a place the branch changed.
+The lane's own agent lands it, in seconds. There is no queue and no runner.
 
-The lead lands lanes with `tooling/land_queue.sh add [--place] <worktree>`. The queue lands one lane at a time, in
-order, so main never moves under a landing. Every refusal says, in one line, what to run.
+1. It refuses unless the worktree is clean and its HEAD's tree carries the lane check's green stamp.
+2. It fetches and rebases onto `origin/main`. Ledgers merge by union (`.gitattributes`); `walk-faults.jsonl` merges
+   by fault id (`tooling/jsonl_id_merge.py`). It runs the no-assets guard, a last look in milliseconds, and pushes.
+   When another landing won the push, it fetches, rebases and pushes again. A true conflict is the only refusal, and
+   it names the files.
+3. When the rebase brought in a change to something the lane check read, it runs the lane check again; otherwise
+   nothing.
+4. It records the pages main now owes (`tooling/pages.py owe`), levels the main tree the studio serves
+   (`tooling/level_main.sh`: a fast-forward, so the studio never sees a half-landed state), removes the worktree and
+   branch, and starts the main check if none runs.
+
+Nothing of the lane's `out/` is copied into the main tree's. Main's built outputs are made where they are needed: by
+the deploy's preflight, which builds only stale places, and by the studio.
+
+## The main check: `tooling/main_check.sh`
+
+One background job at a time (`main-check`). It runs the lane check on main's head over every commit since main's
+last green check. When the check is red, it checks each commit of the range alone, by that commit's own changed files.
+It then writes a notice (`state/notices.jsonl`, read by the tick) naming the commit, its lane and the failing check.
+It never blocks a landing. The fix goes forward as a new small lane.
 
 ## The deploy check: `make check-all WHY=deploy|phase-close`
 
 This check guards a deploy from harm a player or the owner would meet. It runs once, before a deploy and at a
-phase's close. Its budget is ten minutes on the build VM; measured on 2026-12-04, the stages total about five minutes (301 s). `tooling/deploy_check.py` holds it. A stage that passed
-for this very tree is not run again, so a rerun after a fix runs only what failed or had not yet run (`--fresh` runs
-every stage). A failing stage names the fault it guards against and the one line that cures it.
+phase's close. Its budget is ten minutes on the build VM; measured on 2026-12-04, the stages totalled about five
+minutes (301 s). `tooling/deploy_check.py` holds it. A stage that passed for this very tree does not run again, so a
+rerun after a fix runs only what failed or had not yet run (`--fresh` runs every stage). A failing stage names the
+fault it guards against and the one line that cures it.
 
-| Stage | The fault it exists for | Time measured | Evidence that it catches faults |
-|---|---|---|---|
-| assets | A game or mod file in our repository | 6 s | decision 0003; the guard refused commits twice in 60 days |
-| skse | Our SKSE plugin's tested C++ broken | 5 s | the plugin's tests |
-| refresh | Tables, wealth or the story digest behind their sources. This stage cures it: it rewrites the files, and the deploy commits them. | 44 s (under 1 s when current) | the "committed digest is current" and "wealth is current" tests failed 5 times in landings; they are now this cure |
-| records | Two world records that contradict each other | 94 s | 45 commits in 60 days, among them the 54 findings of #80 |
-| adaptation | A protected person killable; a quest's prerequisite or capacity broken | 7 s | 11 commits fixing what it named (MQ04 Pays-Late, BC02 stage 20) |
-| questform | A quest record that does not compile to the quest form | 19 s | the quest build reads only what compiles |
-| questtext | Player-visible quest text missing or broken | 70 s | 4 commits |
-| reach | A quest no player can finish from a new game | 55 s | the paper game's strictness fixes (C1f) |
-| pages | The owner's Atlas or story explorer not showing what is deployed | under 1 s | decision 0042's pages |
+| Stage | The fault it exists for | Time measured |
+|---|---|---|
+| assets | A game or mod file in our repository | 6 s |
+| slow tests | A tool whose tests are too slow for the lane check is broken (tests marked `deploy`, such as the job-resume tests) | about 9 min, until they are made fast |
+| skse | Our SKSE plugin's tested C++ is broken | 5 s |
+| refresh | Tables, wealth or the story digest are behind their sources. This stage cures it: it rewrites the files, and the deploy commits them. | 44 s (under 1 s when current) |
+| records | Two world records contradict each other | 94 s |
+| adaptation | A protected person can be killed, or a quest's prerequisite or capacity is broken | 7 s |
+| questform | A quest record does not compile to the quest form | 19 s |
+| questtext | Player-visible quest text is missing or broken | 70 s |
+| reach | No player can finish a quest from a new game | 55 s |
+| pages | The owner's Atlas or story explorer does not show what is deployed | under 1 s |
 
-The deploy builds the plugin and reads it back itself (`infra/gpu-box/deploy.sh`). It also refuses any place
-whose built check did not read the exact plugin it sends. Neither job is repeated here.
-
-### What was removed, and why
-
-- **The whole test suite (about 3,500 tests) is no longer a stage.** A test protects the code beside it, so it runs
-  at landing whenever that code changes. Running every test before a deploy found nothing that landing had not
-  already found, and cost 25 minutes.
-- **Ruff over the whole tree** is gone: the landing gate lints every changed file.
-- **`editsvalid`** is gone. No fault has been recorded against it, and the landing gate parses every changed data
-  file.
-- **The scoped gate's machinery** is gone: `gate.py`, its map `gate_map.toml`, its green stamps,
-  and the browser suites' reach file. That machinery is what made a configuration change force a full run.
-- **Tests that checked whether committed generated files were current** are gone: the digest, the place wealth and
-  the proven stations. They failed a landing whenever main moved, not when code broke. The deploy's refresh stage
-  now cures the same condition.
+The deploy builds the plugin and reads it back itself (`infra/gpu-box/deploy.sh`). It also refuses any place whose
+built check did not read the exact plugin it sends.

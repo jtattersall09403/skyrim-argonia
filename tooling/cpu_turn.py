@@ -4,7 +4,7 @@ cores; a gate is one pytest process at a time, its stages run one after another,
     with cpu_turn.turn("gate ..."):   # the old gate.py run, and every pytest run through conftest.py
 
 A waiting run prints one line saying what it waits behind. The longest waiting goes first, but a landing's gate
-(LANE_LANDING=1, set by tooling/lane_land.sh and place_land.sh) goes ahead of a lane's own rehearsal: a landing
+(LANE_LANDING=1) goes ahead of a lane's own rehearsal: a landing
 unblocks others. A run inside a run that holds a turn (CPU_TURN_HELD in its environment: a test that starts pytest,
 a gate's own pytest) takes none. The state is ~/.argonia/locks/cpu.* (each file locked by its owner; a dead
 owner's file is cleared), the same folder heavy uses."""

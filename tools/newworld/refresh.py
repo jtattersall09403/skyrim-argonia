@@ -157,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.newworld.refresh", description=__doc__.split("\n\n")[0])
     ap.add_argument("--dry", action="store_true", help="say what is stale; write nothing")
     ap.add_argument("--atlas", action="store_true", help="build the Atlas page (map_page) when it is behind")
-    ap.add_argument("--landing", metavar="BASE", help="a landing's step (tooling/land_ready.sh): nothing when the lane "
+    ap.add_argument("--landing", metavar="BASE", help="the lane check's step (tooling/land_gate.py): nothing when the lane "
                     "changed no source of the tables; a lane that did and left them stale is refused, never rebuilt here")
     a = ap.parse_args(argv)
     if a.landing:

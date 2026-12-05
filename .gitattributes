@@ -6,3 +6,4 @@ docs/owner-items.jsonl merge=union
 newworld/places/*/timelog.jsonl merge=union
 docs/owner-rulings.md merge=union
 docs/rulings-index.jsonl merge=union
+newworld/places/*/walk-faults.jsonl merge=jsonl-id

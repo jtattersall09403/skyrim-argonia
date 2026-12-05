@@ -8,6 +8,9 @@ from pathlib import Path
 
 import pytest
 
+
+pytestmark = pytest.mark.deploy   # minutes of real job runs: the deploy check's
+
 TOOLING = Path(__file__).resolve().parents[1]
 GUARD, RESUME = TOOLING / "job_guard.sh", TOOLING / "job_resume.sh"
 

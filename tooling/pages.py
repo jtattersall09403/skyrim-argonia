@@ -12,7 +12,7 @@ the new main is behind on (`owe`); the lead then runs, in the main tree:
 `mark` records the page as published and commits its record. `make check-all WHY=deploy` fails while a page is owed
 (its atlas and storyexplorer stages).
 
-    python3 tooling/pages.py owe [<tree>]    # record what <tree> (default this one) owes: run by tooling/lane_land.sh
+    python3 tooling/pages.py owe [<tree>]    # record what <tree> (default this one) owes: run by tooling/land.sh
     python3 tooling/pages.py status          # what is owed, exit 1 when anything is
 """
 from __future__ import annotations

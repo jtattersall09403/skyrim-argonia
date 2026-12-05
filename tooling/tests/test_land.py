@@ -1,0 +1,99 @@
+"""tooling/land.sh: a lane with a green lane check for its exact tree lands in seconds by rebase and push; no stamp or
+a moved tree is refused; a true conflict names its files; ledgers merge by union and by id; a push race retries."""
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+ENV = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+       "GIT_COMMITTER_EMAIL": "t@t", "LANE_KEEP": "1", "LAND_NO_MAIN_CHECK": "1", "PY": "python3"}
+
+
+def git(cwd, *a):
+    return subprocess.run(["git", "-C", str(cwd), *a], check=True, capture_output=True, text=True, env=ENV).stdout.strip()
+
+
+def setup(tmp):
+    origin, main = tmp / "origin.git", tmp / "main"
+    git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
+    git(tmp, "clone", "-q", str(origin), str(main))
+    for f in ("land.sh", "land_gate.py", "jsonl_id_merge.py", "atlas_merge.py"):
+        (main / "tooling").mkdir(exist_ok=True)
+        shutil.copy(REPO / "tooling" / f, main / "tooling" / f)
+    shutil.copytree(REPO / "tooling/guards", main / "tooling/guards")
+    shutil.copy(REPO / ".gitattributes", main / ".gitattributes")
+    (main / "newworld/places/fen").mkdir(parents=True)
+    (main / "newworld/places/fen/walk-faults.jsonl").write_text('{"id": "F001", "state": "open"}\n')
+    (main / "docs").mkdir()
+    (main / "docs/owner-items.jsonl").write_text('{"n": 1}\n')
+    (main / "a.txt").write_text("a\n\n\n\nz\n")
+    git(main, "add", "-A"); git(main, "commit", "-qm", "base"); git(main, "push", "-q", "origin", "main")
+    lane = tmp / "lane"
+    git(main, "worktree", "add", "-q", "-b", "lane", str(lane))
+    return main, lane
+
+
+def stamp(lane):
+    gd = Path(git(lane, "rev-parse", "--absolute-git-dir"))
+    (gd / "land-gate.json").write_text(json.dumps({"tree": git(lane, "rev-parse", "HEAD^{tree}"), "patch": "x",
+                                                   "main": git(lane, "rev-parse", "origin/main"), "inputs": [], "at": "t"}))
+
+
+def land(main, lane):
+    return subprocess.run(["bash", str(main / "tooling/land.sh"), str(lane)], capture_output=True, text=True, env=ENV)
+
+
+def main_moves(main, path, text):
+    git(main, "pull", "-q", "origin", "main")
+    (main / path).write_text(text)
+    git(main, "commit", "-qam", f"main {path}"); git(main, "push", "-q", "origin", "main")
+
+
+def test_no_stamp_or_a_moved_tree_is_refused(tmp_path):
+    main, lane = setup(tmp_path)
+    (lane / "a.txt").write_text("b\n\n\n\nz\n"); git(lane, "commit", "-qam", "lane")
+    r = land(main, lane)
+    assert r.returncode == 1 and "no green lane check" in r.stderr
+    stamp(lane)
+    (lane / "a.txt").write_text("c\n\n\n\nz\n"); git(lane, "commit", "-qam", "after the check")
+    assert "no green lane check" in land(main, lane).stderr
+
+
+def test_ledgers_merge_and_a_conflict_names_its_files(tmp_path, monkeypatch):
+    main, lane = setup(tmp_path)
+    (lane / "newworld/places/fen/walk-faults.jsonl").write_text('{"id": "F001", "state": "cured"}\n')
+    (lane / "docs/owner-items.jsonl").write_text('{"n": 1}\n{"n": 2}\n')
+    git(lane, "commit", "-qam", "lane"); stamp(lane)
+    main_moves(main, "newworld/places/fen/walk-faults.jsonl", '{"id": "F001", "state": "open"}\n{"id": "F002", "state": "open"}\n')
+    main_moves(main, "docs/owner-items.jsonl", '{"n": 1}\n{"n": 3}\n')
+    monkeypatch.setitem(ENV, "PY", "python3")
+    # the lane's stamp is for its tree before the rebase; the gate's --holds sees its patch unchanged? the stamp's
+    # patch is a stand-in here, so land.sh would rerun the lane check: give it a passing make
+    (lane / "Makefile").write_text("land:\n\t@true\n")
+    git(lane, "add", "Makefile"); git(lane, "commit", "-qm", "mk"); stamp(lane)
+    r = land(main, lane)
+    assert r.returncode == 0, r.stderr
+    git(main, "pull", "-q", "origin", "main")
+    wf = (main / "newworld/places/fen/walk-faults.jsonl").read_text()
+    assert '"F001", "state": "cured"' in wf and "F002" in wf
+    assert (main / "docs/owner-items.jsonl").read_text().count("\n") == 3
+    lane2 = tmp_path / "lane2"
+    git(main, "worktree", "add", "-q", "-b", "lane2", str(lane2))
+    (lane2 / "a.txt").write_text("L\n\n\n\nz\n"); git(lane2, "commit", "-qam", "l2"); stamp(lane2)
+    main_moves(main, "a.txt", "M\n\n\n\nz\n")
+    r = land(main, lane2)
+    assert r.returncode == 1 and "conflict with main in: a.txt" in r.stderr
+
+
+def test_a_push_race_rebases_and_pushes_again(tmp_path):
+    main, lane = setup(tmp_path)
+    (lane / "b.txt").write_text("lane\n"); git(lane, "add", "b.txt"); git(lane, "commit", "-qm", "lane"); stamp(lane)
+    (lane / "Makefile").write_text("land:\n\t@true\n")
+    git(lane, "add", "Makefile"); git(lane, "commit", "-qm", "mk"); stamp(lane)
+    hook = tmp_path / "origin.git/hooks/pre-receive"     # the first push loses a race: main moved meanwhile
+    hook.write_text(f"#!/bin/sh\n[ -f {tmp_path}/raced ] && exit 0\ntouch {tmp_path}/raced\nexit 1\n")
+    hook.chmod(0o755)
+    r = land(main, lane)
+    assert r.returncode == 0 and "pushed" in r.stdout, r.stderr

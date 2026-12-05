@@ -16,9 +16,9 @@ are only the outputs that are a function of the game and mod files or are kept u
 
 A place a lane has not built is judged by the main tree's built check (`place_out`): a check stands for a tree's
 files by content, so main's check of a place the lane did not change is current in the lane, and one of a place the
-lane changed is not. When a lane lands (tooling/lane_land.sh), `tools/places/publish.py` moves its built place outputs into the
-main tree's out/, which then holds the very files they were built from. Everything else of the lane's own goes with
-its worktree.
+lane changed is not. When a lane lands (tooling/land.sh), nothing of its out/ moves into the main tree's: main's
+built outputs are made where they are needed (the deploy's preflight, the studio). The lane's own go with its
+worktree.
 
 `ensure(root)` lays this out in a worktree (and turns the old whole-`out` link into it); the main tree, and a tree
 whose main tree has no `out`, are left alone. It runs on every import of tools.places, so links to shared entries

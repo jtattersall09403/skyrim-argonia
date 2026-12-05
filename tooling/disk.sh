@@ -23,7 +23,7 @@
 #   tooling/disk.sh landed <worktree>   is everything in this worktree on origin/main? lists what is not
 # `tidy` first says in one line whether the served main tree is level (tooling/level_main.sh --line).
 # Runs unasked at session start (.claude/settings.json), at a deliberate stop (agent_stop.sh), when a lane lands
-# (lane_land.sh) and before a job when free disk is under the floor (job_guard.sh run). The rules: tooling/tidy.py.
+# (tooling/land.sh) and before a job when free disk is under the floor (job_guard.sh run). The rules: tooling/tidy.py.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 export PATH="$HOME/.local/bin:$PATH"
