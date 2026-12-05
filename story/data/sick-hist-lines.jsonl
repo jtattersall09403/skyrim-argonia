@@ -4,3 +4,11 @@
 {"id": "quest.main.mn03/topic.mn03-heem-scar", "place": "outpost-m6-m66", "at": {"quest": "quest.main.mn03", "stage": 40}}
 {"id": "quest.main.mn03/journal.50", "place": "outpost-m6-m66", "at": {"quest": "quest.main.mn03", "stage": 50}}
 {"id": "quest.main.mn03/topic.mn03-heem-ask", "place": "outpost-m6-m66", "at": {"quest": "quest.main.mn03", "stage": 60}}
+{"id": "quest.main.mn02/topic.mn02-weeltul-waiting", "place": "jal-veesa", "at": {"quest": "quest.main.mn02", "stage": 10}}
+{"id": "quest.main.mn02/topic.mn-hist", "place": "jal-veesa", "at": {"quest": "quest.main.mn02", "stage": 20}}
+{"id": "quest.main.mn02/topic.mn02-vosh-moss", "place": "jal-veesa", "at": {"quest": "quest.main.mn02", "stage": 20}}
+{"id": "quest.main.mn02/topic.mn02-moss-what", "place": "jal-veesa", "at": {"quest": "quest.main.mn02", "stage": 25}}
+{"id": "quest.main.mn02/topic.mn02-give-moss", "place": "jal-veesa", "at": {"quest": "quest.main.mn02", "stage": 25}}
+{"id": "quest.main.mn02/topic.mn-eggs", "place": "jal-veesa", "at": {"quest": "quest.main.mn02", "stage": 25}}
+{"id": "quest.main.mn02/topic.mn-scar", "place": "jal-veesa", "at": {"quest": "quest.main.mn02", "stage": 25}}
+{"id": "quest.main.mn02/topic.mn02-vosh-work", "place": "jal-veesa", "at": {"quest": "quest.main.mn02", "stage": 30}}

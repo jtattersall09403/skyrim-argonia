@@ -840,7 +840,7 @@ topics:
 - id: topic.mn02-weeltul-waiting
   label: What are you waiting for?
   person: npc.mn.jal-veesa-minder
-  stages: [10, 20]
+  stages: [10]
   essential: false
   intent: "Weeltul, before Vosh-Leera has sent the player to her with the moss. Tells: she is waiting on Sithis' beard
     from Reed-Sill Weir, west down the road, for her cooling pool; young crocodiles lie below the weir. Vosh-Leera
@@ -1000,7 +1000,7 @@ topics:
     Their Archwardens man the old forts, patrol the roads and collect the tolls; inland the towns and tribes run themselves, as Jal-Veesa
     does. People call them "the Wardens", or "the New Beginning". Checks: nothing. Does: nothing.'
   new: true
-- id: topic.mn-umbriel
+- id: topic.mn02-vosh-umbriel
   label: What was Umbriel?
   person: npc.mn.vosh-leera
   stages:
