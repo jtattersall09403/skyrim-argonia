@@ -512,3 +512,6 @@
 {"t": "cmd", "place": "proving-ground", "verb": "build", "sub": "", "kind": "building", "start": 1796427138.41, "end": 1796427229.46, "secs": 91.0, "rc": 0, "queue": 0.0, "depth": 1, "job": "", "pass": "p1796425668", "args": "proving-ground --keep-going --places-dir /home/ubuntu/wt-rw/newworld/places --out /home/ubuntu/wt-rw/out/places/draft_check/proving-ground", "counts": {"dotnet_s": 32, "refs": 192}}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796427124.0, "end": 1796427271.5, "secs": 147.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796425668", "args": "check proving-ground", "counts": {"dotnet_s": 18}}
 {"t": "pass", "at": 1796427272.9, "edge": "end", "what": "the lead: an approaches.json for the posts road (roadway check, #118 item 59)", "pass": "p1796425668"}
+{"t": "pass", "at": 1796481481.48, "edge": "start", "what": "block proof of the proving ground's stations", "id": "p1796481481", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof", "branch": "pg-proof"}
+{"t": "phase", "at": 1796481481.77, "name": "pg-test: stations built on today's builder", "note": "", "pass": "p1796481481"}
+{"t": "pass", "at": 1796482156.39, "edge": "end", "what": "block proof of the proving ground's stations", "pass": "p1796481481"}
