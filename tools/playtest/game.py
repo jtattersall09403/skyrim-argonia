@@ -1194,6 +1194,8 @@ class Game:
         else:
             out.append(f"You use {self.name(e)}.")
         out += self._fire("use", e)
+        if kind == "door":              # a door opened, never only tried: a locked one returned above
+            out += self._fire("open", e)
         if kind == "door" and self.world.get("doors", {}).get(e):
             out += self._speaks_first()
         return "\n".join(out)

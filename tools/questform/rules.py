@@ -398,7 +398,7 @@ def late_triggers(fm: Form) -> dict[str, int]:
         if fm.stages[n]["ending"] != "none":
             continue
         for t in trig:
-            if t["kind"] in ("death", "take", "use") and n > t["sets"] and fm.stages[t["sets"]]["ending"] == "none":
+            if t["kind"] in ("death", "take", "use", "open") and n > t["sets"] and fm.stages[t["sets"]]["ending"] == "none":
                 out[t["id"]] = max(out.get(t["id"], 0), n)
     return out
 
@@ -904,7 +904,7 @@ def _asked(fm: Form):
     def targeted(ref, n):
         return any(ref in o["targets"] for o in fm.active_objectives(n))
     for t in fm.triggers:
-        if t["kind"] in ("take", "use") and asking(t["prerequisite"]) and not targeted(t["ref"], t["prerequisite"]):
+        if t["kind"] in ("take", "use", "open") and asking(t["prerequisite"]) and not targeted(t["ref"], t["prerequisite"]):
             out.append(("asked-is-target", f"trigger {t['id']}: {t['ref']} is to be {'taken' if t['kind'] == 'take' else 'used'} at stage "
                         f"{t['prerequisite']} and no objective active there targets it"))
     for ln in fm.lines:
@@ -975,7 +975,7 @@ def _away(fm: Form):
     for n in fm.numbers:
         for r in _switch_results(fm.stages[n]["results"]):
             for kind, c in fm.causes(n):
-                if kind in ("line", "take", "use"):
+                if kind in ("line", "take", "use", "open"):
                     out += _away_one(fm, c, r["ref"], f"stage {n}")
     return out
 
@@ -988,7 +988,7 @@ def _switch_cause(fm: Form):
         for kind, c in sorted(set(fm.causes(n)), key=str):
             # a timer's end switches the attackers of a defence on wherever the player waits out the hour: the block's
             # own moment (blocks.md "A defence with an hour to prepare")
-            if kind not in ("line", "take", "use", "timer"):
+            if kind not in ("line", "take", "use", "open", "timer"):
                 what = {"death": f"the death of {c}", "quest_stage": "another quest's stage",
                         "start": "the quest's start", "stage": "another stage's results"}[kind]
                 out.append(("switch-cause", f"stage {n} switches a reference and can be set by {what}, where the "
@@ -1007,7 +1007,7 @@ def _completes(fm: Form):
                         out.append(("completes-on-target", f"objective {o['number']} is completed by line "
                                     f"{ln['id']}, whose speaker {ln['speaker']} is not one of its targets"))
                 for tr in fm.open_triggers(s):
-                    if tr["sets"] == t and tr["kind"] in ("take", "use") and tr.get("ref") not in o["targets"]:
+                    if tr["sets"] == t and tr["kind"] in ("take", "use", "open") and tr.get("ref") not in o["targets"]:
                         out.append(("completes-on-target", f"objective {o['number']} is completed by trigger "
                                     f"{tr['id']}, which concerns none of its targets"))
     return out

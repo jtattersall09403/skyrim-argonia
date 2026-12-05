@@ -339,8 +339,9 @@ class Compiler:
             self.triggers.append({"kind": "quest_stage", "quest": q, "quest_stage": int(n),
                                   "prerequisite": frm, "sets": to})
         elif term == "flag" and a[0] in self.hooks and _on(a):
-            thing, _hook = self.hooks[a[0]]
-            self._trigger("use", self.use(thing, where), frm, to, until)
+            thing, hook = self.hooks[a[0]]
+            # `open`: the door opened (picked, keyed or unlocked), never only tried, as `activate` is on a locked door
+            self._trigger("open" if hook == "open" else "use", self.use(thing, where), frm, to, until)
         elif term == "objectiveComplete" and a[0] == self.qid:
             obj = next((o for s in self.rec["stages"] for o in s.get("objectives") or [] if o["id"] == a[1]), None)
             if obj is None:

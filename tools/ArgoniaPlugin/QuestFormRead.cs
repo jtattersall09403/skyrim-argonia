@@ -478,6 +478,23 @@ static class QuestFormRead
                             triggers.Add(cf);
                             continue;
                         }
+                        if (on == QuestForm.AliasOnOpen)
+                        {
+                            // a door opened (QuestForm.Triggers): IfStageDone its prerequisite, an until's IfStageAtMost, the stage
+                            var orow = Arrays(s.Properties, e);
+                            if (orow.Count is < 2 or > 3 || orow[0].Op != QuestForm.Op.IfStageDone || orow[^1].Op != QuestForm.Op.SetStageIfRunning
+                                || orow.Any(x => x.What != q.FormKey) || (orow.Count == 3 && orow[1].Op != QuestForm.Op.IfStageAtMost))
+                                throw No($"{an}: an open whose rows are not a prerequisite, an until and a stage");
+                            int opre = (int)orow[0].Num, osets = (int)orow[^1].Num;
+                            int? ountil = orow.Count == 3 ? (int)orow[1].Num + 1 : null;
+                            var ol = trigLabels.FirstOrDefault(p => p[1] == "open" && p[2] == an && p[^3] == opre.ToString() && p[^2] == osets.ToString()
+                                && (ountil is null ? p.Length == 6 : p[3] == $"until={ountil}")) ?? throw No($"an open trigger on {an} has no label");
+                            var ot = new JsonObject { ["id"] = ol[0], ["kind"] = "open", ["ref"] = an, ["prerequisite"] = opre, ["sets"] = osets };
+                            if (ountil is { } ou2) ot["until"] = ou2;
+                            if (ol[^1] == "choice") ot["choice"] = true;
+                            triggers.Add(ot);
+                            continue;
+                        }
                         var uk = on switch { 0 => "death", QuestForm.AliasOnTake => "take", QuestForm.AliasOnActivate or QuestForm.AliasOnRead => "use", _ => throw No($"{QuestForm.AliasScript} on {an}: On {on}") };
                         var dr = Death(Arrays(s.Properties, e), q.FormKey) ?? throw No($"{QuestForm.AliasScript} on {an} is no who-must-live death nor a trigger's rows");
                         // a trigger with an `until` (QuestForm.Triggers): its label names it

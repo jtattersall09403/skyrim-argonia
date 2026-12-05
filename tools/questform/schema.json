@@ -267,7 +267,7 @@
             "required": ["id", "kind", "ref", "prerequisite", "sets"],
             "properties": {
               "id": {"$ref": "#/$defs/id"},
-              "kind": {"enum": ["take", "use", "death", "arrive", "yield"]},
+              "kind": {"enum": ["take", "use", "open", "death", "arrive", "yield"]},
               "ref": {"$ref": "#/$defs/id"},
               "prerequisite": {"$ref": "#/$defs/stage"},
               "sets": {"$ref": "#/$defs/stage"},

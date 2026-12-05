@@ -290,6 +290,9 @@ first stage; at most the last stage; then the form's conditions (`not` inverts t
   carrying `until=<stage>`. Its `On` names the event the vanilla script of the kind hooks: left out for a death
   (OnDeath), 1 for a take (OnContainerChanged into the player), 2 for a use (OnActivate by the player), 3 for a book's
   use (OnRead);
+- `open` (a door the player opens, picked, keyed or unlocked, never only tried): always `ARG_AliasEffects` On 9
+  (OnOpen by the player) on the door's alias, its rows IfStageDone(prerequisite), an `until`'s IfStageAtMost(until - 1),
+  SetStageIfRunning(sets);
 - `quest_stage` (another form's quest): two guarded rows on that quest's stage, IfStageDone(prerequisite) then
   SetStageIfRunning(sets).
 
@@ -360,7 +363,7 @@ hint.
 | objective `objectiveText`, `target` (one ref, or several separated by commas); the stages its stage moves to by a successor or a fail-forward, but an ending (which closes every objective) | objective `text`, `targets`, `shown_at`, `completed_at`; objectives of the same words, targets and completion at several stages are one, shown at each |
 | successor or fail-forward `topicHeardFrom` (with gates under `all`) | a line at that stage that sets the stage, with those gates; when every line of the stage is gated, the fallback line after them (the topic's written `fail` info, else its `fallback` gist; refused as `fallback` without one when a skill or gold check no other line catches has none), gated on every gate but the check it can fail: the skill or gold check, or, with neither, the thing it asks the player to hold; never an ungated copy; a fallback left with every gate of the line before it is refused as `unsaid line` |
 | a topic's `when` | a gate on every line of the topic |
-| `hasItem`; `not npcAlive`; `questStage`/`stageEverReached`; a `flag` a `thing_hook` sets | take, death, quest-stage, use trigger; a take also gives its prerequisite stage the result `set_stage` to the trigger's stage `if_held` the item; two triggers of a kind on one ref that set one stage are one, from the lower prerequisite, when every way to the other passes it; any other pair (but a placed thing's takes towards two stages) is refused as `trigger` |
+| `hasItem`; `not npcAlive`; `questStage`/`stageEverReached`; a `flag` a `thing_hook` sets | take, death, quest-stage, use trigger (an `open` hook: an open trigger); a take also gives its prerequisite stage the result `set_stage` to the trigger's stage `if_held` the item; two triggers of a kind on one ref that set one stage are one, from the lower prerequisite, when every way to the other passes it; any other pair (but a placed thing's takes towards two stages) is refused as `trigger` |
 | a take, use or death trigger that `late-trigger` finds | its `until`: the row's own `until` when the successor or fail-forward states one, else the lowest other stage (not an ending) its prerequisite moves to, so it applies only while the step it stands for is open; still late, refused as `late trigger` |
 | a check of skill or gold on a topic's lines | each check's label appended to the prompt (`(Persuade)`, `(<skill>)`, `(<n> gold)`) unless the written prompt carries it; the fallback shares it |
 | `not npcAlive` to a failed ending | a who-must-live row (`main_message` for the main and faction groups), its `from` and `to` the first and last stage whose fail-forwards name the person, `from` raised to the first shown stage; while the quest waits at a hidden start stage, every line that moves it on is gated on that person alive (a death before the quest is shown leaves it unable to start, saying nothing) |

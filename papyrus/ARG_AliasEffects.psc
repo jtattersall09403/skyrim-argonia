@@ -7,7 +7,8 @@ spell of the School skill (or the one Effect) on it (OnMagicEffectApply, as MG01
 target's alias); 5 it yields in a fight (OnEnterBleedout: its fight quest's alias is Essential while the fight runs); on
 the player's own alias: 6 the player wakes from sleep (OnSleepStop, as the Dark Brotherhood's visit waits on the
 player's sleep); 7 the player steals a thing (the tracked stat Items Stolen); 8 Hours of game time pass after the
-StartTimer row arms the clock (RegisterForSingleUpdateGameTime). The rows guard themselves, so an event that comes again
+StartTimer row arms the clock (RegisterForSingleUpdateGameTime). On its reference: 9 the player opens the door (OnOpen,
+which a locked door does not raise while the player only tries it). The rows guard themselves, so an event that comes again
 does nothing again.}
 
 Int[] Property Op Auto
@@ -84,6 +85,12 @@ EndEvent
 
 Event OnActivate(ObjectReference akActionRef)
 	If On == 2 && akActionRef == Game.GetPlayer()
+		ARG_Effects.Run(Op, What, Num, 0, Op.Length, GetOwningQuest(), GetReference())
+	EndIf
+EndEvent
+
+Event OnOpen(ObjectReference akActionRef)
+	If On == 9 && akActionRef == Game.GetPlayer()
 		ARG_Effects.Run(Op, What, Num, 0, Op.Length, GetOwningQuest(), GetReference())
 	EndIf
 EndEvent

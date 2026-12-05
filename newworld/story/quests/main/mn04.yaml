@@ -202,20 +202,21 @@ things:
     Seal every scar behind you, as she showed you. Leave nothing at the hide. - K.
 hooks:
 - thing: thing.mn04.cage
-  hook: activate
+  hook: open
   setsFlag: flag.mn04.cage-opened
 placements:
 - ref: npc.mn.sesk
   kind: person
   base:
     kind: template_person
-    id: 'new: Naga-look Argonian female in ragged clothes'
+    id: '01412F:Skyrim.esm'
+    about: an Argonian woman in plain clothes (Neetrenaza's base, under Sesk's name), at a fixed level
   name: Sesk
+  level: 5
   anchor:
     place: tribal-camp-m2-m68
     rule: navmesh
     need: inside Sesk's Cage at the camp's west edge, the side farthest from the fire; the cage faces the creek
-    room: Sesk's Cage
   enabled: true
 - ref: thing.mn04.cage
   kind: door
@@ -248,7 +249,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'new: Naga guard, a war axe'
+    id: '105554:Skyrim.esm'
+    about: an armed Argonian man (WEAdventurerWarriorDualArgonianM, under our name), at a fixed level
   name: Naga Guard
   level: 5
   hostile: true
@@ -285,8 +287,10 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: npc.mn.sesk (the same person; a second position is her one reference moved, not a copy)
+    id: '01412F:Skyrim.esm'
+    about: Sesk at the landing, the same base as at the camp; the ending switches the camp's Sesk off and this one on
   name: Sesk
+  level: 5
   anchor:
     place: helstrom
     rule: navmesh
@@ -517,10 +521,6 @@ stages:
       - quest.main.mn04
       - ≥
       - 30
-  successors:
-  - to: 25
-    when:
-      flag: flag.mn04.cage-opened
   failForward:
   - to: 95
     when:
@@ -903,7 +903,7 @@ topics:
   new: true
 - id: topic.mn04-sesk-landing
   label: You got out of the camp, then.
-  person: npc.mn.sesk
+  person: npc.mn04.sesk-landing
   stages:
   - 90
   essential: false

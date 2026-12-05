@@ -1,0 +1,15 @@
+station pg36 ARG_PG_PG36 Station 39: A locked door that moves the quest only once it is open
+step 1 walk up to post 39
+when stage ARG_PG_PG36 >= 10
+expect objective ARG_PG_PG36 10 shown
+step 2 ask Keeper 39 for lockpicks
+when stage ARG_PG_PG36 >= 15
+expect items player 00000A:Skyrim.esm >= 3
+step 3 try the trapdoor and back out of the lock without picking it: nothing moves
+when stage ARG_PG_PG36 < 20
+step 4 pick the lock, then open the trapdoor
+when stage ARG_PG_PG36 >= 20
+expect objective ARG_PG_PG36 20 shown
+step 5 tell Keeper 39
+when stage ARG_PG_PG36 >= 30
+expect quest ARG_PG_PG36 completed

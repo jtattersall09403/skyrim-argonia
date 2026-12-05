@@ -270,6 +270,13 @@ STATIONS = [
      "why": "a line's stage makes the keeper's chest and the place's sleeping mat by post 38 the player's, as a quest "
             "gives a room's chest and bed: taking from the chest is no theft, and sleeping on the mat is allowed",
      "covers": ["result.give_ownership:container@outside", "result.give_ownership:thing@outside"]},
+    {"id": "pg36", "post": 39, "title": "A locked door that moves the quest only once it is open",
+     "why": "a trapdoor with a Novice lock: trying it and backing out of the lock moves nothing; picking it and opening "
+            "it moves the stage, as a cage door a quest waits on",
+     "covers": ["trigger.open:door@outside", "trigger.line:topic:person@outside > trigger.open:door@outside",
+                "trigger.arrive:marker@outside > trigger.open:door@outside",
+                "trigger.arrive:marker@outside > trigger.line:topic:person@outside",
+                "trigger.open:door@outside > trigger.line:topic:person@outside"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
      "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
@@ -1431,6 +1438,31 @@ def _pg35(st):
     f.step("open the chest: the prompt says Open, not Steal; lie down on the mat: it lets you rest", [], [])
     return [f]
 
+
+def _pg36(st):
+    f = Form(st); k = f.keeper()
+    h = f.ref(f"door.{f.sid}.trapdoor", "door", "existing_base", TRAPDOOR, dx=150, lock={"level": "novice"})
+    z = f.ref(f"zone.{f.sid}.post", "marker", "existing_base", ZONE_BASE, side="things")
+    item = ITEMS["lockpick"]
+    f.stage(0, "", shown=False)
+    f.stage(10, "At post 39 a trapdoor is locked. Keeper 39 has lockpicks for it.")
+    f.stage(15, "Keeper 39 gave me lockpicks for the trapdoor.", [{"do": "give_item", "item": item, "count": 3}])
+    f.stage(20, "I opened the trapdoor. Keeper 39 should hear of it.")
+    f.stage(30, "Keeper 39 heard that the trapdoor is open.", ending="completed")
+    f.objective(10, "Open the trapdoor by Keeper 39's post.", [10, 15], [20], [h, k])
+    f.objective(20, "Tell Keeper 39 the trapdoor is open.", [20], [30], [k])
+    f.begin(k)
+    f.trigger("arrive", z, 0, 10)
+    f.line(f"{f.sid}.picks", k, "Give me lockpicks for the trapdoor.", "Here. Station 39.", 10, 10,
+           [{"do": "set_stage", "stage": 15}])
+    f.trigger("open", h, 10, 20)
+    f.line(f"{f.sid}.told", k, "The trapdoor is open.", "So it is. Station 39.", 20, 20, [{"do": "set_stage", "stage": 30}])
+    f.step("walk up to post 39", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("ask Keeper 39 for lockpicks", [f"stage {f.edid} >= 15"], [f"items player {item} >= 3"])
+    f.step("try the trapdoor and back out of the lock without picking it: nothing moves", [f"stage {f.edid} < 20"], [])
+    f.step("pick the lock, then open the trapdoor", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("tell Keeper 39", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
+    return [f]
 
 def records() -> list[dict]:
     """Each station's placements in a quest record's shape (`placements` anchored at the proving ground, its

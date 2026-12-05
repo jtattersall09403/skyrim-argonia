@@ -176,7 +176,7 @@ def actions(g, fightable: set[str], speakers: set[str], refs: set[str] | None = 
     s, out = g.s, []
     if s["talking"] and s["question"]:
         out += [(("say", None, str(i), m[0]),) for i, m in enumerate(g._answers(), 1) if m[1] == "line"]
-    used = {t["ref"] for f in g.forms.values() for t in f["triggers"] if t["kind"] == "use"}
+    used = {t["ref"] for f in g.forms.values() for t in f["triggers"] if t["kind"] in ("use", "open")}
     picks = s["items"].get(G.LOCKPICK, 0) > 0
     here = [e for e in g._visible() if refs is None or e in refs]
     for e in here:

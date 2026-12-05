@@ -34,6 +34,7 @@ SCRIPTS = {   # the generic scripts each family of shapes runs in the engine (bl
     "trigger.line": ["papyrus/ARG_LineEffects.psc", "papyrus/ARG_Effects.psc"],
     "trigger.take": ["papyrus/ARG_AliasEffects.psc", "papyrus/ARG_QuestStages.psc"],
     "trigger.use": ["papyrus/ARG_AliasEffects.psc", "papyrus/ARG_QuestStages.psc"],
+    "trigger.open": ["papyrus/ARG_AliasEffects.psc", "papyrus/ARG_QuestStages.psc"],
     "trigger.death": ["papyrus/ARG_AliasEffects.psc", "papyrus/ARG_QuestStages.psc"],
     "trigger.quest_stage": ["papyrus/ARG_QuestStages.psc"],
     "start": ["papyrus/ARG_QuestStages.psc"],
@@ -151,6 +152,8 @@ def form_shapes(form: dict) -> set[str]:
         elif t["kind"] == "use":
             k = R.kind(t["ref"])
             out.add(f"trigger.use:{k}@{R.where(t['ref'])}")
+        elif t["kind"] == "open":
+            out.add(f"trigger.open:door@{R.where(t['ref'])}")
         elif t["kind"] == "death":
             out.add(f"trigger.death:{R.kind(t['ref'])}@{R.where(t['ref'])}")
         elif t["kind"] == "arrive":

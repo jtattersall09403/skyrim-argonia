@@ -1,0 +1,213 @@
+{
+ "version": 1,
+ "names": {
+  "00000A:Skyrim.esm": "Lockpick"
+ },
+ "quest": {
+  "id": "quest.pg.pg36",
+  "editor_id": "ARG_PG_PG36",
+  "name": "Proving Ground 39: A locked door that moves the quest only once it is open",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "At post 39 a trapdoor is locked. Keeper 39 has lockpicks for it."
+  },
+  {
+   "number": 15,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "give_item",
+     "item": "00000A:Skyrim.esm",
+     "count": 3
+    }
+   ],
+   "journal": "Keeper 39 gave me lockpicks for the trapdoor."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I opened the trapdoor. Keeper 39 should hear of it."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "Keeper 39 heard that the trapdoor is open."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Open the trapdoor by Keeper 39's post.",
+   "shown_at": [
+    10,
+    15
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "door.pg36.trapdoor",
+    "person.pg36.keeper"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Tell Keeper 39 the trapdoor is open.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg36.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg36.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "name": "Keeper 39"
+  },
+  {
+   "id": "door.pg36.trapdoor",
+   "kind": "door",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "0E9E07:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "lock": {
+    "level": "novice"
+   }
+  },
+  {
+   "id": "zone.pg36.post",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "033F50:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg36.begin",
+   "speaker": "person.pg36.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 39.",
+   "text": "Station 39: A locked door that moves the quest only once it is open.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg36.picks",
+   "speaker": "person.pg36.keeper",
+   "kind": "topic",
+   "prompt": "Give me lockpicks for the trapdoor.",
+   "text": "Here. Station 39.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 15
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg36.told",
+   "speaker": "person.pg36.keeper",
+   "kind": "topic",
+   "prompt": "The trapdoor is open.",
+   "text": "So it is. Station 39.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "arrive.zone.pg36.post.0-10",
+   "kind": "arrive",
+   "ref": "zone.pg36.post",
+   "prerequisite": 0,
+   "sets": 10
+  },
+  {
+   "id": "open.door.pg36.trapdoor.10-20",
+   "kind": "open",
+   "ref": "door.pg36.trapdoor",
+   "prerequisite": 10,
+   "sets": 20
+  }
+ ],
+ "must_live": []
+}

@@ -585,7 +585,7 @@ def statement(sk: Sketch, n: int, toks) -> None:
             raise SketchError(f"line {lid}: a topic or answer has the player's words (`ask \"...\"`)")
         sk.lines.append(ln)
         sk.src[("line", lid)] = n
-    elif w in ("take", "use", "death"):
+    elif w in ("take", "use", "open", "death"):
         ref = s.word("a thing or person")
         t = {"kind": w, "ref": ref, "line": n}
         _trigger_tail(s, t)

@@ -117,6 +117,8 @@ class Quest:
             thing, hook = self._hook(a[0])
             if thing is None:
                 return []
+            if hook == "open":        # the door opened, never only tried
+                return [(f"trigger.open:door@{self.where(thing)}", thing)]
             how = "read:book" if hook == "read" else self.of(thing)
             return [(f"trigger.use:{how}@{self.where(thing)}", thing)]
         if term == "placeEntered":

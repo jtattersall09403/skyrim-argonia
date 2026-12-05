@@ -18,7 +18,8 @@ two cases: a person dead, `{not: {npcAlive: <npc>}}`, and a counter below a numb
 `enableRef` and `disableRef`).
 
 **Using or reading a thing** moves a stage through a hook: a row in `story/data/db/thing_hook.jsonl`
-(`quest_id`, `thing_id`, `hook` `activate` or `read`, `sets_flag`), and a successor whose `when` is that `flag`; the
+(`quest_id`, `thing_id`, `hook` `activate`, `read` or `open`, `sets_flag`; `open` for a locked door the quest waits on
+to be opened, since `activate` fires when the player only tries the lock), and a successor whose `when` is that `flag`; the
 compiler makes it a use trigger on the thing. `python3 -m tools.argonia_world.db check` validates the row. Worked records: `quest_record export quest.main.mq03` (main) and `quest_record export
 quest.local.lq25` (local).
 
@@ -137,7 +138,7 @@ and the place's build takes each `need` as a promise. Its people are `npc.<line>
 marked `invented` until the place's people source holds them. A person placed at a place in a role its drafted people
 have (its cook, its gang-master) is that place's person, one person: the place's people source gives the row of that
 role `cast: <the placement's ref>` and the record's name (the skill `place-people`). Its use and read triggers are listed under `hooks`
-(`{thing, hook: activate | read, setsFlag}`), the rows `thing_hook` gets when it is imported. Its conditions and
+(`{thing, hook: activate | read | open, setsFlag}`), the rows `thing_hook` gets when it is imported. Its conditions and
 actions are the compiler's terms like any record's. A stage that moves when the player reaches a place (what they
 plainly see there is then recorded, and the marker moves to it) has the successor `placeEntered: <new-world place id>`,
 the term of the block owed "an objective with no marker until found". `python3 -m tools.questform compile

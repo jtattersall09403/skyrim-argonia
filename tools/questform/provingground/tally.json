@@ -712,6 +712,11 @@
     "MN19"
    ]
   },
+  "trigger.open:door@outside": {
+   "used_by": [
+    "MN04"
+   ]
+  },
   "trigger.quest_stage": {
    "used_by": [
     "MN17"
@@ -918,7 +923,12 @@
     "newworld/story/scenes/*.yaml: a hearing heard the first time the player comes in (scenes.py, start: first_entry)"
    ]
   },
-  "trigger.arrive:marker@outside > trigger.line:topic:person@inside": {
+  "trigger.arrive:marker@outside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN04"
+   ]
+  },
+  "trigger.arrive:marker@outside > trigger.open:door@outside": {
    "used_by": [
     "MN04"
    ]
@@ -973,7 +983,6 @@
     "MN01",
     "MN02",
     "MN03",
-    "MN04",
     "MN05",
     "MN08",
     "MN10"
@@ -1017,7 +1026,8 @@
   },
   "trigger.line:topic:person@outside > trigger.line:topic:person@inside": {
    "used_by": [
-    "MN02"
+    "MN02",
+    "MN04"
    ]
   },
   "trigger.line:topic:person@outside > trigger.line:topic:person@outside": {
@@ -1026,6 +1036,11 @@
     "MN12",
     "MN14",
     "MN17"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.open:door@outside": {
+   "used_by": [
+    "MN04"
    ]
   },
   "trigger.line:topic:person@outside > trigger.take:container@outside": {
@@ -1042,6 +1057,11 @@
   "trigger.line:topic:person@outside > trigger.use:door@outside": {
    "used_by": [
     "MN12"
+   ]
+  },
+  "trigger.open:door@outside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN04"
    ]
   },
   "trigger.quest_stage > trigger.line:topic:person@outside": {

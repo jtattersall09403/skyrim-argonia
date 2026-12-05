@@ -87,7 +87,7 @@ static class QuestForm
     public const float ZoneHalf = 600, ZoneHalfHeight = 450;
     // ARG_AliasEffects's On: the event its rows run on (its death when left out); a take, use or read with an `until`
     public const int AliasOnTake = 1, AliasOnActivate = 2, AliasOnRead = 3, AliasOnCast = 4, AliasOnYield = 5,
-        AliasOnWake = 6, AliasOnTheft = 7, AliasOnTimer = 8;
+        AliasOnWake = 6, AliasOnTheft = 7, AliasOnTimer = 8, AliasOnOpen = 9;
     // the triggers on the player's own alias (a forced reference to the player): the event, by the form's kind
     public static readonly Dictionary<string, int> PlayerTriggers = new() { ["wake"] = AliasOnWake, ["theft"] = AliasOnTheft, ["timer"] = AliasOnTimer };
     public const string PowerScript = "ARG_PowerEffects", AllyAlias = "ally";
@@ -1879,6 +1879,26 @@ static class QuestForm
             if (kind is "take" or "death" && A(b.F, "triggers").Any(o => S(o, "kind") == kind && S(o, "ref") == r.Id && I(o, "sets") == sets && I(o, "prerequisite") < pre
                 && (o.TryGetProperty("until", out var ou) ? ou.GetInt32() : (int?)null) == until))
             {
+                b.Labels.Add($"trigger={id}|{kind}|{r.Id}|{untilLabel}{pre}|{sets}|{(B(t, "choice") ? "choice" : "")}");
+                continue;
+            }
+            // a door the player opens (picked, keyed or already unlocked): ARG_AliasEffects on OnOpen, which a locked
+            // door does not raise when the player only tries it, as OnActivate would; the rows guard the prerequisite,
+            // an until and the stage
+            if (kind == "open")
+            {
+                if (r.Kind != "door") throw c.No("trigger", $"{id}: only a door is opened");
+                var oe = new ScriptEntry { Name = AliasScript };
+                var rows = new List<Row> { new(Op.IfStageDone, b.Q.FormKey, pre) };
+                if (until is { } uo)
+                {
+                    if (uo <= pre) throw c.No("trigger", $"{id}: its until {uo} is not after its prerequisite {pre}");
+                    rows.Add(new Row(Op.IfStageAtMost, b.Q.FormKey, uo - 1));
+                }
+                rows.Add(new Row(Op.SetStageIfRunning, b.Q.FormKey, sets));
+                oe.Properties.AddRange(Arrays(rows));
+                oe.Properties.Add(QuestKit.Int("On", AliasOnOpen));
+                AddAliasScript(c, b, r, oe, id);
                 b.Labels.Add($"trigger={id}|{kind}|{r.Id}|{untilLabel}{pre}|{sets}|{(B(t, "choice") ? "choice" : "")}");
                 continue;
             }
