@@ -818,7 +818,7 @@ topics:
   stages: [25]
   essential: false
   intent: "Weeltul, while the player holds the moss. Tells: laid in an egg-pool as a poultice, Sithis' beard warms the
-    sap for a few days; her pool is cooling and she has turned the eggs twice today. Give it to her and she will show
+    sap for a few days; her pool is cooling and she turns the eggs twice a day now. Give it to her and she will show
     the player the tree. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn-hist
@@ -836,10 +836,16 @@ topics:
   stages: [10, 20, 25, 30, 90]
   essential: false
   intent: "Weeltul. Tells: she is Weeltul, tree-minder of Jal-Veesa: she tends the town's Hist, keeps its egg-pool and
-    draws its sap; every hatchling of the town comes to her on its naming day. Before the player has the moss she adds
-    that she is waiting on Sithis' beard from Reed-Sill Weir, west down the road, for her cooling pool, and that
-    Vosh-Leera, who asked for it, will see it first.
-    Checks: nothing. Does: nothing."
+    draws its sap; every hatchling of the town comes to her on its naming day. Checks: nothing. Does: nothing."
+  new: true
+- id: topic.mn02-weeltul-waiting
+  label: What are you waiting for?
+  person: npc.mn.jal-veesa-minder
+  stages: [10, 20]
+  essential: false
+  intent: "Weeltul, before Vosh-Leera has sent the player to her with the moss. Tells: she is waiting on Sithis' beard
+    from Reed-Sill Weir, west down the road, for her cooling pool; young crocodiles lie below the weir. Vosh-Leera
+    asked for the moss and will see it before Weeltul does. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-give-moss
   label: I brought Sithis' beard from the weir.
@@ -870,7 +876,7 @@ topics:
   essential: false
   intent: 'Weeltul. Tells: Argonian eggs are laid in the pool among a Hist''s roots, and the tree keeps them warm and alive
     through its roots. If a tree''s bond with its eggs is cut, the unborn die in the shell. A village whose tree dies has
-    no future: nothing in its pools will hatch again. This pool is cooling; she has turned the eggs twice today. Checks:
+    no future: nothing in its pools will hatch again. This pool is cooling; she turns the eggs twice a day now. Checks:
     nothing. Does: nothing.'
   uses:
   - fact.mn02.loses
@@ -901,7 +907,7 @@ topics:
   person: npc.mn.jal-veesa-minder
   stages: [25, 30, 90]
   essential: false
-  intent: 'Weeltul. Tells, in a line or two: a flying city that came down on Lilmoth long ago, called by the An-Xileel through
+  intent: 'Weeltul. Tells, in a line or two: a flying city that came down on Lilmoth long ago, called by the An-Xileel, who ruled the marsh then, through
     Lilmoth''s mad tree; every minder is taught it as a warning of what a tree can be made to do. Checks: nothing. Does:
     nothing.'
   uses:
