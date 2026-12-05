@@ -231,3 +231,10 @@ def test_the_builders_draw_every_region_s_area_from_its_cells():
     assert "RegionPointListData" in cs and "BorderRegion" in cs
     for f in ("NewWorld.cs", "NewWorldWorldspaces.cs"):
         assert "RegionAreas.Lay(mod)" in (REPO / "tools/ArgoniaPlugin" / f).read_text()
+
+
+def test_a_place_s_cells_are_left_out_of_the_region_s_map_named_area():
+    """Inside a map-named region's area the game names the region, not the cell's location (the places deploy's
+    start proof at ANWHelstrom read 'Murkwood'); a place's cells stay out of its region's areas."""
+    cs = (REPO / "tools/ArgoniaPlugin/RegionAreas.cs").read_text()
+    assert "PlaceCell(c, r.FormKey)" in cs and "c.Location" in cs and "Map?.Name" in cs

@@ -6,6 +6,9 @@ using Noggog;
 // WeatherSnow, WeatherTundra, WeatherReach, WeatherTundraMarsh ...) has region areas (RPLI/RPLD point lists, 4 to 127
 // points), and its cells list it too (XCLR). Ours are drawn from the cells that list each region: one rectangle per run
 // of neighbouring cells along a row (a region area is one polygon without holes). Border regions keep their own outline.
+// A cell that carries a place's location (XLCN other than the region's own, same-named location) is left out of the
+// region's areas: inside a region area the game names the region's map name (a save there names 'Murkwood', not
+// 'Helstrom'), as Skyrim.esm keeps its map-named regions off its towns' cells, so a place's cells name the place.
 static class RegionAreas
 {
     const float Cell = 4096;
@@ -14,11 +17,16 @@ static class RegionAreas
     {
         var runs = 0;
         var byRegion = new Dictionary<FormKey, List<(int x, int y)>>();
+        var mapName = mod.Regions.ToDictionary(r => r.FormKey, r => r.Map?.Name?.String);
+        var locName = mod.Locations.ToDictionary(l => l.FormKey, l => l.Name?.String);
+        bool PlaceCell(Cell c, FormKey reg) => !c.Location.IsNull && mapName.GetValueOrDefault(reg) is { } m
+            && locName.TryGetValue(c.Location.FormKey, out var n) && n != m;
         foreach (var w in mod.Worldspaces)
             foreach (var b in w.SubCells) foreach (var sb in b.Items) foreach (var c in sb.Items)
                 if (c.Grid is { } g)
                     foreach (var r in c.Regions ?? [])
-                        (byRegion.TryGetValue(r.FormKey, out var l) ? l : byRegion[r.FormKey] = new()).Add((g.Point.X, g.Point.Y));
+                        if (!PlaceCell(c, r.FormKey))
+                            (byRegion.TryGetValue(r.FormKey, out var l) ? l : byRegion[r.FormKey] = new()).Add((g.Point.X, g.Point.Y));
         foreach (var reg in mod.Regions)
         {
             if (reg.MajorFlags.HasFlag(Region.MajorFlag.BorderRegion) || !byRegion.TryGetValue(reg.FormKey, out var cells)) continue;
