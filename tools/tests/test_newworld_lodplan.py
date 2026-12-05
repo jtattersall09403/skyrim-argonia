@@ -219,3 +219,12 @@ def test_a_landmarks_model_gets_a_model_rule_so_dyndolod_draws_its_base():
     assert len(f) == 1 and "passes its base over" in f[0]
     f = lodplan.reference_rule_faults(rows, ["ArgoniaNewWorld.esm;00012345", "h\\hist.nif"], places)
     assert any("not the places plugin" in x for x in f) and any("no planned landmark" in x for x in f)
+
+
+def test_a_landmark_sharing_a_trees_model_gets_no_model_rule():
+    rows = [{"edid": "Hist", "mech": "object", "model": "h\\hist.nif", "refs": 1, "mask": "ArgoniaNWPlaces.esp;00012345"},
+            {"edid": "HistTree", "mech": "tree", "sig": "TREE", "model": "H\\Hist.nif", "refs": 250},
+            {"edid": "Temple", "mech": "object", "model": "t\\temple.nif", "refs": 1, "mask": "ArgoniaNWPlaces.esp;00012346"}]
+    lodplan.shared_tree_models(rows)
+    assert rows[0]["mech"] == "none" and rows[2]["mech"] == "object"
+    assert set(lodplan.rule_masks(rows)) == {"argonianwplaces.esp;00012346", "t\\temple.nif"}

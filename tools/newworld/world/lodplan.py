@@ -373,6 +373,7 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
             if r["triangles"] is not None:
                 tris.setdefault(r["model"].lower(), r["triangles"])
         rows += prow
+        shared_tree_models(rows)
         blocks.update(pblocks)
     load = budget(rows, blocks, tris)
     targets = lod_targets(rows, blocks, load)
@@ -591,6 +592,18 @@ def _model(r: dict) -> str:
 def carried(r: dict) -> bool:
     """A landmark drawn by its reference rule whose base has no LOD models of its own: its model needs a model rule."""
     return bool(r.get("mask")) and r["mech"] in ("object", "lodmodel") and not r.get("distant_lod")
+
+
+def shared_tree_models(rows: list[dict]) -> None:
+    """A landmark that needs a model rule (carried) but whose model is also a billboarded TREE's gets none: a model
+    rule draws every base of its model, TREE bases too, and takes their billboards away (the small world: a TREE under
+    a LOD4 Full model rule got no far form at all). Such a landmark is planned without LOD until its base carries LOD
+    models of its own (Has Distant LOD and MNAM: DynDOLOD's catch-all then draws it, the reference rule over it)."""
+    trees = {_model(r) for r in rows if r["mech"] == "tree"}
+    for r in rows:
+        if carried(r) and _model(r) in trees:
+            r.update(mech="none", lod8=False, lod16=False, why="a landmark whose model is also a billboarded tree's: a "
+                     "model rule would take the trees' billboards; it needs LOD models on its own base")
 
 
 def rule_masks(rows: list[dict]) -> dict[str, dict]:
