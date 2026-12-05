@@ -9,8 +9,8 @@ that the thing is added from a named mod or from Skyrim. Everything is inside th
 with the additions listed in section 11. The Chainbreakers' enemy family has its own page:
 [House Ulvarys](owing-house.md).
 
-**Words.** *The Owing*: the marsh's sentence, months of owed work in place of a cell. *Nushmeeko*: one month of
-that work. *A work roll*: the written sheet that names a person under an Owing, the months set on them and who has
+**Words.** *The Owing*: the marsh's sentence, days of owed work in place of a cell. *Nushmeeko*: one day of
+that work. *A work roll*: the written sheet that names a person under an Owing, the days set on them and who has
 bought them. *House Ulvarys*: a Dunmer merchant family of Thorn that buys Owings and works the people under them for
 profit; "House Ulvarys" in speech. *Catchers*: House Ulvarys' hired fighters, who bring back people who run. *A safe
 house*: a bed, a chest and a friend of the Chainbreakers, hidden in a town or a post. *Washed out*: the faded
@@ -101,7 +101,7 @@ own in the Well-Room.
 
 ## 3. The thing at stake
 
-An Owing began as a fair thing. An arbitrator turns a harm into months of work, the debtor works them off, and then
+An Owing began as a fair thing. An arbitrator turns a harm into days of work, the debtor works them off, and then
 the matter is closed and never spoken of again (`topics/labour-and-bondage.md:72-77`). In much of the province it
 still works that way, and its defenders are telling the truth about their own villages
 (`topics/labour-and-bondage.md:137`, `:140-141`).
@@ -110,7 +110,7 @@ In the north and east it has drifted. Whoever has the estate or the crossing now
 (`topics/labour-and-bondage.md:84-89`), and at the crossings that means the Archwardens. They set Owings on carters
 who cannot pay a toll and sell those Owings on, and the Xeech-Leel look away because the wardens' pay comes out of the tolls. An
 Owing can be sold on, and the debtor goes with it (`:90-93`). Food, breakage and sickness are added to it, so it grows
-faster than it can be worked (`:94-96`). When a debtor dies, the months pass to the household (`:97-99`). A person can
+faster than it can be worked (`:94-96`). When a debtor dies, the days pass to the household (`:97-99`). A person can
 be born owing, sold twice and never called a slave (`:101-103`). The Owing is the province's whole trade in people now:
 every sale of a person in 4E 201 is a sale of an Owing, and no Telvanni buyer takes the living any more.
 
@@ -125,7 +125,7 @@ Jeen-Wei says so when he meets the player.
 ## 4. The truth under the story
 
 **What the player is shown.** One Dunmer family has bought the worst Owings of the north and east. House Ulvarys
-bought them from the ex-Archein families who set the months (`topics/labour-and-bondage.md:132`) and from the
+bought them from the ex-Archein families who set the days (`topics/labour-and-bondage.md:132`) and from the
 Archwardens' toll posts, and they move the people under them from work to work. The Chainbreakers free them one by
 one.
 
@@ -135,7 +135,7 @@ proof of every month it claims. Without it House Ulvarys can collect nothing. Wi
 drifts at once in one family's hand.
 
 **What the Chainbreakers hide.** Llaros Seloth, who keeps the Thorn safe house, was House Ulvarys' assessor for ten
-years. He set many of the months in the great roll. He tells the player he left them in disgust. In truth Aldyne
+years. He set many of the days in the great roll. He tells the player he left them in disgust. In truth Aldyne
 threw him out for skimming, and he still sells House Ulvarys the place of a safe house now and then. He tells their
 factor where it is, and the factor pays him in gold. That is how House Ulvarys' fighters find the safe house at Redclay
 Watch (quest 8). The player finds his hand in the factor's letters in quest 11. The man who carries the Twin Lamps'
@@ -145,9 +145,9 @@ history most proudly is the one who tells their enemy where its houses stand.
 
 | Who | What they want | What they hide, or what it costs |
 |---|---|---|
-| **Mere-Halu**, leader of the Chainbreakers, in the Well-Room under Stormhold | every long Owing ended by a ruling that lasts | she was born owing in Thorn's saltrice fields, under months her mother never finished. She would rather win in law, and she will give up the band to do it |
+| **Mere-Halu**, leader of the Chainbreakers, in the Well-Room under Stormhold | every long Owing ended by a ruling that lasts | she was born owing in Thorn's saltrice fields, under days her mother never finished. She would rather win in law, and she will give up the band to do it |
 | **Jeen-Wei**, a Chainbreaker who poses as a held worker | new hands who will act | he lets strangers believe he is a captive until they prove themselves |
-| **Llaros Seloth**, a Dunmer who keeps the Thorn safe house | House Ulvarys broken, and his own name out of their great roll | he set many of the months in that roll. He tells House Ulvarys' factor where safe houses are, for gold. He lies about why he left them |
+| **Llaros Seloth**, a Dunmer who keeps the Thorn safe house | House Ulvarys broken, and his own name out of their great roll | he set many of the days in that roll. He tells House Ulvarys' factor where safe houses are, for gold. He lies about why he left them |
 | **Aldyne Ulvarys**, matriarch of House Ulvarys | her family's fortune, and the Owing left as it is | she writes the great roll herself. She argues, honestly, that without the Owing the province has no law at all |
 | **Ah-Kesh**, House Ulvarys' catch-captain, an Argonian of an ex-Archein family | his pay, and the Chainbreakers' leader caught | his family set Owings at the crossings for generations. He is the one fighter House Ulvarys cannot replace |
 | **Speaks-at-the-Falls**, a Vicecanon of Stormhold | order on the border, and an end to the trouble the Owing makes | she will rule against House Ulvarys only on its own written proof, and she will not pardon the Chainbreakers for nothing |
@@ -158,7 +158,7 @@ history most proudly is the one who tells their enemy where its houses stand.
 for an Owing. The owner asked for many of them, each with a story of their own. When a player asks a worker about
 the work, the worker tells that story. Some are working off a fair debt: a thief at Tenmal who stole a boat and has
 two months left, a Jal-Veesa net-mender who broke a weir. Many are not: a Surkina woman whose three months became
-nine when her hut was charged for her own meals of rice, a Coldbrine digger who was born owing his father's months, a
+nine when her hut was charged for her own meals of rice, a Coldbrine digger who was born owing his father's days, a
 Stormhold delver sold twice in one season. Each of the second kind ends with a rumour. "There are people who take
 rolls and burn them. They call themselves Chainbreakers. They hang two lamps where they live. A herder at Saltmeadow
 Farm says they freed his cousin."
@@ -184,7 +184,7 @@ not to the chest. Every way is open to a new character.
   murderer. The quest fails and the band's door shuts.
 
 The player gives the roll to Jeen-Wei. He tears it in two and tells the truth. He is a Chainbreaker, and the farm's
-householder bought him knowing his months had grown past paying. The band wants people who act. He invites the player in,
+householder bought him knowing his days had grown past paying. The band wants people who act. He invites the player in,
 gives them 50 gold for the road and the Twin Lamps' password, and tells them how to know a safe house by its two
 lamps. The band's nearest house is in Thorn, kept by Llaros Seloth. The journal marks his door, and Jeen-Wei names
 the boat from Seafalls to Thorn (35 gold). The screen fades to black. When it clears, Jeen-Wei is gone.
@@ -498,10 +498,10 @@ Speech to intimidate. *Reward:* Aldyne's enchanted robe and staff if she is dead
 Mere-Halu in the Well-Room".
 
 - *Who speaks first.* In the Well-Room Mere-Halu speaks first and asks for the roll. The player opens it (a book; its
-  text is read like any book). Llaros's name is on every second page as the assessor who set the months, and the
+  text is read like any book). Llaros's name is on every second page as the assessor who set the days, and the
   journal says so.
 - *Mere-Halu's case.* Take it to Speaks-at-the-Falls. With House Ulvarys' own hand as proof, she and Thorn's Vicecanon
-  can rule that in their two cities an Owing ends when its months end. It may not be sold, grown or passed on, and
+  can rule that in their two cities an Owing ends when its days end. It may not be sold, grown or passed on, and
   only an arbitrator with a Nisswo witness may set it (`topics/labour-and-bondage.md:158-159`). A Vicecanon's ruling
   binds only her own city (`extrapolation/argonia-4e201-state.md` §1, §2.2), but Stormhold and Thorn are where the
   Ulvarys' Owings were set and sold.
@@ -558,7 +558,7 @@ player chooses, the journal says what each gives and costs.
   their guards treat the player as a friend, and every safe house becomes a free wayhouse open to them. The last
   reward, the Hasp of the Falls, an amulet (a Skyrim amulet under our name) with a custom enchantment. The wearer
   cannot be held by Paralysis, and their Speech checks to intimidate count as twenty points higher.
-- *It costs:* Llaros Seloth is put under an Owing for the months he set. His house in Thorn closes, and so does his
+- *It costs:* Llaros Seloth is put under an Owing for the days he set. His house in Thorn closes, and so does his
   trade. House Ulvarys' coffers at Julo go to the people who were held there, so the player takes nothing from them. The band's
   raids end. There are no more Chainbreaker jobs after this. Mere-Halu becomes an arbitrator's witness, takes the two
   lamps and leaves the Well-Room.

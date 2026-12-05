@@ -101,7 +101,7 @@ remembers, lets go, and survives.
   the state's customs regime at the recognised ports, chiefly Archon and Stormhold (X, state §1, §4). Tribal ground is spoken-first: there a written document is a foreign object, and the Agaceph's books and
   Hutan-Tzel's runes are the exceptions.
 - **Law is arbitration, witnessed and then forgotten.** Disputes go to the tree-minder or to an arbitrator both
-  sides choose (C, `regions/murkmire.md`; culture). The award is an apology and months of work, counted in
+  sides choose (C, `regions/murkmire.md`; culture). The award is an apology and days of work, counted in
   nushmeekos. When the work is done, by custom nobody may mention it again (X, labour §2). The old ku-vastei
   arbiters are almost gone (C/X, state §2.4).
 - **Trade has three tiers.** Septims in the cities, ports, roads and border; barter in tools, salt, sap, hide,

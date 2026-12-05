@@ -189,9 +189,9 @@ definite-article abstractions.
 - **No modern idiom in a mouth that could not hold it** — "okay", "issue"
   (meaning problem), "reach out", "impact" as a verb, "process" as a noun.
 - **No personification.** A thing, place, document, institution or abstraction
-  never does what only a person does: not "the roll adds months", "the hold
+  never does what only a person does: not "the roll adds days", "the hold
   heard you", "the village wants", "the law knows". Name who does it ("I add
-  months to the roll", "we heard you in the hold") or state the plain fact.
+  days to the roll", "we heard you in the hold") or state the plain fact.
   Lint ban B01.
 - **Do not overuse "hold" or "keep" for occupying a place.** *Keep* for
   garrisoning, manning or holding a place or post gets the same cap as

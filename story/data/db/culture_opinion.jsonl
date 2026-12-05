@@ -163,7 +163,7 @@
 {"culture_sheet_id":"culture.people.argonian-port","opinion_class":"place","lean":1,"text":"The port is home; the interior is where family lives and visits are long.","source":"inferred"}
 {"culture_sheet_id":"culture.people.argonian-port","opinion_class":"rumour","lean":1,"text":"Everything comes through the docks first.","source":"inferred"}
 {"culture_sheet_id":"culture.people.argonian-port","opinion_class":"trade","lean":1,"text":"Small cargo, fast boats, cash at the wharf.","source":"world/sources/lore/extrapolation/argonia-4e201-state.md"}
-{"culture_sheet_id":"culture.people.argonian-port","opinion_class":"work","lean":0,"text":"Work is a berth bought, a cargo moved and a share split; debtors' months pay for most berths.","source":"world/sources/lore/topics/labour-and-bondage.md"}
+{"culture_sheet_id":"culture.people.argonian-port","opinion_class":"work","lean":0,"text":"Work is a berth bought, a cargo moved and a share split; debtors' days pay for most berths.","source":"world/sources/lore/topics/labour-and-bondage.md"}
 {"culture_sheet_id":"culture.people.argonian-tribal","opinion_class":"danger","lean":0,"text":"The marsh is not dangerous to those it raised; it is dangerous to everyone else.","source":"world/sources/lore/topics/labour-and-bondage.md"}
 {"culture_sheet_id":"culture.people.argonian-tribal","opinion_class":"directions","lean":1,"text":"Directions are given by water, root and landmark, never by miles.","source":"inferred"}
 {"culture_sheet_id":"culture.people.argonian-tribal","opinion_class":"empire","lean":-1,"text":"The Empire is a story the old ones tell about roads that rotted the cargo.","source":"world/sources/lore/topics/foreign-powers.md"}

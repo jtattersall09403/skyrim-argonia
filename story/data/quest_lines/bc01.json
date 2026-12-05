@@ -6,7 +6,7 @@
     "variant": "main",
     "prompt": "What is an Owing?",
     "lines": [
-     "There are no jails in Black Marsh. When a person does a wrong, they pay it in work, in nushmeekos. A nushmeeko is one month of work that nobody thanks you for, and once it is worked off nobody mentions it again.",
+     "There are no jails in Black Marsh. When a person does a wrong, they pay it in work, in nushmeekos. A nushmeeko is one day of work that nobody thanks you for, and once it is worked off nobody mentions it again.",
      "In the south that has gone bad. Whoever holds the estate or the landing does the reckoning, and he writes food, breakage and sickness onto the months until they never end.",
      "A person can be born owing and die owing. I was born owing, and I got out. That is why I do what I do."
     ],
@@ -68,7 +68,7 @@
     "variant": "main",
     "prompt": "What is the job?",
     "lines": [
-     "Her name is Rows-For-Another. Eleven years ago she holed a boat on the Tulm-Varo estate north of town, and the estate's keeper set her four nushmeekos, four months of work. She owes more now than she did then.",
+     "Her name is Rows-For-Another. Eleven years ago she holed a boat on the Tulm-Varo estate north of town, and the estate's keeper set her a hundred and twenty nushmeekos, a hundred and twenty days of work. She owes more now than she did then.",
      "I give you a leaf in my own hand, five picks and 100 gold. Her leaf lies in the estate's count-box: take it, and leave mine in its place. The gold is the first price. By custom an Owing paid at its first price is closed for good, and Hulm-Tei, the keeper, has refused it from me twice. He may not refuse it from someone who brings more than coin.",
      "There are three doors, and any one will do: rob the box, make Hulm-Tei strike her leaf himself, or get past Brings-Them-Back, the fetcher on the channel. Each door costs. Seen at the box, you are a thief on the estate's ground. Kill the fetcher and you have a death on you.",
      "Go north past the farm with its cattle and its big house, to the channel bank beyond. Hear from Rows-For-Another how she is held."
@@ -149,7 +149,7 @@
      "Look at my arms. My colour is still mine, but every morning I look for the day it fades, and I think of walking home grey, with my own kin asking whose child I am.",
      "Three things hold me. The keeper, Hulm-Tei, stands in the big house on the farm by the cattle and carries the key to the count-box in it, where my leaf lies, the page that says what I owe. His word is the second: by custom he may take the first price and close an Owing for good, and he has refused it.",
      "The third is Brings-Them-Back. He fetches runaways on this channel for a head-price, and he stands where it runs on north of this bank. He knows the way to my tree, so if I run while he lives, I can never go home.",
-     "Each way out has its cost, as far as I know it. Lift my leaf from the box and my Owing goes with it. What that costs the keeper I cannot say. Ask for his word and you must move him, and he will tell you every line on my leaf is true: four months, then my food, then a fever. He is right. It has outgrown me.",
+     "Each way out has its cost, as far as I know it. Lift my leaf from the box and my Owing goes with it. What that costs the keeper I cannot say. Ask for his word and you must move him, and he will tell you every line on my leaf is true: a hundred and twenty days, then my food, then a fever. He is right. It has outgrown me.",
      "The channel costs most: buy the fetcher and he looks away, yet still knows my tree; kill him and I may go home, with a man dead for my sake. That is why I want my Owing closed, not fled. When the channel is clear, because he is dead or has agreed to look away, come and tell me."
     ],
     "facts": [
@@ -252,7 +252,7 @@
      "My leaf. Then you have been in the box, and you know what is written on it. I will not ask how.",
      "Give it here, and the price with it. Hers I strike now, in front of you. If anyone asks where mine went, the damp had it, and that is all I will say.",
      "I will not be on this ground at the reckoning. Whatever any leaf is short is written onto the keeper's own, and there will be no keeper's leaf to take it. The dozen hands who stay will share it between them. They have done nothing to you, and that is the price of this.",
-     "They are good hands. They will row it, and not one of them will know whose months they rowed. Go and tell the boat-hand on the bank she owes nothing."
+     "They are good hands. They will row it, and not one of them will know whose days they rowed. Go and tell the boat-hand on the bank she owes nothing."
     ],
     "facts": [
      "fact.bc01.keeper-leaf"
@@ -276,7 +276,7 @@
     "variant": "main",
     "prompt": "I will pay the whole of what her leaf has grown to. Take it and strike her leaf.",
     "lines": [
-     "The whole of it, and no first price. Then hear how I wrote it. Every line on her leaf is true: the four months for the boat, then her food, then a fever. It has outgrown her. I could not have written it smaller and written it true.",
+     "The whole of it, and no first price. Then hear how I wrote it. Every line on her leaf is true: the hundred and twenty days for the boat, then her food, then a fever. It has outgrown her. I could not have written it smaller and written it true.",
      "Pay it, and I strike it. The estate is paid to the last line, and nobody is short of anything. Nobody carries a month of it, neither I nor the hands. That has not happened on this ground in my time.",
      "The cost is yours, and it is a great deal for a stranger to set down for a boat-hand. I take it because the count is true and it is paid.",
      "Tell her it is struck. She stands on the channel bank north of the farm."

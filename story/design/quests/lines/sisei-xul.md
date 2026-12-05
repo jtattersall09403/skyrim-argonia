@@ -18,7 +18,7 @@ tends the dead, stakes them and sings their last song (`topics/material-culture.
 carved with the dead one's whole story and driven through the body into the mud
 (`topics/sithis-nisswo-shadowscales.md:123-129`). *Bog blight*: the blight that rises when a stake is pulled. *House Cardruhn*:
 a Dunmer trading house of Thorn, whose masters are necromancers. *The Owing*: the marsh's sentence, a counted number
-of months of owed work in place of a cell (`topics/labour-and-bondage.md:72`). *The Xeech-Leel*: "the People of the
+of days of owed work in place of a cell (`topics/labour-and-bondage.md:72`). *The Xeech-Leel*: "the People of the
 New Beginning", the party that has ruled the province since the An-Xileel fell with Umbriel (lore §1). *The
 Toh-Reel-Ka*: "the Secret Warriors", the Xeech-Leel's secret arm (lore §2.5). *Vicecanon*: a city magistrate, chosen
 by the city.

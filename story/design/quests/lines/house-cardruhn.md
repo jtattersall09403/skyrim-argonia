@@ -15,7 +15,7 @@ founders or its charge (UESP Lore:Dark Elvish, Lore:Great Houses). *Factor*: a t
 and driven through the body into the mud (`topics/sithis-nisswo-shadowscales.md:123-129`). *Sisei-Xul*: the Argonian
 order of healers and grave-singers, "sprout and death" in Jel. *Grave-singer*: the one who stakes the dead and sings
 their last song (`topics/material-culture.md:232`). *Hist*: the great thinking trees of Black Marsh. *The Owing*: the
-marsh's sentence, a counted number of months of owed work in place of a cell (`topics/labour-and-bondage.md:72`).
+marsh's sentence, a counted number of days of owed work in place of a cell (`topics/labour-and-bondage.md:72`).
 *Vicecanon*: one of Thorn's magistrates, chosen by the city. *The Xeech-Leel*: "the People of the New Beginning", the
 party that has ruled the province since the An-Xileel fell with Umbriel (lore §1). *The Toh-Reel-Ka*: "the Secret
 Warriors", the Xeech-Leel's secret arm (lore §2.5). *Archwardens*: the Xeech-Leel's wardens, whose garrisons sit in

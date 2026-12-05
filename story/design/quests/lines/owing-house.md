@@ -4,8 +4,8 @@ House Ulvarys is a Dunmer merchant family of Thorn that buys Owings and works th
 cannot be joined and gives no quests. It is the enemy of [the Chainbreakers](chainbreakers-newworld.md), and this
 page is its background. In speech its people are "House Ulvarys".
 
-**Words.** *The Owing*: the marsh's sentence, months of owed work in place of a cell. *A work roll*: the sheet that
-names a person under an Owing, the months set on them and who has bought them. *The great roll*: Aldyne Ulvarys's
+**Words.** *The Owing*: the marsh's sentence, days of owed work in place of a cell. *A work roll*: the sheet that
+names a person under an Owing, the days set on them and who has bought them. *The great roll*: Aldyne Ulvarys's
 own book of every Owing her family has bought. *Catchers*: the family's hired fighters, who bring back people who
 run. *The Archwardens*: the wardens of the ruling party, the Xeech-Leel, whose garrisons man the old Imperial forts,
 roads and tolls.
@@ -56,7 +56,7 @@ taken seriously, and he is cruel to people who cannot answer back.
 generations. He wants his pay and a name for never losing a runaway. House Ulvarys can hire swords anywhere, but they
 cannot replace him.
 
-**Llaros Seloth** was the family's assessor for ten years and set many of the months in the great roll. Aldyne put
+**Llaros Seloth** was the family's assessor for ten years and set many of the days in the great roll. Aldyne put
 him out for skimming. He now keeps the Chainbreakers' safe house in Thorn, which his family has run since the Twin
 Lamps' days, and lies to the band about why he left. He still tells House Ulvarys' factor where safe houses are, and
 the factor pays him in gold for it.
@@ -76,8 +76,8 @@ the braid, so the estate is hard to reach (Julo's place record, strength D4). Th
 The family buys an Owing cheaply because it has grown past paying. It then works the debtor where labour is short and
 paid labour dear: in the salt mine, the crystal pit, the saltrice fields and the timber camps. It charges each debtor
 for food, for a bed in a locked shed and for anything they break, so the months grow
-(`topics/labour-and-bondage.md:94-96`). When a debtor dies, it charges the months to the household
-(`topics/labour-and-bondage.md:97-99`). It sells months on, for silver, to buyers who need hands. It moves people
+(`topics/labour-and-bondage.md:94-96`). When a debtor dies, it charges the days to the household
+(`topics/labour-and-bondage.md:97-99`). It sells days on, for silver, to buyers who need hands. It moves people
 between its places by barge. People kept for years far from their Hist are washed out, and the family's workers are
 known by it (`topics/labour-and-bondage.md:112-116`).
 

@@ -137,7 +137,7 @@ The cart roads (the coach's roads) join places in Cape Percar (15 links), Althii
 
 **Foreign law.** The law of an office inherited from the Empire, which keeps the Imperial cells. A caught player pays the fine, goes to the cell, or resists (vanilla Skyrim's arrest). <!-- law:foreign -->
 
-**Native law.** Argonian law, with no cell. A caught player pays, takes the Owing (a season of work, then set free at a named spot of the place), or resists and is fought to the death (docs/design/law.md). <!-- law:native -->
+**Native law.** Argonian law, with no cell. A caught player pays, takes the Owing (days of work, then set free at a named spot of the place), or resists and is fought to the death (docs/design/law.md). <!-- law:native -->
 
 **No law.** No one keeps law here: a hostile or abandoned place, or one with no people. Its fight is its answer. <!-- law:none -->
 

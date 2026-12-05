@@ -30,9 +30,9 @@ no bounty on the player.
 Soulrest by merchant councils, Helstrom by its assembly. A Vicecanon's ruling binds only her own jurisdiction. A
 city bounty set in a faction line can always be paid at the city's guard post, so it never bars the main quest.
 
-**The Owing.** The marsh's sentence: a counted number of months of owed work in place of a cell. An arbiter both
+**The Owing.** The marsh's sentence: a counted number of days of owed work in place of a cell. An arbiter both
 sides choose sets it, and native places have no jail. In the north and east it has drifted. Whoever holds the
-crossing or the estate sets the months, the Archwardens set and sell Owings at their crossings, and House Ulvarys buys
+crossing or the estate sets the days, the Archwardens set and sell Owings at their crossings, and House Ulvarys buys
 them. There is no court outside Gideon. The worst sentence is a long Owing, twenty years, never one for life. Gideon
 alone keeps a rope.
 

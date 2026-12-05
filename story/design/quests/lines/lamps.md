@@ -12,7 +12,7 @@ in section 8.
 **Words.** *The Lampbearers*: the investigators of Soulrest, who find out who did a crime; one of them is a
 *Lampbearer*. *A case*: the Lampbearers are asked to solve one crime. *The arbiter*: the judge whom both sides of a
 quarrel choose, here the old woman who hears the Lampbearers' cases. *The Owing*: the marsh's sentence, a counted
-number of months or years of owed work in place of a cell. *Ku-vastei*: "those who bring needed change", the
+number of days of owed work in place of a cell. *Ku-vastei*: "those who bring needed change", the
 Argonian name for the Shadowscales when they served as judges and enforcers. *The Shadowscales*: Argonian
 assassins, given to the order at birth. *The Eelskins*: the thieves' guild of the south. *Hist*: the great
 thinking trees of Black Marsh.
@@ -441,7 +441,7 @@ Lampbearers drop every case against the Eelskins and take no new one. The player
   chamber. The truce is over; he and his three novices fight to the death.
 - *The frame.* The player gives the brass to Ukka-Teel at Ra'tal Den, then shows Marcella the council ring and says
   it lay in the Eelskins' strongbox. She believes it, because the ring is real. The screen fades. The Lampbearers
-  raid the hall and take Swims-Without-Ripples, and Teesh-Vaal gives her twenty years of the Owing for the murder.
+  raid the hall and take Swims-Without-Ripples, and Teesh-Vaal gives her seven thousand three hundred days of the Owing for the murder.
 
 **The confession.**
 
@@ -467,7 +467,7 @@ Lampbearers drop every case against the Eelskins and take no new one. The player
   Muffle). The Shadowscales trade with the player and never take a contract on them.
 - *It costs:* every Eelskin attacks on sight. Their fences close. Teesh-Vaal, who knows the truth, will not sit for
   the Lampbearers again, so the Lampbearers lose their Master Illusion trainer. The player has sent an innocent woman
-  to the Owing for twenty years, and the journal says so.
+  to the Owing for seven thousand three hundred days, and the journal says so.
 
 ## 7. Rivals
 

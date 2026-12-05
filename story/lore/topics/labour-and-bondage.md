@@ -64,12 +64,14 @@ Reasoning, and why this is the least inventive answer:
 - Tribal dispute resolution is canon: tree-minders and warchiefs settle affairs in
   their own territory, and disputes go to **a mutually chosen arbitrator**. An
   arbitrator with no gaol and no treasury can award only two things: an apology and
-  a season of work.
+  a count of days of work.
 - The unit is already named. **Nushmeeko** is the canon month of "hard thankless
   work; the whole tribe labours" (Lore:Argonian calendar). So the sentence is
-  counted in *nushmeekos* — thankless months owed — and the idiom writes itself.
+  counted in *nushmeekos*, one nushmeeko being one thankless day of work owed,
+  and the idiom writes itself. An Owing is always counted in days, never in
+  months, weeks or years (owner, 2026-12-05).
 
-**In practice**: the arbitrator assesses what was lost, converts it into months of
+**In practice**: the arbitrator assesses what was lost, converts it into days of
 labour, and the debtor works it off — repairing what they broke, hauling for the
 household they injured, cutting boardwalk, dredging channel, staking graves. Then
 it is over, and by custom nobody may mention it again. Where it works, it is a
@@ -87,7 +89,7 @@ villain.
    estate or the hiring office** — which in the west and north-east means the
    ex-Archein families, who kept the ledgers, the brokerage and the roads and
    changed only their letterhead.
-2. **Owings became transferable.** A crossing-owner who is owed four nushmeekos can
+2. **Owings became transferable.** A crossing-owner who is owed a hundred and twenty nushmeekos can
    sell that owing to a dock master who needs hands. The debtor's work moves; the
    debtor moves with it. Canon supplies the mechanism — the Archeins were brokers —
    and nothing in Argonian custom forbids it, because custom never imagined it.
@@ -132,7 +134,7 @@ Deliberately uneven, so the province is not one grey moral field.
 | **Thorn / Branchmont (saltrice country)** | The worst of it, and the most legalistic. Fields passed at the secession to whoever was standing in them; the ex-Archein managers who kept the accounts assess the Owings that work them. Dunmer and Argonian labourers are held under the same ledger, which is why the border politics here is not simply ethnic. |
 | **Gideon and the Blackwood Road** | Brokered and paper-clean. Gideon is the records city; an Owing here is a legal instrument with a filing number, contestable in a courthouse that still functions. This is the one place reform can be won in a courtroom. |
 | **Blackrose, the tolled crossings and the southern lakes** | Owings taken at crossings for "damage to the way" and worked off on the water. Diffuse, deniable, and enforced by people who own a bridge rather than an office. |
-| **Soulrest and Archon docks** | Indentured crews. A ship's berth is bought with somebody's months. The harbour authority calls it hiring. |
+| **Soulrest and Archon docks** | Indentured crews. A ship's berth is bought with somebody's days. The harbour authority calls it hiring. |
 | **The Rose** | Its own internal hierarchy, three generations deep — newcomers owe the prison-born for shelter, and the ledger is kept by families who were themselves born owing. The Rose is not innocent, and its residents' claim to legitimacy is entangled with it. |
 | **The deep interior and most tribal villages** | Working as intended, and they resent the suggestion otherwise. An interior naheesh asked about the Owing will describe a system that ends, is witnessed, and is forgotten afterwards — and will be telling the truth about their own village. |
 | **Helstrom** | Barely present; the assembly assesses its own. This is why the capital can be lofty about it. |

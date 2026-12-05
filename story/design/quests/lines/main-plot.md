@@ -9,7 +9,7 @@ additions listed in section 9.
 
 **Words.** *Hist*: the great thinking trees of Black Marsh. *Sap*: what a Hist bleeds. Drunk, it brings visions
 that the tree sends. *The scar*: the one place in a Hist's bark where its minder draws a little sap. *The Owing*:
-the marsh's sentence, months of owed work in place of a cell. *The Xeech-Leel*: "People of the New Beginning", the
+the marsh's sentence, days of owed work in place of a cell. *The Xeech-Leel*: "People of the New Beginning", the
 party that has ruled the province since the An-Xileel fell after Umbriel. *The Toh-Reel-Ka*: "Secret Warriors"
 (*Toh*, secret, as in Xal-Toh, "Sacred Secret"; *Reel-Ka*, warrior), the Xeech-Leel's elite order of spies and
 guards. *The Unbound*: a cult of the tribeless that drains Hist sap. *The Root*: the place under the sea where the

@@ -27,7 +27,7 @@ reads this first; a new ruling is added here the day it is made, as well as to o
   about them. I was a bit like... They're just trees?" (OR 2026-11-13, story explorer notes).
 - Every faction is "fun and intriguing and exciting" with "drama and tension, all of their own". A faction's
   premise may stay as background, but each quest is something daring the player does, never chores: "do you have to
-  pickpocket somebody to get a key to break into their house to change something on a record about owed months,
+  pickpocket somebody to get a key to break into their house to change something on a record about owed days,
   for example. Use your imagination, make them fun" (OR 2026-11-13, of the Chainbreakers and "all the factions").
 - A new player with no context must be able to tell what is going on as it happens: the walked quests were
   "incredibly confusing" and "super impenetrable" (walk 6, OR 2026-11-12).
@@ -379,6 +379,17 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   been done or that you're leaving something 'still open' you must explain why; in general I do not want you to
   leave anything 'open' because it just means I have to come back and tell you to do it anyway!" Do the thing; where
   it truly cannot be done now, say exactly what stops it.
+- **A debt of work is counted in days** (owner, session, 2026-12-05): "'Months owed' should always be days owed;
+  months sounds silly, it's not granular enough." The Owing, and any debt of work, is counted in days, in every line,
+  record and document: "a hundred and twenty days", "seven days more", "the days they still owe"; a nushmeeko is one
+  day of owed work. Amounts carried from months are converted at thirty days a month, seven a week and three hundred
+  and sixty-five a year, so people's debts keep their sizes against each other. How long ago something happened, or
+  how long a person has worked, may still be told in years. The prose linter's B26 fails a line that counts a debt in
+  months, weeks or years.
+- **An answer comes a line or two at a time** (owner, session, 2026-12-05): "the Morrowind dialogue UI was very
+  different, so it could fit a lot more text on screen at once … for ours, you would need to split a big chunk or wall
+  of text out … 1 or 2 lines that come up at a time, like how Skyrim does it". An answer is written as Morrowind's
+  and built as several responses of one or two subtitle lines each, cut at sentence ends, never one wall of text.
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass.

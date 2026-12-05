@@ -645,7 +645,7 @@
 {"culture_sheet_id":"culture.people.argonian-freed","kind":"norm","ord":1,"text":"Bones of the dead are carried home to their Hist where they can be.","source":"world/sources/lore/topics/labour-and-bondage.md"}
 {"culture_sheet_id":"culture.people.argonian-freed","kind":"oath","ord":0,"text":"By my home tree.","source":"inferred"}
 {"culture_sheet_id":"culture.people.argonian-freed","kind":"rumour","ord":0,"text":"A Gideon court threw out a transferred Owing last season.","source":"world/sources/lore/topics/labour-and-bondage.md"}
-{"culture_sheet_id":"culture.people.argonian-freed","kind":"taboo","ord":0,"text":"Naming who sold your months, in front of them.","source":"world/sources/lore/topics/labour-and-bondage.md"}
+{"culture_sheet_id":"culture.people.argonian-freed","kind":"taboo","ord":0,"text":"Naming who sold your days, in front of them.","source":"world/sources/lore/topics/labour-and-bondage.md"}
 {"culture_sheet_id":"culture.people.argonian-freed","kind":"taboo","ord":1,"text":"Asking a washed-out worker how long they have been away.","source":"world/sources/lore/topics/labour-and-bondage.md"}
 {"culture_sheet_id":"culture.people.argonian-freed","kind":"value","ord":0,"text":"Getting home to one's own tree before colour and soul fade.","source":"world/sources/lore/topics/labour-and-bondage.md"}
 {"culture_sheet_id":"culture.people.argonian-freed","kind":"value","ord":1,"text":"An ending: a sentence that finishes.","source":"world/sources/lore/topics/labour-and-bondage.md"}
@@ -667,9 +667,9 @@
 {"culture_sheet_id":"culture.people.argonian-lukiul","kind":"value","ord":1,"text":"Records, filings and the written instrument.","source":"world/sources/lore/gideon.md"}
 {"culture_sheet_id":"culture.people.argonian-port","kind":"address-term","ord":0,"text":"Ojel to outsiders, without heat.","source":"world/sources/lore/topics/material-culture.md"}
 {"culture_sheet_id":"culture.people.argonian-port","kind":"address-term","ord":1,"text":"Captain, pilot or factor, by the job.","source":"inferred"}
-{"culture_sheet_id":"culture.people.argonian-port","kind":"contempt","ord":0,"text":"Dock masters who hire with a debtor's Owing months.","source":"world/sources/lore/topics/labour-and-bondage.md"}
+{"culture_sheet_id":"culture.people.argonian-port","kind":"contempt","ord":0,"text":"Dock masters who hire with a debtor's Owing days.","source":"world/sources/lore/topics/labour-and-bondage.md"}
 {"culture_sheet_id":"culture.people.argonian-port","kind":"contempt","ord":1,"text":"Interior pride that has never seen a ledger.","source":"inferred"}
-{"culture_sheet_id":"culture.people.argonian-port","kind":"grievance","ord":0,"text":"Berths are bought with months of a debtor's work.","source":"world/sources/lore/topics/labour-and-bondage.md"}
+{"culture_sheet_id":"culture.people.argonian-port","kind":"grievance","ord":0,"text":"Berths are bought with days of a debtor's work.","source":"world/sources/lore/topics/labour-and-bondage.md"}
 {"culture_sheet_id":"culture.people.argonian-port","kind":"grievance","ord":1,"text":"The coasts are unpoliced and the state has no navy.","source":"world/sources/lore/extrapolation/argonia-4e201-state.md"}
 {"culture_sheet_id":"culture.people.argonian-port","kind":"never-said","ord":0,"text":"Which crew sold whose Owing.","source":"world/sources/lore/topics/labour-and-bondage.md"}
 {"culture_sheet_id":"culture.people.argonian-port","kind":"norm","ord":0,"text":"Business with ojel is done in complete sentences and practical imperatives.","source":"inferred"}

@@ -42,7 +42,7 @@ The guard's challenge is vanilla Skyrim's arrest dialogue, with the answers chan
 | | Native law | Foreign law |
 |---|---|---|
 | Pay | The bounty in gold, as in vanilla | The fine, as in vanilla |
-| Serve | **The Owing**: a season of work in the place, no cell | Vanilla jail: the cell, the bed or a lock to pick |
+| Serve | **The Owing**: days of work in the place, no cell | Vanilla jail: the cell, the bed or a lock to pick |
 | Resist | The guards fight to the death and take no surrender | Vanilla: the guards attack, and a yield is taken |
 
 ## The Owing: the game's jail with no cell
