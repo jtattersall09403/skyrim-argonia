@@ -188,6 +188,8 @@ cast:
 - id: npc.mn.cheeval-xu
   persona:
     status: existing in the Helstrom draft (newworld/places/helstrom/people.jsonl)
+    race: Argonian
+    sex: male
     role: works the rootworm at the city's Hist
   name: Cheeval-Xu
 things:
@@ -209,7 +211,7 @@ things:
     after-90: with Nesh-Deeka
   where: in Keel-Raa's Pack
 - id: thing.mn05.keel-raa-pack
-  kind: container
+  kind: thing
   name: Keel-Raa's Pack
   source: 'existing base: a Skyrim knapsack container, owned by Keel-Raa; it holds the jar'
   states:
@@ -221,7 +223,7 @@ things:
   name: Runners' Room Key
   source: 'the Runners'' Room''s key as the Helstrom place makes it (Raxeela-Hut carries the other); given at stage 90 so the door can never shut the player out'
 - id: thing.mn05.tally-chest
-  kind: container
+  kind: thing
   name: Runners' Chest
   source: 'existing: the empty chest of the Xanmeer''s Runners'' Room that the Helstrom place sets aside for the player (helstrom.XANTALLYCHESTA), owned by Nesh-Deeka; given at stage 90'
   states:
@@ -236,6 +238,10 @@ things:
     before-90: Nesh-Deeka's
     after-90: the player's, to sleep on
   where: in Nesh-Deeka's house (01ArgonianHouseinside.8)
+- id: item.mn05.nesh-house-key
+  kind: item
+  name: Key to Nesh-Deeka's House
+  source: 'the key the Helstrom place makes for Nesh-Deeka''s house door in Mud Lane (helstrom.C9KJC9MNXATB4EYGRRW711GR3E, locked before stage 90); given at stage 90, as Skyrim gives the key of a home a quest gives'
 - id: item.mn05.voh-vastei-armour
   kind: item
   name: Voh-Vastei Armour (cuirass, boots, gauntlets, helm)
@@ -262,7 +268,7 @@ placements:
   enabled: true
   placeName: Runners' Room
 - ref: thing.mn05.tally-chest
-  kind: container
+  kind: thing
   formKey: helstrom.XANTALLYCHESTA, the Helstrom place's placed chest (newworld/places/helstrom/formids.json, ArgoniaNWPlaces.esp)
   owner: npc.mn.nesh-deeka
   anchor:
@@ -293,7 +299,7 @@ placements:
     room: Boatmen's Lodge
   enabled: true
 - ref: thing.mn05.keel-raa-pack
-  kind: container
+  kind: thing
   base:
     kind: existing_base
     id: 'Skyrim.esm:0B7879'
@@ -348,12 +354,6 @@ placements:
     the city tree
   enabled: true
   name: Cheeval-Xu
-- ref: faction.mn05.keel-raa-hands
-  kind: marker
-  base:
-    kind: existing_base
-    id: a faction of ours with Skyrim's flag that reports no crimes against its members
-  name: Keel-Raa's Hands
 - ref: npc.mn.jal-veesa-minder
   kind: person
   base:
@@ -475,7 +475,7 @@ stages:
   - id: jar
     text: text.objective.mn05.jar
     objectiveText: "Get Keel-Raa's jar of sap at the Boatmen's Lodge, where his two hired men guard him."
-    target: npc.mn.keel-raa, thing.mn05.keel-raa-pack
+    target: npc.mn.keel-raa, thing.mn05.keel-raa-pack, thing.mn.stolen-sap-jar
     completeWhen:
       questStage:
       - quest.main.mn05
@@ -572,7 +572,7 @@ stages:
   - id: take
     text: text.objective.mn05.take
     objectiveText: Take the jar from Keel-Raa's Pack.
-    target: thing.mn05.keel-raa-pack
+    target: thing.mn05.keel-raa-pack, thing.mn.stolen-sap-jar
     completeWhen:
       questStage:
       - quest.main.mn05
@@ -645,7 +645,7 @@ stages:
   place: helstrom
   journal: text.journal.mn05.90
   journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka, with the order's
-    armour, two hundred gold and a key to the Runners' Room. A chest in that room is mine now, and the spare mat in her house is mine to sleep on; the order's traders will deal with me now. The order means to find the Root before the
+    armour, two hundred gold and a key to the Runners' Room. A chest in that room is mine now, and she gave me a key to her house, where the spare mat is mine to sleep on; the order's traders will deal with me now. The order means to find the Root before the
     Unbound, and she wants me to use the Eye where it sits to heal the trees. Her one lead: an \"Eye of Argonia\" is
     for sale in Gideon's market. Cheeval-Xu, the root-tender at the pool under Helstrom's city tree, can send me there
     by the rootworm."
@@ -707,6 +707,9 @@ endings:
     - 1
   - giveItem:
     - item.mn05.tally-room-key
+    - 1
+  - giveItem:
+    - item.mn05.nesh-house-key
     - 1
   - giveGold: 200
 - id: e-nesh-dead
@@ -776,7 +779,6 @@ topics:
   - 20
   - 26
   - 30
-  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: the Toh-Reel-Ka''s handler at Helstrom: she takes the reports of the order''s people in this
     country and gives them their work. Vosh-Leera sends her word now and then. Checks: nothing. Does: nothing.'
@@ -822,7 +824,6 @@ topics:
   - 20
   - 26
   - 30
-  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: the priest-kings cut it from Hist amber in the oldest days, when the trees still made sap
     hard as stone. It is said to be the knot that joins every root to every other; used where it sits, it can pour strength
@@ -837,7 +838,6 @@ topics:
   - 20
   - 26
   - 30
-  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: every Hist is joined to every other at the root. Under the sea, somewhere off the coast, the
     roots of every tree meet in one place: the Root. The priest-kings built over it, and the last of them sealed its gate.
@@ -850,7 +850,6 @@ topics:
   - 20
   - 26
   - 30
-  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: Toh-Reel-Ka is Jel for Secret Warriors. The Xeech-Leel made the order in the Void Nights,
     4E 98 to 100, when the moons vanished and the province feared its trees were turning again, as the sworn guard of the
@@ -865,7 +864,6 @@ topics:
   - 20
   - 26
   - 30
-  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: lowest first, Voh-Vastei, "Apprentice"; Toh-Wo, "Secret-Speaker", one who brings secrets in;
     Reel-Ka, "Warrior", a full member; Ka-Deelith, "War-Teacher", who trains the warriors; and Toh-Nassa, "Leader of the
@@ -878,7 +876,6 @@ topics:
   - 20
   - 26
   - 30
-  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: the party that rules the province, the People of the New Beginning; their council sits here in Helstrom, and holds its open sittings in the hall outside this room. They swore to govern in the open. She says it without a smile. Checks: nothing.
     Does: nothing.'
@@ -890,7 +887,6 @@ topics:
   - 20
   - 26
   - 30
-  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells, in a line or two: the flying city called down through Lilmoth''s mad tree by the An-Xileel; the
     order exists so that it never happens again. Checks: nothing. Does: nothing.'
@@ -903,7 +899,6 @@ topics:
   - 20
   - 26
   - 30
-  - 90
   essential: false
   intent: 'Keel-Raa. Tells: he carries goods between people who want them, and he lodges here at the Boatmen''s Lodge till
     a buyer comes. Varus and Ah-Meesei are his hired help. Checks: nothing. Does: nothing.'
@@ -938,7 +933,6 @@ topics:
   - 20
   - 26
   - 30
-  - 90
   essential: false
   intent: 'Varus Atrius. Tells: hired to stand beside Keel-Raa and look large; he does. Checks: nothing. Does: nothing.'
   new: true
@@ -950,7 +944,6 @@ topics:
   - 20
   - 26
   - 30
-  - 90
   essential: false
   intent: 'Ah-Meesei. Tells: she guards Keel-Raa''s back for coin; the player should keep their hands where she can see
     them. Checks: nothing. Does: nothing.'

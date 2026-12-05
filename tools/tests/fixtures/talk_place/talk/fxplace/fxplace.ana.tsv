@@ -3,3 +3,6 @@ talk.greet-stranger	Second stranger line.
 talk.greet-friend	Friend line.
 talk.self	First line.
 talk.self	Second line.
+talk.place	Stranger answer.	!faction:faction.fx-order
+talk.place	Member answer.	faction:faction.fx-order
+talk.place	Member second line.	faction:faction.fx-order

@@ -289,7 +289,7 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
     bad = 0
     for f in sorted(store.glob("*.tsv")):
         pid, why = f.stem, []
-        lines = [l.split("\t", 1) for l in f.read_text().splitlines() if l.strip()]
+        lines = [l.split("\t", 2) for l in f.read_text().splitlines() if l.strip()]   # topic, text, gate
         p = people.get(pid)
         if pid.startswith("_"):  # the shared answer (_place: the town faction) or a pool (_<faction>): no greetings
             fact = "fact:town" if pid == "_place" else "fact:" + pid[1:].replace("household.", "household:", 1)

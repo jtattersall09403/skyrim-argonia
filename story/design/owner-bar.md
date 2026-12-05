@@ -150,6 +150,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   keeping a few where a document is natural (an outsider's papers), faithful to canon and the one extrapolation
   spine (OR 2026-11-09).
 - Law and custom only as background (OR 2026-11-06).
+- A cover or a trade is never an office: of Nesh-Deeka as "the assembly's tally-keeper in the Tally Room", "AI agents seem to be obsessed with bureaucracy and tallies and roles… It is not at all black marsh in vibe" (2026-12-05). Covers are what Black Marsh does by hand (runners, boatmen, net-makers), never a keeper of counts, rolls or dues.
 - Not absolutely none: "at most a very small amount across the board. Might be some particular people or factions
   or contexts where it's appropriate. Use your judgment" (OR 2026-11-13).
 - The province's mood is written up, cited to the lore, in [province-vibe](province-vibe.md).

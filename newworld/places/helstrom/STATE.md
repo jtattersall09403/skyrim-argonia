@@ -34,3 +34,7 @@
 - The place's true ground is the bundle with land.jsonl applied.
 - End the time log pass before every landing: the landing's own build logs to it while a pass is open.
 - A look call with negative coordinates puts its options first and its positionals after `--`.
+
+## Hand checks owed at the next walk
+
+- Nesh-Deeka's topics told two ways (the block in docs/design/blocks.md): in the Runners' Room ask "The Runners' Room" (the cover answer); `help ARG_F_faction_toh_reel_ka 4` for the faction's form id, `player.addfac <id> 0`, ask again (the order's answer only); `player.removefac <id>`, ask again (the cover answer).

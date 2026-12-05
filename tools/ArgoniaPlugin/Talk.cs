@@ -39,16 +39,62 @@ static class Talk
         return ids;
     }
 
+    /// One line of a person's store: `<topic>\t<text>`, and a third column, its gate, when the answer holds only for some
+    /// players: `faction:<faction id>` (the player is in the faction), `stage:<quest editor id>:<stage>` (that stage of
+    /// the quest is done), either with `!` before it for its opposite.
+    public static (string topic, string text, string gate) Row(string ln)
+    {
+        var c = ln.Split('\t');
+        if (c.Length > 3) throw new InvalidOperationException($"talk: a line has {c.Length} columns (topic, text, gate): {ln}");
+        return (c[0].Trim(), c.Length > 1 ? c[1].Trim() : "", c.Length > 2 ? c[2].Trim() : "");
+    }
+
+    /// A gate as its condition: GetInFaction on the player, or GetStageDone; `!` compares not equal. A faction is ours
+    /// (story id, editor id ARG_F_<id>): found in the load order (the main quests' plugin) or else made here, the way
+    /// the quest form makes it; a quest is found by its editor id in the load order or in this plugin.
+    public static ConditionFloat Gate(SkyrimMod mod, FormIds ids, IReadOnlyList<ISkyrimModGetter>? mods, string gate, string where)
+    {
+        var neg = gate.StartsWith('!'); var p = (neg ? gate[1..] : gate).Split(':');
+        ConditionData d;
+        if (p.Length == 2 && p[0] == "faction" && p[1].Length > 0)
+        {
+            var edid = "ARG_F_" + QuestForm.Slug(p[1]);
+            var f = (mods ?? []).SelectMany(m => m.Factions).LastOrDefault(x => x.EditorID == edid)?.FormKey ?? QuestForm.OurFaction(mod, ids, p[1]);
+            var x = new GetInFactionConditionData { RunOnType = Mutagen.Bethesda.Skyrim.Condition.RunOnType.Reference }; x.Reference.SetTo(PlayerKey); x.Faction.Link.SetTo(f); d = x;
+        }
+        else if (p.Length == 3 && p[0] == "stage" && int.TryParse(p[2], out var n))
+        {
+            var q = mod.Quests.FirstOrDefault(x => x.EditorID == p[1])?.FormKey ?? (mods ?? []).SelectMany(m => m.Quests).LastOrDefault(x => x.EditorID == p[1])?.FormKey
+                    ?? throw new InvalidOperationException($"talk: {where}: gate {gate}: no quest {p[1]} in the load order");
+            var x = new GetStageDoneConditionData { Stage = n }; x.Quest.Link.SetTo(q); d = x;
+        }
+        else throw new InvalidOperationException($"talk: {where}: gate '{gate}' is neither faction:<id> nor stage:<quest>:<stage> (either with ! before it)");
+        return Cond(d, neg ? CompareOperator.NotEqualTo : CompareOperator.EqualTo);
+    }
+
+    /// A gate read back from its condition, as the store writes it; null for a condition that is no gate.
+    static string? GateOf(IConditionGetter c, Func<FormKey, string?> factionId, Func<FormKey, string?> questEdid)
+    {
+        var neg = c.CompareOperator == CompareOperator.NotEqualTo ? "!" : "";
+        return c.Data switch
+        {
+            IGetInFactionConditionDataGetter f when f.RunOnType == Mutagen.Bethesda.Skyrim.Condition.RunOnType.Reference => $"{neg}faction:{factionId(f.Faction.Link.FormKey)}",
+            IGetStageDoneConditionDataGetter s => $"{neg}stage:{questEdid(s.Quest.Link.FormKey)}:{s.Stage}",
+            _ => null,
+        };
+    }
+
     /// Builds the place talk of `talkDir` into ARG_Talk; `placesDir` holds each place's formids.json. Nothing is built
     /// (0 returned) when the store is absent. A person with no ref in formids.json, an unknown topic or an empty line
     /// stops the build.
-    public static int Place(SkyrimMod mod, string talkDir, string placesDir, FormIds ids, string quest = "ARG_Talk")
+    public static int Place(SkyrimMod mod, string talkDir, string placesDir, FormIds ids, string quest = "ARG_Talk",
+                            IReadOnlyList<ISkyrimModGetter>? mods = null)
     {
         if (!Directory.Exists(talkDir)) { Console.WriteLine($"talk: no place talk at {talkDir}"); return 0; }
         var prompts = JsonDocument.Parse(File.ReadAllText(Path.Combine(talkDir, "topics.json"))).RootElement.EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString()!);
         var q = mod.Quests.FirstOrDefault(x => x.EditorID == quest) ?? throw new InvalidOperationException($"talk: no {quest} quest to hold the place talk");
         FormKey Key(string name) => new(mod.ModKey, ids.Take("questform", "talk:" + name));
-        var rows = new List<(string topic, string person, FormKey who, List<string> lines)>();
+        var rows = new List<(string topic, string person, FormKey who, List<string> lines, string gate)>();
         foreach (var dir in Directory.GetDirectories(talkDir).OrderBy(d => d, StringComparer.Ordinal))
         {
             var place = Path.GetFileName(dir);
@@ -62,17 +108,27 @@ static class Talk
                 var who = new FormKey(ModKey.FromFileName(PlacesEsp), local);
                 foreach (var ln in File.ReadAllLines(f).Where(l => l.Trim().Length > 0))
                 {
-                    var tab = ln.IndexOf('\t');
-                    var topic = tab < 0 ? "" : ln[..tab].Trim(); var text = tab < 0 ? "" : ln[(tab + 1)..].Trim();
+                    var (topic, text, gate) = Row(ln);
                     if (!prompts.ContainsKey(topic)) throw new InvalidOperationException($"talk: {person}: topic '{topic}' is not in topics.json");
                     if (text.Length == 0) throw new InvalidOperationException($"talk: {person} {topic}: an empty line");
                     if (person.StartsWith('_') && topic.StartsWith("talk.greet-")) throw new InvalidOperationException($"talk: {place}: a greeting in {person}.tsv (greetings are a person's own)");
-                    // a topic's rows are one answer wherever they stand in the file
-                    var at = rows.FindIndex(r => r.topic == topic && r.who == who && r.person == (person.StartsWith('_') ? $"{person}:{place}" : person));
+                    if (gate.Length > 0 && topic.StartsWith("talk.greet-")) throw new InvalidOperationException($"talk: {person} {topic}: a greeting is never gated");
+                    var speaker = person.StartsWith('_') ? $"{person}:{place}" : person;
+                    // a topic's rows of one speaker and gate are one INFO's responses, wherever they stand in the file
+                    var at = rows.FindIndex(r => r.person == speaker && r.topic == topic && r.gate == gate);
                     if (at >= 0) rows[at].lines.Add(text);
-                    else rows.Add((topic, person.StartsWith('_') ? $"{person}:{place}" : person, who, [text]));
+                    else rows.Add((topic, speaker, who, [text], gate));
                 }
             }
+        }
+        // a topic told two ways is one topic with two INFOs whose gates exclude each other (a gate and its opposite), as
+        // Skyrim's own are: never two answers that could both hold
+        foreach (var g in rows.Where(r => !r.topic.StartsWith("talk.greet-")).GroupBy(r => (r.topic, r.person)))
+        {
+            var gates = g.Select(r => r.gate).ToList();
+            if (gates.Count == 1) continue;
+            if (gates.Count != 2 || gates.Any(x => x.Length == 0) || !(gates[0] == "!" + gates[1] || gates[1] == "!" + gates[0]))
+                throw new InvalidOperationException($"talk: {g.Key.person} {g.Key.topic}: its answers' gates ({string.Join(", ", gates.Select(x => x.Length == 0 ? "none" : x))}) overlap: a topic told two ways has two answers, a gate and its opposite (!gate)");
         }
         var infos = 0;
         DialogTopic? hello = null;
@@ -106,13 +162,14 @@ static class Talk
             foreach (var (r, i, lines) in g.OrderBy(r => r.person.StartsWith(Shared) ? 2 : r.person.StartsWith('_') ? 1 : 0).ThenBy(r => r.person, StringComparer.Ordinal)
                          .SelectMany(r => greet ? r.lines.Select((l, i) => (r, i, new List<string> { l })) : [(r, 0, r.lines)]))
             {
-                var info = new DialogResponses(Key(i == 0 ? $"info:{g.Key}:{r.person}" : $"info:{g.Key}:{r.person}:{i}"), SkyrimRelease.SkyrimSE) { Flags = new DialogResponseFlags { Flags = greet ? DialogResponses.Flag.Random : 0 } };
+                var info = new DialogResponses(Key(r.gate.Length > 0 ? $"info:{g.Key}:{r.person}:if:{r.gate}" : i == 0 ? $"info:{g.Key}:{r.person}" : $"info:{g.Key}:{r.person}:{i}"), SkyrimRelease.SkyrimSE) { Flags = new DialogResponseFlags { Flags = greet ? DialogResponses.Flag.Random : 0 } };
                 if (!greet) info.Prompt = prompts[g.Key];
                 byte n = 1;
                 foreach (var piece in lines.SelectMany(QuestForm.Pieces)) info.Responses.Add(new DialogResponse { Text = piece, ResponseNumber = n++, Emotion = Emotion.Neutral });
                 // a person's own entry first, the place's shared one after it: the game says the first whose conditions hold
                 if (r.person.StartsWith('_')) { var f = new GetInFactionConditionData(); f.Faction.Link.SetTo(r.who); info.Conditions.Add(Cond(f, CompareOperator.EqualTo)); }
                 else { var d = new GetIsReferenceConditionData(); d.Target.Link.SetTo(r.who); info.Conditions.Add(Cond(d, CompareOperator.EqualTo)); }
+                if (r.gate.Length > 0) info.Conditions.Add(Gate(mod, ids, mods, r.gate, $"{r.person} {g.Key}"));
                 if (greet)
                 {
                     var rank = new GetRelationshipRankConditionData(); rank.TargetNpc.Link.SetTo(PlayerKey);
@@ -243,7 +300,30 @@ static class Talk
             mod.BeginWrite.ToPath(path).WithNoLoadOrder().WithExtraIncludedMasters([ModKey.FromFileName(PlacesEsp)]).Write();
             var back = (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE);
             var rec = back.DialogTopics.SelectMany(t => t.Responses.Select(r => (t, r))).ToList();
-            Check(infos == 7 && rumours == 1 && rec.Count == 8, $"8 responses, built {infos} + {rumours} read back {rec.Count}");
+            Check(infos == 9 && rumours == 1 && rec.Count == 10, $"10 responses, built {infos} + {rumours} read back {rec.Count}");
+            // a topic told two ways: one topic, two INFOs, gated on the player's faction and its opposite
+            var place = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Place").ToList();
+            static bool InFac(IDialogResponsesGetter r, CompareOperator op) => r.Conditions.Any(c => c.Data is IGetInFactionConditionDataGetter g
+                && c.CompareOperator == op && c is IConditionFloatGetter f && f.ComparisonValue == 1 && g.RunOnType == Mutagen.Bethesda.Skyrim.Condition.RunOnType.Reference);
+            Check(place.Count == 1 && place[0].Responses.Count == 2, "one This place topic with two answers");
+            Check(place.Count == 1 && place[0].Responses.Any(r => InFac(r, CompareOperator.NotEqualTo) && r.Responses.Count == 1 && r.Responses[0].Text.String == "Stranger answer."), "the stranger's answer: the player not in the faction");
+            Check(place.Count == 1 && place[0].Responses.Any(r => InFac(r, CompareOperator.EqualTo) && r.Responses.Count == 2 && r.Responses[1].Text.String == "Member second line."), "the member's answer: the player in the faction, its two lines one INFO");
+            var tb = ReadBack(path, Path.Combine(fx, "talk"), Path.Combine(fx, "places"), "ARG_Talk");
+            Check(tb.Count == 0, $"the place talk reads back to zero, gates and all: {string.Join("; ", tb)}");
+            // gates that could both hold are refused: two answers of one topic must be a gate and its opposite
+            var bad = Directory.CreateTempSubdirectory("talk-selftest-bad").FullName;
+            try
+            {
+                Directory.CreateDirectory(Path.Combine(bad, "fxplace"));
+                File.Copy(Path.Combine(fx, "talk", "topics.json"), Path.Combine(bad, "topics.json"));
+                File.WriteAllText(Path.Combine(bad, "fxplace", "fxplace.bo.tsv"), "talk.place\tOne.\tfaction:faction.fx-order\ntalk.place\tTwo.\tstage:ARG_X:10\n");
+                var m2 = new SkyrimMod(ModKey.FromFileName("Argonia.esp"), SkyrimRelease.SkyrimSE); Add(m2);
+                var reg2 = Path.Combine(dir, "ids2.json"); File.WriteAllText(reg2, "{\"blocks\":{\"questform\":\"0x800000-0x8FFFFF\"},\"ids\":{}}");
+                string? err = null;
+                try { Place(m2, bad, Path.Combine(fx, "places"), FormIds.Load(reg2)); } catch (InvalidOperationException e) { err = e.Message; }
+                Check(err != null && err.Contains("overlap"), $"overlapping gates refused: {err ?? "built"}");
+            }
+            finally { Directory.Delete(bad, true); }
             var rum = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses).ToList();
             Check(rum.Count == 1 && rum[0].Responses[0].Text.String == "They say the weir is robbed." && rum[0].Conditions.Any(c => c.Data is IGetStageConditionDataGetter && c.CompareOperator == CompareOperator.LessThanOrEqualTo),
                   "the rumour is gated to its person and to the quest's start window");
@@ -271,7 +351,7 @@ static class Talk
             Check(self.Count == 1 && self[0].Responses[^1].Responses[0].Text.String == "The place says." && self[0].Responses[^1].Conditions.Any(c => c.Data is IGetInFactionConditionDataGetter g && g.Faction.Link.FormKey == town && c.CompareOperator == CompareOperator.EqualTo && c is IConditionFloatGetter f && f.ComparisonValue == 1), "the shared answer is gated to the town faction and comes after the people's own");
             Check(self.Count == 1 && self[0].Responses.Any(r => Gated(r, ana, null) && r.Responses.Count == 2 && r.Responses[1].Text.String == "Second line."), "Ana's two lines are one INFO, in order");
             Check(self.Count == 1 && self[0].Responses.Any(r => Gated(r, bo, null) && r.Responses[0].Text.String == "Bo speaks."), "Bo's response is gated to Bo's ref");
-            Check(back.DialogBranches.Count == 2 && back.DialogBranches.All(b => b.Flags == DialogBranch.Flag.TopLevel), "two top-level branches (Yourself, Rumours)");
+            Check(back.DialogBranches.Count == 3 && back.DialogBranches.All(b => b.Flags == DialogBranch.Flag.TopLevel), "three top-level branches (Yourself, This place, Rumours)");
         }
         finally { Directory.Delete(dir, true); }
         foreach (var f in fails) Console.WriteLine("FAIL " + f);
@@ -302,8 +382,16 @@ static class Talk
     static string FormKeyOf(string stem) => stem == Shared ? "fact:town"
         : stem.StartsWith('_') ? "fact:" + (stem.StartsWith("_household.") ? "household:" + stem["_household.".Length..] : stem[1..]) : "actor:" + stem;
 
-    public static List<string> ReadBack(string esp, string talkDir, string placesDir, string quest = PlaceQuest)
+    public static List<string> ReadBack(string esp, string talkDir, string placesDir, string quest = PlaceQuest,
+                                        IReadOnlyList<ISkyrimModGetter>? mods = null)
     {
+        // a gate is compared by the editor ids it names (a faction's ARG_F_<id>, a quest's own)
+        static string Want(string gate)
+        {
+            if (gate.Length == 0) return "";
+            var neg = gate.StartsWith('!') ? "!" : ""; var p = gate.TrimStart('!').Split(':');
+            return p[0] == "faction" ? $"{neg}faction:ARG_F_{QuestForm.Slug(p[1])}" : gate;
+        }
         var want = new HashSet<string>();
         foreach (var dir in Directory.GetDirectories(talkDir))
         {
@@ -312,23 +400,25 @@ static class Talk
             {
                 var name = Path.GetFileNameWithoutExtension(f);
                 var who = new FormKey(ModKey.FromFileName(PlacesEsp), fids[FormKeyOf(name)]);
-                foreach (var g in File.ReadAllLines(f).Where(l => l.Trim().Length > 0).Select(l => (t: l[..l.IndexOf('\t')].Trim(), x: l[(l.IndexOf('\t') + 1)..].Trim()))
-                    .GroupBy(r => r.t))
-                    if (g.Key.StartsWith("talk.greet-")) foreach (var r in g) want.Add($"hello|{who}|{r.x}"); // a greeting a row
-                    else want.Add($"{g.Key}|{who}|{string.Join(" ", g.Select(r => r.x))}");
+                foreach (var g in File.ReadAllLines(f).Where(l => l.Trim().Length > 0).Select(Row).GroupBy(r => (r.topic, r.gate)))
+                    if (g.Key.topic.StartsWith("talk.greet-")) foreach (var r in g) want.Add($"hello|{who}||{r.text}"); // a greeting a row
+                    else want.Add($"{g.Key.topic}|{who}|{Want(g.Key.gate)}|{string.Join(" ", g.Select(r => r.text))}");
             }
         }
         var back = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE);
         var q = back.Quests.Single(x => x.EditorID == quest);
+        var all = (mods ?? []).Append(back).ToList();
+        string? Edid(FormKey k) => all.SelectMany(m => m.EnumerateMajorRecords()).LastOrDefault(r => r.FormKey == k)?.EditorID ?? k.ToString();
         var got = new HashSet<string>();
         foreach (var t in back.DialogTopics.Where(t => t.Quest.FormKey == q.FormKey && t.EditorID != "ARG_Talk_Rumours"))
             foreach (var r in t.Responses)
             {
                 var data = r.Conditions.Select(c => c.Data).ToList();
                 var who = data.OfType<IGetIsReferenceConditionDataGetter>().Select(d => d.Target.Link.FormKey)
-                    .Concat(data.OfType<IGetInFactionConditionDataGetter>().Select(d => d.Faction.Link.FormKey)).Single();
+                    .Concat(data.OfType<IGetInFactionConditionDataGetter>().Where(d => d.RunOnType != Mutagen.Bethesda.Skyrim.Condition.RunOnType.Reference).Select(d => d.Faction.Link.FormKey)).Single();
                 var topic = t.Subtype == DialogTopic.SubtypeEnum.Hello ? "hello" : "talk." + Regex.Replace(t.EditorID!["ARG_Talk_".Length..], "(?<!^)([A-Z])", "-$1").ToLowerInvariant();
-                got.Add($"{topic}|{who}|{string.Join(" ", r.Responses.Select(x => x.Text.String))}");
+                var gate = string.Join(",", r.Conditions.Select(c => GateOf(c, Edid, Edid)).OfType<string>());
+                got.Add($"{topic}|{who}|{gate}|{string.Join(" ", r.Responses.Select(x => x.Text.String))}");
             }
         // a greeting's two standings share one Hello topic: compared as hello
         return [.. want.Except(got).Select(x => "store only: " + x).Concat(got.Except(want).Select(x => "built only: " + x)).Order()];

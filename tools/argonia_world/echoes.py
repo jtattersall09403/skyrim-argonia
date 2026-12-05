@@ -461,8 +461,8 @@ def place_speech(place: str, talk: pathlib.Path = TALK) -> list[Speech]:
         by: dict[str, list[str]] = {}
         for ln in f.read_text(encoding="utf-8").splitlines():
             if "\t" in ln:
-                t, x = ln.split("\t", 1)
-                by.setdefault(t.strip(), []).append(x.strip())
+                t, x, *g = ln.split("\t", 2)   # a third column gates the answer: its own row of the topic
+                by.setdefault(t.strip() + (f" [{g[0].strip()}]" if g and g[0].strip() else ""), []).append(x.strip())
         who = f.stem.split(".", 1)[-1]
         for i, (t, xs) in enumerate(by.items()):
             out.append(Speech("talk_store", f"{who} {t}", who.lower(), who, t, xs, [], {f"talk {place}"}, i))

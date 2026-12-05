@@ -59,7 +59,7 @@ static class SeedForms
         var rumourForms = rumourDir != null && windows != null && File.Exists(windows) ? QuestForm.Load([rumourDir]) : null;
         if (talkDir != null)
         {
-            Talk.AddPlaceQuest(mod, ids); Talk.Place(mod, talkDir, talkPlaces, ids, Talk.PlaceQuest);
+            Talk.AddPlaceQuest(mod, ids); Talk.Place(mod, talkDir, talkPlaces, ids, Talk.PlaceQuest, mods);
             if (rumourForms != null) Talk.Rumours(mod, rumourForms, talkPlaces, ids, Talk.LoadWindows(windows!), Talk.PlaceQuest);
         }
         Survey.Lap("build");
@@ -80,7 +80,7 @@ static class SeedForms
         Console.WriteLine($"wrote {outPath}: {mod.EnumerateMajorRecords().Count()} records");
         if (talkDir != null)
         {
-            var d = Talk.ReadBack(outPath, talkDir, talkPlaces);
+            var d = Talk.ReadBack(outPath, talkDir, talkPlaces, Talk.PlaceQuest, mods);
             foreach (var x in d.Take(20)) Console.WriteLine($"talk read-back: {x}");
             if (rumourForms != null) d.AddRange(Talk.RumoursBack(outPath, rumourForms, talkPlaces, Talk.LoadWindows(windows!)));
             Console.WriteLine($"talk read-back: {d.Count} difference(s)");

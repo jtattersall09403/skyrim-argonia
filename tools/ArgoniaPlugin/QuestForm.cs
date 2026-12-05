@@ -678,10 +678,16 @@ static class QuestForm
     static FormKey Faction0(Ctx c, string id)
     {
         if (id.Contains(':')) return Exists<IFactionGetter>(c, id, "faction");
-        var k = c.Key("fac:" + id);
-        if (c.Mod.Factions.Any(g => g.FormKey == k)) return k;
+        return OurFaction(c.Mod, c.Ids, id);
+    }
+    /// One of our factions by its story id, made in `mod` the first time it is named (by a form or by a place talk
+    /// gate, Talk.cs), under the same form id either way.
+    public static FormKey OurFaction(SkyrimMod mod, FormIds ids, string id)
+    {
+        var k = new FormKey(mod.ModKey, ids.Take(Kind, "fac:" + id));
+        if (mod.Factions.Any(g => g.FormKey == k)) return k;
         var name = QuestKit.Rows("faction").Where(r => r.GetProperty("id").GetString() == id).Select(r => r.GetProperty("name").GetString()).FirstOrDefault();
-        c.Mod.Factions.Add(new Faction(k, SkyrimRelease.SkyrimSE) { EditorID = "ARG_F_" + Slug(id), Name = name ?? id });
+        mod.Factions.Add(new Faction(k, SkyrimRelease.SkyrimSE) { EditorID = "ARG_F_" + Slug(id), Name = name ?? id });
         return k;
     }
     static FormKey Exists<T>(Ctx c, string key, string what) where T : class, IMajorRecordGetter
