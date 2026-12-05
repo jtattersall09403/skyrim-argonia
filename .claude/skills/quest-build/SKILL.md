@@ -41,7 +41,9 @@ a shape no walk has proven is named with the station to walk, and once the prove
   key>` and never placed again. An item or a creature is named by its form key in the new world's load order, found
   in the base index (`tools/questform/baseindex.py`): a mod's weapon or creature is the copy `ArgoniaNewWorld.esm`
   carries (an asset-only mod's own plugin is never in the load order), a creature the ecology's base for that kind and
-  level. A key is written `ID:Plugin` or `Plugin:ID`; the compiler reads both. The quest that opens the game names its
+  level. A new person names as its template a base the load order holds (a Skyrim.esm or ArgoniaNewWorld.esm NPC whose
+  race, sex and kit fit), held at the form's fixed `level` and given the form's name; it takes no packages from its
+  template; a template described in words is refused by the dry seed. A key is written `ID:Plugin` or `Plugin:ID`; the compiler reads both. The quest that opens the game names its
   start ref as `opening`. A cast person stands where the built places plugin holds them, indoors or out.
 - **The places' scenes are built apart**: `bash tools/ArgoniaPlugin/plugin.sh scenes` seeds every place's town and
   arrival scenes into `out/ArgoniaScenes.esp` over the new world's load order (their speakers are

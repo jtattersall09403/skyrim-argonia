@@ -168,6 +168,17 @@ cast:
   fears: the levy changing its mind
   knowledge:
     fact.mn05.go-between: knows
+  personality:
+    situation: he is waiting in the Boatmen's Lodge with a jar of stolen sap to sell, and his two hired blades sit by him while he waits for a buyer
+    attitude: civil
+    cares: the sale and his coin; getting out of Helstrom before the levy changes its mind about his band
+    register: salesman
+    ties:
+    - who: Varus Atrius
+      how: his hired sword, paid by the day
+    - who: Ah-Meesei
+      how: his hired blade, paid by the day
+    why: the Unbound go-between the order sends the player to, easy-going while the deal is open
   name: Keel-Raa
 - id: npc.mn.varus-atrius
   persona:
@@ -176,6 +187,17 @@ cast:
     sex: male
     role: Keel-Raa's hired man
   wants: his pay
+  personality:
+    situation: hired to stand by Keel-Raa in the Boatmen's Lodge until the jar is sold, with nothing to do but wait
+    attitude: curt
+    cares: his day's pay; a quiet day
+    register: brisk
+    ties:
+    - who: Keel-Raa
+      how: the man who pays him
+    - who: Ah-Meesei
+      how: the other hired blade, whom he barely knows
+    why: an Imperial sellsword far from home, bored and in it for the coin
   name: Varus Atrius
 - id: npc.mn.ah-meesei
   persona:
@@ -184,6 +206,17 @@ cast:
     sex: female
     role: Keel-Raa's hired woman
   wants: her pay
+  personality:
+    situation: sitting on a crate beside Keel-Raa in the Boatmen's Lodge, watching the door and anyone who comes near the pack
+    attitude: curt
+    cares: her pay; seeing trouble before it reaches her
+    register: plain
+    ties:
+    - who: Keel-Raa
+      how: the man who pays her
+    - who: Varus Atrius
+      how: the other hired blade, whom she does not trust to watch the door
+    why: a tribeless Argonian blade for hire, watchful where Varus is idle
   name: Ah-Meesei
 - id: npc.mn.cheeval-xu
   persona:
@@ -261,7 +294,7 @@ placements:
   enabled: true
 - ref: door.mn.tally-room
   kind: door
-  formKey: King of the Murkmire.esp:84072C, the Runners' Room's door in Helstrom's HelstromXanmeer, at its quests.jsonl row
+  formKey: 'helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C'
   anchor:
     place: helstrom
     need: the east door behind the throne in the Xanmeer (HelstromXanmeer), named "Runners' Room", Adept lock, key on Raxeela-Hut; the room behind it has a table with two seats, shelves and chests (from MN10 Never-Writes-Twice stands at the back of the same room); nothing in it marks the order
@@ -287,7 +320,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'new: tribeless Argonian male, light armour, a sword'
+    id: 'Skyrim.esm:103512'
+    about: WEThiefArgonianM, an Argonian male in light armour with a blade; held at the fixed level below
   name: Keel-Raa
   level: 6
   killChoice: true
@@ -324,7 +358,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'new: Imperial hired sword, steel armour'
+    id: 'Skyrim.esm:103500'
+    about: WEAdventurerWarriorDualImperialM, an Imperial male sword-hand in armour; held at the fixed level below
   name: Varus Atrius
   level: 5
   killChoice: true
@@ -338,7 +373,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'new: Argonian hired blade, a bow and a dagger'
+    id: 'Skyrim.esm:103511'
+    about: WEAssassinArgonianF, an Argonian female blade in light armour; held at the fixed level below
   name: Ah-Meesei
   level: 5
   killChoice: true
@@ -670,7 +706,6 @@ stages:
       by:
       - journal
       - line:topic.mn05-give-jar
-      - ask:topic.mn-ranks
     - know: the order's aim
       by:
       - journal
@@ -706,10 +741,10 @@ endings:
     - item.mn05.voh-vastei-armour
     - 1
   - giveItem:
-    - item.mn05.tally-room-key
+    - 'helstrom:keym:door:HelstromXanmeer:King of the Murkmire.esp:84072C'
     - 1
   - giveItem:
-    - item.mn05.nesh-house-key
+    - 'helstrom:keym:door:01ArgonianHouseinside.8'
     - 1
   - giveGold: 200
 - id: e-nesh-dead
@@ -922,7 +957,7 @@ topics:
   essential: true
   intent: 'Keel-Raa. Checks: goldAtLeast 100. Tells: a pleasure; the jar is in his pack on the crates behind him, and
     the pack goes with it: the player may take it. Does: sets stage 26, whose start takes a hundred gold and makes the
-    pack the player''s. Fallback when the check fails: no coin, no jar; he names a hundred again.'
+    pack the player''s. Fallback when the check fails: no coin, no jar; he wants the whole price.'
   fallback: No coin, no jar. A hundred, and it's yours.
   new: true
 - id: topic.mn05-varus-who
