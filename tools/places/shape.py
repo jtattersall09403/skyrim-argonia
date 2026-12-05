@@ -274,9 +274,15 @@ def model(name: str | None, lo=None, hi=None) -> Model:
             if f.exists():
                 # a model is always read back from its kept file, the first time as every later one: the thinned cloud
                 # and the normals as stored (a run that built it would otherwise judge by the full cloud)
-                z = np.load(f)
-                m = Model(None, None, float(z["s"]), True, z["C"],
-                          load=lambda z=z: (z["DP"], z["DN"].astype(np.float32) / 127.0), hull=z["H"])
+                # the file is shut as soon as it is read, and opened again for the full cloud only when that is
+                # needed: a kept-open file per model ran a place of many models out of open files
+                with np.load(f) as z:
+                    zs, zc, zh = float(z["s"]), z["C"], z["H"]
+
+                def _cloud(f=f):
+                    with np.load(f) as zz:
+                        return zz["DP"], zz["DN"].astype(np.float32) / 127.0
+                m = Model(None, None, zs, True, zc, load=_cloud, hull=zh)
                 m._D = None
                 m._Dload = m._load
     if m is None and part:            # no solid part (a bush of leaf cards): nothing, never its box

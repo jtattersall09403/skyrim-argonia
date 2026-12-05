@@ -32,3 +32,12 @@ def test_first_read_is_the_kept_read(monkeypatch, tmp_path):
     for a, b in zip(cold[1:], warm[1:]):
         assert a.shape == b.shape and np.array_equal(a, b)
     assert cold[0].spacing == warm[0].spacing
+
+
+def test_a_read_model_keeps_no_file_open(monkeypatch, tmp_path):
+    import os
+    _read(monkeypatch, tmp_path, _fence_tris())                 # made and kept
+    fd = "/proc/self/fd"
+    before = len(os.listdir(fd))
+    _read(monkeypatch, tmp_path, _fence_tris())                 # read back from its kept file, the cloud too
+    assert len(os.listdir(fd)) == before
