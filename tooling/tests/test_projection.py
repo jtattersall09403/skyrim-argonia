@@ -169,3 +169,8 @@ def test_publish_batches_stay_under_the_call_limit(tmp_path):
         (tmp_path / "film" / f"p{i}.mp4").write_bytes(b"0" * (3 * 2 ** 20))
     bs = P.batches(tmp_path, limit=7)
     assert [len(b) for b in bs] == [3, 1] and bs[0][0]["as"] == "index.html"
+
+
+def test_films_download_through_the_downloads_capability():
+    page = P.PAGE.read_text()
+    assert 'claude.use("downloads")' in page and "d.save({filename" in page and " download=" not in page

@@ -746,6 +746,7 @@ def main(argv=None) -> int:
         bs = batches(out)
         for i, b in enumerate(bs, 1):
             (out / f"pp-files-{i}.json").write_text(json.dumps(b, indent=1))
+        print("declare capabilities {downloads: true} before publishing")
         print(f"wrote {out / 'index.html'}, {len(d['films'])} walk films and the stills; publish them in "
               f"{len(bs)} call(s) of mcp__claude-artifacts__publish_files slug={SLUG} (base_version from get_artifact): "
               f"pp-files-1.json with mode=replace" + (", then " + ", ".join(f"pp-files-{i}.json" for i in

@@ -27,3 +27,9 @@ def test_the_pages_script_parses(tmp_path):
 def test_the_page_is_a_whole_document():
     head = PAGE.read_text()[:200]
     assert head.startswith("<!DOCTYPE html>") and 'charset="utf-8"' in head
+
+
+def test_atlas_films_download_through_the_downloads_capability():
+    from pathlib import Path
+    page = (Path(__file__).resolve().parents[1] / "newworld" / "map_page.html").read_text()
+    assert 'claude.use("downloads")' in page and "data-film=" in page and " download=" not in page
