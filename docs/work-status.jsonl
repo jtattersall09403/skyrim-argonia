@@ -16,3 +16,4 @@
 {"item": "quest:MN05:fit", "state": "done", "evidence": "5248a1bc3", "at": "2026-12-05T17:10:24Z"}
 {"item": "quest:MN05:dialogue", "state": "done", "evidence": "e5ceaa0f2", "at": "2026-12-05T17:10:24Z"}
 {"item": "quest:MN05:intents", "state": "start", "evidence": "reader pass running", "at": "2026-12-05T17:10:28Z"}
+{"item": "quest:MN05:intents", "state": "done", "evidence": "3b2a4daef: reader rows yes after fixes; lint, echoes, lengths, gimmicks 0", "at": "2026-12-05T18:59:54Z"}
