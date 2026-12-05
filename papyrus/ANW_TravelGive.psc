@@ -17,27 +17,35 @@ Event OnInit()
 EndEvent
 
 Bool showMenu = True
+Quest openingQuest
 
-; showsMenu False: the opening quest opens the character menu itself; until it does the player sees the hold in first
-; person, as Skyrim's cart ride hides the default body, and keeps what the opening gives
-Function BeginNewGame(Bool showsMenu = True)
+; showsMenu False: the opening quest (akOpening) opens the character menu itself; until it does the player sees the hold
+; in first person, as Skyrim's cart ride hides the default body. The opening is started here once the player is dressed,
+; so what its first stage gives is kept
+Function BeginNewGame(Bool showsMenu = True, Quest akOpening = None)
 	showMenu = showsMenu
+	openingQuest = akOpening
 	; an update runs only in game mode, so the race menu opens once the cell around the marker is loaded
 	RegisterForSingleUpdate(0.5)
 EndFunction
 
 Event OnUpdate()
 	Actor player = Game.GetPlayer()
+	; the default outfit (Skyrim's iron set) is put on when the player's body first loads, after MQ101's stage 0: taken off
+	; here, with the menu or without it
+	player.UnequipAll()
+	player.RemoveAllItems()
 	If showMenu
 		Game.ForceThirdPerson()
-		player.UnequipAll()
-		player.RemoveAllItems()
 		Game.PrecacheCharGen()
 		Game.ShowRaceMenu()
 		Utility.Wait(0.1) ; game time only: returns after the race menu closes
 	Else
 		Game.ForceFirstPerson()
 		Game.PrecacheCharGen()
+		; a new game's screen is held black until a menu or a script lifts it (MQ101's cart ride fades it up the same
+		; way): with no race menu yet, the hold is faded up here
+		Game.FadeOutGame(False, True, 0.0, 1.5)
 	EndIf
 	player.AddItem(Tunic, 1, True)
 	player.AddItem(Footwraps, 1, True)
@@ -52,6 +60,9 @@ Event OnUpdate()
 	player.EquipSpell(Power, 2) ; slot 2 is the voice slot: the shout button casts the power
 	If showMenu
 		Game.ForceThirdPerson()
+	EndIf
+	If openingQuest
+		openingQuest.Start()
 	EndIf
 	StartSound()
 EndEvent

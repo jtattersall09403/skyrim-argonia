@@ -586,7 +586,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I will take the bow, the arrows and the knife.",
+    "prompt": "I will take the bow.",
     "lines": [
      "The bow and the knife, then. The cutter who carried them called the arrows yaomitl and the knife a tecpatl.",
      "The arrows will not last, so pick them up after you shoot.",
@@ -682,12 +682,10 @@
     "lines": [
      "I am Hara-Jeel, a reed-cutter of this gang. I owe three hundred days of work for a debt in the city of Stormhold.",
      "I came up on the barge beside you, so I know no more of you than you do of me.",
-     "The door of this hold is barred from outside. It will open when Dralin Uveran, the gang-master, wants it to.",
+     "Dralin Uveran, the gang-master, keeps the roll, and he says when a cutter's days are done.",
      "I want only to see my days done. Until then I cut where I am told."
     ],
-    "facts": [
-     "fact.mn01.locked"
-    ]
+    "facts": []
    }
   ]
  },

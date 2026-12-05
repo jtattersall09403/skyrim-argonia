@@ -9,6 +9,10 @@ button. Every card of ours loads that plugin, so the start is unconditional.}
 ; and ANW_TravelGive (0x090000, tools/newworld/idspace.py row travel-give).
 Int Property NWMarkerId = 0x802 AutoReadOnly
 Int Property NWGiveId = 0x90000 AutoReadOnly
+; Survival Mode's "has the player been prompted" (ccQDRSSE001-SurvivalMode.esl, Survival_PlayerHasBeenPrompted): its
+; prompt shows when a new game first stands outside, which in our opening is mid-scene on the landing; answered "off"
+; here, as a new game's default, and left to the Gameplay Settings menu
+Int Property SurvivalPromptedId = 0x8DF AutoReadOnly
 
 ; The opening, as data: a quest plugin that holds the game's opening quest overrides MQ101 and fills these. StartMarker
 ; is where a new game wakes (unfilled: ArgoniaNWStartMarker); Opening is the quest the game opens with, started once the
@@ -25,11 +29,12 @@ Function Fragment_0()
 		nwMarker = Game.GetFormFromFile(NWMarkerId, "ArgoniaNewWorld.esm") as ObjectReference
 	EndIf
 	ANW_TravelGive nwGive = Game.GetFormFromFile(NWGiveId, "ArgoniaNewWorld.esm") as ANW_TravelGive
-	player.MoveTo(nwMarker)
-	nwGive.BeginNewGame(!Opening)
-	If Opening
-		Opening.Start()
+	GlobalVariable prompted = Game.GetFormFromFile(SurvivalPromptedId, "ccQDRSSE001-SurvivalMode.esl") as GlobalVariable
+	If prompted
+		prompted.SetValueInt(1)
 	EndIf
+	player.MoveTo(nwMarker)
+	nwGive.BeginNewGame(!Opening, Opening)   ; the opening starts once the player is there and dressed
 	Stop()
 EndFunction
 ;END FRAGMENT

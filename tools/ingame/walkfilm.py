@@ -255,11 +255,24 @@ def place_for_start(walk: str, named: str | None) -> str:
 QUESTS = REPO / "story" / "data" / "db" / "quest.jsonl"
 
 
+NW_QUESTS = REPO / "newworld" / "story" / "quests"
+
+
 def quest_rows() -> list[dict]:
+    """The story database's quests, then the new world's quest records (newworld/story/quests/<line>/<code>.yaml)."""
     try:
-        return [json.loads(x) for x in QUESTS.read_text().splitlines() if x.strip()]
+        rows = [json.loads(x) for x in QUESTS.read_text().splitlines() if x.strip()]
     except OSError:
-        return []
+        rows = []
+    import yaml
+    for f in sorted(NW_QUESTS.glob("*/*.yaml")):
+        try:
+            r = yaml.safe_load(f.read_text())
+        except (OSError, yaml.YAMLError):
+            continue
+        if isinstance(r, dict) and r.get("code"):
+            rows.append({k: r.get(k) for k in ("id", "code", "title", "settlement")})
+    return rows
 
 
 def quest_row(code: str) -> dict | None:

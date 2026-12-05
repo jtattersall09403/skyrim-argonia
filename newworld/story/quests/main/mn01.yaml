@@ -2008,9 +2008,7 @@ topics:
   - 90
   essential: false
   intent: 'Hara-Jeel. Tells: a reed-cutter of this gang, owing three hundred days for a debt at Stormhold; he came up on the barge beside
-    the player and does not know them either. The door opens when the gang-master wants it to. Checks: nothing. Does: nothing.'
-  uses:
-  - fact.mn01.locked
+    the player and does not know them either. The gang-master keeps the roll and says when a cutter''s days are done. Checks: nothing. Does: nothing.'
   new: true
 - id: topic.mn01-dralin-free
   label: (speaks first) You. Off the barge.
@@ -2064,7 +2062,7 @@ topics:
   - fact.mn01.gear
   new: true
 - id: topic.mn01-pick-bow
-  label: I'll take the bow, the arrows and the knife.
+  label: I'll take the bow.
   person: npc.mn.dralin-uveran
   stages:
   - 50
