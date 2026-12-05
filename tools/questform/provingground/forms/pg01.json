@@ -43,7 +43,7 @@
     {
      "do": "add_number",
      "number": "pg01.count",
-     "value": 2
+     "value": 1
     },
     {
      "do": "join_faction",
@@ -235,6 +235,37 @@
     {
      "do": "set_stage",
      "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg01.count",
+   "speaker": "person.pg01.keeper",
+   "kind": "topic",
+   "prompt": "Count me in.",
+   "text": "Counted. Station 1: a line ran its own rows.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "number_compare",
+     "number": "pg01.counted",
+     "op": "=",
+     "value": 0
+    }
+   ],
+   "results": [
+    {
+     "do": "add_number",
+     "number": "pg01.count",
+     "value": 1
+    },
+    {
+     "do": "set_number",
+     "number": "pg01.counted",
+     "value": 1
     }
    ],
    "first_stage": 10,

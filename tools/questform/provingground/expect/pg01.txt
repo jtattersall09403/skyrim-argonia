@@ -6,7 +6,7 @@ expect objective ARG_PG_PG01 10 shown
 expect alias ARG_PG_PG01 person.pg01.keeper filled
 expect items player 00000A:Skyrim.esm >= 1
 expect enabled alias:ARG_PG_PG01:marker.pg01.post yes
-step 2 ask Keeper 1 to test what you hold
+step 2 ask Keeper 1 to count you in, then to test what you hold (the test is offered only once counted)
 when stage ARG_PG_PG01 >= 20
 expect done ARG_PG_PG01 20
 expect objective ARG_PG_PG01 10 completed

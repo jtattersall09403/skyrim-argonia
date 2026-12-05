@@ -588,7 +588,7 @@ stages:
   objectives:
   - id: out
     text: text.objective.mn01.out
-    objectiveText: Go out onto the landing and meet the gang-master.
+    objectiveText: Go out onto the landing.
     target: npc.mn.dralin-uveran
     completeWhen:
       questStage:
@@ -644,7 +644,7 @@ stages:
   objectives:
   - id: out
     text: text.objective.mn01.out
-    objectiveText: Go out onto the landing and meet the gang-master.
+    objectiveText: Go out onto the landing.
     target: npc.mn.dralin-uveran
     completeWhen:
       questStage:
@@ -700,7 +700,7 @@ stages:
   objectives:
   - id: out
     text: text.objective.mn01.out
-    objectiveText: Go out onto the landing and meet the gang-master.
+    objectiveText: Go out onto the landing.
     target: npc.mn.dralin-uveran
     completeWhen:
       questStage:
@@ -765,7 +765,7 @@ stages:
   objectives:
   - id: out
     text: text.objective.mn01.out
-    objectiveText: Go out onto the landing and meet the gang-master.
+    objectiveText: Go out onto the landing.
     target: npc.mn.dralin-uveran
     completeWhen:
       questStage:
@@ -830,7 +830,7 @@ stages:
   objectives:
   - id: out
     text: text.objective.mn01.out
-    objectiveText: Go out onto the landing and meet the gang-master.
+    objectiveText: Go out onto the landing.
     target: npc.mn.dralin-uveran
     completeWhen:
       questStage:
@@ -892,7 +892,7 @@ stages:
   objectives:
   - id: out
     text: text.objective.mn01.out
-    objectiveText: Go out onto the landing and meet the gang-master.
+    objectiveText: Go out onto the landing.
     target: npc.mn.dralin-uveran
     completeWhen:
       questStage:
@@ -970,7 +970,7 @@ stages:
   objectives:
   - id: out
     text: text.objective.mn01.out
-    objectiveText: Go out onto the landing and meet the gang-master.
+    objectiveText: Go out onto the landing.
     target: npc.mn.dralin-uveran
     completeWhen:
       questStage:

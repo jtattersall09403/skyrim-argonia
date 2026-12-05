@@ -138,6 +138,9 @@ def form_shapes(form: dict) -> set[str]:
         for r in ln["results"]:
             if r.get("do") == "speaker_hostile":
                 out.add("result.speaker_hostile")
+        if any(r.get("do") not in ("set_stage", "speaker_hostile", "take_made_potion", "play_scene", "bring_to_player")
+               for r in ln["results"]):
+            out.add("line.results")        # a line that runs rows of its own (a topic's grants), not a stage's
     for t in form.get("triggers") or []:
         if t["kind"] == "quest_stage":
             out.add("trigger.quest_stage")

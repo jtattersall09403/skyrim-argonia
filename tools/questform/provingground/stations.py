@@ -98,7 +98,7 @@ STATIONS = [
                 "gate.item", "gate.gold", "gate.skill", "gate.stage", "gate.alive", "objective.marker:person",
                 "objective.marker:marker", "result.set_stage",
                 "trigger.line:topic:person@outside > trigger.line:topic:person@outside",
-                "start.line > trigger.line:topic:person@outside"]},
+                "start.line > trigger.line:topic:person@outside", "line.results"]},
     {"id": "pg02", "post": 2, "title": "Speaks first, and answers",
      "why": "the one force-greet package and a question's answers, as the opening and the faction joins use them",
      "covers": ["trigger.line:speaks_first:person@outside", "trigger.line:answer:person@outside",
@@ -556,7 +556,7 @@ def _pg01(st):
     fac = f"faction.{f.sid}.hands"
     give = [{"do": "give_item", "item": ITEMS["token"], "count": 1}, {"do": "give_gold", "amount": 10},
             {"do": "set_number", "number": f"{f.sid}.count", "value": 1},
-            {"do": "add_number", "number": f"{f.sid}.count", "value": 2},
+            {"do": "add_number", "number": f"{f.sid}.count", "value": 1},
             {"do": "join_faction", "faction": fac}, {"do": "set_rank", "faction": fac, "rank": 1},
             {"do": "raise_skill", "skill": "Speech", "by": 1}, {"do": "change_regard", "ref": k, "by": 1},
             {"do": "mark_on_map", "ref": m}, {"do": "make_enemy", "faction": ENEMY_FACTION},
@@ -576,11 +576,17 @@ def _pg01(st):
             {"is": "item_count_at_least", "item": ITEMS["token"], "count": 1}, {"is": "gold_at_least", "gold": 10},
             {"is": "skill_at_least", "skill": "Speech", "value": 1},
             {"is": "stage_at_least", "quest": f.qid, "stage": 10}, {"is": "alive", "ref": k}])
+    # a line that moves no stage and runs its own rows: the count the test above is gated on reaches 3 only by it
+    f.line(f"{f.sid}.count", k, "Count me in.", "Counted. Station 1: a line ran its own rows.", 10, 10,
+           [{"do": "add_number", "number": f"{f.sid}.count", "value": 1},
+            {"do": "set_number", "number": f"{f.sid}.counted", "value": 1}],
+           [{"is": "number_compare", "number": f"{f.sid}.counted", "op": "=", "value": 0}])
     f.line(f"{f.sid}.test-no", k, "Test what I hold. (Persuade) (10 gold)", "You do not hold it all yet.", 10, 10)
     f.step("ask Keeper 1 to begin", [f"stage {f.edid} >= 10"],
            [f"stage {f.edid} = 10", f"objective {f.edid} 10 shown", f"alias {f.edid} {k} filled",
             f"items player {ITEMS['token']} >= 1", f"enabled {f.a(m)} yes"])
-    f.step("ask Keeper 1 to test what you hold", [f"stage {f.edid} >= 20"],
+    f.step("ask Keeper 1 to count you in, then to test what you hold (the test is offered only once counted)",
+           [f"stage {f.edid} >= 20"],
            [f"done {f.edid} 20", f"objective {f.edid} 10 completed", f"items player {ITEMS['token']} = 0",
             f"quest {f.edid} completed"])
     return [f]
