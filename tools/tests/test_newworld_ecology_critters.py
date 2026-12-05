@@ -106,6 +106,7 @@ def test_still_water_takes_torchbugs_at_skyrims_density_and_the_sea_none():
         got = place.torchbugs(cv, [], np.random.default_rng(seed))
         assert all(g["base"] == place.TORCHBUG and g["time"] == "night" for g in got)
         n += len(got)
+        assert len(got) % place.SPOT == 0                            # spots are groups, never a lone spawner
     assert 0.8 * place.STILL_PER_KM2 < n / km2 < 1.2 * place.STILL_PER_KM2
     for kind in ("ocean", "river"):
         assert not place.torchbugs(real_cell(kind, 16, {}), [], np.random.default_rng(1))
@@ -117,16 +118,17 @@ def test_the_draw_counts_toward_still_water_and_spots_stay_within_the_band():
     assert not place.torchbugs(cv, full, np.random.default_rng(3))
     for seed in range(30):
         for g in place.torchbugs(cv, [], np.random.default_rng(seed)):
-            assert (-g["y"]) / place.SAMPLE < 16 + place.STILL_BAND_M * 70 / place.SAMPLE + 1
+            assert (-g["y"]) / place.SAMPLE < 16 + (place.STILL_BAND_M + place.SPOT_M) * 70 / place.SAMPLE + 1
 
 
-def test_every_hist_gets_one_or_two_unless_one_stands_by_it():
+def test_every_hist_gets_a_group_unless_one_stands_by_it():
     hist = (16 * place.SAMPLE, -24 * place.SAMPLE)
     cv = real_cell("ocean", 0, {"hist": [hist, (hist[0] + 200, hist[1])]})   # two pieces of one tree, no still water
     got = place.torchbugs(cv, [], np.random.default_rng(5))
-    assert 1 <= len(got) <= 2 and all(g["why"] == "hist" for g in got)
+    assert len(got) == place.SPOT and all(g["why"] == "hist" for g in got)
     for g in got:
-        assert place.HIST_RING_M[0] * 70 - 1 <= math.hypot(g["x"] - hist[0], g["y"] - hist[1]) <= place.HIST_RING_M[1] * 70 + 1
+        assert math.hypot(g["x"] - hist[0], g["y"] - hist[1]) <= (place.HIST_RING_M[1] + place.SPOT_M) * 70 + 1
+    assert math.hypot(got[0]["x"] - got[1]["x"], got[0]["y"] - got[1]["y"]) <= place.SPOT_M * 70 + 1
     near = [{"base": place.TORCHBUG, "x": hist[0] + 300, "y": hist[1]}]
     assert not place.torchbugs(cv, near, np.random.default_rng(5))
 

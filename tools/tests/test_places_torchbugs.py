@@ -15,7 +15,8 @@ def test_a_hist_and_its_pool_without_torchbugs_are_found_and_one_near_cures_both
     found = torchbugs.findings(ext(), BASES)
     assert any("p.T1: a Hist" in f for f in found) and any("p.sap.T1: a sap pool" in f for f in found)
     bug = {"id": "p.bug", "base": torchbugs.SPAWNER, "pos": [400.0, 0.0, 0.0]}
-    assert torchbugs.findings(ext(bug), BASES) == []
+    assert len(torchbugs.findings(ext(bug), BASES)) == 2              # a lone spawner is no group
+    assert torchbugs.findings(ext(bug, dict(bug, id="p.bug2", pos=[450.0, 100.0, 0.0])), BASES) == []
     far = dict(bug, pos=[torchbugs.REACH + 600, 0.0, 0.0])
     assert len(torchbugs.findings(ext(far), BASES)) == 2
 

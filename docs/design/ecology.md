@@ -110,7 +110,8 @@ hands its share to the next (`country_target`):
    Torchbugs (place.py `torchbugs`): over and beside inland still water (pond, lake, green marsh, blackwater swamp)
    a cell holds 500 night torchbug spawners per km2 of it, less the torchbug spawners its draw already holds, each
    over the water or on dry ground within 20 m, four times as likely within 6 m of a tree; and every living Hist of
-   the wilds without one within 12 m gets one or two 4 to 12 m from its trunk. Skyrim's spawner
+   the wilds without one within 12 m gets a spot 4 to 12 m from its trunk. Every spot is a group of two spawners within 3 m (up
+   to six bugs; Skyrim's spot is one spawner of three, 472 of its 486 spots within 20 m), never a lone bug. Skyrim's spawner
    `critterSpawnInsects_ManyNocturnalOnly` (20 to 23 h, three at most, 14 m leash). Rivers, streams and the sea take
    none beyond the draw. Skyrim.esm, measured 2026-12-05 (with Update and Tropical Skyrim, which add none): 507
    spawners start torchbugs (401 `critterSpawnInsects_Many`, 58 `_Few`, 24 `DragonfliesFireflies24x7`, 15

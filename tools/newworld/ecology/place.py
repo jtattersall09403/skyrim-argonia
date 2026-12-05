@@ -114,7 +114,7 @@ CLEAR_SLACK_M = 3.0      # a spot lies anywhere in its 1.8 m sample, so the chec
 SHARDS = REPO / "out/places/shards"
 CRITTER_MIN_EXPECT = 3.0  # a region expected to hold at least this many critters holds one
 # Torchbugs at night where Skyrim puts them (docs/design/ecology.md, Torchbugs): over and beside inland still water and
-# round every Hist. Skyrim.esm holds 436 torchbug spawners per km2 of its inland still water (marsh, pools, hot springs)
+# round every Hist, SPOT spawners a spot. Skyrim.esm holds 436 torchbug spawners per km2 of its inland still water (marsh, pools, hot springs)
 # within 60 m of it, most within 20 m, a median 1 m from a tree and 115 m from a door; none at sea.
 TORCHBUG = "Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly"   # torchbugs and luna moths, 20 to 23 h, three at most
 TORCHBUG_BASES = frozenset({"critterSpawnInsects_ManyNocturnalOnly", "critterSpawnInsects_SingleNocturnalOnly",
@@ -124,7 +124,9 @@ STILL = ("pond", "lake", "green-marsh", "blackwater-swamp")   # inland still wat
 STILL_PER_KM2 = 500.0    # torchbug spawners per km2 of inland still water: Skyrim's 436, a little above
 STILL_BAND_M = 20.0      # a spawner stands over the still water or on dry ground this near it
 TREE_M = 6.0             # a spot this near a tree is four times as likely (Skyrim's stand by a tree)
-HIST_RING_M = (4.0, 12.0)  # each Hist has one or two spawners this far from its trunk
+HIST_RING_M = (4.0, 12.0)  # each Hist has a spot this far from its trunk
+SPOT = 2                 # spawners at one spot, within SPOT_M: Skyrim's spot is one spawner of three bugs (472 of its 486
+SPOT_M = 3.0             # torchbug spots); ours doubles it so every spot shows a group of up to six, never a lone bug
 HIST_ONE_M = 15.0        # pieces of a Hist this near each other are one tree
 TORCHBUG_CAP = 6         # torchbug spawners added in one cell
 
@@ -345,8 +347,8 @@ def grow(m: np.ndarray, n: int) -> np.ndarray:
 
 def torchbugs(cv, have: list, rng) -> list[dict]:
     """Night torchbug spawners the cell adds to its critters: over and beside its inland still water to STILL_PER_KM2
-    of it (less the torchbug spawners the cell's draw already holds), near a tree where one stands; and one or two
-    round each Hist without one within the ring. Never over the sea, a river or a stream, and in a held cell clear of
+    of it (less the torchbug spawners the cell's draw already holds), near a tree where one stands; and a spot round each Hist without one within the
+    ring; every spot SPOT spawners together. Never over the sea, a river or a stream, and in a held cell clear of
     what the place built (the cell's masks)."""
     out: list[dict] = []
     still = cv.water[:32, :32] & np.isin(cv.kind[:32, :32], STILL)
@@ -361,6 +363,12 @@ def torchbugs(cv, have: list, rng) -> list[dict]:
                     "hab": "water-fresh" if wet else "marsh", "why": why, "x": round(x, 1), "y": round(y, 1),
                     "z": round(z_for(cv, row, ry, rx), 1), "rz": round(float(rng.uniform(0, 2 * math.pi)), 3)})
 
+    def spot_at(ry: float, rx: float, why: str) -> None:
+        """A group: SPOT spawners within SPOT_M of (ry, rx), each kept in the cell."""
+        for n in range(SPOT):
+            a, r = rng.uniform(0, 2 * math.pi), (SPOT_M * 70 / SAMPLE) * (n > 0)
+            add(min(31.95, max(0.05, ry + r * math.sin(a))), min(31.95, max(0.05, rx + r * math.cos(a))), why)
+
     km2 = float(still.sum()) * (SAMPLE / 70.0) ** 2 / 1e6
     owed = km2 * STILL_PER_KM2 - sum(1 for p in have if p["base"].split(":")[-1] in TORCHBUG_BASES)
     if owed > 0:
@@ -368,24 +376,23 @@ def torchbugs(cv, have: list, rng) -> list[dict]:
         ys, xs = np.nonzero(cand)
         if len(ys):
             w = np.where(cv._near(cv.flora["tree"], TREE_M)[:32, :32][ys, xs], 4.0, 1.0)
-            for _ in range(min(int(rng.poisson(owed)), TORCHBUG_CAP)):
+            for _ in range(min(int(rng.poisson(owed / SPOT)), TORCHBUG_CAP // SPOT)):
                 k = int(rng.choice(len(ys), p=w / w.sum()))
-                add(ys[k] + 0.05 + 0.9 * rng.random(), xs[k] + 0.05 + 0.9 * rng.random(), "still")
+                spot_at(ys[k] + 0.05 + 0.9 * rng.random(), xs[k] + 0.05 + 0.9 * rng.random(), "still")
     ok = dry | (cv.surface["water-fresh"][:32, :32])
     for hx, hy in hist_trees(cv.flora["hist"]):
         if any(math.hypot(p["x"] - hx, p["y"] - hy) <= HIST_RING_M[1] * 70 for p in [*have, *out]
                if p["base"].split(":")[-1] in TORCHBUG_BASES):
             continue
-        want = 1 + int(rng.random() < 0.5)
         for _ in range(16):
-            if want == 0 or len(out) >= TORCHBUG_CAP:
+            if len(out) + SPOT > TORCHBUG_CAP:
                 break
             r, a = rng.uniform(*HIST_RING_M) * 70, rng.uniform(0, 2 * math.pi)
             x, y = hx + r * math.cos(a), hy + r * math.sin(a)
             rx, ry = (x - cv.ox) / SAMPLE - cv.i * 32, (cv.oy - y) / SAMPLE - cv.north
             if 0 <= rx < 32 and 0 <= ry < 32 and ok[int(ry), int(rx)]:
-                add(ry, rx, "hist")
-                want -= 1
+                spot_at(ry, rx, "hist")
+                break
     return out
 
 

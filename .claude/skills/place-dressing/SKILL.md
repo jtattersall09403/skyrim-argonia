@@ -121,8 +121,8 @@ the people rows name are the eggs' keepers (`place-people`), and an ending that 
 it (the quest's dead-tree state).
 
 Every living Hist and every sap pool has torchbugs at night: Skyrim's `critterSpawnInsects_ManyNocturnalOnly`
-(Skyrim.esm:0D96C3; torchbugs and luna moths from 20 to 23 h, three at most), one or two placed by hand as exterior
-rows 4 to 12 m from the trunk, over the pool or at its rim, by a root or a tree, never on a street, a walk or a
+(Skyrim.esm:0D96C3; torchbugs and luna moths from 20 to 23 h, three at most), as a group: two placed by hand within 3 m of each other as
+exterior rows 4 to 12 m from the trunk, over the pool or at its rim, by a root or a tree, never on a street, a walk or a
 door's threshold. The world gives the wild Hists theirs; a place's Hist stands on ground the world keeps clear, so
 its torchbugs are the place's own. `draft check` fails a Hist or pool with none within 12 m that the place's
 `torchbugs_owed.json` does not list (`python -m tools.places.draft.torchbugs list <place>` names them); a place

@@ -1,7 +1,7 @@
 """Torchbugs at a place's Hists: every living Hist and every Hist sap pool has a night torchbug spawner within REACH.
 
 Skyrim puts its torchbug spawners by still water and trees (docs/design/ecology.md, Torchbugs);
-a Hist and its pool of sap are both. The world's ecology stage gives each Hist of the wilds one or two
+a Hist and its pool of sap are both. The world's ecology stage gives each Hist of the wilds a group
 (tools/newworld/ecology/place.py `torchbugs`); a place's Hist stands on held ground the stage keeps clear, so its
 torchbugs are the place's own row: Skyrim's spawner SPAWNER (torchbugs and luna moths, 20 to 23 h, three at most),
 added by hand in the studio scene, HIST_RING_M from the trunk, over the pool or at its rim, never on a path or a door's
@@ -31,6 +31,7 @@ SPAWNERS = frozenset({"critterSpawnInsects_ManyNocturnalOnly", "critterSpawnInse
 REACH = 12.0 * 70                 # units: a spawner this near a trunk or a pool's centre is its torchbugs
 HIST_RING_M = (4.0, 12.0)
 OWED = "torchbugs_owed.json"
+GROUP = 2                         # spawners within REACH: a group, never a lone bug
 
 
 def is_spawner(r: dict, bases: dict) -> bool:
@@ -38,14 +39,14 @@ def is_spawner(r: dict, bases: dict) -> bool:
 
 
 def findings(ext: list[dict], bases: dict) -> list[str]:
-    """One line per living Hist and per sap pool with no torchbug spawner within REACH."""
+    """One line per living Hist and per sap pool with fewer than GROUP torchbug spawners within REACH."""
     bugs = [r["pos"][:2] for r in ext if is_spawner(r, bases) and r.get("pos")]
     out = []
     for t in sap.pooled(ext, bases):
-        if not any(math.dist(b, t["pos"][:2]) <= REACH for b in bugs):
+        if sum(math.dist(b, t["pos"][:2]) <= REACH for b in bugs) < GROUP:
             out.append(f"{t['id']}: a Hist with no torchbugs within {REACH / 70:.0f} m")
     for p in ext:
-        if p.get("base") in sap.POOLS and not any(math.dist(b, sap.centre(p)) <= REACH for b in bugs):
+        if p.get("base") in sap.POOLS and sum(math.dist(b, sap.centre(p)) <= REACH for b in bugs) < GROUP:
             out.append(f"{p['id']}: a sap pool with no torchbugs within {REACH / 70:.0f} m")
     return out
 
