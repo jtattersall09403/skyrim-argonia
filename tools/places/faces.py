@@ -160,7 +160,8 @@ def full_head_of(records):
 
 
 def dress_findings(pl: dict, dump_npcs: dict[str, dict], full_head) -> list[tuple]:
-    """`same_dress`: two people of one place whose outfits hold the same items; `hidden_face`: full-head headgear on
+    """`same_dress`: two people of one place whose outfits hold the same items (but a set worn by guards alone, by
+    their people row's role: the place's uniform); `hidden_face`: full-head headgear on
     more than half of a place's people (the faces the bake made are then not seen)."""
     out, by_dress, covered, n_all = [], {}, [], 0
     for n in pl["npcs"]:
@@ -172,7 +173,8 @@ def dress_findings(pl: dict, dump_npcs: dict[str, dict], full_head) -> list[tupl
         if any(full_head(k) for k in items):
             covered.append(n)
     for ns in by_dress.values():
-        if len(ns) > 1:
+        # a place's guards in their one uniform, as Skyrim gives each hold's guards one outfit: not a fault
+        if len(ns) > 1 and not all(x.get("role") == "guard" for x in ns):
             out.append(("same_dress", pl["id"], ", ".join(f"{x.get('name')} ({x['id']})" for x in ns),
                         f"{len(ns)} people wear one set of clothes"))
     if len(covered) * 2 > n_all:

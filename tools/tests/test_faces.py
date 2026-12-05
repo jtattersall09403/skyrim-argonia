@@ -129,3 +129,16 @@ def test_the_people_findings_are_the_places_own_check(monkeypatch):
     ctx = {"place_id": "town", "plan": {"people": {"npcs": [{"fk": "1"}, {"fk": "2"}]}}, "dump": {"npcs": [{"fk": "1"}, {"fk": "2"}]}}
     assert C.check_faces(ctx) == ["same_dress: A (a), B (b): 2 people wear one set of clothes"]
     assert seen == {"pid": "town", "n": 2, "dump": ["1", "2"]}
+
+
+def test_guards_share_a_uniform_but_no_one_else_shares_a_dress():
+    from tools.places import faces as F
+    uniform, robe = ["Skyrim.esm:0A1"], ["Skyrim.esm:0B2"]
+    guards = [{"fk": f"g{i}", "id": f"g{i}", "role": "guard"} for i in range(14)]
+    weavers = [{"fk": f"w{i}", "id": f"w{i}", "role": "resident"} for i in range(2)]
+    dump = {**{g["fk"]: {"outfit_items": uniform} for g in guards}, **{w["fk"]: {"outfit_items": robe} for w in weavers}}
+    got = F.dress_findings({"id": "helstrom", "npcs": guards + weavers}, dump, lambda k: False)
+    assert [(c, who) for c, _, who, _ in got] == [("same_dress", "None (w0), None (w1)")]
+    mixed = F.dress_findings({"id": "x", "npcs": guards[:1] + weavers[:1]},
+                             {"g0": {"outfit_items": robe}, "w0": {"outfit_items": robe}}, lambda k: False)
+    assert [c for c, *_ in mixed] == ["same_dress"]
