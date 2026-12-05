@@ -38,7 +38,7 @@ quest into a stage, then the shape that moves it out. `a + b` means a stage's re
 that stage, for example an unlock and then the use of that door.
 
 `tools/questform/provingground/tally.py` counts every shape and adjacency that is used or planned. It writes
-`tally.json`, and `--check` is part of the gate. It reads two sources:
+`tally.json`; the lane check remakes it whenever a lane changes a main-quest record, `planned.json` or the tally, and asks for it to be committed with them. It reads two sources:
 
 - the nineteen main-quest records, mapped to the form's blocks as `compile.py` maps them;
 - `planned.json`, written by `planned_rows.py`: the faction outlines, the seventeen communion deeds of the magic

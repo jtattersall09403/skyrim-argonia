@@ -165,7 +165,6 @@
   },
   "objective.marker:door": {
    "used_by": [
-    "MN01",
     "MN04",
     "MN09",
     "MN11",
@@ -222,11 +221,6 @@
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
-   ]
-  },
-  "result.add_number": {
-   "used_by": [
-    "MN01"
    ]
   },
   "result.bring_to_player": {
@@ -421,7 +415,6 @@
   },
   "result.set_number": {
    "used_by": [
-    "MN01",
     "MN09",
     "MN10",
     "MN13",
@@ -999,11 +992,6 @@
     "MN08"
    ]
   },
-  "trigger.line:topic:person@inside > trigger.take:thing@outside": {
-   "used_by": [
-    "MN03"
-   ]
-  },
   "trigger.line:topic:person@outside > result.learn_power": {
    "used_by": [],
    "planned_by": [
@@ -1117,7 +1105,6 @@
   },
   "trigger.take:thing@outside > trigger.line:topic:person@outside": {
    "used_by": [
-    "MN02",
     "MN03"
    ],
    "planned_by": [

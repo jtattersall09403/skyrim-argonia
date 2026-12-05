@@ -165,6 +165,10 @@ def restamp(st: dict, base: str) -> None:
                                         "at": time.strftime("%H:%M:%S")}))
 
 
+TALLY = "tools/questform/provingground/tally.json"
+TALLY_SOURCES = ("newworld/story/quests/main/", "tools/questform/provingground/planned.json", "tools/questform/provingground/tally.py")
+
+
 def tables_sources_changed(paths: list[str]) -> bool:
     import fnmatch
     sys.path.insert(0, str(REPO))
@@ -287,6 +291,15 @@ def main(argv=None) -> int:
         elif made:
             print(f"land gate: the world tables were remade from the lane's sources: commit them by path, then make land "
                   f"again: {' '.join(made)}")
+            ok = False
+    if ok and any(p.startswith(TALLY_SOURCES) for p in paths):
+        # the block-shape tally is made from the main-quest records: a lane that changes one remakes it here
+        r = subprocess.run([_py(), "-m", "tools.questform.provingground.tally"], cwd=REPO, capture_output=True, text=True)
+        if r.returncode:
+            print(f"land gate: tally RED\n{r.stdout[-1500:]}{r.stderr[-1500:]}")
+            ok = False
+        elif _git("status", "--porcelain", "--", TALLY):
+            print(f"land gate: the block-shape tally was remade from the lane's records: commit {TALLY} by path, then make land again")
             ok = False
     for pid in places_of(paths) if ok else []:
         ok = draft_check(pid, a.base) and ok
