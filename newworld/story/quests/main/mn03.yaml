@@ -81,8 +81,7 @@ actionPlan:
   reason: the sap-takers are light fighters at a fixed level
 - skill: Sneak
   use: steal-unseen
-  reason: the note and the jars lie at the hide's open side
-  away from where the sap-takers sit: null
+  reason: 'the note and the jars lie at the hide''s open side, away from where the sap-takers sit'
 truth:
 - id: t1
   when: three nights before
@@ -139,8 +138,7 @@ cast:
     sex: female
     role: tree-minder of Teel-Fen Weir; Adept Alchemy trainer; sells swamp fungus and remedies
     home: outpost-m6-m66
-    voice: blunt
-    frightened for her tree: null
+    voice: 'blunt, frightened for her tree'
   wants: her young tree to live (main-plot §4)
   fears: the truth
   knowledge:
@@ -386,11 +384,6 @@ stages:
       topicHeardFrom:
       - topic.mn03-task
       - npc.mn.vosh-leera
-  - to: 60
-    when:
-      hasItem:
-      - thing.mn.unbound-note
-      - 1
   failForward:
   - to: 95
     when:
@@ -441,11 +434,6 @@ stages:
       - hasItem:
         - thing.mn.cup-of-sap
         - 1
-  - to: 60
-    when:
-      hasItem:
-      - thing.mn.unbound-note
-      - 1
   failForward:
   - to: 95
     when:
@@ -481,7 +469,7 @@ stages:
     - 1
   - fadeToBlack: true
   - showMessage:
-    - message.mn03.vision
+    - 'Darkness, and then a young Hist, slender and grey, standing beside a platform of hide tents. A woven weir crosses a creek beside it. West of the weir, on a bank of reeds, a reed hide stands beside a lone dead tree. Clay jars are stacked in its shade. Then the darkness again.'
   objectives:
   - id: tell
     text: text.objective.mn03.tell
@@ -498,11 +486,6 @@ stages:
       topicHeardFrom:
       - topic.mn03-tell-hide
       - npc.mn.vosh-leera
-  - to: 60
-    when:
-      hasItem:
-      - thing.mn.unbound-note
-      - 1
   failForward:
   - to: 95
     when:
@@ -521,7 +504,7 @@ stages:
     carriers:
     - know: what I saw
       by:
-      - message:30
+      - message
       - journal
     - know: tell her
       by:
@@ -551,11 +534,6 @@ stages:
       topicHeardFrom:
       - topic.mn03-heem-scar
       - npc.mn.heem-jasa
-  - to: 60
-    when:
-      hasItem:
-      - thing.mn.unbound-note
-      - 1
   failForward:
   - to: 96
     when:
@@ -824,11 +802,6 @@ endings:
     - flag.main.thread-severed
     - true
   seen: the main quest's message that the thread is severed
-messages:
-- id: message.mn03.vision
-  text: Darkness, and then a young Hist, slender and grey, standing beside a platform of hide tents. A woven weir crosses a creek
-    beside it. West of the weir, on a bank of reeds, a reed hide stands beside a lone dead tree. Clay jars are stacked in
-    its shade. Then the darkness again.
 terms:
 - term: Teel-Fen Weir
   meets: 40, topic.mn03-tell-hide
@@ -918,9 +891,6 @@ topics:
   - 40
   - 50
   - 60
-  - 90
-  - 91
-  - 92
   essential: false
   intent: 'Vosh-Leera. Tells: a few wardens'' tents on platforms at the weir south of the town, where they work eel traps;
     their young tree rose from Jal-Veesa''s roots within living memory, and they are wary of strangers. Checks: nothing.
@@ -929,7 +899,7 @@ topics:
 - id: topic.mn03-heem-who
   label: Who are you?
   person: npc.mn.heem-jasa
-  stages: [10, 20, 30, 40, 50, 60, 90, 91]
+  stages: [10, 20, 30, 40, 50, 60]
   essential: false
   intent: "Heem-Jasa. Tells: tree-minder of Teel-Fen Weir; she tends the young tree and makes remedies from its sap and
     the marsh's fungus, and sells them to the wardens. Met before Vosh-Leera sends the player (stages 10 to 30), she
@@ -1003,8 +973,6 @@ topics:
   person: npc.mn.heem-jasa
   stages:
   - 60
-  - 90
-  - 91
   essential: false
   intent: 'Heem-Jasa. Tells: a camp of tribeless Naga in the marsh east of the weir, about as far again as Jal-Veesa is
     from here; they rob the road and sell their blades to whoever pays. Nobody from the weir goes there. Checks: nothing.
@@ -1017,8 +985,6 @@ topics:
   - 40
   - 50
   - 60
-  - 90
-  - 91
   essential: false
   intent: 'Heem-Jasa. Tells, in a line: the An-Xileel called a flying city down on Lilmoth through its mad tree; she hopes
     no one is doing anything like it to hers. Checks: nothing. Does: nothing.'
@@ -1037,7 +1003,6 @@ review:
     severity: lore
     ids:
     - stages.30
-    - messages
     finding: The vision is a black screen with words, then told in dialogue.
     answer: 'sourced: owner-bar (visions; 2026-11-17); main-plot §9 block'
   - id: L3
