@@ -355,6 +355,17 @@ Riverwood's reads "Skyrim". The rule is data: a place whose record's kind is cit
 that. Proved by `skse/ArgoniaDoorNames/tests` (the rule) and one in-game reading per deploy; shipped in the stack's
 `argonia-skse` row (`infra/gpu-box/skse_build.sh pack`).
 
+### A sign's name
+
+Bethesda's signs are unnamed statics (Skyrim.esm, Update, Dawnguard, Dragonborn: 38 STAT, 40 MSTT, 5 ACTI with "sign"
+in the editor id, none named), so the crosshair never picks one up, and no record or flag shows a name without the
+activate key: a named activator reads "E Activate" over its name, and `BlockActivation(true, true)`'s flags leave the
+prompt as it was (tried in game). The engine's own name-alone line is the HUD's text-only crosshair message, so our
+SKSE plugin `ArgoniaSignNames` sends that for every activator of the places plugin whose model sits in a sign or
+banner folder: the sign reads "General trader" alone. Proved by `skse/ArgoniaSignNames/tests` and
+`tools/tests/test_sign_names.py` (every sign and banner model is in its folders, no harvest is) and one in-game
+reading per deploy; shipped in the stack's `argonia-skse` row.
+
 ## How record terms map to blocks
 
 The compiler maps every record term to the form's blocks, and refuses each term outside them, in

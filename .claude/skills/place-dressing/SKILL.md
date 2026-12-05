@@ -181,7 +181,11 @@ hanging", "faction banner"), and `--kind sign` keeps a query to signs and banner
 **What the crosshair shows.** Every sign and banner of ours names what it stands for when the player looks at it, as
 a road sign's board names its town: a banner "Banner of <its faction>", a trade sign its trade ("Sap seller and
 alchemist"). The build writes each as a named activator with no script (`own_bases.py` `shown_name`, the writer's
-`modelactivator`), the same model and collision as the static it was, and the walking mesh treats it as that static.
+`modelactivator`), the same model and collision as the static it was, and the walking mesh treats it as that static. The crosshair
+shows the name alone, with no key and no verb, since activating a sign does nothing: our SKSE plugin
+`ArgoniaSignNames` sends the engine's text-only crosshair line for any activator of the places plugin whose model
+sits in a sign or banner folder (`skse/ArgoniaSignNames/core/signnames.h`). A new sign or banner model goes in one
+of those folders, or its folder is added there; `tools/tests/test_sign_names.py` fails until it is.
 Place the palette's piece; the name comes with it.
 
 **The kinds, what each is, and what it tends to say to a player.**
