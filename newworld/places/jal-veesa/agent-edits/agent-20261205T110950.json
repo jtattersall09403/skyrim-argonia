@@ -1,0 +1,142 @@
+{
+ "save_id": "agent-20261205T110950",
+ "place_id": "jal-veesa",
+ "name": "F025: each Alten door frame set on its house as its door is, at the door's carrier",
+ "at": "2026-12-05T11:09:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK130PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84395.0,
+     168945.9,
+     480.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18543
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84395.0,
+     168945.9,
+     480.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18543
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 174.3
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T11:09:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK139PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85291.2,
+     169102.3,
+     533.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.86852
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85291.2,
+     169102.3,
+     533.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.86852
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
+     "dz": 174.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-05T11:09:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK142PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85901.7,
+     169419.4,
+     470.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95394
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85901.7,
+     169419.4,
+     470.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95394
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.Y5TZQ6TKAQCM3X9ERW37TETSZW",
+     "dz": 176.2
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-05T11:09:50Z"
+  }
+ ]
+}

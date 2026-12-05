@@ -1,0 +1,145 @@
+{
+ "save_id": "agent-20261205T105304",
+ "place_id": "jal-veesa",
+ "name": "F025: the Jetty Market's door seated flush in its house's west wall",
+ "at": "2026-12-05T10:53:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84354.6,
+     168949.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    }
+   },
+   "after": {
+    "pos": [
+     -84343.6,
+     168954.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T10:53:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84343.6,
+     168954.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    }
+   },
+   "after": {
+    "pos": [
+     -84339.6,
+     168956.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T10:53:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84339.6,
+     168956.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    }
+   },
+   "after": {
+    "pos": [
+     -84335.6,
+     168958.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T10:53:04Z"
+  }
+ ]
+}

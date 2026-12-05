@@ -1,0 +1,49 @@
+{
+ "save_id": "agent-20261205T103622",
+ "place_id": "jal-veesa",
+ "name": "F032: the lone drying-rack tripod out of the south road",
+ "at": "2026-12-05T10:36:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK0050000",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK0050000",
+    "base": "Journey to Baan Malur.esp:0960CD",
+    "kind": "static",
+    "pos": [
+     -83668.0,
+     163836.0,
+     242.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.6
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0,
+     "foot": [
+      -60.3,
+      -64.4,
+      67.1,
+      53.1
+     ]
+    },
+    "why": "the boat-lane from the town's south market down to the jetty: mats drying on racks by the lane (place record look)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T10:36:22Z"
+  }
+ ]
+}

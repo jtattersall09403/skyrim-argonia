@@ -1,0 +1,54 @@
+{
+ "save_id": "agent-20261205T111504",
+ "place_id": "jal-veesa",
+ "name": "F026: the elders' banner rod carried by the hut wall it is let into",
+ "at": "2026-12-05T11:15:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83820.0,
+     173468.93,
+     1303.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83820.0,
+     173468.93,
+     1303.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.547KQNCSANA2V5E1EFAVBH64YD"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T11:15:04Z"
+  }
+ ]
+}

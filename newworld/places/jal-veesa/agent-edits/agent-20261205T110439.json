@@ -1,0 +1,241 @@
+{
+ "save_id": "agent-20261205T110439",
+ "place_id": "jal-veesa",
+ "name": "F025: the three Alten doors back at Alten Meerhleel's offsets, each with its source door frame (MudHutDoorway02B) placed at the source's offset",
+ "at": "2026-12-05T11:04:39Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.KW6A8AR0SAXCJJA8DSTMEXNKQQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85935.6,
+     169439.6,
+     390.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.954
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.Y5TZQ6TKAQCM3X9ERW37TETSZW",
+     "dz": 96.3
+    }
+   },
+   "after": {
+    "pos": [
+     -85951.1,
+     169443.4,
+     390.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.954
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.Y5TZQ6TKAQCM3X9ERW37TETSZW",
+     "dz": 96.3
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T11:04:39Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84335.6,
+     168958.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    }
+   },
+   "after": {
+    "pos": [
+     -84354.6,
+     168949.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T11:04:39Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.KW6A8AR0SAXCJJA8DSTMEXNKQQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85951.1,
+     169443.4,
+     390.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.954
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.Y5TZQ6TKAQCM3X9ERW37TETSZW",
+     "dz": 96.3
+    }
+   },
+   "after": {
+    "pos": [
+     -85935.6,
+     169439.6,
+     390.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.954
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.Y5TZQ6TKAQCM3X9ERW37TETSZW",
+     "dz": 96.3
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T11:04:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK130PLACE",
+    "base": "King of the Murkmire.esp:0CE602",
+    "kind": "static",
+    "pos": [
+     -84395.0,
+     168945.9,
+     480.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18543
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F025: the Jetty Market's door frame (MudHutDoorway02B), at Alten Meerhleel's own offset from its door (source refs 0ED2EB/0ED2EE/0ED2F0): the door was carried without its frame and stood proud of the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T11:04:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK139PLACE",
+    "base": "King of the Murkmire.esp:0CE602",
+    "kind": "static",
+    "pos": [
+     -85291.2,
+     169102.3,
+     533.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.86852
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F025: the Dockmaster's House's door frame (MudHutDoorway02B), at Alten Meerhleel's own offset from its door (source refs 0ED2EB/0ED2EE/0ED2F0): the door was carried without its frame and stood proud of the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-05T11:04:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK142PLACE",
+    "base": "King of the Murkmire.esp:0CE602",
+    "kind": "static",
+    "pos": [
+     -85901.7,
+     169419.4,
+     470.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95394
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F025: the Levy Bunkhouse's door frame (MudHutDoorway02B), at Alten Meerhleel's own offset from its door (source refs 0ED2EB/0ED2EE/0ED2F0): the door was carried without its frame and stood proud of the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-05T11:04:39Z"
+  }
+ ]
+}

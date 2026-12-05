@@ -1,0 +1,134 @@
+{
+ "save_id": "agent-20261205T104330",
+ "place_id": "jal-veesa",
+ "name": "F034 bench off the north walk's mouth; F022 sand lowered beside the north walk's end",
+ "at": "2026-12-05T10:43:30Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK077PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85658.0,
+     175644.0,
+     499.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85918.0,
+     175604.0,
+     499.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T10:43:30Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     28,
+     3,
+     0.0,
+     -25.9
+    ],
+    [
+     29,
+     3,
+     0.0,
+     -0.1
+    ]
+   ],
+   "call": "fault",
+   "note": "F022: the sand hump laps over the north walk's end beside its planks; the ramp to the walk's mouth stays",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T10:43:30Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     28,
+     5,
+     64.0,
+     35.9
+    ],
+    [
+     29,
+     5,
+     26.9,
+     26.7
+    ]
+   ],
+   "call": "fault",
+   "note": "F022: the sand hump laps over the north walk's end beside its planks; the ramp to the walk's mouth stays",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T10:43:30Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     28,
+     3,
+     -25.9,
+     6.0
+    ],
+    [
+     29,
+     3,
+     -0.1,
+     -0.2
+    ]
+   ],
+   "call": "fault",
+   "note": "F022: fill the hollow the lowering left west of the gate post back to the road's level",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T10:43:30Z"
+  }
+ ]
+}

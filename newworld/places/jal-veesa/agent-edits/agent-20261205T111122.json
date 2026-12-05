@@ -1,0 +1,313 @@
+{
+ "save_id": "agent-20261205T111122",
+ "place_id": "jal-veesa",
+ "name": "F026: the elders' banner's rod let into the wall face; F034's bench seated on the ground",
+ "at": "2026-12-05T11:11:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSROD",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83820.0,
+     173468.93,
+     1303.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again at the hide banner's own scale 1.0 so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T11:11:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSBANNER",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -83820.0,
+     173478.89,
+     1302.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again at the hide banner's own scale 1.0 so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T11:11:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSTIEA",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83861.31,
+     173476.27,
+     1308.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again at the hide banner's own scale 1.0 so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T11:11:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSTIEB",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83778.69,
+     173476.27,
+     1308.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again at the hide banner's own scale 1.0 so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T11:11:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83820.0,
+     173468.93,
+     1303.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again on its rod at the hide banner's own scale 1.0, clear of the wall, so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-05T11:11:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -83820.0,
+     173478.89,
+     1302.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again on its rod at the hide banner's own scale 1.0, clear of the wall, so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-05T11:11:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83861.31,
+     173476.27,
+     1308.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again on its rod at the hide banner's own scale 1.0, clear of the wall, so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-05T11:11:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83778.69,
+     173476.27,
+     1308.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again on its rod at the hide banner's own scale 1.0, clear of the wall, so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 5,
+   "at": "2026-12-05T11:11:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK077PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85918.0,
+     175604.0,
+     503.975
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 4.6
+    }
+   },
+   "after": {
+    "pos": [
+     -85918.0,
+     175604.0,
+     504.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 6,
+   "at": "2026-12-05T11:11:22Z"
+  }
+ ]
+}
