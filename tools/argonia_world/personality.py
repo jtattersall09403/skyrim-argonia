@@ -23,6 +23,8 @@ No trait scales, no habits, no pet subjects and no catchphrases: Morrowind's peo
     python3 -m tools.argonia_world.personality lengths [--place P ...]   answer lengths by kind; no sentence over a response
     python3 -m tools.argonia_world.personality gimmicks [--place P ...]  a phrase, opening or closing said as a tic
     python3 -m tools.argonia_world.personality table --place P           the place's sheets
+    python3 -m tools.argonia_world.personality lengths|gimmicks --quest F   one quest's lines (a story/data/quest_lines
+                                                                           file or a quest code such as mn02)
 """
 from __future__ import annotations
 
@@ -36,6 +38,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PEOPLE = ROOT / "newworld" / "sources" / "people"
 TALK = ROOT / "newworld" / "story" / "talk"
+QUEST_LINES = ROOT / "story" / "data" / "quest_lines"
 ATTITUDES = ["warm", "civil", "curt", "hostile", "grand"]
 REGISTERS = ["plain", "careful", "brisk", "arch", "salesman", "official"]
 # Where a register's replies sit in a kind's range: brisk toward the short end, careful and arch toward the long.
@@ -49,6 +52,9 @@ TOPIC_KIND = {"talk.greet-stranger": "greeting", "talk.greet-friend": "greeting"
 # A response, the piece of an answer shown at once, is cut at sentence ends to at most PIECE characters
 # (tools/ArgoniaPlugin QuestForm.Pieces); a single sentence longer than this cannot be cut and is a fault.
 PIECE = 150
+# Responses in one info: Skyrim's answers to a player-chosen topic or quest line run 1 / 1 / 3 / 4 responses at the
+# 10th / 50th / 90th / 99th percentile (docs/research/skyrim/dialogue-measures.md); the 99th is the most one info holds.
+MAX_RESPONSES = 4
 # A place sits wholly under Morrowind when the median of a kind's replies is under this share of Morrowind's median.
 UNDER = 0.6
 STOP = set("""a an the and or but if so of to in on at by for from with into is was are were be been am do does did
@@ -162,6 +168,36 @@ def files(place: str, talk: pathlib.Path = TALK) -> list[pathlib.Path]:
     return [f for f in sorted((talk / place).glob("*.tsv")) if not f.name.endswith(".rumours.tsv")]
 
 
+def quest_files(arg: str | None = None, quest_lines: pathlib.Path = QUEST_LINES) -> list[pathlib.Path]:
+    """Quest-line files: the named file, or the quest code's file (mn02), or every file."""
+    if arg:
+        p = pathlib.Path(arg)
+        return [p if p.exists() else quest_lines / f"{arg.lower().rsplit('.', 1)[-1]}.json"]
+    return sorted(quest_lines.glob("*.json"))
+
+
+def quest_rows(path: pathlib.Path) -> dict[str, dict[str, list[str]]]:
+    """A quest-lines file as the place-talk readers see a place: per speaker, topic id -> responses (each info's,
+    in order). The same functions then read both."""
+    out: dict[str, dict[str, list[str]]] = {}
+    for t, d in json.loads(path.read_text(encoding="utf-8")).items():
+        for info in d.get("infos", []):
+            out.setdefault(d.get("speaker") or "?", {}).setdefault(t, []).extend(info.get("lines", []))
+    return out
+
+
+def quest_replies(path: pathlib.Path) -> dict[str, dict[str, str]]:
+    return {who: {t: " ".join(xs) for t, xs in rs.items()} for who, rs in quest_rows(path).items()}
+
+
+def too_many_responses(name: str, path: pathlib.Path) -> list[str]:
+    """An info of more than MAX_RESPONSES responses: Skyrim's 99th percentile for a topic or quest line answer."""
+    return [f"{name} {t}: {len(i.get('lines', []))} responses in one info (Skyrim's answers hold at most "
+            f"{MAX_RESPONSES}): cut it, or chain it to a follow-on player line as Skyrim does"
+            for t, d in json.loads(path.read_text(encoding="utf-8")).items() for i in d.get("infos", [])
+            if len(i.get("lines", [])) > MAX_RESPONSES]
+
+
 def lengths(place: str, talk: pathlib.Path = TALK) -> tuple[dict[str, list[int]], list[str]]:
     """Words per reply by kind over a place, and a flag per kind whose median sits wholly under Morrowind's."""
     by: dict[str, list[int]] = {}
@@ -261,8 +297,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["check", "lengths", "gimmicks", "table"])
     ap.add_argument("--place", action="append")
+    ap.add_argument("--quest", help="read quest lines (a story/data/quest_lines file or quest code) in place of place talk")
     a = ap.parse_args()
-    ps = a.place or places()
+    ps = a.place or ([] if a.quest else places())
     faults: list[str] = []
     if a.cmd == "table":
         for pl in ps:
@@ -282,6 +319,23 @@ def main() -> int:
             faults += spread_faults(people, pl) + tie_faults(people, pl)
         if not a.place:
             faults += spread_faults(every, "all places")
+    elif a.cmd == "lengths" and a.quest:
+        for f in quest_files(a.quest):
+            by: dict[str, list[int]] = {}
+            for who, rs in quest_replies(f).items():
+                faults += long_sentences(who, rs)
+                for t, x in rs.items():
+                    by.setdefault(TOPIC_KIND.get(t, "local"), []).append(len(words(x)))
+            for k, v in sorted(by.items()):
+                print(f"{f.stem} | {k} | median {statistics.median(v):.0f} | p90 {sorted(v)[int(0.9 * (len(v) - 1))]} | "
+                      f"Morrowind {KIND[k][0]} / {KIND[k][1]} | n {len(v)}")
+            faults += too_many_responses(f.stem, f)
+    elif a.cmd == "gimmicks" and a.quest:
+        for f in quest_files(a.quest):
+            rows_by = quest_rows(f)
+            known = frozenset(w for pl in places() for p in load(pl) for w in words(p["name"])) | place_names()
+            for who, rs in rows_by.items():
+                faults += gimmicks(who, {t: " ".join(xs) for t, xs in rs.items()}) + frames(who, rs, known)
     elif a.cmd == "lengths":
         for pl in ps:
             by, flags = lengths(pl)

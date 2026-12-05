@@ -78,3 +78,18 @@ def test_ask_closings_across_a_place_are_a_gimmick():
     assert referrals("p", by) == []
     by["Cee"] = {"talk.directions": "The road runs south. Ask the Hist-Speaker."}
     assert len(referrals("p", by)) == 1
+
+
+def test_quest_lines_read_like_place_talk(tmp_path):
+    f = tmp_path / "q1.json"
+    long = ["One thing here.", "Two things here.", "Three things now.", "Four things now.", "Five things now."]
+    f.write_text(json.dumps({"topic.q1-a": {"speaker": "npc.x", "infos": [{"variant": "main", "prompt": "?", "lines": long,
+                                                                           "facts": []}]},
+                             "topic.q1-b": {"speaker": "npc.x", "infos": [{"variant": "main", "prompt": "?",
+                                                                           "lines": long[:4], "facts": []}]}}))
+    assert pz.quest_files(str(f)) == [f]
+    assert pz.quest_files("q1", tmp_path) == [f]
+    assert pz.quest_replies(f)["npc.x"]["topic.q1-b"] == " ".join(long[:4])
+    out = pz.too_many_responses("q1", f)
+    assert len(out) == 1 and "q1-a" in out[0] and "chain it to a follow-on player line" in out[0]
+    assert pz.gimmicks("npc.x", pz.quest_replies(f)["npc.x"])   # the same scan reads both

@@ -98,13 +98,35 @@ def check_actions(acts, verbs, where, out):
             out.append(f"{where}: {x!r} is not an action of the vocabulary (condition_term)")
 
 
+def place_surroundings(person_id):
+    """The speaker's surroundings before the plugin is built: the named things nearest their spot, measured from the
+    place's own files (people.jsonl, refs, quests.jsonl) by the talk brief's own landmark function; None when no
+    place person is cast as them or no spot is placed."""
+    from tools.argonia_world import talk_place
+    for f in sorted(talk_place.PEOPLE_SRC.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        who = next((x for x in d.get("people", []) if x.get("cast") == person_id), None) if isinstance(d, dict) else None
+        if who:
+            pl = talk_place.Place(f.stem)
+            xy = pl.spot(who["id"]) or next(
+                (tuple(r["pos"][:2]) for r in pl.quest_spots if r.get("person") in (person_id, who["id"]) and r.get("pos")),
+                None)
+            return [f"- near their spot: {t}" for t in pl.around(xy)] if xy else None
+    return None
+
+
 def surroundings_section(person_id):
     """The speaker's surroundings sheet from the built world (the forms read back into out/questform-read); before
-    the quest is built, the rule alone."""
+    the quest is built, the named things around their spot from the place's own files."""
     rule = ("Describe only what this sheet holds; say the speaker works at only what it shows them doing; place a "
             "thing only by things marked [fixed], never by the speaker, \"us\" or \"here\" (the speaker moves).")
     refs = surroundings.forms(None)
     if person_id not in refs:
+        near = place_surroundings(person_id)
+        if near:
+            return ["", "## Surroundings (measured from the place's files; the built world is not read back yet)",
+                    "- Name only these things and the place facts above; say nothing else physical; the truth pass "
+                    "checks the lines once the quest is built.", *near, ""]
         return ["", "## Surroundings", "- Not yet built: no measured surroundings. Describe nothing physical beyond "
                 "the place facts above; the truth pass checks the lines once the quest is built.", ""]
     d = surroundings.raw([surroundings.spot_of(person_id, refs)])[0]
