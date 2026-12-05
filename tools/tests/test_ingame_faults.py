@@ -343,6 +343,8 @@ def test_a_change_sets_aside_only_the_stills_near_it(tmp_path):
     (d / "spaces/exterior/refs.jsonl").write_text('{"id":"r1","pos":[0,0,30]}\n{"id":"r2","pos":[50000,0,0]}\n')
     (d / "place.json").write_text(json.dumps({"agent_edits": ["a", "b"], "name": "town"}))
     (d / "timelog.jsonl").write_text("x\n")
+    for owed in ("doorfit_owed.jsonl", "scales_owed.jsonl", "torchbugs_owed.json"):   # a check's ratchet, not built
+        (d / owed).write_text("{}\n")
     git("add", "."), git("commit", "-qm", "a cure beside r1")
     ws = "ArgoniaBlackMarsh 0A000800"
     assert not F.stands(c, "town", {"pos": [100.0, 0.0, 0.0], "worldspace": ws}, repo=tmp_path)

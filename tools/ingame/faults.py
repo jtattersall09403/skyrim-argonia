@@ -265,7 +265,8 @@ def deploy_of(plugin: str, place: str, deploys: Path | None = None, files: list[
 # files of a place folder no build reads: a change to them never sets a still aside
 NOT_BUILT = ("STATE", "timelog", "walk-faults.jsonl", "walks.jsonl", "rulings.jsonl", "ledger.jsonl", "promises.jsonl",
              "edits/")
-NEAR = 4096.0   # one cell: a change this near a still's spot may show in it
+OWED = re.compile(r"[a-z]+_owed\.jsonl?")   # a draft check's ratchet of owed findings (doorfit, scales, torchbugs): no build reads it
+NEAR =4096.0   # one cell: a change this near a still's spot may show in it
 
 
 def _positions(obj) -> list:
@@ -295,7 +296,7 @@ def changes_since(commit: str, place: str, repo: Path = REPO) -> tuple[bool, lis
     spots, everything = [], False
     for path in names.stdout.split():
         rel = path[len(base):]
-        if rel.startswith(NOT_BUILT):
+        if rel.startswith(NOT_BUILT) or OWED.fullmatch(rel):
             continue
         sides = [subprocess.run(["git", "-C", str(repo), "show", f"{rev}:{path}"], capture_output=True, text=True).stdout
                  for rev in (commit, "HEAD")]
