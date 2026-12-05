@@ -5,7 +5,7 @@ growth still owed by the heavy jobs already running (each one's expected peak le
 less RESERVE. Otherwise it waits, in arrival order, a job the play machine or the landing queue waits on first
 (ARGONIA_HEAVY_PRIORITY=1), printing what it waits for. Each run's peak resident memory (its whole process tree,
 sampled every two seconds) is written to the kind's record and becomes the kind's next estimate (the largest of its
-last five runs). A kind with no measured run yet runs alone the first time, so its peak is measured clean.
+last five runs). A kind with no measured run yet is admitted at UNMEASURED_GB, beside other jobs when that fits.
 
 RESERVE (2.0 GB, measured 2026-12-05): the studio server 0.83 GB, the look daemon 0.65 GB and every Claude session
 0.92 GB hold 2.4 GB that MemAvailable already leaves out; the reserve is their growth (a studio scene load doubles
@@ -30,6 +30,7 @@ from pathlib import Path
 
 GB = 2**30
 RESERVE = float(os.environ.get("ARGONIA_HEAVY_RESERVE_GB", "2.0")) * GB
+UNMEASURED_GB = 5.5   # what a kind with no measured run is taken to need: the largest peak measured of any kind
 SEED_GB = {"place build": 7.0, "seed-forms ArgoniaProvingGround": 4.4, "seed-forms ArgoniaScenes": 2.9, "place check": 1.0,
            "build_db": 1.0}
 STUCK_S = float(os.environ.get("ARGONIA_HEAVY_STUCK_S", "30"))
@@ -123,11 +124,9 @@ def _fits(d: Path, kind: str) -> tuple[bool, str]:
     names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
     est = estimate(d, kind)
     if est is None:
-        return not running, f"{kind} has no measured run yet, so it runs alone; running: {names}"
+        est = UNMEASURED_GB * GB   # no measured run yet: admitted as the largest kind measured, never alone
     if not running:   # alone on the machine it runs, whatever its estimate: waiting could never make more room
         return True, f"{kind} runs alone"
-    if any(e.get("alone") for _, e in running):
-        return False, f"a job of an unmeasured kind runs alone; running: {names}"
     owed = sum(max(0.0, e["est"] - tree_rss(e["pid"])) for _, e in running)
     avail = mem_available()
     free = avail - owed - RESERVE
@@ -161,9 +160,9 @@ def acquire(kind: str) -> Path:
                     first = all(time.time_ns() - int(f.name.split("-")[1]) > STUCK_S * 1e9 for f, _ in ahead)
                 ok, why = _fits(d, kind)
                 if first and ok:
-                    est = estimate(d, kind)
+                    est = estimate(d, kind) or UNMEASURED_GB * GB
                     run = d / "running" / name
-                    run.write_text(json.dumps({**me, "est": est or 0.0, "alone": est is None,
+                    run.write_text(json.dumps({**me, "est": est,
                                                "since": time.strftime("%H:%M:%S")}))
                     WAITED += time.time() - t0
                     print(f"heavy: admitted {kind} (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
@@ -196,8 +195,8 @@ def record(d: Path, kind: str, peak: float) -> None:
 @contextmanager
 def heavy_lock(kind: str = "place build"):
     global _depth, _held
-    if os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1":
-        yield
+    if os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1" or os.environ.get("ARGONIA_HEAVY_HELD") == "1":
+        yield      # a job started inside an admitted job is that job: it never queues behind its own parent
         return
     with _mutex:
         peak, stop = [0.0], threading.Event()
@@ -241,7 +240,7 @@ def main(argv=None) -> int:
         return 0
     cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
     with heavy_lock(a.kind):
-        return subprocess.run(cmd).returncode
+        return subprocess.run(cmd, env={**os.environ, "ARGONIA_HEAVY_HELD": "1"}).returncode
 
 
 # One program for the machine: a lane's worktree runs the main tree's copy of this file, so a rule change reaches every

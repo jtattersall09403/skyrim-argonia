@@ -48,18 +48,26 @@ def test_jobs_start_as_their_memory_fits_in_turn_with_priority_first(tmp_path):
     a.communicate(timeout=120)
 
 
-def test_an_unmeasured_kind_runs_alone_then_has_a_measured_estimate(tmp_path):
+def test_an_unmeasured_kind_is_admitted_at_a_default_never_alone(tmp_path):
     lock = tmp_path / "locks" / "y.lock"
     a = _run(lock, 1.5, "small kind", 100)
     assert a.stdout.readline().startswith("got")
-    b = _run(lock, 0, "other kind", 100)
-    out = b.communicate(timeout=120)[0]
-    assert "a job of an unmeasured kind runs alone" in out or "has no measured run yet" in out
+    out = _run(lock, 0, "other kind", 100).communicate(timeout=120)[0]   # 100 GB "free": both fit side by side
+    assert "runs alone" not in out and "has no measured run yet" not in out
     assert _got(out) >= time.time() - 30
     a.communicate(timeout=120)
     from tools.places import heavy_lock as HL
     HL.record(lock.parent / "y.pool", "small kind", 3 * HL.GB)
     assert HL.estimate(lock.parent / "y.pool", "small kind") == 3 * HL.GB
+
+
+def test_a_job_started_inside_an_admitted_job_never_queues_behind_it(tmp_path, monkeypatch):
+    monkeypatch.setenv("ARGONIA_PLACES_LOCK_FILE", str(tmp_path / "h.lock"))
+    monkeypatch.delenv("ARGONIA_PLACES_NO_LOCK", raising=False)
+    monkeypatch.setenv("ARGONIA_HEAVY_HELD", "1")
+    from tools.places import heavy_lock as HL
+    with HL.heavy_lock("inner"):
+        assert not list((HL.lock_dir() / "queue").glob("*")) if (HL.lock_dir() / "queue").is_dir() else True
 
 
 def test_reentrant(tmp_path, monkeypatch):
