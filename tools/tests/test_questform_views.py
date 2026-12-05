@@ -105,3 +105,11 @@ def test_a_view_is_the_quest_its_id_names(world):
     pick = next(ln for ln in form["lines"] if ln["id"].startswith("topic.mn01-pick-one-handed@"))
     assert {"do": "raise_skill", "skill": "OneHanded", "by": 5} in pick["results"]
     assert {"do": "add_number", "number": "counter.mn01.picked", "value": 1} in pick["results"]
+
+
+def test_a_given_load_order_item_takes_its_name_from_the_records_things(world):
+    """A Skyrim item given by its form key (its strings are localised, so the base index has no name) is named by
+    the record's own `things` row: MN03's three potions of Cure Poison."""
+    form, refused = qc.compile_quest(world, "quest.main.mn03")
+    assert form is not None, refused
+    assert form["names"]["065A64:Skyrim.esm"] == "Potion of Cure Poison"

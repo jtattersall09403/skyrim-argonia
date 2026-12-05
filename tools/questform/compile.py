@@ -1053,7 +1053,9 @@ class Compiler:
             th = self.w.query("SELECT name, text FROM quest_thing WHERE id = ? AND (name IS NOT NULL OR text IS NOT "
                               "NULL) ORDER BY quest_id = ? DESC", i, self.qid)
             got = self.w.query("SELECT name FROM item WHERE id = ?", i)
-            n = (th[0]["name"] if th else None) or (got[0]["name"] if got else None) or _load_order_name(i)
+            own = next((t for t in self.rec.get("things") or [] if t.get("id") == i and t.get("name")), None)
+            n = ((th[0]["name"] if th else None) or (own["name"] if own else None) or (got[0]["name"] if got else None)
+                 or _load_order_name(i))
             if n:
                 names[i] = n
             if th and th[0]["text"]:

@@ -199,7 +199,7 @@ things:
   states:
     all: at the hide, or carried
   where: Teel-Fen Weir, the reed hide
-- id: item.potion-cure-poison
+- id: 065A64:Skyrim.esm
   kind: item
   name: Potion of Cure Poison
   source: Skyrim's
@@ -221,7 +221,6 @@ placements:
     kind: existing_base
     id: 'Skyrim.esm:088897'
     about: DweIchorGoo01, a small smear of thick oil, standing for the paste in the cut (its look is judged at the walk)
-  name: Sealed Scar
   anchor:
     place: outpost-m6-m66
     rule: surface
@@ -323,14 +322,7 @@ placements:
   enabled: true
 - ref: marker.mn03.teel-fen-weir
   kind: marker
-  base:
-    kind: existing_base
-    id: 'Skyrim.esm:000010'
-    about: map marker
-  anchor:
-    place: outpost-m6-m66
-    rule: surface
-    need: the place's map marker, named Teel-Fen Weir
+  formKey: outpost-m6-m66:ref:outpost-m6-m66.TECMVMM2C5ANK6QQ3NW949YDXE
   enabled: true
   placeName: Teel-Fen Weir
 conclusions:
