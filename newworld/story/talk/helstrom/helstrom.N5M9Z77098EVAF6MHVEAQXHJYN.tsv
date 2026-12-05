@@ -1,9 +1,6 @@
-talk.greet-stranger	Yes, traveller. We are listening. I am Pessa-Kur, a rope-twister of Helstrom.
+talk.greet-stranger	Step over the coils, stranger.
+talk.greet-stranger	My hands stay on the rope. Talk, if you like.
 talk.greet-friend	Speak with us, friend, while my hands keep working.
-talk.self	I am Pessa-Kur. Hameel-Jo is my partner, and Nobu-Seeth is my father. We share our house with Rilsa-Wen, Aweeta and Teexu-Ri.
-talk.place	This city is Helstrom. We live here among the Hist, the sacred trees. People are quarrelling now about whether strangers should be let in.
-talk.place	I know rope better than I know our city. Seek out Poles-Upriver for a fuller account.
-talk.work	I twist rope from bark. Hameel-Jo builds rafts, and my rope holds each of them together. I sell the spare coils to people at the landing.
-talk.work	It is plain work. Still, a raft must not come apart on the water, so I want every length to hold.
-talk.directions	There is a house just north of my work place, and a hut just south of it. Just east you will see a stone tower. For the waterfall, walk a short way south-east.
-talk.directions	Hameel-Jo builds his rafts just to the east of my work place. If you want a boat, find the raft-master Poles-Upriver. The city landing is a fair way to the south-east.
+talk.greet-friend	Hameel-Jo needs more rope today. Sit, and keep me company.
+talk.self	I am Pessa-Kur. Hameel-Jo is my partner, and Nobu-Seeth is my father.
+talk.self	I twist the bark rope that holds each of Hameel-Jo's rafts together. The landing buys the spare coils.

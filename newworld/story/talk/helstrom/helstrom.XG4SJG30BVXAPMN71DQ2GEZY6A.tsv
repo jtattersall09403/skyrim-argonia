@@ -1,11 +1,6 @@
-talk.greet-stranger	Walk dry, traveller. I am Weeruk-Ta, and I cut bark shingles.
-talk.greet-friend	My friend has found the shingle cutter again. This is good. Speak, and take your time.
-talk.self	I am Weeruk-Ta. I am one of the Root-Folk, who are Argonians.
-talk.self	In my household I am a grown child. Paxu-Lei, Deetsa-Hul, Oleeka-Tsun, Juxee-Meen and Nolu-Jeel belong to it also.
-talk.place	You are in Helstrom, our city. We have never built a wall around it.
-talk.place	People quarrel now about letting in outsiders like you. Sleeps-Last knows how matters are today.
-talk.work	I cut bark and shape it into shingles for roofs. I learned this on my father's crew.
-talk.work	A raft carries my bundles downriver. I owe a load of shingle for that raft to Hameel-Jo, a raft-builder.
-talk.directions	My household is easy to find. All five of the others work just east of my cutting place.
-talk.directions	From my work, Hameel-Jo is a fair way to the north-west. For the rootworm, which carries travellers under the ground, see Cheeval-Xu just to the south-east.
-talk.directions	Close by my work there is a stone tower, just north-west. Our holy tree, the Hist, is just east-south-east.
+talk.greet-stranger	Walk dry, traveller.
+talk.greet-stranger	Shingles stacked here. Go round.
+talk.greet-friend	This is good. Speak, and take your time.
+talk.greet-friend	Hameel-Jo has his shingle now, so I can rest.
+talk.self	I am Weeruk-Ta. I cut and shape bark shingles for the city's roofs. I learned the trade on my father's crew.
+talk.self	I owe Hameel-Jo a load of shingle for the raft that carries my bundles downriver.

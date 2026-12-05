@@ -1,6 +1,6 @@
-talk.greet-stranger	I did not expect a stranger. I am Huzeel-Tan, and I carve grave-stakes here in Helstrom. Say why you have come to me.
-talk.greet-friend	My carving can wait, friend, because it is a joy to see you. Say what is on your mind.
-talk.self	I am Huzeel-Tan. I carve grave-stakes.
-talk.place	People will watch you in Helstrom. Some of us would let outsiders in and some would not, so act with care. Ekaneesh, who sings over the dead, knows far more of this city than a carver does.
-talk.work	I carve the stakes for the graves that Ekaneesh the grave-singer sings over. At every burial the two of us work side by side.
-talk.directions	Lumeexa, who cooks and gathers lumberries, is just to the east of the spot where I carve. To travel by rootworm, seek out Cheeval-Xu. The root landing where that handler works is a short way to the south-south-east. For Ekaneesh, go a fair way to the west-north-west.
+talk.greet-stranger	I did not expect a stranger.
+talk.greet-stranger	Careful. This stake is for a grave.
+talk.greet-friend	My carving can wait, friend, because it is a joy to see you.
+talk.greet-friend	No burial today. A quiet day for Ekaneesh and me.
+talk.self	I am Huzeel-Tan. I carve the grave-stakes that the grave-singers set over the dead.
+talk.self	Ekaneesh sings over the graves. At every burial the two of us work side by side.

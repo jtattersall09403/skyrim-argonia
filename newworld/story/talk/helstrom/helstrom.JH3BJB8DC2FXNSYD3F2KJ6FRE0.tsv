@@ -1,10 +1,6 @@
-talk.greet-stranger	I am Ohanga-Tsei, traveller. I mend nets. Say what you need.
+talk.greet-stranger	Torn again. The river is hard on nets.
+talk.greet-stranger	Speak, but do not step on the net.
 talk.greet-friend	Go on and talk, friend. We can listen while we tie knots.
-talk.self	I am an elder of our household. For most of my life, I poled rafts on the Panther River. Now my work is mending, and I pole no more.
-talk.place	This is Helstrom, our city. A stranger may stay only while we allow it.
-talk.place	Ask Okeem-Zuul about the dangers. Okaw-Neesa, who is close to me, knows the old days.
-talk.work	I tie up the torn places in nets. I do this on our household's landing. Tsiraxi and Taxeel-Wan, who share our household, are fishers.
-talk.directions	The hut is just north-north-west of my work, and the totem just north-west. Go a short way north for the stone tower.
-talk.directions	To us the Hist trees are sacred. You will find the Hist tree a short way to the east.
-talk.directions	Poles-Upriver, the raft-master, works at the city landing. Go east-south-east a short way for a raft.
-talk.directions	To travel underground, you ride inside the rootworm, a huge creature. Cheeval-Xu is its handler. Go east a short way to reach the root landing.
+talk.greet-friend	Okaw-Neesa was here earlier. You just missed her.
+talk.self	I poled rafts on the Panther River for most of my life. Now I mend nets on our household's landing.
+talk.self	Okaw-Neesa is my friend. Her nets come back to me when the river tears them.

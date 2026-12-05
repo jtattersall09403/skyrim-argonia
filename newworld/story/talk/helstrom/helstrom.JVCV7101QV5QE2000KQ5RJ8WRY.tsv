@@ -1,8 +1,7 @@
 talk.greet-stranger	Say what brings you to me, traveller.
-talk.greet-friend	We are pleased that you have come back. You are welcome.
+talk.greet-stranger	Be brief. I have a raft to see to.
+talk.greet-friend	So, it is you. Speak, then.
+talk.greet-friend	We meet again. What is it?
 talk.self	I am Never-Writes-Twice. I am a raft-pilot from the rivers to the north. In this city I lodge in Nesh-Deeka's house.
-talk.place	I was not hatched in this city, so I am a lodger here. If you wish to know about Helstrom, ask Nesh-Deeka.
-talk.work	I pilot rafts. If you are after a raft, the raft-master of the city landing is called Poles-Upriver.
-talk.directions	For a bed, Sleeps-Last keeps the boatmen's lodge. It is a long walk to the south-south-east. For healing, see Taleeka-Ma, a tree-minder. She works a fair way off in the same direction.
-talk.directions	Cheeval-Xu handles the rootworm at the root landing, a fair way to the south-south-east. The rootworm is a great worm that carries travellers under the marsh.
-talk.directions	Nesh-Deeka works in the Xanmeer, as I do. Her room lies behind the empty throne. Poles-Upriver, the raft-master, is a long walk to the south-south-east, at the city landing.
+talk.work	In Helstrom I wait for a cargo going north, and until it comes I keep to myself.
+talk.directions	The rafts leave from the dock. From the South Gate, go south-east past Cheeval-Xu's House, Wujeel's alchemy table and a hut, and you reach it.

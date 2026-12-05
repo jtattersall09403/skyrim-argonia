@@ -1,9 +1,6 @@
-talk.greet-stranger	Ah, yours is a face I have not seen. I am Hurixa-Pen, and I dye reed mats.
-talk.greet-friend	My mats can wait, friend. Please, speak.
-talk.self	I am Hurixa-Pen, of the Root-Folk of Helstrom. Dasheel-Ko is my partner. In our household too are Wethu-Zan, Lassi-Oom, Kuzuul-Se and Epeela.
-talk.place	This city is Helstrom. We have the Hist around us, the trees that are sacred to our people. There is no wall here, because armies cannot get through the marsh.
-talk.place	Strangers are what the city quarrels over. For more than that of our city, go to Weighs-Every-Coin at the market.
-talk.work	I am a dyer. Dasheel-Ko weaves reed mats, and I colour them with swamp roots and bark. I change the pattern for each house, so that no two houses have the same one.
-talk.directions	From my dyeing place, there is a stone tower just to the west and a house just to the east-north-east. You will find a bridge a short way east-south-east, and a hut a short way south-south-east.
-talk.directions	Dasheel-Ko works just east of my dyeing place. People ride the rootworm, a great worm. Cheeval-Xu calls it up at the root landing, in the shade of the city tree, a fair way to the south-east.
-talk.directions	Those who would go by water should look for Poles-Upriver, master of the rafts, at the city landing. You must walk a fair way south-east to get there.
+talk.greet-stranger	Do not lean on the wet mats, stranger.
+talk.greet-stranger	Ah, yours is a face I have not seen.
+talk.greet-friend	My mats can wait. Please, speak.
+talk.greet-friend	I have a new pattern today. No other house has it.
+talk.self	I am Hurixa-Pen. Dasheel-Ko is my partner, and I dye his reed mats with swamp roots and bark.
+talk.self	No two houses end up with the same pattern.

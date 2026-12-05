@@ -1,8 +1,10 @@
-talk.greet-stranger	Walk well. I am Tsoonu-Ba. I carry jars of tree sap for Wujeel, who sells sap and herbs.
-talk.greet-friend	You honour me by stopping again, friend. Please, speak. I am glad to listen.
-talk.self	I am Tsoonu-Ba, the youngest in the house of Jaxuul-Em. I am trusted to bring back coin from the market. I am proud of that.
-talk.place	You are in Helstrom. I am only a carrier. Wujeel, whose jars I carry, hears the whole market and can tell you about the city.
-talk.work	I am a jar carrier. I take Wujeel's jars from the sap trees to the stall at the market. I bring the coin back in a knotted cord. Wujeel pays me in salve as often as in coin.
-talk.directions	From where I work, the stone tower is just north-east and the bridge is just north-west. A hut stands just south-south-east.
-talk.directions	Lumeexa, who gathers lumberries and cooks, works just south-south-east of where I work. If you want scale balm, ask Ajum-Teel, who makes it, a short way north-west.
-talk.news	The jars that I carry for Wujeel are heavier this season. The sap trees near the square are running well.
+talk.greet-stranger	Hello! I cannot stop long, I have jars to carry.
+talk.greet-stranger	Careful, these are full of sap.
+talk.greet-friend	It is you! I have carried jars since dawn.
+talk.greet-friend	I hoped you would come by. I am not too busy for you.
+talk.self	Jaxuul-Em is my father, and I am his youngest. My name is Tsoonu-Ba, and I carry sap jars for Wujeel, who sells sap and herbs.
+talk.self	I bring the coin back from the stall on a knotted cord. My father trusts me with it, and I have never lost a piece.
+talk.work	I carry the jars from the sap trees to Wujeel's stall, two at a time so that none falls.
+talk.work	Wujeel pays me in salve as often as in coin. The salve is good for cracked hands, so I do not mind.
+talk.directions	Wujeel's alchemy table is south-east of the South Gate. Walk past Cheeval-Xu's House and then the Tree-Minders' Hall, and you will find it.
+talk.news	Wujeel's jars are heavier this season. The sap trees near the square are running well, and every jar comes back full.

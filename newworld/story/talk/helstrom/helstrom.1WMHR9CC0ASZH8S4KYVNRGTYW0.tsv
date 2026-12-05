@@ -1,9 +1,6 @@
-talk.greet-stranger	I do not know your face. I am Hulun-Kesh, a night guard here in Helstrom. Tell me what you need.
-talk.greet-friend	It is you, friend. Good. I do not need to watch you as I watch strangers. Speak freely.
-talk.self	I am Hulun-Kesh. I serve in the city levy, which is the guard of Helstrom. When my turn comes, I guard the streets at night. I lodge with a boatwoman and her household.
-talk.place	Helstrom has no wall, so I do not stand on one. I watch our own streets. The people here quarrel about outsiders.
-talk.place	We of the levy would keep all strangers off the landing until the visiting tribes have gone home, as Ooxa-Leet, a naheesh of the assembly, asks.
-talk.work	My work is to walk the streets after dark. We of the levy answer to no outsider. When I see a stranger, I want to know who spoke for them. Many people here ask the same thing.
-talk.work	If you would hear about the dangers here, ask Okeem-Zuul.
-talk.directions	Tzalun leads the day watch, and works just to the east of here. Okeem-Zuul guards the council house by night. For that post, go a fair way south.
-talk.directions	Poles-Upriver, the raft-master at the city landing, is also a fair way south.
+talk.greet-stranger	Keep to the plank walks, stranger, and we will have no trouble.
+talk.greet-stranger	I walk these streets after dark. I see you.
+talk.greet-friend	The streets were dull without you. Come, talk.
+talk.greet-friend	Ah, a face I need not watch.
+talk.self	I serve in the city levy, the guard of Helstrom. My turn is the night watch, out on the streets.
+talk.self	While I serve, I lodge with the household of Poles-Upriver, the raft-master.

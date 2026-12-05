@@ -1,9 +1,6 @@
-talk.greet-stranger	Stop, stranger. I search the pack of every outsider at the landing, and you are new to us. Speak.
-talk.greet-friend	You are known to us now. We are pleased to see you. Come and speak.
-talk.self	I am Raxeela-Hut. I am a guard in the levy of Helstrom, the tribal guard of this city. I lodge in the household of Kuxeesh.
-talk.place	This is Helstrom. We have never needed a wall. But we quarrel among ourselves over outsiders.
-talk.place	Our elders are called naheesh. Ooxa-Leet is one, and we of the levy side with her. She wants no more strangers let ashore until all the tribes are home again from the Root Talk.
-talk.place	Hixee-Ra, another naheesh, would let in strangers sooner. Ask Tzalun about the city.
-talk.work	I serve on the day watch. When outsiders come to the landing, I open their packs and search them. I do this to every one. We of the levy answer to no outsider.
-talk.directions	You can travel by rootworm, a great worm that carries people under the marsh. Cheeval-Xu handles it at the root landing, beneath the great tree of the city.
-talk.directions	For a boat, you want the raft-master Poles-Upriver, who works at the city landing.
+talk.greet-stranger	Stop, stranger. I search the pack of every outsider.
+talk.greet-stranger	Open your pack if I ask.
+talk.greet-friend	Known to us now. No search for you.
+talk.greet-friend	Your pack is your own today.
+talk.self	I serve the day watch of the levy. At the landing I search every outsider's pack.
+talk.self	While I serve, I lodge with the household of Kuxeesh.

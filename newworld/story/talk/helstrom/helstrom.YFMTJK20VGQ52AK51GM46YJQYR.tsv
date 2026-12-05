@@ -1,17 +1,12 @@
-talk.greet-stranger	I am Poles-Upriver, traveller, a raft-master at the city landing. Say what you need.
-talk.greet-friend	Friend, my heart lifts that you came to the landing. Talk, and I will hear you.
-talk.self	I am Poles-Upriver. My passengers could not say my name in Jel, our tongue. They gave me this one, and I answer to it.
-talk.self	I am head of my household. Jeelixus, Shuxeeta and Xuhal-Teeus belong to it, and Hulun-Kesh and Okaw-Neesa too.
-talk.self	Sleeps-Last, who has the care of the boatmen's lodge, is close to me. When boatmen quarrel, we two settle it. I was raft-master here before Sleeps-Last had the care of the lodge.
-talk.place	My raft sets out from Helstrom, the city where you stand. People here are at odds about outsiders.
-talk.place	Our assembly has elders called naheesh. The naheesh Ooxa-Leet says the landing must stay shut to outsiders till all the tribes have gone home, and the old families and the guard of the levy stand behind her.
-talk.place	The naheesh Hixee-Ra disagrees, and the traders and the lodge folk stand with her.
-talk.place	For the latest on this, go to Sleeps-Last. Of the city at large, Nesh-Deeka knows much.
-talk.work	I am a raft-master. I pole a cargo raft out of Helstrom.
-talk.work	I take the raft to Truowa, Korydon, Marzai and Julo.
-talk.work	I take passengers too. That quarrel is about the landing, where I work.
-talk.directions	Where I load my raft, you will find the dock just west-north-west. There is a boat just south.
-talk.directions	Look just south-east for the big ship. A house stands just north-west.
-talk.directions	The rootworm is a huge burrowing creature that carries travellers. Its handler is Cheeval-Xu. Cheeval-Xu, the handler, waits a short way north-west, at the root landing.
-talk.directions	Shuxeeta the porter and Xuhal-Teeus the raft-builder both work a long walk north-west.
-talk.directions	Nesh-Deeka is in the Xanmeer, the stone hall where the main street ends. It is a long walk to the north-north-west. She has a room behind the hall's empty throne.
+talk.greet-stranger	If you want passage, wait for the next raft.
+talk.greet-stranger	Every raft is loaded today. Say what you need.
+talk.greet-stranger	Keep clear of the ropes, outlander. We are loading.
+talk.greet-friend	Back at the landing? Sit on the cargo while we talk.
+talk.greet-friend	The water is fast today, but I have time for you.
+talk.self	Rafts are my trade, out of the city landing. My passengers could not say my name in Jel, so they called me Poles-Upriver, and I answer to it.
+talk.self	Sleeps-Last, who runs the lodge, is an old friend of mine. When the boatmen quarrel over a cargo or a berth, the two of us settle it between us.
+talk.work	I pole a cargo raft from Helstrom to the river villages, to Truowa, Korydon, Marzai and Julo. Then I pole back again.
+talk.work	Everyone wants a raft before the Root Talk, and the fork of the river is running high. My pole does not touch bottom in places where it did last month.
+talk.directions	The Boatmen's Lodge is a short walk from the South Gate. Head south-east past Cheeval-Xu's House and Wujeel's alchemy table, then one more house.
+talk.directions	The lodge comes next, and Sleeps-Last is inside.
+talk.directions	To leave by water, come down to the dock at the landing. My raft goes upriver from there, and so do the others.

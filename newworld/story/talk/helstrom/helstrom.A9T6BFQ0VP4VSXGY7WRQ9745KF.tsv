@@ -1,14 +1,6 @@
-talk.greet-stranger	What do you seek, traveller? I am Oleeka-Tsun, and I carve depth sticks.
+talk.greet-stranger	Test a pool before you wade, stranger.
+talk.greet-stranger	Strange pools are deep pools. What do you seek?
 talk.greet-friend	It warms us to see you, friend. Stay and talk a while.
-talk.self	I am Oleeka-Tsun, of the Root-Folk of Helstrom.
-talk.self	I am the elder in my household, and I earn my keep by carving.
-talk.place	You are in Helstrom, a city in the forest of our sacred trees, the Hist.
-talk.place	There is a quarrel here about outsiders. Ooxa-Leet, a naheesh of the city's assembly, wants the landing shut against them for a time, and Hixee-Ra, another naheesh, would take in a stranger whom a naheesh answers for.
-talk.place	My own worry is my trade. Visitors buy my sticks. If they cannot land, I will lose those sales.
-talk.place	For more about the city itself, go to Taleeka-Ma, who minds the sacred grove.
-talk.work	I carve depth sticks. I sell them to visitors who do not know the pools of this city.
-talk.work	Do not trust a pool that is strange to you. Put a stick into the water first, and learn how deep it is.
-talk.directions	There is a house just north-north-east of here, and a hut just to the east.
-talk.directions	Deetsa-Hul of my household is a porter at the landing, and works just east of this spot.
-talk.directions	To travel by rootworm, the huge worm that bears people below the earth, see Cheeval-Xu, who handles it. Just south-east is the root landing.
-talk.directions	If you would rather go by raft, Poles-Upriver is master of the rafts. The city landing is a short way south-east, and you may ask there.
+talk.greet-friend	I hope you kept clear of the deep pools.
+talk.self	I am Oleeka-Tsun, the elder of my household. I carve depth sticks.
+talk.self	I sell them to visitors who do not know the city's pools.

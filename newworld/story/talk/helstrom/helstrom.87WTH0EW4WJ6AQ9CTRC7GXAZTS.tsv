@@ -1,11 +1,6 @@
-talk.greet-stranger	I lead the day watch for the city levy, and I am Tzalun. Your face is new to me, so it is your turn to talk, and mine to listen.
-talk.greet-friend	Ah, you again, friend. That is good. Tell me what you need.
-talk.self	I am Tzalun, of the Root-Folk of Helstrom. No one who serves in the levy with me is older than I am. The levy is the guard that the tribes provide.
-talk.self	I am head of my household. Gahzeel and Nine-Teeth belong to it.
-talk.place	Nearly all who live in Helstrom are Argonians of the inland breeds. You will see Agaceph poling rafts with their tails. Paatru and Naga come visiting.
-talk.place	Outsiders are very few, perhaps a handful. Each is here because a naheesh, an elder of the assembly, spoke for them. We of the levy answer to that assembly, never to strangers.
-talk.place	Okeem-Zuul can warn you of its dangers, and Sleeps-Last can tell you how matters stand.
-talk.work	I lead the watch by day. When guards of the levy quarrel, I settle the matter between them, before any naheesh comes to hear of it.
-talk.directions	Are you looking for my household? Both of them are on watch by night. Gahzeel works a fair way to the north-west, and Nine-Teeth a fair way to the west-north-west.
-talk.directions	Cheeval-Xu handles the rootworm, which travellers ride under the marsh. That handler keeps to the root landing, which is a fair way south.
-talk.directions	The stone tower stands a short way west-south-west of me, and the totem just south of my post.
+talk.greet-stranger	The day watch is mine. Speak.
+talk.greet-stranger	New faces come to me first. Talk, then.
+talk.greet-friend	That is good, you again. Tell me what you need.
+talk.greet-friend	No quarrels among the guards today.
+talk.self	I am Tzalun. I lead the day watch of the levy, and no one who serves in it is older than I am.
+talk.self	When guards of the levy quarrel, I settle it before the naheesh hear of it.

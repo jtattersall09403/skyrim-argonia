@@ -1,8 +1,6 @@
-talk.greet-stranger	You are new on our plank walks. I am Ketsu-Lan, and I carry feathers.
-talk.greet-friend	It is you. We are glad to see you again. Your talk is welcome to us.
-talk.self	I am Ketsu-Lan, a feather carrier of the Root-Folk. Beelum-Sah is my father. I am grown now, and I still live in his household.
-talk.place	This is Helstrom, the city of the Root-Folk. I know its plank walks better than its great matters. Ask Hixee-Ra about the city; she sits in the assembly.
-talk.work	I take bundled feathers along the plank walks to the market and to the dyers. Some stalls pay late. I know which ones they are.
-talk.directions	You will come to a bridge just south-south-east. Travellers who want the rootworm should find Cheeval-Xu, who is at the root landing, only a short way to the south-south-east.
-talk.directions	Poles-Upriver runs the rafts from the city landing. Expect a fair way, to the south-east.
-talk.directions	Weighs-Every-Coin trades in feathers and sap. It is a long walk south-east to her place at the market. My father works just to the east.
+talk.greet-stranger	You are new on our plank walks.
+talk.greet-stranger	Let me pass with this bundle, stranger.
+talk.greet-friend	Back on the plank walks, I see. Walk with me to the market.
+talk.greet-friend	One more bundle, and then I can talk.
+talk.self	I am Ketsu-Lan, a grown child of Beelum-Sah. I carry feathers to the market and to the dyers.
+talk.self	I know which stalls pay late.

@@ -1,14 +1,14 @@
-talk.greet-stranger	If you are hurt or ill, stranger, come to my stall. I am the apothecary Wujeel. Speak, and I will listen.
+talk.greet-stranger	If you are hurt or ill, stranger, come to my stall.
+talk.greet-stranger	The jars are late, so there is little sap out today.
 talk.greet-friend	Share your thoughts, friend. It pleases us to see you well.
+talk.greet-friend	Ah, come and see what Lieshu brought in.
 talk.self	I am Wujeel, an apothecary. I was born to the Root-Folk, the Argonians of this heartland.
-talk.self	I lead my household. In it are Lieshu, Heeshu, Sakka-Zuul, Ruxa-Neel and Ajum-Teel. Tsoonu-Ba works for me.
-talk.place	This is Helstrom. To us the Hist, our sacred trees, come before everything. The city tree and the tree-minders who serve it matter more than any office.
+talk.self	I lead my household. My sister Lieshu gathers for my stall, and Tsoonu-Ba carries my sap jars in from the trees.
+talk.place	To us the Hist, our sacred trees, come before everything. The city tree and the tree-minders who serve it matter more than any office.
 talk.place	The Root Talk is held in this city, in the holy month of Hist-Tsoko. All the tribes can then hear how the Hist are aligned.
-talk.place	We also honour Sithis, but we do it quietly. The Nine, who are gods of the Empire, have no temple among us.
-talk.place	We do not agree about ojel, which is our word for outsiders. Some would welcome them and some would shut them out, so take care. Hixee-Ra of the assembly can tell you how the quarrel stands, if you wish to hear her side.
+talk.place	Sithis is honoured openly here, as everywhere in the marsh. At a lane's end by the water there is an unlocked hut for any Nisswo passing through.
+talk.place	The Nine, who are gods of the Empire, have no temple among us.
 talk.work	From my stall I sell swamp herbs and Hist-sap. Sap is dear in Helstrom, because the tree-minders let very little of it be taken.
+talk.work	I buy the best of Jaxuul-Em's jars and price them as they deserve. With the Root Talk near, I have ordered more jars than Yeelu can fire.
 talk.work	I have a bench behind the stall, and I take apprentices who can pay.
-talk.directions	Hutan-Ketu lies to the south-west, and the walk is a fair way. Go north-east instead, also a fair way, for Dry-Fang Camp.
-talk.directions	Cheeval-Xu calls the rootworm, a great beast that we ride under the ground, to the landing below the city tree.
-talk.directions	If you prefer the water, speak with Poles-Upriver at the city landing. Boats leave there for Stormhold in the north and for Gul-Tej in the west.
 talk.news	Ajum-Teel sells a scale balm for half the price of my salve. It does only half the good. I tell this to all who ask me.

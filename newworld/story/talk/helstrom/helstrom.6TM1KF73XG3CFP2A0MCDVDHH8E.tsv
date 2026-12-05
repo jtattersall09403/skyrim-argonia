@@ -1,13 +1,6 @@
-talk.greet-stranger	Go on and speak, stranger. I am Paxu-Lei. I groom scales, and I do not know your face.
-talk.greet-friend	You have come to us again, friend. We are pleased. Please, speak.
-talk.self	My name is Paxu-Lei. I am of the Root-Folk, the people of this heartland.
-talk.self	I am a grown child of my household, and I still live with my kin. They are Deetsa-Hul, Oleeka-Tsun, Juxee-Meen, Nolu-Jeel and Weeruk-Ta.
-talk.place	This city is Helstrom. Our sacred trees, the Hist, grow all about it in their forest.
-talk.place	People here do not agree about strangers. Hixee-Ra and Ooxa-Leet, two naheesh of the city's assembly, pull in opposite ways.
-talk.place	Be careful. If you wish to know more about the city, ask the trader Weighs-Every-Coin; a trader hears everything.
-talk.work	I groom scales and I polish spines. I do this for customers who can pay.
-talk.work	My work place is a mat beside the market.
-talk.directions	From my mat, the Hist tree is just to the east-south-east. The stone tower is just to the north-west.
-talk.directions	If you look for my kin, Nolu-Jeel and Weeruk-Ta both work just to the east.
-talk.directions	The rootworm is a great worm that bears travellers beneath the earth. To ride it, see Cheeval-Xu at the root landing, just to the south-east.
-talk.directions	If you would go by water, find Poles-Upriver, the raft-master, a short way to the south-east. The trader Weighs-Every-Coin is a long walk in that direction.
+talk.greet-stranger	Your scales could use a polish, stranger.
+talk.greet-stranger	Sit on the mat if you are paying.
+talk.greet-friend	You have come to us again, friend. We are pleased.
+talk.greet-friend	Your spines look well. Someone has been caring for them.
+talk.self	My name is Paxu-Lei. I groom scales and polish spines for customers who can pay.
+talk.self	I work from a mat beside the market. Nolu-Jeel heads my household.

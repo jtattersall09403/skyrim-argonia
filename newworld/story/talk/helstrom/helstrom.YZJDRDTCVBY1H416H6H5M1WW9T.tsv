@@ -1,11 +1,9 @@
-talk.greet-stranger	Warm days to you, traveller. I am Wethu-Zan, and I sort reed.
-talk.greet-friend	Friend, I hoped to see you. Speak, and we will listen.
-talk.self	I am Wethu-Zan, the youngest in our house. Dasheel-Ko is my parent.
-talk.place	Our city is Helstrom. People here quarrel about strangers.
-talk.place	I am young, and I do not know all of it. For everything else about Helstrom, go to Lassi-Oom, who climbs every roof and sees the whole district.
-talk.work	Kuzuul-Se cuts reed, and I sort it. The long stalks go apart from the short ones, and the thick apart from the thin.
-talk.work	We argue about which stalks are any good. I am quick at sorting. I am quicker than I let them see.
-talk.directions	The stone tower is just west of where I work. Just east-north-east there is a house.
-talk.directions	You can find a bridge if you go a short way east-south-east. There is also a hut, a short way to the south-south-east.
-talk.directions	Look just east for Kuzuul-Se, the reed-cutter. That is where she works.
-talk.news	Kuzuul-Se is cutting the reed too green. I see it when I sort the stalks. Mats made from that reed will split before the year is out.
+talk.greet-stranger	I am busy with the reed. What is it?
+talk.greet-stranger	I am sorting, and I would rather not stop.
+talk.greet-friend	Sit, and do not mix up my piles.
+talk.greet-friend	Talk while I sort. I will listen.
+talk.self	Wethu-Zan. Dasheel-Ko is my father, and I sort the reed before he weaves it.
+talk.work	I sort the cut reed by length and thickness. The long stalks go one side and the short go the other.
+talk.work	I am quicker at it than they think, but I do not hurry the long stalks.
+talk.news	Kuzuul-Se cuts the reed too green. I can tell when I sort it, because the stalks bend instead of snapping.
+talk.news	Mats woven from that reed will split before the year is out. She does not listen to me.

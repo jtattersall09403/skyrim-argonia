@@ -1,14 +1,6 @@
-talk.greet-stranger	I am Ruxa-Neel, and I carry water. What do you seek, traveller?
-talk.greet-friend	The river runs well for you, friend. Please, speak.
-talk.self	I am Ruxa-Neel. My people are the Root-Folk. We are Argonians and we live in this forest.
-talk.self	I have a home in this city. I share it with Lieshu, Wujeel and Heeshu. Sakka-Zuul and Ajum-Teel live there too.
-talk.place	This is Helstrom, traveller. No invader has ever taken our city.
-talk.place	There is anger here over ojel, people who do not speak Jel, our tongue. Our naheesh are elders who sit in the assembly, and Hixee-Ra and Ooxa-Leet are at odds over strangers before the Root Talk, where the Hist, our holy trees, speak to all the tribes.
-talk.place	If you wish to hear of the faith of the city, ask Wujeel, who is of my household.
-talk.work	I carry water from the river to the houses near the market.
-talk.work	I do this in the weeks when the city spring is left untouched. Those houses still need water then.
-talk.work	The reason is not a thing I discuss with outsiders.
-talk.directions	From the spot where I work, there is a house just to the west-north-west. If you walk south-east a short way, you will reach the stone tower.
-talk.directions	You will find a hut a short way south. There is a bridge a short way east-south-east.
-talk.directions	Lieshu gathers herbs just to the east. You will find Heeshu the sap-gatherer there. Ajum-Teel works there as well.
-talk.directions	People travel on the rootworm, a great beast, and Cheeval-Xu is its handler. A fair way off to the south-south-east is the root landing.
+talk.greet-stranger	Water for the houses, stranger. Let me pass.
+talk.greet-stranger	Heavy jars today. Be quick.
+talk.greet-friend	The river runs well for you. Please, speak.
+talk.greet-friend	Set a jar down with me and rest.
+talk.self	I am Ruxa-Neel. I carry river water to the houses near the market.
+talk.self	There is a reason the houses need it, and I do not discuss it with outsiders.

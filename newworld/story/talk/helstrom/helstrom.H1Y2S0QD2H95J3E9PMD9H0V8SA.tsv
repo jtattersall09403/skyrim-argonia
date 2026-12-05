@@ -1,13 +1,6 @@
-talk.greet-stranger	We will hear you, stranger. I am Mulaxi-Re, and I smoke fish.
+talk.greet-stranger	Smoke in your eyes? Stand upwind of the fire.
+talk.greet-stranger	The fish is not ready yet, stranger.
 talk.greet-friend	Stay among us as long as you like, friend.
-talk.self	My name is Mulaxi-Re. I belong to the Root-Folk, the Argonians who live in this forest.
-talk.self	I am a grown child of Gaxeel-Oru, and we share one home.
-talk.place	I live in Helstrom, a great city where the river forks. No invader has ever taken it.
-talk.place	The people here are arguing about outsiders like you. Hixee-Ra holds a seat as naheesh in our assembly. The traders side with Hixee-Ra.
-talk.place	Ooxa-Leet, the other naheesh, would have the landing closed to all strangers till the tribes go back to their own homes. I smoke fish and keep out of it.
-talk.work	I smoke the fishers' catch over a fire of root-wood. Smoked fish keeps well, so the river traders can carry it.
-talk.work	Each boat's fish has its own smell. By that smell I know which fisher caught it.
-talk.directions	A hut stands just north-north-east of the place where I work, and a house just east-south-east.
-talk.directions	Gaxeel-Oru, who catches fish in the river, works just to the east.
-talk.directions	Weighs-Every-Coin trades in river fish at the market. It is a long walk south-east to reach that trader.
-talk.directions	We call our guards the levy. If you want the one who leads it by day, go a short way north-east to Tzalun.
+talk.greet-friend	Come and stand by the fire. The fish is nearly smoked.
+talk.self	I am Mulaxi-Re, a grown child of Gaxeel-Oru. I smoke the catch over a root-wood fire.
+talk.self	Each boat's fish has its own smell. By that smell I know which fisher caught it.

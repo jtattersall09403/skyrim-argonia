@@ -1,14 +1,6 @@
-talk.greet-stranger	Strangers are rare in Helstrom these days. Many here will wonder how you got in. Be well while you are among us.
-talk.greet-friend	Friend, the lashings held while you were away, and I am pleased that you came.
+talk.greet-stranger	Careful. The resin is still soft on that joint.
+talk.greet-stranger	Strangers are rare in Helstrom these days.
+talk.greet-friend	The lashings held while you were away. Good to see you.
+talk.greet-friend	Come and look. This raft is nearly sealed.
 talk.self	I am Xuhal-Teeus, a raft-builder. I make the rafts that my partner needs for trade.
-talk.self	I share a household with Hulun-Kesh, Okaw-Neesa, Jeelixus, Shuxeeta and Poles-Upriver.
-talk.place	Helstrom is our home. The marsh around us is very hard to cross, and no invader has ever taken this city.
-talk.place	People argue about letting outsiders in, and I leave the arguing to others.
-talk.place	Ask Ruusa-Wan about its look, and Wujeel about our faith.
-talk.work	I build with cane. I lash it together into a raft, and then I seal each joint with resin.
-talk.work	The resin is made from the sap of the Hist, the trees that are sacred to our people.
-talk.work	The rafts are for my partner's trade. If you have questions about trade in this city, take them to Weighs-Every-Coin.
-talk.directions	Okaw-Neesa, Jeelixus and Shuxeeta all work just to the east of the place where I build.
-talk.directions	The stone tower is just south-east of my work.
-talk.directions	If you look for Poles-Upriver, our city's raft-master, it is a long walk south-east to the landing.
-talk.directions	The rootworm is a great beast that bears people beneath the ground. Cheeval-Xu handles it, a fair way to the south-east.
+talk.self	I lash the cane together, then I seal every joint with resin from Hist sap.

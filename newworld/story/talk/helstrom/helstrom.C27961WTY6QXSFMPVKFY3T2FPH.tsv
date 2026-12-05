@@ -1,8 +1,6 @@
 talk.greet-stranger	Speak. I will answer if I can.
+talk.greet-stranger	The bellows will not wait long.
 talk.greet-friend	I am glad that it is you. Stay and talk with me.
-talk.self	I am Bexeeh-Tul. I am an apprentice smith. Meshu-Ka teaches me at the market smithy. I am learning the forge from my father.
-talk.place	Hixee-Ra and Ooxa-Leet do not agree about strangers. Each is a naheesh in the Helstrom assembly. I know the forge better than the city. Ask my father Meshu-Ka if you would learn about it. People from the market stand and talk at his forge.
-talk.work	I work the bellows and the grindstone. Meshu-Ka does not let me work the anvil yet. I am still learning the forge.
-talk.directions	The stone tower is just east of the market smithy. Neeshal the tanner also works just to the east.
-talk.directions	For a raft, ask for Poles-Upriver, the raft-master. The city landing, where Poles-Upriver works, is a fair way south-east.
-talk.directions	To travel by rootworm, go to the root landing. It is a fair way south-east of the smithy. Cheeval-Xu is the handler there.
+talk.greet-friend	Meshu-Ka let me work the grindstone all morning.
+talk.self	I am Bexeeh-Tul, an apprentice smith. Meshu-Ka teaches me at the market smithy.
+talk.self	I work the bellows and the grindstone. Meshu-Ka does not let me near the anvil yet.

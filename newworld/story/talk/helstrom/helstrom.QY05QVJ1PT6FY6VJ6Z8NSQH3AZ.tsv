@@ -1,9 +1,6 @@
-talk.greet-stranger	My name is Aweeta, traveller, and my trade is pitch. Speak, and I will listen to you. Take care, for in Helstrom many eyes follow an outsider.
-talk.greet-friend	Stand near, friend. The smell of smoke is strong on me, but stand with me if you wish.
-talk.self	I am Aweeta, one of the Root-Folk, who are the Argonians of the great forest around us. My child Hameel-Jo is grown now and builds rafts. Our household has others too. They are Pessa-Kur, Nobu-Seeth, Rilsa-Wen and Teexu-Ri.
-talk.place	You are in Helstrom. We Root-Folk travel by water here. My pitch is for sealing logs. People are arguing hotly these days over how far our city should open to strangers.
-talk.place	I can speak best about my own pitch. Hameel-Jo, my child, sees the whole river trade and can tell you more of Helstrom.
-talk.work	I am a pitch-boiler. I boil resin until it becomes pitch, and people seal logs with it. It is smoky work.
-talk.work	The smell of smoke goes with me wherever I walk. I cannot hide it from anyone, and I do not try.
-talk.directions	Hameel-Jo is my child and builds rafts. You will find that one working just east of my boiling spot. A stone tower stands just east as well. For the waterfall, go a short way south-east.
-talk.directions	Perhaps you wish to ride the rootworm, the great creature that takes riders down under the earth. Cheeval-Xu handles it. Go south-east for a fair way to find that handler. If you would rather travel by water, Poles-Upriver is a raft-master. Seek that one at the city landing, which is likewise south-east and a fair way off.
+talk.greet-stranger	Stand back from the pitch pot, stranger.
+talk.greet-stranger	Yes, that smell is me. Speak, then.
+talk.greet-friend	The smell of smoke is strong on me, but stand with me if you wish.
+talk.greet-friend	Come, the pitch is boiling well today.
+talk.self	I am Aweeta. I boil resin into pitch for sealing logs.
+talk.self	Hameel-Jo, who builds the rafts, is my parent. The smoke goes with me wherever I walk.

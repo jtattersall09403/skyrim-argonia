@@ -1,16 +1,6 @@
-talk.greet-stranger	What do you need, traveller? I am Ishaxa, an arrow-fletcher.
+talk.greet-stranger	Do not breathe on the feathers, stranger.
+talk.greet-stranger	One moment. This cut has to be clean.
 talk.greet-friend	Sit near me, friend, and talk.
-talk.self	I am Ishaxa. I fit arrows with feathers, so they fly straight.
-talk.self	Beelum-Sah is my partner. Beelum-Sah works as a feather-trapper.
-talk.self	Dru-Kaleel, Wahzeel, Ketsu-Lan and Neeta-Pho share our household.
-talk.place	This is Helstrom, the great city of our forest. We have never needed a wall. No army gets through the marsh.
-talk.place	Our troubles start inside the city. People are quarrelling over outsiders like you.
-talk.place	My own knowledge is of feathers. For the newest talk in the city, ask Sleeps-Last.
-talk.work	I trim fellrunner feathers and make them into fletching.
-talk.work	Hunters from three tribes buy my fletching.
-talk.work	I take great care with each cut.
-talk.directions	Beelum-Sah and the others of my household work just to the east.
-talk.directions	You will find a hut just north-east of the place where I work. The bridge is just south-south-east.
-talk.directions	The stone tower is close, east-north-east of here.
-talk.directions	Nuexa-Lei, a feather-dresser, works a fair way north-west.
-talk.directions	The rootworm is a great burrowing beast that carries travellers. Its handler, Cheeval-Xu, works a short way south-south-east.
+talk.greet-friend	Beelum-Sah brought good feathers in. Come and see.
+talk.self	I am Ishaxa. I trim fellrunner feathers into fletching, so that arrows fly straight.
+talk.self	Hunters from three tribes buy my fletching. Beelum-Sah, my partner, traps for the feathers.

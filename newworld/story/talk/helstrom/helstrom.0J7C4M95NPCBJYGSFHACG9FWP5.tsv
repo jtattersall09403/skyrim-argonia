@@ -1,9 +1,5 @@
-talk.greet-stranger	State your business. I am a guard of the city levy.
-talk.greet-friend	We are pleased to meet you again. I will not ask your business.
-talk.self	I am Okeem-Zuul. I was a raft-guard on the southern rivers, until the council took me on. Now I serve in the city levy.
-talk.place	This is Helstrom. Here the danger comes from people. The alleys are fine to see, and just as dangerous. People think badly of the guard here. I am one of that guard, and still I warn you.
-talk.place	No outsider can give the levy an order. In the assembly, which rules here, the quarrels run deep. Beyond the city, every way in is deep swamp. Be careful. For the old days, ask Okaw-Neesa the net-maker.
-talk.work	I am a night warden. While it is dark, I walk the stilts of the council house. On the rivers I guarded rafts. Now it is this house I guard.
-talk.work	I am not the only warden. Neeza-Kai and Seesa-Lur do the same night work.
-talk.directions	You want a raft? Poles-Upriver is the raft-master. Go south a short way. You want the rootworm? Cheeval-Xu is the handler, at the root landing, not far to the west-south-west.
-talk.directions	Our day watch is led by Tzalun, who works a fair way to the north. Just west of here stands the Hist, the great tree of our people.
+talk.greet-stranger	State your business.
+talk.greet-stranger	The council house is not open to strangers.
+talk.greet-friend	I will not ask your business.
+talk.greet-friend	Keep to the walks, and we will get along.
+talk.self	I was a raft-guard on the southern rivers, until the council took me on. Now I walk the council house's stilts by night.

@@ -1,7 +1,11 @@
-talk.greet-stranger	Mind the logs, stranger. I am Hameel-Jo, and I build rafts here in Helstrom. Ask, and I will answer.
-talk.greet-friend	Friend, please speak. I can listen while my hands work.
-talk.self	I am Hameel-Jo, and I am head of my household. Pessa-Kur is my partner and twists rope. We have three children, Rilsa-Wen, Aweeta and Teexu-Ri. Nobu-Seeth, who whittles poles, is also of our household.
-talk.place	This is Helstrom, and my household lives here. If you want to know the whole of Helstrom, ask Poles-Upriver, who sees every raft come in.
-talk.work	I am a raft-builder. I lash the logs together on the river bank. Other men put their goods on my rafts, and the rafts carry them as far as the delta. Others of my household work at rafts too. Rilsa-Wen is a raft-hand, and Teexu-Ri is learning to build.
-talk.directions	You will see the stone tower just to the east, and the waterfall lies a short way south-east. There is a house just north and a hut just south. For a boat, the city landing lies a fair way to the south-east. The raft-master there is Poles-Upriver. The rootworm carries travellers under the marsh. Its handler Cheeval-Xu is at the root landing, which lies a fair way south-east as well.
-talk.news	Last month two rafts went down the river fork. Only one of them has come back.
+talk.greet-stranger	Mind the logs. They roll if you step on them.
+talk.greet-stranger	I have no raft to spare, if that is what you want.
+talk.greet-friend	Keep clear of the lashings and we can talk.
+talk.greet-friend	I am glad of a face that is not worried.
+talk.self	I build rafts. My name is Hameel-Jo, and Pessa-Kur, my partner, twists the rope for the lashings.
+talk.self	Our youngest, Teexu-Ri, is learning to lash.
+talk.work	I lash logs together on the river bank. Other people's goods go down to the delta on my rafts.
+talk.work	If a raft comes apart, the goods are lost and the owner comes to me. So I check every lashing twice.
+talk.directions	The East Causeway leaves the city by the Raftwrights' House and runs east.
+talk.news	Last month two rafts went down the river fork. Only one of them came back.
+talk.news	I lashed both of them myself. Until I know what became of the other, I must answer for it.

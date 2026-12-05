@@ -1,11 +1,6 @@
-talk.greet-stranger	I have not met you. I am Xeeko-Dul, and I gut fish. Tell me what you want.
+talk.greet-stranger	Careful, my hands are all fish.
+talk.greet-stranger	I am busy with the catch. What is it?
 talk.greet-friend	I like it when you visit, friend. We are happy now.
+talk.greet-friend	Watch me throw the net later. I am getting straighter.
 talk.self	I am Xeeko-Dul. I am the youngest in our house. Gaxeel-Oru is my father.
-talk.place	We live in Helstrom, among the Hist. They are our great trees.
-talk.place	People here watch strangers.
-talk.place	I know fish better than I know the city. Ask my father Gaxeel-Oru about Helstrom.
-talk.work	I gut the fish from each day's catch. I do this at the landing.
-talk.work	I am also learning to throw a net. I want to throw as straight as my father does.
-talk.directions	My father and the others of our house work just east of my landing.
-talk.directions	For a torn net, go to Ohanga-Tsei the net-mender. That is a short way south.
-talk.directions	People travel inside a great worm, the rootworm. Cheeval-Xu is its handler. That is a short way south-south-east.
+talk.self	I gut the day's catch at the landing, and I am learning to throw a net as straight as he does.

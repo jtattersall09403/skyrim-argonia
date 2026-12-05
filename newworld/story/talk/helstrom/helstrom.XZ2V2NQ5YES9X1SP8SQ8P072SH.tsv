@@ -1,17 +1,9 @@
-talk.greet-stranger	No face of yours is known to me, stranger. I am Jaxuul-Em, a sap-gatherer. Speak, if you have need.
-talk.greet-friend	Share our hearth, friend, and tell us what you need.
-talk.self	I am Jaxuul-Em. I have gathered sap since I was a boy.
-talk.self	I am the head of our household. Soorka is my mother and Aleesh-Ta is my partner.
-talk.self	My children are Veexa-Oon, Yeelu and Tsoonu-Ba. We all live together.
-talk.place	You are in Helstrom, in the Murkwood. The Murkwood is our great forest of Hist, the sacred trees.
-talk.place	Many here are quarrelling about outsiders, and the naheesh, who are tribal elders, cannot agree.
-talk.place	The tribes are coming for the Root Talk, a great gathering where the Hist speak.
-talk.place	I know sap better than I know the assembly. Ask Tzalun about the people here. Sleeps-Last can tell you how things stand now.
-talk.work	I tap the sap-trees of the Murkwood at dawn. Wujeel, the sap-seller, buys the best of my jars.
-talk.work	I have worked among these trees for most of my life, and I know them well.
-talk.work	The jars do not stay with me. The others of my household finish the work.
-talk.directions	My own kin are working just to the east. Go towards the waterfall.
-talk.directions	From the place where I tap, you go just north-east for the stone tower, or north-west for the bridge. Both are close.
-talk.directions	There is also a hut, just south-south-east of the place where I work.
-talk.directions	Heeshu also gathers sap, a short way to the north-west.
-talk.directions	Cheeval-Xu is a fair way south-south-east of here. That handler calls the rootworm, the great burrowing beast that carries travellers.
+talk.greet-stranger	The sap ran well at dawn. What is it you need?
+talk.greet-stranger	Careful, stranger, those jars are full.
+talk.greet-friend	The tapping is done for today, so I can talk.
+talk.greet-friend	There you are. My hands are sticky, so I will not take yours.
+talk.self	I have tapped the trees of the Murkwood since I was a boy. Jaxuul-Em is my name.
+talk.self	Aleesh-Ta, my partner, boils the sap. The rest of my house fires the jars, carries them and seals them.
+talk.work	I cut the bark at dawn, when the sap runs best, and hang a jar under each cut.
+talk.work	I know which of these trees bleed freely and which must be cut gently.
+talk.work	Wujeel, the sap-seller, buys the best of my jars. The rest go to the market.

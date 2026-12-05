@@ -1,12 +1,9 @@
-talk.greet-stranger	Speak, if you need something. I am Lieshu of Helstrom.
-talk.greet-friend	You have found me again. I am pleased. Stay and talk, if you have time.
-talk.self	I am Lieshu. My people are the Root-Folk. We live in the forest of the Hist, the trees that speak to our tribes. I am a herb-gatherer.
-talk.place	This is Helstrom, our city. I know the swamp around it by my own work. Wujeel of my household can tell you of the city's faith.
-talk.place	Ask Sleeps-Last about these days. You will find that keeper at the boatmen's lodge.
-talk.work	I gather herbs and roots in the swamp around the city. They are for our household's stall.
-talk.work	Wujeel of our household sells sap and herbs, if you wish to buy.
-talk.directions	Heeshu, Ajum-Teel and Ruxa-Neel are of our household. All three work just to the east.
-talk.directions	Cheeval-Xu calls the rootworm for travellers at the root landing. That is a fair way to the south-south-east.
-talk.directions	Weighs-Every-Coin trades in the market. Go south-east for that, and expect a long walk.
-talk.news	Ruzeel-Ai, the hide-scraper, wants my drying racks moved away from her hides. She has told the whole market so.
-talk.news	You can find her a short way to the south-west.
+talk.greet-stranger	Be quick. I have just come in from the swamp.
+talk.greet-stranger	I have roots to sort. Make it short.
+talk.greet-friend	You again. Sit down while I sort these.
+talk.greet-friend	You keep me from the swamp, but today I do not mind.
+talk.self	Lieshu. I gather herbs and roots in the swamp around the city. Wujeel is my brother, and all I bring in goes to his stall.
+talk.work	I go out into the swamp alone at first light. I come back with what the stall needs.
+talk.work	Most of what I gather has to dry before it goes to the stall, so I set it out on my racks.
+talk.news	Ruzeel-Ai scrapes hides, and she wants my drying racks moved away from them. She has told the whole market so.
+talk.news	She can tell them again. My racks stay where they are.

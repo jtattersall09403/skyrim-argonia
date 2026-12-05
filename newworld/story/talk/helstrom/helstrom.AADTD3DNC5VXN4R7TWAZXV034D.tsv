@@ -1,12 +1,5 @@
-talk.greet-stranger	Tread with care, traveller. Some boards on the walks are rotten. I am Saxeena, and I mend those walks. What do you need?
-talk.greet-friend	Walk well, friend. We are happy to have you near again. Rest a moment and talk with us.
-talk.self	I am Saxeena, one of the Root-Folk of Helstrom. We are the people of the Hist forest, and the Hist are our sacred trees.
-talk.self	I share my household with Neeshal, Bexeeh-Tul, Ekaneesh, Uxal-Dee and Meshu-Ka.
-talk.place	You are in Helstrom, our city. There is much quarrelling about strangers just now.
-talk.place	Take your other questions about Helstrom to Meshu-Ka, who is of my household and hears the whole market at his forge.
-talk.work	I mend the plank walks that join one district to another. The wet rots the wood.
-talk.work	When a board has rotted, I take it out and I put a new one in its place. This land is never dry, so there is always more for me to do.
-talk.directions	The stone tower stands just east of my work place. The stepped ruin lies a fair way off, north-north-east.
-talk.directions	Neeshal the tanner and Bexeeh-Tul, who is learning the smith's trade, work just to the east.
-talk.directions	There is a great worm, the rootworm, which carries travellers under the earth. For a ride, go south-east a fair way and find Cheeval-Xu, the handler at the root landing.
-talk.directions	If you want a raft, Poles-Upriver poles them off the city landing; ask him there. It lies to the south-east, a fair way from my work place.
+talk.greet-stranger	Tread with care, traveller. Some boards on the walks are rotten.
+talk.greet-stranger	Mind the gap where the board was.
+talk.greet-friend	Rest a moment and talk with us.
+talk.greet-friend	Three new boards today. The walks will hold you.
+talk.self	I am Saxeena. I mend the plank walks between the districts, and I put new boards where the old have rotted.

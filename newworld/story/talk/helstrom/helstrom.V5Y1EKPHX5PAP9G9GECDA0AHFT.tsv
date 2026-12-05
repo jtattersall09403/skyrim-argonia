@@ -1,12 +1,6 @@
-talk.greet-stranger	Be well, stranger. I am Tseeja-Num. I shape the stones that sink fishing nets.
-talk.greet-friend	Friend, put down your load and sit while I chip.
+talk.greet-stranger	Stand back from the chips, stranger.
+talk.greet-stranger	You came while I chip. Speak over the noise.
+talk.greet-friend	Put down your load and sit while I chip.
+talk.greet-friend	Gaxeel-Oru will want to know you came by.
 talk.self	I am Tseeja-Num, an Argonian of the Root-Folk. Gaxeel-Oru is my partner.
-talk.self	We share our household with Ooleesha, Mulaxi-Re and Xeeko-Dul.
-talk.place	This is Helstrom, our city, deep inside the forest of the Hist. The Hist are our great trees.
-talk.place	We have never needed a wall, since the marsh itself stops every army. Now we quarrel about strangers.
-talk.place	The Root Talk is coming, when the Hist speak to all the tribes. The naheesh of the assembly will not agree whether strangers may come before it.
-talk.work	I chip river stones into sinkers. They are the weights that hold our nets down.
-talk.work	Some weights are spare. I sell those to other fishers.
-talk.directions	From where I chip stones, my household works just to the east. The stone tower is just east-north-east, and the bridge just south-east.
-talk.directions	For the rootworm that carries travellers, go a short way south-south-east. There Cheeval-Xu summons it up from the root landing.
-talk.directions	For a raft, find Poles-Upriver, the raft-master. Walk south-south-east, a fair way, and the city landing is where she works.
+talk.self	I chip river stones into sinkers. Other fishers buy the spares from me.

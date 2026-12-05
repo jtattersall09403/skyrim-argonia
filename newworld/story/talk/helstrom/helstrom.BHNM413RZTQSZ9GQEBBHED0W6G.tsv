@@ -1,9 +1,6 @@
 talk.greet-stranger	I do not know your voice. Tell me what you need.
+talk.greet-stranger	This cord is fraying. I can hear it. Wait a moment.
 talk.greet-friend	I know your voice now. It pleases me to hear it again. Please speak, friend.
-talk.self	I am Wahzeel, a snare-maker. I am Root-Folk, one of the Argonians who live in this forest. I am the daughter of Beelum-Sah.
-talk.place	This is Helstrom, our city. We have our own dangers here, and people quarrel about outsiders. Be careful while you are among us.
-talk.place	I can tell you little more than that. Ask Ruusa-Wan about the city's look.
-talk.work	I twist cords for snares. My father traps for feathers, and his snare lines depend on my cords.
-talk.work	I can tell a fraying cord by its sound. I do not need to see it.
-talk.directions	From the place where I work, my father Beelum-Sah works just to the east. Cheeval-Xu calls the rootworm, which carries travellers, at the root landing, at the foot of the city tree. Go a short way south-south-east to find Cheeval-Xu.
-talk.directions	Poles-Upriver, the raft-master, is found by going a fair way south-east to the city landing. If you want to trade, go to Weighs-Every-Coin. It is a long walk south-east.
+talk.greet-friend	My father will be glad to hear you were here.
+talk.self	I am Wahzeel, a snare-maker, and Beelum-Sah is my father.
+talk.self	His snare lines depend on my cords. I can tell a fraying cord by its sound alone.

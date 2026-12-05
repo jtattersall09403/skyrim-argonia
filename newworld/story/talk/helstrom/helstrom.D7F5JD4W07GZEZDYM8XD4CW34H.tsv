@@ -1,11 +1,6 @@
-talk.greet-stranger	Welcome to the tannery yard, traveller. I am Ruzeel-Ai, and I scrape hides here in Helstrom.
-talk.greet-friend	Friend, go ahead and speak; I am listening.
-talk.self	I am Ruzeel-Ai, daughter of Xaleet-Ur. I am grown now, and I live in his household with my mother and our kin.
-talk.self	Gojeel-Mur and Vexaa are also Xaleet-Ur's children.
-talk.place	You are an outsider, and there is a quarrel here over outsiders. Please take care.
-talk.place	My days go to hides. Ask my grandmother Fuleeka about Helstrom; she has lived here longest.
-talk.work	I scrape the hides clean before my mother tans them. My hands have turned the colour of old bark from the work.
-talk.work	Lieshu dries herbs, and the smell gets into the hides I scrape. We do not like it.
-talk.directions	There is a house just to the south-west of where I work. There is also a hut just to the east-south-east.
-talk.directions	The stone tower is close, to the north-west. The bridge is not far to the south-east.
-talk.directions	My father Xaleet-Ur works just to the east. Lieshu is a short way to the north-east.
+talk.greet-stranger	A hide on the frame. Speak over it.
+talk.greet-stranger	Hides stink, stranger. Stand off a little.
+talk.greet-friend	Go ahead and speak; I am listening.
+talk.greet-friend	Lieshu's herbs are drying again. My hides will smell of them.
+talk.self	I am Ruzeel-Ai, daughter of Xaleet-Ur. I scrape the hides clean before they are tanned.
+talk.self	My hands have turned the colour of old bark from it. Lieshu dries herbs nearby, and their smell gets into my hides.

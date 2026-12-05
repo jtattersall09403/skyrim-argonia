@@ -1,11 +1,5 @@
-talk.greet-stranger	You are new to me, traveller. You may speak, but know that people here are wary. They will want the name of whoever vouched for you.
-talk.greet-friend	We greet you gladly, friend. It is good to see you again.
-talk.self	I am Nuexa-Lei. I am a feather-dresser, and I work with the feathers for my household's stall.
-talk.place	This is Helstrom, our city in the heart of Murkwood. Murkwood is the forest of the Hist, our sacred trees.
-talk.place	We are not of one mind about outsiders. Hixee-Ra, who shares my household, is a naheesh of the assembly that runs our city, and she would admit strangers sooner than Ooxa-Leet would.
-talk.place	For the dangers, go to Okeem-Zuul. For the past, go to Okaw-Neesa.
-talk.work	Hunters in Murkwood bring us the feathers of fellrunners. I clean each one, I sort them and then I tie them in bundles.
-talk.work	The bundles are for our stall. If you want to know about trade, ask Weighs-Every-Coin, who is of my household.
-talk.directions	Tsaxi-Rei, who is of my household, works just east of where I dress feathers. Beyond them, a short way south-east, stands the stone tower.
-talk.directions	You will find Weighs-Every-Coin a long walk to the south-east. Imeel-Vah, who is close to me, works in the same direction, but only a fair way off.
-talk.directions	The rootworm bears travellers beneath the earth. Cheeval-Xu, who handles it, is a long walk to the south-east. For a boat, see Poles-Upriver, who is also a long walk south-east.
+talk.greet-stranger	These feathers came in wet. Wait while I sort them.
+talk.greet-stranger	A new face at our stall.
+talk.greet-friend	Gladly. The bundles can wait for you.
+talk.greet-friend	The hunters came in with fellrunner feathers today.
+talk.self	I am Nuexa-Lei, a feather-dresser. I work with the feathers for my household's stall.

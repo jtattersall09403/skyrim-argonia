@@ -1,7 +1,11 @@
-talk.greet-stranger	Cakes for the stall, traveller! I am Imeel-Vah, and I carry them here in Helstrom.
-talk.greet-friend	I remember you! Welcome back. We are happy to see you again.
-talk.self	I am Imeel-Vah. I am the youngest child of Zhasa-Lok. Nuexa-Lei, the feather-dresser, is my friend.
-talk.place	Helstrom is my home. I learn many faces here, and yours is new. For the news of the city, go to Sleeps-Last, keeper of the boatmen's lodge.
-talk.work	I run between our house and the stall. I bring the cakes while they are fresh. I learn the face of every customer. I also run Nuexa-Lei's feathers to the stalls.
-talk.directions	Nuexa-Lei works a fair way to the north-west. At the market, Weighs-Every-Coin buys and sells feathers. That is a long walk to the south-east.
-talk.news	The feather traders from upriver came early this year. Now the stalls are full of them.
+talk.greet-stranger	Oh! A new face. I have not seen you at the stalls.
+talk.greet-stranger	Excuse me, these cakes are still warm.
+talk.greet-friend	I remember you! Welcome back.
+talk.greet-friend	I was hoping you would pass this way.
+talk.self	Zhasa-Lok is my father, and I am Imeel-Vah. I run fresh cakes from our house to the stall.
+talk.self	Nuexa-Lei, who dresses feathers, is my friend. At dusk the two of us share a pipe and talk over the day.
+talk.work	I run Nuexa-Lei's feathers to the stalls as well.
+talk.work	I learn the face of every customer, so I can greet them by sight.
+talk.directions	The Market Cave lies north-west of the South Gate, past the Pilgrims' Rest, the Offering House and one more hut. Weighs-Every-Coin trades in there.
+talk.news	The feather traders from upriver came early this year, and now the stalls are full of them.
+talk.news	I have to squeeze past their bundles with every tray of cakes.

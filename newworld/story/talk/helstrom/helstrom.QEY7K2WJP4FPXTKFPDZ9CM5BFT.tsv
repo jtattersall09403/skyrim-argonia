@@ -1,12 +1,6 @@
-talk.greet-stranger	I am Seesa-Lur, and I guard a door here by night. Tell me why you have come.
-talk.greet-friend	My night goes better for seeing you, friend. Speak freely.
-talk.self	My name is Seesa-Lur. I belong to the city levy, the guard of Helstrom.
-talk.self	My home is a levy home. Okeem-Zuul, Neeza-Kai and Haj-Teesh are among those who share it with me.
-talk.place	The quarrel here is about outsiders. I watch a back door and leave the elders to argue, but the levy stand with Ooxa-Leet, a naheesh. She would close the landing to every stranger until the tribes go home.
-talk.place	I know my own door well. To hear of the city as a whole, you should ask Haj-Teesh, our head warden.
-talk.work	By night I am a warden of the council house. My place is its back door, which leads to the river landing.
-talk.work	After dark I count the rafts that tie up below it. I give that count my whole care.
-talk.directions	Our Hist tree is just to the west. You will find the dock a short way south-south-west.
-talk.directions	Poles-Upriver is the one to ask for a raft. Walk south. It is not far.
-talk.directions	Cheeval-Xu handles the rootworm, which bears travellers beneath the earth. You will find that handler a short way west-south-west.
-talk.directions	Okeem-Zuul shares my night duty and works just to the east.
+talk.greet-stranger	Tell me why you have come.
+talk.greet-stranger	This door leads to the landing. Not for you.
+talk.greet-friend	My night goes better for seeing you, friend.
+talk.greet-friend	No rafts below yet. Talk while it is quiet.
+talk.self	I watch the back door of the council house, the one that leads to the river landing.
+talk.self	After dark I count the rafts that tie up below it.

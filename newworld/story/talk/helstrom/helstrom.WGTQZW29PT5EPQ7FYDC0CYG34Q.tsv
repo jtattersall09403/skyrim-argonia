@@ -1,6 +1,8 @@
-talk.greet-stranger	Good reeds to you, stranger. I am Dasheel-Ko, a weaver of reed mats here in Helstrom. Tell me what you need.
-talk.greet-friend	A known voice at my door! Say what is on your mind, friend.
-talk.self	I am Dasheel-Ko, and I am the head of our house. My partner is Hurixa-Pen, a dyer of reed mats. We have three children, Kuzuul-Se, Lassi-Oom and Wethu-Zan. Epeela, who is my parent, lives with us too.
-talk.work	I make sleeping mats. First I cut reeds from the river, and then I weave them. In this district, people in half of the stilt houses sleep on my mats.
-talk.place	Helstrom is my home. I know reeds and mats well, but I am not the one to explain the whole city. Ask Epeela, my parent, who has lived here longest of our house.
-talk.directions	Where I work, there is a house just to the east-north-east and the stone tower just to the west. If you want the hut, go a short way south-south-east. The bridge is a short way east-south-east. You will find my family at their work just east of there.
+talk.greet-stranger	Do not step on the mats, outlander. They are wet.
+talk.greet-stranger	I am weaving. Say what you came to say.
+talk.greet-friend	Come in. I can weave while we talk.
+talk.greet-friend	The reed is good today. Take a mat and sit.
+talk.self	Reed mats are my work, and my name is Dasheel-Ko. My partner, Hurixa-Pen, dyes the mats once I weave them.
+talk.self	Our youngest sorts the reed before it comes to me. He has a good eye for a stalk.
+talk.work	I weave the river reeds into sleeping mats. In half the stilt houses of this district, people sleep on my mats.
+talk.work	I want only good reed. When I see a bad stalk in the weave, I cut it out and start the row again.

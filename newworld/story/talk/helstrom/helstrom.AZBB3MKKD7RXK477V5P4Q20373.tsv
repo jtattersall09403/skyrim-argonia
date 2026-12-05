@@ -1,16 +1,6 @@
-talk.greet-stranger	It is your turn to speak, traveller. We will listen.
+talk.greet-stranger	Out of the way of the load, stranger.
+talk.greet-stranger	My arms are full. Talk as I walk.
 talk.greet-friend	Set your arms down and rest, friend, then talk with us.
-talk.self	I am called Shuxeeta. I carry loads at the landing, and I am one of the Root-Folk.
-talk.self	I have a household, and I am a sibling in it. Hulun-Kesh, Okaw-Neesa, Jeelixus, Xuhal-Teeus and Poles-Upriver belong to it also.
-talk.self	Deetsa-Hul is a porter at the landing too. We are rivals.
-talk.work	The rafts come in to the landing and I unload them. Then I carry the goods to the households.
-talk.work	An assembly of elders and tree-minders runs this city. The naheesh are elders who sit in it. They set how large a share each household receives.
-talk.work	I do not choose any share. I only carry it to them.
-talk.place	You are in Helstrom, in the forest of the Hist. The Hist are trees, and they are sacred to us.
-talk.place	The naheesh, our elders, quarrel about strangers. They quarrel about my landing too. Ooxa-Leet would bar every stranger from it while the tribes are here.
-talk.place	The tribes come for the Root Talk, a great meeting at which the Hist speak to them. Hixee-Ra would let a stranger in ahead of it, if a naheesh vouched for that person, and I carry the cargo either way.
-talk.place	For more about the city, go to Poles-Upriver, who is of my household.
-talk.directions	The stone tower is just south-east of my work place. A stepped ruin stands a short way off, north-north-east.
-talk.directions	If you look for my household, Okaw-Neesa, Jeelixus and Xuhal-Teeus all work just to the east.
-talk.directions	Boats go from the city landing to Stormhold, Truowa and Julo. Ask Poles-Upriver about them, a long walk to the south-east.
-talk.directions	You may also travel under the marsh with the rootworm, a huge worm. Cheeval-Xu is its handler. Go a fair way south-east and ask for that handler at the root landing.
+talk.greet-friend	Another raft is in, but I can stop for you.
+talk.self	I am Shuxeeta. I unload the rafts at the landing and carry the goods to the households.
+talk.self	Poles-Upriver, the raft-master, is of my household.

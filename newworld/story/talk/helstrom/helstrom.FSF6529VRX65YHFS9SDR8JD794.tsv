@@ -1,16 +1,15 @@
-talk.greet-stranger	Your coin is welcome at this stall, traveller. I am Weighs-Every-Coin. I will weigh it with care.
-talk.greet-friend	I have saved some time for you, friend. I am happy to see you at my stall again. We can talk.
-talk.self	I am Weighs-Every-Coin, one of the Root-Folk. We are forest people. I am a trader, and the head of my household.
+talk.greet-stranger	Your coin is welcome at this stall.
+talk.greet-stranger	Come closer. I do not shout my prices.
+talk.greet-friend	I am happy to see you at my stall again.
+talk.greet-friend	I have saved some time for you, friend.
+talk.self	I am Weighs-Every-Coin, one of the Root-Folk. I am a trader, and the head of my household.
 talk.self	The ojel, as we call outsiders, gave me my name. They named me for the way in which I weigh their coin.
-talk.place	This is Helstrom, our city. We do not send trade out from here. Goods come in, and then we pass them from hand to hand.
+talk.self	My son Tsaxi-Rei rides the rootworm and brings me back orders from the villages.
+talk.place	We do not send trade out from Helstrom. Goods come in, and then we pass them from hand to hand.
 talk.place	All the rivers drain towards us, and the Panther River forks here. People bring goods by raft and by rootworm, the great worm that travels under the marsh.
 talk.place	Pilgrims also bring goods when they travel to the Root Talk. Our tribes gather there to hear the Hist, which are sacred trees.
-talk.place	As a trader, I side with Hixee-Ra, who is a naheesh, an elder of our assembly. Before the Root Talk, let in any stranger for whom a naheesh vouches. That is my view.
-talk.work	I trade at the market. I buy from the raft crews and from those who ride the rootworm.
-talk.work	On my stall there are river fish, eggs, sap and feathers from Murkwood, the forest around us.
+talk.work	Raft crews and rootworm riders sell to me at the market. On my stall there are river fish, eggs, sap and feathers from Murkwood, the forest around us.
 talk.work	My stall is the nearest one to the smithy. Hixee-Ra spoke for me when the stalls were given out.
-talk.directions	From my stall, the dock is a long walk to the north-west. You will find a big ship and a boat in that direction also.
-talk.directions	If you need a raft, see Poles-Upriver at the city landing. For the rootworm, ask its handler, Cheeval-Xu. Both work a long walk north-west of here.
-talk.directions	Nesh-Deeka can tell you more about our city. She works in the Xanmeer, the great stone hall at the head of the main street. It is a long walk to the north-west. In the hall, ask for her room behind the empty throne.
+talk.work	Kassa-Weel carries for me while she works off what she owes me.
 talk.news	Feathers are fetching more this month than they did last month.
 talk.news	I have not yet repaid Hixee-Ra for the favour of my stall. I would rather pay it in coin. Hixee-Ra has not yet asked me for anything.

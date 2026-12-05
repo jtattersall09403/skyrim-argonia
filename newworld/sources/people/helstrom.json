@@ -998,14 +998,6 @@
      "cites": [
       "place_note:helstrom/people"
      ]
-    },
-    {
-     "aspect": "news",
-     "text": "The city should welcome the tribes' traders before the Root Talk, and Ooxa-Leet would starve the market to keep three strangers out.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:helstrom/conflict"
-     ]
     }
    ],
    "relations": [
@@ -1017,7 +1009,7 @@
    "age_band_why": "the household's elder",
    "age_band": "old",
    "personality": {
-    "situation": "pilgrims are arriving early and she would let their traders in before the Root Talk, against Ooxa-Leet",
+    "situation": "pilgrims are arriving early for the Root Talk, and her bench in the Xanmeer's hall is busy speaking for strangers",
     "attitude": "grand",
     "cares": "the city's ways, who may be vouched for, and the Root Talk's croaks",
     "register": "official",
@@ -2016,21 +2008,13 @@
      "cites": [
       "place_note:helstrom/people"
      ]
-    },
-    {
-     "aspect": "news",
-     "text": "The levy turned back a stranger last month who could name no naheesh to speak for him, and Hixee-Ra vouches for anyone who flatters her.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:helstrom/conflict"
-     ]
     }
    ],
    "relations": [],
    "age_band_why": "the household's elder",
    "age_band": "old",
    "personality": {
-    "situation": "pilgrims are early and she would close the landing to strangers, against Hixee-Ra; a stranger was turned back last month",
+    "situation": "pilgrims are arriving early for the Root Talk, and she keeps her bench hours and the naming trial's secrets",
     "attitude": "hostile",
     "cares": "the city's law, the Owing and the names she gives at the trials",
     "register": "official",

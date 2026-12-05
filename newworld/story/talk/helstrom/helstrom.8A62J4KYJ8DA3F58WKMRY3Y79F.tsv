@@ -1,13 +1,19 @@
-talk.greet-stranger	Come in out of the damp, traveller. I am Sleeps-Last, and the boatmen's lodge is in my care. Tell us what you need.
-talk.greet-friend	We know you now, friend. Welcome. It is good that you have come back.
-talk.self	I am Sleeps-Last, an innkeeper. Raft crews eat and sleep at my lodge, and so do the few outsiders who come. Each night I am the last one awake there, so the crews gave me this name.
-talk.place	You are in Helstrom, the great city in the heart of the Hist forest. Our people hear the voice of the Hist, the sacred trees of this forest. This city has never fallen to an invader, and its people follow fewer Imperial ways than any others in the province. The formal seat of the state is here, but people mostly ignore it.
-talk.place	Our naheesh, who are tribal elders, sit in a standing assembly with the tree-minders. They decide when they all agree. Now the city quarrels over ojel, which is our word for outsiders. A naheesh called Hixee-Ra would let in any stranger for whom a naheesh vouches before the Root Talk, our great gathering where all the tribes hear the Hist. I stand with her.
-talk.place	Ooxa-Leet, who is also a naheesh, wishes to shut all strangers out at the landing for as long as the tribes are gathered here. The levy, which is the guard our tribes provide, stands with her. If you would know of older days, ask Okaw-Neesa.
-talk.work	I have charge of the boatmen's lodge. I cook for the people who sleep there and I let them beds. If you need food or a place to sleep, ask me.
-talk.work	Poles-Upriver the raft-master and Meshu-Ka the smith are both friends of mine. Poles-Upriver works at the landing and Meshu-Ka at the market.
-talk.directions	Hutan-Ketu is a fair way to the south-west. North-east of us, a fair way off, you will find Dry-Fang Camp. Ixu-Maan is a long walk to the south-south-east, and Tseli-Oon is a long walk to the east.
-talk.directions	To travel by rootworm, go down to the landing among the roots of the city tree, where a handler calls the worm.
-talk.directions	Rafts put out from the city landing. You can go west to Gul-Tej, north to Stormhold or south through the channels to Korydon. Rafts also go down to the crossing at Julo, and to Truowa, the city on the lake.
+talk.greet-stranger	Come in out of the damp, traveller.
+talk.greet-stranger	The lodge is full of raft crews, but there is room.
+talk.greet-stranger	You look as if you have come far. Sit down.
+talk.greet-friend	Welcome back to the lodge.
+talk.greet-friend	There you are. Come and sit by the hearth.
+talk.self	I am Sleeps-Last, an innkeeper. Raft crews eat and sleep at my lodge, and so do the few outsiders who come.
+talk.self	Each night I am the last one awake there, so the crews gave me this name.
+talk.place	Helstrom keeps more of the old ways than any city in the province. The state's seat is lodged here, but people mostly ignore it.
+talk.place	Our naheesh, the tribal elders, sit in an assembly with the tree-minders and decide by agreement. They meet each morning in the hall of the old Xanmeer.
+talk.place	The hall stands open from eight until eight. The elders sit on the stone benches, and the throne is left empty.
+talk.place	At ten each morning and at four each afternoon, anyone with a matter for the elders stands on the speaker's mat before them. Anyone may listen.
+talk.place	The Xeech-Leel's council holds its open sittings on the same benches.
+talk.work	I cook for whoever sleeps at the lodge, and I let them beds. If you need food or a place to sleep, I can give you both.
+talk.work	Poles-Upriver, the raft-master, is an old friend. When the boatmen quarrel, she and I settle it between us.
+talk.work	Meshu-Ka the smith eats at my hearth most evenings. I keep his seat for him.
+talk.directions	Poles-Upriver works by the dock. From the South Gate, go south-east, past Cheeval-Xu's House and then Wujeel's alchemy table.
+talk.directions	Beyond them you pass a hut, and then you come to the dock. The rafts leave from there, if you mean to go by water.
 talk.news	The boatmen who stay with me say the river fork is running high this season. Take care at the water.
-talk.news	If you are a stranger here, sleep at the lodge. The boatmen say that is safer than sleeping in the alleys, and I say the same.
+talk.news	If you are a stranger here, sleep at the lodge. The boatmen say that is safer than sleeping in the alleys.

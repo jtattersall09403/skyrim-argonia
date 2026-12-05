@@ -1,6 +1,6 @@
-talk.greet-stranger	I am Meesha-Rul, and I carry eggs to the market here in Helstrom. If you seek something, ask me, traveller.
-talk.greet-friend	Say what you need, friend; you may always speak with me.
+talk.greet-stranger	Careful of the baskets, stranger.
+talk.greet-stranger	These eggs go to the market. Speak, but walk with me.
+talk.greet-friend	Not one egg broke this morning. A good day to see you.
+talk.greet-friend	Kehluk-Aa will be pleased you stopped by.
 talk.self	I am Meesha-Rul. Kehluk-Aa is my partner. Kehluk-Aa gathers eggs, and I carry them to the market.
-talk.place	Helstrom is our home. My own part in it is small. I live with Kehluk-Aa and the others of our house, and I take eggs to market. For the whole city, ask Ruusa-Wan, who lets rooms behind the stalls.
-talk.work	I lay the eggs in reed baskets, so that none of them break. Then I carry them to the market. If you want to haggle with me, do it once. I never haggle twice over the same dozen.
-talk.directions	Kehluk-Aa works just east of the spot where I work. From that spot the waterfall is just to the south, and the bridge just to the south-south-east.
+talk.self	I never haggle twice over the same dozen.

@@ -1,7 +1,8 @@
-talk.greet-stranger	Tell me your need. I am Neeshal, a tanner here in Helstrom.
-talk.greet-friend	Welcome back. We are pleased to see you. Speak freely, friend.
-talk.self	I am Neeshal. I tan hides on the rack at the market smithy. I also cut leather straps, which my partner uses for fittings.
-talk.place	Our city has no wall. We have never needed one, because no army gets through the marsh. Our trouble is inside. The naheesh, the elders of our assembly, quarrel about outsiders, and I tan hides and stay out of it. Okeem-Zuul knows which of them are real.
-talk.work	I tan hides and cut straps. Vexaa minds the curing frames for me. I sell the bones from my hides to the snare-minders. Fuleeka carves needles from bone, and she has not forgiven me for that.
-talk.directions	From where I work, the stone tower is just to the east. Bexeeh-Tul, the apprentice smith, works just to the east too. For Vexaa or Fuleeka, go a short way east-south-east. Cheeval-Xu, who handles the rootworm that carries travellers, is a fair way to the south-east.
-talk.news	The levy, our tribal guard, bring in hides from their hunts. Those hides are better than any that the traders bring.
+talk.greet-stranger	Stand back from the rack, traveller. The hides are wet.
+talk.greet-stranger	Yes? I have a hide half done.
+talk.greet-friend	This leather came in today. Come and look at it.
+talk.greet-friend	Ah, you. Sit, and I will finish this strap while we talk.
+talk.self	My name is Neeshal, and I work at the rack by the market smithy. Meshu-Ka the smith is my partner, and I cut the straps for his fittings.
+talk.work	Xaleet-Ur cures the hides, and they come to me to be tanned. Vexaa minds the curing frames for me.
+talk.work	I sell the bones from my hides to the snare-minders. Fuleeka carves needles from bone, and she has not forgiven me for that.
+talk.news	The levy, our tribal guard, brings in hides from its hunts. Those hides are better than any that the traders bring.

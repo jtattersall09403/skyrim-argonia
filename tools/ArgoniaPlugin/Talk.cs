@@ -300,7 +300,7 @@ static class Talk
     /// answer, said last); `_<faction>` a pool, said by everyone of that faction (`_guard`, `_household.<id>`) who
     /// has no line of their own, before the shared answer.
     static string FormKeyOf(string stem) => stem == Shared ? "fact:town"
-        : stem.StartsWith('_') ? "fact:" + stem[1..].Replace("household.", "household:") : "actor:" + stem;
+        : stem.StartsWith('_') ? "fact:" + (stem.StartsWith("_household.") ? "household:" + stem["_household.".Length..] : stem[1..]) : "actor:" + stem;
 
     public static List<string> ReadBack(string esp, string talkDir, string placesDir, string quest = PlaceQuest)
     {

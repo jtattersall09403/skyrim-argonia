@@ -1,6 +1,6 @@
-talk.greet-stranger	Come, traveller, speak. I am Leeshaa. Here in Helstrom, I look after my household's stew pot. I am listening.
+talk.greet-stranger	The stew is simmering. Do not knock the pot.
+talk.greet-stranger	Hungry, stranger? The pot is for my household.
 talk.greet-friend	That pleases me, friend, to find you at my hearth again. Stay and talk.
-talk.self	I am Leeshaa, an elder of my household, and Zhasa-Lok is my child. Oomee-Tal, Bakheel-Ne, Chuxee and Imeel-Vah share the house with us. Gathe-Ru, who cooks for the council house, is my friend.
-talk.place	Helstrom is our home. We live here among the Hist, the trees that are sacred to us. The tribes gather here for the Root Talk, our great meeting, to hear the Hist. Our city is divided over letting strangers in. I am only a pot-keeper, so ask Gathe-Ru, who cooks for the council house, what the council says of it.
-talk.work	I tend the stew at our hearth. It must stay at a simmer. I keep adding to the same pot until the stew is a week old. My household eats from it, so I watch it with care.
-talk.directions	Zhasa-Lok gathers lumberries and works just east of our hearth. There is also a bridge a short way south-east of our hearth. For the rootworm, a great creature that carries travellers, see its handler Cheeval-Xu. The root landing, a fair way to the south-east, lies at the foot of the city tree. The raft-master Poles-Upriver is also a fair way to the south-east, at the city landing.
+talk.greet-friend	The pot is a week old and better than ever. Sit.
+talk.self	I am Leeshaa, an elder of my household, and Zhasa-Lok is my child.
+talk.self	I keep the stew pot simmering at our hearth, and I add to it until it is a week old.

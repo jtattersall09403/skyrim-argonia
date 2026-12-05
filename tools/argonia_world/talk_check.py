@@ -292,7 +292,7 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
         lines = [l.split("\t", 1) for l in f.read_text().splitlines() if l.strip()]
         p = people.get(pid)
         if pid.startswith("_"):  # the shared answer (_place: the town faction) or a pool (_<faction>): no greetings
-            fact = "fact:town" if pid == "_place" else "fact:" + pid[1:].replace("household.", "household:")
+            fact = "fact:town" if pid == "_place" else "fact:" + pid[1:].replace("household.", "household:", 1)
             why += ["a greeting (greetings are a person's own)" for t, *_ in lines if t.startswith("talk.greet-")]
             if refs and fact not in refs:
                 why.append(f"no faction {fact} in formids.json")

@@ -1,12 +1,9 @@
-talk.greet-stranger	Traveller, I am Gathe-Ru, cook to the council house. I will hear what you seek.
+talk.greet-stranger	I have a stew to see to. What is it?
+talk.greet-stranger	I do not know you. Say what you want.
 talk.greet-friend	Friend, you find me fretting over money. It is good to think of something else.
+talk.greet-friend	The stew can wait a little. Talk to me.
 talk.self	My name is Gathe-Ru. I was born in Pusbottom, an old and poor quarter of Lilmoth.
 talk.self	Now I cook here in Helstrom, and I sleep in a room of the council house.
-talk.place	This is Helstrom, a city in the heart of the great forest. I was not born here.
-talk.place	People here quarrel hard over strangers. I cannot tell you all about the city; Leeshaa, who sells me roots and hears the street, is the one to ask.
 talk.work	I cook for the council house. A good stew needs good roots.
 talk.work	I buy my stew-roots from Leeshaa. We are close, and I trust nobody else to choose them.
-talk.directions	Hutan-Ketu is a fair walk south-west, and Dry-Fang Camp a fair walk north-east.
-talk.directions	Ixu-Maan is a long walk south-south-east, and Tseli-Oon a long walk east.
-talk.directions	The rootworm burrows through the ground and carries travellers. You can take it north to Jal-Veesa or south to Korydon. Ask beneath the city tree, at the root landing.
-talk.directions	If you would go by water, ask the raft-masters of the river, found down at the city landing. Boats from there go north to Stormhold.
+talk.work	I owe a moneylender in Lilmoth more than a cook can ever pay. So I keep my head down and cook.

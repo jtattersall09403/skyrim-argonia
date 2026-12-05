@@ -1,8 +1,14 @@
-talk.greet-stranger	This root landing is in my care. Cheeval-Xu is my name. If you mean to travel, tell me where.
-talk.greet-friend	We are glad of your return. Welcome, friend. Speak freely.
-talk.self	I am Cheeval-Xu. I handle the rootworm at the landing under the city tree. I am also head of my house. Taxeel-Wan, Ohanga-Tsei, Tsiraxi and Kassa-Weel are of that house.
-talk.place	You are in Helstrom, our great city in the heart of the Hist forest. The Hist are the sacred trees of our people. Never has an invader taken this city. Every naheesh in the interior travels here for the Root Talk, where the Hist speak to the tribes. Hixee-Ra, a naheesh, can tell you more of Helstrom.
-talk.place	If a stranger is stranded on the way here, an Agaceph raftsman pulls them out. The tally-keeper in the back room of the Xanmeer sees some visitors who come only by word of mouth.
-talk.work	I call the rootworm and take the fares. Riders climb down at the root landing to board. Each worm has its own temper and its own route. We must know both. From here you can ride east to Aroxhu or west to Gideon. You can also ride north to Jal-Veesa or south to Korydon.
-talk.directions	From the root landing, Deetsa-Hul the porter works just to the north-west. Taxeel-Wan and Tsiraxi of my house are fishers. Both work a short way west. Okeem-Zuul keeps watch at the council house by night. He works a short way to the east-north-east.
-talk.directions	For a raft, head to the city landing, a short way south-east. There, ask after Poles-Upriver, who is raft-master. The trader Weighs-Every-Coin is much farther, a long walk to the south-east.
+talk.greet-stranger	The roots are slippery here. Watch your feet.
+talk.greet-stranger	If you mean to travel, tell me where.
+talk.greet-friend	We are glad of your return. Welcome, friend.
+talk.greet-friend	Back again? Come down and talk, then.
+talk.self	I am Cheeval-Xu. I handle the rootworm at the landing under the city tree.
+talk.self	Taxeel-Wan, Ohanga-Tsei, Tsiraxi and Kassa-Weel are of my house, and I am its head.
+talk.place	Every naheesh in the interior travels to Helstrom for the Root Talk.
+talk.place	When a stranger is stranded on the way here, an Agaceph raftsman pulls them out.
+talk.place	The tally-keeper in the back room of the Xanmeer sees some visitors who come only by word of mouth. Nobody will say what they talk about.
+talk.work	I call the rootworm and take the fares. Riders climb down at the root landing to board.
+talk.work	Each worm has its own temper and its own route, and I must know both.
+talk.work	The worms run east to Aroxhu and west to Gideon. They also run north to Jal-Veesa and south to Korydon.
+talk.directions	If you would rather go by water, Poles-Upriver is the raft-master. From the South Gate, walk south-east past my house and Wujeel's alchemy table.
+talk.directions	Keep on past the hut beyond them to the dock, where she works.

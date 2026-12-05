@@ -1,13 +1,6 @@
-talk.greet-stranger	Be well, traveller. My name is Aleesh-Ta, and I boil tree sap.
-talk.greet-friend	You are welcome, friend. It is good that you have come to us again.
-talk.self	I am Aleesh-Ta, an Argonian of the Root-Folk, the people of this forest.
-talk.self	Jaxuul-Em is my partner and gathers sap. Soorka, Veexa-Oon, Yeelu and Tsoonu-Ba are of our household too.
-talk.work	I boil raw sap in clay pots until it is thick enough to sell.
-talk.work	While my pots are on the fire, I do not step away. I watch the fire the whole time.
-talk.place	You are in Helstrom, a great city of our people. Armies cannot get through the marsh to reach us, so we need no wall.
-talk.place	The naheesh, who are our elders, quarrel about strangers. I keep to my pots and leave the quarrel to them.
-talk.place	The Root Talk is a great gathering. There our sacred trees, who are called the Hist, talk with all the tribes.
-talk.place	Wujeel, who buys our sap, can tell you about our faith.
-talk.directions	Jaxuul-Em, my partner, works just to the east. Yeelu, the potter of our sap jars, is there too.
-talk.directions	There is a waterfall just to the east. The stone tower is just to the north-east.
-talk.directions	You will find the bridge just to the north-west.
+talk.greet-stranger	I cannot step away from the pots, stranger.
+talk.greet-stranger	Mind the fire. Sap burns if it is left.
+talk.greet-friend	Stand by the pots with me. I cannot leave them.
+talk.greet-friend	Jaxuul-Em is up the trees. Talk with me instead.
+talk.self	I am Aleesh-Ta. I boil raw sap in clay pots until it is thick enough to sell.
+talk.self	Jaxuul-Em is my partner, and gathers the sap that I boil.

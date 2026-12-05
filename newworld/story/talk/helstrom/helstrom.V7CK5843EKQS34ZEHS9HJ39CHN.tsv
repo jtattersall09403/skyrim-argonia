@@ -1,13 +1,11 @@
-talk.greet-stranger	If you are sick or hurt, stranger, tell me. I am Taleeka-Ma, and I heal people.
-talk.greet-friend	Your voice was missed, friend. Tell me how you are.
+talk.greet-stranger	Tell me if you are sick or hurt, stranger.
+talk.greet-stranger	You have come a long way, I think. Rest a moment.
+talk.greet-friend	You were missed, friend. Tell me how you are.
+talk.greet-friend	I am glad to see you on your feet.
 talk.self	I am Taleeka-Ma. I am a tree-minder in the city grove. We tree-minders care for the Hist, the trees that are sacred to us.
-talk.self	I am the head of my household. Zeexa-Num, Heetaxi, Meeja-Tsoi, Xilsa-Jee and Jeenaxi share it with me.
-talk.self	For years Ekaneesh the grave-singer and I have met at the same beds. I come early, to heal. Ekaneesh comes late, to sing over the dead. We have become close.
-talk.work	I heal sick people at the tree-minders' hall. Xilsa-Jee works for me and is learning to be a tree-minder.
-talk.work	I sell books of spells, some of healing and some of changing, and if you ask me I will teach you to heal.
-talk.place	You are in Helstrom, the great city of the Root-Folk. The Hist forest is all round us. No wall was ever needed here, for the marsh stops every army.
-talk.place	Two naheesh, elders of our assembly, disagree about strangers. Hixee-Ra would admit those a naheesh will vouch for before the Root Talk, the gathering where the Hist speak with all the tribes, and Ooxa-Leet would keep every stranger off the landing until the last tribe has gone home.
-talk.place	I have told you only a little. Ekaneesh, who sings over the dead, hears the secrets that the members of every household keep to themselves.
-talk.directions	Cheeval-Xu handles the rootworm from the root landing beside the city tree. Go there to ride it.
-talk.directions	Raft-masters wait at the city landing.
+talk.self	My sister Meeja-Tsoi guides the pilgrims. We share a house with Xilsa-Jee, Jeenaxi and Heetaxi.
+talk.self	For years Ekaneesh the grave-singer and I have met at the same beds. I come early, to heal, and she comes late, to sing. We have become close.
+talk.work	I heal sick people at the Tree-Minders' Hall. Xilsa-Jee works with me and is learning the tree-minder's work.
+talk.work	Some of the pilgrims come in ill from the journey, and I tend them in the hall.
+talk.work	I have books of spells for sale, some of healing and some of changing. I will teach healing to anyone who asks.
 talk.news	The pilgrims are early this year. Some have already reached the city for the Root Talk.

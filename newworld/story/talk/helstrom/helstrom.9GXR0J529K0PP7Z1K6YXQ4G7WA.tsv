@@ -1,7 +1,11 @@
-talk.greet-stranger	I do not know you, traveller. I am Deetsa-Hul, a porter. Say what you need from me.
-talk.greet-friend	My friend is here again. You are welcome. Please, speak.
-talk.self	I am Deetsa-Hul, one of the Root-Folk. We are the people of this great forest. I share a home with Paxu-Lei the scale-groomer, Oleeka-Tsun the carver and others.
-talk.place	This is Helstrom, our city. We are quarrelling about outsiders, and the assembly's naheesh, Hixee-Ra and Ooxa-Leet, pull in opposite ways. I only carry cargo. Ask Poles-Upriver about the river, which brings us most of what we have.
-talk.work	I am a porter at the landing. I haul cargo from the rafts to the market stalls. Shuxeeta does the same work. We race each other for every raft that ties up. In the pilgrim season I work from first light until after dark.
-talk.directions	Oleeka-Tsun, who carves depth-sticks, works just east of where I work. Cheeval-Xu handles the rootworm, a vast worm that takes travellers deep under the ground. The root landing is just to the south-east. Poles-Upriver is the raft-master; a short way south-east, at the city landing, you will find that one. The trader Weighs-Every-Coin lives a long walk to the south-east.
-talk.news	Some raftsmen give a tip when I carry for them. Others give nothing. And Shuxeeta, who is also a porter, steals my loads at the landing. It makes me angry.
+talk.greet-stranger	Quickly. There is a raft coming in.
+talk.greet-stranger	Yes? Say it while I rest my back.
+talk.greet-friend	You again. I am glad of a rest.
+talk.greet-friend	Let me put this down. Now, what is it?
+talk.self	I am Deetsa-Hul, one of the Root-Folk. I share a home with Paxu-Lei the scale-groomer, Oleeka-Tsun the carver and others.
+talk.work	Cargo comes off the rafts at the landing, and I haul it up to the market stalls. Shuxeeta does the same work.
+talk.work	We race each other for every raft that ties up. In the pilgrim season I work from first light until after dark.
+talk.directions	Weighs-Every-Coin buys most of what I carry. From the South Gate, take the way north-west.
+talk.directions	You pass the Pilgrims' Rest and then the Offering House. Beyond the hut past them is the Market Cave, and she trades inside.
+talk.news	Some raftsmen give a tip when I carry for them. Others give nothing.
+talk.news	And Shuxeeta steals my loads at the landing. I am sick of it.

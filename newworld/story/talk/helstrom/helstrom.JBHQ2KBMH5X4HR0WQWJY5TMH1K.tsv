@@ -1,12 +1,5 @@
-talk.greet-stranger	You have a question, traveller. Ask it. I am Heeshu, and I gather sap.
-talk.greet-friend	We are pleased to see you, friend. It is good that you came back.
-talk.self	I am Heeshu, one of the Root-Folk of Helstrom. We are the people of the Hist forest. The Hist are our sacred trees.
-talk.self	I have a partner. I share a household with Lieshu, Wujeel, Sakka-Zuul, Ajum-Teel and Ruxa-Neel.
-talk.place	This is Helstrom, our great city on the river fork. No invader has ever taken it. Because of the marsh, we have never needed a wall.
-talk.place	Go carefully. People here are quarrelling over outsiders. The levy, who are our guard, side with those who would shut them out.
-talk.place	If you want to hear of our faith, go to Wujeel, who is of my household.
-talk.work	I gather sap. The tree-minders, who look after the Hist, release some of it for sale. That is the sap I collect.
-talk.work	I put it into gourds and close them tightly. Then I carry them home.
-talk.directions	Jaxuul-Em gathers sap too, and Aleesh-Ta boils it. They both work a short way south-east of the place where I work.
-talk.directions	Cheeval-Xu calls the rootworm, which is a huge beast that bears travellers. The handler stands at the root landing below the great tree, a fair way to the south-south-east.
-talk.directions	For a raft, ask Poles-Upriver, the raft-master. The raft-master is a fair way off to the south-east, at the city landing.
+talk.greet-stranger	These gourds are sealed. Do not knock them.
+talk.greet-stranger	Back from the grove with sap. What is it?
+talk.greet-friend	Good that you came back. Sit while I seal these.
+talk.greet-friend	The tree-minders let a little more sap go today.
+talk.self	I am Heeshu. I gather sap, and Wujeel is of my household.
