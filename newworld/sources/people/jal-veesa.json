@@ -207,7 +207,23 @@
    ],
    "cast": "npc.mn.jal-veesa-minder",
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "Jal-Veesa's tree-minder, who keeps the sick Hist, turns the town's eggs in its cooling sap pool each morning and calls the rootworm for travellers bound for Helstrom",
+    "attitude": "tired and short with idle questions; open and exact with anyone who helps the tree, and grateful to them",
+    "ties": [
+     {
+      "to": "Vosh-Leera",
+      "how": "trusts her to speak for the tree to outsiders; does not know whom else she answers to"
+     },
+     {
+      "to": "Sells-Dry-Fish",
+      "how": "her partner, who sells the dried catch at the market; she sees him at meals"
+     }
+    ],
+    "cares": "the tree living and the eggs hatching; knowing why the tree is sick",
+    "register": "plain and exact, a minder's words for the tree said carefully; few words for herself"
+   }
   },
   {
    "id": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
