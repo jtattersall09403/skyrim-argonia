@@ -39,6 +39,7 @@ caps read as moss, not water, in bench 5 stills 1187-1195. Bench limit: no navme
   and south rock's lowest rim under ground or water all round (measured by triangles); overlaps accepted.
 - Tools: consistency counts quest people; navmesh seam check needs both ends to meet; start check lists Scenes.
 - Boat: the one boat (LOOK007PLACE, ALPABoat02) lies flat on the water; no upright boat here.
+- Dress: Mazh-Teel (the Guard) carries a Naga Chimalli (hide shield) with his one-handed macana, so the two guards no longer wear one set (deploy faces check same_dress, 2026-12-05).
 **Stand list for the post-deploy stills** (item | spot | facing):
 - 28 cage | -45150,127636 | W; -45518,127250 | N; -45850,127950 | SE
 - 29 north rock | -45900,129100 (water) | E; -44300,129100 (camp) | W
