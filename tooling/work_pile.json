@@ -1,0 +1,257 @@
+{
+ "_about": "The work pile's categories and the items the logs do not list. Read by tooling/projection.py. A new category is a new row of categories and a category value on items; no code changes. Done-ness: every item is done when docs/work-status.jsonl holds a done row for its id (tooling/work_status.py); an item's 'done' names an extra signal read from data the lanes already write. 'like' names the measured work its hours come from (a job kind of the job records); an item without one is counted as not yet estimated.",
+ "categories": [
+  {
+   "id": "place",
+   "label": "Place work"
+  },
+  {
+   "id": "quest",
+   "label": "Quest work"
+  },
+  {
+   "id": "dialogue",
+   "label": "Dialogue"
+  },
+  {
+   "id": "tools",
+   "label": "Tools and process"
+  },
+  {
+   "id": "chain",
+   "label": "End-of-work chain"
+  }
+ ],
+ "faults": "place",
+ "tail": "chain",
+ "owner_items": {
+  "default": "tools",
+  "place": [
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   56,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64
+  ],
+  "broken_down": {
+   "65": "dialogue",
+   "66": "quest",
+   "67": "quest",
+   "68": "quest"
+  }
+ },
+ "groups": [
+  {
+   "category": "quest",
+   "each": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05"
+   ],
+   "steps": [
+    {
+     "id": "quest:{x}:fit",
+     "what": "{x}: the record fitted to the built places"
+    },
+    {
+     "id": "quest:{x}:dialogue",
+     "what": "{x}: dialogue written by the dialogue skills"
+    },
+    {
+     "id": "quest:{x}:intents",
+     "what": "{x}: lines checked against their intents"
+    },
+    {
+     "id": "quest:{x}:built",
+     "what": "{x}: built into the plugin"
+    },
+    {
+     "id": "quest:{x}:deployed",
+     "what": "{x}: deployed to the play machine",
+     "like": "deploy"
+    },
+    {
+     "id": "quest:{x}:walked",
+     "what": "{x}: walked in the game by an agent, by hand"
+    },
+    {
+     "id": "quest:{x}:confirmed",
+     "what": "{x}: confirmed by the owner"
+    }
+   ]
+  },
+  {
+   "category": "quest",
+   "each": [
+    "MN01"
+   ],
+   "steps": [
+    {
+     "id": "quest:plumbing",
+     "what": "The first new-world quest build's plumbing (MN01's lane)"
+    }
+   ]
+  },
+  {
+   "category": "quest",
+   "each": [
+    "pg01",
+    "pg02",
+    "pg05",
+    "pg06",
+    "pg08",
+    "pg11",
+    "pg13",
+    "pg18"
+   ],
+   "steps": [
+    {
+     "id": "station:{x}",
+     "what": "Block proof, station {x} (used by MN01 to MN05)",
+     "done": {
+      "station": "{x}"
+     }
+    }
+   ]
+  },
+  {
+   "category": "quest",
+   "each": [
+    "pg03",
+    "pg15",
+    "pg20",
+    "pg04",
+    "pg32",
+    "pg33",
+    "pg26",
+    "pg37",
+    "pg38"
+   ],
+   "steps": [
+    {
+     "id": "station:{x}",
+     "what": "Block proof, station {x} (second wave)",
+     "done": {
+      "station": "{x}"
+     }
+    }
+   ]
+  },
+  {
+   "category": "quest",
+   "each": [
+    "pg07",
+    "pg09",
+    "pg10",
+    "pg12",
+    "pg14",
+    "pg16",
+    "pg17",
+    "pg19",
+    "pg21",
+    "pg22",
+    "pg23",
+    "pg24",
+    "pg25",
+    "pg27",
+    "pg28",
+    "pg29",
+    "pg30",
+    "pg31"
+   ],
+   "steps": [
+    {
+     "id": "station:{x}",
+     "what": "Block proof, station {x} (the remaining stations)",
+     "done": {
+      "station": "{x}"
+     }
+    }
+   ]
+  },
+  {
+   "category": "dialogue",
+   "each": [
+    "helstrom",
+    "jal-veesa",
+    "outpost-m11-m63",
+    "outpost-m13-m65",
+    "outpost-m6-m66",
+    "tribal-camp-m2-m68"
+   ],
+   "steps": [
+    {
+     "id": "talk:{x}:sheets",
+     "what": "{label}: its people's dialogue sheets written",
+     "done": {
+      "files": "newworld/story/talk/{x}"
+     }
+    },
+    {
+     "id": "talk:{x}:rewrite",
+     "what": "{label}: its people's dialogue rewritten"
+    },
+    {
+     "id": "talk:{x}:built",
+     "what": "{label}: its people's dialogue built into the plugin"
+    },
+    {
+     "id": "talk:{x}:seen",
+     "what": "{label}: its people's dialogue seen in the game"
+    }
+   ],
+   "labels": {
+    "helstrom": "Helstrom (105 people)",
+    "jal-veesa": "Jal-Veesa (13 people)",
+    "outpost-m11-m63": "Outpost M11 M63 (3 people)",
+    "outpost-m13-m65": "Outpost M13 M65 (4 people)",
+    "outpost-m6-m66": "Outpost M6 M66 (3 people)",
+    "tribal-camp-m2-m68": "Tribal camp M2 M68 (4 people)"
+   }
+  }
+ ]
+}

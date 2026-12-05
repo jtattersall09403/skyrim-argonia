@@ -177,3 +177,14 @@ changes no skill. Every skill stays a clean recipe: the rule is stated, never th
 - A lane keeps its scratch in a folder of its own (under the worktree's `out/`) and deletes only that folder, since
   lanes share the session's scratch space.
 - Long jobs (a seed, a set of paper runs) run under `tooling/job_guard.sh`.
+
+## Recording progress
+
+Each step of a main quest, as it finishes, is marked done in the work pile the time-left dashboard reads:
+`python3 tooling/work_status.py done <item> --evidence "<commit, job or walk sheet>"`, committed with the step's own
+change. The items are `quest:<MN0N>:<step>`, the steps in order `fit` (the record fitted to the built places),
+`dialogue` (written by dialogue-write), `intents` (lines checked against their intents), `built` (quest-build's
+read-back at zero), `deployed`, `walked` (an agent's hand walk in the deployed game, judged by eye with captures on a
+walk sheet) and `confirmed` (the owner's word on his issue); and `quest:plumbing` for the first new-world quest
+build. A station of the block proof is done when `proven --hand` records it. A step found broken again is marked
+`open` the same way. `python3 tooling/work_status.py list quest` shows where each stands.

@@ -139,3 +139,17 @@ on the main tree levelling; with `--out` a folder the session may attach files f
 `index.html` and the places' stills under `stills/`; publish every file of that folder to the dashboard artifact
 (slug in `SLUG`, mode replace; the command prints the call)
 and commit `docs/projection-history.jsonl`. `--dry-run` prints the estimate and writes nothing.
+
+## Categories and the work pile
+
+Every piece of work carries one category, set in data: `tooling/work_pile.json` names the categories (the filter's
+buttons, in order), the category of the fault rows and of the final steps, each owner item's category, and the work
+the ledgers do not list (each main quest's steps, the block proof's stations, each place's people's dialogue) as
+groups expanded item by item. A new category is a new row there. An owner item the pile breaks down is counted by
+its breakdown, not again on its own. A pile item is done when `docs/work-status.jsonl` holds a done row for it
+(`tooling/work_status.py`, written by the quest and talk skills as each step finishes), when its station is recorded
+in `proven.json`, or when its named path is first committed. Its hours come from the median measured run of its
+`like` job kind; with none it is "not yet estimated", shown and counted apart with no hours. The curve and each
+history row keep totals by category (`by`, `by_cat`); rows made before them count only under "all". The page's
+filter (`#cat=<id>`) redraws the burn-up, the tiles and the tables for one category, its finish stretched by the
+same slip as the whole.

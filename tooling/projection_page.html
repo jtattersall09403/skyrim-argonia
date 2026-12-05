@@ -43,6 +43,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 .shots h4{margin:0 0 8px;font-size:14px;font-weight:700}.shots h4 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
 .shot{margin:0 0 14px}.shot button{all:unset;cursor:zoom-in;display:block;width:100%}.shot img{display:block;width:100%;height:auto;background:var(--soft)}
 .shot figcaption{font-size:13px;color:var(--mute);margin-top:5px}.air{margin:0 0 6px;max-width:640px}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.filt button{font:inherit;font-size:14px;font-weight:700;padding:6px 12px;min-height:36px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .none{color:var(--mute);font-size:14px;margin:0}
 #box{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:14px}#box[hidden]{display:none}
 #box figure{margin:0;max-width:min(1280px,100%);display:flex;flex-direction:column;gap:8px}#box img{width:100%;height:auto;max-height:calc(100vh - 130px);object-fit:contain}
@@ -57,6 +58,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
  <div class="tile red"><div class="k">Left</div><b id="left"></b><p id="leftp"></p></div>
  <div class="tile"><div class="k">Finish</div><b id="fin"></b><p id="finp"></p></div>
 </div>
+<div class="filt" id="filt" role="group" aria-label="Which work to show"></div>
 <div class="conf"><strong id="verdict"></strong><strong>How sure</strong><div class="meter" id="meter"><span>low</span><span>medium</span><span>high</span></div><p id="why"></p></div>
 </header>
 <section class="band">
@@ -64,6 +66,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <p class="lede">Work keeps being found while it is finished; the finish is where the two lines meet, and the bars there show the range.</p>
 <div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
 <div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done plus fixed and waiting to be seen</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
+<p class="lede" id="catnote"></p>
 <p class="small" id="churn"></p>
 <ul class="ev" id="ev"></ul>
 </section>
@@ -77,6 +80,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <section class="band">
 <h2>What the time left is made of</h2>
 <table><thead><tr><th>Work</th><th style="text-align:right">Hours</th><th class="b" style="width:45%"></th></tr></thead><tbody id="tb"></tbody></table>
+<div id="pile"></div>
 <details><summary>How these numbers are made</summary><p id="how"></p><p id="places"></p></details>
 </section>
 <section class="band" id="film" hidden>
@@ -93,7 +97,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <script>
 {
 const D=/*DATA*/null;
-const $=id=>document.getElementById(id),T=s=>new Date(s).getTime(),H=3600e3,now=T(D.now),start=T(D.start),cal=D.calibrated,bu=D.bottom_up;
+const $=id=>document.getElementById(id),T=s=>new Date(s).getTime(),H=3600e3,now=T(D.now),start=T(D.start),bu=D.bottom_up;
 const p2=n=>String(n).padStart(2,'0');
 const fmtD=(t,min)=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+', '+p2(d.getUTCHours())+':'+(min?p2(d.getUTCMinutes()):'00')+' UTC'};
 const fmtS=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
@@ -101,9 +105,15 @@ const fmtW=t=>new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numer
 async function saveFilm(b){const say=t=>{b.nextElementSibling.textContent=t};const d=window.claude&&await claude.use("downloads").catch(()=>null);if(!d){b.hidden=true;say("Open this page in claude.ai to download the film.");return}b.disabled=true;say("Fetching the film...");try{const r=await fetch(b.dataset.film);if(!r.ok)throw{message:`the film could not be fetched (${r.status})`};const data=await r.blob();say("");await d.save({filename:b.dataset.name,data})}catch(e){const c=e&&e.code;say(c==="declined"?"Download cancelled.":c==="rate_limited"?"Another download is waiting: try again in a moment.":c==="host_unavailable"?"This app cannot save files: open the page in a browser or on a computer.":`The download did not work: ${(e&&e.message)||c||e}`)}finally{b.disabled=false}}
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-film]");if(b)saveFilm(b)});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const sum=Math.max(bu.parts['place loop'],bu.parts.items)+bu.parts.tail, last=D.curve[D.curve.length-1];
+const CATS=D.categories||[],BY=bu.by_cat||{},sumAll=Math.max(bu.parts['place loop'],bu.parts.items+(bu.parts.pile||0))+bu.parts.tail;
+let cat='all',CV=D.curve,sum=sumAll,last=D.curve[D.curve.length-1],cal=D.calibrated;
+const Z={scope:0,done:0,fixed:0};
+function setCat(c){cat=CATS.some(k=>k.id===c)?c:'all';
+ if(cat==='all'){CV=D.curve;sum=sumAll;cal=D.calibrated}
+ else{CV=D.curve.map(k=>({t:k.t,...((k.by||{})[cat]||Z)}));sum=(BY[cat]||{}).hours||0;const sc=v=>v==null?null:v*sum/sumAll;cal={...D.calibrated,p5:sc(D.calibrated.p5),p25:sc(D.calibrated.p25),p50:sc(D.calibrated.p50),p75:sc(D.calibrated.p75),p95:sc(D.calibrated.p95)}}
+ last=CV[CV.length-1]}
 const obsLine=o=>{const d=o.change_h,h=o.hours.toFixed(1),mv=d>0.5?`has risen ${Math.abs(d).toFixed(0)} h`:d<-0.5?`has fallen ${Math.abs(d).toFixed(0)} h`:'has not moved';return `The estimate ${mv} in ${h} h; on track it would have fallen ${h} h.`};
-const nf=cal.p50==null,f50=now+cal.p50*H,f25=now+cal.p25*H,f75=now+cal.p75*H,f5=now+cal.p5*H,f95=cal.p95==null?null:now+cal.p95*H;
+let nf,f50,f25,f75,f5,f95;function tiles(){nf=cal.p50==null||sum<=0;f50=now+cal.p50*H,f25=now+cal.p25*H,f75=now+cal.p75*H,f5=now+cal.p5*H,f95=cal.p95==null?null:now+cal.p95*H;
 $('asof').textContent='Measured from the logs at '+fmtD(now,1)+'. Hours are clock hours.';
 $('spent').innerHTML=Math.round(D.spent_h)+'<small> h</small>';$('spentp').textContent='since '+fmtD(start,1);
 if(nf){$('left').innerHTML='no finish';$('leftp').textContent=Math.round(sum)+' h of known work in the logs, but at the rate so far work is being found faster than it is done';
@@ -111,14 +121,14 @@ $('fin').textContent='none yet';$('finp').textContent='a finish date appears onc
 else{$('left').innerHTML='about '+Math.round(cal.p50)+'<small> h</small>';$('leftp').textContent=Math.round(sum)+' h of known work, plus the new work walks keep finding; likely '+Math.round(cal.p25)+' to '+Math.round(cal.p75)+' h';
 $('fin').textContent=fmtW(f50);$('finp').textContent='about '+p2(new Date(f50).getUTCHours())+':00 UTC; likely '+fmtS(f25)+' to '+fmtS(f75)}
 $('verdict').textContent=nf?'No finish at this rate.':cal.burn>=0.9?'On track.':cal.burn>0.05?'Slipping.':'Stuck.';[...$('meter').children].forEach(s=>s.classList.toggle('on',!nf&&s.textContent===cal.confidence));if(nf){$('meter').style.display='none';$('meter').previousElementSibling.style.display='none'}
-$('why').textContent=nf?D.confidence+(D.observed?' '+obsLine(D.observed):''):`The work left adds up to ${Math.round(sum)} h in the logs, but past estimates fell only ${cal.burn.toFixed(2)} h per hour passed, not 1, as new faults turned up; so it is stretched to ${Math.round(cal.p50)} h. Medium means 0.4 to 0.75.`;
+$('why').textContent=nf&&cat!=='all'&&sum<=0?'No measured hours are left in this category'+((BY[cat]||{}).unestimated?'; its open items are not yet estimated (see below).':'.'):nf?D.confidence+(D.observed?' '+obsLine(D.observed):''):`The work left adds up to ${Math.round(sum)} h in the logs, but past estimates fell only ${cal.burn.toFixed(2)} h per hour passed, not 1, as new faults turned up; so it is stretched to ${Math.round(cal.p50)} h. Medium means 0.4 to 0.75.`;}
 function tipper(fig){const tp=fig.querySelector('.tip');return{show(x,y,h){tp.innerHTML=h;tp.style.display='block';tp.style.left=Math.max(0,Math.min(fig.clientWidth-tp.offsetWidth,x+12))+'px';tp.style.top=Math.max(0,y-44)+'px'},hide(){tp.style.display='none'}}}
 function chart1(){
  const fig=$('f1'),s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:40,r:W<520?12:120,t:18,b:58},tp=tipper(fig);
  const Tm=cal.p50,left0=last.scope-last.done,dr=left0/sum,gr=nf?0:dr-left0/Tm,M=nf?last.scope:last.done+dr*Tm,fFlat=now+sum*H;
  const xmax=Math.max(nf?fFlat+12*H:f75+12*H,now+(now-start)*0.5),ymax=Math.ceil(M*1.12/20)*20;
  const x=t=>m.l+(Math.min(t,xmax)-start)/(xmax-start)*(W-m.l-m.r),y=v=>Hh-m.b-v/ymax*(Hh-m.t-m.b),base=Hh-m.b;
- const path=f=>D.curve.map((c,i)=>(i?'L':'M')+x(T(c.t)).toFixed(1)+','+y(f(c)).toFixed(1)).join('');
+ const path=f=>CV.map((c,i)=>(i?'L':'M')+x(T(c.t)).toFixed(1)+','+y(f(c)).toFixed(1)).join('');
  let g='';
  for(let v=0;v<=ymax;v+=ymax/4)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
  const day=24*H,step=(xmax-start)/day>W/(W<520?110:80)?2*day:day;for(let t=Math.ceil(start/day)*day;t<=xmax;t+=step)g+=`<text x="${x(t)}" y="${base+16}" text-anchor="middle">${fmtS(t)}</text>`;
@@ -147,12 +157,13 @@ function chart1(){
  {const c=D.churn;$('churn').textContent=c?`Cures seen holding ${c.seen}, reopened ${c.reopened}, new faults made by cures ${c.regression} (${c.proven_rounds?'walks whose build is proven':'no walk of a proven build yet'}).`:''}
  g+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${base-m.t}" fill="transparent" id="h1"/>`;s.innerHTML=g;
  const h=s.querySelector('#h1');h.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,t=start+(px-m.l)/(W-m.l-m.r)*(xmax-start);
-  if(t>now)return tp.show(px,ev.clientY-r.top,fmtD(t)+'<br>projection');let c=D.curve[0];for(const k of D.curve)if(T(k.t)<=t)c=k;
+  if(t>now)return tp.show(px,ev.clientY-r.top,fmtD(t)+'<br>projection');let c=CV[0];for(const k of CV)if(T(k.t)<=t)c=k;
   tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t))}<br>known ${c.scope}, done ${c.done}, fixed and waiting ${c.fixed}`)};h.onpointerleave=tp.hide;
 }
 function chart2(){
  const fig=$('f2'),s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:44,r:W<520?12:40,t:18,b:30},tp=tipper(fig);
- const E=D.estimates.map(e=>({...e,t:T(e.at)})),ok=E.filter(e=>e.kind!=='guess'),a=ok[0];
+ const E=(cat==='all'?D.estimates:D.estimates.filter(e=>e.by&&e.by[cat]!=null).map(e=>({...e,central:e.by[cat],low:e.by[cat],high:e.by[cat]}))).map(e=>({...e,t:T(e.at)})),ok=E.filter(e=>e.kind!=='guess'),a=ok[0];
+ if(ok.length<2){s.innerHTML=`<text x="${m.l}" y="40" style="fill:var(--ink)">Estimates for this category are kept from ${fmtD(now,1)} on; the chart fills in as they are made.</text>`;return}
  const x0=a.t-2*H,x1=now+2*H,ymax=Math.ceil(Math.max(...E.map(e=>Math.min(e.high,e.central*1.6)))/10)*10;
  const x=t=>m.l+(t-x0)/(x1-x0)*(W-m.l-m.r),y=v=>Hh-m.b-Math.max(0,Math.min(v,ymax))/ymax*(Hh-m.t-m.b);
  const track=t=>a.central-(t-a.t)/H;
@@ -168,7 +179,7 @@ function chart2(){
  for(const e of E){g+=`<line x1="${x(e.t)}" x2="${x(e.t)}" y1="${y(e.low)}" y2="${y(e.high)}" stroke="var(--ink)" stroke-width="1.5" opacity=".35"/>`;
   g+=e.kind==='guess'?`<path d="M${x(e.t)-5},${y(e.central)-5}l10,10m0,-10l-10,10" stroke="var(--ink)" stroke-width="2"/>`:`<circle cx="${x(e.t)}" cy="${y(e.central)}" r="5" fill="${e.kind==='backcast'?'var(--bg)':'var(--ink)'}" stroke="var(--ink)" stroke-width="2"/>`}
  // each estimate's rise or fall from the one before, split: new work found (grey) and the same work costing more (red)
- const SP=(D.split||{}).steps||[];for(const st of SP){const t=T(st.at),bw=W<520?3:5;
+ const SP=cat==='all'?((D.split||{}).steps||[]):[];for(const st of SP){const t=T(st.at),bw=W<520?3:5;
   if(st.scope_h>0)g+=`<rect x="${x(t)-bw-1}" y="${y(st.scope_h)}" width="${bw}" height="${y(0)-y(st.scope_h)}" fill="var(--grey)"/>`;
   if(st.slip_h>0)g+=`<rect x="${x(t)+1}" y="${y(st.slip_h)}" width="${bw}" height="${y(0)-y(st.slip_h)}" fill="var(--red)" opacity=".7"/>`}
  s.innerHTML=g+'<g id="pts"></g>';const pts=s.querySelector('#pts');
@@ -178,13 +189,21 @@ function chart2(){
   c.onpointerenter=()=>tp.show(x(e.t),y(e.central),`${esc(k)}, ${fmtD(e.t)}<br>${Math.round(e.central)} h left (range ${Math.round(e.low)} to ${Math.round(e.high)} h)${sp}`);c.onpointerleave=tp.hide;pts.appendChild(c)}
 }
 function table(){
- const rows=[['Fixing the places and checking each fix in the game',bu.parts['place loop']],['Issue 118 items not yet done, at their pace so far',bu.parts.items],['Final steps: world rebuild, LOD, SKSE and quest builds, full gate, deploy, one whole walk',bu.parts.tail],
-  ['tot','Sum from the logs: the longer of the first two (they run side by side), then the final steps',sum],...(nf?[]:[['tot','Stretched by the slip: about the sum divided by '+cal.burn.toFixed(2),cal.p50]])];
+ if(cat!=='all')return pileTable();
+ $('pile').innerHTML='';
+ const rows=[['Fixing the places and checking each fix in the game',bu.parts['place loop']],['Issue 118 items not yet done, at their pace so far',bu.parts.items],['Quest and dialogue steps, from measured like work'+(bu.unestimated&&bu.unestimated.length?` (${bu.unestimated.length} more not yet estimated, counted apart)`:''),bu.parts.pile||0],['Final steps: world rebuild, LOD, SKSE and quest builds, full gate, deploy, one whole walk',bu.parts.tail],
+  ['tot','Sum from the logs: the longer of the place work and the items with the steps (they run side by side), then the final steps',sum],...(nf?[]:[['tot','Stretched by the slip: about the sum divided by '+cal.burn.toFixed(2),cal.p50]])];
  const mx=Math.max(...rows.map(r=>r[r.length-1]));
  $('tb').innerHTML=rows.map(r=>{const c=r.length>2?r[0]:'',v=r[r.length-1];return `<tr class="${c}"><td>${r[r.length-2]}</td><td class="n">${v.toFixed(1)}</td><td class="b"><div class="bar" style="width:${(v/mx*100).toFixed(1)}%"></div></td></tr>`}).join('');
  const i=bu.inputs;
  $('how').textContent=`Every number comes from the logs. An open fault costs ${(i.hours_per_fault[1]*60).toFixed(0)} minutes of place work; ${Math.round(i.reopen_share[1]*100)}% of fixes come back at the retake; each round adds a landing, a bench deploy and one still per fault, until under one fault is expected. Final steps are the longest measured run of each; the SKSE and quest builds have no timed run yet, so each counts as the longest step. The stretch is a Bayesian straight-line fit to how the estimates' finish dates have moved, starting from the usual finding that projects take about one and a half times their estimate. Walk 3 tested an old build, so its judgements are left out.`;
  $('places').textContent='Each place alone, in hours (two places are worked at once): '+Object.entries(bu.parts.chains).map(([k,v])=>k.replace(/-/g,' ')+' '+v.toFixed(1)).join(', ')+'.';
+}
+function pileTable(){
+ const b=BY[cat]||{hours:0,open:0,unestimated:0,how:[]},lab=(CATS.find(c=>c.id===cat)||{}).label||cat;
+ $('tb').innerHTML=`<tr><td>${esc(lab)}: ${b.open} open pieces of work, ${b.open-b.unestimated} of them estimated from measured work</td><td class="n">${b.hours.toFixed(1)}</td><td class="b"></td></tr>`+(b.unestimated?`<tr><td>${b.unestimated} open pieces not yet estimated: no like work has been measured yet, so they carry no hours and are counted apart</td><td class="n">&ndash;</td><td class="b"></td></tr>`:'');
+ const P=(D.pile||[]).filter(i=>i.category===cat);
+ $('pile').innerHTML=(b.how.length?`<p class="lede">How the estimated hours are made: ${b.how.map(esc).join('; ')}.</p>`:'')+(P.length?`<h2 style="margin-top:18px">Each piece of work</h2><table><thead><tr><th>Work</th><th>State</th></tr></thead><tbody>${P.map(i=>`<tr><td>${esc(i.what)}</td><td>${i.done?'done '+esc(fmtS(T(i.done))):i.like?'open':'open, not yet estimated'}</td></tr>`).join('')}</tbody></table>`:'');
 }
 function stills(){
  const S=D.stills;if(!S||!S.places.length)return;$('stills').hidden=false;
@@ -199,6 +218,10 @@ function stills(){
 {const o=D.observed,sp=D.split&&D.split.total;if(o&&sp){const r=sp.rows||{},rows=Object.values(r).reduce((a,b)=>a+b,0),why=Object.entries(r).filter(([,v])=>v).map(([k,v])=>`${v} ${k==='missed'?'missed by earlier walks':k==='new-scope'?'new scope':k==='regression'?'made by a fix':'with no origin recorded'}`).join(', ');
  $('splitline').textContent=`${obsLine(o)} So the last estimate sits ${(sp.scope_h+sp.slip_h).toFixed(1)} h above the on-track line, and that gap has two parts: ${sp.scope_h.toFixed(1)} h of new work found (${sp.items} new owner item${sp.items===1?'':'s'} and ${rows} new fault${rows===1?'':'s'}${why?': '+why:''}); and ${Math.abs(sp.slip_h).toFixed(1)} h because the same work cost ${sp.slip_h>=0?'more':'less'} than estimated.`}}
 if(D.films&&D.films.length){$('film').hidden=false;$('films').innerHTML=D.films.map(f=>`<h3>${esc(f.name)}</h3><video controls preload="metadata" playsinline src="${esc(f.file)}" style="width:100%;max-width:1280px;aspect-ratio:16/9;background:#000"></video><p class="none">Filmed ${esc(f.made||'')} UTC${f.secs?`, ${Math.round(f.secs/60)} min ${Math.round(f.secs%60)} s`:''}${f.sound===false?', without sound':''}. <button type="button" data-film="${esc(f.file)}" data-name="${esc(f.place)}-walk.mp4">Download the film${f.mib?` (${f.mib.toFixed(1)} MB)`:''}</button> <span role="status"></span></p>`).join('')}
-stills();table();const draw=()=>{chart1();chart2()};draw();const ro=new ResizeObserver(draw);ro.observe($('f1'));
+const filt=$('filt');filt.innerHTML=[{id:'all',label:'Everything'},...CATS].map(c=>`<button type="button" data-cat="${esc(c.id)}">${esc(c.label)}</button>`).join('');
+const draw=()=>{chart1();chart2()};
+const go=()=>{setCat(decodeURIComponent((location.hash.match(/cat=([^&]+)/)||[])[1]||'all'));$('splitline').hidden=$('churn').hidden=cat!=='all';[...filt.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));const b=BY[cat];$('catnote').textContent=cat==='all'?'':`Showing ${((CATS.find(c=>c.id===cat)||{}).label||cat).toLowerCase()} only: its own pieces of work and its own hours. The finish line is stretched by the same slip as the whole.`+(b&&b.unestimated?` ${b.unestimated} open pieces are not yet estimated and add no hours.`:'');tiles();table();draw()};
+filt.onclick=e=>{const b=e.target.closest('button[data-cat]');if(b)location.hash=b.dataset.cat==='all'?'':'cat='+encodeURIComponent(b.dataset.cat)};addEventListener('hashchange',go);
+stills();go();const ro=new ResizeObserver(draw);ro.observe($('f1'));
 }
 </script></body></html>

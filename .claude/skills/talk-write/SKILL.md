@@ -91,3 +91,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    1 stranger, 1 or more friend). A person with no placed ref, or a topic outside `topics.json`, stops the build, and
    the written plugin is read back against the store to zero differences. `ArgoniaPlugin talk --selftest` proves the
    build on a fixture. The places deploy builds and sends the plugin (`infra/gpu-box/places_deploy.sh`).
+8. **Progress.** Each finished stage of a place's talk is marked done for the time-left dashboard, committed with
+   it: `python3 tooling/work_status.py done talk:<place id>:<stage> --evidence "<commit or job>"`, the stages
+   `sheets` (lines kept, done by itself once the place's folder is committed), `rewrite`, `built` (the scenes build
+   read back at zero) and `seen` (an agent saw the lines spoken in the deployed game).

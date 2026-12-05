@@ -299,6 +299,96 @@ def walks(stills: list[float], gap: float = 3 * 3600) -> list[dict]:
     return out
 
 
+# ---- the work pile: categories and the items the ledgers do not list ----------------------------------------------
+
+PILE = ROOT / "tooling" / "work_pile.json"
+STATUS = ROOT / "docs" / "work-status.jsonl"
+ALL = "all"
+
+
+def load_pile(repo: Path = ROOT) -> dict:
+    """tooling/work_pile.json with its groups expanded to items: {categories, faults, tail, owner_items, items}."""
+    f = repo / "tooling" / "work_pile.json"
+    d = json.loads(f.read_text()) if f.exists() else {"categories": [], "groups": []}
+    items = []
+    for g in d.get("groups", []):
+        for x in g["each"]:
+            sub = lambda s: s.replace("{x}", x).replace("{label}", g.get("labels", {}).get(x, x))
+            for s in g["steps"]:
+                items.append({"id": sub(s["id"]), "what": sub(s["what"]), "category": s.get("category", g["category"]),
+                              "like": s.get("like"),
+                              "done_by": {k: sub(v) for k, v in (s.get("done") or {}).items()}})
+    d["items"] = items
+    return d
+
+
+def first_commit(repo: Path, rel: str) -> float | None:
+    try:
+        out = subprocess.run(["git", "-C", str(repo), "log", "--reverse", "--format=%ct", "--", rel],
+                             capture_output=True, text=True).stdout.split()
+    except FileNotFoundError:
+        return None
+    return float(out[0]) if out else None
+
+
+def item_category(pile: dict, k: int) -> str:
+    oi = pile.get("owner_items", {})
+    if str(k) in oi.get("broken_down", {}):
+        return oi["broken_down"][str(k)]
+    for cat, ks in oi.items():
+        if isinstance(ks, list) and k in ks:
+            return cat
+    return oi.get("default", "tools")
+
+
+def pile_done(repo: Path, pile: dict) -> dict[str, float]:
+    """Each pile item's done time, from docs/work-status.jsonl (written by tooling/work_status.py as each step
+    finishes), from the stations recorded proven in tools/questform/provingground/proven.json, and from the first
+    commit of a named path."""
+    done: dict[str, float] = {}
+    st = repo / "docs" / "work-status.jsonl"
+    if st.exists():
+        for l in st.read_text().splitlines():
+            r = json.loads(l) if l.strip() else {}
+            if r.get("state") == "done":
+                done[r["item"]] = min(done.get(r["item"], math.inf), ts(r["at"]))
+            elif r.get("state") == "open":
+                done.pop(r.get("item"), None)
+    pv = repo / "tools" / "questform" / "provingground" / "proven.json"
+    stations = set()
+    if pv.exists():
+        stations = {s.get("station") for s in json.loads(pv.read_text()).get("shapes", {}).values()
+                    if isinstance(s, dict)}
+    pv_t = first_commit(repo, "tools/questform/provingground/proven.json") or START
+    for it in pile["items"]:
+        if it["id"] in done:
+            continue
+        by = it["done_by"]
+        if "station" in by and by["station"] in stations:
+            done[it["id"]] = pv_t
+        if "files" in by and (repo / by["files"]).exists():
+            t = first_commit(repo, by["files"])
+            if t:
+                done[it["id"]] = t
+    return done
+
+
+def pile_items(repo: Path, pile: dict, now: float) -> list[dict]:
+    """The pile's items with the time they entered the pile (the pile file's first commit) and their done time."""
+    added = first_commit(repo, "tooling/work_pile.json") or now
+    done = pile_done(repo, pile)
+    return [{**it, "added": added, "done": done.get(it["id"])} for it in pile["items"]]
+
+
+def like_hours(jobs: list[dict], kind: str | None, t: float) -> tuple[float | None, str]:
+    """Hours of one item from measured like work: the median of the job kind's runs to green, red tries counted."""
+    seq = sequences(jobs, kind, t) if kind else []
+    if not seq:
+        return None, "not yet estimated: no like work measured"
+    m = med(seq)
+    return m / 3600, f"median of {len(seq)} measured {kind} runs to green = {m:.0f} s = {m / 3600:.2f} h"
+
+
 # ---- (b) the bottom-up estimate ----------------------------------------------------------------------------------
 
 def state_at(events: list[tuple[float, str]], t: float) -> str | None:
@@ -337,7 +427,7 @@ def lanes(chains: list[float], n: int = 2) -> float:
     return max(ls)
 
 
-def bottom_up(t: float, faults, worklog, items, jobs, stills) -> dict | None:
+def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles=None) -> dict | None:
     places: dict[str, dict] = {}
     reopen = seen = 0
     for r in faults:
@@ -408,6 +498,29 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills) -> dict | None:
     slot = START + math.floor((t - START) / 7200) * 7200
     rate = len(done) / max((max(slot, max((i["done"] for i in done), default=slot)) - START) / 3600, 1e-6)
     items_h = (len(have) - len(done)) / rate if rate > 0 else 0.0
+    cats: dict[str, dict] = {}
+
+    def cat(c):
+        return cats.setdefault(c, {"hours": 0.0, "open": 0, "unestimated": 0, "how": []})
+    for i in have:
+        if not (i["done"] is not None and i["done"] <= t):
+            c = cat(i.get("category", "tools"))
+            c["open"] += 1
+            c["hours"] += 1 / rate if rate > 0 else 0.0
+    pile_h, unest = 0.0, []
+    for i in pile_its:
+        if i["added"] > t or (i["done"] is not None and i["done"] <= t):
+            continue
+        c = cat(i["category"])
+        c["open"] += 1
+        h, how = like_hours(jobs, i["like"], t)
+        if h is None:
+            c["unestimated"] += 1
+            unest.append(i["id"])
+        else:
+            c["hours"] += h
+            pile_h += h
+            c["how"].append(f"{i['id']}: {how}")
 
     tail, measured = {}, {}
     for kind in ("rebuild", "lod", "gate", "deploy", "skse", "quest"):
@@ -428,9 +541,16 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills) -> dict | None:
     measured["walk"] = "measured"
     tail_h = (tail["rebuild"] + max(tail["lod"] + tail["skse"], tail["gate"] + tail["quest"]) + tail["deploy"]
               + tail["walk"]) / 3600
-    c = max(loop_c, items_h) + tail_h
-    lo = max(loop_lo, items_h * 0.8) + tail_h
-    hi = max(loop_hi, items_h * 1.25) + tail_h
+    c = max(loop_c, items_h + pile_h) + tail_h
+    lo = max(loop_lo, items_h * 0.8 + pile_h) + tail_h
+    hi = max(loop_hi, items_h * 1.25 + pile_h) + tail_h
+    fc, tc = cat((roles or {}).get("faults", "place")), cat((roles or {}).get("tail", "chain"))
+    fc["hours"] += loop_c
+    fc["open"] += sum(p["open"] + p["cured"] for p in places.values())
+    tc["hours"] += tail_h
+    tc["open"] += len(TAIL_STEPS)
+    by_cat = {k: {"hours": round(v["hours"], 2), "open": v["open"], "unestimated": v["unestimated"],
+                  "how": v["how"]} for k, v in cats.items()}
     dominant = sorted(chain_c.items(), key=lambda kv: -kv[1])
     return {
         "at": t, "central": round(c, 2), "low": round(lo, 2), "high": round(hi, 2),
@@ -439,24 +559,42 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills) -> dict | None:
                    "landing_s": round(land), "bench_s": round(bench), "per_still_s": round(per_still, 1),
                    "walk_stills": walk_n, "items_per_hour": round(rate, 3),
                    "tail_s": {k: round(v) for k, v in tail.items()}, "tail_measured": measured},
-        "parts": {"place loop": round(loop_c, 2), "items": round(items_h, 2), "tail": round(tail_h, 2),
+        "by_cat": by_cat, "unestimated": unest,
+        "parts": {"place loop": round(loop_c, 2), "items": round(items_h, 2), "pile": round(pile_h, 2),
+                  "tail": round(tail_h, 2),
                   "chains": dict(dominant)},
     }
 
 
 # ---- (a) scope and done over time --------------------------------------------------------------------------------
 
-def curve(t0: float, t1: float, faults, items, step: float = 1800) -> list[dict]:
+def curve(t0: float, t1: float, faults, items, step: float = 1800, pile_its=(), roles=None) -> list[dict]:
+    """Work known, done and fixed-waiting over time, in all and by category (each piece counts one)."""
+    roles = roles or {}
+    fcat, tcat = roles.get("faults", "place"), roles.get("tail", "chain")
     out, t = [], t0
     while True:
+        by: dict[str, dict] = {}
+
+        def add(c, scope=0, done=0, fixed=0):
+            b = by.setdefault(c, {"scope": 0, "done": 0, "fixed": 0})
+            b["scope"] += scope
+            b["done"] += done
+            b["fixed"] += fixed
         # work known never falls: a row once known stays known; ruled not a fault, or its walk voided, it is closed
         # (counted done) from then on
-        rows = [s for s in (state_at(r["events"], t) for r in faults) if s]
-        it = [i for i in items if i["added"] <= t]
-        out.append({"t": t, "scope": len(it) + len(rows) + len(TAIL_STEPS),
-                    "done": sum(1 for i in it if i["done"] and i["done"] <= t)
-                            + sum(1 for s in rows if s in ("seen", "not-a-fault", "void")),
-                    "fixed": sum(1 for s in rows if s == "cured")})
+        for s in (state_at(r["events"], t) for r in faults):
+            if s:
+                add(fcat, 1, s in ("seen", "not-a-fault", "void"), s == "cured")
+        for i in items:
+            if i["added"] <= t:
+                add(i.get("category", "tools"), 1, bool(i["done"] and i["done"] <= t))
+        for i in pile_its:
+            if i["added"] <= t:
+                add(i["category"], 1, bool(i["done"] and i["done"] <= t))
+        add(tcat, len(TAIL_STEPS))
+        tot = {k: sum(b[k] for b in by.values()) for k in ("scope", "done", "fixed")}
+        out.append({"t": t, **tot, "by": by})
         if t >= t1:
             return out
         t = min(t + step, t1)
@@ -604,12 +742,18 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
     places = repo / "newworld" / "places"
     faults, worklog = (churn_faults(repo) or load_faults(places)), load_worklog(places)
     items, jobs, stills = load_items(repo), load_jobs(jobs_dir), load_stills(stills_dir)
-    cur = bottom_up(now, faults, worklog, items, jobs, stills)
+    pile = load_pile(repo)
+    roles = {"faults": pile.get("faults", "place"), "tail": pile.get("tail", "chain")}
+    broken = set(pile.get("owner_items", {}).get("broken_down", {}))
+    items = [{**i, "category": item_category(pile, i["k"])} for i in items if str(i["k"]) not in broken]
+    pits = pile_items(repo, pile, now)
+    cur = bottom_up(now, faults, worklog, items, jobs, stills, pits, roles)
     if cur is None:
         raise SystemExit("projection: no fault has been cured yet, so no cost per fault is measured")
     hist = [h for h in read_history(repo / "docs" / "projection-history.jsonl") if ts(h["at"]) < now - 60]
     made = [{"at": ts(h["at"]), "central": h["central"], "low": h["low"],
-             "high": h["high"], "kind": h.get("kind", "made"), "weight": 0.5 if h.get("kind") == "guess" else 1.0}
+             "high": h["high"], "kind": h.get("kind", "made"), "weight": 0.5 if h.get("kind") == "guess" else 1.0,
+             "by": {k: v["hours"] for k, v in (h.get("by_cat") or {}).items()}}
             for h in hist]
     # The fit sees one point per two-hour slot of a grid anchored at the start (never at now): the estimate really
     # made in that slot if there is one (made before guessed), else a backcast at the slot's grid time. A run between
@@ -622,15 +766,16 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         if inslot:
             fit.append(min(inslot, key=lambda m: (rank.get(m["kind"], 2), abs(m["at"] - t))))
         else:
-            b = bottom_up(t, faults, worklog, items, jobs, stills)
+            b = bottom_up(t, faults, worklog, items, jobs, stills, pits, roles)
             if b:
                 p = {"at": t, "central": b["central"], "low": b["low"], "high": b["high"], "kind": "backcast",
-                     "weight": 0.5}
+                     "weight": 0.5, "by": {k: v["hours"] for k, v in b["by_cat"].items()}}
                 fit.append(p)
                 back.append(p)
         t += 2 * 3600
     cal = calibrate(sorted(fit, key=lambda p: p["at"]), now, cur)
-    seq = sorted(made + back, key=lambda p: p["at"]) + [{**cur, "kind": "made", "weight": 1.0}]
+    seq = sorted(made + back, key=lambda p: p["at"]) + [{**cur, "kind": "made", "weight": 1.0,
+                                                        "by": {k: v["hours"] for k, v in cur["by_cat"].items()}}]
     events = [json.loads(l) for l in EVENTS.read_text().splitlines() if l.strip()] if EVENTS.exists() else []
     events = [e for e in events if e.get("kind") != "void" or ts(e["at"]) <= now]
     opened = [r["events"][0][0] for r in load_faults(places, void=[]) if r["events"]]
@@ -646,8 +791,12 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         "bottom_up": cur, "calibrated": cal, "confidence": confidence_line(cal),
         "finish": {k: fin(cal[k]) for k in ("p5", "p25", "p50", "p75", "p95")},
         "estimates": [{"at": iso(p["at"]), "central": p["central"], "low": p["low"], "high": p["high"],
-                       "kind": p["kind"]} for p in seq],
-        "curve": [{**c, "t": iso(c["t"])} for c in curve(START, now, faults + closed_rows(repo), items)],
+                       "kind": p["kind"], "by": p.get("by") or {}} for p in seq],
+        "curve": [{**c, "t": iso(c["t"])} for c in curve(START, now, faults + closed_rows(repo), items,
+                                                         pile_its=pits, roles=roles)],
+        "categories": categories(pile, items, pits),
+        "pile": [{k: i[k] for k in ("id", "what", "category", "like")} | {"done": iso(i["done"]) if i["done"] else None}
+                 for i in pits],
         "events": sorted(events, key=lambda e: e["at"]),
         "tail_steps": list(TAIL_STEPS),
         "churn": churn_summary(repo),
@@ -657,13 +806,26 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
     }
 
 
+def categories(pile: dict, items, pits) -> list[dict]:
+    """The filter's categories: those the pile file names, then any other an item carries, in that order."""
+    out = [dict(c) for c in pile.get("categories", [])]
+    seen = {c["id"] for c in out}
+    for c in [pile.get("faults", "place"), pile.get("tail", "chain"), *(i["category"] for i in [*items, *pits])]:
+        if c not in seen:
+            seen.add(c)
+            out.append({"id": c, "label": c})
+    return out
+
+
 def history_row(d: dict) -> dict:
     c, b = d["calibrated"], d["bottom_up"]
     last = d["curve"][-1]
     return {"at": d["now"], "kind": "made", "central": b["central"], "low": b["low"], "high": b["high"],
             "calibrated": {k: c[k] for k in ("p5", "p25", "p50", "p75", "p95", "burn", "p_endless")},
             "inputs": b["inputs"], "scope": last["scope"], "done": last["done"], "fixed": last["fixed"],
-            "spent_h": d["spent_h"], "units": d.get("units")}
+            "spent_h": d["spent_h"], "units": d.get("units"),
+            "by_cat": {k: {"hours": v["hours"], "open": v["open"], "unestimated": v["unestimated"],
+                           **last.get("by", {}).get(k, {})} for k, v in b.get("by_cat", {}).items()}}
 
 
 def render(d: dict) -> str:
@@ -731,6 +893,9 @@ def main(argv=None) -> int:
     c = d["calibrated"]
     print(f"spent {d['spent_h']:.1f} h; left (calibrated) {c['p50']} h, 50% {c['p25']}-{c['p75']}, "
           f"90% {c['p5']}-{c['p95']}; bottom-up {d['bottom_up']['central']} h; burn {c['burn']}")
+    for k, v in d["bottom_up"]["by_cat"].items():
+        print(f"  {k}: {v['open']} open, {v['hours']:.1f} h" + (f", {v['unestimated']} not yet estimated"
+                                                                  if v["unestimated"] else ""))
     if a.dry_run:
         return 0
     with HISTORY.open("a") as f:

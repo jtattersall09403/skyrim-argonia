@@ -174,3 +174,71 @@ def test_publish_batches_stay_under_the_call_limit(tmp_path):
 def test_films_download_through_the_downloads_capability():
     page = P.PAGE.read_text()
     assert 'claude.use("downloads")' in page and "d.save({filename" in page and " download=" not in page
+
+
+# ---- categories and the work pile -------------------------------------------------------------------------------
+
+def _pile(tmp_path, groups, owner_items=None):
+    (tmp_path / "tooling").mkdir(exist_ok=True)
+    (tmp_path / "docs").mkdir(exist_ok=True)
+    (tmp_path / "tooling" / "work_pile.json").write_text(json.dumps({
+        "categories": [{"id": "place", "label": "Place work"}, {"id": "quest", "label": "Quest work"}],
+        "faults": "place", "tail": "chain", "owner_items": owner_items or {"default": "tools"}, "groups": groups}))
+    return P.load_pile(tmp_path)
+
+
+def test_pile_groups_expand_to_one_item_each_with_its_category(tmp_path):
+    pile = _pile(tmp_path, [{"category": "quest", "each": ["MN01", "MN02"], "labels": {"MN01": "The first"},
+                             "steps": [{"id": "quest:{x}:built", "what": "{label} built"},
+                                       {"id": "quest:{x}:deployed", "what": "{x} deployed", "like": "deploy"}]}])
+    ids = [i["id"] for i in pile["items"]]
+    assert ids == ["quest:MN01:built", "quest:MN01:deployed", "quest:MN02:built", "quest:MN02:deployed"]
+    assert pile["items"][0]["what"] == "The first built" and {i["category"] for i in pile["items"]} == {"quest"}
+
+
+def test_owner_items_take_their_category_from_data(tmp_path):
+    pile = _pile(tmp_path, [], {"default": "tools", "place": [2, 4], "broken_down": {"67": "quest"}})
+    assert [P.item_category(pile, k) for k in (2, 3, 67)] == ["place", "tools", "quest"]
+
+
+def test_status_rows_and_proven_stations_mark_items_done(tmp_path):
+    pile = _pile(tmp_path, [{"category": "quest", "each": ["pg01", "pg02"],
+                             "steps": [{"id": "station:{x}", "what": "{x}", "done": {"station": "{x}"}}]},
+                            {"category": "quest", "each": ["MN01"], "steps": [{"id": "quest:{x}:fit", "what": "f"}]}])
+    pv = tmp_path / "tools" / "questform" / "provingground"
+    pv.mkdir(parents=True)
+    (pv / "proven.json").write_text(json.dumps({"shapes": {"a": {"station": "pg02"}}}))
+    (tmp_path / "docs" / "work-status.jsonl").write_text(
+        json.dumps({"item": "quest:MN01:fit", "state": "done", "at": "2026-12-05T10:00:00Z"}) + "\n")
+    done = P.pile_done(tmp_path, pile)
+    assert set(done) == {"station:pg02", "quest:MN01:fit"}
+    (tmp_path / "docs" / "work-status.jsonl").open("a").write(
+        json.dumps({"item": "quest:MN01:fit", "state": "open", "at": "2026-12-05T11:00:00Z"}) + "\n")
+    assert set(P.pile_done(tmp_path, pile)) == {"station:pg02"}
+
+
+def test_curve_keeps_totals_by_category_that_sum_to_all():
+    faults = [{"events": [(NOW - 10, "open")]}, {"events": [(NOW - 10, "open"), (NOW - 5, "seen")]}]
+    items = [{"added": NOW - 10, "done": None, "category": "tools"}]
+    pits = [{"added": NOW - 10, "done": NOW - 1, "category": "quest"},
+            {"added": NOW - 10, "done": None, "category": "quest"}]
+    c = P.curve(NOW, NOW, faults, items, pile_its=pits, roles={"faults": "place", "tail": "chain"})[-1]
+    assert c["by"]["place"] == {"scope": 2, "done": 1, "fixed": 0}
+    assert c["by"]["quest"] == {"scope": 2, "done": 1, "fixed": 0}
+    assert c["by"]["chain"]["scope"] == len(P.TAIL_STEPS)
+    for k in ("scope", "done", "fixed"):
+        assert c[k] == sum(b[k] for b in c["by"].values())
+
+
+def test_unmeasured_like_work_is_not_estimated_and_measured_work_shows_its_arithmetic():
+    h, how = P.like_hours([], "deploy", NOW)
+    assert h is None and how.startswith("not yet estimated")
+    jobs = [{"kind": "deploy", "end": NOW - 1, "start": NOW - 3601, "secs": 3600.0, "rc": 0, "stem": "d"}]
+    h, how = P.like_hours(jobs, "deploy", NOW)
+    assert h == 1.0 and "3600 s" in how
+
+
+def test_categories_for_the_filter_come_from_the_data():
+    pile = {"categories": [{"id": "place", "label": "Place work"}], "faults": "place", "tail": "chain"}
+    cs = P.categories(pile, [{"category": "tools"}], [{"category": "newcat"}])
+    assert [c["id"] for c in cs] == ["place", "chain", "tools", "newcat"]
