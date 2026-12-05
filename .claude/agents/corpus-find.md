@@ -13,9 +13,15 @@ You are a find agent for the `dialogue-write` skill. The brief gives you one gro
 topics with their disposition bands, and the report path
 (`$ARGONIA_PRIVATE/dialogue/morrowind/finds/<speaker>/<group>.txt`).
 
-Read the whole file in chunks of 400 lines. Pick lines whose **situation** matches (the speaker's kind of person
-and the topic's purpose), across the bands from refusal to friendly, preferring the speaker's race and sex. At
-most four lines per topic and band. Copy each line exactly with its id; never invent one.
+Read the whole file, never a keyword search in place of reading: in chunks of 400 lines, or of 150 where the
+lines are long (a group file over 200 KB). Pick lines by **what the line does in the talk**, never by its subject:
+an offer of work, the detail of a task, a worried question, thanks, a reward, a refusal, a warning, a
+self-introduction, a piece of news, a route. The brief names each topic's purpose; a Morrowind line about a
+kwama mine is the match for our line about a sick tree when both are a worried person asking a stranger for
+help. Match the speaker's kind of person as well (their standing, their attitude to the player), across the
+bands from refusal to friendly, preferring the speaker's race and sex. Every topic gets lines: where nothing does
+the same job, give the nearest in purpose and say what differs. At most four lines per topic and band. Copy each
+line exactly with its id; never invent one.
 
 **Directions.** For a directions topic the brief gives each route's shape (its legs and their kinds, its anchors,
 how far each leg is in words, or "in sight"). Pick lines shaped like it: as many steps (one "it is just north of
