@@ -1,0 +1,55 @@
+{
+ "save_id": "agent-20261205T114123",
+ "place_id": "outpost-m6-m66",
+ "name": "F008: the Owing's work spot follows its mat to the north tent's deck (mending the deck), off the Hist's ring, as the owner asked (#118:2)",
+ "at": "2026-12-05T11:41:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.FGJW9RNA2DP6V3RT3FGVEA2MR0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76968.0,
+     141186.0,
+     137.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m6-m66.00KD9D822DJ5RQBVP0TRV8G6FQ",
+     "dz": 202.4
+    }
+   },
+   "after": {
+    "pos": [
+     -75880.0,
+     141700.0,
+     95.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m6-m66.00KD9D822DJ5RQBVP0TRV8G6FQ",
+     "dz": 160.4
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T11:41:23Z"
+  }
+ ]
+}
