@@ -176,8 +176,8 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
         g = np.where(by_path, np.where(grassless_path, 0.0, 1.0), np.nan_to_num(gw))
         why = np.where(by_path & ~grassless_path, "a path of a grassy style", "the world's own paint").astype(object)
         if paint_rows:
-            P, W = place_paint_at(paint_rows, S)
-            g = g * (1 - P)
+            cover, W = place_paint_at(paint_rows, S)   # never P: that is the world roads' points, read by every way
+            g = g * (1 - cover)
             heavy = np.zeros(len(S))
             for k, wt in W.items():
                 if gkeys is None or k in gkeys:

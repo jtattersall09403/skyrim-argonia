@@ -148,3 +148,25 @@ def test_the_places_own_ground_paint_over_a_path_is_read_and_named(tmp_path):
     w = A()
     roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
     assert w["grassless"] < 1 and "ANW_Ground_meadow" in w["grassy_from"][0]
+
+
+def test_a_second_way_is_read_after_the_places_paint_on_the_first(tmp_path):
+    """Two ways in and a place paint row: the first way's paint cover must not replace the world roads' points the
+    second way reads (Jal-Veesa's draft check fell over on its second way)."""
+    db = tmp_path / "db"; db.mkdir()
+    (db / "road.jsonl").write_text(json.dumps({"id": "r1", "road_class_id": "major"}) + "\n")
+    (db / "road_vertex.jsonl").write_text("\n".join(json.dumps(
+        {"road_id": "r1", "seq": i, "world_x": x, "world_y": 0.0, "on_water": False}) for i, x in enumerate([0.0, 2000.0])) + "\n")
+    pdir = tmp_path / "places" / "p"; pdir.mkdir(parents=True)
+    (pdir / "approaches.json").write_text(json.dumps({"ways": [
+        {"id": "a", "kind": "road", "road": "r1", "threshold": [500, 800]},
+        {"id": "b", "kind": "road", "road": "r1", "threshold": [1500, 800]}]}))
+    (pdir / "paint.jsonl").write_text(json.dumps({"id": "paint.0001", "brush": "hard", "size": 64, "softness": 0,
+                                                  "strength": 1, "texture": "W.esm:000002",
+                                                  "polygon": [[400, 300], [600, 300], [600, 500], [400, 500]]}) + "\n")
+    out = tmp_path / "out"; t = out / "bundles" / "ground.p" / "spaces" / "exterior"; t.mkdir(parents=True)
+    t.joinpath("terrain.json").write_text(json.dumps({"ltex": {"W.esm:000002": {"edid": "ANW_Ground_sand_track", "grasses": []}}}))
+    roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
+    ways = roadway.approach("p", tmp_path / "places", tmp_path / "plugin", db, out_dir=out)["ways"]
+    roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
+    assert [w["way"] for w in ways] == ["a", "b"] and abs(ways[1]["from"][0] - 1500) <= 16
