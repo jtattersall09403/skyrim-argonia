@@ -600,10 +600,10 @@ def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = No
     rules = [ln.split("=", 1)[1] for ln in ini.read_text().splitlines() if ln.startswith("LODGen")] if ini.exists() else []
     # each rule names a model, or a landmark's own reference (its mask)
     want = {(r.get("mask") or r["model"]).replace("/", "\\").lower(): r for r in rows if r["mech"] in ("object", "lodmodel")}
-    if {x.split(",")[0] for x in rules} != set(want):
+    if {x.split(",")[0].lower() for x in rules} != set(want):
         faults.append(f"the rule file names {len(rules)} models, the plan {len(want)} (lod.sh map)")
     for x in rules:
-        r = want.get(x.split(",")[0])
+        r = want.get(x.split(",")[0].lower())
         if r and (x.split(",")[1] == "Level0") != (r["mech"] == "lodmodel"):
             faults.append(f"the rule of {x.split(',')[0]} does not draw what the plan says ({r['mech']})")
     read = read or resolver()
