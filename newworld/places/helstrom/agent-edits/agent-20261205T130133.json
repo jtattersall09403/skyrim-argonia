@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261205T130133",
+ "place_id": "helstrom",
+ "name": "Raxeela-Hut's post on the hall floor at the foot of the stone door's steps",
+ "at": "2026-12-05T13:01:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANDOORPOST",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     15360.0,
+     2620.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Raxeela-Hut's post on the hall floor at the foot of the stone door's steps, off the walk to the throne, facing into the hall (the door itself stands up its steps, off the walking mesh)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T13:01:33Z"
+  }
+ ]
+}
