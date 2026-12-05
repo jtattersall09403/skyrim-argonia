@@ -6,6 +6,8 @@ import subprocess
 import time
 from pathlib import Path
 
+import pytest
+
 TOOLING = Path(__file__).resolve().parents[1]
 GUARD, RESUME = TOOLING / "job_guard.sh", TOOLING / "job_resume.sh"
 
@@ -36,6 +38,43 @@ def interrupt(jobs: Path):
     units = [u.read_text().strip() for u in jobs.glob("*.unit")]
     for sig in ("SIGSTOP", "SIGKILL"):  # freeze all first, so no job runs into a lock another's death frees
         subprocess.run(["systemctl", "--user", "kill", f"--signal={sig}", *units], capture_output=True)
+
+
+def end_jobs(tmp: Path) -> list[int]:
+    """Stop every job unit a test made and kill every process still naming its temp folder (queued waiters, GPU
+    pollers, held jobs), so no test leaves a job running, however it ended. Returns the pids it killed."""
+    units = [u.read_text().strip() for u in (tmp / "jobs").glob("*.unit")] if (tmp / "jobs").is_dir() else []
+    if units:
+        subprocess.run(["systemctl", "--user", "kill", "--signal=SIGKILL", *units], capture_output=True)
+        subprocess.run(["systemctl", "--user", "stop", *units], capture_output=True)
+    me, killed = os.getpid(), []
+    for d in Path("/proc").iterdir():
+        if not d.name.isdigit() or int(d.name) == me:
+            continue
+        try:
+            cmd = (d / "cmdline").read_bytes()
+            env = (d / "environ").read_bytes()
+        except OSError:
+            continue
+        if str(tmp).encode() in cmd or f"JOBS_DIR={tmp / 'jobs'}".encode() in env:
+            try:
+                os.kill(int(d.name), 9)
+                killed.append(int(d.name))
+            except OSError:
+                pass
+    return killed
+
+
+@pytest.fixture(autouse=True)
+def no_leaked_jobs(tmp_path):
+    yield
+    end_jobs(tmp_path)
+
+
+def test_end_jobs_kills_what_a_test_left(tmp_path):
+    p = subprocess.Popen(["sleep", "300"], env=env_for(tmp_path))
+    assert p.pid in end_jobs(tmp_path)
+    assert p.wait(timeout=10) == -9
 
 
 def test_spool_write(tmp_path):

@@ -395,6 +395,17 @@ def test_pip_cache_only_when_big(tmp_path):
     assert tidy.big_pip_cache(tmp_path / "none", 200) == []
 
 
+def test_unnamed_stills_keep_what_a_ledger_names_and_new_ones(tmp_path):
+    main, base = tmp_path / "main", tmp_path / "state" / "ingame-check"
+    write(main / "newworld/places/p/walk-faults.jsonl", '{"stills": ["kept.png"]}\n')
+    for n in ("kept.png", "gone.jpg", "new.png"):
+        write(base / "w" / n, "x")
+    old = time.time() - 10 * 86400
+    for n in ("kept.png", "gone.jpg"):
+        os.utime(base / "w" / n, (old, old))
+    assert [p.name for p, _ in tidy.unnamed_stills(main, time.time(), 2, base)] == ["gone.jpg"]
+
+
 def test_raw_walk_films_go_once_cut_but_never_the_current_walk(tmp_path):
     for w in ("a", "b", "c"):
         write(tmp_path / w / "raw.mkv", "raw")

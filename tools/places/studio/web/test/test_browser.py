@@ -77,17 +77,26 @@ def server(one_run_at_a_time):
     subprocess.run([sys.executable, str(WEB / "dev" / "make_fixture.py"), str(fx)], check=True, capture_output=True)
     port = free_port()
     p = subprocess.Popen([sys.executable, str(WEB / "dev" / "devserver.py"), "--port", str(port), "--fixture", str(fx)],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    url = f"http://127.0.0.1:{port}"
-    for _ in range(100):
-        try:
-            urllib.request.urlopen(url + "/api/status", timeout=1 * SLOW)
-            break
-        except OSError:
-            time.sleep(0.1)
-    yield url
-    p.terminate()
-    subprocess.run(["rm", "-rf", str(fx)])
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, preexec_fn=die_with_parent)
+    try:
+        url = f"http://127.0.0.1:{port}"
+        for _ in range(100):
+            try:
+                urllib.request.urlopen(url + "/api/status", timeout=1 * SLOW)
+                break
+            except OSError:
+                time.sleep(0.1)
+        yield url
+    finally:
+        p.terminate()
+        subprocess.run(["rm", "-rf", str(fx)])
+
+
+def die_with_parent():
+    """In the child: the kernel kills it when the test run that started it dies, however it dies."""
+    import ctypes
+    ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, 9)   # PR_SET_PDEATHSIG, SIGKILL
+
 
 
 @pytest.fixture(scope="module")

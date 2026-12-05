@@ -702,6 +702,25 @@ def raw_walk_films(films: Path = None) -> list[tuple[Path, str]]:
     return out
 
 
+def unnamed_stills(main: Path, now: float, days: float = JOB_DAYS, base: Path = None) -> list[tuple[Path, str]]:
+    """In-game check stills (walk films aside) older than `days` whose file name no ledger, record or page names:
+    the places' walk-faults rows, docs, the Atlas and dashboard pages and every record under ~/.argonia/state."""
+    import re
+    base = base or HOME / ".argonia/state/ingame-check"
+    if not base.is_dir():
+        return []
+    named, pat = set(), re.compile(rb"[\w.@+-]+\.(?:png|jpe?g|webp)", re.I)
+    roots = [main / "newworld", main / "docs", *main.glob("out/places/atlas*"), *main.glob("out/places/dashboard*"),
+             base.parent]
+    for r in roots:
+        for f in ([r] if r.is_file() else r.rglob("*")):
+            if f.is_file() and f.suffix in (".jsonl", ".json", ".md", ".html", ".txt", ".yaml") and f.stat().st_size < 50 * 2**20:
+                named.update(m.decode() for m in pat.findall(f.read_bytes()))
+    return [(f, "an in-game check still no ledger names") for f in base.rglob("*")
+            if f.suffix.lower() in STILLS and "walkfilm" not in f.parts and f.is_file()
+            and f.name not in named and now - f.stat().st_mtime > days * DAY]
+
+
 def system_caches(dry: bool, log) -> None:
     """The system's own rubbish, by passwordless sudo where the machine allows it: crash dumps, the apt package
     cache and the journal beyond 100 MB."""
@@ -824,6 +843,7 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
                         ("questform base index answers", unused_keyed(HOME / ".argonia/cache/baseindex", now, JOB_DAYS,
                                                                       "a base index answer of inputs since changed")),
                         ("raw walk films", raw_walk_films()),
+                        ("unnamed in-game stills", unnamed_stills(main, now)),
                         ("npm cache", whole_if_idle(HOME / ".npm/_cacache", now, JOB_DAYS, "the npm download cache (refetched on need)")),
                         ("look tiles and lane stills", look_leftovers(main, [w["path"] for w in _lanes(main)], now)),
                         ("lane scratch", [(d, "a lane's scratch folder untouched over two days")
