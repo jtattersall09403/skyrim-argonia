@@ -691,7 +691,7 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
         return c, q, (_world_quadrant(layers, q) if layers else None)
 
     # every quadrant a path reaches: the world's composite with the path over it, and the six textures it keeps (the
-    # path's first, then the heaviest)
+    # path's first, then what was brushed there, then the heaviest)
     quads: dict[tuple[int, int], dict] = {}
     for c, cur in best.items():
         for q, (y0, x0) in enumerate(((0, 0), (0, 16), (16, 0), (16, 16))):  # BL, BR, TL, TR
@@ -713,11 +713,14 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             corners = [max(names, key=lambda k: round(float(w[k][i]), 4)) for i in (0, 16, 272, 288)]
             mine = sorted((k for k in tot if k in path_keys and tot[k] > 0.5), key=lambda k: -tot[k])
             rest = sorted(tot, key=lambda k: -tot[k])
-            keep = list(dict.fromkeys(corners + mine + rest))[:tx.MAXL]
+            # then what was brushed here (the owner's and the agents' paint) before the world's own ground
+            brushed = (painted.get(c) or (None, {}))[1]
+            mine_paint = sorted((k for k in tot if k in brushed and float(brushed[k][y0:y0 + 17, x0:x0 + 17].max()) > 0.25),
+                                key=lambda k: -tot[k])
+            keep = list(dict.fromkeys(corners + mine + mine_paint + rest))[:tx.MAXL]
             gone = [k for k in tot if k not in keep]
             # lost: a texture brushed in this quadrant and dropped here (the world's own texture under the paint,
             # though brushed in another cell, is the world's to drop like any path's)
-            brushed = (painted.get(c) or (None, {}))[1]
             lost = [k for k in gone if k in brushed
                     and float(brushed[k][y0:y0 + 17, x0:x0 + 17].max()) > 0.25]
             if lost:
