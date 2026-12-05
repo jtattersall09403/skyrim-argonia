@@ -358,7 +358,20 @@
     }
    ],
    "relations": [],
-   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)"
+   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)",
+   "personality": {
+    "situation": "her drying racks stand near Ruzeel-Ai's hides, and the whole market has heard the quarrel over them",
+    "attitude": "curt",
+    "cares": "the roots and herbs she brings in for the stall; keeping her racks where they are",
+    "register": "brisk",
+    "ties": [
+     {
+      "who": "Wujeel",
+      "how": "her brother, whose stall she gathers for"
+     }
+    ],
+    "why": "a gatherer who works the swamp alone and is short with anyone who keeps her from the stall"
+   }
   },
   {
    "id": "helstrom.4AMYC78958ZTBFVYW3CJSSAYHP",
@@ -593,7 +606,14 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he is at the river bend with his nets and thinks Tsiraxi has crowded him off the best water again",
+    "attitude": "civil",
+    "cares": "trodh and where they run; the bend of the river and who fishes it",
+    "register": "plain",
+    "why": "a young fisher whose catch is sold live, so he knows the shallows and talks of little else"
+   }
   },
   {
    "id": "helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E",
@@ -674,7 +694,28 @@
     }
    ],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "the levy's hunts are bringing him good hides, and Fuleeka still will not forgive him for selling the bones elsewhere",
+    "attitude": "civil",
+    "cares": "hides, straps and good leather; the bones he sells on",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Fuleeka",
+      "how": "has not forgiven him for selling the bones to the snare-minders"
+     },
+     {
+      "who": "Meshu-Ka",
+      "how": "his partner, for whose fittings he cuts straps"
+     },
+     {
+      "who": "Xaleet-Ur",
+      "how": "the curer whose hides he tans"
+     }
+    ],
+    "why": "a tanner who works at the smithy's rack beside his partner"
+   }
   },
   {
    "id": "helstrom.70XB8VD8S4A3J2CHESHXF26B2C",
@@ -845,7 +886,24 @@
    ],
    "relations": [],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "the lodge is full of raft crews and the river fork is running high",
+    "attitude": "warm",
+    "cares": "his guests' beds and meals; the boatmen's quarrels; who comes and goes after dark",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Meshu-Ka",
+      "how": "eats at his hearth most evenings; his seat is kept"
+     },
+     {
+      "who": "Poles-Upriver",
+      "how": "an old friend; they settle the boatmen's quarrels between them"
+     }
+    ],
+    "why": "the keeper of the lodge, last awake each night and used to seeing to strangers"
+   }
   },
   {
    "id": "helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA",
@@ -897,7 +955,14 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "it is pilgrim season and she hauls from first light past dark, racing Shuxeeta for every raft",
+    "attitude": "curt",
+    "cares": "which raftsmen tip; the next raft in; her aching back",
+    "register": "brisk",
+    "why": "a porter with no time to spare and a rival for every load"
+   }
   },
   {
    "id": "helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK",
@@ -950,7 +1015,28 @@
     }
    ],
    "age_band_why": "the household's elder",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "pilgrims are arriving early and she would let their traders in before the Root Talk, against Ooxa-Leet",
+    "attitude": "grand",
+    "cares": "the city's ways, who may be vouched for, and the Root Talk's croaks",
+    "register": "official",
+    "ties": [
+     {
+      "who": "Ooxa-Leet",
+      "how": "argues against her in the assembly over letting in outsiders"
+     },
+     {
+      "who": "Weighs-Every-Coin",
+      "how": "spoke for her when the stalls were given out; the favour is not yet repaid"
+     },
+     {
+      "who": "Tsaxi-Rei",
+      "how": "a young courier of her house, who carries the assembly's messages"
+     }
+    ],
+    "why": "an elder of the assembly who speaks for strangers and is used to being heard"
+   }
   },
   {
    "id": "helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF",
@@ -1095,7 +1181,32 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "the Root Talk is near and he has ordered more jars than the potter can fire; Ajum-Teel's cheap balm irks him",
+    "attitude": "civil",
+    "cares": "sap, herbs and salves; what they cost and why; his apprentices",
+    "register": "salesman",
+    "ties": [
+     {
+      "who": "Lieshu",
+      "how": "his sister, who gathers for his stall"
+     },
+     {
+      "who": "Yeelu",
+      "how": "fires the jars he orders"
+     },
+     {
+      "who": "Tsoonu-Ba",
+      "how": "carries his sap jars from the trees to the stall"
+     },
+     {
+      "who": "Jaxuul-Em",
+      "how": "a gatherer whose best jars he buys"
+     }
+    ],
+    "why": "a seller in a city where the tree-minders allow little sap to be taken, so sap is dear and he prices it so"
+   }
   },
   {
    "id": "helstrom.BW3NCY7HAY3B814SESJG6NG0ZW",
@@ -1214,7 +1325,14 @@
    "relations": [],
    "cast": "npc.mn.cheeval-xu",
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "the rootworm has been slow to come up at the root landing these last days",
+    "attitude": "civil",
+    "cares": "each worm's temper and route; seeing travellers safely aboard",
+    "register": "plain",
+    "why": "handler of the root landing, who knows the beasts better than the people"
+   }
   },
   {
    "id": "helstrom.C72K61PGJ6NNZ53Z8RWKR1SMY7",
@@ -1325,7 +1443,20 @@
    ],
    "relations": [],
    "age_band_why": "the household's elder",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she is singing over the city's dead, and grave-stakes are ordered from Huzeel-Tan by name",
+    "attitude": "civil",
+    "cares": "the dead and their songs; who is dying and who has just died",
+    "register": "careful",
+    "ties": [
+     {
+      "who": "Taleeka-Ma",
+      "how": "a friend of many years; they meet at the same bedsides, one early and one late"
+     }
+    ],
+    "why": "an old grave-singer, in a trade that asks for quiet words"
+   }
   },
   {
    "id": "helstrom.FSF6529VRX65YHFS9SDR8JD794",
@@ -1378,7 +1509,24 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "feathers fetch more this month, and she still owes Hixee-Ra a favour she would rather pay in coin",
+    "attitude": "civil",
+    "cares": "the price of feathers, sap, eggs and fish; the raft crews who sell to her",
+    "register": "salesman",
+    "ties": [
+     {
+      "who": "Hixee-Ra",
+      "how": "spoke for her at the stalls; she owes the favour"
+     },
+     {
+      "who": "Tsaxi-Rei",
+      "how": "her child, who brings back orders for the stall"
+     }
+    ],
+    "why": "a trader the outsiders named for how she weighs their coin"
+   }
   },
   {
    "id": "helstrom.GB97J7STHRZRTTP72ZHG4RN4BE",
@@ -1614,7 +1762,24 @@
      "kind": "rival-of"
     }
    ],
-   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)"
+   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)",
+   "personality": {
+    "situation": "the pilgrims for the Root Talk have come early and she is placing them in the city",
+    "attitude": "warm",
+    "cares": "pilgrims' needs, the Lamp Walk and the hall; where each may sleep",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Kuxeesh",
+      "how": "lodges the pilgrims she guides; each says the other cheats them"
+     },
+     {
+      "who": "Taleeka-Ma",
+      "how": "her sibling, a tree-minder"
+     }
+    ],
+    "why": "a guide who meets every pilgrim first and shows them where to go"
+   }
   },
   {
    "id": "helstrom.JVCV7101QV5QE2000KQ5RJ8WRY",
@@ -1646,7 +1811,14 @@
    "relations": [],
    "cast": "npc.mn.never-writes-twice",
    "age_band_why": "the backstory: 'many years'",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she passes for a raft-pilot of the northern rivers and stands at the back whenever the order has work in Nesh-Deeka's house",
+    "attitude": "curt",
+    "cares": "her order's work, kept unspoken; the river as a raft-pilot would speak of it",
+    "register": "careful",
+    "why": "an officer long in the Toh-Reel-Ka, who gives little away"
+   }
   },
   {
    "id": "helstrom.K4PGMQRCH4TMQD9YTKRX4889CV",
@@ -1856,7 +2028,24 @@
    ],
    "relations": [],
    "age_band_why": "the household's elder",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "pilgrims are early and she would close the landing to strangers, against Hixee-Ra; a stranger was turned back last month",
+    "attitude": "hostile",
+    "cares": "the city's law, the Owing and the names she gives at the trials",
+    "register": "official",
+    "ties": [
+     {
+      "who": "Hixee-Ra",
+      "how": "has argued against her in the assembly for years"
+     },
+     {
+      "who": "Kuxeesh",
+      "how": "the head of the house where she lives"
+     }
+    ],
+    "why": "a naheesh who holds the naming secrets and has argued against open doors for years"
+   }
   },
   {
    "id": "helstrom.QEY7K2WJP4FPXTKFPDZ9CM5BFT",
@@ -2004,7 +2193,24 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "the raft crews and the levy keep his forge working and he eats at the lodge each evening",
+    "attitude": "warm",
+    "cares": "iron, blades and fittings; what the levy and the crews need",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Sleeps-Last",
+      "how": "keeps his seat by the hearth at the lodge"
+     },
+     {
+      "who": "Neeshal",
+      "how": "his partner, who cuts straps for his fittings"
+     }
+    ],
+    "why": "the Root-Folk smith, well paid and at ease in the market"
+   }
   },
   {
    "id": "helstrom.T6GST0YXKCQPYBXWZ0JP71REBA",
@@ -2074,7 +2280,24 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he waits on the courier's mat for the assembly's messages and has brought news from the basin villages",
+    "attitude": "warm",
+    "cares": "what he has seen in the villages; the rootworm's tunnels; orders for the stall",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Weighs-Every-Coin",
+      "how": "his parent, for whose stall he brings back orders"
+     },
+     {
+      "who": "Hixee-Ra",
+      "how": "his elder, in whose house he lives"
+     }
+    ],
+    "why": "a courier who rides the roots and hears everything on the way back"
+   }
   },
   {
    "id": "helstrom.V7CK5843EKQS34ZEHS9HJ39CHN",
@@ -2129,7 +2352,24 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "pilgrims have begun to arrive early and some come ill; she keeps the grove and tends the sick",
+    "attitude": "warm",
+    "cares": "the grove, the sick and the Hist; what a body needs to heal",
+    "register": "careful",
+    "ties": [
+     {
+      "who": "Ekaneesh",
+      "how": "a friend, who sings where she heals"
+     },
+     {
+      "who": "Meeja-Tsoi",
+      "how": "her sibling, who guides the pilgrims"
+     }
+    ],
+    "why": "tree-minder and healer, a woman whose trade is patience and watching"
+   }
   },
   {
    "id": "helstrom.V8XSN0ZJXPXDQZ7YC5R2EQYRBK",
@@ -2172,7 +2412,14 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she cooks for the council house and carries a debt to a Lilmoth moneylender she cannot clear",
+    "attitude": "civil",
+    "cares": "stew-roots, the council's table; her debt",
+    "register": "plain",
+    "why": "a cook born in Pusbottom, wary of strangers because of what she owes"
+   }
   },
   {
    "id": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
@@ -2211,7 +2458,24 @@
    ],
    "relations": [],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "his house is full of pilgrims and he has run out of mats",
+    "attitude": "civil",
+    "cares": "mats and floor for the pilgrims; the price of lodging; fishing out of season",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Meeja-Tsoi",
+      "how": "guides the pilgrims he lodges; each says the other cheats them"
+     },
+     {
+      "who": "Ooxa-Leet",
+      "how": "the elder of his household"
+     }
+    ],
+    "why": "a host for a month and a fisher the rest, always counting beds"
+   }
   },
   {
    "id": "helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A",
@@ -2330,7 +2594,20 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "rafts are busy ahead of the Root Talk and the river fork is running high",
+    "attitude": "civil",
+    "cares": "the river villages, cargoes and the water; the boatmen's quarrels",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Sleeps-Last",
+      "how": "an old friend; they settle the boatmen's quarrels between them"
+     }
+    ],
+    "why": "a raft-master of long standing, named by those who could not say her Jel name"
+   }
   },
   {
    "id": "helstrom.RRR4CMCSQPTR9F46FDDSWE8QA1",
@@ -2370,7 +2647,14 @@
     }
    ],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he fishes the stilt landing his father fished and sells to the stalls each dawn",
+    "attitude": "civil",
+    "cares": "the river, his father's landing and what runs there",
+    "register": "plain",
+    "why": "a fisher of the family's own water, content with it"
+   }
   },
   {
    "id": "helstrom.V5Y1EKPHX5PAP9G9GECDA0AHFT",
@@ -2548,7 +2832,14 @@
     }
    ],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he sets his snare lines in the Murkwood and brings feathers to the stall before the market opens",
+    "attitude": "civil",
+    "cares": "fellrunners and the Murkwood; the price of feathers",
+    "register": "plain",
+    "why": "a trapper who spends his nights among the trees and speaks slowly in town"
+   }
   },
   {
    "id": "helstrom.94S90JY82158FHN5AY5YP5ZZDD",
@@ -2757,7 +3048,28 @@
     }
    ],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "the trees near the square are running well and his jars come in heavy",
+    "attitude": "civil",
+    "cares": "sap and the trees he has tapped since boyhood; who buys the best jars",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Wujeel",
+      "how": "buys the best of his jars"
+     },
+     {
+      "who": "Yeelu",
+      "how": "his child, who fires his jars"
+     },
+     {
+      "who": "Tsoonu-Ba",
+      "how": "his youngest, who carries jars"
+     }
+    ],
+    "why": "a gatherer who has tapped the Murkwood all his life"
+   }
   },
   {
    "id": "helstrom.1B0D0R0NB8YGKTRA0FBDG63D36",
@@ -2925,7 +3237,24 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "Wujeel has ordered more jars than she can fire before the Root Talk",
+    "attitude": "warm",
+    "cares": "clay, her kiln and the jars; her friends at the market",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Jaxuul-Em",
+      "how": "her parent, whose sap her jars carry"
+     },
+     {
+      "who": "Wujeel",
+      "how": "orders more jars than she can fire"
+     }
+    ],
+    "why": "a potter young enough to take every order and still keep her thumbprint on each jar"
+   }
   },
   {
    "id": "helstrom.S0DK76G100XS52WQZDVVYBTVE2",
@@ -2977,7 +3306,24 @@
     }
    ],
    "age_band_why": "a child of the household",
-   "age_band": "child"
+   "age_band": "child",
+   "personality": {
+    "situation": "he carries sap jars from the trees to Wujeel's stall and keeps the coin in a knotted cord",
+    "attitude": "warm",
+    "cares": "the jars, the cord of coin, being trusted with it",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Wujeel",
+      "how": "pays him in salve as often as in coin"
+     },
+     {
+      "who": "Jaxuul-Em",
+      "how": "his parent"
+     }
+    ],
+    "why": "the youngest of his house, proud of the work he is given"
+   }
   },
   {
    "id": "helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ",
@@ -3033,7 +3379,20 @@
     }
    ],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he poles into the reed beds at first light for eggs and trusts only Meesha-Rul to carry them",
+    "attitude": "civil",
+    "cares": "nests and colonies within a morning's reach; whom he trusts with the eggs",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Opaxi",
+      "how": "his child, who weaves the baskets for his eggs"
+     }
+    ],
+    "why": "an egg-gatherer who knows the reed beds as his own yard"
+   }
   },
   {
    "id": "helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097",
@@ -3121,7 +3480,20 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "pilgrims buy more of his baskets than townsfolk do, for their offerings to the Hist",
+    "attitude": "warm",
+    "cares": "baskets that do not leak; the talk Chuxee brings from the market",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Kehluk-Aa",
+      "how": "his parent, who carries eggs in his baskets"
+     }
+    ],
+    "why": "a weaver, grown but living at home, who hears news from the stall"
+   }
   },
   {
    "id": "helstrom.ETTKJD26YX7XDKFXRPAAG9Z1H6",
@@ -3235,7 +3607,20 @@
     }
    ],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "two rafts went down the river fork last month and only one came back",
+    "attitude": "civil",
+    "cares": "raft logs, lashings and the river; the lost raft",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Teexu-Ri",
+      "how": "his youngest, who is learning to lash"
+     }
+    ],
+    "why": "a builder whose rafts carry other men's goods and who must answer for them"
+   }
   },
   {
    "id": "helstrom.N5M9Z77098EVAF6MHVEAQXHJYN",
@@ -3421,7 +3806,20 @@
     }
    ],
    "age_band_why": "a child of the household",
-   "age_band": "child"
+   "age_band": "child",
+   "personality": {
+    "situation": "she has been promised the next raft if she finishes her work before Rilsa-Wen",
+    "attitude": "warm",
+    "cares": "knots, tools and winning the raft",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Hameel-Jo",
+      "how": "her parent, who has promised the next raft to whichever helper finishes first"
+     }
+    ],
+    "why": "the builder's youngest, quick and eager, with something to prove"
+   }
   },
   {
    "id": "helstrom.TDZHH1CN4V2FMYTSJEQZWC3W5P",
@@ -3465,7 +3863,14 @@
     }
    ],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he picks lumberries from root-hollows that other gatherers pass by and sells them fresh each morning",
+    "attitude": "civil",
+    "cares": "lumberries and the hollows; getting to market early",
+    "register": "plain",
+    "why": "a gatherer who found his own corner of the swamp"
+   }
   },
   {
    "id": "helstrom.RZSPBET53PEZP1V0AFYJPJ6WRW",
@@ -3664,7 +4069,14 @@
     }
    ],
    "age_band_why": "a child of the household",
-   "age_band": "child"
+   "age_band": "child",
+   "personality": {
+    "situation": "the feather traders came early and the stalls are full; she runs between house and stall",
+    "attitude": "warm",
+    "cares": "customers' faces and the stalls; her evening pipe with Nuexa-Lei",
+    "register": "plain",
+    "why": "the youngest of her house, who runs errands and learns the market"
+   }
   },
   {
    "id": "helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ",
@@ -3708,7 +4120,24 @@
     }
    ],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he cures hides on racks over the water and sells to the tanner and the cobbler",
+    "attitude": "civil",
+    "cares": "river-beast hides; the tanner and cobbler who buy them",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Fuleeka",
+      "how": "his mother, who carves needles from bone"
+     },
+     {
+      "who": "Neeshal",
+      "how": "the tanner who buys his cured hides"
+     }
+    ],
+    "why": "a curer in a trade the water suits"
+   }
   },
   {
    "id": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
@@ -3752,7 +4181,24 @@
     }
    ],
    "age_band_why": "a grandparent (a parent of a parent)",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she must buy bone at the market, because Neeshal sells his to the snare-minders",
+    "attitude": "curt",
+    "cares": "bone, needles and awls; what she is owed",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Neeshal",
+      "how": "has not forgiven him for selling the bones elsewhere"
+     },
+     {
+      "who": "Xaleet-Ur",
+      "how": "her child, whose house she works in"
+     }
+    ],
+    "why": "an old carver, proud of her light work and sore about the bone"
+   }
   },
   {
    "id": "helstrom.D7F5JD4W07GZEZDYM8XD4CW34H",
@@ -3915,7 +4361,20 @@
     }
    ],
    "age_band_why": "a parent of a grown child",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "half the district's stilt houses lie on his mats and he wants only good reed",
+    "attitude": "civil",
+    "cares": "reeds, mats and their weaving; the quality of the cut",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Wethu-Zan",
+      "how": "his youngest, who sorts the reed he weaves"
+     }
+    ],
+    "why": "a weaver whose mats the district uses"
+   }
   },
   {
    "id": "helstrom.Y0P87B6GQ1HGAB4NGKSZPE3JTV",
@@ -4101,7 +4560,20 @@
     }
    ],
    "age_band_why": "a child of the household",
-   "age_band": "child"
+   "age_band": "child",
+   "personality": {
+    "situation": "Kuzuul-Se cuts the reed too green, and he says the mats will split",
+    "attitude": "curt",
+    "cares": "which stalks are any good; being quicker than he lets on",
+    "register": "brisk",
+    "ties": [
+     {
+      "who": "Dasheel-Ko",
+      "how": "his parent, who weaves the sorted reed"
+     }
+    ],
+    "why": "the youngest of a weaver's house who thinks he knows reed better than the cutters"
+   }
   }
  ]
 }
