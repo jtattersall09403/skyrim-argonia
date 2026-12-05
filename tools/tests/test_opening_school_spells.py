@@ -34,8 +34,9 @@ def test_one_novice_spell_per_chosen_school():
     table = _table()
     rec = yaml.safe_load(RECORD.read_text())
     taught_any = 0
-    for st in rec["stages"]:
-        acts = st.get("onEnter") or []
+    # each trade's stage, and each own pick's topic (its grants), raise skills and teach their schools' spells
+    for st in rec["stages"] + [{"id": t["id"], "onEnter": t["grants"]} for t in rec["topics"] if t.get("grants")]:
+        acts = [a for a in st.get("onEnter") or [] if isinstance(a, dict)]
         schools = {a["raiseSkill"][0] for a in acts if "raiseSkill" in a} & SCHOOLS
         form, names = _compile(acts)
         spells = sorted(r["spell"] for r in form if r["do"] == "teach_spell")

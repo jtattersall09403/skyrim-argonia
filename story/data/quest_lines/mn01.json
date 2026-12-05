@@ -182,7 +182,7 @@
     "variant": "main",
     "prompt": "Archery.",
     "lines": [
-     "Archery. With a bow you can bring down the game in the reeds.",
+     "Archery.",
      "Which skill follows it? Or have you finished?"
     ],
     "facts": []
@@ -224,8 +224,8 @@
     "variant": "main",
     "prompt": "Light Armor.",
     "lines": [
-     "Light armour. It is easy to carry through the reeds.",
-     "What is the one after it, if there is one?"
+     "Light armour.",
+     "What comes after it, or is that the last?"
     ],
     "facts": []
    }
@@ -336,8 +336,8 @@
     "variant": "main",
     "prompt": "Alchemy.",
     "lines": [
-     "Alchemy. With it you can make the poultices and the pots.",
-     "What is left in you to name? Say so if there is nothing more."
+     "Alchemy.",
+     "Give me another, or say there is nothing more."
     ],
     "facts": []
    }
