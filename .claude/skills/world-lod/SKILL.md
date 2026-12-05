@@ -1,6 +1,6 @@
 ---
 name: world-lod
-description: Build the new world's LOD (far terrain, trees, objects, the map) on the play machine from the world file, running only the steps a change made stale, the small test world first; then check it and deploy. Holds what gets LOD by which mechanism, the rule that LOD is made for our worldspace alone, each step's key and save points, and the machine's care. Use after any world rebuild that reaches the world file, after places are built, and for any change to the LOD plan, scripts, settings or tools.
+description: Build the new world's LOD (far terrain, trees, objects, the map) on the play machine from the world file, running only the steps a change made stale, the small test world first; then check it and deploy. Holds what gets LOD by which mechanism, the rule that LOD is made for our worldspace alone, each step's key and save points, and the machine's care. Use once, at the very end, when the walks are done and place changes have stopped, and for any change to the LOD plan, scripts, settings or tools.
 ---
 
 # Build the new world's LOD
@@ -11,11 +11,18 @@ profile, archived in the private bucket, never committed. One script drives it f
 `infra/gpu-box/lod.sh`; `lod.ps1` is the machine's half. A step runs only when something it reads has changed.
 Measurements and reasons are in [the LOD design](../../../docs/design/lod.md).
 
+## When the LOD is built
+
+Once, at the very end: when the walks of the places are done and place changes have stopped. The build is slow, and
+every change to a thing with a distant model makes it stale, so a LOD built earlier is built again. Until then no
+LOD stage is run on the whole world. A stale LOD never holds a deploy or a walk: both go ahead on the LOD that is
+laid, or on none. Work on the LOD plan, scripts, settings and tools is proved on the small test world (section 4).
+
 ## The order of work
 
 | Step | What | Where |
 |---|---|---|
-| 1 | The world file is green, settled and on the play machine, and every built place is level and checked on it | the skill `world-build`, section 7 |
+| 1 | The walks are done and place changes have stopped; the world file is green, settled and on the play machine, and every built place is level and checked on it | the skill `world-build`, section 7 |
 | 2 | Read which steps the change makes stale | section 3, `lod.sh keys` |
 | 3 | Run the stage on the small world when a script, a setting, a tool or the plan's code changed | section 4 |
 | 4 | Preflight, and mend every fault it names | section 5 |

@@ -1,5 +1,12 @@
 # Helstrom: the seat and the stake
 
+> **Parked draft. Not the plan.** The owner withdrew this story and its four quests on 2026-12-05: "ditch the
+> central tension and story for now. We will come back to it later, as well as side quests." He will author
+> Helstrom's stories and side quests later. Nothing here is the world's truth or a promise, nothing here is to be
+> built, and no builder, place agent or quest writer reads this page as a brief. The place record, the city's design
+> and the promise list no longer state any of it. The 21 older one-line Helstrom premises in the story database
+> are untouched and unbuilt, and wait on the same later authoring.
+
 This page is the plot of Helstrom's own story: what the city is about, what is inside its Xanmeer and the four
 quests that carry its conflicts. It was written on 2026-12-04 to the owner's note on issue 119, in which he called
 the city's first story boring and thin on lore and pointed out that the Xanmeer's inside had not been described. It

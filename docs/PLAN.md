@@ -92,6 +92,9 @@ Each phase is one file in [phases/](phases/README.md) and ends when the owner sa
 | [nw-magic](phases/nw-magic.md) | magic, delivered through the phases above as each meets it (#105) |
 | [nw-art](phases/nw-art.md) | new art, delivered through the phases above as each meets it (#94) |
 
+The world's LOD (far terrain, trees, objects and the map) is not part of any phase's close. It is built once, at
+the very end, when the walks are done and place changes have stopped, by the skill `world-lod`.
+
 New art is the owner's approved programme ([research/new-art/PROPOSAL.md](research/new-art/PROPOSAL.md)), delivered by [nw-art](phases/nw-art.md).
 
 ## 5. Risks, named
@@ -99,7 +102,8 @@ New art is the owner's approved programme ([research/new-art/PROPOSAL.md](resear
 - **Scale.** 258 places, each drafted by one agent and reviewed by the owner; the slice phases exist to make the
   recipe right before it is run widely.
 - **Rebuild cost.** A world rebuild and its LOD are long jobs on a small budget; they run once, when asked,
-  rehearsed on the small test world first.
+  rehearsed on the small test world first. The LOD is built once, at the very end, when the walks are done and
+  place changes have stopped; a stale LOD never holds a deploy or a walk (owner, 2026-12-05).
 - **New faces** need FaceGen from the Creation Kit; templates avoid it where a unique face is not worth it.
 - **The stack on the pinned runtime**: a mod with no 1.7.104 build is swapped for an equivalent or dropped,
   recorded in `mods/README.md`.

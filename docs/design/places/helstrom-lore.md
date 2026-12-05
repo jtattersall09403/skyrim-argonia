@@ -1,9 +1,9 @@
 # Helstrom: its lore and its feel
 
-One page on what the lore gives us for Helstrom, what it leaves to us and what should make the city feel like no
-other. The city's story is built on it ([the seat and the stake](../../../story/design/quests/lines/helstrom.md)),
-and its buildings are designed in [helstrom-city](helstrom-city.md). Sources are the files under `story/lore/`,
-cited as `file:line`. A statement marked **X** is ours, reasoned from the lore beside it.
+One page on what the lore gives us for Helstrom, what it leaves open and what should make the city feel like no
+other. The city's buildings are designed in [helstrom-city](helstrom-city.md). Its stories and side quests are not
+planned yet: the owner will author them later (owner, 2026-12-05). Sources are the files under `story/lore/`,
+cited as `file:line`.
 
 ## What the lore establishes
 
@@ -14,7 +14,7 @@ cited as `file:line`. A statement marked **X** is ours, reasoned from the lore b
 - **Taken in all but name, once.** By the Third Era it was "a fully incorporated city-state" of the Empire, with
   Imperial villages built around it. In the last years of that era it had a king with an Imperial name, Germanus.
   It was called the capital and was a rival of Stormhold (`helstrom.md:40-46`). The lore never puts these facts
-  beside the boast. Our story does.
+  beside the boast.
 - **Dangerous from the inside.** Its guard is said to be dangerous, and its alleys are called both wonderful and
   dangerous (`helstrom.md:11-12`). A design for a gladiators' league gave the city a team called the Pit Daemons,
   which is a weak hint of a fighting custom (`helstrom.md:54-57`).
@@ -49,19 +49,13 @@ party, the Xeech-Leel, has its formal seat there and is put up with (`extrapolat
 Its council sits in the city's Xanmeer, which is one more way in which that party grows like the An-Xileel it
 replaced (`topics/material-culture.md:302-307`).
 
-## What the lore leaves open, and what we do with it
+## What the lore leaves open
 
-| Open in the lore | Our answer (X) |
-|---|---|
-| How a city can be "never taken" and also an Imperial city-state with a king | The city lent the Empire a king, and the last one would not get up. This is the city's buried shame and the centre of its story |
-| What its Xanmeer was and what is in it | The seat of the Root-Folk's priest-kings. Its hall has the throne. Behind the hall is the chamber where the first tree died walled in |
-| Why its Hist is young, in the oldest city of the marsh | The city tree grew from the root of the walled tree after Duskfall |
-| Why the guard is dangerous and the alleys wonderful | By night the watch may call anyone out to a fight that ends when one yields. Raft crews come for it |
-| Whether the Scalded Throne is Helstrom's | We do not say. Raft crews call the seat that. The city calls it the seat and lets a lizard have it |
-| Where the An-Xileel hid from Umbriel | We leave this alone. It belongs to the main quest's wound and not to this city |
-
-The lore files are thin on four points, and nothing of ours leans on them: the city's layout, its rulers between
-the First Era and Germanus, what the Pit Daemons were, and any event in the city after 3E 433.
+Each of these is open ground for the later authoring, and nothing is planned on any of them: how a city can be
+"never taken" and also an Imperial city-state with a king; what its Xanmeer was; why the guard is dangerous and the
+alleys wonderful; whether the Scalded Throne is Helstrom's. The lore files are thin on four more points: the city's
+layout, its rulers between the First Era and Germanus, what the Pit Daemons were, and any event in the city after
+3E 433.
 
 ## What makes it unlike any other city
 
@@ -73,13 +67,9 @@ the First Era and Germanus, what the Pit Daemons were, and any event in the city
   keeps as a warning.
 - **A capital that does not care that it is one.** The province's rulers lodge here and are ignored. The people
   are dry and hard to impress, and they are proud of one thing only.
-- **Its danger is its own custom,** not bandits or beasts: a guard that fights visitors for sport, and politely.
-- **It is the one Argonian place that has never changed.** In a faith that teaches change, that is a kind of
-  heresy, and the preachers of Sithis say so.
+- **Its danger is its own,** not bandits or beasts: the lore names its guard and its alleys.
 
 ## How it should feel
 
 Warm, crowded, wet and sure of itself. Reed and mud under great roots, black mud in the pools, lamps on the plank
-walks. People who answer a stranger's question with a drier question. A joke that the whole city is in on (the
-lizard) and a silence that the whole city keeps (the breath in the recitation). Fights that end in a meal. Under
-all of it, one shut door.
+walks. People who answer a stranger's question with a drier question.

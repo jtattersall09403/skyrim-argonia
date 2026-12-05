@@ -41,6 +41,10 @@ reads this first; a new ruling is added here the day it is made, as well as to o
   complementary", and it fits the buildings and people already planned so that changes are cheap (#119, 2026-12-04).
 - A place's design says what is inside its most notable building. Helstrom's said "nothing about what's actually in
   the Xanmeer despite the fact that it will be the city's most notable building" (#119, 2026-12-04).
+- A place's stories wait for the owner where he says so. Of Helstrom: "ditch the central tension and story for
+  now. We will come back to it later, as well as side quests. Keep everything else that makes it feel alive but we
+  will properly author its stories and quests further down the line" (2026-12-05). A drafted story is then a parked
+  draft: never the world's truth, a promise or a brief.
 
 
 ## Action and the player's skills
