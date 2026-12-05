@@ -72,11 +72,11 @@
    "esp_sha": "33d4d6bf1a79b1ea"
   },
   "objective.marker:activator": {
-   "hash": "0f3c7406f70730c9",
+   "hash": "abdb050b26c47868",
    "station": "pg09",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "objective.marker:book": {
    "hash": "10e224d6f9c8126d",
@@ -98,6 +98,13 @@
    "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
+  },
+  "objective.marker:thing": {
+   "hash": "99f4966550d426a5",
+   "station": "pg03",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "result.add_number": {
    "hash": "932b90e723644b3f",
@@ -268,11 +275,11 @@
    "esp_sha": "a37d1608ce5c3fb3"
   },
   "result.switch_off:activator@inside": {
-   "hash": "0f3c7406f70730c9",
+   "hash": "abdb050b26c47868",
    "station": "pg09",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "result.switch_on:creature@outside": {
    "hash": "3d264251c7f04d36",
@@ -282,18 +289,18 @@
    "esp_sha": "4e5bb06957198e53"
   },
   "result.switch_on:person@inside": {
-   "hash": "0f3c7406f70730c9",
+   "hash": "abdb050b26c47868",
    "station": "pg09",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "result.switch_on:person@inside + trigger.death:person@inside": {
-   "hash": "0f3c7406f70730c9",
+   "hash": "abdb050b26c47868",
    "station": "pg09",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "result.switch_on:person@outside": {
    "hash": "3d264251c7f04d36",
@@ -373,11 +380,11 @@
    "esp_sha": "4e5bb06957198e53"
   },
   "trigger.death:person@inside": {
-   "hash": "0f3c7406f70730c9",
+   "hash": "abdb050b26c47868",
    "station": "pg09",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.death:person@outside": {
    "hash": "3d264251c7f04d36",
@@ -399,6 +406,13 @@
    "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 6 in the hall: 'Begin station 6.' -> stage 10, objective shown, bandit and crab enabled, 'Proving Frost' taught (the player holds our copy 1D80005F, hasspell 1; the expect file names Skyrim's 02B96B, which reads 0: the expect writer is wrong, batched). Fault seen, batched: the mudcrab, enabled at stage 10, wandered into the keepers and pulled the bandit 1.6k units off his post into its fight; stand-in to walk on: crab disabled, bandit set back on his spot. Walked up the path: the bandit spoke first ('Station 6: I spoke first. Your purse or your life?'), stage 20, 'Meet the bandit' completed. 'About my purse.' then 'Never.' -> he turned hostile and hit me. Killed by command -> stage 30, 'Take the pick from the bandit's body'. E on the body, took all -> stage 40, 'Kill the mudcrab'. Crab re-enabled and killed by command -> stage 50, quest completed (the first kill, in the frame it was enabled, did not fire the death trigger; resurrected and killed again, it did). Stills 2444, 2447, 2453, 2456, 2462, 2465, 2467, 2469, 2471, 2472, 2474, 2475, 2483.",
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
+  },
+  "trigger.line:speaks_first:person@inside": {
+   "hash": "abdb050b26c47868",
+   "station": "pg09",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.line:topic:person@inside": {
    "hash": "10e224d6f9c8126d",
@@ -449,6 +463,13 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "trigger.line:topic:person@outside > trigger.take:thing@outside": {
+   "hash": "99f4966550d426a5",
+   "station": "pg03",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "trigger.quest_stage": {
    "hash": "b2480d3ea12cb788",
    "station": "pg11",
@@ -491,6 +512,13 @@
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },
+  "trigger.take:thing@outside": {
+   "hash": "99f4966550d426a5",
+   "station": "pg03",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "trigger.take:thing@outside > trigger.line:topic:person@inside": {
    "hash": "10e224d6f9c8126d",
    "station": "pg05",
@@ -498,19 +526,33 @@
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },
+  "trigger.take:thing@outside > trigger.line:topic:person@outside": {
+   "hash": "99f4966550d426a5",
+   "station": "pg03",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.take:thing@outside > trigger.take:container@outside": {
+   "hash": "99f4966550d426a5",
+   "station": "pg03",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "trigger.use:activator@inside": {
-   "hash": "0f3c7406f70730c9",
+   "hash": "abdb050b26c47868",
    "station": "pg09",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.use:activator@inside > trigger.death:person@inside": {
-   "hash": "0f3c7406f70730c9",
+   "hash": "abdb050b26c47868",
    "station": "pg09",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 13 outside: 'Begin station 13.' -> stage 10, thief enabled. In the hall, E on the lever at arm's length -> 'Completed: Pull the lever in the hall. Kill the thief.', stage 20. Fault seen, batched: the thief (bandit template) is hostile when switched on, and the hall's keepers had already killed him before the lever, so the death at 20 could not fire; stand-in: resurrected and killed by command -> stage 30, 'Tell Keeper 13 outside.' E on Keeper 13: 'The thief is dead.' -> stage 40, quest completed, lever switched off (disabled 1). Stills 2485, 2488, 2493, 2494, 2496, 2500, 2502, 2505.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.use:container@inside": {
    "hash": "10e224d6f9c8126d",
