@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261205T112944",
+ "place_id": "helstrom",
+ "name": "The Xanmeer: the courier's mat and spot inside the hall at the foot of the north door's stair, on the walking mesh; the Name Room's second mat clear of the wall's foot",
+ "at": "2026-12-05T11:29:44Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANNAMEMATB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16333.33,
+     -139.96,
+     -175.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16483.33,
+     -139.96,
+     -175.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T11:29:44Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANCOURIERMAT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16330.0,
+     4120.0,
+     -132.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16330.0,
+     3650.0,
+     -288.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T11:29:44Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANCOURIERSPOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16330,
+     4120,
+     -146
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16330.0,
+     3650.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T11:29:44Z"
+  }
+ ]
+}

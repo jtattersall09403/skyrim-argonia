@@ -11450,6 +11450,24 @@
    "never": false
   },
   {
+   "id": "King of the Murkmire.esp:9849BB",
+   "form_key": "9849BB:King of the Murkmire.esp",
+   "plugin": "King of the Murkmire.esp",
+   "edid": "KoTMBookChildrenOfTheRoot",
+   "name": null,
+   "record": "BOOK",
+   "item_kind_id": "book",
+   "value": 13,
+   "material": null,
+   "material_id": null,
+   "power_kind": null,
+   "power": null,
+   "stock_tier_id": "T1",
+   "enchanted": false,
+   "significant": false,
+   "never": false
+  },
+  {
    "id": "King of the Murkmire.esp:99E4A2",
    "form_key": "99E4A2:King of the Murkmire.esp",
    "plugin": "King of the Murkmire.esp",
