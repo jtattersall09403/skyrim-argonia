@@ -236,7 +236,7 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -63375.96,
+     -63015.96,
      54293.8
     ],
     "rot_z": 4.65085,
@@ -336,7 +336,7 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -65356.35,
+     -64996.35,
      54208.68
     ],
     "rot_z": 1.433,
@@ -1745,8 +1745,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -84879.61,
-     64715.14
+     -84902.78,
+     64764.41
     ],
     "rot_z": 5.8068,
     "scale": 1.02,
@@ -4510,7 +4510,8 @@
   "agent-20261205T122455",
   "agent-20261205T122511",
   "agent-20261205T130133",
-  "agent-20261205T203154"
+  "agent-20261205T203154",
+  "agent-20261205T211237"
  ],
  "wholesale": {
   "offset": 180.0,
