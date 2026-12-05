@@ -766,18 +766,18 @@ def _pg08(st):
     # switched on outside by a line inside the hall: across the line between inside and outside (the ceiling's away)
     f = Form(st); k = f.keeper(inside=True)
     b = f.ref(f"person.{f.sid}.bandit", "person", "template_person", PERSON, dy=1800, enabled=False, name="Proving Bandit")
-    # the crab stands a cell beyond the bandit's (switched on away from the player) and comes on only once the bandit is
-    # dead: on earlier, it fights whoever is near and drags the bandit off his spot
-    cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, dy=3300, enabled=False, hostile=True)
+    # the crab is switched on with the bandit, while the player is in the hall (away), and stands far up the path, out of
+    # reach of the bandit and the keepers: within it, it fights them and drags the bandit off his spot
+    cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, dy=5000, enabled=False, hostile=True)
     item = ITEMS["lockpick"]
     key = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=b)
     f.form["names"][SPELL] = SPELL_NAME
     f.stage(0, "", shown=False)
     f.stage(10, "Hall Keeper 6 taught me a frost spell and sent me to the bandit up the path outside.",
-            [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}])
+            [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}, {"do": "switch_on", "ref": cr}])
     f.stage(20, "The bandit spoke to me first.")
-    f.stage(30, "I killed the bandit.")
-    f.stage(40, "I took the bandit's pick. A mudcrab came up the path beyond his spot.", [{"do": "switch_on", "ref": cr}])
+    f.stage(30, "I killed the bandit.", [_held(item, 40)])
+    f.stage(40, "I took the bandit's pick. A mudcrab waits further up the path.")
     f.stage(50, "I killed the mudcrab by the bandit's spot.", ending="completed")
     f.objective(10, "Meet the bandit up the path.", [10], [20], [b])
     f.objective(20, "Kill the bandit.", [20], [30], [b])
@@ -792,11 +792,11 @@ def _pg08(st):
            [{"do": "speaker_hostile"}], kind="answer")
     f.trigger("death", b, 20, 30, choice=True); f.trigger("take", key, 30, 40); f.trigger("death", cr, 40, 50)
     f.step("ask Hall Keeper 6 in the hall to begin", [f"stage {f.edid} >= 10"],
-           [f"spell {SPELL} known", f"enabled {f.a(b)} yes", f"enabled {f.a(cr)} no", f"objective {f.edid} 10 shown"])
+           [f"spell {SPELL} known", f"enabled {f.a(b)} yes", f"objective {f.edid} 10 shown"])
     f.step("walk out and up the path to the bandit (he speaks first)", [f"stage {f.edid} >= 20"],
            [f"objective {f.edid} 20 shown"])
     f.step("answer him Never, and kill him", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
-    f.step("take his pick", [f"stage {f.edid} >= 40"], [f"items player {item} >= 1", f"enabled {f.a(cr)} yes"])
+    f.step("take his pick", [f"stage {f.edid} >= 40"], [f"items player {item} >= 1"])
     f.step("kill the mudcrab", [f"stage {f.edid} >= 50"], [f"quest {f.edid} completed"])
     return [f]
 

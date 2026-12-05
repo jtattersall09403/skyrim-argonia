@@ -3,7 +3,6 @@ step 1 ask Hall Keeper 6 in the hall to begin
 when stage ARG_PG_PG08 >= 10
 expect spell 02B96B:Skyrim.esm known
 expect enabled alias:ARG_PG_PG08:person.pg08.bandit yes
-expect enabled alias:ARG_PG_PG08:person.pg08.crab no
 expect objective ARG_PG_PG08 10 shown
 step 2 walk out and up the path to the bandit (he speaks first)
 when stage ARG_PG_PG08 >= 20
@@ -14,7 +13,6 @@ expect objective ARG_PG_PG08 20 completed
 step 4 take his pick
 when stage ARG_PG_PG08 >= 40
 expect items player 00000A:Skyrim.esm >= 1
-expect enabled alias:ARG_PG_PG08:person.pg08.crab yes
 step 5 kill the mudcrab
 when stage ARG_PG_PG08 >= 50
 expect quest ARG_PG_PG08 completed

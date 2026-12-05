@@ -34,6 +34,10 @@
     {
      "do": "switch_on",
      "ref": "person.pg08.bandit"
+    },
+    {
+     "do": "switch_on",
+     "ref": "person.pg08.crab"
     }
    ],
    "journal": "Hall Keeper 6 taught me a frost spell and sent me to the bandit up the path outside."
@@ -49,20 +53,21 @@
    "number": 30,
    "shown": true,
    "ending": "none",
-   "results": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 40,
+     "if_held": "00000A:Skyrim.esm"
+    }
+   ],
    "journal": "I killed the bandit."
   },
   {
    "number": 40,
    "shown": true,
    "ending": "none",
-   "results": [
-    {
-     "do": "switch_on",
-     "ref": "person.pg08.crab"
-    }
-   ],
-   "journal": "I took the bandit's pick. A mudcrab came up the path beyond his spot."
+   "results": [],
+   "journal": "I took the bandit's pick. A mudcrab waits further up the path."
   },
   {
    "number": 50,
@@ -192,9 +197,9 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": -25268.0,
-    "y": 212036.0,
-    "z": 163.8,
+    "x": -25568.0,
+    "y": 214800.0,
+    "z": 350.0,
     "rz": 3.1416
    },
    "hostile": true
