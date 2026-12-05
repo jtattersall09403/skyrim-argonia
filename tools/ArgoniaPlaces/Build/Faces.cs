@@ -38,6 +38,7 @@ static class Faces
             o.ObserveDeadBodyOverridePackageList.Clear(); o.GuardWarnOverridePackageList.Clear();
             o.CombatOverridePackageList.Clear(); o.DefaultPackageList.Clear(); o.CrimeFaction.Clear();
             o.GiftFilter.Clear(); o.Voice.Clear(); o.AttackRace.Clear(); o.Sound = null;
+            o.Attacks.Clear();  // an attack names its spell (a KotM creature base's disease), which a face bake never needs
             o.Template.Clear(); o.Configuration.TemplateFlags = 0;
             mod.Npcs.Add(o); n++;
         }
