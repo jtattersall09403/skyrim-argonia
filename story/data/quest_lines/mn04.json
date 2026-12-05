@@ -242,5 +242,19 @@
     ]
    }
   ]
+ },
+ "topic.mn04-nesh-early": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Are you Nesh-Deeka?",
+    "lines": [
+     "Yes, I am Nesh-Deeka. I keep the city's runners. They carry loads out to the towns and bring word back to the Runners' Room.",
+     "I do not take on runners I do not know. Someone I trust must vouch for you before I hire you."
+    ],
+    "facts": []
+   }
+  ]
  }
 }

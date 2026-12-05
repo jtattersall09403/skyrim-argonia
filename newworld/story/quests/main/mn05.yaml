@@ -296,7 +296,7 @@ placements:
   enabled: true
 - ref: door.mn.tally-room
   kind: door
-  formKey: 'helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C'
+  formKey: '013451:ArgoniaNWPlaces.esp'
   anchor:
     place: helstrom
     need: the east door behind the throne in the Xanmeer (HelstromXanmeer), named "Runners' Room", Adept lock, key on Raxeela-Hut; the room behind it has a table with two seats, shelves and chests (from MN10 Never-Writes-Twice stands at the back of the same room); nothing in it marks the order
@@ -352,7 +352,8 @@ placements:
   kind: thing
   base:
     kind: template_item
-    id: Skyrim clay jar
+    id: 'Skyrim.esm:08632A'
+    about: Skyrim clay jar
   container: thing.mn05.keel-raa-pack
   owner: npc.mn.keel-raa
   enabled: true
@@ -390,8 +391,7 @@ placements:
   enabled: true
 - ref: npc.mn.cheeval-xu
   kind: person
-  formKey: Helstrom draft people row helstrom.C2855503QH3SHVRJDJSG1E9MKM (Cheeval-Xu), standing at the root landing under
-    the city tree
+  formKey: helstrom:actor:helstrom.C2855503QH3SHVRJDJSG1E9MKM
   enabled: true
   name: Cheeval-Xu
 - ref: npc.mn.jal-veesa-minder

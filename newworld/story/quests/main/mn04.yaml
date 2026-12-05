@@ -1011,9 +1011,9 @@ topics:
   person: npc.mn.nesh-deeka
   stages: [10, 15, 20, 30]
   essential: false
-  intent: "Nesh-Deeka, met at her house or in the street before Vosh-Leera sends the player (the rootworm is open to anyone). Tells: she
-    is, and she takes no business from strangers who come with no word from anyone she knows. Checks: nothing. Does:
-    nothing."
+  intent: "Nesh-Deeka, met in the Runners' Room or at her house before Vosh-Leera sends the player (the rootworm is open to
+    anyone), speaking in her cover as keeper of the city's runners. Tells: she is Nesh-Deeka, and runners are hired only
+    through someone who vouches for you. Checks: nothing. Does: nothing."
   uses: []
   new: true
 - id: topic.mn04-ride

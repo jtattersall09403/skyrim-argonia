@@ -1138,18 +1138,20 @@ static class QuestForm
         return below.Count > 0 ? below.Max() : l.MinBy(h => MathF.Abs(h.top - z)).top;
     }
 
-    /// A thing on a surface rests on the highest surface under its footprint (its bounds' corners, a few units in, and its
-    /// centre) within 40 of the spot, so no part of it sinks into an uneven floor.
+    /// A thing on a surface rests its bottom on the highest surface under its footprint (its bounds' corners, a few units
+    /// in, and its centre) within 40 of the spot, so no part of it sinks into an uneven floor or a bridge's logs.
     static P3Float Footprint(Ctx c, FormKey cell, FormKey world, bool interior, P3Float at, FormKey baseKey)
     {
         var ob = c.Mod.EnumerateMajorRecords<IPlaceableObjectGetter>().Concat(Enumerable.Reverse(c.Mods).SelectMany(m => m.EnumerateMajorRecords<IPlaceableObjectGetter>()))
             .FirstOrDefault(x => x.FormKey == baseKey) is IObjectBoundedGetter bd ? bd.ObjectBounds : null;
         if (ob == null) return at;
+        // the thing's own bottom (its bounds' floor, below its origin for a model centred on it) rests on the surface
+        var below = MathF.Min(0, ob.First.Z);
         var z = at.Z;
         foreach (var x in new[] { ob.First.X + 4f, 0f, ob.Second.X - 4f })
             foreach (var y in new[] { ob.First.Y + 4f, 0f, ob.Second.Y - 4f })
                 foreach (var h in Surfaces(c, cell, world, interior, new P3Float(at.X + x, at.Y + y, at.Z)))
-                    if (MathF.Abs(h.Top - at.Z) <= 40) z = MathF.Max(z, MathF.Ceiling(h.Top));
+                    if (MathF.Abs(h.Top - (at.Z + below)) <= 40) z = MathF.Max(z, MathF.Ceiling(h.Top - below));
         return new P3Float(at.X, at.Y, z);
     }
 
