@@ -115,14 +115,40 @@ def run() -> int:
             d["results"] = (d["results"] + [{**e, "rc": rc, "line": line, "done": time.strftime("%H:%M:%S")}])[-30:]
 
 
+def _doing(pid: int) -> str:
+    """What the runner is running now: its deepest child's command line, cut short."""
+    cur = pid
+    for _ in range(12):
+        try:
+            kids = Path(f"/proc/{cur}/task/{cur}/children").read_text().split()
+        except OSError:
+            break
+        if not kids:
+            break
+        cur = int(kids[-1])
+    try:
+        cmd = Path(f"/proc/{cur}/cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace").strip()
+    except OSError:
+        return "?"
+    return (cmd[:100] or "?") if cur != pid else "between steps"
+
+
 def status() -> int:
+    dead = False
     with locked(write=False) as d:
         if d.get("running"):
-            print(f"landing: {d['running']['wt']}")
+            r = d["running"]
+            if _runner_alive(d):
+                print(f"landing: {r['wt']} since {r.get('at', '?')} (runner {d['runner']['pid']}: {_doing(d['runner']['pid'])})")
+            else:   # a dead runner's stale line: the next add (or this) starts a runner, which lands it first again
+                print(f"landing: {r['wt']} since {r.get('at', '?')}: its runner is DEAD; a runner is started again now")
+                dead = True
         for e in d["queue"]:
             print(f"queued: {e['wt']}{' (place)' if e['place'] else ''} since {e['at']}")
         for r in d["results"][-10:]:
             print(f"{'landed' if r['rc'] == 0 else 'REFUSED'} {r['done']}: {r['wt']}  {r['line']}")
+    if dead:
+        _start()
     return 0
 
 

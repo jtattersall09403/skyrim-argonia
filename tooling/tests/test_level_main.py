@@ -227,3 +227,22 @@ def test_a_jobs_time_log_rows_never_hold_the_main_tree(scene):
     assert r.returncode == 0, r.stdout + r.stderr
     assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
     assert (main / log).read_text() == '{"a": 1}\n{"lane": 2}\n{"job": 3}\n'   # every row kept, none twice
+
+
+def test_a_dirty_file_a_queued_lane_holds_is_no_collision_and_wakes_no_one(scene):
+    env, main, other, tmp = scene
+    commit_in(env, other, {"d.txt": "d2\n"}, "d landed")
+    lane = tmp / "lane"
+    g(env, tmp, "clone", "-q", str(tmp / "o.git"), str(lane))
+    (lane / "d.txt").write_text("the lane's d\n")
+    g(env, lane, "commit", "-qam", "lane d")
+    (main / "d.txt").write_text("the lane's d\n")          # an agent wrote the lane's file into the main tree
+    st = tmp / "home/.argonia/state"
+    st.mkdir(parents=True, exist_ok=True)
+    (st / "land-queue.json").write_text(json.dumps({"queue": [{"wt": str(lane), "place": False, "at": "13:25"}],
+                                                    "running": None, "results": []}))
+    r = level(env, main, "--auto")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
+    assert not (st / "agent-wake-pending").exists()
+    assert g(env, lane, "show", "HEAD:d.txt") == "the lane's d"   # its content is safe in the lane

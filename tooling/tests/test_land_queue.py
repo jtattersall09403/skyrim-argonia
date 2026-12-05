@@ -47,3 +47,20 @@ def test_wait_returns_the_moment_its_landing_has_a_result(tmp_path, monkeypatch,
 
 def test_the_runner_runs_from_the_main_trees_tooling():
     assert (q.main_tooling() / "land_queue.py").exists() and ".claude/worktrees" not in str(q.main_tooling())
+
+
+def test_status_says_what_a_live_runner_does_and_restarts_a_dead_ones_landing(tmp_path, monkeypatch, capsys):
+    import json
+    import os
+    monkeypatch.setattr(q, "STATE", tmp_path)
+    monkeypatch.setattr(q, "QUEUE", tmp_path / "land-queue.json")
+    starts = []
+    monkeypatch.setattr(q, "_start", lambda: starts.append(1))
+    d = {"queue": [], "results": [], "running": {"wt": "/x/lane", "place": True, "at": "13:19"}, "runner": {"pid": os.getpid()}}
+    q.QUEUE.write_text(json.dumps(d))
+    q.status()
+    assert "since 13:19 (runner" in capsys.readouterr().out and not starts
+    d["runner"]["pid"] = 2 ** 22 + 7   # no such process: a stale line
+    q.QUEUE.write_text(json.dumps(d))
+    q.status()
+    assert "DEAD" in capsys.readouterr().out and starts == [1]

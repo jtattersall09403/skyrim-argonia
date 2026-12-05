@@ -179,10 +179,35 @@ def lane_job(cmd: str, lanes: list[Path]) -> bool:
     return any(str(w) in cmd or re.search(rf"(?<![\w.-]){re.escape(w.name)}(?![\w.-])", cmd) for w in lanes)
 
 
+def lane_trees() -> list[Path]:
+    """The worktrees the landing queue holds: queued, and the one landing now."""
+    try:
+        d = json.loads((STATE / "land-queue.json").read_text())
+    except (OSError, ValueError):
+        return []
+    return [Path(e["wt"]) for e in [*(d.get("queue") or []), *([d["running"]] if d.get("running") else [])]
+            if e.get("wt") and Path(e["wt"]).is_dir()]
+
+
+def held_by_lane(tree: Path, p: str, lanes: list[Path]) -> str | None:
+    """The queued or landing lane whose committed copy of `p` is byte for byte the tree's: the content is safe in it
+    (it lands with the lane), so it is no work in the way."""
+    f = tree / p
+    if not f.is_file():
+        return None
+    blob = out(tree, "hash-object", "--", p)
+    for wt in lanes:
+        got = git(wt, "rev-parse", "-q", "--verify", f"HEAD:{p}", check=False).stdout.strip()
+        if got and got == blob:
+            return str(wt)
+    return None
+
+
 def classify(tree: Path, target: str) -> tuple[list[dict], list[dict]]:
     """(stale, real): each dirty path judged against the committed versions."""
     stale, real = [], []
     refs = ["HEAD", target]
+    lanes = lane_trees()
     for xy, p in status(tree):
         if never(p):
             continue
@@ -202,6 +227,8 @@ def classify(tree: Path, target: str) -> tuple[list[dict], list[dict]]:
             blob = out(tree, "hash-object", "--", p)
             ok = blob in {head, landing} - {None} or blob in history_blobs(tree, p, refs)
             row["fix"] = "head" if head else "unstage"
+            if not ok and lanes and (held := held_by_lane(tree, p, lanes)):
+                row["held_by"] = held   # its content is committed in a queued lane: no work in the way (below)
         (stale if ok else real).append(row)
     return stale, real
 
@@ -323,6 +350,13 @@ def level(tree: Path, mode: str, auto: bool) -> dict:
     incoming = set(out(tree, "diff", "--name-only", "--no-renames", "HEAD", target).splitlines()) if res["behind"] else set()
     res["places_behind"] = places_of(sorted(incoming))
     stale, real = classify(tree, target)
+    # a file a queued lane holds byte for byte: never named or woken for; left as it is until that content lands
+    # (then it is a stale copy), cleared now only when what lands would write it (the lane still holds it)
+    held = [r for r in real if r.get("held_by")]
+    real = [r for r in real if not r.get("held_by")]
+    res["held"] = [f"{r['path']} (held by {r['held_by']})" for r in held]
+    incoming_now = set(out(tree, "diff", "--name-only", "--no-renames", "HEAD", target).splitlines())
+    stale += [r for r in held if r["path"] in incoming_now]
     if os.environ.get("LANE_ALLOW_REVERT"):
         # a deliberate revert is being committed (lane_commit.sh): its files are copies of older committed work by
         # design, so none is stale and none is cleared; they stay named as work in the tree
