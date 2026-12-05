@@ -220,6 +220,22 @@ things:
   kind: item
   name: Tally Room Key
   source: 'the Tally Room''s key as the Helstrom place makes it (Raxeela-Hut carries the other); given at stage 90 so the door can never shut the player out'
+- id: thing.mn05.tally-chest
+  kind: container
+  name: Tally Chest
+  source: 'existing: the empty chest of the Xanmeer''s Tally Room that the Helstrom place sets aside for the player (helstrom.XANTALLYCHESTA), owned by Nesh-Deeka; given at stage 90'
+  states:
+    before-90: Nesh-Deeka's
+    after-90: the player's
+  where: in the Tally Room of the Xanmeer, against the wall by the table
+- id: thing.mn05.spare-mat
+  kind: thing
+  name: sleeping mat
+  source: 'existing: the spare sleeping mat in Nesh-Deeka''s house in Mud Lane (helstrom.NESHSPAREMAT), owned by Nesh-Deeka; given at stage 90'
+  states:
+    before-90: Nesh-Deeka's
+    after-90: the player's, to sleep on
+  where: in Nesh-Deeka's house (01ArgonianHouseinside.8)
 - id: item.mn05.voh-vastei-armour
   kind: item
   name: Voh-Vastei Armour (cuirass, boots, gauntlets, helm)
@@ -245,6 +261,22 @@ placements:
     need: the east door behind the throne in the Xanmeer (HelstromXanmeer), named "Tally Room", Adept lock, key on Raxeela-Hut; the room behind it has a table with two seats, shelves and chests (from MN10 Never-Writes-Twice stands at the back of the same room); nothing in it marks the order
   enabled: true
   placeName: Tally Room
+- ref: thing.mn05.tally-chest
+  kind: container
+  formKey: helstrom.XANTALLYCHESTA, the Helstrom place's placed chest (newworld/places/helstrom/formids.json, ArgoniaNWPlaces.esp)
+  owner: npc.mn.nesh-deeka
+  anchor:
+    place: helstrom
+    need: the empty, non-respawning chest of the Tally Room that the place keeps for the player (promise p197)
+  enabled: true
+- ref: thing.mn05.spare-mat
+  kind: thing
+  formKey: helstrom.NESHSPAREMAT, the Helstrom place's placed sleeping mat (newworld/places/helstrom/formids.json, ArgoniaNWPlaces.esp)
+  owner: npc.mn.nesh-deeka
+  anchor:
+    place: helstrom
+    need: the spare sleeping mat in Nesh-Deeka's house, 01ArgonianHouseinside.8 (promise p198)
+  enabled: true
 - ref: npc.mn.keel-raa
   kind: person
   base:
@@ -613,7 +645,7 @@ stages:
   place: helstrom
   journal: text.journal.mn05.90
   journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka, with the order's
-    armour, two hundred gold and a key to the Tally Room; the order's traders will deal with me now. The order means to find the Root before the
+    armour, two hundred gold and a key to the Tally Room. A chest in that room is mine now, and the spare mat in her house is mine to sleep on; the order's traders will deal with me now. The order means to find the Root before the
     Unbound, and she wants me to use the Eye where it sits to heal the trees. Her one lead: an \"Eye of Argonia\" is
     for sale in Gideon's market. Cheeval-Xu, the root-tender at the pool under Helstrom's city tree, can send me there
     by the rootworm."
@@ -621,6 +653,8 @@ stages:
   - takeItem:
     - thing.mn.stolen-sap-jar
     - 1
+  - giveOwnership: thing.mn05.tally-chest
+  - giveOwnership: thing.mn05.spare-mat
   learns:
   - fact.mn05.aim
   - fact.mn05.gideon
