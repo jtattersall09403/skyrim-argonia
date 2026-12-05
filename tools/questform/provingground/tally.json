@@ -105,6 +105,14 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
+  "line.results": {
+   "used_by": [
+    "MN01",
+    "MN14",
+    "MN17",
+    "MN18"
+   ]
+  },
   "must_live.fail": {
    "used_by": [
     "MN01",
@@ -474,6 +482,7 @@
   },
   "result.switch_off:person@outside": {
    "used_by": [
+    "MN18",
     "MN19"
    ],
    "planned_by": [

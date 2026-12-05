@@ -201,6 +201,11 @@ def from_records(records: Path = RECORDS) -> tuple[dict, dict]:
             if s.get("ending"):
                 shapes["ending." + ("failed" if s["id"] >= 90 else "completed")].add(code)
         for t in rec.get("topics") or []:
+            if t.get("grants"):               # a line that runs rows of its own (compile.py: the topic's results)
+                shapes["line.results"].add(code)
+                for r in (q.result(g) for g in t["grants"] if isinstance(g, dict)):
+                    if r:
+                        shapes[r[0]].add(code)
             if t.get("when"):
                 g = set()
                 q.gates(t["when"], g)
