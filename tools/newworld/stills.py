@@ -100,6 +100,8 @@ def plain(what: str) -> str:
     s = re.sub(rf"^(?:also\s+)?{refs}\s*:\s*", "", s)                      # a leading list of stills and tiles
     s = re.sub(r"\s*\([^()]*(?:r\dc\d|\b\d{3}\b|reading)[^()]*\)", "", s)   # (868), (also 416 r1c1: ...), (people reading of 870)
     s = re.sub(rf";?\s*{refs}\s*:\s*", "; ", s)                             # a second list inside the text
+    # fog, mist and haze are never a fault (owner, 2026-12-05): their clauses are dropped from a caption
+    s = "; ".join(c for c in re.split(r";\s*", s) if not re.search(r"\b(?:fog|fogs|foggy|mist|misty|haze|hazy)\b", c, re.I))
     s = re.sub(r"\s{2,}", " ", s).strip(" ;,")
     return (s[:1].upper() + s[1:]) if s else s
 
