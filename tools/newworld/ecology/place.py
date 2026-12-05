@@ -113,6 +113,20 @@ PLACE_BENIGN_SD = 3.0     # a built place's country holds at least Skyrim's beni
 CLEAR_SLACK_M = 3.0      # a spot lies anywhere in its 1.8 m sample, so the check allows this much under CLEAR_M
 SHARDS = REPO / "out/places/shards"
 CRITTER_MIN_EXPECT = 3.0  # a region expected to hold at least this many critters holds one
+# Torchbugs at night where Skyrim puts them (docs/design/ecology.md, Torchbugs): over and beside inland still water and
+# round every Hist. Skyrim.esm holds 436 torchbug spawners per km2 of its inland still water (marsh, pools, hot springs)
+# within 60 m of it, most within 20 m, a median 1 m from a tree and 115 m from a door; none at sea.
+TORCHBUG = "Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly"   # torchbugs and luna moths, 20 to 23 h, three at most
+TORCHBUG_BASES = frozenset({"critterSpawnInsects_ManyNocturnalOnly", "critterSpawnInsects_SingleNocturnalOnly",
+                            "critterSpawnFirefly24x7", "critterSpawnDragonfliesFireflies24x7", "critterSpawnInsects_Many",
+                            "critterSpawnInsects_Single", "critterSpawnInsects_Few"})   # Skyrim's spawners that start torchbugs
+STILL = ("pond", "lake", "green-marsh", "blackwater-swamp")   # inland still water; rivers, streams and the sea take none
+STILL_PER_KM2 = 500.0    # torchbug spawners per km2 of inland still water: Skyrim's 436, a little above
+STILL_BAND_M = 20.0      # a spawner stands over the still water or on dry ground this near it
+TREE_M = 6.0             # a spot this near a tree is four times as likely (Skyrim's stand by a tree)
+HIST_RING_M = (4.0, 12.0)  # each Hist has one or two spawners this far from its trunk
+HIST_ONE_M = 15.0        # pieces of a Hist this near each other are one tree
+TORCHBUG_CAP = 6         # torchbug spawners added in one cell
 
 
 @functools.lru_cache(maxsize=1)
@@ -284,8 +298,9 @@ def place_clear(out: Path) -> tuple[dict, set, dict]:
 
 
 def flora_near(out: Path) -> dict:
-    """(cx, cy) -> {"bush": [(x, y)], "tree": [(x, y)]} from the placed flora."""
-    res: dict = defaultdict(lambda: {"bush": [], "tree": []})
+    """(cx, cy) -> {"bush": [(x, y)], "tree": [(x, y)], "hist": [(x, y)]} from the placed flora (a living Hist's piece
+    is a tree and a Hist)."""
+    res: dict = defaultdict(lambda: {"bush": [], "tree": [], "hist": []})
     for f in sorted((out / "refs/flora").glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
             if not line:
@@ -294,7 +309,84 @@ def flora_near(out: Path) -> dict:
             k = "bush" if o.get("cls") in BUSHY else "tree" if o.get("cls") in TREES else None
             if k:
                 res[(math.floor(o["x"] / 4096), math.floor(o["y"] / 4096))][k].append((o["x"], o["y"]))
+            if k == "tree" and living_hist(str(o.get("base", "")).split(":")[-1]):
+                res[(math.floor(o["x"] / 4096), math.floor(o["y"] / 4096))]["hist"].append((o["x"], o["y"]))
     return res
+
+
+HIST = re.compile(r"^(Hist(Tree|Trunk|Gland)|ArgoniaTreeHist)\d+[A-Za-z]*$")   # tools/places/draft/sap.py LIVING
+
+
+def living_hist(edid: str) -> bool:
+    return bool(HIST.match(edid)) and "dead" not in edid.lower() and "roots" not in edid.lower()
+
+
+def hist_trees(pts: list) -> list:
+    """One trunk per Hist: pieces within HIST_ONE_M of a kept one are that tree."""
+    out: list = []
+    for x, y in pts:
+        if all(math.hypot(x - a, y - b) > HIST_ONE_M * 70 for a, b in out):
+            out.append((x, y))
+    return out
+
+
+def grow(m: np.ndarray, n: int) -> np.ndarray:
+    """m dilated by n samples (four-neighbour steps)."""
+    m = m.copy()
+    for _ in range(n):
+        g = m.copy()
+        g[1:] |= m[:-1]
+        g[:-1] |= m[1:]
+        g[:, 1:] |= m[:, :-1]
+        g[:, :-1] |= m[:, 1:]
+        m = g
+    return m
+
+
+def torchbugs(cv, have: list, rng) -> list[dict]:
+    """Night torchbug spawners the cell adds to its critters: over and beside its inland still water to STILL_PER_KM2
+    of it (less the torchbug spawners the cell's draw already holds), near a tree where one stands; and one or two
+    round each Hist without one within the ring. Never over the sea, a river or a stream, and in a held cell clear of
+    what the place built (the cell's masks)."""
+    out: list[dict] = []
+    still = cv.water[:32, :32] & np.isin(cv.kind[:32, :32], STILL)
+    fresh = cv.surface["water-fresh"][:32, :32] & still
+    dry = cv.masks["any"][:32, :32]
+
+    def add(ry: float, rx: float, why: str) -> None:
+        x, y = cv.world(ry, rx)
+        wet = bool(cv.water[int(ry), int(rx)])
+        row = {"habitat": "water-fresh" if wet else "marsh", "size_class": "insect"}
+        out.append({"base": TORCHBUG, "kind": "torchbug", "fn": "insects", "time": "night", "row_time": "night",
+                    "hab": "water-fresh" if wet else "marsh", "why": why, "x": round(x, 1), "y": round(y, 1),
+                    "z": round(z_for(cv, row, ry, rx), 1), "rz": round(float(rng.uniform(0, 2 * math.pi)), 3)})
+
+    km2 = float(still.sum()) * (SAMPLE / 70.0) ** 2 / 1e6
+    owed = km2 * STILL_PER_KM2 - sum(1 for p in have if p["base"].split(":")[-1] in TORCHBUG_BASES)
+    if owed > 0:
+        cand = fresh | (dry & grow(still, int(STILL_BAND_M * 70 / SAMPLE)))
+        ys, xs = np.nonzero(cand)
+        if len(ys):
+            w = np.where(cv._near(cv.flora["tree"], TREE_M)[:32, :32][ys, xs], 4.0, 1.0)
+            for _ in range(min(int(rng.poisson(owed)), TORCHBUG_CAP)):
+                k = int(rng.choice(len(ys), p=w / w.sum()))
+                add(ys[k] + 0.05 + 0.9 * rng.random(), xs[k] + 0.05 + 0.9 * rng.random(), "still")
+    ok = dry | (cv.surface["water-fresh"][:32, :32])
+    for hx, hy in hist_trees(cv.flora["hist"]):
+        if any(math.hypot(p["x"] - hx, p["y"] - hy) <= HIST_RING_M[1] * 70 for p in [*have, *out]
+               if p["base"].split(":")[-1] in TORCHBUG_BASES):
+            continue
+        want = 1 + int(rng.random() < 0.5)
+        for _ in range(16):
+            if want == 0 or len(out) >= TORCHBUG_CAP:
+                break
+            r, a = rng.uniform(*HIST_RING_M) * 70, rng.uniform(0, 2 * math.pi)
+            x, y = hx + r * math.cos(a), hy + r * math.sin(a)
+            rx, ry = (x - cv.ox) / SAMPLE - cv.i * 32, (cv.oy - y) / SAMPLE - cv.north
+            if 0 <= rx < 32 and 0 <= ry < 32 and ok[int(ry), int(rx)]:
+                add(ry, rx, "hist")
+                want -= 1
+    return out
 
 
 def band_level(band: str, size: str, foe: dict) -> int:
@@ -335,6 +427,7 @@ class Cellview:
         self.road = sl["road"][:, sc].astype(np.float32) / 10
         self.depth = np.where(self.water, -self.h / 70.0, 0.0)
         self.ox, self.oy, self.i, self.north = origin[0], origin[1], i, north
+        self.flora = flora
         dry = ~self.water & ((self.flags & (2 | 8)) == 0) & (self.slope < MAX_SLOPE)
         self.dry = dry
         self.masks = {
@@ -567,8 +660,10 @@ def build(out: Path) -> dict:
                                    gear=tier[gi] if gi >= 0 else None)
             cv.masks, cv.surface = kept
             laid[(cx, cy)] = [{"x": q["x"], "y": q["y"], "hostile": q["hostile"]} for q in placed[:CAP[band]]]
-            for p in critters(cv, cl, crow.get(reg, []), crate, bind, np.random.default_rng((0xEC1, *_frame.seed_cell(cx, cy))),
-                              g["water"], cexpect, ckind_expect, reg):
+            got = critters(cv, cl, crow.get(reg, []), crate, bind, np.random.default_rng((0xEC1, *_frame.seed_cell(cx, cy))),
+                           g["water"], cexpect, ckind_expect, reg)
+            got += torchbugs(cv, got, np.random.default_rng((0xEC3, *_frame.seed_cell(cx, cy))))
+            for p in got:
                 p.update(region=reg, cell=[cx, cy], cls=cl, id=f"{_frame.source_key(cx, cy)}/critter/{p['kind']}/{len(clines)}")
                 clines.append(json.dumps(p, sort_keys=True))
                 ctally[(reg, p["kind"], cl)] += 1

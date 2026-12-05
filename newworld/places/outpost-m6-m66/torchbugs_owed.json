@@ -1,0 +1,7 @@
+{
+ "rule": "every living Hist and sap pool has torchbugs (tools/places/draft/torchbugs.py)",
+ "owed": [
+  "outpost-m6-m66.TF70YOUNGHIST: a Hist with no torchbugs within 12 m",
+  "outpost-m6-m66.sap.TF70YOUNGHIST: a sap pool with no torchbugs within 12 m"
+ ]
+}

@@ -1,0 +1,27 @@
+"""A place's torchbugs: every living Hist and sap pool has a torchbug spawner near, past findings owed."""
+import json
+
+from tools.places.draft import sap, torchbugs
+
+BASES = {"K:hist": {"edid": "ArgoniaTreeHist01", "bounds": [[-200, -200, 0], [200, 200, 900]]}}
+
+
+def ext(*more):
+    return [{"id": "p.T1", "base": "K:hist", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0},
+            {"id": "p.sap.T1", "base": sap.POOL, "pos": [0.0, 0.0, -4.0], "rot": [0, 0, 0], "scale": 2.2}, *more]
+
+
+def test_a_hist_and_its_pool_without_torchbugs_are_found_and_one_near_cures_both():
+    found = torchbugs.findings(ext(), BASES)
+    assert any("p.T1: a Hist" in f for f in found) and any("p.sap.T1: a sap pool" in f for f in found)
+    bug = {"id": "p.bug", "base": torchbugs.SPAWNER, "pos": [400.0, 0.0, 0.0]}
+    assert torchbugs.findings(ext(bug), BASES) == []
+    far = dict(bug, pos=[torchbugs.REACH + 600, 0.0, 0.0])
+    assert len(torchbugs.findings(ext(far), BASES)) == 2
+
+
+def test_owed_findings_pass_and_only_new_ones_fail(tmp_path):
+    found = torchbugs.findings(ext(), BASES)
+    (tmp_path / torchbugs.OWED).write_text(json.dumps({"owed": found[:1]}))
+    assert torchbugs.faults(ext(), BASES, tmp_path) == found[1:]
+    assert torchbugs.faults(ext(), BASES, tmp_path / "none") == found

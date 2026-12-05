@@ -107,6 +107,16 @@ hands its share to the next (`country_target`):
    canopy; rock kinds on rock habitats; shore kinds on beach and mangrove or within 15 m of water; swimmers in fresh,
    brackish or salt water of their kind at least 1.5 m deep, at mid-depth; insects of the water over its surface.
    Hostiles keep 30 m off roads, and the cell's band is already lower near roads and towns.
+   Torchbugs (place.py `torchbugs`): over and beside inland still water (pond, lake, green marsh, blackwater swamp)
+   a cell holds 500 night torchbug spawners per km2 of it, less the torchbug spawners its draw already holds, each
+   over the water or on dry ground within 20 m, four times as likely within 6 m of a tree; and every living Hist of
+   the wilds without one within 12 m gets one or two 4 to 12 m from its trunk. Skyrim's spawner
+   `critterSpawnInsects_ManyNocturnalOnly` (20 to 23 h, three at most, 14 m leash). Rivers, streams and the sea take
+   none beyond the draw. Skyrim.esm, measured 2026-12-05 (with Update and Tropical Skyrim, which add none): 507
+   spawners start torchbugs (401 `critterSpawnInsects_Many`, 58 `_Few`, 24 `DragonfliesFireflies24x7`, 15
+   `Firefly24x7`, 9 night-only); 436 per km2 of inland still water within 60 m of it (marsh, pools, hot springs),
+   245 at rivers, none at sea; a median 1 m from a tree and 115 m from a door. A place's Hists and sap pools take
+   theirs by hand (place-dressing, Hist sap).
 4. The record by band from the kind's list, weakest in D0 and strongest in D5. Its band copy (one NPC_ per record
    and band, `ANW_Eco_<source>_<band>`) has a fixed level, the band's foe level times the size class's share
    (insect 0.4, small 0.6, game 0.8, predator 1, giant 1.25), never the player's (decision 0035; no PC level

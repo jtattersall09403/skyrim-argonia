@@ -1,5 +1,6 @@
 """The ecology stage's critters (insects, fish, swarms as critter spawner refs): the bindings and measures they read."""
 import json
+import math
 from collections import Counter
 from pathlib import Path
 
@@ -83,3 +84,53 @@ def test_road_cells_take_skyrims_road_ratio():
     from tools.newworld.ecology import place as P
     c = json.loads((P.SRC / "skyrim_country.json").read_text())["critters"]
     assert abs(P.road_critter_factor() - c["road"]["mean"] / c["country"]["mean"]) < 1e-9
+
+
+def real_cell(kind: str, water_rows: int, flora: dict):
+    """A Cellview of 33x33 samples: the north `water_rows` rows are water of `kind`, the rest dry flat ground."""
+    legend = {"habitats": ["none", "reed_marsh"], "kinds": ["lake", "ocean", "river", "pond"]}
+    flags = np.zeros((33, 33), np.uint8)
+    flags[:water_rows] = 1
+    hm = np.where(flags == 1, -140.0, 40.0)
+    sl = {"hm": hm, "flags": flags, "hab": np.ones((33, 33), np.uint8), "kind": np.full((33, 33), legend["kinds"].index(kind), np.uint8),
+          "canopy": np.zeros((33, 33), np.uint8), "slope": np.zeros((33, 33), np.uint8),
+          "shore": np.full((33, 33), 100, np.uint16), "road": np.full((33, 33), 10000, np.uint16)}
+    return place.Cellview(sl, 0, legend, {"bush": [], "tree": [], "hist": [], **flora}, (0.0, 0.0), 0)
+
+
+def test_still_water_takes_torchbugs_at_skyrims_density_and_the_sea_none():
+    n, km2 = 0, 0.0
+    for seed in range(1000):
+        cv = real_cell("lake", 16, {})
+        km2 += float(cv.water[:32, :32].sum()) * (place.SAMPLE / 70) ** 2 / 1e6
+        got = place.torchbugs(cv, [], np.random.default_rng(seed))
+        assert all(g["base"] == place.TORCHBUG and g["time"] == "night" for g in got)
+        n += len(got)
+    assert 0.8 * place.STILL_PER_KM2 < n / km2 < 1.2 * place.STILL_PER_KM2
+    for kind in ("ocean", "river"):
+        assert not place.torchbugs(real_cell(kind, 16, {}), [], np.random.default_rng(1))
+
+
+def test_the_draw_counts_toward_still_water_and_spots_stay_within_the_band():
+    cv = real_cell("pond", 16, {})
+    full = [{"base": "Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly", "x": 0, "y": 0}] * 50
+    assert not place.torchbugs(cv, full, np.random.default_rng(3))
+    for seed in range(30):
+        for g in place.torchbugs(cv, [], np.random.default_rng(seed)):
+            assert (-g["y"]) / place.SAMPLE < 16 + place.STILL_BAND_M * 70 / place.SAMPLE + 1
+
+
+def test_every_hist_gets_one_or_two_unless_one_stands_by_it():
+    hist = (16 * place.SAMPLE, -24 * place.SAMPLE)
+    cv = real_cell("ocean", 0, {"hist": [hist, (hist[0] + 200, hist[1])]})   # two pieces of one tree, no still water
+    got = place.torchbugs(cv, [], np.random.default_rng(5))
+    assert 1 <= len(got) <= 2 and all(g["why"] == "hist" for g in got)
+    for g in got:
+        assert place.HIST_RING_M[0] * 70 - 1 <= math.hypot(g["x"] - hist[0], g["y"] - hist[1]) <= place.HIST_RING_M[1] * 70 + 1
+    near = [{"base": place.TORCHBUG, "x": hist[0] + 300, "y": hist[1]}]
+    assert not place.torchbugs(cv, near, np.random.default_rng(5))
+
+
+def test_flora_marks_living_hists_only():
+    assert place.living_hist("ArgoniaTreeHist01") and place.living_hist("HistTrunk01")
+    assert not place.living_hist("HistGland03Dead") and not place.living_hist("HistRoot04")

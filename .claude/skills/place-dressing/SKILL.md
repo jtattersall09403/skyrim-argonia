@@ -1,6 +1,6 @@
 ---
 name: place-dressing
-description: A place's dressing - each room furnished by hand for its household (furniture, clutter, tableware, things seated on real surfaces, no floaters, bleeders or lone things), lights with their fixtures, lights on what we add, rope lanterns hung from the Hist and its trees, each living Hist's sap pool, crafting stations added by their workers, a promised shrine's Hist, the signs and banners that say whose a place, a locale or a thing is (the palette, found by the piece index), and the source's collision boxes and triggers. Use when a room is furnished or refurnished, and when a light, lantern, sap pool, station or invisible wall is judged, missing or wrong, including a lantern floating in the air.
+description: A place's dressing - each room furnished by hand for its household (furniture, clutter, tableware, things seated on real surfaces, no floaters, bleeders or lone things), lights with their fixtures, lights on what we add, rope lanterns hung from the Hist and its trees, each living Hist's sap pool and its torchbugs, crafting stations added by their workers, a promised shrine's Hist, the signs and banners that say whose a place, a locale or a thing is (the palette, found by the piece index), and the source's collision boxes and triggers. Use when a room is furnished or refurnished, and when a light, lantern, sap pool, station or invisible wall is judged, missing or wrong, including a lantern floating in the air.
 ---
 
 # Furnishing, lights, lanterns, sap and stations
@@ -119,6 +119,14 @@ is: a town's egg-pool fills the pool, a small warden's or a camp's clutch keeps 
 probed: one over the pool's deeper middle is sunk until its feet are in the sap. The tree-minder or the egg-tenders
 the people rows name are the eggs' keepers (`place-people`), and an ending that kills the Hist takes the eggs with
 it (the quest's dead-tree state).
+
+Every living Hist and every sap pool has torchbugs at night: Skyrim's `critterSpawnInsects_ManyNocturnalOnly`
+(Skyrim.esm:0D96C3; torchbugs and luna moths from 20 to 23 h, three at most), one or two placed by hand as exterior
+rows 4 to 12 m from the trunk, over the pool or at its rim, by a root or a tree, never on a street, a walk or a
+door's threshold. The world gives the wild Hists theirs; a place's Hist stands on ground the world keeps clear, so
+its torchbugs are the place's own. `draft check` fails a Hist or pool with none within 12 m that the place's
+`torchbugs_owed.json` does not list (`python -m tools.places.draft.torchbugs list <place>` names them); a place
+that cures an owed one runs `owe` to drop it.
 
 A pool the record's look promises that is not a Hist's (black mud, a still pond) is the same puddle outline with the
 water type that reads as it (Skyrim's `WaterPuddle`, `PuddleWater`, near black, for black mud), set by hand as an

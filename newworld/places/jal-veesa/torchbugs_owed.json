@@ -1,0 +1,7 @@
+{
+ "rule": "every living Hist and sap pool has torchbugs (tools/places/draft/torchbugs.py)",
+ "owed": [
+  "jal-veesa.7SWK29SQSJ276Q5JVM1M6FCTK4: a Hist with no torchbugs within 12 m",
+  "jal-veesa.sap.7SWK29SQSJ276Q5JVM1M6FCTK4: a sap pool with no torchbugs within 12 m"
+ ]
+}
