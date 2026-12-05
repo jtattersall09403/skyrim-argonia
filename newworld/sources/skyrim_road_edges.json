@@ -1,0 +1,1794 @@
+{
+ "Riverwood": {
+  "street_m": 870,
+  "texture_falloff_from_street_edge": {
+   "0-0.1m": {
+    "trodden": 0.97,
+    "grassy": 0.97,
+    "vclr_lum": 227.0
+   },
+   "1-2.5m": {
+    "trodden": 0.08,
+    "grassy": 0.18,
+    "vclr_lum": 226.0
+   },
+   "2.5-4.5m": {
+    "trodden": 0.02,
+    "grassy": 0.17,
+    "vclr_lum": 235.0
+   },
+   "4.5-6.5m": {
+    "trodden": 0.01,
+    "grassy": 0.2,
+    "vclr_lum": 236.0
+   },
+   "6.5-9m": {
+    "trodden": 0.01,
+    "grassy": 0.19,
+    "vclr_lum": 244.0
+   },
+   "9-12m": {
+    "trodden": 0.0,
+    "grassy": 0.25,
+    "vclr_lum": 240.0
+   }
+  },
+  "first_grassy_vertex_from_street_edge_m_p5_25_50_75": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dist_from_street_m_p5_25_50_75": {
+   "tree": [
+    0.3,
+    0.7,
+    1.1,
+    4.1
+   ],
+   "shrub_fern": [
+    0.3,
+    0.7,
+    1.0,
+    2.5
+   ],
+   "flora": [
+    0.5,
+    2.4,
+    3.1,
+    3.5
+   ],
+   "boulder": [
+    0.3,
+    0.8,
+    3.5,
+    7.8
+   ],
+   "rockpile": [
+    0.3,
+    0.5,
+    0.7,
+    0.9
+   ],
+   "log_stump": [
+    0.8,
+    1.1,
+    3.7,
+    4.4
+   ]
+  },
+  "per_100m2_on_0-2_2-4_4-8_8-15_15-30": {
+   "tree": [
+    0.0,
+    3.29,
+    0.93,
+    0.7,
+    0.55,
+    0.17
+   ],
+   "shrub_fern": [
+    0.0,
+    1.9,
+    0.42,
+    0.33,
+    0.18,
+    0.03
+   ],
+   "flora": [
+    0.0,
+    0.12,
+    0.37,
+    0.09,
+    0.04,
+    0.0
+   ],
+   "tufts": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "boulder": [
+    0.0,
+    1.48,
+    0.98,
+    0.79,
+    0.63,
+    0.44
+   ],
+   "rockpile": [
+    0.0,
+    1.1,
+    0.0,
+    0.06,
+    0.07,
+    0.0
+   ],
+   "log_stump": [
+    0.0,
+    0.21,
+    0.09,
+    0.21,
+    0.04,
+    0.03
+   ]
+  },
+  "within_4m_of_street_per_100m": {
+   "fence": 8.96,
+   "boulder": 8.16,
+   "rockpile": 4.25,
+   "woodpile": 3.91,
+   "dock_board": 3.33,
+   "wall": 3.33,
+   "clutter_misc": 2.87,
+   "barrel": 2.41,
+   "table_work": 1.84,
+   "cart_wagon": 1.26,
+   "log_stump": 1.03,
+   "signpost": 0.92,
+   "door": 0.8,
+   "bench_seat": 0.69,
+   "sack": 0.23,
+   "lamp": 0.23
+  },
+  "doors": 7,
+  "door_trodden_within_3_5m_p25_50_75": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "door_min_grassy_within_3_5m_p50_75": [
+   1.0,
+   1.0
+  ],
+  "door_to_street_m_p25_50_75": [
+   0.3,
+   0.4,
+   1.1
+  ],
+  "per_door_within_6m": {
+   "barrel": 1.71,
+   "clutter_misc": 1.57,
+   "woodpile": 1.43,
+   "dock_board": 0.86,
+   "bench_seat": 0.43,
+   "tree": 0.29,
+   "table_work": 0.14
+  }
+ },
+ "Rorikstead": {
+  "street_m": 451,
+  "texture_falloff_from_street_edge": {
+   "0-0.1m": {
+    "trodden": 0.98,
+    "grassy": 0.01,
+    "vclr_lum": 254.0
+   },
+   "1-2.5m": {
+    "trodden": 0.04,
+    "grassy": 0.41,
+    "vclr_lum": 250.0
+   },
+   "2.5-4.5m": {
+    "trodden": 0.01,
+    "grassy": 0.33,
+    "vclr_lum": 249.0
+   },
+   "4.5-6.5m": {
+    "trodden": 0.01,
+    "grassy": 0.23,
+    "vclr_lum": 247.0
+   },
+   "6.5-9m": {
+    "trodden": 0.01,
+    "grassy": 0.25,
+    "vclr_lum": 248.0
+   },
+   "9-12m": {
+    "trodden": 0.0,
+    "grassy": 0.23,
+    "vclr_lum": 248.0
+   }
+  },
+  "first_grassy_vertex_from_street_edge_m_p5_25_50_75": [
+   1.8,
+   1.8,
+   1.8,
+   4.1
+  ],
+  "dist_from_street_m_p5_25_50_75": {
+   "tree": [
+    0.3,
+    0.6,
+    0.9,
+    1.1
+   ],
+   "shrub_fern": [
+    0.5,
+    0.8,
+    2.7,
+    12.4
+   ],
+   "flora": [
+    0.3,
+    0.8,
+    1.3,
+    6.4
+   ],
+   "boulder": [
+    0.5,
+    1.4,
+    6.9,
+    15.5
+   ],
+   "rockpile": [
+    0.8,
+    3.7,
+    13.4,
+    20.8
+   ],
+   "log_stump": [
+    5.7,
+    6.7,
+    8.9,
+    11.8
+   ]
+  },
+  "per_100m2_on_0-2_2-4_4-8_8-15_15-30": {
+   "tree": [
+    0.0,
+    5.12,
+    0.53,
+    0.18,
+    0.1,
+    0.12
+   ],
+   "shrub_fern": [
+    0.0,
+    1.67,
+    0.41,
+    0.24,
+    0.23,
+    0.14
+   ],
+   "flora": [
+    0.0,
+    0.21,
+    0.0,
+    0.03,
+    0.03,
+    0.0
+   ],
+   "tufts": [
+    0.0,
+    0.16,
+    0.06,
+    0.0,
+    0.0,
+    0.02
+   ],
+   "boulder": [
+    0.0,
+    0.57,
+    0.35,
+    0.09,
+    0.23,
+    0.18
+   ],
+   "rockpile": [
+    0.0,
+    0.21,
+    0.18,
+    0.12,
+    0.05,
+    0.18
+   ],
+   "log_stump": [
+    0.0,
+    0.0,
+    0.0,
+    0.06,
+    0.05,
+    0.02
+   ]
+  },
+  "within_4m_of_street_per_100m": {
+   "fence": 14.64,
+   "boulder": 3.77,
+   "dock_board": 1.55,
+   "rockpile": 1.55,
+   "wall": 1.11,
+   "tufts": 0.89,
+   "cart_wagon": 0.89,
+   "clutter_misc": 0.67,
+   "door": 0.44,
+   "lamp": 0.44,
+   "table_work": 0.22,
+   "cairn": 0.22
+  },
+  "doors": 4,
+  "door_trodden_within_3_5m_p25_50_75": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "door_min_grassy_within_3_5m_p50_75": [
+   0.0,
+   0.0
+  ],
+  "door_to_street_m_p25_50_75": [
+   0.7,
+   3.3,
+   6.1
+  ],
+  "per_door_within_6m": {
+   "dock_board": 1.0,
+   "boulder": 0.5,
+   "flora": 0.25
+  }
+ },
+ "Morthal": {
+  "street_m": 204,
+  "texture_falloff_from_street_edge": {
+   "0-0.1m": {
+    "trodden": 0.91,
+    "grassy": 0.45,
+    "vclr_lum": 248.0
+   },
+   "1-2.5m": {
+    "trodden": 0.05,
+    "grassy": 0.69,
+    "vclr_lum": 237.0
+   },
+   "2.5-4.5m": {
+    "trodden": 0.01,
+    "grassy": 0.81,
+    "vclr_lum": 228.0
+   },
+   "4.5-6.5m": {
+    "trodden": 0.0,
+    "grassy": 0.86,
+    "vclr_lum": 227.0
+   },
+   "6.5-9m": {
+    "trodden": 0.0,
+    "grassy": 0.89,
+    "vclr_lum": 226.0
+   },
+   "9-12m": {
+    "trodden": 0.0,
+    "grassy": 0.91,
+    "vclr_lum": 226.0
+   }
+  },
+  "first_grassy_vertex_from_street_edge_m_p5_25_50_75": [
+   0.0,
+   0.0,
+   1.8,
+   1.8
+  ],
+  "dist_from_street_m_p5_25_50_75": {
+   "tree": [
+    4.2,
+    11.0,
+    28.4,
+    42.7
+   ],
+   "shrub_fern": [
+    1.7,
+    5.4,
+    11.8,
+    35.9
+   ],
+   "flora": [
+    2.9,
+    5.9,
+    15.3,
+    31.4
+   ],
+   "boulder": [
+    3.1,
+    6.1,
+    9.4,
+    15.5
+   ],
+   "rockpile": [
+    9.1,
+    10.6,
+    16.1,
+    31.3
+   ],
+   "log_stump": [
+    8.4,
+    22.0,
+    30.4,
+    37.7
+   ]
+  },
+  "per_100m2_on_0-2_2-4_4-8_8-15_15-30": {
+   "tree": [
+    0.0,
+    0.16,
+    0.37,
+    0.49,
+    0.35,
+    0.31
+   ],
+   "shrub_fern": [
+    0.0,
+    0.55,
+    1.18,
+    0.55,
+    0.34,
+    0.14
+   ],
+   "flora": [
+    0.0,
+    0.0,
+    0.3,
+    0.11,
+    0.07,
+    0.05
+   ],
+   "tufts": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "boulder": [
+    0.0,
+    0.0,
+    0.37,
+    0.33,
+    0.22,
+    0.07
+   ],
+   "rockpile": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.03
+   ],
+   "log_stump": [
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.03,
+    0.07
+   ]
+  },
+  "within_4m_of_street_per_100m": {
+   "woodpile": 3.92,
+   "dock_board": 2.94,
+   "clutter_misc": 2.45,
+   "boulder": 2.45,
+   "bench_seat": 1.47,
+   "barrel": 0.98,
+   "table_work": 0.49,
+   "cairn": 0.49
+  },
+  "doors": 10,
+  "door_trodden_within_3_5m_p25_50_75": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "door_min_grassy_within_3_5m_p50_75": [
+   0.0,
+   0.8
+  ],
+  "door_to_street_m_p25_50_75": [
+   11.7,
+   12.1,
+   12.3
+  ],
+  "per_door_within_6m": {
+   "boulder": 0.9,
+   "woodpile": 0.9,
+   "dock_board": 0.9,
+   "clutter_misc": 0.8,
+   "shrub_fern": 0.6,
+   "bench_seat": 0.5,
+   "barrel": 0.3,
+   "tree": 0.2
+  }
+ },
+ "Dragon Bridge": {
+  "street_m": 1100,
+  "texture_falloff_from_street_edge": {
+   "0-0.1m": {
+    "trodden": 0.93,
+    "grassy": 0.55,
+    "vclr_lum": 243.0
+   },
+   "1-2.5m": {
+    "trodden": 0.12,
+    "grassy": 0.59,
+    "vclr_lum": 234.0
+   },
+   "2.5-4.5m": {
+    "trodden": 0.04,
+    "grassy": 0.61,
+    "vclr_lum": 228.0
+   },
+   "4.5-6.5m": {
+    "trodden": 0.03,
+    "grassy": 0.56,
+    "vclr_lum": 227.0
+   },
+   "6.5-9m": {
+    "trodden": 0.03,
+    "grassy": 0.59,
+    "vclr_lum": 233.0
+   },
+   "9-12m": {
+    "trodden": 0.01,
+    "grassy": 0.7,
+    "vclr_lum": 250.0
+   }
+  },
+  "first_grassy_vertex_from_street_edge_m_p5_25_50_75": [
+   0.0,
+   0.0,
+   0.0,
+   1.8
+  ],
+  "dist_from_street_m_p5_25_50_75": {
+   "tree": [
+    0.3,
+    0.7,
+    1.3,
+    4.2
+   ],
+   "shrub_fern": [
+    0.4,
+    0.7,
+    0.9,
+    1.8
+   ],
+   "flora": [
+    0.3,
+    0.6,
+    1.2,
+    2.8
+   ],
+   "boulder": [
+    0.5,
+    1.1,
+    1.8,
+    3.2
+   ],
+   "rockpile": [
+    0.4,
+    0.7,
+    1.1,
+    2.7
+   ],
+   "log_stump": [
+    0.8,
+    1.5,
+    2.4,
+    2.6
+   ]
+  },
+  "per_100m2_on_0-2_2-4_4-8_8-15_15-30": {
+   "tree": [
+    0.0,
+    1.07,
+    0.32,
+    0.3,
+    0.67,
+    0.3
+   ],
+   "shrub_fern": [
+    0.0,
+    1.28,
+    0.39,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "flora": [
+    0.0,
+    0.56,
+    0.29,
+    0.07,
+    0.0,
+    0.0
+   ],
+   "tufts": [
+    0.0,
+    0.0,
+    0.0,
+    0.03,
+    0.0,
+    0.0
+   ],
+   "boulder": [
+    0.0,
+    0.61,
+    0.43,
+    0.1,
+    0.08,
+    0.15
+   ],
+   "rockpile": [
+    0.0,
+    0.48,
+    0.29,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "log_stump": [
+    0.0,
+    0.05,
+    0.07,
+    0.03,
+    0.0,
+    0.0
+   ]
+  },
+  "within_4m_of_street_per_100m": {
+   "boulder": 3.36,
+   "rockpile": 2.55,
+   "barrel": 0.91,
+   "clutter_misc": 0.82,
+   "cart_wagon": 0.73,
+   "fence": 0.73,
+   "bench_seat": 0.64,
+   "dock_board": 0.64,
+   "lamp": 0.55,
+   "woodpile": 0.45,
+   "door": 0.45,
+   "log_stump": 0.36,
+   "wall": 0.27,
+   "table_work": 0.27,
+   "sack": 0.09,
+   "bridge": 0.09
+  },
+  "doors": 5,
+  "door_trodden_within_3_5m_p25_50_75": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "door_min_grassy_within_3_5m_p50_75": [
+   0.0,
+   0.1
+  ],
+  "door_to_street_m_p25_50_75": [
+   0.8,
+   1.0,
+   1.1
+  ],
+  "per_door_within_6m": {
+   "dock_board": 0.8,
+   "lamp": 0.6,
+   "woodpile": 0.4,
+   "tree": 0.4,
+   "barrel": 0.4,
+   "shrub_fern": 0.4,
+   "table_work": 0.2,
+   "bench_seat": 0.2,
+   "wall": 0.2
+  }
+ },
+ "Ivarstead": {
+  "street_m": 1036,
+  "texture_falloff_from_street_edge": {
+   "0-0.1m": {
+    "trodden": 0.92,
+    "grassy": 0.79,
+    "vclr_lum": 251.0
+   },
+   "1-2.5m": {
+    "trodden": 0.13,
+    "grassy": 0.31,
+    "vclr_lum": 250.0
+   },
+   "2.5-4.5m": {
+    "trodden": 0.04,
+    "grassy": 0.24,
+    "vclr_lum": 251.0
+   },
+   "4.5-6.5m": {
+    "trodden": 0.02,
+    "grassy": 0.22,
+    "vclr_lum": 250.0
+   },
+   "6.5-9m": {
+    "trodden": 0.03,
+    "grassy": 0.27,
+    "vclr_lum": 251.0
+   },
+   "9-12m": {
+    "trodden": 0.02,
+    "grassy": 0.21,
+    "vclr_lum": 250.0
+   }
+  },
+  "first_grassy_vertex_from_street_edge_m_p5_25_50_75": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dist_from_street_m_p5_25_50_75": {
+   "tree": [
+    0.2,
+    0.7,
+    1.4,
+    2.8
+   ],
+   "shrub_fern": [
+    0.4,
+    0.9,
+    1.5,
+    3.4
+   ],
+   "flora": [
+    0.6,
+    0.8,
+    2.7,
+    3.0
+   ],
+   "boulder": [
+    0.4,
+    0.8,
+    1.8,
+    3.4
+   ],
+   "rockpile": [
+    0.4,
+    0.7,
+    0.9,
+    4.1
+   ],
+   "log_stump": [
+    0.9,
+    3.4,
+    4.8,
+    5.7
+   ]
+  },
+  "per_100m2_on_0-2_2-4_4-8_8-15_15-30": {
+   "tree": [
+    0.0,
+    0.95,
+    0.55,
+    0.1,
+    0.06,
+    0.0
+   ],
+   "shrub_fern": [
+    0.0,
+    0.85,
+    0.51,
+    0.18,
+    0.06,
+    0.0
+   ],
+   "flora": [
+    0.0,
+    0.24,
+    0.33,
+    0.08,
+    0.06,
+    0.0
+   ],
+   "tufts": [
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "boulder": [
+    0.0,
+    0.8,
+    0.51,
+    0.13,
+    0.32,
+    0.0
+   ],
+   "rockpile": [
+    0.0,
+    0.22,
+    0.0,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "log_stump": [
+    0.0,
+    0.05,
+    0.0,
+    0.16,
+    0.0,
+    0.0
+   ]
+  },
+  "within_4m_of_street_per_100m": {
+   "clutter_misc": 10.52,
+   "boulder": 4.54,
+   "wall": 2.41,
+   "fence": 2.03,
+   "bench_seat": 0.97,
+   "cart_wagon": 0.97,
+   "lamp": 0.97,
+   "rockpile": 0.87,
+   "woodpile": 0.48,
+   "door": 0.39,
+   "dock_board": 0.39,
+   "table_work": 0.29,
+   "barrel": 0.29,
+   "sack": 0.29,
+   "tufts": 0.19,
+   "log_stump": 0.19
+  },
+  "doors": 4,
+  "door_trodden_within_3_5m_p25_50_75": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "door_min_grassy_within_3_5m_p50_75": [
+   1.0,
+   1.0
+  ],
+  "door_to_street_m_p25_50_75": [
+   0.7,
+   0.7,
+   0.8
+  ],
+  "per_door_within_6m": {
+   "clutter_misc": 2.0,
+   "dock_board": 0.75,
+   "woodpile": 0.75,
+   "shrub_fern": 0.5,
+   "lamp": 0.25,
+   "barrel": 0.25
+  }
+ },
+ "Whiterun town": {
+  "street_m": 689,
+  "texture_falloff_from_street_edge": {
+   "0-0.1m": {
+    "trodden": 0.98,
+    "grassy": 0.01,
+    "vclr_lum": 243.0
+   },
+   "1-2.5m": {
+    "trodden": 0.1,
+    "grassy": 0.36,
+    "vclr_lum": 239.0
+   },
+   "2.5-4.5m": {
+    "trodden": 0.03,
+    "grassy": 0.35,
+    "vclr_lum": 233.0
+   },
+   "4.5-6.5m": {
+    "trodden": 0.02,
+    "grassy": 0.29,
+    "vclr_lum": 222.0
+   },
+   "6.5-9m": {
+    "trodden": 0.01,
+    "grassy": 0.27,
+    "vclr_lum": 218.0
+   },
+   "9-12m": {
+    "trodden": 0.0,
+    "grassy": 0.24,
+    "vclr_lum": 228.0
+   }
+  },
+  "first_grassy_vertex_from_street_edge_m_p5_25_50_75": [
+   1.8,
+   1.8,
+   4.1,
+   20.1
+  ],
+  "dist_from_street_m_p5_25_50_75": {
+   "tree": [
+    0.4,
+    0.7,
+    6.4,
+    23.8
+   ],
+   "shrub_fern": [
+    0.6,
+    1.1,
+    4.4,
+    17.1
+   ],
+   "flora": [
+    0.5,
+    0.8,
+    1.4,
+    3.3
+   ],
+   "boulder": [
+    0.7,
+    3.2,
+    9.7,
+    27.8
+   ],
+   "rockpile": [
+    0.7,
+    1.8,
+    9.7,
+    26.2
+   ]
+  },
+  "per_100m2_on_0-2_2-4_4-8_8-15_15-30": {
+   "tree": [
+    0.0,
+    0.61,
+    0.21,
+    0.07,
+    0.15,
+    0.24
+   ],
+   "shrub_fern": [
+    0.0,
+    1.59,
+    1.03,
+    0.41,
+    0.66,
+    0.61
+   ],
+   "flora": [
+    0.0,
+    0.53,
+    0.36,
+    0.04,
+    0.04,
+    0.0
+   ],
+   "tufts": [
+    0.0,
+    0.08,
+    0.0,
+    0.0,
+    0.11,
+    0.13
+   ],
+   "boulder": [
+    0.0,
+    0.33,
+    0.05,
+    0.15,
+    0.18,
+    0.2
+   ],
+   "rockpile": [
+    0.0,
+    0.77,
+    0.41,
+    0.19,
+    0.33,
+    0.54
+   ],
+   "log_stump": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "within_4m_of_street_per_100m": {
+   "clutter_misc": 9.72,
+   "rockpile": 3.92,
+   "door": 2.47,
+   "bench_seat": 2.18,
+   "lamp": 2.18,
+   "barrel": 1.89,
+   "woodpile": 1.31,
+   "boulder": 1.31,
+   "table_work": 1.02,
+   "fence": 1.02,
+   "sack": 0.87,
+   "tufts": 0.29,
+   "bridge": 0.15,
+   "crate": 0.15
+  },
+  "doors": 37,
+  "door_trodden_within_3_5m_p25_50_75": [
+   0.6,
+   1.0,
+   1.0
+  ],
+  "door_min_grassy_within_3_5m_p50_75": [
+   0.0,
+   0.0
+  ],
+  "door_to_street_m_p25_50_75": [
+   1.3,
+   10.7,
+   21.0
+  ],
+  "per_door_within_6m": {
+   "clutter_misc": 0.95,
+   "shrub_fern": 0.78,
+   "lamp": 0.46,
+   "rockpile": 0.27,
+   "tree": 0.22,
+   "fence": 0.22,
+   "woodpile": 0.19,
+   "bench_seat": 0.19,
+   "barrel": 0.19,
+   "boulder": 0.05,
+   "sack": 0.03,
+   "table_work": 0.03,
+   "cart_wagon": 0.03,
+   "flora": 0.03
+  }
+ },
+ "Riften town": {
+  "street_m": 1056,
+  "texture_falloff_from_street_edge": {
+   "0-0.1m": {
+    "trodden": 0.98,
+    "grassy": 0.3,
+    "vclr_lum": 220.0
+   },
+   "1-2.5m": {
+    "trodden": 0.1,
+    "grassy": 0.41,
+    "vclr_lum": 244.0
+   },
+   "2.5-4.5m": {
+    "trodden": 0.03,
+    "grassy": 0.45,
+    "vclr_lum": 245.0
+   },
+   "4.5-6.5m": {
+    "trodden": 0.01,
+    "grassy": 0.55,
+    "vclr_lum": 243.0
+   },
+   "6.5-9m": {
+    "trodden": 0.01,
+    "grassy": 0.58,
+    "vclr_lum": 245.0
+   },
+   "9-12m": {
+    "trodden": 0.0,
+    "grassy": 0.67,
+    "vclr_lum": 249.0
+   }
+  },
+  "first_grassy_vertex_from_street_edge_m_p5_25_50_75": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dist_from_street_m_p5_25_50_75": {
+   "tree": [
+    0.5,
+    2.0,
+    4.7,
+    23.0
+   ],
+   "shrub_fern": [
+    0.6,
+    1.0,
+    6.7,
+    16.9
+   ],
+   "flora": [
+    0.7,
+    1.7,
+    6.2,
+    8.6
+   ],
+   "boulder": [
+    0.5,
+    1.7,
+    9.6,
+    22.8
+   ],
+   "rockpile": [
+    24.9,
+    25.3,
+    25.8,
+    29.7
+   ],
+   "log_stump": [
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "per_100m2_on_0-2_2-4_4-8_8-15_15-30": {
+   "tree": [
+    0.0,
+    0.63,
+    0.74,
+    0.35,
+    0.27,
+    0.61
+   ],
+   "shrub_fern": [
+    0.0,
+    1.89,
+    0.95,
+    0.63,
+    1.48,
+    1.5
+   ],
+   "flora": [
+    0.0,
+    0.28,
+    0.14,
+    0.16,
+    0.37,
+    0.1
+   ],
+   "tufts": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "boulder": [
+    0.0,
+    1.06,
+    0.53,
+    0.33,
+    0.81,
+    1.5
+   ],
+   "rockpile": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.06
+   ],
+   "log_stump": [
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "within_4m_of_street_per_100m": {
+   "boulder": 5.4,
+   "clutter_misc": 3.69,
+   "door": 1.14,
+   "wall": 0.85,
+   "barrel": 0.85,
+   "lamp": 0.66,
+   "fence": 0.47,
+   "woodpile": 0.19,
+   "log_stump": 0.19,
+   "sack": 0.09
+  },
+  "doors": 38,
+  "door_trodden_within_3_5m_p25_50_75": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "door_min_grassy_within_3_5m_p50_75": [
+   0.0,
+   1.0
+  ],
+  "door_to_street_m_p25_50_75": [
+   10.5,
+   19.4,
+   22.2
+  ],
+  "per_door_within_6m": {
+   "clutter_misc": 2.79,
+   "shrub_fern": 1.55,
+   "boulder": 1.53,
+   "barrel": 1.03,
+   "lamp": 0.68,
+   "tree": 0.47,
+   "woodpile": 0.26,
+   "bench_seat": 0.18,
+   "flora": 0.18,
+   "crate": 0.18,
+   "sack": 0.13,
+   "table_work": 0.08,
+   "fence": 0.08,
+   "wall": 0.05
+  }
+ },
+ "Whiterun hold wild": {
+  "street_m": 2796,
+  "texture_falloff_from_street_edge": {
+   "0-0.1m": {
+    "trodden": 0.78,
+    "grassy": 0.44,
+    "vclr_lum": 250.0
+   },
+   "1-2.5m": {
+    "trodden": 0.38,
+    "grassy": 0.39,
+    "vclr_lum": 245.0
+   },
+   "2.5-4.5m": {
+    "trodden": 0.22,
+    "grassy": 0.4,
+    "vclr_lum": 242.0
+   },
+   "4.5-6.5m": {
+    "trodden": 0.16,
+    "grassy": 0.39,
+    "vclr_lum": 240.0
+   },
+   "6.5-9m": {
+    "trodden": 0.15,
+    "grassy": 0.38,
+    "vclr_lum": 238.0
+   },
+   "9-12m": {
+    "trodden": 0.13,
+    "grassy": 0.36,
+    "vclr_lum": 238.0
+   }
+  },
+  "first_grassy_vertex_from_street_edge_m_p5_25_50_75": [
+   0.0,
+   0.0,
+   1.8,
+   5.2
+  ],
+  "dist_from_street_m_p5_25_50_75": {
+   "tree": [
+    0.5,
+    19.6,
+    57.1,
+    149.8
+   ],
+   "shrub_fern": [
+    -1.2,
+    10.1,
+    49.0,
+    116.7
+   ],
+   "flora": [
+    -2.7,
+    -0.2,
+    16.3,
+    54.1
+   ],
+   "boulder": [
+    -1.1,
+    11.8,
+    36.4,
+    78.2
+   ],
+   "rockpile": [
+    -1.2,
+    10.2,
+    47.8,
+    133.7
+   ],
+   "log_stump": [
+    4.1,
+    17.3,
+    58.1,
+    105.1
+   ]
+  },
+  "per_100m2_on_0-2_2-4_4-8_8-15_15-30": {
+   "tree": [
+    0.29,
+    0.23,
+    0.39,
+    0.34,
+    0.26,
+    0.3
+   ],
+   "shrub_fern": [
+    1.09,
+    1.27,
+    1.0,
+    0.59,
+    0.45,
+    0.35
+   ],
+   "flora": [
+    0.43,
+    0.28,
+    0.11,
+    0.08,
+    0.07,
+    0.07
+   ],
+   "tufts": [
+    0.0,
+    0.02,
+    0.0,
+    0.06,
+    0.02,
+    0.03
+   ],
+   "boulder": [
+    0.26,
+    0.53,
+    0.33,
+    0.28,
+    0.24,
+    0.23
+   ],
+   "rockpile": [
+    0.26,
+    0.27,
+    0.13,
+    0.19,
+    0.11,
+    0.09
+   ],
+   "log_stump": [
+    0.0,
+    0.04,
+    0.04,
+    0.06,
+    0.06,
+    0.02
+   ]
+  },
+  "within_4m_of_street_per_100m": {
+   "boulder": 2.75,
+   "rockpile": 1.9,
+   "fence": 1.82,
+   "table_work": 0.68,
+   "clutter_misc": 0.5,
+   "log_stump": 0.21,
+   "cart_wagon": 0.14,
+   "door": 0.11,
+   "lamp": 0.11,
+   "barrel": 0.11,
+   "cairn": 0.07,
+   "tufts": 0.07,
+   "bench_seat": 0.04,
+   "woodpile": 0.04
+  },
+  "doors": 17,
+  "door_trodden_within_3_5m_p25_50_75": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "door_min_grassy_within_3_5m_p50_75": [
+   0.0,
+   0.9
+  ],
+  "door_to_street_m_p25_50_75": [
+   26.0,
+   65.7,
+   339.3
+  ],
+  "per_door_within_6m": {
+   "shrub_fern": 0.88,
+   "barrel": 0.71,
+   "clutter_misc": 0.71,
+   "table_work": 0.53,
+   "boulder": 0.29,
+   "fence": 0.29,
+   "rockpile": 0.24,
+   "lamp": 0.18,
+   "flora": 0.18,
+   "woodpile": 0.12,
+   "cart_wagon": 0.06,
+   "tree": 0.06
+  }
+ },
+ "Falkreath wild": {
+  "street_m": 5462,
+  "texture_falloff_from_street_edge": {
+   "0-0.1m": {
+    "trodden": 0.66,
+    "grassy": 0.67,
+    "vclr_lum": 248.0
+   },
+   "1-2.5m": {
+    "trodden": 0.26,
+    "grassy": 0.68,
+    "vclr_lum": 241.0
+   },
+   "2.5-4.5m": {
+    "trodden": 0.17,
+    "grassy": 0.69,
+    "vclr_lum": 240.0
+   },
+   "4.5-6.5m": {
+    "trodden": 0.13,
+    "grassy": 0.69,
+    "vclr_lum": 241.0
+   },
+   "6.5-9m": {
+    "trodden": 0.13,
+    "grassy": 0.69,
+    "vclr_lum": 243.0
+   },
+   "9-12m": {
+    "trodden": 0.13,
+    "grassy": 0.69,
+    "vclr_lum": 245.0
+   }
+  },
+  "first_grassy_vertex_from_street_edge_m_p5_25_50_75": [
+   0.0,
+   0.0,
+   0.0,
+   1.8
+  ],
+  "dist_from_street_m_p5_25_50_75": {
+   "tree": [
+    0.6,
+    12.5,
+    43.4,
+    98.0
+   ],
+   "shrub_fern": [
+    -2.5,
+    0.3,
+    9.8,
+    76.6
+   ],
+   "flora": [
+    -2.7,
+    -0.2,
+    11.1,
+    48.9
+   ],
+   "boulder": [
+    -0.3,
+    11.8,
+    40.3,
+    101.3
+   ],
+   "rockpile": [
+    -2.8,
+    2.3,
+    26.5,
+    81.4
+   ],
+   "log_stump": [
+    0.8,
+    9.5,
+    32.0,
+    75.3
+   ]
+  },
+  "per_100m2_on_0-2_2-4_4-8_8-15_15-30": {
+   "tree": [
+    0.34,
+    0.72,
+    0.9,
+    0.78,
+    0.54,
+    0.42
+   ],
+   "shrub_fern": [
+    1.27,
+    1.85,
+    0.91,
+    0.54,
+    0.23,
+    0.12
+   ],
+   "flora": [
+    0.28,
+    0.27,
+    0.09,
+    0.07,
+    0.04,
+    0.04
+   ],
+   "tufts": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "boulder": [
+    0.21,
+    0.53,
+    0.3,
+    0.28,
+    0.21,
+    0.18
+   ],
+   "rockpile": [
+    0.38,
+    0.33,
+    0.25,
+    0.17,
+    0.11,
+    0.07
+   ],
+   "log_stump": [
+    0.01,
+    0.05,
+    0.08,
+    0.03,
+    0.02,
+    0.02
+   ]
+  },
+  "within_4m_of_street_per_100m": {
+   "boulder": 2.84,
+   "rockpile": 2.12,
+   "wall": 1.28,
+   "clutter_misc": 1.04,
+   "log_stump": 0.4,
+   "fence": 0.29,
+   "cairn": 0.15,
+   "lamp": 0.15,
+   "cart_wagon": 0.11,
+   "crate": 0.11,
+   "dock_board": 0.09,
+   "sack": 0.09,
+   "signpost": 0.07,
+   "door": 0.02,
+   "woodpile": 0.02,
+   "puddle_mud": 0.02,
+   "barrel": 0.02
+  },
+  "doors": 22,
+  "door_trodden_within_3_5m_p25_50_75": [
+   0.0,
+   0.1,
+   1.0
+  ],
+  "door_min_grassy_within_3_5m_p50_75": [
+   0.0,
+   1.0
+  ],
+  "door_to_street_m_p25_50_75": [
+   23.9,
+   66.0,
+   100.2
+  ],
+  "per_door_within_6m": {
+   "clutter_misc": 1.55,
+   "boulder": 0.41,
+   "shrub_fern": 0.36,
+   "fence": 0.27,
+   "barrel": 0.27,
+   "lamp": 0.27,
+   "woodpile": 0.23,
+   "cart_wagon": 0.18,
+   "crate": 0.18,
+   "bench_seat": 0.14,
+   "sack": 0.14,
+   "rockpile": 0.09,
+   "cairn": 0.05,
+   "tree": 0.05
+  }
+ },
+ "Hjaalmarch wild": {
+  "street_m": 1597,
+  "texture_falloff_from_street_edge": {
+   "0-0.1m": {
+    "trodden": 0.15,
+    "grassy": 0.77,
+    "vclr_lum": 254.0
+   },
+   "1-2.5m": {
+    "trodden": 0.08,
+    "grassy": 0.86,
+    "vclr_lum": 253.0
+   },
+   "2.5-4.5m": {
+    "trodden": 0.07,
+    "grassy": 0.88,
+    "vclr_lum": 249.0
+   },
+   "4.5-6.5m": {
+    "trodden": 0.06,
+    "grassy": 0.89,
+    "vclr_lum": 246.0
+   },
+   "6.5-9m": {
+    "trodden": 0.06,
+    "grassy": 0.89,
+    "vclr_lum": 243.0
+   },
+   "9-12m": {
+    "trodden": 0.06,
+    "grassy": 0.87,
+    "vclr_lum": 241.0
+   }
+  },
+  "first_grassy_vertex_from_street_edge_m_p5_25_50_75": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dist_from_street_m_p5_25_50_75": {
+   "tree": [
+    6.0,
+    41.3,
+    122.0,
+    209.0
+   ],
+   "shrub_fern": [
+    0.4,
+    19.0,
+    83.9,
+    181.4
+   ],
+   "flora": [
+    0.4,
+    29.5,
+    130.6,
+    212.1
+   ],
+   "boulder": [
+    11.1,
+    41.3,
+    185.3,
+    291.8
+   ],
+   "rockpile": [
+    7.6,
+    51.7,
+    142.0,
+    242.0
+   ],
+   "log_stump": [
+    14.0,
+    82.5,
+    181.6,
+    258.3
+   ]
+  },
+  "per_100m2_on_0-2_2-4_4-8_8-15_15-30": {
+   "tree": [
+    0.3,
+    0.7,
+    0.68,
+    0.9,
+    0.73,
+    0.58
+   ],
+   "shrub_fern": [
+    0.75,
+    2.26,
+    1.11,
+    0.73,
+    0.59,
+    0.46
+   ],
+   "flora": [
+    0.16,
+    0.49,
+    0.08,
+    0.12,
+    0.12,
+    0.05
+   ],
+   "tufts": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "boulder": [
+    0.03,
+    0.05,
+    0.02,
+    0.08,
+    0.1,
+    0.12
+   ],
+   "rockpile": [
+    0.05,
+    0.08,
+    0.16,
+    0.08,
+    0.1,
+    0.08
+   ],
+   "log_stump": [
+    0.0,
+    0.03,
+    0.08,
+    0.01,
+    0.04,
+    0.04
+   ]
+  },
+  "within_4m_of_street_per_100m": {
+   "wall": 2.19,
+   "rockpile": 1.25,
+   "clutter_misc": 0.44,
+   "log_stump": 0.44,
+   "lamp": 0.44,
+   "boulder": 0.38,
+   "bench_seat": 0.31,
+   "dock_board": 0.31,
+   "cairn": 0.13,
+   "table_work": 0.13,
+   "fence": 0.13,
+   "door": 0.06,
+   "barrel": 0.06,
+   "woodpile": 0.06
+  },
+  "doors": 29,
+  "door_trodden_within_3_5m_p25_50_75": [
+   0.0,
+   0.0,
+   0.1
+  ],
+  "door_min_grassy_within_3_5m_p50_75": [
+   0.0,
+   0.9
+  ],
+  "door_to_street_m_p25_50_75": [
+   11.5,
+   41.6,
+   105.8
+  ],
+  "per_door_within_6m": {
+   "barrel": 1.38,
+   "clutter_misc": 1.31,
+   "sack": 0.86,
+   "crate": 0.76,
+   "boulder": 0.66,
+   "lamp": 0.48,
+   "bench_seat": 0.38,
+   "dock_board": 0.34,
+   "shrub_fern": 0.31,
+   "woodpile": 0.31,
+   "cart_wagon": 0.21,
+   "cairn": 0.14,
+   "table_work": 0.14,
+   "rockpile": 0.14
+  }
+ }
+}
