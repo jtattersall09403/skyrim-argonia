@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261205T210833",
+ "place_id": "proving-ground",
+ "name": "the young Hist's night torchbugs: a pair north of its trunk and pool, in the reeds off the road",
+ "at": "2026-12-05T21:08:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK014PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -24250.0,
+     211150.0,
+     260.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "the young Hist's night torchbugs, north of its trunk by the roots, off the road (place-dressing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T21:08:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK015PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -24420.0,
+     211200.0,
+     260.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "the young Hist's night torchbugs, the second of the group, by its pool's north rim (place-dressing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T21:08:33Z"
+  }
+ ]
+}
