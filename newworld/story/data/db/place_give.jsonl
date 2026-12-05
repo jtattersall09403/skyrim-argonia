@@ -374,6 +374,8 @@
 {"place_id":"helstrom","seq":18,"give_kind_id":"trainer","detail":"Journeyman Alchemy (the sap-seller)","count":1}
 {"place_id":"helstrom","seq":19,"give_kind_id":"shrine-blessing","detail":"the Helstrom Hist: a blessing of the Hist (Resist Disease for eight hours)","count":1}
 {"place_id":"helstrom","seq":20,"give_kind_id":"communion","detail":"the Hist's communion: Breath of Spores (every foe within 15 feet held still for 5 seconds), given once by Taleeka-Ma for a deed: Veeskhleel took a clutch from the egg-pool; take it back from their forest camp, by force or unseen, and lay it in the pool","count":1}
+{"place_id":"helstrom","seq":21,"give_kind_id":"trainer","detail":"Journeyman Speech (an elder of the assembly, on her bench in the Xanmeer's hall)","count":1}
+{"place_id":"helstrom","seq":22,"give_kind_id":"trader-general","detail":"offerings for the Hist and the Root Talk's lore book (the pilgrim guide's stand in the Xanmeer's Lamp Walk)","count":1}
 {"place_id":"hirecan","seq":0,"give_kind_id":"trader-spells","detail":"an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls; magic sheet: adds Hush and Mute; the Adept marsh summons","count":1}
 {"place_id":"hirecan","seq":1,"give_kind_id":"trainer","detail":"Illusion, Expert, the same illusionist","count":1}
 {"place_id":"hirecan","seq":2,"give_kind_id":"trader-bookseller","detail":"the keeper of the mission books, who also sells spell tomes","count":1}

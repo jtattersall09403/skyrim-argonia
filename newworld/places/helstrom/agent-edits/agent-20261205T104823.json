@@ -1,0 +1,235 @@
+{
+ "save_id": "agent-20261205T104823",
+ "place_id": "helstrom",
+ "name": "The Xanmeer's hall fires flank the walk from the stone door to the throne, one each side with its light and embers, so the axis from the door and the speaker's mat to the throne stays clear (lead's review, 2026-12-05)",
+ "at": "2026-12-05T10:48:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK820PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15420.0,
+     2496.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15420.0,
+     2796.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T10:48:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBRAZLIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15420.0,
+     2496.0,
+     -156.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15420.0,
+     2796.0,
+     -156.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T10:48:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBRAZEMBERS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15420.0,
+     2496.0,
+     -231.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15420.0,
+     2796.0,
+     -231.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-05T10:48:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBRAZSOUTH",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "building",
+    "pos": [
+     15420.0,
+     2196.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hall's fires flank the walk from the stone door to the throne, one each side, so the axis stays clear and the throne is seen from the door and the speaker's mat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-05T10:48:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBRAZSOUTHLIGHT",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     15420.0,
+     2196.0,
+     -156.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the south hall brazier's light",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-05T10:48:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBRAZSOUTHEMBERS",
+    "base": "Skyrim.esm:0355A4",
+    "kind": "fx",
+    "pos": [
+     15420.0,
+     2196.0,
+     -231.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the south hall brazier's embers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-05T10:48:23Z"
+  }
+ ]
+}

@@ -2253,6 +2253,14 @@
     {
      "kind": "communion",
      "by": "Taleeka-Ma, the city tree's minder, gives the Hist's communion for the egg-pool deed; its scar on the trunk is the magic phase's M28"
+    },
+    {
+     "kind": "trainer",
+     "by": "Hixee-Ra, an elder of the assembly, on her bench in the north arc of the Xanmeer's hall, 9 to 14"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Meeja-Tsoi, the pilgrim guide, at her offering stand in the Xanmeer's Lamp Walk, 9 to 12"
     }
    ],
    "structures": [
@@ -4014,7 +4022,8 @@
     "helstrom.WY5Z0Z38ZC52P6PFFY7EBQ29JJ"
    ],
    "shrine": [
-    "helstrom.LOOK001PLACE"
+    "helstrom.LOOK001PLACE",
+    "helstrom.XANOFFERBOWLA"
    ]
   },
   "missing": [],
@@ -4490,7 +4499,12 @@
   "agent-20261204T153400",
   "agent-20261204T155031",
   "agent-20261204T155950",
-  "agent-20261204T194721"
+  "agent-20261204T194721",
+  "agent-20261205T101456",
+  "agent-20261205T103412",
+  "agent-20261205T104823",
+  "agent-20261205T105544",
+  "agent-20261205T110706"
  ],
  "wholesale": {
   "offset": 180.0,

@@ -1,0 +1,2686 @@
+{
+ "save_id": "agent-20261205T103412",
+ "place_id": "helstrom",
+ "name": "The Xanmeer: the throne a still static (nobody sits in it); the records shelf in the Lamp Walk with four held lore books and The Buying Game; the Tally Room's shelves filled with cords and ledgers; the hall brazier's light and embers",
+ "at": "2026-12-05T10:34:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "King of the Murkmire.esp:4EA914",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:4EA913",
+    "pos": [
+     16506.406,
+     2496,
+     -2.5871506
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00C3E3",
+    "pos": [
+     16506.406,
+     2496,
+     -2.587
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the throne left empty and no seat that can be used (owner's plan, 2026-12-05): its own model as a still static of ours",
+    "swapped_from": "King of the Murkmire.esp:4EA913"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANRECORDSHELF",
+    "base": "King of the Murkmire.esp:5E2494",
+    "kind": "static",
+    "pos": [
+     16895,
+     5190,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's records shelf in the Lamp Walk, where people with business wait: books a visitor may read",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBOOKROOT",
+    "base": "King of the Murkmire.esp:9849BB",
+    "kind": "clutter",
+    "pos": [
+     16891,
+     5154,
+     -51.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's records shelf in the Lamp Walk, where people with business wait: books a visitor may read: Children of the Root",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBOOKLILMOTH",
+    "base": "King of the Murkmire.esp:A75073",
+    "kind": "clutter",
+    "pos": [
+     16891,
+     5172,
+     -51.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's records shelf in the Lamp Walk, where people with business wait: books a visitor may read: the History of Lilmoth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBOOKBLACKWATER",
+    "base": "King of the Murkmire.esp:332E4A",
+    "kind": "clutter",
+    "pos": [
+     16891,
+     5190,
+     -51.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's records shelf in the Lamp Walk, where people with business wait: books a visitor may read: the Blackwater War, volume one",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBOOKSONGS",
+    "base": "King of the Murkmire.esp:9849C7",
+    "kind": "clutter",
+    "pos": [
+     16891,
+     5208,
+     -91.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's records shelf in the Lamp Walk, where people with business wait: books a visitor may read: the songs of the Stone-Nest people",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBOOKSPEECH",
+    "base": "Skyrim.esm:01B00A",
+    "kind": "clutter",
+    "pos": [
+     16891,
+     5226,
+     -91.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's records shelf in the Lamp Walk, where people with business wait: books a visitor may read: The Buying Game, for those Hixee-Ra teaches to speak well",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891,
+     5154,
+     -51.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5154.0,
+     -174.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 3,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKLILMOTH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891,
+     5172,
+     -51.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5172.0,
+     -32.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 3,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKBLACKWATER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891,
+     5190,
+     -51.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5190.0,
+     -27.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 3,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSONGS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891,
+     5208,
+     -91.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5208.0,
+     -101.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 3,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSPEECH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891,
+     5226,
+     -91.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5226.0,
+     -88.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 3,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANRECORDSHELF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16895,
+     5190,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16895.0,
+     5190.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 4,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYSHELFN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18700,
+     2800,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18700.0,
+     2800.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 5,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYSHELFS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18700,
+     2192,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18700.0,
+     2192.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 15,
+   "stroke": 6,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5154.0,
+     -174.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5154.0,
+     -49.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 7,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKLILMOTH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5172.0,
+     -32.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5172.0,
+     -2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 8,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKBLACKWATER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5190.0,
+     -27.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5190.0,
+     2.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 9,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSONGS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5208.0,
+     -101.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5208.0,
+     -71.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 19,
+   "stroke": 10,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSPEECH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5226.0,
+     -88.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5226.0,
+     -58.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 11,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5154.0,
+     -49.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5154.0,
+     -44.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 21,
+   "stroke": 12,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKLILMOTH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5172.0,
+     -2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5172.0,
+     -4.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 12,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKBLACKWATER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5190.0,
+     2.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5190.0,
+     -4.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 12,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSONGS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5208.0,
+     -71.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5208.0,
+     -55.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 24,
+   "stroke": 12,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSPEECH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5226.0,
+     -58.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16891.0,
+     5226.0,
+     -52.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 25,
+   "stroke": 12,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANRECORDSHELF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16895.0,
+     5190.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16895.0,
+     5190.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 26,
+   "stroke": 13,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYSHELFN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18700.0,
+     2800.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18700.0,
+     2800.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 27,
+   "stroke": 14,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYSHELFS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18700.0,
+     2192.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18700.0,
+     2192.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 28,
+   "stroke": 15,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5154.0,
+     -44.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5154.0,
+     -29.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 29,
+   "stroke": 16,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKLILMOTH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5172.0,
+     -4.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5172.0,
+     10.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 30,
+   "stroke": 17,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKBLACKWATER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5190.0,
+     -4.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5190.0,
+     10.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 31,
+   "stroke": 18,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSONGS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5208.0,
+     -55.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5208.0,
+     -40.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 32,
+   "stroke": 19,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSPEECH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16891.0,
+     5226.0,
+     -52.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5226.0,
+     -37.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 33,
+   "stroke": 20,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5154.0,
+     -29.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5154.0,
+     -18.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 34,
+   "stroke": 21,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKLILMOTH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5172.0,
+     10.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5172.0,
+     -4.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 35,
+   "stroke": 21,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKBLACKWATER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5190.0,
+     10.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5190.0,
+     -4.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 36,
+   "stroke": 21,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSONGS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5208.0,
+     -40.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5208.0,
+     -18.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 37,
+   "stroke": 21,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSPEECH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5226.0,
+     -37.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5226.0,
+     -32.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 38,
+   "stroke": 21,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5154.0,
+     -18.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5154.0,
+     -78.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 39,
+   "stroke": 22,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKLILMOTH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5172.0,
+     -4.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5172.0,
+     -64.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 40,
+   "stroke": 23,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKBLACKWATER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5190.0,
+     -4.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5190.0,
+     -64.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 41,
+   "stroke": 24,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSONGS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5208.0,
+     -18.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5208.0,
+     -118.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 42,
+   "stroke": 25,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSPEECH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5226.0,
+     -32.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5226.0,
+     -132.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 43,
+   "stroke": 26,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5154.0,
+     -78.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5154.0,
+     -56.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 44,
+   "stroke": 27,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKLILMOTH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5172.0,
+     -64.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5172.0,
+     -57.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 45,
+   "stroke": 27,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKBLACKWATER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5190.0,
+     -64.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5190.0,
+     -53.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 46,
+   "stroke": 27,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSONGS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5208.0,
+     -118.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5208.0,
+     -101.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 47,
+   "stroke": 27,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSPEECH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5226.0,
+     -132.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5226.0,
+     -114.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 48,
+   "stroke": 27,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5154.0,
+     -56.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5179.0,
+     -51.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 49,
+   "stroke": 28,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSPEECH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5226.0,
+     -114.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5170.0,
+     -109.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 50,
+   "stroke": 29,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5179.0,
+     -51.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5179.0,
+     -50.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 51,
+   "stroke": 30,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKSPEECH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5170.0,
+     -109.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5170.0,
+     -101.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 52,
+   "stroke": 30,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYSCROLLN1",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "static",
+    "pos": [
+     18690,
+     2798,
+     -66.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the assembly's tally cords and ledgers on the Tally Room's shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 31,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYSCROLLN2",
+    "base": "King of the Murkmire.esp:0F26C0",
+    "kind": "static",
+    "pos": [
+     18712,
+     2798,
+     -106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the assembly's tally cords and ledgers on the Tally Room's shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 31,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYLEDGERN",
+    "base": "Skyrim.esm:106A68",
+    "kind": "clutter",
+    "pos": [
+     18705,
+     2798,
+     -26.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the assembly's tally cords and ledgers on the Tally Room's shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 31,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYSCROLLS1",
+    "base": "King of the Murkmire.esp:0F26C1",
+    "kind": "static",
+    "pos": [
+     18690,
+     2194,
+     -66.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the assembly's tally cords and ledgers on the Tally Room's shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 31,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYSCROLLS2",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "static",
+    "pos": [
+     18712,
+     2194,
+     -106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the assembly's tally cords and ledgers on the Tally Room's shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 31,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYLEDGERS",
+    "base": "Skyrim.esm:106A68",
+    "kind": "clutter",
+    "pos": [
+     18705,
+     2194,
+     -26.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the assembly's tally cords and ledgers on the Tally Room's shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 31,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYSCROLLN1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18690,
+     2798,
+     -66.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18690.0,
+     2798.0,
+     -53.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 59,
+   "stroke": 32,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYSCROLLN2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18712,
+     2798,
+     -106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18712.0,
+     2798.0,
+     -103.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 60,
+   "stroke": 32,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYLEDGERN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18705,
+     2798,
+     -26.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18705.0,
+     2798.0,
+     -4.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 61,
+   "stroke": 32,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYSCROLLS1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18690,
+     2194,
+     -66.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18697.39,
+     2197.06,
+     -58.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 62,
+   "stroke": 32,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYSCROLLS2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18712,
+     2194,
+     -106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18712.0,
+     2194.0,
+     -103.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 63,
+   "stroke": 32,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYLEDGERS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18705,
+     2194,
+     -26.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18705.0,
+     2194.0,
+     -4.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 64,
+   "stroke": 32,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBRAZLIGHT",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     15420.0,
+     2496.0,
+     -156.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hall brazier's light, as the four corner braziers carry theirs (+132 over the bowl)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 33,
+   "at": "2026-12-05T10:34:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBRAZEMBERS",
+    "base": "Skyrim.esm:0355A4",
+    "kind": "fx",
+    "pos": [
+     15420.0,
+     2496.0,
+     -231.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hall brazier's embers, as the four corner braziers carry theirs (+57 over the foot)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 33,
+   "at": "2026-12-05T10:34:12Z"
+  }
+ ]
+}

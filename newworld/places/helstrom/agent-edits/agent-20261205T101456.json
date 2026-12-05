@@ -1,0 +1,4830 @@
+{
+ "save_id": "agent-20261205T101456",
+ "place_id": "helstrom",
+ "name": "The Xanmeer dressed for the assembly's sitting (owner, 2026-12-05; docs/design/places/helstrom-city.md, The Xanmeer): the speaker's mat and the hearing marks, the courier's mat, four totem posts at the bench arcs, four Xanmeer banners on poles beside the throne, the hall's brazier; Meeja-Tsoi's offering stand and two waiting seats in the Lamp Walk; the Name Room's mats, sap bowl, necklaces and lamp; the Tally Room's table, seats, shelves, chests, reeds, lamp and the two officers' marks",
+ "at": "2026-12-05T10:14:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANSPEAKERMAT",
+    "base": "King of the Murkmire.esp:03608A",
+    "kind": "clutter",
+    "pos": [
+     15760,
+     2496,
+     -287.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the speaker's mat before the elders' benches, where someone of the city brings a matter at the hearings of ten and four (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANSPEAKERSPOT",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     15760,
+     2496,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the speaker's mark on the mat, facing the elders' benches: where a hearing's speaker stands (scenes at 10 and 16)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANELDERNSPOT",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     15733,
+     2703,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hearing's elder of the north arc, at Hixee-Ra's bench (scenes at 10 and 16)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANELDERSSPOT",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     15733,
+     2289,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hearing's elder of the south arc, at Ooxa-Leet's bench (scenes at 10 and 16)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANCOURIERMAT",
+    "base": "King of the Murkmire.esp:03608B",
+    "kind": "clutter",
+    "pos": [
+     16330,
+     4120,
+     -145
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the courier's mat by the hall's north door, where Tsaxi-Rei waits on the sitting for its messages",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANCOURIERSPOT",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     16330,
+     4120,
+     -146
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Tsaxi-Rei's place on the courier's mat, facing into the hall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTOTEMNW",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     15430,
+     3060,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a carved totem post at the west end of the north bench arc (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTOTEMNE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     15980,
+     3060,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.92699
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a carved totem post at the east end of the north bench arc (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTOTEMSW",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     15430,
+     1932,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a carved totem post at the west end of the south bench arc (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTOTEMSE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     15980,
+     1932,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.49779
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a carved totem post at the east end of the south bench arc (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANOFFERTABLE",
+    "base": "King of the Murkmire.esp:5E2493",
+    "kind": "static",
+    "pos": [
+     16330,
+     4560,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeja-Tsoi's offering stand in the Lamp Walk, by the hall's north door: a low table of offerings for the Hist",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANOFFERBASKETA",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     16310,
+     4520,
+     -89.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of offerings on the stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANOFFERBASKETB",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     16350,
+     4610,
+     -89.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of offerings on the stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANOFFERBOWLA",
+    "base": "King of the Murkmire.esp:080CAF",
+    "kind": "clutter",
+    "pos": [
+     16345,
+     4490,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bowl of offerings on the stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANOFFERBOWLB",
+    "base": "King of the Murkmire.esp:080CAF",
+    "kind": "clutter",
+    "pos": [
+     16312,
+     4630,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bowl of offerings on the stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANOFFERPOT",
+    "base": "King of the Murkmire.esp:5E24B0",
+    "kind": "static",
+    "pos": [
+     16420,
+     4500,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a pot of sap for the Hist beside the stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANOFFERSPOT",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     16210,
+     4560,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeja-Tsoi's place behind the offering stand, facing the walk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANWAITSEATA",
+    "base": "King of the Murkmire.esp:5DD306",
+    "kind": "furniture",
+    "pos": [
+     16218,
+     5300,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waiting seat of the Lamp Walk, where people with business wait on the sitting",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANWAITSEATB",
+    "base": "King of the Murkmire.esp:5DD306",
+    "kind": "furniture",
+    "pos": [
+     16870,
+     5000,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62512
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waiting seat of the Lamp Walk, where people with business wait on the sitting",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANNAMEMATA",
+    "base": "ArgoniaOwn.esp:000A50",
+    "kind": "furniture",
+    "pos": [
+     16320,
+     300,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat of the Name Room, where a young Argonian waits out the night before the naming",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANNAMEMATB",
+    "base": "ArgoniaOwn.esp:000A50",
+    "kind": "furniture",
+    "pos": [
+     16320,
+     -120,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second sleeping mat of the Name Room",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANNAMESTAND",
+    "base": "King of the Murkmire.esp:01AA40",
+    "kind": "static",
+    "pos": [
+     16760,
+     350,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the low stand of the Name Room's sap bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANNAMESAPBOWL",
+    "base": "King of the Murkmire.esp:080CAF",
+    "kind": "clutter",
+    "pos": [
+     16760,
+     350,
+     -145.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Name Room's sap bowl on its low stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANNAMENECKA",
+    "base": "King of the Murkmire.esp:0C1E5C",
+    "kind": "clutter",
+    "pos": [
+     16890,
+     150,
+     -26.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a necklace of teeth and feathers hung on the wall for the naming",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANNAMENECKB",
+    "base": "King of the Murkmire.esp:0C1E5C",
+    "kind": "clutter",
+    "pos": [
+     16890,
+     -40,
+     -26.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a necklace of teeth and feathers hung on the wall for the naming",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYTABLE",
+    "base": "King of the Murkmire.esp:5E2493",
+    "kind": "static",
+    "pos": [
+     18950,
+     2496,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tally-keeper's table in the Tally Room",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYSEATA",
+    "base": "King of the Murkmire.esp:5DD306",
+    "kind": "furniture",
+    "pos": [
+     18860,
+     2340,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a seat at the Tally Room's table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYSEATB",
+    "base": "King of the Murkmire.esp:5DD306",
+    "kind": "furniture",
+    "pos": [
+     18860,
+     2652,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.61799
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a seat at the Tally Room's table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYSCROLLS",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "static",
+    "pos": [
+     18930,
+     2470,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the assembly's tally cords and scrolls on the table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYLEDGER",
+    "base": "Skyrim.esm:106A68",
+    "kind": "clutter",
+    "pos": [
+     18960,
+     2560,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ledger of the city's dues on the table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYSHELFN",
+    "base": "King of the Murkmire.esp:5E2494",
+    "kind": "static",
+    "pos": [
+     18700,
+     2800,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "shelves of tally cords and ledgers on the Tally Room's north wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYSHELFS",
+    "base": "King of the Murkmire.esp:5E2494",
+    "kind": "static",
+    "pos": [
+     18700,
+     2192,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "shelves of tally cords and ledgers on the Tally Room's south wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYCHESTA",
+    "base": "King of the Murkmire.esp:B7F081",
+    "kind": "container",
+    "pos": [
+     19230,
+     2330,
+     -156.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chest of the assembly's dues",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYCHESTB",
+    "base": "King of the Murkmire.esp:B7F081",
+    "kind": "container",
+    "pos": [
+     19230,
+     2496,
+     -156.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chest of the assembly's dues, behind an Adept lock",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYCHESTC",
+    "base": "King of the Murkmire.esp:B7F081",
+    "kind": "container",
+    "pos": [
+     19230,
+     2660,
+     -156.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chest of the assembly's dues",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYREEDA",
+    "base": "King of the Murkmire.esp:1AD5D3",
+    "kind": "clutter",
+    "pos": [
+     18520,
+     2780,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bundle of tally reeds in the corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYREEDB",
+    "base": "King of the Murkmire.esp:1AD5D3",
+    "kind": "clutter",
+    "pos": [
+     18540,
+     2730,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bundle of tally reeds in the corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYNESH",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     19060,
+     2496,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Nesh-Deeka's place at the tally table, standing, facing the door (her work 9 to 11 and 13 to 18)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANTALLYOFFICER",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     19180,
+     2770,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Never-Writes-Twice's place at the back of the Tally Room, behind the table and apart from Nesh-Deeka (her work 9 to 18)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK820PLACE",
+    "base": "XanmeerResources.esp:00002C",
+    "kind": "building",
+    "pos": [
+     15985.0,
+     2496.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hall's fire: a brazier before the raised floor, behind the speaker's mat (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 2,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK821PLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     16620.0,
+     330.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Name Room's one lamp, beside the sap bowl's stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 3,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK821PLACEL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     16626.8,
+     351.2,
+     -155.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it"
+   },
+   "n": 42,
+   "stroke": 3,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK822PLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     19000.0,
+     2420.0,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Tally Room's one lamp, on the tally table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 4,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK822PLACEL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     19006.8,
+     2441.2,
+     -86.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it"
+   },
+   "n": 44,
+   "stroke": 4,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK821PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16620.0,
+     330.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16612.0,
+     330.0,
+     -164.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 45,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK822PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     19000.0,
+     2420.0,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     19000.0,
+     2420.0,
+     -124.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 46,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANCOURIERMAT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16330,
+     4120,
+     -145
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16330.0,
+     4120.0,
+     -137.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 47,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANNAMEMATB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16320,
+     -120,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16333.33,
+     -139.96,
+     -175.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 48,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANNAMESAPBOWL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16760,
+     350,
+     -145.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16760.0,
+     350.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 49,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANNAMESTAND",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16760,
+     350,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16806.56,
+     318.89,
+     -176.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 50,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBASKETA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16310,
+     4520,
+     -89.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16310.0,
+     4520.0,
+     -92.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 51,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBASKETB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16350,
+     4610,
+     -89.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16359.36,
+     4562.92,
+     -97.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 52,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBOWLA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16345,
+     4490,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16345.0,
+     4490.0,
+     -107.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 53,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANSPEAKERMAT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15760,
+     2496,
+     -287.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15760.0,
+     2496.0,
+     -288.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 54,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYCHESTA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     19230,
+     2330,
+     -156.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     19225.32,
+     2353.54,
+     -156.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 55,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYLEDGER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18960,
+     2560,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18960.0,
+     2560.0,
+     -111.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 56,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYSCROLLS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18930,
+     2470,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18930.0,
+     2470.0,
+     -114.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 57,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYTABLE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18950,
+     2496,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18950.0,
+     2496.0,
+     -175.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 58,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTOTEMNE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15980,
+     3060,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.92699
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15980.0,
+     3060.0,
+     -288.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.92699
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 59,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTOTEMNW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15430,
+     3060,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15430.0,
+     3060.0,
+     -288.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 60,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTOTEMSE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15980,
+     1932,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.49779
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15980.0,
+     1932.0,
+     -288.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.49779
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 61,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTOTEMSW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15430,
+     1932,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15430.0,
+     1932.0,
+     -288.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 62,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANWAITSEATA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16218,
+     5300,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16216.44,
+     5292.15,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 63,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANWAITSEATB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16870,
+     5000,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62512
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16826.0,
+     5000.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62512
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 64,
+   "stroke": 5,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYREEDA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18520,
+     2780,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18700.0,
+     2780.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 65,
+   "stroke": 6,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYREEDB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18540,
+     2730,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18720.0,
+     2730.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 66,
+   "stroke": 7,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANNAMEMATA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16320,
+     300,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16320.0,
+     80.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 67,
+   "stroke": 8,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERTABLE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16330,
+     4560,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16330.0,
+     4730.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 68,
+   "stroke": 9,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBASKETA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16310.0,
+     4520.0,
+     -92.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16310.0,
+     4690.0,
+     -92.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 69,
+   "stroke": 10,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBASKETB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16359.36,
+     4562.92,
+     -97.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16359.36,
+     4732.92,
+     -97.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 70,
+   "stroke": 11,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBOWLA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16345.0,
+     4490.0,
+     -107.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16345.0,
+     4660.0,
+     -107.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 71,
+   "stroke": 12,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBOWLB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16312,
+     4630,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16312.0,
+     4800.0,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 72,
+   "stroke": 13,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERPOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16420,
+     4500,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16420.0,
+     4670.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 73,
+   "stroke": 14,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERSPOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16210,
+     4560,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16210.0,
+     4730.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 74,
+   "stroke": 15,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK821PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16612.0,
+     330.0,
+     -164.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16612.0,
+     330.0,
+     -163.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 75,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANCOURIERMAT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16330.0,
+     4120.0,
+     -137.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16330.0,
+     4120.0,
+     -132.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 76,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANNAMEMATA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16320.0,
+     80.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16346.67,
+     119.91,
+     -175.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 77,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBASKETA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16310.0,
+     4690.0,
+     -92.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16310.0,
+     4718.0,
+     -95.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 78,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBASKETB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16359.36,
+     4732.92,
+     -97.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16359.36,
+     4732.92,
+     -98.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 79,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBOWLA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16345.0,
+     4660.0,
+     -107.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16345.0,
+     4660.0,
+     -108.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 80,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERPOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16420.0,
+     4670.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16474.92,
+     4659.07,
+     -176.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 81,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYREEDA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18700.0,
+     2780.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18700.0,
+     2780.0,
+     -157.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 82,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYREEDB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18720.0,
+     2730.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18720.0,
+     2730.0,
+     -178.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 83,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYSCROLLS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18930.0,
+     2470.0,
+     -114.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18930.0,
+     2470.0,
+     -115.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 84,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTOTEMNE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15980.0,
+     3060.0,
+     -288.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.92699
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15980.0,
+     3060.0,
+     -290.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.92699
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 85,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTOTEMNW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15430.0,
+     3060.0,
+     -288.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15430.0,
+     3060.0,
+     -290.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 86,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTOTEMSE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15980.0,
+     1932.0,
+     -288.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.49779
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15980.0,
+     1932.0,
+     -290.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.49779
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 87,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTOTEMSW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15430.0,
+     1932.0,
+     -288.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15430.0,
+     1932.0,
+     -290.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 88,
+   "stroke": 16,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERTABLE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16330.0,
+     4730.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16330.0,
+     4910.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 89,
+   "stroke": 17,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBASKETA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16310.0,
+     4718.0,
+     -95.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16310.0,
+     4898.0,
+     -95.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 90,
+   "stroke": 18,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBASKETB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16359.36,
+     4732.92,
+     -98.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16359.36,
+     4912.92,
+     -98.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 91,
+   "stroke": 19,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBOWLA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16345.0,
+     4660.0,
+     -108.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16345.0,
+     4840.0,
+     -108.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 92,
+   "stroke": 20,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBOWLB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16312.0,
+     4800.0,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16312.0,
+     4980.0,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 93,
+   "stroke": 21,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERSPOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16210.0,
+     4730.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16210.0,
+     4910.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 94,
+   "stroke": 22,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYREEDA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18700.0,
+     2780.0,
+     -157.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18820.0,
+     2720.0,
+     -157.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 95,
+   "stroke": 23,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK820PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15985.0,
+     2496.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15420.0,
+     2496.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 96,
+   "stroke": 24,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK820PLACE",
+   "call": "fault",
+   "before": {
+    "base": "XanmeerResources.esp:00002C",
+    "pos": [
+     15420.0,
+     2496.0,
+     -288.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hall's fire: a brazier before the raised floor, behind the speaker's mat (Xanmeer plan)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:056D2E",
+    "pos": [
+     15420.0,
+     2496.0,
+     -288.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hall's fire: King of the Murkmire's own Xanmeer brazier, as the hall's four corner braziers, with its fire and light",
+    "swapped_from": "XanmeerResources.esp:00002C"
+   },
+   "n": 97,
+   "stroke": 25,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK820PLACESWAPL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     15420.0,
+     2498.3,
+     -156.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 98,
+   "stroke": 25,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANSPEAKERMAT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15760.0,
+     2496.0,
+     -288.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15620.0,
+     2496.0,
+     -288.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 99,
+   "stroke": 26,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANSPEAKERSPOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15760,
+     2496,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15620.0,
+     2496.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 100,
+   "stroke": 27,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANSPEAKERSPOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15620.0,
+     2496.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     15620.0,
+     2496.0,
+     -288.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 101,
+   "stroke": 28,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANS1POLE",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16633.4,
+     2290,
+     166
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 29,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANS2POLE",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16753.4,
+     2250,
+     166
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 29,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANN1POLE",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16633.4,
+     2702,
+     166
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 29,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANN2POLE",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16753.4,
+     2742,
+     166
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 29,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANS1",
+    "base": "King of the Murkmire.esp:4B5B24",
+    "kind": "clutter",
+    "pos": [
+     16600,
+     2290,
+     296.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANS1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16608.9,
+     2290,
+     300.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANS1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16601.2,
+     2239.7,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANS1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16601.2,
+     2340.3,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANS2",
+    "base": "King of the Murkmire.esp:4B5B24",
+    "kind": "clutter",
+    "pos": [
+     16720,
+     2250,
+     296.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANS2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16728.9,
+     2250,
+     300.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANS2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16721.2,
+     2199.7,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANS2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16721.2,
+     2300.3,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANN1",
+    "base": "King of the Murkmire.esp:4B5B24",
+    "kind": "clutter",
+    "pos": [
+     16600,
+     2702,
+     296.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANN1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16608.9,
+     2702,
+     300.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANN1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16601.2,
+     2651.7,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANN1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16601.2,
+     2752.3,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANN2",
+    "base": "King of the Murkmire.esp:4B5B24",
+    "kind": "clutter",
+    "pos": [
+     16720,
+     2742,
+     296.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANN2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16728.9,
+     2742,
+     300.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANN2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16721.2,
+     2691.7,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HelstromXanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.XANBANN2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16721.2,
+     2792.3,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 30,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK821PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16612.0,
+     330.0,
+     -163.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16612.0,
+     330.0,
+     -157.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 122,
+   "stroke": 31,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANCOURIERMAT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16330.0,
+     4120.0,
+     -132.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16330.0,
+     4120.0,
+     -132.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 123,
+   "stroke": 31,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBASKETA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16310.0,
+     4898.0,
+     -95.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16310.0,
+     4898.0,
+     -96.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 124,
+   "stroke": 31,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBASKETB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16359.36,
+     4912.92,
+     -98.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16359.36,
+     4912.92,
+     -96.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 125,
+   "stroke": 31,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBOWLA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16345.0,
+     4840.0,
+     -108.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16345.0,
+     4840.0,
+     -110.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 126,
+   "stroke": 31,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERBOWLB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16312.0,
+     4980.0,
+     -107.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16312.0,
+     4980.0,
+     -106.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 127,
+   "stroke": 31,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANOFFERTABLE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16330.0,
+     4910.0,
+     -176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16330.0,
+     4910.0,
+     -175.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 128,
+   "stroke": 31,
+   "at": "2026-12-05T10:14:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANTALLYREEDA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     18820.0,
+     2720.0,
+     -157.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     18820.0,
+     2720.0,
+     -142.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 129,
+   "stroke": 31,
+   "at": "2026-12-05T10:14:56Z"
+  }
+ ]
+}

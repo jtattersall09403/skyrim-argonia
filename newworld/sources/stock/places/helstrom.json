@@ -1024,6 +1024,57 @@
     "person:helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q"
    ],
    "owner_household": "helstrom.household.01ArgonianHouseinside.17"
+  },
+  {
+   "ref": "helstrom.XANTALLYCHESTA",
+   "space": "HelstromXanmeer",
+   "kind": "chest",
+   "owner_person": "helstrom.70XB8VD8S4A3J2CHESHXF26B2C",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "why": "the spare chest of the Tally Room, Nesh-Deeka's and empty: from MN05 the main story makes it the player's to keep things in (give_ownership at stage 90); it never respawns",
+   "cites": [
+    "docs/design/places/helstrom-city.md",
+    "person:helstrom.70XB8VD8S4A3J2CHESHXF26B2C"
+   ]
+  },
+  {
+   "ref": "helstrom.XANTALLYCHESTB",
+   "space": "HelstromXanmeer",
+   "kind": "chest",
+   "owner_faction": "helstrom.town",
+   "lock": "Adept",
+   "security": "S3",
+   "tier": "T3",
+   "gold": 150,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B45",
+     "count": 1,
+     "why": "a garnet paid in at the Levy's Post in place of coin"
+    }
+   ],
+   "why": "the assembly's dues chest in the Tally Room (W3, the city's common purse between counts): owned by the town, behind an Adept lock, the lock of its best tier",
+   "cites": [
+    "docs/design/places/helstrom-city.md",
+    "place_wealth:helstrom"
+   ]
+  },
+  {
+   "ref": "helstrom.XANTALLYCHESTC",
+   "space": "HelstromXanmeer",
+   "kind": "chest",
+   "owner_faction": "helstrom.town",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "why": "the chest of old tally cords in the Tally Room: owned by the town and unlocked; the cords are dressing, nothing of value",
+   "cites": [
+    "docs/design/places/helstrom-city.md"
+   ]
   }
  ],
  "loose": [
@@ -4825,6 +4876,38 @@
     "place_wealth:helstrom",
     "place_give:helstrom/6",
     "person:helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F"
+   ]
+  },
+  {
+   "person": "helstrom.JTM30R0H4G18Z3F47P0AS01C6B",
+   "give_seq": 22,
+   "gold": 937,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:9849BB",
+     "count": 2,
+     "why": "Children of the Root, the Root Talk's lore book, sold to the pilgrims she guides"
+    },
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 6,
+     "why": "sap in sealed gourds, an offering for the Hist (made here)"
+    },
+    {
+     "item": "Skyrim.esm:023D6F",
+     "count": 6,
+     "why": "marsh-bird eggs, an offering for the Hist (made here)"
+    },
+    {
+     "item": "Skyrim.esm:0E7ED0",
+     "count": 6,
+     "why": "Murkwood feathers, an offering for the Hist (made here)"
+    }
+   ],
+   "why": "the pilgrim guide's offering stand in the Xanmeer's Lamp Walk: offerings for the Hist of the city's own goods and the Root Talk's lore book; vanilla's general gold 750 times P4's 1.25",
+   "cites": [
+    "docs/design/places/helstrom-city.md",
+    "place_give:helstrom/22"
    ]
   }
  ],

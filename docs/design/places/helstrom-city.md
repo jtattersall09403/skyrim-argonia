@@ -190,7 +190,7 @@ All are existing people; ids are in `newworld/sources/people/helstrom.json`.
 |---|---|---|---|
 | Hixee-Ra, elder | her bench, the north arc | 9 to 14 | vouching and directions for a newcomer; how the city is run; Speech training |
 | Ooxa-Leet, elder | her bench, the south arc | 9 to 12 and 15 to 20 | the city's law in words: what an Owing is and how it is worked off |
-| Raxeela-Hut, day watch | the stone door in the west wall | 8 to 20, the hall's open hours (built as 9 to 21) | a guard: a fine or an Owing is settled with her as with any guard; she says that the old halls behind the door are dark and shut |
+| Raxeela-Hut, day watch | the stone door in the west wall | 8 to 20, the hall's open hours | a guard: a fine or an Owing is settled with her as with any guard; she says that the old halls behind the door are dark and shut |
 | Tsaxi-Rei, rootworm courier | the courier's mat, by the hall's north door | 9 to 12 and 16 to 19 | news from the villages (rumours); later, the place where work is given out |
 | Xilsa-Jee, the tree-minders' learner | the back bench | 9 to 11 | what the tree-minders allow; she sends the sick and the curious to the Tree-Minders' Hall |
 | Meeja-Tsoi, pilgrim guide | the offering stand in the Lamp Walk | 9 to 12 | offerings for the Hist and the lore book on the Root Talk (her trade list); the hall explained |
@@ -220,14 +220,29 @@ Murkmire's `TeethofSithisInt03`). No room is added.
 
 | Room | Built | What it is for | Dressing to add |
 |---|---|---|---|
-| **The Lamp Walk** (north, from the outer door to the hall's north door, about 30 m long) | passage, lamps, two seats | where people with business wait | Meeja-Tsoi's offering stand (a low table with baskets and bowls) by the inner door; two more waiting seats; the door shows "Lamp Walk" |
-| **The hall** (about 45 m across; the throne on its raised floor in the middle, six stone benches in two arcs on the west side, ten lights) | all of it | the sitting | a speaker's mat on the floor before the benches; the courier's mat by the north door; four of the Xanmeer banners that mark the city's ways in, two each side of the throne; a carved totem post at each end of the bench arcs; a brazier with its fixture before the raised floor; the throne stays empty and is not a seat that can be used |
+| **The Lamp Walk** (north, from the outer door to the hall's north door, about 30 m long) | passage, lamps, two seats | where people with business wait | Meeja-Tsoi's offering stand (a low table with baskets and bowls) by the inner door; two more waiting seats; a records shelf. The Lamp Walk is open to the hall with no door of its own, so no door carries its name |
+| **The hall** (about 45 m across; the throne on its raised floor in the middle, six stone benches in two arcs on the west side, ten lights) | all of it | the sitting | a speaker's mat on the floor before the benches; the courier's mat by the north door; four of the Xanmeer banners that mark the city's ways in, two each side of the throne; a carved totem post at each end of the bench arcs; two braziers with their fires in the court, one each side of the walk from the stone door, so that nothing stands between the speaker's mat and the throne; the throne stays empty and is not a seat that can be used |
 | **The Name Room** (south door, about 15 m deep) | bare | where a young Argonian of the city waits out the night before being given an adult name (`topics/material-culture.md:230`, naheesh hold the naming secrets; `:170`, the necklaces) | two sleeping mats, a sap bowl on a low stand, pegs with necklaces of teeth, one lamp; the door shows "Name Room" |
 | **The Tally Room** (east door behind the throne, about 15 m deep) | bare | the assembly's tallies and dues | a table with two seats, shelves of tally cords and ledgers, three chests of dues (one behind an Adept lock, at W3), reed bundles, one lamp; the door shows "Tally Room", has an Adept lock and its key on Raxeela-Hut |
 | The stone door (west) | built, locked | shut; nothing is planned behind it | none |
 
 Outside, within 10 m of the door: the clawed hide banner, which by the sign table is the sign of the house where a
 tribe's elders gather, and a lamp post each side.
+
+### The owner's additions
+
+The owner approved these on 2026-12-05 ("Yes add these, plus the chest"). Each has its promise row in
+`newworld/places/helstrom/promises.jsonl` (p192 to p198).
+
+| Addition | As built | Still owed, and by whom |
+|---|---|---|
+| A player who first walks in arrives during a hearing | The speaker's mat and the marks for the speaker and the two elders (`helstrom.XANSPEAKERSPOT`, `XANELDERNSPOT`, `XANELDERSSPOT`) | The scenes tool starts only outdoor arrival and town scenes, by the hour. A hearing on first entry needs a new start: on the player's first entry to `HelstromXanmeer`, run the hearing scene whatever the hour. That is a new block of the quest form and is proven once before use. At the first hearing the pilgrim host Kuxeesh and the guide Meeja-Tsoi quarrel over who cheats the pilgrims. Kuxeesh stands on the speaker's mat and Meeja-Tsoi beside it. Hixee-Ra answers from the north bench and Ooxa-Leet from the south. Their lines are written by `talk-write` |
+| The offering bowl blesses, as a shrine does | `helstrom.XANOFFERBOWLA` on Meeja-Tsoi's stand is the city's second shrine: the Hist's blessing, the same as at the city tree | nothing |
+| Paying an Owing | Raxeela-Hut, the guard at the stone door from 8 to 20, takes payment the way any guard takes a fine under Helstrom's law (`helstrom.crime`). Ooxa-Leet explains the Owing in words | nothing |
+| A records shelf to read | `helstrom.XANRECORDSHELF` in the Lamp Walk holds Children of the Root, the History of Lilmoth, the Blackwater War volume one, the songs of the Stone-Nest people and The Buying Game (a Speech skill book), each seated on a board | nothing |
+| The Helstrom Ancestor Lizard | Not placed: no creature we hold fits. Black Marsh's blue and horned lizards are hostile, spitting draglings built on the skeever race, the cipactli is a dangerous beast, and the bindings hold only mudskippers | new art (nw-art), if wanted |
+| A Tally Room chest that is the player's from main quest 5 | `helstrom.XANTALLYCHESTA`: Nesh-Deeka's, empty and never refilled. The other two chests are the town's (the dues, Adept lock) and the old cords | MN05's record: `give_ownership` on the chest at stage 90 |
+| A bed for the player at Nesh-Deeka's house from main quest 5 | `helstrom.NESHSPAREMAT`, a spare sleeping mat beside the household's two in `01ArgonianHouseinside.8` | MN05's record: `give_ownership` on the mat at stage 90 |
 
 ### Why a player comes
 

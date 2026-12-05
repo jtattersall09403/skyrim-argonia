@@ -243,7 +243,7 @@
     },
     {
      "aspect": "arrival",
-     "text": "At the city landing from eight in the morning until eleven, Ooxa-Leet stands with the levy's day guard and asks every raft who vouches for the strangers aboard. At nine Hixee-Ra comes down to vouch for a feather trader from upriver, and the two of them argue in front of the porters Deetsa-Hul and Shuxeeta, who are racing each other for the raft's loads. By the road, at the South Gate in the morning, Kuxeesh and Meeja-Tsoi wait for the pilgrims coming up from Hutan-Ketu, each offering a place to sleep and running the other down.",
+     "text": "At the city landing from eight in the morning until nine, before the elders sit in the Xanmeer, Ooxa-Leet stands with the levy's day guard and asks every raft who vouches for the strangers aboard. Hixee-Ra comes down with her to vouch for a feather trader from upriver, and the two of them argue in front of the porters Deetsa-Hul and Shuxeeta, who are racing each other for the raft's loads. By the road, at the South Gate in the morning, Kuxeesh and Meeja-Tsoi wait for the pilgrims coming up from Hutan-Ketu, each offering a place to sleep and running the other down.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -370,6 +370,16 @@
     {
      "kind": "communion",
      "detail": "the Hist's communion: Breath of Spores (every foe within 15 feet held still for 5 seconds), given once by Taleeka-Ma for a deed: Veeskhleel took a clutch from the egg-pool; take it back from their forest camp, by force or unseen, and lay it in the pool",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Speech (an elder of the assembly, on her bench in the Xanmeer's hall)",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "offerings for the Hist and the Root Talk's lore book (the pilgrim guide's stand in the Xanmeer's Lamp Walk)",
      "count": 1
     }
    ],
