@@ -2435,7 +2435,13 @@ def check_codes() -> dict[str, str]:
             if k in seen or k not in defs or k == "CHECKS":
                 continue
             seen.add(k)
-            todo += [x.id for x in ast.walk(defs[k]) if isinstance(x, ast.Name)]
+            node = defs[k]
+            local = {x.id for x in ast.walk(node) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store)} | \
+                    {x.arg for x in ast.walk(node) if isinstance(x, ast.arg)}
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                local = set()
+            todo += [x.id for x in ast.walk(node) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Load)
+                     and x.id not in local]
         _CODES[name] = hashlib.sha256("".join(strip(defs[k]) for k in sorted(seen)).encode()).hexdigest()[:16]
     return dict(_CODES)
 

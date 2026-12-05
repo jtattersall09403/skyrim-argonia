@@ -2,6 +2,7 @@
 times: touching a file, the time log, a studio save or prose leave it current; a changed ref makes it stale and names
 the file; so does a changed promise list (the checks read it)."""
 import json
+from pathlib import Path
 import os
 
 from tools.places import build as B
@@ -20,7 +21,7 @@ def setup(tmp_path, monkeypatch):
     shard.mkdir(parents=True)
     (shard / "world.json").write_text(json.dumps({"cells": []}))
     monkeypatch.setattr(B, "world_stamp", lambda pid, cells: {"key": "w"})
-    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False: "K:" + json.dumps(B.built_files(pdir, legacy), sort_keys=True))
+    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False, code=None: "K:" + (code or "") + json.dumps(B.built_files(pdir, legacy), sort_keys=True))
     (shard / "key.txt").write_text(B.place_key(pdir, "w"))
     (shard / "check.json").write_text(json.dumps({"stamp": C.check_stamp(pdir, shard)}))
     return root, pdir
@@ -93,7 +94,7 @@ def test_a_check_built_with_an_owed_file_in_its_key_still_stands_and_the_owed_fi
     shard.mkdir(parents=True)
     (shard / "world.json").write_text(json.dumps({"cells": []}))
     monkeypatch.setattr(B, "world_stamp", lambda pid, cells: {"key": "w"})
-    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False: "K:" + json.dumps(B.built_files(pdir, legacy), sort_keys=True))
+    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False, code=None: "K:" + (code or "") + json.dumps(B.built_files(pdir, legacy), sort_keys=True))
     old_key = B.place_key(pdir, "w", legacy=True)          # the key as it was made
     files = {**B.checked_files(pdir), "edges_owed.jsonl": B.built_files(pdir, True)["edges_owed.jsonl"]}
     (shard / "key.txt").write_text(old_key)
@@ -119,3 +120,15 @@ def test_a_promise_edit_reruns_the_promises_check_alone(tmp_path, monkeypatch):
     assert C.rechecks(stamp, pdir, shard) == ("promises",)
     (pdir / "place.json").write_text('{"id": "fen", "x": 1}\n')    # a built file too: a build is owed
     assert C.rechecks(stamp, pdir, shard) is None
+
+
+def test_an_edit_of_builds_key_helpers_never_changes_the_code_key(tmp_path, monkeypatch):
+    src = Path(B.__file__).read_text()
+    before = B._build_src()
+    tweaked = src.replace('def key_stands(held', 'def key_stands(held', 1).replace(
+        '    if not held:\n        return None\n    key = place_key', '    if not held:  # a comment and a tweak\n        return None\n    key = place_key', 1)
+    f = tmp_path / "build.py"
+    f.write_text(tweaked + "\n\ndef plan_stale_helper_never_counted():\n    return 1\n")
+    monkeypatch.setattr(B, "__file__", str(f))
+    monkeypatch.setattr(B, "KEY_ONLY", B.KEY_ONLY | {"plan_stale_helper_never_counted"})
+    assert B._build_src() == before

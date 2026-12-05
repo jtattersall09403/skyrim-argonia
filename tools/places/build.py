@@ -212,6 +212,33 @@ def write_key(esp: Path, shards: list[str], world_sha: str) -> str:
     return h.hexdigest()
 
 
+# build.py's functions that only key, stamp or judge staleness: no plan's content depends on them, so an edit of one
+# never makes a place stale (code_key hashes the rest of this file by its syntax tree)
+KEY_ONLY = {"code_key", "_build_src", "place_key", "key_stands", "built_name", "built_files", "plan_stale",
+            "formids_part", "shared_shard", "world_stands", "KEY_ONLY", "LEGACY_CODE_KEYS", "NOT_BUILT", "CHECKED_TOO",
+            "CHECK_READS", "CHECK_ONLY_SUFFIX", "checked_files"}
+# code keys of plans made before code_key read this file by its syntax tree: a plan of such a key and the same files
+# stands (2026-12-05, build.py as of 3f8e83fce)
+LEGACY_CODE_KEYS = ("7ce774130d3df670",)
+
+
+def _build_src() -> bytes:
+    import ast
+    tree = ast.parse(Path(__file__).read_text())
+    keep = []
+    for n in tree.body:
+        names = {n.name} if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)) else \
+            {t.id for t in getattr(n, "targets", [getattr(n, "target", None)]) if isinstance(t, ast.Name)}
+        if names and names <= KEY_ONLY:
+            continue
+        for x in ast.walk(n):
+            if isinstance(x, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)) and x.body and \
+                    isinstance(x.body[0], ast.Expr) and isinstance(getattr(x.body[0], "value", None), ast.Constant):
+                x.body = x.body[1:] or [ast.Pass()]
+        keep.append(ast.dump(n))
+    return "\n".join(keep).encode()
+
+
 def code_key() -> str:
     h = hashlib.sha256()
     world = ROOT / "tools" / "newworld" / "world"  # the road rule and the ground's road sets the paths are painted by
@@ -220,7 +247,7 @@ def code_key() -> str:
                      world / "groundtex.py", ROOT / "newworld" / "sources" / "ground_textures.json"]
                     + list(TOOL_PROJ.glob("*.cs"))):
         if p.exists():
-            h.update(p.name.encode() + p.read_bytes())
+            h.update(p.name.encode() + (_build_src() if p == Path(__file__) else p.read_bytes()))
     return h.hexdigest()[:16]
 
 
@@ -283,12 +310,12 @@ def read_place(pdir: Path) -> dict:
             "paint": jsonl(pdir / "paint.jsonl")}
 
 
-def place_key(pdir: Path, world_key: str, legacy: bool = False) -> str:
+def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None = None) -> str:
     """The key of one place's plan: its files, the code, its stock and travel, and the key of the world records it
     stands on (`world_stamp`), never the world file's own hash. `legacy`: the key as plans made before the checks'
     own files (`*_owed.json[l]`) left the build's files were keyed, so such a plan of the same files still stands."""
     from tools.places.stock import plan as stockplan
-    h = hashlib.sha256((world_key + code_key() + stockplan.key(pdir.name)).encode())
+    h = hashlib.sha256((world_key + (code or code_key()) + stockplan.key(pdir.name)).encode())
     h.update(json.dumps([[s for s in jsonl(DB / "travel_stop.jsonl") if s["place_id"] == pdir.name],
                          travel_routes(pdir.name)], sort_keys=True).encode())  # the network's part in the place
     for rel, sha in built_files(pdir, legacy).items():
@@ -304,9 +331,11 @@ def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "") -
     key = place_key(pdir, world_key) + suffix
     if held == key:
         return key
-    if any(p.name.endswith(CHECK_ONLY_SUFFIX) for p in pdir.iterdir() if p.is_file()) \
-            and held == place_key(pdir, world_key, legacy=True) + suffix:
-        return key
+    owed = any(p.name.endswith(CHECK_ONLY_SUFFIX) for p in pdir.iterdir() if p.is_file())
+    for code in (None, *LEGACY_CODE_KEYS):
+        for legacy in ((False, True) if owed else (False,)):
+            if (code or legacy) and held == place_key(pdir, world_key, legacy, code) + suffix:
+                return key
     return None
 
 
