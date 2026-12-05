@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 import subprocess
 import sys
@@ -46,15 +47,33 @@ def changed(base: str | None) -> list[str]:
     return sorted({p for p in out if p and (REPO / p).is_file()})
 
 
+def imports(test: str, module: str) -> bool:
+    """Whether the test file names the module: `tools.places.draft.check`, or `from tools.places.draft import check`
+    (tooling's own modules are imported bare)."""
+    dotted = module[:-3].replace("/", ".")
+    pkg, _, name = dotted.rpartition(".")
+    try:
+        text = (REPO / test).read_text(errors="ignore")
+    except OSError:
+        return False
+    if module.startswith("tooling/"):
+        return f"import {name}" in text or f"{name}.py" in text or f"from {name} " in text
+    return dotted in text or re.search(rf"from {re.escape(pkg)} import [^\n]*\b{re.escape(name)}\b", text) is not None
+
+
 def tests_for(paths: list[str]) -> list[str]:
     picked = [p for p in paths if Path(p).name.startswith("test_") and p.endswith(".py")
               and not p.startswith(SKIP_TESTS)]
-    stems = {Path(p).stem for p in paths if p.endswith(".py") and p.startswith(("tools/", "tooling/"))
-             and not Path(p).name.startswith(("test_", "conftest", "__"))}
+    mods = {p for p in paths if p.endswith(".py") and p.startswith(("tools/", "tooling/"))
+            and not Path(p).name.startswith(("test_", "conftest", "__"))}
     pool = [t.relative_to(REPO).as_posix() for d in TEST_DIRS for t in sorted((REPO / d).glob("test_*.py"))]
-    for s in sorted(stems):
-        picked += [t for t in pool if Path(t).stem == f"test_{s}" or Path(t).stem.startswith(f"test_{s}_")
-                   or Path(t).stem.endswith(f"_{s}")]
+    for m in sorted(mods):
+        s = Path(m).stem
+        named = [t for t in pool if Path(t).stem == f"test_{s}" or Path(t).stem.startswith(f"test_{s}_")
+                 or Path(t).stem.endswith(f"_{s}") or f"{Path(m).parent.name}_{s}" in Path(t).stem]
+        # a name shared by many modules (check, io, build) is the module only when the test imports it: the draft
+        # check's check.py once picked every test_*_check.py (ten files, minutes) for a one-row change
+        picked += [t for t in named if imports(t, m)]
     return list(dict.fromkeys(picked))[:MAX_TESTS]
 
 

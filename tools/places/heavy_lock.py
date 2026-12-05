@@ -118,6 +118,8 @@ def _fits(d: Path, kind: str) -> tuple[bool, str]:
     est = estimate(d, kind)
     if est is None:
         return not running, f"{kind} has no measured run yet, so it runs alone; running: {names}"
+    if not running:   # alone on the machine it runs, whatever its estimate: waiting could never make more room
+        return True, f"{kind} runs alone"
     if any(e.get("alone") for _, e in running):
         return False, f"a job of an unmeasured kind runs alone; running: {names}"
     owed = sum(max(0.0, e["est"] - tree_rss(e["pid"])) for _, e in running)
@@ -154,7 +156,7 @@ def acquire(kind: str) -> Path:
                     WAITED += time.time() - t0
                     return run
             line = why if first else f"waiting in turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}; {why}"
-            head = line.split(" (")[0]
+            head = line.split(": running:")[-1] if "running:" in line else line   # said again only when the jobs change
             if head != said:
                 print(f"heavy: waiting: {line}", flush=True)
                 said = head

@@ -69,3 +69,12 @@ def test_reentrant(tmp_path, monkeypatch):
     with heavy_lock():
         with heavy_lock():
             pass
+
+
+def test_a_job_larger_than_the_free_memory_runs_when_it_is_alone(tmp_path):
+    lock = tmp_path / "locks" / "z.lock"
+    d = lock.parent / "z.pool"
+    d.mkdir(parents=True)
+    (d / "estimates.json").write_text(json.dumps({"huge": [50.0]}))
+    out = _run(lock, 0, "huge", 4).communicate(timeout=30)[0]
+    assert out.startswith("got huge")
