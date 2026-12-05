@@ -64,3 +64,14 @@ def test_cut_a_synthetic_recording(tmp_path, monkeypatch):
     assert secs == pytest.approx(meta["secs"], abs=0.3) and 9 < secs < 12
     assert out.stat().st_size <= 2 * 2 ** 20
     assert out.read_bytes()[:64].find(b"moov") > 0 or b"moov" in out.read_bytes()[:4096]   # faststart
+
+
+def test_status_reads_size_and_length_in_one_call(monkeypatch):
+    calls = []
+
+    def run(cmd, **k):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, stdout="12582912 125 True\r\n")
+    monkeypatch.setattr(wf.subprocess, "run", run)
+    assert wf.remote_status("w1") == "walkfilm: w1 12.0 MiB, 2m05s, recorder running"
+    assert len(calls) == 1

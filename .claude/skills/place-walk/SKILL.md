@@ -41,7 +41,8 @@ each stand and each verdict the walker runs `python3 -m tools.ingame.walkfilm no
 sentences for a viewer who knows nothing of the project, saying what is being checked, what is seen and what is
 concluded (no ids, file names or tool names). `python3 -m tools.ingame.walkfilm stop` ends it, fetches the recording
 and cuts the film: a few seconds of each move, each note held long enough to read, idle waits dropped, captions at the
-bottom, under 28 MiB. The progress dashboard shows the newest film when it is next built.
+bottom, under 28 MiB. The progress dashboard shows the newest film when it is next built. `walkfilm status` reads the
+recording's size and length on the play machine while it runs.
 
 ## Plan the route
 
@@ -108,7 +109,9 @@ with `--amend`; the plugin and world hashes come from the stills' sidecars, wher
 files the running game holds at capture, and the commit the bench built it from, which the bench keeps by the
 plugin's hash; no hash is typed). A still of an earlier bench build of the place stands while nothing the build
 reads changed within a cell of its spot, so a cure made after a walk sets aside only the stills near it: those are
-retaken. A still with no stamp, or a stamp no bench build of the place made, is refused by `faults add`, by `faults
+retaken. A still stamped with a places deploy's hashes (each deploy records them: `faults deployed`) proves that
+build from any worktree. A fault found in the records with no still yet is entered with `faults add --unseen` and
+its evidence, and seen later. A still with no stamp, or a stamp no bench build or deploy of the place made, is refused by `faults add`, by `faults
 state ... seen` and `... reopen`, and by `faults walk`: take it again on the current build; a walk that saw another build has its judgements voided (`faults void-walk <day> --build
 <commit> --why`), which keeps the judgements of cures in that build and flags its new rows for a retake.
 

@@ -101,7 +101,8 @@ def people(answer: dict) -> list[str]:
             f"{','.join(str(round(v)) for v in p.get('pos') or [])} | {doing(p)}" for p in s.get("people") or []]
 
 
-STILL_MATCH = 3.0   # hand.ps1 -StillMatch: the mean grey difference (0..255) under which two stills match
+STILL_MATCH = 2.0   # hand.ps1 -StillMatch: the percent of a shrunk grey copy's pixels changed by more than 24 levels
+#                     under which two stills match (weather moves every pixel a little and stays under it)
 
 
 def refusal(answer: dict) -> str | None:
@@ -119,7 +120,7 @@ def refusal(answer: dict) -> str | None:
     if answer.get("wait") == "not settled":
         why.append("the game did not settle after the move")
     if answer.get("stable") is not None and answer["stable"] > STILL_MATCH:
-        why.append(f"the scene was still changing (two stills two seconds apart differ by {answer['stable']}, things "
+        why.append(f"the scene was still changing (two stills two seconds apart differ in {answer['stable']}% of the view, things "
                    f"fading in after the move)")
     if s.get("console") or s.get("menu"):
         why.append("a menu or the console was open")

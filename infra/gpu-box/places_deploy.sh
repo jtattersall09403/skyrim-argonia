@@ -156,4 +156,6 @@ fi
 "$hs_py" -m tools.places.faces check | tail -40 || { echo "places deploy: faces still missing after the bake (above)" >&2; exit 1; }
 # the start proof (stack.py menu): the owner's card reaches the main menu with no DLL refused, no popup, no crash (#117)
 python3 "$here/stack.py" menu --world NewWorld --coc ANWHelstrom || { echo "places deploy: the game does not start (above)" >&2; exit 1; }
+# the deploy's record (tools/ingame/faults.py DEPLOYS): the walks' stills of this game prove its build from any worktree
+"$hs_py" -m tools.ingame.faults deployed
 echo "PLACES DEPLOY OK"

@@ -141,6 +141,42 @@ def build_of(plugin: str, place: str, builds: Path | None = None) -> dict | None
     return None
 
 
+# the places deploys: each the plugin and world file it laid, the places it held and the commit it was built from
+# (infra/gpu-box/places_deploy.sh appends one at the end of a deploy): a still stamped with a deploy's hashes proves
+# that build from any worktree, as a bench build's does
+DEPLOYS = Path(os.environ.get("ARGONIA_PLACES_DEPLOYS", Path.home() / ".argonia" / "state" / "places-deploys.jsonl"))
+
+
+def record_deploy(out: Path | None = None, repo: Path = REPO, deploys: Path | None = None) -> dict:
+    """Append the deploy of out/places/plugin: its hashes (build.json), its places and this tree's commit."""
+    out = OUT if out is None else out
+    deploys = DEPLOYS if deploys is None else deploys
+    b = json.loads((out / "places" / "plugin" / "build.json").read_text())
+    commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    row = {"at": today(), "esp_sha256": b["esp_sha256"], "world_sha256": b.get("world_sha256"),
+           "places": sorted(b.get("places") or {}), "commit": commit}
+    deploys.parent.mkdir(parents=True, exist_ok=True)
+    with deploys.open("a") as f:
+        f.write(json.dumps(row) + "\n")
+    return row
+
+
+def deploy_of(plugin: str, place: str, deploys: Path | None = None) -> dict | None:
+    deploys = DEPLOYS if deploys is None else deploys
+    try:
+        lines = deploys.read_text().splitlines()
+    except OSError:
+        return None
+    for ln in reversed(lines):
+        try:
+            d = json.loads(ln)
+        except ValueError:
+            continue
+        if d.get("esp_sha256") == plugin and place in (d.get("places") or []):
+            return {**d, "world_sha256": d.get("world_sha256")}
+    return None
+
+
 # files of a place folder no build reads: a change to them never sets a still aside
 NOT_BUILT = ("STATE", "timelog", "walk-faults.jsonl", "walks.jsonl", "rulings.jsonl", "ledger.jsonl", "promises.jsonl",
              "edits/")
@@ -239,10 +275,11 @@ def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STIL
                                  f"tree's ({(w or 'not built')[:12]}): take it again on the current build")
         return st
     # an earlier build of this place: its verdict stands while the place's files are as that build had them
-    b = build_of(got, place)
+    b = build_of(got, place) or deploy_of(got, place)
     if b is None:
         raise SystemExit(f"faults: still {name} was taken on plugin {got[:12]}, which no bench build of {place} made "
-                         f"({', '.join(sorted(h[:12] for h in want)) or 'none built now'}): take it again on the current build")
+                         f"({', '.join(sorted(h[:12] for h in want)) or 'none built now'}), nor any places deploy holding it "
+                         f"({DEPLOYS}): take it again on the current build")
     if not stands(b["commit"], place, spot or {}):
         raise SystemExit(f"faults: still {name} shows the build of {b['commit']}, and {place} changed near it since "
                          f"(git diff {b['commit']} HEAD -- newworld/places/{place}): take it again on the current build")
@@ -274,6 +311,15 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
     if origin not in ORIGINS or not evidence:
         raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
     rows = read(place, places)
+    if n is None:   # a fault found in the records (at a deploy, a check), not yet seen in a still: marked unseen
+        if not evidence:
+            raise SystemExit("faults: an unseen fault needs --origin-evidence saying where it was found")
+        row = {"id": f"F{len(rows) + 1:03d}", "state": "open", "what": what, "still": None, "name": None, "tile": tile,
+               "spot": None, "also": [], "unseen": True, "owner_item": item, "check": check,
+               "origin": {"kind": origin, "evidence": evidence, "by": "add", "at": today()},
+               "log": [{"at": today(), "state": "open", "unseen": True}]}
+        write(place, rows + [row], places)
+        return row
     name, spot = still(n, stills)
     prove_build(place, name, spot["worldspace"], stills, out, spot)
     row = {"id": f"F{len(rows) + 1:03d}", "state": "open", "what": what, "still": int(name.split("-")[0]), "name": name, "tile": tile,
@@ -634,11 +680,13 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m tools.ingame.faults", description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="verb", required=True)
     a = sub.add_parser("add")
-    a.add_argument("place"); a.add_argument("--still", required=True, help="the still's number, or its name's start"); a.add_argument("--tile")
+    a.add_argument("place"); a.add_argument("--still", help="the still's number, or its name's start")
+    a.add_argument("--unseen", action="store_true", help="a fault found in the records with no still yet (its evidence says where)"); a.add_argument("--tile")
     a.add_argument("--also", action="append", help="another still of the same thing from another stand (repeat for each)")
     a.add_argument("--what", required=True); a.add_argument("--owner-item"); a.add_argument("--check")
     a.add_argument("--origin", required=True, choices=ORIGINS)
     a.add_argument("--origin-evidence", required=True, help="what shows it: the commit and the row it cured, or the earlier still")
+    sub.add_parser("deployed", help="record the places deploy of out/places/plugin (places_deploy.sh runs it)")
     li = sub.add_parser("list")
     li.add_argument("place"); li.add_argument("--state", choices=STATES)
     s = sub.add_parser("state")
@@ -672,8 +720,13 @@ def main(argv: list[str]) -> int:
     ch.add_argument("place", nargs="?"); ch.add_argument("--json", action="store_true")
     o = ap.parse_args(argv)
     if o.verb == "add":
-        row = add(o.place, o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also)
-        print(f"{row['id']} open: {row['name']}")
+        if (o.still is None) != o.unseen:
+            raise SystemExit("faults add: give --still, or --unseen for a fault no still shows yet")
+        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also)
+        print(f"{row['id']} open: {row['name'] or 'unseen'}")
+    elif o.verb == "deployed":
+        r = record_deploy()
+        print(f"places deploy recorded: plugin {r['esp_sha256'][:12]}, world {(r['world_sha256'] or '')[:12]}, {len(r['places'])} places, {r['commit'][:9]}")
     elif o.verb == "list":
         print(table([x for x in read(o.place) if not o.state or x["state"] == o.state]))
     elif o.verb == "state":

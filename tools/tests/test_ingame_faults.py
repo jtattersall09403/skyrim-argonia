@@ -34,6 +34,7 @@ def env(tmp_path, monkeypatch):
     (out / "newworld" / "plugin" / "ArgoniaNewWorld.esm").write_bytes(WORLD)
     monkeypatch.setattr(F, "OUT", out)
     monkeypatch.setattr(F, "BUILDS", tmp_path / "no-builds.jsonl")
+    monkeypatch.setattr(F, "DEPLOYS", tmp_path / "no-deploys.jsonl")
     places, stills = tmp_path / "places", tmp_path / "stills"
     (places / "town").mkdir(parents=True)
     stills.mkdir()
@@ -372,3 +373,26 @@ def test_more_stands_for_a_row_and_open_rows_are_retaken(env):
     assert ids == ["retake-town-F001", "retake-town-F001-b", "retake-town-F001-c", "retake-town-F001-d"]
     assert "|hour=18'" in next(ln for ln in lines if "F001-c" in ln) and "coc ANP_Hut" in "".join(lines)
     assert "pos=200.0,0.0,167.0" in next(ln for ln in lines if "F001-b" in ln)
+
+
+def test_a_deployed_build_proves_its_stills_from_any_worktree(env, tmp_path):
+    places, stills = env
+    _still(stills, 6, "deployed", [0.0, 0.0, 10.0], day="2026-12-04", stamp={"plugin": H(b"deployed"), "world": H(b"dw")})
+    with pytest.raises(SystemExit, match="no bench build"):
+        F.add("town", 6, "x", places=places, stills=stills, **O)
+    built = tmp_path / "built"
+    (built / "places" / "plugin").mkdir(parents=True)
+    (built / "places" / "plugin" / "build.json").write_text(json.dumps(
+        {"esp_sha256": H(b"deployed"), "world_sha256": H(b"dw"), "places": {"town": {}}}))
+    r = F.record_deploy(built)
+    assert r["places"] == ["town"] and len(r["commit"]) == 40
+    assert F.add("town", 6, "x", places=places, stills=stills, **O)["name"] == "006-deployed"
+    assert F.deploy_of(H(b"deployed"), "elsewhere") is None
+
+
+def test_an_unseen_fault_is_entered_with_its_evidence(env):
+    places, stills = env
+    r = F.add("town", None, "the location has no map marker", places=places, stills=stills, **O)
+    assert r["unseen"] and r["still"] is None and F.read("town", places)[0]["state"] == "open"
+    with pytest.raises(SystemExit):
+        F.add("town", None, "x", places=places, stills=stills, origin=O["origin"], evidence="")

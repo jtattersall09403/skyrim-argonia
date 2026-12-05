@@ -22,7 +22,7 @@
 #   hand-state.json, or {"state": null} when the plugin is not loaded)
 param([string]$Keys = '', [string]$Console = '', [string]$Mouse = '', [string]$Type = '', [string]$Cmd = '',
       [string]$Out = 'C:\argonia\logs\hand.jpg', [double]$Settle = 0.6, [int]$Width = 1280, [switch]$KeepConsole,
-      [switch]$Wait, [int]$WaitCap = 180, [double]$StillMatch = 3)
+      [switch]$Wait, [int]$WaitCap = 180, [double]$StillMatch = 2)
 $Logs = 'C:\argonia\logs'
 Add-Type @'
 using System; using System.Runtime.InteropServices;
@@ -116,14 +116,15 @@ if ($Cmd) {
 Start-Sleep -Milliseconds ([int](1000 * $Settle))
 $ff = 'C:\argonia\tools\ffmpeg\bin\ffmpeg.exe'
 function Grab($path) { & $ff -hide_banner -loglevel error -y -f lavfi -i 'ddagrab=output_idx=0:framerate=10,hwdownload,format=bgra' -vf "scale=${Width}:-2" -frames:v 1 -q:v 3 $path }
-# The mean difference of two stills, 0..255, on a 160 by 90 grey copy: a thing still fading in after a move is drawn
-# dithered and changes between frames; rain and leaves move a little everywhere
+# How much of the view changed between two stills, in percent of a 160 by 90 grey copy's pixels that moved by more
+# than 24 grey levels: a thing still fading in after a move changes a patch a lot; rain, mist, water and leaves move
+# every pixel a little (the old mean difference read 3.5 to 9 in any weather) and the shrink averages them away
 Add-Type -AssemblyName System.Drawing
 function Grey($path) { $b = New-Object System.Drawing.Bitmap 160, 90; $g = [System.Drawing.Graphics]::FromImage($b)
   $i = [System.Drawing.Image]::FromFile($path); $g.DrawImage($i, 0, 0, 160, 90); $i.Dispose(); $g.Dispose()
   $v = New-Object int[] (160 * 90); for ($y = 0; $y -lt 90; $y++) { for ($x = 0; $x -lt 160; $x++) { $c = $b.GetPixel($x, $y); $v[$y * 160 + $x] = [int](($c.R + $c.G + $c.B) / 3) } }
   $b.Dispose(); , $v }
-function Differ($a, $b) { $t = 0; for ($k = 0; $k -lt $a.Length; $k++) { $t += [math]::Abs($a[$k] - $b[$k]) }; $t / $a.Length }
+function Differ($a, $b) { $t = 0; for ($k = 0; $k -lt $a.Length; $k++) { if ([math]::Abs($a[$k] - $b[$k]) -gt 24) { $t++ } }; 100.0 * $t / $a.Length }
 # After a wait, the still is kept only when the scene has settled to the eye: two stills two seconds apart that match
 # (refs loaded by a move fade in for a few seconds after the plugin calls the game settled); up to five tries
 $stable = $null

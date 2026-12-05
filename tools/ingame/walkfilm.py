@@ -193,6 +193,21 @@ def remote_stop(walk: str, d: Path) -> float:
     return float((d / "t0").read_text().strip().lstrip("\ufeff"))
 
 
+def remote_status(walk: str) -> str:
+    """The recording's size and length on the play machine, read in one call: size from the file, length from the
+    start time it wrote (a Matroska still being written has no duration in its header), and whether its recorder runs."""
+    ps = (f"$f = Get-Item {REMOTE}/{walk}.mkv -EA SilentlyContinue; $t0 = [double](Get-Content {REMOTE}/{walk}.t0 -EA SilentlyContinue); "
+          f"$now = ((Get-Date).ToUniversalTime() - [datetime]'1970-01-01').TotalSeconds; "
+          f"$up = [bool](Get-Process -Id (Get-Content {REMOTE}/{walk}.pid -EA SilentlyContinue) -EA SilentlyContinue); "
+          "'{0} {1} {2}' -f $(if ($f) { $f.Length } else { -1 }), $(if ($t0) { [math]::Round($now - $t0) } else { -1 }), $up")
+    r = subprocess.run([str(RUN), "ps", ps], capture_output=True, text=True, check=True)
+    size, secs, up = r.stdout.split()[-3:]
+    if int(size) < 0:
+        return f"walkfilm: {walk} has no recording on the play machine"
+    return (f"walkfilm: {walk} {int(size) / 2 ** 20:.1f} MiB, {int(secs) // 60}m{int(secs) % 60:02d}s, "
+            f"recorder {'running' if up == 'True' else 'stopped'}")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -200,6 +215,7 @@ def main(argv=None) -> int:
     sub.add_parser("note").add_argument("text")
     sub.add_parser("move").add_argument("label")       # hand.sh's own log line
     sub.add_parser("stop")
+    sub.add_parser("status")
     c = sub.add_parser("cut")
     c.add_argument("walk")
     c.add_argument("--target-mib", type=float, default=TARGET_MIB)
@@ -232,6 +248,11 @@ def main(argv=None) -> int:
         except subprocess.CalledProcessError as e:
             raise SystemExit(f"walkfilm: the recording of {w} was fetched but could not be cut ({e.cmd[0]} failed); "
                              f"run `walkfilm cut {w}` to try again")
+    elif a.cmd == "status":
+        w = running()
+        if not w:
+            raise SystemExit("walkfilm: no walk is recording")
+        print(remote_status(w))
     else:
         cut(a.walk, a.target_mib)
     return 0
