@@ -265,7 +265,7 @@ STATIONS = [
      "why": "an overheard scene in a room started as Understone Keep's court is: a quest hidden from the game's start, "
             "a set-stage box just inside the hall's door sets the stage that plays the scene, the two people speak in "
             "turn where they stand, and coming in again plays nothing",
-     "covers": ["trigger.arrive:marker@outside > result.play_scene"]},
+     "covers": ["trigger.arrive:marker@inside", "trigger.arrive:marker@inside > result.play_scene"]},
     {"id": "pg35", "post": 38, "title": "A chest and a mat given to you",
      "why": "a line's stage makes the keeper's chest and the place's sleeping mat by post 38 the player's, as a quest "
             "gives a room's chest and bed: taking from the chest is no theft, and sleeping on the mat is allowed",
