@@ -154,7 +154,7 @@ WRITER_CS = ("src:tools/ArgoniaPlugin/NewWorld.cs", "src:tools/ArgoniaPlugin/New
              "src:tools/ArgoniaPlugin/NewWorldMap.cs", "src:tools/ArgoniaPlugin/NewWorldNavmesh.cs",
              "src:tools/ArgoniaPlugin/WaterBlend.cs", "src:tools/ArgoniaPlugin/ForeignCopy.cs", "src:tools/ArgoniaPlugin/ItemLadder.cs",
              "src:tools/ArgoniaPlugin/FormIds.cs", "src:tools/ArgoniaPlugin/NewWorldTravel.cs",
-             "src:newworld/sources/travel/menu.json", "src:tools/ArgoniaPlugin/NewWorldMusic.cs",
+             "src:newworld/sources/travel/menu.json", "src:tools/ArgoniaPlugin/NewWorldMusic.cs", "src:tools/ArgoniaPlugin/RegionAreas.cs",
              "src:newworld/sources/music/records.json", "src:newworld/sources/music/pieces.json",
              "src:newworld/sources/music/place_cells.json",
              "src:newworld/sources/atmosphere/regions.json", "src:tools/ArgoniaPlugin/NewWorldAlarm.cs", "src:newworld/sources/ground_texture_sets.json",
