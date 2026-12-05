@@ -1,8 +1,19 @@
-talk.greet-stranger	Stop a moment, traveller. I am Zee-nassa, a warden of this weir. Someone has been robbing our traps, so I look closely at strangers. Tell me what you seek.
-talk.greet-friend	We greet you as a friend. You are welcome at our weir.
-talk.self	I am Zee-nassa, one of the Veesa-Teeleel. We are the Sedge-Wardens, and our town is Jal-Veesa. I am the head of my household. While we take our turn here, I lead the wardens.
-talk.place	This is Reed-Sill Weir, on the creek north-east of Gandranen. Our weirs are from before the time of the Dunmer, and wardens of the Veesa-Teeleel look after them.
-talk.place	Families come out from Jal-Veesa in turn, and the traps supply the market there.
-talk.place	Dee-kai can tell you how the camp looks and what we give the shoot of the Hist. Ask Nur-daro about trade and about how things are now. For the dangers, and for anyone here who needs help, come to me.
-talk.work	This is my family's turn, so I run the eel and gar traps by day. I carry the catch to market in Jal-Veesa. We have been finding traps empty at dawn. Now I count them every dusk.
-talk.directions	Dee-kai, who guts the catch, and Nur-daro, who counts the traps, work by the landing, near the cooking fire, the hut and the shoot of the Hist.
+talk.greet-stranger	Traveller. Our traps were empty again at dawn, so I watch the bank.
+talk.greet-stranger	You come up from the road. Keep clear of the traps, please.
+talk.greet-stranger	Walk carefully on the bank, traveller. The log walk is slick.
+talk.greet-friend	Welcome back. I trust Nur-daro's count, whatever Dee-kai says.
+talk.greet-friend	Sun on you. The traps were robbed again, but your face is welcome.
+talk.self	I am Zee-nassa of the Veesa-Teeleel, the Sedge-Wardens of Jal-Veesa. Our people cut reeds and build the weirs in these valleys.
+talk.self	It is my family's turn at the weir, and I lead the wardens while it lasts. Dee-kai and Nur-daro work under me.
+talk.place	This is Reed-Sill Weir, on the creek north-east of Gandranen. We Sedge-Wardens have weirs on the creeks all through Barsaebica.
+talk.place	The weirs were here before the Dunmer came. Families from Jal-Veesa take their turns at this one, and the catch goes to the market there.
+talk.place	Young crocodiles lie below the weir, where the offal goes in. Mudcrabs work the bank, and the log walk is slick underfoot.
+talk.place	The camp itself is safe. Do not follow the creek downstream toward Mirasel, because it is not.
+talk.place	Dee-kai can tell you how the camp looks, what we believe and what wants doing. Nur-daro knows our trade and how things stand.
+talk.work	By day I run the eel and gar traps. When the catch is in, I carry it to the market at Jal-Veesa.
+talk.work	For some days now we have found traps empty at dawn. So each dusk I count them before the light goes.
+talk.work	Nur-daro counts them too, and I trust his count. Dee-kai blames a stranger from downstream. I let him say it and answer nothing.
+talk.work	My task is to keep both of them at the work while our turn lasts, whichever of them is right.
+talk.directions	Travellers come in by the lane from the north road. It reaches the camp at the cooking fire.
+talk.directions	To leave, go back to the cooking fire and take that same lane out of the camp. It brings you back to the north road.
+talk.directions	By day you will find me near the cooking fire, at the end of the lane.
