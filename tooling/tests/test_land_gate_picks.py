@@ -26,5 +26,5 @@ def test_the_tables_refresh_progress_lines_are_not_files():
 
 
 def test_a_time_log_runs_no_place_check():
-    assert G.places_of(["newworld/places/proving-ground/timelog.jsonl"]) == []
-    assert G.places_of(["newworld/places/proving-ground/people.jsonl"]) == ["proving-ground"]
+    assert g.places_of(["newworld/places/proving-ground/timelog.jsonl"]) == []
+    assert g.places_of(["newworld/places/proving-ground/people.jsonl"]) == ["proving-ground"]
