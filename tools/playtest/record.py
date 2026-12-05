@@ -31,7 +31,7 @@ COND_TERMS = {"all", "any", "not", "topicHeardFrom", "hasItem", "goldAtLeast", "
 ACT_TERMS = {"giveItem", "takeItem", "removeItem", "giveGold", "takeGold", "removeGold", "setFlag", "enableRef",
              "disableRef", "giveOwnership", "setStage", "killRef", "showMessage", "fadeToBlack", "showChoice",
              "endingScene", "setPlayerName", "killNpc", "raiseSkill", "grantMapMarker", "setFactionRank", "makePeace",
-             "makeEnemy", "grantAbility", "giveHome", "addCounter", "setDoorAccess"}
+             "makeEnemy", "grantAbility", "giveHome", "addCounter", "setDoorAccess", "learnPower"}
 COMMANDS = ("look", "journal", "talk", "say", "take", "use", "read", "fight", "pick", "pickpocket", "go", "answer",
             "choose", "name")
 HELP = ("Commands: look, journal, talk <person>, say <topic or number> [pass|fail], take <thing>, use <thing or door>, "
@@ -366,7 +366,7 @@ def _act_faults(R, v, where) -> list[str]:
             bad.append(f"{where}: {k} {args[0]} is not a placement or a place of the record")
         if k == "setDoorAccess" and (len(args) < 2 or args[1] not in ("unlocked", "locked")):
             bad.append(f"{where}: setDoorAccess takes [door, locked|unlocked], as the quest form does")
-        if k in ("raiseSkill", "setFactionRank", "grantAbility", "addCounter") and len(args) < 2:
+        if k in ("raiseSkill", "setFactionRank", "grantAbility", "learnPower", "addCounter") and len(args) < 2:
             bad.append(f"{where}: {k} takes two values")
         if k in ("giveItem", "takeItem", "removeItem", "enableRef", "disableRef", "giveOwnership") and args \
                 and not R.known(args[0]):
@@ -648,6 +648,10 @@ class Game:
             elif k in ("makePeace", "makeEnemy"):
                 self.s["peace"][a[0]] = k == "makePeace"
                 out.append(f"{self.R.label(a[0])} is now {'friendly' if k == 'makePeace' else 'hostile'} to you")
+            elif k == "learnPower":
+                if a[0] not in self.s["spells"]:
+                    self.s["spells"].append(a[0])
+                out.append(f"Power learned: {a[1]}")
             elif k == "grantAbility":
                 if a[0] not in self.s["spells"]:
                     self.s["spells"].append(a[0])

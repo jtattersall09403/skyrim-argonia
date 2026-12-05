@@ -1,0 +1,85 @@
+{
+ "quest": "quest.main.mn05",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn05.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn04/20261118T160510Z-designed/notes.md",
+ "created": "20261205T094510Z",
+ "stages": [
+  10,
+  20,
+  30,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 4,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Tarin, a thief working for the Toh-Reel-Ka through Vosh-Leera of Jal-Veesa. I freed Sesk at Karsh-Naal Camp; the Unbound, a cult of the tribeless under Cuts-the-Old-Knot, are draining Hist trees for a draught to do with \"the Eye\". Vosh-Leera paid me and sent me to the order handler, which matters because the Hist are being harmed. 2. Speak to Nesh-Deeka in the Tally Room of the Xanmeer in Helstrom. The marker says Tally Room, and I appear to be at Helstrom already. 3. I can walk to the Tally Room door (unlocked), or first talk to Cheeval-Xu here, or look in the Boatmen's Lodge. No real choice is in front of me yet. 4. Unknown: what the Eye is, what the seal paste is, where Cuts-the-Old-Knot is, whether the Teel-Fen tree lives, who Cheeval-Xu is, and what exactly the assembly and its tallies are. I could find out by asking Nesh-Deeka and Cheeval-Xu.",
+  "look",
+  "talk Cheeval-Xu",
+  "say 1",
+  "go Nesh-Deeka",
+  "talk Nesh-Deeka",
+  "say 1",
+  "say 2",
+  "journal",
+  "read Unbound-Note",
+  "say 3",
+  "talk Nesh-Deeka",
+  "say 3",
+  "answer 1. I work for the Toh-Reel-Ka; Nesh-Deeka is their handler in Helstrom. The Unbound under Cuts-the-Old-Knot are draining Hist trees for a draught. Nesh-Deeka says she wants the Eye of Argonia, the priest-kings' jewel of Hist amber, which lies at the Root under the sea behind a sealed gate. She agrees the draught is meant to kill the beast that keeps the Root. 2. As proof of my worth, get the jar of stolen sap from Keel-Raa, an Unbound go-between at the Boatmen's Lodge by the raft landing, and bring it to Nesh-Deeka. 3. Pickpocket or lift it from his pack (if caught, he and his two hired men all fight), buy it from him for 100 gold (I have 150), or take it by force (not counted a crime). I can also talk to him first. 4. Unknown: what Cuts-the-Old-Knot wants the Eye for, what the beast is, where the Root is, what the seal paste is, where she is, whether the Teel-Fen tree lives. \"The levy\" is some authority that Keel-Raa's band pays to look away; I do not know exactly what it is. I could ask Nesh-Deeka or Keel-Raa.",
+  "go Keel-Raa",
+  "talk Keel-Raa",
+  "say 1",
+  "talk Keel-Raa",
+  "say 2",
+  "use Keel-Raa's Pack",
+  "take Keel-Raa's Jar of Sap",
+  "answer 1. I work for the Toh-Reel-Ka. The Unbound drain Hist trees; Cuts-the-Old-Knot wants the Eye of Argonia at the Root and means to kill the beast that keeps it. Nesh-Deeka asked for proof of my ability, and I have now taken Keel-Raa's jar of stolen sap from his pack without any fight. 2. Bring the jar to Nesh-Deeka in the Tally Room of the Xanmeer. 3. Travel straight there and hand it over. I see no other required route; it is daytime or she may be at her house by the city landing if it is night. 4. Still unknown: what the beast is, where the Root is, what the seal paste is, where Cuts-the-Old-Knot is, whether the Teel-Fen tree lives, who Keel-Raa's buyer is, and exactly what the levy is. I could ask Nesh-Deeka.",
+  "go Nesh-Deeka",
+  "talk Nesh-Deeka",
+  "say 2",
+  "say 3",
+  "say 4",
+  "say 5",
+  "say 6",
+  "say 7",
+  "say 8",
+  "answer 1. I am now a Voh-Vastei (apprentice) of the Toh-Reel-Ka, an order sworn to the Xeech-Leel council to stop any tree bringing another Umbriel. The Unbound under Cuts-the-Old-Knot drain Hist and want the Eye of Argonia, a priest-king jewel of Hist amber at the Root, where all Hist roots meet under the sea; they mean to kill the beast keeping it. I gave Nesh-Deeka the jar and got armour and 200 gold. 2. Find the Root before the Unbound, and use the Eye where it sits to heal the trees. The next step is the lead: an Eye of Argonia is for sale in Gideon's market; find out where it came from. 3. Take the rootworm from the pool under Helstrom's city tree, paying Cheeval-Xu, to Gideon. The order's traders will now deal with me, so I could buy gear first. The quest is complete and I see no other choice yet; my journal gives no marker for Gideon in what was shown. 4. Unknown: the beast, the way to the Root, the seal paste, where Cuts-the-Old-Knot is, whether the Teel-Fen tree lives, what the levy is. The line You are now 0 of Toh-Reel-Ka is unclear to me, probably a rank number. It is also not clear why the order wants me to use a jewel whose power could pour strength down every root, given its charge against another Umbriel. I could ask Nesh-Deeka, or learn more in Gideon.",
+  "answer Save notes. You are Tarin, a thief, now a Voh-Vastei (apprentice) of the Toh-Reel-Ka (Jel: Secret Warriors). The Handler is complete. Ranks, low to high: Voh-Vastei, Toh-Wo, Reel-Ka, Ka-Deelith, Toh-Nassa. The order was made in the Void Nights (4E 98-100) by the Xeech-Leel (ruling party, council in Helstrom) so no tree brings another Umbriel (the flying city). STORY: the Unbound, led by Cuts-the-Old-Knot (Argonian woman who moves about), drain Hist trees. She wants the Eye of Argonia, priest-king jewel of Hist amber, said to be the knot joining all roots, which used where it sits can pour strength down every root. It lies at the Root, under the sea off the coast where all roots meet, behind a gate the last king sealed; nobody knows the way. A beast keeps it and the draught is for killing the beast (my theory, Nesh-Deeka agreed). NEXT: find the Root before the Unbound and use the Eye there to heal the trees. Lead: an \"Eye of Argonia\" for sale in Gideon market (most are glass; find where it came from). Rootworm from the pool under Helstrom city tree; pay Cheeval-Xu. Nesh-Deeka: Tally Room in the Xanmeer by day, house by the city landing at night. Order traders now deal with you. HAVE: Voh-Vastei armour (cuirass, boots, gauntlets, helm), about 350 gold (150 + 200), 2 lockpicks, Note to the Sap-Takers, Cure Poison potions, Hist blessing as I knew before. Keel-Raa jar was handed in; I lifted it from his pack, so no gold spent and no fight. UNKNOWN: the beast, the way to the Root, the seal paste, where Cuts-the-Old-Knot is, whether the Teel-Fen tree lives. ODDITIES: dialogue showed in a design-note form (Tells/Checks/Does), with internal ids like topic.mn05-draught; the status line read \"You are now 0 of Toh-Reel-Ka\"; after Nesh-Deeka asked her question the conversation closed and I had to talk to her again."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.16584359999999998,
+ "minutes": 1.1,
+ "turns": 34,
+ "tokens": {
+  "input_tokens": 52,
+  "output_tokens": 7383,
+  "cache_read_input_tokens": 228416,
+  "cache_creation_input_tokens": 17267
+ }
+}
