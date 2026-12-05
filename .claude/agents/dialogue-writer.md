@@ -1,8 +1,8 @@
 ---
 name: dialogue-writer
 description: Write one person's dialogue from a generated brief with the dialogue-write skill.
-model: claude-sonnet-5-5
-effort: high
+model: claude-opus-5-5
+effort: medium
 tools: Read, Grep, Glob, Bash, Write, Edit, Agent
 ---
 
