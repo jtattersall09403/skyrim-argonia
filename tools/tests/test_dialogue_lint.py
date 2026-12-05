@@ -65,3 +65,12 @@ def test_b10_sealed_wound_does_not_hit(row):
 @pytest.mark.parametrize("row", ["She handed me sealed orders.", "A sealed packet came up the river."])
 def test_b10_sealed_document_hits(row):
     assert hits("B10-bureaucratic-dressing", row)
+
+
+def test_a_topic_id_is_never_read_as_line_text(tmp_path, capsys, monkeypatch):
+    f = tmp_path / "lines.tsv"
+    f.write_text("topic.mn03-heem-jar\tShow me.\ntopic.x\tThe jar shows that someone was here.\n")
+    monkeypatch.setattr(sys, "argv", ["lint", str(f), "--race", "argonian"])
+    assert lint.main() == 1
+    out = capsys.readouterr().out
+    assert "1: " not in out and "2: B24" in out

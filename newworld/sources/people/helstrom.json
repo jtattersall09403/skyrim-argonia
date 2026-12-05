@@ -1627,7 +1627,20 @@
     }
    ],
    "relations": [],
-   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)",
+   "personality": {
+    "situation": "she stands the day watch at the stone door in the Xanmeer's west wall and searches outsiders' packs at the landing",
+    "attitude": "curt",
+    "cares": "the door she keeps and who passes it; the other key to the Runners' Room, which Nesh-Deeka holds",
+    "register": "brisk",
+    "ties": [
+     {
+      "who": "Nesh-Deeka",
+      "how": "the keeper of the city's runners, who holds the one key to the Runners' Room while she holds the other"
+     }
+    ],
+    "why": "a day-watch guard of the levy at the Xanmeer's door, tied to Nesh-Deeka by the room's two keys"
+   }
   },
   {
    "id": "helstrom.HV5320ZME61ST3NG6ANDRGJSAS",
@@ -1826,7 +1839,13 @@
     "attitude": "curt",
     "cares": "her order's work, kept unspoken; the river as a raft-pilot would speak of it",
     "register": "careful",
-    "why": "an officer long in the Toh-Reel-Ka, who gives little away"
+    "why": "an officer long in the Toh-Reel-Ka, who gives little away",
+    "ties": [
+     {
+      "who": "Nesh-Deeka",
+      "how": "the keeper of the city's runners, whose house she lodges in and whose Runners' Room the order uses for its work"
+     }
+    ]
    }
   },
   {

@@ -71,6 +71,9 @@ def main() -> int:
     for n, row in enumerate(rows, 1):
         if not row.strip() or row.lstrip().startswith("#"):
             continue
+        # a lines file's row is `<topic>\t<text>`: only the text is a line, never the topic's id
+        if "\t" in row and " " not in row.split("\t", 1)[0].strip():
+            row = row.split("\t", 1)[1]
         for b in bans:
             if b["detect"] == "review":
                 continue
