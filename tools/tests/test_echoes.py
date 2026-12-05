@@ -120,3 +120,17 @@ def test_two_routes_past_one_landmark_are_not_an_echo():
     items = [sp("A", texts=d, topic="talk.directions", source="talk_line"),
              sp("B", texts=d, topic="talk.directions", source="talk_line")]
     assert echoes.clusters(items) == []
+
+
+def test_place_store_echoes(tmp_path):
+    """A new-world place's talk store: a seven-word run two people share is a clause cluster; distinct lines pass."""
+    from tools.argonia_world import echoes
+    d = tmp_path / "px"
+    d.mkdir()
+    (d / "px.A.tsv").write_text("talk.self\tI mend the nets by the long pier every single morning.\n")
+    (d / "px.B.tsv").write_text("talk.work\tShe will mend the nets by the long pier every single morning.\n")
+    (d / "px.C.tsv").write_text("talk.work\tI watch the road.\n")
+    found = echoes.clusters(echoes.place_speech("px", tmp_path))
+    assert [c.kind for c in found] == ["clause"] and set(found[0].speakers) == {"A", "B"}
+    (d / "px.B.tsv").write_text("talk.work\tI sell eels.\n")
+    assert echoes.clusters(echoes.place_speech("px", tmp_path)) == []

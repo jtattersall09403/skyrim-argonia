@@ -21,6 +21,10 @@ A cluster, unless `echoes.yaml` (dialogue-write) names it:
 
     python3 -m tools.argonia_world.echoes check [--allow PATH] [--window SUBSTRING]
     python3 -m tools.argonia_world.echoes assign --settlement S [--owner FACT=REF] [--write]
+    python3 -m tools.argonia_world.echoes place --place P [--place P2 ...]
+
+`place` checks a new-world place's talk store, newworld/story/talk/P/*.tsv (one person a file, `<topic>\t<text>`):
+the place is one window, and its clause, again and opening clusters are reported as `check` reports them.
 """
 from __future__ import annotations
 
@@ -445,15 +449,43 @@ def assign(w, settlement: str, owner: dict[str, str] | None = None, write: bool 
     return out
 
 
+TALK = ROOT / "newworld" / "story" / "talk"
+
+
+def place_speech(place: str, talk: pathlib.Path = TALK) -> list[Speech]:
+    """Every person's lines of one new-world place, one Speech per person and topic, all in the window `talk P`."""
+    out = []
+    for f in sorted((talk / place).glob("*.tsv")):
+        if f.name.endswith(".rumours.tsv"):
+            continue
+        by: dict[str, list[str]] = {}
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if "\t" in ln:
+                t, x = ln.split("\t", 1)
+                by.setdefault(t.strip(), []).append(x.strip())
+        who = f.stem.split(".", 1)[-1]
+        for i, (t, xs) in enumerate(by.items()):
+            out.append(Speech("talk_store", f"{who} {t}", who.lower(), who, t, xs, [], {f"talk {place}"}, i))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["check", "assign"])
+    ap.add_argument("cmd", choices=["check", "assign", "place"])
     ap.add_argument("--allow", default=str(ALLOW))
     ap.add_argument("--window", help="check: report only windows containing this text")
     ap.add_argument("--settlement", action="append", help="assign: the settlements (bmv.lilmoth ...)")
     ap.add_argument("--owner", action="append", default=[], help="assign: FACT=REF, the talker who keeps a fact")
     ap.add_argument("--write", action="store_true", help="assign: write the rows (else print the plan)")
+    ap.add_argument("--place", action="append", help="place: the new-world places (outpost-m13-m65 ...)")
     a = ap.parse_args()
+    if a.cmd == "place":
+        allow = load_allow(pathlib.Path(a.allow))
+        found = [c for p in a.place or [] for c in clusters(place_speech(p), allow)]
+        for c in found:
+            print(f"ECHO {c.window} | {c.kind} {c.what!r} | {' + '.join(c.speakers)} | {', '.join(c.keys)}")
+        print(f"echoes: {len(found)} clusters in {', '.join(a.place or [])}")
+        return 1 if found else 0
     if a.cmd == "assign":
         w = db.open()
         own = dict(x.split("=", 1) for x in a.owner)

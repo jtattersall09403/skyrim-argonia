@@ -1,0 +1,57 @@
+"""The dialogue linter's B08 (serial comma) and B01 (personification) rules, on lines that must and must not hit."""
+import importlib.util
+import pathlib
+
+import pytest
+import yaml
+
+DIR = pathlib.Path(__file__).resolve().parents[2] / ".claude/skills/dialogue-write"
+spec = importlib.util.spec_from_file_location("dlint", DIR / "lint.py")
+import sys  # noqa: E402
+
+sys.path.insert(0, str(DIR))
+lint = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lint)
+BANS = {b["id"]: b for b in yaml.safe_load((DIR / "bans.yaml").read_text())}
+
+
+def hits(ban_id, row):
+    return lint.matches(BANS[ban_id], row)
+
+
+@pytest.mark.parametrize("row", [
+    "Come, friend, and speak.", "Sit near me, friend, and rest.", "My name is Aweeta, traveller, and I fish.",
+    "This is Karsh-Naal Camp, traveller, and we fish.", "Stranger, I am Tsaxi-Rei, and I trade.",
+    "I am Heetaxi, an Argonian, and I hunt.", "The stone tower is close, to the north-west, and the bridge beyond.",
+    "Walk south-south-east, a fair way, and you reach it.", "So do Nakhoo, who fishes, and his son.",
+    "They ride on the rootworm, a great beast, and pay for it.",
+    "That means the raft-master, Poles-Upriver, and no other.",
+    "The naheesh, the elders of our assembly, quarrel about outsiders, and I tan hides."])
+def test_b08_asides_do_not_hit(row):
+    assert not hits("B08-american-english", row)
+
+
+@pytest.mark.parametrize("row", ["We sell bread, fish, and salt.", "Bring reed, rope, and oil."])
+def test_b08_oxford_comma_hits(row):
+    assert hits("B08-american-english", row)
+
+
+@pytest.mark.parametrize("row", [
+    "The night watch is mine.", "Hulzeeth has the night watch.", "The camp takes its name from the old road post.",
+    "when the sacred trees called the Hist speak"])
+def test_b01_not_personification(row):
+    assert not hits("B01-personification", row)
+
+
+@pytest.mark.parametrize("row", ["the market talks at his forge", "the river remembers"])
+def test_b01_hits(row):
+    assert hits("B01-personification", row)
+
+
+@pytest.mark.parametrize("ban_id", ["B01-personification", "B08-american-english"])
+def test_examples_in_bans_yaml(ban_id):
+    ban = BANS[ban_id]
+    # the subject-act detector needs a determiner before the subject, so bad lines without one are for review
+    bad = [r for r in ban["bad"] if ban_id != "B01-personification" or r.startswith("The ")]
+    assert all(hits(ban_id, r) for r in bad)
+    assert not any(hits(ban_id, r) for r in ban["good"])

@@ -78,8 +78,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One
    `dialogue-writer` agent per person, in parallel (at most 20 at once), each given its brief and an output path
    (TSV `<topic>\t<text>`); each runs its own find step (dialogue-write section 3) and lint with `--race`.
-5. **Echoes.** Within the place no two people share a fact, a seven-word run or a greeting's opening
-   (`tools/argonia_world/echoes.py` `shared_clauses`, `same_opening`); reword the later person's line.
+5. **Echoes.** Within the place no two people share a fact, a seven-word run or a greeting's opening, and no one
+   says a seven-word run in two topics: `python3 -m tools.argonia_world.echoes place --place P` reads 0 clusters;
+   reword the later person's line.
 6. **Reader.** One `reader` pass over all the place's lines (style guide, bans, personification B01 and B24 and B25 (a noun butting against a noun, any verb) by name, and
    neighbours who sound alike); fix.
 7. **Build.** The lines are kept at `newworld/story/talk/<place id>/<person id>.tsv` (`<topic>\t<text>`, several lines

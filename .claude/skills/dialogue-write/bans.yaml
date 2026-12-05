@@ -120,7 +120,7 @@
   good:
     - colour, honour, traveller, grey
     - Fish, roots and eggs.
-  detect: "\\b(color|honor|favor|flavor|labor|neighbor|harbor|armor|traveler|traveling|gray|center|theater|realize|recognize|apologize|organize|defense|offense|catalog)s?\\b|\\b[A-Za-z'-]+(\\s[A-Za-z'-]+){0,2},\\s[A-Za-z'-]+(\\s[A-Za-z'-]+){0,2},\\s(and|or)\\s"
+  detect: '\b(color|honor|favor|flavor|labor|neighbor|harbor|armor|traveler|traveling|gray|center|theater|realize|recognize|apologize|organize|defense|offense|catalog)s?\b|\b[A-Za-z''-]+(?:\s[A-Za-z''-]+){0,2},\s(?:(?!(?:to|in|on|at|of|from|by|with|near|for|over|under|beyond|past|through|across|who|whom|whose|which|where|when|a|an|the|this|that|his|her|our|my|your|their|friend|traveller|stranger|outlander|brother|sister|cousin|child|guest|wanderer|sir|lady|sera|muthsera|master|mistress)\b)[A-Za-z''-]+(?:\s[A-Za-z''-]+){0,2}|the(?:\s[A-Za-z''-]+){0,2}(?=,\s(?:and|or)\sthe\b)),\s(?:and|or)\s(?!(?:I|we|you|he|she|they|it|no)\b)'
 
 - id: B09-hidden-disposition-gate
   rule: When a line holds information back at low disposition, it must say so, so the player knows to raise it.

@@ -49,7 +49,12 @@ def pattern(ban: dict) -> str:
     forms = sorted({f for a in ban["acts"] for f in a.split()}, key=len, reverse=True)
     acts = "|".join(forms)
     ing = "|".join(f for f in forms if f.endswith("ing"))
-    return rf"\b{DET}\s+(?:[a-z]+(?:-[a-z]+)?\s+)?(?:{subjects})\s+(?:{BE}(?:{ing})|{AUX}(?:{acts}))\b"
+    # a noun compound ("night watch"), the idiom "takes its name" and a participle naming something ("called the Hist") are not acts
+    skip = r"(?!(?:night|day)\s+watch\b)"
+    tail = r"(?!\s+(?:its|his|her|their)\s+name\b|(?:(?<=called)|(?<=named))\s+(?:the|an?|[A-Z]))"
+    # a noun after a preposition ("the people at the lodge talk") is not the subject
+    after_prep = "".join(rf"(?<!\b{p}\s)" for p in ("at", "in", "on", "of", "to", "by", "for", "from", "with", "near", "into", "past"))
+    return rf"{after_prep}\b{DET}\s+{skip}(?:[a-z]+(?:-[a-z]+)?\s+)?(?:{subjects})\s+(?:{BE}(?:{ing})|{AUX}(?:{acts}))\b{tail}"
 
 
 def main() -> int:
