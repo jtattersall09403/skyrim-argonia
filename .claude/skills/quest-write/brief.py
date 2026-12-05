@@ -341,6 +341,7 @@ def main() -> int:
 
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    started = __import__("time").time() - 1
     for c in q["cast"]:
         p, st = person(c["id"]), stance.get(c["id"], {})
         v = st.get("voice", {})
@@ -411,6 +412,8 @@ def main() -> int:
         L += echoes.brief_section(said, p["name"], all_claims)
         name = re.sub(r"[^a-z0-9]+", "-", p["name"].lower()).strip("-")
         path = out / f"{q['code'].lower()}-{name}.md"
+        if path.exists() and path.stat().st_mtime >= started:     # one name, two refs (a person switched off and on
+            path = out / f"{q['code'].lower()}-{name}-{c['id'].rsplit('.', 1)[-1]}.md"   # elsewhere): one brief each
         path.write_text("\n".join(L) + "\n")
         print(f"wrote {path} ({len(my_topics)} topics)")
 

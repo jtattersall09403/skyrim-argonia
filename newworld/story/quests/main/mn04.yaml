@@ -134,7 +134,7 @@ cast:
 - id: npc.mn.sesk
   persona:
     status: invented
-    race: Argonian (Naga)
+    race: Argonian
     sex: female
     role: a sap-drawer of the Unbound
     caged: null
@@ -155,10 +155,25 @@ cast:
     fact.mn04.draught: knows
     fact.mn04.seal: knows
   name: Sesk
+- id: npc.mn04.sesk-landing
+  persona:
+    status: invented
+    race: Argonian
+    sex: female
+    role: Sesk, freed, waiting for a raft at Helstrom's city landing
+    personality:
+      situation: out of the cage and away from the Unbound, waiting on the landing for a raft down the river
+      attitude: warm
+      cares: getting down the river and far from the Unbound; paying back the one who opened her cage
+      register: plain
+      why: the same Sesk the player freed, met again where she waits for a boat
+  wants: a raft down the river
+  fears: the Unbound finding her
+  name: Sesk
 - id: npc.mn04.jeeta-sakka
   persona:
     status: invented
-    race: Argonian (Naga)
+    race: Argonian
     sex: male
     role: hired guard of the Unbound
     carries the cage key: null
