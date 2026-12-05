@@ -1588,6 +1588,18 @@
       ]
      ],
      [
+      "outfit",
+      [
+       "outfit"
+      ]
+     ],
+     [
+      "weapons",
+      [
+       "weapons"
+      ]
+     ],
+     [
       "count",
       [
        "count"
@@ -1635,6 +1647,8 @@
      "base",
      "name",
      "level",
+     "outfit",
+     "weapons",
      "count",
      "anchor",
      "container",

@@ -1332,6 +1332,14 @@ static class QuestForm
         if (lv != null) Label(c, $"level={r.Id}");
         n.Configuration.Level = new NpcLevel { Level = lv ?? (t.Configuration.Level is INpcLevelGetter l ? l.Level : Math.Max((short)1, t.Configuration.CalcMinLevel)) };
         n.Configuration.Flags = NpcConfiguration.Flag.AutoCalcStats | (t.Configuration.Flags & NpcConfiguration.Flag.Female);
+        // the person's own kit, as Skyrim dresses any NPC: an outfit the load order holds, worn in place of the
+        // template's, and the weapons it carries then (the template's inventory, outfit with it, is no longer taken)
+        if (So(r.Json, "outfit") is { } outfit)
+        {
+            n.DefaultOutfit.SetTo(Exists<IOutfitGetter>(c, outfit, "outfit"));
+            n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Inventory;
+            n.Items = [.. A(r.Json, "weapons").Select(w => new ContainerEntry { Item = new ContainerItem { Item = new FormLink<IItemGetter>(Exists<IWeaponGetter>(c, w.GetString()!, "weapon")), Count = 1 } })];
+        }
         if (r.Hostile)
             n.AIData = new AIData { Aggression = Aggression.VeryAggressive, Confidence = Confidence.Brave, Responsibility = Responsibility.NoCrime, Assistance = Assistance.HelpsAllies };
         var allies = A(r.Json, "allies").Select(x => x.GetString()!).ToList();

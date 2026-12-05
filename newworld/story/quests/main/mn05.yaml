@@ -32,6 +32,8 @@ touches:
   access: write
 - id: faction.toh-reel-ka
   access: write
+- id: faction.toh-reel-ka-contact
+  access: write
 - id: faction.mn05.keel-raa-hands
   access: write
 - id: flag.main.thread-severed
@@ -374,9 +376,11 @@ placements:
   base:
     kind: template_person
     id: 'Skyrim.esm:103511'
-    about: WEAssassinArgonianF, an Argonian female blade in light armour; held at the fixed level below
+    about: WEAssassinArgonianF, an Argonian female blade; held at the fixed level below, in her own kit
   name: Ah-Meesei
   level: 5
+  outfit: 'helstrom:otft:stock:helstrom.GB97J7STHRZRTTP72ZHG4RN4BE'
+  weapons: '021330:ArgoniaNewWorld.esm, 021334:ArgoniaNewWorld.esm'
   killChoice: true
   anchor:
     place: helstrom
@@ -507,6 +511,10 @@ stages:
   place: helstrom
   journal: text.journal.mn05.20
   journalText: "Nesh-Deeka heard my report. The Eye is the Eye of Argonia, the old priest-kings' jewel of Hist amber. It lies at the Root, where every tree's roots meet under the sea, behind a gate that the old kings sealed, and no living diver has found it. In the old songs a beast guards the Root, but nobody living has seen it. I said the draught must be to kill that beast, and she agreed. To prove me, she wants a jar of stolen sap from Keel-Raa, an Unbound go-between lodging at the Boatmen's Lodge. He keeps it in his pack, with his two hired men beside him. They will fight me if they catch me at it, and the levy does not count a fight with his band as a crime. He will sell it for a hundred gold. She wants the jar brought to her."
+  onEnter:
+  - setFactionRank:
+    - faction.toh-reel-ka-contact
+    - 0
   objectives:
   - id: jar
     text: text.objective.mn05.jar

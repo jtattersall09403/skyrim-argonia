@@ -6,14 +6,14 @@ talk.work	By day I keep the city's runners, in the Runners' Room behind the thro
 talk.directions	For a raft, find Poles-Upriver, who is master of the rafts at the city landing. That is a long walk to the west-north-west.
 talk.directions	Cheeval-Xu is the handler of the rootworm, a huge worm that bears travellers beneath the marsh. That handler works a long walk to the west-north-west.
 talk.directions	For trade, go to Weighs-Every-Coin, who sells feathers, sap, eggs and river fish. It is a fair way to the south-south-east.
-talk.runners-room	It is a room at the back of the Xanmeer, through the east door behind the throne. The runners come there for their loads and their pay.	!stage:ARG_MN05:20
-talk.runners-room	The elders' assembly sends out more word than anyone in the city, and more comes back to it. So its runners work from a room behind its hall.	!stage:ARG_MN05:20
-talk.runners	Word, mostly, from the elders to the towns and back again. Small loads as well, as much as one runner can carry.	!stage:ARG_MN05:20
-talk.runners	No cart could get through the marsh, so anything small goes on foot or by skiff. I hire the runners who take it.	!stage:ARG_MN05:20
-talk.runners-room-use	Only the runners' work. They come in for a load or their pay, and go out again. There is nothing in there for a visitor.	!faction:faction.toh-reel-ka
-talk.runners-room	To the city it is where the runners collect their loads. To us it is where the order's people come to report.	stage:ARG_MN05:20
-talk.runners-room	I could not ask for a better cover. Runners go in and out of that door all day, and nobody asks them why.	stage:ARG_MN05:20
-talk.runners	Most of them carry the elders' word, as the whole city believes. A few carry the order's, and they go out by the same door.	stage:ARG_MN05:20
-talk.runners	Every runner hears things on the paths. What they hear comes back to my table along with their load.	stage:ARG_MN05:20
+talk.runners-room	It is a room at the back of the Xanmeer, through the east door behind the throne. The runners come there for their loads and their pay.	!faction:faction.toh-reel-ka-contact
+talk.runners-room	The elders' assembly sends out more word than anyone in the city, and more comes back to it. So its runners work from a room behind its hall.	!faction:faction.toh-reel-ka-contact
+talk.runners	Word, mostly, from the elders to the towns and back again. Small loads as well, as much as one runner can carry.	!faction:faction.toh-reel-ka-contact
+talk.runners	No cart could get through the marsh, so anything small goes on foot or by skiff. I hire the runners who take it.	!faction:faction.toh-reel-ka-contact
+talk.runners-room-use	Only the runners' work. They come in for a load or their pay, and go out again. There is nothing in there for a visitor.	!faction:faction.toh-reel-ka-contact
+talk.runners-room	To the city it is where the runners collect their loads. To us it is where the order's people come to report.	faction:faction.toh-reel-ka
+talk.runners-room	I could not ask for a better cover. Runners go in and out of that door all day, and nobody asks them why.	faction:faction.toh-reel-ka
+talk.runners	Most of them carry the elders' word, as the whole city believes. A few carry the order's, and they go out by the same door.	faction:faction.toh-reel-ka
+talk.runners	Every runner hears things on the paths. What they hear comes back to my table along with their load.	faction:faction.toh-reel-ka
 talk.runners-room-use	Come to it whenever you need to. Your own key opens the door.	faction:faction.toh-reel-ka
 talk.runners-room-use	The chest by the table is yours now. Leave in it whatever you would rather not carry.	faction:faction.toh-reel-ka

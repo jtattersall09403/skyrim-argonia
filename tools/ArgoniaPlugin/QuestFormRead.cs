@@ -211,6 +211,12 @@ static class QuestFormRead
                     if (b.Packages.Any(p => c.Recs.GetValueOrDefault(p.FormKey) is not IPackageGetter pk || pk.EditorID != QuestForm.StayPackage))
                         throw No($"{a.Name} has a package other than {QuestForm.StayPackage}: it would leave the place it stands in");
                     bas = new JsonObject { ["kind"] = "template_person", ["id"] = b.Template.FormKey.ToString() };
+                    // its own kit: an outfit of its own in place of the template's inventory, and the weapons it carries
+                    if (!b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Inventory) && !b.DefaultOutfit.IsNull)
+                    {
+                        j["outfit"] = b.DefaultOutfit.FormKey.ToString();
+                        j["weapons"] = new JsonArray([.. (b.Items ?? []).Select(x => (JsonNode)x.Item.Item.FormKey.ToString()!)]);
+                    }
                     var hostile = !b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData) && b.AIData.Aggression >= Aggression.Aggressive;
                     if (hostile) j["hostile"] = true;
                     // the place's people a fighter stands with: the base's factions past the template's own

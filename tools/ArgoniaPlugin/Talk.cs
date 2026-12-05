@@ -123,11 +123,20 @@ static class Talk
         }
         // a topic told two ways is one topic with two INFOs whose gates exclude each other (a gate and its opposite), as
         // Skyrim's own are: never two answers that could both hold
+        // or a gate and the opposite of one it implies (implies.json beside topics.json: joining the order implies being
+        // its contact, so "in the order" and "not its contact" never both hold); between them neither answer shows
+        var implies = File.Exists(Path.Combine(talkDir, "implies.json"))
+            ? JsonDocument.Parse(File.ReadAllText(Path.Combine(talkDir, "implies.json"))).RootElement.EnumerateObject()
+                .ToDictionary(p => p.Name, p => p.Value.EnumerateArray().Select(x => x.GetString()!).ToHashSet())
+            : [];
+        bool Excludes(string a, string b) => a == "!" + b || b == "!" + a
+            || (b.StartsWith('!') && implies.TryGetValue(a, out var ia) && ia.Contains(b[1..]))
+            || (a.StartsWith('!') && implies.TryGetValue(b, out var ib) && ib.Contains(a[1..]));
         foreach (var g in rows.Where(r => !r.topic.StartsWith("talk.greet-")).GroupBy(r => (r.topic, r.person)))
         {
             var gates = g.Select(r => r.gate).ToList();
             if (gates.Count == 1) continue;
-            if (gates.Count != 2 || gates.Any(x => x.Length == 0) || !(gates[0] == "!" + gates[1] || gates[1] == "!" + gates[0]))
+            if (gates.Count != 2 || gates.Any(x => x.Length == 0) || !Excludes(gates[0], gates[1]))
                 throw new InvalidOperationException($"talk: {g.Key.person} {g.Key.topic}: its answers' gates ({string.Join(", ", gates.Select(x => x.Length == 0 ? "none" : x))}) overlap: a topic told two ways has two answers, a gate and its opposite (!gate)");
         }
         var infos = 0;
@@ -322,6 +331,13 @@ static class Talk
                 string? err = null;
                 try { Place(m2, bad, Path.Combine(fx, "places"), FormIds.Load(reg2)); } catch (InvalidOperationException e) { err = e.Message; }
                 Check(err != null && err.Contains("overlap"), $"overlapping gates refused: {err ?? "built"}");
+                // a gate and the opposite of one it implies are exclusive once implies.json declares it
+                File.WriteAllText(Path.Combine(bad, "fxplace", "fxplace.bo.tsv"), "talk.place\tMember.\tfaction:faction.fx-order\ntalk.place\tStranger.\t!faction:faction.fx-contact\n");
+                File.WriteAllText(Path.Combine(bad, "implies.json"), "{\"faction:faction.fx-order\": [\"faction:faction.fx-contact\"]}");
+                var m3 = new SkyrimMod(ModKey.FromFileName("Argonia.esp"), SkyrimRelease.SkyrimSE); Add(m3);
+                err = null;
+                try { Place(m3, bad, Path.Combine(fx, "places"), FormIds.Load(reg2)); } catch (InvalidOperationException e) { err = e.Message; }
+                Check(err == null, $"a gate and the opposite of what it implies are accepted: {err}");
             }
             finally { Directory.Delete(bad, true); }
             var rum = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses).ToList();
