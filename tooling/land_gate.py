@@ -317,11 +317,8 @@ def main(argv=None) -> int:
         elif _git("status", "--porcelain", "--", TALLY):
             print(f"land gate: the block-shape tally was remade from the lane's records: commit {TALLY} by path, then make land again")
             ok = False
-    for pid in places_of(paths) if ok else []:
-        pre = f"newworld/places/{pid}/"
-        os.environ["ARGONIA_DRAFT_CHANGED"] = ",".join(x[len(pre):] for x in paths if x.startswith(pre))
+    for pid in places_of(paths) if ok else []:   # its place rows kept by what they read (tools/places/draft/rowcache.py)
         ok = draft_check(pid, a.base) and ok
-        os.environ.pop("ARGONIA_DRAFT_CHANGED", None)
     if ok and any(p.startswith("story/data/sick-hist-") or p.endswith("/states.jsonl") for p in paths):
         ok = step("sick Hist", [_py(), "-m", "tools.places.sick_hist"],
                   "python -m tools.places.sick_hist names the line or village; fix the line's stage or build the state")

@@ -217,21 +217,21 @@ def audit_place(pid: str, gear: Gear | None = None, gears: dict | None = None, r
     return out
 
 
-def _cache_key(pid: str) -> str | None:
-    """What a place's verdict is a function of: its stock, people and base rows, the scale, the audit's and this
-    file's code, and the player's plugins and install record (by name, size and time). None without those files."""
+def _cache_key(pid: str, g: dict | None = None) -> str | None:
+    """What every person's verdict shares: the scale, the audit's and this file's code, and the player's plugins and
+    install record (by name, size and time). None without those files."""
     from tools.newworld import assets_audit as A
     from tools.places.stock import plan
     files = [REPO / "newworld/sources/stock/places" / f"{pid}.json", REPO / "newworld/sources/people" / f"{pid}.json",
-             REPO / "newworld/places" / pid / "people.jsonl", REPO / "newworld/sources/stock/scale.json",
-             Path(A.__file__), Path(__file__), Path(plan.__file__)]
+             REPO / "newworld/sources/stock/scale.json", Path(A.__file__), Path(__file__), Path(plan.__file__)]
     h = hashlib.sha256()
     for f in files:
         if not f.exists():
             return None
-        h.update(f.read_bytes())
+        if "sources" not in f.parts or f.name == "scale.json":
+            h.update(f.read_bytes())
     try:
-        g = people_gear(pid)
+        g = people_gear(pid) if g is None else g
         from tools.places.extract import find_plugin, search_dirs
         keys = {k for p in g.values() for k, _ in p["items"]} | {p["base"] for p in g.values() if p["base"]}
         dirs = search_dirs()
@@ -246,19 +246,36 @@ def _cache_key(pid: str) -> str | None:
     return h.hexdigest()[:32]
 
 
+def _person_key(shared: str, row: dict) -> str:
+    return hashlib.sha256(f"{shared}|{json.dumps(row, sort_keys=True)}".encode()).hexdigest()[:24]
+
+
 def faults(pid: str) -> list[str]:
     """One line per failing piece a person of a stocked place wears or carries; [] for a place with no stock and on a
-    machine without the player's files. The verdict is kept in CACHE by `_cache_key`."""
-    key = _cache_key(pid)
-    if key is None:
+    machine without the player's files. Each person's verdict is kept in CACHE by what they wear and carry, their
+    race, sex and base, and `_cache_key`, so a change to one person audits that person alone."""
+    try:
+        g = people_gear(pid)
+    except FileNotFoundError:
         return []
-    f = CACHE / pid / f"{key}.json"
-    if f.exists():
-        return json.loads(f.read_text())
-    out = [f"worn mesh: {who} wears or carries {piece}: {fs[0].split(': ', 1)[1]}"
-           for _p, who, piece, fs in audit_place(pid)]
-    f.parent.mkdir(parents=True, exist_ok=True)
-    for old in f.parent.glob("*.json"):
-        old.unlink(missing_ok=True)
-    f.write_text(json.dumps(out))
-    return out
+    shared = _cache_key(pid, g)
+    if shared is None:
+        return []
+    f = CACHE / pid / "persons.json"
+    try:
+        kept = json.loads(f.read_text())
+    except (OSError, ValueError):
+        kept = {}
+    keys = {person: _person_key(shared, row) for person, row in g.items()}
+    miss = {person for person, k in keys.items() if k not in kept}
+    if miss:
+        gear = Gear(_plugins({k for p in g.values() for k, _ in p["items"]} | {p["base"] for p in g.values() if p["base"]}))
+        found: dict[str, list[str]] = {person: [] for person in miss}
+        for person, who, piece, fs in audit_place(pid, gear, {pid: {p: g[p] for p in miss}}):
+            found[person].append(f"worn mesh: {who} wears or carries {piece}: {fs[0].split(': ', 1)[1]}")
+        kept = {keys[p]: kept[keys[p]] for p in keys if keys[p] in kept} | {keys[p]: v for p, v in found.items()}
+        f.parent.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(kept))
+        os.replace(tmp, f)
+    return [line for person in sorted(g) for line in kept[keys[person]]]

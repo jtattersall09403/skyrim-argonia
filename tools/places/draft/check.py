@@ -16,7 +16,6 @@ draft built. The checks that need no build run first, in seconds; the build runs
 from __future__ import annotations
 
 import json
-import os
 import math
 from pathlib import Path
 
@@ -53,44 +52,62 @@ def fast_overlap_fails(fails: list[str]) -> list[str]:
     return [f for f in fails if not f.startswith("stale accepted entry ")]
 
 
-# the place files only the people, stock, story and promise rows read: a lane that changed nothing else skips the
-# geometry rows (pieces, ground, roads, edges, doors, scales, fires, banners), which read none of them
-NOT_GEOMETRY = ("people.jsonl", "quests.jsonl", "promises.jsonl", "rulings.jsonl", "timelog.jsonl", "walk-faults.jsonl",
-                "notes.jsonl", "talk/", "stock/", "states.jsonl")
-
-
-def geometry_changed() -> bool:
-    """False only when ARGONIA_DRAFT_CHANGED (the lane's changed place files, relative to the place) names none but
-    NOT_GEOMETRY files; unset (a whole check), True."""
-    ch = os.environ.get("ARGONIA_DRAFT_CHANGED")
-    if ch is None:
-        return True
-    return any(not f.startswith(NOT_GEOMETRY) for f in ch.split(",") if f)
-
-
 def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, gives: list | None = None) -> list[str]:
+    """The fast phase's faults in two parts: the place's rows (pieces, ground, rooms, paths, beds, lights, plan),
+    kept by `rowcache` against every file they read, so they rerun only when one of those changed; and the people
+    rows (people, promises, stations, life, voices, worn gear), which run each time and cost seconds."""
+    if places != io.PLACES or bundles != io.BUNDLES:
+        return _check(place_id, bundles, places, gives, "all")
+    from tools.places.draft import rowcache
+    geo = rowcache.cached(f"draft-place/{place_id}", lambda: _place_rows(place_id, bundles, places))
+    summary.clear()
+    summary.update(geo["summary"])
+    return geo["bad"] + _check(place_id, bundles, places, gives, "people", geo)
+
+
+def _place_rows(place_id: str, bundles: Path, places: Path) -> dict:
+    """The place's rows alone, the people files read only where a row asks for them (`edits.PEOPLE_LAZY`)."""
+    from tools.places import edits
+    edits.PEOPLE_LAZY = True
+    try:
+        return _check(place_id, bundles, places, None, "place")
+    finally:
+        edits.PEOPLE_LAZY = False
+
+
+def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode: str, geo: dict | None = None):
+    """mode "all" every row; "place" the place's rows, returned with what the people rows read of them; "people"
+    the people rows, given that."""
+    P, Q = mode in ("all", "place"), mode in ("all", "people")
     pdir = places / place_id
     place = json.loads((pdir / "place.json").read_text())
     src = io.load(f"src.{place['source_id']}", bundles)
     grd = io.load(f"ground.{place_id}", bundles)
     bases = io.place_bases(src, grd, place)
-    if gives is None:
+    if gives is None and Q:
         from tools.places.draft.run import place_record
         gives = place_record(place_id)[1]
-    G = Ground.load(grd.path)
     land = io.read_jsonl(pdir / "land.jsonl")
-    G.apply_patches(land)
+    if P:
+        G = Ground.load(grd.path)
+        G.apply_patches(land)
     S = src.ground
     refs = io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl")
     # a piece placed by hand from another plugin is known by its catalogue base (a bedroll is a bed), as the stages know it
     bases.update(io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)))
     ledger = io.read_jsonl(pdir / "ledger.jsonl")
     paths = io.read_jsonl(pdir / "paths.jsonl")
-    folk = io.read_jsonl(pdir / "people.jsonl")
+    folk = io.read_jsonl(pdir / "people.jsonl") if Q else []
     bad: list[str] = []
     summary.clear()
-    geo = geometry_changed()   # the geometry rows (minutes of meshes and sources) run only when the lane moved geometry
+    if Q:
+        from tools.places import promises as promise_list     # the promise list, met at plan time, not at hand-over
+        bad += promise_list.faults(place_id, pdir)
+    if Q and not P:
+        return bad + _people_rows(place_id, places, bundles, pdir, place, src, bases, refs, folk, gives, geo)
 
+    if not P:
+        raise AssertionError(mode)
     # 1. every source ref accounted for
     seen = {(r["space"], r["src"]) for r in ledger}
     for sid, sp in src.spaces.items():
@@ -106,8 +123,6 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     bad += unresolved(pdir, bases)
     from tools.places import design_table            # the place's design table names buildings and doors that stand
     bad += [f"design table: {b}" for b in design_table.faults(place_id, pdir)]
-    from tools.places import promises as promise_list     # the promise list, met at plan time, not at hand-over
-    bad += promise_list.faults(place_id, pdir)
     from tools.places.draft import promised
     unwanted = promised.drops(src.exterior.refs, bases, promised.record(place_id), (place.get("draft") or {}).get("add"))
     for r in refs:
@@ -115,12 +130,9 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
             bad.append(f"{r['id']} ({(bases.get(r['base']) or {}).get('edid')}) stands: {unwanted[r['src']]}")
     # every room a player can enter says what it is: a name on its door, no builder's leftover, no two alike
     from tools.places import edits
-    from tools.places.draft import names
     files = edits.load_place(pdir)
     srcn = {sid: (c.meta.get("name") if c else None) for sid, sp in files["spaces"].items()
             if sid != "exterior" for c in [io.copied_space((sp.get("space") or {}).get("copy_of") or "", src, bundles)]}
-    bad += names.faults(files, names.room_names(place_id, files, place, gives, places, srcn),
-                        people=(places.parent / "sources" / "people" / f"{place_id}.json").exists())
     from tools.places.draft import hang
     if any(r.get("base") in hang.LANTERNS for r in refs):   # each hanging lantern on a limb of the tree it hangs from
         bad += hang.faults(refs, bases, *hang.measurers(bases))
@@ -130,7 +142,7 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     bad += torchbugs.faults(refs, bases, pdir)
     from tools.places.draft import obvious                 # no stand-in box, nothing floating, no bridge on one leg
     wrefs = grd.exterior.refs if grd.exterior else []
-    bad += [] if not geo else obvious.faults(refs, {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases}, G, wrefs,
+    bad += obvious.faults(refs, {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases}, G, wrefs,
                           (place.get("draft") or {}).get("accepted_faults") or [])
     from tools.places.draft import falls                   # nothing set to stay put drops at cell load
     for spf in sorted((pdir / "spaces").glob("*/refs.jsonl")):
@@ -158,33 +170,13 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
         from tools.places.draft import differs             # a later place on a shared source says how it differs
         bad += differs.faults(place_id, places)
         from tools.places import units                     # a house stays on its platform; a tree is not moved with it
-        bad += units.check_faults(place_id) if geo else []
+        bad += units.check_faults(place_id)
     for r in ledger:
         if r["status"] not in ("placed", "adapted", "replaced", "dropped"):
             bad.append(f"ledger {r['src']}: unknown status {r['status']}")
         if r["status"] == "dropped" and not r.get("why"):
             bad.append(f"ledger {r['src']}: dropped without a reason")
 
-    # no hearth sent more people at one hour than its seats and standing spots hold
-    from tools.places.draft import people as dpeople, stages as dstages
-    bad += dpeople.venue_faults(folk, dstages.venues(dstages.Standing(place_id, places, bundles)))
-
-    # how people live there (town-life.md rules 28 to 34): counts, own days, open shops, spots, beds, markers
-    from tools.places import life
-    kind = life.place_kind(place_id)[0] if places == io.PLACES else None
-    # (the floors of idle markers and seats are dressing's, judged by hand after the draft: `life check` at hand-over)
-    bad += life.split_accepted([f for f in life.faults(life.load(place_id, places, bases=dict(bases)), kind)[0]
-                                if not f.startswith(("R33 idle markers", "R33 seats"))], pdir)[0]
-
-    # voices dealt so no one voice serves over 35% of a sex's Argonians and no household of three shares one
-    from tools.places import voices
-    vrows = voices.rows_of(place_id)
-    bad += voices.faults(place_id, vrows, voices.deal(place_id, vrows))
-
-    # no person wears or carries a mesh the worn audit fails (tools/places/wornmesh.py; cached by its inputs)
-    if places == io.PLACES:
-        from tools.places import wornmesh
-        bad += wornmesh.faults(place_id)
 
     # 2. seated as the rule says
     want = [dict(r, pos=list(r["pos"])) for r in refs]
@@ -240,86 +232,6 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
         if not (pdir / "spaces" / sid / "space.json").exists():
             bad.append(f"door {d['id']} leads to {sid}, which is not drafted")
 
-    # 6. services, beds, people
-    given = {(g["seq"]) for p in folk for g in p.get("services") or []}
-    for g in gives:
-        if g["give_kind_id"] in people.PERSON_GIVES and g["seq"] not in given:
-            bad.append(f"promised {g['give_kind_id']} ({g.get('detail')}) has nobody giving it")
-    beds_total = 0
-    bed_refs = {}
-    for sdir in sorted((pdir / "spaces").iterdir()):
-        sj = sdir / "space.json"
-        if sdir.name == "exterior" or not sj.exists():
-            continue
-        sj = json.loads(sj.read_text())
-        copied = io.copied_space(sj["copy_of"], src, bundles)
-        known = {**io.catalogue_bases({r["base"] for r in copied.refs} - set(bases)), **bases} if sj.get("added") and copied else bases
-        for b in interiors.beds_in(copied.refs if copied else [], known, sj.get("room"), sj["copy_of"], sj.get("cut")):
-            beds_total += b["sleeps"]
-            bed_refs[(sdir.name, b["ref"])] = b["sleeps"]
-        own = [r for r in io.read_jsonl(sdir / "refs.jsonl") if not r.get("src") and not r.get("removed")] \
-            if (sdir / "refs.jsonl").exists() else []
-        known = {**io.catalogue_bases({r["base"] for r in own} - set(known)), **known}
-        for r in own:   # a bed added in the room by hand (a bedroll in a ship's hold)
-            if r.get("kind") == "furniture" and interiors.is_bed(known.get(r.get("base")) or {}):
-                n_ = interiors.sleeps(known.get(r["base"]) or {})
-                beds_total += n_
-                bed_refs[(sdir.name, r["id"])] = n_
-    for r in refs:   # the guard camp's beds, outdoors
-        if r.get("kind") == "furniture" and not r.get("removed") and interiors.is_bed(bases.get(r.get("base")) or {}):
-            n_ = interiors.sleeps(bases.get(r["base"]) or {})
-            beds_total += n_
-            bed_refs[("exterior", r["id"])] = n_
-    sleepers = [p for p in folk if p["role"] not in people.NO_BED]   # innkeepers keep the inn all night (Skyrim)
-    if beds_total < len(sleepers):
-        bad.append(f"{len(sleepers)} sleepers for {beds_total} beds")
-    use: dict = {}
-    for p in folk:
-        hours = sum(s["hours"] for s in p["routine"])
-        if hours != 24:
-            bad.append(f"{p['id']} routine covers {hours} hours")
-        if p["role"] in people.NO_BED:
-            if any(s["kind"] == "sleep" for s in p["routine"]):
-                bad.append(f"{p['id']} ({p['role']}) sleeps, but the role keeps its post all day and night")
-            continue
-        if not p.get("bed"):
-            bad.append(f"{p['id']} ({p['role']}) has no bed")
-            continue
-        k = (p["bed"]["space"], p["bed"]["ref"])
-        if k not in bed_refs:
-            bad.append(f"{p['id']} sleeps in {k}, which is not a bed of the draft")
-        use[k] = use.get(k, 0) + 1
-    for k, n in use.items():
-        if n > bed_refs.get(k, 0):
-            bad.append(f"bed {k} slept in by {n}")
-    # an inn that rents a room keeps a bed nobody owns; guards sleep in their camp or barracks, never the inn's rooms
-    for p in folk:
-        if not any((g.get("give_kind_id") or g.get("kind")) == "inn-room" for g in p.get("services") or []):
-            continue
-        inn = (p.get("work") or {}).get("space")
-        if not any(sp_ == inn and k_ not in use for (sp_, k_) in bed_refs):
-            bad.append(f"{p['id']} rents the inn's room, but every bed of {inn} is owned")
-        for q in folk:
-            if q["role"] == "guard" and (q.get("bed") or {}).get("space") == inn:
-                bad.append(f"guard {q['id']} sleeps in the inn {inn}")
-    homes: dict = {}
-    for p in folk:
-        hh = (p.get("household") or {}).get("id")
-        if hh:
-            homes.setdefault(hh, set()).add(p.get("home"))
-        elif p["role"] == "resident":
-            bad.append(f"resident {p['id']} belongs to no household")
-    for hh, hs in homes.items():
-        if len(hs) != 1:
-            bad.append(f"household {hh} lives in several homes {sorted(map(str, hs))}")
-    for p in folk:
-        if p["role"] == "guard" and len((p.get("patrol") or {}).get("points") or []) < 2:
-            bad.append(f"guard {p['id']} has no patrol")
-        if not p.get("base_from"):
-            bad.append(f"{p['id']} ({p['role']}) has no actor base")
-        elif p["base_from"] in src.npcs and not people.usable(src.npcs[p["base_from"]], src.npcs):
-            bad.append(f"{p['id']} built on a Nordic, levelled or beast actor {p['base_from']}")
-
     # 8. land patches: small, bounded, never across the waterline
     G0 = Ground.load(grd.path)
     points = 0
@@ -362,12 +274,6 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
                     bad.append(f"street {p['id']} crosses open water at {q[0]:.0f},{q[1]:.0f} with no walkway")
                     break
     summary["streets"], summary["street_length_m"] = len(paths), round(total / 70.0)
-
-    # 10. every promised crafting station placed and worked by someone
-    st = place.get("stations") or {}
-    for s_ in st.get("missing") or []:
-        bad.append(f"promised station {s_} is missing")
-    bad += station_faults(st.get("added") or [], folk, {r["id"]: r for r in refs})
 
     # 11. a replaced door or directional piece lies in the original's plane
     for r in refs:
@@ -472,8 +378,6 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
         if str(b.get("type")) in LEVELLED:
             bad.append(f"{r['id']} places a levelled base {r['base']}")
     bad += nordic_in_copies(pdir, src, bases, bundles)
-    from tools.places import rulings     # the place's standing rulings a machine can test (rulings.jsonl)
-    bad += rulings.check_place(place_id, places)
     bad += light_checks(pdir, place, src, bases, refs)
 
     # 14. no world plant left standing in what we placed or on a street (the build's clear check)
@@ -484,25 +388,167 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     bad += clearmod.stray(world, cleared, placed, bases, paths)
     # 14b. each way in from a road painted grassless from the world road to its threshold, no plant on it
     from tools.places.draft import roadway
-    bad += roadway.place_faults(place_id, places) if geo else []
+    bad += roadway.place_faults(place_id, places)
     # 14c. each street's edges dressed and each door's apron dressed as Skyrim's are (tools/places/draft/edges.py)
     from tools.places.draft import edges
-    bad += edges.ratchet(edges.faults(refs, paths, world, cleared), pdir) if geo else []
+    bad += edges.ratchet(edges.faults(refs, paths, world, cleared), pdir)
     # 14d. each outside load door fits its building and a person, read from the meshes (tools/places/draft/doorfit.py)
     from tools.places.draft import doorfit
-    bad += doorfit.ratchet(doorfit.faults(refs, bases, G), pdir) if geo else []   # the ground as built: land.jsonl applied
+    bad += doorfit.ratchet(doorfit.faults(refs, bases, G), pdir)   # the ground as built: land.jsonl applied
     # 14e. every piece at its source's scale; a building added by hand at the sources' (tools/places/draft/scales.py)
     from tools.places.draft import scales
-    bad += scales.ratchet(scales.place_faults(place_id, places, bundles), pdir) if geo else []
+    bad += scales.ratchet(scales.place_faults(place_id, places, bundles), pdir)
 
     # 15. every fire as the camp fire recipe lays it: a hearth under its flame, never on bare planks nor in the air,
     # its pot and spit over it (tools/places/draft/fires.py); every banner hung clear of its post (signhang.faults)
     from tools.places.draft import fires
-    bad += fires.faults(refs, bases, G) if geo else []
+    bad += fires.faults(refs, bases, G)
+    from tools.places import signhang
+    bad += signhang.faults(refs, bases)
+
+    # what the people rows read of the place: its beds, its venues' room, its rooms' source names
+    beds_total = 0
+    bed_refs = {}
+    for sdir in sorted((pdir / "spaces").iterdir()):
+        sj = sdir / "space.json"
+        if sdir.name == "exterior" or not sj.exists():
+            continue
+        sj = json.loads(sj.read_text())
+        copied = io.copied_space(sj["copy_of"], src, bundles)
+        known = {**io.catalogue_bases({r["base"] for r in copied.refs} - set(bases)), **bases} if sj.get("added") and copied else bases
+        for b in interiors.beds_in(copied.refs if copied else [], known, sj.get("room"), sj["copy_of"], sj.get("cut")):
+            beds_total += b["sleeps"]
+            bed_refs[(sdir.name, b["ref"])] = b["sleeps"]
+        own = [r for r in io.read_jsonl(sdir / "refs.jsonl") if not r.get("src") and not r.get("removed")] \
+            if (sdir / "refs.jsonl").exists() else []
+        known = {**io.catalogue_bases({r["base"] for r in own} - set(known)), **known}
+        for r in own:   # a bed added in the room by hand (a bedroll in a ship's hold)
+            if r.get("kind") == "furniture" and interiors.is_bed(known.get(r.get("base")) or {}):
+                n_ = interiors.sleeps(known.get(r["base"]) or {})
+                beds_total += n_
+                bed_refs[(sdir.name, r["id"])] = n_
+    for r in refs:   # the guard camp's beds, outdoors
+        if r.get("kind") == "furniture" and not r.get("removed") and interiors.is_bed(bases.get(r.get("base")) or {}):
+            n_ = interiors.sleeps(bases.get(r["base"]) or {})
+            beds_total += n_
+            bed_refs[("exterior", r["id"])] = n_
+    from tools.places.draft import stages as dstages
+    out = {"bad": bad, "summary": dict(summary), "bed_refs": [[a, b, n] for (a, b), n in bed_refs.items()],
+           "beds_total": beds_total, "srcn": srcn,
+           "venue_of": _venue_of(dstages.Standing(place_id, places, bundles))}
+    if mode == "place":
+        return out
+    return bad + _people_rows(place_id, places, bundles, pdir, place, src, bases, refs, folk, gives, out)
+
+
+def _venue_of(st) -> dict:
+    """What every room of the place would hold as the evening's hearth (`stages.venue`): which rooms are hearths is
+    the people's (an innkeeper's work room), so the people rows choose among these."""
+    from tools.places.draft import stages as dstages
+    return json.loads(json.dumps({sp: dstages.venue(st, sp) for sp in st.files["spaces"] if sp != "exterior"}, default=str))
+
+
+def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: dict, src, bases: dict, refs: list,
+                 folk: list, gives: list, geo: dict) -> list[str]:
+    """The rows that read the place's people, quests, stock or talk: they run every time, on what the place's rows
+    kept of the place (`geo`)."""
+    from tools.places import edits
+    from tools.places.draft import names
+    bad: list[str] = []
+    files = edits.load_place(pdir)
+    bad += names.faults(files, names.room_names(place_id, files, place, gives, places, geo["srcn"]),
+                        people=(places.parent / "sources" / "people" / f"{place_id}.json").exists())
+    bed_refs = {(a, b): n for a, b, n in geo["bed_refs"]}
+    beds_total = geo["beds_total"]
+    # 6. services, beds, people
+    given = {(g["seq"]) for p in folk for g in p.get("services") or []}
+    for g in gives:
+        if g["give_kind_id"] in people.PERSON_GIVES and g["seq"] not in given:
+            bad.append(f"promised {g['give_kind_id']} ({g.get('detail')}) has nobody giving it")
+    sleepers = [p for p in folk if p["role"] not in people.NO_BED]   # innkeepers keep the inn all night (Skyrim)
+    if beds_total < len(sleepers):
+        bad.append(f"{len(sleepers)} sleepers for {beds_total} beds")
+    use: dict = {}
+    for p in folk:
+        hours = sum(s["hours"] for s in p["routine"])
+        if hours != 24:
+            bad.append(f"{p['id']} routine covers {hours} hours")
+        if p["role"] in people.NO_BED:
+            if any(s["kind"] == "sleep" for s in p["routine"]):
+                bad.append(f"{p['id']} ({p['role']}) sleeps, but the role keeps its post all day and night")
+            continue
+        if not p.get("bed"):
+            bad.append(f"{p['id']} ({p['role']}) has no bed")
+            continue
+        k = (p["bed"]["space"], p["bed"]["ref"])
+        if k not in bed_refs:
+            bad.append(f"{p['id']} sleeps in {k}, which is not a bed of the draft")
+        use[k] = use.get(k, 0) + 1
+    for k, n in use.items():
+        if n > bed_refs.get(k, 0):
+            bad.append(f"bed {k} slept in by {n}")
+    # an inn that rents a room keeps a bed nobody owns; guards sleep in their camp or barracks, never the inn's rooms
+    for p in folk:
+        if not any((g.get("give_kind_id") or g.get("kind")) == "inn-room" for g in p.get("services") or []):
+            continue
+        inn = (p.get("work") or {}).get("space")
+        if not any(sp_ == inn and k_ not in use for (sp_, k_) in bed_refs):
+            bad.append(f"{p['id']} rents the inn's room, but every bed of {inn} is owned")
+        for q in folk:
+            if q["role"] == "guard" and (q.get("bed") or {}).get("space") == inn:
+                bad.append(f"guard {q['id']} sleeps in the inn {inn}")
+    homes: dict = {}
+    for p in folk:
+        hh = (p.get("household") or {}).get("id")
+        if hh:
+            homes.setdefault(hh, set()).add(p.get("home"))
+        elif p["role"] == "resident":
+            bad.append(f"resident {p['id']} belongs to no household")
+    for hh, hs in homes.items():
+        if len(hs) != 1:
+            bad.append(f"household {hh} lives in several homes {sorted(map(str, hs))}")
+    for p in folk:
+        if p["role"] == "guard" and len((p.get("patrol") or {}).get("points") or []) < 2:
+            bad.append(f"guard {p['id']} has no patrol")
+        if not p.get("base_from"):
+            bad.append(f"{p['id']} ({p['role']}) has no actor base")
+        elif p["base_from"] in src.npcs and not people.usable(src.npcs[p["base_from"]], src.npcs):
+            bad.append(f"{p['id']} built on a Nordic, levelled or beast actor {p['base_from']}")
+
+    # no hearth sent more people at one hour than its seats and standing spots hold
+    from tools.places.draft import people as dpeople
+    hearths = [sp for p in folk for sp in [(p.get("work") or {}).get("space")]     # as stages.hearths reads them
+               if p.get("role") == "innkeeper" and sp not in (None, "exterior")]
+    hearths += (place.get("draft") or {}).get("hearths") or []
+    bad += dpeople.venue_faults(folk, {sp: geo["venue_of"][sp] for sp in dict.fromkeys(hearths) if geo["venue_of"].get(sp)})
+
+    # how people live there (town-life.md rules 28 to 34): counts, own days, open shops, spots, beds, markers
+    from tools.places import life
+    kind = life.place_kind(place_id)[0] if places == io.PLACES else None
+    # (the floors of idle markers and seats are dressing's, judged by hand after the draft: `life check` at hand-over)
+    bad += life.split_accepted([f for f in life.faults(life.load(place_id, places, bases=dict(bases)), kind)[0]
+                                if not f.startswith(("R33 idle markers", "R33 seats"))], pdir)[0]
+
+    # voices dealt so no one voice serves over 35% of a sex's Argonians and no household of three shares one
+    from tools.places import voices
+    vrows = voices.rows_of(place_id)
+    bad += voices.faults(place_id, vrows, voices.deal(place_id, vrows))
+
+    # no person wears or carries a mesh the worn audit fails (tools/places/wornmesh.py; cached by its inputs)
+    if places == io.PLACES:
+        from tools.places import wornmesh
+        bad += wornmesh.faults(place_id)
+    # 10. every promised crafting station placed and worked by someone
+    st = place.get("stations") or {}
+    for s_ in st.get("missing") or []:
+        bad.append(f"promised station {s_} is missing")
+    bad += station_faults(st.get("added") or [], folk, {r["id"]: r for r in refs})
+
+    from tools.places import rulings     # the place's standing rulings a machine can test (rulings.jsonl)
+    bad += rulings.check_place(place_id, places)
+    from tools.places.draft import fires
     bad += fires.stand_faults(refs, bases, fires.stands_of(refs, bases, io.read_jsonl(pdir / "people.jsonl"),
                                                             io.read_jsonl(pdir / "quests.jsonl")))
-    from tools.places import signhang
-    bad += signhang.faults(refs, bases) if geo else []
     return bad
 
 

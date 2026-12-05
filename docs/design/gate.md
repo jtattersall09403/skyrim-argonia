@@ -19,7 +19,7 @@ folder).
 | The tests beside the changed code | A broken tool. For a changed module `y.py` under `tools/` or `tooling/`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, never a test marked `deploy`, and never the whole suite. | 5 to 40 s |
 | Our SKSE plugin's C++ tests, when `skse/` changed | A broken plugin. | 5 s |
 | A changed place's files in canonical order | A place whose files the draft check's round trip refuses. The tool reorders them, and the lane commits them. | under 1 s |
-| Each changed place's draft check (`--no-build`) | A place whose own files break its rules: only faults the lane made block; a fault the same check finds on origin/main prints as "already red on main" (main_check owns it). A lane that changed only people, stock, story or promise files skips the geometry rows. | 28 s a place (proving ground); 12 s for a people-only change; a red check runs once more on main (about 30 s) |
+| Each changed place's draft check (`--no-build`) | A place whose own files break its rules: only faults the lane made block; a fault the same check finds on origin/main prints as "already red on main" (main_check owns it). Its place rows (pieces, ground, rooms, paths, beds, lights, plan) are kept by what they read (below), so they rerun only when the lane changed something they read; the people rows (people, promises, stations, life, voices, worn gear) run every time, each worn-gear verdict kept per person. | seconds when the place rows are kept (see the measures below); a red check runs once more on main |
 | The world tables (`newworld/story/data/db`), when the lane changed one of their sources | A reader (a quest brief, a talk brief, the promises check, the explorer) reading tables older than their sources. The tool remakes them and the lane commits them. | 1 s for people or stock sources alone; 104 s for any other source |
 | The block-shape tally, when the lane changed a main-quest record, `planned.json` or the tally | A stale `tally.json`. The tool remakes it and the lane commits it. | 2 s |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
@@ -29,6 +29,14 @@ When a sick-Hist register (`story/data/sick-hist-*.jsonl`) or a place's `states.
 A place's promise row says a quest's text by its reference (`MN04 stage 40 journal`, `MN04 topic <id>`), never by a
 quoted copy (`tools/places/promises.py`): a quest lane may reword its text and no other lane's place goes red; a quest
 that stops speaking of the place drops the reference, and the row that said it fails.
+
+A draft check's place rows are kept on disk (`tools/places/draft/rowcache.py`, under
+`~/.argonia/state/draft-rows/`) beside the stamp of every file they opened, every directory they listed and every
+module they ran: a repository file by its content, any other (the bundles, the player's files) by its size and time.
+The people files are read only where a place row asks for them, so a people, promise, stock or talk change never
+reruns the place rows. Every lane, every worktree and the main check share the one store; the main check runs each
+place's draft check on main's head after it checks, so the rows a lane meets are current. The caches the place tools
+keep by their own content keys (meshes, shapes, footprints) are not inputs.
 
 Nothing in the lane check builds a place or a plugin. A place lane builds and checks its own place as its
 work (`python -m tools.places refresh <place_id>`). Each built check is stamped with the content of the files it

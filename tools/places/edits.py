@@ -1123,9 +1123,114 @@ def dump_stock(doc: dict) -> str:
     return "{\n" + ",\n".join(out) + "\n}\n"
 
 
+PEOPLE_LAZY = False   # set only while a read-only check of the place's rows runs (draft check, `rowcache`)
+
+
+class _LazyFiles(dict):
+    """The place files with the people, quests and sources read only when a reader asks for them, so a check's read
+    record names them only when it used them. Read-only use: every whole-dict view reads them all first."""
+
+    def __init__(self, base: dict, loaders: dict):
+        super().__init__(base)
+        self._load = loaders
+
+    def _fill(self, k) -> None:
+        f = self._load.pop(k, None)
+        if f is not None:
+            v = f()
+            if v is not None:
+                dict.__setitem__(self, k, v)
+
+    def _all(self) -> None:
+        for k in list(self._load):
+            self._fill(k)
+
+    def __getitem__(self, k):
+        self._fill(k)
+        return dict.__getitem__(self, k)
+
+    def get(self, k, d=None):
+        self._fill(k)
+        return dict.get(self, k, d)
+
+    def __contains__(self, k):
+        self._fill(k)
+        return dict.__contains__(self, k)
+
+    def setdefault(self, k, d=None):
+        self._fill(k)
+        return dict.setdefault(self, k, d)
+
+    def pop(self, k, *d):
+        self._fill(k)
+        return dict.pop(self, k, *d)
+
+    def __iter__(self):
+        self._all()
+        return dict.__iter__(self)
+
+    def __len__(self):
+        self._all()
+        return dict.__len__(self)
+
+    def keys(self):
+        self._all()
+        return dict.keys(self)
+
+    def items(self):
+        self._all()
+        return dict.items(self)
+
+    def values(self):
+        self._all()
+        return dict.values(self)
+
+    def copy(self):
+        self._all()
+        return dict(self)
+
+    def __deepcopy__(self, memo):
+        self._all()
+        return copy.deepcopy(dict(self), memo)
+
+
 def load_place(root: Path, sources: Path | None = None) -> dict:
     """The place files, with the place's people and stock sources when they exist."""
-    root = Path(root)
+    if PEOPLE_LAZY:
+        return _load_lazy(Path(root), sources)
+    return _load_all(Path(root), sources)
+
+
+def _load_lazy(root: Path, sources: Path | None) -> dict:
+    files = {"place": json.loads((root / "place.json").read_text()) if (root / "place.json").exists() else {},
+             "spaces": {}}
+    srcs = source_paths(root, files, sources)
+    for sp in sorted((root / "spaces").glob("*")) if (root / "spaces").exists() else []:
+        sj = sp / "space.json"
+        files["spaces"][sp.name] = {"refs": _jsonl(sp / "refs.jsonl"),
+                                    "space": json.loads(sj.read_text()) if sj.exists() else None}
+    for k in ("clear", "land", "paths", "walk", "paint"):
+        files[k] = _jsonl(root / f"{k}.jsonl")
+    base = canonical(files)
+
+    def rows(k):
+        def f():
+            r = sorted(_jsonl(root / f"{k}.jsonl"), key=lambda r: r["id"])
+            return r if (r or k == "people") else None
+        return f
+
+    def source(k, p):
+        def f():
+            if not p.exists():
+                return None
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            return canonical_source(k, doc) if k in SOURCE_ORDER else doc
+        return f
+    return _LazyFiles(base, {"people": rows("people"), "quests": rows("quests"),
+                             **{k: source(k, p) for k, p in srcs.items()}})
+
+
+def _load_all(root: Path, sources: Path | None) -> dict:
     files = {"place": json.loads((root / "place.json").read_text()) if (root / "place.json").exists() else {},
              "spaces": {}}
     for k, p in source_paths(root, files, sources).items():

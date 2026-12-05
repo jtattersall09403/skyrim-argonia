@@ -1,0 +1,141 @@
+"""A draft check row's result, kept on disk and keyed by the files it read.
+
+`cached(name, fn)` runs `fn` with every file open, every module import and every directory listing recorded (the
+interpreter's audit hook), and keeps its result beside the stamp of each thing read: a file in the repository by its
+content, any other file (the bundles, the player's plugins) by its size and time, a directory by its names. A later
+call, by any lane or by the main check, rechecks those stamps and returns the kept result when none moved; else it runs
+`fn` again. So a row is recomputed exactly when something it read changed, never when anything else did, and nobody
+lists a row's inputs by hand.
+
+Kept under `~/.argonia/state/draft-rows/<name>/` (ARGONIA_DRAFT_ROWS overrides; ARGONIA_DRAFT_NOCACHE=1 runs every
+row), the newest KEEP results a row, written whole by rename so lanes may share it.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+KEEP = 8
+_rec: list[set] = []       # the read sets of the rows running now (a row inside a row records into both)
+_hooked = False
+
+
+def root() -> Path:
+    return Path(os.environ.get("ARGONIA_DRAFT_ROWS") or Path.home() / ".argonia" / "state" / "draft-rows")
+
+
+def _hook(event: str, args: tuple) -> None:
+    if not _rec:
+        return
+    if event == "open":
+        p, mode = args[0], args[1]
+        if isinstance(p, int) or (isinstance(mode, str) and any(c in mode for c in "wax+")):
+            return
+        what = ("f", os.fsdecode(p))
+    elif event in ("os.listdir", "os.scandir"):
+        p = args[0]
+        if isinstance(p, int):
+            return
+        what = ("d", os.fsdecode(p if p is not None else "."))
+    else:
+        return
+    for s in _rec:
+        s.add(what)
+
+
+def _install() -> None:
+    global _hooked
+    if not _hooked:
+        sys.addaudithook(_hook)
+        _hooked = True
+
+
+def _norm(path: str) -> str:
+    """A path as kept: one in the repository relative to it (`@/...`), so a result is shared by every worktree."""
+    p = Path(path)
+    p = (p if p.is_absolute() else Path.cwd() / p).resolve()
+    return f"@/{p.relative_to(REPO)}" if p == REPO or REPO in p.parents else str(p)
+
+
+def stamp(kind: str, path: str) -> str | None:
+    """A thing read, as it stands now: a repository file's content hash, another file's size and time, a directory's
+    sorted names; None when it is gone."""
+    inrepo = path.startswith("@/")
+    p = REPO / path[2:] if inrepo else Path(path)
+    try:
+        if kind == "d":
+            return hashlib.sha1("\0".join(sorted(os.listdir(p))).encode()).hexdigest()[:16]
+        if not p.is_file():
+            return None
+        if inrepo:
+            return hashlib.sha1(p.read_bytes()).hexdigest()[:16]
+        st = p.stat()
+        return f"{st.st_size}:{int(st.st_mtime)}"
+    except OSError:
+        return None
+
+
+def _valid(entry: dict) -> bool:
+    return all(stamp(k, p) == s for k, p, s in entry["reads"])
+
+
+def _load(d: Path) -> list[tuple[Path, dict]]:
+    out = []
+    for f in sorted(d.glob("*.json"), key=lambda f: f.stat().st_mtime, reverse=True):
+        try:
+            out.append((f, json.loads(f.read_text())))
+        except (OSError, ValueError):
+            continue
+    return out
+
+
+def cached(name: str, fn):
+    """`fn()`'s JSON-able result, kept by the stamps of what it read (the module's words)."""
+    if os.environ.get("ARGONIA_DRAFT_NOCACHE"):
+        return fn()
+    d = root() / name
+    for f, e in _load(d) if d.is_dir() else []:
+        if _valid(e):
+            os.utime(f)
+            return e["result"]
+    _install()
+    reads: set = set()
+    _rec.append(reads)
+    try:
+        before = {m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
+        result = fn()
+        after = {m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
+    finally:
+        _rec.remove(reads)
+    # the code that ran: every module of ours loaded before the row began, as well as those it imported itself
+    reads |= {("f", f) for f in before | after if f.startswith(str(REPO))}
+    kept = sorted({(k, _norm(p)) for k, p in reads if not _volatile(p)})
+    stamped = [[k, p, stamp(k, p)] for k, p in kept]
+    # a thing read that is gone now (a temporary file) is no input; one that never existed (a probe) must stay absent
+    entry = {"at": time.time(), "reads": stamped, "result": result}
+    d.mkdir(parents=True, exist_ok=True)
+    key = hashlib.sha1(json.dumps(entry["reads"]).encode()).hexdigest()[:16]
+    fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
+    with os.fdopen(fd, "w") as h:
+        json.dump(entry, h)
+    os.replace(tmp, d / f"{key}.json")
+    for f, _e in _load(d)[KEEP:]:
+        f.unlink(missing_ok=True)
+    return result
+
+
+# caches every place tool keeps by its own content key (meshes, shapes, footprints): derived, rewritten by others
+DERIVED = ("/out/places/assets/", "/out/places/shapes/", "/out/places/maps/", "/out/places/footprints.json")
+
+
+def _volatile(p: str) -> bool:
+    """What a row reads that is no input: the interpreter's own files, /proc, /dev, temporary files, the derived
+    caches (DERIVED) and this cache."""
+    return any(x in p or p.startswith("@" + x) for x in DERIVED) or p.startswith(("/proc", "/dev", "/sys", "/tmp", sys.prefix, sys.base_prefix, tempfile.gettempdir())) \
+        or "__pycache__" in p or p.startswith((str(root()), str(Path.home() / ".argonia" / "cache"))) or "site-packages" in p

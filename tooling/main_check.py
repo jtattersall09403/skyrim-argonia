@@ -7,7 +7,8 @@
 Green: the head becomes the last green (state/main-check.json). Red: each commit of the range is checked alone, by
 its own changed files over the head, and the first red one is named in a notice (state/notices.jsonl, read by the
 tick) with its lane (the commit's subject), its sha and the failing check's lines. It blocks nothing: the fix goes
-forward as a new small lane. Nothing here builds a place, a plugin or world data.
+forward as a new small lane. Nothing here builds a place, a plugin or world data. Last it runs each place's draft
+check on the head, so the place rows it keeps are current for the next lane (tools/places/draft/rowcache.py).
 """
 from __future__ import annotations
 
@@ -73,7 +74,18 @@ def main() -> int:
             notice(f"main is red at {head[:9]} but no one commit alone: {out[-400:]}")
             return 1
         finally:
+            warm(tree)
             git("worktree", "remove", "--force", str(tree))
+
+
+def warm(tree: Path) -> None:
+    """Each place's draft check on main's head, its result ignored: the place rows it keeps (rowcache, by what they
+    read) are then current for every lane cut from main, so a lane's check of a place reruns only what it changed."""
+    py = Path.home() / ".argonia" / "venv" / "bin" / "python"
+    for pdir in sorted((tree / "newworld" / "places").glob("*/place.json")):
+        subprocess.run(["nice", "-n", "10", str(py if py.exists() else sys.executable), "-m", "tools.places", "draft",
+                        "check", pdir.parent.name, "--no-build"], cwd=tree, capture_output=True,
+                       env={**os.environ, "ARGONIA_HEAVY_PRIORITY": "2"})
 
 
 if __name__ == "__main__":
