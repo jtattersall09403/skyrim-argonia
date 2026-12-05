@@ -7,6 +7,7 @@ lane's commit is main's) has its check, plan, draft check, map and navmesh moved
 checks main kept by content; the lane's places plugin goes with them when any moved."""
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import sys
@@ -63,9 +64,28 @@ def publish(wt: Path, pids: list[str] | None = None) -> list[str]:
                 _replace(src, mout / "places" / pat.format(pid=pid))
         moved.append(pid)
     plug = out / "places/plugin"
-    if moved and (plug / "build.json").exists() and not plug.is_symlink():
+    if moved and (plug / "build.json").exists() and not plug.is_symlink() and holds_all(plug, mout / "places/plugin"):
         _replace(plug, mout / "places/plugin")
     return moved
+
+
+def _held(plug: Path) -> set[str] | None:
+    try:
+        b = json.loads((plug / "build.json").read_text())
+    except (OSError, ValueError):
+        return None
+    return set(b.get("held") or b.get("places") or [])
+
+
+def holds_all(lane: Path, main: Path) -> bool:
+    """Whether the lane's places plugin holds every place the main tree's holds: a lane's build of its own place
+    alone never replaces the full plugin (a deploy lays it, and the walks' stills prove it); with no plugin in main,
+    any may go."""
+    have = _held(main)
+    if have is None:
+        return True
+    got = _held(lane)
+    return got is not None and have <= got
 
 
 if __name__ == "__main__":
