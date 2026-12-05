@@ -2489,7 +2489,7 @@ def stamp_stale(stamp: dict | None, pdir: Path, shard: Path) -> list[str]:
     was_cells = json.loads(wj.read_text())["cells"]
     wk = B.world_stamp(pdir.name, was_cells)["key"]
     held = stamp.get("plan_key")
-    now_key = B.key_stands(held, pdir, wk) or B.key_stands(held, pdir, wk, ":nonav")
+    now_key = B.key_stands(held, pdir, wk, shard=shard) or B.key_stands(held, pdir, wk, ":nonav", shard)
     if now_key is None:
         return [PLAN_CODE_CHANGED]
     if now_key != held:

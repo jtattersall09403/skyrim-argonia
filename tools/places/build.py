@@ -216,7 +216,7 @@ def write_key(esp: Path, shards: list[str], world_sha: str) -> str:
 # never makes a place stale (code_key hashes the rest of this file by its syntax tree)
 KEY_ONLY = {"code_key", "_build_src", "place_key", "key_stands", "built_name", "built_files", "plan_stale",
             "formids_part", "shared_shard", "world_stands", "KEY_ONLY", "LEGACY_CODE_KEYS", "NOT_BUILT", "CHECKED_TOO",
-            "CHECK_READS", "CHECK_ONLY_SUFFIX", "checked_files"}
+            "CHECK_READS", "CHECK_ONLY_SUFFIX", "checked_files", "ONCE_BUILT", "key_parts", "plan_why"}
 # code keys of plans made before code_key read this file by its syntax tree: a plan of such a key and the same files
 # stands (2026-12-05, build.py as of 3f8e83fce)
 LEGACY_CODE_KEYS = ("7ce774130d3df670",)
@@ -310,7 +310,8 @@ def read_place(pdir: Path) -> dict:
             "paint": jsonl(pdir / "paint.jsonl")}
 
 
-def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None = None) -> str:
+def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None = None,
+              once: dict | None = None) -> str:
     """The key of one place's plan: its files, the code, its stock and travel, and the key of the world records it
     stands on (`world_stamp`), never the world file's own hash. `legacy`: the key as plans made before the checks'
     own files (`*_owed.json[l]`) left the build's files were keyed, so such a plan of the same files still stands."""
@@ -318,12 +319,38 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
     h = hashlib.sha256((world_key + (code or code_key()) + stockplan.key(pdir.name)).encode())
     h.update(json.dumps([[s for s in jsonl(DB / "travel_stop.jsonl") if s["place_id"] == pdir.name],
                          travel_routes(pdir.name)], sort_keys=True).encode())  # the network's part in the place
-    for rel, sha in built_files(pdir, legacy).items():
+    if once is not None:   # the files the build no longer reads, as the plan read them (its files.json)
+        files = dict(sorted({**built_files(pdir), **once}.items()))
+    else:
+        files = built_files(pdir, legacy)
+    for rel, sha in files.items():
         h.update(f"{rel}:{sha}".encode())
     return h.hexdigest()
 
 
-def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "") -> str | None:
+def key_parts(pdir: Path, world_key: str) -> dict:
+    """The parts of a plan's key, each by its own hash, so a stale plan says which moved (plan_why)."""
+    from tools.places.stock import plan as stockplan
+    travel = json.dumps([[s for s in jsonl(DB / "travel_stop.jsonl") if s["place_id"] == pdir.name],
+                         travel_routes(pdir.name)], sort_keys=True)
+    return {"world": world_key, "code": code_key(), "stock": stockplan.key(pdir.name),
+            "travel": hashlib.sha256(travel.encode()).hexdigest()[:16]}
+
+
+def plan_why(pdir: Path, shard: Path, world_key: str) -> list[str]:
+    """Why a plan no longer stands: the place files the build reads that changed (plan_stale), then each part of its
+    key that moved (the world records, the build code, the stock tables and sources, the travel network)."""
+    why = plan_stale(pdir, shard)
+    try:
+        was = json.loads((shard / "keyparts.json").read_text())
+    except (OSError, ValueError):
+        return why + ["the plan keeps no record of its key's parts (planned before keyparts.json): one of the world "
+                      "records, the build code, the stock or the travel moved"]
+    now = key_parts(pdir, world_key)
+    return why + [f"its {k} moved" for k in now if was.get(k) != now[k]]
+
+
+def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "", shard: Path | None = None) -> str | None:
     """The plan's key now when the held key is it, or the key the same files had before the checks' own files left
     the build's (the plan stands; nothing is rebuilt for the change of key alone); None when the plan is stale."""
     if not held:
@@ -331,28 +358,38 @@ def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "") -
     key = place_key(pdir, world_key) + suffix
     if held == key:
         return key
-    owed = any(p.name.endswith(CHECK_ONLY_SUFFIX) for p in pdir.iterdir() if p.is_file())
+    fj = (shard or OUT / "shards" / pdir.name) / "files.json"
+    try:
+        once = {r: x for r, x in json.loads(fj.read_text()).items() if not built_name(r)}   # keyed then, read no more
+    except (OSError, ValueError):
+        once = None
     for code in (None, *LEGACY_CODE_KEYS):
-        for legacy in ((False, True) if owed else (False,)):
-            if (code or legacy) and held == place_key(pdir, world_key, legacy, code) + suffix:
-                return key
+        for legacy in (False, True):
+            for o in ((None, once) if once and not legacy else (None,)):
+                if (code or legacy or o) and held == place_key(pdir, world_key, legacy, code, o) + suffix:
+                    return key
     return None
 
 
 # the place's files no build step reads: the time log, the promise list (the checks read it: checked_files), the
 # owner's saves and notes (edits/), prose; and its form ids, which the build writes. The quest states are read: an
 # enable parent no state names is dropped (plan_spaces)
-NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "formids.json", "rulings.jsonl", "walk-faults.jsonl"}   # rulings.jsonl: read by the checks, never built; walk-faults.jsonl: the in-game walk's fault rows (tools/ingame/faults.py)
+NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "formids.json", "rulings.jsonl", "walk-faults.jsonl", "quests.jsonl",
+             "posts.json"}   # rulings.jsonl: read by the checks, never built; walk-faults.jsonl: the in-game walk's fault rows (tools/ingame/faults.py)
 
 
 def formids_part(name: str) -> bool:
     from tools.places import formids
     return formids.is_part(name)
-CHECKED_TOO = ("promises.jsonl",)
+CHECKED_TOO = ("promises.jsonl", "quests.jsonl")
+# files the build once read into its key and reads no more: a plan keyed with them still stands (key_stands);
+# quests.jsonl is the quest spots (the quest plugin places them; the checks read them), posts.json the proving
+# ground's station posts (tools/questform/provingground/stations.py reads them)
+ONCE_BUILT = ("quests.jsonl", "posts.json")
 # files of a place folder only the checks read, each with the checks that read it: a change to one reruns those checks
 # on the built plugin (check.recheck), never a build; a draft-check row's list of owed findings (`*_owed.json[l]`) is
 # read by the draft check alone, so no built check stands on it
-CHECK_READS = {"promises.jsonl": ("promises",)}
+CHECK_READS = {"promises.jsonl": ("promises",), "quests.jsonl": ("promises",)}
 CHECK_ONLY_SUFFIX = ("_owed.json", "_owed.jsonl")
 
 
@@ -370,7 +407,7 @@ def built_files(pdir: Path, legacy: bool = False) -> dict[str, str]:
     out = {}
     for p in sorted(pdir.rglob("*")):
         rel = str(p.relative_to(pdir))
-        if p.is_file() and (built_name(rel) or (legacy and p.name.endswith(CHECK_ONLY_SUFFIX))):
+        if p.is_file() and (built_name(rel) or (legacy and (p.name.endswith(CHECK_ONLY_SUFFIX) or rel in ONCE_BUILT))):
             out[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 
@@ -2687,7 +2724,7 @@ def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool) -> Path | No
         try:
             held = (src / "key.txt").read_text()
             was = json.loads((src / "world.json").read_text())
-            if key_stands(held, pdir, world_stamp(pid, was["cells"])["key"], ":nonav" if no_navmesh else "") is None:
+            if key_stands(held, pdir, world_stamp(pid, was["cells"])["key"], ":nonav" if no_navmesh else "", src) is None:
                 continue
             dst = out / "shards" / pid
             dst.mkdir(parents=True, exist_ok=True)
@@ -2781,7 +2818,7 @@ def main(argv: list[str]) -> int:
         was = None if a.force or a.plan or not (shard / "world.json").exists() else json.loads((shard / "world.json").read_text())
         kp = shard / "key.txt"
         key = was and kp.exists() and key_stands(kp.read_text(), pdir, world_stamp(pid, was["cells"])["key"],
-                                                 ":nonav" if a.no_navmesh else "")
+                                                 ":nonav" if a.no_navmesh else "", shard)
         if key and (shard / "plan.json").exists():
             if kp.read_text() != key:   # the same files under the old key: the plan takes the new key in place
                 kp.write_text(key)
@@ -2813,6 +2850,7 @@ def main(argv: list[str]) -> int:
         atomic_json(shard / "world.json", world)
         atomic_json(shard / "problems.json", list(PROBLEMS))
         atomic_json(shard / "files.json", built_files(pdir))   # what this plan read, by content (plan_stale)
+        atomic_json(shard / "keyparts.json", key_parts(pdir, world["key"]))   # what its key was made of (plan_why)
         kp.write_text(place_key(pdir, world["key"]) + (":nonav" if a.no_navmesh else ""))
         report["places"][pid] = {"rebuilt": True, "plan_s": round(time.time() - t1, 1), "notes": plan["notes"]}
         log(f"build {pid}: planned in {time.time() - t1:.1f} s; {len(plan['refs'])} refs, {len(plan['interiors'])} interiors, "

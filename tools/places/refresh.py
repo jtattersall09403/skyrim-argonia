@@ -91,6 +91,35 @@ def deploy_faults(out: Path) -> list[str]:
             for pid in sorted(b.get("places") or {}) if check_of(out, pid).get("esp_sha256") != b.get("esp_sha256")]
 
 
+def plan_stands(pdir: Path, out: Path, pid: str) -> bool:
+    """The place's built plan stands for its files (the build would skip it), by the build's own key."""
+    shard = out / "shards" / pid
+    kp, wj = shard / "key.txt", shard / "world.json"
+    if not (kp.exists() and wj.exists() and (shard / "plan.json").exists()):
+        return False
+    wk = B.world_stamp(pid, json.loads(wj.read_text())["cells"])["key"]
+    held = kp.read_text()
+    return bool(B.key_stands(held, pdir / pid, wk, shard=shard) or B.key_stands(held, pdir / pid, wk, ":nonav", shard))
+
+
+def what(pdir: Path, out: Path, pid: str, sha: str | None, why: str) -> str:
+    """What a refresh would run for a place that is not current: the checks alone that read what changed (seconds),
+    the checks on the plan as built (no build), or a build of the place and its checks."""
+    from tools.places import check as C
+    if not plan_stands(pdir, out, pid):
+        shard = out / "shards" / pid
+        try:
+            wk = B.world_stamp(pid, json.loads((shard / "world.json").read_text())["cells"])["key"]
+            return "build and check: " + "; ".join(B.plan_why(pdir / pid, shard, wk))
+        except (OSError, ValueError, KeyError):
+            return f"build and check: {why}"
+    if exact(out, pid, sha):
+        names = C.rechecks(check_of(out, pid).get("stamp"), pdir / pid, out / "shards" / pid)
+        if names is not None:
+            return f"no build; checks {', '.join(names) or 'none'} alone again"
+    return "no build; its checks again on the plugin"
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places refresh")
     ap.add_argument("places", nargs="*", metavar="place_id")
@@ -110,7 +139,7 @@ def main(argv: list[str]) -> int:
             if ok and not B.world_stands(pid, out / "shards" / pid):
                 ok, why = False, "its plan reads world records the world file no longer holds as they were (a build leaves it out)"
             behind = "; the world moved under its ground: extract --ground and clearance first" if ground_behind(pid) else ""
-            print(f"{pid}: {'current' if ok and not behind else 'to refresh: ' + why + behind}")
+            print(f"{pid}: {'current' if ok and not behind else 'to refresh: ' + what(pdir, out, pid, sha, why) + behind}")
         return 0
     rc, levelled = bring_level(ids)
     if rc:

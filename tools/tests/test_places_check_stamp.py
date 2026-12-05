@@ -21,7 +21,8 @@ def setup(tmp_path, monkeypatch):
     shard.mkdir(parents=True)
     (shard / "world.json").write_text(json.dumps({"cells": []}))
     monkeypatch.setattr(B, "world_stamp", lambda pid, cells: {"key": "w"})
-    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False, code=None: "K:" + (code or "") + json.dumps(B.built_files(pdir, legacy), sort_keys=True))
+    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False, code=None, once=None: "K:" + (code or "") + json.dumps(
+        B.built_files(pdir, legacy) if once is None else {**B.built_files(pdir), **once}, sort_keys=True))
     (shard / "key.txt").write_text(B.place_key(pdir, "w"))
     (shard / "check.json").write_text(json.dumps({"stamp": C.check_stamp(pdir, shard)}))
     return root, pdir
@@ -94,7 +95,8 @@ def test_a_check_built_with_an_owed_file_in_its_key_still_stands_and_the_owed_fi
     shard.mkdir(parents=True)
     (shard / "world.json").write_text(json.dumps({"cells": []}))
     monkeypatch.setattr(B, "world_stamp", lambda pid, cells: {"key": "w"})
-    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False, code=None: "K:" + (code or "") + json.dumps(B.built_files(pdir, legacy), sort_keys=True))
+    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False, code=None, once=None: "K:" + (code or "") + json.dumps(
+        B.built_files(pdir, legacy) if once is None else {**B.built_files(pdir), **once}, sort_keys=True))
     old_key = B.place_key(pdir, "w", legacy=True)          # the key as it was made
     files = {**B.checked_files(pdir), "edges_owed.jsonl": B.built_files(pdir, True)["edges_owed.jsonl"]}
     (shard / "key.txt").write_text(old_key)
@@ -132,3 +134,33 @@ def test_an_edit_of_builds_key_helpers_never_changes_the_code_key(tmp_path, monk
     monkeypatch.setattr(B, "__file__", str(f))
     monkeypatch.setattr(B, "KEY_ONLY", B.KEY_ONLY | {"plan_stale_helper_never_counted"})
     assert B._build_src() == before
+
+
+def test_a_quest_spot_or_post_change_stales_no_plan_and_reruns_the_promises_check_alone(tmp_path, monkeypatch):
+    """quests.jsonl and posts.json are read by no build step: a plan keyed while they were stands by its own record
+    of them (files.json), and an edit of quests.jsonl reruns the promises check alone, never a build."""
+    root = tmp_path / "repo"
+    pdir = root / "newworld/places/fen"
+    pdir.mkdir(parents=True)
+    (pdir / "place.json").write_text('{"id": "fen"}\n')
+    (pdir / "quests.jsonl").write_text('{"id": "q1"}\n')
+    (pdir / "posts.json").write_text('{"posts": []}\n')
+    shard = root / "out/places/shards/fen"
+    shard.mkdir(parents=True)
+    monkeypatch.setattr(B, "code_key", lambda: "c")
+    monkeypatch.setattr(B, "travel_routes", lambda pid: [])
+    monkeypatch.setattr(B, "DB", tmp_path / "db")
+    from tools.places.stock import plan as stockplan
+    monkeypatch.setattr(stockplan, "key", lambda pid: "s")
+    was = {**B.built_files(pdir), "quests.jsonl": "old-q", "posts.json": "old-p"}   # keyed when they were built
+    (shard / "files.json").write_text(json.dumps(was))
+    import hashlib
+    h = hashlib.sha256(("w" + "c" + "s").encode())
+    h.update(json.dumps([[], []], sort_keys=True).encode())
+    for rel, sha in sorted(was.items()):
+        h.update(f"{rel}:{sha}".encode())
+    held = h.hexdigest()
+    assert B.key_stands(held, pdir, "w", shard=shard) == B.place_key(pdir, "w")
+    (pdir / "quests.jsonl").write_text('{"id": "q2"}\n')
+    assert B.key_stands(B.place_key(pdir, "w"), pdir, "w", shard=shard) is not None
+    assert "quests.jsonl" in B.CHECK_READS and not B.built_name("posts.json")
