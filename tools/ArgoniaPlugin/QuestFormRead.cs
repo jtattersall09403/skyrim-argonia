@@ -259,7 +259,7 @@ static class QuestFormRead
             if (npc && labels.Contains($"level={a.Name}") && c.Mod.Npcs.FirstOrDefault(n => n.FormKey == baseKey)?.Configuration.Level is INpcLevelGetter lvl) j["level"] = (int)lvl.Level;
             // what the player sees: a person's or thing's name, a marker's place, a door's name and where it leads, a book's text
             var shown = npc ? PersonName(c, baseKey) : j["kind"]!.GetValue<string>() == "marker" ? Full(c, CellOf(c, k, rec)) : ItemName(c, baseKey);
-            if (shown != null) j["name"] = shown;
+            if (shown != null && !DefaultContainerName(c, baseKey, shown)) j["name"] = shown;
             if (rec is IPlacedObjectGetter po && po.TeleportDestination is { } td && !td.Door.IsNull && c.Where.TryGetValue(td.Door.FormKey, out var dw))
             {
                 var dest = dw.interior ? Full(c, dw.cell) : Full(c, CellOf(c, td.Door.FormKey, Placed(c, td.Door.FormKey)!)) ?? Full(c, dw.world);
@@ -778,6 +778,14 @@ static class QuestFormRead
         INamedGetter n => string.IsNullOrEmpty(n.Name) ? null : n.Name,
         _ => null,
     };
+    // a container copy the form left unnamed carries the builder's default, the kind its source's editor id says
+    // (QuestForm.Contents): the form has no name there, so neither does the read-back
+    static bool DefaultContainerName(Ctx c, FormKey baseKey, string shown)
+    {
+        if (c.Mod.Containers.FirstOrDefault(x => x.FormKey == baseKey) is not { } cont) return false;
+        var src = c.All.SelectMany(m => m.Containers).FirstOrDefault(x => x.FormKey.ModKey != c.Mod.ModKey && x.Model?.File.DataRelativePath == cont.Model?.File.DataRelativePath);
+        return src != null && shown == QuestForm.ContainerWord(src.EditorID);
+    }
     // An item's name as the player sees it: its record's own, else, for a stock item of a localized master (whose strings
     // are never read), the story database's name for the item whose Skyrim record (item_asset_record) is that base.
     static string? ItemName(Ctx c, FormKey k) => Full(c, k) ?? (c.Recs.GetValueOrDefault(k)?.EditorID is { } e && StockNames.TryGetValue(e, out var n) ? n : null);

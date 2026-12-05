@@ -961,11 +961,9 @@ static class QuestForm
         cont.EditorID = $"ARG_R_{Slug(r.Id)}_Cont";
         cont.Flags &= ~Container.Flag.Respawns;
         // the load order is read without its strings files, so a localized base's name does not survive the copy, and
-        // a container with no name shows no prompt and cannot be opened: the form's name, its names table, else the
-        // kind of container its editor id says
-        cont.Name = So(r.Json, "name")
-            ?? c.Quests.Values.Select(q => q.F).Prepend(b.F).Select(f => f.TryGetProperty("names", out var m) && m.TryGetProperty(bid, out var v) ? v.GetString() : null).FirstOrDefault(x => x != null)
-            ?? ContainerWord(src.EditorID);
+        // a container with no name shows no prompt and cannot be opened: the form's name, else the kind of container its
+        // editor id says (the read-back leaves that default out, as the form does)
+        cont.Name = So(r.Json, "name") ?? ContainerWord(src.EditorID);
         cont.Items = contents is not { } items ? null : items.EnumerateArray()
             .Select(x => new ContainerEntry { Item = new ContainerItem { Item = new FormLink<IItemGetter>(ItemIn(c, b, S(x, "item"), r)), Count = I(x, "count") } })
             .ToExtendedList();

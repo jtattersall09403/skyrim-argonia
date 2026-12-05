@@ -33,5 +33,7 @@ def test_a_copied_container_always_has_a_name():
     # read without strings files, a localized base's name is lost in the copy; a nameless container cannot be opened
     start = CS.index("static FormKey Contents(Ctx c")
     body = CS[start:CS.index("c.Mod.Containers.Add(cont);", start)]
-    assert "cont.Name = So(r.Json, \"name\")" in body and "?? ContainerWord(src.EditorID);" in body
+    assert 'cont.Name = So(r.Json, "name") ?? ContainerWord(src.EditorID);' in body
+    read = (Path(__file__).resolve().parents[1] / "ArgoniaPlugin/QuestFormRead.cs").read_text()
+    assert "!DefaultContainerName(c, baseKey, shown)" in read
     assert 'return "Container";' in CS
