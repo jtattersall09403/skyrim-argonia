@@ -30,4 +30,7 @@ else
   c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaDoorNames/core" \
     "$here/ArgoniaDoorNames/tests/test_doornames.cpp" -o "$out/test_doornames"
   "$out/test_doornames"
+  c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaSignNames/core" \
+    "$here/ArgoniaSignNames/tests/test_signnames.cpp" -o "$out/test_signnames"
+  "$out/test_signnames"
 fi
