@@ -1038,11 +1038,6 @@
     "MN17"
    ]
   },
-  "trigger.line:topic:person@outside > trigger.open:door@outside": {
-   "used_by": [
-    "MN04"
-   ]
-  },
   "trigger.line:topic:person@outside > trigger.take:container@outside": {
    "used_by": [
     "MN06",
