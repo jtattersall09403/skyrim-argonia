@@ -4,3 +4,5 @@ newworld/places/rulings.jsonl merge=union
 docs/projection-history.jsonl merge=union
 docs/owner-items.jsonl merge=union
 newworld/places/*/timelog.jsonl merge=union
+docs/owner-rulings.md merge=union
+docs/rulings-index.jsonl merge=union
