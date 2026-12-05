@@ -82,6 +82,16 @@ def _run(*args: str, root: Path) -> None:
         raise SystemExit(f"refresh: `python -m {' '.join(args)}` failed (exit {r.returncode}):\n{r.stdout[-2000:]}{r.stderr[-2000:]}")
 
 
+# the sources `stockdb load` alone reads into its own tables (seconds), never anything build_db's other tables read
+STOCK_ONLY = ("newworld/sources/stock/", "newworld/sources/people/", "newworld/places/")
+
+
+def _file_shas(root: Path) -> dict[str, str]:
+    from tools.newworld.rebuild import DB_SOURCES
+    return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted({p for s in DB_SOURCES for p in _files(root, s)}) if p.is_relative_to(root)}
+
+
 def refresh_tables(root: Path, dry: bool) -> tuple[bool, list[str]]:
     """(stale, committed files changed)."""
     stamp = root / STAMP
@@ -91,12 +101,21 @@ def refresh_tables(root: Path, dry: bool) -> tuple[bool, list[str]]:
         return False, []
     if held and held == _digest(sorted({p for s in __import__("tools.newworld.rebuild", fromlist=["x"]).DB_SOURCES
                                         for p in _files(root, s)}) + table_files(root)):
-        stamp.write_text(json.dumps({"tables": key}) + "\n")   # a stamp of the old key (absolute paths), same files
+        stamp.write_text(json.dumps({"tables": key, "files": _file_shas(root)}) + "\n")   # an old-key stamp of the same files
         return False, []
     if dry:
         return True, []
     watch = table_files(root) + [root / WEALTH]
     before = _snapshot(watch)
+    now = _file_shas(root)
+    was = json.loads(stamp.read_text()).get("files") if stamp.exists() else None
+    moved = sorted(k for k in set(now) | set(was or {}) if (was or {}).get(k) != now.get(k)) if was is not None else None
+    if moved and all(m.startswith(STOCK_ONLY) for m in moved):
+        print(f"tables: only people or stock sources changed ({len(moved)}): stockdb load alone", flush=True)
+        _run("tools.newworld.stockdb", "load", root=root)
+        changed = _changed(before, _snapshot(table_files(root) + [root / WEALTH]), root)
+        stamp.write_text(json.dumps({"tables": tables_key(root), "files": now}) + "\n")
+        return True, changed
     _run("tools.newworld.build_db", root=root)
     w0 = _snapshot([root / WEALTH])
     _run("tools.newworld.wealth", "derive", root=root)
@@ -104,7 +123,7 @@ def refresh_tables(root: Path, dry: bool) -> tuple[bool, list[str]]:
         _run("tools.newworld.stockdb", "load", root=root)
     changed = _changed(before, _snapshot(table_files(root) + [root / WEALTH]), root)
     stamp.parent.mkdir(parents=True, exist_ok=True)
-    stamp.write_text(json.dumps({"tables": tables_key(root)}) + "\n")
+    stamp.write_text(json.dumps({"tables": tables_key(root), "files": _file_shas(root)}) + "\n")
     return True, changed
 
 

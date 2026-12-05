@@ -163,6 +163,14 @@ def restamp(st: dict, base: str) -> None:
                                         "at": time.strftime("%H:%M:%S")}))
 
 
+def tables_sources_changed(paths: list[str]) -> bool:
+    import fnmatch
+    sys.path.insert(0, str(REPO))
+    from tools.newworld.rebuild import DB_SOURCES
+    pats = [x.split(":", 1)[1].split("#")[0] for x in DB_SOURCES if x.startswith("src:")]
+    return any(fnmatch.fnmatch(p, pat.replace("**/", "*")) or fnmatch.fnmatch(p, pat) for p in paths for pat in pats)
+
+
 def step(name: str, cmd: list[str], cure: str, budget: int | None = None) -> bool:
     """Run one step; a step past its budget is stopped and passes with a line saying so (never a refusal)."""
     t = time.time()
@@ -228,6 +236,21 @@ def main(argv=None) -> int:
         r = subprocess.run([_py(), "-m", "tools.places.canonical", *places_of(paths)], cwd=REPO, capture_output=True, text=True)
         if r.returncode or r.stdout.strip():
             print(f"land gate: place files put in canonical order: commit them by path, then make land again\n{r.stdout}{r.stderr}")
+            ok = False
+    if ok and (REPO / "tools/newworld/refresh.py").exists() and tables_sources_changed(paths):
+        # the world tables made from the lane's changed sources, by the tool (people or stock alone: stockdb load, a
+        # second; anything else: build_db under admission), so no reader ever reads tables older than their sources
+        t = time.time()
+        r = subprocess.run([_py(), "-c", "from pathlib import Path; from tools.newworld import refresh as R; "
+                            "print(*R.refresh_tables(Path('.').resolve(), False)[1])"], cwd=REPO, capture_output=True, text=True)
+        made = r.stdout.split()
+        print(f"land gate: world tables {'RED' if r.returncode or made else 'ok'} ({time.time() - t:.0f}s)", flush=True)
+        if r.returncode:
+            print(r.stderr[-1500:])
+            ok = False
+        elif made:
+            print(f"land gate: the world tables were remade from the lane's sources: commit them by path, then make land "
+                  f"again: {' '.join(made)}")
             ok = False
     for pid in places_of(paths) if ok else []:
         ok = step(f"draft check {pid}", [_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"],

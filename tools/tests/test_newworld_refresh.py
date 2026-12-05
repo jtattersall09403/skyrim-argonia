@@ -63,7 +63,7 @@ def test_the_chain_runs_in_order_then_is_idempotent(tmp_path, monkeypatch):
     src.write_text('{"people": [{"id": "a.p1"}]}\n')
     calls.clear()
     R.refresh(root, say=lambda s: None)
-    assert calls[0] == "tools.newworld.build_db" and "digest write" in calls
+    assert calls[0] == "tools.newworld.stockdb load"   # a people source: its tables alone
 
 
 def test_a_dry_run_writes_nothing(tmp_path, monkeypatch):
@@ -85,3 +85,29 @@ def test_the_tables_key_is_the_sources_content_not_where_the_tree_is(tmp_path, m
         (root / "newworld/sources/people/a.json").write_text("{}")
         keys.append(R.tables_key(root))
     assert keys[0] == keys[1]
+
+
+def test_a_people_source_change_reloads_the_stock_tables_alone(tmp_path, monkeypatch):
+    import json
+    from tools.newworld import refresh as R
+    monkeypatch.setattr("tools.newworld.rebuild.DB_SOURCES", ("src:newworld/**/*.json",))
+    root = tmp_path
+    (root / "newworld/sources/people").mkdir(parents=True)
+    (root / "newworld/story/data/db").mkdir(parents=True)
+    (root / "newworld/sources/key.json").write_text("{}")
+    (root / "newworld/sources/people/a.json").write_text("{}")
+    (root / R.WEALTH).parent.mkdir(parents=True)
+    (root / R.WEALTH).write_text("{}")
+    ran = []
+    monkeypatch.setattr(R, "_run", lambda *a, root: ran.append(a[0]))
+    R.refresh_tables(root, False)
+    assert ran == ["tools.newworld.build_db", "tools.newworld.wealth"]
+    ran.clear()
+    (root / "newworld/sources/people/a.json").write_text('{"x": 1}')
+    R.refresh_tables(root, False)
+    assert ran == ["tools.newworld.stockdb"]
+    ran.clear()
+    (root / "newworld/sources/key.json").write_text('{"x": 1}')
+    R.refresh_tables(root, False)
+    assert ran[0] == "tools.newworld.build_db"
+    assert json.loads((root / R.STAMP).read_text())["files"]
