@@ -44,3 +44,13 @@ def test_quest_cast_and_quest_people():
 
 def test_names_rules_pass_on_the_place():
     assert talk_check.check_place_names(PID) == 0
+
+
+def test_a_person_who_works_indoors_is_found_at_the_buildings_door():
+    pl = talk_place.Place("helstrom")
+    nesh = "helstrom.70XB8VD8S4A3J2CHESHXF26B2C"            # works in the Xanmeer's Tally Room
+    door = next(r for r in pl.refs if (r.get("door") or {}).get("to_space") == "HelstromXanmeer")
+    (x, y), room = pl.found_at(nesh)
+    assert (x, y) == (door["pos"][0], door["pos"][1]) and room
+    other = next(p for p in pl.people if p["id"] == "helstrom.FSF6529VRX65YHFS9SDR8JD794")
+    assert "Nesh-Deeka (" in talk_place.brief(pl, other).split("## Directions you can give")[1].split("## ")[0]

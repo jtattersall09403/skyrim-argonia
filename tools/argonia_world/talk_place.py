@@ -118,6 +118,8 @@ class Place:
         self.placement = {r["id"]: r for r in _jsonl(PLACES / pid / "people.jsonl")}
         self.refs = _jsonl(PLACES / pid / "spaces/exterior/refs.jsonl")
         self.quest_spots = _jsonl(PLACES / pid / "quests.jsonl")
+        pj = PLACES / pid / "place.json"
+        self.draft = json.loads(pj.read_text()).get("draft") if pj.exists() else None
         self.people = []
         for p in self.src.get("people", []):
             if p.get("status", "alive") != "alive":
@@ -189,6 +191,21 @@ class Place:
             ref = next((r for r in self.refs if r["id"] == at.get("ref")), None)
             if ref:
                 return ref["pos"][0], ref["pos"][1]
+        return None
+
+    def found_at(self, pid: str) -> tuple[tuple[float, float], str | None] | None:
+        """Where a walker finds a person: their spot outdoors, or for one who works (or else sleeps) indoors the
+        outer door of that building, with the room's name."""
+        xy = self.spot(pid)
+        if xy:
+            return xy, None
+        pl = self.placement.get(pid) or {}
+        names = ((self.draft or {}).get("room_names") or {})
+        for key in ("work", "bed"):
+            space = (pl.get(key) or {}).get("space")
+            door = next((r for r in self.refs if (r.get("door") or {}).get("to_space") == space), None) if space else None
+            if door:
+                return (door["pos"][0], door["pos"][1]), (names.get(space) or {}).get("name") or space
         return None
 
     def around(self, xy: tuple[float, float], n: int = NEAR_THINGS) -> list[str]:
@@ -326,15 +343,24 @@ def brief(pl: Place, person: dict) -> str:
     else:
         L.append("- no placement for this person in people.jsonl")
     L += ["", "## Directions you can give (retell in your own voice; add no landmark)"]
+    own = pl.found_at(person["id"])
+    if own and own[1]:
+        L.append(f"- (told from the door of {own[1]}, where you work)")
+    xy = own[0] if own else None
     if xy:
         for o in pl.people:
             if o is person:
                 continue
-            oxy = pl.spot(o["id"])
-            if oxy:
-                m = metres(oxy[0] - xy[0], oxy[1] - xy[1])
-                L.append(f"- {o['name']} ({o.get('trade')}) works {how_far(m)} to the "
-                         f"{tr.compass(oxy[0] - xy[0], oxy[1] - xy[1])}")
+            at = pl.found_at(o["id"])
+            if at:
+                (ox, oy), room = at
+                m = metres(ox - xy[0], oy - xy[1])
+                if room and own and room == own[1]:
+                    L.append(f"- {o['name']} ({o.get('trade')}) works in {room} with you")
+                    continue
+                inside = f" inside {room}," if room else ""
+                L.append(f"- {o['name']} ({o.get('trade')}) works{inside} {how_far(m)} to the "
+                         f"{tr.compass(ox - xy[0], oy - xy[1])}")
     for name, pt, m in pl.nearest_places():
         L.append(f"- {name} lies {how_far(m)} to the {pt}")
     for t in pl.travel():
