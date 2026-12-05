@@ -127,7 +127,7 @@ things:
 - {id: thing.mn13.reelka-helm, kind: item, name: Reel-Ka Helm, source: 'Stormhold Warrior Armor helm under our name', where: given
     at stage 90}
 placements:
-- {ref: npc.mn.never-writes-twice, kind: person, name: Never-Writes-Twice, base: {kind: template_person, id: as MN10 places her}, enabled: true, anchor: {place: helstrom, rule: navmesh, need: the back of the Tally Room in the Xanmeer}}
+- {ref: npc.mn.never-writes-twice, kind: person, name: Never-Writes-Twice, base: {kind: template_person, id: as MN10 places her}, enabled: true, anchor: {place: helstrom, rule: navmesh, need: the back of the Tally Room in the Xanmeer; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka's house at night; the marker is on her, and no stage needs her at night}}
 - {ref: door.mn.tally-room, kind: door, placeName: Tally Room, anchor: {place: helstrom, rule: surface, need: the door of the Tally Room, behind the throne in the Xanmeer}}
 - {ref: marker.mn13.lilmoth, kind: marker, placeName: Lilmoth, anchor: {place: lilmoth, rule: surface, need: the boat quay}}
 - {ref: marker.mn13.bell-station, kind: marker, placeName: Bell Station, anchor: {place: bell-station, rule: surface, need: the plank landing with

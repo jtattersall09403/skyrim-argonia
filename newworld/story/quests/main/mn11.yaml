@@ -191,7 +191,7 @@ placements:
 - {ref: marker.mn11.skeith-landing, kind: marker, name: Skeith Isle Landing, placeName: Hollow Tide Camp, anchor: {place: outlaw-camp-36-m80, rule: surface,
     need: Arorha's boat on the south-west beach}}
 - {ref: npc.mn.never-writes-twice, kind: person, name: Never-Writes-Twice, base: {kind: template_person, id: as MN10 places her}, anchor: {place: helstrom,
-    rule: navmesh, need: 'the back of the Tally Room in the Xanmeer, standing apart from Nesh-Deeka'}, enabled: true}
+    rule: navmesh, need: 'the back of the Tally Room in the Xanmeer, standing apart from Nesh-Deeka; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka''s house at night; the marker is on her, and no stage needs her at night'}, enabled: true}
 - {ref: door.mn.tally-room, kind: door, placeName: Tally Room, anchor: {place: helstrom, rule: surface,
     need: 'the east door behind the throne in Helstrom''s Xanmeer, showing "Tally Room"'}}
 - {ref: marker.mn11.grey-tooth, kind: marker, placeName: The Grey Tooth, anchor: {place: peak-39-m79, rule: surface, need: the foot of the goat-path

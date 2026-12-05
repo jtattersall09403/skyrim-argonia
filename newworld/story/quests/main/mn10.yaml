@@ -285,7 +285,7 @@ placements:
     place: helstrom
     room: Tally Room
     rule: navmesh
-    need: Never-Writes-Twice standing at the back of the Tally Room in the Xanmeer
+    need: Never-Writes-Twice standing at the back of the Tally Room in the Xanmeer; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka's house at night; the marker is on her, and no stage needs her at night
   name: Never-Writes-Twice
   level: 25
   enabled: false

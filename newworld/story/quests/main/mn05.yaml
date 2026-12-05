@@ -216,6 +216,10 @@ things:
     before-26: Keel-Raa's
     after-26: the player's, if they bought the jar
   where: on the crates at the far end of the Boatmen's Lodge, behind Keel-Raa and his men
+- id: item.mn05.tally-room-key
+  kind: item
+  name: Tally Room Key
+  source: 'the Tally Room''s key as the Helstrom place makes it (Raxeela-Hut carries the other); given at stage 90 so the door can never shut the player out'
 - id: item.mn05.voh-vastei-armour
   kind: item
   name: Voh-Vastei Armour (cuirass, boots, gauntlets, helm)
@@ -609,7 +613,7 @@ stages:
   place: helstrom
   journal: text.journal.mn05.90
   journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka, with the order's
-    armour and two hundred gold; the order's traders will deal with me now. The order means to find the Root before the
+    armour, two hundred gold and a key to the Tally Room; the order's traders will deal with me now. The order means to find the Root before the
     Unbound, and she wants me to use the Eye where it sits to heal the trees. Her one lead: an \"Eye of Argonia\" is
     for sale in Gideon's market. Cheeval-Xu, the root-tender at the pool under Helstrom's city tree, can send me there
     by the rootworm."
@@ -666,6 +670,9 @@ endings:
   rewards:
   - giveItem:
     - item.mn05.voh-vastei-armour
+    - 1
+  - giveItem:
+    - item.mn05.tally-room-key
     - 1
   - giveGold: 200
 - id: e-nesh-dead

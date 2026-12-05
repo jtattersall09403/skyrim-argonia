@@ -174,7 +174,7 @@ random mud huts". The call: yes for the handler's work under her cover; no for a
   the reports stay private.
 - **Kept as it is.** The order stays secret: no banner, no mark and no name on the door but "Tally Room"
   (`story/lore/extrapolation/argonia-4e201-state.md:309-312`, "its members wear no mark"; the sign table of the
-  skill `place-dressing`). Her house in Mud Lane stays her home and Never-Writes-Twice's lodging, plain as a
+  skill `place-dressing`). Her house in Mud Lane stays her home and Never-Writes-Twice's lodging at night (both work in the Tally Room by day, 9 to 18; Nesh-Deeka gives the player a key to the room at main quest 5, stage 90), plain as a
   tally-keeper's would be.
 - **Cost, by what is built.** The meetings are built at the house: 13 placement rows in the place's `quests.jsonl`,
   promise rows p102, p103 and p162 to p169, about 96 lines in 15 main-quest records, and five passages of
@@ -195,6 +195,7 @@ All are existing people; ids are in `newworld/sources/people/helstrom.json`.
 | Xilsa-Jee, the tree-minders' learner | the back bench | 9 to 11 | what the tree-minders allow; she sends the sick and the curious to the Tree-Minders' Hall |
 | Meeja-Tsoi, pilgrim guide | the offering stand in the Lamp Walk | 9 to 12 | offerings for the Hist and the lore book on the Root Talk (her trade list); the hall explained |
 | Nesh-Deeka, tally-keeper | the Tally Room, its door open while she works | 9 to 18, as planned, with the quest lane | the main quest's handler |
+| Never-Writes-Twice, the order's officer (known as a raft-pilot) | the back of the Tally Room, from main quest 10 | 9 to 18, as Nesh-Deeka; at night she lodges in Nesh-Deeka's house | takes the main quest's reports from quest 10 |
 | One of the city, by turn | the speaker's mat | 10 to 11 and 16 to 17 | a hearing to listen to (below) |
 
 Against the measure: two elders in the ruler's place, a guard in the housecarl's, the courier and the tally-keeper
