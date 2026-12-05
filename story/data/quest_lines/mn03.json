@@ -22,8 +22,8 @@
     "prompt": "Vosh-Leera of Jal-Veesa sent me. What is wrong with your tree?",
     "lines": [
      "Vosh-Leera, the root-herald of Jal-Veesa? I trust that name. Look at the trunk, low on its east side, above the sap pool.",
-     "A few nights ago the scar there closed over a grey paste. None of my people put it there.",
-     "Someone cut the tree, drained it and sealed the cut. Three strangers keep jars of sap at a reed hide. The wardens stay away from them.",
+     "A few nights ago the scar there closed over a grey paste. None of my people put it there. Someone cut the tree, drained it and sealed it.",
+     "Three strangers keep jars of sap at a reed hide, and they watch over it closely. The wardens stay away from them.",
      "A warden heard a stranger call the others 'Unbound'. I take it to mean that they have no tree and answer to no kin."
     ],
     "facts": [
@@ -99,8 +99,8 @@
     "variant": "main",
     "prompt": "Will you teach me, or sell to me?",
     "lines": [
-     "No. I teach my craft only to the people of this weir, and to those who have dealt honestly with me.",
-     "My swamp fungus and my remedies go the same way, to my kin and to those who have been honest with me."
+     "I teach my craft and sell my fungus and remedies only to my kin and to those who have been straight with me.",
+     "You are not kin to this weir, so only plain dealing about my tree would change my mind."
     ],
     "facts": []
    }
