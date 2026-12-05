@@ -130,13 +130,13 @@ things:
   states:
     after-40: with Hums-the-Long-Note
 placements:
-- ref: door.mn.nesh-deeka-house
+- ref: door.mn.tally-room
   kind: door
   anchor:
     place: helstrom
     rule: surface
-    need: the door of the quiet house, named "Nesh-Deeka's House"
-  placeName: Nesh-Deeka's House
+    need: the east door behind the throne in Helstrom's Xanmeer, named "Tally Room"
+  placeName: Tally Room
 - ref: door.mn08.greathouse
   kind: door
   anchor:
@@ -215,9 +215,9 @@ placements:
   name: Nesh-Deeka
   anchor:
     place: helstrom
-    room: Nesh-Deeka's House
+    room: Tally Room
     rule: navmesh
-    need: Nesh-Deeka in Nesh-Deeka's House
+    need: Nesh-Deeka in the Tally Room of the Xanmeer
 conclusions:
 - id: c1
   statement: The keystone opens the knight-captain's tomb at Eurydike.

@@ -118,7 +118,7 @@ parted. To her that is the price of a free marsh.
 | Who | What they want | What they hide, or what it costs |
 |---|---|---|
 | **Vosh-Leera**, root-herald of Jal-Veesa, who brings the player into the Toh-Reel-Ka | the trees healed and her town left alone | she struck the player's name from the roll on the Toh-Reel-Ka's order. She has never asked what they do with what she tells them |
-| **Nesh-Deeka**, the player's handler, in a quiet house in Helstrom | the Eye used in place to heal the trees, as her orders say. No second Umbriel | she knows more than she should about where the Unbound have been, and she will not say how. Her post gives her power, and she likes it |
+| **Nesh-Deeka**, the player's handler, under cover as the assembly's tally-keeper in the Tally Room of Helstrom's Xanmeer | the Eye used in place to heal the trees, as her orders say. No second Umbriel | she knows more than she should about where the Unbound have been, and she will not say how. Her post gives her power, and she likes it |
 | **Never-Writes-Twice**, the Toh-Reel-Ka's officer, who takes the player on after the handler | that no tree, and no person or group allied with a tree, can ever make another Umbriel | she ran the cellar at Fort Chalkmoth and was Cuts-the-Old-Knot's gaoler for nine years. She tells the player that Cuts-the-Old-Knot was one of their own who went mad on sap and killed her minders. That is a lie. She fears her because she knows what the cellar holds |
 | **Cuts-the-Old-Knot**, leader of the Unbound, unseen until the gate | the Eye lifted and every dreamer free | her poison is killing trees, and her cure will kill many more |
 | **Ennodius Vanin, the Collector**, an Imperial relic-hunter | the Eye, for himself, after twenty years of hunting it | he tells what he learns to whoever pays him, the Unbound among them. He is a rival in the hunt and has no part in the ending |
@@ -247,8 +247,7 @@ at the cage or at Jeeta-Sakka's pouch has all four guards to fight, and the key 
 as her cage is open. She names the Unbound's leader, Cuts-the-Old-Knot, an Argonian woman who never stays where her
 crews are. She says the sap is for a draught, and the draught is for something to do with "the Eye". She calls the
 grey paste "the seal" and does not know what is in it. Then Sesk leaves the camp. *Leads on:* back in Jal-Veesa,
-Vosh-Leera says this is more than a herald can judge. She sends the player to the order's handler in Helstrom and
-marks the house. Helstrom lies in deadly country, so she tells them to ride the rootworm, and what it is: the "Underground
+Vosh-Leera says this is more than a herald can judge. She sends the player to the order's handler in Helstrom and marks the Xanmeer. Helstrom lies in deadly country, so she tells them to ride the rootworm, and what it is: the "Underground
 Express", a worm with clear flesh that races through the tunnels the Hist roots form under the mud and the swamp
 water. It swallows a rider whole and digests so slowly that a rider could live in it for months; the rider watches
 through its flesh for the bubbles of an air pocket and pushes up through its soft skin there to get off (UESP
@@ -269,9 +268,7 @@ both ends"). In this plot the stops are Jal-Veesa's Hist pool (Weeltul), the roo
 its root pool is owed to the place and is asked of its place lane (section 9).
 
 **5. The Handler** (Helstrom, the oldest city). The quest opens with the ride. The worm comes up in the root pool
-under Helstrom's city tree, where its root-tender, Cheeval-Xu, points the player to Nesh-Deeka's House, a quiet house south
-of the city tree, down by the city landing where the rafts tie up, a short walk from the Boatmen's Lodge (the drafted
-house 8, about 50 m from the raft-master's post).
+under Helstrom's city tree, where its root-tender, Cheeval-Xu, points the player to the Xanmeer, the great stone hall at the far end of the main street, where Nesh-Deeka keeps the assembly's tallies in the Tally Room, the east door behind the empty throne (owner, 2026-12-05). She works there by day and sleeps in her own plain house by the city landing; the main quest unlocks the Tally Room's door when it sends the player to her, and the quest marker is on her wherever she is. Nothing in the Xanmeer names the order.
 Nesh-Deeka hears all that the player found and makes them a Voh-Vastei, the order's first rank. From now on the
 player can ask her about the Toh-Reel-Ka's history and their name, and the Xeech-Leel's. She tells them what the Eye
 is and where it lies. It is at the Root, behind a gate that the old kings sealed, in a place no living diver has found.
@@ -712,7 +709,7 @@ place its rows, and the place is built to them.
 | Karsh-Naal Camp | jars of sap stacked by the longhouse | 4. The Sap Camp | The player sees the jars stacked by the longhouse and can tell that this is where the sap goes. | their look |
 | Karsh-Naal Camp | the longhouse and its cellar (the source camp's longhouse and cellar) | the Give ending | The longhouse becomes the player's stronghold. | Cuts-the-Old-Knot gives it to them |
 | Helstrom | the city tree with a root pool at its foot, the rootworm's stop, and Cheeval-Xu, its root-tender, beside it (the tree and Cheeval-Xu are in the draft; the pool is owed) | 5. The Handler; 6. The Glass Eye; every ride | The player arrives by the rootworm and leaves by it for Gideon. | its look; Cheeval-Xu speaks of it; a marker |
-| Helstrom | a quiet house south of the city tree by the city landing, its door showing "Nesh-Deeka's House" (the source city's one-room Argonian house 8, with its tables, benches, beds, enchanter and locked chest), where the handler, Nesh-Deeka, stands by the table and Never-Writes-Twice at the back | 5. The Handler; the reports of quests 6 to 13; the report with three stones that opens quest 17; the Use ending | Nesh-Deeka makes the player a Voh-Vastei and takes their reports; Never-Writes-Twice takes them from quest 10. | its door shows its name; a marker |
+| Helstrom | the Tally Room of the Xanmeer, the east door behind the throne, its door showing "Tally Room" (Adept lock, key on Raxeela-Hut, unlocked by quest 5), with a table, shelves and chests, where the handler, Nesh-Deeka, stands at the table by day and Never-Writes-Twice at the back; her house by the city landing stays her plain home | 5. The Handler; the reports of quests 6 to 13; the report with three stones that opens quest 17; the Use ending | Nesh-Deeka makes the player a Voh-Vastei and takes their reports; Never-Writes-Twice takes them from quest 10. | its door shows its name; a marker |
 | Helstrom | the Unbound go-between, Keel-Raa, lodging at the Boatmen's Lodge, the city's inn (the source's ship interior), among the crates at the far end of the hold, with his two hired men beside him, and his pack (his own knapsack, Skyrim's container) on the crates behind them with a jar of stolen sap in it | 5. The Handler | The player lifts the jar from the pack unseen, buys it (he gives them the pack) or fights the three for it. | Nesh-Deeka tells them; markers; the pack and the jar are named things |
 | Gideon | a relic dealer's stall in the market with a glass Eye for sale (the source city's market stalls) | 6. The Glass Eye | The player learns the Eye is glass and where its setting went. | the dealer shows it; a marker |
 | Gideon South Watch | the smugglers' locked chest in the inner room, with the Eye's old setting and the Collector's note (the second source's one interior) | 6. The Glass Eye | The player takes the setting by force or by stealth. | a marker; the setting and the note are named things |

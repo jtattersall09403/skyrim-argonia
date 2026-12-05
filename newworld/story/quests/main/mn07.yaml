@@ -123,13 +123,13 @@ things:
   states:
     all: carried from here to MN09
 placements:
-- ref: door.mn.nesh-deeka-house
+- ref: door.mn.tally-room
   kind: door
   anchor:
     place: helstrom
     rule: surface
-    need: the door of the quiet house, named "Nesh-Deeka's House"
-  placeName: Nesh-Deeka's House
+    need: the east door behind the throne in Helstrom's Xanmeer, named "Tally Room"
+  placeName: Tally Room
 - ref: marker.mn07.place
   kind: marker
   name: Wreck of the Pale Harvest
@@ -143,9 +143,9 @@ placements:
   name: Nesh-Deeka
   anchor:
     place: helstrom
-    room: Nesh-Deeka's House
+    room: Tally Room
     rule: navmesh
-    need: Nesh-Deeka in Nesh-Deeka's House
+    need: Nesh-Deeka in the Tally Room of the Xanmeer
 - ref: door.mn07.hull
   kind: door
   anchor:

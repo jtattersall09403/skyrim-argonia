@@ -56,8 +56,7 @@ Xeech-Leel, who say they are everything the An-Xileel were not, have kept it in 
 back. She has not told the player that the Lampbearers' case against the guild began with the player's own work at
 Fort Gysilla, or that she will trade with either rival to save her heist.
 
-**Why it does not touch the main quest.** The treasury lies in the council house, not in the Toh-Reel-Ka's quiet
-house or any place in the main quest. A player seen in the theft is wanted only by the council house's wardens, and
+**Why it does not touch the main quest.** The treasury lies in the council house, not in the Xanmeer next door, where the order's handler keeps the assembly's tallies, or any other place in the main quest. A player seen in the theft is wanted only by the council house's wardens, and
 the bounty can be paid. The Xeech-Leel blame no one by name.
 
 ## 3. The people who matter

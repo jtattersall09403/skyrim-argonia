@@ -55,8 +55,7 @@ foundation: 'Built from main-plot.md §5 quest 10 and the rank table. Kept: the 
   nest (Whistling Mine''s interior and its door out, a still water plane added), the smugglers in the lower galleries, the
   knights'' strongbox and its parchment map of seven sea towers and a tooth-shaped crag; the rank of Toh-Wo with a rapier
   or a quarterstaff and 200 gold; the hand-over to Never-Writes-Twice, her lie about Cuts-the-Old-Knot and her marking the
-  Grey Tooth. Ruled by the lead: Helstrom''s houses are one room, so Never-Writes-Twice stands at the back of the same room
-  of Nesh-Deeka''s House; she is switched on by the map''s take, in another interior. Filled: the gallery-boss''s name (Ah-Zish),
+  Grey Tooth. Never-Writes-Twice stands at the back of the Tally Room in the Xanmeer, where Nesh-Deeka works (owner, 2026-12-05); she is switched on by the map''s take, in another interior. Filled: the gallery-boss''s name (Ah-Zish),
   the Speech level (40), the rank pay in place of the report''s 100 gold, and what Nesh-Deeka already knows (the Unbound
   have not reached Vicrium; the smugglers there sell to anyone). Out of order: a player who goes into the mine before
   Nesh-Deeka sends them may take the map then (the strongbox and the door are there from the start); when the quest
@@ -186,13 +185,13 @@ things:
   name: Toh-Wo's Quarterstaff
   source: Animated Armoury's quarterstaff under our name
 placements:
-- ref: door.mn.nesh-deeka-house
+- ref: door.mn.tally-room
   kind: door
   anchor:
     place: helstrom
     rule: surface
-    need: the door of the quiet house, named "Nesh-Deeka's House"
-  placeName: Nesh-Deeka's House
+    need: the east door behind the throne in Helstrom's Xanmeer, named "Tally Room"
+  placeName: Tally Room
 - ref: npc.mn.ah-zish
   kind: person
   base:
@@ -284,9 +283,9 @@ placements:
     id: Argonian officer template
   anchor:
     place: helstrom
-    room: Nesh-Deeka's House
+    room: Tally Room
     rule: navmesh
-    need: Never-Writes-Twice standing at the back of the one room of Nesh-Deeka's House
+    need: Never-Writes-Twice standing at the back of the Tally Room in the Xanmeer
   name: Never-Writes-Twice
   level: 25
   enabled: false
@@ -295,9 +294,9 @@ placements:
   name: Nesh-Deeka
   anchor:
     place: helstrom
-    room: Nesh-Deeka's House
+    room: Tally Room
     rule: navmesh
-    need: Nesh-Deeka in Nesh-Deeka's House
+    need: Nesh-Deeka in the Tally Room of the Xanmeer
 conclusions:
 - id: c1
   statement: On the map, the way to the Root is marked as running by a tooth-shaped crag and seven sea towers.
@@ -633,7 +632,7 @@ stages:
   objectives:
   - id: nwt
     text: text.objective.mn10.nwt40
-    objectiveText: Show the map to Never-Writes-Twice in Nesh-Deeka's House.
+    objectiveText: Show the map to Never-Writes-Twice in the Tally Room.
     target: npc.mn.never-writes-twice
     completeWhen:
       questStage:
@@ -676,7 +675,7 @@ stages:
   objectives:
   - id: nwt41
     text: text.objective.mn10.nwt41
-    objectiveText: Show the map to Never-Writes-Twice in Nesh-Deeka's House.
+    objectiveText: Show the map to Never-Writes-Twice in the Tally Room.
     target: npc.mn.never-writes-twice
     completeWhen:
       questStage:
@@ -756,7 +755,7 @@ stages:
 endings:
 - id: e-toh-wo
   when: Never-Writes-Twice marked the Grey Tooth
-  seen: the player is a Toh-Wo with a rapier or a quarterstaff; Never-Writes-Twice stands at the back of Nesh-Deeka's House
+  seen: the player is a Toh-Wo with a rapier or a quarterstaff; Never-Writes-Twice stands at the back of the Tally Room
     from now on
 - id: e-thread
   when: Nesh-Deeka or Never-Writes-Twice died

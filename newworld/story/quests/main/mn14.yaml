@@ -782,13 +782,11 @@ stages:
 - id: 90
   place: blackrose-prison
   journal: text.journal.mn14.90
-  journalText: "I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in
-    Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map."
+  journalText: "I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in the Tally Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in
-      Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map.
+    going: I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in the Tally Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map.
     next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:
