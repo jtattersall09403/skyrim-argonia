@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261205T214351",
+ "place_id": "helstrom",
+ "name": "helstrom: the Feather Exchange's dome and entrance raised 17 out of the rise they sat in, so its mouth is the others' (open 135 x 188, headroom 185)",
+ "at": "2026-12-05T21:43:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.0J5VRY1GTCEFD5DXGXN1FMP5WM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84953.676,
+     55998.913,
+     456.344
+    ],
+    "rot": [
+     0,
+     0,
+     8.83599
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84953.676,
+     55998.913,
+     473.644
+    ],
+    "rot": [
+     0,
+     0,
+     8.83599
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T21:43:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.AMQA0G6QNRE38ZA62770J1CK24",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84245.411,
+     56236.5,
+     366.783
+    ],
+    "rot": [
+     0,
+     0,
+     10.63599
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84245.411,
+     56236.5,
+     384.083
+    ],
+    "rot": [
+     0,
+     0,
+     10.63599
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-05T21:43:51Z"
+  }
+ ]
+}

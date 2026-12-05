@@ -668,6 +668,7 @@
 {"base":"ArgoniaNewWorld.esm:0024B6","pos":[-82960.6,67691.7,178.8],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:23A3CF"}
 {"base":"ArgoniaNewWorld.esm:0024B6","pos":[-82813.8,76532.1,106.7],"why":"inside a placed footprint (the world's plant where it now stands)","ref":"ArgoniaNewWorld.esm:2F3F08","by":"agent"}
 {"base":"ArgoniaNewWorld.esm:0024B6","pos":[-82610.3,67780.4,177.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5B1C24"}
+{"base":"ArgoniaNewWorld.esm:0024B6","pos":[-62796,55272.7,116.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3A634C"}
 {"base":"ArgoniaNewWorld.esm:0024B9","pos":[-100311.9,77741.7,322.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6F1F83"}
 {"base":"ArgoniaNewWorld.esm:0024B9","pos":[-100130.7,77696.6,320.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3AB1A8"}
 {"base":"ArgoniaNewWorld.esm:0024B9","pos":[-89786.1,78767.9,250],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5DB94A"}
