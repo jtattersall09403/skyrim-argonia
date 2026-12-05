@@ -267,7 +267,7 @@ placements:
     place: jal-veesa
     rule: navmesh
     need: on the mud bank at the edge of the Hist pool in the middle of the town, beside the sick tree (the tall grey tree
-      with dry, dark bark and dead roots round it); she stands there all day
+      with dry, dark bark and dead roots round it), at the tree-minder's seat by the sap tap; she works there from 8 to 20, eating at home at noon
   enabled: true
 - ref: npc.mn.vosh-leera
   kind: person
@@ -278,7 +278,8 @@ placements:
   anchor:
     place: jal-veesa
     rule: navmesh
-    need: inside Vosh-Leera's House, standing by her table
+    need: inside Vosh-Leera's House (the elders' hut); she is at home there by day, out on the bench by her door from 15
+      to 17 and from 20 to 22
     room: Vosh-Leera's House
   enabled: true
 - ref: door.mn02.vosh-leera-house
@@ -298,8 +299,8 @@ placements:
   kind: thing
   base:
     kind: existing_base
-    id: 'King of the Murkmire.esp:0D72B7'
-    about: the town's Hist tree
+    id: 'ArgoniaOwn.esp:000A0B'
+    about: the town's sick Hist tree (the place's sick state, jal-veesa.STATE.SICKHIST)
   name: Jal-Veesa's Hist
   anchor:
     place: jal-veesa
