@@ -378,6 +378,9 @@ export function install(studio) {
       // the editor's helpers (light bulbs, collision boxes) only when asked: the agent judges what the player sees
       for (const l of [studio.ours.place, studio.ours.world]) l?.setShowLights(!!cam.helpers);
       // people (the place's and the quests') as their stand-in figures, as the state shows them, without the helpers
+      // --hour: the studio's clock for this shot, so each person stands where their routine puts them at that hour
+      const hour = cam.hour ?? 9;   // the studio's own default, so one call's hour never carries into the next
+      if (studio.time !== hour) studio.setTime(hour);
       const offOverlay = cam.people && !cam.helpers ? peopleOnly(view.overlay) : null;
       view.overlay.visible = !!cam.helpers || !!cam.people;
       const tgt = L(cam.target);

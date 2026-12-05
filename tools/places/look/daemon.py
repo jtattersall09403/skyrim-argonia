@@ -239,7 +239,8 @@ class Daemon:
         people = bool(getattr(self, "qstate", None) or getattr(self, "people", False))
         r = self.page.evaluate("(c) => agent.shot(c)", cam | {"helpers": getattr(self, "helpers", False),
                                                                "fill": bool(cam.get("fill") or getattr(self, "fill", False)), "people": people,
-                                                               "noon": bool(cam.get("noon") or getattr(self, "noon", False))})
+                                                               "noon": bool(cam.get("noon") or getattr(self, "noon", False)),
+                                                               "hour": getattr(self, "hour", None)})
         return draw.from_data_url(r["png"]), r
 
     # ---------- requests ----------

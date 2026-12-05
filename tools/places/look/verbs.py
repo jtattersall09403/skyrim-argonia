@@ -71,12 +71,27 @@ def take_state(args: list[str]) -> tuple[list[str], str | None]:
     return args[:i] + args[i + 2:], args[i + 1]
 
 
+def take_hour(args: list[str]) -> tuple[list[str], float | None]:
+    """`--hour H` (0 to 24, a fraction for the half hour) out of the args: the studio's clock for this call's stills."""
+    if "--hour" not in args:
+        return args, None
+    i = args.index("--hour")
+    try:
+        h = float(args[i + 1])
+    except (IndexError, ValueError):
+        raise ValueError("--hour <0 to 24>: the hour the people are drawn at") from None
+    if not 0 <= h <= 24:
+        raise ValueError(f"--hour {h}: an hour is 0 to 24")
+    return args[:i] + args[i + 2:], h
+
+
 def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
     from tools.places.look.daemon import save_session
     space = "exterior"
     args, d.qstate = take_state(args)
     d.people = "--people" in args   # people drawn as named stand-ins (always in a quest state)
     args = [x for x in args if x != "--people"]
+    args, d.hour = take_hour(args)   # --hour H: the people stand where their routines put them at H (default 9)
     d.noon = "--noon" in args   # every still of this call lit at midday by the place's own weather (outside)
     args = [x for x in args if x != "--noon"]
     if d.qstate:
