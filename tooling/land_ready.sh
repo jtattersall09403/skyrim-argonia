@@ -8,7 +8,7 @@
 #      the rebase replays only the lane's own change
 #   3. a trial merge with origin/main (git merge-tree: nothing checked out, nothing moved): a conflict names its files
 #   4. the branch rebased on origin/main (so what follows runs main's tools); ruff on its changed Python files
-#   5. each changed place's files in canonical order (tools.places.canonical), committed; the generated files current (tools.newworld.refresh: the tables, wealth, the story digest): rewritten files are
+#   5. each changed place's files in canonical order (tools.places.canonical), committed; the world tables never built here (tools.newworld.refresh --landing: a lane that changed their sources lands the tables it made, else is refused); files rewritten by the steps are
 #      committed in the lane
 #   6. each place the branch changes has its built check current (tools.places.landing stale): a stale one is built
 #      and checked here (python -m tools.places refresh <places>)
@@ -78,7 +78,7 @@ if [ "${LAND_READY_SKIP_BUILD:-0}" != 1 ]; then
     commit "${canon[@]}"
     echo "land_ready: place files put in canonical order and committed (${canon[*]})"
   fi
-  (cd "$wt" && bash -c "${LAND_READY_REFRESH:-$PY -m tools.newworld.refresh >/dev/null}") || die "refused: python -m tools.newworld.refresh failed in $wt"
+  (cd "$wt" && bash -c "${LAND_READY_REFRESH:-$PY -m tools.newworld.refresh --landing origin/main}") || die "refused: the world tables (the line above says what to run)"
   mapfile -t gen < <(git -C "$wt" status --porcelain | cut -c4-)
   if [ ${#gen[@]} -gt 0 ]; then
     commit "${gen[@]}"

@@ -157,8 +157,35 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.newworld.refresh", description=__doc__.split("\n\n")[0])
     ap.add_argument("--dry", action="store_true", help="say what is stale; write nothing")
     ap.add_argument("--atlas", action="store_true", help="build the Atlas page (map_page) when it is behind")
+    ap.add_argument("--landing", metavar="BASE", help="a landing's step (tooling/land_ready.sh): nothing when the lane "
+                    "changed no source of the tables; a lane that did and left them stale is refused, never rebuilt here")
     a = ap.parse_args(argv)
+    if a.landing:
+        return landing(REPO, a.landing)
     refresh(REPO, a.dry, a.atlas)
+    return 0
+
+
+def landing(root: Path, base: str) -> int:
+    """A landing never builds the world database: a lane whose changes reach no source of the tables (rebuild.
+    DB_SOURCES) or table has nothing to refresh; one whose changes do must land the tables it made (`python -m
+    tools.newworld.refresh` in the lane, committed), else it is refused with that cure."""
+    from tools.newworld.rebuild import DB_SOURCES
+    out = subprocess.run(["git", "-C", str(root), "diff", "--name-only", f"{base}...HEAD"], capture_output=True,
+                         text=True, check=True).stdout.split()
+    srcs = {str(p.relative_to(root)) for s in DB_SOURCES for p in _files(root, s)} | \
+           {str(p.relative_to(root)) for p in table_files(root)}
+    mine = sorted(set(out) & srcs)
+    if not mine:
+        print("refresh: the lane changes no source of the world tables: nothing to refresh")
+        return 0
+    stale, _ = refresh_tables(root, dry=True)
+    if stale:
+        print(f"refresh: the lane changes sources of the world tables ({', '.join(mine[:5])}) and the tables were not "
+              "made from them: run `python -m tools.newworld.refresh` in the lane, commit what it names, then land "
+              "again (a landing never builds the database)", file=sys.stderr)
+        return 1
+    print("refresh: the lane's tables are made from its sources")
     return 0
 
 

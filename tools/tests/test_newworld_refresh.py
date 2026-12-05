@@ -72,3 +72,25 @@ def test_a_dry_run_writes_nothing(tmp_path, monkeypatch):
     got = R.refresh(root, dry=True, say=said.append)
     assert got["tables_stale"] and calls == ["digest temp"] and not (root / R.STAMP).exists()
     assert said[0] == "tables: stale" and not any(s.startswith("commit by path") for s in said)
+
+
+def test_a_landing_never_builds_the_tables(tmp_path, monkeypatch):
+    import subprocess as sp
+    from tools.newworld import refresh as R
+    env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
+           "PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}
+    g = lambda *a: sp.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True, env=env)  # noqa: E731
+    monkeypatch.setattr("tools.newworld.rebuild.DB_SOURCES", ("src:newworld/sources/**/*.json",))
+    monkeypatch.setattr(R, "_run", lambda *a, **k: (_ for _ in ()).throw(AssertionError("built at a landing")))
+    (tmp_path / "newworld/sources/people").mkdir(parents=True)
+    (tmp_path / "newworld/story/data/db").mkdir(parents=True)
+    (tmp_path / "newworld/sources/people/a.json").write_text("{}")
+    (tmp_path / "tools").mkdir()
+    (tmp_path / "tools/ecology.py").write_text("x = 1\n")
+    g("init", "-q", "-b", "main"); g("add", "-A"); g("commit", "-qm", "base"); g("branch", "base")
+    (tmp_path / "tools/ecology.py").write_text("x = 2\n")             # a tools lane: no source of the tables
+    g("commit", "-qam", "code")
+    assert R.landing(tmp_path, "base") == 0
+    (tmp_path / "newworld/sources/people/a.json").write_text('{"b": 1}')   # a source changed, tables not remade
+    g("commit", "-qam", "source")
+    assert R.landing(tmp_path, "base") == 1
