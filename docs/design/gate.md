@@ -20,6 +20,8 @@ run it. It has six steps:
 | Each changed place's draft check (`--no-build`) | A place whose own files break its rules. | about 40 s a place |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
 
+When a sick-Hist register (`story/data/sick-hist-*.jsonl`) or a place's `states.jsonl` changed, it also runs `python -m tools.places.sick_hist` (under 1 s); the deploy check runs it as the `sickhist` stage.
+
 It never checks the following. Each belongs to the deploy check, or is not a fault at all:
 - whether a page is published;
 - cross-place consistency;

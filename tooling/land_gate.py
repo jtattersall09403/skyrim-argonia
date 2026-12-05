@@ -125,6 +125,9 @@ def main(argv=None) -> int:
     for pid in places_of(paths) if ok else []:
         ok = step(f"draft check {pid}", [_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"],
                   f"python -m tools.places draft check {pid} --no-build, and fix what it names") and ok
+    if ok and any(p.startswith("story/data/sick-hist-") or p.endswith("/states.jsonl") for p in paths):
+        ok = step("sick Hist", [_py(), "-m", "tools.places.sick_hist"],
+                  "python -m tools.places.sick_hist names the line or village; fix the line's stage or build the state")
     bad = parse_faults([p for p in paths if p.endswith((".json", ".jsonl", ".yaml", ".yml"))]) if ok else []
     if bad:
         print("land gate: data files do not parse:\n  " + "\n  ".join(bad[:20]))
