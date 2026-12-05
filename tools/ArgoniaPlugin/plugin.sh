@@ -20,6 +20,9 @@
 #                      build into a plugin after it, out/ArgoniaScenes.esp), read back, compared with their forms to zero,
 #                      checked and questchecked; their form ids are kept in newworld/story/scenes/formids.json;
 #                      ARGONIA_PLACES_DIR names the places plugin's folder (default the main tree's)
+#   plugin.sh quests [quest id...]  the new world's quests (their YAML views) seeded alone over the new world's load
+#                      order into out/ArgoniaQuests.esp (ids in newworld/story/quests/formids.json), its SEQ, read back,
+#                      compared with their forms to zero, checked, questchecked and placechecked
 #   plugin.sh questform-test  the generic builder end to end, off game: the example opening's
 #                      pier copy (tools/tests/data/questform) seeded into a scratch plugin, read back, compared with the
 #                      forms (apart from resolved positions), the read-back forms checked, questcheck run on it
@@ -128,6 +131,34 @@ case "${1:-}" in
     [ -z "${diffs:-}" ] || { echo "scenes: the designed and built forms differ (above)"; exit 1; }
     "$py" -m tools.questform check "$tmp"/read/*.json | grep -v ": passes$" || true
     tool questcheck out/ArgoniaScenes.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck)" ;;
+  quests)
+    # the new world's quests (their YAML views, newworld/story/quests): every one that fits the form, or the ids given,
+    # seeded alone by the forms-only seed over the new world's load order into out/ArgoniaQuests.esp (its form ids kept
+    # in newworld/story/quests/formids.json), read back, compared with the forms to zero, checked, questchecked and
+    # placechecked, their shapes held to the proven set; out/questform-nw keeps the forms and out/questform-nw-read
+    # the read-back ones
+    mapfile -t lo < <("$py" -m tools.questform.provingground.loadorder ${ARGONIA_PLACES_DIR:+--places "$ARGONIA_PLACES_DIR"})
+    tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+    rm -rf out/questform-nw out/questform-nw-read
+    if [ $# -gt 1 ]; then "$py" -m tools.questform compile "${@:2}" --out out/questform-nw || { echo "quests: a named quest does not fit (above)"; exit 1; }
+    else "$py" -m tools.questform compile --world --out out/questform-nw | grep -v "^  " || true; fi
+    ls out/questform-nw/*.json >/dev/null 2>&1 || { echo "quests: no quest fits the form"; exit 1; }
+    "$py" -m tools.questform check --set out/questform-nw | grep -v ": passes$" || true
+    # every quest's refusal in one pass before the seed writes anything (SEED_DRY: SeedForms.cs)
+    SEED_DRY=1 QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | grep -E "^questform"
+    [ "${PIPESTATUS[0]}" = 0 ] || { echo "quests: forms the builder refuses (above): fix each in its record"; exit 1; }
+    QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
+    [ "${PIPESTATUS[0]}" = 0 ] || { echo "quests: the seed failed (above)"; exit 1; }
+    tool seq out/ArgoniaQuests.esp out/SEQ/ArgoniaQuests.seq
+    tool questform-read out/ArgoniaQuests.esp out/questform-nw-read "${lo[@]}" | tail -1
+    for f in out/questform-nw/*.json; do "$py" -m tools.questform diff "$f" "out/questform-nw-read/$(basename "$f")" || diffs=1; done
+    [ -z "${diffs:-}" ] || { echo "quests: the designed and built forms differ (above)"; exit 1; }
+    "$py" -m tools.questform check out/questform-nw-read/*.json | grep -v ": passes$" || true
+    ok=0
+    tool questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)" || ok=1
+    tool placecheck out/ArgoniaQuests.esp "${lo[@]}" | grep -E "^(FAIL|placecheck)" || ok=1
+    "$py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)"
+    [ "$ok" = 0 ] || { echo "quests: questcheck or placecheck failed (above)" >&2; exit 1; } ;;
   seed)
     forms; loadorder
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT

@@ -22,6 +22,31 @@ static class SeedForms
         mod.ModHeader.Author = "Elder Souls: Argonia";
         mod.ModHeader.Description = "Quest forms seeded over the new world by tools/ArgoniaPlugin seed-forms.";
         var ids = FormIds.Load(idsPath);
+        // SEED_DRY=1: every form's refusal in one pass, nothing written: a refused form is named and left out, and the
+        // rest are built again, until all that remain build (one refusal a quest a pass; the form check before the seed
+        // names every load-order key that is in no plugin)
+        if (Environment.GetEnvironmentVariable("SEED_DRY") == "1")
+        {
+            var left = forms.ToList(); var refused = 0;
+            while (left.Count > 0)
+            {
+                var dry = new SkyrimMod(key, SkyrimRelease.SkyrimSE);
+                if (Environment.GetEnvironmentVariable("QUEST_TALK") == "1") Talk.Add(dry);
+                try { QuestForm.Build(dry, mods, left, FormIds.Load(idsPath)); break; }
+                catch (QuestForm.Refused r)
+                {
+                    Console.WriteLine(r.Message); refused++;
+                    var q = r.Quest;
+                    var n = left.RemoveAll(f => f.form.GetProperty("quest").GetProperty("id").GetString() == q);
+                    if (n == 0) break;
+                }
+            }
+            Console.WriteLine($"questform: dry seed, {refused} quest(s) refused, {forms.Count - refused} build");
+            return refused > 0 ? 1 : 0;
+        }
+        // QUEST_TALK=1: the plugin holds its quests' lines that stay open once a quest has ended (an ending's greetings)
+        // in its own always-running ARG_Talk, as Argonia.esp's seed does (the new world's quests, plugin.sh quests)
+        if (Environment.GetEnvironmentVariable("QUEST_TALK") == "1") Talk.Add(mod);
         var built = QuestForm.Build(mod, mods, forms, ids);
         // the places' talk (Talk.cs), when TALK_DIR names its store: its speakers are ArgoniaNWPlaces.esp's people
         var talkDir = Environment.GetEnvironmentVariable("TALK_DIR"); var talkPlaces = Environment.GetEnvironmentVariable("TALK_PLACES") ?? Path.Combine("newworld", "places");

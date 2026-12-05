@@ -2,7 +2,8 @@
 
     python3 -m tools.questform check <form.json...>              # the schema and every rule, each form with the others
     python3 -m tools.questform check --set <dir|form.json...>    # also the rules over the forms as one set
-    python3 -m tools.questform compile <quest id...|--all> [--out dir] [--owed-ok]   # quest record -> form
+    python3 -m tools.questform compile <quest id...|--all|--world> [--out dir] [--owed-ok]   # quest record -> form
+        (--world: every new-world quest, its YAML view by id; one that does not fit is named and not written)
         (default out/questform; --owed-ok: a quest on the owed list that does not fit is not a failure; the seed's way)
     python3 -m tools.questform compile <record.yaml...>          # a YAML view: every term outside the vocabulary
     python3 -m tools.questform gate                              # make check: every staged record against the owed
@@ -163,6 +164,7 @@ def main(argv: list[str] | None = None) -> int:
     k = sub.add_parser("compile")
     k.add_argument("quests", nargs="*")
     k.add_argument("--all", action="store_true")
+    k.add_argument("--world", action="store_true", help="every new-world quest (its YAML view under newworld/story/quests)")
     k.add_argument("--out", default=str(OUT))
     k.add_argument("--owed-ok", action="store_true")
     sub.add_parser("gate")
@@ -209,6 +211,9 @@ def main(argv: list[str] | None = None) -> int:
     w = db.open()
     if a.cmd == "compile":
         qids = qc.staged_quests(w) if a.all else a.quests
+        if a.world:
+            from tools.argonia_world import quest_record
+            qids = qids + [quest_record.load_yaml(p)["id"] for p in sorted(quest_record.VIEWS.glob("*/*.yaml"))]
         bad = 0
         owed = load_owed() if a.owed_ok else {}
         for qid in qids:

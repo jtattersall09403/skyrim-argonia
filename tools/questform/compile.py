@@ -6,6 +6,8 @@ A quest with any refusal gets no form; its refused terms are its row on the owed
 from __future__ import annotations
 
 import json
+import os
+import re
 from pathlib import Path
 
 from tools.argonia_world import db
@@ -17,7 +19,8 @@ QUEST_LINES = db.REPO / "story/data/quest_lines"
 # A new-world place's quest spots: one row per placement in <place>/quests.jsonl (tools/places/quest_spots.py).
 NW_PLACES = db.REPO / "newworld/places"
 NW_WORLD = "000800:ArgoniaNewWorld.esm"     # the new world's worldspace: an exterior spot's `at.cell`
-NW_PLACES_PLUGIN = "ArgoniaNWPlaces.esp"    # a place's interior cells, by the place's formids.json "space:<id>"
+NW_PLACES_PLUGIN = "ArgoniaNWPlaces.esp"
+PLACES_ESP = Path(os.environ.get("ARGONIA_MAIN", "/home/ubuntu/skyrim-argonia")) / "out/places/plugin" / "ArgoniaNWPlaces.esp"    # a place's interior cells, by the place's formids.json "space:<id>"
 
 HINT_PLACE = "a stage moves when the player talks, takes, uses or kills; where the player stands moves nothing"
 HINT_CLOCK = "the clock moves and gates nothing: drop the wait, or let a line or a happening move the stage"
@@ -183,6 +186,9 @@ class Compiler:
             self.rows = {r["ref"]: {c: r.get(c) for c in cols["quest_placement"]}
                          for r in view.get("quest_placement", [])}
             self.things = {r["id"]: {c: r.get(c) for c in cols["quest_thing"]} for r in view.get("quest_thing", [])}
+            for r in self.rows.values():          # a drafted place's own ref, `<place>:<its formids key>`
+                if r["form_key"] and (fk := place_key(r["form_key"])):
+                    r["place"], r["form_key"] = r["form_key"].split(":", 1)[0], fk
         self.movers: dict[tuple[str, str, int], list[tuple[int, list]]] = {}
         self.triggers: list[dict] = []
         self.must_live: dict[str, int] = {}
@@ -212,6 +218,8 @@ class Compiler:
     def item(self, x, where) -> str:
         """The form's id for an item a record names: a unique thing by its ref id, a stock thing by its base, any
         other item as it is. Naming the base of a unique thing is refused (it would count every item of that base)."""
+        if (fk := place_key(str(x))) is not None:      # a drafted place's own item (a room's key)
+            return fk
         r = self.rows.get(x)
         if r is not None and r["base_kind"] in ("item", "template_item"):
             return self.use(x, where) if self.unique(x) else r["base"]
@@ -869,7 +877,7 @@ class Compiler:
             elif r["form_key"]:
                 placement = {"existing": r["form_key"]}
             else:
-                placement = {"base": {"kind": r["base_kind"], "id": r["base"]}}
+                placement = {"base": {"kind": r["base_kind"], "id": form_key_of(r["base"])}}
                 if r["near"] or r["place"]:
                     placement["anchor"] = ({"near": r["near"]} if r["near"] else {"place": r["place"]}) | \
                         {"rule": r["rule"]}
@@ -1032,7 +1040,7 @@ class Compiler:
             th = self.w.query("SELECT name, text FROM quest_thing WHERE id = ? AND (name IS NOT NULL OR text IS NOT "
                               "NULL) ORDER BY quest_id = ? DESC", i, self.qid)
             got = self.w.query("SELECT name FROM item WHERE id = ?", i)
-            n = (th[0]["name"] if th else None) or (got[0]["name"] if got else None)
+            n = (th[0]["name"] if th else None) or (got[0]["name"] if got else None) or _load_order_name(i)
             if n:
                 names[i] = n
             if th and th[0]["text"]:
@@ -1041,6 +1049,8 @@ class Compiler:
 
     def _at(self, r):
         if r["place"] and (NW_PLACES / r["place"]).is_dir():
+            if r["form_key"]:                    # the place's own ref: where the place's files stand it
+                return place_ref_at(r["place"], r["form_key"])
             if r["kind"] == "person" and _cast_actor(r["place"], r["ref"]):
                 return cast_at(r["place"], r["ref"])
             return spot_at(self.qid, r["ref"], r["place"])
@@ -1076,6 +1086,54 @@ def _place_faction(place: str, kind: str, places: Path = NW_PLACES) -> str | Non
     return None if local is None else f"{local:06X}:{NW_PLACES_PLUGIN}"
 
 
+def _load_order_name(key: str) -> str | None:
+    """The name the game shows for an item of the new world's load order named by its form key (a new-world
+    record's items are the load order's own), from the base index; None for any other id."""
+    if not re.fullmatch(r"[0-9A-F]{6}:.+\.es[mpl]", str(key)):
+        return None
+    from tools.questform import baseindex
+    return (baseindex.new_world().get(key) or {}).get("name")
+
+
+def form_key_of(key: str) -> str:
+    """A load-order key as the form names it, `<hex id>:<plugin>`; a record may write it the other way round, as its
+    items are named (`Skyrim.esm:027FE8`)."""
+    m = re.fullmatch(r"(.+\.(?:esm|esp|esl)):([0-9A-Fa-f]{6,8})", str(key))
+    return f"{m.group(2)[-6:].upper()}:{m.group(1)}" if m else key
+
+
+def place_key(key: str, places: Path = NW_PLACES) -> str | None:
+    """A drafted place's own ref named as `<place id>:<its formids.json key>` (`outpost-m13-m65:door:01dock3to4-in`):
+    its form key in the places plugin, or None when the key is not of that kind or not allotted."""
+    place, _, local = key.partition(":")
+    if not local or not (places / place / "formids.json").exists():
+        return None
+    got = json.loads((places / place / "formids.json").read_text()).get(local)
+    return None if got is None else f"{got:06X}:{NW_PLACES_PLUGIN}"
+
+
+def place_ref_at(place: str, form_key: str, places: Path = NW_PLACES) -> dict | None:
+    """Where a drafted place's own ref stands (its row in the place's spaces/<space>/refs.jsonl), as a form's `at`."""
+    ids = json.loads((places / place / "formids.json").read_text())
+    local = int(form_key.split(":", 1)[0], 16)
+    rid = next((k[4:] for k, v in ids.items() if k.startswith("ref:") and v == local), None)
+    for f in sorted((places / place / "spaces").glob("*/refs.jsonl")) if rid else []:
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            row = json.loads(ln) if ln.strip() else {}
+            if row.get("id") != rid or len(row.get("pos") or []) != 3:
+                continue
+            x, y, z = (float(v) for v in row["pos"])
+            rz = float((row.get("rot") or [0, 0, 0])[2])
+            if f.parent.name == "exterior":
+                from tools.newworld import worldspaces
+                cell, x, y = worldspaces.exterior(x, y)
+                return {"cell": cell, "interior": False, "x": x, "y": y, "z": z, "rz": rz}
+            sp = ids.get(f"space:{f.parent.name}")
+            return None if sp is None else {"cell": f"{sp:06X}:{NW_PLACES_PLUGIN}", "interior": True,
+                                             "x": x, "y": y, "z": z, "rz": rz}
+    return None
+
+
 def _cast_person(place: str, ref: str) -> str | None:
     """The id of the place's person its people source casts as a quest's person (`cast: <ref>`), or None."""
     from tools.places import quest_spots
@@ -1094,10 +1152,42 @@ def _cast_actor(place: str, ref: str, places: Path = NW_PLACES) -> str | None:
     return None if local is None else f"{local:06X}:{NW_PLACES_PLUGIN}"
 
 
+_ACTORS: dict[str, dict[int, tuple]] = {}
+
+
+def _built_actors(plugin: Path) -> dict[int, tuple]:
+    """The places plugin's placed people: local form id -> (x, y, z, rz, local id of the cell holding it)."""
+    key = f"{plugin}:{plugin.stat().st_mtime_ns}" if plugin.exists() else ""
+    if key not in _ACTORS:
+        import struct
+        from tools.argonia_world.esm import Plugin
+        out = {}
+        for r in Plugin.read(plugin, {"CELL", "WRLD"}).records("ACHR") if key else []:
+            x, y, z, _, _, rz = struct.unpack("<6f", r.sub("DATA"))
+            cell = next((lab for t, lab in reversed(r.parents) if t in (6, 8, 9)), 0)
+            out[r.formid & 0xFFFFFF] = (x, y, z, rz, cell & 0xFFFFFF)
+        _ACTORS[key] = out
+    return _ACTORS[key]
+
+
 def cast_at(place: str, ref: str, places: Path = NW_PLACES) -> dict | None:
-    """Where the place's person cast as a quest's person stands at work (people.jsonl, moved with the People tool):
-    the form's `at`, or None where the spot has no height (an exterior spot given on the ground plan alone)."""
+    """Where the place's person cast as a quest's person stands: where the built places plugin
+    (out/places/plugin/ArgoniaNWPlaces.esp, the main tree's) holds its actor, as the plugin read back holds it; before
+    the place is built, their work spot (people.jsonl, moved with the People tool). None where neither is known."""
     from tools.places import quest_spots
+    try:
+        ids = json.loads((places / place / "formids.json").read_text())
+    except (OSError, ValueError):
+        ids = {}
+    local = ids.get(f"actor:{_cast_person(place, ref)}")
+    got = _built_actors(PLACES_ESP).get(local) if local is not None else None
+    if got:
+        x, y, z, rz, cell = got
+        if cell in {v for k, v in ids.items() if k.startswith("space:")}:
+            return {"cell": f"{cell:06X}:{NW_PLACES_PLUGIN}", "interior": True, "x": x, "y": y, "z": z}
+        from tools.newworld import worldspaces
+        wc, x, y = worldspaces.exterior(x, y)
+        return {"cell": wc, "interior": False, "x": x, "y": y, "z": z}
     spot = quest_spots._person_spot(places / place, _cast_person(place, ref))
     if not spot or len(spot["pos"]) != 3:
         return None
