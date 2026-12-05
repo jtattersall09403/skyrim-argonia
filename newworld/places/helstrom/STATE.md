@@ -1,37 +1,31 @@
 # Helstrom: state (current truth)
 
 - The Root-Folk's capital, BMV Helstrom carried whole, built as a city to docs/design/places/helstrom-city.md (#118).
-  Worktree agent-a27dd905b93ea3da7 on branch lane/helstrom-2, which also carries the quest lane's lane/neshdeeka-tally.
-## This lane (2026-12-05): the Xanmeer as the city's seat
-- Hall: the speaker's mat and the hearing marks, the courier's mat inside the north door, four totems, four banners
-  on poles by the throne, two fires flanking the walk from the stone door (axis to the throne clear), the throne a
-  still static of ours (ArgoniaOwn.esp:00C3E3). Lamp Walk: offering stand (its bowl XANOFFERBOWLA a second shrine),
-  two seats, records shelf with four lore books and The Buying Game. Name Room and Runners' Room furnished.
-- Runners' Room door named, Adept lock, its key on Raxeela-Hut and Nesh-Deeka; Name Room door named. The Lamp Walk has
-  no door of its own to name.
-- Outside: the elders' clawed hide banner over the stone door, a lamp post each side.
-- People: the nine routines of the plan; Hixee-Ra trains Speech (give 21), Meeja-Tsoi's stand trades (give 22).
-- Owner's additions (p192-p198): bowl shrine, Owing paid to Raxeela-Hut, records shelf, built; the first-entry
-  hearing owed to the scenes tool; no lizard fits; Runners' chest A and Nesh-Deeka's spare mat await MN05's give_ownership.
-- Quest lane: door.mn.tally-room rows, markers XANTALLYNESH and XANTALLYOFFICER, promise rows p102, p103, p161-p174.
-- Door frames: the six hand-added mud-dome doors (council house front and back, Kuzuul-Se's house, two house copies,
-  the causeway watch) have the source's frame MudHutDoorway02B at its offset, each named its entrance's carrier.
-- Inspector (stills 0003-0008): fixed the Runners' Room officer's mark (stood in the back desk; quest spot moved with
-  it), the ledger on the table, the paper lantern on the floor (now a lit candle bowl), Meeja-Tsoi's mark off the
-  table. Left: elders drawn in their benches (they sit in game); banners, textures and the mirrored hall are the
-  source's; the offering bowls stand empty.
-- Tools: named inner doors and hand-locked doors' keys (stock plan, Stock.cs, records reads DOOR); a second shrine's
-  editor ids; look --hour; look op refuses an unknown op kind; each with tests.
-## Checks
-- Full draft check PASS (before the frames); promises PASS; talk_check 0. Fast check after the frames: see last run.
-## Next
-- Land. The three talk files' directions to Nesh-Deeka are rewritten by the talk step at the owner's finalise.
+  Lane: worktree ~/.argonia/wt/helstrom-walk3, branch lane/helstrom-walk3 (the walk after the places deploy 7f0d780c4).
+## Walk (2026-12-05)
+- Part one: film walkfilm/helstrom-3 (46 shots). Seen cured: F001 F005 F013 F002 F022. Open: F014 (rock gloss),
+  F007 (mossy posts), F019 (not judged). Location read Helstrom 1 / Murkwood 1 at three spots.
+- Part two (paused): film walkfilm/helstrom-3b. Save header: exterior 'Argonia', Xanmeer 'Helstrom Xanmeer';
+  Whiterun control owed. Xanmeer doors read right. Offering stand reads right. F059 opened and cured (below).
+- Owed in game: Whiterun save control and Dragonsreach's music type; F050 (coc out of the Xanmeer first: a pos=
+  move inside a room stays in the room); flagged doors; F014, F007, F019; the Runners' Room seen once deployed.
+## Done this lane
+- F059: the place writer dropped copied rooms' portal links (XPOD, XMBO, linked rooms): Write.cs RoomsAndPortals;
+  tools/places/portals.py in the place check (deployed plugin: 6 bad, Helstrom 3, Dushnikh Yal cellar 3; now 0).
+- Xanmeer music: space.json music "place" (Write.RoomMusic honours music: place | dungeon).
+- Spare mat: people row owns_beds; Nesh-Deeka owns NESHSPAREMAT.
+- faults: owed ratchet files no longer set stills aside.
+## Doors and scale (in the look session, not committed)
+- Tower houses at 1.08 (lead approved): mouth 197, worst headroom 144, door and frame 1.0. Unit 03T7RT done in the
+  session: open_h 186, headroom 184, sill 0. Its stills: street, 45 degrees, porch out. Then the other units, each
+  looked at on every side for crowding (neighbours, lanes, steps, lamps, signs, mesh); streets and reach after.
+- Script: ~/.argonia/scratch/helstrom-walk3/unshrink.py <out> <scale> (ops; doors free-seated, then seatdoor or move).
+- Still to cure: sills (b) MHOUSE NT5H26 DN93N1 V4826H M6QV5S D2H9G6 SVGDVE PM306H; (c) JE5874 XSGMEE 8G52S8 11GR3E.
+- DRJJCS: the Raftwrights' Tower door; its row's why (Kuzuul-Se's) is stale, to correct.
+- Runners' Room: swap ledger or tally-cord dressing for parcels, letters, satchels when there (MN05).
 ## Decisions
-- The hall's fire is a pair off the axis, as a seat of power is seen from the door and the speaker's mat.
-- A sign is judged as a walker meets it: view first, place second, size last (Skyrim's own scale).
-- A sign post: upright by the building, arm out toward the street, the face seen along the street (owner, every place).
-- A view fault is cured by moving what exists, never a new building.
-- The place's true ground is the bundle with land.jsonl applied.
+- The 2 Dec shrink answered owner item 118.36 (doors two or three times the player's height), F056: no return to 1.3.
+- The load-order theory for F059 was measured wrong: foreign bases are copied into the places plugin.
 - End the time log pass before every landing: the landing's own build logs to it while a pass is open.
 - A look call with negative coordinates puts its options first and its positionals after `--`.
 
