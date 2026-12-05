@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261205T173624",
+ "place_id": "jal-veesa",
+ "name": "F025: two walk-edge rocks set out of the bunkhouse walk",
+ "at": "2026-12-05T17:36:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK152PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86752.0,
+     170769.0,
+     391.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.07891
+    ],
+    "scale": 0.35,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86813.0,
+     170736.0,
+     391.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.07891
+    ],
+    "scale": 0.35,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T17:36:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK153PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86915.0,
+     171068.0,
+     406.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79449
+    ],
+    "scale": 0.35,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86976.0,
+     171035.0,
+     406.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79449
+    ],
+    "scale": 0.35,
+    "seat": {
+     "mode": "above",
+     "dz": -10.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-05T17:36:24Z"
+  }
+ ]
+}
