@@ -42,6 +42,9 @@ for try in 1 2 3 4 5; do
 done
 [ -n "$landed" ] || die "push refused five times (main kept moving): land again"
 echo "land: $landed ($(( $(date +%s) - t0 )) s)"
+# every landing in one log (the audit's table of landings: when, what, how long, what ran again)
+mkdir -p "$HOME/.argonia/state" && "$PY" -c 'import json,sys,time; print(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sha": sys.argv[1], "branch": sys.argv[2], "s": int(sys.argv[3]), "landed": sys.argv[4]}))' \
+  "$(git -C "$wt" rev-parse --short HEAD)" "$branch" "$(( $(date +%s) - t0 ))" "$landed" >> "$HOME/.argonia/state/landings.jsonl" 2>/dev/null || true
 "$PY" "$here/pages.py" owe "$wt" >/dev/null 2>&1 || echo "land: recording the owed pages failed: python3 tooling/pages.py owe $wt" >&2
 "$here/level_main.sh" --tree "$main" --auto || true   # the studio tree fast-forwards (while a job runs from it: at its end)
 if [ "${LANE_KEEP:-0}" != 1 ]; then
