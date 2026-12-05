@@ -31,6 +31,7 @@ from pathlib import Path
 esm, esp = Path(sys.argv[1]), Path(sys.argv[2])
 b = json.loads((esp.parent / "build.json").read_text())
 from tools.places import refresh, worldparts
+REFUSE = ("faces",)   # every person's face and dress: a fault here is seen by every player
 bad = refresh.deploy_faults(esp.parent.parent)   # a check of exactly this plugin, nothing else (owed or not)
 for pid in sorted(b.get("places") or {}):
     bad += [f"{pid}: {w}" for w in worldparts.stale(pid, esm.resolve())]
@@ -39,6 +40,8 @@ for pid in sorted(b.get("places") or {}):
     if r.get("esp_sha256") == b.get("esp_sha256"):
         red = [f"{k} {v['n']}" for k, v in sorted(r["results"].items()) if not v["ok"]]
         print(f"{pid}: {len(r['results']) - len(red)}/{len(r['results'])} checks green" + (f" (red: {', '.join(red)})" if red else ""))
+        # the checks the deploy holds to, read from the place's own check (judged at its landing), never judged here
+        bad += [f"{pid}: its check {k} is red: python -m tools.places check {pid}" for k in REFUSE if k in r["results"] and not r["results"][k]["ok"]]
 if bad:
     print("\n".join(bad))
 sys.exit(1 if bad else 0)
@@ -68,9 +71,10 @@ dotnet "$bin/ArgoniaPlugin.dll" seq "$esp" "$seq" || { echo "no start-game quest
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
 # every person's face (tools/places/faces.py, docs/design/appearances.md section 5, decision 0014): the copies of an
-# unchanged source face made here, then checked before anything is sent, so a person with no face, two people of one
-# place with one look or one face, a look the race does not allow, or a record that is not its people row fails here
-# by name; the people whose own look needs a bake are baked after the lay below
+# unchanged source face made here, and the made files checked before anything is sent; the people's own findings (no
+# face, one face, look or set of clothes for two, a look the race does not allow, a record not its people row) are each
+# place's check `faces`, judged at its landing and read above; the people whose own look needs a bake are baked after
+# the lay below
 fc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-faces"
 "$hs_py" -m tools.places.faces build
 "$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }

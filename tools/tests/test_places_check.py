@@ -4,6 +4,7 @@ The fixture is made here (no game data): one exterior cell with flat ground at z
 interior door, one person with an owned bed and two stops, one navmesh per space, a cleared plant, a path."""
 import base64
 import copy
+from types import SimpleNamespace
 import sys
 from pathlib import Path
 
@@ -58,7 +59,7 @@ def ctx():
     rent = {"fk": k(6), "id": "t.rentbed", "kind": "furniture", "space": "house", "pos": [300.0, 500.0, 0.0], "rot": [0, 0, 0]}
     plan = {"refs": [hut, door, idoor, bed, work, rent], "cells": [{"x": 0, "y": 0, "cell": k(0x100, W)}],
             "clear": [{"fk": k(0x500, W), "base": k(0x10, W), "pos": [3000.0, 3000.0, 800.0], "cell": [0, 0]}],
-            "people": {"npcs": [{"fk": k(10), "id": "t.person"}], "actors": [{"fk": k(11)}], "markers": []}}
+            "people": {"npcs": [{"fk": k(10), "id": "t.person", "from": "Src.esp:000001"}], "actors": [{"fk": k(11)}], "markers": []}}
 
     def dref(r, **kw):
         d = {"fk": r["fk"], "base": k(0x20, "Skyrim.esm"), "base_type": "STAT", "base_edid": "SwampHut", "model": "meshes/x/hut.nif",
@@ -93,7 +94,8 @@ def ctx():
             "factions": [{"fk": k(30), "vendor": False}, {"fk": k(31), "vendor": True, "chest": k(40)}], "classes": []}
     navs = {k(0x600, W): nav(k(0x600, W), "exterior", (0, 0), 1000, 1000, 3500, 3500, 800, doors=[(0, k(2))]),
             k(50): nav(k(50), "house", None, -200, -200, 600, 600, 0, doors=[(0, k(3))])}
-    return {"plan": plan, "dump": dump, "facts": {"cells": [land_cell(0, 0)]}, "navs": navs,
+    return {"place_id": "t", "faces_resolver": SimpleNamespace(ident=lambda p: "held"), "faces_full_head": lambda key: False,
+            "plan": plan, "dump": dump, "facts": {"cells": [land_cell(0, 0)]}, "navs": navs,
             "gives": [{"give_kind_id": "trader-general", "detail": "trader"}, {"give_kind_id": "inn-room", "detail": "a room"}],
             "land_rows": [], "paths": [{"id": "t.path", "points": [[2000.0, 1600.0], [2600.0, 1200.0]], "width": 200}]}
 
@@ -328,7 +330,9 @@ def test_a_primitive_built_identical_or_dropped_with_its_reason_passes():
 def broken(name):
     c = copy.deepcopy(ctx())
     d, p = c["dump"], c["plan"]
-    if name == "plugin":
+    if name == "faces":
+        p["people"]["npcs"].append({"fk": k(12), "id": "t.other", "from": "Src.esp:000001"})   # not in the built plugin
+    elif name == "plugin":
         d["unresolved"].append(f"{k(1)} -> Gone.esp:000001 <IStaticGetter>")
     elif name == "seat":
         d["refs"][0]["pos"] = [2000.0, 2000.0, 900.0]

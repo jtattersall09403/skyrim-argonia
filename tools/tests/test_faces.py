@@ -114,3 +114,18 @@ def test_records_jobs_facegen_dry_run_lists_keys():
     assert lines[0].startswith("facegen: ")
     n = int(lines[0].split()[1])
     assert len(lines) - 1 == (n if n else 0) and all(re.fullmatch(r"ArgoniaNWPlaces\.esp:[0-9A-F]{6}", k) for k in lines[1:])
+
+
+def test_the_people_findings_are_the_places_own_check(monkeypatch):
+    """same_dress and the rest are judged by the place's check (at its landing), from its plan and the built dump."""
+    from tools.places import check as C, faces as F
+    assert C.CHECKS["faces"] is C.check_faces
+    seen = {}
+
+    def pf(pid, npcs, dump, resolver=None, full_head=None):
+        seen.update(pid=pid, n=len(npcs), dump=sorted(dump))
+        return [], [("same_dress", pid, "A (a), B (b)", "2 people wear one set of clothes")]
+    monkeypatch.setattr(F, "place_findings", pf)
+    ctx = {"place_id": "town", "plan": {"people": {"npcs": [{"fk": "1"}, {"fk": "2"}]}}, "dump": {"npcs": [{"fk": "1"}, {"fk": "2"}]}}
+    assert C.check_faces(ctx) == ["same_dress: A (a), B (b): 2 people wear one set of clothes"]
+    assert seen == {"pid": "town", "n": 2, "dump": ["1", "2"]}

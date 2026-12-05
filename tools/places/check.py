@@ -2277,11 +2277,25 @@ def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
     return bad
 
 
+def check_faces(ctx) -> list[str]:
+    """Every person's face and dress (tools/places/faces.py): a face the player's files hold, no two people of the
+    place with one face, one look or one set of clothes, no full-head headgear on more than half of them, the record
+    its people row."""
+    from tools.places import faces
+    npcs = (ctx["plan"].get("people") or {}).get("npcs") or []
+    if not npcs:
+        return []
+    dump = {n["fk"]: n for n in ctx["dump"].get("npcs") or []}
+    got = faces.place_findings(ctx["place_id"], npcs, dump, ctx.get("faces_resolver"), ctx.get("faces_full_head"))[1]
+    return [f"{c}: {who}: {why}" for c, _, who, why in got]
+
+
 CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, "doors": check_doors, "people": check_people,
           "population": check_population,
           "navmesh": check_navmesh, "streets": check_streets, "land": check_land, "clear": check_clear, "services": check_services,
           "nordic": check_nordic, "rulings": check_rulings, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
-          "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity}
+          "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity,
+          "faces": check_faces}
 
 
 ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets")   # the checks a drafter may accept a finding of, after looking

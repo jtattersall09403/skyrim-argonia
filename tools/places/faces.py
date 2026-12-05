@@ -26,7 +26,9 @@ Findings fail the deploy, each naming the place and the person:
 
   python -m tools.places.faces plan [place ...]    the dry run: every person, the face it gets, the findings
   python -m tools.places.faces build               make what is missing or stale, remove what is not needed
-  python -m tools.places.faces check               findings over the plan and the made files; exit 1 on any
+  python -m tools.places.faces check               the made files alone (missing or stale); exit 1 on any. The
+                                                   people's findings above are each place's own check (`faces` in
+                                                   tools/places/check.py), judged at the place's landing
 """
 from __future__ import annotations
 
@@ -252,24 +254,36 @@ def _full_head(dump: dict):
         return None
 
 
-def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
-    b = json.loads((out / "plugin" / "build.json").read_text())
-    pids = sorted(p for p in (b.get("places") or {}) if not only or p in only)
-    places, rows = [], {}
-    for pid in pids:
-        pl = json.loads((out / "shards" / pid / "plan.json").read_text())
-        places.append({"id": pid, "npcs": (pl.get("people") or {}).get("npcs", [])})
-        rows.update(_rows(pid))
-    dump = {n["fk"]: n for n in _dump(out)["npcs"]}
+def place_findings(pid: str, npcs: list[dict], dump_npcs: dict[str, dict], resolver=None, full_head=None) -> tuple[list[dict], list[tuple]]:
+    """One place's people and findings over its built plugin: the place's own check (tools/places/check.py `faces`),
+    run at its landing and in its draft check; `gather` gives every place's for the deploy's build of the files."""
+    rows = _rows(pid)
     if resolver is None:
         from tools.places.assets.resolve import Resolver
         resolver = Resolver(derived=None)   # the player's mods as laid, never our own outputs
-    people, findings = plan(places, dump, rows, lambda p: resolver.ident(_key(p)) is not None, _full_head(dump))
+    people, findings = plan([{"id": pid, "npcs": npcs}], dump_npcs, rows, lambda p: resolver.ident(_key(p)) is not None,
+                            full_head or _full_head(dump_npcs))
     from tools.places import looks
-    parts = looks.load_parts()
-    for pl in places:
-        lk = {n["id"]: n["look"] for n in pl["npcs"] if n.get("look") and n["id"] in rows}
-        findings += [(c, pl["id"], who, why) for c, who, why in looks.look_findings(parts, rows, lk) if c in ("outside_race", "near_face")]
+    lk = {n["id"]: n["look"] for n in npcs if n.get("look") and n["id"] in rows}
+    if lk:
+        findings += [(c, pid, who, why) for c, who, why in looks.look_findings(looks.load_parts(), rows, lk)
+                     if c in ("outside_race", "near_face")]
+    return people, findings
+
+
+def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
+    b = json.loads((out / "plugin" / "build.json").read_text())
+    pids = sorted(p for p in (b.get("places") or {}) if not only or p in only)
+    dump = {n["fk"]: n for n in _dump(out)["npcs"]}
+    if resolver is None:
+        from tools.places.assets.resolve import Resolver
+        resolver = Resolver(derived=None)
+    people, findings = [], []
+    for pid in pids:
+        pl = json.loads((out / "shards" / pid / "plan.json").read_text())
+        pp, ff = place_findings(pid, (pl.get("people") or {}).get("npcs", []), dump, resolver)
+        people += pp
+        findings += ff
     return people, findings, resolver
 
 
@@ -400,6 +414,10 @@ def main(argv: list[str]) -> int:
     before_bake = "--before-bake" in rest   # check: a missing bake is the deploy's own next step, not a finding yet
     rest = [a for a in rest if a != "--before-bake"]
     people, findings, res = gather(OUT, only=rest or None)
+    if cmd == "check":
+        # the people's own findings are each place's check (tools/places/check.py `faces`), judged at its landing and
+        # read by the deploy; this check judges only the files this tool made
+        findings = []
     if cmd == "plan":
         for e in people:
             print(f"{e['place']}\t{e['name']}\t{e['fk']}\t{e['kind']}\t{e['face']}")
