@@ -85,6 +85,20 @@
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },
+  "objective.marker:container": {
+   "hash": "d8f022de495a4290",
+   "station": "pg04",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "objective.marker:door": {
+   "hash": "4770617ac321c474",
+   "station": "pg06",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "objective.marker:marker": {
    "hash": "932b90e723644b3f",
    "station": "pg01",
@@ -344,6 +358,20 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "result.unlock_door:door@outside": {
+   "hash": "4770617ac321c474",
+   "station": "pg06",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "result.unlock_door:door@outside + trigger.use:door@outside": {
+   "hash": "4770617ac321c474",
+   "station": "pg06",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "start.game": {
    "hash": "b2480d3ea12cb788",
    "station": "pg11",
@@ -428,6 +456,13 @@
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },
+  "trigger.line:topic:person@inside > trigger.line:topic:person@outside": {
+   "hash": "d8f022de495a4290",
+   "station": "pg04",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "trigger.line:topic:person@inside > trigger.take:container@outside": {
    "hash": "10e224d6f9c8126d",
    "station": "pg05",
@@ -456,6 +491,13 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "trigger.line:topic:person@outside > trigger.line:topic:person@inside": {
+   "hash": "d8f022de495a4290",
+   "station": "pg04",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "trigger.line:topic:person@outside > trigger.line:topic:person@outside": {
    "hash": "932b90e723644b3f",
    "station": "pg01",
@@ -463,10 +505,24 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "trigger.line:topic:person@outside > trigger.take:container@outside": {
+   "hash": "d8f022de495a4290",
+   "station": "pg04",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "trigger.line:topic:person@outside > trigger.take:thing@outside": {
    "hash": "99f4966550d426a5",
    "station": "pg03",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.line:topic:person@outside > trigger.use:door@outside": {
+   "hash": "4770617ac321c474",
+   "station": "pg06",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },
@@ -498,10 +554,52 @@
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },
+  "trigger.take:container@outside": {
+   "hash": "d8f022de495a4290",
+   "station": "pg04",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.take:container@outside > trigger.line:topic:person@inside": {
+   "hash": "d8f022de495a4290",
+   "station": "pg04",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.take:container@outside > trigger.line:topic:person@outside": {
+   "hash": "d8f022de495a4290",
+   "station": "pg04",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.take:container@outside > trigger.take:container@outside": {
+   "hash": "d8f022de495a4290",
+   "station": "pg04",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.take:thing@inside": {
+   "hash": "4770617ac321c474",
+   "station": "pg06",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "trigger.take:thing@inside > trigger.use:container@inside": {
    "hash": "10e224d6f9c8126d",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.take:thing@inside > trigger.use:door@inside": {
+   "hash": "4770617ac321c474",
+   "station": "pg06",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },
@@ -554,6 +652,13 @@
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },
+  "trigger.use:activator@outside > trigger.use:door@outside": {
+   "hash": "4770617ac321c474",
+   "station": "pg06",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "trigger.use:container@inside": {
    "hash": "10e224d6f9c8126d",
    "station": "pg05",
@@ -565,6 +670,34 @@
    "hash": "10e224d6f9c8126d",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.use:container@outside": {
+   "hash": "d8f022de495a4290",
+   "station": "pg04",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.use:door@inside": {
+   "hash": "4770617ac321c474",
+   "station": "pg06",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.use:door@inside > trigger.take:thing@inside": {
+   "hash": "4770617ac321c474",
+   "station": "pg06",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.use:door@outside": {
+   "hash": "4770617ac321c474",
+   "station": "pg06",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
   },
