@@ -321,7 +321,7 @@ static class NewWorldMap
     //       (lodmodels.py), that model at LOD4: "<model>,Level0,None,None,None,FarLOD,Unchanged,0"
     // A row's rule mask: a landmark's own reference ("<plugin>;<form id>", the plan's "mask"), else its model.
     static string RuleMask(JsonElement b) => b.TryGetProperty("mask", out var m) && m.ValueKind == JsonValueKind.String
-        ? m.GetString()!.ToLowerInvariant() : b.GetProperty("model").GetString()!.Replace('/', '\\').ToLowerInvariant();
+        ? m.GetString()! : b.GetProperty("model").GetString()!.Replace('/', '\\').ToLowerInvariant();
     // Its LOD4, LOD8 and LOD16 models: the full model ("Full") or its derived LOD model ("Level0") at LOD4, and at LOD8
     // and LOD16 as the plan's lod8 and lod16 say (a landmark: all three, as Skyrim's own landmarks' LOD models are).
     static string RuleLevels(JsonElement b)

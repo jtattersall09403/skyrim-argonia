@@ -268,7 +268,7 @@ def place_refs(esp: Path, data: Path | None = None) -> list[dict]:
         if bases[base]["sig"] != "STAT" and not landmark:
             continue  # an activator gets LOD only as a landmark (a Hist that is a shrine)
         out.append({"base": base, **bases[base], "pos": list(struct.unpack_from("<3f", d)), "landmark": landmark,
-                    "mask": f"{esp.name.lower()};{r.formid & 0xFFFFFF:08X}"})
+                    "mask": f"{esp.name};{r.formid & 0xFFFFFF:08X}"})  # as DynDOLOD's docs write one: Dawnguard.esm;0000DD63
     return out
 
 
