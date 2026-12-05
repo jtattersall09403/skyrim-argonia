@@ -979,10 +979,7 @@ stages:
 - id: 50
   place: outpost-m13-m65
   journal: text.journal.mn01.50
-  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. He struck my name from
-    his roll this morning, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. He does
-    not know why she wants me, and he is sour about it. He says she will have work for me if I bring her some Sithis'
-    beard, a grey moss that hangs on the woven weir at Reed-Sill Weir, east up the road. Before I go, he offered me one thing from the gear dead cutters left behind: a Naga warhammer, a Naga sword, a bamboo bow with arrows and a flint knife, or a spell tome of Sparks. I should take my pick, or tell him I will manage without."
+  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning he struck my name from his roll, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. He does not know why she wants me, and he is sour about it. He told me she will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir, a short walk east up the road. He also offered me one piece of the gear that dead cutters left behind, and I should take my pick of a Naga warhammer, a Naga sword, a bamboo bow with arrows and a flint knife, or a spell tome of Sparks, or tell him I will manage without."
   learns:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh
@@ -1190,8 +1187,7 @@ stages:
 - id: 90
   place: outpost-m13-m65
   journal: text.journal.mn01.90
-  journalText: "I should gather Sithis' beard at Reed-Sill Weir first, east up the road
-    where it meets the creek, then take it to Vosh-Leera's house in Jal-Veesa, past the weir."
+  journalText: "I need to gather Sithis' beard at Reed-Sill Weir first, a short walk east up the road where it meets the creek. Then I must take it to Vosh-Leera's house in Jal-Veesa, a little further on past the weir."
   ending: complete
   endingId: e-freed
   directions: "Reed-Sill Weir is the first camp on the road east from the camp, where the road meets the creek,
@@ -1458,8 +1454,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says One-Handed back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says One-Handed back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [OneHanded, 5]
@@ -1481,8 +1476,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Two-Handed back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Two-Handed back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [TwoHanded, 5]
@@ -1504,8 +1498,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Archery back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Archery back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Archery, 5]
@@ -1527,8 +1520,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Block back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Block back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Block, 5]
@@ -1550,8 +1542,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Heavy Armor back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Heavy Armor back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [HeavyArmor, 5]
@@ -1573,8 +1564,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Light Armor back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Light Armor back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [LightArmor, 5]
@@ -1596,8 +1586,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Smithing back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Smithing back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Smithing, 5]
@@ -1619,8 +1608,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Destruction back, that its first spell, Flames, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Destruction back, that its first spell, Flames, is the player's to keep, and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Destruction, 5]
@@ -1643,8 +1631,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Alteration back, that its first spell, Oakflesh, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Alteration back, that its first spell, Oakflesh, is the player's to keep, and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Alteration, 5]
@@ -1667,8 +1654,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Illusion back, that its first spell, Clairvoyance, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Illusion back, that its first spell, Clairvoyance, is the player's to keep, and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Illusion, 5]
@@ -1691,8 +1677,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Conjuration back, that its first spell, Conjure Familiar, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Conjuration back, that its first spell, Conjure Familiar, is the player's to keep, and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Conjuration, 5]
@@ -1715,8 +1700,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Restoration back, that its first spell, Healing, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Restoration back, that its first spell, Healing, is the player's to keep, and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Restoration, 5]
@@ -1739,8 +1723,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Enchanting back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Enchanting back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Enchanting, 5]
@@ -1762,8 +1745,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Alchemy back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Alchemy back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Alchemy, 5]
@@ -1785,8 +1767,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Sneak back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Sneak back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Sneak, 5]
@@ -1808,8 +1789,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Lockpicking back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Lockpicking back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Lockpicking, 5]
@@ -1831,8 +1811,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Pickpocket back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Pickpocket back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Pickpocket, 5]
@@ -1854,8 +1833,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Speech back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
-    to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Speech back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Speechcraft, 5]
@@ -2020,7 +1998,7 @@ topics:
   - 40
   - 90
   essential: false
-  intent: 'Hara-Jeel. Tells: a reed-cutter of this gang, owing a year for a debt at Stormhold; he came up on the barge beside
+  intent: 'Hara-Jeel. Tells: a reed-cutter of this gang, owing three hundred days for a debt at Stormhold; he came up on the barge beside
     the player and does not know them either. The door opens when the gang-master wants it to. Checks: nothing. Does: nothing.'
   uses:
   - fact.mn01.locked

@@ -145,11 +145,10 @@ case "${1:-}" in
     else "$py" -m tools.questform compile --world --out out/questform-nw | grep -v "^  " || true; fi
     ls out/questform-nw/*.json >/dev/null 2>&1 || { echo "quests: no quest fits the form"; exit 1; }
     "$py" -m tools.questform check --set out/questform-nw | grep -v ": passes$" || true
-    # every quest's refusal in one pass before the seed writes anything (SEED_DRY: SeedForms.cs)
-    SEED_DRY=1 QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | grep -E "^questform"
-    [ "${PIPESTATUS[0]}" = 0 ] || { echo "quests: forms the builder refuses (above): fix each in its record"; exit 1; }
-    QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
-    [ "${PIPESTATUS[0]}" = 0 ] || { echo "quests: the seed failed (above)"; exit 1; }
+    # every quest's refusal named in one pass before anything is written, then the seed in the same load (SEED_DRY:
+    # SeedForms.cs)
+    SEED_DRY=1 QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
+    [ "${PIPESTATUS[0]}" = 0 ] || { echo "quests: the seed failed or refused forms (above): fix each in its record"; exit 1; }
     tool seq out/ArgoniaQuests.esp out/SEQ/ArgoniaQuests.seq
     tool questform-read out/ArgoniaQuests.esp out/questform-nw-read "${lo[@]}" | tail -1
     for f in out/questform-nw/*.json; do "$py" -m tools.questform diff "$f" "out/questform-nw-read/$(basename "$f")" || diffs=1; done

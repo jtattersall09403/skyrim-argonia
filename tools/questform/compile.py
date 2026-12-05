@@ -153,7 +153,8 @@ def _key(x) -> str:
 
 def written_lines(code: str) -> dict:
     """The written lines of a quest (`story/data/quest_lines/<code>.json`), each topic as {speaker, infos}: a topic
-    written as one info (`prompt`, `lines`) is one info of variant `main`; an info's `variant` is `main` (said when
+    written as one info (`prompt`, `lines`) is one info of variant `main`; a topic two people answer is written once
+    for each, keyed `<topic id>@<speaker id>`; an info's `variant` is `main` (said when
     the line's conditions hold) or `fail` (its fallback, said when its check fails)."""
     p = QUEST_LINES / f"{code.lower()}.json"
     if not p.exists():
@@ -844,7 +845,7 @@ class Compiler:
 
     def _text(self, written, t, fail: bool = False):
         """(words, prompt, written, answers) of a topic's line, or of its fallback (None when the record has none)."""
-        w = written.get(t["id"])
+        w = written.get(f"{t['id']}@{t['person']}") or written.get(t["id"])   # a topic two people answer: one key each
         if w and (w.get("speaker") == t["person"] or len(self.people.get(t["id"], ())) == 1):
             if not fail:
                 for i in w["infos"]:

@@ -122,7 +122,7 @@ def quest_speech(w, win: Windows, root: pathlib.Path = LINES) -> list[Speech]:
             if pid not in names:
                 names[pid] = (records.person(w, pid) or {}).get("name") or next(
                     (c.get("persona", {}).get("name") for c in q.get("cast", []) if c["id"] == pid), None) or pid
-            live = stages.get(topic, set())
+            live = stages.get(topic.split("@")[0], set())   # `<topic>@<speaker>`: a topic two people answer
             windows = win.at(code, lambda s, live=live: s in live)
             for info in body.get("infos", [body]):
                 out.append(Speech(f"quest_lines/{path.name}", f"{topic}#{info.get('variant', 'main')}", ident(names[pid]),

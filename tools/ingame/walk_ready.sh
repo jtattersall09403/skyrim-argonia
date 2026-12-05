@@ -37,6 +37,11 @@ else
   hand ng-new -Keys S -Settle 2
   hand ng-enter -Keys ENTER -Settle 2
   hand ng-yes -Keys ENTER -Settle 25
+  # with the quests plugin laid (every lay but the block proof's), a new game wakes in the opening quest's start, in
+  # first person, and its race menu waits on a line of the quest: the console's showracemenu stands in for that line
+  if [ -z "$proof" ]; then
+    hand ng-menu -Console showracemenu -Settle 4
+  fi
   hand ng-race -Keys 'W,W,W,W,W,W' -Settle 2
   hand ng-done -Keys R -Settle 2
   hand ng-ok -Keys ENTER -Settle 2

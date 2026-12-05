@@ -22,7 +22,7 @@ static class SeedForms
         mod.ModHeader.Author = "Elder Souls: Argonia";
         mod.ModHeader.Description = "Quest forms seeded over the new world by tools/ArgoniaPlugin seed-forms.";
         var ids = FormIds.Load(idsPath);
-        // SEED_DRY=1: every form's refusal in one pass, nothing written: a refused form is named and left out, and the
+        // SEED_DRY=1: every form's refusal in one pass, nothing written while any is refused: a refused form is named and left out, and the
         // rest are built again, until all that remain build (one refusal a quest a pass; the form check before the seed
         // names every load-order key that is in no plugin)
         if (Environment.GetEnvironmentVariable("SEED_DRY") == "1")
@@ -42,7 +42,7 @@ static class SeedForms
                 }
             }
             Console.WriteLine($"questform: dry seed, {refused} quest(s) refused, {forms.Count - refused} build");
-            return refused > 0 ? 1 : 0;
+            if (refused > 0) return 1;   // nothing written; with none refused the same load goes on to the seed
         }
         // QUEST_TALK=1: the plugin holds its quests' lines that stay open once a quest has ended (an ending's greetings)
         // in its own always-running ARG_Talk, as Argonia.esp's seed does (the new world's quests, plugin.sh quests)

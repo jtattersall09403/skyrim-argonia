@@ -48,7 +48,8 @@ if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaNWPlaces.esp'; sr
 if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaScenes.esp'; src = "$Root\ours\newworld\ArgoniaScenes.esp" } }
 # the new world's quests (plugin.sh quests): their people and doors are the places plugin's, and the opening quest
 # overrides Argonia.esp's MQ101, so after them all
-if ($World -eq 'NewWorld' -and (Test-Path "$Root\ours\newworld\ArgoniaQuests.esp")) { $OursPlugins += @{ name = 'ArgoniaQuests.esp'; src = "$Root\ours\newworld\ArgoniaQuests.esp" } }
+# the block proof's lay leaves it out: its stations start from the world's own start, with no story running
+if ($World -eq 'NewWorld' -and -not ($Proof -and $Hand) -and (Test-Path "$Root\ours\newworld\ArgoniaQuests.esp")) { $OursPlugins += @{ name = 'ArgoniaQuests.esp'; src = "$Root\ours\newworld\ArgoniaQuests.esp" } }
 # the proving ground's stations (plugin.sh pg-test), for an agent's block proof only (-Proof): last, over them all
 $Proof = $Proof -and $Hand -and $World -eq 'NewWorld'
 if ($Proof) { $OursPlugins += @{ name = 'ArgoniaProvingGround.esp'; src = "$Root\ours\proof\ArgoniaProvingGround.esp" } }

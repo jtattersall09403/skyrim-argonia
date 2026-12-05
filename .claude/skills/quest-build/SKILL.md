@@ -37,8 +37,12 @@ a shape no walk has proven is named with the station to walk, and once the prove
   quests [ids]` compiles each record of `newworld/story/quests/`, names every quest's refusal in one dry pass (fix
   them all, then run again), seeds `out/ArgoniaQuests.esp` over the new world's load order, reads it back, compares
   it with the forms to zero and runs the quest and placement checks and the proven set. A place's own ref (a cast
-  person, door or key) is named `<place>:<its formids key>`; an item is named by its form key in the new world's load
-  order. The quest that opens the game names its start ref as `opening`.
+  person, door, key, or a thing the place already holds, such as a Hist in a state) is named `<place>:<its formids
+  key>` and never placed again. An item or a creature is named by its form key in the new world's load order, found
+  in the base index (`tools/questform/baseindex.py`): a mod's weapon or creature is the copy `ArgoniaNewWorld.esm`
+  carries (an asset-only mod's own plugin is never in the load order), a creature the ecology's base for that kind and
+  level. A key is written `ID:Plugin` or `Plugin:ID`; the compiler reads both. The quest that opens the game names its
+  start ref as `opening`. A cast person stands where the built places plugin holds them, indoors or out.
 - **The places' scenes are built apart**: `bash tools/ArgoniaPlugin/plugin.sh scenes` seeds every place's town and
   arrival scenes into `out/ArgoniaScenes.esp` over the new world's load order (their speakers are
   `ArgoniaNWPlaces.esp`'s people, which loads after `Argonia.esp`), reads them back, compares them with their forms to
