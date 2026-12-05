@@ -169,6 +169,13 @@ TALLY = "tools/questform/provingground/tally.json"
 TALLY_SOURCES = ("newworld/story/quests/main/", "tools/questform/provingground/planned.json", "tools/questform/provingground/tally.py")
 
 
+def tables_made(stdout: str) -> list[str]:
+    """The committed table files the refresh changed: the last line it prints (the tools it runs print their own
+    progress lines above it, which are not files)."""
+    body = stdout[:-1] if stdout.endswith("\n") else stdout    # the list's own line ends the output
+    return body.split("\n")[-1].split()
+
+
 def tables_sources_changed(paths: list[str]) -> bool:
     import fnmatch
     sys.path.insert(0, str(REPO))
@@ -285,7 +292,7 @@ def main(argv=None) -> int:
         r = subprocess.run([_py(), "-c", "import sys; from pathlib import Path; from tools.newworld import refresh as R; "
                             "print(*R.refresh_tables(Path('.').resolve(), False, sys.argv[1:])[1])", *src],
                            cwd=REPO, capture_output=True, text=True)
-        made = r.stdout.split()
+        made = tables_made(r.stdout)
         print(f"land gate: world tables {'RED' if r.returncode or made else 'ok'} ({time.time() - t:.0f}s)", flush=True)
         if r.returncode:
             print(r.stderr[-1500:])

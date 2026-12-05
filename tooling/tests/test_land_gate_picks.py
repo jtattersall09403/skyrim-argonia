@@ -14,3 +14,12 @@ def test_the_draft_checks_check_py_picks_its_own_tests_not_every_check_test():
 
 def test_a_module_with_its_own_test_file_keeps_it():
     assert "tools/tests/test_places_check.py" in g.tests_for(["tools/places/check.py"])
+
+
+def test_the_tables_refresh_progress_lines_are_not_files():
+    """The refresh's own progress lines (a stockdb load alone) are not remade files: only its last line lists them."""
+    out = "tables: only people or stock sources changed (1): stockdb load alone\n\n"
+    assert g.tables_made(out) == []
+    assert g.tables_made("tables: only people or stock sources changed (1): stockdb load alone\n"
+                         "newworld/db/stock.csv newworld/db/wealth.json\n") == ["newworld/db/stock.csv", "newworld/db/wealth.json"]
+    assert g.tables_made("") == []
