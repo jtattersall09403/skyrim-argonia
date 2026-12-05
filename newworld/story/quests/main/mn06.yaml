@@ -136,7 +136,7 @@ playerStart:
 - the Eye of Argonia
 - the Root
 - Voh-Vastei
-- Nesh-Deeka in the Runner Room of Helstrom's Xanmeer
+- Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
 - the rootworm
 cast:
 - id: npc.mn.nesh-deeka
@@ -235,17 +235,17 @@ placements:
   name: Nesh-Deeka
   anchor:
     place: helstrom
-    room: Runner Room
+    room: Runners' Room
     rule: navmesh
-    need: Nesh-Deeka at the table of the Runner Room in the Xanmeer, its door named "Runner Room"
+    need: Nesh-Deeka at the table of the Runners' Room in the Xanmeer, its door named "Runners' Room"
   enabled: true
 - ref: door.mn.tally-room
   kind: door
   anchor:
     place: helstrom
     rule: surface
-    need: the east door behind the throne in Helstrom's Xanmeer, named "Runner Room"
-  placeName: Runner Room
+    need: the east door behind the throne in Helstrom's Xanmeer, named "Runners' Room"
+  placeName: Runners' Room
 - ref: npc.mn.ovinius-calo
   kind: person
   base:
@@ -612,7 +612,7 @@ stages:
     going: 'I have the setting. The Collector, a rival relic-hunter, got there first but left it; a ship''s name is scratched
       inside it. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root,
       where all the trees'' roots meet under the sea, before the Unbound do.'
-    next: Take the setting to Nesh-Deeka in the Runner Room of Helstrom's Xanmeer.
+    next: Take the setting to Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer.
     ways: The rootworm from Gideon's Hist garden back to Helstrom.
     carriers:
     - know: the Collector and the ship's name

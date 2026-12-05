@@ -53,14 +53,14 @@ recordStatus: design
 foundation: 'Written 2026-11-17 from main-plot.md quest 16''s leads-on, quest 17 and §7. The quest runs hidden from the
   start of the game and counts the stone quests as each ends (hidden stages 0 to 7, moved by their stage 90); when the
   third ends, stage 8 is shown, sending the player to Never-Writes-Twice. Stage 10 follows the report: at Never-Writes-Twice,
-  who stands at the back of the Runner Room in Helstrom''s Xanmeer, the player is made a Ka-Deelith (pike or claws, and the rest
+  who stands at the back of the Runners'' Room in Helstrom''s Xanmeer, the player is made a Ka-Deelith (pike or claws, and the rest
   of the Stormhold set) and given the last order. Then the dive; the Unbound rearguard in the east halls; Cuts-the-Old-Knot
   before the gate speaks first (this quest''s one speaks-first) and tells the truth, calling back to MN05 to MN13; the player
   fights her or believes her. Believing sets flag.mn.cuts-believed, which MN19 reads at the Eye.'
 recordSources:
   place: 'python -m tools.newworld.place_card sunken-ruin-23-m112 --mined (Teeth of Sithis: East Xanmeer as the east halls,
     Halls as the gallery and the gate, West Xanmeer as the guardian''s hall and the Root''s chamber); Helstrom ruling of
-    the lead (2026-11-17): Never-Writes-Twice at the back of the Runner Room in the Xanmeer (owner, 2026-12-05)'
+    the lead (2026-11-17): Never-Writes-Twice at the back of the Runners'' Room in the Xanmeer (owner, 2026-12-05)'
   lore:
   - story/lore/extrapolation/argonia-4e201-state.md §1, §2.5, §11.2 (the Xeech-Leel; the Toh-Reel-Ka; the dreamers of Fort
     Chalkmoth)
@@ -111,7 +111,7 @@ truth:
   when: the day the player reports
   who:
   - npc.mn.never-writes-twice
-  where: the Runner Room of the Xanmeer, Helstrom
+  where: the Runners' Room of the Xanmeer, Helstrom
   what: The dreamers have seen no Unbound near Teku-Sul, so she believes the player is ahead and sends them now.
 facts:
 - id: fact.mn17.ahead
@@ -217,7 +217,7 @@ placements:
   anchor:
     place: helstrom
     rule: navmesh
-    need: at the back of the Runner Room in the Xanmeer, behind Nesh-Deeka's table; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka's house at night; the marker is on her, and no stage needs her at night
+    need: at the back of the Runners' Room in the Xanmeer, behind Nesh-Deeka's table; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka's house at night; the marker is on her, and no stage needs her at night
   enabled: true
   name: Never-Writes-Twice
 - ref: npc.mn.cuts-the-old-knot
@@ -437,11 +437,11 @@ stages:
 - id: 8
   place: helstrom
   journal: text.journal.mn17.8
-  journalText: "I carry all three seal-stones of the Kings' Gate. Never-Writes-Twice ordered them brought to her, at the back of the Runner Room in Helstrom's Xanmeer."
+  journalText: "I carry all three seal-stones of the Kings' Gate. Never-Writes-Twice ordered them brought to her, at the back of the Runners' Room in Helstrom's Xanmeer."
   objectives:
   - id: bring
     text: text.objective.mn17.bring
-    objectiveText: Bring the three seal-stones to Never-Writes-Twice in the Runner Room of the Xanmeer, Helstrom.
+    objectiveText: Bring the three seal-stones to Never-Writes-Twice in the Runners' Room of the Xanmeer, Helstrom.
     target: npc.mn.never-writes-twice
     completeWhen:
       questStage:
@@ -460,10 +460,10 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   directions: Boats go up to Helstrom from Blackrose by Korydon, and from Noota Nara by Inoja, Archon, Uluo and Truowa;
-    the rootworm runs from Jal-Veesa's Hist pool to Helstrom's city tree. Never-Writes-Twice stands in the Runner Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street.
+    the rootworm runs from Jal-Veesa's Hist pool to Helstrom's city tree. Never-Writes-Twice stands in the Runners' Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street.
   information:
     going: I hold all three seal-stones of the Kings' Gate, and the order wants them.
-    next: bring them to Never-Writes-Twice in the Runner Room of the Xanmeer, Helstrom
+    next: bring them to Never-Writes-Twice in the Runners' Room of the Xanmeer, Helstrom
     ways: none; the report is the step
     carriers:
     - know: bring the stones to Never-Writes-Twice
@@ -475,7 +475,7 @@ stages:
 - id: 10
   place: helstrom
   journal: text.journal.mn17.10
-  journalText: "I brought all three seal-stones of the Kings' Gate to Never-Writes-Twice, at the back of the Runner Room in Helstrom's Xanmeer. She will make me a Ka-Deelith of the order, and she asked me to choose its best weapon, a pike
+  journalText: "I brought all three seal-stones of the Kings' Gate to Never-Writes-Twice, at the back of the Runners' Room in Helstrom's Xanmeer. She will make me a Ka-Deelith of the order, and she asked me to choose its best weapon, a pike
     or claws."
   objectives:
   - id: report
@@ -509,7 +509,7 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   directions: Boats go up to Helstrom from Blackrose by Korydon, and from Noota Nara by Inoja, Archon, Uluo and Truowa; the rootworm runs from Jal-Veesa's Hist pool to
-    Helstrom's city tree. Never-Writes-Twice stands in the Runner Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street.
+    Helstrom's city tree. Never-Writes-Twice stands in the Runners' Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street.
   information:
     going: The Eye of Argonia, the old kings' jewel, sits at the Root under Teku-Sul, where the roots of every Hist meet;
       used there it heals every sick tree. The Kings' Gate shuts it in and opens only with three seal-stones. I have all
@@ -955,7 +955,7 @@ topics:
     - hasItem:
       - thing.mn.seal-stone-deep
       - 1
-  intent: 'Never-Writes-Twice, at the back of the Runner Room. Tells: she looks at each stone and does not take them;
+  intent: 'Never-Writes-Twice, at the back of the Runners'' Room. Tells: she looks at each stone and does not take them;
     the player has done what the order''s best could not and is now a Ka-Deelith, a War-Teacher, the fourth rank, with the
     right to teach the order''s fighters; she gives the gauntlets and boots that finish the order''s heavier armour. Her
     watchers have not seen the Unbound anywhere near Teku-Sul, so the player is ahead of them and must go now. The order:

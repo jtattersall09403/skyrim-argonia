@@ -728,7 +728,7 @@
     "role": "head"
    },
    "role": "resident",
-   "trade": "handler of the Toh-Reel-Ka, known in the city as the keeper of the city's runners, in the Runner Room of the Xanmeer",
+   "trade": "handler of the Toh-Reel-Ka, known in the city as the keeper of the city's runners, in the Runners' Room of the Xanmeer",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -736,7 +736,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She keeps the city's runners in the Runner Room of the Xanmeer: they carry the elders' word and small loads to the towns and bring word back, and she goes home at night to a quiet house by the city landing. Some of her visitors come by word of mouth, and few in the city could say why they come.",
+     "text": "She keeps the city's runners in the Runners' Room of the Xanmeer: they carry the elders' word and small loads to the towns and bring word back, and she goes home at night to a quiet house by the city landing. Some of her visitors come by word of mouth, and few in the city could say why they come.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/economy",

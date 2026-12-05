@@ -59,7 +59,7 @@ startWhen:
 start: 10
 recordStatus: design
 foundation: 'Built from main-plot.md §5 quest 5 and the rank table. The player rides the rootworm from Jal-Veesa''s pool
-  (the travel network''s fare line, 25 gold) to Helstrom''s city tree, where Cheeval-Xu works the rootworm, and finds Nesh-Deeka in the Runner Room, behind the east door at the back of the Xanmeer''s throne hall, where she keeps the city''s runners under her cover; the main quest unlocks its door at stage 10. Nesh-Deeka hears the report and tells the
+  (the travel network''s fare line, 25 gold) to Helstrom''s city tree, where Cheeval-Xu works the rootworm, and finds Nesh-Deeka in the Runners'' Room, behind the east door at the back of the Xanmeer''s throne hall, where she keeps the city''s runners under her cover; the main quest unlocks its door at stage 10. Nesh-Deeka hears the report and tells the
   player what the Eye of Argonia is and where it lies; the player says what the draught must be for and she agrees. To prove
   the player she sends them for a jar of stolen sap kept by Keel-Raa, an Unbound go-between who lodges at the Boatmen''s
   Lodge (Helstrom''s inn, a ship''s hold interior kept by Sleeps-Last) with two hired men beside him, none hostile, in a
@@ -105,7 +105,7 @@ truth:
   when: unknown
   who:
   - npc.mn.nesh-deeka
-  where: the Runner Room of the Xanmeer
+  where: the Runners' Room of the Xanmeer
   what: Nesh-Deeka knows Keel-Raa is in the city and what he carries. (She learns such things from the order's dreamers;
     she says only "we listen".)
 - id: t3
@@ -193,8 +193,8 @@ cast:
 things:
 - id: door.mn.tally-room
   kind: door
-  name: Runner Room
-  source: the Runner Room's door in Helstrom's Xanmeer (HelstromXanmeer, King of the Murkmire.esp:84072C), named "Runner Room", an Adept lock with its key on Raxeela-Hut
+  name: Runners' Room
+  source: the Runners' Room's door in Helstrom's Xanmeer (HelstromXanmeer, King of the Murkmire.esp:84072C), named "Runners' Room", an Adept lock with its key on Raxeela-Hut
   states:
     before-10: locked (Adept)
     after-10: unlocked by the main quest
@@ -218,16 +218,16 @@ things:
   where: on the crates at the far end of the Boatmen's Lodge, behind Keel-Raa and his men
 - id: item.mn05.tally-room-key
   kind: item
-  name: Runner Room Key
-  source: 'the Runner Room''s key as the Helstrom place makes it (Raxeela-Hut carries the other); given at stage 90 so the door can never shut the player out'
+  name: Runners' Room Key
+  source: 'the Runners'' Room''s key as the Helstrom place makes it (Raxeela-Hut carries the other); given at stage 90 so the door can never shut the player out'
 - id: thing.mn05.tally-chest
   kind: container
-  name: Runner Room Chest
-  source: 'existing: the empty chest of the Xanmeer''s Runner Room that the Helstrom place sets aside for the player (helstrom.XANTALLYCHESTA), owned by Nesh-Deeka; given at stage 90'
+  name: Runners' Chest
+  source: 'existing: the empty chest of the Xanmeer''s Runners'' Room that the Helstrom place sets aside for the player (helstrom.XANTALLYCHESTA), owned by Nesh-Deeka; given at stage 90'
   states:
     before-90: Nesh-Deeka's
     after-90: the player's
-  where: in the Runner Room of the Xanmeer, against the wall by the table
+  where: in the Runners' Room of the Xanmeer, against the wall by the table
 - id: thing.mn05.spare-mat
   kind: thing
   name: sleeping mat
@@ -250,24 +250,24 @@ placements:
   anchor:
     place: helstrom
     rule: navmesh
-    need: in the Runner Room of the Xanmeer (HelstromXanmeer), standing at its table, 9 to 18 by her place routine, at her house (01ArgonianHouseinside.8) at night; the marker is on her, so the quest does not rest on the hours
-    room: Runner Room
+    need: in the Runners' Room of the Xanmeer (HelstromXanmeer), standing at its table, 9 to 18 by her place routine, at her house (01ArgonianHouseinside.8) at night; the marker is on her, so the quest does not rest on the hours
+    room: Runners' Room
   enabled: true
 - ref: door.mn.tally-room
   kind: door
-  formKey: King of the Murkmire.esp:84072C, the Runner Room's door in Helstrom's HelstromXanmeer, at its quests.jsonl row
+  formKey: King of the Murkmire.esp:84072C, the Runners' Room's door in Helstrom's HelstromXanmeer, at its quests.jsonl row
   anchor:
     place: helstrom
-    need: the east door behind the throne in the Xanmeer (HelstromXanmeer), named "Runner Room", Adept lock, key on Raxeela-Hut; the room behind it has a table with two seats, shelves and chests (from MN10 Never-Writes-Twice stands at the back of the same room); nothing in it marks the order
+    need: the east door behind the throne in the Xanmeer (HelstromXanmeer), named "Runners' Room", Adept lock, key on Raxeela-Hut; the room behind it has a table with two seats, shelves and chests (from MN10 Never-Writes-Twice stands at the back of the same room); nothing in it marks the order
   enabled: true
-  placeName: Runner Room
+  placeName: Runners' Room
 - ref: thing.mn05.tally-chest
   kind: container
   formKey: helstrom.XANTALLYCHESTA, the Helstrom place's placed chest (newworld/places/helstrom/formids.json, ArgoniaNWPlaces.esp)
   owner: npc.mn.nesh-deeka
   anchor:
     place: helstrom
-    need: the empty, non-respawning chest of the Runner Room that the place keeps for the player (promise p197)
+    need: the empty, non-respawning chest of the Runners' Room that the place keeps for the player (promise p197)
   enabled: true
 - ref: thing.mn05.spare-mat
   kind: thing
@@ -427,13 +427,13 @@ stages:
     - door.mn.tally-room
     - unlocked
   journal: text.journal.mn05.10
-  journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. She keeps the city's runners in the Runner Room of the Xanmeer, the great stone hall at the far end of Helstrom's main street.
+  journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. She keeps the city's runners in the Runners' Room of the Xanmeer, the great stone hall at the far end of Helstrom's main street.
     Weeltul can send me there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold. The worm comes up in the
     root pool under Helstrom's city tree, and the root-tender there can point the way to the Xanmeer."
   objectives:
   - id: nesh
     text: text.objective.mn05.nesh
-    objectiveText: Speak to Nesh-Deeka in the Runner Room of the Xanmeer, Helstrom.
+    objectiveText: Speak to Nesh-Deeka in the Runners' Room of the Xanmeer, Helstrom.
     target: npc.mn.nesh-deeka
     completeWhen:
       questStage:
@@ -451,10 +451,10 @@ stages:
     when:
       not:
         npcAlive: npc.mn.nesh-deeka
-  directions: The rootworm comes up at the root landing under Helstrom's city tree. Nesh-Deeka works in the Runner Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street. The way in is through the Lamp Walk and across the hall.
+  directions: The rootworm comes up at the root landing under Helstrom's city tree. Nesh-Deeka works in the Runners' Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street. The way in is through the Lamp Walk and across the hall.
   information:
     going: I carry the Unbound's names, their draught for "the Eye" and the seal to the order's handler.
-    next: Ride the rootworm to Helstrom and speak to Nesh-Deeka in the Runner Room.
+    next: Ride the rootworm to Helstrom and speak to Nesh-Deeka in the Runners' Room.
     ways: One way; the fare is twenty-five gold, and I have more than that.
     carriers:
     - know: where to go and how
@@ -591,7 +591,7 @@ stages:
         npcAlive: npc.mn.nesh-deeka
   information:
     going: I bought the jar; the pack it is in is mine now.
-    next: Take the jar from Keel-Raa's Pack, then bring it to Nesh-Deeka in the Runner Room.
+    next: Take the jar from Keel-Raa's Pack, then bring it to Nesh-Deeka in the Runners' Room.
     ways: One way.
     carriers:
     - know: the pack is mine and the jar is in it
@@ -604,7 +604,7 @@ stages:
 - id: 30
   place: helstrom
   journal: text.journal.mn05.30
-  journalText: "I have Keel-Raa's jar of sap. Nesh-Deeka is waiting for it in the Runner Room."
+  journalText: "I have Keel-Raa's jar of sap. Nesh-Deeka is waiting for it in the Runners' Room."
   objectives:
   - id: bring
     text: text.objective.mn05.bring
@@ -632,7 +632,7 @@ stages:
         npcAlive: npc.mn.nesh-deeka
   information:
     going: I have the jar.
-    next: Bring it to Nesh-Deeka in the Runner Room.
+    next: Bring it to Nesh-Deeka in the Runners' Room.
     ways: One way.
     carriers:
     - know: bring it to her
@@ -645,7 +645,7 @@ stages:
   place: helstrom
   journal: text.journal.mn05.90
   journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka, with the order's
-    armour, two hundred gold and a key to the Runner Room. A chest in that room is mine now, and the spare mat in her house is mine to sleep on; the order's traders will deal with me now. The order means to find the Root before the
+    armour, two hundred gold and a key to the Runners' Room. A chest in that room is mine now, and the spare mat in her house is mine to sleep on; the order's traders will deal with me now. The order means to find the Root before the
     Unbound, and she wants me to use the Eye where it sits to heal the trees. Her one lead: an \"Eye of Argonia\" is
     for sale in Gideon's market. Cheeval-Xu, the root-tender at the pool under Helstrom's city tree, can send me there
     by the rootworm."
@@ -765,7 +765,7 @@ topics:
   - 10
   essential: false
   intent: "Cheeval-Xu, the root-tender at the root pool under the city tree, where the rootworm comes up. Tells: he
-    takes the rootworm's fares here and shows riders where to go down to it. Nesh-Deeka keeps the city's runners in the Xanmeer, the great stone hall at the far end of the main street: through the Lamp Walk, across the hall, and the east door behind the empty throne, named Runner Room. Checks: nothing. Does:
+    takes the rootworm's fares here and shows riders where to go down to it. Nesh-Deeka keeps the city's runners in the Xanmeer, the great stone hall at the far end of the main street: through the Lamp Walk, across the hall, and the east door behind the empty throne, named Runners' Room. Checks: nothing. Does:
     nothing."
   new: true
 - id: topic.mn05-nesh-who

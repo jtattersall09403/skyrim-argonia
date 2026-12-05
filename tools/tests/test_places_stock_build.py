@@ -331,20 +331,20 @@ def test_the_records_reader_reads_door_records():
 
 
 def test_a_named_inner_door_is_a_copy_of_its_base_under_the_name():
-    out, door, _people, problems = _door(name="Runner Room")
+    out, door, _people, problems = _door(name="Runners' Room")
     assert not problems, problems
     d = out["doors"][0]
-    assert d["name"] == "Runner Room" and d["from"] == DOOR and door["base"] == d["fk"]
-    _out, _d, _people, problems = _door(name="Runner Room", door={"to_space": "elsewhere"})
+    assert d["name"] == "Runners' Room" and d["from"] == DOOR and door["base"] == d["fk"]
+    _out, _d, _people, problems = _door(name="Runners' Room", door={"to_space": "elsewhere"})
     assert problems and "inner door" in problems[0]
 
 
 def test_a_door_locked_by_hand_gets_one_key_a_copy_with_each_keeper():
-    out, door, people, problems = _door(name="Runner Room", lock={"level": "Adept"},
-                                        key={"name": "Runner Room Key", "people": ["t.head", "t.guard"]})
+    out, door, people, problems = _door(name="Runners' Room", lock={"level": "Adept"},
+                                        key={"name": "Runners' Room Key", "people": ["t.head", "t.guard"]})
     assert not problems, problems
     k = out["keys"][-1]
-    assert k["name"] == "Runner Room Key" and k["opens"] == door["fk"] and door["lock"] == {"level": 50, "key": k["fk"]}
+    assert k["name"] == "Runners' Room Key" and k["opens"] == door["fk"] and door["lock"] == {"level": 50, "key": k["fk"]}
     assert all({"item": k["fk"], "count": 1} in n["inventory"] for n in people["npcs"])
     _out, _d, _people, problems = _door(lock={"level": "Adept"}, key={"name": "K", "person": "t.nobody"})
     assert problems and "key holders" in problems[0]

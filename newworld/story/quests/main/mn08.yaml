@@ -135,8 +135,8 @@ placements:
   anchor:
     place: helstrom
     rule: surface
-    need: the east door behind the throne in Helstrom's Xanmeer, named "Runner Room"
-  placeName: Runner Room
+    need: the east door behind the throne in Helstrom's Xanmeer, named "Runners' Room"
+  placeName: Runners' Room
 - ref: door.mn08.greathouse
   kind: door
   anchor:
@@ -215,9 +215,9 @@ placements:
   name: Nesh-Deeka
   anchor:
     place: helstrom
-    room: Runner Room
+    room: Runners' Room
     rule: navmesh
-    need: Nesh-Deeka in the Runner Room of the Xanmeer
+    need: Nesh-Deeka in the Runners' Room of the Xanmeer
 conclusions:
 - id: c1
   statement: The keystone opens the knight-captain's tomb at Eurydike.
