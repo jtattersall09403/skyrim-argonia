@@ -2015,11 +2015,15 @@ def _raw_ops(pos) -> list[dict]:
     (people's spots, paths, quest spots, rows of any kind), each in the space it names, else the scene's; `edits.apply`
     checks them at commit."""
     import json
+
+    from tools.places.edits import OPS
     got = json.loads(Path(pos[0]).read_text())
     ops = got if isinstance(got, list) else [got]
     for op in ops:
         if "op" not in op:
             raise ValueError(f"an op needs its kind: {op}")
+        if op["op"] not in OPS:   # refused here, before the stroke enters the session and stops every later view
+            raise ValueError(f"unknown op {op['op']!r}: one of {', '.join(sorted(OPS))}")
         op.setdefault("call", "fault")
     return ops
 
