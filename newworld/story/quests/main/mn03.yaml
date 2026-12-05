@@ -723,7 +723,7 @@ stages:
     the marsh east of Teel-Fen Weir, where the note sends the jars."
   onEnter:
   - giveItem:
-    - item.potion-cure-poison
+    - '065A64:Skyrim.esm'
     - 3
   - learnPower:
     - 90001E:Argonia.esp
