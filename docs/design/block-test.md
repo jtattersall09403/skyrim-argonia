@@ -168,6 +168,9 @@ those records attach.
 1. An agent hand-drives the proving ground on a new game, or only the stations a change touched, and reads each
    station's log and screen for its result. Each station shows PASS or FAIL on screen, and its log reaches the pool.
    The proving ground is a temporary place: its looks are not walked or fixed, only the blocks and connections.
+   Every step is what a player does, or its stand-in: E at arm's length, `additem` for a take, `kill` for a death,
+   the hour set, a move into the trigger box. A person who walks about while the player speaks to him is opened by
+   `<his ref>.activate player`, which starts his dialogue as E does. `setstage` only where no stand-in exists.
 2. An agent reads the logs from the pool and records the passes (`proven --record`).
 3. For each FAIL the agent changes the block at its source (the builder, a generic script or the form's rules)
    and rebuilds only the plugins: `plugin.sh pg-test` for the stations, and the quest plugin if quests use the

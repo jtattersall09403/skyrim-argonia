@@ -149,5 +149,5 @@ The rest rests on the read-back, the comparison and the paper runs.
 ## 8. Deploy
 
 `tooling/job_guard.sh run deploy -- make deploy`, then `tooling/job_guard.sh wait deploy`. It sends the plugin, its
-ini, the start-quest list and the compiled scripts to the play machine, and refuses while a stream is live: wait for
+ini, its SEQ file (the start-game quests, which a new game starts only when a SEQ names them) and the compiled scripts to the play machine, and refuses while a stream is live: wait for
 the stream to end and deploy then. Stop the machines when done (`tooling/agent_stop.sh`).
