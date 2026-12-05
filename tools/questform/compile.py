@@ -20,7 +20,10 @@ QUEST_LINES = db.REPO / "story/data/quest_lines"
 NW_PLACES = db.REPO / "newworld/places"
 NW_WORLD = "000800:ArgoniaNewWorld.esm"     # the new world's worldspace: an exterior spot's `at.cell`
 NW_PLACES_PLUGIN = "ArgoniaNWPlaces.esp"
-PLACES_ESP = Path(os.environ.get("ARGONIA_MAIN", "/home/ubuntu/skyrim-argonia")) / "out/places/plugin" / "ArgoniaNWPlaces.esp"    # a place's interior cells, by the place's formids.json "space:<id>"
+# the places plugin a quest is built over: a deploy's own copy (ARGONIA_PLACES_DIR, as plugin.sh builds over it), so the
+# designed spots and the built ones are read from the same plugin; otherwise the main tree's
+PLACES_ESP = (Path(os.environ["ARGONIA_PLACES_DIR"]) if os.environ.get("ARGONIA_PLACES_DIR")
+              else Path(os.environ.get("ARGONIA_MAIN", "/home/ubuntu/skyrim-argonia")) / "out/places/plugin") / "ArgoniaNWPlaces.esp"    # a place's interior cells, by the place's formids.json "space:<id>"
 
 HINT_PLACE = "a stage moves when the player talks, takes, uses or kills; where the player stands moves nothing"
 HINT_CLOCK = "the clock moves and gates nothing: drop the wait, or let a line or a happening move the stage"
