@@ -48,7 +48,9 @@ The operation numbers are QuestForm.cs's (tools/ArgoniaPlugin); a number not lis
 ; 48 OpenRecipe                 What: the recipe (a ConstructibleObject of ours); nothing to do here: its condition (this quest's stage done) opens it
 ; 49 LearnIngredient            What: the ingredient; the player learns every effect of it
 ; 50 Kill                       What: the person; killed if alive (their death triggers fire as for any death)
-; 51 Fade                       Num: 1 the screen fades to black and holds (the rows after it run behind the black), 0 it fades back in
+; 51 Fade                       Num: 1 the screen fades to black and holds (the rows after it run behind the black), 0 it fades back in;
+;                               Skyrim's own hold (FadeToBlackImod, then FadeToBlackHoldImod, back by FadeToBlackBackImod), and
+;                               a black still held when the rows end, or when the quest stops, always fades back in
 ; 52 CharacterMenu              the character menu (looks and name), as a new game's; returns once it closes
 ; 53 ShowChoice                 What: the message box with its buttons; waits for the press and keeps the pressed button's number
 ; 54 IfChoice                   Num: a button's number; guards the next row: it runs only if that button was pressed
@@ -75,6 +77,7 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 	Actor a
 	Int r
 	Int choice = -1
+	Bool black = False
 	Int i = from
 	While i < to
 		Int o = op[i]
@@ -111,6 +114,10 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 		ElseIf o == 5
 			q.SetActive()
 		ElseIf o == 6
+			If black
+				FadeBack()
+				black = False
+			EndIf
 			q.Stop()
 		ElseIf o == 7
 			(w as AchievementsScript).IncSideQuests()
@@ -207,11 +214,12 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 				a.Kill()
 			EndIf
 		ElseIf o == 51
-			If n == 1
-				Game.FadeOutGame(True, True, 0.0, 1.0)
-				Utility.Wait(1.0)
-			Else
-				Game.FadeOutGame(False, True, 0.0, 1.0)
+			If n == 1 && !black
+				FadeHold()
+				black = True
+			ElseIf n == 0 && black
+				FadeBack()
+				black = False
 			EndIf
 		ElseIf o == 52
 			Game.ShowRaceMenu()
@@ -276,6 +284,22 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 		EndIf
 		i += 1
 	EndWhile
+	If black
+		FadeBack()
+	EndIf
+EndFunction
+
+; Skyrim's hold of the black screen: FadeToBlackImod fades the screen out over a second, FadeToBlackHoldImod holds it
+; black (FadeOutGame fades back in by itself); FadeToBlackBackImod fades it back in from the hold.
+Function FadeHold() Global
+	ImageSpaceModifier fade = Game.GetFormFromFile(0x0F756D, "Skyrim.esm") as ImageSpaceModifier
+	fade.Apply()
+	Utility.Wait(1.0)
+	fade.PopTo(Game.GetFormFromFile(0x0F756E, "Skyrim.esm") as ImageSpaceModifier)
+EndFunction
+
+Function FadeBack() Global
+	(Game.GetFormFromFile(0x0F756E, "Skyrim.esm") as ImageSpaceModifier).PopTo(Game.GetFormFromFile(0x0F756F, "Skyrim.esm") as ImageSpaceModifier)
 EndFunction
 
 ; One potion the player made (a created form: its id's top byte FF) of the kind asked (a poison or not) carrying the

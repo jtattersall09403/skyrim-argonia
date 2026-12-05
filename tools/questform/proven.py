@@ -199,11 +199,24 @@ class _Refs:
         base = (pl.get("base") or {}).get("kind")
         if "contents" in r:
             return "container"
-        if base == "existing_base":
-            return "activator"
+        if base == "existing_base":   # a base of the load order's, by its record type: a mat a thing, a lever an activator
+            from tools.questform.provingground.tally import thing_kind
+            return thing_kind((base_index().get((pl.get("base") or {}).get("id") or "") or {}).get("sig") or "ACTI")
         if r.get("text"):
             return "read:book"
         return "thing"
+
+
+_BASES: dict | None = None
+
+
+def base_index() -> dict:
+    """The load order's bases by form key (tools/questform/baseindex.py), read once."""
+    global _BASES
+    if _BASES is None:
+        from tools.questform import baseindex
+        _BASES = baseindex.new_world()
+    return _BASES
 
 
 def form_shapes(form: dict) -> set[str]:

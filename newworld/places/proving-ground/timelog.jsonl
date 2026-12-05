@@ -563,3 +563,10 @@
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796514711.82, "end": 1796514712.97, "secs": 1.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796513340", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "phase", "at": 1796514720.07, "name": "waiting on lead", "note": "", "pass": "p1796513340"}
 {"t": "pass", "at": 1796514720.12, "edge": "end", "what": "fix batch: pg13 pg08 pg15 pg20 pg36 causes from the built records, walk_ready --proof, rebuild, re-walk with pg35", "pass": "p1796513340"}
+{"t": "pass", "at": 1796514758.46, "edge": "start", "what": "fade hold in ARG_Effects (approved), faults add takes an older build's still, one mat classifier for proven and tally, then re-walk six", "id": "p1796514758", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796514758.52, "name": "fade hold: ARG_Effects", "note": "", "pass": "p1796514758"}
+{"t": "phase", "at": 1796514802.58, "name": "tool fix: faults add", "note": "", "pass": "p1796514758"}
+{"t": "phase", "at": 1796514842.68, "name": "tool fix: one mat classifier", "note": "", "pass": "p1796514758"}
+{"t": "phase", "at": 1796514902.63, "name": "fade hold: compile", "note": "", "pass": "p1796514758"}
+{"t": "phase", "at": 1796514921.36, "name": "rebuild: pg-test", "note": "", "pass": "p1796514758"}
+{"t": "phase", "at": 1796515155.21, "name": "land", "note": "", "pass": "p1796514758"}

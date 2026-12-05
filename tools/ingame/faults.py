@@ -343,9 +343,12 @@ def stands(commit: str, place: str, spot: dict, repo: Path = REPO) -> bool:
 
 
 def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STILLS, out: Path | None = None,
-                spot: dict | None = None) -> dict:
+                spot: dict | None = None, seen_on: bool = False) -> dict:
     """Refuse a still that does not show this tree's own build of the place: its stamped plugin hash must be one of
-    tree_plugins(place), and for a still in the world, its stamped world hash the hash of this tree's world file."""
+    tree_plugins(place), and for a still in the world, its stamped world hash the hash of this tree's world file.
+    seen_on (a fault's first still): a still of an earlier build of the place is evidence for the build it was walked
+    on, even where the place changed near it since; it comes back with `walked_on`, that build's commit, which the row
+    keeps, and the row's re-check then asks for a still of a later build."""
     out = OUT if out is None else out
     st = stamp_of(name, stills)
     want = tree_plugins(place, out)
@@ -367,6 +370,8 @@ def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STIL
                          f"({', '.join(sorted(h[:12] for h in want)) or 'none built now'}), nor any places deploy holding it "
                          f"({DEPLOYS}): take it again on the current build")
     if not stands(b["commit"], place, spot or {}):
+        if seen_on:
+            return {**st, "built_from": b["commit"], "walked_on": b["commit"]}
         raise SystemExit(f"faults: still {name} shows the build of {b['commit']}, and {place} changed near it since "
                          f"(git diff {b['commit']} HEAD -- newworld/places/{place}): take it again on the current build")
     if worldspace and b.get("world_sha256") and (st.get("world") or "").lower() != b["world_sha256"]:
@@ -380,13 +385,14 @@ def today() -> str:
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def extra_stills(place: str, also: list | None, stills: Path, out: Path | None) -> list[dict]:
+def extra_stills(place: str, also: list | None, stills: Path, out: Path | None, seen_on: bool = False) -> list[dict]:
     """The other stands a row was judged from (a thing with depth is judged from more than one): each a still of the
-    current build, kept with its spot. The row's own `still` and `spot` stay the first stand, the one a player would use."""
+    current build (or, for a fault's first stills, of the build it was walked on), kept with its spot. The row's own
+    `still` and `spot` stay the first stand, the one a player would use."""
     res = []
     for n in also or []:
         name, spot = still(n, stills)
-        prove_build(place, name, spot["worldspace"], stills, out, spot)
+        prove_build(place, name, spot["worldspace"], stills, out, spot, seen_on=seen_on)
         res.append({"still": int(name.split("-")[0]), "name": name, "spot": spot})
     return res
 
@@ -407,10 +413,12 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
         write(place, rows + [row], places)
         return row
     name, spot = still(n, stills)
-    prove_build(place, name, spot["worldspace"], stills, out, spot)
+    st = prove_build(place, name, spot["worldspace"], stills, out, spot, seen_on=True)
     row = {"id": f"F{len(rows) + 1:03d}", "state": "open", "what": what, "still": int(name.split("-")[0]), "name": name, "tile": tile,
-           "spot": spot, "also": extra_stills(place, also, stills, out), "owner_item": item, "check": check,
+           "spot": spot, "also": extra_stills(place, also, stills, out, seen_on=True), "owner_item": item, "check": check,
            "origin": {"kind": origin, "evidence": evidence, "by": "add", "at": today()}, "log": [{"at": today(), "state": "open", "still": int(name.split("-")[0])}]}
+    if st.get("walked_on"):   # seen on an earlier build of the place: the re-check is a still of a later one
+        row["walked_on"] = {"commit": st["walked_on"], "plugin": (st.get("plugin") or "").lower()}
     write(place, rows + [row], places)
     return row
 
@@ -426,7 +434,10 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         if n is None:
             raise SystemExit(f"faults: {to} needs --still")
         name, spot = still(n, stills)
-        prove_build(place, name, spot["worldspace"], stills, out, spot)
+        st = prove_build(place, name, spot["worldspace"], stills, out, spot)
+        if row.get("walked_on") and (st.get("plugin") or "").lower() == row["walked_on"]["plugin"]:
+            raise SystemExit(f"faults: {fid} was seen on the build of {row['walked_on']['commit'][:12]}; still {name} is "
+                             f"of that same build: its re-check is a still of a later build")
         ev.update(still=int(name.split("-")[0]), name=name, session=spot["session"])
         if also:
             ev["also"] = extra_stills(place, also, stills, out)

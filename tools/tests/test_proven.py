@@ -225,3 +225,15 @@ def test_a_hand_pass_may_record_shape_by_shape(tmp_path):
     import pytest
     with pytest.raises(SystemExit):
         proven.record_hand("pg20", "still 2101", doc, only=["no.such:shape"])
+
+
+def test_a_mat_and_a_chest_read_the_same_in_the_proof_and_the_tally(monkeypatch):
+    # one reading of what a thing is: a built ref on a load-order base by its record type, a record's thing by its kind
+    from tools.questform.provingground import tally
+    monkeypatch.setattr(proven, "_BASES", {"1:A.esm": {"sig": "FURN"}, "2:A.esm": {"sig": "CONT"}, "3:A.esm": {"sig": "ACTI"}})
+    refs = proven._Refs({"refs": [{"id": f"t{i}", "kind": "thing", "placement": {"base": {"kind": "existing_base",
+                                                                                            "id": f"{i}:A.esm"}}}
+                                  for i in (1, 2, 3)]})
+    assert [refs.kind(f"t{i}") for i in (1, 2, 3)] == ["thing", "container", "activator"]
+    assert [tally.thing_kind(w) for w in ("furniture", "item", "container", "activator")] == \
+        ["thing", "thing", "container", "activator"]

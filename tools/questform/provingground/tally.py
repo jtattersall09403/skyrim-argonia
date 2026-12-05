@@ -35,6 +35,19 @@ RECORDS = REPO / "newworld/story/quests/main"
 PLANNED = HERE / "planned.json"
 TALLY = HERE / "tally.json"
 
+# what a thing is, in the shapes' words, from a quest record's thing kind or a built ref's base record type: one
+# reading for the tally (records) and the proof (built forms), so a mat or a chest is the same thing in both
+THING_KINDS = {"item": "thing", "static": "thing", "furniture": "thing", "FURN": "thing", "STAT": "thing",
+               "MISC": "thing", "INGR": "thing", "ALCH": "thing", "WEAP": "thing", "ARMO": "thing", "KEYM": "thing",
+               "LIGH": "thing", "FLOR": "thing", "CONT": "container", "ACTI": "activator", "DOOR": "door"}
+
+
+def thing_kind(word: str | None) -> str:
+    """A thing's shape kind from a record's kind word (item, static, container, activator...) or a base's record type
+    (FURN, CONT, ACTI...): a sleeping mat is a thing, a chest a container, a lever an activator."""
+    return THING_KINDS.get(word or "", word or "thing")
+
+
 CREATURE_WORDS = ("mudcrab", "crocodile", "snake", "viper", "slaughterfish", "wisp", "spider", "drake", "wolf",
                   "bear", "skeever", "dreugh", "netch", "kagouti", "guar", "wamasu", "creature", "beast", "sload",
                   "ecology")
@@ -73,7 +86,7 @@ class Quest:
         self.kind: dict[str, str] = {}
         self.inside: dict[str, bool] = {}
         for t in rec.get("things") or []:
-            self.kind[t["id"]] = {"item": "thing", "static": "thing"}.get(t.get("kind"), t.get("kind") or "thing")
+            self.kind[t["id"]] = thing_kind(t.get("kind"))
         for p in rec.get("placements") or []:
             ref, k = p["ref"], p.get("kind") or "thing"
             if k == "person":

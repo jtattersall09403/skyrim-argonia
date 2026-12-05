@@ -323,8 +323,14 @@ def test_a_still_of_an_earlier_build_stands_while_the_place_is_unchanged(env, tm
     w = F.walk("2026-12-04-town-bench", "9", places=places, stills_dir=stills)
     assert w["built_from"] == "abc1234" and w["plugin_hash"] == H(old)
     monkeypatch.setattr(F, "stands", lambda c, p, s, repo=None: False)   # a cure changed the place near it since
+    # a fault's first still is evidence for the build it was walked on: the row keeps that build, and its re-check is a
+    # still of a later build (a re-check, unlike a fault, is refused on the old build)
+    r = F.add("town", 9, "b", places=places, stills=stills, **O)
+    assert r["walked_on"] == {"commit": "abc1234", "plugin": H(old)}
+    F.move("town", r["id"], "cured", "cured it", places=places, stills=stills)
     with pytest.raises(SystemExit, match="changed near it since"):
-        F.add("town", 9, "b", places=places, stills=stills, **O)
+        F.move("town", r["id"], "seen", n=9, places=places, stills=stills)
+    assert F.move("town", r["id"], "seen", n=1, places=places, stills=stills)["state"] == "seen"
     _still(stills, 10, "unknown", [0.0, 0.0, 10.0], stamp={"plugin": H(b"no bench made this"), "world": H(WORLD)})
     with pytest.raises(SystemExit, match="no bench build"):
         F.add("town", 10, "c", places=places, stills=stills, **O)
