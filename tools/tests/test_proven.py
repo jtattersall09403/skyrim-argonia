@@ -215,3 +215,13 @@ def test_a_station_door_must_be_the_place_s_door_as_it_stands(tmp_path, monkeypa
 def test_a_check_over_no_quest_fails(tmp_path):
     """Pointed at a directory with no form (the wrong place), the check fails rather than passing on nothing."""
     assert proven.main([str(tmp_path)]) == 1
+
+
+def test_a_hand_pass_may_record_shape_by_shape(tmp_path):
+    doc = {"strict": False, "shapes": {}}
+    assert proven.record_hand("pg20", "still 2101", doc, only=["trigger.arrive:marker@outside"]) == [
+        "trigger.arrive:marker@outside"]
+    assert list(doc["shapes"]) == ["trigger.arrive:marker@outside"]
+    import pytest
+    with pytest.raises(SystemExit):
+        proven.record_hand("pg20", "still 2101", doc, only=["no.such:shape"])

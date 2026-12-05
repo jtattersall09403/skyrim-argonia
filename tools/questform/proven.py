@@ -13,7 +13,8 @@ A station not yet built on today's builder is not proven until `plugin.sh pg-tes
     python3 -m tools.questform proven [--records MN01 ...]   each main-quest record's shapes and joints, proven or not,
                                                              with the station to walk (all records when none named)
     python3 -m tools.questform proven --record <walk.log> ... record each passed station's shapes as proven
-    python3 -m tools.questform proven --hand <station> <evidence>   record a station the walker passed by hand, the
+    python3 -m tools.questform proven --hand <station> [--shapes a,b] <evidence>   record a station the walker passed
+                                                             by hand (or only the shapes named, as each is seen), the
                                                              evidence (film, stills, console reads) kept with it
     python3 -m tools.questform proven --rekey               re-key proofs from the kept plugin files they were walked on
     python3 -m tools.questform proven --note-build <esp> <station>...   key the stations a pg-test built (plugin.sh)
@@ -391,17 +392,22 @@ def record(logs: list[Path], doc: dict, repo: Path = REPO, esp: Path | None = No
     return done
 
 
-def record_hand(station: str, evidence: str, doc: dict, repo: Path = REPO, esp: Path | None = None) -> list[str]:
-    """A station the walker passed by hand, its shapes proven at today's hashes with the evidence named."""
+def record_hand(station: str, evidence: str, doc: dict, repo: Path = REPO, esp: Path | None = None,
+                only: list[str] | None = None) -> list[str]:
+    """A station the walker passed by hand, its shapes (or only those named, the moment the game shows each) proven at
+    today's hashes with the evidence named."""
     from tools.questform.provingground import stations
     st = next((x for x in stations.STATIONS if x["id"] == station), None)
     if not st:
         raise SystemExit(f"proven: no station {station}")
     if not evidence.strip():
         raise SystemExit("proven: a hand pass names its evidence (film, stills, console reads)")
-    for s in st["covers"]:
+    covers = [s for s in st["covers"] if not only or s in only]
+    if only and (bad := sorted(set(only) - set(st["covers"]))):
+        raise SystemExit(f"proven: {station} does not cover {', '.join(bad)} (it covers {', '.join(st['covers'])})")
+    for s in covers:
         doc["shapes"][s] = walked_row(st["id"], esp or walked_plugin(), "hand: " + evidence.strip(), repo)
-    return list(st["covers"])
+    return covers
 
 
 def record_shapes(codes: list[str] | None = None) -> dict[str, list[str]]:
@@ -443,9 +449,13 @@ def main(argv: list[str]) -> int:
               f"{len(doc['shapes'])} shapes proven; strict {doc['strict']}")
         return 0
     if argv and argv[0] == "--hand":
+        only = None
+        if len(argv) > 3 and argv[2] == "--shapes":
+            only = argv[3].split(",")
+            argv = argv[:2] + argv[4:]
         if len(argv) < 3:
-            raise SystemExit("proven --hand <station> <evidence>")
-        n = record_hand(argv[1], " ".join(argv[2:]), doc)
+            raise SystemExit("proven --hand <station> [--shapes a,b] <evidence>")
+        n = record_hand(argv[1], " ".join(argv[2:]), doc, only=only)
         save(doc)
         print(f"proven: {argv[1]} recorded by hand ({len(n)} shapes and joints); {len(doc['shapes'])} proven")
         return 0
