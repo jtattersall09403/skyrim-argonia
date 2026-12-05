@@ -644,3 +644,5 @@
 {"t": "cmd", "place": "outpost-m13-m65", "verb": "refresh", "sub": "", "kind": "other", "start": 1796411069.35, "end": 1796411071.29, "secs": 1.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796408221", "args": "outpost-m13-m65", "counts": {}}
 {"t": "cmd", "place": "outpost-m13-m65", "verb": "check", "sub": "", "kind": "checking", "start": 1796411073.62, "end": 1796411092.51, "secs": 18.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796408221", "args": "outpost-m13-m65", "counts": {"checks_green": 20, "checks": 20}}
 {"t": "pass", "at": 1796411097.28, "edge": "end", "what": "road in: plants on the road (F004)", "pass": "p1796408221"}
+{"t": "pass", "at": 1796468955.35, "edge": "start", "what": "ledger proof from the plugin; enter verdicts; cure AG F004, RS F006, TF F008", "id": "p1796468955", "tree": "/home/ubuntu/wt-walk", "branch": "lane/walk-four"}
+{"t": "phase", "at": 1796468955.42, "name": "tool fix: faults deploy proof", "note": "", "pass": "p1796468955"}
