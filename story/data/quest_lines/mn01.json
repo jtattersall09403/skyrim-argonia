@@ -39,10 +39,10 @@
     "variant": "main",
     "prompt": "What do you mean, my trade?",
     "lines": [
-     "What you did before is what you will be good at here. A warrior: One-Handed, Two-Handed, Block, Heavy Armour, Smithing.",
-     "A hunter: Archery, Sneak, Light Armour, Alchemy, One-Handed. A thief: Sneak, Lockpicking, Pickpocket, Speech, Light Armour.",
-     "A battlemage: Destruction, Alteration, Conjuration, One-Handed, Heavy Armour. A healer: Restoration, Alchemy, Illusion, Alteration, Speech.",
-     "A nightblade: Illusion, Sneak, One-Handed, Destruction, Light Armour. Your five come easier from today, and each school brings its first spell."
+     "What you did before, you will be good at here. Your five come easier from today, each school of magic with its first spell. Or name your own five.",
+     "A warrior: One-Handed, Two-Handed, Block, Heavy Armour, Smithing. A hunter: Archery, Sneak, Light Armour, Alchemy, One-Handed.",
+     "A thief: Sneak, Lockpicking, Pickpocket, Speech, Light Armour. A battlemage: Destruction, Alteration, Conjuration, One-Handed, Heavy Armour.",
+     "A healer: Restoration, Alchemy, Illusion, Alteration, Speech. A nightblade: Illusion, Sneak, One-Handed, Destruction, Light Armour."
     ],
     "facts": []
    }
@@ -182,7 +182,7 @@
     "variant": "main",
     "prompt": "Archery.",
     "lines": [
-     "Archery. It brings down the game in the reeds.",
+     "Archery. With a bow you can bring down the game in the reeds.",
      "Which skill follows it? Or have you finished?"
     ],
     "facts": []
@@ -224,7 +224,7 @@
     "variant": "main",
     "prompt": "Light Armor.",
     "lines": [
-     "Light armour. It carries easily through the reeds.",
+     "Light armour. It is easy to carry through the reeds.",
      "What is the one after it, if there is one?"
     ],
     "facts": []
@@ -322,7 +322,7 @@
     "variant": "main",
     "prompt": "Enchanting.",
     "lines": [
-     "I have Enchanting down.",
+     "Enchanting. I will mark it for you.",
      "Another to follow, or are we finished?"
     ],
     "facts": []
@@ -337,7 +337,7 @@
     "prompt": "Alchemy.",
     "lines": [
      "Alchemy. With it you can make the poultices and the pots.",
-     "What is left in you to name? Say so if nothing."
+     "What is left in you to name? Say so if there is nothing more."
     ],
     "facts": []
    }
@@ -538,8 +538,8 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "You, off the barge. I am Dralin Uveran, gang-master. This morning I struck your name from my roll. You owe no days. You have friends in high places.",
-     "Vosh-Leera, who speaks for the town of Jal-Veesa, sent the order down the road. I cannot refuse her, and the days I paid for are lost.",
+     "You, off the barge. I am Dralin Uveran, gang-master. This morning, before you cut a reed, I struck you from my roll. You have friends in high places.",
+     "Vosh-Leera, who speaks for the town of Jal-Veesa, brought the order down the road. I cannot refuse her, and I have lost the days I paid for.",
      "She has work for you if you bring her Sithis' beard, a grey moss at Reed-Sill Weir, by the creek. Mind the crocodiles.",
      "Look after yourself on the road. Cutters who died of the fever left flint weapons. Take your pick, or a book that teaches a spark-spell."
     ],
@@ -604,7 +604,7 @@
     "prompt": "I will take the spell tome.",
     "lines": [
      "The tome. It is Sparks, a lightning spell.",
-     "I never read it, and better you than the damp.",
+     "I never read it, and I would rather you had it than the damp.",
      "Take it. I will put the rest away."
     ],
     "facts": []
