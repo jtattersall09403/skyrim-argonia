@@ -68,6 +68,14 @@ The stand-ins, from nearest to the real action to furthest:
 Each row is judged by eye from the still first, then the state is read. A row passes only when both agree with the
 plan. A miss is a fault for the quest's lane, with the still, the stage and what was seen.
 
+A quest's walk is filmed like a place's, with `python3 -m tools.ingame.walkfilm start <walk id> --quest <quest code>`
+(as `--quest mn01`; `--place <place id>` names where it starts, else the quest's own settlement), notes by
+`walkfilm note` at each stage, and `walkfilm stop` at the end. A walk paused and resumed is started again with
+`--continue` (or the first part's id and a letter: `mn01-1`, `mn01-1b`); its parts are joined in order into one film.
+The film is kept as quest-<code>, and as the walk ends it reaches the progress dashboard's "Quest walks" group, with
+the quest's name as its title, and the Atlas page of the place the quest starts in. The film is silent when the play
+machine hears no sound.
+
 ## The machine and the start
 
 The play machine is the Windows game machine (`infra/gpu-box/run.sh`). One command takes it from stopped to a

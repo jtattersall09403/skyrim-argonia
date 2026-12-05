@@ -973,14 +973,16 @@ def place_stills(out: Path) -> dict | None:
 
 
 def walk_films(out: Path, stills: Path = STILLS) -> list[dict]:
-    """Each place's latest walk film (tools/ingame/walkfilm.py's index), copied under out once it reads whole, with its
+    """Each place's and each quest's latest walk film (tools/ingame/walkfilm.py's index; a walk of several parts is one film), copied under out once it reads whole, with its
     place's name; [] when there is none."""
     sys.path.insert(0, str(ROOT))
     from tools.ingame import walkfilm
     from tools.newworld import stills as st
     names = st.names(ROOT)
     got = walkfilm.copy_latest(out, stills / "walkfilm")
-    return [{"place": p, "name": names.get(p, p), **e, "file": f"film/{e['file']}"} for p, e in got.items()]
+    return [{"place": p, "group": "quest" if e.get("quest") else "place",
+             "name": walkfilm.quest_title(e["quest"]) if e.get("quest") else names.get(p, p),
+             **e, "file": f"film/{e['file']}"} for p, e in got.items()]
 
 
 BATCH_MIB = 60   # a publish call carries at most 64 MiB

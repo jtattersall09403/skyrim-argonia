@@ -5,11 +5,16 @@ English from the walker's own notes.
     python3 -m tools.ingame.walkfilm note "<text>"       a caption: what I am checking, what I see, what I conclude
     python3 -m tools.ingame.walkfilm stop                stop, fetch the recording and cut the film
     python3 -m tools.ingame.walkfilm cut <walk-id>       cut (again) from a fetched recording
-    python3 -m tools.ingame.walkfilm index               each place's latest film
+    python3 -m tools.ingame.walkfilm index               each place's and quest's latest film
 
-A walk id is the place id and a number (jal-veesa-2); `start --place` names the place when it is not. Each cut
-replaces its place's entry in the index (walkfilm/index.json) and deletes that place's older film, so the dashboard
-(tooling/projection.py) and the Atlas (tools/newworld/map_page.py) show the latest film of each place.
+A walk id is the place id and a number (jal-veesa-2); `start --place` names the place when it is not. A quest's walk
+is started with `start <walk id> --quest <quest code>` (mn01; `--place` says where it starts, else the quest's own
+settlement). Each cut replaces its subject's entry in the index (walkfilm/index.json; a subject is a place, or
+quest-<code>) and deletes that subject's older film, so the dashboard (tooling/projection.py) and the Atlas
+(tools/newworld/map_page.py) show the latest film of each place and each quest.
+
+A walk paused and resumed is one film: start the resumed part with `--continue`, or give it the first part's id and a
+letter (helstrom-3, then helstrom-3b). Each part is cut as it ends and the parts are joined in order into one film.
 
 hand.sh logs each of its moves into the running walk's log by itself. The film lands at
 ~/.argonia/state/ingame-check/walkfilm/<walk-id>/film.mp4 (never in the repo: decision 0003).
@@ -247,6 +252,65 @@ def place_for_start(walk: str, named: str | None) -> str:
     return place
 
 
+QUESTS = REPO / "story" / "data" / "db" / "quest.jsonl"
+
+
+def quest_rows() -> list[dict]:
+    try:
+        return [json.loads(x) for x in QUESTS.read_text().splitlines() if x.strip()]
+    except OSError:
+        return []
+
+
+def quest_row(code: str) -> dict | None:
+    """A quest's record by its code (mn01, MN01) or its id (quest.mn.mn01)."""
+    c = code.lower()
+    return next((r for r in quest_rows() if r.get("code", "").lower() == c or r.get("id", "").lower() == c), None)
+
+
+def quest_title(code: str) -> str:
+    r = quest_row(code)
+    return (r or {}).get("title") or code
+
+
+def quest_for_start(named: str) -> str:
+    r = quest_row(named)
+    if not r:
+        raise SystemExit(f"walkfilm: {named} is no quest of the story database (story/data/db/quest.jsonl); "
+                         "give its code, as in --quest mn01")
+    return r["code"].lower()
+
+
+def quest_place(code: str) -> str | None:
+    """Where a quest starts when --place is not given: its settlement, if a drafted place of that id."""
+    r = quest_row(code) or {}
+    last = (r.get("settlement") or "").rsplit(".", 1)[-1]
+    return last if last in known_places() else None
+
+
+def subject_of(walk: str, events: list[dict]) -> str:
+    """What a film is filed under: quest-<code> for a quest's walk, else its place."""
+    q = [e["quest"] for e in events if e.get("kind") == "start" and e.get("quest")]
+    return f"quest-{q[-1]}" if q else place_of(walk, events)
+
+
+def is_part(old: dict | None, walk: str, events: list[dict]) -> bool:
+    """Whether this walk continues the subject's film: it says so (--continue), or its id is the first part's id and a
+    letter (helstrom-3, helstrom-3b). A walk already among the parts is a re-cut of one."""
+    if not old:
+        return False
+    walks = [p["walk"] for p in parts_of(old)]
+    if walk in walks:
+        return len(walks) > 1
+    first = walks[0]
+    return any(e.get("continue") for e in events if e.get("kind") == "start") or (
+        walk.startswith(first) and len(walk) == len(first) + 1 and walk[-1].isalpha())
+
+
+def parts_of(entry: dict) -> list[dict]:
+    return entry.get("parts") or [{k: entry.get(k) for k in ("walk", "made", "secs", "shots", "mib", "sound")}]
+
+
 def load_index(path: Path | None = None) -> dict:
     try:
         return json.loads((path or FILMS / "index.json").read_text())
@@ -254,19 +318,55 @@ def load_index(path: Path | None = None) -> dict:
         return {}
 
 
-def record(place: str, walk: str, meta: dict, films: Path | None = None) -> dict:
-    """Make this walk's film its place's latest and delete the place's older film (its folder kept for its log)."""
+def record(key: str, walk: str, meta: dict, films: Path | None = None, part: bool = False, **extra) -> dict:
+    """File this walk's film under its subject (a place, or quest-<code>). A new walk replaces the subject's film and
+    deletes the older one (its folder kept for its log); a part (`part`) is appended after the earlier parts, and
+    re-cutting a part replaces just that part. The entry's own numbers are the whole film's."""
     films = films or FILMS
     idx = load_index(films / "index.json")
-    old = idx.get(place)
-    if old and old["walk"] != walk:
-        (films / old["walk"] / "film.mp4").unlink(missing_ok=True)
-        (films / old["walk"] / "raw.mkv").unlink(missing_ok=True)
-    idx[place] = {"walk": walk, "file": f"{walk}/film.mp4", **meta}
+    old = idx.get(key)
+    parts = parts_of(old) if old else []
+    one = {"walk": walk, **meta}
+    if part and parts:
+        parts = [one if p["walk"] == walk else p for p in parts] if walk in [p["walk"] for p in parts] else parts + [one]
+    else:
+        for p in parts:
+            if p["walk"] != walk:
+                for f in ("film.mp4", "raw.mkv", "joined.mp4"):
+                    (films / p["walk"] / f).unlink(missing_ok=True)
+        parts = [one]
+    tot = lambda k: round(sum(p.get(k) or 0 for p in parts), 2)
+    idx[key] = {"walk": walk, "file": f"{parts[0]['walk']}/joined.mp4" if len(parts) > 1 else f"{walk}/film.mp4",
+                "made": parts[-1].get("made"), "secs": round(tot("secs"), 1), "shots": int(tot("shots")),
+                "mib": tot("mib"), "sound": all(p.get("sound") for p in parts), "parts": parts, **extra}
     tmp = films / "index.json.tmp"
     tmp.write_text(json.dumps(idx, indent=1, sort_keys=True) + "\n")
     tmp.replace(films / "index.json")
     return idx
+
+
+def join(films: Path, entry: dict) -> Path:
+    """The subject's parts joined in order into one film (the part films re-encoded to one size; sound only if every
+    part has it). Written whole under another name, then renamed."""
+    walks = [p["walk"] for p in parts_of(entry)]
+    srcs = [films / w / "film.mp4" for w in walks]
+    audio = all(has_audio(s) for s in srcs)
+    ins = [x for s in srcs for x in ("-i", str(s.resolve()))]
+    n = len(srcs)
+    vs = "".join(f"[{i}:v]scale=-2:{HEIGHT},setsar=1,fps=15,format=yuv420p[v{i}];" for i in range(n))
+    cat = "".join(f"[v{i}]" + (f"[{i}:a]" if audio else "") for i in range(n))
+    g = vs + f"{cat}concat=n={n}:v=1:a={1 if audio else 0}[o]" + ("[oa]" if audio else "")
+    sound = ["-map", "[oa]", "-c:a", "aac", "-ac", "1", "-b:a", f"{AUDIO_KBPS}k"] if audio else ["-an"]
+    out = films / walks[0] / "joined.mp4"
+    part = films / walks[0] / "joined.part.mp4"
+    kbps = max(MIN_KBPS, min(MAX_KBPS, int(entry.get("mib", 1) * 8 * 1024 * 0.9 / max(entry.get("secs") or 1, 1))))
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *ins, "-filter_complex", g, "-map", "[o]", *sound,
+                    "-c:v", "libx264", "-preset", "slow", "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.3)}k",
+                    "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-f", "mp4", str(part)],
+                   check=True)
+    probe_secs(part)
+    part.replace(out)
+    return out
 
 
 def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
@@ -293,11 +393,26 @@ def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
     (d / "film.json").write_text(json.dumps({"walk": walk, "made": made, "kbps": kbps, "secs": secs, "sound": sound,
                                              "shots": sh}, indent=1))
     mib = round(out.stat().st_size / 2 ** 20, 2)
-    place = place_of(walk, events)
-    record(place, walk, {"made": made, "secs": secs, "shots": len(sh), "mib": mib, "sound": sound})
+    key = subject_of(walk, events)
+    named = [e["place"] for e in events if e.get("kind") == "start" and e.get("place")]
+    extra = {"quest": key[6:], **({"place": named[-1]} if named else {})} if key.startswith("quest-") else {}
+    idx = record(key, walk, {"made": made, "secs": secs, "shots": len(sh), "mib": mib, "sound": sound}, FILMS,
+                 is_part(load_index(FILMS / "index.json").get(key), walk, events), **extra)
+    if len(parts_of(idx[key])) > 1:
+        j = join(FILMS, idx[key])
+        idx[key]["mib"] = round(j.stat().st_size / 2 ** 20, 2)
+        record_mib(FILMS, key, idx[key]["mib"])
     print(f"{out} {mib} MiB, {secs} s, {len(sh)} shots, {'with' if sound else 'without'} sound; "
-          f"now the latest film of {place}")
+          f"now the latest film of {key}" + (f" ({len(parts_of(idx[key]))} parts joined)" if len(parts_of(idx[key])) > 1 else ""))
     return out
+
+
+def record_mib(films: Path, key: str, mib: float) -> None:
+    idx = load_index(films / "index.json")
+    idx[key]["mib"] = mib
+    tmp = films / "index.json.tmp"
+    tmp.write_text(json.dumps(idx, indent=1, sort_keys=True) + "\n")
+    tmp.replace(films / "index.json")
 
 
 # --- the pages' copies ----------------------------------------------------------------------------------------------
@@ -313,7 +428,7 @@ def whole(p: Path) -> bool:
 
 
 def copy_latest(out: Path, films: Path | None = None, say=print) -> dict[str, dict]:
-    """Each place's latest film copied to out/<place>.mp4, only once it reads whole; a film that does not keeps the
+    """Each subject's (place's or quest's) latest film copied to out/<key>.mp4, only once it reads whole; a film that does not keeps the
     copy already there (said). {place: {file, made, secs, shots, mib, sound}}, file relative to out."""
     import shutil
     films = films or FILMS
@@ -330,7 +445,8 @@ def copy_latest(out: Path, films: Path | None = None, say=print) -> dict[str, di
         else:
             say(f"walkfilm: {src} does not read whole; {place} has no film on the page")
             continue
-        got[place] = {"file": f"{place}.mp4", **{k: e.get(k) for k in ("made", "secs", "shots", "mib", "sound")}}
+        got[place] = {"file": f"{place}.mp4", "parts": len(parts_of(e)), "quest": e.get("quest"), "starts_in": e.get("place"),
+                      **{k: e.get(k) for k in ("made", "secs", "shots", "mib", "sound")}}
     for old in out.glob("*.mp4") if out.exists() else ():
         if old.stem not in got:
             old.unlink()
@@ -339,7 +455,7 @@ def copy_latest(out: Path, films: Path | None = None, say=print) -> dict[str, di
 
 def key(films: Path | None = None) -> str:
     """What the pages show of the films (each place's latest walk and its date), for the Atlas's state hash."""
-    return json.dumps({p: [e["walk"], e["made"]] for p, e in load_index((films or FILMS) / "index.json").items()}, sort_keys=True)
+    return json.dumps({p: [[x["walk"] for x in parts_of(e)], e["made"]] for p, e in load_index((films or FILMS) / "index.json").items()}, sort_keys=True)
 
 
 # --- the recording on the play machine ----------------------------------------------------------------------------
@@ -409,7 +525,10 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     st = sub.add_parser("start")
     st.add_argument("walk")
-    st.add_argument("--place", help="the place filmed, when the walk id is not <place>-<n>")
+    st.add_argument("--place", help="the place filmed, when the walk id is not <place>-<n>; for a quest, where it starts")
+    st.add_argument("--quest", help="the quest walked (its code, as mn01): the film is filed as the quest's walk")
+    st.add_argument("--continue", dest="resume", action="store_true",
+                    help="this walk continues the subject's film (a walk paused and resumed): its parts are joined")
     sub.add_parser("index")
     sub.add_parser("note").add_argument("text")
     sub.add_parser("move").add_argument("label")       # hand.sh's own log line
@@ -424,8 +543,13 @@ def main(argv=None) -> int:
             raise SystemExit(f"walkfilm: {running()} is still recording; stop it first")
         if not all(ch.isalnum() or ch in "-_" for ch in a.walk):
             raise SystemExit("walkfilm: a walk id is letters, digits, - and _")
-        place = place_for_start(a.walk, a.place)
-        append(a.walk, {"kind": "start", "place": place})
+        if a.quest:
+            quest = quest_for_start(a.quest)
+            place = place_for_start(a.walk, a.place) if a.place else quest_place(quest)
+        else:
+            quest, place = None, place_for_start(a.walk, a.place)
+        append(a.walk, {"kind": "start", **({"place": place} if place else {}), **({"quest": quest} if quest else {}),
+                        **({"continue": True} if a.resume else {})})
         remote_start(a.walk)
         CURRENT.write_text(a.walk)
         print(f"walkfilm: recording {a.walk}")
@@ -451,7 +575,7 @@ def main(argv=None) -> int:
                              f"run `walkfilm cut {w}` to try again")
     elif a.cmd == "index":
         for place, e in sorted(load_index().items()):
-            print(f"{place}: {e['walk']} {e['made']} {e['secs']} s {e['shots']} shots {e['mib']} MiB"
+            print(f"{place}: {e['walk']}{' (%d parts)' % len(parts_of(e)) if len(parts_of(e)) > 1 else ''} {e['made']} {e['secs']} s {e['shots']} shots {e['mib']} MiB"
                   f"{'' if e.get('sound') else ' silent'}")
     elif a.cmd == "status":
         w = running()

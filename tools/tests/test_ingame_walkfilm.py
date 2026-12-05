@@ -138,3 +138,63 @@ def test_start_files_the_walk_under_a_known_place(tmp_path, monkeypatch):
     assert events == [("2026-12-05-ashgate", {"kind": "start", "place": "outpost-m13-m65"})]
     with pytest.raises(SystemExit, match="names no known place"):
         wf.main(["start", "outpost-m13-m65-2", "--place", "not-a-place"])
+
+
+def test_parts_of_one_walk_are_kept_and_joined_in_order(tmp_path, monkeypatch):
+    """helstrom-3 then helstrom-3b is one film of two parts; a new walk replaces it whole."""
+    monkeypatch.setattr(wf, "FILMS", tmp_path)
+    for w in ("helstrom-3", "helstrom-3b", "helstrom-4"):
+        (tmp_path / w).mkdir()
+        (tmp_path / w / "film.mp4").write_bytes(b"f")
+    assert not wf.is_part(None, "helstrom-3", [])
+    idx = wf.record("helstrom", "helstrom-3", {"made": "1", "secs": 10, "shots": 2, "mib": 1.0, "sound": False}, tmp_path)
+    old = idx["helstrom"]
+    assert wf.is_part(old, "helstrom-3b", []) and not wf.is_part(old, "helstrom-4", [])
+    assert wf.is_part(old, "x", [{"kind": "start", "continue": True}])
+    idx = wf.record("helstrom", "helstrom-3b", {"made": "2", "secs": 5, "shots": 1, "mib": 0.5, "sound": False}, tmp_path, True)
+    e = idx["helstrom"]
+    assert [p["walk"] for p in e["parts"]] == ["helstrom-3", "helstrom-3b"] and e["file"] == "helstrom-3/joined.mp4"
+    assert (e["secs"], e["shots"], e["made"]) == (15.0, 3, "2") and (tmp_path / "helstrom-3" / "film.mp4").exists()
+    idx = wf.record("helstrom", "helstrom-3b", {"made": "3", "secs": 6, "shots": 1, "mib": 0.5, "sound": False}, tmp_path, True)
+    assert [p["secs"] for p in idx["helstrom"]["parts"]] == [10, 6]      # a re-cut replaces only its part
+    idx = wf.record("helstrom", "helstrom-4", {"made": "4", "secs": 1, "shots": 1, "mib": 0.1, "sound": False}, tmp_path)
+    assert len(idx["helstrom"]["parts"]) == 1 and not (tmp_path / "helstrom-3" / "film.mp4").exists()
+
+
+def test_a_quest_walk_is_filed_beside_the_place_films(tmp_path, monkeypatch):
+    monkeypatch.setattr(wf, "FILMS", tmp_path)
+    ev = [{"kind": "start", "place": "ashgate", "quest": "mn01"}]
+    assert wf.subject_of("mn01-1", ev) == "quest-mn01" and wf.subject_of("ashgate-2", []) == "ashgate"
+    for w in ("mn01-1", "ashgate-2"):
+        (tmp_path / w).mkdir()
+        (tmp_path / w / "film.mp4").write_bytes(b"f")
+    m = {"made": "1", "secs": 60, "shots": 2, "mib": 1.0, "sound": False}
+    wf.record("ashgate", "ashgate-2", m, tmp_path)
+    wf.record("quest-mn01", "mn01-1", m, tmp_path, quest="mn01", place="ashgate")
+    monkeypatch.setattr(wf, "whole", lambda p: True)
+    got = wf.copy_latest(tmp_path / "page", tmp_path)
+    assert got["quest-mn01"]["quest"] == "mn01" and got["quest-mn01"]["starts_in"] == "ashgate"
+    assert got["quest-mn01"]["file"] == "quest-mn01.mp4" and got["ashgate"]["quest"] is None
+    assert (tmp_path / "page" / "quest-mn01.mp4").exists()
+
+
+def test_start_files_a_quest_walk_under_its_quest(tmp_path, monkeypatch):
+    q = tmp_path / "quest.jsonl"
+    q.write_text(json.dumps({"id": "quest.mn.mn01", "code": "MN01", "title": "A Name for the Marsh",
+                             "settlement": "place.x.ashgate"}) + "\n")
+    monkeypatch.setattr(wf, "QUESTS", q)
+    assert wf.quest_for_start("mn01") == "mn01" and wf.quest_title("mn01") == "A Name for the Marsh"
+    with pytest.raises(SystemExit):
+        wf.quest_for_start("nope")
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg")
+def test_join_makes_one_film_of_the_parts(tmp_path):
+    for w in ("a-1", "a-1b"):
+        (tmp_path / w).mkdir()
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+                        "testsrc=s=160x90:d=1:r=15", "-pix_fmt", "yuv420p", str(tmp_path / w / "film.mp4")], check=True)
+    idx = wf.record("a", "a-1", {"made": "1", "secs": 1, "shots": 1, "mib": 0.01, "sound": False}, tmp_path)
+    idx = wf.record("a", "a-1b", {"made": "2", "secs": 1, "shots": 1, "mib": 0.01, "sound": False}, tmp_path, True)
+    out = wf.join(tmp_path, idx["a"])
+    assert 1.8 < wf.probe_secs(out) < 2.3 and not wf.has_audio(out)

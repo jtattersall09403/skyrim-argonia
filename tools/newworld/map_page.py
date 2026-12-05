@@ -439,6 +439,10 @@ def place_maps() -> dict:
                     "stills": len(m["stills"])}
         if pid in films:
             out[pid]["film"] = {**films[pid], "file": f"films/{films[pid]['file']}"}
+        qf = [{**e, "title": walkfilm.quest_title(e["quest"]), "file": f"films/{e['file']}"}
+              for e in films.values() if e.get("quest") and e.get("starts_in") == pid]
+        if qf:                                  # a quest's walk is shown on the page of the place it starts in
+            out[pid]["questFilms"] = qf
         if sh.get("aerial"):
             out[pid]["aerial"] = {**sh["aerial"], "file": f"stills/{sh['aerial']['file']}"}
         from tools.places.studio import held   # the owner's work the committed files do not hold yet

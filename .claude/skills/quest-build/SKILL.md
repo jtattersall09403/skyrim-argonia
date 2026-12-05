@@ -119,7 +119,10 @@ read-back form, one row per stage: the stage with its journal entry and objectiv
 stand-in command that makes the game see that action (then the action itself done by hand), what must be seen on
 screen, and what is read from the state. `setstage` is used only where no stand-in exists; that row says "untested:
 setstage" and names the trigger it skips. The plan also names the proving-ground stations that must be green first
-(`python3 -m tools.questform proven`). The lead orders the deploy and the walk; the lane never walks.
+(`python3 -m tools.questform proven`). The lead orders the deploy and the walk; the lane never walks. The walker films
+the walk with `python3 -m tools.ingame.walkfilm start <walk id> --quest <quest code>` (a resumed walk with
+`--continue`, its parts joined into one film); the film reaches the progress dashboard's "Quest walks" group and the
+Atlas page of the place the quest starts in as the walk ends.
 
 ## 7. The owner's walk check
 

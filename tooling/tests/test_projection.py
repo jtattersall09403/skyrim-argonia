@@ -263,3 +263,16 @@ def test_categories_for_the_filter_come_from_the_data():
     pile = {"categories": [{"id": "place", "label": "Place work"}], "faults": "place", "tail": "chain"}
     cs = P.categories(pile, [{"category": "tools"}], [{"category": "newcat"}])
     assert [c["id"] for c in cs] == ["place", "chain", "tools", "newcat"]
+
+
+def test_page_data_lists_place_and_quest_films(tmp_path, monkeypatch):
+    from tools.ingame import walkfilm
+    monkeypatch.setattr(walkfilm, "copy_latest", lambda out, films=None: {
+        "ashgate": {"file": "ashgate.mp4", "parts": 1, "quest": None, "starts_in": None, "made": "m", "secs": 5},
+        "quest-mn01": {"file": "quest-mn01.mp4", "parts": 2, "quest": "mn01", "starts_in": "ashgate", "made": "m", "secs": 9}})
+    monkeypatch.setattr(walkfilm, "quest_title", lambda c: "A Name for the Marsh")
+    got = {f["place"]: f for f in P.walk_films(tmp_path / "film", tmp_path)}
+    assert got["ashgate"]["group"] == "place" and got["quest-mn01"]["group"] == "quest"
+    assert got["quest-mn01"]["name"] == "A Name for the Marsh" and got["quest-mn01"]["parts"] == 2
+    assert got["quest-mn01"]["file"] == "film/quest-mn01.mp4"
+    assert "Quest walks" in P.PAGE.read_text()
