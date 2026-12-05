@@ -2,11 +2,11 @@
  "strict": false,
  "shapes": {
   "ending.completed": {
-   "hash": "ef9c0c682d133f8f",
+   "hash": "b2480d3ea12cb788",
    "station": "pg11",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 8: 'Begin station 8.' -> 11A stage 10, 11B started at 10. 'Move the second quest on.' -> 11A stage 20 then 30 and completed; 11B moved to 20 by 11A's stage 20; 11C's stage 10 done. FAULT (builder, batched): 11B stayed at 20, never 30, so Keeper 8B offers no 'Close the second quest.' (it wants 11B at 30). Cause: 11A's stage 20 runs its own set_stage 30 before the row that moves 11B to 20; SetStage runs stage 30's rows at once, where 'if 11B has done 20' is still false. Cure: a stage's own onward set_stage runs after every other row of that stage. quest_stage > quest_stage and quest_stage > line are left unproven until the re-lay. Stills 2507, 2510, 2512, 2515, 2517.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "ending.failed": {
    "hash": "53559871f9eac5ef",
@@ -79,11 +79,11 @@
    "esp_sha": "4e5bb06957198e53"
   },
   "objective.marker:book": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "objective.marker:marker": {
    "hash": "932b90e723644b3f",
@@ -134,12 +134,26 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
-  "result.give_ownership:container@inside": {
-   "hash": "d026b682c2b895cc",
+  "result.give_ownership:activator@inside": {
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "result.give_ownership:container@inside": {
+   "hash": "10e224d6f9c8126d",
+   "station": "pg05",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "result.give_ownership:thing@inside": {
+   "hash": "10e224d6f9c8126d",
+   "station": "pg05",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "result.join_faction": {
    "hash": "932b90e723644b3f",
@@ -176,12 +190,26 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
-  "result.own_room": {
-   "hash": "d026b682c2b895cc",
+  "result.open_recipe": {
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "result.open_recipe + trigger.take:thing@inside": {
+   "hash": "10e224d6f9c8126d",
+   "station": "pg05",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "result.own_room": {
+   "hash": "10e224d6f9c8126d",
+   "station": "pg05",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "result.raise_skill": {
    "hash": "932b90e723644b3f",
@@ -233,11 +261,11 @@
    "esp_sha": "4e5bb06957198e53"
   },
   "result.start_quest": {
-   "hash": "ef9c0c682d133f8f",
+   "hash": "b2480d3ea12cb788",
    "station": "pg11",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 8: 'Begin station 8.' -> 11A stage 10, 11B started at 10. 'Move the second quest on.' -> 11A stage 20 then 30 and completed; 11B moved to 20 by 11A's stage 20; 11C's stage 10 done. FAULT (builder, batched): 11B stayed at 20, never 30, so Keeper 8B offers no 'Close the second quest.' (it wants 11B at 30). Cause: 11A's stage 20 runs its own set_stage 30 before the row that moves 11B to 20; SetStage runs stage 30's rows at once, where 'if 11B has done 20' is still false. Cure: a stage's own onward set_stage runs after every other row of that stage. quest_stage > quest_stage and quest_stage > line are left unproven until the re-lay. Stills 2507, 2510, 2512, 2515, 2517.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "result.switch_off:activator@inside": {
    "hash": "0f3c7406f70730c9",
@@ -309,6 +337,13 @@
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
   },
+  "start.game": {
+   "hash": "b2480d3ea12cb788",
+   "station": "pg11",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
   "start.line": {
    "hash": "932b90e723644b3f",
    "station": "pg01",
@@ -324,11 +359,11 @@
    "esp_sha": "4e5bb06957198e53"
   },
   "start.quest_stage": {
-   "hash": "ef9c0c682d133f8f",
+   "hash": "b2480d3ea12cb788",
    "station": "pg11",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 8: 'Begin station 8.' -> 11A stage 10, 11B started at 10. 'Move the second quest on.' -> 11A stage 20 then 30 and completed; 11B moved to 20 by 11A's stage 20; 11C's stage 10 done. FAULT (builder, batched): 11B stayed at 20, never 30, so Keeper 8B offers no 'Close the second quest.' (it wants 11B at 30). Cause: 11A's stage 20 runs its own set_stage 30 before the row that moves 11B to 20; SetStage runs stage 30's rows at once, where 'if 11B has done 20' is still false. Cure: a stage's own onward set_stage runs after every other row of that stage. quest_stage > quest_stage and quest_stage > line are left unproven until the re-lay. Stills 2507, 2510, 2512, 2515, 2517.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.death:creature@outside": {
    "hash": "3d264251c7f04d36",
@@ -366,32 +401,32 @@
    "esp_sha": "4e5bb06957198e53"
   },
   "trigger.line:topic:person@inside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.line:topic:person@inside > trigger.line:topic:person@inside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.line:topic:person@inside > trigger.take:container@outside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.line:topic:person@inside > trigger.take:thing@outside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.line:topic:person@outside": {
    "hash": "932b90e723644b3f",
@@ -415,39 +450,53 @@
    "esp_sha": "4e5bb06957198e53"
   },
   "trigger.quest_stage": {
-   "hash": "ef9c0c682d133f8f",
+   "hash": "b2480d3ea12cb788",
    "station": "pg11",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 8: 'Begin station 8.' -> 11A stage 10, 11B started at 10. 'Move the second quest on.' -> 11A stage 20 then 30 and completed; 11B moved to 20 by 11A's stage 20; 11C's stage 10 done. FAULT (builder, batched): 11B stayed at 20, never 30, so Keeper 8B offers no 'Close the second quest.' (it wants 11B at 30). Cause: 11A's stage 20 runs its own set_stage 30 before the row that moves 11B to 20; SetStage runs stage 30's rows at once, where 'if 11B has done 20' is still false. Cure: a stage's own onward set_stage runs after every other row of that stage. quest_stage > quest_stage and quest_stage > line are left unproven until the re-lay. Stills 2507, 2510, 2512, 2515, 2517.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.quest_stage > trigger.line:topic:person@outside": {
+   "hash": "b2480d3ea12cb788",
+   "station": "pg11",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.quest_stage > trigger.quest_stage": {
+   "hash": "b2480d3ea12cb788",
+   "station": "pg11",
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.take:container@inside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.take:thing@inside > trigger.use:container@inside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.take:thing@inside > trigger.use:read:book@inside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.take:thing@outside > trigger.line:topic:person@inside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.use:activator@inside": {
    "hash": "0f3c7406f70730c9",
@@ -464,25 +513,25 @@
    "esp_sha": "4e5bb06957198e53"
   },
   "trigger.use:container@inside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.use:container@inside > trigger.take:container@inside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   },
   "trigger.use:read:book@inside": {
-   "hash": "d026b682c2b895cc",
+   "hash": "10e224d6f9c8126d",
    "station": "pg05",
-   "log": "hand: Plugin e28251179a6d, film 2026-12-05-proving-ground-mn01c. In the hall, E on Keeper 11 by hand: 'Begin station 11.' -> stage 10, objective 'Open the hall keeper's chest.' The chest now prompts 'Search Chest', owned by me, not Steal; E opened it -> 'Completed: Open the hall keeper's chest. Take the garlic.' Took the garlic -> 'Completed: Take the garlic. Read the notes on the table.' E on the book on the table, read -> stage 40, quest completed, garlic held, and the hall's cell owner reads 00000007 (the player: own_room ran). Not checked: the recipe at the cookpot (open_recipe), left unrecorded. Stills 2431, 2434, 2436, 2437, 2438, 2439, 2441, 2442.",
-   "esp": "ArgoniaProvingGround-e28251179a6d.esp",
-   "esp_sha": "4e5bb06957198e53"
+   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
+   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
+   "esp_sha": "a37d1608ce5c3fb3"
   }
  }
 }

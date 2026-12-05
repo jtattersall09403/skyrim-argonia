@@ -539,3 +539,8 @@
 {"t": "cmd", "place": "proving-ground", "verb": "promises", "sub": "", "kind": "checking", "start": 1796506709.8, "end": 1796506710.0, "secs": 0.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796506709", "args": "proving-ground --fill", "counts": {}}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796506742.92, "end": 1796506759.86, "secs": 16.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796506709", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "pass", "at": 1796506771.75, "edge": "end", "what": "MN05's mat indoors: a station covers give_ownership:activator@inside", "pass": "p1796506709"}
+{"t": "pass", "at": 1796509493.12, "edge": "start", "what": "walk pg11 pg13 pg05 pg08 pg09 pg03 pg04 pg06 pg15 pg20 pg36 on plugin 0fca567cdc5f, filmed", "id": "p1796509493", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796509505.77, "name": "walk: lay and new game", "note": "", "pass": "p1796509493"}
+{"t": "phase", "at": 1796510337.66, "name": "walk: pg11", "note": "", "pass": "p1796509493"}
+{"t": "phase", "at": 1796510539.83, "name": "walk: pg13", "note": "", "pass": "p1796509493"}
+{"t": "phase", "at": 1796510746.14, "name": "walk: pg05", "note": "", "pass": "p1796509493"}
