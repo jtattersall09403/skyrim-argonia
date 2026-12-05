@@ -6,17 +6,17 @@
 - Hall: the speaker's mat and the hearing marks, the courier's mat inside the north door, four totems, four banners
   on poles by the throne, two fires flanking the walk from the stone door (axis to the throne clear), the throne a
   still static of ours (ArgoniaOwn.esp:00C3E3). Lamp Walk: offering stand (its bowl XANOFFERBOWLA a second shrine),
-  two seats, records shelf with four lore books and The Buying Game. Name Room and Tally Room furnished.
-- Tally Room door named, Adept lock, its key on Raxeela-Hut and Nesh-Deeka; Name Room door named. The Lamp Walk has
+  two seats, records shelf with four lore books and The Buying Game. Name Room and Runners' Room furnished.
+- Runners' Room door named, Adept lock, its key on Raxeela-Hut and Nesh-Deeka; Name Room door named. The Lamp Walk has
   no door of its own to name.
 - Outside: the elders' clawed hide banner over the stone door, a lamp post each side.
 - People: the nine routines of the plan; Hixee-Ra trains Speech (give 21), Meeja-Tsoi's stand trades (give 22).
 - Owner's additions (p192-p198): bowl shrine, Owing paid to Raxeela-Hut, records shelf, built; the first-entry
-  hearing owed to the scenes tool; no lizard fits; Tally chest A and Nesh-Deeka's spare mat await MN05's give_ownership.
+  hearing owed to the scenes tool; no lizard fits; Runners' chest A and Nesh-Deeka's spare mat await MN05's give_ownership.
 - Quest lane: door.mn.tally-room rows, markers XANTALLYNESH and XANTALLYOFFICER, promise rows p102, p103, p161-p174.
 - Door frames: the six hand-added mud-dome doors (council house front and back, Kuzuul-Se's house, two house copies,
   the causeway watch) have the source's frame MudHutDoorway02B at its offset, each named its entrance's carrier.
-- Inspector (stills 0003-0008): fixed the Tally Room officer's mark (stood in the back desk; quest spot moved with
+- Inspector (stills 0003-0008): fixed the Runners' Room officer's mark (stood in the back desk; quest spot moved with
   it), the ledger on the table, the paper lantern on the floor (now a lit candle bowl), Meeja-Tsoi's mark off the
   table. Left: elders drawn in their benches (they sit in game); banners, textures and the mirrored hall are the
   source's; the offering bowls stand empty.
