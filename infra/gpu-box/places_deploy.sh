@@ -4,7 +4,9 @@
 # dialogue quest is Start Game Enabled: the engine starts the quests a SEQ lists before a new game's first frame, as
 # Argonia.seq does for Argonia.esp) and the compiled scripts it names (TIF_ARG_BoatTravel.pex, TIF_ARG_NoSurrender.pex, compiled with the rest
 # of papyrus/ by records_jobs.sh papyrus into out/gpu/papyrus), then stack.ps1 -World NewWorld on.
-#   places_deploy.sh [--dry-run]   --dry-run: check and stage only (the SEQ built, every file named), nothing sent
+#   places_deploy.sh [--dry-run] [--quests-only]   --dry-run: check and stage only (the SEQ built, every file named),
+#                                  nothing sent; --quests-only: no place built, the places plugin the machine holds (the
+#                                  last places deploy's) kept, and the scenes, quests and scripts built over it and laid
 # Refuses a place whose world records (those it stands on: tools/places/worldparts.py) are no longer
 # out/newworld/plugin's world file's, or a place whose check read another
 # build (PLACES_FORCE=1 overrides). Rerunnable: every file is replaced, nothing else is touched.
@@ -16,7 +18,8 @@ set -euo pipefail
 export ARGONIA_HEAVY_PRIORITY=1   # the play machine waits on this deploy: its heavy steps go first (tools/places/heavy_lock.py)
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 dry=0
-for a in "$@"; do case "$a" in --dry-run) dry=1 ;; *) sed -n '2,13p' "$0"; exit 2 ;; esac; done
+quests_only=0
+for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) quests_only=1 ;; *) sed -n '2,13p' "$0"; exit 2 ;; esac; done
 # each step's time, as deploy.sh prints its "== N s" lines
 mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
 esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp
@@ -24,8 +27,18 @@ seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=()
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # the places plugin and every place's check current for main's place files, before anything reaches the play machine:
 # what the refresh names stale (a check of another plugin, place files changed since) is built and checked here
-stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
-if [ -n "$stale" ] || [ ! -f "$esp" ]; then
+plugdir=out/places/plugin
+if [ $quests_only = 1 ]; then
+  # the places plugin the machine holds: the last places deploy's copy, kept by its sha
+  sha=$(tail -1 "$HOME/.argonia/state/places-deploys.jsonl" | python3 -c 'import json,sys; print(json.load(sys.stdin)["esp_sha256"])')
+  plugdir="$HOME/.argonia/state/deployed-plugins/$sha"; esp="$plugdir/ArgoniaNWPlaces.esp"
+  [ -f "$esp" ] || { echo "places deploy --quests-only: no kept copy of the deployed places plugin $sha" >&2; exit 1; }
+  echo "places deploy --quests-only: over the places plugin the machine holds, $sha ($(tail -1 "$HOME/.argonia/state/places-deploys.jsonl" | python3 -c 'import json,sys; print(json.load(sys.stdin)["commit"][:9])'))"
+  stale=""
+else
+  stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
+fi
+if [ $quests_only = 0 ] && { [ -n "$stale" ] || [ ! -f "$esp" ]; }; then
   echo "places deploy: refreshing first: ${stale:-the plugin is missing}"
   "$hs_py" -m tools.places refresh $stale || echo "places deploy: the refresh names reds (above); the deploy holds to its own rule below"
 fi
@@ -49,7 +62,7 @@ for f in out/gpu/papyrus/*.pex; do [ -f "papyrus/$(basename "$f" .pex).psc" ] &&
 # the deploy lays a copy taken now, with its build.json: a landing that rebuilds out/places meanwhile changes neither
 # what is laid nor what the record names (the record is this copy, whose readback must match)
 stg=$(mktemp -d); trap 'rm -rf "$stg"' EXIT
-mkdir -p "$stg/places/plugin"; cp out/places/plugin/ArgoniaNWPlaces.esp out/places/plugin/build.json "$stg/places/plugin/"
+mkdir -p "$stg/places/plugin"; cp "$plugdir/ArgoniaNWPlaces.esp" "$plugdir/build.json" "$stg/places/plugin/"
 ln -s "$(pwd)/out/places/shards" "$stg/places/shards"
 esp="$stg/places/plugin/ArgoniaNWPlaces.esp"
 python3 -c 'import hashlib,json,sys; b=json.load(open(sys.argv[2])); sys.exit(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest() != b["esp_sha256"])' "$esp" "$stg/places/plugin/build.json" \
@@ -76,7 +89,8 @@ if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests 
     || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
   key_mark quests "$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus)"
 fi
-python3 - "$esm" "$esp" <<'PY' || [ -n "${PLACES_FORCE:-}" ]
+# (the places plugin kept as laid by --quests-only was held to these at its own deploy)
+[ $quests_only = 1 ] || python3 - "$esm" "$esp" <<'PY' || [ -n "${PLACES_FORCE:-}" ]
 import json, sys
 sys.path.insert(0, "")
 from pathlib import Path
