@@ -91,6 +91,8 @@ def build_tool() -> None:
 
 def check(out: Path, cells: set | None = None) -> dict:
     from tools.navmesh import checks, province
+    if not (out / "in" / "height.f32").exists():
+        return rebuild_for_check(out)
     if cells is None:
         cells = {tuple(c) for c in json.loads((out / "in" / "cells.json").read_text())}
     t0 = time.time()
@@ -104,10 +106,27 @@ def check(out: Path, cells: set | None = None) -> dict:
     return {**res, "check_s": check_s}
 
 
+def rebuild_for_check(out: Path) -> dict:
+    """The input rasters of an ended build are deleted by the tidy (nothing reads them but this check): a check
+    that finds them gone builds the box again from what build.json recorded, which writes them and checks it.
+    A place's navmesh (built with the place's own objects and heights) is rebuilt by the place build instead."""
+    try:
+        made = json.loads((out / "build.json").read_text())
+    except (OSError, ValueError):
+        raise SystemExit(f"navmesh check: {out} has no input rasters and no build.json; build it first")
+    if not made.get("plugin"):
+        raise SystemExit(f"navmesh check: {out}'s input rasters are gone and it was built with a place's own inputs: "
+                         "rebuild the place (python -m tools.places build <place>), which writes them again")
+    print(f"navmesh check: {out}'s input rasters are gone (deleted after its build ended); rebuilding them", flush=True)
+    res = build(out, made["box"], Path(made["plugin"]), run_check=True)
+    return {**res["check"], "check_s": res["times"].get("check_s", 0)}
+
+
 def build(out: Path, box=None, plugin: Path = world.PLUGIN, run_check: bool = True, objects=None, cells=None,
           land=None, heights=None, polylines=None, after_inputs=None, refs: Path | None = None, resolver=None,
           cleared=None) -> dict:
     from tools.navmesh import inputs, stitch
+    from_plugin = all(x is None for x in (objects, heights, polylines, cells, refs, resolver, cleared, after_inputs))
     land = land or world.Land.load(plugin)
     box = tuple(box) if box else (land.box[0] + 1, land.box[1] + 1, land.box[2] - 1, land.box[3] - 1)
     cells = world.navmesh_cells(land) if cells is None else cells
@@ -141,6 +160,8 @@ def build(out: Path, box=None, plugin: Path = world.PLUGIN, run_check: bool = Tr
     (out / "navi.json").write_text(json.dumps(navi, sort_keys=True) + "\n")
     sha = records_sha256(out)
     res = {"box": list(box), "build_id": land.build_id, "times": t, "totals": totals, "sha256": sha}
+    if from_plugin:
+        res["plugin"] = str(plugin)   # built from the plugin alone: a check can build it again (rebuild_for_check)
     if "placed" in grid:  # objects: the placed references whose collision was fed to the voxeliser
         res["placed"] = {**grid["placed"], "objects": grid["placed"]["fed"]}
     if run_check:

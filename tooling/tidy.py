@@ -33,7 +33,8 @@ SUB_DAYS = float(os.environ.get("TIDY_SUBAGENT_DAYS", "7"))  # a subagent transc
 PIP_MB = float(os.environ.get("TIDY_PIP_MB", "200"))  # the pip cache goes once it holds this much
 EVICT_GB = float(os.environ.get("TIDY_EVICT_GB", "1"))  # cached mod archives go once they hold this much
 FLOOR_GB = float(os.environ.get("DISK_FLOOR_GB") or round(shutil.disk_usage("/").total / 2**30 * 0.10))  # a tenth of the
-# disk (19 GB of 193): job_guard.sh run tidies the disk first under this
+# disk (19 GB of 193), over three times the worst growth measured between two tidies (6 GB in two hours on
+# 2026-12-05, nine lanes building navmeshes): job_guard.sh run tidies the disk first under this
 BUCKET_EVERY_H = float(os.environ.get("TIDY_BUCKET_EVERY_H", "24"))
 STATE = Path(os.environ.get("TIDY_STATE", HOME / ".argonia/state"))
 JOBS = Path(os.environ.get("JOBS_DIR", HOME / ".argonia/jobs"))
@@ -752,15 +753,19 @@ def look_leftovers(main: Path, lanes: list[Path], now: float, days: float = 1) -
     return out
 
 
-def navmesh_rasters(trees: list[Path], now: float, days: float = 1 / 24) -> list[tuple[Path, str]]:
-    """Height, water and flag rasters a place or sample navmesh build left, untouched for `days` (so no build that
-    runs now is reading them). The world's own navmesh (out/newworld/plugin/navmesh) is the rebuild's and stays."""
+def navmesh_rasters(trees: list[Path], now: float = 0) -> list[tuple[Path, str]]:
+    """Height, water and flag rasters of a navmesh build that has ended: its build.json (written last, after the
+    build's own check) is newer than every raster, so nothing reads them again (`python -m tools.navmesh check`
+    rebuilds them when they are gone). A build that runs now has no newer build.json, so its rasters stay. The
+    world's own navmesh (out/newworld/plugin/navmesh) is the rebuild's and stays."""
     out = []
     for t in trees:
         for pat in NAV_RASTERS:
             for d in t.glob(pat):
-                out += [(f, "a navmesh build's input rasters (written whole by every build)") for f in sorted(d.iterdir())
-                        if f.is_file() and f.suffix in (".f32", ".u8") and now - f.stat().st_mtime > days * 86400]
+                stamp = d.parent / "build.json"
+                ras = [f for f in sorted(d.iterdir()) if f.is_file() and f.suffix in (".f32", ".u8")]
+                if ras and stamp.is_file() and stamp.stat().st_mtime >= max(f.stat().st_mtime for f in ras):
+                    out += [(f, "an ended navmesh build's input rasters (its check has run)") for f in ras]
     return out
 
 

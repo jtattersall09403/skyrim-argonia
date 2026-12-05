@@ -455,8 +455,14 @@ def test_navmesh_rasters_go_once_their_build_ended(tmp_path):
         write(f, "x")
     for f in (old, nested, keep, world):
         _age(f, 9)
-    got = [p for p, _ in tidy.navmesh_rasters([tmp_path], time.time())]
-    assert got == [old, nested]  # a recent build's rasters, the json beside them and the world's own navmesh stay
+    # ended builds: build.json written after the rasters; the sample's build runs still (no build.json yet)
+    for d in (old.parent.parent, nested.parent.parent, world.parent.parent):
+        write(d / "build.json", "{}")
+    got = [p for p, _ in tidy.navmesh_rasters([tmp_path])]
+    assert got == [old, nested]  # a running build's rasters, the json beside them and the world's own navmesh stay
+    write(new.parent.parent / "build.json", "{}")
+    _age(new.parent.parent / "build.json", 1)   # a build.json older than the rasters: a new build has begun
+    assert new not in [p for p, _ in tidy.navmesh_rasters([tmp_path])]
 
 
 def test_pack_cut_keeps_what_anything_names(tmp_path):
