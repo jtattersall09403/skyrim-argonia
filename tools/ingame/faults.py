@@ -148,13 +148,14 @@ DEPLOYS = Path(os.environ.get("ARGONIA_PLACES_DEPLOYS", Path.home() / ".argonia"
 
 
 def record_deploy(out: Path | None = None, repo: Path = REPO, deploys: Path | None = None) -> dict:
-    """Append the deploy of out/places/plugin: its hashes (build.json), its places and this tree's commit."""
+    """Append the deploy of out/places/plugin: its hashes (build.json), every place it holds (build.json's "held", the
+    places it was written from, not only those that build rebuilt) and this tree's commit."""
     out = OUT if out is None else out
     deploys = DEPLOYS if deploys is None else deploys
     b = json.loads((out / "places" / "plugin" / "build.json").read_text())
     commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     row = {"at": today(), "esp_sha256": b["esp_sha256"], "world_sha256": b.get("world_sha256"),
-           "places": sorted(b.get("places") or {}), "commit": commit}
+           "places": sorted(b.get("held") or b.get("places") or {}), "commit": commit}
     deploys.parent.mkdir(parents=True, exist_ok=True)
     with deploys.open("a") as f:
         f.write(json.dumps(row) + "\n")

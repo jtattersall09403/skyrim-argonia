@@ -2781,6 +2781,9 @@ def main(argv: list[str]) -> int:
         if bad := _gtx.empty_layers(esp):
             raise SystemExit(f"write: {len(bad)} empty alpha layers in {esp.name}, e.g. {bad[:3]}")
         wkp.write_text(wk)
+    # every place the plugin holds (each shard it is written from), beside "places", the ones this build rebuilt:
+    # a deploy records these, so a still of any held place proves the deployed build
+    report["held"] = sorted(Path(s).parent.name for s in shards)
     report["write_s"] = round(time.time() - t2, 1)
     report["total_s"] = round(time.time() - t0, 1)
     from tools.places import heavy_lock as _hl

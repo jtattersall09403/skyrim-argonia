@@ -390,6 +390,17 @@ def test_a_deployed_build_proves_its_stills_from_any_worktree(env, tmp_path):
     assert F.deploy_of(H(b"deployed"), "elsewhere") is None
 
 
+def test_a_deploy_holds_every_place_its_plugin_was_written_from(env, tmp_path):
+    places, stills = env
+    _still(stills, 7, "held", [0.0, 0.0, 10.0], day="2026-12-04", stamp={"plugin": H(b"both"), "world": H(b"dw")})
+    built = tmp_path / "built"
+    (built / "places" / "plugin").mkdir(parents=True)
+    (built / "places" / "plugin" / "build.json").write_text(json.dumps(
+        {"esp_sha256": H(b"both"), "world_sha256": H(b"dw"), "places": {"elsewhere": {}}, "held": ["elsewhere", "town"]}))
+    assert F.record_deploy(built)["places"] == ["elsewhere", "town"]
+    assert F.add("town", 7, "x", places=places, stills=stills, **O)["name"] == "007-held"
+
+
 def test_an_unseen_fault_is_entered_with_its_evidence(env):
     places, stills = env
     r = F.add("town", None, "the location has no map marker", places=places, stills=stills, **O)
