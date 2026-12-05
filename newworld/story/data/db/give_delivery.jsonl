@@ -473,7 +473,7 @@
 {"place_id":"jal-veesa","give_seq":5,"seq":0,"by":"ref","ref_id":"jal-veesa.D1F5Q4Q2HVXNTT6R6F58E1ZXQR","status":"delivered","why":"the weir channels (place record: fishing 'the weir channels: eels and gar'): a fishing spot at the woven weirs below the jetty (draft.add, need 5)"}
 {"place_id":"jal-veesa","give_seq":6,"seq":0,"by":"ref","ref_id":"jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST","status":"delivered","why":"the place's cooking-pot (place.json stations)"}
 {"place_id":"jal-veesa","give_seq":7,"seq":0,"by":"ref","ref_id":"jal-veesa.X8WXQR5N4SBAW6GK2G2FN9YV45","status":"delivered","why":"the place's tanning-rack (place.json stations)"}
-{"place_id":"jal-veesa","give_seq":8,"seq":0,"by":"ref","ref_id":"jal-veesa.7SWK29SQSJ276Q5JVM1M6FCTK4","status":"delivered","why":"the place's shrine (place.json stations)"}
+{"place_id":"jal-veesa","give_seq":8,"seq":0,"by":"ref","ref_id":"jal-veesa.LOOK039PLACE","status":"delivered","why":"the place's shrine (place.json stations)"}
 {"place_id":"jal-veesa","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the weir-warden: Water and Cure spells to Apprentice)"}
 {"place_id":"jal-veesa","give_seq":10,"seq":0,"by":"person","person_id":"jal-veesa.2W0S9FR08886SKP3HS2VPP27C9","status":"delivered","why":"Weeltul (resident) gives it (people.jsonl services)"}
 {"place_id":"jarecai","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: a raft-master at the river landing)"}
