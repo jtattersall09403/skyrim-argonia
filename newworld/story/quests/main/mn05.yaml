@@ -280,7 +280,7 @@ things:
 - id: item.mn05.voh-vastei-armour
   kind: item
   name: Voh-Vastei Armour (cuirass, boots, gauntlets, helm)
-  source: Sign of Cipactli's light Argonian armour, under our name (main-plot rank table; reward-gear)
+  source: Sign of Cipactli's Xanmeer light set (reward-gear), given as its four pieces by their keys in ArgoniaNewWorld.esm (0210CA cuirass, 0210C8 boots, 0210CC gloves, 0210CE helmet)
 placements:
 - ref: npc.mn.nesh-deeka
   kind: person
@@ -743,7 +743,16 @@ endings:
   seen: the player is a Voh-Vastei; the order's traders deal with them; Keel-Raa and his men stay at the lodge if alive
   rewards:
   - giveItem:
-    - item.mn05.voh-vastei-armour
+    - '0210CA:ArgoniaNewWorld.esm'
+    - 1
+  - giveItem:
+    - '0210C8:ArgoniaNewWorld.esm'
+    - 1
+  - giveItem:
+    - '0210CC:ArgoniaNewWorld.esm'
+    - 1
+  - giveItem:
+    - '0210CE:ArgoniaNewWorld.esm'
     - 1
   - giveItem:
     - 'helstrom:keym:door:HelstromXanmeer:King of the Murkmire.esp:84072C'
