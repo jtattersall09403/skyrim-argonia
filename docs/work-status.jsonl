@@ -17,3 +17,5 @@
 {"item": "quest:MN05:dialogue", "state": "done", "evidence": "e5ceaa0f2", "at": "2026-12-05T17:10:24Z"}
 {"item": "quest:MN05:intents", "state": "start", "evidence": "reader pass running", "at": "2026-12-05T17:10:28Z"}
 {"item": "quest:MN05:intents", "state": "done", "evidence": "3b2a4daef: reader rows yes after fixes; lint, echoes, lengths, gimmicks 0", "at": "2026-12-05T18:59:54Z"}
+{"item": "quest:MN04:dialogue", "state": "done", "evidence": "Nesh-Deeka's line 0c8de903e; intent rounds clean", "at": "2026-12-05T20:09:13Z"}
+{"item": "quest:MN04:built", "state": "done", "evidence": "plugin.sh quests MN01-MN04 rc 0: read-back 0 diffs, questcheck 0, placecheck 0; walk plan mn04.walk.md", "at": "2026-12-05T20:09:13Z"}
