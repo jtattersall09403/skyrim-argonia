@@ -47,3 +47,12 @@ def test_the_record_is_the_staged_copy_not_what_out_holds_later(tmp_path):
     (stg / "build.json").write_text(json.dumps({"esp_sha256": sha, "held": ["a", "b"]}))
     row = faults.record_deploy(tmp_path / "stg", deploys=tmp_path / "state/deploys.jsonl")
     assert row["esp_sha256"] == sha and row["places"] == ["a", "b"]
+
+
+def test_a_record_from_the_machine_reads_hash_and_places_from_the_laid_plugin(tmp_path, monkeypatch):
+    import hashlib
+    from tools.ingame import faults
+    monkeypatch.setattr(faults, "places_in", lambda esp: ["a", "b"])
+    out = faults.stage_from_machine(tmp_path / "m", get=lambda p: p.write_bytes(b"laid"))
+    row = faults.record_deploy(out, deploys=tmp_path / "state/deploys.jsonl")
+    assert row["esp_sha256"] == hashlib.sha256(b"laid").hexdigest() and row["places"] == ["a", "b"]

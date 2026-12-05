@@ -156,6 +156,28 @@ DEPLOYS = Path(os.environ.get("ARGONIA_PLACES_DEPLOYS", Path.home() / ".argonia"
 KEEP_DEPLOYED = 3
 
 
+def places_in(esp: Path) -> list[str]:
+    """The places a places plugin holds, read from the plugin itself: each place's own records carry ANP_<place>_."""
+    import re
+    from tools.argonia_world import esm
+    return sorted({m.group(1) for r in esm.Plugin.read(esp).records() if (m := re.match(r"ANP_([a-z0-9-]+)_", r.edid or ""))})
+
+
+def stage_from_machine(dest: Path, get=None) -> Path:
+    """The places plugin the game machine holds, fetched to dest/places/plugin with a build.json written from the
+    plugin itself (its hash and the places it holds): a record of what is laid when no staged copy was kept."""
+    plug = dest / "places" / "plugin"
+    plug.mkdir(parents=True, exist_ok=True)
+    esp = plug / "ArgoniaNWPlaces.esp"
+    if get is None:
+        run = REPO / "infra/gpu-box/run.sh"
+        get = lambda p: subprocess.run([str(run), "get", "C:/argonia/ours/newworld/ArgoniaNWPlaces.esp", str(p)], check=True, capture_output=True)
+    get(esp)
+    held = places_in(esp)
+    (plug / "build.json").write_text(json.dumps({"esp_sha256": sha256(esp), "held": held, "places": held, "from": "the game machine"}))
+    return dest
+
+
 def record_deploy(out: Path | None = None, repo: Path = REPO, deploys: Path | None = None) -> dict:
     """Append the deploy of out/places/plugin: its hashes (build.json), every place it holds (build.json's "held", the
     places it was written from, not only those that build rebuilt) and this tree's commit."""
@@ -740,6 +762,8 @@ def main(argv: list[str]) -> int:
     a.add_argument("--origin-evidence", required=True, help="what shows it: the commit and the row it cured, or the earlier still")
     sub.add_parser("deployed", help="record the places deploy of out/places/plugin (places_deploy.sh runs it)").add_argument(
         "--out", help="the folder whose places/plugin was laid (places_deploy.sh's staged copy)")
+    sub.choices["deployed"].add_argument("--from-machine", action="store_true",
+                                         help="record the plugin the game machine holds, fetched back (read only)")
     li = sub.add_parser("list")
     li.add_argument("place"); li.add_argument("--state", choices=STATES)
     s = sub.add_parser("state")
@@ -778,6 +802,9 @@ def main(argv: list[str]) -> int:
         row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also)
         print(f"{row['id']} open: {row['name'] or 'unseen'}")
     elif o.verb == "deployed":
+        if o.from_machine:
+            import tempfile
+            o.out = str(stage_from_machine(Path(tempfile.mkdtemp())))
         r = record_deploy(Path(o.out) if o.out else None)
         print(f"places deploy recorded: plugin {r['esp_sha256'][:12]}, world {(r['world_sha256'] or '')[:12]}, {len(r['places'])} places, {r['commit'][:9]}")
     elif o.verb == "list":
