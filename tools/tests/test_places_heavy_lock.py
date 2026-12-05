@@ -94,6 +94,7 @@ def test_a_stuck_job_ahead_never_holds_up_the_machine(tmp_path):
     (d / "queue").mkdir(parents=True)
     old = time.time_ns() - 60 * 10**9                       # a lane on older code, waiting for a minute, never admitted
     (d / "queue" / f"0-{old:020d}-{os.getpid()}").write_text(json.dumps({"kind": "big", "pid": os.getpid(), "cwd": "/"}))
+    os.utime(d / "queue" / f"0-{old:020d}-{os.getpid()}", (old / 1e9, old / 1e9))   # never touched since: older code
     env = {**_env(lock, 100), "ARGONIA_HEAVY_STUCK_S": "1"}
     p = subprocess.Popen([sys.executable, "-c", CODE, "0", "small"], cwd=ROOT, env=env, stdout=subprocess.PIPE, text=True)
     assert p.communicate(timeout=120)[0].startswith("got small")

@@ -151,13 +151,13 @@ def acquire(kind: str) -> Path:
         while True:
             with open(d / "admit.lock", "w") as m:
                 fcntl.flock(m, fcntl.LOCK_EX)
-                q = _entries(d, "queue")
+                ticket.touch()   # this waiter is alive and runs this code: its ticket is fresh
+                # the head of the queue by class then arrival, among the waiters that keep their tickets fresh: a ticket
+                # untouched for STUCK_S belongs to older admission code (a lane's own worktree) that never admits it,
+                # and never holds up the machine; a later ticket never goes ahead of a fresh one
+                now = time.time()
+                q = [(f, e) for f, e in _entries(d, "queue") if f == ticket or now - f.stat().st_mtime < STUCK_S]
                 first = bool(q) and q[0][0] == ticket
-                if not first and q and not _entries(d, "running"):
-                    # the jobs ahead have waited STUCK_S with nothing running: they run older admission code that
-                    # never admits them (a lane's own worktree), so they never hold up the machine
-                    ahead = q[:[f for f, _ in q].index(ticket)] if ticket in [f for f, _ in q] else q
-                    first = all(time.time_ns() - int(f.name.split("-")[1]) > STUCK_S * 1e9 for f, _ in ahead)
                 ok, why = _fits(d, kind)
                 if first and ok:
                     est = estimate(d, kind) or UNMEASURED_GB * GB
