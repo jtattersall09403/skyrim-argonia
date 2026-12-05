@@ -11,6 +11,10 @@
 #                       rewrote or removed has none); when it is not the last one sent the folder is sent whole
 KEY_DIR="${ARGONIA_STATE:-$HOME/.argonia/state}/deploy-keys"
 
+# files no build reads, kept out of every key: a place's time log and state note, and the proving ground's proof ledger
+KEY_NOISE=(':(exclude,glob)**/timelog.jsonl' ':(exclude,glob)**/STATE.md' ':(exclude,glob)**/walk-faults.jsonl'
+  ':(exclude)tools/questform/provingground/proven.json')
+
 input_key() {
   local dirs=() files=() seen=0 a
   for a in "$@"; do
@@ -18,7 +22,8 @@ input_key() {
   done
   {
     for a in "${files[@]}"; do if [ -f "$a" ]; then sha256sum < "$a"; else echo "missing $a"; fi; done
-    if [ ${#dirs[@]} -gt 0 ]; then git ls-files -s -- "${dirs[@]}"; git diff HEAD -- "${dirs[@]}"; git ls-files -o --exclude-standard -- "${dirs[@]}" | xargs -r sha256sum; fi
+    if [ ${#dirs[@]} -gt 0 ]; then dirs+=("${KEY_NOISE[@]}")
+      git ls-files -s -- "${dirs[@]}"; git diff HEAD -- "${dirs[@]}"; git ls-files -o --exclude-standard -- "${dirs[@]}" | xargs -r sha256sum; fi
   } | sha256sum | cut -c1-16
 }
 

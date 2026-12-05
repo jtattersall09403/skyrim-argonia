@@ -33,6 +33,16 @@ hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # the places plugin and every place's check current for main's place files, before anything reaches the play machine:
 # what the refresh names stale (a check of another plugin, place files changed since) is built and checked here
 plugdir=out/places/plugin
+. "$(dirname "$0")/deploy_keys.sh"
+# the build-VM part as one step: its key is every input it reads and every output it leaves, read after a green
+# preflight and stamped; a lay whose key matches starts at the machine steps
+build_key() { input_key "$esm" out/places/plugin/ArgoniaNWPlaces.esp out/places/plugin/build.json "$scenes" out/ArgoniaQuests.esp \
+  out/ArgoniaProvingGround.esp mods/dependencies.json <(echo "${DEPLOY_QUESTS:-}") \
+  -- newworld story tools papyrus infra/gpu-box; }
+built=0
+if [ $quests_only = 0 ] && [ $preflight = 0 ] && key_fresh preflight "$(build_key)"; then
+  built=1; echo "places deploy: the build-VM part is as the last green preflight left it: starting at the machine steps"
+fi
 if [ $quests_only = 1 ]; then
   # the places plugin the machine holds: the last places deploy's copy, kept by its sha
   sha=$(tail -1 "$HOME/.argonia/state/places-deploys.jsonl" | python3 -c 'import json,sys; print(json.load(sys.stdin)["esp_sha256"])')
@@ -40,10 +50,11 @@ if [ $quests_only = 1 ]; then
   [ -f "$esp" ] || { echo "places deploy --quests-only: no kept copy of the deployed places plugin $sha" >&2; exit 1; }
   echo "places deploy --quests-only: over the places plugin the machine holds, $sha ($(tail -1 "$HOME/.argonia/state/places-deploys.jsonl" | python3 -c 'import json,sys; print(json.load(sys.stdin)["commit"][:9])'))"
   stale=""
-else
+elif [ $built = 0 ]; then
   stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
 fi
-if [ $quests_only = 0 ] && { [ -n "$stale" ] || [ ! -f "$esp" ]; }; then
+if [ $built = 1 ]; then stale=""; fi
+if [ $quests_only = 0 ] && [ $built = 0 ] && { [ -n "$stale" ] || [ ! -f "$esp" ]; }; then
   echo "places deploy: refreshing first: ${stale:-the plugin is missing}"
   "$hs_py" -m tools.places refresh $stale || echo "places deploy: the refresh names reds (above); the deploy holds to its own rule below"
 fi
@@ -79,7 +90,7 @@ for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records
 . "$(dirname "$0")/deploy_keys.sh"
 scenes_key=$(input_key "$esp" "$esm" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
   -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus)
-if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
+if [ $built = 1 ] || key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes \
     || { echo "places deploy refused: plugin.sh scenes (above)" >&2; exit 1; }
   key_mark scenes "$(input_key "$esp" "$esm" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
@@ -89,13 +100,13 @@ fi
 # the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
 quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq
 quests_key=$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus)
-if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"; else
+if [ $built = 1 ] || key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"; else
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
     || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
   key_mark quests "$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus)"
 fi
 # (the places plugin kept as laid by --quests-only was held to these at its own deploy)
-[ $quests_only = 1 ] || python3 - "$esm" "$esp" <<'PY' || [ -n "${PLACES_FORCE:-}" ]
+[ $quests_only = 1 ] || [ $built = 1 ] || python3 - "$esm" "$esp" <<'PY' || [ -n "${PLACES_FORCE:-}" ]
 import json, sys
 sys.path.insert(0, "")
 from pathlib import Path
@@ -126,7 +137,7 @@ PY
 borders=("$esm" "$esp"); [ -f out/ArgoniaProvingGround.esp ] && borders+=(out/ArgoniaProvingGround.esp)
 # checked once per set of plugins: the same files passed before need no second read
 border_key=$(input_key "${borders[@]}" -- tools/ArgoniaPlugin)
-if ! key_fresh borders "$border_key"; then
+if [ $built = 0 ] && ! key_fresh borders "$border_key"; then
   DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwborders check "${borders[@]}" \
     || [ -n "${PLACES_FORCE:-}" ] || { echo "places deploy: a plugin's cells or markers miss their border (above)" >&2; exit 1; }
   key_mark borders "$border_key"
@@ -164,8 +175,8 @@ if ! grep -q '"bake:' "$fc_dir/stamps.json" 2>/dev/null; then
     | tar -C "$(dirname "$fc_dir")" -xf - && echo "faces: restored the bake of $last"
 fi
 mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
-"$hs_py" -m tools.places.faces build
-"$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }
+[ $built = 1 ] || "$hs_py" -m tools.places.faces build
+[ $built = 1 ] || "$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
 [ $dry = 1 ] && { echo "dry run: nothing sent"; exit 0; }
 # the made files, built and checked here before anything reaches the machine: the Hist's sick and dead textures
@@ -177,13 +188,13 @@ bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
 sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
-"$hs_py" -m tools.places.hist_states build
-"$hs_py" -m tools.newart.banners build
-"$hs_py" -m tools.newart.banners check >/dev/null || { echo "places deploy refused: tools.newart.banners check" >&2; exit 1; }
-"$hs_py" -m tools.newart.signs build
-"$hs_py" -m tools.newart.signs check >/dev/null || { echo "places deploy refused: tools.newart.signs check" >&2; exit 1; }
-"$hs_py" -m tools.newart.still build >/dev/null || { echo "places deploy refused: tools.newart.still build" >&2; exit 1; }
-"$hs_py" -m tools.newart.still check >/dev/null || { echo "places deploy refused: tools.newart.still check" >&2; exit 1; }
+[ $built = 1 ] || "$hs_py" -m tools.places.hist_states build
+[ $built = 1 ] || "$hs_py" -m tools.newart.banners build
+[ $built = 1 ] || "$hs_py" -m tools.newart.banners check >/dev/null || { echo "places deploy refused: tools.newart.banners check" >&2; exit 1; }
+[ $built = 1 ] || "$hs_py" -m tools.newart.signs build
+[ $built = 1 ] || "$hs_py" -m tools.newart.signs check >/dev/null || { echo "places deploy refused: tools.newart.signs check" >&2; exit 1; }
+[ $built = 1 ] || "$hs_py" -m tools.newart.still build >/dev/null || { echo "places deploy refused: tools.newart.still build" >&2; exit 1; }
+[ $built = 1 ] || "$hs_py" -m tools.newart.still check >/dev/null || { echo "places deploy refused: tools.newart.still check" >&2; exit 1; }
 mark "faces, banners, signs, still copies (build VM)"
 # the build this lay carries: every machine step below is stamped with it, so a rerun of the same build starts at the
 # first step not done, and any change of what is laid lays it all again
@@ -191,7 +202,7 @@ lay_key=$(input_key "$esm" "$esp" "$scenes" "$seq" "$quests" "$quests_seq" "${pe
   -- infra/gpu-box tools/places/hist_states.py tools/newart)
 if [ $preflight = 1 ]; then
   mkdir -p "$KEY_DIR"; cp "$esp" "$plugdir/build.json" "$KEY_DIR/" 2>/dev/null || true
-  echo "$lay_key" > "$KEY_DIR/preflight.key"
+  key_mark preflight "$(build_key)"
   echo "PLACES PREFLIGHT OK: build $lay_key ready to lay; nothing sent"; exit 0
 fi
 run="$here/run.sh"
