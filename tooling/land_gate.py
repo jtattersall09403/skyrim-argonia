@@ -190,7 +190,9 @@ def tables_sources_changed(paths: list[str]) -> bool:
 
 def _faults(pid: str, cwd: Path) -> tuple[int, set[str], str]:
     r = subprocess.run([_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"], cwd=cwd, capture_output=True, text=True)
-    return r.returncode, {ln for ln in r.stdout.splitlines() if ln.startswith("FAIL ")}, r.stdout + r.stderr
+    # a fault is compared by its words: a promise key (a hash of where the words are said) is no part of the fault
+    return r.returncode, {re.sub(r" \([0-9a-f]{10}\)", "", ln) for ln in r.stdout.splitlines() if ln.startswith("FAIL ")}, \
+        r.stdout + r.stderr
 
 
 def draft_check(pid: str, base: str | None) -> bool:
