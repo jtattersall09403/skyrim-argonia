@@ -1,0 +1,299 @@
+{
+ "topic.mn05-nesh-who": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I am Nesh-Deeka. People here know me as the one who sends runners out to the towns with the elders' word.",
+     "For the Toh-Reel-Ka I am the handler in this country. The order's people bring me what they learn, and I give them their work.",
+     "Vosh-Leera is one of the people who send me word now and then."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn05-report": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Vosh-Leera sent me. The Unbound are draining the trees.",
+    "lines": [
+     "I know it already, but tell me all of it, from the sealed scar to Sesk's names. Good. Then Cuts-the-Old-Knot wants the Eye of Argonia.",
+     "The Eye is the lost jewel of the old priest-kings, who ruled the marsh before any history was written. They cut it from Hist amber.",
+     "Amber is the solid sap that the trees no longer make. The Eye lies at the Root, the place under the sea where the roots of every Hist meet.",
+     "The last king sealed its gate, and no living diver has found it. In the old songs a beast keeps the Root. What do you think her draught is for?"
+    ],
+    "facts": [
+     "fact.mn05.eye"
+    ]
+   }
+  ]
+ },
+ "topic.mn05-draught": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Sap makes a fighter strong. She means to kill the beast that keeps the Root.",
+    "lines": [
+     "I think so too. As the old songs tell it, her draught is to make her strong enough to kill that beast. Now I want proof of you.",
+     "Keel-Raa, an Unbound go-between, lodges at the Boatmen's Lodge, the inn by the raft landing. He has a jar of stolen sap in his pack. Bring it to me.",
+     "He sits at the far end of the hold with two hired men. He is not looking for a fight, and he will talk. Buy the jar, or lift it from his pack.",
+     "If they catch you at the pack, all three will fight. Taking it by force is no crime either, because his band pays the levy to look away from them."
+    ],
+    "facts": [
+     "fact.mn05.draught",
+     "fact.mn05.go-between"
+    ]
+   }
+  ]
+ },
+ "topic.mn-eye-of-argonia": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Tell me about the Eye of Argonia.",
+    "lines": [
+     "The priest-kings cut it in the oldest days, when the Hist still made sap as hard as stone.",
+     "People say it is the knot that joins every root to every other. Used where it sits, it could pour strength down every root at once.",
+     "Relic-hunters have chased it for centuries. Most of them have chased glass."
+    ],
+    "facts": [
+     "fact.mn05.eye"
+    ]
+   }
+  ]
+ },
+ "topic.mn-the-root": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is the Root?",
+    "lines": [
+     "Every Hist is joined to every other through its roots. Somewhere off the coast, deep under the sea, all of those roots meet in one place.",
+     "That place is the Root. The priest-kings built over it, and the last of them sealed its gate. Nobody living knows the way down."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-order-history": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Tell me the order's history.",
+    "lines": [
+     "Toh-Reel-Ka is Jel for Secret Warriors. The Xeech-Leel made the order in the Void Nights, from 4E 98 to 100, when the moons vanished.",
+     "Every tribe was afraid that its trees were turning again. The order was sworn to guard the Root Talk, the great gathering of the tribes here.",
+     "It was sworn to guard Lilmoth's third tree as well. Its one charge has not changed. No tree, and nobody allied with one, may bring another Umbriel.",
+     "We answer to the council of the Xeech-Leel and to nobody else."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-ranks": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What are the order's ranks?",
+    "lines": [
+     "From the lowest, Voh-Vastei is Apprentice. Above it, Toh-Wo is Secret-Speaker, one who brings secrets in. Reel-Ka, Warrior, is a full member.",
+     "Ka-Deelith is War-Teacher, who trains the warriors. At the top is Toh-Nassa, Leader of the Secret.",
+     "Each rank brings gear and gold, and more of the order's doors open to you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-xeech-leel": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are the Xeech-Leel?",
+    "lines": [
+     "They are the party that rules the province. Their name is Jel for People of the New Beginning.",
+     "Their council sits here in Helstrom. It holds its open sittings in the great hall of the Xanmeer, outside the Runners' Room.",
+     "They swore to govern in the open. The order is the part of their work that is not done in the open."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-umbriel": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What was Umbriel?",
+    "lines": [
+     "Umbriel was a city that flew. The An-Xileel, who ruled the marsh then, drove Lilmoth's Hist mad and drew the city down through it.",
+     "The order exists so that nothing like it ever happens again."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn05-give-jar": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Here is Keel-Raa's jar.",
+    "lines": [
+     "Good. You are Voh-Vastei now, an apprentice of the order, and our traders will deal with you. Take this armour and two hundred gold for the road.",
+     "This key is to the Runners' Room. Use the chest by the table as your own. The other is to my house, and the spare mat there is yours to sleep on.",
+     "Find the Root before the Unbound, and use the Eye where it sits to heal the trees. My one lead is an 'Eye of Argonia' for sale in Gideon's market.",
+     "Most such eyes are glass, so find out where this one came from. Cheeval-Xu, the rootworm handler at the root landing, takes the fare to Gideon."
+    ],
+    "facts": [
+     "fact.mn05.aim",
+     "fact.mn05.gideon"
+    ]
+   }
+  ]
+ },
+ "topic.mn-the-hunt": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Remind me what we are hunting, and why.",
+    "lines": [
+     "The Hist are sickening one by one. The Unbound drain them and seal the scars with a grey paste.",
+     "Their leader, Cuts-the-Old-Knot, brews the sap into a draught. I believe she wants the strength from it to kill the beast that guards the Root.",
+     "The Root is the meeting place of all the trees' roots. There, behind a sealed gate, lies the priest-kings' jewel of Hist amber.",
+     "That jewel is the Eye of Argonia. We want you to reach it before her and heal the trees with it, there at the Root. My one lead is the eye in Gideon."
+    ],
+    "facts": [
+     "fact.mn05.eye",
+     "fact.mn05.draught",
+     "fact.mn05.aim"
+    ]
+   }
+  ]
+ },
+ "topic.mn05-gideon": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Tell me about Gideon.",
+    "lines": [
+     "Gideon is the relic-dealers' city on the western frontier, full of Imperials and old records. Its people keep the Xeech-Leel at arm's length.",
+     "In its market you can buy anything at all, so long as someone swears that it is old."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn05-keel-who": {
+  "speaker": "npc.mn.keel-raa",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I am Keel-Raa. I carry goods from the people who have them to the people who want them, and I take a share for the carrying.",
+     "I have a room at the Boatmen's Lodge while I find buyers. When my business in Helstrom is done, I will not stay a day longer.",
+     "Varus Atrius, the Imperial, and Ah-Meesei work for me. I hired them to stay close while I wait, and they earn their pay."
+    ],
+    "facts": [
+     "fact.mn05.go-between"
+    ]
+   }
+  ]
+ },
+ "topic.mn05-keel-jar": {
+  "speaker": "npc.mn.keel-raa",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I hear you have a jar of sap.",
+    "lines": [
+     "I do. I did not think anyone in Helstrom knew of it.",
+     "It is in my pack, on the crates at the far end of the hold. It stays in the pack until someone pays for it, and Varus and Ah-Meesei see to that.",
+     "A hundred gold, and the jar is yours. It is a fair price for sap, and I will not go lower."
+    ],
+    "facts": [
+     "fact.mn05.go-between"
+    ]
+   }
+  ]
+ },
+ "topic.mn05-buy": {
+  "speaker": "npc.mn.keel-raa",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "A hundred gold for the jar.",
+    "lines": [
+     "A pleasure. The coin is mine now, and the jar is yours.",
+     "It is in my pack on the crates at the far end of the hold. Take the pack with it. That is yours as well."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "A hundred gold for the jar.",
+    "lines": [
+     "You do not have the coin for it. Put the whole price in your purse and come back to me. Until then, the jar stays in my pack."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn05-varus-who": {
+  "speaker": "npc.mn.varus-atrius",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "Varus Atrius. Keel-Raa pays me to stand at his elbow and look large.",
+     "So I stand there, and I look large. It's the easiest coin I've earned in this province.",
+     "If you've business, it's with him, not with me."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn05-ahmeesei-who": {
+  "speaker": "npc.mn.ah-meesei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "Ah-Meesei. I guard Keel-Raa's back while he does his business, and he pays me for it.",
+     "Keep your hands where I can see them. I do not care who you are."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn05-cheeval": {
+  "speaker": "npc.mn.cheeval-xu",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Where do I find Nesh-Deeka?",
+    "lines": [
+     "I am Cheeval-Xu. I take the fares for the rootworm, and I show the riders where to go down to it.",
+     "Nesh-Deeka keeps the city's runners. She works in the Xanmeer, the great stone hall at the far end of the main street.",
+     "Follow the main street until you reach it. Go in through the Lamp Walk and cross the hall.",
+     "Her room is through the east door behind the empty throne. Runners' Room is the name on that door."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

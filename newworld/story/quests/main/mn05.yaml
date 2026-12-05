@@ -190,7 +190,7 @@ cast:
     status: existing in the Helstrom draft (newworld/places/helstrom/people.jsonl)
     race: Argonian
     sex: male
-    role: works the rootworm at the city's Hist
+    role: the rootworm handler at the root landing
   name: Cheeval-Xu
 things:
 - id: door.mn.tally-room
