@@ -389,7 +389,9 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
             if r.get("landmark"):  # a landmark keeps its far levels, drawn from the LOD model
                 r["lod8"] = r["lod16"] = True
             r["why"] = (f"heavy full model ({r['triangles']} triangles): its derived LOD model {made[m]['lod']} "
-                        f"({made[m]['triangles']} triangles) at LOD4, by a rule naming it")
+                        f"({made[m]['triangles']} triangles) at LOD4, by a rule naming it") if not r.get("tree_shared") else (
+                        f"a landmark sharing a tree's model: its derived LOD model {made[m]['lod']} ({made[m]['triangles']} "
+                        "triangles), found by name, at LOD4, LOD8 and LOD16 by its reference rule; no model rule")
             for k, v in blocks[r["source"]][4].items():
                 load[4][k] += v * made[m]["triangles"]
         else:
@@ -591,19 +593,23 @@ def _model(r: dict) -> str:
 
 def carried(r: dict) -> bool:
     """A landmark drawn by its reference rule whose base has no LOD models of its own: its model needs a model rule."""
-    return bool(r.get("mask")) and r["mech"] in ("object", "lodmodel") and not r.get("distant_lod")
+    return (bool(r.get("mask")) and r["mech"] in ("object", "lodmodel") and not r.get("distant_lod")
+            and not r.get("tree_shared"))
 
 
 def shared_tree_models(rows: list[dict]) -> None:
-    """A landmark that needs a model rule (carried) but whose model is also a billboarded TREE's gets none: a model
+    """A landmark that needs a model rule (carried) but whose model is also a billboarded tree's gets none: a model
     rule draws every base of its model, TREE bases too, and takes their billboards away (the small world: a TREE under
-    a LOD4 Full model rule got no far form at all). Such a landmark is planned without LOD until its base carries LOD
-    models of its own (Has Distant LOD and MNAM: DynDOLOD's catch-all then draws it, the reference rule over it)."""
+    a LOD4 Full model rule got no far form at all). Such a landmark is drawn from a derived LOD model instead, which
+    DynDOLOD finds by its file name (<model>_lod_0.nif) for a static or an activator alike (dyndolod.info Mod-Authors:
+    the file-name match gives object LOD to base records of other types than STAT), with its reference rule over it at
+    Level0 and no model rule: it is planned heavy, so lodmodels.py derives the model and the plan takes it up."""
     trees = {_model(r) for r in rows if r["mech"] == "tree"}
     for r in rows:
         if carried(r) and _model(r) in trees:
-            r.update(mech="none", lod8=False, lod16=False, why="a landmark whose model is also a billboarded tree's: a "
-                     "model rule would take the trees' billboards; it needs LOD models on its own base")
+            r.update(mech="none", lod8=False, lod16=False, heavy=True, tree_shared=True,
+                     why="a landmark whose model is also a billboarded tree's: no model rule (it would take the trees' "
+                     "billboards); drawn from its derived LOD model, found by name")
 
 
 def rule_masks(rows: list[dict]) -> dict[str, dict]:
@@ -630,6 +636,10 @@ def reference_rule_faults(rows: list[dict], masks: list[str], places: Path | Non
         r = marks.get(m.lower())
         if r is None:
             faults.append(f"the reference rule {m} names no planned landmark (lod.sh map)")
+        elif r.get("tree_shared") and _model(r) in models:
+            faults.append(f"the model {_model(r)} of landmark {r['edid']} has a model rule: it would take the trees' billboards")
+        elif r.get("tree_shared") and r["mech"] != "lodmodel":
+            faults.append(f"the landmark {r['edid']} shares a tree's model and its derived LOD model is not made (lod.sh models)")
         elif carried(r) and _model(r) not in models:
             faults.append(f"the reference rule {m} ({r['edid']}) has no model rule for {_model(r)}: DynDOLOD passes its base over")
     return faults
