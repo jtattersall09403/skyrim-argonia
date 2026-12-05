@@ -691,18 +691,33 @@ def place_stills(out: Path) -> dict | None:
     return man
 
 
-def walk_film(out: Path, stills: Path = STILLS) -> dict | None:
-    """The newest captioned walk film (tools/ingame/walkfilm.py) copied under out; None when there is none."""
-    import shutil
-    shutil.rmtree(out, ignore_errors=True)
-    films = sorted((stills / "walkfilm").glob("*/film.mp4"), key=lambda p: p.stat().st_mtime)
-    if not films:
-        return None
-    out.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(films[-1], out / "walk.mp4")
-    meta = films[-1].with_name("film.json")
-    m = json.loads(meta.read_text()) if meta.exists() else {}
-    return {"file": "film/walk.mp4", "made": m.get("made"), "secs": m.get("secs")}
+def walk_films(out: Path, stills: Path = STILLS) -> list[dict]:
+    """Each place's latest walk film (tools/ingame/walkfilm.py's index), copied under out once it reads whole, with its
+    place's name; [] when there is none."""
+    sys.path.insert(0, str(ROOT))
+    from tools.ingame import walkfilm
+    from tools.newworld import stills as st
+    names = st.names(ROOT)
+    got = walkfilm.copy_latest(out, stills / "walkfilm")
+    return [{"place": p, "name": names.get(p, p), **e, "file": f"film/{e['file']}"} for p, e in got.items()]
+
+
+BATCH_MIB = 60   # a publish call carries at most 64 MiB
+
+
+def batches(out: Path, limit: float = BATCH_MIB) -> list[list[dict]]:
+    """The page's files split into publish calls under the size limit: index.html first, then films, then stills."""
+    files = sorted((p for p in out.rglob("*") if p.is_file() and not p.name.startswith("pp-files-")),
+                   key=lambda p: (p.name != "index.html", p.suffix != ".mp4", p.as_posix()))
+    out_b, cur, size = [], [], 0.0
+    for p in files:
+        mib = p.stat().st_size / 2 ** 20
+        if cur and size + mib > limit:
+            out_b.append(cur)
+            cur, size = [], 0.0
+        cur.append({"as": p.relative_to(out).as_posix(), "path": str(p.resolve())})
+        size += mib
+    return out_b + ([cur] if cur else [])
 
 
 def main(argv=None) -> int:
@@ -724,13 +739,18 @@ def main(argv=None) -> int:
         out = Path(a.out).expanduser()
         out.mkdir(parents=True, exist_ok=True)
         d["stills"] = place_stills(out / "stills")
-        d["film"] = walk_film(out / "film")
+        d["films"] = walk_films(out / "film")
         (out / "index.html").write_text(render(d))
-        shots = sorted(p.relative_to(out).as_posix() for p in (out / "stills").rglob("*.jpg"))
-        film = " and film/walk.mp4" if d["film"] else ""
-        print(f"wrote {out / 'index.html'}{film} and {len(shots)} stills; publish every file of {out} "
-              f"(index.html, film/ and stills/...): mcp__claude-artifacts__publish_files slug={SLUG} mode=replace "
-              "(base_version from get_artifact)")
+        for old in out.glob("pp-files-*.json"):
+            old.unlink()
+        bs = batches(out)
+        for i, b in enumerate(bs, 1):
+            (out / f"pp-files-{i}.json").write_text(json.dumps(b, indent=1))
+        print(f"wrote {out / 'index.html'}, {len(d['films'])} walk films and the stills; publish them in "
+              f"{len(bs)} call(s) of mcp__claude-artifacts__publish_files slug={SLUG} (base_version from get_artifact): "
+              f"pp-files-1.json with mode=replace" + (", then " + ", ".join(f"pp-files-{i}.json" for i in
+                                                                          range(2, len(bs) + 1)) + " with mode=patch"
+                                                     if len(bs) > 1 else "") + f", each its files list, from {out}")
     return 0
 
 

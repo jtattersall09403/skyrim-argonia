@@ -35,14 +35,18 @@ walk looks at each:
 
 ## Filming a walk
 
-When a walk is to be filmed, the walker runs `python3 -m tools.ingame.walkfilm start <walk-id>` once the game is
-loaded, before the first move; it records the game's screen at 720p. Every `hand.sh` move is logged by itself. At
+A place's whole walk is filmed: its first walk, and the whole walk after a deploy (a re-check of a few faults is
+not). The walker runs `python3 -m tools.ingame.walkfilm start <place-id>-<n>` once the game is loaded, before the
+first move (`--place <place-id>` when the walk id is not of that form); it records the game's screen at 720p, with its
+sound when the play machine has a capture device that hears the game. Every `hand.sh` move is logged by itself. At
 each stand and each verdict the walker runs `python3 -m tools.ingame.walkfilm note "<text>"`: one or two plain
 sentences for a viewer who knows nothing of the project, saying what is being checked, what is seen and what is
-concluded (no ids, file names or tool names). `python3 -m tools.ingame.walkfilm stop` ends it, fetches the recording
-and cuts the film: a few seconds of each move, each note held long enough to read, idle waits dropped, captions at the
-bottom, under 28 MiB. The progress dashboard shows the newest film when it is next built. `walkfilm status` reads the
-recording's size and length on the play machine while it runs.
+concluded (no ids, file names or tool names). `walkfilm status` reads the recording's size and length on the play
+machine while it runs, and says whether sound is being captured. `python3 -m tools.ingame.walkfilm stop` ends it,
+fetches the recording and cuts the film: a few seconds of each move with its still stretches dropped, each note held
+long enough to read, everything between them dropped, captions at the bottom, about 8 MiB. The film replaces the
+place's last one (`walkfilm index` lists each place's latest); the progress dashboard and the Atlas's place details
+show it, with a download link, when they are next built.
 
 ## Plan the route
 

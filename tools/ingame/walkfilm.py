@@ -5,10 +5,18 @@ English from the walker's own notes.
     python3 -m tools.ingame.walkfilm note "<text>"       a caption: what I am checking, what I see, what I conclude
     python3 -m tools.ingame.walkfilm stop                stop, fetch the recording and cut the film
     python3 -m tools.ingame.walkfilm cut <walk-id>       cut (again) from a fetched recording
+    python3 -m tools.ingame.walkfilm index               each place's latest film
+
+A walk id is the place id and a number (jal-veesa-2); `start --place` names the place when it is not. Each cut
+replaces its place's entry in the index (walkfilm/index.json) and deletes that place's older film, so the dashboard
+(tooling/projection.py) and the Atlas (tools/newworld/map_page.py) show the latest film of each place.
 
 hand.sh logs each of its moves into the running walk's log by itself. The film lands at
-~/.argonia/state/ingame-check/walkfilm/<walk-id>/film.mp4 (never in the repo: decision 0003), where the progress
-dashboard (tooling/projection.py) picks up the newest one.
+~/.argonia/state/ingame-check/walkfilm/<walk-id>/film.mp4 (never in the repo: decision 0003).
+
+The cut keeps each hand move and each note, drops the time between them, and drops what is left of a move's shot
+once its frame stops changing (loading, waiting, console typing). Sound is recorded with the picture when the play
+machine offers a capture device that hears the game (STEREO_MIX's names) and cut in step with it; `status` says which.
 """
 from __future__ import annotations
 
@@ -28,12 +36,19 @@ RUN = Path(os.environ.get("HAND_RUN", REPO / "infra" / "gpu-box" / "run.sh"))
 FF = r"C:\argonia\tools\ffmpeg\bin\ffmpeg.exe"
 REMOTE = "C:/argonia/logs/walkfilm"
 
-READ_RATE = 14.0      # characters a second a viewer reads
-MIN_CAPTION = 3.0     # seconds, the shortest a caption stays up
-MOVE_SHOT = 4.0       # seconds kept from the start of each hand move (the move itself; its settling wait is cut)
+READ_RATE = 20.0      # characters a second a quick reader reads (the film can be paused)
+MIN_CAPTION = 2.5     # seconds, the shortest a caption stays up
+MOVE_SHOT = 3.0       # seconds kept from the start of each hand move (the move itself; its settling wait is cut)
 LEAD = 1.0            # seconds of footage before a note's moment
-TARGET_MIB = 28.0
-MAX_KBPS, MIN_KBPS = 2500, 1000
+TARGET_MIB = 8.0      # seven places' films in one publish call (64 MiB) with room for the page and its stills
+HEIGHT = 540          # reads on a phone; a quarter of 720p's bits per frame saved
+MAX_KBPS, MIN_KBPS = 1200, 150   # under 300 the picture drops to SMALL_HEIGHT to stay clean
+SMALL_HEIGHT = 432
+AUDIO_KBPS = 48       # mono AAC: 48 kbit/s x 60 s / 8 / 1024 = 0.35 MiB a minute of film
+FREEZE_NOISE, FREEZE_SECS = 0.02, 0.6   # a stretch this still for this long is idle
+KEEP_STILL = 0.4      # seconds of a still stretch kept so the cut does not jump mid-motion
+# dshow capture devices that carry what the machine plays (no driver is installed for this: the recorder looks)
+STEREO_MIX = ("Stereo Mix", "What U Hear", "CABLE Output", "virtual-audio-capturer", "Steam Streaming", "Sunshine")
 
 
 def log_path(walk: str) -> Path:
@@ -83,10 +98,57 @@ def shots(events: list[dict], t0: float, duration: float) -> list[dict]:
     return out
 
 
-def fit(sh: list[dict], target_mib: float = TARGET_MIB) -> tuple[list[dict], int]:
-    """Shots that fit the size target, from the first, and the video bitrate (kbit/s) to encode them at."""
-    budget = target_mib * 8 * 1024 * 0.92          # kbit, a margin for the container and rate wobble
+def freezes(raw: Path) -> list[tuple[float, float]]:
+    """The stretches of the recording where the frame barely changes (ffmpeg freezedetect, on a small copy)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-an", "-vf",
+                        f"scale=320:-2,freezedetect=n={FREEZE_NOISE}:d={FREEZE_SECS}", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    return parse_freezes(r.stderr)
+
+
+def parse_freezes(log: str) -> list[tuple[float, float]]:
+    out, a = [], None
+    for line in log.splitlines():
+        if "freeze_start:" in line:
+            a = float(line.split("freeze_start:")[1].split()[0])
+        elif "freeze_end:" in line and a is not None:
+            out.append((a, float(line.split("freeze_end:")[1].split()[0])))
+            a = None
+    if a is not None:
+        out.append((a, float("inf")))
+    return out
+
+
+def drop_still(sh: list[dict], still: list[tuple[float, float]]) -> list[dict]:
+    """Shots without their still stretches: an uncaptioned shot loses every still stretch but KEEP_STILL of it; a
+    captioned shot keeps its whole reading time (its caption needs it, frozen or not)."""
+    out = []
+    for s in sh:
+        if s["caption"]:
+            out.append(s)
+            continue
+        pieces = [(s["a"], s["b"])]
+        for fa, fb in still:
+            fa += KEEP_STILL
+            nxt = []
+            for a, b in pieces:
+                if fb <= a or fa >= b:
+                    nxt.append((a, b))
+                    continue
+                if fa > a:
+                    nxt.append((a, fa))
+                if fb < b:
+                    nxt.append((fb, b))
+            pieces = nxt
+        out += [{"a": round(a, 3), "b": round(b, 3), "caption": None} for a, b in pieces if b - a >= 0.5]
+    return out
+
+
+def fit(sh: list[dict], target_mib: float = TARGET_MIB, audio_kbps: int = 0) -> tuple[list[dict], int]:
+    """Shots that fit the size target, from the first, and the video bitrate (kbit/s) to encode them at; the sound's
+    bits come out of the budget first."""
     total = sum(s["b"] - s["a"] for s in sh)
+    budget = target_mib * 8 * 1024 * 0.92 - audio_kbps * total   # kbit, a margin for the container and rate wobble
     if total and budget / total >= MIN_KBPS:
         return sh, int(min(MAX_KBPS, budget / total))
     keep, t = [], 0.0
@@ -112,15 +174,30 @@ def srt(sh: list[dict]) -> str:
     return "\n".join(rows)
 
 
+def has_audio(p: Path) -> bool:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of",
+                        "csv=p=0", str(p)], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
+def graph(sh: list[dict], audio: bool, height: int = HEIGHT) -> str:
+    """The filter graph: one pass that keeps the frames inside a shot (its sound by the same times, so it stays in
+    step) and restamps them back to back, then scales and captions. One select, never a trim per shot: a trim per
+    shot buffers the whole recording once for each shot."""
+    keep = "+".join(f"between(t,{s['a']},{s['b']})" for s in sh)
+    v = f"[0:v]select='{keep}',setpts=N/FRAME_RATE/TB,scale=-2:{height},fps=15"
+    style = "FontName=DejaVu Sans,FontSize=14,BorderStyle=3,Outline=1,Shadow=0,BackColour=&H80000000,MarginV=18"
+    v += f",subtitles=captions.srt:force_style='{style}'[o]"
+    return v + (f";[0:a]aselect='{keep}',asetpts=N/SR/TB[ca]" if audio else "")
+
+
 def render(raw: Path, sh: list[dict], kbps: int, out: Path) -> None:
     work = out.parent
     (work / "captions.srt").write_text(srt(sh))
-    parts = [f"[0:v]trim=start={s['a']}:end={s['b']},setpts=PTS-STARTPTS[v{i}]" for i, s in enumerate(sh)]
-    cat = "".join(f"[v{i}]" for i in range(len(sh))) + f"concat=n={len(sh)}:v=1:a=0[c]"
-    style = "FontName=DejaVu Sans,FontSize=14,BorderStyle=3,Outline=1,Shadow=0,BackColour=&H80000000,MarginV=18"
-    sub = f"[c]scale=-2:720,fps=15,subtitles=captions.srt:force_style='{style}'[o]"
+    audio = has_audio(raw)
+    sound = ["-map", "[ca]", "-c:a", "aac", "-ac", "1", "-b:a", f"{AUDIO_KBPS}k"] if audio else ["-an"]
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw.resolve()), "-filter_complex",
-                    ";".join([*parts, cat, sub]), "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "medium",
+                    graph(sh, audio, HEIGHT if kbps >= 300 else SMALL_HEIGHT), "-map", "[o]", *sound, "-c:v", "libx264", "-preset", "slow",
                     "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.3)}k", "-bufsize", f"{kbps * 2}k",
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out.resolve())], cwd=work, check=True)
 
@@ -139,26 +216,107 @@ def probe_secs(p: Path) -> float:
         return ts[-1]
 
 
+def place_of(walk: str, events: list[dict]) -> str:
+    named = [e["place"] for e in events if e.get("kind") == "start" and e.get("place")]
+    if named:
+        return named[-1]
+    head, _, tail = walk.rpartition("-")
+    return head if head and tail.isdigit() else walk
+
+
+def load_index(path: Path | None = None) -> dict:
+    try:
+        return json.loads((path or FILMS / "index.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def record(place: str, walk: str, meta: dict, films: Path | None = None) -> dict:
+    """Make this walk's film its place's latest and delete the place's older film (its folder kept for its log)."""
+    films = films or FILMS
+    idx = load_index(films / "index.json")
+    old = idx.get(place)
+    if old and old["walk"] != walk:
+        (films / old["walk"] / "film.mp4").unlink(missing_ok=True)
+        (films / old["walk"] / "raw.mkv").unlink(missing_ok=True)
+    idx[place] = {"walk": walk, "file": f"{walk}/film.mp4", **meta}
+    tmp = films / "index.json.tmp"
+    tmp.write_text(json.dumps(idx, indent=1, sort_keys=True) + "\n")
+    tmp.replace(films / "index.json")
+    return idx
+
+
 def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
     d = FILMS / walk
     events = [json.loads(x) for x in log_path(walk).read_text().splitlines() if x.strip()]
     t0 = next(e["t_video"] for e in reversed(events) if e.get("kind") == "start" and "t_video" in e)
     raw = d / "raw.mkv"
-    sh, kbps = fit(shots(events, t0, probe_secs(raw)), target_mib)
+    sh = drop_still(shots(events, t0, probe_secs(raw)), freezes(raw))
+    sound = has_audio(raw)
+    sh, kbps = fit(sh, target_mib, AUDIO_KBPS if sound else 0)
     if not sh:
         raise SystemExit("walkfilm: nothing logged to cut")
-    out = d / "film.mp4"
+    out, part = d / "film.mp4", d / "film.part.mp4"   # written whole under another name, then renamed
     for _ in range(3):
-        render(raw, sh, kbps, out)
-        mib = out.stat().st_size / 2 ** 20
+        render(raw, sh, kbps, part)
+        mib = part.stat().st_size / 2 ** 20
         if mib <= target_mib:
             break
         kbps = int(kbps * target_mib / mib * 0.9)
-    (d / "film.json").write_text(json.dumps({"walk": walk, "made": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "kbps": kbps,
-                                             "secs": round(sum(s["b"] - s["a"] for s in sh), 1), "shots": sh},
-                                            indent=1))
-    print(f"{out} {out.stat().st_size / 2 ** 20:.1f} MiB, {len(sh)} shots")
+    probe_secs(part)                                  # reads whole before it replaces the film
+    part.replace(out)
+    made = time.strftime("%Y-%m-%d %H:%M", time.gmtime(log_path(walk).stat().st_mtime))
+    secs = round(sum(s["b"] - s["a"] for s in sh), 1)
+    (d / "film.json").write_text(json.dumps({"walk": walk, "made": made, "kbps": kbps, "secs": secs, "sound": sound,
+                                             "shots": sh}, indent=1))
+    mib = round(out.stat().st_size / 2 ** 20, 2)
+    place = place_of(walk, events)
+    record(place, walk, {"made": made, "secs": secs, "shots": len(sh), "mib": mib, "sound": sound})
+    print(f"{out} {mib} MiB, {secs} s, {len(sh)} shots, {'with' if sound else 'without'} sound; "
+          f"now the latest film of {place}")
     return out
+
+
+# --- the pages' copies ----------------------------------------------------------------------------------------------
+
+def whole(p: Path) -> bool:
+    """Whether a film reads to its end (ffprobe finds its duration): a film still being written does not."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                       capture_output=True, text=True)
+    try:
+        return r.returncode == 0 and float(r.stdout.strip()) > 0
+    except ValueError:
+        return False
+
+
+def copy_latest(out: Path, films: Path | None = None, say=print) -> dict[str, dict]:
+    """Each place's latest film copied to out/<place>.mp4, only once it reads whole; a film that does not keeps the
+    copy already there (said). {place: {file, made, secs, shots, mib, sound}}, file relative to out."""
+    import shutil
+    films = films or FILMS
+    got = {}
+    for place, e in sorted(load_index(films / "index.json").items()):
+        src, dst = films / e["file"], out / f"{place}.mp4"
+        if src.exists() and whole(src):
+            out.mkdir(parents=True, exist_ok=True)
+            tmp = dst.with_suffix(".part")
+            shutil.copy2(src, tmp)
+            tmp.replace(dst)
+        elif dst.exists():
+            say(f"walkfilm: {src} does not read whole; the page keeps its last copy of {place}'s film")
+        else:
+            say(f"walkfilm: {src} does not read whole; {place} has no film on the page")
+            continue
+        got[place] = {"file": f"{place}.mp4", **{k: e.get(k) for k in ("made", "secs", "shots", "mib", "sound")}}
+    for old in out.glob("*.mp4") if out.exists() else ():
+        if old.stem not in got:
+            old.unlink()
+    return got
+
+
+def key(films: Path | None = None) -> str:
+    """What the pages show of the films (each place's latest walk and its date), for the Atlas's state hash."""
+    return json.dumps({p: [e["walk"], e["made"]] for p, e in load_index((films or FILMS) / "index.json").items()}, sort_keys=True)
 
 
 # --- the recording on the play machine ----------------------------------------------------------------------------
@@ -171,8 +329,15 @@ def remote_start(walk: str) -> None:
           f"& $ff -hide_banner -loglevel quiet -f lavfi -i nullsrc=s=256x256 -frames:v 1 -c:v h264_nvenc -f null - 2>$null; "
           f"$enc = if ($LASTEXITCODE -eq 0) {{ '-c:v h264_nvenc -preset p1 -b:v 6M' }} "
           "else { '-c:v libx264 -preset ultrafast -crf 26' }; "
+          # the sound: the first dshow audio device that hears what the machine plays, else none (said in .audio)
+          f"$devs = & $ff -hide_banner -list_devices true -f dshow -i dummy 2>&1 | Select-String '\"(.+)\" \\(audio\\)' | "
+          "ForEach-Object { $_.Matches[0].Groups[1].Value }; "
+          f"$mix = $devs | Where-Object {{ $d = $_; @({', '.join(repr(n) for n in STEREO_MIX)}) | Where-Object {{ $d -like \"*$_*\" }} }} | Select-Object -First 1; "
+          f"$snd = if ($mix) {{ \"-f dshow -i audio=`\"$mix`\" \" }} else {{ '' }}; "
+          f"$sc = if ($mix) {{ '-c:a aac -b:a 96k' }} else {{ '' }}; "
+          f"$(if ($mix) {{ \"sound: $mix\" }} else {{ \"silent: no capture device hears the game (devices: $($devs -join ', '))\" }}) | Set-Content {REMOTE}/{walk}.audio; "
           f"$a = \"-hide_banner -loglevel error -y -f lavfi -i ddagrab=output_idx=0:draw_mouse=0:framerate=15,hwdownload,format=bgra "
-          f"-vf scale=-2:720,format=yuv420p $enc {REMOTE}/{walk}.mkv\"; "
+          f"$snd-map 0:v $(if ($mix) {{ '-map 1:a' }}) -vf scale=-2:720,format=yuv420p $enc $sc {REMOTE}/{walk}.mkv\"; "
           f"[math]::Round(((Get-Date).ToUniversalTime() - [datetime]'1970-01-01').TotalSeconds, 3) | Set-Content {REMOTE}/{walk}.t0; "
           f"(Start-Process $ff -ArgumentList $a -WindowStyle Hidden -RedirectStandardError {REMOTE}/{walk}.err -PassThru).Id | Set-Content {REMOTE}/{walk}.pid")
     subprocess.run([str(RUN), "desktop", ps], env={**os.environ, "DESKTOP_JOB": "walkfilm"}, check=True)
@@ -199,19 +364,30 @@ def remote_status(walk: str) -> str:
     ps = (f"$f = Get-Item {REMOTE}/{walk}.mkv -EA SilentlyContinue; $t0 = [double](Get-Content {REMOTE}/{walk}.t0 -EA SilentlyContinue); "
           f"$now = ((Get-Date).ToUniversalTime() - [datetime]'1970-01-01').TotalSeconds; "
           f"$up = [bool](Get-Process -Id (Get-Content {REMOTE}/{walk}.pid -EA SilentlyContinue) -EA SilentlyContinue); "
-          "'{0} {1} {2}' -f $(if ($f) { $f.Length } else { -1 }), $(if ($t0) { [math]::Round($now - $t0) } else { -1 }), $up")
+          "'{0} {1} {2}' -f $(if ($f) { $f.Length } else { -1 }), $(if ($t0) { [math]::Round($now - $t0) } else { -1 }), $up; "
+          f"Get-Content {REMOTE}/{walk}.audio -EA SilentlyContinue")
     r = subprocess.run([str(RUN), "ps", ps], capture_output=True, text=True, check=True)
-    size, secs, up = r.stdout.split()[-3:]
+    return status_line(walk, r.stdout)
+
+
+def status_line(walk: str, out: str) -> str:
+    lines = [x.strip() for x in out.strip().splitlines() if x.strip()]
+    nums = next((x for x in reversed(lines) if len(x.split()) == 3 and x.split()[0].lstrip("-").isdigit()), "-1 -1 False")
+    size, secs, up = nums.split()
     if int(size) < 0:
         return f"walkfilm: {walk} has no recording on the play machine"
+    snd = next((x for x in lines if x.startswith(("sound:", "silent:"))), "sound: unknown (the recorder wrote no word)")
     return (f"walkfilm: {walk} {int(size) / 2 ** 20:.1f} MiB, {int(secs) // 60}m{int(secs) % 60:02d}s, "
-            f"recorder {'running' if up == 'True' else 'stopped'}")
+            f"recorder {'running' if up == 'True' else 'stopped'}\nwalkfilm: {snd}")
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("start").add_argument("walk")
+    st = sub.add_parser("start")
+    st.add_argument("walk")
+    st.add_argument("--place", help="the place filmed, when the walk id is not <place>-<n>")
+    sub.add_parser("index")
     sub.add_parser("note").add_argument("text")
     sub.add_parser("move").add_argument("label")       # hand.sh's own log line
     sub.add_parser("stop")
@@ -225,7 +401,7 @@ def main(argv=None) -> int:
             raise SystemExit(f"walkfilm: {running()} is still recording; stop it first")
         if not all(ch.isalnum() or ch in "-_" for ch in a.walk):
             raise SystemExit("walkfilm: a walk id is letters, digits, - and _")
-        append(a.walk, {"kind": "start"})
+        append(a.walk, {"kind": "start", **({"place": a.place} if a.place else {})})
         remote_start(a.walk)
         CURRENT.write_text(a.walk)
         print(f"walkfilm: recording {a.walk}")
@@ -248,6 +424,10 @@ def main(argv=None) -> int:
         except subprocess.CalledProcessError as e:
             raise SystemExit(f"walkfilm: the recording of {w} was fetched but could not be cut ({e.cmd[0]} failed); "
                              f"run `walkfilm cut {w}` to try again")
+    elif a.cmd == "index":
+        for place, e in sorted(load_index().items()):
+            print(f"{place}: {e['walk']} {e['made']} {e['secs']} s {e['shots']} shots {e['mib']} MiB"
+                  f"{'' if e.get('sound') else ' silent'}")
     elif a.cmd == "status":
         w = running()
         if not w:

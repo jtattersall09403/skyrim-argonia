@@ -419,6 +419,8 @@ def place_maps() -> dict:
     places = f.REPO / "newworld" / "places"
     from tools.newworld import stills   # each place's recent stills: pins on its map, its view from the air
     shots = {e["place"]: e for e in stills.build(OUT / "stills", f.REPO)["places"]}
+    from tools.ingame import walkfilm   # each place's latest walk film, copied only once it reads whole
+    films = walkfilm.copy_latest(OUT / "films")
     for pid in sorted(p.name for p in places.iterdir() if (p / "place.json").exists() and (p / "ledger.jsonl").exists()):
         if "@" in pid:
             continue
@@ -435,6 +437,8 @@ def place_maps() -> dict:
         (OUT / "places" / f"{pid}.json").write_text(json.dumps(m, separators=(",", ":"), sort_keys=True))
         out[pid] = {"file": f"places/{pid}.json", "built": m["built"][:16].replace("T", " ") + " UTC", "key": m["key"],
                     "stills": len(m["stills"])}
+        if pid in films:
+            out[pid]["film"] = {**films[pid], "file": f"films/{films[pid]['file']}"}
         if sh.get("aerial"):
             out[pid]["aerial"] = {**sh["aerial"], "file": f"stills/{sh['aerial']['file']}"}
         from tools.places.studio import held   # the owner's work the committed files do not hold yet

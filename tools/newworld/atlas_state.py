@@ -29,7 +29,7 @@ NETWORK = Path("newworld/sources/travel/network.json")  # the fast travel layer'
 RECORD = Path(__file__).with_name("atlas.json")
 BUILD = Path("out/newworld/map")   # the built page and its files, as tools/newworld/map_page.py writes them
 MAP_CODE = ("tools/places/placemap.py", "tools/places/studio/web/js/placemap.js", "tools/places/studio/web/css/placemap.css",
-            "tools/newworld/stills.py")
+            "tools/newworld/stills.py", "tools/ingame/walkfilm.py")
 PLACES = "newworld/places"   # each place's committed files: what its map on the page is drawn from
 
 
@@ -40,6 +40,8 @@ def sources_hash(root: Path = ROOT, skip=()) -> str:
         h.update(str(rel).encode() + b"\0" + (p.read_bytes() if p.exists() else b"") + b"\0")
     h.update(committed_maps(root, skip).encode())
     h.update(stills_key(root).encode())
+    from tools.ingame import walkfilm   # a place's newer walk film makes the Atlas behind
+    h.update(walkfilm.key().encode())
     return h.hexdigest()[:16]
 
 

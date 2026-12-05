@@ -160,3 +160,12 @@ def test_work_known_never_falls():
     c = P.curve(t0, t0 + 6 * 3600, faults, [], step=900)
     assert all(b["scope"] >= a["scope"] for a, b in zip(c, c[1:]))
     assert c[-1]["scope"] == 3 + len(P.TAIL_STEPS) and c[-1]["done"] == 2   # the ruled and the voided rows are closed
+
+
+def test_publish_batches_stay_under_the_call_limit(tmp_path):
+    (tmp_path / "film").mkdir()
+    (tmp_path / "index.html").write_text("x")
+    for i in range(3):
+        (tmp_path / "film" / f"p{i}.mp4").write_bytes(b"0" * (3 * 2 ** 20))
+    bs = P.batches(tmp_path, limit=7)
+    assert [len(b) for b in bs] == [3, 1] and bs[0][0]["as"] == "index.html"

@@ -17,6 +17,10 @@ down what it found. This page is the recipe. The owner's ruling behind it is in
 - The play machine is used only when the owner is not streaming on it.
 - Build-time checks of the records are a gate on the build. They are never evidence that something was delivered
   in the game.
+- A place's whole walk is filmed (its first walk, and the whole walk after a deploy) by
+  `tools/ingame/walkfilm.py`, with the walker's notes as captions and the game's sound when the play machine can
+  capture it. The film replaces the place's last one; the progress dashboard and the Atlas's place details show each
+  place's latest film with a download link. How to film is in the `place-walk` skill.
 
 ## The proving ground's walk
 
