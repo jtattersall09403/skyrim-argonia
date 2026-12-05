@@ -101,6 +101,14 @@
      "rule": "navmesh"
     }
    },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22800.0,
+    "y": 208600.0,
+    "z": 230.0,
+    "rz": 0.0
+   },
    "name": "Keeper 39"
   },
   {
@@ -116,6 +124,14 @@
      "place": "proving-ground",
      "rule": "surface"
     }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22580.0,
+    "y": 208690.0,
+    "z": 230.0,
+    "rz": 0.0
    },
    "lock": {
     "level": "novice"
@@ -134,6 +150,14 @@
      "place": "proving-ground",
      "rule": "surface"
     }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22730.0,
+    "y": 208690.0,
+    "z": 230.0,
+    "rz": 0.0
    }
   }
  ],
