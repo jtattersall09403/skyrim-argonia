@@ -289,10 +289,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A stranger stranded on the approaches is pulled out by an Agaceph raftsman. <!-- place_note:helstrom/hooks -->
 - A quiet house by the city landing takes visitors only by word of mouth, and nobody will say whose it is. <!-- place_note:helstrom/hooks -->
 - Every naheesh in the interior travels to the Root Talk. <!-- place_note:helstrom/hooks -->
-- The city's boast leaves one thing out. <!-- place_note:helstrom/hooks -->
-- In the last years of the Third Era the Empire had a king here, an elder named Geem-Xal whom it called Germanus, and the city shut him behind the stone door of the Xanmeer's hall when he would not leave the throne. <!-- place_note:helstrom/hooks -->
-- A generation later his own kin pulled his grave-stake, so that nothing in the city would name a king. <!-- place_note:helstrom/hooks -->
-- The spring that runs sour in some weeks, and the knocking that the night watch hears at that door, are his. <!-- place_note:helstrom/hooks -->
 
 **Hutan-Ketu.**
 
