@@ -200,7 +200,10 @@ things:
   where: the player's pack
   text: Jars to Karsh-Naal Camp by the next dark moon. Stack them by the longhouse with the rest and I will pay you there.
     Seal every scar behind you, as she showed you. Leave nothing at the hide. - K.
-hooks: []
+hooks:
+- thing: thing.mn04.cage
+  hook: activate
+  setsFlag: flag.mn04.cage-opened
 placements:
 - ref: npc.mn.sesk
   kind: person
@@ -216,16 +219,7 @@ placements:
   enabled: true
 - ref: thing.mn04.cage
   kind: door
-  base:
-    kind: existing_base
-    id: 'Skyrim.esm:10AA96'
-    about: Skyrim cage door
-  name: Sesk's Cage
-  anchor:
-    place: tribal-camp-m2-m68
-    rule: surface
-    need: a whole cage of Skyrim's (bars all round and a door) at the camp's west edge on the creek side; it can be reached from the creek bank, across
-      the open mud from the fire by the longhouse
+  formKey: tribal-camp-m2-m68:ref:tribal-camp-m2-m68.LOOK036PLACE
   lock:
     level: novice
     key: thing.mn04.cage-key
@@ -411,16 +405,6 @@ stages:
   - to: 15
     when:
       placeEntered: tribal-camp-m2-m68
-  - to: 20
-    when:
-      topicHeardFrom:
-      - topic.mn04-sesk-call
-      - npc.mn.sesk
-  - to: 30
-    when:
-      topicHeardFrom:
-      - topic.mn04-sesk-talk
-      - npc.mn.sesk
   failForward:
   - to: 95
     when:
@@ -478,7 +462,7 @@ stages:
   - id: prisoner
     text: text.objective.mn04.prisoner
     objectiveText: Speak to the prisoner in the cage at Karsh-Naal Camp.
-    target: npc.mn.sesk
+    target: npc.mn.sesk, thing.mn04.cage
     completeWhen:
       questStage:
       - quest.main.mn04
@@ -490,11 +474,9 @@ stages:
       topicHeardFrom:
       - topic.mn04-sesk-call
       - npc.mn.sesk
-  - to: 30
+  - to: 25
     when:
-      topicHeardFrom:
-      - topic.mn04-sesk-talk
-      - npc.mn.sesk
+      flag: flag.mn04.cage-opened
   failForward:
   - to: 95
     when:
@@ -529,18 +511,16 @@ stages:
   - id: cage
     text: text.objective.mn04.cage
     objectiveText: "Open Sesk's cage at Karsh-Naal Camp (the key is on Jeeta-Sakka) and speak to her."
-    target: thing.mn04.cage, npc.mn04.jeeta-sakka
+    target: thing.mn04.cage, npc.mn04.jeeta-sakka, npc.mn.sesk
     completeWhen:
       questStage:
       - quest.main.mn04
       - ≥
       - 30
   successors:
-  - to: 30
+  - to: 25
     when:
-      topicHeardFrom:
-      - topic.mn04-sesk-talk
-      - npc.mn.sesk
+      flag: flag.mn04.cage-opened
   failForward:
   - to: 95
     when:
@@ -600,6 +580,42 @@ stages:
     - skill: Destruction
       use: fight-people
       target: three Naga guards
+- id: 25
+  place: tribal-camp-m2-m68
+  journal: text.journal.mn04.25
+  journalText: "I opened Sesk's cage at Karsh-Naal Camp. She promised to tell me everything about the sap once she was out, so I should speak to her now, before the guards at the fire look round."
+  objectives:
+  - id: free
+    text: text.objective.mn04.free
+    objectiveText: Speak to Sesk at her open cage.
+    target: npc.mn.sesk
+    completeWhen:
+      questStage:
+      - quest.main.mn04
+      - ≥
+      - 30
+  successors:
+  - to: 30
+    when:
+      topicHeardFrom:
+      - topic.mn04-sesk-talk
+      - npc.mn.sesk
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.sesk
+  information:
+    going: Sesk's cage is open, and she promised to tell everything once she was out.
+    next: Speak to Sesk.
+    ways: One way.
+    carriers:
+    - know: the cage is open and Sesk will talk
+      by:
+      - look:thing.mn04.cage
+      - journal
+      - objective
+      - marker:npc.mn.sesk
 - id: 30
   place: jal-veesa
   journal: text.journal.mn04.30
@@ -851,9 +867,7 @@ topics:
 - id: topic.mn04-sesk-call
   label: "Who's in the cage?"
   person: npc.mn.sesk
-  stages:
-  - 10
-  - 15
+  stages: [15]
   essential: true
   intent: "Sesk, low, through the bars, when the player speaks to her (she never calls out; a sneaking player stays
     unseen). Tells: she is Sesk, a Naga; she drew sap for the people who send their jars here, and they caged her for
@@ -865,7 +879,7 @@ topics:
 - id: topic.mn04-sesk-who
   label: Who are you?
   person: npc.mn.sesk
-  stages: [10, 15, 20, 90]
+  stages: [15, 20, 25, 30, 40]
   essential: false
   intent: 'Sesk. Tells: a Naga: the Naga are tribeless Argonians of the deep marsh, tall and hard, who sell their blades
     or their hands to whoever pays. She drew sap for the Unbound and tried to leave with her pay. Checks: nothing. Does:
@@ -874,7 +888,7 @@ topics:
 - id: topic.mn04-sesk-talk
   label: "The cage is open. Tell me about the sap."
   person: npc.mn.sesk
-  stages: [10, 15, 20]
+  stages: [25]
   essential: true
   intent: "Sesk, the moment the cage door is open (she stands inside the cage, so these are her first words once
     the player can reach her). Tells: the crews who drain the trees are the Unbound, a cult of the tribeless, and their
@@ -900,8 +914,7 @@ topics:
 - id: topic.mn-unbound
   label: Who are the Unbound?
   person: npc.mn.sesk
-  stages:
-  - 20
+  stages: [30, 40]
   essential: false
   intent: 'Sesk. Tells: tribeless people, Argonians with no tree or kin that will have them, and a few others, who follow
     Cuts-the-Old-Knot. They pay well in coin and say they will set the marsh free; she never learned free of what. They
@@ -912,8 +925,7 @@ topics:
 - id: topic.mn-cuts-the-old-knot
   label: Who is Cuts-the-Old-Knot?
   person: npc.mn.sesk
-  stages:
-  - 20
+  stages: [30, 40]
   essential: false
   intent: 'Sesk. Tells: the Unbound''s leader. Sesk saw her once: an Argonian woman, thin, quiet, who looked at the trees
     as if they had wronged her. She never stays where her crews are. Checks: nothing. Does: nothing.'
@@ -921,8 +933,7 @@ topics:
 - id: topic.mn-the-seal
   label: What is the seal?
   person: npc.mn.sesk
-  stages:
-  - 20
+  stages: [30, 40]
   essential: false
   intent: 'Sesk. Tells: the grey paste the crews press into a scar after they drain it; the cut closes over it. It comes
     in bottles from Cuts-the-Old-Knot''s people. Sesk does not know what is in it or why they use it. Checks: nothing. Does:
@@ -948,9 +959,7 @@ topics:
 - id: topic.mn04-vosh-handler
   label: Who is Nesh-Deeka?
   person: npc.mn.vosh-leera
-  stages:
-  - 40
-  - 90
+  stages: [40]
   essential: false
   intent: 'Vosh-Leera. Tells: a handler is the one who takes the order''s reports in a city and gives its work. Nesh-Deeka
     is the handler at Helstrom; Vosh-Leera has met her twice and found her sharp and well informed. Helstrom is the oldest
@@ -1002,9 +1011,7 @@ topics:
 - id: topic.mn-rootworm
   label: What is the rootworm?
   person: npc.mn.jal-veesa-minder
-  stages:
-  - 40
-  - 90
+  stages: [40]
   essential: false
   intent: 'Weeltul. Tells: a worm longer than a boat, with clear flesh, that races through the Hist roots'' own tunnels under the mud and the swamp water; people call it the Underground Express. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree''s root pool there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Traders by the Hist roots have used it for longer than any road
     has stood. From here it runs to Helstrom. Anyone who pays rides it.

@@ -507,6 +507,13 @@ def game_on(forms: dict, qs: list[str], world: dict, state: dict | None, sheet=N
             if st["by"] == "game" or (st["by"] == "quest_stage" and
                                       st["quest_stage"] in (g.s["quests"].get(st["quest"]) or {}).get("done", [])):
                 g._set_stage(q, st["stage"], None)
+                # a quest waiting from a new game on another's stage (a start on any of several endings): that stage
+                # was set before this game carried on, so its trigger has already fired
+                for t in f["triggers"]:
+                    if (t["kind"] == "quest_stage" and t["prerequisite"] == st["stage"]
+                            and t["quest_stage"] in (g.s["quests"].get(t["quest"]) or {}).get("done", [])):
+                        g._set_stage(q, t["sets"], None)
+                        break
     return g
 
 

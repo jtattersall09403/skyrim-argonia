@@ -899,7 +899,8 @@ class Compiler:
             o = {"id": ref, "kind": r["kind"], "placement": placement, "enabled": bool(r["enabled"])}
             if r["hostile"]:
                 o["hostile"] = True
-            if r["kind"] == "person" and r["place"] and not r["form_key"] and _hostile_held(r["place"]):
+            if (r["kind"] == "person" and r["place"] and not r["form_key"] and _hostile_held(r["place"])
+                    and not ((NW_PLACES / r["place"]).is_dir() and _cast_actor(r["place"], r["ref"]))):
                 # a person placed in a hostile-held place stands with its people, as Skyrim's bandits share one
                 # faction and hold their captives as friends (BanditFaction: CaptiveFaction, dunPrisonerFaction
                 # friends): the place's town faction, from its draft
@@ -930,9 +931,12 @@ class Compiler:
                 o["text"] = text
             out.append(o)
         for zone, place in sorted(self.zones.items()):   # each arrival's trigger box, a marker of the form at the place
-            out.append({"id": zone, "kind": "marker", "enabled": True,
-                        "placement": {"base": {"kind": "existing_base", "id": ZONE_BASE},
-                                      "anchor": {"place": place, "rule": "surface"}}})
+            z = {"id": zone, "kind": "marker", "enabled": True,
+                 "placement": {"base": {"kind": "existing_base", "id": ZONE_BASE},
+                               "anchor": {"place": place, "rule": "surface"}}}
+            if (NW_PLACES / place).is_dir() and (at := spot_at(self.qid, zone, place)):
+                z["at"] = at                    # its spot in the place's quests.jsonl, as any other placement's
+            out.append(z)
         return out
 
     def _all_refs(self):
