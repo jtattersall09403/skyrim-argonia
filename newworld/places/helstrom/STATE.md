@@ -37,4 +37,5 @@
 
 ## Hand checks owed at the next walk
 
-- Nesh-Deeka's topics told two ways (the block in docs/design/blocks.md): in the Runners' Room ask "The Runners' Room" (the cover answer); `help ARG_F_faction_toh_reel_ka 4` for the faction's form id, `player.addfac <id> 0`, ask again (the order's answer only); `player.removefac <id>`, ask again (the cover answer).
+- Nesh-Deeka's topics told two ways (the block in docs/design/blocks.md): in the Runners' Room ask "The Runners' Room" (the cover answer); `help ARG_F_faction_toh_reel_ka_contact 4`, `player.addfac <id> 0`, ask again (neither answer); `help ARG_F_faction_toh_reel_ka 4`, `player.addfac <id> 0`, ask again (the order's answer only); `player.removefac` both, ask again (the cover answer).
+- Ah-Meesei's own kit (MN05, at the Boatmen's Lodge): woven clothes and a bamboo hat, an Argonian hunting bow and bone dagger; no Dark Brotherhood armour.
