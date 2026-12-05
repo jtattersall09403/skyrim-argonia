@@ -12,6 +12,12 @@
   F039 as built by the door names (re-read at the bench); F044 the Stew Pot's door out the same bamboo door as
   outside; F049 and F003 not faults.
 - bench-118.sh: the first true bench's stills, item by item of #118, two or three stands for anything with depth.
+## This landing (2026-12-05, the deploy's blockers)
+- The rebuilt world's Hist tree through the Weavers' Hall deck cleared (Dasheel-Ko's bench was a mesh island);
+  the east causeway street starts at the rebuilt road's end; p178-p182 hold the new notes, awaiting #119.
+- Own outfits for the 16 shared-dress sets (hats, boots, shoes, sandals, fibre-clothes variants; no arm wraps:
+  human hands); the levy keeps its one uniform (the faces check exempts guards).
+- The South Gate forecourt's seven clears went with the rebuilt world's plants: re-look at the forecourt on the walk.
 ## Checks
 - Last landing: 20/20 built checks green, land gate green, land_ready ready.
 - Bench 2026-12-04: 29 stills of signs and banners (1485-1513); the game crashed by the market cave (a person's
