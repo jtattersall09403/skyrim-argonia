@@ -38,11 +38,11 @@ def test_far_form_names_stale_and_unlike_billboards(tmp_path):
         {"edid": "Dropped", "mech": "none", "refs": 0, "model": "trees\\moss.nif"},
     ]}
     logs = _logs(tmp_path, [
-        "Good [TREE:0A000001] Billboard found textures\\terrain\\lodgen\\x.esm\\good_00000001.dds AB 800x1000 1",
-        "Squat [TREE:0A000002] Billboard found textures\\terrain\\lodgen\\x.esm\\squat_00000002.dds AB 800x300 1",
-        "Other [TREE:0A000003] Billboard found textures\\terrain\\lodgen\\x.esm\\good_00000003.dds AB 800x1000 1",
-        "Dropped [TREE:0A000004] Billboard found textures\\terrain\\lodgen\\x.esm\\moss_00000004.dds AB 800x1000 1",
-        "Gone [TREE:0A000005] Billboard found textures\\terrain\\lodgen\\x.esm\\gone_00000005.dds AB 800x1000 1",
+        "Good [TREE:0A000001] Billboard found textures\\terrain\\lodgen\\argonianewworld.esm\\good_00000001.dds AB 800x1000 1",
+        "Squat [TREE:0A000002] Billboard found textures\\terrain\\lodgen\\argonianewworld.esm\\squat_00000002.dds AB 800x300 1",
+        "Other [TREE:0A000003] Billboard found textures\\terrain\\lodgen\\argonianewworld.esm\\good_00000003.dds AB 800x1000 1",
+        "Dropped [TREE:0A000004] Billboard found textures\\terrain\\lodgen\\argonianewworld.esm\\moss_00000004.dds AB 800x1000 1",
+        "Gone [TREE:0A000005] Billboard found textures\\terrain\\lodgen\\argonianewworld.esm\\gone_00000005.dds AB 800x1000 1",
     ])
     stale, faults = lodplan.far_form(plan, logs, read=lambda p: b"", extent=lambda m, r: (1000.0, 1000.0))
     assert [s.split(":")[0] for s in stale] == ["Dropped", "Gone"]
@@ -51,5 +51,5 @@ def test_far_form_names_stale_and_unlike_billboards(tmp_path):
 
 def test_far_form_is_clean_when_every_billboard_is_its_own(tmp_path):
     plan = {"bases": [{"edid": "Good", "mech": "tree", "refs": 5, "model": "trees\\good.nif"}]}
-    logs = _logs(tmp_path, ["Good [TREE:0A000001] Billboard found textures\\terrain\\lodgen\\x.esm\\good_00000001.dds AB 800x1000 1"])
+    logs = _logs(tmp_path, ["Good [TREE:0A000001] Billboard found textures\\terrain\\lodgen\\argonianewworld.esm\\good_00000001.dds AB 800x1000 1"])
     assert lodplan.far_form(plan, logs, read=lambda p: b"", extent=lambda m, r: (1000.0, 1000.0)) == ([], [])
