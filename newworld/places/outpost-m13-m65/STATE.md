@@ -45,3 +45,8 @@ unit (g16).
 ## Benches (2026-12-04)
 - bench1-4 (last plugin 20360eef, tree e8a26c084): F001, F003-F008 seen, F002 not-a-fault; F009 (cook's spit stand 0.9 m clear of the stones) and F010 (tent bedrolls and buckets seated on the slope) cured, to be seen at the next bench; the barge door reads Barge Hold and Black Marsh (Argonia); wildlife at arrival 1/1, country 6/8.
 - Next: draft check PASS; bench when the machine is free; land on the lead's word, drop from the owed list; Kee-tul's bedroll LOOK038/039 is the owner's.
+
+## Hut door frame (2026-12-05)
+- VKJ395's frame LOOK013 (SOMRDoorframe02B) looked at from the lane (9 m) and face on (eye height): posts on the
+  wall face, lintel under the eave, door seated in it, sill on the ground. Kept as it stands; doorfit's "frame
+  proud 131" stays owed as a mismeasure (by eye the posts stand on the wall), sent to the lead for a tool lane.
