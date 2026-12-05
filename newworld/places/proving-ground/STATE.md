@@ -38,6 +38,6 @@ Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's
 - Walked on e28251179a6d (film mn01c): 69 shapes. Builder cures since then (onward set_stage last; pg08 crab far up
   the path, pg09 thief turns by his line, pg13 witness-dead line, pg05 notes ownership) stale 38: pg01 (30) and
   pg18 (1) hold.
-- Plugin ready to lay: ~/.argonia/state/proof/ArgoniaProvingGround-f79521c86023.esp (pg-test green, 38 forms).
+- Plugin ready to lay: ~/.argonia/state/proof/ArgoniaProvingGround-0fca567cdc5f.esp (38 forms, all but pg35; pg05 now gives its mat indoors).
 - Next slot: pg11 pg13 pg05 pg08 pg09, then pg03 pg04 pg06 pg15 pg20 pg36; pg35 when a places deploy carries ref:mat-38 (lead says).
 - Draft check 0 (torchbugs placed; rowcache poison fixed). Ashgate frame looked at and kept. Station files parse (test_station_files).

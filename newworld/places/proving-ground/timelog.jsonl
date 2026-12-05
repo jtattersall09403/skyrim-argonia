@@ -537,3 +537,5 @@
 {"t": "pass", "at": 1796506709.7, "edge": "end", "what": "block proof: MN01's stations", "pass": "p1796486531"}
 {"t": "pass", "at": 1796506709.7, "edge": "start", "what": "MN05's mat indoors: a station covers give_ownership:activator@inside", "id": "p1796506709", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
 {"t": "cmd", "place": "proving-ground", "verb": "promises", "sub": "", "kind": "checking", "start": 1796506709.8, "end": 1796506710.0, "secs": 0.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796506709", "args": "proving-ground --fill", "counts": {}}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796506742.92, "end": 1796506759.86, "secs": 16.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796506709", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "pass", "at": 1796506771.75, "edge": "end", "what": "MN05's mat indoors: a station covers give_ownership:activator@inside", "pass": "p1796506709"}
