@@ -43,3 +43,8 @@ def test_lengths_flag(tmp_path):
 def test_by_cast(tmp_path):
     (tmp_path / "p.json").write_text(json.dumps({"people": [{"id": "p.a", "cast": "npc.x", "personality": SHEET}]}))
     assert pz.by_cast("npc.x", tmp_path) == SHEET and pz.by_cast("npc.y", tmp_path) is None
+
+
+def test_long_sentence():
+    assert pz.long_sentences("A", {"talk.self": "Short one. " + "word " * 40 + "end."})
+    assert pz.long_sentences("A", {"talk.self": "Short one. Another short one."}) == []

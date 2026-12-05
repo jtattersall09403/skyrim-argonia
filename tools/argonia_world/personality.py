@@ -16,7 +16,7 @@ No trait scales, no habits, no pet subjects and no catchphrases: Morrowind's peo
 "Who a person is").
 
     python3 -m tools.argonia_world.personality check [--place P ...]     sheets present and valid, spread
-    python3 -m tools.argonia_world.personality lengths [--place P ...]   reply lengths by kind against Morrowind's
+    python3 -m tools.argonia_world.personality lengths [--place P ...]   answer lengths by kind; no sentence over a response
     python3 -m tools.argonia_world.personality gimmicks [--place P ...]  a phrase, opening or closing said as a tic
     python3 -m tools.argonia_world.personality table --place P           the place's sheets
 """
@@ -42,6 +42,9 @@ GREETS = {"talk.greet-stranger", "talk.greet-friend"}
 KIND = {"greeting": (6, 11), "local": (26, 70), "directions": (52, 84), "rumour": (36, 72), "service": (23, 74)}
 TOPIC_KIND = {"talk.greet-stranger": "greeting", "talk.greet-friend": "greeting", "talk.self": "local",
               "talk.place": "local", "talk.work": "local", "talk.news": "local", "talk.directions": "directions"}
+# A response, the piece of an answer shown at once, is cut at sentence ends to at most PIECE characters
+# (tools/ArgoniaPlugin QuestForm.Pieces); a single sentence longer than this cannot be cut and is a fault.
+PIECE = 150
 # A place sits wholly under Morrowind when the median of a kind's replies is under this share of Morrowind's median.
 UNDER = 0.6
 STOP = set("""a an the and or but if so of to in on at by for from with into is was are were be been am do does did
@@ -139,6 +142,12 @@ def lengths(place: str, talk: pathlib.Path = TALK) -> tuple[dict[str, list[int]]
     return by, flags
 
 
+def long_sentences(name: str, by: dict[str, str]) -> list[str]:
+    """Sentences too long for one response: the builder cuts an answer only at sentence ends."""
+    return [f"{name} {t}: a sentence of {len(x)} characters (a response holds {PIECE}): {x[:60]}..."
+            for t, a in by.items() for x in re.split(r"(?<=[.!?])\s+", a) if len(x) > PIECE]
+
+
 def gimmicks(name: str, by: dict[str, str]) -> list[str]:
     """A tic, beyond the greetings: one two-word opening or closing in two or more of a speaker's replies, or one
     three-word phrase (not glue, not a name) in three or more. Morrowind's speakers open or close at most about one
@@ -203,6 +212,9 @@ def main() -> int:
                       f"Morrowind {KIND[k][0]} / {KIND[k][1]} | n {len(v)}")
             for x in flags:
                 print("FLAG " + x)
+            names = {p["id"]: p["name"] for p in load(pl)}
+            for f in files(pl):
+                faults += long_sentences(names.get(f.stem, f.stem), replies(f))
     else:
         for pl in ps:
             names = {p["id"]: p["name"] for p in load(pl)}

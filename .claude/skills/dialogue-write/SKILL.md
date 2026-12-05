@@ -91,8 +91,15 @@ never squashed: a greeting is a short hello coloured by the person's situation a
 A line says one thing clearly in full, readable sentences, with no two facts packed into one clause and no clipped
 fragments. A long reply is several clear sentences.
 
-Checks: `python3 -m tools.argonia_world.personality lengths --place P` flags a kind whose replies sit wholly under
-Morrowind's; `python3 -m tools.argonia_world.personality gimmicks --place P` fails a two-word opening or closing in
+**An answer is shown a response at a time.** The lengths above are an answer's total. The game shows it as
+Skyrim does, one response at a time, each one or two subtitle lines: write each response as its own row of the
+lines file (`<topic>\t<text>`, rows of one topic in order), one or two sentences each, cut where a sentence ends
+so each reads whole. The builder makes the rows of one topic one INFO with a response per row, and cuts a row
+further at sentence ends to at most 150 characters (`QuestForm.Pieces`); a single sentence longer than that cannot
+be cut, and `personality lengths` fails it.
+
+Checks: `python3 -m tools.argonia_world.personality lengths --place P` flags a kind whose answers sit wholly under
+Morrowind's and fails a sentence too long for one response; `python3 -m tools.argonia_world.personality gimmicks --place P` fails a two-word opening or closing in
 two of a speaker's replies beyond the greetings, or a three-word phrase (not a name) in three. Two replies that open alike are varied by what the person
 would lead with in each, never by a synonym. No check scores a
 speaker on how recognisable they are from a few lines. The reader pass reads all of a place's talk in the order a
