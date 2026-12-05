@@ -103,3 +103,11 @@ def test_every_station_file_step_has_a_when_the_recorder_waits_on():
         for i, ln in enumerate(steps):
             if ln.startswith("step "):
                 assert i + 1 < len(steps) and steps[i + 1].startswith("when "), f"{f.name}: {ln}"
+
+
+def test_the_proof_lay_carries_the_tree_s_generic_scripts():
+    # a proof is keyed by the generic scripts its records attach: the walk must run the tree's, not the last deploy's
+    staged = (GPU / "proof_plugin.sh").read_text()
+    assert "records_jobs.sh}\" papyrus" in staged and "argonia-proof/Scripts/" in staged and "+scripts:" in staged
+    stack = (GPU / "stack.ps1").read_text()
+    assert 'if ($Proof -and (Test-Path "$Root\\ours\\derived-proof\\argonia-proof\\Scripts"))' in stack

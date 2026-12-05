@@ -284,6 +284,8 @@ switch ($Cmd) {
     if ($seq) { New-Item -ItemType Directory -Force "$Data\SEQ" | Out-Null; $seq | Copy-Item -Destination "$Data\SEQ" -Force }
     $pex = @(Get-ChildItem "$Root\ours\scripts\*.pex" -EA SilentlyContinue)
     if ($pex) { New-Item -ItemType Directory -Force "$Data\Scripts" | Out-Null; $pex | Copy-Item -Destination "$Data\Scripts" -Force }
+    # the block proof walks the generic scripts of the tree it was built from (proof_plugin.sh), over the deployed ones
+    if ($Proof -and (Test-Path "$Root\ours\derived-proof\argonia-proof\Scripts")) { Copy-Item "$Root\ours\derived-proof\argonia-proof\Scripts\*.pex" "$Data\Scripts" -Force }
     "argonia: $((Get-Content "$Prefs\Plugins.txt" | ? { $_.TrimStart('*') -in $OursPlugins.name }) -join ', '); $($pex.Count) .pex"
     New-Item -ItemType File -Force "$State\mode-on" | Out-Null
     # the checked places plugin was laid above (ours\newworld): no bench build is left in Data
