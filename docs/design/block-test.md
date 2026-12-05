@@ -146,9 +146,14 @@ builder `QuestForm.cs` and the generic scripts of its family) and the walk log t
   walk for each shape that is missing. `plugin.sh questcheck`, the seed and `plugin.sh pg-test` all run it.
 - A change to the builder or to a generic script changes the hash. The shapes built from it then drop out of the set
   by themselves, until their station is walked again.
-- Until the owner's first walk the set is empty and `"strict": false`, so the check reports and never refuses. The
-  `--record` of the first log that holds a PASS sets `strict` to true in the same write. From that commit on, a quest
-  with an unproven shape is refused.
+- `python3 -m tools.questform proven --hand <station> <evidence>` records a station the walker passed by hand: the
+  film, the stills and the console reads it was judged from are kept with its shapes.
+- `python3 -m tools.questform proven` (or `--records MN01 ...`) lists each main-quest record's shapes and joints,
+  proven or not, with the station to walk for each.
+- While `"strict": false` the check reports and never refuses. Recording a station never turns it on, because the
+  set is walked in parts: with only some stations walked, a strict set would refuse every quest that uses a shape
+  still waiting for its walk. `proven --strict` turns it on once the stations of the built quests are all proven.
+  From that commit on, a quest with an unproven shape is refused.
 
 ## The loop with the owner
 

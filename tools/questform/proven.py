@@ -7,11 +7,17 @@ builder (`tools/ArgoniaPlugin/QuestForm.cs`) and the generic scripts its engine 
 changes the hash, and the shape drops out of the set by itself: its station must be walked again.
 
     python3 -m tools.questform proven <form.json|dir> ...    a quest's shapes against the set
+    python3 -m tools.questform proven [--records MN01 ...]   each main-quest record's shapes and joints, proven or not,
+                                                             with the station to walk (all records when none named)
     python3 -m tools.questform proven --record <walk.log> ... record each passed station's shapes as proven
+    python3 -m tools.questform proven --hand <station> <evidence>   record a station the walker passed by hand, the
+                                                             evidence (film, stills, console reads) kept with it
+    python3 -m tools.questform proven --strict               turn the rule on
 
-The check reports while the set is in report mode (`"strict": false`, before the owner's first walk) and refuses
-once it is strict: `--record` of the first walk log that holds a PASS sets `strict` true in the same write, so the
-commit that records the owner's first walk is the one that turns the rule on.
+The check reports while the set is in report mode (`"strict": false`) and refuses once it is strict. Recording a
+station never turns it on: the set is walked in parts, and a strict set with only some stations walked would refuse
+every quest built from a shape still waiting for its walk. `--strict` turns it on once the stations of the built
+quests are all proven.
 """
 from __future__ import annotations
 
@@ -244,9 +250,49 @@ def record(logs: list[Path], doc: dict, repo: Path = REPO) -> list[str]:
             for s in st["covers"]:
                 doc["shapes"][s] = {"hash": shape_hash(s, repo), "station": st["id"], "log": log.name}
             done.append(st["id"])
-    if done:
-        doc["strict"] = True
     return done
+
+
+def record_hand(station: str, evidence: str, doc: dict, repo: Path = REPO) -> list[str]:
+    """A station the walker passed by hand, its shapes proven at today's hashes with the evidence named."""
+    from tools.questform.provingground import stations
+    st = next((x for x in stations.STATIONS if x["id"] == station), None)
+    if not st:
+        raise SystemExit(f"proven: no station {station}")
+    if not evidence.strip():
+        raise SystemExit("proven: a hand pass names its evidence (film, stills, console reads)")
+    for s in st["covers"]:
+        doc["shapes"][s] = {"hash": shape_hash(s, repo), "station": st["id"], "log": "hand: " + evidence.strip()}
+    return list(st["covers"])
+
+
+def record_shapes(codes: list[str] | None = None) -> dict[str, list[str]]:
+    """Each main-quest record's shapes and joints (the tally's reading of newworld/story/quests/main)."""
+    from tools.questform.provingground import tally
+    shapes, adj = tally.from_records()
+    out: dict[str, set] = {}
+    for k, used in list(shapes.items()) + list(adj.items()):
+        for code in used:
+            out.setdefault(code, set()).add(k)
+    want = {c.upper() for c in codes or []}
+    return {c: sorted(v) for c, v in sorted(out.items()) if not want or c.upper() in want}
+
+
+def records_report(doc: dict, codes: list[str] | None = None, repo: Path = REPO) -> list[str]:
+    from tools.questform.provingground import stations
+    cov = stations.coverage()
+    lines = []
+    for code, used in record_shapes(codes).items():
+        ok = [s for s in used if (doc["shapes"].get(s) or {}).get("hash") == shape_hash(s, repo)]
+        lines.append(f"{code}: {len(ok)} of {len(used)} shapes and joints proven")
+        for s in used:
+            row = doc["shapes"].get(s)
+            if s in ok:
+                lines.append(f"  proven     {s} ({row['station']})")
+            else:
+                why = "changed since proven" if row else "not proven"
+                lines.append(f"  {why:<10} {s}: walk {', '.join(cov.get(s, [])) or 'no station covers it'}")
+    return lines
 
 
 def main(argv: list[str]) -> int:
@@ -257,6 +303,22 @@ def main(argv: list[str]) -> int:
         print(f"proven: {len(done)} station(s) recorded ({', '.join(done) or 'none'}); "
               f"{len(doc['shapes'])} shapes proven; strict {doc['strict']}")
         return 0
+    if argv and argv[0] == "--hand":
+        if len(argv) < 3:
+            raise SystemExit("proven --hand <station> <evidence>")
+        n = record_hand(argv[1], " ".join(argv[2:]), doc)
+        save(doc)
+        print(f"proven: {argv[1]} recorded by hand ({len(n)} shapes and joints); {len(doc['shapes'])} proven")
+        return 0
+    if argv and argv[0] == "--strict":
+        doc["strict"] = True
+        save(doc)
+        print("proven: strict; a quest with an unproven shape is refused")
+        return 0
+    if not argv or argv[0] == "--records":
+        lines = records_report(doc, argv[1:])
+        print("\n".join(lines) if lines else "proven: no main-quest record found")
+        return 0 if lines else 1
     files = [f for p in map(Path, argv) for f in (sorted(p.glob("*.json")) if p.is_dir() else [p])]
     bad = []
     for f in files:

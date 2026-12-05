@@ -47,7 +47,7 @@ def test_proven_shapes_pass_and_a_changed_script_drops_them(tmp_path):
     assert any("objective.marker:thing is its builder or scripts changed" in b for b in proven.faults(form, doc, repo))
 
 
-def test_record_turns_strict_and_a_failed_walk_proves_nothing(tmp_path):
+def test_record_never_turns_strict_and_a_failed_walk_proves_nothing(tmp_path):
     doc = {"strict": False, "shapes": {}}
     log = tmp_path / "ArgoniaProof-pg05-x.log"
     log.write_text("pg05 FAIL Step 2 (open her chest): objective 20 should be shown, but it is hidden.\n")
@@ -55,7 +55,28 @@ def test_record_turns_strict_and_a_failed_walk_proves_nothing(tmp_path):
     assert doc == {"strict": False, "shapes": {}}
     log.write_text("pg11a PASS pg11a\n")
     assert proven.record([log], doc) == ["pg11"]
-    assert doc["strict"] is True and "trigger.quest_stage" in doc["shapes"]
+    assert doc["strict"] is False and "trigger.quest_stage" in doc["shapes"]
+
+
+def test_a_hand_pass_names_its_evidence(tmp_path):
+    doc = {"strict": False, "shapes": {}}
+    covers = proven.record_hand("pg20", "film 2026-12-05-proving-ground, stills 2101 2102", doc)
+    assert "trigger.arrive:marker@outside" in covers
+    assert doc["shapes"]["trigger.arrive:marker@outside"]["log"].startswith("hand: film")
+    import pytest
+    with pytest.raises(SystemExit):
+        proven.record_hand("pg20", " ", doc)
+
+
+def test_the_main_quest_records_are_read_and_their_stations_named():
+    by = proven.record_shapes(["MN01"])
+    assert list(by) == ["MN01"] and "result.character_menu" in by["MN01"]
+    doc = {"strict": False, "shapes": {}}
+    lines = proven.records_report(doc, ["MN01"])
+    assert lines[0].startswith("MN01: 0 of ")
+    assert any("result.character_menu: walk pg18" in ln for ln in lines)
+    proven.record_hand("pg18", "stills 1 2", doc)
+    assert any(ln.strip() == "proven     result.character_menu (pg18)" for ln in proven.records_report(doc, ["MN01"]))
 
 
 def test_main_refuses_only_when_strict(tmp_path, monkeypatch):
