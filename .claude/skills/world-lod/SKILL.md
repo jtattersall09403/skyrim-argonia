@@ -130,7 +130,7 @@ keys) it ends at once, before anything is laid.
   `LOD_FORCE=terrain SELFTEST_STOP=<seconds> lod.sh selftest prepare terrain` stops the terrain tool part-way, and
   `lod.sh selftest prepare terrain` then carries the run on.
 
-The small world holds no place, so no landmark: the first full run after a landmark's rules or LOD models change is read for them in section 7: each landmark "got object", and every TREE base sharing a landmark's model still "got tree" (`coverage` fails either). Run that full run once, with the whole LOD at the end of a round of work, never for one landmark.
+The small world holds no place, so its plan carries one LOD probe of its own: `ANW_LodProbeLandmark`, a static whose model is the block's most-placed billboarded TREE's, its one reference flagged Visible When Distant beside those trees (`lodplan.py probe_row`, made at fixed ids by `NewWorldMap.cs Probe`, never in the province's file). The self-test's coverage reads both sides of a landmark that shares a tree's model: the probe drawn from its derived LOD model, and the trees still billboarded. A full run after a change to landmarks' rules or LOD models comes only after a green self-test, once, with the whole LOD at the end of a round of work.
 
 What the small world cannot prove, so what a full run still risks: memory and time at the province's reference
 counts (DynDOLOD's own pass above all); the limits a whole world reaches and a block does not (256 billboards, the

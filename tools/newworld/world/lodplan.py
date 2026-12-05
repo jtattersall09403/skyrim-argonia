@@ -373,8 +373,10 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
             if r["triangles"] is not None:
                 tris.setdefault(r["model"].lower(), r["triangles"])
         rows += prow
-        shared_tree_models(rows)
         blocks.update(pblocks)
+    if plugin.parent.name == SMALL_ROOT:
+        probe_row(plugin, rows, blocks, tris, read)
+    shared_tree_models(rows)
     load = budget(rows, blocks, tris)
     targets = lod_targets(rows, blocks, load)
     made = json.loads(lodmodels.read_text())["models"] if lodmodels.exists() else {}
@@ -595,6 +597,45 @@ def carried(r: dict) -> bool:
     """A landmark drawn by its reference rule whose base has no LOD models of its own: its model needs a model rule."""
     return (bool(r.get("mask")) and r["mech"] in ("object", "lodmodel") and not r.get("distant_lod")
             and not r.get("tree_shared"))
+
+
+SMALL_ROOT = "newworld-small"   # the small world's build folder (tools/newworld/small ROOT)
+PROBE_EDID = "ANW_LodProbeLandmark"
+PROBE_REF = 0x000804           # its reference's form id (NewWorldMap.cs IdProbeRef; idspace.py `lod-probe`)
+
+
+def probe_row(plugin: Path, rows: list[dict], blocks: dict, tris: dict, read) -> None:
+    """The small world's LOD probe: a landmark as a place makes one, a static whose model is the most-placed billboarded
+    TREE's, its one reference flagged Visible When Distant 256 units beside one of those trees (NewWorldMap.cs Probe
+    makes the base and the reference). The self-test's coverage then proves both sides: the landmark gets its far model
+    and the trees of its model keep their billboards. The province's plan never holds it."""
+    trees = sorted((r for r in rows if r["mech"] == "tree" and r.get("sig") == "TREE" and r["refs"]),
+                   key=lambda r: (-r["refs"], r["edid"]))
+    tree = next((r for r in trees if triangles(_model(r), read)), None)
+    if tree is None:
+        raise ValueError("the small world places no billboarded TREE whose model can be read: no LOD probe")
+    at = None
+    for f in sorted(glob.glob(str(plugin / "refs" / "flora" / "cy*.jsonl"))):
+        with open(f) as fh:
+            for ln in fh:
+                r = json.loads(ln)
+                if r["base"] == tree["source"] and (at is None or r["fid"] < at["fid"]):
+                    at = r
+    if at is None:
+        raise ValueError(f"the probe's tree {tree['edid']} has no reference in the flora shards")
+    t = triangles(_model(tree), read)
+    tris.setdefault(_model(tree), t)
+    x, y = at["x"] + 256.0, at["y"]
+    cx, cy = int(x // 4096), int(y // 4096)
+    blocks["probe:landmark"] = {lvl: collections.Counter({(cx // lvl, cy // lvl): 1}) for lvl in (4, 8)}
+    obnd = next(list(b["obnd"]) for b in json.loads((plugin / "refs" / "flora" / "bases.json").read_text())["bases"]
+                if b["ref"] == tree["source"])
+    rows.append({"edid": PROBE_EDID, "plugin": "ArgoniaNewWorld.esm", "key": None, "source": "probe:landmark",
+                 "sig": "STAT", "cls": "place", "refs": 1, "magnitude": round(math.dist(obnd[:3], obnd[3:])),
+                 "model": tree["model"], "mech": "object", "triangles": t, "lod_model": None, "lod8": True,
+                 "why": "the small world's LOD probe: a landmark sharing a billboarded tree's model",
+                 "landmark": True, "mask": f"ArgoniaNewWorld.esm;{PROBE_REF:08X}", "lod16": True,
+                 "probe": {"pos": [x, y, at["z"]], "obnd": obnd, "tree": tree["edid"]}})
 
 
 def shared_tree_models(rows: list[dict]) -> None:

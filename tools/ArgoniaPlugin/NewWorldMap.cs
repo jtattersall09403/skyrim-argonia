@@ -20,6 +20,7 @@ static class NewWorldMap
     const string World = "ArgoniaBlackMarsh";
     const uint IdMarkers = 0xFF0000;  // marker k: IdMarkers + k (NewWorld.cs: cells 0x100000.., refs 0x200000..)
     const uint IdCoc = 0xFE0000;  // teleport marker k: IdCoc + k
+    const uint IdProbeBase = 0x000803, IdProbeRef = 0x000804;  // the small world's LOD probe (idspace.py `lod-probe`)
     static readonly FormKey MapMarkerBase = FormKey.Factory("000010:Skyrim.esm");
     static readonly FormKey CocMarkerBase = FormKey.Factory("000032:Skyrim.esm");  // COCMarkerHeading
 
@@ -335,15 +336,51 @@ static class NewWorldMap
     // (DynDOLOD's catch-all draws one that has): its model needs a model rule too
     static bool Carried(JsonElement b) => b.TryGetProperty("mask", out var m) && m.ValueKind == JsonValueKind.String
         && b.GetProperty("mech").GetString() is "object" or "lodmodel"
-        && !(b.TryGetProperty("distant_lod", out var dl) && dl.ValueKind == JsonValueKind.True);
+        && !(b.TryGetProperty("distant_lod", out var dl) && dl.ValueKind == JsonValueKind.True)
+        && !(b.TryGetProperty("tree_shared", out var ts) && ts.ValueKind == JsonValueKind.True);  // a tree's model: found by name
     // The model rule a landmark's model gets: its full model, or its derived LOD model, at LOD4 alone
     static string CarrierLevels(JsonElement b) => $"{(b.GetProperty("mech").GetString() == "lodmodel" ? "Level0" : "Full")},None,None";
     static string Squash(string file) => new string(file.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
+
+    // The small world's LOD probe (lodplan.py probe_row): a landmark of the kind a place makes, a static whose model is
+    // a billboarded tree's, with one reference flagged Visible When Distant beside the trees, so the self-test proves
+    // the landmark gets its far model and the trees keep their billboards. Made again on every apply at fixed ids.
+    static void Probe(SkyrimMod mod, JsonElement d)
+    {
+        mod.Statics.Remove(new FormKey(mod.ModKey, IdProbeBase));
+        foreach (var w in mod.Worldspaces)
+            foreach (var c in Cells(w).Append(w.TopCell).OfType<Cell>())
+                c.Temporary.RemoveAll(r => r.FormKey == new FormKey(mod.ModKey, IdProbeRef));
+        var b = d.GetProperty("bases").EnumerateArray().FirstOrDefault(x => x.TryGetProperty("probe", out _));
+        if (b.ValueKind != JsonValueKind.Object) return;
+        var p = b.GetProperty("probe");
+        var st = new Static(new FormKey(mod.ModKey, IdProbeBase), Rel)
+        {
+            EditorID = b.GetProperty("edid").GetString(),
+            Model = new Model { File = b.GetProperty("model").GetString()! },
+        };
+        var o = p.GetProperty("obnd");
+        st.ObjectBounds = new ObjectBounds { First = new P3Int16(o[0].GetInt16(), o[1].GetInt16(), o[2].GetInt16()),
+                                             Second = new P3Int16(o[3].GetInt16(), o[4].GetInt16(), o[5].GetInt16()) };
+        mod.Statics.Set(st);
+        var pos = p.GetProperty("pos");
+        var (x, y) = ((float)pos[0].GetDouble(), (float)pos[1].GetDouble());
+        var g = ((int)Math.Floor(x / 4096), (int)Math.Floor(y / 4096));
+        var cell = mod.Worldspaces.SelectMany(Cells).FirstOrDefault(c => c.Grid != null && (c.Grid.Point.X, c.Grid.Point.Y) == g)
+                   ?? throw new InvalidDataException($"lodplan: the probe's cell {g} is in no worldspace");
+        cell.Temporary.Add(new PlacedObject(new FormKey(mod.ModKey, IdProbeRef), Rel)
+        {
+            MajorRecordFlagsRaw = 0x8000,  // Visible When Distant: a landmark, as a place agent flags one
+            Base = new FormLinkNullable<IPlaceableObjectGetter>(st.FormKey),
+            Placement = new Placement { Position = new P3Float(x, y, (float)pos[2].GetDouble()), Rotation = new P3Float(0, 0, 0) },
+        });
+    }
 
     static (int, int, int) LodPlan(SkyrimMod mod, string mapDir, string data)
     {
         var doc = JsonIf(Path.Combine(mapDir, "lodplan.json"));
         if (doc is not { } d) { Console.WriteLine("  no lodplan.json: no LOD plan"); return (0, 0, 0); }
+        Probe(mod, d);
         var ours = mod.EnumerateMajorRecords().Where(r => r.EditorID != null && (r is IStatic || r is ITree))
             .GroupBy(r => r.EditorID!).ToDictionary(g => g.Key, g => g.First());
         foreach (var s in mod.Statics) s.MajorFlags &= ~Static.MajorFlag.HasTreeLOD;

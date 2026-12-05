@@ -237,3 +237,25 @@ def test_a_landmark_sharing_a_trees_model_is_drawn_from_its_derived_lod_model_wi
     assert set(lodplan.rule_masks(rows)) == {"argonianwplaces.esp;00012345", "argonianwplaces.esp;00012346", "t\\temple.nif"}
     f = lodplan.reference_rule_faults(rows, ["ArgoniaNWPlaces.esp;00012345", "h\\hist.nif"], places)
     assert any("take the trees' billboards" in x for x in f)
+
+
+def test_the_small_worlds_probe_is_a_landmark_beside_the_most_placed_billboarded_tree(tmp_path, monkeypatch):
+    import json
+    plugin = tmp_path / "newworld-small" / "plugin"
+    (plugin / "refs" / "flora").mkdir(parents=True)
+    (plugin / "refs" / "flora" / "bases.json").write_text(json.dumps({"bases": [
+        {"ref": "K.esp:Shrub", "obnd": [-300, -300, 0, 300, 300, 500]}, {"ref": "K.esp:Palm", "obnd": [0, 0, 0, 1, 1, 1]}]}))
+    (plugin / "refs" / "flora" / "cy+032.jsonl").write_text("\n".join(json.dumps(r) for r in [
+        {"base": "K.esp:Shrub", "fid": "200010", "x": 5000.0, "y": 9000.0, "z": 10.0},
+        {"base": "K.esp:Shrub", "fid": "200002", "x": 100.0, "y": 200.0, "z": 30.0}]))
+    monkeypatch.setattr(lodplan, "triangles", lambda m, read: 3000)
+    rows = [{"edid": "Shrub", "mech": "tree", "sig": "TREE", "model": "t\\Shrub.nif", "refs": 70, "source": "K.esp:Shrub"},
+            {"edid": "Palm", "mech": "tree", "sig": "TREE", "model": "t\\palm.nif", "refs": 2, "source": "K.esp:Palm"}]
+    blocks = {}
+    lodplan.probe_row(plugin, rows, blocks, {}, read=None)
+    lodplan.shared_tree_models(rows)
+    p = rows[-1]
+    assert p["edid"] == lodplan.PROBE_EDID and p["model"] == "t\\Shrub.nif" and p["probe"]["pos"] == [356.0, 200.0, 30.0]
+    assert p["mask"] == "ArgoniaNewWorld.esm;00000804" and p["tree_shared"] and p["heavy"]
+    assert lodplan.rule_masks(rows) == {}            # no model rule for a tree's model, and no reference rule until made
+    assert blocks["probe:landmark"][4] == {(0, 0): 1}

@@ -763,7 +763,8 @@ def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> Non
     from tools.newworld.place import place as P
     from tools.newworld import idspace
     dlo, dhi = next((a, b) for n, a, b, *_ in idspace.RANGES if n == "dressing")
-    natural = [r for r in natural if not (r.get("fid") and dlo <= int(r["fid"], 16) <= dhi)]
+    plo, phi = idspace.SPAN["lod-probe"]  # the small world's LOD probe: the LOD stage's, checked by its coverage
+    natural = [r for r in natural if not (r.get("fid") and (dlo <= int(r["fid"], 16) <= dhi or plo <= int(r["fid"], 16) <= phi))]
     src = plugin / "refs/flora/bases.json"
     if not src.exists():
         src = P.REFS / "bases.json"
