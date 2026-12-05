@@ -44,6 +44,8 @@ world. Before changing what is built to match the words, ask whether the words a
 words change. Ground is repainted or reshaped only where a check, a walk fault or a plain visible fault needs it,
 and then as little as does the job.
 
+So where a record (a promise, a place note, a story line) and the built place disagree, and what is built meets every quest's core needs there, the record gives way, changed everywhere it is said: a promise of five people over three built becomes three. What is built changes only when a quest's core need cannot be met by it.
+
 ## How an agent works by it
 
 - **Before** changing a place, a quest, a person or a record, read what the others say about it: the place's record
