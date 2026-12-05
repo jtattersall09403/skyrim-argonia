@@ -923,6 +923,30 @@
    {
     "check": "overlap",
     "ids": [
+     "jal-veesa.LOOK1710000",
+     "jal-veesa.LOOK1700000"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-05)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK1730000",
+     "jal-veesa.LOOK1720000"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-05)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK1750000",
+     "jal-veesa.LOOK1740000"
+    ],
+    "why": "the lantern post's own light hangs at its lantern, inside the post's outline as a lamp's light stands in its fixture (placed with it, 2026-12-05)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
      "jal-veesa.LOOK102PLACE",
      "jal-veesa.LOOK095PLACE"
     ],
