@@ -270,6 +270,15 @@ placements:
     rule: navmesh
     need: asleep on the ground south of the hide, beside the other two
   enabled: true
+- ref: thing.mn.cup-of-sap
+  kind: thing
+  base:
+    kind: template_item
+    id: 'Skyrim.esm:0C4F2E'
+    about: MS12PotionBottle, a stoppered potion bottle (a misc item, so it cannot be drunk from the pack)
+  name: Cup of Hist Sap
+  carriedBy: npc.mn.vosh-leera
+  enabled: true
 - ref: thing.mn.unbound-note
   kind: thing
   base:
@@ -293,10 +302,7 @@ placements:
   enabled: true
 - ref: door.mn02.vosh-leera-house
   kind: door
-  base:
-    kind: existing_base
-    id: 'Dragonborn.esm:03ABD2'
-    about: the source town's house door
+  formKey: jal-veesa:door:SeekhatEldersHut
   anchor:
     place: jal-veesa
     rule: surface
