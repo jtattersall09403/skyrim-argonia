@@ -954,16 +954,25 @@ static class QuestForm
         var cont = src.Duplicate(k);
         cont.EditorID = $"ARG_R_{Slug(r.Id)}_Cont";
         cont.Flags &= ~Container.Flag.Respawns;
-        // the copy's name is the form's alone: the base's own is game text, which never reaches our plugin (decision
-        // 0003) and which an overlay without strings read back sometimes as its text and sometimes as nothing, so two
-        // builds of the same tree differed
-        cont.Name = So(r.Json, "name") is { } shown ? shown : null;
+        // the load order is read without its strings files, so a localized base's name does not survive the copy, and
+        // a container with no name shows no prompt and cannot be opened: the form's name, its names table, else the
+        // kind of container its editor id says
+        cont.Name = So(r.Json, "name")
+            ?? c.Quests.Values.Select(q => q.F).Prepend(b.F).Select(f => f.TryGetProperty("names", out var m) && m.TryGetProperty(bid, out var v) ? v.GetString() : null).FirstOrDefault(x => x != null)
+            ?? ContainerWord(src.EditorID);
         cont.Items = contents is not { } items ? null : items.EnumerateArray()
             .Select(x => new ContainerEntry { Item = new ContainerItem { Item = new FormLink<IItemGetter>(ItemIn(c, b, S(x, "item"), r)), Count = I(x, "count") } })
             .ToExtendedList();
         c.Mod.Containers.Add(cont);
         Named(c, "base", bid, k);
         return k;
+    }
+    public static string ContainerWord(string? editorId)
+    {
+        var e = editorId ?? "";
+        foreach (var w in new[] { "Strongbox", "Chest", "Barrel", "Sack", "Satchel", "Urn", "Coffin", "Basket", "Crate", "Wardrobe", "Dresser", "Cupboard", "EndTable", "Drawer" })
+            if (e.Contains(w, StringComparison.OrdinalIgnoreCase)) return w == "EndTable" ? "End Table" : w;
+        return "Container";
     }
     static FormKey ItemIn(Ctx c, Built b, string id, Ref r)
     {

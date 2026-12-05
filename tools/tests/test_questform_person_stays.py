@@ -27,3 +27,11 @@ def test_a_new_person_sandboxes_where_it_is_placed():
 def test_the_readback_refuses_a_person_that_would_leave():
     rd = (Path(__file__).resolve().parents[1] / "ArgoniaPlugin/QuestFormRead.cs").read_text()
     assert "takes its template's packages" in rd and "QuestForm.StayPackage" in rd
+
+
+def test_a_copied_container_always_has_a_name():
+    # read without strings files, a localized base's name is lost in the copy; a nameless container cannot be opened
+    start = CS.index("static FormKey Contents(Ctx c")
+    body = CS[start:CS.index("c.Mod.Containers.Add(cont);", start)]
+    assert "cont.Name = So(r.Json, \"name\")" in body and "?? ContainerWord(src.EditorID);" in body
+    assert 'return "Container";' in CS
