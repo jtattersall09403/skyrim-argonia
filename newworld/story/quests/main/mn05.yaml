@@ -259,6 +259,7 @@ things:
   source: 'the Runners'' Room''s key as the Helstrom place makes it (Raxeela-Hut carries the other); given at stage 90 so the door can never shut the player out'
 - id: thing.mn05.tally-chest
   kind: thing
+  name: Chest
   source: 'existing: the empty chest of the Xanmeer''s Runners'' Room that the Helstrom place sets aside for the player (helstrom.XANTALLYCHESTA), owned by Nesh-Deeka; given at stage 90'
   states:
     before-90: Nesh-Deeka's
@@ -266,6 +267,7 @@ things:
   where: in the Runners' Room of the Xanmeer, against the wall by the table
 - id: thing.mn05.spare-mat
   kind: thing
+  name: Bed
   source: 'existing: the spare sleeping mat in Nesh-Deeka''s house in Mud Lane (helstrom.NESHSPAREMAT), owned by Nesh-Deeka; given at stage 90'
   states:
     before-90: Nesh-Deeka's
