@@ -34,9 +34,10 @@ Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's
 - Next: draft check PASS; land on the lead's word, then drop the place from the populations lane's owed list.
 
 ## Block proof (2026-12-05)
-- Walk by hand on a new game (walk_ready --new-game --proof, film per sitting), `proven --hand <st> "<did; game showed; stills>"`.
-- Order: pg01 pg05 pg08 pg09 pg11 pg18 (+pg02 pg06 by my reader) then pg13; then pg03 pg15 pg20 pg04 pg32 pg33 pg26; then 37/38.
-- Fault found and cured: no SEQ for ArgoniaProvingGround.esp in the proof lay, so Keeper 1 said hello and offered no
-  topics on a new game (12c1487be, proof_plugin.sh stages it). Keepers sandbox: `setav speedmult 0` to talk.
-- Open: recorder refuses pg33/34/35 (a step with no `when`); posts 37/38 place work (mat-38, torchbugs, promises);
-  push pg-proof2 after the lane check lands; Ashgate VKJ395 frame look; station 34 not proven.
+- Walk by hand on a new game (walk_ready --new-game --proof, film per sitting); `proven --hand <st> [--shapes a,b] "..."`.
+- Walked on e28251179a6d (film mn01c): 69 shapes. Builder cures since then (onward set_stage last; pg08 crab far up
+  the path, pg09 thief turns by his line, pg13 witness-dead line, pg05 notes ownership) stale 38: pg01 (30) and
+  pg18 (1) hold.
+- Plugin ready to lay: ~/.argonia/state/proof/ArgoniaProvingGround-f79521c86023.esp (pg-test green, 38 forms).
+- Next slot: pg11 pg13 pg05 pg08 pg09, then pg36 (check post 39's z) pg03 pg10 pg20 pg31; then pg33/34/35 (mat-38).
+- Draft check 0 (torchbugs placed; rowcache poison fixed). Open: Ashgate VKJ395 frame look; pg35 needs mat-38.
