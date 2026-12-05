@@ -41,6 +41,30 @@ static class Surface
                     foreach (var f in bsas[j].Files)
                         if (string.Equals(f.Path.Replace('/', '\\'), rel, StringComparison.OrdinalIgnoreCase)) return f.GetBytes();
             }
+            return Profile(rel);
+        }
+        // The files the game's profile lays loose over the load order's folders: a mod's meshes (King of the Murkmire's
+        // argonia\\clutter fences) live in that mod's own folder, not beside a plugin of the load order. The profile's
+        // install record (tools/places/assets/resolve.py reads the same file) names each path's winning mod.
+        Dictionary<string, string>? winners;
+        byte[]? Profile(string rel)
+        {
+            if (winners == null)
+            {
+                winners = new(StringComparer.OrdinalIgnoreCase);
+                var stack = Environment.GetEnvironmentVariable("ARGONIA_STACK") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".argonia", "stack");
+                var rec = Path.Combine(stack, "installed-" + (Environment.GetEnvironmentVariable("ARGONIA_ASSET_PROFILE") ?? "NewWorld") + ".json");
+                if (File.Exists(rec))
+                    using (var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(rec)))
+                        foreach (var f in doc.RootElement.GetProperty("files").EnumerateObject())
+                            winners[f.Name.Replace('/', '\\')] = f.Value[0].GetString()!;
+            }
+            if (!winners.TryGetValue(rel, out var mod)) return null;
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            var stackDir = Environment.GetEnvironmentVariable("ARGONIA_STACK") ?? Path.Combine(home, ".argonia", "stack");
+            var extra = Environment.GetEnvironmentVariable("ARGONIA_NW_ASSETS") ?? Path.Combine(home, "games", "skyrimse", "newworld-assets");
+            foreach (var root in new[] { Path.Combine(stackDir, "MO2", "mods", mod), Path.Combine(extra, mod) })
+                if (Loose(root, rel) is { } f && File.Exists(f)) return File.ReadAllBytes(f);
             return null;
         }
         // A loose file under dir, each folder and the name matched without case (the game's paths ignore case; a

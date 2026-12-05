@@ -1,0 +1,45 @@
+"""The plugin tools read a model as the game's profile lays it: a mod's loose meshes (King of the Murkmire's
+argonia\\clutter fences) are found through the profile's install record, in any case, though no plugin of the load
+order sits in that mod's folder (ArgoniaPlugin Surface.Assets.Profile; the model check of `plugin.sh quests`)."""
+import json
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[2]
+DOTNET = Path.home() / ".dotnet"
+
+
+def _env(stack):
+    return {**os.environ, "DOTNET_ROOT": str(DOTNET), "PATH": f"{DOTNET}:{os.environ['PATH']}",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "ARGONIA_STACK": str(stack),
+            "ARGONIA_NW_ASSETS": str(stack / "none")}
+
+
+def test_a_profile_mods_loose_mesh_is_found_in_any_case(tmp_path):
+    if not DOTNET.exists():
+        pytest.skip("~/.dotnet is absent")
+    out = REPO / "build" / "tests" / "ArgoniaPlugin"
+    b = subprocess.run(["flock", "-o", str(Path.home() / ".argonia/dotnet-build.lock"), "dotnet", "build", "-c",
+                        "Release", "-o", str(out), "tools/ArgoniaPlugin"], cwd=REPO, capture_output=True, text=True,
+                       env=_env(tmp_path))
+    assert b.returncode == 0, b.stdout[-2000:]
+    stack = tmp_path / "stack"
+    mesh = stack / "MO2/mods/kotm/Meshes/Argonia/Clutter/SaxhleelFence02.nif"
+    mesh.parent.mkdir(parents=True)
+    mesh.write_bytes(b"NIF")
+    (stack / "installed-NewWorld.json").write_text(json.dumps(
+        {"files": {"meshes/argonia/clutter/saxhleelfence02.nif": ["kotm", "x"]}}))
+    data = tmp_path / "Data"
+    data.mkdir()
+    (data / "Skyrim.esm").write_bytes(b"TES4")
+    dll = str(out / "ArgoniaPlugin.dll")
+    got = tmp_path / "got.nif"
+    r = subprocess.run(["dotnet", dll, "asset", "meshes\\argonia\\clutter\\SaxhleelFence02.nif",
+                        str(got), str(data / "Skyrim.esm")], cwd=REPO, env=_env(stack), capture_output=True, text=True)
+    assert r.returncode == 0 and got.read_bytes() == b"NIF", r.stdout + r.stderr
+    r = subprocess.run(["dotnet", dll, "asset", "meshes\\argonia\\clutter\\absent.nif", str(got),
+                        str(data / "Skyrim.esm")], cwd=REPO, env=_env(stack), capture_output=True, text=True)
+    assert r.returncode != 0
