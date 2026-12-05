@@ -16,6 +16,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 dry=0
 for a in "$@"; do case "$a" in --dry-run) dry=1 ;; *) sed -n '2,13p' "$0"; exit 2 ;; esac; done
+# each step's time, as deploy.sh prints its "== N s" lines
+mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
 esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp
 seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=(out/gpu/papyrus/TIF_ARG_BoatTravel.pex out/gpu/papyrus/TIF_ARG_NoSurrender.pex)
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
@@ -113,12 +115,15 @@ if ! grep -q '"bake:' "$fc_dir/stamps.json" 2>/dev/null; then
   [ -n "$last" ] && mkdir -p "$(dirname "$fc_dir")" && aws s3 cp --only-show-errors "s3://argonia-private-050977237313/nw/faces/$last" - \
     | tar -C "$(dirname "$fc_dir")" -xf - && echo "faces: restored the bake of $last"
 fi
+mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
 "$hs_py" -m tools.places.faces build
 "$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
 [ $dry = 1 ] && { echo "dry run: nothing sent"; exit 0; }
 run="$here/run.sh"
+mark "faces, banners, signs, still copies (build VM)"
 "$run" up
+mark "machine up"
 "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\ours\newworld\SEQ, C:\argonia\ours\scripts, C:\argonia\infra | Out-Null' >/dev/null
 "$run" put "$esp" C:/argonia/ours/newworld/ArgoniaNWPlaces.esp >/dev/null
 # the places' scenes (plugin.sh scenes), built over this places plugin, laid after it by stack.ps1
@@ -167,9 +172,11 @@ stack_on() { stack_on_world NewWorld && readback_all "$esm" "$esp" || { echo "pl
 send_faces
 "$run" put "$here/stack.ps1" C:/argonia/infra/ >/dev/null
 python3 "$here/stack.py" pscheck stack.ps1   # parsed on the machine before it runs: a fault stops here by file and line
+mark "lay the plugins, scripts and made files"
 "$run" ps 'Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue; Start-Sleep 3' >/dev/null   # a game left open holds Data
 python3 "$here/stack.py" push --only argonia-skse || { echo "places deploy: the SKSE pack was not sent (above)" >&2; exit 1; }
 stack_on
+mark "SKSE pack and the stack laid, read back"
 # the bake: the Creation Kit exports the faces of everyone still listed from the plugin just laid (records_jobs.sh
 # facegen: keyed per person, so a rerun bakes only the rest), then the faces are laid again and checked in full
 todo=$("$hs_py" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$fc_dir/bake.json")
@@ -179,8 +186,10 @@ if [ "$todo" != 0 ]; then
   stack_on
 fi
 "$hs_py" -m tools.places.faces check | tail -40 || { echo "places deploy: faces still missing after the bake (above)" >&2; exit 1; }
+mark "face bake (only faces whose inputs changed) and faces laid again"
 # the start proof (stack.py menu): the owner's card reaches the main menu with no DLL refused, no popup, no crash (#117)
 python3 "$here/stack.py" menu --world NewWorld --coc ANWHelstrom || { echo "places deploy: the game does not start (above)" >&2; exit 1; }
 # the deploy's record (tools/ingame/faults.py DEPLOYS): the walks' stills of this game prove its build from any worktree
+mark "start proof"
 "$hs_py" -m tools.ingame.faults deployed --out "$stg"
 echo "PLACES DEPLOY OK"

@@ -73,3 +73,9 @@ def test_walkfilm_stop_closes_the_game():
     src = (Path(__file__).resolve().parents[2] / "tools/ingame/walkfilm.py").read_text()
     stop = src.index('a.cmd == "stop"')
     assert "quit_game()" in src[stop:src.index('a.cmd == "index"')]
+
+
+def test_no_changed_face_means_no_creation_kit_run_and_every_step_is_timed():
+    bake = SRC.index('"$here/records_jobs.sh" facegen')
+    assert 'if [ "$todo" != 0 ]; then' in SRC[SRC.rindex("todo=", 0, bake):bake]
+    assert SRC.count('\nmark "') >= 7
