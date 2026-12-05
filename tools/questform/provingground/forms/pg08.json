@@ -49,13 +49,7 @@
    "number": 30,
    "shown": true,
    "ending": "none",
-   "results": [
-    {
-     "do": "set_stage",
-     "stage": 40,
-     "if_held": "00000A:Skyrim.esm"
-    }
-   ],
+   "results": [],
    "journal": "I killed the bandit."
   },
   {
@@ -68,7 +62,7 @@
      "ref": "person.pg08.crab"
     }
    ],
-   "journal": "I took the bandit's pick. A mudcrab came up by his spot."
+   "journal": "I took the bandit's pick. A mudcrab came up the path beyond his spot."
   },
   {
    "number": 50,

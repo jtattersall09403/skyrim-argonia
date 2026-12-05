@@ -167,6 +167,9 @@ static class QuestFormTest
                 new(QuestForm.Op.SetStageIfRunning, other, 20), new(QuestForm.Op.IfHolds, other, 1), R0(QuestForm.Op.SetStage, 40), R0(QuestForm.Op.GiveGold, 5)]);
             var want = new[] { QuestForm.Op.IfStageDone, QuestForm.Op.SetStageIfRunning, QuestForm.Op.GiveGold, QuestForm.Op.SetStage, QuestForm.Op.IfHolds, QuestForm.Op.SetStage };
             var ok = got.Select(r => r.Op).SequenceEqual(want) && got[3].Num == 30 && got[5].Num == 40;
+            // a choice's buttons stay where they answer it
+            var ch = QuestForm.OnwardLast([R0(QuestForm.Op.ShowChoice, 0), R0(QuestForm.Op.IfChoice, 0), R0(QuestForm.Op.SetStage, 30), R0(QuestForm.Op.GiveGold, 5)]);
+            ok &= ch.Select(r => r.Op).SequenceEqual(new[] { QuestForm.Op.ShowChoice, QuestForm.Op.IfChoice, QuestForm.Op.SetStage, QuestForm.Op.GiveGold });
             if (!ok) bad++;
             Console.WriteLine($"{(ok ? "PASS" : "FAIL")} a stage's own onward move runs after its other rows: {string.Join(",", got.Select(r => $"{r.Op}:{r.Num}"))}");
         }

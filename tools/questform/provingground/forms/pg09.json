@@ -23,20 +23,20 @@
    "number": 10,
    "shown": true,
    "ending": "none",
-   "results": [],
-   "journal": "Keeper 13 wants the lever in the hall pulled."
-  },
-  {
-   "number": 20,
-   "shown": true,
-   "ending": "none",
    "results": [
     {
      "do": "switch_on",
      "ref": "person.pg09.thief"
     }
    ],
-   "journal": "I pulled the lever. A thief came out for me."
+   "journal": "Keeper 13 let a thief into the hall and wants the lever in there pulled."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I pulled the lever. The thief came for me."
   },
   {
    "number": 30,
@@ -225,6 +225,23 @@
    "first_stage": 20,
    "last_stage": 20,
    "answers": []
+  },
+  {
+   "id": "pg09.out-topic",
+   "speaker": "person.pg09.thief",
+   "kind": "topic",
+   "prompt": "What is it to you?",
+   "text": "That lever was mine to pull. Station 13: I come for you.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "speaker_hostile"
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
   }
  ],
  "triggers": [
@@ -240,7 +257,8 @@
    "kind": "death",
    "ref": "person.pg09.thief",
    "prerequisite": 20,
-   "sets": 30
+   "sets": 30,
+   "choice": true
   }
  ],
  "must_live": []

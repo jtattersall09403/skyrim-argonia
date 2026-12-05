@@ -2086,7 +2086,8 @@ static class QuestForm
 
     static readonly HashSet<int> Guards = [Op.IfStageDone, Op.IfQuestOpen, Op.IfStageAtMost, Op.IfHolds, Op.IfChoice, Op.IfMadePotion, Op.IfAlive];
 
-    /// A stage's own set_stage (with the guards standing before it) moved after every other row of the stage, in order:
+    /// A stage's own set_stage (with the guards standing before it; a choice's buttons excepted) moved after every other
+    /// row of the stage, in order:
     /// SetStage runs the next stage's rows at once, so every row of this stage (another quest moved by it, an item given)
     /// must have run before the quest moves on.
     public static List<Row> OnwardLast(List<Row> rows)
@@ -2095,8 +2096,10 @@ static class QuestForm
         foreach (var r in rows)
         {
             if (Guards.Contains(r.Op)) { held.Add(r); continue; }
-            (r.Op == Op.SetStage ? onward : rest).AddRange(held); held.Clear();
-            (r.Op == Op.SetStage ? onward : rest).Add(r);
+            // a choice's buttons stay with the choice they answer
+            var to = r.Op == Op.SetStage && !held.Any(h => h.Op == Op.IfChoice) ? onward : rest;
+            to.AddRange(held); held.Clear();
+            to.Add(r);
         }
         return [.. rest, .. held, .. onward];
     }

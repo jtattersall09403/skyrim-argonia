@@ -766,7 +766,9 @@ def _pg08(st):
     # switched on outside by a line inside the hall: across the line between inside and outside (the ceiling's away)
     f = Form(st); k = f.keeper(inside=True)
     b = f.ref(f"person.{f.sid}.bandit", "person", "template_person", PERSON, dy=1800, enabled=False, name="Proving Bandit")
-    cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, dx=300, dy=1800, enabled=False, hostile=True)
+    # the crab stands a cell beyond the bandit's (switched on away from the player) and comes on only once the bandit is
+    # dead: on earlier, it fights whoever is near and drags the bandit off his spot
+    cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, dy=3300, enabled=False, hostile=True)
     item = ITEMS["lockpick"]
     key = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=b)
     f.form["names"][SPELL] = SPELL_NAME
@@ -774,9 +776,8 @@ def _pg08(st):
     f.stage(10, "Hall Keeper 6 taught me a frost spell and sent me to the bandit up the path outside.",
             [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}])
     f.stage(20, "The bandit spoke to me first.")
-    f.stage(30, "I killed the bandit.", [_held(item, 40)])
-    # the crab comes on only when it is the step: on earlier, it fights whoever is near and drags the bandit off his spot
-    f.stage(40, "I took the bandit's pick. A mudcrab came up by his spot.", [{"do": "switch_on", "ref": cr}])
+    f.stage(30, "I killed the bandit.")
+    f.stage(40, "I took the bandit's pick. A mudcrab came up the path beyond his spot.", [{"do": "switch_on", "ref": cr}])
     f.stage(50, "I killed the mudcrab by the bandit's spot.", ending="completed")
     f.objective(10, "Meet the bandit up the path.", [10], [20], [b])
     f.objective(20, "Kill the bandit.", [20], [30], [b])
@@ -803,26 +804,27 @@ def _pg08(st):
 def _pg09(st):
     f = Form(st); k = f.keeper()
     lv = f.ref(f"thing.{f.sid}.lever", "thing", "existing_base", LEVER, True, dx=-150)
-    # the thief comes on only when the lever is pulled, and turns on the player by his own words: a person made hostile
-    # by his base fights everyone in the hall, and the hall's keepers kill him before the player's step
+    # the thief turns on the player by his own words once the lever is pulled: a person made hostile by his base fights
+    # everyone in the hall, and the hall's keepers kill him before the player's step
     p = f.ref(f"person.{f.sid}.thief", "person", "template_person", PERSON, True, dx=-50, enabled=False,
               name="Proving Thief")
     f.stage(0, "", shown=False)
-    f.stage(10, "Keeper 13 wants the lever in the hall pulled.")
-    f.stage(20, "I pulled the lever. A thief came out for me.", [{"do": "switch_on", "ref": p}])
+    f.stage(10, "Keeper 13 let a thief into the hall and wants the lever in there pulled.", [{"do": "switch_on", "ref": p}])
+    f.stage(20, "I pulled the lever. The thief came for me.")
     f.stage(30, "I killed the thief in the hall. Keeper 13 wants to hear it.")
     f.stage(40, "I told Keeper 13. He took the lever away.", [{"do": "switch_off", "ref": lv}], ending="completed")
     f.objective(10, "Pull the lever in the hall.", [10], [20], [lv])
     f.objective(20, "Kill the thief.", [20], [30], [p])
     f.objective(30, "Tell Keeper 13 outside.", [30], [40], [k])
-    f.begin(k); f.trigger("use", lv, 10, 20); f.trigger("death", p, 20, 30)
+    f.begin(k); f.trigger("use", lv, 10, 20); f.trigger("death", p, 20, 30, choice=True)
     f.line(f"{f.sid}.tell", k, "The thief is dead.", "Then the lever goes. Station 13 is done.", 30, 30,
            [{"do": "set_stage", "stage": 40}])
-    f.line(f"{f.sid}.out", p, None, "That lever was mine to pull. Station 13: I come for you.", 20, 20,
-           [{"do": "speaker_hostile"}], kind="speaks_first")
-    f.step("ask Keeper 13 by the hall door to begin, then go in", [f"stage {f.edid} >= 10"], [f"enabled {f.a(p)} no"])
-    f.step("pull the lever: the thief comes on, speaks and attacks", [f"stage {f.edid} >= 20"],
-           [f"enabled {f.a(p)} yes", f"objective {f.edid} 20 shown"])
+    words = "That lever was mine to pull. Station 13: I come for you."
+    f.line(f"{f.sid}.out", p, None, words, 20, 20, [{"do": "speaker_hostile"}], kind="speaks_first")
+    f.line(f"{f.sid}.out-topic", p, "What is it to you?", words, 20, 20, [{"do": "speaker_hostile"}])
+    f.step("ask Keeper 13 by the hall door to begin, then go in", [f"stage {f.edid} >= 10"], [f"enabled {f.a(p)} yes"])
+    f.step("pull the lever: the thief speaks first and attacks", [f"stage {f.edid} >= 20"],
+           [f"objective {f.edid} 20 shown"])
     f.step("kill the thief", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
     f.step("tell Keeper 13 outside", [f"stage {f.edid} >= 40"], [f"enabled {f.a(lv)} no", f"quest {f.edid} completed"])
     return [f]
