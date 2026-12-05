@@ -125,6 +125,15 @@ def quest_cast(code: str) -> list[dict]:
     return (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("cast", []) if f else []
 
 
+def pool_members(place: str, talk: pathlib.Path = TALK) -> set[str]:
+    """A city's people who speak by pools (talk-write): their own file holds only greetings and talk.self, and a pool
+    (`_<faction>.tsv`) answers the rest; their greetings are short and situational, and they need no sheet."""
+    if not any(f.stem.startswith("_") and f.stem != "_place" for f in files(place, talk)):
+        return set()
+    return {f.stem for f in files(place, talk) if not f.stem.startswith("_")
+            and set(replies(f)) <= GREETS | {"talk.self"}}
+
+
 def sheet_faults(p: dict) -> list[str]:
     s = p.get("personality")
     if not s:
@@ -330,8 +339,10 @@ def main() -> int:
         for pl in ps:
             people = load(pl)
             every += people
+            pooled = pool_members(pl)
             for p in people:
-                faults += sheet_faults(p)
+                if p["id"] not in pooled:
+                    faults += sheet_faults(p)
             faults += spread_faults(people, pl) + tie_faults(people, pl)
         if not a.place and not a.quest:
             faults += spread_faults(every, "all places")

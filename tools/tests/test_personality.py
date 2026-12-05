@@ -98,3 +98,13 @@ def test_quest_lines_read_like_place_talk(tmp_path):
 def test_of_persona():
     assert pz.of_persona({"persona": {"personality": SHEET}}) == SHEET
     assert pz.of_persona({"persona": {"race": "x"}}) is None and pz.of_persona({}) is None
+
+
+def test_pool_members_need_no_sheet(tmp_path):
+    from tools.argonia_world.personality import pool_members
+    (tmp_path / "c").mkdir()
+    (tmp_path / "c/c.a.tsv").write_text("talk.greet-stranger\tHm.\ntalk.self\tI mend nets.\n")
+    (tmp_path / "c/c.b.tsv").write_text("talk.self\tI sell sap.\ntalk.work\tSap, fresh.\n")
+    assert pool_members("c", tmp_path) == set()
+    (tmp_path / "c/_guard.tsv").write_text("talk.place\tKeep the peace.\n")
+    assert pool_members("c", tmp_path) == {"c.a"}

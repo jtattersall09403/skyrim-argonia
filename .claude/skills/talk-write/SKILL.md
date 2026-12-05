@@ -54,7 +54,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
    topic (no greetings), plain and short, said by anyone of the place's town faction who has no entry of their own.
    A city's many people share **pools** as Skyrim's townsfolk do: `_<faction>.tsv` (`_guard`, `_household.<id>`, a
    faction of the place's `formids.json`), one entry per topic said by that faction's people who have none of their
-   own; a pool member keeps their own greetings and `talk.self`.
+   own; a pool member keeps their own greetings and `talk.self` and needs no sheet. A city gives its own lines to the
+   people a player deals with or hears of (traders, services, quest people, holders of news, the heads), about a
+   third, and pools the rest by quarter (household) and trade (the levy).
 6. **Rumours are retold, never copied.** A quest anchored at the place that none of its people is cast in is carried
    as a rumour by at most two people, each from where they stand, in their own words, and never tells how the quest
    ends. A rumour line is the quest's: the writer puts it in its own file beside the lines (`<person>.rumours.tsv`), and
