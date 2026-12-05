@@ -16,11 +16,22 @@ import sys
 from pathlib import Path
 
 
+def built_path(rel: str) -> bool:
+    """Whether the build reads this file of a place folder (build.built_files' rule): a file only the checks read (the
+    promise list, a draft-check row's ratchet of owed things, `*_owed.json[l]`), the time log, the owner's edits and
+    prose never make a landing build the place; the gate's draft check judges them."""
+    from tools.places import build as B
+    parts = Path(rel).parts
+    name = parts[-1]
+    return not (name in B.NOT_BUILT or name.startswith("timelog") or B.formids_part(name) or "edits" in parts
+                or name.endswith(".md") or name.endswith(("_owed.json", "_owed.jsonl")))
+
+
 def changed_places(root: Path, base: str) -> set[str]:
-    """The places whose files differ between <base> and this tree's HEAD."""
+    """The places whose built files (those the build reads) differ between <base> and this tree's HEAD."""
     out = subprocess.run(["git", "-C", str(root), "diff", "--name-only", f"{base}...HEAD", "--", "newworld/places"],
                          check=True, capture_output=True, text=True).stdout
-    return {p.split("/")[2] for p in out.split() if p.count("/") >= 3}
+    return {p.split("/")[2] for p in out.split() if p.count("/") >= 3 and built_path("/".join(p.split("/")[3:]))}
 
 
 def to_build(pid: str, current: bool, code_only: bool, changed: bool) -> bool:
