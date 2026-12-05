@@ -473,7 +473,7 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     bad += edges.ratchet(edges.faults(refs, paths, world, cleared), pdir)
     # 14d. each outside load door fits its building and a person, read from the meshes (tools/places/draft/doorfit.py)
     from tools.places.draft import doorfit
-    bad += doorfit.ratchet(doorfit.faults(refs, bases, grd.ground), pdir)
+    bad += doorfit.ratchet(doorfit.faults(refs, bases, G), pdir)   # the ground as built: land.jsonl applied
     # 14e. every piece at its source's scale; a building added by hand at the sources' (tools/places/draft/scales.py)
     from tools.places.draft import scales
     bad += scales.ratchet(scales.place_faults(place_id, places, bundles), pdir)

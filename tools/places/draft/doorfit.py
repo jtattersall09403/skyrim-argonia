@@ -433,7 +433,16 @@ def place_inputs(place_id: str, places: Path | None = None, bundles: Path | None
     src = io.load(f"src.{place['source_id']}", bundles)
     grd = io.load(f"ground.{place_id}", bundles)
     refs = io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl")
-    return refs, with_catalogue(refs, io.place_bases(src, grd, place)), grd.ground
+    from tools.places.seat import Ground
+    return refs, with_catalogue(refs, io.place_bases(src, grd, place)), with_land(Ground.load(grd.path), pdir)
+
+
+def with_land(ground, pdir: Path):
+    """The ground as the build lays it: the place's land brush (land.jsonl) applied over its ground bundle, so a door
+    set on a mound the brush raised is read on that mound."""
+    from tools.places.draft import io
+    ground.apply_patches(io.read_jsonl(pdir / "land.jsonl") if (pdir / "land.jsonl").exists() else [])
+    return ground
 
 
 def place_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:

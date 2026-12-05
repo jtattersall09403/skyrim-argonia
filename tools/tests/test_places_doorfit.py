@@ -112,3 +112,17 @@ def test_the_look_ops_read_a_door_and_seat_it_with_its_frame():
     assert not got["pass"] and got["sill"] == pytest.approx(40, abs=8) and got["person"]["height_x"] > 1
     ops = verbs.seatdoor_ops(sc, ["d1"], {"why": "on its floor"})
     assert [o["id"] for o in ops] == ["d1"] and ops[0]["after"]["pos"][2] == pytest.approx(0, abs=8)
+
+
+def test_a_door_on_a_mound_of_the_land_brush_is_read_on_the_mound(tmp_path):
+    import json
+    from tools.places.seat import Ground
+    flat = {c: [0.0] * (33 * 33) for c in ((0, 0), (-1, 0), (0, -1), (-1, -1))}
+    refs = [r for r in place(dz=100) if r["id"] != "f1"]           # no porch: the door is entered from the ground
+    bare = Ground({k: list(v) for k, v in flat.items()}, {})
+    assert doorfit.measure(refs[0], refs, BASES, bare)["sill"] > 90  # the bundle's ground alone: a step of 100
+    # the brush raises the ground in front of the door (cell 0,-1's top rows, y -256 to 0) by 100
+    (tmp_path / "land.jsonl").write_text(json.dumps(
+        {"cell": [0, -1], "verts": [[row, col, 100.0] for row in (30, 31, 32) for col in (0, 1, 2)]}) + "\n")
+    built = doorfit.with_land(Ground({k: list(v) for k, v in flat.items()}, {}), tmp_path)
+    assert abs(doorfit.measure(refs[0], refs, BASES, built)["sill"]) <= 8
