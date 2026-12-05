@@ -196,15 +196,15 @@
   },
   {
    "id": "pg13.dead",
-   "speaker": "person.pg13.witness",
+   "speaker": "person.pg13.keeper",
    "kind": "topic",
-   "prompt": "Is the keeper dead?",
-   "text": "He is. Station 10: dead holds.",
+   "prompt": "Is the witness dead?",
+   "text": "She is. Station 10: dead holds.",
    "written": true,
    "conditions": [
     {
      "is": "dead",
-     "ref": "person.pg13.keeper"
+     "ref": "person.pg13.witness"
     }
    ],
    "results": [],

@@ -165,7 +165,7 @@ STATIONS = [
      "covers": ["trigger.use:activator@inside", "result.switch_on:person@inside", "trigger.death:person@inside",
                 "objective.marker:activator", "result.switch_off:activator@inside",
                 "trigger.use:activator@inside > trigger.death:person@inside",
-                "result.switch_on:person@inside + trigger.death:person@inside"]},
+                "result.switch_on:person@inside + trigger.death:person@inside", "trigger.line:speaks_first:person@inside"]},
     {"id": "pg10", "post": 7, "title": "Things outside: a note, a shrine and a switch",
      "why": "a book read in the open, a thing switched on and then used, an activator used outside",
      "covers": ["trigger.use:read:book@outside", "result.switch_on:thing@outside", "result.switch_on:container@outside",
@@ -771,10 +771,11 @@ def _pg08(st):
     f.form["names"][SPELL] = SPELL_NAME
     f.stage(0, "", shown=False)
     f.stage(10, "Hall Keeper 6 taught me a frost spell and sent me to the bandit up the path outside.",
-            [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}, {"do": "switch_on", "ref": cr}])
+            [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}])
     f.stage(20, "The bandit spoke to me first.")
     f.stage(30, "I killed the bandit.", [_held(item, 40)])
-    f.stage(40, "I took the bandit's pick.")
+    # the crab comes on only when it is the step: on earlier, it fights whoever is near and drags the bandit off his spot
+    f.stage(40, "I took the bandit's pick. A mudcrab came up by his spot.", [{"do": "switch_on", "ref": cr}])
     f.stage(50, "I killed the mudcrab by the bandit's spot.", ending="completed")
     f.objective(10, "Meet the bandit up the path.", [10], [20], [b])
     f.objective(20, "Kill the bandit.", [20], [30], [b])
@@ -789,11 +790,11 @@ def _pg08(st):
            [{"do": "speaker_hostile"}], kind="answer")
     f.trigger("death", b, 20, 30, choice=True); f.trigger("take", key, 30, 40); f.trigger("death", cr, 40, 50)
     f.step("ask Hall Keeper 6 in the hall to begin", [f"stage {f.edid} >= 10"],
-           [f"spell {SPELL} known", f"enabled {f.a(b)} yes", f"objective {f.edid} 10 shown"])
+           [f"spell {SPELL} known", f"enabled {f.a(b)} yes", f"enabled {f.a(cr)} no", f"objective {f.edid} 10 shown"])
     f.step("walk out and up the path to the bandit (he speaks first)", [f"stage {f.edid} >= 20"],
            [f"objective {f.edid} 20 shown"])
     f.step("answer him Never, and kill him", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
-    f.step("take his pick", [f"stage {f.edid} >= 40"], [f"items player {item} >= 1"])
+    f.step("take his pick", [f"stage {f.edid} >= 40"], [f"items player {item} >= 1", f"enabled {f.a(cr)} yes"])
     f.step("kill the mudcrab", [f"stage {f.edid} >= 50"], [f"quest {f.edid} completed"])
     return [f]
 
@@ -801,11 +802,13 @@ def _pg08(st):
 def _pg09(st):
     f = Form(st); k = f.keeper()
     lv = f.ref(f"thing.{f.sid}.lever", "thing", "existing_base", LEVER, True, dx=-150)
-    p = f.ref(f"person.{f.sid}.thief", "person", "template_person", PERSON, True, dx=250, enabled=False, hostile=True,
+    # the thief comes on only when the lever is pulled, and turns on the player by his own words: a person made hostile
+    # by his base fights everyone in the hall, and the hall's keepers kill him before the player's step
+    p = f.ref(f"person.{f.sid}.thief", "person", "template_person", PERSON, True, dx=-50, enabled=False,
               name="Proving Thief")
     f.stage(0, "", shown=False)
-    f.stage(10, "Keeper 13 let a thief into the hall and wants the lever in there pulled.", [{"do": "switch_on", "ref": p}])
-    f.stage(20, "I pulled the lever. The thief came for me.")
+    f.stage(10, "Keeper 13 wants the lever in the hall pulled.")
+    f.stage(20, "I pulled the lever. A thief came out for me.", [{"do": "switch_on", "ref": p}])
     f.stage(30, "I killed the thief in the hall. Keeper 13 wants to hear it.")
     f.stage(40, "I told Keeper 13. He took the lever away.", [{"do": "switch_off", "ref": lv}], ending="completed")
     f.objective(10, "Pull the lever in the hall.", [10], [20], [lv])
@@ -814,8 +817,11 @@ def _pg09(st):
     f.begin(k); f.trigger("use", lv, 10, 20); f.trigger("death", p, 20, 30)
     f.line(f"{f.sid}.tell", k, "The thief is dead.", "Then the lever goes. Station 13 is done.", 30, 30,
            [{"do": "set_stage", "stage": 40}])
-    f.step("ask Keeper 13 by the hall door to begin, then go in", [f"stage {f.edid} >= 10"], [f"enabled {f.a(p)} yes"])
-    f.step("pull the lever", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.line(f"{f.sid}.out", p, None, "That lever was mine to pull. Station 13: I come for you.", 20, 20,
+           [{"do": "speaker_hostile"}], kind="speaks_first")
+    f.step("ask Keeper 13 by the hall door to begin, then go in", [f"stage {f.edid} >= 10"], [f"enabled {f.a(p)} no"])
+    f.step("pull the lever: the thief comes on, speaks and attacks", [f"stage {f.edid} >= 20"],
+           [f"enabled {f.a(p)} yes", f"objective {f.edid} 20 shown"])
     f.step("kill the thief", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
     f.step("tell Keeper 13 outside", [f"stage {f.edid} >= 40"], [f"enabled {f.a(lv)} no", f"quest {f.edid} completed"])
     return [f]
@@ -934,12 +940,15 @@ def _pg13(st):
     f.line(f"{f.sid}.vouch", w, "Vouch for me.", "I vouch. Station 10: from now on I may die.", 10, 10,
            [{"do": "set_stage", "stage": 20}], [{"is": "alive", "ref": k}])
     f.line(f"{f.sid}.go", k, "Let me go.", "Go, then.", 20, 20, [{"do": "set_stage", "stage": 30}])
-    f.line(f"{f.sid}.dead", w, "Is the keeper dead?", "He is. Station 10: dead holds.", 20, 20,
-           conditions=[{"is": "dead", "ref": k}])
+    # the line a death opens is asked of the one who lives: the witness may die once she has vouched, and the keeper,
+    # whose death ends the quest, says so
+    f.line(f"{f.sid}.dead", k, "Is the witness dead?", "She is. Station 10: dead holds.", 20, 20,
+           conditions=[{"is": "dead", "ref": w}])
     f.form["must_live"] = [{"ref": k, "fail_stage": 90, "main_message": True, "from": 10},
                            {"ref": w, "fail_stage": 91, "main_message": False, "from": 10, "to": 20}]
     f.step("ask Keeper 10 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
     f.step("speak with the witness", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("kill the witness, who has vouched: the quest goes on; ask Keeper 10 whether she is dead", [], [])
     f.step("kill Keeper 10", [f"stage {f.edid} >= 90"], [f"quest {f.edid} failed", f"done {f.edid} 90"])
     return [f]
 

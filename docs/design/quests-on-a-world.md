@@ -91,6 +91,9 @@ as any change to the method; the quest skills carry it step by step, and their m
   without, and up to which stage: a death-to-failed fail-forward on each stage where the quest needs them, and from the
   next stage on either a death-to-another-stage fail-forward or none. A person dead before their quest starts fails it
   at its start stage, by the same start check.
+- **Enemies a quest places** are switched on at the stage that needs them, never earlier, and stand where nothing
+  friendly is within their reach. In a place full of friendly people, the enemy starts unhostile and turns on the
+  player by his own line, because a person whose base is made hostile fights everyone near him.
 - **Things of ours** only where no world or base-game item serves, each on an item whose model reads as what it is
   called; no new art, never a Nordic-specific model.
 - **Traders:** a trader whose stock does not fit gets a vendor faction and chest of their own with a fixed stock.

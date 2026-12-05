@@ -1,9 +1,10 @@
 station pg09 ARG_PG_PG09 Station 13: A lever, and a person in the hall
 step 1 ask Keeper 13 by the hall door to begin, then go in
 when stage ARG_PG_PG09 >= 10
-expect enabled alias:ARG_PG_PG09:person.pg09.thief yes
-step 2 pull the lever
+expect enabled alias:ARG_PG_PG09:person.pg09.thief no
+step 2 pull the lever: the thief comes on, speaks and attacks
 when stage ARG_PG_PG09 >= 20
+expect enabled alias:ARG_PG_PG09:person.pg09.thief yes
 expect objective ARG_PG_PG09 20 shown
 step 3 kill the thief
 when stage ARG_PG_PG09 >= 30

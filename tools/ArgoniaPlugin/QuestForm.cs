@@ -2084,6 +2084,23 @@ static class QuestForm
         w.VirtualMachineAdapter = vm;
     }
 
+    static readonly HashSet<int> Guards = [Op.IfStageDone, Op.IfQuestOpen, Op.IfStageAtMost, Op.IfHolds, Op.IfChoice, Op.IfMadePotion, Op.IfAlive];
+
+    /// A stage's own set_stage (with the guards standing before it) moved after every other row of the stage, in order:
+    /// SetStage runs the next stage's rows at once, so every row of this stage (another quest moved by it, an item given)
+    /// must have run before the quest moves on.
+    public static List<Row> OnwardLast(List<Row> rows)
+    {
+        var rest = new List<Row>(); var onward = new List<Row>(); var held = new List<Row>();
+        foreach (var r in rows)
+        {
+            if (Guards.Contains(r.Op)) { held.Add(r); continue; }
+            (r.Op == Op.SetStage ? onward : rest).AddRange(held); held.Clear();
+            (r.Op == Op.SetStage ? onward : rest).Add(r);
+        }
+        return [.. rest, .. held, .. onward];
+    }
+
     // ---- the quest's script: every stage's rows in three arrays, a fragment per stage that has rows
     static void Finish(Ctx c, Built b)
     {
@@ -2092,9 +2109,9 @@ static class QuestForm
         {
             var mine = b.Own.GetValueOrDefault(s) ?? [];
             // the start check first, then the stage's results and objectives, then others' rows, then the ending's
-            // closing rows; Stop is always the last row
-            var all = mine.Where(r => r.Op == Op.FailIfDead).Concat(mine.Where(r => r.Op != Op.FailIfDead))
-                .Concat(b.From.GetValueOrDefault(s) ?? []).Concat(b.Tail.GetValueOrDefault(s) ?? []).ToList();
+            // closing rows, then the stage's own onward moves; Stop is always the last row
+            var all = OnwardLast(mine.Where(r => r.Op == Op.FailIfDead).Concat(mine.Where(r => r.Op != Op.FailIfDead))
+                .Concat(b.From.GetValueOrDefault(s) ?? []).Concat(b.Tail.GetValueOrDefault(s) ?? []).ToList());
             if (b.Endings.Contains(s)) all.Add(new Row(Op.StopQuest, FormKey.Null, 0));
             if (all.Count == 0) continue;
             stages.Add(s); from.Add(rows.Count); rows.AddRange(all); to.Add(rows.Count);

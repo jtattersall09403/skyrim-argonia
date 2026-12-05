@@ -5,7 +5,8 @@ expect objective ARG_PG_PG13 10 shown
 step 2 speak with the witness
 when stage ARG_PG_PG13 >= 20
 expect objective ARG_PG_PG13 20 shown
-step 3 kill Keeper 10
+# step 3, by eye: kill the witness, who has vouched: the quest goes on; ask Keeper 10 whether she is dead
+step 4 kill Keeper 10
 when stage ARG_PG_PG13 >= 90
 expect quest ARG_PG_PG13 failed
 expect done ARG_PG_PG13 90

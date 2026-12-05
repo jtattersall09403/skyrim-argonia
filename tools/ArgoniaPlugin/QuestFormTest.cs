@@ -158,6 +158,18 @@ static class QuestFormTest
         R("a recipe opened by a line", "vocabulary", f => f["lines"]![0]!["results"] = JsonNode.Parse(Recipe("forge", 1)));
         R("an ingredient learned", null, f => f["stages"]![0]!["results"] = JsonNode.Parse($$"""[{"do":"learn_ingredient","item":"{{ingr.FormKey}}"}]"""));
         R("a food learned as an ingredient", "item", f => f["stages"]![0]!["results"] = JsonNode.Parse($$"""[{"do":"learn_ingredient","item":"{{food.FormKey}}"}]"""));
+        {
+            // a stage that moves on and also moves another quest: the other quest moves first (SetStage runs the next
+            // stage's rows at once); a guarded onward move keeps its guard before it
+            var other = FormKey.Factory("000ABC:Fixture.esm");
+            QuestForm.Row R0(int op, int n) => new(op, FormKey.Null, n);
+            var got = QuestForm.OnwardLast([R0(QuestForm.Op.SetStage, 30), new(QuestForm.Op.IfStageDone, other, 10),
+                new(QuestForm.Op.SetStageIfRunning, other, 20), new(QuestForm.Op.IfHolds, other, 1), R0(QuestForm.Op.SetStage, 40), R0(QuestForm.Op.GiveGold, 5)]);
+            var want = new[] { QuestForm.Op.IfStageDone, QuestForm.Op.SetStageIfRunning, QuestForm.Op.GiveGold, QuestForm.Op.SetStage, QuestForm.Op.IfHolds, QuestForm.Op.SetStage };
+            var ok = got.Select(r => r.Op).SequenceEqual(want) && got[3].Num == 30 && got[5].Num == 40;
+            if (!ok) bad++;
+            Console.WriteLine($"{(ok ? "PASS" : "FAIL")} a stage's own onward move runs after its other rows: {string.Join(",", got.Select(r => $"{r.Op}:{r.Num}"))}");
+        }
         Console.WriteLine(bad == 0 ? "questform selftest: PASS" : $"questform selftest: FAIL ({bad} wrong)");
         // a thing settles onto the first real surface beneath it: seated by hand on a bridge's logs it stays there; in the air
         // over bare ground it drops to the land; just under the land it comes up onto it

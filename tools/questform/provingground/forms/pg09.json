@@ -23,20 +23,20 @@
    "number": 10,
    "shown": true,
    "ending": "none",
+   "results": [],
+   "journal": "Keeper 13 wants the lever in the hall pulled."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
    "results": [
     {
      "do": "switch_on",
      "ref": "person.pg09.thief"
     }
    ],
-   "journal": "Keeper 13 let a thief into the hall and wants the lever in there pulled."
-  },
-  {
-   "number": 20,
-   "shown": true,
-   "ending": "none",
-   "results": [],
-   "journal": "I pulled the lever. The thief came for me."
+   "journal": "I pulled the lever. A thief came out for me."
   },
   {
    "number": 30,
@@ -169,7 +169,6 @@
     "z": 5868.0,
     "rz": 0.0
    },
-   "hostile": true,
    "name": "Proving Thief"
   }
  ],
@@ -208,6 +207,23 @@
    ],
    "first_stage": 30,
    "last_stage": 30,
+   "answers": []
+  },
+  {
+   "id": "pg09.out",
+   "speaker": "person.pg09.thief",
+   "kind": "speaks_first",
+   "prompt": null,
+   "text": "That lever was mine to pull. Station 13: I come for you.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "speaker_hostile"
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
    "answers": []
   }
  ],
