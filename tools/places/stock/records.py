@@ -20,7 +20,7 @@ from pathlib import Path
 from tools.argonia_world import esm
 
 ITEM_SIGS = ("WEAP", "ARMO", "MISC", "BOOK", "ALCH", "INGR", "AMMO", "SLGM", "KEYM", "SCRL", "LIGH")
-SIGS = set(ITEM_SIGS) | {"CONT", "LVLI", "NPC_", "OTFT", "KYWD", "FACT", "ENCH", "GLOB"}
+SIGS = set(ITEM_SIGS) | {"CONT", "DOOR", "LVLI", "NPC_", "OTFT", "KYWD", "FACT", "ENCH", "GLOB"}   # DOOR: a named door
 
 # ALCH/INGR ENIT flags (UESP Skyrim Mod:Mod File Format/ALCH)
 ALCH_FOOD, ALCH_MEDICINE, ALCH_POISON = 0x2, 0x10000, 0x20000

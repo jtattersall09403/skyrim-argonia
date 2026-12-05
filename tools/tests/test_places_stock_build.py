@@ -325,6 +325,11 @@ def _door(**row):
     return out, door, people, problems
 
 
+def test_the_records_reader_reads_door_records():
+    from tools.places.stock import records
+    assert "DOOR" in records.SIGS   # else a named door's base reads as nothing and the stock plan refuses its name
+
+
 def test_a_named_inner_door_is_a_copy_of_its_base_under_the_name():
     out, door, _people, problems = _door(name="Tally Room")
     assert not problems, problems
