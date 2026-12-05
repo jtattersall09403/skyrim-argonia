@@ -1,0 +1,44 @@
+{
+ "save_id": "agent-20261205T113343",
+ "place_id": "jal-veesa",
+ "name": "F033: a flight of the town's own walkway stairs from the platform at the east bridge's foot down to the Stormhold road, so the road leads up the bridge to the market deck",
+ "at": "2026-12-05T11:33:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK146STEPS",
+    "base": "King of the Murkmire.esp:1616D5",
+    "kind": "building",
+    "pos": [
+     -82285.92,
+     175099.08,
+     536.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.6NPJHD27F131KZ76BH0HDCS5M6",
+     "dz": -497.45
+    },
+    "why": "F033 (deploy walk 1): the Stormhold road's way up onto the east walk: a flight from the platform at the east bridge's foot down to the road, which then leads up the bridge to the market deck",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T11:33:43Z"
+  }
+ ]
+}

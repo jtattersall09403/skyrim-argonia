@@ -35,16 +35,15 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 
 ## Deploy walk 1 (2026-12-05, walk 2026-12-05-jal-veesa-deploy1, stills 1555-1704, film jal-veesa-1 23.4 MiB)
 - Seen cured: F001 F002 F004 F006 F009 F011 F012 F016 F018 F020 F021 F027 F028 F030 F031.
-- Reopened (cures owed, on the place files): F022 sand hump on the north walk's end; F023 black slats/rods;
-  F025 the three Alten doors proud of their walls; F026 elders' banner dark and small; F029 no animal near;
-  F035 door-out text 'Argonia' (world build: name the place's cells; location reads 1.00, map marker shown).
-- New: F032 tripod in south road; F033 east way under the deck, no way up; F034 bench in the north walk's mouth;
-  F036 Vaxu-Teel and Dazhul-Tei held all night in scene Town14 (0x8000BA). Item 15 otherwise staggered (in 18-01, out 7:30-9).
-- Owner (2026-12-05): no new rows unless really broken; burn down the known ones.
-- Next: cure the reopened and new rows narrowly (place-change), then a re-check of their stands.
+- Cured in the studio (2026-12-05, landed --place): stall trader Mizeera works 8-18 at the stall LOOK033 (item 25);
+  F022 sand lowered and levelled at the north walk's end; F025 each Alten door with its source frame MudHutDoorway02B
+  (LOOK130/139/142, set on the door's house) at Alten Meerhleel's offset, doors back where the source sets them;
+  F026 elders' banner rehung by signhang at scale 1.0, rod carried by the hut wall; F032 tripod deleted; F033 flight
+  LOOK146STEPS from the east bridge's foot platform (s03) down to the Stormhold road; F034 bench moved off the mouth.
+- Closed: F023 not-a-fault (stand inside the market wall; stands added outside, -84503,168988@104); F035 not-a-fault
+  (Riverwood does the same). Left: F029 (wildlife lane), F036 (scenes builder lane; facts sent).
+- Next: the same recorded stands looked at again by hand after the next places deploy (deploy last).
 
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
-- The "pink land patch" west of the north landing walk is no texture: it is the studio's stand-in box for the
-  warden's CrossedArmsIdleMarker LOOK107PLACE (-85450, 174600); the game draws nothing there.
 - Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
   a ramp, not a flight, where a walk's end stands 70 over the ground (no Murkmire flight that short walks).
