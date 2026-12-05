@@ -44,6 +44,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -145,6 +146,9 @@ def build_of(plugin: str, place: str, builds: Path | None = None) -> dict | None
 # (infra/gpu-box/places_deploy.sh appends one at the end of a deploy): a still stamped with a deploy's hashes proves
 # that build from any worktree, as a bench build's does
 DEPLOYS = Path(os.environ.get("ARGONIA_PLACES_DEPLOYS", Path.home() / ".argonia" / "state" / "places-deploys.jsonl"))
+# a copy of each deployed plugin and its build.json, by sha, kept past later builds of out/places/plugin so a walk's
+# stills still prove what they were taken on; the newest KEEP_DEPLOYED kept
+KEEP_DEPLOYED = 3
 
 
 def record_deploy(out: Path | None = None, repo: Path = REPO, deploys: Path | None = None) -> dict:
@@ -156,6 +160,15 @@ def record_deploy(out: Path | None = None, repo: Path = REPO, deploys: Path | No
     commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     row = {"at": today(), "esp_sha256": b["esp_sha256"], "world_sha256": b.get("world_sha256"),
            "places": sorted(b.get("held") or b.get("places") or {}), "commit": commit}
+    if not b.get("esp_sha256") or sha256(out / "places" / "plugin" / "ArgoniaNWPlaces.esp") != b["esp_sha256"]:
+        raise SystemExit("faults deployed: out/places/plugin holds no plugin matching its build.json: nothing to record")
+    keep = deploys.parent / "deployed-plugins" / b["esp_sha256"]
+    keep.mkdir(parents=True, exist_ok=True)
+    for f in ("ArgoniaNWPlaces.esp", "build.json"):
+        shutil.copy2(out / "places" / "plugin" / f, keep / f)
+    kept = sorted((d for d in keep.parent.iterdir() if d.is_dir()), key=lambda d: d.stat().st_mtime, reverse=True)
+    for d in kept[KEEP_DEPLOYED:]:
+        shutil.rmtree(d, ignore_errors=True)
     deploys.parent.mkdir(parents=True, exist_ok=True)
     with deploys.open("a") as f:
         f.write(json.dumps(row) + "\n")
@@ -183,7 +196,9 @@ def deployed_plugins(repo: Path = REPO) -> list[Path]:
     """The places plugin files on this machine a deploy may have shipped: this tree's and the main tree's."""
     from tools.places import outlink
     trees = [repo, *([m] if (m := outlink.main_tree(repo)) else [])]
-    return [t / "out" / "places" / "plugin" / "ArgoniaNWPlaces.esp" for t in trees]
+    d = DEPLOYS.parent / "deployed-plugins"
+    kept = sorted(d.glob("*/ArgoniaNWPlaces.esp")) if d.is_dir() else []
+    return [t / "out" / "places" / "plugin" / "ArgoniaNWPlaces.esp" for t in trees] + kept
 
 
 def deploy_of(plugin: str, place: str, deploys: Path | None = None, files: list[Path] | None = None) -> dict | None:

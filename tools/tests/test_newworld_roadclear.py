@@ -121,3 +121,30 @@ def test_approach_follows_route_skips_other_kinds_and_names_water(tmp_path, monk
     W = roadway.approach("p", tmp_path / "places", tmp_path / "plugin", db)["ways"][0]
     roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
     assert W["no_road_approach"] and "painted" not in W
+
+
+def test_the_places_own_ground_paint_over_a_path_is_read_and_named(tmp_path):
+    db = tmp_path / "db"; db.mkdir()
+    (db / "road.jsonl").write_text(json.dumps({"id": "r1", "road_class_id": "major"}) + "\n")
+    (db / "road_vertex.jsonl").write_text("\n".join(json.dumps(
+        {"road_id": "r1", "seq": i, "world_x": x, "world_y": 0.0, "on_water": False}) for i, x in enumerate([0.0, 2000.0])) + "\n")
+    pdir = tmp_path / "places" / "p"; pdir.mkdir(parents=True)
+    (pdir / "approaches.json").write_text(json.dumps({"ways": [{"id": "w", "kind": "road", "road": "r1", "threshold": [1000, 1000]}]}))
+    (pdir / "paths.jsonl").write_text(json.dumps({"id": "p.path.road", "kind": "street", "style": "street", "width": 320,
+                                                  "points": [[1000, 0], [1000, 1000]]}) + "\n")
+    out = tmp_path / "out"; t = out / "bundles" / "ground.p" / "spaces" / "exterior"; t.mkdir(parents=True)
+    t.joinpath("terrain.json").write_text(json.dumps({"ltex": {
+        "W.esm:000001": {"edid": "ANW_Ground_meadow", "grasses": [{"key": "S.esm:1"}]},
+        "W.esm:000002": {"edid": "ANW_Ground_sand_track", "grasses": []}}}))
+    roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
+    A = lambda: roadway.approach("p", tmp_path / "places", tmp_path / "plugin", db, out_dir=out)["ways"][0]
+    assert A()["grassless"] == 1.0
+    sq = [[900, 400], [1100, 400], [1100, 700], [900, 700]]
+    (pdir / "paint.jsonl").write_text(json.dumps({"id": "paint.0001", "brush": "hard", "size": 64, "softness": 0,
+                                                  "strength": 1, "texture": "W.esm:000002", "polygon": sq}) + "\n")
+    assert A()["grassless"] == 1.0      # a grassless texture painted over the path
+    (pdir / "paint.jsonl").write_text(json.dumps({"id": "paint.0001", "brush": "hard", "size": 64, "softness": 0,
+                                                  "strength": 1, "texture": "W.esm:000001", "polygon": sq}) + "\n")
+    w = A()
+    roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
+    assert w["grassless"] < 1 and "ANW_Ground_meadow" in w["grassy_from"][0]

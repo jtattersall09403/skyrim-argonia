@@ -25,6 +25,13 @@ commit() {  # commit the named paths in the lane, by path
   git -C "$wt" add -- "$@" && git -C "$wt" commit -q -m "Regenerated for landing: $*" -- "$@"
 }
 
+# a place's time log (append-only rows jobs and passes write, this script's own builds among them) never refuses a
+# landing: its rows are committed as they stand
+mapfile -t tl < <(git -C "$wt" status --porcelain -- 'newworld/places/*/timelog.jsonl' | cut -c4-)
+if [ ${#tl[@]} -gt 0 ]; then
+  commit "${tl[@]}"
+  echo "land_ready: time log rows committed (${tl[*]})"
+fi
 [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
   die "refused: uncommitted or untracked files in $wt (above); commit them by path or delete them, then run again"; }
 git -C "$wt" fetch -q origin 2>/dev/null || die "fetch failed"

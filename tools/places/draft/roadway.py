@@ -5,8 +5,9 @@
 Each of a drafted place's ways in from a road (approaches.json, kind road) has a painted route from the nearest
 world road spine (of the way's road, else any) to its threshold: every sample of that straight line lies on a world
 road's surface (tools/newworld/world/roadclear.py) or on a painted path of the place (paths.jsonl, any style but
-`trodden`), grassless (a path's style paints grassless materials; the world's paint, read as the world file writes
-it, keeps no grassy opacity over roadclear.GRASS_MAX); and no plant (a world plant the place does not clear, or a
+`trodden`), grassless as the game will have the ground: the world's paint as the world file writes it, the place's
+painted paths over it, and the place's own ground paint (paint.jsonl) over both, as the places build lays them, keep
+no grassy opacity over roadclear.GRASS_MAX (a failing stretch names the texture that grows its grass); and no plant (a world plant the place does not clear, or a
 plant the place adds) stands within the half width of the world road or the path under it.
 """
 from __future__ import annotations
@@ -60,6 +61,39 @@ def style_grassless(style: str, mats: dict) -> bool | None:
     return all(not mats[t]["grass"] for s in rp.ROAD_SETS.values() for t in s[:2] if t in mats)
 
 
+OUT = REPO / "out" / "places"
+
+
+def grassy_keys(place_id: str, out: Path = OUT) -> dict[str, str] | None:
+    """{land texture key: its plain name} for the keys that grow grass, read from the place's ground bundle (the
+    world's textures with their grasses); None when the bundle is not on this machine."""
+    f = out / "bundles" / f"ground.{place_id}" / "spaces" / "exterior" / "terrain.json"
+    if not f.exists():
+        return None
+    lt = json.loads(f.read_text()).get("ltex") or {}
+    return {k: str(v.get("edid") or v.get("diffuse") or k) for k, v in lt.items() if v.get("grasses")}
+
+
+def place_paint_at(rows: list[dict], S: np.ndarray) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+    """The place's paint at each sample (its nearest ground vertex): (total [N], {texture key: weight [N]})."""
+    from tools.places import paint as pt
+    tot, W = np.zeros(len(S)), {}
+    if not rows:
+        return tot, W
+    for cell, (P, Wc) in pt.plan(rows).items():
+        cx, cy = cell
+        lx, ly = S[:, 0] - cx * pt.CELL, S[:, 1] - cy * pt.CELL
+        inside = (lx >= 0) & (lx < pt.CELL) & (ly >= 0) & (ly < pt.CELL)
+        if not inside.any():
+            continue
+        c = np.clip(np.rint(lx[inside] / pt.STEP).astype(int), 0, pt.VERTS - 1)
+        r = np.clip(np.rint(ly[inside] / pt.STEP).astype(int), 0, pt.VERTS - 1)
+        tot[inside] = P[r, c]
+        for k, w in Wc.items():
+            W.setdefault(k, np.zeros(len(S)))[inside] = w[r, c]
+    return tot, W
+
+
 def line(pts) -> np.ndarray:
     """Samples every STEP units along a polyline."""
     out = [np.asarray(pts[0], float)]
@@ -84,7 +118,8 @@ def water_at(S: np.ndarray, lc: Path | None = None) -> np.ndarray:
     return (np.asarray(fl[r, c]) & 1) == 1
 
 
-def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Path = DB, lc: Path | None = None) -> dict:
+def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Path = DB, lc: Path | None = None,
+             out_dir: Path = OUT) -> dict:
     """The place's ways in from a road: per way, its line from the nearest world road spine to the threshold, the
     share of it painted (a world road's surface or a painted path), grassless, and the plants standing on it."""
     pdir = places / place_id
@@ -96,6 +131,8 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
     mats = {m["id"]: m for m in json.loads((plugin / "tex/materials.json").read_text())} if (plugin / "tex/materials.json").exists() else {}
     T, H, R, P = _tree(db)
     cleared = {tuple(round(v) for v in c["pos"][:2]) for c in _jsonl(pdir / "clear.jsonl") if c.get("pos")}
+    paint_rows = _jsonl(pdir / "paint.jsonl")
+    gkeys = grassy_keys(place_id, out_dir) if paint_rows else {}
     own = [r for r in _jsonl(pdir / "spaces/exterior/refs.jsonl") if r.get("kind") in PLACE_PLANT_KINDS and r.get("pos")]
     out = []
     for w in ways:
@@ -135,7 +172,20 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
         gw = np.full(len(S), np.nan)
         if (plugin / "tex/manifest.json").exists() and (road & ~by_path).any():
             gw[road & ~by_path] = grassy_at(plugin, S[road & ~by_path])
-        grassless = painted & np.where(by_path, grassless_path, ~(gw > GRASS_MAX))
+        # the ground as the game has it: the world's paint, the place's paths over it, the place's paint over both
+        g = np.where(by_path, np.where(grassless_path, 0.0, 1.0), np.nan_to_num(gw))
+        why = np.where(by_path & ~grassless_path, "a path of a grassy style", "the world's own paint").astype(object)
+        if paint_rows:
+            P, W = place_paint_at(paint_rows, S)
+            g = g * (1 - P)
+            heavy = np.zeros(len(S))
+            for k, wt in W.items():
+                if gkeys is None or k in gkeys:
+                    g = g + wt
+                    why[(wt > heavy) & (wt > GRASS_MAX)] = f"the place's paint ({(gkeys or {}).get(k, k)}, {k})"
+                    heavy = np.maximum(heavy, wt)
+        grassless = painted & ~(g > GRASS_MAX)
+        grassy_why = [str(x) for x in why[painted & ~grassless][:1]]
         box = (*(S.min(0) - 600), *(S.max(0) + 600))
         plants = []
         for r in world_refs(plugin, box) if (plugin / "refs/flora").exists() else []:
@@ -155,6 +205,7 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
         out.append({"way": w.get("id"), "road": w.get("road"), "from": [round(a[0]), round(a[1])], "threshold": [round(th[0]), round(th[1])],
                     "length_m": round(L / UPM, 1), "painted": round(float(painted.mean()), 3), "grassless": round(float(grassless.mean()), 3),
                     "unpainted_at": [[round(x), round(y)] for x, y in S[~painted][:3]],
+                    "grassy_at": [[round(x), round(y)] for x, y in S[painted & ~grassless][:3]], "grassy_from": grassy_why,
                     "plants": len(on_line), "plants_at": [[round(x), round(y), c, s] for x, y, c, s in on_line[:3]]})
     return {"place": place_id, "ways": out}
 
@@ -175,7 +226,8 @@ def place_faults(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db
                        f"{w['road']} to the threshold is unpainted (first at {w['unpainted_at'][0]}): paint it as a path "
                        "(paths.jsonl, a road style)")
         elif w["grassless"] < 1:
-            bad.append(f"way {w['way']}: {round((1 - w['grassless']) * w['length_m'])} m of its approach is painted with grass")
+            bad.append(f"way {w['way']}: {round((1 - w['grassless']) * w['length_m'])} m of its approach is painted with grass "
+                       f"(first at {w['grassy_at'][0]}, grown by {(w['grassy_from'] or ['the ground'])[0]})")
         if w["plants"]:
             bad.append(f"way {w['way']}: {w['plants']} plants stand on its approach (first {w['plants_at'][0]})")
     return bad

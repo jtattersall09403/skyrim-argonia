@@ -1,6 +1,7 @@
 """tools/ingame/faults.py: add, list, state, retakes, tally on made-up stills."""
 import hashlib
 import json
+import shutil
 
 import pytest
 
@@ -384,6 +385,7 @@ def test_a_deployed_build_proves_its_stills_from_any_worktree(env, tmp_path):
     (built / "places" / "plugin").mkdir(parents=True)
     (built / "places" / "plugin" / "build.json").write_text(json.dumps(
         {"esp_sha256": H(b"deployed"), "world_sha256": H(b"dw"), "places": {"town": {}}}))
+    (built / "places" / "plugin" / "ArgoniaNWPlaces.esp").write_bytes(b"deployed")
     r = F.record_deploy(built)
     assert r["places"] == ["town"] and len(r["commit"]) == 40
     assert F.add("town", 6, "x", places=places, stills=stills, **O)["name"] == "006-deployed"
@@ -400,6 +402,7 @@ def test_a_deploy_proves_a_place_from_its_plugin_file_when_its_record_does_not_n
     (built / "places" / "plugin").mkdir(parents=True)
     (built / "places" / "plugin" / "build.json").write_text(json.dumps(
         {"esp_sha256": sha, "world_sha256": H(b"dw"), "places": {"elsewhere": {}}}))
+    shutil.copy(esp, built / "places" / "plugin" / "ArgoniaNWPlaces.esp")
     F.record_deploy(built)
     monkeypatch.setattr(F, "deployed_plugins", lambda repo=None: [esp])
     assert F.deploy_of(sha, "town")["proven_from"] == str(esp)
@@ -417,6 +420,7 @@ def test_a_deploy_holds_every_place_its_plugin_was_written_from(env, tmp_path):
     (built / "places" / "plugin").mkdir(parents=True)
     (built / "places" / "plugin" / "build.json").write_text(json.dumps(
         {"esp_sha256": H(b"both"), "world_sha256": H(b"dw"), "places": {"elsewhere": {}}, "held": ["elsewhere", "town"]}))
+    (built / "places" / "plugin" / "ArgoniaNWPlaces.esp").write_bytes(b"both")
     assert F.record_deploy(built)["places"] == ["elsewhere", "town"]
     assert F.add("town", 7, "x", places=places, stills=stills, **O)["name"] == "007-held"
 
@@ -427,3 +431,19 @@ def test_an_unseen_fault_is_entered_with_its_evidence(env):
     assert r["unseen"] and r["still"] is None and F.read("town", places)[0]["state"] == "open"
     with pytest.raises(SystemExit):
         F.add("town", None, "x", places=places, stills=stills, origin=O["origin"], evidence="")
+
+
+def test_a_deployed_plugin_is_kept_past_the_next_build(env, tmp_path, monkeypatch):
+    places, stills = env
+    esp_bytes = b"TES4....EDID\x18\x00ANP_town_Guard1\x00CELL"
+    sha = H(esp_bytes)
+    _still(stills, 9, "kept", [0.0, 0.0, 10.0], day="2026-12-04", stamp={"plugin": sha, "world": H(b"dw")})
+    built = tmp_path / "built" / "places" / "plugin"
+    built.mkdir(parents=True)
+    built.joinpath("ArgoniaNWPlaces.esp").write_bytes(esp_bytes)
+    built.joinpath("build.json").write_text(json.dumps({"esp_sha256": sha, "world_sha256": H(b"dw"), "places": {}}))
+    F.record_deploy(tmp_path / "built")
+    built.joinpath("ArgoniaNWPlaces.esp").write_bytes(b"the next build")   # out/places/plugin rebuilt
+    assert F.add("town", 9, "x", places=places, stills=stills, **O)["name"] == "009-kept"
+    with pytest.raises(SystemExit, match="nothing to record"):
+        F.record_deploy(tmp_path / "built")
