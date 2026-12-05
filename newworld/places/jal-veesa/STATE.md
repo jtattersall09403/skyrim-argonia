@@ -45,7 +45,6 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   scales (houses 1.3, upper 1.05, lean-to 1.3, frames 0.95, doors 1.0); market house moved whole 110 local x, signs with it;
   dockmaster sunk 22 to its old floor; arrivals on porches; walks re-laid round houses; apron bench+basket W corner.
   Next: one draft check (stopped for VM swap), dock/bunk door stills, land; in-game still after next deploy closes F025.
-
 ## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
 - Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
   a ramp, not a flight, where a walk's end stands 70 over the ground (no Murkmire flight that short walks).
