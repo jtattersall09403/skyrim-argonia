@@ -149,14 +149,14 @@ cast:
 - id: npc.mn03.sap-taker-1
   persona:
     status: invented
-    race: Imperial
+    race: Argonian
     role: Unbound sap-taker
   wants: to carry the jars on and be paid
   name: Unbound Sap-Taker
 - id: npc.mn03.sap-taker-2
   persona:
     status: invented
-    race: Bosmer
+    race: Dunmer
     role: Unbound sap-taker
   wants: the same
   name: Unbound Sap-Taker
@@ -231,8 +231,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'Skyrim.esm:039CF6'
-    about: EncBandit01Melee1HImperialM, the weakest one-handed bandit (light armour, a one-handed weapon)
+    id: 'Skyrim.esm:0C3C9F'
+    about: EncBandit01MagicArgonianM, the weakest Argonian bandit (a fighter's kit and a war axe by the person's outfit and weapons field)
   name: Unbound Sap-Taker
   level: 4
   hostile: true
@@ -246,8 +246,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'Skyrim.esm:039D66'
-    about: EncBandit01MissileWoodElfM, the weakest bandit archer
+    id: 'Skyrim.esm:039D35'
+    about: EncBandit01MagicDarkElfM, the weakest Dunmer bandit (an archer's kit and a bow by the person's outfit and weapons field)
   name: Unbound Sap-Taker
   level: 4
   hostile: true
