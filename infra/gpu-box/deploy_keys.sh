@@ -79,3 +79,19 @@ sync_dir() {
   cp "$tmp/new" "$man"; rm -rf "$tmp"
   echo "sync $name: $(grep -c . <<<"$puts") sent, $(grep -c . <<<"$dels") removed${whole:+ (whole)}"
 }
+
+# A machine step of a deploy, resumable and loud (places_deploy.sh):
+#   lay_step <name> <key> <command...>  skipped when <name> last finished green with <key>; otherwise prints its name,
+#                       runs the command with its output shown, prints its return code, and on a failure stops the deploy
+#                       with that code after naming the step; green, it is stamped with <key>, so a rerun of the same
+#                       build starts at the first step not done. DEPLOY_FAIL_AT=<name> fails that step once, for tests.
+lay_step() {
+  local name=$1 key=$2; shift 2; local rc=0
+  if key_fresh "lay-$name" "$key"; then echo "step $name: done for this build, skipped"; return 0; fi
+  echo "step $name: start"
+  if [ "${DEPLOY_FAIL_AT:-}" = "$name" ]; then echo "step $name: failure forced (DEPLOY_FAIL_AT)"; rc=99
+  else "$@" || rc=$?; fi
+  echo "step $name: rc=$rc"
+  [ $rc = 0 ] || { echo "places deploy stopped at step $name (rc=$rc); a rerun starts here" >&2; exit $rc; }
+  key_mark "lay-$name" "$key"
+}

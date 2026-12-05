@@ -130,7 +130,14 @@ game's state is written beside the still and burnt into a caption strip under it
 - **Mouse**: `-Mouse '400,0'` turns the view. `-Mouse 'wheel,10'` zooms in and `'wheel,-10'` zooms out.
   `-Mouse click` clicks. When the console is open, `-Mouse 'pick,x,y'` selects the thing under that screen pixel.
 - **Console**: `-Console 'line|line'` opens the console, enters each line and closes it again. `-KeepConsole` leaves
-  it open, so the still shows the replies. Start every call with the console closed.
+  it open, so the still shows the replies. Start every call with the console closed, and type console lines in
+  lower case (`player.getav onehanded`, `getstage arg_mn01`): a capital letter can reach the game as a hotkey and
+  open a menu or the animation panel below instead of being typed. Before sending a line that matters, take one
+  still with `-KeepConsole` and check that the console's lines are on it: when a menu or a panel has taken the keys,
+  the still shows that menu, and the line has to be sent again once it is closed.
+- **The animation panel**: Open Animation Replacer's window (a dark list of "Replacer Mods" on the left) takes every
+  key while it is open, and only its X closes it: `-Mouse 'pick,857,29'` on a 1920-wide screen (the still is scaled
+  to 1280 wide, so multiply a still's pixel by 1.5).
 - **Move**: `-Console 'coc ANWReedSillWeir'` travels to a place. The cell names are listed in
   `out/newworld/plugin/map/teleports.md`. The plugin's command
   `-Cmd 'pos=x,y,z|drop=1|angle=pitch,heading|view=first' -Wait` moves the player, puts them on the surface under the
@@ -268,7 +275,8 @@ a card that finds a bench game running closes it first.
 - A `coc` from an interior straight to an exterior can stop the world from loading. Go through a door instead.
 - Placing the player by command can put them inside a mesh. The REFUSED line says so. Step out and take the still
   again.
-- A "Survival Mode?" box appears after the first travel from the main menu, and it closes the console. Answer No:
-  Tab moves the choice to No, then Enter. Enter alone answers Yes. The start's own proof does this before its save.
+- A "Survival Mode?" box appears the first time a game stands outside with fighting controls on, and it closes the
+  console. A new game started by our opening never shows it (the opening answers it off); a game reached from the
+  main menu by `coc` does. Answer No: Tab moves the choice to No, then Enter. Enter alone answers Yes.
 - Leave the crash-prone steps for last: Helstrom (heavy), travel to the island worldspaces, and `coc` into an
   interior.

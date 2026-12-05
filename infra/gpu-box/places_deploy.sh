@@ -4,6 +4,10 @@
 # dialogue quest is Start Game Enabled: the engine starts the quests a SEQ lists before a new game's first frame, as
 # Argonia.seq does for Argonia.esp) and the compiled scripts it names (TIF_ARG_BoatTravel.pex, TIF_ARG_NoSurrender.pex, compiled with the rest
 # of papyrus/ by records_jobs.sh papyrus into out/gpu/papyrus), then stack.ps1 -World NewWorld on.
+#   places_deploy.sh [--dry-run] [--quests-only] [--preflight]   --preflight: every build-VM step (stale places, plugins,
+#                                  scenes, quests, made files, checks), stamped; the machine untouched; then a lay of
+#                                  that build skips to the machine. Each machine step is stamped with the build it laid
+#                                  (deploy_keys.sh lay_step): a rerun after a failure starts at the step that failed
 #   places_deploy.sh [--dry-run] [--quests-only]   --dry-run: check and stage only (the SEQ built, every file named),
 #                                  nothing sent; --quests-only: no place built, the places plugin the machine holds (the
 #                                  last places deploy's) kept, and the scenes, quests and scripts built over it and laid
@@ -19,7 +23,8 @@ export ARGONIA_HEAVY_PRIORITY=1   # the play machine waits on this deploy: its h
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 dry=0
 quests_only=0
-for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) quests_only=1 ;; *) sed -n '2,13p' "$0"; exit 2 ;; esac; done
+preflight=0
+for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) quests_only=1 ;; --preflight) preflight=1 ;; *) sed -n '2,13p' "$0"; exit 2 ;; esac; done
 # each step's time, as deploy.sh prints its "== N s" lines
 mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
 esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp
@@ -128,7 +133,7 @@ if ! key_fresh borders "$border_key"; then
 fi
 # never under the owner's stream: the lay restarts the stack. It waits for the stream to end (up to 4 hours),
 # re-reading every 5 minutes, unless DEPLOY_STREAM_WAITED=1 says the caller already waited.
-if [ $dry = 0 ] && [ -z "${DEPLOY_STREAM_WAITED:-}" ]; then
+if [ $dry = 0 ] && [ $preflight = 0 ] && [ -z "${DEPLOY_STREAM_WAITED:-}" ]; then
   . "$here/stream_guard.sh"
   for _ in $(seq 48); do
     live=$(stream_verdict "$(stream_raw)")
@@ -145,7 +150,6 @@ seq_key=$(input_key "$esp" "$seq" -- tools/ArgoniaPlugin)
 key_fresh seq "$seq_key" || { dotnet "$bin/ArgoniaPlugin.dll" seq "$esp" "$seq" || { echo "no start-game quest in $esp: no SEQ needed"; rm -f "$seq"; }
   key_mark seq "$(input_key "$esp" "$seq" -- tools/ArgoniaPlugin)"; }
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
-hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
 # every person's face (tools/places/faces.py, docs/design/appearances.md section 5, decision 0014): the copies of an
 # unchanged source face made here, and the made files checked before anything is sent; the people's own findings (no
 # face, one face, look or set of clothes for two, a look the race does not allow, a record not its people row) are each
@@ -164,74 +168,83 @@ mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
 "$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
 [ $dry = 1 ] && { echo "dry run: nothing sent"; exit 0; }
-run="$here/run.sh"
-. "$here/deploy_keys.sh"
+# the made files, built and checked here before anything reaches the machine: the Hist's sick and dead textures
+# (tools/places/hist_states.py), the factions' banners (tools/newart/banners.py), the trade signs (tools/newart/signs.py)
+# and the still and swaying copies (tools/newart/still.py), each painted or copied from the player's own files
+# (decision 0014) and laid by stack.ps1 over every mod from ours\derived-NewWorld\<name>
+hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
+bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
+sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
+st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
+sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
+"$hs_py" -m tools.places.hist_states build
+"$hs_py" -m tools.newart.banners build
+"$hs_py" -m tools.newart.banners check >/dev/null || { echo "places deploy refused: tools.newart.banners check" >&2; exit 1; }
+"$hs_py" -m tools.newart.signs build
+"$hs_py" -m tools.newart.signs check >/dev/null || { echo "places deploy refused: tools.newart.signs check" >&2; exit 1; }
+"$hs_py" -m tools.newart.still build >/dev/null || { echo "places deploy refused: tools.newart.still build" >&2; exit 1; }
+"$hs_py" -m tools.newart.still check >/dev/null || { echo "places deploy refused: tools.newart.still check" >&2; exit 1; }
 mark "faces, banners, signs, still copies (build VM)"
+# the build this lay carries: every machine step below is stamped with it, so a rerun of the same build starts at the
+# first step not done, and any change of what is laid lays it all again
+lay_key=$(input_key "$esm" "$esp" "$scenes" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
+  -- infra/gpu-box tools/places/hist_states.py tools/newart)
+if [ $preflight = 1 ]; then
+  mkdir -p "$KEY_DIR"; cp "$esp" "$plugdir/build.json" "$KEY_DIR/" 2>/dev/null || true
+  echo "$lay_key" > "$KEY_DIR/preflight.key"
+  echo "PLACES PREFLIGHT OK: build $lay_key ready to lay; nothing sent"; exit 0
+fi
+run="$here/run.sh"
 "$run" up
 mark "machine up"
 t0=$(date +%s%3N); mt=$("$run" ps '[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()' | tr -dc 0-9); t1=$(date +%s%3N)
 echo "clock: the machine is $(( ${mt:-0} - (t0 + t1) / 2 )) ms ahead of the build VM (read within $(( t1 - t0 )) ms)"
-"$run" ps 'New-Item -ItemType Directory -Force C:\argonia\ours\newworld\SEQ, C:\argonia\ours\scripts, C:\argonia\infra | Out-Null' >/dev/null
-"$run" put "$esp" C:/argonia/ours/newworld/ArgoniaNWPlaces.esp >/dev/null
-# the places' scenes (plugin.sh scenes), built over this places plugin, laid after it by stack.ps1
-"$run" put "$scenes" C:/argonia/ours/newworld/ArgoniaScenes.esp >/dev/null
-"$run" ps 'Remove-Item C:\argonia\ours\newworld\SEQ\*.seq -Force -EA SilentlyContinue' >/dev/null
-[ -f "$seq" ] && "$run" put "$seq" C:/argonia/ours/newworld/SEQ/ >/dev/null
-[ -f "$quests" ] && "$run" put "$quests" C:/argonia/ours/newworld/ArgoniaQuests.esp >/dev/null
-[ -f "$quests_seq" ] && "$run" put "$quests_seq" C:/argonia/ours/newworld/SEQ/ >/dev/null
-"$run" put "${pex[@]}" C:/argonia/ours/scripts/ >/dev/null
-# the Hist's sick and dead textures (tools/places/hist_states.py: made here from the player's own Hist textures,
-# decision 0014), laid by stack.ps1 over every mod from ours\derived-NewWorld\argonia-hist-states
-"$hs_py" -m tools.places.hist_states build
-sync_dir "$hs_dir" C:/argonia/ours/derived-NewWorld/argonia-hist-states argonia-hist-states textures || { echo "places deploy: argonia-hist-states not sent" >&2; exit 1; }
-# the factions' banners (tools/newart/banners.py: painted here into the player's own Incaendo cloths, decision 0014),
-# laid by stack.ps1 over every mod from ours\derived-NewWorld\argonia-banners
-bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
-"$hs_py" -m tools.newart.banners build
-"$hs_py" -m tools.newart.banners check >/dev/null || { echo "places deploy refused: tools.newart.banners check" >&2; exit 1; }
-sync_dir "$bn_dir" C:/argonia/ours/derived-NewWorld/argonia-banners argonia-banners textures || { echo "places deploy: argonia-banners not sent" >&2; exit 1; }
-# the made trade signs (tools/newart/signs.py: the woven discs, trade banners and the Company's board, painted here into
-# the player's own held pieces, decision 0014), laid the same way from ours\derived-NewWorld\argonia-signs
-sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
-"$hs_py" -m tools.newart.signs build
-"$hs_py" -m tools.newart.signs check >/dev/null || { echo "places deploy refused: tools.newart.signs check" >&2; exit 1; }
-sync_dir "$sg_dir" C:/argonia/ours/derived-NewWorld/argonia-signs argonia-signs textures || { echo "places deploy: argonia-signs not sent" >&2; exit 1; }
-# the still copies (tools/newart/still.py: held models whose body the game drops at cell load, such as the woven sign
-# disc, copied here with every body fixed, decision 0014), laid the same way from ours\derived-NewWorld\argonia-still
-st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
-"$hs_py" -m tools.newart.still build >/dev/null || { echo "places deploy refused: tools.newart.still build" >&2; exit 1; }
-"$hs_py" -m tools.newart.still check >/dev/null || { echo "places deploy refused: tools.newart.still check" >&2; exit 1; }
-sync_dir "$st_dir" C:/argonia/ours/derived-NewWorld/argonia-still argonia-still meshes || { echo "places deploy: argonia-still not sent" >&2; exit 1; }
-# the swaying copies the same tool makes beside them (a base listed in still_models.json "sway_bases"), from argonia-sway
-sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
-sync_dir "$sw_dir" C:/argonia/ours/derived-NewWorld/argonia-sway argonia-sway meshes || { echo "places deploy: argonia-sway not sent" >&2; exit 1; }
+put_plugins() {
+  "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\ours\newworld\SEQ, C:\argonia\ours\scripts, C:\argonia\infra | Out-Null' &&
+  "$run" put "$esp" C:/argonia/ours/newworld/ArgoniaNWPlaces.esp &&
+  "$run" put "$scenes" C:/argonia/ours/newworld/ArgoniaScenes.esp &&   # laid after the places plugin by stack.ps1
+  "$run" ps 'Remove-Item C:\argonia\ours\newworld\SEQ\*.seq -Force -EA SilentlyContinue' &&
+  { [ ! -f "$seq" ] || "$run" put "$seq" C:/argonia/ours/newworld/SEQ/; } &&
+  { [ ! -f "$quests" ] || "$run" put "$quests" C:/argonia/ours/newworld/ArgoniaQuests.esp; } &&
+  { [ ! -f "$quests_seq" ] || "$run" put "$quests_seq" C:/argonia/ours/newworld/SEQ/; } &&
+  "$run" put "${pex[@]}" C:/argonia/ours/scripts/
+}
+lay_step plugins "$lay_key" put_plugins
 # each made folder is sent by what changed since its last send (deploy_keys.sh sync_dir): an unchanged file keeps its
 # time on the machine, so stack.ps1 lays only the files that changed
+lay_step hist-states "$lay_key" sync_dir "$hs_dir" C:/argonia/ours/derived-NewWorld/argonia-hist-states argonia-hist-states textures
+lay_step banners "$lay_key" sync_dir "$bn_dir" C:/argonia/ours/derived-NewWorld/argonia-banners argonia-banners textures
+lay_step signs "$lay_key" sync_dir "$sg_dir" C:/argonia/ours/derived-NewWorld/argonia-signs argonia-signs textures
+lay_step still "$lay_key" sync_dir "$st_dir" C:/argonia/ours/derived-NewWorld/argonia-still argonia-still meshes
+lay_step sway "$lay_key" sync_dir "$sw_dir" C:/argonia/ours/derived-NewWorld/argonia-sway argonia-sway meshes
 send_faces() { sync_dir "$fc_dir" C:/argonia/ours/derived-NewWorld/argonia-faces argonia-faces meshes textures; }
+lay_step faces "$lay_key" send_faces
 # the one lay and read-back (readback.sh): the Data copy of each plugin must equal the build's
 . "$here/readback.sh"
-stack_on() { stack_on_world NewWorld && readback_all "$esm" "$esp" || { echo "places deploy: a plugin in the game's Data folder is not the build's (above)" >&2; exit 1; }; }
-send_faces
-"$run" put "$here/stack.ps1" C:/argonia/infra/ >/dev/null
-python3 "$here/stack.py" pscheck stack.ps1   # parsed on the machine before it runs: a fault stops here by file and line
+lay_stack() {
+  "$run" put "$here/stack.ps1" C:/argonia/infra/ &&
+  python3 "$here/stack.py" pscheck stack.ps1 &&   # parsed on the machine before it runs: a fault stops here by file and line
+  "$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % { $_.Kill(); $_.WaitForExit(60000) | Out-Null }' &&   # a game left open holds Data
+  python3 "$here/stack.py" push --only argonia-skse &&
+  stack_on_world NewWorld && readback_all "$esm" "$esp"
+}
 mark "lay the plugins, scripts and made files"
-"$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % { $_.Kill(); $_.WaitForExit(60000) | Out-Null }' >/dev/null   # a game left open holds Data
-python3 "$here/stack.py" push --only argonia-skse || { echo "places deploy: the SKSE pack was not sent (above)" >&2; exit 1; }
-stack_on
+lay_step stack "$lay_key" lay_stack
 mark "SKSE pack and the stack laid, read back"
 # the bake: the Creation Kit exports the faces of everyone still listed from the plugin just laid (records_jobs.sh
 # facegen: keyed per person, so a rerun bakes only the rest), then the faces are laid again and checked in full
-todo=$("$hs_py" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$fc_dir/bake.json")
-if [ "$todo" != 0 ]; then
-  FACES_BUILT=1 "$here/records_jobs.sh" facegen   # the faces were built above: not built twice
-  send_faces
-  stack_on_world NewWorld || { echo "places deploy: the baked faces were not laid (above)" >&2; exit 1; }   # the plugins were read back above and are unchanged
-  "$hs_py" -m tools.places.faces check | tail -40 || { echo "places deploy: faces still missing after the bake (above)" >&2; exit 1; }
-fi   # with nothing to bake, the check before the bake above is the one check
+bake() {
+  local todo; todo=$("$hs_py" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$fc_dir/bake.json")
+  [ "$todo" != 0 ] || return 0   # with nothing to bake, the check before the bake above is the one check
+  FACES_BUILT=1 "$here/records_jobs.sh" facegen &&   # the faces were built above: not built twice
+  send_faces && stack_on_world NewWorld &&   # the plugins were read back above and are unchanged
+  "$hs_py" -m tools.places.faces check | tail -40
+}
+lay_step bake "$lay_key" bake
 mark "face bake (only faces whose inputs changed) and faces laid again"
 # the start proof (stack.py menu): the owner's card reaches the main menu with no DLL refused, no popup, no crash (#117)
-python3 "$here/stack.py" menu --world NewWorld --coc ANWHelstrom || { echo "places deploy: the game does not start (above)" >&2; exit 1; }
+lay_step start-proof "$lay_key" python3 "$here/stack.py" menu --world NewWorld --coc ANWHelstrom
 # the deploy's record (tools/ingame/faults.py DEPLOYS): the walks' stills of this game prove its build from any worktree
 mark "start proof"
-"$hs_py" -m tools.ingame.faults deployed --out "$stg"
+lay_step record "$lay_key" "$hs_py" -m tools.ingame.faults deployed --out "$stg"
 echo "PLACES DEPLOY OK"
