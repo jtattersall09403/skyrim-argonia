@@ -109,5 +109,6 @@ def test_the_proof_lay_carries_the_tree_s_generic_scripts():
     # a proof is keyed by the generic scripts its records attach: the walk must run the tree's, not the last deploy's
     staged = (GPU / "proof_plugin.sh").read_text()
     assert "records_jobs.sh}\" papyrus" in staged and "argonia-proof/Scripts/" in staged and "+scripts:" in staged
+    assert "put \"$here/stack.ps1\" C:/argonia/infra/" in staged and "+stack:" in staged
     stack = (GPU / "stack.ps1").read_text()
     assert 'if ($Proof -and (Test-Path "$Root\\ours\\derived-proof\\argonia-proof\\Scripts"))' in stack
