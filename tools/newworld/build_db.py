@@ -570,4 +570,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from tools.places.heavy_lock import heavy_lock
+    with heavy_lock("build_db"):
+        main()

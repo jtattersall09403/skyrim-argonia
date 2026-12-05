@@ -32,7 +32,8 @@ SESSION_DAYS = float(os.environ.get("TIDY_SESSION_DAYS", "3"))  # a session whos
 SUB_DAYS = float(os.environ.get("TIDY_SUBAGENT_DAYS", "7"))  # a subagent transcript this old is no longer read
 PIP_MB = float(os.environ.get("TIDY_PIP_MB", "200"))  # the pip cache goes once it holds this much
 EVICT_GB = float(os.environ.get("TIDY_EVICT_GB", "1"))  # cached mod archives go once they hold this much
-FLOOR_GB = float(os.environ.get("DISK_FLOOR_GB", "15"))  # job_guard.sh run tidies the disk first under this
+FLOOR_GB = float(os.environ.get("DISK_FLOOR_GB") or round(shutil.disk_usage("/").total / 2**30 * 0.10))  # a tenth of the
+# disk (19 GB of 193): job_guard.sh run tidies the disk first under this
 BUCKET_EVERY_H = float(os.environ.get("TIDY_BUCKET_EVERY_H", "24"))
 STATE = Path(os.environ.get("TIDY_STATE", HOME / ".argonia/state"))
 JOBS = Path(os.environ.get("JOBS_DIR", HOME / ".argonia/jobs"))

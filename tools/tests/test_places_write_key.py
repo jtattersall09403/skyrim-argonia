@@ -34,13 +34,15 @@ def test_write_key_follows_every_input(tmp_path, monkeypatch):
 
 
 def test_a_lock_wait_is_counted(tmp_path, monkeypatch):
-    import fcntl
+    import json
     import threading
     monkeypatch.setenv("ARGONIA_PLACES_LOCK_FILE", str(tmp_path / "lock"))
     monkeypatch.delenv("ARGONIA_PLACES_NO_LOCK", raising=False)
-    fd = os.open(tmp_path / "lock", os.O_RDWR | os.O_CREAT)
-    fcntl.flock(fd, fcntl.LOCK_EX)
-    threading.Timer(0.4, lambda: os.close(fd)).start()
+    d = heavy_lock.lock_dir()
+    (d / "running").mkdir(parents=True)
+    other = d / "running" / "x"
+    other.write_text(json.dumps({"kind": "new kind", "pid": os.getpid(), "cwd": "/", "est": 0, "alone": True}))
+    threading.Timer(0.4, other.unlink).start()      # an unmeasured kind runs alone, then ends
     was = heavy_lock.WAITED
     with heavy_lock.heavy_lock():
         pass

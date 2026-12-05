@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import asyncio
 import datetime
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -17,7 +16,7 @@ from pathlib import Path
 from aiohttp import web
 
 from tools.places import navexport, walkpreview
-from tools.places.heavy_lock import lock_path
+from tools.places import heavy_lock as HL
 
 ROOT = Path(__file__).resolve().parents[3]
 CHECKS = ("doors", "navmesh", "streets", "people")     # the checks whose findings the Walking mesh view pins
@@ -52,22 +51,13 @@ def files_at(places: Path, pid: str) -> float | None:
 
 
 def heavy_busy() -> str | None:
-    """Plain words when another place build holds the machine-wide lock, else None (the lock is not taken)."""
-    p = lock_path()
-    if not p.exists():
+    """Plain words when heavy jobs are running or waiting (tools/places/heavy_lock.py), else None."""
+    d = HL.lock_dir()
+    run = HL._entries(d, "running") if (d / "running").is_dir() else []
+    wait = HL._entries(d, "queue") if (d / "queue").is_dir() else []
+    if not run:
         return None
-    fd = os.open(p, os.O_RDONLY)
-    try:
-        try:
-            fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
-        except BlockingIOError:
-            holder = os.pread(fd, 400, 0).decode(errors="replace").strip()
-            since = holder.split("since ")[-1] if "since " in holder else None
-            return f"Another place build is running{f' (since {since})' if since else ''}."
-        fcntl.flock(fd, fcntl.LOCK_UN)
-        return None
-    finally:
-        os.close(fd)
+    return f"{len(run)} heavy job(s) running, {len(wait)} waiting for memory; a build starts when its memory is free."
 
 
 def _job_alive(jobs: Path, name: str) -> bool:

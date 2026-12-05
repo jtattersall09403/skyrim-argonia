@@ -2442,6 +2442,13 @@ def run(ctx: dict) -> dict[str, list[str]]:
 
 
 def main(argv: list[str]) -> int:
+    """Run once admitted by memory (a check reads the whole plugin: about 1 GB a place set)."""
+    from tools.places.heavy_lock import heavy_lock
+    with heavy_lock("place check"):
+        return _main(argv)
+
+
+def _main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places check")
     ap.add_argument("places", nargs="+", metavar="place_id")
     ap.add_argument("--keep-going", action="store_true", help="several places: carry on past a place that fails")

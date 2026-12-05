@@ -1,4 +1,7 @@
-"""The heavy place lock: a second process waits while the first holds it, and the lock is re-entrant."""
+"""Heavy jobs are admitted by measured memory: one starts when its kind's expected peak fits in the memory free now,
+else waits in arrival order (a priority job first) saying what it waits for; an unmeasured kind runs alone; each run's
+peak becomes the kind's estimate; the lock is re-entrant within a process."""
+import json
 import os
 import subprocess
 import sys
@@ -7,25 +10,56 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CODE = ("import sys,time\nfrom tools.places.heavy_lock import heavy_lock\n"
-        "with heavy_lock():\n    print('got',flush=True)\n    time.sleep(float(sys.argv[1]))\n")
+        "with heavy_lock(sys.argv[2]):\n    print('got',sys.argv[2],time.time(),flush=True)\n    time.sleep(float(sys.argv[1]))\n")
 
 
-def _run(lock, secs):
-    env = {**os.environ, "ARGONIA_PLACES_LOCK_FILE": str(lock)}
+def _env(lock, mem, prio=False):
+    env = {**os.environ, "ARGONIA_PLACES_LOCK_FILE": str(lock), "ARGONIA_HEAVY_MEM_GB": str(mem),
+           "ARGONIA_HEAVY_RESERVE_GB": "1", "ARGONIA_HEAVY_PRIORITY": "1" if prio else "0"}
     env.pop("ARGONIA_PLACES_NO_LOCK", None)
-    return subprocess.Popen([sys.executable, "-c", CODE, str(secs)], cwd=ROOT, env=env, stdout=subprocess.PIPE, text=True)
+    return env
 
 
-def test_second_process_waits(tmp_path):
+def _run(lock, secs, kind, mem, prio=False):
+    return subprocess.Popen([sys.executable, "-c", CODE, str(secs), kind], cwd=ROOT, env=_env(lock, mem, prio),
+                            stdout=subprocess.PIPE, text=True)
+
+
+def _got(out):
+    return float(next(x for x in out.splitlines() if x.startswith("got")).split()[-1])
+
+
+def test_jobs_start_as_their_memory_fits_in_turn_with_priority_first(tmp_path):
     lock = tmp_path / "locks" / "x.lock"
-    a = _run(lock, 1.5)
-    assert a.stdout.readline().strip() == "got"
-    t0 = time.time()
-    b = _run(lock, 0)
-    out = b.communicate(timeout=30)[0]
-    assert time.time() - t0 >= 1.0
-    assert "waiting for another place build: pid" in out and "got" in out
+    d = lock.parent / "x.pool"
+    d.mkdir(parents=True)
+    (d / "estimates.json").write_text(json.dumps({"big": [6.0], "small": [1.0]}))
+    # 10 GB available, 1 reserve: a 6 GB job runs; a second 6 GB job does not fit (its estimate is still owed)
+    a = _run(lock, 2.5, "big", 10)
+    assert a.stdout.readline().startswith("got big")
+    s = _run(lock, 0, "small", 10)                     # 1 GB fits beside it at once
+    assert s.communicate(timeout=30)[0].startswith("got small")
+    c = _run(lock, 0, "big", 10)
+    time.sleep(0.5)
+    p = _run(lock, 0, "big", 10, prio=True)           # asked after c; the landing queue waits on it
+    out_c, out_p = c.communicate(timeout=30)[0], p.communicate(timeout=30)[0]
+    assert "heavy: waiting: big needs 6.0 GB, free" in out_c and "running: big pid" in out_c
+    assert _got(out_p) <= _got(out_c)
     a.communicate(timeout=30)
+
+
+def test_an_unmeasured_kind_runs_alone_then_has_a_measured_estimate(tmp_path):
+    lock = tmp_path / "locks" / "y.lock"
+    a = _run(lock, 1.5, "small kind", 100)
+    assert a.stdout.readline().startswith("got")
+    b = _run(lock, 0, "other kind", 100)
+    out = b.communicate(timeout=30)[0]
+    assert "a job of an unmeasured kind runs alone" in out or "has no measured run yet" in out
+    assert _got(out) >= time.time() - 30
+    a.communicate(timeout=30)
+    from tools.places import heavy_lock as HL
+    HL.record(lock.parent / "y.pool", "small kind", 3 * HL.GB)
+    assert HL.estimate(lock.parent / "y.pool", "small kind") == 3 * HL.GB
 
 
 def test_reentrant(tmp_path, monkeypatch):

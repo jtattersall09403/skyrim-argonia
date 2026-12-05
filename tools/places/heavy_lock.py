@@ -1,58 +1,228 @@
-"""Machine-wide lock for the heavy place steps (the ArgoniaPlacesBuild dotnet process, 5 to 7 GB each).
+"""Admission of heavy jobs by measured memory, machine-wide across every worktree.
 
-One holder at a time across every worktree: the lock file lives in ~/.argonia/locks. Re-entrant within one
-process. The kernel drops the flock when the descriptor closes, so a crash never leaves it held.
+A heavy job of a kind starts when the kind's expected peak fits in the memory available now: MemAvailable, less the
+growth still owed by the heavy jobs already running (each one's expected peak less what its process tree holds now),
+less RESERVE. Otherwise it waits, in arrival order, a job the play machine or the landing queue waits on first
+(ARGONIA_HEAVY_PRIORITY=1), printing what it waits for. Each run's peak resident memory (its whole process tree,
+sampled every two seconds) is written to the kind's record and becomes the kind's next estimate (the largest of its
+last five runs). A kind with no measured run yet runs alone the first time, so its peak is measured clean.
+
+RESERVE (2.0 GB, measured 2026-12-05): the studio server 0.83 GB, the look daemon 0.65 GB and every Claude session
+0.92 GB hold 2.4 GB that MemAvailable already leaves out; the reserve is their growth (a studio scene load doubles
+the server) and the page cache the builds read through. Seed estimates are today's measured peaks.
+
+    with heavy_lock("place build"):            # in Python; re-entrant within one process
+    python3 -m tools.places.heavy_lock run --kind seed-forms -- <command...>    # from a script (plugin.sh)
+    python3 -m tools.places.heavy_lock status   # running, waiting, and each kind's estimate
 """
 from __future__ import annotations
 
+import argparse
 import fcntl
+import json
 import os
+import subprocess
+import sys
 import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
 
+GB = 2**30
+RESERVE = float(os.environ.get("ARGONIA_HEAVY_RESERVE_GB", "2.0")) * GB
+SEED_GB = {"place build": 7.0, "seed-forms ArgoniaProvingGround": 4.4, "seed-forms ArgoniaScenes": 2.9, "place check": 1.0,
+           "build_db": 1.0}
 _depth = 0
-_fd = None
-WAITED = 0.0   # seconds this process has waited on another holder: a build's report subtracts it from its own time
+_held = None
+WAITED = 0.0   # seconds this process has waited to be admitted: a build's report subtracts it from its own time
 _mutex = threading.RLock()
 
 
-def lock_path() -> Path:
-    return Path(os.environ.get("ARGONIA_PLACES_LOCK_FILE") or Path.home() / ".argonia" / "locks" / "places-heavy.lock")
+def lock_dir() -> Path:
+    f = os.environ.get("ARGONIA_PLACES_LOCK_FILE")
+    return Path(f).parent / (Path(f).stem + ".pool") if f else Path.home() / ".argonia" / "locks" / "heavy"
+
+
+def mem_available() -> float:
+    if os.environ.get("ARGONIA_HEAVY_MEM_GB"):                       # tests
+        return float(os.environ["ARGONIA_HEAVY_MEM_GB"]) * GB
+    for ln in Path("/proc/meminfo").read_text().splitlines():
+        if ln.startswith("MemAvailable:"):
+            return int(ln.split()[1]) * 1024
+    return 0.0
+
+
+def tree_rss(pid: int) -> float:
+    """Resident bytes of a process and all its descendants."""
+    kids: dict[int, list[int]] = {}
+    rss: dict[int, int] = {}
+    page = os.sysconf("SC_PAGE_SIZE")
+    for d in Path("/proc").iterdir():
+        if not d.name.isdigit():
+            continue
+        try:
+            ppid = int((d / "stat").read_text().rsplit(")", 1)[1].split()[1])
+            rss[int(d.name)] = int((d / "statm").read_text().split()[1]) * page
+        except (OSError, ValueError, IndexError):
+            continue
+        kids.setdefault(ppid, []).append(int(d.name))
+    total, todo = 0, [pid]
+    while todo:
+        p = todo.pop()
+        total += rss.get(p, 0)
+        todo += kids.get(p, [])
+    return float(total)
+
+
+def _alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def _read(p: Path) -> dict | None:
+    try:
+        return json.loads(p.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def estimates(d: Path) -> dict:
+    return _read(d / "estimates.json") or {}
+
+
+def estimate(d: Path, kind: str) -> float | None:
+    """The kind's expected peak in bytes: the largest of its last five measured runs, else today's seed, else None."""
+    runs = estimates(d).get(kind)
+    if runs:
+        return max(runs[-5:]) * GB
+    return SEED_GB[kind] * GB if kind in SEED_GB else None
+
+
+def _entries(d: Path, sub: str) -> list[tuple[Path, dict]]:
+    out = []
+    for f in sorted((d / sub).glob("*")):
+        e = _read(f)
+        if e and _alive(e["pid"]):
+            out.append((f, e))
+        elif e is not None or not f.exists():
+            f.unlink(missing_ok=True)
+    return out
+
+
+def _fits(d: Path, kind: str) -> tuple[bool, str]:
+    running = _entries(d, "running")
+    names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
+    est = estimate(d, kind)
+    if est is None:
+        return not running, f"{kind} has no measured run yet, so it runs alone; running: {names}"
+    if any(e.get("alone") for _, e in running):
+        return False, f"a job of an unmeasured kind runs alone; running: {names}"
+    owed = sum(max(0.0, e["est"] - tree_rss(e["pid"])) for _, e in running)
+    avail = mem_available()
+    free = avail - owed - RESERVE
+    return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, still "
+                         f"owed to running jobs {owed / GB:.1f}, reserve {RESERVE / GB:.1f}); running: {names}")
+
+
+def acquire(kind: str) -> Path:
+    """Wait to be admitted; return the running entry (the job counts as running while it exists)."""
+    global WAITED
+    d = lock_dir()
+    for sub in ("queue", "running"):
+        (d / sub).mkdir(parents=True, exist_ok=True)
+    prio = "0" if os.environ.get("ARGONIA_HEAVY_PRIORITY") == "1" else "1"
+    name = f"{prio}-{time.time_ns():020d}-{os.getpid()}"
+    me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd()}
+    ticket = d / "queue" / name
+    ticket.write_text(json.dumps(me))
+    t0, said = time.time(), ""
+    try:
+        while True:
+            with open(d / "admit.lock", "w") as m:
+                fcntl.flock(m, fcntl.LOCK_EX)
+                q = _entries(d, "queue")
+                first = bool(q) and q[0][0] == ticket
+                ok, why = _fits(d, kind)
+                if first and ok:
+                    est = estimate(d, kind)
+                    run = d / "running" / name
+                    run.write_text(json.dumps({**me, "est": est or 0.0, "alone": est is None,
+                                               "since": time.strftime("%H:%M:%S")}))
+                    WAITED += time.time() - t0
+                    return run
+            line = why if first else f"waiting in turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}; {why}"
+            head = line.split(" (")[0]
+            if head != said:
+                print(f"heavy: waiting: {line}", flush=True)
+                said = head
+            time.sleep(2.0)
+    finally:
+        ticket.unlink(missing_ok=True)
+
+
+def record(d: Path, kind: str, peak: float) -> None:
+    with open(d / "admit.lock", "w") as m:
+        fcntl.flock(m, fcntl.LOCK_EX)
+        e = estimates(d)
+        e[kind] = (e.get(kind) or [])[-4:] + [round(peak / GB, 2)]
+        tmp = d / "estimates.json.tmp"
+        tmp.write_text(json.dumps(e, indent=1, sort_keys=True) + "\n")
+        tmp.replace(d / "estimates.json")
 
 
 @contextmanager
-def heavy_lock():
-    global _depth, _fd, WAITED
+def heavy_lock(kind: str = "place build"):
+    global _depth, _held
     if os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1":
         yield
         return
     with _mutex:
+        peak, stop = [0.0], threading.Event()
         if _depth == 0:
-            p = lock_path()
-            p.parent.mkdir(parents=True, exist_ok=True)
-            fd = os.open(p, os.O_RDWR | os.O_CREAT, 0o644)
-            try:
-                try:
-                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                except BlockingIOError:
-                    holder = os.pread(fd, 400, 0).decode(errors="replace").strip() or "unknown"
-                    print(f"waiting for another place build: {holder}", flush=True)
-                    t0 = time.time()
-                    fcntl.flock(fd, fcntl.LOCK_EX)
-                    WAITED += time.time() - t0
-                os.ftruncate(fd, 0)
-                os.pwrite(fd, f"pid {os.getpid()} cwd {os.getcwd()} since {time.strftime('%H:%M:%S')}".encode(), 0)
-            except BaseException:
-                os.close(fd)
-                raise
-            _fd = fd
+            _held = acquire(kind)
+
+            def sample():
+                while not stop.wait(2.0):
+                    peak[0] = max(peak[0], tree_rss(os.getpid()))
+            threading.Thread(target=sample, daemon=True).start()
         _depth += 1
         try:
             yield
         finally:
             _depth -= 1
             if _depth == 0:
-                os.close(_fd)
-                _fd = None
+                stop.set()
+                peak[0] = max(peak[0], tree_rss(os.getpid()))
+                _held.unlink(missing_ok=True)
+                _held = None
+                if peak[0] > 0.2 * GB:      # a run that stopped at once measures nothing
+                    record(lock_dir(), kind, peak[0])
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="python3 -m tools.places.heavy_lock")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="run a command once admitted")
+    r.add_argument("--kind", default="heavy")
+    r.add_argument("command", nargs=argparse.REMAINDER)
+    sub.add_parser("status", help="running and waiting jobs, and each kind's estimate")
+    a = ap.parse_args(argv)
+    d = lock_dir()
+    if a.cmd == "status":
+        print(f"available {mem_available() / GB:.1f} GB, reserve {RESERVE / GB:.1f} GB")
+        for s in ("running", "queue"):
+            for _, e in _entries(d, s) if (d / s).is_dir() else []:
+                print(f"{s}: {e['kind']} pid {e['pid']} in {e['cwd']}")
+        for k in sorted(set(SEED_GB) | set(estimates(d))):
+            print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")
+        return 0
+    cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
+    with heavy_lock(a.kind):
+        return subprocess.run(cmd).returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())

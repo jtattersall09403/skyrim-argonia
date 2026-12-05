@@ -38,7 +38,10 @@ yaml=plugin/Argonia; esp=${ARGONIA_ESP:-out/Argonia.esp}; bin=out/tools/ArgoniaP
 py=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || echo python3)
 rewriting=  # quests being rewritten whole (comma-separated ids): the seed may leave these out
 forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out/questform --owed-ok >/dev/null; }  # every record that fits
-tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null && dotnet "$bin/ArgoniaPlugin.dll" "$@"; }
+# seed-forms (2 to 7 GB) starts only when its measured memory is free (tools/places/heavy_lock.py)
+tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null || return
+  if [ "$1" = seed-forms ]; then python3 -m tools.places.heavy_lock run --kind "seed-forms $(basename "$2" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "$@"
+  else dotnet "$bin/ArgoniaPlugin.dll" "$@"; fi; }
 build() {
   mkdir -p out; "${spriggit[@]}" deserialize -i "$yaml" -o "$esp" "${spr[@]}" >/dev/null
   loadorder; tool fixup "$esp" "${lo[@]}"  # the conditions Spriggit's YAML cannot carry (shutdown.json)
@@ -89,6 +92,7 @@ case "${1:-}" in
     "$py" -m tools.questform check "$tmp"/read/*.json
     tool questcheck "$tmp/Argonia.esp" papyrus "${lo[@]}" | tail -3 ;;
   pg-test)
+    export ARGONIA_HEAVY_PRIORITY=1   # the play machine waits on it: admitted ahead of waiting jobs
     # the proving ground's stations (docs/design/block-test.md): seeded alone over the new world's load order by the
     # forms-only seed, read back, compared with their forms, checked, and their shapes held to the proven set; the
     # plugin is out/ArgoniaProvingGround.esp, deployed only for a walk

@@ -87,6 +87,7 @@ def _land(e: dict) -> tuple[int, str]:
         cmd, env = [str(t / "place_land.sh"), e["wt"]], {**os.environ, "PLACE_LAND_IN_JOB": "1"}
     else:
         cmd, env = [str(t / "lane_land.sh"), e["wt"]], dict(os.environ)
+    env["ARGONIA_HEAVY_PRIORITY"] = "1"   # a heavy step of a landing goes ahead of every waiting job (heavy_lock.py)
     if os.environ.get("LAND_QUEUE_CMD"):   # tests: a stand-in for the landing
         cmd = [*os.environ["LAND_QUEUE_CMD"].split(), e["wt"]]
     r = subprocess.run(cmd, env=env, capture_output=True, text=True)
