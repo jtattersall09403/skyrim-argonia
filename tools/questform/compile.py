@@ -1132,13 +1132,15 @@ def place_key(key: str, places: Path = NW_PLACES) -> str | None:
     place, _, local = key.partition(":")
     if not local or not (places / place / "formids.json").exists():
         return None
-    got = json.loads((places / place / "formids.json").read_text()).get(local)
+    from tools.places import formids     # every part of the place's form ids (formids.json, formids.1.json, ...)
+    got = formids.read(places / place).get(local)
     return None if got is None else f"{got:06X}:{NW_PLACES_PLUGIN}"
 
 
 def place_ref_at(place: str, form_key: str, places: Path = NW_PLACES) -> dict | None:
     """Where a drafted place's own ref stands (its row in the place's spaces/<space>/refs.jsonl), as a form's `at`."""
-    ids = json.loads((places / place / "formids.json").read_text())
+    from tools.places import formids
+    ids = formids.read(places / place)
     local = int(form_key.split(":", 1)[0], 16)
     rid = next((k[4:] for k, v in ids.items() if k.startswith("ref:") and v == local), None)
     for f in sorted((places / place / "spaces").glob("*/refs.jsonl")) if rid else []:
