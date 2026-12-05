@@ -451,7 +451,7 @@
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "pair": "trigger.arrive:marker@outside > result.play_scene",
+   "pair": "trigger.arrive:marker@inside > result.play_scene",
    "by": "newworld/story/scenes/*.yaml: a hearing heard the first time the player comes in (scenes.py, start: first_entry)"
   }
  ]
