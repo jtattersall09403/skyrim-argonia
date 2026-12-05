@@ -1,0 +1,184 @@
+{
+ "save_id": "agent-20261205T212850",
+ "place_id": "helstrom",
+ "name": "helstrom: the council doors' frames carried by their entrances again; the lookout and the boat seated above the ground again; the lookout a step further from the Causeway Watch",
+ "at": "2026-12-05T21:28:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.FRAME2SF3W82D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65036.794,
+     54214.405,
+     244.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.433
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65036.794,
+     54214.405,
+     244.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.433
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.COUNCILENTRANCE2"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-05T21:28:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.FRAMEPJAB81V6",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62976.078,
+     54285.014,
+     244.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65085
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62976.078,
+     54285.014,
+     244.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65085
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.COUNCILENTRANCE"
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-05T21:28:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK134PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -78735.0,
+     73496.0,
+     150.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.87979
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -78735.0,
+     73496.0,
+     150.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.87979
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-05T21:28:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK150PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65743.0,
+     73378.0,
+     132.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65667.0,
+     73402.0,
+     132.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-05T21:28:50Z"
+  }
+ ]
+}
