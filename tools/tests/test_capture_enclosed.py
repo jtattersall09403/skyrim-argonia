@@ -60,3 +60,15 @@ def test_scale_figure_stands_beside_a_small_subject():
     sub = geom.project(cam, [[0.0, 0.0, 100.0]])[0]
     fig = geom.project(cam, [[x, y, 100.0]])[0]
     assert abs(fig[0] - sub[0]) > 20
+
+
+def test_scale_figure_stands_in_a_doorway_when_asked():
+    """A named figure point stands the figure there (a doorway's sill, on that floor), not beside the subject on the
+    ground; without a height it stands on the ground at that point."""
+    from tools.places.look import draw
+    cam = {"pos": [0.0, -500.0, 100.0], "target": [0.0, 0.0, 100.0], "w": 900, "h": 600, "fov": 50.0}
+    sub = {"lo": [-50.0, -10.0, 0.0], "hi": [50.0, 10.0, 200.0]}
+    assert draw.figure_foot(cam, lambda x, y: 5.0, dict(sub, figure=[3.0, -20.0, 94.0])) == (3.0, -20.0, 94.0)
+    assert draw.figure_foot(cam, lambda x, y: 5.0, dict(sub, figure=[3.0, -20.0])) == (3.0, -20.0, 5.0)
+    x, y, z = draw.figure_foot(cam, lambda x, y: 5.0, sub)
+    assert abs(x) >= 50 + draw.FIGURE_GAP - 1e-6 and z == 5.0

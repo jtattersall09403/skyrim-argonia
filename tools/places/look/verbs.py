@@ -269,7 +269,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
                           "once": False, "grid": False, "distance": True, "stand": True, "face": True, "own-light": False, "stand-report": False,
                           "no-plants": False, "stations": True, "no-grass": False, "no-inside": False,
-                          "arrival": True, "street": True, "sheet": False})
+                          "arrival": True, "street": True, "sheet": False, "figure": True})
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
@@ -340,6 +340,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         return street_sheet(d, place, strokes, args, pos, o, space)
     if verb == "at":
         th = sc.resolve(pos[0])
+        if o.get("figure"):   # the 1.8 m figure stood at x,y,z (a doorway's sill) instead of beside the subject
+            th = dict(th, figure=[float(v) for v in str(o["figure"]).split(",")])
         street = None
         if o.get("street") is not None and not cam:   # the stand on a street, D metres walked from the thing's door
             if inside:

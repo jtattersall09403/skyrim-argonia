@@ -141,6 +141,17 @@ def figure_spot(cam: dict, lo, hi) -> tuple[float, float]:
     return best[1], best[2]
 
 
+def figure_foot(cam: dict, ground_height, subject: dict) -> tuple[float, float, float]:
+    """Where the 1.8 m figure's feet are: the subject's `figure` point when it names one (x,y on the ground there, or
+    x,y,z on that floor, as in a doorway's sill), else beside the subject (figure_spot) on the ground."""
+    lo, hi = subject["lo"], subject["hi"]
+    f = subject.get("figure")
+    gx, gy = (float(f[0]), float(f[1])) if f else figure_spot(cam, lo, hi)
+    if f and len(f) > 2:
+        return gx, gy, float(f[2])
+    return gx, gy, float(ground_height(gx, gy) or lo[2])
+
+
 def annotate(img: Image.Image, cam: dict, scene, subject: dict | None, fault_ids: set[str], side_text: str,
              grid: bool = False) -> tuple[Image.Image, list[dict]]:
     """A perspective look's labels. Returns the image and the labels drawn [{text, at}]."""
@@ -200,8 +211,7 @@ def annotate(img: Image.Image, cam: dict, scene, subject: dict | None, fault_ids
     # a person's height at the subject, on the ground
     if subject is not None:
         lo, hi = subject["lo"], subject["hi"]
-        gx, gy = figure_spot(cam, lo, hi)
-        g = scene.ground.height(gx, gy) or lo[2]
+        gx, gy, g = figure_foot(cam, scene.ground.height, subject)
         a, b = geom.project(cam, [[gx, gy, g], [gx, gy, g + geom.PERSON]])
         if a[2] > 0 and b[2] > 0 and _inside(a, w, h):
             ph = math.hypot(b[0] - a[0], b[1] - a[1])
