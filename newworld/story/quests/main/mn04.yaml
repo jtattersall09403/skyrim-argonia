@@ -272,15 +272,7 @@ placements:
   enabled: true
 - ref: marker.mn04.karsh-naal
   kind: marker
-  name: Karsh-Naal Camp
-  base:
-    kind: existing_base
-    id: 'Skyrim.esm:000010'
-    about: map marker
-  anchor:
-    place: tribal-camp-m2-m68
-    rule: surface
-    need: the place's map marker, named Karsh-Naal Camp
+  formKey: tribal-camp-m2-m68:ref:tribal-camp-m2-m68.GFR72CHQPWQ9NRWH7CMVZNMCW7
   enabled: true
   placeName: Karsh-Naal Camp
 - ref: npc.mn04.sesk-landing
