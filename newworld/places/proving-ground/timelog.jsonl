@@ -517,3 +517,5 @@
 {"t": "pass", "at": 1796482156.39, "edge": "end", "what": "block proof of the proving ground's stations", "pass": "p1796481481"}
 {"t": "pass", "at": 1796486550.78, "edge": "start", "what": "block proof: MN01's stations", "id": "p1796486550", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
 {"t": "phase", "at": 1796486551.11, "name": "pg-test: stations plugin from main", "note": "", "pass": "p1796486550"}
+{"t": "phase", "at": 1796487403.28, "name": "walk: new game with the stations laid", "note": "", "pass": "p1796486550"}
+{"t": "phase", "at": 1796487479.68, "name": "walk: new game with the stations laid", "note": "", "pass": "p1796486550"}
