@@ -347,7 +347,7 @@
   detect: butting-nouns
 - id: B26-owing-in-days
   rule: >-
-    A debt of work (the Owing) is always counted in days, never in months, weeks or years: "a hundred and twenty days",
+    A debt of work (the Owing) is always counted in days, never in months, weeks or years: "a hundred days",
     "seven days more", "the days they still owe", "days of owed work". How long ago something happened, or how long
     someone has been working, may still be told in years.
   bad:
@@ -361,7 +361,7 @@
   good:
     - The cutters count the days they still owe.
     - The two who cut them owe seven days more for it.
-    - She was assessed a hundred and twenty days for a holed boat, eleven years ago.
+    - She was assessed a hundred days for a holed boat, eleven years ago.
     - I owe no days.
     - She has worked the same Owing for eleven years.
     - Last month the gang-master marked two bundles short.

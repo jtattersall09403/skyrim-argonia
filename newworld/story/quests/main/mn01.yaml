@@ -1918,7 +1918,7 @@ topics:
   intent: 'Okeeh (and, by his own row, Dralin from stage 90). Tells: the Owing is the marsh''s sentence. Black Marsh''s
     own towns keep no jails; a debtor, a thief or a stranger who broke the peace is given days of owed work instead, and
     a broker sells those days to a gang-master like Dralin, who feeds the gang and works them until the days are served.
-    Most of this gang owe a hundred and eighty days, some three hundred and sixty. Nobody counts a stranger''s days kindly. Checks: nothing. Does: nothing.'
+    Most of this gang owe two or three hundred days. Nobody counts a stranger''s days kindly. Checks: nothing. Does: nothing.'
   uses:
   - fact.mn01.owing
   new: true

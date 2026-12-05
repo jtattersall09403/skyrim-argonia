@@ -38,7 +38,7 @@
 {"id":"fact.battle-of-argonia.last","says":"The Battle of Argonia broke the last organised Argonian army."}
 {"id":"fact.battle-of-argonia.settled","says":"The survivors of the battle settled at Helstrom."}
 {"id":"fact.battle-of-argonia.soldiers","says":"The Emperor would not send soldiers into the interior after the survivors."}
-{"id":"fact.bc01.boat","claim":"Rows-For-Another holed an estate boat eleven years ago and was assessed a hundred and twenty nushmeekos, a hundred and twenty days of work.","ord":0,"from_ref":"t1","quest_id":"quest.bc.bc01"}
+{"id":"fact.bc01.boat","claim":"Rows-For-Another holed an estate boat eleven years ago and was assessed a hundred nushmeekos, a hundred days of work.","ord":0,"from_ref":"t1","quest_id":"quest.bc.bc01"}
 {"id":"fact.bc01.box","claim":"The count-box stands inside the estate house on the farm north of town, under an Adept lock; the keeper Hulm-Tei carries its key.","ord":2,"from_ref":"t3","quest_id":"quest.bc.bc01"}
 {"id":"fact.bc01.fetcher","claim":"Brings-Them-Back watches the channel north of the bank for a head-price, and while he lives a runaway can never go back to her home tree.","ord":4,"from_ref":"t4","quest_id":"quest.bc.bc01"}
 {"id":"fact.bc01.first-price","claim":"By custom an Owing paid at its first price is closed and never mentioned again; Never-Sold's 100 gold is that price.","ord":5,"from_ref":"t5","quest_id":"quest.bc.bc01"}

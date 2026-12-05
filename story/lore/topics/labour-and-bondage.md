@@ -89,7 +89,7 @@ villain.
    estate or the hiring office** — which in the west and north-east means the
    ex-Archein families, who kept the ledgers, the brokerage and the roads and
    changed only their letterhead.
-2. **Owings became transferable.** A crossing-owner who is owed a hundred and twenty nushmeekos can
+2. **Owings became transferable.** A crossing-owner who is owed a hundred nushmeekos can
    sell that owing to a dock master who needs hands. The debtor's work moves; the
    debtor moves with it. Canon supplies the mechanism — the Archeins were brokers —
    and nothing in Argonian custom forbids it, because custom never imagined it.

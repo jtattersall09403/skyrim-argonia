@@ -441,7 +441,7 @@ Lampbearers drop every case against the Eelskins and take no new one. The player
   chamber. The truce is over; he and his three novices fight to the death.
 - *The frame.* The player gives the brass to Ukka-Teel at Ra'tal Den, then shows Marcella the council ring and says
   it lay in the Eelskins' strongbox. She believes it, because the ring is real. The screen fades. The Lampbearers
-  raid the hall and take Swims-Without-Ripples, and Teesh-Vaal gives her seven thousand three hundred days of the Owing for the murder.
+  raid the hall and take Swims-Without-Ripples, and Teesh-Vaal gives her an Owing for the murder that will last the rest of her life.
 
 **The confession.**
 
@@ -467,7 +467,7 @@ Lampbearers drop every case against the Eelskins and take no new one. The player
   Muffle). The Shadowscales trade with the player and never take a contract on them.
 - *It costs:* every Eelskin attacks on sight. Their fences close. Teesh-Vaal, who knows the truth, will not sit for
   the Lampbearers again, so the Lampbearers lose their Master Illusion trainer. The player has sent an innocent woman
-  to the Owing for seven thousand three hundred days, and the journal says so.
+  to the Owing for the rest of her life, and the journal says so.
 
 ## 7. Rivals
 

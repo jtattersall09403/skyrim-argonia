@@ -29,9 +29,9 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### the estate (`topic.bc01-the-estate`; stages [0]; essential: no refusal band)
-- Intent: a woman on the estate took a boat on a hundred and twenty days' work eleven years ago and works it still; Never-Sold has put by enough to buy out what it was; the steward keeps the debt book in a locked chest on the landing; Rows-For-Another talks of the channel after dark, which Never-Sold fears
+- Intent: a woman on the estate took a boat on a hundred days' work eleven years ago and works it still; Never-Sold has put by enough to buy out what it was; the steward keeps the debt book in a locked chest on the landing; Rows-For-Another talks of the channel after dark, which Never-Sold fears
 - May state:
-  - `fact.bc01.boat-owing`: Rows-For-Another took a boat from the estate on an Owing of a hundred and twenty days, eleven years ago.
+  - `fact.bc01.boat-owing`: Rows-For-Another took a boat from the estate on an Owing of a hundred days, eleven years ago.
   - `fact.bc01.put-by`: Never-Sold has put by enough to buy out what the Owing was.
   - `fact.bc01.book-chest`: The steward keeps the debt book in a locked chest on the landing.
   - `fact.bc01.channel`: The channel runs from the landing out of the estate's reach, and she cannot drown in it.

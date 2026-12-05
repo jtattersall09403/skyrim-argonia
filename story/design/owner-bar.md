@@ -381,9 +381,10 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   it truly cannot be done now, say exactly what stops it.
 - **A debt of work is counted in days** (owner, session, 2026-12-05): "'Months owed' should always be days owed;
   months sounds silly, it's not granular enough." The Owing, and any debt of work, is counted in days, in every line,
-  record and document: "a hundred and twenty days", "seven days more", "the days they still owe"; a nushmeeko is one
-  day of owed work. Amounts carried from months are converted at thirty days a month, seven a week and three hundred
-  and sixty-five a year, so people's debts keep their sizes against each other. How long ago something happened, or
+  record and document: "a hundred days", "seven days more", "the days they still owe"; a nushmeeko is one
+  day of owed work. A number is said the way a person would say it, rounded (a hundred days), exact only where the
+  exactness matters to the speaker, and given at all only where it is needed; people's debts keep their sizes
+  against each other, and Black Marsh keeps few tallies. How long ago something happened, or
   how long a person has worked, may still be told in years. The prose linter's B26 fails a line that counts a debt in
   months, weeks or years.
 - **An answer comes a line or two at a time** (owner, session, 2026-12-05): "the Morrowind dialogue UI was very
