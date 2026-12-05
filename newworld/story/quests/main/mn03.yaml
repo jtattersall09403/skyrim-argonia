@@ -156,7 +156,7 @@ cast:
 - id: npc.mn03.sap-taker-2
   persona:
     status: invented
-    race: Dunmer
+    race: Argonian
     role: Unbound sap-taker
   wants: the same
   name: Unbound Sap-Taker
@@ -230,7 +230,7 @@ placements:
   base:
     kind: template_person
     id: 'Skyrim.esm:0C3C9F'
-    about: EncBandit01MagicArgonianM, the weakest Argonian bandit (a fighter's kit and a war axe by the person's outfit and weapons field)
+    about: EncBandit01MagicArgonianM, the weakest Argonian bandit, in its own kit
   name: Unbound Sap-Taker
   level: 4
   hostile: true
@@ -244,8 +244,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'Skyrim.esm:039D35'
-    about: EncBandit01MagicDarkElfM, the weakest Dunmer bandit (an archer's kit and a bow by the person's outfit and weapons field)
+    id: 'Skyrim.esm:0C3C9F'
+    about: EncBandit01MagicArgonianM, the weakest Argonian bandit, in its own kit
   name: Unbound Sap-Taker
   level: 4
   hostile: true
@@ -900,12 +900,19 @@ topics:
 - id: topic.mn03-heem-who
   label: Who are you?
   person: npc.mn.heem-jasa
-  stages: [10, 20, 30, 40, 50, 60]
+  stages: [40, 50, 60]
   essential: false
   intent: "Heem-Jasa. Tells: tree-minder of Teel-Fen Weir; she tends the young tree and makes remedies from the fungus on
-    its roots, never its sap, and sells them to the wardens. Met before Vosh-Leera sends the player (stages 10 to 30), she
-    says no more than that: her tree is not well, and she does not tell its troubles to strangers. Checks: nothing.
-    Does: nothing."
+    its roots, never its sap, and sells them to the wardens. Checks: nothing. Does: nothing."
+  new: true
+- id: topic.mn03-heem-who-early
+  label: Who are you?
+  person: npc.mn.heem-jasa
+  stages: [10, 20, 30]
+  essential: false
+  intent: "Heem-Jasa, met before Vosh-Leera sends the player. Tells: tree-minder of Teel-Fen Weir; she makes remedies
+    from the fungus on the young tree's roots and sells them to the wardens; her tree is not well, and she does not tell
+    its troubles to strangers. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn03-heem-scar
   label: Vosh-Leera of Jal-Veesa sent me. What is wrong with your tree?
@@ -941,14 +948,23 @@ topics:
   person: npc.mn.heem-jasa
   stages: [60]
   essential: true
-  intent: "Heem-Jasa. Tells: if the player went to the hide before speaking to her, she first shows them the closed
-    scar and the grey paste in it, as topic.mn03-heem-scar tells it, and she says a warden heard the strangers called the
-    Unbound; she sees the note and the jar, if the player has one, and knows it is her tree's sap. She asks whether her
-    tree will live (a question; its answers are topic.mn03-truth and topic.mn03-comfort). Checks: nothing. Does:
-    nothing."
+  intent: "Heem-Jasa. Tells: she sees the note the player took from the hide. She asks whether her tree will live (a
+    question; its answers are topic.mn03-truth and topic.mn03-comfort). Checks: nothing. Does: nothing."
   replies:
   - topic.mn03-truth
   - topic.mn03-comfort
+  new: true
+- id: topic.mn03-heem-jar
+  label: I brought a jar of sap from the hide.
+  person: npc.mn.heem-jasa
+  stages: [60]
+  essential: false
+  when:
+    hasItem:
+    - thing.mn.sap-jar
+    - 1
+  intent: "Heem-Jasa. Checks: hasItem [thing.mn.sap-jar, 1]. Tells: she knows the sap in the jar is her tree's. Does:
+    nothing."
   new: true
 - id: topic.mn03-truth
   label: It may die. I won't lie to you.
