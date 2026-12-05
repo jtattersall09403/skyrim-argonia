@@ -33,3 +33,11 @@ def test_shared_place_answers_need_the_town_faction_and_no_greeting(tmp_path):
     assert check_place_store("p", root) == 1
     (root / "newworld/places/p/formids.json").write_text(json.dumps({"actor:p.a": 1, "actor:p.b": 2, "fact:town": 3}))
     assert check_place_store("p", root) == 0
+
+
+def test_a_pool_needs_its_faction(tmp_path):
+    root = _root(tmp_path, "talk.self\tI am Ana. Bo cheats.\ntalk.news\tThe weir is low.\n")
+    (root / "newworld/story/talk/p/_guard.tsv").write_text("talk.self\tKeep the peace here.\n")
+    assert check_place_store("p", root) == 1
+    (root / "newworld/places/p/formids.json").write_text(json.dumps({"actor:p.a": 1, "actor:p.b": 2, "fact:guard": 3}))
+    assert check_place_store("p", root) == 0

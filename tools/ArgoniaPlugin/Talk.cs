@@ -57,7 +57,7 @@ static class Talk
             {
                 var person = Path.GetFileNameWithoutExtension(f);
                 // _place.tsv holds the place's shared answers: told by anyone of the town faction who has none of their own
-                var key = person == Shared ? "fact:town" : "actor:" + person;
+                var key = FormKeyOf(person);
                 if (!fids.TryGetValue(key, out var local)) throw new InvalidOperationException($"talk: {person} has no form ({key}) in {place}/formids.json");
                 var who = new FormKey(ModKey.FromFileName(PlacesEsp), local);
                 foreach (var ln in File.ReadAllLines(f).Where(l => l.Trim().Length > 0))
@@ -66,9 +66,9 @@ static class Talk
                     var topic = tab < 0 ? "" : ln[..tab].Trim(); var text = tab < 0 ? "" : ln[(tab + 1)..].Trim();
                     if (!prompts.ContainsKey(topic)) throw new InvalidOperationException($"talk: {person}: topic '{topic}' is not in topics.json");
                     if (text.Length == 0) throw new InvalidOperationException($"talk: {person} {topic}: an empty line");
-                    if (person == Shared && topic.StartsWith("talk.greet-")) throw new InvalidOperationException($"talk: {place}: a greeting in {Shared}.tsv (greetings are a person's own)");
+                    if (person.StartsWith('_') && topic.StartsWith("talk.greet-")) throw new InvalidOperationException($"talk: {place}: a greeting in {person}.tsv (greetings are a person's own)");
                     if (rows.Count > 0 && rows[^1].person == person && rows[^1].topic == topic) rows[^1].lines.Add(text);
-                    else rows.Add((topic, person == Shared ? $"{Shared}:{place}" : person, who, [text]));
+                    else rows.Add((topic, person.StartsWith('_') ? $"{person}:{place}" : person, who, [text]));
                 }
             }
         }
@@ -101,7 +101,7 @@ static class Talk
             }
             // a topic's rows are one INFO, a response a row, shown one at a time; a greeting's rows are alternatives,
             // one Random INFO each, as Skyrim's are: of a person's greetings whose conditions hold, the game picks one
-            foreach (var (r, i, lines) in g.OrderBy(r => r.person.StartsWith(Shared)).ThenBy(r => r.person, StringComparer.Ordinal)
+            foreach (var (r, i, lines) in g.OrderBy(r => r.person.StartsWith(Shared) ? 2 : r.person.StartsWith('_') ? 1 : 0).ThenBy(r => r.person, StringComparer.Ordinal)
                          .SelectMany(r => greet ? r.lines.Select((l, i) => (r, i, new List<string> { l })) : [(r, 0, r.lines)]))
             {
                 var info = new DialogResponses(Key(i == 0 ? $"info:{g.Key}:{r.person}" : $"info:{g.Key}:{r.person}:{i}"), SkyrimRelease.SkyrimSE) { Flags = new DialogResponseFlags { Flags = greet ? DialogResponses.Flag.Random : 0 } };
@@ -109,7 +109,7 @@ static class Talk
                 byte n = 1;
                 foreach (var piece in lines.SelectMany(QuestForm.Pieces)) info.Responses.Add(new DialogResponse { Text = piece, ResponseNumber = n++, Emotion = Emotion.Neutral });
                 // a person's own entry first, the place's shared one after it: the game says the first whose conditions hold
-                if (r.person.StartsWith(Shared)) { var f = new GetInFactionConditionData(); f.Faction.Link.SetTo(r.who); info.Conditions.Add(Cond(f, CompareOperator.EqualTo)); }
+                if (r.person.StartsWith('_')) { var f = new GetInFactionConditionData(); f.Faction.Link.SetTo(r.who); info.Conditions.Add(Cond(f, CompareOperator.EqualTo)); }
                 else { var d = new GetIsReferenceConditionData(); d.Target.Link.SetTo(r.who); info.Conditions.Add(Cond(d, CompareOperator.EqualTo)); }
                 if (greet)
                 {
@@ -241,7 +241,7 @@ static class Talk
             mod.BeginWrite.ToPath(path).WithNoLoadOrder().WithExtraIncludedMasters([ModKey.FromFileName(PlacesEsp)]).Write();
             var back = (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE);
             var rec = back.DialogTopics.SelectMany(t => t.Responses.Select(r => (t, r))).ToList();
-            Check(infos == 6 && rumours == 1 && rec.Count == 7, $"7 responses, built {infos} + {rumours} read back {rec.Count}");
+            Check(infos == 7 && rumours == 1 && rec.Count == 8, $"8 responses, built {infos} + {rumours} read back {rec.Count}");
             var rum = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses).ToList();
             Check(rum.Count == 1 && rum[0].Responses[0].Text.String == "They say the weir is robbed." && rum[0].Conditions.Any(c => c.Data is IGetStageConditionDataGetter && c.CompareOperator == CompareOperator.LessThanOrEqualTo),
                   "the rumour is gated to its person and to the quest's start window");
@@ -263,7 +263,8 @@ static class Talk
             Check(hello.Any(r => Gated(r, ana, CompareOperator.LessThan) && r.Responses[0].Text.String == "Stranger line."), "Ana's stranger greeting: her ref, rank < 1");
             Check(hello.Any(r => Gated(r, ana, CompareOperator.GreaterThanOrEqualTo) && r.Responses[0].Text.String == "Friend line."), "Ana's friend greeting: her ref, rank >= 1");
             var self = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Self").ToList();
-            Check(self.Count == 1 && self[0].Name?.String == "Yourself" && self[0].Responses.Count == 3, "one top-level Yourself topic with three responses");
+            Check(self.Count == 1 && self[0].Name?.String == "Yourself" && self[0].Responses.Count == 4, "one top-level Yourself topic with four responses");
+            Check(self.Count == 1 && self[0].Responses[^2].Responses[0].Text.String == "The guard says." && self[0].Responses[^2].Conditions.Any(c => c.Data is IGetInFactionConditionDataGetter g && g.Faction.Link.FormKey == FormKey.Factory("010004:" + PlacesEsp)), "a pool is gated to its faction, after the people's own and before the shared answer");
             var town = FormKey.Factory("010003:" + PlacesEsp);
             Check(self.Count == 1 && self[0].Responses[^1].Responses[0].Text.String == "The place says." && self[0].Responses[^1].Conditions.Any(c => c.Data is IGetInFactionConditionDataGetter g && g.Faction.Link.FormKey == town && c.CompareOperator == CompareOperator.EqualTo && c is IConditionFloatGetter f && f.ComparisonValue == 1), "the shared answer is gated to the town faction and comes after the people's own");
             Check(self.Count == 1 && self[0].Responses.Any(r => Gated(r, ana, null) && r.Responses.Count == 2 && r.Responses[1].Text.String == "Second line."), "Ana's two lines are one INFO, in order");
@@ -290,6 +291,12 @@ static class Talk
     /// store is one response set of the quest gated to that person's ref, and nothing else; the differences, or none.
     public const string Shared = "_place";
 
+    /// The formids key a talk file's lines are gated to: a person's placed ref; `_place` the town faction (the shared
+    /// answer, said last); `_<faction>` a pool, said by everyone of that faction (`_guard`, `_household.<id>`) who
+    /// has no line of their own, before the shared answer.
+    static string FormKeyOf(string stem) => stem == Shared ? "fact:town"
+        : stem.StartsWith('_') ? "fact:" + stem[1..].Replace("household.", "household:") : "actor:" + stem;
+
     public static List<string> ReadBack(string esp, string talkDir, string placesDir, string quest = PlaceQuest)
     {
         var want = new HashSet<string>();
@@ -299,7 +306,7 @@ static class Talk
             foreach (var f in Directory.GetFiles(dir, "*.tsv"))
             {
                 var name = Path.GetFileNameWithoutExtension(f);
-                var who = new FormKey(ModKey.FromFileName(PlacesEsp), fids[name == Shared ? "fact:town" : "actor:" + name]);
+                var who = new FormKey(ModKey.FromFileName(PlacesEsp), fids[FormKeyOf(name)]);
                 foreach (var g in File.ReadAllLines(f).Where(l => l.Trim().Length > 0).Select(l => (t: l[..l.IndexOf('\t')].Trim(), x: l[(l.IndexOf('\t') + 1)..].Trim()))
                     .GroupBy(r => r.t))
                     if (g.Key.StartsWith("talk.greet-")) foreach (var r in g) want.Add($"hello|{who}|{r.x}"); // a greeting a row

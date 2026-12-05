@@ -52,6 +52,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
    `talk.work` and `talk.directions` are written for a person only where they have something of their own to say.
    The rest of the place gives the **shared answer**: `newworld/story/talk/<place id>/_place.tsv`, one entry per
    topic (no greetings), plain and short, said by anyone of the place's town faction who has no entry of their own.
+   A city's many people share **pools** as Skyrim's townsfolk do: `_<faction>.tsv` (`_guard`, `_household.<id>`, a
+   faction of the place's `formids.json`), one entry per topic said by that faction's people who have none of their
+   own; a pool member keeps their own greetings and `talk.self`.
 6. **Rumours are retold, never copied.** A quest anchored at the place that none of its people is cast in is carried
    as a rumour by at most two people, each from where they stand, in their own words, and never tells how the quest
    ends. A rumour line is the quest's: the writer puts it in its own file beside the lines (`<person>.rumours.tsv`), and
@@ -107,7 +110,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    `ArgoniaNWPlaces.esp` (the speakers are its people), gated GetIsReference to the person's placed ref
    (`actor:<person id>` of the place's `formids.json`); the shared answers of `_place.tsv` are gated GetInFaction to the
    place's town faction (`fact:town`) and laid after every person's own entry of the topic, so a person's own answer
-   is said first; greetings go in one Hello topic by `GetRelationshipRank` (below
+   is said first; a pool (`_<faction>.tsv`) is gated GetInFaction to its faction and laid between the two; greetings go in one Hello topic by `GetRelationshipRank` (below
    1 stranger, 1 or more friend). A person with no placed ref, or a topic outside `topics.json`, stops the build, and
    the written plugin is read back against the store to zero differences. `ArgoniaPlugin talk --selftest` proves the
    build on a fixture. The places deploy builds and sends the plugin (`infra/gpu-box/places_deploy.sh`).
