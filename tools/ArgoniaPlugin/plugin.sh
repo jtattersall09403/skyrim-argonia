@@ -41,22 +41,24 @@ yaml=plugin/Argonia; esp=${ARGONIA_ESP:-out/Argonia.esp}; bin=out/tools/ArgoniaP
 py=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || echo python3)
 rewriting=  # quests being rewritten whole (comma-separated ids): the seed may leave these out
 forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out/questform --owed-ok >/dev/null; }  # every record that fits
-# seed-forms (2 to 7 GB) starts only when its measured memory is free (tools/places/heavy_lock.py)
+# the load-order readers (seed-forms, questform-read, questcheck, placecheck: 2 to 5 GB unbounded) start only when
+# their measured memory is free (tools/places/heavy_lock.py); workstation GC, conserving memory, the heap bounded to
+# 2.5 GB (ARGONIA_SEED_HEAP): a seed's live data is at most 1.3 GB (the full proving ground, ARGONIA_MEMLOG=gc), and an
+# unbounded heap let its garbage reach 4 to 6 GB; one that outgrows the bound runs once more unbounded, and says so
 tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin > "$HOME/.argonia/dotnet-build.out" \
   || { grep -E " error " "$HOME/.argonia/dotnet-build.out" | sort -u >&2; echo "plugin.sh: the build failed (above)" >&2; return 1; }
-  if [ "$1" = seed-forms ]; then mkdir -p "$HOME/.argonia/state/seed-phases"
-    # workstation GC, conserving memory, its heap held to 2.5 GB: a seed's live data is at most 1.3 GB (the full proving
-    # ground, measured with ARGONIA_MEMLOG=gc), and an unbounded heap let its garbage reach 4 to 6 GB
-    # a seed whose live data outgrows the bound (OutOfMemoryException) runs once more unbounded, and says so
-    local err; err=$(mktemp); seed() { env DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ${1:+DOTNET_GCHeapHardLimit=$1} ARGONIA_HEAVY_CODE="$(sha256sum "$bin/ArgoniaPlugin.dll" | cut -c1-16)" ARGONIA_PHASES="${ARGONIA_PHASES:-$HOME/.argonia/state/seed-phases/$(basename "$3" .esp).jsonl}" \
-      python3 -m tools.places.heavy_lock run --kind "seed-forms $(basename "$3" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "${@:2}" 2> >(tee "$err" >&2); }
-    local rc=0; seed "${ARGONIA_SEED_HEAP:-0xA0000000}" "$@" || rc=$?
-    if [ "$rc" != 0 ] && grep -qE "OutOfMemory|Out of memory" "$err"; then
-      echo "plugin.sh: the seed outgrew its heap bound (ARGONIA_SEED_HEAP): run again unbounded (measure it: ARGONIA_MEMLOG=gc)" >&2
-      rc=0; seed "" "$@" || rc=$?
-    fi
-    rm -f "$err"; return $rc
-  else dotnet "$bin/ArgoniaPlugin.dll" "$@"; fi; }
+  case "$1" in seed-forms|questform-read|questcheck|placecheck) ;; *) dotnet "$bin/ArgoniaPlugin.dll" "$@"; return ;; esac
+  mkdir -p "$HOME/.argonia/state/seed-phases"
+  local err; err=$(mktemp)
+  run() { env DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ${1:+DOTNET_GCHeapHardLimit=$1} ARGONIA_HEAVY_CODE="$(sha256sum "$bin/ArgoniaPlugin.dll" | cut -c1-16)" \
+      ARGONIA_PHASES="${ARGONIA_PHASES:-$HOME/.argonia/state/seed-phases/$(basename "$3" .esp).jsonl}" \
+      python3 -m tools.places.heavy_lock run --kind "$2 $(basename "$3" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "${@:2}" 2> >(tee "$err" >&2); }
+  local rc=0; run "${ARGONIA_SEED_HEAP:-0xA0000000}" "$@" || rc=$?
+  if [ "$rc" != 0 ] && grep -qE "OutOfMemory|Out of memory" "$err"; then
+    echo "plugin.sh: $1 outgrew its heap bound (ARGONIA_SEED_HEAP): run again unbounded (measure it: ARGONIA_MEMLOG=gc)" >&2
+    rc=0; run "" "$@" || rc=$?
+  fi
+  rm -f "$err"; return $rc; }
 build() {
   mkdir -p out; "${spriggit[@]}" deserialize -i "$yaml" -o "$esp" "${spr[@]}" >/dev/null
   loadorder; tool fixup "$esp" "${lo[@]}"  # the conditions Spriggit's YAML cannot carry (shutdown.json)
