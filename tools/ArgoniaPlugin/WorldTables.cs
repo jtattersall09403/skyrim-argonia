@@ -185,9 +185,13 @@ public sealed class RecordTable
 /// every record read from it keeps that copy: so the groups read are kept and shared by every cell read from them.
 static class Groups
 {
-    public static ICellGetter Cell(List<ISkyrimModGetter> mods, int mod, int world, int block, int sub, int cell, Dictionary<(int, int, int), object> kept)
+    // one cache per plugin, shared by every table that reads it: a block read by two tables is copied once
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ISkyrimModGetter, Dictionary<(int, int, int), object>> shared = new();
+    public static ICellGetter Cell(List<ISkyrimModGetter> mods, int mod, int world, int block, int sub, int cell, Dictionary<(int, int, int), object> _)
     {
         var m = mods[mod];
+        var kept = shared.GetValue(m, k => []);
+        mod = 0;
         if (world < 0)
         {
             var sb = (ICellSubBlockGetter)(kept.TryGetValue((mod, -1, block * 100 + sub), out var o) ? o

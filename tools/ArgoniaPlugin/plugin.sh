@@ -45,9 +45,17 @@ forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out
 tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin > "$HOME/.argonia/dotnet-build.out" \
   || { grep -E " error " "$HOME/.argonia/dotnet-build.out" | sort -u >&2; echo "plugin.sh: the build failed (above)" >&2; return 1; }
   if [ "$1" = seed-forms ]; then mkdir -p "$HOME/.argonia/state/seed-phases"
-    # workstation GC, conserving memory: a seed's live data is 2 to 3 GB, and server GC let its garbage reach 6 GB
-    DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ARGONIA_HEAVY_CODE="$(sha256sum "$bin/ArgoniaPlugin.dll" | cut -c1-16)" ARGONIA_PHASES="$HOME/.argonia/state/seed-phases/$(basename "$2" .esp).jsonl" \
-      python3 -m tools.places.heavy_lock run --kind "seed-forms $(basename "$2" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "$@"
+    # workstation GC, conserving memory, its heap held to 2.5 GB: a seed's live data is at most 1.3 GB (the full proving
+    # ground, measured with ARGONIA_MEMLOG=gc), and an unbounded heap let its garbage reach 4 to 6 GB
+    # a seed whose live data outgrows the bound (OutOfMemoryException) runs once more unbounded, and says so
+    local err; err=$(mktemp); seed() { env DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ${1:+DOTNET_GCHeapHardLimit=$1} ARGONIA_HEAVY_CODE="$(sha256sum "$bin/ArgoniaPlugin.dll" | cut -c1-16)" ARGONIA_PHASES="${ARGONIA_PHASES:-$HOME/.argonia/state/seed-phases/$(basename "$3" .esp).jsonl}" \
+      python3 -m tools.places.heavy_lock run --kind "seed-forms $(basename "$3" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "${@:2}" 2> >(tee "$err" >&2); }
+    local rc=0; seed "${ARGONIA_SEED_HEAP:-0xA0000000}" "$@" || rc=$?
+    if [ "$rc" != 0 ] && grep -qE "OutOfMemory|Out of memory" "$err"; then
+      echo "plugin.sh: the seed outgrew its heap bound (ARGONIA_SEED_HEAP): run again unbounded (measure it: ARGONIA_MEMLOG=gc)" >&2
+      rc=0; seed "" "$@" || rc=$?
+    fi
+    rm -f "$err"; return $rc
   else dotnet "$bin/ArgoniaPlugin.dll" "$@"; fi; }
 build() {
   mkdir -p out; "${spriggit[@]}" deserialize -i "$yaml" -o "$esp" "${spr[@]}" >/dev/null

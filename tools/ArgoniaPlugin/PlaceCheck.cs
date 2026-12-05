@@ -360,12 +360,14 @@ static class PlaceCheck
         Survey.Lap("check: refs");
 
         // The water height under a point: the exterior cell's own, else the world's default; an interior's if it has water.
-        var worlds = all.SelectMany(m => m.Worldspaces).GroupBy(w => w.FormKey).ToDictionary(g => g.Key, g => g.Last());
+        // each world's default water height alone, never its record (a worldspace record keeps its whole world's bytes)
+        var worlds = new Dictionary<FormKey, float?>();
+        foreach (var m in all) foreach (var w in m.Worldspaces) worlds[w.FormKey] = w.LandDefaults?.DefaultWaterHeight;
         float? Water(FormKey space, float x, float y)
         {
             if (worlds.TryGetValue(space, out var w))
                 return refsIn.Exterior(space, new P2Int((int)MathF.Floor(x / 4096), (int)MathF.Floor(y / 4096))) is { } ec && ec.WaterHeight is float eh && eh < 1e6f
-                    ? eh : w.LandDefaults?.DefaultWaterHeight;
+                    ? eh : w;
             return refsIn.CellWinner(space) is { } c && c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null;
         }
         // Merchant chests are hidden under the world by design (Bethesda's vendors): not a placement to rest.
@@ -409,13 +411,16 @@ static class PlaceCheck
         }
 
         // An actor's aggression: its base's AI data, or through a template with Use AI Data, the end of that chain's.
-        var npcs = Survey.Winners<INpcGetter>(all);
+        // only what the aggression walk reads of each winning base, never its record (a record keeps its whole group)
+        var npcs = new Dictionary<FormKey, (bool usesAi, FormKey template, bool aggressive)>();
+        foreach (var m in all) foreach (var n in m.EnumerateMajorRecords<INpcGetter>())
+            npcs[n.FormKey] = (n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData), n.Template.FormKey, n.AIData.Aggression != Aggression.Unaggressive);
         bool Aggressive(FormKey b)
         {
             for (var i = 0; i < 16 && npcs.TryGetValue(b, out var n); i++)
             {
-                if (!n.rec.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData) || n.rec.Template.IsNull) return n.rec.AIData.Aggression != Aggression.Unaggressive;
-                b = n.rec.Template.FormKey;
+                if (!n.usesAi || n.template.IsNull) return n.aggressive;
+                b = n.template;
             }
             return true;   // a levelled list or a broken chain: not proven peaceful
         }
