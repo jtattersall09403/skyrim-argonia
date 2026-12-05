@@ -931,7 +931,7 @@ topics:
   essential: true
   intent: 'Heem-Jasa. Tells: the reed hide stands by a lone dead tree at the edge of a pool, a short way west of the weir, over
     the low rise; the platform cannot be seen from there. Her advice to someone who would come on them unseen: go down through
-    the reeds on the rise''s east slope; the hide stands open on its west side, by the pool, where they stack their jars.
+    the reeds on the rise''s far slope, east of the hide; the hide stands open on its west side, by the pool, where they stack their jars.
     Does: sets stage 50. Checks: nothing.'
   uses:
   - fact.mn03.hide
