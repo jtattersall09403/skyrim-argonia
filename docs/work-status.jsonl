@@ -13,3 +13,6 @@
 {"item": "quest:MN04:fit", "state": "done", "evidence": "8522693a0..dab17de3d", "at": "2026-12-05T18:07:26Z"}
 {"item": "quest:MN04:dialogue", "state": "start", "evidence": "writers started on deae8343b", "at": "2026-12-05T18:07:31Z"}
 {"item": "quest:MN04:intents", "state": "done", "evidence": "intent rounds 1-5, round 5 clean, aeaed5905", "at": "2026-12-05T18:47:57Z"}
+{"item": "quest:MN05:fit", "state": "done", "evidence": "5248a1bc3", "at": "2026-12-05T17:10:24Z"}
+{"item": "quest:MN05:dialogue", "state": "done", "evidence": "e5ceaa0f2", "at": "2026-12-05T17:10:24Z"}
+{"item": "quest:MN05:intents", "state": "start", "evidence": "reader pass running", "at": "2026-12-05T17:10:28Z"}
