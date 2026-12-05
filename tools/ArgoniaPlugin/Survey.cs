@@ -15,12 +15,24 @@ static class Survey
     /// ~/.argonia/state/seed-phases), so the real runs carry their own phase table.
     static readonly string? Phases = Environment.GetEnvironmentVariable("ARGONIA_PHASES");
     static readonly string RunAt = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
+    /// Seconds spent in each costly search since the last step (walks, nearest points, surfaces): a step's line names them.
+    static readonly Dictionary<string, long> spent = [];
+    public static void Spend(string what, long t0) { lock (spent) spent[what] = spent.GetValueOrDefault(what) + System.Diagnostics.Stopwatch.GetTimestamp() - t0; }
+    static string Spent()
+    {
+        lock (spent)
+        {
+            var s = string.Join(",", spent.Where(k => k.Value > 0).Select(k => $"\"{k.Key}\":{(double)k.Value / System.Diagnostics.Stopwatch.Frequency:F1}"));
+            spent.Clear();
+            return s;
+        }
+    }
     public static void Lap(string step)
     {
         if (Phases != null)
         {
             var pr = System.Diagnostics.Process.GetCurrentProcess();
-            try { File.AppendAllText(Phases, $"{{\"run\":\"{RunAt}\",\"step\":{System.Text.Json.JsonSerializer.Serialize(step)},\"s\":{Clock.Elapsed.TotalSeconds:F1},\"heap_mb\":{GC.GetTotalMemory(false) >> 20},\"rss_mb\":{pr.WorkingSet64 >> 20},\"peak_mb\":{pr.PeakWorkingSet64 >> 20}}}\n"); } catch (IOException) { }
+            try { File.AppendAllText(Phases, $"{{\"run\":\"{RunAt}\",\"step\":{System.Text.Json.JsonSerializer.Serialize(step)},\"s\":{Clock.Elapsed.TotalSeconds:F1},\"heap_mb\":{GC.GetTotalMemory(false) >> 20},\"rss_mb\":{pr.WorkingSet64 >> 20},\"peak_mb\":{pr.PeakWorkingSet64 >> 20},\"spent\":{{{Spent()}}}}}\n"); } catch (IOException) { }
         }
         if (Environment.GetEnvironmentVariable("ARGONIA_MEMLOG") == null) return;
         if (Environment.GetEnvironmentVariable("ARGONIA_MEMLOG") == "gc") GC.Collect();   // the live heap, not what waits to be collected

@@ -212,6 +212,12 @@ static class Surface
     public static string[] Paths = [];
     public static List<Hit> Under(List<ISkyrimModGetter> mods, Assets assets, FormKey world, float x, float y, float radius = 3000)
     {
+        var t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return UnderImpl(mods, assets, world, x, y, radius); }
+        finally { Survey.Spend("under", t0); }
+    }
+    static List<Hit> UnderImpl(List<ISkyrimModGetter> mods, Assets assets, FormKey world, float x, float y, float radius)
+    {
         if (!ReferenceEquals(prepFor, mods) || prepWorld != world)
         {
             Survey.Lap("under: before"); prepFor = mods; prepWorld = world; Bases(mods); Survey.Lap("under: bases");

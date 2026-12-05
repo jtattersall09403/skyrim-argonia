@@ -1162,6 +1162,12 @@ static class QuestForm
     /// The winning navmesh of those cells with the triangle centre nearest the spot (in x and y), or null.
     public static FormKey? NearestMesh(List<ISkyrimModGetter> mods, List<FormKey> cells, P3Float p)
     {
+        var t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return NearestMeshImpl(mods, cells, p); }
+        finally { Survey.Spend("nearest mesh", t0); }
+    }
+    static FormKey? NearestMeshImpl(List<ISkyrimModGetter> mods, List<FormKey> cells, P3Float p)
+    {
         var meshes = Survey.Placed(mods).Copies(cells).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
         FormKey? best = null; var bd = float.MaxValue;
         foreach (var (k, n) in Survey.Navs(mods).Winners(meshes))
@@ -1181,6 +1187,12 @@ static class QuestForm
     /// there is within `dz` of the spot's (a used point, where another placed person stands, is passed over): the
     /// navmesh, the point and its distance; null when none.
     static (FormKey mesh, P3Float at, float dist)? NearestOn(Ctx c, List<FormKey> cells, P3Float p, float dz, bool take = true)
+    {
+        var t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return NearestOnImpl(c, cells, p, dz, take); }
+        finally { Survey.Spend("nearest point", t0); }
+    }
+    static (FormKey mesh, P3Float at, float dist)? NearestOnImpl(Ctx c, List<FormKey> cells, P3Float p, float dz, bool take)
     {
         var meshes = c.Placed.Copies(cells).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
         var navs = Navs(c);
@@ -1241,6 +1253,12 @@ static class QuestForm
     /// Whether a walk over the winning navmeshes joins two spots: from the triangle nearest one to the triangle nearest the
     /// other, across the triangles' shared edges and the edge links between navmeshes.
     static bool Walk(Ctx c, (FormKey world, FormKey cell, bool interior) space, P3Float a, P3Float b)
+    {
+        var t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return WalkImpl(c, space, a, b); }
+        finally { Survey.Spend("walk", t0); }
+    }
+    static bool WalkImpl(Ctx c, (FormKey world, FormKey cell, bool interior) space, P3Float a, P3Float b)
     {
         (FormKey, int)? Near(P3Float p) =>
             NearestMesh(c.Mods, Neighbours(c.Grid, space.cell, space.world, space.interior, p), p) is { } m ? (m, NearestTriangle(c, m, p).tri) : null;
