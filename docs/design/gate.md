@@ -19,7 +19,7 @@ folder).
 | The tests beside the changed code | A broken tool. For a changed module `y.py` under `tools/` or `tooling/`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, never a test marked `deploy`, and never the whole suite. | 5 to 40 s |
 | Our SKSE plugin's C++ tests, when `skse/` changed | A broken plugin. | 5 s |
 | A changed place's files in canonical order | A place whose files the draft check's round trip refuses. The tool reorders them, and the lane commits them. | under 1 s |
-| Each changed place's draft check (`--no-build`) | A place whose own files break its rules. | about 40 s a place |
+| Each changed place's draft check (`--no-build`) | A place whose own files break its rules: only faults the lane made block; a fault the same check finds on origin/main prints as "already red on main" (main_check owns it). A lane that changed only people, stock, story or promise files skips the geometry rows. | 28 s a place (proving ground); 12 s for a people-only change; a red check runs once more on main (about 30 s) |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
 
 When a sick-Hist register (`story/data/sick-hist-*.jsonl`) or a place's `states.jsonl` changed, it also runs `python -m tools.places.sick_hist` (under 1 s).

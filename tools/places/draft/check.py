@@ -16,6 +16,7 @@ draft built. The checks that need no build run first, in seconds; the build runs
 from __future__ import annotations
 
 import json
+import os
 import math
 from pathlib import Path
 
@@ -52,6 +53,21 @@ def fast_overlap_fails(fails: list[str]) -> list[str]:
     return [f for f in fails if not f.startswith("stale accepted entry ")]
 
 
+# the place files only the people, stock, story and promise rows read: a lane that changed nothing else skips the
+# geometry rows (pieces, ground, roads, edges, doors, scales, fires, banners), which read none of them
+NOT_GEOMETRY = ("people.jsonl", "quests.jsonl", "promises.jsonl", "rulings.jsonl", "timelog.jsonl", "walk-faults.jsonl",
+                "notes.jsonl", "talk/", "stock/", "states.jsonl")
+
+
+def geometry_changed() -> bool:
+    """False only when ARGONIA_DRAFT_CHANGED (the lane's changed place files, relative to the place) names none but
+    NOT_GEOMETRY files; unset (a whole check), True."""
+    ch = os.environ.get("ARGONIA_DRAFT_CHANGED")
+    if ch is None:
+        return True
+    return any(not f.startswith(NOT_GEOMETRY) for f in ch.split(",") if f)
+
+
 def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, gives: list | None = None) -> list[str]:
     pdir = places / place_id
     place = json.loads((pdir / "place.json").read_text())
@@ -73,6 +89,7 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     folk = io.read_jsonl(pdir / "people.jsonl")
     bad: list[str] = []
     summary.clear()
+    geo = geometry_changed()   # the geometry rows (minutes of meshes and sources) run only when the lane moved geometry
 
     # 1. every source ref accounted for
     seen = {(r["space"], r["src"]) for r in ledger}
@@ -113,7 +130,7 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     bad += torchbugs.faults(refs, bases, pdir)
     from tools.places.draft import obvious                 # no stand-in box, nothing floating, no bridge on one leg
     wrefs = grd.exterior.refs if grd.exterior else []
-    bad += obvious.faults(refs, {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases}, G, wrefs,
+    bad += [] if not geo else obvious.faults(refs, {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases}, G, wrefs,
                           (place.get("draft") or {}).get("accepted_faults") or [])
     from tools.places.draft import falls                   # nothing set to stay put drops at cell load
     for spf in sorted((pdir / "spaces").glob("*/refs.jsonl")):
@@ -141,7 +158,7 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
         from tools.places.draft import differs             # a later place on a shared source says how it differs
         bad += differs.faults(place_id, places)
         from tools.places import units                     # a house stays on its platform; a tree is not moved with it
-        bad += units.check_faults(place_id)
+        bad += units.check_faults(place_id) if geo else []
     for r in ledger:
         if r["status"] not in ("placed", "adapted", "replaced", "dropped"):
             bad.append(f"ledger {r['src']}: unknown status {r['status']}")
@@ -467,25 +484,25 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     bad += clearmod.stray(world, cleared, placed, bases, paths)
     # 14b. each way in from a road painted grassless from the world road to its threshold, no plant on it
     from tools.places.draft import roadway
-    bad += roadway.place_faults(place_id, places)
+    bad += roadway.place_faults(place_id, places) if geo else []
     # 14c. each street's edges dressed and each door's apron dressed as Skyrim's are (tools/places/draft/edges.py)
     from tools.places.draft import edges
-    bad += edges.ratchet(edges.faults(refs, paths, world, cleared), pdir)
+    bad += edges.ratchet(edges.faults(refs, paths, world, cleared), pdir) if geo else []
     # 14d. each outside load door fits its building and a person, read from the meshes (tools/places/draft/doorfit.py)
     from tools.places.draft import doorfit
-    bad += doorfit.ratchet(doorfit.faults(refs, bases, G), pdir)   # the ground as built: land.jsonl applied
+    bad += doorfit.ratchet(doorfit.faults(refs, bases, G), pdir) if geo else []   # the ground as built: land.jsonl applied
     # 14e. every piece at its source's scale; a building added by hand at the sources' (tools/places/draft/scales.py)
     from tools.places.draft import scales
-    bad += scales.ratchet(scales.place_faults(place_id, places, bundles), pdir)
+    bad += scales.ratchet(scales.place_faults(place_id, places, bundles), pdir) if geo else []
 
     # 15. every fire as the camp fire recipe lays it: a hearth under its flame, never on bare planks nor in the air,
     # its pot and spit over it (tools/places/draft/fires.py); every banner hung clear of its post (signhang.faults)
     from tools.places.draft import fires
-    bad += fires.faults(refs, bases, G)
+    bad += fires.faults(refs, bases, G) if geo else []
     bad += fires.stand_faults(refs, bases, fires.stands_of(refs, bases, io.read_jsonl(pdir / "people.jsonl"),
                                                             io.read_jsonl(pdir / "quests.jsonl")))
     from tools.places import signhang
-    bad += signhang.faults(refs, bases)
+    bad += signhang.faults(refs, bases) if geo else []
     return bad
 
 
