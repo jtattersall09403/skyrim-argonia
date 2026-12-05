@@ -835,3 +835,4 @@
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "build", "sub": "", "kind": "building", "start": 1796439806.27, "end": 1796439865.71, "secs": 59.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796439348", "args": "tribal-camp-m2-m68", "counts": {"refs": 1153, "dotnet_s": 25}}
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "draft", "sub": "", "kind": "editing", "start": 1796439901.49, "end": 1796439915.88, "secs": 14.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796439348", "args": "check tribal-camp-m2-m68 --no-build", "counts": {}}
 {"t": "phase", "at": 1796439924.32, "name": "land", "note": "", "pass": "p1796439348"}
+{"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "refresh", "sub": "", "kind": "other", "start": 1796439953.25, "end": 1796439971.06, "secs": 17.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796439348", "args": "tribal-camp-m2-m68", "counts": {"checks_green": 21, "checks": 21}}
