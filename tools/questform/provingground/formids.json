@@ -478,6 +478,7 @@
    "ref:thing.pg04.chest": "0x80004A",
    "ref:thing.pg05.book": "0x800050",
    "ref:thing.pg05.chest": "0x80004E",
+   "ref:thing.pg05.mat": "0x8001F9",
    "ref:thing.pg06.lever": "0x8000B7",
    "ref:thing.pg06.salt": "0x800054",
    "ref:thing.pg09.lever": "0x800062",

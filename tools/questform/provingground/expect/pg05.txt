@@ -12,3 +12,4 @@ expect objective ARG_PG_PG05 30 shown
 step 4 read the notes
 when stage ARG_PG_PG05 >= 40
 expect quest ARG_PG_PG05 completed
+# step 5, by eye: lie down on her sleeping mat: the prompt says Sleep, not Steal, and it lets you rest

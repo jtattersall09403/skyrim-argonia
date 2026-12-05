@@ -34,9 +34,13 @@
     {
      "do": "give_ownership",
      "ref": "thing.pg05.book"
+    },
+    {
+     "do": "give_ownership",
+     "ref": "thing.pg05.mat"
     }
    ],
-   "journal": "The keeper in the hall gave me her chest and her notes; the garlic in the chest is mine."
+   "journal": "The keeper in the hall gave me her chest, her sleeping mat and her notes; the garlic in the chest is mine."
   },
   {
    "number": 20,
@@ -214,6 +218,30 @@
    },
    "owner": "person.pg05.keeper",
    "text": "Station 5: you read the notes."
+  },
+  {
+   "id": "thing.pg05.mat",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "036ED3:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7020.0,
+    "y": -4240.0,
+    "z": 5868.0,
+    "rz": 1.5708
+   },
+   "owner": "person.pg05.keeper"
   }
  ],
  "lines": [

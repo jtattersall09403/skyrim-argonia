@@ -124,7 +124,8 @@ STATIONS = [
     {"id": "pg05", "post": 11, "title": "The hall: a chest, a thing, a book, a recipe and a room of your own",
      "why": "the same blocks in an interior cell, where the builder lays aliases and markers in another cell",
      "covers": ["trigger.line:topic:person@inside", "trigger.use:container@inside", "trigger.take:container@inside",
-                "trigger.use:read:book@inside", "result.give_ownership:container@inside", "result.give_ownership:thing@inside", "result.own_room",
+                "trigger.use:read:book@inside", "result.give_ownership:container@inside", "result.give_ownership:thing@inside",
+                "result.give_ownership:activator@inside", "result.own_room",
                 "result.open_recipe", "objective.marker:book",
                 "trigger.line:topic:person@inside > trigger.line:topic:person@inside",
                 "trigger.line:topic:person@inside > trigger.take:container@outside",
@@ -688,9 +689,10 @@ def _pg05(st):
     t = f.ref(f"thing.{f.sid}.garlic", "thing", "item", item, container=c)
     b = f.ref(f"thing.{f.sid}.book", "thing", "item", ITEMS["note"], True, dx=-120, owner=k,
               text="Station 5: you read the notes.")
+    m = f.ref(f"thing.{f.sid}.mat", "thing", "existing_base", BEDROLL, True, dy=-150, owner=k)
     f.stage(0, "", shown=False)
-    f.stage(10, "The keeper in the hall gave me her chest and her notes; the garlic in the chest is mine.",
-            [{"do": "give_ownership", "ref": c}, {"do": "give_ownership", "ref": b}])
+    f.stage(10, "The keeper in the hall gave me her chest, her sleeping mat and her notes; the garlic in the chest is mine.",
+            [{"do": "give_ownership", "ref": c}, {"do": "give_ownership", "ref": b}, {"do": "give_ownership", "ref": m}])
     f.stage(20, "I opened the hall keeper's chest.", [_held(item, 30)])
     f.stage(30, "I have the garlic. The keeper left notes on the table.")
     f.stage(40, "I read the notes. The hall is mine to sleep in, and I can cook proving stew.",
@@ -705,6 +707,7 @@ def _pg05(st):
     f.step("open her chest", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
     f.step("take the garlic", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1", f"objective {f.edid} 30 shown"])
     f.step("read the notes", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
+    f.step("lie down on her sleeping mat: the prompt says Sleep, not Steal, and it lets you rest", [], [])
     return [f]
 
 
