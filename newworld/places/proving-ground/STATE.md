@@ -40,9 +40,10 @@ Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's
   pg18 (1) hold.
 - Plugin ready to lay: ~/.argonia/state/proof/ArgoniaProvingGround-0fca567cdc5f.esp (38 forms, all but pg35; pg05 now gives its mat indoors).
 - Walked on 0fca567cdc5f (film pgproof-0fca, stills 2764-3037): PASS and recorded pg11 pg05 pg09 pg03 pg04 pg06 pg36 (106 proven).
-- Fix batch owed, then re-walk only these: pg13 (witness kill after stage 20 still fails it, by 91, which completes
-  rather than fails); pg08 (Keeper 6's begin taught no spell 02B96B; the bandit died in a fight before he spoke);
-  pg15 (no black behind the hearing's message, no PASS box); pg20 (a running pass through post 24 missed the arrival).
-- Tool faults: walk_ready --new-game --proof answers Yes to the Survival popup and lands at ArgoniaNWStart.
-- pg35 when a places deploy carries ref:mat-38 (lead says).
+- Fix batch landed (plugin 754d8a6b4c7b, all 39 forms incl. pg35): pg13 witness window to 10 (station data); the
+  recorder reads a failed ending (kFailed); pg08 crab 5,000 beyond the bandit (it came down and killed him), spell
+  asked by our copy 80005F; pg15 Keeper 15; pg20 arrival box 900 east of post 23 (it held the talker) + arrival_faults
+  check; walk_ready --proof takes the new game to the proving ground.
+- Waiting on the lead's word: ARG_Effects Fade holds black by the vanilla imods (FadeOutGame fades back by itself).
+- Re-walk when the machine is free: pg13 pg08 pg15 pg20 pg36 (lid shove: stand south of it as at pg06) and pg35.
 - Draft check 0 (torchbugs placed; rowcache poison fixed). Ashgate frame looked at and kept. Station files parse (test_station_files).

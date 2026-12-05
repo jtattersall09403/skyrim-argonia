@@ -116,6 +116,7 @@
     "existing": "0400E7:ArgoniaNWPlaces.esp"
    },
    "owner": "person.pg35.keeper",
+   "name": "Bed Roll",
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,

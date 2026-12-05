@@ -776,17 +776,18 @@ def _pg08(st):
     # switched on outside by a line inside the hall: across the line between inside and outside (the ceiling's away)
     f = Form(st); k = f.keeper(inside=True)
     b = f.ref(f"person.{f.sid}.bandit", "person", "template_person", PERSON, dy=1800, enabled=False, name="Proving Bandit")
-    # the crab stands far up the path and is switched on only once the bandit is dead: a hostile creature on at the
-    # bandit's stage walks down the path into him and the keepers and kills him before the player arrives
-    cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, dy=5000, enabled=False, hostile=True)
+    # the crab is switched on with the bandit, while the player is in the hall (away), and stands 5,000 units up the
+    # path beyond him, out of a mudcrab's reach: at 2,000 it saw the bandit, came down the path and killed him before
+    # the player arrived
+    cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, dy=8000, enabled=False, hostile=True)
     item = ITEMS["lockpick"]
     key = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=b)
     f.form["names"][SPELL] = SPELL_NAME
     f.stage(0, "", shown=False)
     f.stage(10, "Hall Keeper 6 taught me a frost spell and sent me to the bandit up the path outside.",
-            [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}])
+            [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}, {"do": "switch_on", "ref": cr}])
     f.stage(20, "The bandit spoke to me first.")
-    f.stage(30, "I killed the bandit.", [{"do": "switch_on", "ref": cr}, _held(item, 40)])
+    f.stage(30, "I killed the bandit.", [_held(item, 40)])
     f.stage(40, "I took the bandit's pick. A mudcrab waits further up the path.")
     f.stage(50, "I killed the mudcrab by the bandit's spot.", ending="completed")
     f.objective(10, "Meet the bandit up the path.", [10], [20], [b])
@@ -1450,7 +1451,7 @@ def _pg34(st):
 def _pg35(st):
     f = Form(st); k = f.keeper()
     c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, dx=200, owner=k)
-    m = f.existing(f"thing.{f.sid}.mat", "thing", "ref:mat-38", False, owner=k)
+    m = f.existing(f"thing.{f.sid}.mat", "thing", "ref:mat-38", False, owner=k, name="Bed Roll")   # its base's name
     f.stage(0, "", shown=False)
     f.stage(10, "Keeper 38 has a chest and a sleeping mat to give me.")
     f.stage(20, "Keeper 38 gave me his chest and the sleeping mat by post 38.",

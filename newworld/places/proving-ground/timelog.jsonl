@@ -553,3 +553,10 @@
 {"t": "phase", "at": 1796512470.24, "name": "walk: pg20", "note": "", "pass": "p1796509493"}
 {"t": "phase", "at": 1796512655.24, "name": "walk: pg36", "note": "", "pass": "p1796509493"}
 {"t": "pass", "at": 1796513277.73, "edge": "end", "what": "walk pg11 pg13 pg05 pg08 pg09 pg03 pg04 pg06 pg15 pg20 pg36 on plugin 0fca567cdc5f, filmed", "pass": "p1796509493"}
+{"t": "pass", "at": 1796513340.52, "edge": "start", "what": "fix batch: pg13 pg08 pg15 pg20 pg36 causes from the built records, walk_ready --proof, rebuild, re-walk with pg35", "id": "p1796513340", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796513340.6, "name": "diagnose: pg13", "note": "", "pass": "p1796513340"}
+{"t": "phase", "at": 1796513547.56, "name": "diagnose: pg08", "note": "", "pass": "p1796513340"}
+{"t": "phase", "at": 1796513614.22, "name": "diagnose: pg15", "note": "", "pass": "p1796513340"}
+{"t": "phase", "at": 1796513713.07, "name": "diagnose: pg20 pg36", "note": "", "pass": "p1796513340"}
+{"t": "phase", "at": 1796513770.58, "name": "tool fix: walk_ready", "note": "", "pass": "p1796513340"}
+{"t": "phase", "at": 1796513875.12, "name": "rebuild: pg-test", "note": "", "pass": "p1796513340"}
