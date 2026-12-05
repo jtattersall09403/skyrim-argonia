@@ -1,0 +1,247 @@
+{
+ "topic.mn04-sesk-call": {
+  "speaker": "npc.mn.sesk",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who's in the cage?",
+    "lines": [
+     "Quiet. I am Sesk, of the Naga, the tribeless people of the deep marsh. I drew sap for the people who send their jars to this camp.",
+     "They caged me for trying to leave with my pay. Get me out, and I will tell you who takes the sap and what it is for.",
+     "The key is on Jeeta-Sakka, the big one at the fire by the longhouse. The lock on this cage is a poor one.",
+     "The guards never look this way. If they catch you at the cage or in Jeeta-Sakka's pouch, both of them will come."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-sesk-who": {
+  "speaker": "npc.mn.sesk",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "Sesk, of the Naga. We are tribeless Argonians of the deep marsh, tall and hard.",
+     "The Naga sell their blades or their hands to whoever pays. I drew sap for the people who drain the trees.",
+     "When I tried to leave with my pay, they put me in the cage."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-sesk-talk": {
+  "speaker": "npc.mn.sesk",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The cage is open. Tell me about the sap.",
+    "lines": [
+     "The ones who drain the trees are the Unbound, a cult of the tribeless. Their leader is Cuts-the-Old-Knot, an Argonian woman.",
+     "I cut the scar, filled the jars and pressed a grey paste in after. They told me never to leave a scar open.",
+     "They call the paste \"the seal\". Nobody told me what goes into it. The jars go on from here to Cuts-the-Old-Knot.",
+     "She brews the sap into a draught for something to do with \"the Eye\". I never learned what. Now I am going, and all I want is the price of a boat."
+    ],
+    "facts": [
+     "fact.mn04.unbound",
+     "fact.mn04.draught",
+     "fact.mn04.seal"
+    ]
+   }
+  ]
+ },
+ "topic.mn-unbound": {
+  "speaker": "npc.mn.sesk",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are the Unbound?",
+    "lines": [
+     "They are tribeless people. Most are Argonians whom no tree and no kin will have, and there are a few others besides.",
+     "They follow Cuts-the-Old-Knot. They pay well in coin, and they say they will set the marsh free. Free of what, they never told me.",
+     "They move in small crews, and the crews never meet in the same place twice."
+    ],
+    "facts": [
+     "fact.mn04.unbound"
+    ]
+   }
+  ]
+ },
+ "topic.mn-cuts-the-old-knot": {
+  "speaker": "npc.mn.sesk",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who is Cuts-the-Old-Knot?",
+    "lines": [
+     "She leads the Unbound. I saw her only once, and that was enough.",
+     "She is an Argonian woman, thin and quiet. She looked at the trees as if they had wronged her.",
+     "She never stays where her crews are working."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-seal": {
+  "speaker": "npc.mn.sesk",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is the seal?",
+    "lines": [
+     "The seal is a grey paste. The crews press it into a scar after they drain it, and the cut closes over it.",
+     "It comes in bottles from Cuts-the-Old-Knot's people. I do not know what is in it, or why they use it."
+    ],
+    "facts": [
+     "fact.mn04.seal"
+    ]
+   }
+  ]
+ },
+ "topic.mn04-sesk-landing": {
+  "speaker": "npc.mn04.sesk-landing",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "You got out of the camp, then.",
+    "lines": [
+     "I walked south through the marsh by night, and I came here for the rafts.",
+     "I am waiting for one that goes down the river, as far from the Unbound as the water runs.",
+     "I have not forgotten the cage. I owe you, and I will find a way to pay it before ten days are out."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-vosh-early": {
+  "speaker": "npc.mn.vosh-leera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Have you news for me?",
+    "lines": [
+     "I have no news to give you. The note sends the jars to Karsh-Naal Camp, and I will say nothing to anyone until I know who takes them there.",
+     "The camp lies in the marsh east of Teel-Fen Weir. It is about as far from the weir as Jal-Veesa is.",
+     "Go and see who they are, and then come back to me."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-vosh-report": {
+  "speaker": "npc.mn.vosh-leera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I found where the sap goes.",
+    "lines": [
+     "You found the Unbound and Cuts-the-Old-Knot, a draught for \"the Eye\" and a grey paste that they call the seal. I have heard all of it.",
+     "This is more than a root-herald can judge. It must go to Nesh-Deeka, who hears the order's people in the south and sends them where they are needed.",
+     "In Helstrom she is known as the keeper of the city's runners, in the Runners' Room of the Xanmeer. That is where she sees the order's people.",
+     "Helstrom is the oldest city, far to the south, and the Xeech-Leel's council sits there. Take these hundred gold for your work."
+    ],
+    "facts": [
+     "fact.mn04.handler"
+    ]
+   }
+  ]
+ },
+ "topic.mn04-vosh-report-2": {
+  "speaker": "npc.mn.vosh-leera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get to Helstrom?",
+    "lines": [
+     "Do not go by the road, because it runs through deadly country. Ride the rootworm instead.",
+     "The rootworm is a great worm with clear flesh, longer than a tall man. It races through the tunnels of the Hist roots, under the mud.",
+     "It swallows its rider whole. It digests so slowly that a rider could live in its belly for months.",
+     "Watch through its clear flesh for bubbles, because where you see them there is an air pocket. Push up through its soft skin there to get off."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-vosh-report-3": {
+  "speaker": "npc.mn.vosh-leera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get on a rootworm?",
+    "lines": [
+     "Wherever its tunnels pass under a tree's roots, there is such a pocket. A root-tender waits at each one.",
+     "The root-tender knows when a worm will pass, takes the fare and shows the rider where to go down.",
+     "Here our root-tender is Weeltul, at the Hist in the middle of the town. The fare is twenty-five gold, and you pay it to her.",
+     "At Helstrom the worm comes up under the city tree. Ask whoever tends its roots, and you will be shown the way to the Xanmeer."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-vosh-handler": {
+  "speaker": "npc.mn.vosh-leera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who is Nesh-Deeka?",
+    "lines": [
+     "A handler is the order's hand in a city. She hears what we learn and sends us where to go. In Helstrom, that is Nesh-Deeka.",
+     "I have met her twice, and both times I found her sharp and well informed.",
+     "Helstrom is the oldest city of the Argonians. It stands at the river fork in the middle of the Hist forest, and no invader has ever taken it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-weeltul-early": {
+  "speaker": "npc.mn.jal-veesa-minder",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Can you send me somewhere by the rootworm?",
+    "lines": [
+     "I can. Besides minding the tree, I am the root-tender here. A great worm travels the Hist roots under the mud, and I call it for riders.",
+     "From here the rootworm goes to one place, Helstrom, where it comes up under the city tree. The fare is twenty-five gold.",
+     "Anyone who pays the fare rides, stranger or not, as on any boat.",
+     "Other business with Jal-Veesa goes to Vosh-Leera, our root-herald. Her house is on the ring of banks round the Hist."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-ride": {
+  "speaker": "npc.mn.jal-veesa-minder",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Vosh-Leera says you can send me to Helstrom by the rootworm.",
+    "lines": [
+     "You brought the moss for my tree, so I am glad to send you. I will call the worm whenever you are ready.",
+     "The fare is twenty-five gold. Pay me when you are ready to go.",
+     "At Helstrom, ask Cheeval-Xu, the root-tender there, for the way to the Xanmeer, the great stone hall of the city."
+    ],
+    "facts": [
+     "fact.mn04.rootworm"
+    ]
+   }
+  ]
+ },
+ "topic.mn-rootworm": {
+  "speaker": "npc.mn.jal-veesa-minder",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is the rootworm?",
+    "lines": [
+     "It is a worm as long as two men laid end to end, with clear flesh. It moves fast through tunnels the Hist roots make under the mud.",
+     "People call it the Underground Express. Traders have ridden it along the roots for longer than any road has stood.",
+     "Once it has swallowed someone, it is very slow to digest them. A rider could stay alive inside it for months. From here it runs to Helstrom.",
+     "Under our Hist's roots, bubbles rise through the mud from a pocket of air. I know when a worm will pass, and I show anyone who pays where to go down."
+    ],
+    "facts": [
+     "fact.mn04.rootworm"
+    ]
+   }
+  ]
+ }
+}

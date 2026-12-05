@@ -67,7 +67,7 @@ foundation: Built from main-plot.md §5 quest 4. Starts on any of MN03's complet
   with one other, away from the cage; a third guard sleeps in the longhouse by day. The player picks the cage, lifts the key or kills the guards; opening the cage
   door (a use hook) moves the quest. Sesk names the Unbound and Cuts-the-Old-Knot, says the sap is for a draught that has
   something to do with "the Eye", and calls the grey paste "the seal". Back in Jal-Veesa Vosh-Leera sends the player to
-  the order's handler in Helstrom and pays 100 gold; Weeltul, at the Hist pool, explains the rootworm and its 25-gold fare,
+  the order's handler in Helstrom and pays 100 gold; Weeltul, at the Hist, explains the rootworm and its 25-gold fare,
   and the quest ends there; MN05 carries the ride and the handler's house. The fare is taken by the rootworm stop's own
   travel line (the tree-minder is the stop's operator; tools/places/build.py plan_travel writes the line and TIF_ARG_BoatTravel removes the fare), so
   this record only states it. Sesk leaves the camp; the ending switches her off there and on at Helstrom's city landing,
@@ -128,7 +128,7 @@ facts:
   claim: Vosh-Leera sends the player to the order's handler in Helstrom, Nesh-Deeka, in the Runners' Room of the Xanmeer there.
   from: jal-veesa
 - id: fact.mn04.rootworm
-  claim: The rootworm runs through the Hist roots' tunnels from Jal-Veesa's Hist pool to Helstrom; anyone may ride; the tree-minder takes the 25-gold fare.
+  claim: The rootworm runs through the Hist roots' tunnels from under Jal-Veesa's Hist to Helstrom; anyone may ride; the tree-minder takes the 25-gold fare.
   from: jal-veesa
 cast:
 - id: npc.mn.sesk
@@ -338,7 +338,7 @@ placements:
   anchor:
     place: jal-veesa
     rule: navmesh
-    need: 'as MN02: at the edge of the Hist pool'
+    need: 'as MN02: at the tree-minder''s seat by the sap tap beside the Hist'
   enabled: true
 - ref: npc.mn.nesh-deeka
   kind: person
@@ -686,15 +686,15 @@ stages:
   journalText: "Vosh-Leera says this is more than a herald can judge, and paid me a hundred gold. She is sending me to
     the order's handler, Nesh-Deeka. In the city she keeps the runners, in the Runners' Room of the Xanmeer at Helstrom, far to the south through deadly country. She told me to
     ride the rootworm, a worm with clear flesh that races through the tunnels made by the Hist roots, swallows its rider
-    whole and lets them off where an air pocket lies under a tree's root pool. A root-tender at each pool takes the
-    fare. Here the tender is Weeltul, at the Hist pool in the middle of the town, and the fare is twenty-five gold. I
+    whole and lets them off where an air pocket lies under a tree's roots. A root-tender at each stop takes the
+    fare. Here the tender is Weeltul, at the Hist in the middle of the town, and the fare is twenty-five gold. I
     should ask her to send me."
   onEnter:
   - giveGold: 100
   objectives:
   - id: worm
     text: text.objective.mn04.worm
-    objectiveText: Ask Weeltul at Jal-Veesa's Hist pool about the rootworm to Helstrom.
+    objectiveText: Ask Weeltul at Jal-Veesa's Hist about the rootworm to Helstrom.
     target: npc.mn.jal-veesa-minder
     completeWhen:
       questStage:
@@ -716,7 +716,7 @@ stages:
   - fact.mn04.handler
   information:
     going: I am sent on to the order's handler, Nesh-Deeka, in Helstrom.
-    next: Ask Weeltul, the root-tender at Jal-Veesa's Hist pool, to send me to Helstrom by the rootworm.
+    next: Ask Weeltul, the root-tender at Jal-Veesa's Hist, to send me to Helstrom by the rootworm.
     ways: One way; the road on foot runs through deadly country.
     carriers:
     - know: go to Nesh-Deeka in Helstrom
@@ -728,11 +728,12 @@ stages:
       - journal
       - objective
       - marker:npc.mn.jal-veesa-minder
-      - line:topic.mn04-vosh-report
+      - line:topic.mn04-vosh-report-2
+      - line:topic.mn04-vosh-report-3
 - id: 90
   place: jal-veesa
   journal: text.journal.mn04.90
-  journalText: "Weeltul will send me on the rootworm from Jal-Veesa's pool to the pool under Helstrom's city tree, for
+  journalText: "Weeltul will send me on the rootworm from under Jal-Veesa's Hist to Helstrom's city tree, for
     twenty-five gold paid to her. At Helstrom I need to find Nesh-Deeka in the Runners' Room of the Xanmeer; the root-tender there can point the way."
   learns:
   - fact.mn04.rootworm
@@ -956,12 +957,33 @@ topics:
   essential: true
   intent: "Vosh-Leera. Tells: she hears it all: the Unbound, Cuts-the-Old-Knot, a draught, \"the Eye\", the seal. This
     is more than a herald can judge. The order's handler for this country is Nesh-Deeka, who passes in the city as the keeper of its runners, in the Runners' Room of the Xanmeer at Helstrom, the oldest city, far to the south, where the Xeech-Leel's council sits; that is where she sees the order's people. The road
-    there runs through deadly country, so the player is to ride the rootworm, and she tells them what it is: a worm longer than a boat, with clear flesh, that races through the tunnels of the Hist roots under the mud and the swamp water. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree's root pool there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Here the root-tender is Weeltul, at the Hist pool in the middle of the town; the
-    fare is twenty-five gold. At Helstrom it comes up in the pool under the city tree, and the root-tender there can
+    there runs through deadly country, so the player is to ride the rootworm, and she tells them what it is: a worm about eight feet long, with clear flesh, that races through the tunnels of the Hist roots under the mud and the swamp water. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree's roots there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Here the root-tender is Weeltul, at the Hist in the middle of the town; the
+    fare is twenty-five gold. At Helstrom it comes up under the city tree, and the root-tender there can
     point the way to the Xanmeer. She pays the player a hundred gold. Does: sets stage 40, whose start gives the
     gold. Checks: nothing."
   uses:
   - fact.mn04.handler
+  new: true
+- id: topic.mn04-vosh-report-2
+  label: How do I get to Helstrom?
+  person: npc.mn.vosh-leera
+  stages: [40]
+  essential: false
+  intent: 'Vosh-Leera, straight after her report (the report''s second part). Tells: not by the road, which runs through
+    deadly country, but by the rootworm: a worm about eight feet long, with clear flesh, racing through the tunnels of the
+    Hist roots under the mud and the swamp water; it swallows a rider whole and digests so slowly that a rider could live
+    in its belly for months; the rider watches for bubbles, an air pocket, and pushes up through its soft skin there.
+    Checks: nothing. Does: nothing.'
+  new: true
+- id: topic.mn04-vosh-report-3
+  label: How do I get on a rootworm?
+  person: npc.mn.vosh-leera
+  stages: [40]
+  essential: false
+  intent: 'Vosh-Leera (the report''s third part). Tells: where its tunnels pass under a tree''s roots there is such a
+    pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down; here it
+    is Weeltul, at the Hist in the middle of the town, for twenty-five gold; at Helstrom the worm comes up under the city
+    tree, and the root-tender there can point the way to the Xanmeer. Checks: nothing. Does: nothing.'
   new: true
 - id: topic.mn04-vosh-handler
   label: Who is Nesh-Deeka?
@@ -989,7 +1011,7 @@ topics:
   stages: [10, 20, 30]
   essential: false
   intent: "Weeltul, before Vosh-Leera sends the player south. Tells: she is the root-tender here; anyone who pays
-    twenty-five gold rides the rootworm from this pool to the pool under Helstrom's city tree, stranger or not, as on
+    twenty-five gold rides the rootworm from under this Hist to Helstrom's city tree, stranger or not, as on
     any boat. The ride itself is the stop's travel line. Checks: nothing. Does: nothing."
   uses: []
   new: true
@@ -1009,9 +1031,10 @@ topics:
   stages:
   - 40
   essential: true
-  intent: 'Weeltul. Tells: the worm swallows the rider whole and carries them through the root tunnels; the player
-    should watch for the bubbles of the air pocket under Helstrom''s city tree and push up through its skin there. The
-    fare is twenty-five gold, paid to her when the player is ready to go. Nesh-Deeka keeps the city''s runners in the Runners'' Room of the Xanmeer, the great stone hall of the city; the root-tender at Helstrom, Cheeval-Xu, can point the way. Does: sets stage 90. Checks: nothing.'
+  intent: 'Weeltul. Tells: she is glad to send the player, who brought the moss for her tree, and calls the worm whenever
+    they are ready; the fare is twenty-five gold, paid to her when the player is ready to go; at Helstrom, Cheeval-Xu, the
+    root-tender there, can point the way to the Xanmeer, the great stone hall of the city. (How the worm is ridden is
+    Vosh-Leera''s, told just before.) Does: sets stage 90. Checks: nothing.'
   uses:
   - fact.mn04.rootworm
   new: true
@@ -1020,7 +1043,7 @@ topics:
   person: npc.mn.jal-veesa-minder
   stages: [40]
   essential: false
-  intent: 'Weeltul. Tells: a worm longer than a boat, with clear flesh, that races through the Hist roots'' own tunnels under the mud and the swamp water; people call it the Underground Express. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree''s root pool there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Traders by the Hist roots have used it for longer than any road
+  intent: 'Weeltul. Tells: a worm about eight feet long, with clear flesh, that races through the Hist roots'' own tunnels under the mud and the swamp water; people call it the Underground Express. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree''s roots there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Traders by the Hist roots have used it for longer than any road
     has stood. From here it runs to Helstrom. Anyone who pays rides it.
     Checks: nothing. Does: nothing.'
   uses:
@@ -1044,7 +1067,7 @@ review:
     answer: 'changed: the worm is the canon rootworm, the Underground Express: clear-fleshed, racing through tunnels the
       Hist roots form, swallowing riders whole, digesting slowly, left at air pockets shown by bubbles by pushing up
       through its skin (story/lore/topics/hist-placement.md R5; story/lore/topics/loading-facts.md fact.underground-express,
-      fact.rootworm-root-tunnels; UESP Lore:Rootworm). Stops under root pools and the root-tender who takes the fare are
+      fact.rootworm-root-tunnels; UESP Lore:Rootworm). Stops under a tree''s roots and the root-tender who takes the fare are
       the travel network''s extrapolation (docs/design/travel-network.md); open to every paying rider, like the silt
       striders, since nothing in the story needs a gate'
   - id: L4
