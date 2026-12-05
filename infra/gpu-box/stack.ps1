@@ -12,6 +12,10 @@
 #   -Hand                          on, menu and the play cards also lay the agents' hand plugin (ours\derived-hand:
 #                                  ArgoniaHandState, staged by deploy.sh; docs/design/agent-walks.md); never on the
 #                                  owner's cards, so his game never holds it
+#   -Proof                         with -Hand, NewWorld only: also lay the proving ground's stations plugin
+#                                  (ours\proof\ArgoniaProvingGround.esp, last) and the recorder with its station files
+#                                  (ours\derived-proof, staged by proof_plugin.sh; docs/design/block-test.md); never on
+#                                  the owner's cards, and the next `on` without it takes both off again
 #   -Bench <esp>                   play-newworld and menu only, never the owner's cards: after `on`, Data's places plugin
 #                                  is replaced by this bench build (tools/places/bench.py, infra/gpu-box/bench_deploy.sh)
 #                                  and stack-state\bench says so; every `on` lays the checked plugin back and clears it, and
@@ -25,7 +29,7 @@
 #   stack.ps1 play-modded -Shaders on|off [-Wait]   the same with Community Shaders' DLL laid or set aside (the
 #                                  owner's on/off comparison, #16); the next `on` lays it again (exact undo)
 param([Parameter(Mandatory)][string]$Cmd, [switch]$Wait, [switch]$Full, [ValidateSet('', 'on', 'off')][string]$Shaders = '',
-      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand, [string]$Bench = '', [string]$BenchWorld = '', [string]$BenchScenes = '')
+      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand, [switch]$Proof, [string]$Bench = '', [string]$BenchWorld = '', [string]$BenchScenes = '')
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
@@ -42,9 +46,12 @@ if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaNewWorld.esm'; sr
 if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaNWPlaces.esp'; src = "$Root\ours\newworld\ArgoniaNWPlaces.esp" } }
 # the places' town and arrival scenes (plugin.sh scenes): their speakers are the places plugin's people, so after it
 if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaScenes.esp'; src = "$Root\ours\newworld\ArgoniaScenes.esp" } }
+# the proving ground's stations (plugin.sh pg-test), for an agent's block proof only (-Proof): last, over them all
+$Proof = $Proof -and $Hand -and $World -eq 'NewWorld'
+if ($Proof) { $OursPlugins += @{ name = 'ArgoniaProvingGround.esp'; src = "$Root\ours\proof\ArgoniaProvingGround.esp" } }
 # derived folders laid over every mod (decision 0014): ours\derived\<name> in both worlds; ours\derived-NewWorld\<name>
 # (the new world's LOD, infra/gpu-box/lod.sh) in the NewWorld profile only
-$Derived = @("$Root\ours\derived") + @(if ($World -eq 'NewWorld') { "$Root\ours\derived-NewWorld" }) + @(if ($Hand) { "$Root\ours\derived-hand" })
+$Derived = @("$Root\ours\derived") + @(if ($World -eq 'NewWorld') { "$Root\ours\derived-NewWorld" }) + @(if ($Hand) { "$Root\ours\derived-hand" }) + @(if ($Proof) { "$Root\ours\derived-proof" })
 $Prefs = "$env:LOCALAPPDATA\Skyrim Special Edition"
 New-Item -ItemType Directory -Force $State, $Prefs | Out-Null
 
@@ -410,7 +417,7 @@ public static class Wins {
     $sh = @{}; if ($Shaders) { $sh.Shaders = $Shaders }
     if ($Bench) { $sh.Bench = $Bench }
     if ($BenchWorld) { $sh.BenchWorld = $BenchWorld }
-    & $PSCommandPath $card -World $World -Hand:$Hand @sh | Out-Null
+    & $PSCommandPath $card -World $World -Hand:$Hand -Proof:$Proof @sh | Out-Null
     $ok = $false; $popup = @()
     for ($i = 0; $i -lt 420; $i++) {
       Start-Sleep 1
@@ -632,7 +639,7 @@ public static class ParHash {
     Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-ExecutionPolicy', 'Bypass', '-File', "$Root\infra\splash.ps1", '-Parent', $PID, '-World', $(switch ($Cmd) { 'play-newworld' { 'NewWorld' } 'play-vanilla' { 'vanilla' } default { 'Argonia' } })
     if ($Cmd -eq 'play-vanilla') { & $PSCommandPath off; Set-Progress done 0 0 -Force; Wait-Steam | Out-Null; Start-Process "$Game\SkyrimSE.exe" -WorkingDirectory $Game }
     else {
-      & $PSCommandPath on -World $(if ($Cmd -eq 'play-newworld') { 'NewWorld' } else { 'Argonia' }) -Hand:$Hand
+      & $PSCommandPath on -World $(if ($Cmd -eq 'play-newworld') { 'NewWorld' } else { 'Argonia' }) -Hand:$Hand -Proof:$Proof
       if ($Bench -and $Cmd -eq 'play-newworld') {
         Copy-Item $Bench "$Data\ArgoniaNWPlaces.esp" -Force; Set-Content "$State\bench" $Bench -Encoding ASCII
         "bench: $Bench laid as ArgoniaNWPlaces.esp" }

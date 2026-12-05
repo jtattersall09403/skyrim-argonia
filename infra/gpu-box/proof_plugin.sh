@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# The proving ground's block proof onto the play machine (docs/design/block-test.md, "Building it"): the stations
+# plugin out/ArgoniaProvingGround.esp (plugin.sh pg-test) staged as C:\argonia\ours\proof\ArgoniaProvingGround.esp,
+# and the recorder (skse/ArgoniaRecorder, built for Windows by skse_build.sh, its own target alone) with the station
+# files (tools/questform/provingground/expect/*.txt) staged as C:\argonia\ours\derived-proof\argonia-proof\. Only
+# `stack.ps1 on -Hand -Proof` lays them (walk_ready.sh --proof); without -Proof (the owner's cards) `on` takes them
+# off again, so his game never holds them. The machine must be up and no game running (the lay is by hard link).
+#   proof_plugin.sh     prints "proof plugin: staged (<stamp>)" or "proof plugin: current (<stamp>)"; exit 1 on a fault
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd)
+run="${HAND_RUN:-$here/run.sh}"
+esp="${PROOF_ESP:-$repo/out/ArgoniaProvingGround.esp}"
+exp="$repo/tools/questform/provingground/expect"
+[ -f "$esp" ] || { echo "proof plugin: $esp is missing: bash tools/ArgoniaPlugin/plugin.sh pg-test" >&2; exit 1; }
+to='C:\argonia\ours\derived-proof'
+want="$(cd "$repo" && git rev-parse HEAD:skse/ArgoniaRecorder)+esp:$(sha256sum "$esp" | cut -c1-12)+expect:$(cat "$exp"/*.txt | sha256sum | cut -c1-12)"
+have=$("$run" ps "Get-Content $to\\stamp -EA SilentlyContinue" 2>/dev/null | tr -d '\r\n ' || true)
+if [ "$have" = "$want" ]; then echo "proof plugin: current ($want)"; exit 0; fi
+rec="$(cd "$repo" && git rev-parse HEAD:skse/ArgoniaRecorder)"
+if [ "${have%%+*}" != "$rec" ]; then
+  echo "proof plugin: staged recorder is ${have%%+*}, this tree's $rec: building"
+  SKSE_TARGET=ArgoniaRecorder "${HAND_BUILD:-$here/skse_build.sh}" build >/dev/null \
+    || { echo "proof plugin: skse_build.sh failed (C:\\argonia\\logs\\skse-build.log)" >&2; exit 1; }
+fi
+dll='C:\argonia\skse\build\windows-dev\ArgoniaRecorder\ArgoniaRecorder.dll'
+p="$to\\argonia-proof\\SKSE\\Plugins"
+# the station files are replaced whole, so a station dropped from the table leaves no file behind
+"$run" ps "if (-not (Test-Path $dll)) { exit 1 }; Remove-Item -Recurse -Force $p\\ArgoniaRecorder -EA SilentlyContinue; New-Item -ItemType Directory -Force -Path $p\\ArgoniaRecorder, C:\\argonia\\ours\\proof | Out-Null; Copy-Item -Path $dll -Destination $p -Force -EA Stop" >/dev/null \
+  || { echo "proof plugin: $dll not built or not copied (a running game holds the staged copy?)" >&2; exit 1; }
+"$run" put "$exp"/*.txt "C:/argonia/ours/derived-proof/argonia-proof/SKSE/Plugins/ArgoniaRecorder/" >/dev/null \
+  || { echo "proof plugin: the station files not sent" >&2; exit 1; }
+"$run" put "$esp" C:/argonia/ours/proof/ArgoniaProvingGround.esp >/dev/null \
+  || { echo "proof plugin: the stations plugin not sent (a running game holds it?)" >&2; exit 1; }
+"$run" ps "if ((Get-FileHash -Algorithm SHA256 C:\\argonia\\ours\\proof\\ArgoniaProvingGround.esp).Hash -ne '$(sha256sum "$esp" | cut -d' ' -f1 | tr a-f A-F)') { exit 2 }; Set-Content -NoNewline -Path $to\\stamp -Value '$want'" >/dev/null \
+  || { echo "proof plugin: the staged stations plugin is not this build's by hash" >&2; exit 1; }
+echo "proof plugin: staged ($want)"

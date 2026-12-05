@@ -1420,6 +1420,7 @@ def cmd_menu(a):
     world = f" -World {a.world}" if getattr(a, "world", None) else ""
     world += f" -Coc {a.coc}" if getattr(a, "coc", None) else ""
     world += " -Hand" if getattr(a, "hand", False) else ""  # the agents' hand plugin laid too (walk_ready.sh)
+    world += " -Proof" if getattr(a, "proof", False) else ""  # and the proving ground's stations (walk_ready.sh --proof)
     out = run("desktop", keep + r"& C:\argonia\infra\stack.ps1 menu" + world, capture=True)
     print(out)
     popups = [l for l in out.splitlines() if l.startswith("POPUP: ")]
@@ -1615,6 +1616,8 @@ def main():
                                      "pass only if the game stands there with no popup or crash")
     sub.choices["menu"].add_argument("--hand", action="store_true", help="lay the agents' hand plugin too "
                                      "(ArgoniaHandState; tools/ingame/walk_ready.sh), never for the owner's start")
+    sub.choices["menu"].add_argument("--proof", action="store_true", help="with --hand: lay the proving ground's "
+                                     "stations plugin and the recorder too (proof_plugin.sh), never for the owner's start")
     for name in ("prune", "evict", "animdata", "proven-pushed"):
         sub.add_parser(name)
     sub.add_parser("pscheck").add_argument("files", nargs="+", help="scripts laid in C:\\argonia\\infra to parse there")

@@ -168,8 +168,11 @@ builder `QuestForm.cs` and the generic scripts of its family) and the walk log t
   `out/ArgoniaProvingGround.esp`. Then pg-test reads them back, compares them with their forms to zero, runs the
   form check and questcheck, and holds the stations' shapes to the proven set. The gate (`make check`) checks every
   station form and the set, holds the stations to the tally and runs the recorder's tests.
-- **For a walk:** deploy `ArgoniaProvingGround.esp` beside the world's plugins, with `ArgoniaRecorder.dll` and the
-  station files in `Data/SKSE/Plugins/ArgoniaRecorder/` (`tools/questform/provingground/expect/*.txt`). The
-  stations never ship in a player's game.
+- **For a walk:** `tools/ingame/walk_ready.sh --new-game --proof` stages the stations plugin, `ArgoniaRecorder.dll`
+  and the station files (`infra/gpu-box/proof_plugin.sh`). It then starts the game with them laid
+  (`stack.ps1 -Hand -Proof`): `ArgoniaProvingGround.esp` comes after the world's plugins, and the station files go in
+  `Data/SKSE/Plugins/ArgoniaRecorder/` (`tools/questform/provingground/expect/*.txt`). The owner's cards never pass
+  `-Proof`, and the next `on` without it takes both off again, so the stations never reach a player's game. A fix
+  is re-proved the same way from the tree, with no deploy between.
 - Things in the hall have no cell until the place's draft lays the hall (its `formids.json` keys `space:hall`,
   `door:hall` and `door:hall-in`). Until then, the gate accepts only the form check's `not-placed` on them.

@@ -2,15 +2,17 @@
 # The play machine from stopped (or idle) to a loaded game ready for an agent's walk by hand (docs/design/agent-walks.md).
 #   walk_ready.sh [--coc ANWHelstrom]     into the world by the console from the main menu, as the deploy's start proof
 #   walk_ready.sh --new-game [--name Walker]   a real new game instead: New, yes, the race menu (Argonian), a name
+#   walk_ready.sh --new-game --proof      the proving ground's block proof: the stations plugin and the recorder laid
+#                                         too (proof_plugin.sh; the recorder records only on a new game)
 # Refuses unless `run.sh streaming` says idle or stopped. It chains existing hand actions only: start the machine, stage
 # the hand plugin (hand_plugin.sh), start the New World card with the hand plugin laid (stack.py menu --hand, the game
 # kept running), into the world, then one still whose caption (tools/ingame/state.py) is printed. It drives no route
 # and judges nothing. The machine stops itself when idle; stop it yourself when the walk is done (run.sh stop).
 set -euo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd); gpu="$here/infra/gpu-box"; run="${HAND_RUN:-$gpu/run.sh}"
-coc=ANWHelstrom; new=0; name=Walker
+coc=ANWHelstrom; new=0; name=Walker; proof=
 while [ $# -gt 0 ]; do case "$1" in
-  --coc) coc=$2; shift 2 ;; --new-game) new=1; shift ;; --name) name=$2; shift 2 ;;
+  --coc) coc=$2; shift 2 ;; --new-game) new=1; shift ;; --name) name=$2; shift 2 ;; --proof) proof=--proof; shift ;;
   *) sed -n '2,4p' "$0"; exit 2 ;; esac; done
 s=$("$run" streaming)
 case "$s" in idle|stopped) ;; *) echo "walk_ready: the play machine is $s: refused (only idle or stopped)" >&2; exit 3 ;; esac
@@ -18,15 +20,16 @@ case "$s" in idle|stopped) ;; *) echo "walk_ready: the play machine is $s: refus
 # a running game holds the staged plugin (laid by hard link): it is closed first; the start below restarts it anyway
 "$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null
 "$gpu/hand_plugin.sh"
+[ -z "$proof" ] || "$gpu/proof_plugin.sh"
 # the machine-side scripts as this tree has them (the -Hand switch, the hand actions), and no command left from a past
 # walk for the plugin to apply at the start
 "$run" put "$gpu/stack.ps1" "$gpu/hand.ps1" C:/argonia/infra/ >/dev/null
 "$run" ps 'Remove-Item C:\argonia\logs\hand-cmd.txt, C:\argonia\logs\hand-state.json -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\logs | Out-Null' >/dev/null
 hand() { "$here/tools/ingame/hand.sh" "$@" >/dev/null; }
 if [ $new = 0 ]; then
-  ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand --coc "$coc" | grep -E "OK|FAILED|STANDING|IN-WORLD|POPUP|CRASH" || true
+  ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand $proof --coc "$coc" | grep -E "OK|FAILED|STANDING|IN-WORLD|POPUP|CRASH" || true
 else
-  ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand | grep -E "OK|FAILED|POPUP|CRASH" || true
+  ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand $proof | grep -E "OK|FAILED|POPUP|CRASH" || true
   # the main menu takes letter keys, never the arrows or the mouse: S moves from Continue to New (Enter on Continue
   # loads the last save, and a loaded save refuses every engine save after it); Enter, then Enter for "Start a new
   # game?"; the race menu opens at once (no cart ride) on Nord, and Argonian is six entries up (W); R is Done, Enter
