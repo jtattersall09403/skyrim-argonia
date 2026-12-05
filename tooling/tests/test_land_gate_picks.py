@@ -23,3 +23,8 @@ def test_the_tables_refresh_progress_lines_are_not_files():
     assert g.tables_made("tables: only people or stock sources changed (1): stockdb load alone\n"
                          "newworld/db/stock.csv newworld/db/wealth.json\n") == ["newworld/db/stock.csv", "newworld/db/wealth.json"]
     assert g.tables_made("") == []
+
+
+def test_a_time_log_runs_no_place_check():
+    assert G.places_of(["newworld/places/proving-ground/timelog.jsonl"]) == []
+    assert G.places_of(["newworld/places/proving-ground/people.jsonl"]) == ["proving-ground"]

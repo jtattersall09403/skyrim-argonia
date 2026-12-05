@@ -79,11 +79,15 @@ def tests_for(paths: list[str]) -> list[str]:
     return list(dict.fromkeys(picked))[:MAX_TESTS]
 
 
+# a place's files no draft check reads: its edits, and its append-only logs (merged by union, read by projection.py)
+LOGS = ("edits", "timelog.jsonl")
+
+
 def places_of(paths: list[str]) -> list[str]:
     out = set()
     for p in paths:
         parts = p.split("/")
-        if p.startswith("newworld/places/") and len(parts) > 3 and "@" not in parts[2] and parts[3] != "edits" \
+        if p.startswith("newworld/places/") and len(parts) > 3 and "@" not in parts[2] and parts[3] not in LOGS \
                 and (REPO / "newworld/places" / parts[2] / "place.json").exists():
             out.add(parts[2])
     return sorted(out)
@@ -193,6 +197,7 @@ def draft_check(pid: str, base: str | None) -> bool:
     """The place's draft check judges the lane's change: a fault the same check finds on `base` (origin/main) is
     reported as already red on main and does not block (main_check owns it); only a fault the lane's diff made blocks."""
     t = time.time()
+    base = base or "origin/main"     # a main-tree commit (lane_commit) is judged as a lane is: by its own faults
     code, mine, out = _faults(pid, REPO)
     if not code:
         print(f"land gate: draft check {pid} ok ({time.time() - t:.0f}s)", flush=True)
