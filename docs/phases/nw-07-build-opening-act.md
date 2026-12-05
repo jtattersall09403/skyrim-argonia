@@ -31,3 +31,24 @@ Each row: the stage with its journal and objective, the player's action, the sta
 | 90 | "I need to gather Sithis' beard at Reed-Sill Weir..."; quest completed | or "I'll manage without." | none | the quest completes; MN02's start | `getstage ARG_MN01` 90; `getstage ARG_MN02` |
 | 95 | "Okeeh is dead..." (failed) | Okeeh dies before stage 50 | `kill` on Okeeh's ref (untested as a player's kill) | the hold door opens | stage 95 |
 | 96 | "Dralin Uveran is dead..." (failed) | Dralin dies at stage 50 or later | `kill` on Dralin's ref | none | stage 96 |
+
+### The walk's console
+
+Form ids below are local; the console takes them with the plugin's load index in front (`<xx>` for
+ArgoniaNWPlaces.esp, `<yy>` for ArgoniaQuests.esp, read once at the start with `help ARG_MN01 0` and `prid` on a known
+ref). The quest is read by its editor id.
+
+| What | Id | Reads |
+|---|---|---|
+| the quest `ARG_MN01` | `<yy>800000` | `getstage ARG_MN01`; `sqs ARG_MN01` (stages done) |
+| Okeeh | `<xx>0180BD` | `prid <xx>0180BD`, then `getdistance player` |
+| Hara-Jeel | `<xx>01816A` | |
+| Dralin Uveran | `<xx>0181BA` | his stand-in at 50: `player.moveto <xx>0181BA`; at 96: `prid <xx>0181BA`, `kill` |
+| the hold's inner door | `<xx>018000` | `prid <xx>018000`, `getlocked` (1 until 31 to 36 or 40) |
+| the hold key | `<xx>0184E1` | |
+| the bunk mat (the start) | `<xx>0182C3` | the player wakes standing on it |
+| mudcrabs, crocodile | `<yy>800001`, `<yy>800003`, `<yy>800005` | `prid`, `getdead` |
+
+Each stage's still: the screen at the moment the row's "Seen" names, plus the journal and the map's marker once per
+stage (the quest's objective and its marker on Okeeh or Dralin). Stills are read cold, tile by tile, from more than
+one view of each room.

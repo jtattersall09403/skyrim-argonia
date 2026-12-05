@@ -978,3 +978,29 @@ def test_a_skill_rises_a_marker_is_a_known_place_and_a_room_is_yours():
     g._apply(Q, [{"do": "mark_on_map", "ref": CONTACT}], None)
     assert g.s["pos"]["cell"] != g._pos(CONTACT)["cell"] or CONTACT in g.ents
     assert g._pos(CONTACT)["cell"] in g.s["mapped"] and "Places you know" in g.map()
+
+
+def test_interchangeable_picks_are_told_by_how_many(tmp_path):
+    """Picks of one window that differ only in the flag they test and set and the skill they raise ("name your
+    five") are one group: two states that took different picks of the same count are the same state to the search."""
+    from tools.playtest import walk as W
+
+    def pick(n):
+        return {"id": f"p{n}", "speaker": "npc.a", "kind": "topic", "first_stage": 10, "last_stage": 10,
+                "conditions": [{"is": "number_compare", "number": f"flag.p{n}", "op": "=", "value": 0},
+                               {"is": "number_compare", "number": "counter.n", "op": "<", "value": 2}],
+                "results": [{"do": "raise_skill", "skill": f"S{n}", "by": 5},
+                            {"do": "set_number", "number": f"flag.p{n}", "value": 1},
+                            {"do": "add_number", "number": "counter.n", "value": 1}]}
+
+    class G2:
+        forms = {"q": {"lines": [pick(i) for i in range(4)], "triggers": []}}
+    groups = W.pick_groups(G2)
+    assert len(groups) == 1 and groups[0][0] == {f"flag.p{i}" for i in range(4)}
+
+    def state(taken):
+        return {"numbers": {**{f"flag.p{i}": 1 for i in taken}, "counter.n": len(taken)},
+                "sheet": {"skills": {f"S{i}": 15 + (5 if i in taken else 0) for i in range(4)} | {"Other": 15}},
+                "spells": [], "fired": [f"p{i}" for i in taken]}
+    assert W._canon(state([0, 1]), groups) == W._canon(state([2, 3]), groups)
+    assert W._canon(state([0]), groups) != W._canon(state([0, 1]), groups)

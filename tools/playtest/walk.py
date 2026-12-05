@@ -70,6 +70,63 @@ def _key(s: dict, spoken: bool) -> str:
                        for k, v in s.items() if k not in drop}, sort_keys=True)
 
 
+_FREE = ("raise_skill", "teach_spell")
+
+
+def pick_groups(g) -> list[tuple[set, set, set]]:
+    """A form's interchangeable picks: lines of one speaker and window that differ only in the flag they test unset
+    and set and in what they give (skills raised, spells taught), as a gang cook's "name your five" offers each skill.
+    Which of them were taken never matters to what can happen next, only how many, so long as nothing else reads
+    their flags, the skills they raise or the spells they teach. Each group as (its flags, its skills, its spells)."""
+    out = []
+    for f in g.forms.values():
+        lines, sig = f["lines"], {}
+        for ln in lines:
+            own = [c for c in ln["conditions"] if c["is"] == "number_compare" and c["op"] == "=" and c["value"] == 0]
+            sets = [r for r in ln["results"] if r["do"] == "set_number" and r.get("value") == 1]
+            if len(own) != 1 or len(sets) != 1 or own[0]["number"] != sets[0]["number"]:
+                continue
+            flag = own[0]["number"]
+            rest_c = [c for c in ln["conditions"] if c is not own[0]]
+            rest_r = [r for r in ln["results"] if r is not sets[0] and r["do"] not in _FREE]
+            k = json.dumps([ln["speaker"], ln["kind"], ln["first_stage"], ln["last_stage"], rest_c, rest_r], sort_keys=True)
+            sig.setdefault(k, []).append((flag, ln))
+        for members in sig.values():
+            if len(members) < 3:
+                continue
+            flags = {fl for fl, _ in members}
+            skills = {r["skill"] for _, ln in members for r in ln["results"] if r["do"] == "raise_skill"}
+            spells = {r["spell"] for _, ln in members for r in ln["results"] if r["do"] == "teach_spell"}
+            mine = {id(ln) for _, ln in members}
+            others = [ln for f2 in g.forms.values() for ln in f2["lines"] if id(ln) not in mine]
+            read = json.dumps([[ln["conditions"] for ln in others],
+                               [[t.get("conditions", []) for t in f2["triggers"]] for f2 in g.forms.values()]])
+            if any(x in read for x in flags | skills | spells):
+                continue
+            out.append((flags, skills, spells, {ln["id"] for _, ln in members}))
+    return out
+
+
+def _canon(s: dict, groups) -> dict:
+    """A state with each group of interchangeable picks told by how many were taken, not which."""
+    if not groups:
+        return s
+    s = dict(s)
+    nums, sk, spells = dict(s["numbers"]), dict(s["sheet"]["skills"]), list(s.get("spells") or [])
+    fired = list(s.get("fired") or [])
+    for i, (flags, skills, sp, ids) in enumerate(groups):
+        n = sum(1 for fl in flags if nums.pop(fl, 0))
+        nums[f"#picks{i}"] = n
+        fired = [x for x in fired if x not in ids] + ([f"#picks{i}:{n}"] if n else [])
+        for x in skills:
+            for name in list(sk):
+                if name.lower().replace("-", "").replace(" ", "") == x.lower().replace("-", "").replace(" ", ""):
+                    sk.pop(name)
+        spells = [x for x in spells if x not in sp]
+    s["numbers"], s["sheet"], s["spells"], s["fired"] = nums, {**s["sheet"], "skills": sk}, spells, fired
+    return s
+
+
 def _asks_spoken(g) -> bool:
     return any(c["is"] in ("spoken_before", "not_spoken_before")
                for f in g.forms.values() for ln in f["lines"] for c in ln["conditions"])
@@ -185,7 +242,8 @@ class Explorer:
         self.fightable = _fightable(g)
         self.speakers = {ln["speaker"] for f in g.forms.values() for ln in f["lines"] if ln["kind"] == "speaks_first"}
         spoken = _asks_spoken(g)
-        self.key = key or (lambda s: _key(s, spoken))
+        groups = pick_groups(g)
+        self.key = key or (lambda s: _key(_canon(s, groups), spoken))
         self.seen = {self.key(self.start)}
         self.todo = deque([(self.start, None, ())])     # (state, the met state it was reached from, the steps)
         self.met: list[tuple] = []      # each state taken from the queue: (its quests, from, steps, seen, errors)
@@ -750,7 +808,9 @@ def reach(forms: list[dict], world: dict | None = None, sheets: dict | None = No
             if state is None:
                 g.s["gold"] = GOLD
             reads = Reads(by_id, [x for x in named(list(qids), by_id) if x not in ended], list(ended))
-            searches[k] = Search(g, _ended(q), max_states, own_refs(g, q), lambda s, g=g: reads.key(g, s),
+            groups = pick_groups(g)
+            searches[k] = Search(g, _ended(q), max_states, own_refs(g, q),
+                                 lambda s, g=g, groups=groups: reads.key(g, _canon(s, groups)),
                                  reads.fields)
         return searches[k]
 

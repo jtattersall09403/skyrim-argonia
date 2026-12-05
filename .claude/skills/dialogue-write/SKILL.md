@@ -221,7 +221,12 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 
 1. Read the brief, `voices.md` and the whole of `bans.yaml`.
 2. Run the Find agents (section 3) and read their picks.
-3. Write each topic's wordings and the listener variants it needs, modelling shape and cadence on the picks. Give
+3. Before wording a topic, list its intent's Tells as items and lay them out over its responses (at most four, each
+   under 150 characters): an item that does not fit goes to the topic the record gives it, or comes back as a fact
+   request, never silently dropped. Then write each topic's wordings and the listener variants it needs, modelling
+   shape and cadence on the picks. Parallel replies (a pick list, a trade's answers) are each worded on their own from
+   the start, each a full sentence with its verb and the same items its intent gives, so that no later pass has to
+   vary them. Give
    every act to a person: a roll, a hold, a town, a ship or a law never hears, wants, adds, knows or decides (B01);
    name who does it, or state the plain fact. A thing never means, shows, says, tells, suggests or proves something
    either (B24: "jars by a hide mean someone is keeping sap"): say who saw what and what they made of it, in full
@@ -237,7 +242,10 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
    points); one speaker saying such a run in two topics; two greetings opening with the same words. Reword the later
    line; a person's greeting opens in their own way, never a formula the settlement shares. A deliberate echo (a quest rumour two talkers tell so the
    player meets the hook) is named in `echoes.yaml` with its speakers and why.
-6. Return the lines with the fact ids each states, and any fact requests.
+6. Run `python3 -m tools.argonia_world.personality lengths --quest <quest id>` and `gimmicks --quest <quest id>`
+   (or `--place P` for a place's talk) to zero; a reworded line goes through steps 4 and 5 again, and its Tells items
+   are counted again.
+7. Return the lines with the fact ids each states, and any fact requests.
 
 ## 6. The intent check
 
