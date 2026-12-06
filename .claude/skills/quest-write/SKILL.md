@@ -119,7 +119,8 @@ general.md's table of dramatic jobs, never scripted.
    entry, over the window of stages where it matters (from the first shown stage at the earliest); a main or faction
    quest also shows its kind's message, a minor quest does not. A person needed only until a stage (until the player
    holds what carries the quest on) has the failing `failForward` on each stage below it and, from it on, a
-   `failForward` on their death to a stage of its own, or none; the two never share a stage (`death both ways`). Every other line reads sensibly with any named person
+   `failForward` on their death to a stage of its own, or none; the two never share a stage (`death both ways`). A
+   window opens at a stage every way through passes, never at one pick of several. Every other line reads sensibly with any named person
    dead, gated on who is alive; where either of two people alive is enough, neither is a who-must-live row.
 6. **Deaths.** A death moves the quest only for a person the player is asked to fight (`hostile`, at a fixed level,
    with a reward in proportion), a who-must-live person, or a killing marked the player's choice. A confrontation is a
@@ -135,17 +136,20 @@ general.md's table of dramatic jobs, never scripted.
    The other moments a stage can stage: `killNpc` (their who-must-live row closes at the stage before), `showChoice`
    (a message box after the line has ended, one button per choice, each with its `when`), `setPlayerName` (the
    character menu), `placeEntered` (the player arriving at a place moves the quest: the arrival's trigger box gets
-   its spot at the place), and `spellCastNear` [school, person] on a topic's `when` (the line waits for a spell of
+   its spot at the place, across the way he comes in and clear of where he stands as it opens, so he walks into it), and `spellCastNear` [school, person] on a topic's `when` (the line waits for a spell of
    that school cast at the person; only spells that land on them count, never a self-cast).
 8. **Whoever the player expects to take the initiative leads.** One who sent for the player, one the player is
    brought before, a guard who stops them, one reacting to what the player carries or did: their line opens the
-   exchange and the player's first prompt answers it, never a prompt that starts the matter. One person may speak
-   first (the quest's one force-greet): placed a step from the door the player arrives through, with a marker on them;
-   the speaks-first topic is their opening line alone, never copied as a topic, and it always leads into what
-   follows: its `replies` are the exchange's next topics (the choice it puts), which keep the conversation open; they
-   move the stage, never the opening. Only a threat before a fight, with nothing to
-   follow, is marked `passing: true`. Anyone else who leads does it by a
-   greeting gated to that stage, which their first topic answers.
+   exchange and the player's first prompt answers it, never a prompt that starts the matter. Go through the stages
+   and write down who leads at each; every one of them gets a row, a speaks-first topic or a leading greeting, since
+   a person with neither waits silently for the player. One person may speak first (the quest's one force-greet),
+   with a marker on them: a person the quest places stands a step from the door the player arrives through; a
+   place's own person (`<place>:<formids key>`) greets from where his routine has him, across his space; a held
+   person (a captive in a cage) speaks first where she stands, on the player coming near, since the cage's bars block
+   her sight of him. The speaks-first topic is their opening line alone, never copied as a topic, and it always leads
+   into what follows: its `replies` are the exchange's next topics (the choice it puts), which keep the conversation
+   open; they move the stage, never the opening. Only a threat before a fight, with nothing to follow, is marked
+   `passing: true`. Anyone else who leads does it by a greeting gated to that stage, which their first topic answers.
 8a. **Core exchange first.** Mark `core: true` on each of a person's topics that make up an exchange the player must
    finish for the quest to make sense: a first meeting the quest stages, the naming, the offer, the choice, the report
    back (a question that only leads into the hand-in is part of it). At those stages give that person no other topic:
@@ -153,8 +157,13 @@ general.md's table of dramatic jobs, never scripted.
    where they still make sense. Inside a core exchange, one step opens the next: a step that reaches a new stage
    opens the next by that stage; steps that share a stage are a chain, each the `replies` of the step before (the
    hand-in, then the question about it; the report, then the jar, then the choice), so the player is offered only the
-   step after the line just said. A reply that follows a line which moves the stage carries the stage it lands on. A person with no open core exchange is unaffected; the
-   build holds their place talk and other quests' topics while it is open.
+   step after the line just said. A reply that follows a line which moves the stage carries the stage it lands on.
+   A step the player may be unable to say (the jar, when he has no jar) is gated on what it needs; the build then
+   offers the steps after it once it is said or when its gate fails, so neither the optional step nor the step after
+   it is ever offered alone or out of turn. Write nothing to silence the rest of the person's talk: while a core
+   exchange is open the build holds, for the person and the rest of the quest's cast, their place talk (Directions,
+   This place, rumours), the game's services and training, place greetings and other quests' topics. A person with no
+   open core exchange is unaffected.
 9. **Every check is its own line with its fallback**: the line that passes, then the line said when the check fails,
    gated on everything but the check; a refusal names what would change it. The compiler adds the check's label to
    the prompt (`(Persuade)`, `(Alchemy)`, `(20 gold)`); a label written by hand must be that one, and never a
@@ -182,7 +191,18 @@ general.md's table of dramatic jobs, never scripted.
     `template_item` on an item whose model reads as what it is called (a lidded jar, a bucket, a
     necklace; never a Nordic-specific model: `inspect items:<regex>` finds one). A container carries its lock level,
     key and owner where the play needs them; a person carries a thing to be pickpocketed (`carriedBy`). Where an owner
-    means to give a container's contents, the giving line's stage carries `giveOwnership` of it.
+    means to give a container's contents, the giving line's stage carries `giveOwnership` of it; without it, taking
+    from an owned container is a theft the game punishes. A thing made inside a container or on a person belongs to
+    this quest alone, and the build fills it after its holder. A loose thing stays exactly where it is seated (the
+    build marks it so); write `falls: true` only for a thing meant to drop or roll.
+    - **An enemy** the quest places is `enabled: false` until the stage that needs it, switched on by a line, a take
+      or the player's arrival in a zone at its spot, never present from the game's start among friendly people, who
+      would fight it before the player comes. A person the player fights among friendly people starts unhostile and
+      turns on the player by his own line (`speaker_hostile`).
+    - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
+      named cage door with the cage's own frame, so the player sees an Open prompt; a door base with no name shows
+      none. A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
+      to `to`, a marker past the place's edge, and the ending switches her off.
 12. **True of the built world.** Every place, person and thing the record or a line names is a placement or stands
     there in the census; a place is called what its building reads as; a person's work is work they are seen doing.
     When a host, prop or person is cut or moved, search the quest's rows and lines for its nouns and change every hit
@@ -250,7 +270,11 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    - A thing the player is to look at, not carry off, moves the stage by use or read; a thing to take is a thing,
      and a container is `kind: container`, so nobody walks off with the chest.
    - A person who stands in a room comes with the door to that room (its `placeName` the room's name), in every
-     quest that sends the player there.
+     quest that sends the player there. A home is locked to strangers while its household is out or asleep: send
+     the player into one only while someone of the household is there and awake, or give him its key.
+   - Every thing and person a stage needs is found by play: a player following the journal, the marker and the lines
+     reaches it on foot, sees it from where he comes and gets its prompt, never under grass, behind a wall or out of
+     reach. A spell or item a step asks for is the one the player is given, by its key in the base index.
    - The journal names the person each objective marks, and before any choice says what each answer gives and
      costs.
 9. **Out of sequence and too soon.** The opening sends the player to one place at a time, never two destinations at

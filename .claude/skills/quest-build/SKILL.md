@@ -27,13 +27,10 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 4. `make questform reach`: the gate's form check against `story/data/questform_owed.json` and every compiled quest
    walked to a completed ending. A quest that now fits leaves the owed list with `python3 -m tools.questform owed
    --write`.
-5. Read each form's enemies (a creature, or a person the player fights) before it is built. An enemy is switched on at
-   the stage that needs it, never earlier, and it stands where nothing friendly is within its reach. An enemy that
-   waits at a spot is switched on by the player's arrival in a zone there, as Bethesda's ambush trigger enables its
-   attackers when the player walks in. A person made
-   hostile by the form fights everyone near him. In a place full of friendly people, he starts unhostile and turns on
-   the player by his own line (`speaker_hostile`). An enemy switched on early fights whoever is near: the place's
-   people kill it before the player's step, or its fight drags another quest person off his spot.
+5. Read each form's enemies (a creature, or a person the player fights) before it is built, against quest-write rule
+   11: off until the stage or the arrival that needs it, out of reach of anything friendly, and among friendly people
+   unhostile until his own line turns him (`speaker_hostile`). The read-back's `away`, `switch-cause` and
+   `death-hostile` rules refuse the rest.
 
 ## 2. Seed the plugin
 
@@ -135,13 +132,27 @@ Before the owner sees a quest, an agent walks it in the deployed game by hand, a
 read-back form, one row per stage: the stage with its journal entry and objective text, the player's action, the
 stand-in command that makes the game see that action (then the action itself done by hand), what must be seen on
 screen, and what is read from the state. `setstage` is used only where no stand-in exists; that row says "untested:
-setstage" and names the trigger it skips. The plan also names the proving-ground stations that must be green first
+setstage" and names the trigger it skips. Where the step is itself the test (a person speaking first, a door or
+cage's prompt, a theft, finding a thing by looking, an exchange's order), the walker does it as a player would, by
+hand, with no console line; the row says so. The plan also names the proving-ground stations that must be green first
 (`python3 -m tools.questform proven`). The lead orders the deploy and the walk; the lane never walks. The walker films
 the walk with `python3 -m tools.ingame.walkfilm start <walk id> --quest <quest code>` (a resumed walk with
 `--continue`, its parts joined into one film); the film reaches the progress dashboard's "Quest walks" group and the
 Atlas page of the place the quest starts in as the walk ends. The walk also takes the owed in-game checks of every place on its route
 (each place's `STATE.md` in-game list and open fault rows), recorded against those places' rows, and its queue entry
 lists those places (`walk_queue.py add ... --places`), as agent-walks "A quest's walk" sets out.
+
+A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.ingame.faults add <place> ... --quest
+<code>`. It is closed only when both are true:
+
+1. its cure is seen in the game, from a still of a build that holds the cure (`faults state ... seen`);
+2. its class can no longer reach the next quest: the skill that owns the step where it could first have been
+   prevented states the right way, and a check catches it before the game (a `check_my_quests.sh` row, a form rule)
+   or the block is proven at its proving-ground station. Record both with `python3 -m tools.ingame.faults teach
+   <place> <id> --skill <the skill file> --check <the check>` (or `--block <station>`, or `--no-check "<why none can
+   exist>"`).
+
+`python3 -m tools.ingame.faults untaught` lists every seen quest fault not yet taught, and `faults churn` counts them.
 
 ## 7. The owner's walk check
 
@@ -170,4 +181,5 @@ To update the play machine with newer work, run new game files check first.
 
 ## Finishing a change
 
-A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh`, run in your own worktree, shows every row ok: each quest read back and matching its design, and every check of the set green. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.
+A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh`, run in your own worktree, shows every row ok: each quest read back and matching its design, and every check of the set green. The run gives any new form ids in `newworld/story/quests/formids.json`:
+commit them with the change, since main's test never gives ids. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.

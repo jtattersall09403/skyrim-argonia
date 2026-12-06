@@ -26,7 +26,7 @@ It is a closed list, and the form has no field for anything outside it:
 | What moves a stage | a line the player picks (a topic, or an answer to a question); taking a named thing; using or reading a named thing (a door, a container, a book, a body); a named person or creature dying; another quest reaching a stage |
 | What gates a line or a stage | a quest's stage; a stored number; faction and rank; a thing held, or gold; a skill; a person alive or dead; a person's regard for the player; the player's race or sex; who is speaking; whether they have spoken before |
 | What a line or a stage does | the next stage, its journal entry and its objectives with markers; give or take things and gold; change a stored number, a faction or rank, a regard; switch a named person or thing on or off away from the player (in an interior other than the line's speaker's or the thing's, across the line between inside and outside, or 18,000 units from it outdoors); lock or unlock a door; give the player a container's contents; show a message box; start a quest; (a line only) turn its speaker hostile |
-| A person speaking first | one person per quest, standing a step from where the player arrives, with a marker on them; the line is their own opening, which the player's choices answer |
+| A person speaking first | one person per quest, with a marker on them, who greets the player as he comes near (where he stands is quest-write rule 8); the line is their own opening, which the player's choices answer |
 | Who leads, and core exchange first | whoever the player expects to take the initiative opens the exchange (speaking first, or a greeting at that stage); while a person's core exchange is open (`core: true`) they offer only its topics, in order, and their general topics, place talk and other quests' topics come back when it closes (quest-write rules 8 and 8a) |
 | The world per quest | people placed standing where they are needed, at fixed levels; things on a measured surface or in a container (with a lock, a key and an owner where the play needs them); doors locked or unlocked |
 
@@ -168,11 +168,15 @@ information plan, answers every miss, and plays it again with a fresh player unt
 
 ## How the skills learn
 
-A finding from a paper player, a reader or the owner changes the work at once, but changes a skill only once a fix
-has cleared it: the next players or the owner do not meet the fault again. Then the class of the fault is written into
-the recipe that produced it (a principle file for a design fault, dialogue-write for a wording fault, quest-build for
-a build fault) as a plain instruction of how to do it right, with its one-line reason. A finding not yet cleared
-changes no skill. Every skill stays a clean recipe: the rule is stated, never the story of how it was learnt.
+A finding from a paper player, a reader, a walk or the owner changes the work at once, and changes a skill once a fix
+has cleared it: for a walk's fault, its cure seen in the game. Then the class of the fault is written into the step
+where it could first have been prevented (a principle file for a design fault, quest-write for the record,
+quest-review for what a reader must ask, dialogue-write for a wording fault, place-story for a spot, quest-build for a
+build fault), by rewriting the section it belongs in so the skill still reads as one recipe, with a check that
+catches it before the game or a block proven at its station where one can exist. A walk's fault is closed only then,
+recorded by `python3 -m tools.ingame.faults teach` (quest-build, "The agent's walk"); `faults untaught` lists the
+rest. Every skill stays a clean recipe: the rule is stated once, in the skill that owns the step, never the story of
+how it was learnt.
 
 ## Working as lanes
 

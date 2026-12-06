@@ -16,7 +16,9 @@ Every quest placement at the place gets a first spot without being asked: the `q
 (`python3 -m tools.places draft quests <place_id>`, or `quest-draft <place_id>`) drafts a row in
 `quests.jsonl` from the placement's words on the place's rows and walking mesh. The owner's rows (no `drafted`) are
 never changed. Read its `unresolved` list and look at each spot (`look at <spot id>`); move a first spot by hand onto the thing the
-words name (a guard at the fire, the key holder at the door) and commit it. A quest thing with no spot
+words name (a guard at the fire, the key holder at the door) and commit it. Judge each spot as a player who comes by the way the quest sends
+him: he sees the thing from there at eye height, walks to it and gets its prompt; nothing hides it (reeds, a wall,
+a crowd of pieces) and nothing stands between (`look <place> at <spot> --stand x,y` from the way in). A quest thing with no spot
 after the stage names nothing the place holds: give the place the thing the words name, or fix the words.
 
 In the studio every quest thing and quest person is drawn on the Quests layer whatever the quest state (faint where

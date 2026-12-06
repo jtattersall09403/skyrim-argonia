@@ -118,7 +118,13 @@ Play
    there is one, with its carrier at or before that stage?
 8. Can the player say each prompt with what they know at that stage, and is each a sentence? Does every question a
    speaker asks have reply topics, and every offer the result that delivers it? Does any line refuse while it moves
-   the quest?
+   the quest? Stage by stage, who leads, and do they: does everyone who sent for the player, stops him or has him
+   brought before them have a speaks-first topic or a leading greeting at that stage? Is each core exchange marked
+   `core`, its steps chained so only the step after the line just said is offered, and is a step the player may be
+   unable to say gated on what it needs?
+8b. Is every enemy off until its stage or the player's arrival, every captive `held`, every freed one given `freed`,
+   and every container whose contents are given carrying `giveOwnership`? Can every thing and person a stage needs be
+   found and reached on foot by a player who follows only the journal, the marker and the lines?
 9. Is every hand-in gated on the thing held, however it was got, and does a thing held early still move the quest?
 10. Does each check have its own fallback line naming what would change it, and is no threshold written in a prompt?
 11. Is any task still offered or described after the quest has ended? Does each ending leave its people a greeting

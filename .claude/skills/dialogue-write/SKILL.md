@@ -100,17 +100,17 @@ rule allows; the person shows in their greeting, their own topics and their atti
 **Length by kind.** A reply's length follows its kind (`voices.md`, "Length by kind"), never a race average and
 never squashed: a greeting is a short hello coloured by the person's situation and attitude, and their name and trade wait for `self`; a topic answer commonly 20 to 70 words; directions and rumours longer still.
 A line says one thing clearly in full, readable sentences, with no two facts packed into one clause and no clipped
-fragments. A long reply is several clear sentences, each under 150 characters (B30): the builder cuts a reply into
-responses at sentence ends, packing whole sentences while a response stays within 120 characters, so each shows a
-line or two on screen as Skyrim's do (docs/research/skyrim/dialogue-measures.md). Write the reply as plain
-sentences; never break it into responses by hand. A term an outsider would not know ("the Owing", "root-herald",
+fragments. A long reply is several clear sentences, each under 150 characters (B30). A term an outsider would not know ("the Owing", "root-herald",
 "the city's runners") is explained in a clause the first time a speaker tells it to the player. Say a thing once; no tag by negation after it ("and no other way", B29).
 
 **An answer is shown a response at a time.** The lengths above are an answer's total. The game shows it as
-Skyrim does, one response at a time: write each response as its own row of the lines file (`<topic>\t<text>`,
-rows of one topic in order), cut where a sentence ends so each reads whole. Skyrim's responses run 12 words at the
-median (a player-chosen topic's 19, with three sentences; a greeting's 11) and rarely over 50 (2% reach 60): a
-response is one to three sentences, about 12 to 20 words, and a Morrowind-size answer is two to four of them.
+Skyrim does, one response at a time, a line or two on screen: Skyrim's responses run 12 words at the median (a
+player-chosen topic's 19; a greeting's 11) and rarely over 50 (docs/research/skyrim/dialogue-measures.md). The
+builder makes the responses: it packs whole sentences into a response while it stays within 120 characters, never
+cuts a sentence, and lets one sentence stand alone up to 150. So a quest line is written as plain sentences, never
+broken by hand; a place's talk row (`<topic>\t<text>`, rows of one topic in order) is a response of its own, which
+the builder cuts further at sentence ends and never joins to the next row. A Morrowind-size answer comes out as two
+to four responses.
 
 **A quest greeting that leads.** Where a quest's person takes the initiative, their greeting at that stage is
 their opening: they know who the player is and say what they want, ending where the player's next prompt (already in
