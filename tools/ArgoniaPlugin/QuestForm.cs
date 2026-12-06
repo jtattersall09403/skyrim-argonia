@@ -2002,8 +2002,8 @@ static class QuestForm
         foreach (var cd in A(l, "conditions").Where(cd => S(cd, "is") == "stage_is")) p.Conditions.Add(Condition(c, b, cd));
         p.Conditions.Add(Cond(new IsInCombatConditionData(), CompareOperator.EqualTo, 0));
         p.Conditions.Add(Cond(new IsPlayerMovingIntoNewSpaceConditionData(), CompareOperator.EqualTo, 0));
-        // a held person speaks first only once she has seen the player (GetDetected, as Bethesda's one sighted force-greet)
-        if (held) { var seen = new GetDetectedConditionData(); seen.TargetNpc.Link.SetTo(Player); p.Conditions.Add(Cond(seen, CompareOperator.EqualTo, 1)); }
+        // no sight test: a cage's collision blocks sight through its bars, so a held person speaks first on nearness alone
+        // (the reach above)
         ((PackageDataTopic)p.Data[7]).Topics.Clear();
         ((PackageDataTopic)p.Data[7]).Topics.Add(new TopicReference { Reference = { FormKey = topic.FormKey } });
         var wait = new LocationTarget(); wait.Link.SetTo(r.Placed);

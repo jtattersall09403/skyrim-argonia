@@ -315,6 +315,8 @@ static class QuestFormRead
             {
                 var pk = c.Mod.Packages.FirstOrDefault(x => x.FormKey == p.FormKey) ?? throw No($"alias {a.Name}'s package {p.FormKey} is not ours");
                 if (pk.PackageTemplate.FormKey != QuestForm.ForceGreetTemplate || a.PackageData.Count > 1) throw No($"alias {a.Name}'s package {pk.EditorID} is not the one force-greet");
+                if (pk.Conditions.Any(x => x.Data is IGetDetectedConditionDataGetter or IGetLineOfSightConditionDataGetter))
+                    throw No($"alias {a.Name}'s package {pk.EditorID} waits on sight, which a cage's bars block: a speaks-first opening opens on nearness alone");
             }
             refs.Add(j);
         }

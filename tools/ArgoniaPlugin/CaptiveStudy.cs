@@ -52,6 +52,15 @@ static class CaptiveStudy
                 Console.WriteLine($"{d.EditorID} name null={d.Name == null} str={d.Name?.String ?? "(null)"} type={d.Name?.GetType().Name}");
             return 0;
         }
+        if (a[0] == "ref")
+        {
+            using var rm = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);
+            foreach (var r in rm.EnumerateMajorRecords<IPlacedObjectGetter>().Where(r => a.Skip(2).Contains(r.FormKey.ToString()) || a.Skip(2).Contains(r.Base.FormKey.ToString()) || (a[2] == "locked" && r.Lock != null)))
+                Console.WriteLine($"{r.FormKey} base={r.Base.FormKey} flags={r.MajorRecordFlagsRaw:X} lock={(r.Lock is { } l ? $"{(int)l.Level:X}/{(int)l.Flags:X}/{l.Key.FormKey}/{Convert.ToHexString(l.Unused.ToArray())}/{Convert.ToHexString(l.Unused2.ToArray())}" : "none")} parent={r.EnableParent?.Reference.FormKey}");
+            foreach (var p in rm.Packages.Where(p => a.Skip(2).Contains(p.EditorID)))
+                Console.WriteLine($"{p.EditorID}: {string.Join("; ", p.Conditions.Select(c => c.Data.GetType().Name.Replace("ConditionData", "").Replace("BinaryOverlay", "") + (c is IConditionFloatGetter f ? $" {f.CompareOperator} {f.ComparisonValue}" : "")))}");
+            return 0;
+        }
         if (a[0] == "fgconds")
         {
             using var fm = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);
