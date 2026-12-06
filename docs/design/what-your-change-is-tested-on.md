@@ -41,7 +41,13 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
 - What the studio shows is what the game shows (**parity**); every link in the place's records resolves (**plugin**).
 - The place's law and jail follow its kind (**jail**); nothing is levelled against the player (**levelled**).
 
-## A quest, a quest form or a proving-ground station
+## A quest, a quest form, a line, a proving-ground station or the quest builder
+
+A change to any of these is finished only when you have made the quest files in your own tree and run the quest
+checks on them: `tooling/check_my_quests.sh` (under tooling/job_guard.sh). It prints one row a quest (read back from
+the built files, matching its design) and one for the whole set (seed, talk, quest records, placements, every quest
+starts, core holds, speaks first), the same rows as the table the game files are judged on. Every row must read ok.
+
 
 - Every placement of a quest or station has the words its promise row quotes: a placement whose name is left empty
   makes the promise read "None" and fails (**promises**). `make land` shows this; then
@@ -72,3 +78,4 @@ Each became a sentence above the same day.
 | 15:20 | Helstrom **streets** (5): street points off the walkable network | A walk or street | yes, about 2 minutes |
 | 15:35 | the game files' own form-id commit not pushed | (a tool fault, fixed) | no |
 | 16:17 | proving-ground **promises** (2): a station placement with no name | A quest or station | yes, now in `make land` |
+| 17:xx | quests: 4 of 5 quests read back, from a quest change that passed `make land` | A quest change | yes, `tooling/check_my_quests.sh` |

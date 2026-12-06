@@ -165,3 +165,7 @@ keeps the green build as the checked game files (its files copied with their has
 results, under `~/.argonia/state/seals/<key>/`). `infra/gpu-box/places_deploy.sh` then copies the newest checked game files
 onto the play machine as it is (`--seal=<key>` names another), whatever main has done since, checking only the hashes.
 To update the play machine with newer work, run new game files check first.
+
+## Finishing a change
+
+A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh`, run in your own worktree, shows every row ok: each quest read back and matching its design, and every check of the set green. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.

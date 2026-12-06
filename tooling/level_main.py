@@ -48,6 +48,19 @@ NEVER = (re.compile(r"^newworld/places/[^/]+/edits/"), re.compile(r"^\.claude/se
          re.compile(r"^\.claude/worktrees/"))
 
 
+
+def ready_hold(tree: Path) -> str:
+    """The background run that holds the main tree at a commit while it judges it (tooling/ready_build.sh), or ""."""
+    if tree.resolve() != Path(os.environ.get("ARGONIA_MAIN", "/home/ubuntu/skyrim-argonia")).resolve():
+        return ""
+    f = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / "ready-build.hold"
+    try:
+        pid, head = f.read_text().split()[:2]
+        os.kill(int(pid), 0)
+    except (OSError, ValueError):
+        return ""
+    return f"ready-build (it judges main at {head[:9]})"
+
 def git(tree: Path, *args: str, check: bool = True, binary: bool = False):
     r = subprocess.run(["git", "-C", str(tree), *args], capture_output=True, text=not binary)
     if check and r.returncode:
@@ -336,6 +349,12 @@ def level(tree: Path, mode: str, auto: bool) -> dict:
         return res
     if mode in ("report", "check", "line", "line-nofetch"):
         res["code"] = (1 if res["behind"] or stale else 3 if real else 0) if mode != "check" else (1 if stale else 0)
+        return res
+    holder = ready_hold(tree)
+    if holder and not os.environ.get("READY_HOLD_OK") and (res["behind"] or stale):
+        JOBS.mkdir(parents=True, exist_ok=True)
+        (JOBS / PENDING).write_text(str(tree) + "\n")
+        res.update(code=4, deferred=holder)
         return res
     if auto and (jobs := running_jobs(tree)) and (res["behind"] or stale):
         JOBS.mkdir(parents=True, exist_ok=True)

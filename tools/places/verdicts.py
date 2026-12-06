@@ -14,7 +14,7 @@ from pathlib import Path
 from tools.places.plugin_places import all_places
 
 
-def table(out: Path, commit: str = "", only: list[str] | None = None) -> dict:
+def table(out: Path, commit: str = "", only: list[str] | None = None, quests: bool = True) -> dict:
     b = json.loads((out / "plugin" / "build.json").read_text())
     rows = []
     for pid in [p for p in all_places(b) if not only or p in only]:
@@ -23,7 +23,9 @@ def table(out: Path, commit: str = "", only: list[str] | None = None) -> dict:
         rows.append({"place": pid, "checked_against": (r.get("esp_sha256") or "")[:16],
                      "checks": {k: ("green" if v["ok"] else f"red {v['n']}")
                                 for k, v in sorted((r.get("results") or {}).items())}})
-    return {"commit": commit, "game_files": (b.get("esp_sha256") or "")[:16], "places": rows}
+    from tools.questform.quest_table import rows as quest_rows
+    return {"commit": commit, "game_files": (b.get("esp_sha256") or "")[:16], "places": rows,
+            "quests": quest_rows(Path(".")) if quests else []}
 
 
 def lines(t: dict, real: str | None = None) -> tuple[bool, list[str]]:
@@ -40,6 +42,10 @@ def lines(t: dict, real: str | None = None) -> tuple[bool, list[str]]:
         why = "green" if good else ("; ".join(red) if same and r["checks"] else
                                     f"checked against other game files ({r['checked_against'] or 'never'})")
         out.append(f"  {'ok ' if good else 'NO '} {r['place']:<22} {len(r['checks'])} checks  {why}")
+    for r in t.get("quests", []):
+        bad = [f"{k} {v}" for k, v in r["checks"].items() if v != "green"]
+        ok &= not bad
+        out.append(f"  {'NO ' if bad else 'ok '} quest {r['quest']:<16} {len(r['checks'])} checks  {'; '.join(bad) or 'green'}")
     return ok, out
 
 
@@ -49,8 +55,11 @@ def main(argv=None) -> int:
     ap.add_argument("--commit", default="")
     ap.add_argument("--json")
     ap.add_argument("--places", nargs="*")
+    ap.add_argument("--quests-only", action="store_true", help="only the quests' rows")
     a = ap.parse_args(argv)
-    t = table(Path(a.out), a.commit, a.places)
+    t = table(Path(a.out), a.commit, a.places, quests=not a.places)
+    if a.quests_only:
+        t["places"] = []
     if a.json:
         Path(a.json).write_text(json.dumps(t, indent=1) + "\n")
     ok, ls = lines(t)

@@ -36,6 +36,15 @@ def run(tmp_path, ok, helstrom="green", extra=""):
     (repo / "tools/__init__.py").write_text(""); (repo / "tools/places/__init__.py").write_text("")
     for f in ("verdicts.py", "plugin_places.py"):
         (repo / "tools/places" / f).write_text((SH.parents[1] / "tools/places" / f).read_text())
+    (repo / "tools/questform").mkdir(parents=True); (repo / "tools/questform/__init__.py").write_text("")
+    (repo / "tools/questform/quest_table.py").write_text((SH.parents[1] / "tools/questform/quest_table.py").read_text())
+    (repo / "out/questform-nw").mkdir(parents=True)
+    for q in ("quest.main.mn01", "quest.main.mn05"):
+        (repo / f"out/questform-nw/{q}.json").write_text("{}")
+    (repo / "out/questform-nw-verdicts.jsonl").write_text(
+        '{"quest": "", "check": "seed", "ok": true}\n{"quest": "", "check": "talk", "ok": true}\n'
+        '{"quest": "quest.main.mn01", "check": "read back", "ok": true}\n'
+        '{"quest": "quest.main.mn05", "check": "read back", "ok": false}\n')
     env = ENV(tmp_path, state, repo)
     subprocess.run("git init -q -b main && git add -A && git -c user.email=a@b -c user.name=a commit -qm one && "
                    "git init -q --bare ../origin.git && git remote add origin ../origin.git && git push -q origin main "
@@ -120,7 +129,8 @@ def test_a_red_run_still_shows_its_table(tmp_path):
 
 def test_a_tree_that_moves_under_the_run_is_not_judged(tmp_path):
     """The run said it judged one commit while the tree it read held later files (pg42's rows)."""
-    move = 'git -c user.email=a@b -c user.name=a commit -q --allow-empty -m "a later change" >/dev/null; '
+    move = ('echo x > newworld/places/helstrom/later.jsonl; git add newworld; '
+            'git -c user.email=a@b -c user.name=a commit -q -m "a later change" >/dev/null; ')
     r, state = run(tmp_path, True, extra=move)
     assert r.returncode == 1 and "moved under the run" in r.stdout and not (state / "ready.json").exists()
 
@@ -130,3 +140,36 @@ def test_the_agents_command_parses_and_prints_its_use():
     assert subprocess.run(["bash", "-n", str(s)]).returncode == 0
     r = subprocess.run(["bash", str(s)], capture_output=True, text=True)
     assert r.returncode == 2 and "check_my_place.sh <place>" in r.stdout
+
+
+def test_a_red_run_shows_its_quests_rows(tmp_path):
+    """4 of 5 quests read back: the table shows which, not only "plugin.sh quests (above)"."""
+    r, state = run(tmp_path, False)
+    t = json.loads((state / "ready-build-last-table.json").read_text())
+    q = {x["quest"]: x["checks"] for x in t["quests"]}
+    assert q["quest.main.mn05"]["read back"] == "red" and q["quest.main.mn01"]["read back"] == "green"
+    assert q["all quests"]["quest records"] == "not reached"
+    assert "quest quest.main.mn05" in r.stdout
+
+
+def test_a_ledger_commit_under_the_run_does_not_throw_it_away(tmp_path):
+    move = 'echo x > notes.txt; git add notes.txt; git -c user.email=a@b -c user.name=a commit -qm ledger >/dev/null; '
+    r, state = run(tmp_path, True, extra=move)
+    assert "moved under the run" not in r.stdout and (state / "ready.json").exists()
+
+
+def test_the_leveller_waits_while_a_run_holds_the_main_tree(tmp_path, monkeypatch):
+    import os
+    import sys
+    sys.path.insert(0, str(SH.parent))
+    import level_main
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path)); monkeypatch.setenv("ARGONIA_MAIN", str(tmp_path))
+    (tmp_path / "ready-build.hold").write_text(f"{os.getpid()} abcdef1234")
+    assert "ready-build" in level_main.ready_hold(tmp_path)
+    (tmp_path / "ready-build.hold").write_text("999999999 abcdef1234")
+    assert level_main.ready_hold(tmp_path) == ""
+
+
+def test_lane_commit_refuses_game_file_inputs_while_a_run_holds_the_tree():
+    s = (SH.parent / "lane_commit.sh").read_text()
+    assert "ready-build.hold" in s and "refused: the background run is judging the main tree" in s

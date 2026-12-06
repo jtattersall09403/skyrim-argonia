@@ -173,6 +173,9 @@ case "${1:-}" in
     lo+=("$scenes")
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
     rm -rf out/questform-nw out/questform-nw-read
+    # each check's verdict as it is reached, for the table the game files are judged on (tools/questform/quest_table.py)
+    qv=out/questform-nw-verdicts.jsonl; : > "$qv"
+    mark() { printf '{"quest": "%s", "check": "%s", "ok": %s}\n' "$1" "$2" "$3" >> "$qv"; }
     if [ $# -gt 1 ]; then "$py" -m tools.questform compile "${@:2}" --out out/questform-nw || { echo "quests: a named quest does not fit (above)"; exit 1; }
     else "$py" -m tools.questform compile --world --out out/questform-nw | grep -v "^  " || true; fi
     ls out/questform-nw/*.json >/dev/null 2>&1 || { echo "quests: no quest fits the form"; exit 1; }
@@ -180,24 +183,33 @@ case "${1:-}" in
     # every quest's refusal named in one pass before anything is written, then the seed in the same load (SEED_DRY:
     # SeedForms.cs)
     SEED_DRY=1 QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | grep -E "^questform|^wrote|^mortality|^empty script"
-    [ "${PIPESTATUS[0]}" = 0 ] || { echo "quests: the seed failed or refused forms (above): fix each in its record"; exit 1; }
+    [ "${PIPESTATUS[0]}" = 0 ] || { mark "" seed false; echo "quests: the seed failed or refused forms (above): fix each in its record"; exit 1; }
+    mark "" seed true
     tool seq out/ArgoniaQuests.esp out/SEQ/ArgoniaQuests.seq
     tool talkreach out/ArgoniaQuests.esp --seq out/SEQ/ArgoniaQuests.seq | grep -E "^(FAIL|talkreach)"
-    [ "${PIPESTATUS[0]}" = 0 ] || { echo "quests: talk the engine would not offer (above)"; exit 1; }
+    [ "${PIPESTATUS[0]}" = 0 ] || { mark "" talk false; echo "quests: talk the engine would not offer (above)"; exit 1; }
+    mark "" talk true
     tool questform-read out/ArgoniaQuests.esp out/questform-nw-read "${lo[@]}" | tail -1
-    for f in out/questform-nw/*.json; do "$py" -m tools.questform diff "$f" "out/questform-nw-read/$(basename "$f")" || diffs=1; done
+    for f in out/questform-nw/*.json; do
+      q=$(basename -s .json "$f"); r="out/questform-nw-read/$q.json"
+      if [ -f "$r" ]; then mark "$q" "read back" true; else mark "$q" "read back" false; fi
+      if "$py" -m tools.questform diff "$f" "$r"; then mark "$q" "matches its design" true; else mark "$q" "matches its design" false; diffs=1; fi
+    done
     [ -z "${diffs:-}" ] || { echo "quests: the designed and built forms differ (above)"; exit 1; }
     "$py" -m tools.questform check out/questform-nw-read/*.json | grep -v ": passes$" || true
     ok=0
-    tool questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)" || ok=1
-    tool placecheck out/ArgoniaQuests.esp "${lo[@]}" | grep -E "^ *(FAIL|placecheck)" || ok=1
+    o=$ok; tool questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)" || ok=1
+    [ "$ok" = "$o" ] && mark "" "quest records" true || mark "" "quest records" false
+    o=$ok; tool placecheck out/ArgoniaQuests.esp "${lo[@]}" | grep -E "^ *(FAIL|placecheck)" || ok=1
+    [ "$ok" = "$o" ] && mark "" placements true || mark "" placements false
     # will each quest start: every alias that is not Optional fills from what the plugin loads with (QuestStarts.cs)
-    tool queststarts out/ArgoniaQuests.esp "${lo[@]}" || ok=1
+    o=$ok; tool queststarts out/ArgoniaQuests.esp "${lo[@]}" || ok=1
+    [ "$ok" = "$o" ] && mark "" "every quest starts" true || mark "" "every quest starts" false
     "$py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)"
     tool coreholds --check out/ArgoniaQuests.esp "${lo[-3]}" out/questform-nw "$scenes" out/ArgoniaQuests.esp | grep -E "^core holds check"
-    [ "${PIPESTATUS[0]}" = 0 ] || ok=1
+    [ "${PIPESTATUS[0]}" = 0 ] && mark "" "core holds" true || { mark "" "core holds" false; ok=1; }
     tool speaksfirst out/ArgoniaQuests.esp | grep -E "^(FAIL|speaks-first)"
-    [ "${PIPESTATUS[0]}" = 0 ] || ok=1
+    [ "${PIPESTATUS[0]}" = 0 ] && mark "" "speaks first" true || { mark "" "speaks first" false; ok=1; }
     [ "$ok" = 0 ] || { echo "quests: questcheck, placecheck, core holds or speaks-first failed (above)" >&2; exit 1; }
     # a clean seed and read-back: each quest built marks its step on the work dashboard
     "$py" tooling/work_status.py quests built $(basename -s .json -a out/questform-nw/*.json) \

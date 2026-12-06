@@ -369,3 +369,7 @@ Run until all pass, before anyone else reads the quest:
    again: the lines replace the gists. A writer's fact request comes back here: add the fact to the record and rebuild the briefs.
 4. **A fact lives in one row; a cut is a search.** To change or cut a thing, `grep -rn` its id, name and words over
    `story/data/` and change every hit in the same commit.
+
+## Finishing a change
+
+A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh`, run in your own worktree, shows every row ok: each quest read back and matching its design, and every check of the set green. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.

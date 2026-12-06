@@ -62,7 +62,7 @@ while :; do
   git fetch -q origin 2>/dev/null || true
   if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2>/dev/null)" ]; then
     echo "ready-build: the main tree is not level with origin ($(git rev-parse --short HEAD) against $(git rev-parse --short origin/main 2>/dev/null)): levelling it first"
-    "${READY_LEVEL:-$here/level_main.sh}" >/dev/null 2>&1 || true
+    READY_HOLD_OK=1 "${READY_LEVEL:-$here/level_main.sh}" >/dev/null 2>&1 || true
   fi
   if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2>/dev/null)" ]; then
     note "unlevel:$(git rev-parse --short HEAD)" "ready-build refused: the main tree ($(git rev-parse --short HEAD)) could not be levelled with origin ($(git rev-parse --short origin/main)); nothing was judged. Level it with tooling/level_main.sh."
@@ -74,6 +74,10 @@ while :; do
     exec env READY_REEXEC=1 bash "$repo/tooling/ready_build.sh"
   fi
   head=$(git rev-parse HEAD)
+  # the run holds the main tree at $head: tooling/level_main.py waits for it, and tooling/lane_commit.sh refuses to
+  # commit files the game files read while it holds
+  hold=$state/ready-build.hold; mkdir -p "$state"; echo "$$ $head" > "$hold"; trap 'rm -f "$hold"' EXIT
+  export READY_HOLDER=1
   last=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
   if [ "$head" = "$last" ]; then echo "ready-build: main at ${head:0:9} is already ready"
   else
@@ -83,7 +87,11 @@ while :; do
     echo "ready-build: making main at ${head:0:9} ready (only what changed since ${last:0:9})"
     bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=$?
     # the run judged exactly $head: the tree may move only by the game files' own form-ids commit
-    moved=$(git log --format='%h %s' "$head..HEAD" 2>/dev/null | grep -v 'places preflight: the form ids its build gave' || true)
+    # a commit that touches none of the files the game files read (a ledger, a document) changes nothing judged
+    moved=$(for c in $(git rev-list "$head..HEAD" 2>/dev/null); do
+      git log -1 --format='%s' "$c" | grep -q 'places preflight: the form ids its build gave' && continue
+      [ -n "$(git diff-tree --no-commit-id --name-only -r "$c" -- newworld story tools plugin papyrus infra mods)" ] \
+        && git log -1 --format='%h %s' "$c"; done)
     if [ "$(git merge-base --is-ancestor "$head" HEAD 2>/dev/null; echo $?)" != 0 ] || [ -n "$moved" ]; then
       note "moved:$head" "main at ${head:0:9} was not judged: the tree moved under the run (to $(git rev-parse --short HEAD)): ${moved:-history rewritten}; log $log"
       echo "ready-build: FAILED: the tree moved under the run from ${head:0:9} to $(git rev-parse --short HEAD); nothing is ready"

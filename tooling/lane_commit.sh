@@ -79,6 +79,14 @@ level_after() {
   local lm; lm="$(git rev-parse --show-toplevel)/tooling/level_main.sh"
   if [ -x "$lm" ]; then "$lm" --auto --quiet || true; fi
 }
+# While the background run judges the main tree (tooling/ready_build.sh), files the game files read are not committed
+# here: they would change what it judges under it. Commit them from a worktree; a ledger or a document goes ahead.
+hold=${ARGONIA_STATE:-$HOME/.argonia/state}/ready-build.hold
+if [ -z "${READY_HOLDER:-}" ] && [ -f "$hold" ] && kill -0 "$(cut -d' ' -f1 "$hold")" 2>/dev/null \
+   && [ "$(git rev-parse --show-toplevel)" = "${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}" ] \
+   && [ -n "$(git diff --cached --name-only -- "${paths[@]}" | grep -E '^(newworld|story|tools|plugin|papyrus|infra|mods)/')" ]; then
+  die "refused: the background run is judging the main tree; commit these from a worktree (tooling/worktree.sh) and land them"
+fi
 # The landing gate on the staged paths (tooling/land_gate.py); LANE_GATE overrides it.
 staged=$(git diff --cached --name-only -- "${paths[@]}" | tr '\n' ' ')
 ${LANE_GATE:-make -s land GATE_PATHS="$staged"} || die "refused: the gate is red (staged, not committed)"
