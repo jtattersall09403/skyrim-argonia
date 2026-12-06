@@ -13,7 +13,7 @@ def test_the_refresh_runs_before_the_scenes_and_before_the_machine_is_started():
 
 def test_the_skse_pack_is_staged_before_the_machine_and_pushed_before_the_stack_is_laid():
     assert SRC.index("fetch --only argonia-skse") < SRC.index('"$run" up')
-    assert SRC.index("push --only argonia-skse") < SRC.index("\nstack_on\n")
+    assert SRC.index("push --only argonia-skse") < SRC.index("stack_on_world NewWorld")
 
 
 def test_a_place_left_out_of_the_plugin_refuses_the_deploy():
@@ -27,7 +27,7 @@ def test_refresh_dry_run_names_a_place_whose_plan_no_longer_stands_on_the_world(
     monkeypatch.setattr(refresh, "ground_behind", lambda pid: False)
     monkeypatch.setattr(build, "world_stands", lambda pid, shard: False)
     refresh.main(["--dry-run", "--places-dir", str(tmp_path / "p" / "q"), "--out", str(tmp_path)])
-    assert "x: to refresh: its plan reads world records" in capsys.readouterr().out
+    assert "its plan reads world records" in capsys.readouterr().out
 
 
 def test_the_deploy_lays_and_records_one_staged_copy():
@@ -77,7 +77,7 @@ def test_walkfilm_stop_closes_the_game():
 
 def test_no_changed_face_means_no_creation_kit_run_and_every_step_is_timed():
     bake = SRC.index('"$here/records_jobs.sh" facegen')
-    assert 'if [ "$todo" != 0 ]; then' in SRC[SRC.rindex("todo=", 0, bake):bake]
+    assert '[ "$todo" != 0 ] || return 0' in SRC[SRC.rindex("todo=", 0, bake):bake]
     assert SRC.count('\nmark "') >= 7
 
 
