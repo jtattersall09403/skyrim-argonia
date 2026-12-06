@@ -45,6 +45,13 @@ static class CaptiveStudy
         }
         // captivestudy flags <Skyrim.esm>: the stay packages carrying Ignore Combat, with the NPCs that run them; and the
         // Hello lines spoken by captives and prisoners (subtype, conditions) - how Bethesda's prisoner keeps still and calls
+        if (a[0] == "name")
+        {
+            using var nm = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);
+            foreach (var d in nm.Doors.Where(d => a[2..].Contains(d.FormKey.ToString())))
+                Console.WriteLine($"{d.EditorID} name null={d.Name == null} str={d.Name?.String ?? "(null)"} type={d.Name?.GetType().Name}");
+            return 0;
+        }
         if (a[0] == "flags")
         {
             using var sm = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);

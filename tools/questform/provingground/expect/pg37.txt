@@ -6,13 +6,14 @@ step 2 kill the mudcrab; the captive is still inside the cage
 when stage ARG_PG_PG37 >= 20
 expect objective ARG_PG_PG37 20 shown
 # step 3, by eye: wait three hours by the cage: she is still on her spot
-step 4 walk up to the bars and press E on her: her talk opens; ask her
+# step 4, by eye: walk up to the bars standing, not sneaking: she calls to you first, unasked
+step 5 walk up to the bars and press E on her: her talk opens; ask her
 when stage ARG_PG_PG37 >= 30
 expect items player 00000A:Skyrim.esm >= 3
-step 5 pick the cage's lock and open it
+step 6 pick the cage's lock and open it
 when stage ARG_PG_PG37 >= 40
 expect objective ARG_PG_PG37 40 shown
-step 6 tell Keeper 40 in the hall
+step 7 tell Keeper 40 in the hall
 when stage ARG_PG_PG37 >= 50
 expect enabled alias:ARG_PG_PG37:person.pg37.captive no
 expect quest ARG_PG_PG37 completed

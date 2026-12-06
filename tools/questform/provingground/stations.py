@@ -1566,6 +1566,9 @@ def _pg37(st):
     f.objective(40, "Tell Keeper 40 in the hall the cage is open.", [40], [50], [k])
     f.begin(k)
     f.trigger("death", cr, 10, 20)
+    # a held person who leads calls as the player comes near: a greeting (a Hello, said at the game's greeting range when
+    # she sees the player, so never to one who sneaks by unseen), as Bethesda's held people greet
+    f.line(f"{f.sid}.calls", c, None, "You there, by the bars. Come closer. Station 40: the captive calls.", 20, 20, kind="greeting")
     f.line(f"{f.sid}.bars", c, "Are you hurt?", "No. I stayed where I stood. Station 40: the captive held her spot.",
            20, 20, [{"do": "set_stage", "stage": 30}])
     f.trigger("open", d, 30, 40)
@@ -1575,6 +1578,7 @@ def _pg37(st):
     f.step("kill the mudcrab; the captive is still inside the cage", [f"stage {f.edid} >= 20"],
            [f"objective {f.edid} 20 shown"])
     f.step("wait three hours by the cage: she is still on her spot", [], [])     # by eye: her spot after the wait
+    f.step("walk up to the bars standing, not sneaking: she calls to you first, unasked", [], [])   # by ear: her Hello
     f.step("walk up to the bars and press E on her: her talk opens; ask her", [f"stage {f.edid} >= 30"],
            [f"items player {item} >= 3"])
     f.step("pick the cage's lock and open it", [f"stage {f.edid} >= 40"], [f"objective {f.edid} 40 shown"])

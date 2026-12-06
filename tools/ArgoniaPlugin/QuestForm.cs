@@ -946,8 +946,9 @@ static class QuestForm
             if (r.Kind == "door" && !c.Mods.Any(m => m.Doors.Any(d => d.FormKey == r.Base))) throw c.No("placement", $"{r.Id}: base {bid} is not a door");
             // a door the player opens needs a name: an unnamed base (MetalCageDoor01NoName, a ruin prop on the same mesh as
             // MetalCageDoor01) shows no prompt and cannot be opened
-            if (r.Kind == "door" && c.Mods.SelectMany(m => m.Doors).LastOrDefault(d => d.FormKey == r.Base) is { } dn && string.IsNullOrEmpty(dn.Name?.String))
-                throw c.No("placement", $"{r.Id}: door base {bid} ({dn.EditorID}) has no name, so the game shows no prompt on it");
+            // (named in any plugin that holds it: a localized master's name reads only as present, its text never read)
+            if (r.Kind == "door" && c.Mods.SelectMany(m => m.Doors).Where(d => d.FormKey == r.Base).ToList() is { Count: > 0 } dns && dns.All(d => d.Name == null))
+                throw c.No("placement", $"{r.Id}: door base {bid} ({dns[0].EditorID}) has no name, so the game shows no prompt on it");
             if (S(anchor, "rule") == "surface") at = Seat(c, b, r, cell, world, interior, at, r.Base);
             var o = new PlacedObject(key, SkyrimRelease.SkyrimSE) { EditorID = edid, MajorRecordFlagsRaw = flags, Placement = new Placement { Position = at, Rotation = new P3Float(0, 0, Heading(r)) } };
             o.Base.SetTo(r.Base); placed = o;

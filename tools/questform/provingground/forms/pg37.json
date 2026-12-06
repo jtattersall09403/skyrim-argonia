@@ -270,6 +270,19 @@
    "answers": []
   },
   {
+   "id": "pg37.calls",
+   "speaker": "person.pg37.captive",
+   "kind": "greeting",
+   "prompt": null,
+   "text": "You there, by the bars. Come closer. Station 40: the captive calls.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  },
+  {
    "id": "pg37.bars",
    "speaker": "person.pg37.captive",
    "kind": "topic",
