@@ -333,14 +333,16 @@ def load_pile(repo: Path = ROOT) -> dict:
 
 ASKS = "docs/asks.jsonl"
 ASK_STEPS = {"landed": ("landed on main", None),
-             "deployed": ("in the game (deployed to the play machine)", "deploy"),
-             "seen": ("seen in the game by an agent's hand walk", "hand_walk")}
+             "deployed": ("in the game (deployed to the play machine)", "with_deploy"),
+             "seen": ("seen in the game by an agent's hand walk", "per_check")}
 
 
 def ask_items(repo: Path) -> list[dict]:
     """The owner's asks (docs/asks.jsonl, one row per ask, added by tooling/work_status.py add) as pile items, one per
-    step. A step's time is the median of the measured kind it is like: a deploy, an agent's hand walk. Landing has no
-    measured kind, so it carries no time until one is measured. Each item enters the pile at its ask's time."""
+    step. One deploy lays every landed ask at once and is already the tail's deploy step, so `deployed` carries no time
+    of its own; `seen` is one still-checked cure of a walk, timed by the measured seconds per still (per_check);
+    landing has no measured kind and carries no time until one is measured. Each item enters the pile at its ask's
+    time."""
     f = repo / ASKS
     out = []
     for line in (f.read_text().splitlines() if f.exists() else []):
@@ -660,7 +662,14 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles
             continue
         c = cat(i["category"])
         c["open"] += 1
-        h, how = like_hours(samples, i)
+        if i.get("like") == "with_deploy":     # laid by the one deploy of the tail steps, which is counted there
+            item_h[i["id"]] = [0.0, "no time of its own: the one deploy of the final steps lays every landed ask"]
+            continue
+        if i.get("like") == "per_check":
+            h, how = ((per_still / 3600, f"one still-checked cure: median {per_still:.0f} s per still of {len(ses)} "
+                       "measured walk sessions") if ses else (None, "not yet estimated: no walk measured"))
+        else:
+            h, how = like_hours(samples, i)
         if h is None:
             c["unestimated"] += 1
             unest.append(i["id"])

@@ -33,5 +33,5 @@ def test_an_ask_enters_the_pile_with_its_steps_and_is_counted(tmp_path):
         pass
     its = {i["id"]: i for i in W.P.ask_items(tmp_path)}
     assert list(its) == ["ask:homes:landed", "ask:homes:deployed", "ask:homes:seen", "ask:tidy:landed"]
-    assert [its[k]["like"] for k in list(its)[:3]] == [None, "deploy", "hand_walk"]   # landing has no measured kind
+    assert [its[k]["like"] for k in list(its)[:3]] == [None, "with_deploy", "per_check"]   # landing has no measured kind
     assert all(i["category"] == "ask" for i in its.values()) and its["ask:homes:landed"]["added"] > 0
