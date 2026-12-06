@@ -7,8 +7,11 @@
   F007 (mossy posts), F019 (not judged). Location read Helstrom 1 / Murkwood 1 at three spots.
 - Part two (paused): film walkfilm/helstrom-3b. Save header: exterior 'Argonia', Xanmeer 'Helstrom Xanmeer';
   Whiterun control owed. Xanmeer doors read right. Offering stand reads right. F059 opened and cured (below).
-- Owed in game: Whiterun save control and Dragonsreach's music type; F050 (coc out of the Xanmeer first: a pos=
-  move inside a room stays in the room); flagged doors; F014, F007, F019; the Runners' Room seen once deployed.
+- Walk helstrom-4 (2026-12-06, deploy with 1.02 houses, council move, Runners' Room, F059 cure): tower door
+  headroom good; council front and back doors open from their landings; Runners' Room door named, Adept, both
+  sides; F059 seen; F014 F007 F019 not faults; F050 not seen from 40 m (a near world cypress). Session wedged
+  after the door tool pressed E on a locked door (lockpicking; HUD and activation gone after ESC): XSGMEE
+  (Boatmen's Lodge), 8G52S8, 11GR3E inside, Whiterun save control, Dragonsreach music still owed.
 ## Done this lane
 - F059: the place writer dropped copied rooms' portal links (XPOD, XMBO, linked rooms): Write.cs RoomsAndPortals;
   tools/places/portals.py in the place check (deployed plugin: 6 bad, Helstrom 3, Dushnikh Yal cellar 3; now 0).
