@@ -109,6 +109,14 @@ def _role_words(p: dict) -> str:
     return f"{p.get('role') or ''} {p.get('trade') or ''} {p.get('household_role') or ''}".lower()
 
 
+
+def the(name: str) -> str:
+    """A building's name as said in a route: "the Feather Exchange" for a name of its own article ("The Feather
+    Exchange") or none, and a person's house ("Nolu-Jeel's House") with no article."""
+    bare = name[4:] if name.startswith("The ") else name
+    first = bare.split(" ", 1)[0]
+    return bare if first.endswith("'s") and first[:1].isupper() else f"the {bare}"
+
 class Place:
     """One drafted place's talk inputs, read from the committed place files and the new world's database."""
 
@@ -200,7 +208,7 @@ class Place:
             d = json.loads(sp.read_text())
             door = refs.get(d.get("door_from") or "")
             if door and d.get("name"):
-                own.append({"ref": door["id"], "kind": "door", "phrase": f"the {d['name']}", "weight": 9,
+                own.append({"ref": door["id"], "kind": "door", "phrase": the(d["name"]), "weight": 9,
                             "x": door["pos"][0], "y": door["pos"][1]})
         pj = PLACES / self.pid / "place.json"
         found = (json.loads(pj.read_text()).get("stations") or {}).get("found", {}) if pj.exists() else {}
@@ -316,7 +324,7 @@ class Place:
             if not oxy:
                 continue
             past = self.passed((sx, sy), oxy)
-            end = (f"in the {self.space_name(self.indoors(o['id']))}" if not self.outdoors(o["id"])
+            end = (f"in {the(self.space_name(self.indoors(o['id'])))}" if not self.outdoors(o["id"])
                    else self.by_what(oxy)[2:] or "there")
             L.append(f"- to {o['name']} ({o.get('trade')}): from {start['name']}, go "
                      f"{tr.compass(oxy[0] - sx, oxy[1] - sy, 8)}" + (f" past {', '.join(past)}" if past else "")

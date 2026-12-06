@@ -54,3 +54,11 @@ def test_a_person_who_works_indoors_is_found_at_the_buildings_door():
     door_id = json.loads((talk_place.PLACES / "outpost-m13-m65" / "spaces" / room / "space.json").read_text())["door_from"]
     door = next(r for r in pl.refs if r["id"] == door_id)
     assert not pl.outdoors(okeeh) and pl.spot(okeeh) == (door["pos"][0], door["pos"][1])
+
+
+def test_a_building_named_with_its_own_article_is_never_the_the():
+    """Helstrom's briefs read "the The Feather Exchange": a door's name that begins "The " keeps its own article."""
+    pl = talk_place.Place("helstrom")
+    phrases = [o["phrase"] for o in pl.landmarks if o["kind"] == "door"]
+    assert "the Feather Exchange" in phrases and not any(p.startswith(("the The ", "The ")) for p in phrases)
+    assert talk_place.the("Nolu-Jeel's House") == "Nolu-Jeel's House" and talk_place.the("other hut") == "the other hut"
