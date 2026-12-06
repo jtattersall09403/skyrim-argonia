@@ -195,20 +195,25 @@ def test_a_cleared_world_creature_is_marked_so_the_walking_mesh_does_not_look_fo
     assert [r.get("actor", False) for r in out] == [False, True]
 
 
-def test_a_paths_walked_corridor_grows_no_grass_though_a_crowded_quadrant_drops_textures():
-    # the half width plus a grass blade's reach is the path's whole: no grassy weight on any vertex of it
-    from tools.newworld.world.roadpatch import GRASS_REACH_M
-    from tools.places.draft.roadway import path_dist
-    out = plan("dirt", facts(("meadow", "forest_floor", "moss", "rock", "sand", "silt")))
+def test_the_zero_set_carries_no_grassy_weight_at_all_and_its_twins_keep_the_look():
+    # every vertex of a triangle the walk's corridor touches: each grassy texture exactly 0, its weight on its
+    # grassless twin where the quadrant keeps one, else on the grassless textures kept there; a grassless base
+    from tools.places.draft import walkclear as wc
+    twins = [{"edid": f"ANW_Ground_{n}~nograss", "fk": f"{W}{950 + i:06X}", "grass": 0} for i, n in enumerate(sorted(GRASSY))]
+    f = facts(("meadow", "forest_floor", "moss", "rock", "sand", "silt"))
+    f["ltex"] = LTEX + twins
+    zero = wc.zero_vertices([{"points": LINE, "half": 80.0}])
+    out = build.plan_paths([{"id": "p.1", "kind": "path", "style": "dirt", "points": LINE, "width": 160}], f, None, None, zero)
     grassy = {KEY[n] for n in GRASSY}
-    c = 160 / 2 + GRASS_REACH_M * 70
-    seen = 0
+    seen, twin_held = 0, 0.0
     for (cx, cy), quads in out.items():
         for q in quads:
-            y0, x0 = ((0, 0), (0, 16), (16, 0), (16, 16))[q["quadrant"]]
-            X, Y = np.meshgrid(cx * 4096 + (x0 + np.arange(17)) * 128, cy * 4096 + (y0 + np.arange(17)) * 128)
-            near = path_dist(np.c_[X.ravel(), Y.ravel()], {"points": LINE}) <= c
-            g = sum((v for k, v in composite(q).items() if k in grassy), np.zeros(289))
-            seen += int(near.sum())
-            assert g[near].max(initial=0) <= 0.05
-    assert seen
+            gq = (2 * cx + q["quadrant"] % 2, 2 * cy + q["quadrant"] // 2)
+            z = np.array([(gq[0] * 16 + i % 17, gq[1] * 16 + i // 17) in zero for i in range(289)])
+            w = composite(q)
+            g = sum((v for k, v in w.items() if k in grassy), np.zeros(289))
+            seen += int(z.sum())
+            assert g[z].max(initial=0) == 0
+            assert not z.any() or q["base"] not in grassy
+            twin_held += sum(float(v[z].sum()) for k, v in w.items() if k.endswith(tuple(t["fk"][-6:] for t in twins)))
+    assert seen and twin_held > 0

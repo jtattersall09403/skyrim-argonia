@@ -75,7 +75,7 @@ def _road_faults(base, layers, grassy, road, r) -> list[str]:
         s = sum(a.get(p, 0.0) for _, a in layers)
         rw = sum(a.get(p, 0.0) for e, a in layers if e in road) + (max(0.0, 1 - s) if base in road else 0.0)
         gw = sum(a.get(p, 0.0) for e, a in layers if e in grassy)
-        if rw >= r["road_vertex_opacity"] and gw > r["grass_on_road_max"] + 1e-6:
+        if rw >= r["road_vertex_opacity"] and gw > r["grass_on_road_max"]:
             over += 1
     if over:
         out.append(f"{over} road vertices under grassy weight over {r['grass_on_road_max']}")

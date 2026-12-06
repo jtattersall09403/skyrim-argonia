@@ -665,7 +665,8 @@ def path_road_set(x: float, y: float) -> tuple[str, str, str]:
 
 
 def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
-               paint_rows: list[dict] | None = None) -> dict[tuple[int, int], list[dict]]:
+               paint_rows: list[dict] | None = None,
+               zero: set | None = None) -> dict[tuple[int, int], list[dict]]:
     """Paths -> the land textures of every quadrant they reach, painted by the world's road rule
     (tools/newworld/world/roadpaint.py, which the studio's path_paint.js follows): from the path's edge (its half width)
     its straight ramp (full on the path, 0 by 8.55 m out for a road or a street, 6.8 m for a path, a dirt track or a
@@ -683,13 +684,21 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
     path's edge): the cells whose navmesh a path changes. Paint reaches further and changes no navmesh.
     `paint_rows` (the place's paint.jsonl, tools/places/paint.py) are laid over the world and the paths in the cells they
     reach: each texture's painted weight added, everything under it times (1 - the paint's total); the painted textures
-    are kept like a path's, and a painted texture a quadrant still cannot keep is a problem."""
+    are kept like a path's, and a painted texture a quadrant still cannot keep is a problem.
+    `zero` (walkclear.zero_vertices: every land vertex of a triangle a walk's corridor or a trodden area touches, as
+    global vertex indices) carries no grass-bearing texture at all: the engine grows a grassy texture's grass at full
+    density at any opacity above 0. Every quadrant holding one is repainted; there each grassy texture's weight goes
+    to its grassless twin (the world's ANW_Ground_<id>~nograss, the same look with no grass), and what a quadrant
+    cannot keep of a twin to the grassless textures it keeps; such a quadrant's base is grassless."""
     from tools.newworld.world import roadpaint as rp, texture as tx
     from tools.newworld.world import groundtex as gtx
     from tools.newworld.world.roadpatch import GRASS_REACH_M
     ltex = {t["edid"]: t["fk"] for t in facts["ltex"]}
     edid_of = {t["fk"]: t["edid"] for t in facts["ltex"] if t.get("edid")}
     world_keys = set(ltex.values())
+    from tools.newworld.world.roadpatch import TWIN
+    twin_of = {fk: ltex[e.split("~")[0] + TWIN] for fk, e in edid_of.items() if e.split("~")[0] + TWIN in ltex}
+    zero = zero or set()
     if all("grass" in t for t in facts["ltex"]):
         grassy = {t["edid"] for t in facts["ltex"] if t["grass"]}
         road_edids = {e for e in ltex if e and e.startswith(gtx.PREFIX) and e[len(gtx.PREFIX):].split("~")[0] in set(rp.ROAD_MATERIALS)}
@@ -804,6 +813,27 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
         layers = (by_cell.get(c) or {}).get("layers")
         return c, q, (_world_quadrant(layers, q) if layers else None)
 
+    def zmask(gq) -> np.ndarray:
+        """[289] the quadrant's vertices in the zero set."""
+        m = np.zeros((17, 17), bool)
+        for y in range(17):
+            for x in range(17):
+                m[y, x] = (gq[0] * 16 + x, gq[1] * 16 + y) in zero
+        return m.ravel()
+
+    def to_twins(w: dict, gq) -> dict:
+        """The quadrant's weights with each grassy texture's weight on the zero set moved to its grassless twin."""
+        z = zmask(gq)
+        if not z.any():
+            return w
+        w = dict(w)
+        for k in list(w):
+            if edid_of.get(k, k) in grassy and k in twin_of and (w[k][z] > 0).any():
+                t = twin_of[k]
+                w[t] = w.get(t, np.zeros(289)) + np.where(z, w[k], 0.0)
+                w[k] = np.where(z, 0.0, w[k])
+        return w
+
     # every quadrant a path reaches: the world's composite with the path over it, and the six textures it keeps (the
     # path's first, then what was brushed there, then the heaviest)
     quads: dict[tuple[int, int], dict] = {}
@@ -820,6 +850,7 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             w = {k: v * (1 - pull) for k, v in world.items()}
             for k, v in cur["w"].items():
                 w[k] = w.get(k, np.zeros(289)) + v[y0:y0 + 17, x0:x0 + 17].ravel()
+            w = to_twins(w, gq)
             tot = {k: float(v.sum()) for k, v in w.items() if v.max() > 1e-4}
             # kept first: the heaviest texture at each corner (every quadrant round a corner reads the same weights
             # there, so they always keep one texture in common), then the path's, then the heaviest
@@ -831,7 +862,9 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             brushed = (painted.get(c) or (None, {}))[1]
             mine_paint = sorted((k for k in tot if k in brushed and float(brushed[k][y0:y0 + 17, x0:x0 + 17].max()) > 0.25),
                                 key=lambda k: -tot[k])
-            keep = list(dict.fromkeys(corners + mine + mine_paint + rest))[:tx.MAXL]
+            # then the grassless twins the zero set took (the grass's look kept beside the walk), by weight
+            twins_here = sorted((k for k in tot if k in twin_of.values()), key=lambda k: -tot[k])
+            keep = list(dict.fromkeys(corners + mine + mine_paint + twins_here + rest))[:tx.MAXL]
             gone = [k for k in tot if k not in keep]
             # lost: a texture brushed in this quadrant and dropped here (the world's own texture under the paint,
             # though brushed in another cell, is the world's to drop like any path's)
@@ -856,8 +889,20 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             c, q, world = world_quadrant(n)
             if world is None:
                 continue
+            world = to_twins(world, n)
             keep = sorted((k for k in world if world[k].max() > 1e-4), key=lambda k: -float(world[k].sum()))[:tx.MAXL]
             quads[n] = {"cell": c, "quadrant": q, "w": world, "keep": keep, "gone": set(), "paths": [], "dropped": 0.0}
+    # every quadrant holding a vertex of the zero set is repainted, with what the world paints there
+    for gq in sorted({(x // 16 - ox, y // 16 - oy) for x, y in zero
+                      for ox in ((0, 1) if x % 16 == 0 else (0,)) for oy in ((0, 1) if y % 16 == 0 else (0,))}):
+        if gq in quads:
+            continue
+        c, q, world = world_quadrant(gq)
+        if world is None:
+            continue
+        w = to_twins(world, gq)
+        keep = sorted((k for k in w if w[k].max() > 1e-4), key=lambda k: -float(w[k].sum()))[:tx.MAXL]
+        quads[gq] = {"cell": c, "quadrant": q, "w": w, "keep": keep, "gone": set(), "paths": [], "dropped": 0.0}
     # every lattice corner keeps one texture all its quadrants keep: each quadrant reads the world through its own
     # layers, so their corner picks can differ; where they share none, the heaviest there over them all is kept by each
     forced: dict[tuple[int, int], set] = {}
@@ -926,17 +971,16 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
         ns, as_ = near[..., grp].sum(-1, keepdims=True), allow[..., grp].sum(-1, keepdims=True)
         F[..., grp] += need * np.where(ns > 1e-6, near[..., grp] / np.maximum(ns, 1e-9),
                                        np.where(as_ > 1e-6, allow[..., grp] / np.maximum(as_, 1e-9), 0))
-    # a walked corridor grows no grass from the ground round it, whatever was kept or brushed there: the weight of the
-    # grassy textures that are not the paths' own goes to the paths' grassless textures kept there (else any grassless
-    # texture kept there); a path painted with a grassy texture by choice keeps it (the draft check names it)
+    # the zero set grows no grass, whatever was kept or brushed there: what grassy weight is still there (a twin the
+    # quadrant could not keep, the gap-fill's share, a grassy texture a path or the paint chose) goes to the paths'
+    # grassless textures kept there (else any grassless texture kept there)
     corr = np.zeros(inside.shape, bool)
-    for gq, Q in quads.items():
-        cb = best.get(Q["cell"], {}).get("corr")
-        if cb is not None:
-            y0, x0 = ((0, 0), (0, 16), (16, 0), (16, 16))[Q["quadrant"]]
-            r, c = (gq[1] - gy0) * 16, (gq[0] - gx0) * 16
-            corr[r:r + 17, c:c + 17] |= cb[y0:y0 + 17, x0:x0 + 17]
-    is_grassy = np.array([edid_of.get(k, k) in grassy for k in keys]) & ~is_path
+    for x, y in zero:
+        r, c = y - gy0 * 16, x - gx0 * 16
+        if 0 <= r < corr.shape[0] and 0 <= c < corr.shape[1]:
+            corr[r, c] = True
+    corr &= inside
+    is_grassy = np.array([edid_of.get(k, k) in grassy for k in keys])
     if corr.any() and is_grassy.any():
         moved = F[..., is_grassy].sum(-1) * corr
         F[..., is_grassy] *= ~corr[..., None]
@@ -970,6 +1014,10 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             reach[:, cols] = flat[:, cols].sum(1, keepdims=True)
         order = gtx.choose_base(order, names, reach, grassy, road_edids,
                                 extra_road=[edid_of.get(k, k) for k in path_keys])
+        if names[order[0]] in grassy and zmask(gq).any():   # the zero set's quadrant stands on a grassless base
+            free = [i for i in order if names[i] not in grassy]
+            if free:
+                order = [free[0]] + [i for i in order if i != free[0]]
         ops = tx.quad_opacities(flat, order)
         alpha = [{"texture": keep[order[k + 1]], "alpha": [[int(i), round(float(ops[k, i]), 4)] for i in np.flatnonzero(ops[k] > 1 / 512)]}
                  for k in range(len(order) - 1)]
@@ -2642,7 +2690,10 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
         raise SystemExit(f"the world ESM is not of the land build {land_build} its navmesh inputs hold: rebuild the world first")
     land, patched, land_changed = plan_land(P["land"], facts)
     path_walked: set = set()
-    path_layers = plan_paths(P["paths"], facts, path_walked, P["paint"])
+    from tools.places.draft import walkclear as wcl
+    grassless = {t["fk"] for t in facts["ltex"] if "grass" in t and not t["grass"]}
+    zero = wcl.zero_vertices(wcl.walks(pid, pdir.parent), P["paint"], lambda k: k in grassless)
+    path_layers = plan_paths(P["paths"], facts, path_walked, P["paint"], zero)
     clear = plan_clear(P["clear"], facts)
     facts["patched"] = patched  # the land as built: people's stops outside are seated on it
     from tools.places import people as ppl

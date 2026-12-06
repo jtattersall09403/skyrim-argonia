@@ -179,3 +179,37 @@ def test_the_walked_corridor_is_the_surface_plus_a_grass_blades_reach():
     assert roadpatch.surface(rd, rc, sh, land).tolist() == [True, False, False, False, False] or \
         roadpatch.surface(rd, rc, sh, land)[0]
     assert roadpatch.corridor(rd, rc, sh, land).tolist() == [True, True, True, True, False]
+
+
+def test_a_grassy_layer_on_the_zero_set_moves_whole_to_its_grassless_twin():
+    # materials 0 grass, 1 track, 2 more grass; twins 3 (of 0) and 4 (of 2), grassless
+    grassy = np.array([True, False, True, False, False])
+    road = np.array([False, True, False, False, False])
+    row = quad([1, 2], [5])                   # track base, a trace of grass (5/255: 0.02, dense reeds in game)
+    Z = np.zeros((Q, Q), bool)
+    Z[2:5, :] = True
+    new = roadpatch.patch_quad(row, MAXL, 6, road, 1, np.zeros((Q, Q), bool), Z, grassy, {0: 3, 2: 4})
+    assert list(new[1:1 + int(new[0])]) == [1, 2, 4]
+    gb = roadclear.grass_bytes(new, MAXL, grassy).reshape(Q, Q)
+    assert (gb[Z] == 0).all() and (gb[~Z] == 5).all()
+    assert (weights(new)[2].reshape(Q, Q)[Z] > 0.019).all()   # the twin holds what the grass held: same look
+
+
+def test_a_grassy_base_on_the_zero_set_gives_way_to_its_twin():
+    grassy = np.array([True, False, True, False, False])
+    road = np.array([False, True, False, False, False])
+    row = quad([0, 1], [100])
+    Z = np.zeros((Q, Q), bool)
+    Z[8, 8] = True
+    new = roadpatch.patch_quad(row, MAXL, 6, road, 1, np.zeros((Q, Q), bool), Z, grassy, {0: 3, 2: 4})
+    assert int(new[1]) == 3 and not grassy[new[1]]
+    gb = roadclear.grass_bytes(new, MAXL, grassy).reshape(Q, Q)
+    assert gb[8, 8] == 0 and gb[0, 0] == 155
+
+
+def test_a_triangle_touched_by_the_corridor_loses_all_its_grass():
+    m = np.zeros((5, 5), bool)
+    m[2, 2] = True
+    r = roadpatch.tri_ring(m)
+    # the four sides and the SE (x + 1, y - 1) and NW (x - 1, y + 1) diagonals: the SE-NW split
+    assert {(int(y), int(x)) for y, x in np.argwhere(r)} == {(2, 2), (2, 3), (2, 1), (3, 2), (1, 2), (1, 3), (3, 1)}

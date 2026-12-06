@@ -19,7 +19,7 @@ public sealed class GroundTextures
     public Dictionary<string, string> Normals = new();
     public double RoadQuadrantOpacity = 0.5;   // a road layer this heavy somewhere makes the quadrant a road quadrant
     public double RoadVertexOpacity = 0.9;     // a vertex the road holds this much is on the road
-    public double GrassOnRoadMax = 0.1;        // the most grassy layer weight a road vertex may carry
+    public double GrassOnRoadMax = 0;          // the most grassy layer weight a road vertex may carry: any above 0 grows grass
 
     // newworld/sources beside a path (the registry's folder), else the repo's, found up from the working folder
     public static string SourcesNear(string path)

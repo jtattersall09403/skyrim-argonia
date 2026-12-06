@@ -7,7 +7,7 @@ world road spine (of the way's road, else any) to its threshold: every sample of
 road's surface (tools/newworld/world/roadclear.py) or on a painted path of the place (paths.jsonl, any style but
 `trodden`), grassless as the game will have the ground: the world's paint as the world file writes it, the place's
 painted paths over it, and the place's own ground paint (paint.jsonl) over both, as the places build lays them, keep
-no grassy opacity over roadclear.GRASS_MAX (a failing stretch names the texture that grows its grass); and no plant (a world plant the place does not clear, or a
+no grassy opacity at all (any opacity grows the grass at full density; a failing stretch names the texture that grows its grass); and no plant (a world plant the place does not clear, or a
 plant the place adds) stands within the half width of the world road or the path under it.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from tools.newworld.world import roadpaint as rp
-from tools.newworld.world.roadclear import (DB, GRASS_MAX, PLANTS, PLUGIN, UPM, _jsonl, _tree, grassy_at,
+from tools.newworld.world.roadclear import (DB, PLANTS, PLUGIN, UPM, _jsonl, _tree, grassy_at,
                                             on_world_road, world_refs)
 
 REPO = Path(__file__).resolve().parents[3]
@@ -182,9 +182,9 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
             for k, wt in W.items():
                 if gkeys is None or k in gkeys:
                     g = g + wt
-                    why[(wt > heavy) & (wt > GRASS_MAX)] = f"the place's paint ({(gkeys or {}).get(k, k)}, {k})"
+                    why[(wt > heavy) & (wt > 0)] = f"the place's paint ({(gkeys or {}).get(k, k)}, {k})"
                     heavy = np.maximum(heavy, wt)
-        grassless = painted & ~(g > GRASS_MAX)
+        grassless = painted & ~(g > 0)
         grassy_why = [str(x) for x in why[painted & ~grassless][:1]]
         box = (*(S.min(0) - 600), *(S.max(0) + 600))
         plants = []

@@ -1,36 +1,44 @@
-"""Every walk of a place clear of grass, read from the ground the game gets: `draft check`'s build check.
+"""Every walk and trodden area of a place bare of grass, read from the ground the game gets: `draft check`'s build check.
 
-    python3 -m tools.places.draft.walkclear [place_id ...]     # one JSON line per place: each walk's grassy stretch
+    python3 -m tools.places.draft.walkclear [place_id ...]     # one JSON line per place: each walk's grassy vertices
 
-A walk is each painted path of the place (paths.jsonl, any style but `trodden`) and each way in from a road
-(approaches.json, kind road: its whole route to its threshold, the world road's stretch included, since the place's
-land rows replace the world's paint where they reach). Its walked corridor is its half width
-(a path's width / 2; a way's world road class, roadpaint.HALF_M) plus a grass blade's reach (roadpatch.GRASS_REACH_M):
-a blade rooted closer than that stands over the walk. At every land vertex of the corridor the grass-bearing land
-textures' weight is read as the engine stacks them (alpha layers added, the base under what is left), as the world's
-road check reads its corridor (roadclear.paint), from the land the game loads there: the place build's own
-land rows (`out/places/shards/<place>/plan.json`, written one to one into ArgoniaNWPlaces.esp) where the place
-rewrites a quadrant, else the world file's paint (roadpatch.tex_row); a vertex over open water is a deck or a
-ford, not judged. A vertex over GRASS_MAX is a fault; a texture
-whose grass is unknown counts as grassy. Nothing when the build's plan or the world's paint is not on this machine.
+The engine grows a grass-bearing land texture's grass at full density wherever its opacity is above 0 on a land
+triangle's vertices, however heavy the layers over it; only an exact 0 leaves the ground bare. So the rule is exact 0
+on the zero set (zero_vertices), which the places build (build.py plan_paths) paints from and this check reads:
+
+- a walk: each painted path of the place (paths.jsonl, any style but `trodden`) and each way in from a road
+  (approaches.json, kind road: its whole route to its threshold): its land vertices within its half width (a path's
+  width / 2; a way's world road class, roadpaint.HALF_M) plus a grass blade's reach (roadpatch.GRASS_REACH_M);
+- a trodden area: each vertex the place's paint (paint.jsonl) gives a grassless texture at half or more (a yard, a
+  square, a beaten floor);
+- then every vertex sharing a land triangle with one of those (roadpatch.tri_ring: the SE-NW split).
+
+At each the grass-bearing weight is read from the land the game loads: the place build's own land rows
+(`out/places/shards/<place>/plan.json`, written one to one into ArgoniaNWPlaces.esp) where the place rewrites a
+quadrant, else the world file's paint (roadpatch.tex_row, its grassless twins included). A grassy alpha layer above 0
+is a fault, and a grassy base showing more than the build writes as nothing (BASE_NOISE, the alpha's rounding);
+a texture whose grass is unknown counts as grassy; a vertex over open water (a deck, a ford) is not judged.
+Nothing when the build's plan or the world's paint is not on this machine.
 """
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
 import numpy as np
 
 from tools.newworld.world import roadpaint as rp
-from tools.newworld.world.roadclear import DB, GRASS_MAX, PLUGIN, UPM, _jsonl, _tree
+from tools.newworld.world.roadclear import DB, PLUGIN, UPM, _jsonl, _tree
 from tools.newworld.world.roadpatch import GRASS_REACH_M
 
 REPO = Path(__file__).resolve().parents[3]
 PLACES = REPO / "newworld/places"
 OUT = REPO / "out/places"
 CELL, QUAD, Q = 4096.0, 128.0, 17
+BASE_NOISE = 1 / 512   # the base shows 1 less the alphas, each written to 4 decimals: under this it shows nothing
+TRODDEN = 0.5          # a grassless texture's painted cover from which a vertex is a trodden area's
+RING = ((0, 1), (0, -1), (1, 0), (-1, 0), (1, -1), (-1, 1))   # a vertex's triangle neighbours (x, y), SE-NW split
 
 
 def walks(place_id: str, places: Path = PLACES, db: Path = DB) -> list[dict]:
@@ -63,16 +71,22 @@ def corridor(points, half: float, reach: float = GRASS_REACH_M * UPM) -> np.ndar
     return V[path_dist(V, {"points": P.tolist()}) <= c]
 
 
-def road_dist(S: np.ndarray, lc: Path) -> np.ndarray:
-    """[N] the landcover's distance (m) from each land vertex to the nearest world road spine; inf without it."""
-    if not (lc / "road.npy").exists():
-        return np.full(len(S), np.inf)
-    lg = json.loads((lc / "legend.json").read_text())
-    ox, oy = lg["origin_world"]
-    rd = np.load(lc / "road.npy", mmap_mode="r")
-    r = np.clip(np.rint((oy - S[:, 1]) / QUAD).astype(int), 0, rd.shape[0] - 1)
-    c = np.clip(np.rint((S[:, 0] - ox) / QUAD).astype(int), 0, rd.shape[1] - 1)
-    return np.asarray(rd[r, c], np.float32) / 10
+def zero_vertices(walk_rows: list[dict], paint_rows: list[dict] | None = None,
+                  grassless=lambda key: False) -> set[tuple[int, int]]:
+    """The zero set as global land vertex indices (x / 128, y / 128): every walk's corridor vertices and every trodden
+    area's (paint of a texture `grassless(key)` says grows none, at TRODDEN or more), and every vertex sharing a land
+    triangle with one of them. walk_rows: [{points, half}] as walks() gives them."""
+    core: set[tuple[int, int]] = set()
+    for w in walk_rows:
+        for x, y in corridor(w["points"], w["half"]):
+            core.add((int(round(x / QUAD)), int(round(y / QUAD))))
+    if paint_rows:
+        from tools.places import paint as pt
+        for (cx, cy), (_, Wc) in pt.plan(paint_rows).items():
+            tw = sum((v for k, v in Wc.items() if grassless(k)), np.zeros((pt.VERTS, pt.VERTS)))
+            for r, c in zip(*np.nonzero(tw >= TRODDEN)):
+                core.add((cx * 32 + int(c), cy * 32 + int(r)))
+    return core | {(x + dx, y + dy) for x, y in core for dx, dy in RING}
 
 
 class Ground:
@@ -102,7 +116,8 @@ class Ground:
                 self.place[(row["x"], row["y"], qd["quadrant"])] = (W, keys)
         self.man = json.loads((plugin / "tex/manifest.json").read_text())
         self.grid = json.loads((plugin / "land/manifest.json").read_text())["grid"]
-        mats = json.loads((plugin / "tex/materials.json").read_text())
+        from tools.newworld.world.roadpatch import materials
+        mats = materials(plugin)
         self.mat_grassy = np.array([bool(m["grass"]) for m in mats])
         self.mat_names = ["ANW_Ground_" + m["id"] for m in mats]
         self.rows: dict[int, np.ndarray | None] = {}
@@ -130,7 +145,8 @@ class Ground:
         return W, [self.mat_names[k] for k in m], self.mat_grassy[m]
 
     def quad(self, cx: int, cy: int, q: int):
-        """-> (grass weight [Q, Q], the heaviest grassy texture's name [Q, Q]) or None off the land."""
+        """-> (the grassy alpha weight [Q, Q], the grassy base's showing weight [Q, Q], the heaviest grassy
+        texture's name [Q, Q]) or None off the land."""
         if (cx, cy, q) in self.place:
             W, keys = self.place[(cx, cy, q)]
             g = np.array([self.grassy.get(k, True) for k in keys])
@@ -140,75 +156,76 @@ class Ground:
             if got is None:
                 return None
             W, names, g = got
-        G = (W * g[:, None]).sum(0).reshape(Q, Q)
+        A = (W[1:] * g[1:, None]).sum(0).reshape(Q, Q)
+        B = (W[0] if g[0] else np.zeros(Q * Q)).reshape(Q, Q)
         Wg = np.where(g[:, None], W, -1)
         top = np.array(names, dtype=object)[Wg.argmax(0)].reshape(Q, Q)
-        return G, top
+        return A, B, top
 
-    def at(self, S: np.ndarray) -> tuple[np.ndarray, list[str]]:
-        """[N] grass weight at each sample, interpolated over its land triangle (the quad split SE-NW), and the
-        heaviest grassy texture at its nearest vertex; NaN off the land."""
-        out, why = np.full(len(S), np.nan), [""] * len(S)
+    def grass_at(self, V: list[tuple[int, int]]) -> tuple[np.ndarray, list[str]]:
+        """[N] the grassy weight at each global land vertex (alphas above 0, a base above BASE_NOISE; 0 when
+        neither), and the texture that grows it; NaN off the land. A vertex on a quadrant's edge is read from each
+        quadrant that holds it (the engine draws each quadrant from its own layers)."""
+        out, why = np.full(len(V), np.nan), [""] * len(V)
         cache: dict = {}
-        for j, (x, y) in enumerate(S):
-            cx, cy = math.floor(x / CELL), math.floor(y / CELL)
-            lx, ly = x - cx * CELL, y - cy * CELL
-            qx, qy = min(int(lx // 2048), 1), min(int(ly // 2048), 1)
-            key = (cx, cy, qy * 2 + qx)
-            if key not in cache:
-                cache[key] = self.quad(*key)
-            got = cache[key]
-            if got is None:
-                continue
-            G, top = got
-            fx, fy = (lx - qx * 2048) / QUAD, (ly - qy * 2048) / QUAD
-            ix, iy = min(int(fx), Q - 2), min(int(fy), Q - 2)
-            u, v = fx - ix, fy - iy
-            g00, g10, g01, g11 = G[iy, ix], G[iy, ix + 1], G[iy + 1, ix], G[iy + 1, ix + 1]
-            # the SE-NW diagonal: (ix + 1, iy) to (ix, iy + 1)
-            out[j] = (g00 + (g10 - g00) * u + (g01 - g00) * v) if u + v <= 1 else \
-                (g11 + (g01 - g11) * (1 - u) + (g10 - g11) * (1 - v))
-            why[j] = str(top[min(iy + round(v), Q - 1), min(ix + round(u), Q - 1)])
+        for j, (vx, vy) in enumerate(V):
+            gx, gy = vx // 16, vy // 16
+            for ox in ((0, 1) if vx % 16 == 0 else (0,)):
+                for oy in ((0, 1) if vy % 16 == 0 else (0,)):
+                    qx, qy = gx - ox, gy - oy
+                    key = (qx // 2, qy // 2, (qy % 2) * 2 + qx % 2)
+                    if key not in cache:
+                        cache[key] = self.quad(*key)
+                    got = cache[key]
+                    if got is None:
+                        continue
+                    A, B, top = got
+                    lx, ly = vx - qx * 16, vy - qy * 16
+                    a, b = float(A[ly, lx]), float(B[ly, lx])
+                    gw = (a if a > 0 else 0.0) + (b if b > BASE_NOISE else 0.0)
+                    if np.isnan(out[j]) or gw > out[j]:
+                        out[j], why[j] = gw, str(top[ly, lx])
         return out, why
 
 
 def place_report(place_id: str, places: Path = PLACES, out: Path = OUT, plugin: Path = PLUGIN, db: Path = DB) -> dict:
-    """{place, ready, walks: [{id, samples, grassy, at, grown_by}]} for every walk with a grassy sample."""
+    """{place, ready, vertices, walks: [{id, vertices, grassy, at, worst, grown_by}]} for every walk or trodden area
+    with a grassy vertex in its zero set."""
     g = Ground(place_id, out, plugin)
     if not g.ready:
         return {"place": place_id, "ready": False, "walks": []}
+    from tools.places.draft.roadway import water_at
+    lc = plugin.parent / "landcover"
+    paint_rows = _jsonl(places / place_id / "paint.jsonl")
+    groups = [(w["id"], zero_vertices([w])) for w in walks(place_id, places, db)]
+    if paint_rows:
+        groups.append(("trodden paint", zero_vertices([], paint_rows, lambda k: g.grassy.get(k) is False)))
     rows, total = [], 0
-    for w in walks(place_id, places, db):
-        S = corridor(w["points"], w["half"])
-        if not len(S):
+    for wid, Z in groups:
+        V = sorted(Z)
+        if not V:
             continue
-        from tools.places.draft.roadway import water_at
-        lc = plugin.parent / "landcover"
-        S = S[~water_at(S, lc)]   # over open water a walk is a deck or a ford: no land grass
-        if w.get("road") and len(S):
-            # beside the world's road its corridor is the world's own (the landcover's road distance, as the road
-            # paint patch reads it); a leg off the road is the route's
-            rd = road_dist(S, lc)
-            c = (w["half"] + GRASS_REACH_M * UPM) / UPM
-            S = S[(rd < c) | (rd >= c + QUAD / UPM)]
-        if not len(S):
+        S = np.array(V, float) * QUAD
+        dry = ~water_at(S, lc)   # over open water a walk is a deck or a ford: no land grass
+        V, S = [v for v, d in zip(V, dry) if d], S[dry]
+        if not V:
             continue
-        G, why = g.at(S)
-        total += len(S)
-        bad = np.flatnonzero(G > GRASS_MAX)
+        G, why = g.grass_at(V)
+        total += len(V)
+        bad = np.flatnonzero(G > 0)
         if bad.size:
             j = int(bad[np.argmax(G[bad])])
-            rows.append({"id": w["id"], "samples": len(S), "grassy": int(bad.size), "at": [round(S[j][0]), round(S[j][1])],
-                         "worst": round(float(G[j]), 2), "grown_by": why[j]})
-    return {"place": place_id, "ready": True, "samples": total, "walks": rows}
+            rows.append({"id": wid, "vertices": len(V), "grassy": int(bad.size), "at": [round(S[j][0]), round(S[j][1])],
+                         "worst": round(float(G[j]), 4), "grown_by": why[j]})
+    return {"place": place_id, "ready": True, "vertices": total, "walks": rows}
 
 
 def place_faults(place_id: str, places: Path = PLACES, out: Path = OUT, plugin: Path = PLUGIN, db: Path = DB) -> list[str]:
-    """The draft check's rows: a walk whose corridor grows grass on the land the game loads."""
+    """The draft check's rows: a walk or a trodden area whose triangles grow grass on the land the game loads."""
     r = place_report(place_id, places, out, plugin, db)
-    return [f"walk {w['id']}: {w['grassy']} of its {w['samples']} corridor samples grow grass (worst {w['worst']} at "
-            f"{w['at']}, {w['grown_by']}): its corridor, half width plus {GRASS_REACH_M} m, must be grassless"
-            for w in r["walks"]]
+    return [f"walk {w['id']}: {w['grassy']} of the {w['vertices']} land vertices of its triangles keep grassy weight "
+            f"(worst {w['worst']} at {w['at']}, {w['grown_by']}): any weight above 0 grows grass at full density; "
+            f"every grass-bearing texture must be exactly 0 there" for w in r["walks"]]
 
 
 def main(argv=None) -> int:

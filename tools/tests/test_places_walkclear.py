@@ -33,10 +33,25 @@ def _plan(tmp_path, grassy_on_line: float):
     return out, plug
 
 
-def test_a_grassy_layer_on_a_walk_is_a_fault_and_a_bare_one_is_not(tmp_path):
-    out, plug = _plan(tmp_path, 0.4)
+def test_any_grassy_weight_on_the_zero_set_is_a_fault_and_a_bare_vertex_is_not(tmp_path):
+    out, plug = _plan(tmp_path, 0.004)        # one byte's worth: the game grows reeds at full density there
     g = wc.Ground("p", out, plug)
-    G, why = g.at(np.array([[256.0, 0.0], [256.0, 512.0]]))
-    assert abs(G[0] - 0.4) < 1e-6 and G[1] == 0 and why[0] == "ANW_Ground_moss"
+    G, why = g.grass_at([(2, 0), (2, 4)])
+    assert abs(G[0] - 0.004) < 1e-9 and G[1] == 0 and why[0] == "ANW_Ground_moss"
     out2, plug2 = _plan(tmp_path / "b", 0.0)
-    assert wc.Ground("p", out2, plug2).at(np.array([[256.0, 0.0]]))[0][0] == 0
+    assert wc.Ground("p", out2, plug2).grass_at([(2, 0)])[0][0] == 0
+
+
+def test_the_zero_set_is_the_corridor_and_every_vertex_of_a_triangle_it_touches():
+    Z = wc.zero_vertices([{"points": [[0.0, 0.0], [1280.0, 0.0]], "half": 64.0}])
+    assert (5, 1) in Z and (5, -1) in Z            # the corridor: within half + reach
+    assert (5, 2) in Z and (6, -2) in Z            # a triangle shared with it: north, and the SE diagonal
+    assert (5, 3) not in Z
+
+
+def test_a_trodden_yard_painted_grassless_is_in_the_zero_set():
+    rows = [{"id": "paint.0001", "texture": "W:1", "brush": "hard", "size": 300, "softness": 0, "strength": 1,
+             "polygon": [[1000, 1000], [1600, 1000], [1600, 1600], [1000, 1600]], "by": "agent"}]
+    Z = wc.zero_vertices([], rows, lambda k: k == "W:1")
+    assert (10, 10) in Z and (8, 9) in Z           # inside, and a ring vertex beyond its edge
+    assert not wc.zero_vertices([], rows, lambda k: False)

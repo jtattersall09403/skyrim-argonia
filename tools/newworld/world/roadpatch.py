@@ -11,16 +11,23 @@ less the ramp's inset PULL_E[0]), on
 land (shore distance 0 or more) and inside the base's fade (shore under ROAD_WATER[1]) is painted wholly with the
 quadrant's road materials, in the shares the base gives them there (the nearest such vertex's shares, or the road
 set's common track, when the base gives the road nothing there); every other layer's opacity at that vertex is 0.
-Any other vertex of the walked corridor (roadpatch.corridor: the half width plus a grass blade's reach,
-GRASS_REACH_M) whose grassy materials pass GRASS_MAX is repainted the same way, so no grass grows on the
-road or close enough beside it to lean over it.
+The engine grows a grassy material's grass at full density wherever its opacity is above 0 on a land triangle's
+vertices, however heavy the layers over it (proven in game: 0.02 grows dense reeds on a road painted whole); only an
+exact 0 leaves the ground bare. So every vertex of every land triangle the walked corridor touches (zero_set: the
+corridor, roadpatch.corridor, the class's half width plus a grass blade's reach GRASS_REACH_M, then every vertex
+sharing a triangle with it) carries no grassy material at all: each grassy material's weight there moves to its
+grassless twin (the same texture set, no grass: twins.json, written as ANW_Ground_<id>~nograss by the world file's
+writer), so the verge keeps its colour and the road's edge is no stripe. Where a quadrant has no free layer for a
+twin, the vertex is painted wholly road instead, like the fade above.
 
 The base (`<plugin>/tex/`) is pinned and never rewritten. Out: `<plugin>/patch/tex/<shard>` for each row of cells the
 rule changes (the base's row, byte for byte, with the changed quadrants rewritten) and `<plugin>/patch/tex/manifest.json`
-(the base's key, the quadrants changed, the rows written). The world file's writer reads a patched row in place of the
+(the base's key, the quadrants changed, the rows written) and `<plugin>/patch/tex/twins.json` (the grassless twins,
+indexed after materials.json's rows). The world file's writer reads a patched row in place of the
 base's (tools/ArgoniaPlugin/NewWorld.cs TexRow). `check` proves every written row is the base's outside the patched
 quadrants, that applying the rule again writes the same bytes, and that no road-surface vertex on land the rule reaches
-keeps a grassy material's opacity, nor any vertex of the walked corridor (roadclear.paint_faults, over the patched rows).
+keeps a grassy material's opacity, and no vertex of the walked corridor's triangles keeps any (roadclear.paint_faults,
+over the patched rows).
 """
 from __future__ import annotations
 
@@ -37,7 +44,7 @@ from tools.newworld.world import roadpaint as rp
 from tools.newworld.world import texture as tx
 
 Q = tx.Q
-GRASS_MAX = 0.05  # the grassy materials' opacity a road-surface vertex may keep
+TWIN = "~nograss"  # a grassy material's grassless twin: its id with this after it
 # How far a grass blade reaches sideways from the point it grows on: the widest land grass the ground grows, its OBND
 # half extent x (1 + its height range), measured by tools/newworld/world/grasscheck.py (the widest are TundraGrass01
 # and FrozenMarshGrass01, 57 x 1.30 = 74 units). A road or a walk is grassless to its half width plus this (its walked
@@ -72,14 +79,29 @@ class Fields:
         self.shore = np.load(lc / "shore.npy", mmap_mode="r")
         self.flags = np.load(lc / "flags.npy", mmap_mode="r")
 
-    def row(self, cy: int):
+    def lattice(self, cy: int, pad: int = 0):
+        """The row's fields on its own lattice (33 + 2 pad vertex rows, y from the south), unquartered."""
         n = (self.g["cy_top"] - cy) * 32
-        nx = self.g["cells_x"]
-        rd = quads(np.asarray(self.road[n:n + 33], np.float32)[::-1] / 10, nx)
-        rc = quads(np.asarray(self.cls[n:n + 33])[::-1], nx)
-        sh = quads(np.asarray(self.shore[n:n + 33], np.float32)[::-1] / 10, nx)
-        land = quads((np.asarray(self.flags[n:n + 33])[::-1] & 1) == 0, nx)
+        lo, hi = n - pad, n + 33 + pad
+        a, b = max(lo, 0), min(hi, self.road.shape[0])
+
+        def rd_(arr, f=lambda x: x, fill=0):
+            x = f(np.asarray(arr[a:b]))
+            return np.pad(x, ((a - lo, hi - b), (0, 0)), constant_values=fill)[::-1]
+        rd = rd_(self.road, lambda x: x.astype(np.float32) / 10, 1e4)
+        rc = rd_(self.cls)
+        sh = rd_(self.shore, lambda x: x.astype(np.float32) / 10, -1)
+        land = rd_(self.flags, lambda x: (x & 1) == 0, False)
         return rd, rc, sh, land
+
+    def row(self, cy: int):
+        nx = self.g["cells_x"]
+        return tuple(quads(f, nx) for f in self.lattice(cy))
+
+    def zero_row(self, cy: int) -> np.ndarray:
+        """[nx, 4, Q, Q]: every land vertex of a triangle the walked corridor touches (roadpatch.zero_set)."""
+        f = self.lattice(cy, pad=1)
+        return quads(zero_set(*f)[1:-1], self.g["cells_x"])
 
 
 def surface(rd, rc, sh, land) -> np.ndarray:
@@ -96,15 +118,82 @@ def corridor(rd, rc, sh, land) -> np.ndarray:
     return (rc > 0) & (rd < half) & land & (sh >= 0)
 
 
+def zero_set(rd, rc, sh, land) -> np.ndarray:
+    """The land vertices that carry no grassy material: every vertex of a triangle the walked corridor touches."""
+    return tri_ring(corridor(rd, rc, sh, land)) & land & (sh >= 0)
+
+
+def tri_ring(m: np.ndarray) -> np.ndarray:
+    """Every vertex sharing a land triangle with a vertex of m ([y from the south, x] lattice): the engine splits each
+    square along its SE-NW diagonal, so a vertex's triangles reach its four sides and its SE and NW diagonals."""
+    out = m.copy()
+    for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (-1, 1), (1, -1)):
+        src = m[max(-dy, 0):m.shape[0] - max(dy, 0), max(-dx, 0):m.shape[1] - max(dx, 0)]
+        out[max(dy, 0):m.shape[0] - max(-dy, 0), max(dx, 0):m.shape[1] - max(-dx, 0)] |= src
+    return out
+
+
+def base_used(plugin: Path) -> np.ndarray:
+    """[256] the material indices the fixed base's paint uses anywhere."""
+    man = json.loads((plugin / "tex/manifest.json").read_text())
+    qb, maxl = int(man["quad_bytes"]), int(man["max_layers"])
+    used = np.zeros(256, bool)
+    for name in man["shards"]:
+        a = np.frombuffer((plugin / "tex" / name).read_bytes(), np.uint8).reshape(-1, qb)
+        for k in range(maxl):
+            used[a[a[:, 0] > k, 1 + k]] = True
+    return used
+
+
+def twins(mats: list[dict], used: np.ndarray) -> list[dict]:
+    """One grassless twin per texture set that carries grass (materials sharing a source LTEX share one), each
+    given a material index the paint has free: one the base never paints, else past materials.json's rows (the
+    paint's material index is a byte, and materials.json holds nearly 256)."""
+    free = [i for i in range(256) if i >= len(mats) or not used[i]]
+    sets: dict[str, int] = {}
+    for i, m in enumerate(mats):
+        if m["grass"] and m["ltex"] not in sets:
+            sets[m["ltex"]] = i
+    if len(sets) > len(free):
+        raise SystemExit(f"road paint patch: {len(sets)} grassless twins and {len(free)} free material indices")
+    out = [{"id": mats[i]["id"].split("~")[0] + TWIN, "of": i, "index": free[k]} for k, i in enumerate(sets.values())]
+    if len({t["id"] for t in out}) < len(out):
+        raise SystemExit("road paint patch: two texture sets' twins share a name")
+    return out
+
+
+def twin_map(mats: list[dict], tw: list[dict]) -> dict[int, int]:
+    """Every grassy material -> the index of its texture set's twin."""
+    by_set = {mats[t["of"]]["ltex"]: t["index"] for t in tw}
+    return {i: by_set[m["ltex"]] for i, m in enumerate(mats) if m["grass"]}
+
+
+def materials(plugin: Path) -> list[dict]:
+    """The ground materials as the painted rows index them: materials.json's, each grassless twin at its index
+    (patch/tex/twins.json; a row the base never paints, or one past the end)."""
+    mats = json.loads((plugin / "tex/materials.json").read_text())
+    tp = plugin / "patch/tex/twins.json"
+    if not tp.exists():
+        return mats
+    tw = json.loads(tp.read_text())
+    out = mats + [{"id": "-", "ltex": "-", "grass": [], "road": False}] * max(0, max(t["index"] for t in tw) + 1 - len(mats))
+    out = list(out)
+    for t in tw:
+        out[t["index"]] = dict(mats[t["of"]], id=t["id"], grass=[])
+    return out
+
+
 def targets(rd, rc, sh, land) -> np.ndarray:
     """The vertices the rule repaints: the road's surface on land inside the base's fade toward water."""
     return surface(rd, rc, sh, land) & (sh < tx.ROAD_WATER[1])
 
 
 def patch_quad(row: np.ndarray, maxl: int, slots: int, road_m: np.ndarray, common: int, T: np.ndarray,
-               S: np.ndarray | None = None, grassy: np.ndarray | None = None) -> np.ndarray | None:
-    """One quadrant's bytes with the target vertices T [Q, Q] painted wholly road, and every other surface vertex S
-    whose grassy materials' opacity passes GRASS_MAX; None when it cannot show a road."""
+               Z: np.ndarray | None = None, grassy: np.ndarray | None = None,
+               twin: dict | None = None) -> np.ndarray | None:
+    """One quadrant's bytes with the target vertices T [Q, Q] painted wholly road, and every grassy material's weight
+    at the zero set Z moved to its grassless twin (twin: material -> twin), else, with no free layer for the twin,
+    those vertices painted wholly road; None when it cannot show a road."""
     row = row.copy()
     n = int(row[0])
     mats = row[1:1 + maxl].astype(int)
@@ -112,9 +201,70 @@ def patch_quad(row: np.ndarray, maxl: int, slots: int, road_m: np.ndarray, commo
     W = np.zeros((maxl, Q * Q), np.float32)
     W[1:n] = al[:n - 1]
     W[0] = np.clip(1 - W[1:n].sum(0), 0, 1)
-    if S is not None and grassy is not None:
-        gw = (W[:n] * grassy[mats[:n]][:, None]).sum(0).reshape(Q, Q)
-        T = T | (S & (gw > GRASS_MAX))
+    if Z is not None and grassy is not None:
+        z = (Z & ~T).reshape(-1)
+        hit = [k for k in range(n) if grassy[mats[k]] and (W[k, z] > 0).any()]
+        if hit:
+            twin = twin or {}
+            ml, Wl = list(mats[:n]), [W[k].copy() for k in range(n)]
+            ok = all(mats[k] in twin for k in hit)
+            room = min(maxl, slots)
+            for k in hit if ok else ():
+                t = twin[int(mats[k])]
+                if t not in ml and not (Wl[k][~z] > 0).any():
+                    ml[k] = t                      # all its weight is on the zero set: the layer becomes its twin
+                    continue
+                if t not in ml and len(ml) < room:
+                    ml.append(t)
+                    Wl.append(np.zeros(Q * Q, np.float32))
+                if t in ml:
+                    j = ml.index(t)
+                else:
+                    # no free layer: the grassless layer heaviest on the zero set takes it, a road layer last
+                    free = [j for j in range(len(ml)) if j != k and not grassy[ml[j]]]
+                    if not free:
+                        ok = False
+                        break
+                    j = max(free, key=lambda j: (not road_m[ml[j]], float(Wl[j][z].sum())))
+                Wl[j][z] += Wl[k][z]
+                Wl[k][z] = 0
+            base_hit = 0 in hit and grassy[ml[0]]
+            if ok and base_hit and twin.get(int(ml[0])) in ml:
+                # a grassy base: its twin becomes the base and the grassy material an alpha layer, 0 on the zero set
+                if len(ml) < room:
+                    j = ml.index(twin[int(ml[0])])
+                    ml.append(ml[0])
+                    Wl.append(Wl[0])
+                    ml[0], Wl[0] = ml[j], Wl[j]
+                    del ml[j], Wl[j]
+                    base_hit = False
+            if base_hit:   # the base stays grassy: the layers over it must hold the whole of each zero-set vertex
+                base_hit = not (np.stack(Wl[1:]).sum(0)[z] >= 1 - 1e-6).all() if len(Wl) > 1 else True
+            if ok and len(ml) <= min(maxl, slots) and not (base_hit and grassy[ml[0]]):
+                Wn = np.stack(Wl)
+                ab = np.rint(Wn[1:] * 255).astype(np.int32)
+                # the bytes over the base sum to at most 255; a grassy layer's 0 stays 0
+                over = np.clip(ab.sum(0) - 255, 0, None)
+                for k in np.argsort(-ab.sum(1)):
+                    take = np.minimum(over, ab[k])
+                    ab[k] -= take
+                    over -= take
+                if grassy[ml[0]]:   # a grassy base the zero set never showed: its bytes over it stay whole there
+                    short = np.where(z, np.clip(255 - ab.sum(0), 0, None), 0)
+                    free = [k for k in range(len(ml) - 1) if not grassy[ml[k + 1]]]
+                    if short.any() and free:
+                        top = free[int(np.argmax([ab[k][z].sum() for k in free]))]
+                        ab[top] += short
+                row[0] = len(ml)
+                row[1:1 + maxl] = 0
+                row[1:1 + len(ml)] = ml
+                alpha = np.zeros((maxl - 1, Q * Q), np.uint8)
+                alpha[:len(ml) - 1] = ab
+                row[1 + maxl:] = alpha.reshape(-1)
+                if not T.any():
+                    return row
+                return patch_quad(row, maxl, slots, road_m, common, T, grassy=grassy)
+            T = T | Z    # no free layer for a twin: the zero set is painted wholly road
         if not T.any():
             return row
     isroad = np.array([k < n and road_m[mats[k]] for k in range(maxl)])
@@ -145,18 +295,34 @@ def patch_quad(row: np.ndarray, maxl: int, slots: int, road_m: np.ndarray, commo
     alpha = row[1 + maxl:].reshape(maxl - 1, Q * Q)
     for k in range(1, maxl):
         alpha[k - 1, t] = np.rint(share[k, t] * 255).astype(np.uint8) if k < n else 0
+    # a grassy base shows nothing at a painted vertex: the road's bytes there sum to 255, the rounding put on the
+    # heaviest road layer
+    if t.any() and not isroad[0] and (grassy is None or grassy[mats[0]]):
+        ks = [k for k in range(1, n) if isroad[k]]
+        tot_b = alpha[:n - 1][:, t].astype(np.int32).sum(0)
+        top = ks[int(np.argmax([share[k, t].sum() for k in ks]))]
+        alpha[top - 1, t] = np.clip(alpha[top - 1, t].astype(np.int32) + 255 - tot_b, 0, 255).astype(np.uint8)
     row[1 + maxl:] = alpha.reshape(-1)
     return row
 
 
-def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list]:
-    """{shard: the base's row with the patched quadrants rewritten}, [patched (cx, cy, q)], [quadrants that cannot]."""
+def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, list]:
+    """{shard: the base's row with the patched quadrants rewritten}, [patched (cx, cy, q)], [quadrants that cannot],
+    [the grassless twins]."""
     from tools.newworld.world import texcheck as tc
     man = json.loads((plugin / "tex/manifest.json").read_text())
     g = json.loads((plugin / "land/manifest.json").read_text())["grid"]
     mats = json.loads((plugin / "tex/materials.json").read_text())
     road_m = np.array([bool(m.get("road")) for m in mats])
-    grassy = np.array([bool(m["grass"]) for m in mats])
+    tw = twins(mats, base_used(plugin))
+    twin = twin_map(mats, tw)
+    road_m = np.resize(road_m, 256)
+    road_m[len(mats):] = False
+    grassy = np.zeros(256, bool)
+    grassy[:len(mats)] = [bool(m["grass"]) for m in mats]
+    for t in tw:
+        road_m[t["index"]] = bool(mats[t["of"]].get("road"))
+        grassy[t["index"]] = False
     ids = [m["id"] for m in mats]
     common = ids.index(rp.COMMON_TRACK) if rp.COMMON_TRACK in ids else int(np.flatnonzero(road_m)[0])
     maxl = int(man["max_layers"])
@@ -167,7 +333,7 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list]:
     for name in man["shards"]:
         cy = int(name[2:-4])
         fields = F.row(cy)
-        T, Sf = targets(*fields), corridor(*fields)
+        T, Sf = targets(*fields), F.zero_row(cy)
         if not Sf.any():
             continue
         base = (plugin / "tex" / name).read_bytes()
@@ -177,7 +343,7 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list]:
             for q in range(4):
                 if not Sf[i, q].any():
                     continue
-                new = patch_quad(a[i * 4 + q], maxl, tc.SLOTS, road_m, common, T[i, q], Sf[i, q], grassy)
+                new = patch_quad(a[i * 4 + q], maxl, tc.SLOTS, road_m, common, T[i, q], Sf[i, q], grassy, twin)
                 if new is None:
                     cannot.append((g["cx0"] + i, cy, q))
                 elif not np.array_equal(new, a[i * 4 + q]):
@@ -186,11 +352,11 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list]:
                     changed = True
         if changed:
             shards[name] = a.tobytes()
-    return shards, done, cannot
+    return shards, done, cannot, tw
 
 
 def apply(plugin: Path, lc: Path = tx.LC) -> dict:
-    shards, done, cannot = plan(plugin, lc)
+    shards, done, cannot, tw = plan(plugin, lc)
     out = plugin / "patch/tex"
     out.mkdir(parents=True, exist_ok=True)
     for name, data in shards.items():
@@ -203,8 +369,9 @@ def apply(plugin: Path, lc: Path = tx.LC) -> dict:
     man = json.loads((plugin / "tex/manifest.json").read_text())
     doc = {"base_key": man["key"], "rule": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16],
            "quadrants": [list(c) for c in done], "cannot": [list(c) for c in cannot], "shards": sorted(shards)}
+    _atomic(out / "twins.json", json.dumps(tw).encode())
     _atomic(out / "manifest.json", json.dumps(doc).encode())
-    print(f"road paint patch: {len(done)} quadrants repainted to the water's edge in {len(shards)} rows of cells; "
+    print(f"road paint patch: {len(done)} quadrants repainted (the water's edge, the corridor's grass) in {len(shards)} rows of cells; "
           f"{len(cannot)} quadrants hold no free layer for a road")
     return doc
 
@@ -218,7 +385,9 @@ def check(plugin: Path, lc: Path = tx.LC) -> list[str]:
     doc = json.loads((out / "manifest.json").read_text())
     if doc["base_key"] != man["key"]:
         faults.append(f"the road paint patch was laid on base {doc['base_key']}, the base is {man['key']}")
-    want, done, _ = plan(plugin, lc)
+    want, done, _, tw = plan(plugin, lc)
+    if not (out / "twins.json").exists() or json.loads((out / "twins.json").read_text()) != tw:
+        faults.append("twins.json is not the patch's grassless twins")
     on_disk = {p.name for p in out.glob("cy*.bin")}
     if on_disk != set(want):
         faults.append(f"rows on disk {sorted(on_disk ^ set(want))[:4]} are not the patch's rows")

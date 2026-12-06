@@ -68,6 +68,25 @@ static class NewWorld
         return File.Exists(p) ? p : Path.Combine(man.Dir, name);
     }
 
+    // The ground materials as the shards index them: materials.json, then the road paint patch's grassless twins
+    // (tools/newworld/world/roadpatch.py twins.json), each at its index with no grass
+    static List<JsonElement> MaterialRows(string texDir)
+    {
+        var rows = JsonDocument.Parse(File.ReadAllText(Path.Combine(texDir, "materials.json"))).RootElement.EnumerateArray().ToList();
+        var tp = Path.Combine(Path.GetDirectoryName(texDir)!, "patch", "tex", "twins.json");
+        if (!File.Exists(tp)) return rows;
+        var none = JsonDocument.Parse("{\"id\": \"-\", \"road\": false, \"grass\": []}").RootElement;
+        foreach (var tw in JsonDocument.Parse(File.ReadAllText(tp)).RootElement.EnumerateArray().ToList())
+        {
+            var of = rows[tw.GetProperty("of").GetInt32()];
+            int at = tw.GetProperty("index").GetInt32();
+            var json = $"{{\"id\": {JsonSerializer.Serialize(tw.GetProperty("id").GetString())}, \"road\": {(of.GetProperty("road").GetBoolean() ? "true" : "false")}, \"grass\": []}}";
+            while (rows.Count <= at) rows.Add(none);
+            rows[at] = JsonDocument.Parse(json).RootElement;
+        }
+        return rows;
+    }
+
     // The road paint patch's row of quadrants (tools/newworld/world/roadpatch.py) when one is written, else the fixed base's
     static string TexRow(string texDir, string name)
     {
@@ -174,6 +193,7 @@ static class NewWorld
         if (texMan.GetProperty("build_id").GetString() != man.BuildId) throw new InvalidDataException("tex shards are another terrain build");
         int qBytes = texMan.GetProperty("quad_bytes").GetInt32(), maxL = texMan.GetProperty("max_layers").GetInt32();
         var matKeys = new List<FormKey>();
+        var matSpecs = new List<string[]>();
         var gt = GroundTextures.Load(GroundTextures.SourcesNear(idsPath));
         var grassyMat = new HashSet<int>();
         var roadMat = new HashSet<int>();
@@ -214,7 +234,28 @@ static class NewWorld
             }
             if (lt.Grasses.Count > 0) grassyMat.Add(matKeys.Count);
             matKeys.Add(key);
+            matSpecs.Add(spec);
         }
+        // the grassless twins the road paint patch paints a road's corridor with (tools/newworld/world/roadpatch.py
+        // twins.json): each its texture set's own and no grass, so the ground keeps its look and grows none
+        var twinsPath = Path.Combine(Path.GetDirectoryName(texDir)!, "patch", "tex", "twins.json");
+        if (File.Exists(twinsPath))
+            foreach (var tw in JsonDocument.Parse(File.ReadAllText(twinsPath)).RootElement.EnumerateArray())
+            {
+                int of = tw.GetProperty("of").GetInt32(), at = tw.GetProperty("index").GetInt32();
+                var spec = matSpecs[of];
+                var tid = tw.GetProperty("id").GetString()!;
+                var key = fc.CopyAs(fc.Find(spec[0], spec[1]), spec[0], ids.Take("ground", "ltex:" + tid));
+                var lt = mod.LandscapeTextures[key];
+                lt.EditorID = "ANW_Ground_" + tid;
+                lt.TextureSet.SetTo(mod.LandscapeTextures[matKeys[of]].TextureSet.FormKey);
+                lt.Grasses.Clear();
+                // its index: a material the base never paints (that row's record stays, unused), else past the end
+                while (matKeys.Count <= at) { matKeys.Add(key); matSpecs.Add(spec); }
+                matKeys[at] = key; matSpecs[at] = spec;
+                grassyMat.Remove(at); roadMat.Remove(at);
+                if (roadMat.Contains(of)) roadMat.Add(at);
+            }
         var roadBase = new RoadBase(roadMat, grassyMat, gt);
         // water types, regions and weather, placed refs (tools/newworld/world/cells.py)
         var plugDir = Path.GetDirectoryName(man.Dir)!;
@@ -1025,7 +1066,7 @@ static class NewWorld
         var texDirC = Path.Combine(Path.GetDirectoryName(man.Dir)!, "tex");
         var texManC = JsonDocument.Parse(File.ReadAllText(Path.Combine(texDirC, "manifest.json"))).RootElement;
         int qBytesC = texManC.GetProperty("quad_bytes").GetInt32(), maxLC = texManC.GetProperty("max_layers").GetInt32();
-        var matRows = JsonDocument.Parse(File.ReadAllText(Path.Combine(texDirC, "materials.json"))).RootElement.EnumerateArray().ToList();
+        var matRows = MaterialRows(texDirC);
         var matEdid = matRows.Select(m => "ANW_Ground_" + m.GetProperty("id").GetString()).ToList();
         // the written quadrants against the shards as GroundLayers turns them: a road quadrant's base is grassless
         var roadBaseC = RoadBase.FromRows(matRows, GroundTextures.Load(GroundTextures.SourcesNear(esmPath)));

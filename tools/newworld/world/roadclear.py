@@ -8,10 +8,11 @@ Two rules, each a fault list:
 - refs: no placed plant (PLANTS: trees, palms, shrubs, herbs, ferns, reeds, mushrooms, water plants) stands within a
   road's half width (roadpaint.HALF_M by class) of a world road's spine (the database's road vertices; a segment both
   of whose ends lie on water is a bridge and left out, as the landcover leaves it out).
-- paint: no vertex of a road's walked corridor on land (the landcover's road distance within the half width plus a
-  grass blade's reach, roadpatch.GRASS_REACH_M; shore distance 0 or more: roadpatch.corridor) keeps a grassy
-  material's opacity over GRASS_MAX, every layer counted, read from the paint the world file writes (a road paint
-  patch's row over the base's: roadpatch.tex_row).
+- paint: no land vertex of a triangle a road's walked corridor touches (the landcover's road distance within the
+  half width plus a grass blade's reach, roadpatch.GRASS_REACH_M, then every vertex sharing a triangle with it:
+  roadpatch.zero_set) keeps any grassy weight at all, every layer and a grassy base counted to the byte, read from
+  the paint the world file writes (a road paint patch's row over the base's: roadpatch.tex_row). The engine grows a
+  grassy layer's grass at full density at any opacity above 0, so the rule is exact 0.
 """
 from __future__ import annotations
 
@@ -32,7 +33,6 @@ DB = REPO / "newworld/story/data/db"
 PLUGIN = REPO / "out/newworld/plugin"
 UPM = 1 / rp.M_PER_UNIT
 PLANTS = {"understorey", "canopy_tree", "herb", "reed", "fern", "mushroom", "palm", "water_plant"}
-GRASS_MAX = 0.05
 
 
 def _jsonl(p: Path) -> list[dict]:
@@ -112,8 +112,7 @@ def grassy_at(plugin: Path, xy: np.ndarray) -> np.ndarray:
     from tools.newworld.world import roadpatch
     man = json.loads((plugin / "tex/manifest.json").read_text())
     g = json.loads((plugin / "land/manifest.json").read_text())["grid"]
-    mats = json.loads((plugin / "tex/materials.json").read_text())
-    grassy = np.array([bool(m["grass"]) for m in mats])
+    grassy = np.array([bool(m["grass"]) for m in roadpatch.materials(plugin)])
     maxl, qb, Q = int(man["max_layers"]), int(man["quad_bytes"]), tx.Q
     rows: dict[int, np.ndarray | None] = {}
     out = np.full(len(xy), np.nan)
@@ -141,46 +140,50 @@ def grassy_at(plugin: Path, xy: np.ndarray) -> np.ndarray:
     return out
 
 
+def grass_bytes(row: np.ndarray, maxl: int, grassy: np.ndarray) -> np.ndarray:
+    """[289] one written quadrant's grassy weight in bytes (0..255) at each vertex: its grassy alpha layers', and its
+    base's (255 less the alphas) when the base is grassy. Any byte above 0 grows the layer's grass at full density."""
+    Q = tx.Q
+    n = int(row[0])
+    m = row[1:1 + maxl].astype(int)
+    al = row[1 + maxl:].reshape(maxl - 1, Q * Q).astype(np.int32)[:n - 1]
+    g = (al * grassy[m[1:n]][:, None]).sum(0) if n > 1 else np.zeros(Q * Q, np.int32)
+    if grassy[m[0]]:
+        g = g + np.clip(255 - al.sum(0), 0, None)
+    return g
+
+
 def paint_faults(plugin: Path = PLUGIN, lc: Path = tx.LC, near_water: bool = False) -> list[str]:
-    """Vertices of a road's walked corridor on land whose grassy opacity passes GRASS_MAX (near_water: only inside the
-    base's fade toward water)."""
+    """Land vertices of the triangles a road's walked corridor touches (roadpatch.zero_set) that keep any grassy
+    weight at all (near_water: only the road's surface inside the base's fade toward water)."""
     from tools.newworld.world import roadpatch as rpt
     man = json.loads((plugin / "tex/manifest.json").read_text())
     g = json.loads((plugin / "land/manifest.json").read_text())["grid"]
-    mats = json.loads((plugin / "tex/materials.json").read_text())
-    grassy = np.array([bool(m["grass"]) for m in mats])
+    grassy = np.array([bool(m["grass"]) for m in rpt.materials(plugin)])
     maxl, qb, Q = int(man["max_layers"]), int(man["quad_bytes"]), tx.Q
     F = rpt.Fields(lc, g)
     bad, n_surf, worst = 0, 0, []
     for name in man["shards"]:
         cy = int(name[2:-4])
-        fields = F.row(cy)
-        S = rpt.targets(*fields) if near_water else rpt.corridor(*fields)
+        S = rpt.targets(*F.row(cy)) if near_water else F.zero_row(cy)
         if not S.any():
             continue
         a = np.frombuffer(rpt.tex_row(plugin, name), np.uint8).reshape(-1, qb)
         for i, q in zip(*np.nonzero(S.any((2, 3)))):
-            row = a[i * 4 + q]
-            n = int(row[0])
-            m = row[1:1 + maxl].astype(int)
-            al = row[1 + maxl:].reshape(maxl - 1, Q * Q).astype(np.float32) / 255
-            W = np.zeros((maxl, Q * Q), np.float32)
-            W[1:n] = al[:n - 1]
-            W[0] = np.clip(1 - W[1:n].sum(0), 0, 1)
-            gw = (W[:n] * grassy[m[:n]][:, None]).sum(0).reshape(Q, Q)
+            gw = grass_bytes(a[i * 4 + q], maxl, grassy).reshape(Q, Q)
             s = S[i, q]
             n_surf += int(s.sum())
-            over = s & (gw > GRASS_MAX)
+            over = s & (gw > 0)
             if over.any():
                 bad += int(over.sum())
-                vy, vx = np.argwhere(over)[0]
+                vy, vx = np.argwhere(over)[np.argmax(gw[over])]
                 qy, qx = divmod(int(q), 2)
-                worst.append((float(gw[over].max()), (g["cx0"] + int(i)) * 4096 + qx * 2048 + int(vx) * 128,
+                worst.append((float(gw[over].max()) / 255, (g["cx0"] + int(i)) * 4096 + qx * 2048 + int(vx) * 128,
                               cy * 4096 + qy * 2048 + int(vy) * 128))
     worst.sort(reverse=True)
-    print(f"road paint: {n_surf} road-corridor vertices on land{' near water' if near_water else ''}, {bad} with grassy "
-          f"opacity over {GRASS_MAX}" + (f"; worst {worst[0][0]:.2f} at {worst[0][1]},{worst[0][2]}" if worst else ""))
-    return [f"road corridor at {x},{y} keeps grassy paint {w:.2f}" for w, x, y in worst[:50]] + (
+    print(f"road paint: {n_surf} vertices of the roads' walked triangles on land{' near water' if near_water else ''}, "
+          f"{bad} with any grassy weight" + (f"; worst {worst[0][0]:.2f} at {worst[0][1]},{worst[0][2]}" if worst else ""))
+    return [f"road corridor at {x},{y} keeps grassy paint {w:.3f}" for w, x, y in worst[:50]] + (
         [f"... {bad - 50} more road-corridor vertices with grassy paint"] if bad > 50 else [])
 
 

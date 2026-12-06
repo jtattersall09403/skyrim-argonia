@@ -19,9 +19,11 @@ ground after the base is a **local patch** laid over it in a bounded area:
 - ground outside any place (a road's bed, a landing) is a row of `newworld/sources/ground_patches.jsonl`, laid by
   the `ground-patch` stage over the base's land, only in the cells the row reaches (section 3);
 - the road's paint over the base's paint follows one rule, laid by the `road-paint` stage
-  (`tools/newworld/world/roadpatch.py`): every vertex of a road's walked corridor on land (its half width plus a
-  grass blade's reach, `GRASS_REACH_M`) reads grassless, to the water's edge, in rows of quadrants of its own beside
-  the base's; its check holds every other quadrant to the base and reads the corridor (`roadclear paint`).
+  (`tools/newworld/world/roadpatch.py`): every grass-bearing texture is exactly 0 on every land vertex of every
+  triangle a road's walked corridor touches (its half width plus a grass blade's reach, `GRASS_REACH_M`, then
+  `tri_ring`), to the water's edge, its weight moved to the texture set's grassless twin (`twins.json`), in rows
+  of quadrants of its own beside the base's; its check holds every other quadrant to the base and reads every such
+  vertex to the byte (`roadclear paint`).
 
 A patch is re-run alone, and its staleness never reaches the base. The base is made again only when the owner asks
 for it in so many words (section 11).
@@ -101,17 +103,22 @@ it is not ready to build.
   there and gives ids inside it alone; a range is never moved once a build has shipped its ids.
   `python3 -m tools.newworld.idspace` prints the table and judges what is built.
   Commit the file after a run that added ids (section 7).
-- **Roads carry no grass, and the ground lights true.** The engine grows a quadrant's base texture's grass over the
-  whole quadrant and an alpha layer's grass only where the layer weighs enough. So the world file's writer and the
-  places build give a quadrant a road or a walk reaches (a road layer of 0.5 somewhere) a grassless base, the
-  grassy ground an alpha layer of exactly the weight it showed: the picture is unchanged and grass stands to the
-  verge, as in Skyrim.esm (`GroundTextures.cs`, `tools/newworld/world/groundtex.py`; thresholds in
-  `newworld/sources/ground_textures.json`). A blade leans out from where it grows, so a road is grassless across its
-  walked corridor, its half width plus the widest land grass's sideways reach (`roadpatch.GRASS_REACH_M`: OBND half
-  extent x (1 + height range), held by `grasscheck`); a road grassless only to its surface edge reads as covered
-  in reeds from eye height. The road paint patch lays the corridor and `roadclear paint` fails on any grassy
-  corridor vertex; a change of the corridor's rule is the `road-paint` stage and the world file after it, then a
-  places build over the new world file. Every ground texture set names a real normal map; a source's set
+- **Roads carry no grass, and the ground lights true.** Any opacity above zero grows the layer's grass at full
+  density: the engine grows a grass-bearing texture's grass wherever its weight on a land triangle's vertices is
+  above 0, however heavy the road layers over it (0.02 grows dense reeds on a road painted whole); only an exact 0
+  leaves the ground bare, as Skyrim.esm leaves its grassy layers exactly 0 on its road cores. So every grass-bearing
+  layer is exactly 0 on every land vertex of every triangle a road's or a walk's walked corridor touches: its half
+  width plus the widest land grass's sideways reach (`roadpatch.GRASS_REACH_M`: OBND half extent x (1 + height
+  range), held by `grasscheck`), then every vertex sharing a triangle with it (`roadpatch.tri_ring`, the SE-NW
+  split), about 6 to 7 m bare on a minor road. What the grass held there moves to its texture set's grassless twin
+  (Skyrim's NoGrass twins: our own `ANW_Ground_<id>~nograss`, the same texture set with no grass, given a material
+  index the base never paints, `roadpatch.twins`), so the verge keeps its colour and the road's edge is no stripe;
+  where a quadrant has no free slot for a twin, the grassless layer heaviest there takes it. A quadrant a road
+  reaches stands on a grassless base (the base's grass grows over the whole quadrant; `GroundTextures.cs`,
+  `tools/newworld/world/groundtex.py`, `newworld/sources/ground_textures.json`, whose `grass_on_road_max` is 0).
+  The road paint patch lays it and `roadclear paint` fails on any byte of grassy weight there, on the paint the
+  world file writes; a change of the rule is the `road-paint` stage and the world file after it, then a places build
+  over the new world file. Every ground texture set names a real normal map; a source's set
   that names its colour texture there (BM&V's) takes the one that file gives it. No quadrant is written with an
   alpha layer that weighs nothing anywhere: xLODGen bakes such a layer over the whole quadrant, a hard square of
   its texture in the far terrain and on the map. `python -m tools.newworld.world.groundtex` checks all three, on

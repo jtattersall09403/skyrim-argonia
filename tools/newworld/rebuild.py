@@ -398,7 +398,7 @@ STAGES: tuple[Stage, ...] = (
           writes=(PATCH_LAND,),
           agree=((PATCH_LAND + "#base_key", "out:newworld/plugin/land/manifest.json#key", "eq"),),
           gb=0.5, minutes=0.1),
-    Stage("road-paint", "the road paint patch over the fixed base: a road keeps its grassless paint to the water's edge, "
+    Stage("road-paint", "the road paint patch over the fixed base: a road keeps its grassless paint to the water's edge and no grass on the triangles its walked corridor touches, "
                         "only the quadrants it reaches, rewritten in rows of their own beside the base's (tools/newworld/world/roadpatch.py)",
           cmds=((PY, "-m", "tools.newworld.world.roadpatch", "apply", "--plugin", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.world.roadpatch", "check", "--plugin", PLUGIN),),

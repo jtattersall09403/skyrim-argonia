@@ -23,9 +23,12 @@ def test_a_quadrant_no_road_reaches_keeps_its_order():
 
 
 def test_the_check_fails_a_grassy_base_and_grass_on_the_road_line():
-    lay = [("gravel", {i: 0.95 for i in range(289)}), ("moss", {0: 0.05})]
+    lay = [("gravel", {i: 0.95 for i in range(289)}), ("rock", {i: 0.05 for i in range(289)})]
     assert g.quadrant_faults("meadow", lay, GRASSY, ROAD) == ["a road quadrant on a grassy base"]
     assert g.quadrant_faults("rock", lay, GRASSY, ROAD) == []
+    # any grassy weight on a road vertex grows its grass at full density: 0.004 (one byte) is a fault
+    lay = [("gravel", {0: 0.996}), ("moss", {0: 0.004})]
+    assert g.quadrant_faults("rock", lay, GRASSY, ROAD) == ["1 road vertices under grassy weight over 0"]
     lay = [("gravel", {0: 0.9}), ("moss", {0: 0.3})]
     assert g.quadrant_faults("rock", lay, GRASSY, ROAD) == [f"1 road vertices under grassy weight over {g.rule()['grass_on_road_max']}"]
 
