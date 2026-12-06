@@ -7,7 +7,7 @@
     "prompt": "Who are you?",
     "lines": [
      "I am Weeltul, the tree-minder of Jal-Veesa. I tend the town's Hist, the great tree around which Jal-Veesa is built.",
-     "I look after its egg-pool and I draw its sap. Every hatchling of this town is brought to me on its naming day."
+     "I look after the pool at its foot, where our eggs lie, and I draw its sap, the tree's own blood. Every hatchling is brought to me on its naming day."
     ],
     "facts": []
    }
@@ -20,7 +20,7 @@
     "variant": "main",
     "prompt": "What will you do with the moss?",
     "lines": [
-     "I will lay it in the egg-pool as a poultice. For a few days Sithis' beard warms the sap.",
+     "I will lay it in the water among the roots as a poultice. For a few days Sithis' beard keeps the cold out.",
      "My pool is cooling. I have been turning the eggs twice a day, but the water still loses its warmth.",
      "Give it to me. Then I will show you the tree."
     ],
@@ -36,7 +36,7 @@
     "prompt": "What is a Hist?",
     "lines": [
      "A Hist is a great tree that thinks. Every Argonian town stands around one.",
-     "This one is Jal-Veesa's own. It is the tall grey tree on the mound in the middle of the town, with its sap pool at its foot.",
+     "This one is Jal-Veesa's own. It is the tall grey tree on the mound in the middle of the town, with its egg-pool at its foot.",
      "Its bark should be pale and soft. Put your hand on it and feel how dry it is now."
     ],
     "facts": []
@@ -50,10 +50,10 @@
     "variant": "main",
     "prompt": "I brought Sithis' beard from the weir.",
     "lines": [
-     "Thank you. I will lay it in the pool now. The bark of the tree should be pale, but it has gone dry and dark.",
-     "The scar, the place in the bark where I draw a little sap, has closed. The pool at its foot, where the town's eggs lie among the roots, is cooling. The moss will warm it for a few days, but it will not open the scar.",
-     "Neither I nor the other minders on the river know why the tree is sick. If it dies, no egg in its pools will hatch again. In a generation Jal-Veesa will be empty.",
-     "A Hist blesses those whom its people trust, and you brought the moss, so lay your hand on the bark. You will breathe under water for a while, or if you are Argonian, poison will take less hold on you. Then go back to Vosh-Leera, in the elders' hut a short way east of the Hist."
+     "Thank you. I will lay it in the pool, and then you can go back to Vosh-Leera. Look at the bark, which should be pale. It is dry and dark.",
+     "The scar where I draw its sap has closed, and the egg-pool is cooling. The moss will warm the pool for a few days, but it cannot open the scar.",
+     "No minder on the river knows why the tree is sick. If it dies, no egg in its pools will hatch, and in a generation Jal-Veesa will be empty.",
+     "You brought the moss, so lay a hand on the bark for its blessing. You will breathe under water a while, or if you are Argonian, resist poison."
     ],
     "facts": [
      "fact.mn02.sick",
@@ -90,7 +90,7 @@
      "Sap is the blood of a Hist. It is thick and the colour of amber.",
      "On its naming day a hatchling licks the sap of its own tree. The sap shapes its body for the rest of its life.",
      "If you drink it, the Hist sends you visions of far places. Minders drink a little when they have a question to ask the trees.",
-     "It also makes a fighter stronger for a time, and that is why thieves steal it. In the old days the trees turned it as hard as stone, into amber. No tree does that now."
+     "It makes a fighter stronger for a while, so thieves steal it. Long ago the trees turned it as hard as stone, into amber, but none does now."
     ],
     "facts": []
    }
@@ -138,42 +138,42 @@
     "variant": "main",
     "prompt": "What are you waiting for?",
     "lines": [
-     "Sithis' beard is what I am waiting for. It is a moss that warms the sap of my egg-pool. The water there grows colder each day.",
+     "Sithis' beard is what I am waiting for. It warms the egg-pool by the roots of our Hist, and the water there grows colder each day.",
      "Vosh-Leera asked for it, so the moss goes to her first. She is our root-herald, and she speaks for the tree to outsiders.",
      "Reed-Sill Weir is a short walk west down the road, where the road meets the creek. It is the first camp east of Ashgate Landing.",
-     "The moss hangs on the woven fences of the weir, over the water. Young crocodiles lie below the weir, so go armed."
+     "The moss hangs on the woven fences of the weir, over the water."
     ],
     "facts": []
    }
   ]
  },
  "topic.mn02-vosh-early": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",
     "prompt": "Dralin Uveran said you would have work for me.",
     "lines": [
-     "It was I who had your name struck from Dralin's roll. I am Vosh-Leera, root-herald of Jal-Veesa, the one who speaks for our elders to anyone from outside.",
-     "You will hear of work once you have helped Weeltul, our tree-minder, who tends the Hist, the sacred tree of this town. She needs Sithis' beard, a moss that hangs on the woven fences of Reed-Sill Weir, over the water.",
-     "The weir is a short way back west down the road, where the road meets the creek. Young crocodiles swim below its fences, close to the moss. Go armed, or go carefully.",
-     "Pick some of the moss and bring it back here to Jal-Veesa. Then we will talk about work."
+     "It was I who had your name struck from Dralin's roll. I am Vosh-Leera, root-herald of Jal-Veesa, and I speak for our elders to outsiders.",
+     "You will hear of work once you have helped Weeltul, our tree-minder, who tends the Hist, the sacred tree of this town.",
+     "She needs Sithis' beard, a moss that hangs on the woven fences of Reed-Sill Weir. The weir is a short way back west, at the creek.",
+     "Young crocodiles swim below its fences, so go carefully. Bring some of the moss back here, and then we will talk about work."
     ],
     "facts": []
    }
   ]
  },
  "topic.mn02-vosh-moss": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",
     "prompt": "I brought the Sithis' beard, as you asked.",
     "lines": [
-     "The young crocodiles below the weir do not make that moss easy to pick. I am Vosh-Leera, the root-herald here, and it was my word that had your name struck from Dralin's roll.",
+     "You have the moss, then. I am Vosh-Leera, the root-herald here, and it was my word that had your name struck from Dralin's roll.",
      "A root-herald speaks for a town's elders and its tree to outsiders. But the moss is not for me.",
-     "Our Hist, the tall grey tree on its mound in the middle of the town, is sick. Weeltul, our tree-minder, needs the moss to warm the egg-pool at its foot.",
-     "I give work only to those who help our tree-minder first. So take the moss to her at the Hist, and let her show you the tree. Then come back here to hear what you were freed for."
+     "Our Hist is sick. Weeltul, our tree-minder, needs the moss for the pool where our eggs lie, among the great tree's roots.",
+     "I give work only to those who help our tree-minder first. Take the moss to her at the Hist, then come back to hear what you were freed for."
     ],
     "facts": [
      "fact.mn02.sick"
@@ -182,14 +182,14 @@
   ]
  },
  "topic.mn02-vosh-wait": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",
     "prompt": "What did you free me for?",
     "lines": [
      "Weeltul first. She needs that moss more than I need to talk.",
-     "She tends the Hist, the tall grey tree on the mound at the centre of town. By day you will find her sitting at its foot.",
+     "She tends the Hist. By day you will find her sitting among its roots.",
      "Give her the moss first. When you come back, I will answer you."
     ],
     "facts": []
@@ -197,7 +197,7 @@
   ]
  },
  "topic.mn02-vosh-who": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",
@@ -206,23 +206,23 @@
      "I am Vosh-Leera, the root-herald of Jal-Veesa.",
      "Anyone from beyond the town who wants something of our elders or our Hist must come to me.",
      "The Dunmer buyers come to me, as do the gang-masters. Those who work in Stormhold's halls deal with me as well.",
-     "Our Hist stands on its mound at the heart of Jal-Veesa. Weeltul tends it."
+     "Our Hist is in Weeltul's care, and she can tell you more of it than I can."
     ],
     "facts": []
    }
   ]
  },
  "topic.mn02-vosh-work": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",
     "prompt": "Why did you have me freed?",
     "lines": [
-     "You helped Weeltul first, so I will tell you this, between us. Trees along the river are falling sick, one by one. No one knows why.",
-     "I answer to the Toh-Reel-Ka, the Secret Warriors of the Xeech-Leel, who rule us. In 4E 48 the An-Xileel, who ruled then, used Lilmoth's mad Hist to call Umbriel, a flying city, down on the marsh. Its dead killed Lilmoth's people.",
-     "The order was made so that no tree, and no one allied with one, can do that again. They want the cause of the sickness found. A stranger with no kin makes a cheap spy, so I chose you from the barge's list.",
-     "I asked no service for freeing you. Will you work for the order, for pay? If not, I will think no worse of you."
+     "You helped Weeltul first, so I will tell you this, between us. Trees along the river are falling sick, and those I answer to want the cause found.",
+     "They are the Toh-Reel-Ka, the Secret Warriors of the Xeech-Leel, the People of the New Beginning, who rule the province now.",
+     "The An-Xileel, who ruled before them, called the flying city Umbriel down on Lilmoth. The order was made so no tree can be turned like that again.",
+     "They comb the gangs for strangers with no kin, because such a spy comes cheap, and I chose you. Will you work for the order, for pay?"
     ],
     "facts": [
      "fact.mn02.order",
@@ -234,7 +234,7 @@
   ]
  },
  "topic.mn02-join": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",
@@ -251,7 +251,7 @@
   ]
  },
  "topic.mn02-decline": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",
@@ -265,7 +265,7 @@
   ]
  },
  "topic.mn02-join-later": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",
@@ -282,7 +282,7 @@
   ]
  },
  "topic.mn-toh-reel-ka": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",
@@ -290,8 +290,8 @@
     "lines": [
      "In Jel, our own tongue, Toh-Reel-Ka means 'Secret Warriors'. Toh is secret, as in xal-toh, a sacred secret. Reel-ka is warrior.",
      "The Xeech-Leel made them in the Void Nights, when the moons vanished and people feared their trees were turning again.",
-     "They watch the trees and anyone who seeks their power. They answer only to the council at Helstrom. They wear no mark.",
-     "Their handlers work in the cities under plain covers. People like me pass on what we hear, without asking what they do with it. Do not name them aloud where others can hear."
+     "They watch the trees and anyone who seeks their power. They answer only to the council at Helstrom, and they wear no mark.",
+     "Their handlers live in the cities under plain covers. I pass on what I hear and have never asked what they do with it. Never name them in company."
     ],
     "facts": [
      "fact.mn02.order"
@@ -300,7 +300,7 @@
   ]
  },
  "topic.mn-xeech-leel": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",
@@ -308,7 +308,7 @@
     "lines": [
      "Xeech-Leel means the People of the New Beginning. Xeech is the planting month. Leel is people.",
      "They took the province after Umbriel by being everything the An-Xileel were not. Their first promise is that no faction may speak alone with a tree.",
-     "Their council sits at Helstrom, and they swore to govern in the open. Their Archwardens man the old forts, patrol the roads and collect the tolls. Inland, we run our own affairs.",
+     "Their council sits at Helstrom and swore to govern in the open. Archwardens man the old forts, but inland we run our own affairs.",
      "Most call them 'the Wardens', or 'the New Beginning'."
     ],
     "facts": []
@@ -316,7 +316,7 @@
   ]
  },
  "topic.mn02-vosh-umbriel": {
-  "speaker": "npc.mn02.vosh-leera",
+  "speaker": "npc.mn.vosh-leera",
   "infos": [
    {
     "variant": "main",

@@ -12,8 +12,7 @@
     ],
     "facts": [
      "fact.mn01.where",
-     "fact.mn01.owing",
-     "fact.mn01.locked"
+     "fact.mn01.owing"
     ]
    }
   ]
@@ -55,7 +54,7 @@
     "prompt": "I was a warrior.",
     "lines": [
      "Then you can carry a blade and a shield.",
-     "The bar is off the door now. Go out to the landing. Dralin Uveran is waiting there."
+     "The bar is off the door now. Dralin Uveran, the gang-master, is out on the landing, and he is waiting."
     ],
     "facts": []
    }
@@ -69,7 +68,7 @@
     "prompt": "I was a hunter.",
     "lines": [
      "There is game enough in the reeds for a hunter.",
-     "I hear the bar lift outside. The door is open, and Dralin Uveran waits on the landing to hear your name."
+     "I hear the bar lift outside. The door is open, and the man who runs this gang, Dralin Uveran, is out there waiting."
     ],
     "facts": []
    }
@@ -83,7 +82,7 @@
     "prompt": "I was a thief.",
     "lines": [
      "Then I will count my spoons.",
-     "The door is open, I heard the bar go. Dralin Uveran is out on the landing, and he will ask what you are called."
+     "The door is open, I heard the bar go. Dralin Uveran, our gang-master, is out on the landing and will want a word."
     ],
     "facts": []
    }
@@ -96,8 +95,8 @@
     "variant": "main",
     "prompt": "I was a battlemage.",
     "lines": [
-     "So you are a mage with a blade, and now you are on a reed gang. Flames, Oakflesh and Conjure Familiar are yours.",
-     "Now the bar is gone from the door. Go up to the Dunmer on the landing, and tell him what to call you."
+     "So you are a mage with a blade, and now you will be cutting reed. Flames, Oakflesh and Conjure Familiar are yours.",
+     "Now the bar is gone from the door. Up on the landing you will find Dralin Uveran, the Dunmer in charge of this gang."
     ],
     "facts": []
    }
@@ -111,7 +110,7 @@
     "prompt": "I was a healer.",
     "lines": [
      "The gang will want you when the reed cuts their hands. Healing, Clairvoyance and Oakflesh will be yours from today.",
-     "That is the bar lifting. You may go out now, and Dralin Uveran will ask after you."
+     "That is the bar lifting, so you may go. Dralin Uveran, master of this gang, is on the landing, expecting you."
     ],
     "facts": []
    }
@@ -125,7 +124,7 @@
     "prompt": "I was a nightblade.",
     "lines": [
      "I will not ask what you did by night. Clairvoyance and Flames come to you now.",
-     "The bar is lifting. Go out on the landing, where the Dunmer waits to see you."
+     "The bar is lifting. Go out on the landing, where the Dunmer who runs this gang, Dralin Uveran, is waiting to see you."
     ],
     "facts": []
    }
@@ -138,8 +137,8 @@
     "variant": "main",
     "prompt": "None of those. I'll name my own five.",
     "lines": [
-     "Then name them, one at a time, and say when you have finished.",
-     "Every skill that you name will rise by five from today.",
+     "Then name them to me one at a time, until you have five. Once you have named five, tell me so.",
+     "Any skill will do, Enchanting as much as Archery. Every skill that you name will rise by five from today.",
      "I will not take the same one twice."
     ],
     "facts": []
@@ -153,8 +152,7 @@
     "variant": "main",
     "prompt": "One-Handed.",
     "lines": [
-     "One-Handed. That serves for cutting reed too.",
-     "Say another, or say you have your five."
+     "One-Handed. That serves for cutting reed too."
     ],
     "facts": []
    }
@@ -167,8 +165,7 @@
     "variant": "main",
     "prompt": "Two-Handed.",
     "lines": [
-     "Two-Handed. You swing the heavy axe and the great sword.",
-     "Is there one more to put with it, or is that the end?"
+     "Two-Handed. You swing the heavy axe and the great sword."
     ],
     "facts": []
    }
@@ -181,8 +178,7 @@
     "variant": "main",
     "prompt": "Archery.",
     "lines": [
-     "Archery.",
-     "Which skill follows it? Or have you finished?"
+     "Archery. A good eye is worth having out on the river."
     ],
     "facts": []
    }
@@ -195,8 +191,7 @@
     "variant": "main",
     "prompt": "Block.",
     "lines": [
-     "Block. A shield is a good friend on any barge.",
-     "Tell me your next, or tell me you are through."
+     "Block. A shield is a good friend on any barge."
     ],
     "facts": []
    }
@@ -209,8 +204,7 @@
     "variant": "main",
     "prompt": "Heavy Armor.",
     "lines": [
-     "Heavy armour, then. You have the back for it.",
-     "Another one, or are you done naming?"
+     "Heavy armour, then. You have the back for it."
     ],
     "facts": []
    }
@@ -223,8 +217,7 @@
     "variant": "main",
     "prompt": "Light Armor.",
     "lines": [
-     "Light armour.",
-     "What comes after it, or is that the last?"
+     "Light armour. You will move the easier for it in the heat."
     ],
     "facts": []
    }
@@ -237,8 +230,7 @@
     "variant": "main",
     "prompt": "Smithing.",
     "lines": [
-     "Smithing. Someone must mend our blades.",
-     "I will take the next whenever you say it, or stop if you are content."
+     "Smithing. Someone must mend our blades."
     ],
     "facts": []
    }
@@ -251,8 +243,7 @@
     "variant": "main",
     "prompt": "Destruction.",
     "lines": [
-     "Destruction. Flames, the first of its spells, is now yours.",
-     "Give me the next skill, or finish the list."
+     "Destruction. Flames, the first of its spells, is now yours."
     ],
     "facts": []
    }
@@ -265,8 +256,7 @@
     "variant": "main",
     "prompt": "Alteration.",
     "lines": [
-     "Alteration, and with it Oakflesh, which you may cast from today.",
-     "Which will you add, or is the list complete?"
+     "Alteration, and with it Oakflesh, which you may cast from today."
     ],
     "facts": []
    }
@@ -279,8 +269,7 @@
     "variant": "main",
     "prompt": "Illusion.",
     "lines": [
-     "Illusion. Clairvoyance comes with it, and it is yours now.",
-     "Speak the next, or tell me you are done."
+     "Illusion. Clairvoyance comes with it, and it is yours now."
     ],
     "facts": []
    }
@@ -293,8 +282,7 @@
     "variant": "main",
     "prompt": "Conjuration.",
     "lines": [
-     "Conjuration. Conjure Familiar comes to you with it.",
-     "Name another, or stop here."
+     "Conjuration. Conjure Familiar comes to you with it."
     ],
     "facts": []
    }
@@ -307,8 +295,7 @@
     "variant": "main",
     "prompt": "Restoration.",
     "lines": [
-     "Restoration, and Healing along with it, for your own use.",
-     "Do you have another, or is that the lot?"
+     "Restoration, and Healing along with it, for your own use."
     ],
     "facts": []
    }
@@ -321,8 +308,7 @@
     "variant": "main",
     "prompt": "Enchanting.",
     "lines": [
-     "Enchanting. I will mark it for you.",
-     "Another to follow, or are we finished?"
+     "Enchanting. Few on a barge have the patience for that craft."
     ],
     "facts": []
    }
@@ -335,8 +321,7 @@
     "variant": "main",
     "prompt": "Alchemy.",
     "lines": [
-     "Alchemy.",
-     "Give me another, or say there is nothing more."
+     "Alchemy. The marsh grows plenty to brew with."
     ],
     "facts": []
    }
@@ -349,8 +334,7 @@
     "variant": "main",
     "prompt": "Sneak.",
     "lines": [
-     "Sneak. You keep a quiet step.",
-     "Say what else, or say no more."
+     "Sneak. You keep a quiet step."
     ],
     "facts": []
    }
@@ -363,8 +347,7 @@
     "variant": "main",
     "prompt": "Lockpicking.",
     "lines": [
-     "Lockpicking. Stubborn latches give way to you.",
-     "Is that everything, or is there more?"
+     "Lockpicking. Stubborn latches give way to you."
     ],
     "facts": []
    }
@@ -377,8 +360,7 @@
     "variant": "main",
     "prompt": "Pickpocket.",
     "lines": [
-     "Pickpocket. I will keep my purse close.",
-     "Go on with the rest, or leave it there."
+     "Pickpocket. I will keep my purse close."
     ],
     "facts": []
    }
@@ -391,8 +373,7 @@
     "variant": "main",
     "prompt": "Speech.",
     "lines": [
-     "Speech. You have a ready tongue.",
-     "Tell me another, or tell me that ends it."
+     "Speech. You have a ready tongue."
     ],
     "facts": []
    }
@@ -405,8 +386,8 @@
     "variant": "main",
     "prompt": "That is all five.",
     "lines": [
-     "Then it is settled. Five is plenty for a reed gang.",
-     "The bar is off the door. Go out and let Dralin Uveran take down who has come."
+     "Then it is settled. Five is plenty for anyone.",
+     "Now you may go out. Dralin Uveran, who runs the gang, will be on the landing, wanting a look at you."
     ],
     "facts": []
    }
@@ -422,7 +403,7 @@
      "Black Marsh has no jails in its own towns. A debtor, a thief or a stranger who broke the peace is given days of owed work instead.",
      "A broker sells those days to a gang-master, such as Dralin Uveran, who feeds the gang and works it until the days are served.",
      "Most of this gang owe two or three hundred days. They will cut reed here to pay them.",
-     "Nobody counts a stranger's days kindly, and I would rather you knew it now."
+     "Nobody counts a stranger's days kindly, because a stranger has no kin here to speak for them."
     ],
     "facts": [
      "fact.mn01.owing"
@@ -457,7 +438,7 @@
     "lines": [
      "Jal-Veesa is the town of the Veesa-Teeleel, the Sedge-Wardens. Follow the road east from the camp.",
      "The first camp on the road is Reed-Sill Weir, a short walk off, where the road meets the creek. Jal-Veesa is a little further on, past the weir.",
-     "Stilt houses stand on mud banks round the tall grey tree on its mound, which is its Hist. A lane runs down to the jetty on the creek.",
+     "Stilt houses stand on mud banks round the town's Hist. A lane runs down from them to the jetty on the creek.",
      "Nets hang everywhere in the town, and fish dry on racks. That is where I buy the gang's dried fish."
     ],
     "facts": []
@@ -473,7 +454,7 @@
     "lines": [
      "I am Okeeh, the gang's cook. I owe no days, because I am paid, and I have cooked for Dralin Uveran's gangs these four seasons.",
      "I sell dried fish and lamp oil here in the hold of the barge, where I cook and sleep.",
-     "The pot is on for the new gang, so there will be a meal for you."
+     "The pot is always on in the hold, and anyone who comes down hungry gets a bowl from it."
     ],
     "facts": []
    }
@@ -501,10 +482,10 @@
     "variant": "main",
     "prompt": "What is a Hist?",
     "lines": [
-     "A Hist is a great tree, as tall as a tower, with pale grey bark and roots that stand out of the water.",
+     "A Hist is one of the Argonians' great trees, as big as a tower, and older than anyone can say.",
      "There is a pool of eggs at its foot, and every Argonian village is built round one.",
      "They say the trees think. I have seen a man stand with a hand on one for an hour.",
-     "The Hist of Jal-Veesa, the town up the road, stands in the pool at the middle of it. It has looked poorly since the rains."
+     "Jal-Veesa, the town up the road, has one of its own. It has looked poorly since the rains."
     ],
     "facts": [
      "fact.mn01.hist"
@@ -520,7 +501,7 @@
     "prompt": "What is Jal-Veesa?",
     "lines": [
      "Jal-Veesa is the town up the road to the east. Follow the road to Reed-Sill Weir, a short walk, and go on a little way past it.",
-     "The houses stand on stilts round a pool, with their Hist in the middle.",
+     "Its houses are up on stilts, with their Hist at the heart of them.",
      "Its elders answer to nobody in Stormhold. Vosh-Leera speaks for them to outsiders, and her house is in the town.",
      "Anyone there will point you to it."
     ],
@@ -537,15 +518,17 @@
     "variant": "main",
     "prompt": "I came off the barge.",
     "lines": [
-     "You, off the barge. I am Dralin Uveran, gang-master. This morning, before you cut a reed, I struck you from my roll. You have friends in high places.",
-     "Vosh-Leera, who speaks for the town of Jal-Veesa, brought the order down the road. I cannot refuse her, and I have lost the days I paid for.",
-     "She has work for you if you bring her Sithis' beard, a grey moss at Reed-Sill Weir, by the creek. Mind the crocodiles.",
-     "Look after yourself on the road. Cutters who died of the fever left flint weapons. Take your pick, or a book that teaches a spark-spell."
+     "You, off the barge. I am Dralin Uveran, gang-master. I struck you from my roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa.",
+     "She will have work for you if you bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir, a short walk east along the road.",
+     "Her house is in Jal-Veesa, a little past the weir. She speaks for its elders and its Hist, the great tree it is built round, so I could not refuse.",
+     "Dead cutters left a flint warhammer for two hands, a flint sword for one, a bow and knife and a tome of Sparks, a lightning spell. Take one, or none."
     ],
     "facts": [
      "fact.mn01.struck",
+     "fact.mn01.go-to-vosh",
      "fact.mn01.moss",
-     "fact.mn01.gear"
+     "fact.mn01.gear",
+     "fact.mn01.hist"
     ]
    }
   ]
@@ -557,8 +540,8 @@
     "variant": "main",
     "prompt": "I will take the warhammer.",
     "lines": [
-     "The warhammer. The cutter who carried it called it a cuauololli.",
-     "It is heavy, but with a strong arm behind it the flint will crack a crocodile's skull.",
+     "The warhammer. It is Naga work, from the deep-swamp tribes who set flint in wood.",
+     "The cutter who carried it called it a cuauololli. It is heavy, but with a strong arm behind it the flint will crack a skull.",
      "Take it. I will stow the other three."
     ],
     "facts": []
@@ -572,8 +555,8 @@
     "variant": "main",
     "prompt": "I will take the sword.",
     "lines": [
-     "The sword. Its owner called it a macana.",
-     "Keep the flint edge off stone, because it chips.",
+     "The sword. It is a wooden blade edged with flint, made by the Naga, the tribes that live deepest in the swamp.",
+     "Its owner called it a macana. Keep the edge off stone, because it chips.",
      "It is yours now. I will put the rest back."
     ],
     "facts": []
@@ -587,8 +570,8 @@
     "variant": "main",
     "prompt": "I will take the bow.",
     "lines": [
-     "The bow and the knife, then. The cutter who carried them called the arrows yaomitl and the knife a tecpatl.",
-     "The arrows will not last, so pick them up after you shoot.",
+     "The bow and the knife, then. The tribes far out in the swamp, the Naga, chipped that knife from flint.",
+     "The cutter who carried them called the arrows yaomitl and the knife a tecpatl. The arrows will not last, so pick them up after you shoot.",
      "Take the lot, and I will see to the others."
     ],
     "facts": []
@@ -602,7 +585,7 @@
     "variant": "main",
     "prompt": "I will take the spell tome.",
     "lines": [
-     "The tome. It is Sparks, a lightning spell.",
+     "The tome. It teaches Sparks, a spell that throws lightning from your hand.",
      "I never read it, and I would rather you had it than the damp.",
      "Take it. I will put the rest away."
     ],
@@ -632,8 +615,7 @@
     "prompt": "Who are you?",
     "lines": [
      "I am the gang-master of Ashgate Landing, a Dunmer from the city of Stormhold.",
-     "I buy Owing days, and my cutters work them off on the reed.",
-     "I have nothing more to tell you."
+     "I buy Owing days, and my cutters work them off on the reed."
     ],
     "facts": []
    }
@@ -646,8 +628,8 @@
     "variant": "main",
     "prompt": "Who is Vosh-Leera?",
     "lines": [
-     "She is the root-herald of Jal-Veesa. A root-herald speaks for the town's elders and its tree to anyone from outside.",
-     "Her order is the town's order, so I could not refuse it. She walked down this morning, gave it and went back."
+     "The elders of Jal-Veesa do not deal with outsiders themselves. They send her, and what she orders, the town orders.",
+     "She walked down this morning, gave me the order and went straight back. She never said what she wants with you."
     ],
     "facts": [
      "fact.mn01.struck"
@@ -679,9 +661,9 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "I am Hara-Jeel, a reed-cutter of this gang. I owe three hundred days of work for a debt in the city of Stormhold.",
+     "I am Hara-Jeel, a reed-cutter. A debt in the city of Stormhold left me owing three hundred days of work, to be served cutting reed.",
      "I came up on the barge beside you, so I know no more of you than you do of me.",
-     "Dralin Uveran, the gang-master, keeps the roll, and he says when a cutter's days are done.",
+     "The Dunmer who bought our days runs this gang, and he says when a cutter's days are done.",
      "I want only to see my days done. Until then I cut where I am told."
     ],
     "facts": []

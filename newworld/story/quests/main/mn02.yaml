@@ -628,7 +628,7 @@ stages:
     - know: who she answers to and what the order is
       by:
       - journal
-      - line:topic.mn02-decline
+      - line:topic.mn02-vosh-work
       - ask:topic.mn-toh-reel-ka
     - know: the offer stays open
       by:
@@ -659,11 +659,12 @@ stages:
     - know: who I work for and why I was chosen
       by:
       - journal
+      - line:topic.mn02-vosh-work
       - line:topic.mn02-join
     - know: who rules and what Umbriel was
       by:
       - journal
-      - line:topic.mn02-join
+      - line:topic.mn02-vosh-work
       - ask:topic.mn-umbriel
     - know: a second task waits with her
       by:
@@ -722,45 +723,37 @@ endings:
   seen: the main quest's message that the thread is severed
 terms:
 - term: Sithis' beard
-  meets: 10, journal
-  told: 'journal 10: "a grey moss hanging on the woven weir"'
-  ask: topic.mn02-moss-what
+  meets: 10, topic.mn01-dralin-free (MN01, before this quest starts)
+  told: 'topic.mn01-dralin-free: "a grey moss that grows on Reed-Sill Weir"'
 - term: Weeltul
-  meets: 20, name
+  meets: 10, topic.mn02-vosh-early ("Weeltul, our tree-minder, who tends the Hist")
   told: 'topic.mn02-weeltul-who: Jal-Veesa''s tree-minder'
   ask: topic.mn02-weeltul-who
 - term: the scar
-  meets: 30, topic.mn02-give-moss
-  told: '"the one place in the bark where I draw a little sap"'
+  meets: 25, topic.mn02-give-moss (said at stage 25; it sets 30, and topic.mn-scar opens at 30, straight after it)
+  told: '"The scar where I draw its sap"'
   ask: topic.mn-scar
 - term: sap
-  meets: 30, topic.mn02-give-moss
-  told: '"what a Hist bleeds"'
-  ask: topic.mn-sap
+  meets: 10, topic.mn02-weeltul-who
+  told: '"its sap, the tree''s own blood"; Okeeh''s MN01 Hist line has used the word without a gloss, so this line glosses it; topic.mn-sap opens at 30, once topic.mn02-give-moss has said it again'
 - term: the egg-pool
-  meets: 30, topic.mn02-give-moss
-  told: '"the pool among the roots where the town''s eggs lie"'
-  ask: topic.mn-eggs
+  meets: 10, topic.mn02-weeltul-who and topic.mn02-weeltul-waiting; 20, topic.mn02-vosh-moss on the way through Vosh-Leera
+  told: 'each line glosses it where it says it: "the pool at its foot, where our eggs lie", "the egg-pool by the roots of our Hist", "the pool where our eggs lie"; topic.mn-eggs opens at 25, after topic.mn02-vosh-moss'
 - term: the Toh-Reel-Ka
-  meets: 90, topic.mn02-vosh-work
-  told: '"the Secret Warriors, the Xeech-Leel''s order"'
-  ask: topic.mn-toh-reel-ka
+  meets: 30, topic.mn02-vosh-work
+  told: '"the Toh-Reel-Ka, the Secret Warriors of the Xeech-Leel"'
 - term: the Xeech-Leel
-  meets: 90, topic.mn02-vosh-work
-  told: '"the People of the New Beginning, who rule the province"'
-  ask: topic.mn-xeech-leel
+  meets: 30, topic.mn02-vosh-work
+  told: '"the People of the New Beginning, who rule the province now"'
 - term: the An-Xileel
-  meets: 90, topic.mn02-vosh-work
-  told: '"the party that ruled before them, and called Umbriel down"'
-  ask: topic.mn-umbriel
+  meets: 30, topic.mn02-vosh-work
+  told: '"The An-Xileel, who ruled before them, called the flying city Umbriel down on Lilmoth"'
 - term: Umbriel
-  meets: 90, topic.mn02-vosh-work
-  told: '"a flying city that came down on Lilmoth"'
-  ask: topic.mn-umbriel
+  meets: 30, topic.mn02-vosh-work
+  told: '"the flying city Umbriel", called down on Lilmoth'
 - term: the mad tree of Lilmoth
-  meets: 90, topic.mn02-vosh-work
-  told: '"Lilmoth''s Hist, which the An-Xileel used to call Umbriel"'
-  ask: topic.mn-umbriel
+  meets: 40 (decline), topic.mn02-vosh-umbriel, or 90 (join), Weeltul's topic.mn-umbriel, the topics that tell it
+  told: 'topic.mn02-vosh-umbriel: "they sang to the Hist of Lilmoth until it went mad"; topic.mn-umbriel: "after that tree had gone mad"'
 topics:
 - id: topic.mn02-vosh-early
   label: "Dralin Uveran said you would have work for me."
@@ -779,8 +772,7 @@ topics:
   essential: true
   intent: "Vosh-Leera, in her house. Checks: hasItem [thing.mn02.sithis-beard, 1]. Tells: she greets the player: she is
     Vosh-Leera, root-herald of Jal-Veesa; a root-herald speaks for a town's elders and its tree to anyone from outside,
-    so it was her order that struck the player's name from Dralin's roll. A little talk: she asks how they found the
-    weir, and says the town's Hist, the tall grey tree on its mound in the middle of the town, is sick this
+    so it was her order that struck the player's name from Dralin's roll. She says the town's Hist is sick this
     season. The moss is not for her: Weeltul, the tree-minder, needs it to warm the tree's egg-pool. She gives work only
     to one who helps the tree-minder first, so take it to Weeltul at the Hist, let her show you the tree, then come
     back here and Vosh-Leera will tell the player what they were freed for. Does: sets stage 25."
@@ -801,13 +793,13 @@ topics:
   stages: [25]
   essential: false
   intent: "Weeltul, while the player holds the moss. Tells: laid in an egg-pool as a poultice, Sithis' beard warms the
-    sap for a few days; her pool is cooling and she turns the eggs twice a day now. Give it to her and she will show
+    water for a few days; her pool is cooling and she turns the eggs twice a day now. Give it to her and she will show
     the player the tree. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn-hist
   label: What is a Hist?
   person: npc.mn.jal-veesa-minder
-  stages: [20, 25, 30, 90]
+  stages: [25, 30, 90]
   essential: false
   intent: 'Weeltul. Tells: the great thinking tree every Argonian town stands round; this one is the tall grey tree on its
     mound behind her, Jal-Veesa''s own. Its bark should be pale and soft; feel how dry it is now. Checks: nothing. Does:
@@ -824,11 +816,11 @@ topics:
 - id: topic.mn02-weeltul-waiting
   label: What are you waiting for?
   person: npc.mn.jal-veesa-minder
-  stages: [10]
+  stages: [10, 20]
   essential: false
   intent: "Weeltul, before Vosh-Leera has sent the player to her with the moss. Tells: she is waiting on Sithis' beard
-    from Reed-Sill Weir, west down the road, for her cooling pool; young crocodiles lie below the weir. Vosh-Leera
-    asked for the moss and will see it before Weeltul does. Checks: nothing. Does: nothing."
+    from Reed-Sill Weir, west down the road, for her cooling pool. Vosh-Leera
+    asked for the moss and will see it before Weeltul does, so a player who comes with the moss (stage 20) is sent to her first. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-give-moss
   label: I brought Sithis' beard from the weir.
@@ -844,8 +836,7 @@ topics:
     the bark where she draws a little sap, has closed and gives nothing; its egg-pool, where the town''s eggs lie among
     the roots, is cooling. The moss warms the sap for a few days but does not open the scar. She does not know the cause;
     no minder on the river does. If the tree dies, no egg in its pools will ever hatch again, and in a generation Jal-Veesa
-    is empty. She asks the player to lay a hand on the bark: a tree gives its blessing to those its
-    people trust, and the player brought the moss (the town''s shrine-blessing: waterbreathing for a time, or, for an Argonian,
+    is empty. She asks the player to lay a hand on the bark for its blessing, because the player brought the moss (the town''s shrine-blessing: waterbreathing for a time, or, for an Argonian,
     who already breathes water, resist poison). Vosh-Leera is waiting in her house on the bank. Does: sets stage 30, whose
     start takes the moss.'
   uses:
@@ -867,7 +858,7 @@ topics:
 - id: topic.mn-sap
   label: What is the sap?
   person: npc.mn.jal-veesa-minder
-  stages: [25, 30, 90]
+  stages: [30, 90]
   essential: false
   intent: 'Weeltul. Tells: sap is what a Hist bleeds, amber-coloured and thick. A hatchling licks its tree''s sap on its
     naming day, and the sap shapes its body for life. Drunk, it brings visions the tree sends, of far places; minders drink
@@ -877,7 +868,7 @@ topics:
 - id: topic.mn-scar
   label: What is the scar?
   person: npc.mn.jal-veesa-minder
-  stages: [25, 30, 90]
+  stages: [30, 90]
   essential: false
   intent: 'Weeltul. Tells: every Hist has one place in its bark, low on the trunk, where its minder cuts a little and the
     tree gives sap there and nowhere else; that is the scar. A healthy tree''s scar weeps sap when it is opened. A sick
@@ -888,7 +879,7 @@ topics:
 - id: topic.mn-umbriel
   label: What was Umbriel?
   person: npc.mn.jal-veesa-minder
-  stages: [25, 30, 90]
+  stages: [90]
   essential: false
   intent: 'Weeltul. Tells, in a line or two: a flying city that came down on Lilmoth long ago, called by the An-Xileel, who ruled the marsh then, through
     Lilmoth''s mad tree; every minder is taught it as a warning of what a tree can be made to do. Checks: nothing. Does:
@@ -912,14 +903,11 @@ topics:
   essential: true
   intent: "Vosh-Leera, in her house, privately: nobody names the order aloud in company. Tells: she is glad the player helped the
     tree-minder before anything else. The player has seen the tree. Trees are falling sick, one at a time, along the river, and nobody
-    knows why. She answers to people who want it found. They are the Toh-Reel-Ka, the Secret Warriors: the elite order
-    of the Xeech-Leel, the People of the New Beginning, who have ruled the province since the An-Xileel fell. In 4E 48
-    the An-Xileel, who ruled then, used the mad Hist of Lilmoth to call down the flying city Umbriel, and its dead
-    killed Lilmoth's people. The Xeech-Leel made the Toh-Reel-Ka so that no tree, and nobody allied with a tree, can
-    ever turn on the marsh like that again. They comb the work gangs for strangers with no kin and no ties, because
-    such a stranger makes a useful spy and a cheap one; she chose the player off the barge's list. Freeing them bought
-    no service: she asks whether the player will work for the order, for pay, now. The choice is the player's; she
-    will not hold the freeing against them (a question; its answers are topic.mn02-join and topic.mn02-decline).
+    knows why, and those she answers to want the cause found. They are the Toh-Reel-Ka, the Secret Warriors of the Xeech-Leel,
+    the People of the New Beginning, who rule the province now. The An-Xileel, who ruled before them, called the flying city
+    Umbriel down on Lilmoth, and the order was made so no tree can be turned like that again. They comb the gangs for strangers with no kin, because
+    such a spy comes cheap, and she chose the player. Will the player work for the order, for pay? (What Umbriel was is
+    told by topic.mn-umbriel and topic.mn02-vosh-umbriel; that freeing bought no service by topic.mn02-decline.) (a question; its answers are topic.mn02-join and topic.mn02-decline).
     Does: nothing. Checks: nothing."
   replies:
   - topic.mn02-join
@@ -960,8 +948,7 @@ topics:
 - id: topic.mn-toh-reel-ka
   label: Tell me about the Toh-Reel-Ka.
   person: npc.mn.vosh-leera
-  stages:
-  - 40
+  stages: [40]
   essential: false
   intent: 'Vosh-Leera. Tells: Toh-Reel-Ka is Jel for "Secret Warriors": toh, secret, as in xal-toh, sacred secret, and reel-ka,
     warrior. They are the Xeech-Leel''s order of spies and guards, made in the Void Nights, when the moons vanished and
@@ -975,20 +962,17 @@ topics:
 - id: topic.mn-xeech-leel
   label: Who are the Xeech-Leel?
   person: npc.mn.vosh-leera
-  stages:
-  - 40
+  stages: [40]
   essential: false
   intent: 'Vosh-Leera. Tells: Xeech-Leel means the People of the New Beginning: Xeech, the planting month, and leel, people.
     They took the province in the generations after Umbriel by being everything the An-Xileel were not. Their first promise
     is that no faction may speak alone with a tree; they swore to govern in the open, and their council sits at Helstrom.
-    Their Archwardens man the old forts, patrol the roads and collect the tolls; inland the towns and tribes run themselves, as Jal-Veesa
-    does. People call them "the Wardens", or "the New Beginning". Checks: nothing. Does: nothing.'
+    Their Archwardens man the old forts, but inland the towns, Jal-Veesa among them, run their own affairs. People call them "the Wardens", or "the New Beginning". Checks: nothing. Does: nothing.'
   new: true
 - id: topic.mn02-vosh-umbriel
   label: What was Umbriel?
   person: npc.mn.vosh-leera
-  stages:
-  - 40
+  stages: [40]
   essential: false
   intent: 'Vosh-Leera. Tells: in 4E 48 the An-Xileel, who ruled Black Marsh then, sang to Lilmoth''s Hist in secret until
     it went mad, and through it called down Umbriel, a flying city, onto the marsh. The city''s dead killed the people of

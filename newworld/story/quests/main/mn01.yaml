@@ -963,7 +963,7 @@ stages:
 - id: 50
   place: outpost-m13-m65
   journal: text.journal.mn01.50
-  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning he struck my name from his roll, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. He does not know why she wants me, and he is sour about it. He told me she will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir, a short walk east up the road. He also offered me one piece of the gear that dead cutters left behind, and I should take my pick of a Naga warhammer, a Naga sword, a bamboo bow with arrows and a flint knife, or a spell tome of Sparks, or tell him I will manage without."
+  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning he struck my name from his roll, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. He told me she will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir, a short walk east up the road. He also offered me one piece of the gear that dead cutters left behind, and I should take my pick of a flint warhammer, a flint sword, a bow and knife, or a spell tome of Sparks, or tell him I will manage without."
   learns:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh
@@ -1246,53 +1246,52 @@ endings:
   seen: the main quest's message that the thread is severed
 terms:
 - term: Black Marsh
-  meets: 10, look
+  meets: 31, topic.mn01-where
   told: 'topic.mn01-where: "Black Marsh, the Argonians'' country"'
   ask: topic.mn01-where
 - term: Ashgate Landing
-  meets: 20, topic.mn01-where
+  meets: 31, topic.mn01-where
   told: 'topic.mn01-where: a reed-cutters'' camp on the river west of Loriasel'
   ask: topic.mn01-where
 - term: the Owing
-  meets: 20, topic.mn01-where
+  meets: 31, topic.mn01-where
   told: 'topic.mn01-where: days of owed work in place of a cell'
   ask: topic.mn-owing
 - term: Dralin Uveran
-  meets: 20, topic.mn01-where
-  told: 'topic.mn01-where: the gang-master, a Dunmer who keeps the roll'
-  ask: topic.mn01-dralin-who
+  meets: 20, the trade answers (topic.mn01-trade-warrior and the rest), or 37, topic.mn01-five on the own-five path
+  told: 'the trade answers and topic.mn01-five: the gang-master, the man who runs the gang, out on the landing'
 - term: Vosh-Leera
   meets: 50, topic.mn01-dralin-free
   told: '"the root-herald of Jal-Veesa"'
   ask: topic.mn01-root-herald
 - term: root-herald
   meets: 50, topic.mn01-dralin-free
-  told: '"the one who speaks for the town''s elders and its tree to outsiders"'
+  told: '"She speaks for its elders and its Hist"'
   ask: topic.mn01-root-herald
 - term: Jal-Veesa
   meets: 50, topic.mn01-dralin-free
-  told: '"the town up the road east, round its Hist"'
+  told: '"Her house is in Jal-Veesa, a little past the weir"'
   ask: topic.mn-jal-veesa
 - term: Hist
   meets: 50, topic.mn01-dralin-free
-  told: '"the town''s great tree"'
+  told: '"its Hist, the great tree it is built round"'
   ask: topic.mn-hist
 - term: Sithis' beard
   meets: 50, topic.mn01-dralin-free
-  told: '"a grey moss that hangs on the woven weir at Reed-Sill Weir"'
+  told: '"a grey moss that grows on Reed-Sill Weir"'
   ask: topic.mn01-moss
 - term: Naga
-  meets: 50, topic.mn01-dralin-free
-  told: '"Naga make: the tribes of the deep swamp set flint in wood"'
+  meets: 50, the pick lines (topic.mn01-pick-warhammer, -sword, -bow)
+  told: '"Naga work, from the deep-swamp tribes who set flint in wood"'
 - term: Sparks
   meets: 50, topic.mn01-dralin-free
-  told: '"a spell tome of Sparks: read it and you can throw lightning from your hand"'
+  told: '"a tome of Sparks, a lightning spell"'
 - term: cuauololli, macana, yaomitl, tecpatl
   meets: 51 to 53, the names the game gives the Naga pieces
   told: 'the pick lines: what the dead cutter who carried each piece called it'
 - term: Reed-Sill Weir
   meets: 50, topic.mn01-dralin-free
-  told: '"the weir-wardens'' camp on the road, where the road meets the creek"'
+  told: '"a short walk east along the road"'
   ask: topic.mn01-moss
 topics:
 - id: topic.mn01-where
@@ -1359,8 +1358,7 @@ topics:
   - 20
   essential: true
   intent: "Okeeh. Tells: then the player can carry a blade and a shield. As she says it, the bar lifts from the hold's
-    door outside; she tells the player they can go out onto the landing now: the gang-master is out there and will want
-    their name. Does: sets stage 31 (One-Handed, Two-Handed, Block, Heavy Armor and Smithing each raised by five; the
+    door outside; she tells the player they can go out onto the landing now: the gang-master is out there and will want to see them. Does: sets stage 31 (One-Handed, Two-Handed, Block, Heavy Armor and Smithing each raised by five; the
     door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-hunter
@@ -1370,8 +1368,7 @@ topics:
   - 20
   essential: true
   intent: "Okeeh. Tells: there is game enough in the reeds for a hunter. As she says it, the bar lifts from the hold's
-    door outside; she tells the player they can go out onto the landing now: the gang-master is out there and will want
-    their name. Does: sets stage 32 (Archery, Sneak, Light Armor, Alchemy and One-Handed each raised by five; the door
+    door outside; she tells the player they can go out onto the landing now: the gang-master is out there and will want to see them. Does: sets stage 32 (Archery, Sneak, Light Armor, Alchemy and One-Handed each raised by five; the door
     unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-thief
@@ -1381,7 +1378,7 @@ topics:
   - 20
   essential: true
   intent: "Okeeh. Tells: she will count her spoons. As she says it, the bar lifts from the hold's door outside; she
-    tells the player they can go out onto the landing now: the gang-master is out there and will want their name. Does:
+    tells the player they can go out onto the landing now: the gang-master is out there and will want to see them. Does:
     sets stage 33 (Sneak, Lockpicking, Pickpocket, Speech and Light Armor each raised by five; the door unbarred).
     Checks: nothing."
   new: true
@@ -1392,8 +1389,7 @@ topics:
   - 20
   essential: true
   intent: "Okeeh. Tells: a mage with a blade, and on a reed gang. As she says it, the bar lifts from the hold's door
-    outside; she tells the player they can go out onto the landing now: the gang-master is out there and will want
-    their name. Does: sets stage 34 (Destruction, Alteration, Conjuration, One-Handed and Heavy Armor each raised by
+    outside; she tells the player they can go out onto the landing now: the gang-master is out there and will want to see them. Does: sets stage 34 (Destruction, Alteration, Conjuration, One-Handed and Heavy Armor each raised by
     five; Flames, Oakflesh and Conjure Familiar taught; the door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-healer
@@ -1404,7 +1400,7 @@ topics:
   essential: true
   intent: "Okeeh. Tells: the gang will want the player when the reed cuts their hands. As she says it, the bar lifts
     from the hold's door outside; she tells the player they can go out onto the landing now: the gang-master is out
-    there and will want their name. Does: sets stage 35 (Restoration, Alchemy, Illusion, Alteration and Speech each
+    there and will want to see them. Does: sets stage 35 (Restoration, Alchemy, Illusion, Alteration and Speech each
     raised by five; Healing, Clairvoyance and Oakflesh taught; the door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-nightblade
@@ -1414,7 +1410,7 @@ topics:
   - 20
   essential: true
   intent: "Okeeh. Tells: she will not ask whose nights. As she says it, the bar lifts from the hold's door outside; she
-    tells the player they can go out onto the landing now: the gang-master is out there and will want their name. Does:
+    tells the player they can go out onto the landing now: the gang-master is out there and will want to see them. Does:
     sets stage 36 (Illusion, Sneak, One-Handed, Destruction and Light Armor each raised by five; Clairvoyance and Flames taught; the door unbarred).
     Checks: nothing."
   new: true
@@ -1424,7 +1420,8 @@ topics:
   stages:
   - 20
   essential: true
-  intent: 'Okeeh. Tells: then name them, one at a time, and say when that is all; each skill named comes a little easier
+  intent: 'Okeeh. Tells: then name them one at a time until there are five, and say so once five are named; any skill will do,
+    Enchanting as much as Archery; each skill named comes a little easier
     from today (by five), and she will not take the same one twice. Does: sets stage 37. Checks: nothing.'
   new: true
 - id: topic.mn01-pick-one-handed
@@ -1442,7 +1439,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says One-Handed back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says One-Handed back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [OneHanded, 5]
@@ -1464,7 +1461,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Two-Handed back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Two-Handed back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [TwoHanded, 5]
@@ -1486,7 +1483,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Archery back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Archery back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Archery, 5]
@@ -1508,7 +1505,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Block back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Block back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Block, 5]
@@ -1530,7 +1527,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Heavy Armor back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Heavy Armor back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [HeavyArmor, 5]
@@ -1552,7 +1549,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Light Armor back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Light Armor back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [LightArmor, 5]
@@ -1574,7 +1571,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Smithing back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Smithing back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Smithing, 5]
@@ -1596,7 +1593,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Destruction back, that its first spell, Flames, is the player's to keep, and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Destruction back, that its first spell, Flames, is the player's to keep. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Destruction, 5]
@@ -1619,7 +1616,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Alteration back, that its first spell, Oakflesh, is the player's to keep, and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Alteration back, that its first spell, Oakflesh, is the player's to keep. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Alteration, 5]
@@ -1642,7 +1639,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Illusion back, that its first spell, Clairvoyance, is the player's to keep, and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Illusion back, that its first spell, Clairvoyance, is the player's to keep. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Illusion, 5]
@@ -1665,7 +1662,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Conjuration back, that its first spell, Conjure Familiar, is the player's to keep, and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Conjuration back, that its first spell, Conjure Familiar, is the player's to keep. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Conjuration, 5]
@@ -1688,7 +1685,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Restoration back, that its first spell, Healing, is the player's to keep, and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Restoration back, that its first spell, Healing, is the player's to keep. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Restoration, 5]
@@ -1711,7 +1708,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Enchanting back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Enchanting back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Enchanting, 5]
@@ -1733,7 +1730,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Alchemy back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Alchemy back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Alchemy, 5]
@@ -1755,7 +1752,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Sneak back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Sneak back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Sneak, 5]
@@ -1777,7 +1774,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Lockpicking back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Lockpicking back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Lockpicking, 5]
@@ -1799,7 +1796,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Pickpocket back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Pickpocket back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Pickpocket, 5]
@@ -1821,7 +1818,7 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Speech back and asks for the next, or for the player to say that is all. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Speech back. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Speechcraft, 5]
@@ -1879,13 +1876,7 @@ topics:
   label: What is a Hist?
   person: npc.mn.okeeh
   stages:
-  - 31
-  - 32
-  - 33
-  - 34
-  - 35
-  - 36
-  - 40
+  - 50
   - 90
   essential: false
   intent: 'Okeeh, an Argonian. Tells: a Hist is one of the great trees of Black Marsh, and they think. A Hist is as tall
@@ -1904,9 +1895,9 @@ topics:
   - 50
   - 90
   essential: false
-  intent: 'Dralin, a Dunmer. Tells: the Argonians'' great trees, grey-barked and as big as towers, with an egg-pool at the
+  intent: 'Dralin, a Dunmer. Tells: the Argonians'' great trees, as big as towers and older than anyone can say, with an egg-pool at the
     foot; every village stands round one, and they say the trees think. He has seen men stand with a hand on one for an
-    hour. Jal-Veesa''s is the tall grey tree in the pool at the middle of the town, and it has looked poorly since the rains.
+    hour. Jal-Veesa has one of its own, and it has looked poorly since the rains.
     Checks: nothing. Does: nothing.'
   uses:
   - fact.mn01.hist
@@ -1915,18 +1906,11 @@ topics:
   label: What is Jal-Veesa?
   person: npc.mn.okeeh
   stages:
-  - 31
-  - 32
-  - 33
-  - 34
-  - 35
-  - 36
-  - 40
+  - 50
   - 90
   essential: false
   intent: 'Okeeh. Tells: the town of the Veesa-Teeleel, the Sedge-Wardens, east up the road: stilt houses on mud banks round
-    its Hist, a lane down to the jetty on the creek, nets and fish drying on racks. The tall grey tree on its mound at
-    the middle of the town is its Hist. She buys the gang''s dried fish there. Checks: nothing. Does: nothing.'
+    its Hist, a lane down to the jetty on the creek, nets and fish drying on racks. She buys the gang''s dried fish there. Checks: nothing. Does: nothing.'
   uses: []
   new: true
 - id: topic.mn-jal-veesa
@@ -1936,8 +1920,8 @@ topics:
   - 50
   - 90
   essential: false
-  intent: 'Dralin. Tells: the Sedge-Wardens'' town, east up the road past Reed-Sill Weir: stilt houses round a pool with
-    their Hist in the middle. Its elders answer to nobody in Stormhold, and its root-herald, Vosh-Leera, speaks for them
+  intent: 'Dralin. Tells: the Sedge-Wardens'' town, east up the road past Reed-Sill Weir: stilt houses with
+    their Hist at the heart of them. Its elders answer to nobody in Stormhold, and its root-herald, Vosh-Leera, speaks for them
     to outsiders. Her house is in the town; any warden will point to it. Checks: nothing. Does: nothing.'
   uses:
   - fact.mn01.go-to-vosh
@@ -1975,7 +1959,8 @@ topics:
   - 90
   essential: false
   intent: 'Hara-Jeel. Tells: a reed-cutter of this gang, owing three hundred days for a debt at Stormhold; he came up on the barge beside
-    the player and does not know them either. The gang-master keeps the roll and says when a cutter''s days are done. Checks: nothing. Does: nothing.'
+    the player and does not know them either. The Dunmer who bought the gang''s days runs it and says when a cutter''s days are done; at stages 10 and 20 the player has heard none of
+    this, so he says it in plain words. Checks: nothing. Does: nothing.'
   new: true
 - id: topic.mn01-dralin-free
   label: (speaks first) You. Off the barge.
@@ -1990,23 +1975,20 @@ topics:
   - 36
   - 40
   essential: true
-  intent: "Dralin Uveran, a step from the hold's door as the player comes out. Tells: he is Dralin Uveran, gang-master
-    here. The player's name is not on his roll: he struck it this morning, before they cut a single reed, on an order
-    brought down the road by Vosh-Leera, the root-herald of Jal-Veesa, the one who speaks for that town's elders and
-    its tree to outsiders. He cannot refuse a root-herald. \"You must have friends in high places.\" He paid for the
-    player's months and has lost them. Vosh-Leera left word: she will have work for the player if they bring her some
-    Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir, the weir-wardens' camp where the road
-    east meets the creek; her house is in Jal-Veesa, a little further on past the weir. What she wants with either of
-    them he does not know and does not care to. Mind the crocodiles under the weir. Then: the player will need to look
-    after themselves on the road. He has not got much to spare, but he can offer one of these, Naga make (the deep-swamp tribes set flint in wood) left behind by dead cutters when the fever took them: a Naga warhammer, flint set in a wooden head; a Naga sword, a wooden blade edged
-    with flint; a bamboo bow with twenty flint-tipped arrows and a flint knife; or a spell tome of Sparks that one of
-    them carried up from Stormhold, which teaches a lightning spell. Take your pick. Does: sets stage 50. Checks:
-    nothing."
+  intent: "Dralin Uveran, a step from the hold's door as the player comes out. Tells: he is Dralin Uveran, gang-master.
+    He struck the player from his roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa. She will have
+    work for the player if they bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir, a short walk east along
+    the road. Her house is in Jal-Veesa, a little past the weir. She speaks for the town's elders and its Hist, the great
+    tree it is built round, so he could not refuse. Then he offers one piece of what dead cutters left: a flint warhammer
+    for two hands, a flint sword for one, a bow and knife, or a tome of Sparks, a lightning spell; or none. His lost days
+    are told in his topic.mn-owing, the crocodiles in topic.mn01-moss, that she never said why in topic.mn01-root-herald,
+    and the Naga make of the pieces in the pick lines. Does: sets stage 50. Checks: nothing."
   uses:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh
   - fact.mn01.moss
   - fact.mn01.gear
+  - fact.mn01.hist
   new: true
 - id: topic.mn01-pick-warhammer
   label: I'll take the warhammer.
@@ -2014,7 +1996,7 @@ topics:
   stages:
   - 50
   essential: true
-  intent: "Dralin. Says: \"The warhammer. The cutter who carried it called it a cuauololli. It is heavy, but with a strong arm behind it the flint will crack a crocodile's skull. Take it. I'll put the rest away.\" Does: sets stage 51, which gives the Naga Cuauololli. Checks: nothing."
+  intent: "Dralin. Tells: the warhammer is Naga work, from the deep-swamp tribes who set flint in wood; the cutter who carried it called it a cuauololli; heavy, but with a strong arm the flint will crack a skull; take it, and he stows the other three. Does: sets stage 51, which gives the Naga Cuauololli. Checks: nothing."
   uses:
   - fact.mn01.gear
   new: true
@@ -2024,7 +2006,7 @@ topics:
   stages:
   - 50
   essential: true
-  intent: "Dralin. Says: \"The sword. Its owner called it a macana. Keep the flint edge off stone, because it chips. Take it. I'll put the rest away.\" Does: sets stage 52, which gives the Naga Macana. Checks: nothing."
+  intent: "Dralin. Tells: the sword is a wooden blade edged with flint, made by the Naga, the tribes that live deepest in the swamp; its owner called it a macana; keep the edge off stone, because it chips; the player keeps the sword, and he puts the rest back. Does: sets stage 52, which gives the Naga Macana. Checks: nothing."
   uses:
   - fact.mn01.gear
   new: true
@@ -2034,7 +2016,7 @@ topics:
   stages:
   - 50
   essential: true
-  intent: "Dralin. Says: \"The bow and the knife, then. The cutter who carried them called the arrows yaomitl and the knife a tecpatl. The arrows will not last, so pick them up after you shoot. Take the lot. I'll put the rest away.\" Does: sets stage 53, which gives the Bamboo Bow, twenty Naga Yaomitl and the Naga Tecpatl. Checks: nothing."
+  intent: "Dralin. Tells: the bow and the knife; the Naga, the tribes far out in the swamp, chipped the knife from flint; the cutter who carried them called the arrows yaomitl and the knife a tecpatl; the arrows will not last, so pick them up after shooting; take the lot. Does: sets stage 53, which gives the Bamboo Bow, twenty Naga Yaomitl and the Naga Tecpatl. Checks: nothing."
   uses:
   - fact.mn01.gear
   new: true
@@ -2044,7 +2026,7 @@ topics:
   stages:
   - 50
   essential: true
-  intent: "Dralin. Says: \"The tome. It is Sparks, a lightning spell. I never read it, and better you than the damp. Take it. I'll put the rest away.\" Does: sets stage 54, which gives the Spell Tome: Sparks. Checks: nothing."
+  intent: "Dralin. Tells: the tome teaches Sparks, a spell that throws lightning from the hand; he never read it, and would rather the player had it than the damp; take it. Does: sets stage 54, which gives the Spell Tome: Sparks. Checks: nothing."
   uses:
   - fact.mn01.gear
   new: true
@@ -2066,7 +2048,7 @@ topics:
   - 90
   essential: false
   intent: 'Dralin. Tells: the gang-master of Ashgate Landing, a Dunmer of Stormhold who buys Owing days and works them
-    off on the reed. He has nothing more for the player. Checks: nothing. Does: nothing.'
+    off on the reed. Checks: nothing. Does: nothing.'
   new: true
 - id: topic.mn01-root-herald
   label: Who is Vosh-Leera?

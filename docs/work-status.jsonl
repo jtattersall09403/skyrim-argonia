@@ -36,3 +36,5 @@
 {"item": "quest:MN03:deployed", "state": "done", "evidence": "PLACES DEPLOY OK, job mn01-lay, 6 Dec 00:0x, DEPLOY_QUESTS mn01..mn05", "at": "2026-12-06T00:24:36Z"}
 {"item": "quest:MN04:deployed", "state": "done", "evidence": "PLACES DEPLOY OK, job mn01-lay, 6 Dec 00:0x, DEPLOY_QUESTS mn01..mn05", "at": "2026-12-06T00:24:36Z"}
 {"item": "quest:MN05:deployed", "state": "done", "evidence": "PLACES DEPLOY OK, job mn01-lay, 6 Dec 00:0x, DEPLOY_QUESTS mn01..mn05", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN01:intents", "state": "done", "evidence": "intent-check readers rounds 1-9 on branch lane/mn-intents, last round no undelivered intent", "at": "2026-12-06T03:43:08Z"}
+{"item": "quest:MN02:intents", "state": "done", "evidence": "intent-check readers rounds 1-9 on branch lane/mn-intents, last round no undelivered intent", "at": "2026-12-06T03:43:08Z"}
