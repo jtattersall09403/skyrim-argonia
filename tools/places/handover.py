@@ -107,7 +107,7 @@ def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, s
             k = json.loads(kept.read_text())
         except (OSError, ValueError):
             continue
-        if k.get("stamp") and not C.stamp_stale(k["stamp"], pdir, shard):
+        if k.get("stamp") and not C.stamp_stale(k["stamp"], pdir, shard) and not red_under_old_code(k, k["stamp"]):
             return k, True, ("built check current: a check built from these same files (by content) stands, though "
                              "another tree built the place since")
     return report, False, (f"built check NOT CURRENT: {'; '.join(why[:8])}{f' (and {len(why) - 8} more)' if len(why) > 8 else ''}: "

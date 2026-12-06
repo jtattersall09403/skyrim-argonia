@@ -168,3 +168,18 @@ def test_the_agents_command_takes_the_shared_tests_refresh():
     from pathlib import Path
     s = (Path(__file__).resolve().parents[2] / "tooling/check_my_place.sh").read_text()
     assert "tools.places refresh" in s and "tools.places build" not in s
+
+
+def test_a_kept_red_check_of_old_code_does_not_stand_either(tmp_path, monkeypatch):
+    """The refresh found Reed-Sill's red current through a check kept by content (checks/<key>.json)."""
+    import json
+    from tools.places import check as C, handover
+    shard = tmp_path / "out/places/shards/p"; (shard / "checks").mkdir(parents=True)
+    (tmp_path / "newworld/places/p").mkdir(parents=True)
+    red = {"results": {"draft": {"ok": False, "n": 17}}, "stamp": {"check_code": "old"}}
+    (shard / "check.json").write_text(json.dumps(red))
+    (shard / "checks/k.json").write_text(json.dumps(red))
+    monkeypatch.setattr(C, "stamp_stale", lambda stamp, pdir, sh: [])
+    from tools.places import outlink
+    monkeypatch.setattr(outlink, "place_out", lambda out, pid: tmp_path / "out")
+    assert handover.current_check(tmp_path, tmp_path / "out", "p")[1] is False
