@@ -253,3 +253,16 @@ def test_a_local_commit_already_on_origin_is_dropped_and_an_identical_staged_fil
     assert r.returncode in (0, 3), r.stdout + r.stderr
     assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
     assert g(env, main, "diff", "--cached", "--name-only") == ""
+
+
+def test_a_ledger_append_landed_elsewhere_at_another_line_is_dropped(scene):
+    """Two work-status rows landed through the scratch worktree after others' rows: git cherry sees another patch."""
+    env, main, other, tmp = scene
+    commit_in(env, other, {"led.jsonl": "r1\n"}, "ledger")
+    g(env, main, "pull", "-q", "origin", "main")
+    commit_in(env, other, {"led.jsonl": "r1\nr2\nmine\n"}, "others' row, then mine landed after it")
+    (main / "led.jsonl").write_text("r1\nmine\n")
+    g(env, main, "commit", "-qam", "my row")
+    r = level(env, main)
+    assert r.returncode in (0, 3), r.stdout + r.stderr
+    assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")

@@ -316,15 +316,38 @@ def resolved(tree: Path) -> None:
 
 
 
+
+def _held_by(tree: Path, commit: str, target: str) -> bool:
+    """Every line the commit adds is in origin's copy of its file, and every line it removes is not: an append to a
+    ledger landed elsewhere at another place in the file (git cherry sees another patch)."""
+    for f in out(tree, "diff-tree", "--no-commit-id", "--name-only", "-r", commit).splitlines():
+        theirs = git(tree, "show", f"{target}:{f}", check=False).stdout
+        have = set(theirs.splitlines())
+        diff = out(tree, "show", "--format=", "-U0", commit, "--", f).splitlines()
+        added = [ln[1:] for ln in diff if ln.startswith("+") and not ln.startswith("+++")]
+        gone = [ln[1:] for ln in diff if ln.startswith("-") and not ln.startswith("---")]
+        if any(a not in have for a in added) or any(g in have for g in gone if g.strip()):
+            return False
+    return True
+
 def drop_landed(tree: Path, target: str) -> list[str]:
     """Local commits whose change is already on origin (git cherry marks each "-": lane_commit.sh landed it through a
     scratch worktree) are dropped: the branch moves back past them, the files stay as they are (copies of origin's,
     cleared as stale by the fast-forward). A staged file identical to origin's is unstaged. Returns what was done."""
     done = []
     cherry = out(tree, "cherry", target, "HEAD").splitlines()
-    if cherry and all(ln.startswith("- ") for ln in cherry):
-        base = out(tree, "merge-base", target, "HEAD")
-        git(tree, "update-ref", "refs/heads/main", base, out(tree, "rev-parse", "HEAD"))
+    if cherry and all(ln.startswith("- ") or _held_by(tree, ln.split()[1], target) for ln in cherry):
+        base, old = out(tree, "merge-base", target, "HEAD"), out(tree, "rev-parse", "HEAD")
+        files = out(tree, "diff", "--name-only", base, old).splitlines()
+        git(tree, "update-ref", "refs/heads/main", base, old)
+        for f in files:   # a file still as the dropped commits left it takes origin's copy, which holds their change
+            p = tree / f
+            mine = git(tree, "rev-parse", f"{old}:{f}", check=False).stdout.strip()
+            now = git(tree, "hash-object", str(p), check=False).stdout.strip() if p.exists() else ""
+            theirs = git(tree, "show", f"{target}:{f}", check=False, binary=True)
+            if mine and now == mine and theirs.returncode == 0:
+                p.write_bytes(theirs.stdout)
+                git(tree, "reset", "-q", "--", f)
         done.append(f"dropped {len(cherry)} local commit(s) already on origin")
     for p in out(tree, "diff", "--cached", "--name-only").splitlines():
         idx = git(tree, "rev-parse", f":{p}", check=False).stdout.strip()
