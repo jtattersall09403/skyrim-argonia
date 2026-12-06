@@ -111,17 +111,22 @@ int main() {
   // the play clock stands still while the game is paused: a stage held by a message box for 30 s is not a miss
   PlayClock clock;
   CHECK(clock.advance(100, false) == 0);
-  CHECK(clock.advance(102, false) == 2);
-  CHECK(clock.advance(132, true) == 2);
-  CHECK(clock.advance(133, false) == 3);
+  CHECK(clock.advance(100.25, false) == 0.25);
+  CHECK(clock.advance(100.5, true) == 0.25);
+  CHECK(clock.advance(100.75, false) == 0.5);
+  // no tick for 30 s (a message box held the game, the ticks waiting behind it): not play
+  CHECK(clock.advance(130.75, false) == 1.0);
   Walk w3(p.station);
   set("stage ARG_PG_TakeInside >= 10", "20");
   set("objective ARG_PG_TakeInside 10 shown", "shown");
   set("items player 000A02:ArgoniaProvingGround.esp = 0", "0");
   set("done ARG_PG_TakeInside 20", "not done");
-  CHECK(w3.tick(clock.advance(140, false), read) != Status::Fail);
-  CHECK(w3.tick(clock.advance(141, false), read) != Status::Fail);
-  CHECK(w3.tick(clock.advance(180, true), read) != Status::Fail);
+  CHECK(w3.tick(clock.advance(131, false), read) != Status::Fail);
+  CHECK(w3.tick(clock.advance(131.25, false), read) != Status::Fail);
+  CHECK(w3.tick(clock.advance(170, false), read) != Status::Fail);
+  double t = 170;
+  for (int i = 0; i < 20; ++i) w3.tick(clock.advance(t += 0.25, false), read);  // 5 s of play with stage 20 not done
+  CHECK(w3.tick(clock.advance(t += 0.25, false), read) == Status::Fail);
   CHECK(log_name("pg-take-inside", "20261129T120000Z") == "ArgoniaProof-pg-take-inside-20261129T120000Z.log");
 
   if (failed) std::fprintf(stderr, "%d failed\n", failed);

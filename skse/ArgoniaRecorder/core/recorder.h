@@ -4,6 +4,7 @@
 // mismatch in plain words. Every step's wanted and actual state goes to the log, one line a check.
 #pragma once
 
+#include <algorithm>
 #include <functional>
 #include <string>
 #include <vector>
@@ -124,12 +125,15 @@ class Walk {
 
 // The walk's clock: seconds of play, which stand still while a menu pauses the game. A step's settle time is
 // counted on it, so a stage whose fragment waits on a message box (or the console held open) is read once the
-// player has answered, and no verdict box is raised over another box.
+// player has answered, and no verdict box is raised over another box. The game runs the recorder's tick a few
+// times a second while it plays and not at all while a menu holds it, so a gap longer than `max_step` between
+// two ticks is time the game stood still, never play.
 struct PlayClock {
   double played{0};
   double last{-1};
+  double max_step{0.5};
   double advance(double now, bool paused) {
-    if (last >= 0 && !paused) played += now - last;
+    if (last >= 0 && !paused && now > last) played += std::min(now - last, max_step);
     last = now;
     return played;
   }
