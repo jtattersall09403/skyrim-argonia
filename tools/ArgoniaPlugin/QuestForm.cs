@@ -2084,7 +2084,7 @@ static class QuestForm
             if (PlayerTriggers.TryGetValue(kind, out var onP))
             {
                 // the player's sleep, first theft or a timer of game hours: ARG_AliasEffects on an alias of the player of its
-                // own (as the Dark Brotherhood's visit waits on the sleep; the tracked stat Items Stolen; a game-time update),
+                // own (as the Dark Brotherhood's visit waits on the sleep; OnItemAdded with Items Stolen risen, as TGRNTPlayer; a game-time update),
                 // its rows the stage set from its prerequisite; a timer's clock is started by its prerequisite stage
                 var pa = new QuestAlias { ID = (uint)b.Q.Aliases.Count, Type = QuestAlias.TypeEnum.Reference, Name = $"player:{id}" };
                 pa.ForcedReference.SetTo(Player);

@@ -6,7 +6,9 @@ until); 1 the player takes it (defaultSetStageOnPlayerAcquire's OnContainerChang
 spell of the School skill (or the one Effect) on it (OnMagicEffectApply, as MG01's spell test hooks the cast on its
 target's alias); 5 it yields in a fight (OnEnterBleedout: its fight quest's alias is Essential while the fight runs); on
 the player's own alias: 6 the player wakes from sleep (OnSleepStop, as the Dark Brotherhood's visit waits on the
-player's sleep); 7 the player steals a thing (the tracked stat Items Stolen); 8 Hours of game time pass after the
+player's sleep); 7 the player steals a thing (OnItemAdded on the player's alias with
+the stat Items Stolen above its count when the quest started, as the Thieves Guild's TGRNTPlayer reads the stolen
+value on OnItemAdded); 8 Hours of game time pass after the
 StartTimer row arms the clock (RegisterForSingleUpdateGameTime). On its reference: 9 the player opens the door (OnOpen,
 which a locked door does not raise while the player only tries it). The rows guard themselves, so an event that comes again
 does nothing again.}
@@ -18,12 +20,13 @@ Int Property On = 0 Auto
 String Property School = "" Auto
 MagicEffect Property Effect = None Auto
 Float Property Hours = 0.0 Auto
+Int Stolen = 0
 
 Event OnInit()
 	If On == 6
 		RegisterForSleep()
 	ElseIf On == 7
-		RegisterForTrackedStatsEvent()
+		Stolen = Game.QueryStat("Items Stolen")
 	EndIf
 EndEvent
 
@@ -46,8 +49,8 @@ Event OnSleepStop(Bool abInterrupted)
 	EndIf
 EndEvent
 
-Event OnTrackedStatsEvent(String asStat, Int aiValue)
-	If On == 7 && asStat == "Items Stolen"
+Event OnItemAdded(Form akBaseItem, Int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
+	If On == 7 && Game.QueryStat("Items Stolen") > Stolen
 		ARG_Effects.Run(Op, What, Num, 0, Op.Length, GetOwningQuest(), GetReference())
 	EndIf
 EndEvent

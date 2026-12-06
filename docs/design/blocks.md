@@ -27,7 +27,7 @@ is a change to the form, the builder, the reader and the paper game together, wi
 | opening a door (`open`) | `ARG_AliasEffects` On 9 on the door's alias (OnOpen by the player), its rows IfStageDone (prerequisite), an `until`'s IfStageAtMost, SetStageIfRunning: a locked door the player only tries raises no OnOpen, as it raises OnActivate | vanilla's doors that move a quest once open (OnOpen on a door's reference); proven at station pg36 |
 | a death (`death`) | `defaultSetStageOnDeathRefAlias` on the person's alias; with `until`, `ARG_AliasEffects` with the window's guards | 20 quests |
 | another quest's stage (`quest_stage`) | two rows on that quest's stage: IfStageDone (prerequisite), SetStageIfRunning | 86 quests read another quest's stage; 1,596 INFOs do |
-| the player's first theft (`theft`) | `ARG_AliasEffects` On 7 on an alias of the player, on the tracked stat "Items Stolen" | the tracked-stats events vanilla's quests register for |
+| the player's first theft (`theft`) | `ARG_AliasEffects` On 7 on an alias of the player, `OnItemAdded` with the stat "Items Stolen" risen since the quest started | TGRNTPlayer's OnItemAdded on the Thieves Guild's player alias (TGRNT 060990) |
 | the player waking from sleep (`wake`) | `ARG_AliasEffects` On 6 on an alias of the player (RegisterForSleep, OnSleepStop) | the Dark Brotherhood's visit on the player's sleep |
 | two of a place's people meeting (`start: {by: actor_dialogue}`) | a quest of the Story Manager's Actor Dialogue event (ADIA): two aliases filled from the event's actors, each a speaker, awake, in no scene, loaded and within reach of the spot; a quest node of ours with the scene's hours and a 24-hour reset; the scene begins with the quest and stops it | the 66 `DialogueWhiterun...Scene` quests: Actor1 and Actor2 from ADIA, `WhiterunConvoScenes`' quest nodes, 24 hours each |
 | game hours passing (`timer`, with `hours`) | `ARG_AliasEffects` On 8 on an alias of the player, its clock started by the prerequisite stage (RegisterForSingleUpdateGameTime) | the sieges' and the civil war's game-time updates |
@@ -152,7 +152,7 @@ before its first use. The middle column is where each was first asked for:
 | the player's name set from a conversation | the main quest's opening | the game's own name entry opened by a stage |
 | a fight that ends in a yield | a duel or brawl a quest calls for (Blackrose's gate, the pirates' tavern, the merchants' and the Chainbreakers' fights) | Skyrim's brawl: the person yields when badly hurt, which sets a stage |
 | a visitor who wakes the player from rest | the thieves' recruiter | the sleep event Skyrim's Dark Brotherhood visit uses |
-| the player's first theft starts a quest | the thieves' recruiter | the tracked stat Items Stolen on an alias of the player |
+| the player's first theft starts a quest | the thieves' recruiter | OnItemAdded on an alias of the player, the stat Items Stolen risen |
 | a fade to black after which a person is gone | a person who leaves at the end of a talk (the thieves' visitor, people the Chainbreakers free, the Sisei-Xul's dying man) | an ImageSpaceModifier fade with the person disabled behind it |
 | a spell cast in front of a person as a test | joining the necromancers | a spell-cast event near the named person; a gate on Conjuration 20 stands in until proven |
 | handing in a potion the player made | the Sisei-Xul's healing potion and painless poison | a created potion with the named effect found in the inventory (SKSE's Papyrus) and taken |
@@ -252,8 +252,9 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   thing or the death of its creature there sets its first shown stage. No giver, no story manager.
 - **The player's first theft starts a quest** (`theft` trigger; station 31). The quest runs from the game's start at
   a hidden stage 0 (as a quest found at its site); a `theft` trigger from 0 is `ARG_AliasEffects` On 7 on an alias of
-  the player that registers for the tracked stat "Items Stolen" (`RegisterForTrackedStatsEvent`); any theft, anywhere,
-  sets the first shown stage, once. No story manager node is needed.
+  the player: it counts the stat "Items Stolen" when the quest starts and, on each `OnItemAdded` to the player, sets
+  the first shown stage once the count has risen, as the Thieves Guild's TGRNTPlayer reads the stolen value on its
+  player alias's OnItemAdded (no vanilla alias script uses the tracked-stats event); any theft, anywhere, sets it, once. No story manager node is needed.
 - **A visitor who wakes the player** (`wake` trigger, `bring_to_player`; station 31). As the Dark Brotherhood's visit:
   a `wake` trigger is `ARG_AliasEffects` On 6 on an alias of the player (`RegisterForSleep`, `OnSleepStop`), moving the
   quest when the player wakes in its window. The stage's `bring_to_player` row moves the visitor (placed switched off)
