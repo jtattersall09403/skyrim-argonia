@@ -721,11 +721,9 @@
   "trigger.line:answer:person@outside": {
    "hash": "7eb26f3f9e274f92",
    "station": "pg02",
-   "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-0f2d64426aae.esp",
-   "esp_sha": "87d5268598d1d27a",
-   "rekeyed_from": "ArgoniaProvingGround-05e1d2588e04.esp",
-   "rekeyed_fields": []
+   "log": "hand: walked on 1e3a188dd7c2 on a new game, the sample for the empty-array VMAD carry: begun with Hall Keeper 2 (opened by a console moveto), Keeper 2 walked up and opened in the menu with only Yes and No (7914, 7915); left without answering, he opened again with Yes and No (7919); Yes moved the stage and Anything else was offered (7920, 7921); the last word ended it; recorder PASS (7923)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.line:answer:person@outside > trigger.death:person@outside": {
    "hash": "b4c39b6e3c9ac07b",
@@ -748,29 +746,23 @@
   "trigger.line:speaks_first:person@outside": {
    "hash": "7eb26f3f9e274f92",
    "station": "pg02",
-   "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-0f2d64426aae.esp",
-   "esp_sha": "87d5268598d1d27a",
-   "rekeyed_from": "ArgoniaProvingGround-05e1d2588e04.esp",
-   "rekeyed_fields": []
+   "log": "hand: walked on 1e3a188dd7c2 on a new game, the sample for the empty-array VMAD carry: begun with Hall Keeper 2 (opened by a console moveto), Keeper 2 walked up and opened in the menu with only Yes and No (7914, 7915); left without answering, he opened again with Yes and No (7919); Yes moved the stage and Anything else was offered (7920, 7921); the last word ended it; recorder PASS (7923)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.line:speaks_first:person@outside > trigger.line:answer:person@outside": {
    "hash": "7eb26f3f9e274f92",
    "station": "pg02",
-   "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-0f2d64426aae.esp",
-   "esp_sha": "87d5268598d1d27a",
-   "rekeyed_from": "ArgoniaProvingGround-05e1d2588e04.esp",
-   "rekeyed_fields": []
+   "log": "hand: walked on 1e3a188dd7c2 on a new game, the sample for the empty-array VMAD carry: begun with Hall Keeper 2 (opened by a console moveto), Keeper 2 walked up and opened in the menu with only Yes and No (7914, 7915); left without answering, he opened again with Yes and No (7919); Yes moved the stage and Anything else was offered (7920, 7921); the last word ended it; recorder PASS (7923)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.line:speaks_first:person@outside > trigger.line:topic:person@outside": {
    "hash": "7eb26f3f9e274f92",
    "station": "pg02",
-   "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-0f2d64426aae.esp",
-   "esp_sha": "87d5268598d1d27a",
-   "rekeyed_from": "ArgoniaProvingGround-05e1d2588e04.esp",
-   "rekeyed_fields": []
+   "log": "hand: walked on 1e3a188dd7c2 on a new game, the sample for the empty-array VMAD carry: begun with Hall Keeper 2 (opened by a console moveto), Keeper 2 walked up and opened in the menu with only Yes and No (7914, 7915); left without answering, he opened again with Yes and No (7919); Yes moved the stage and Anything else was offered (7920, 7921); the last word ended it; recorder PASS (7923)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.line:topic:person@inside": {
    "hash": "6fd82993a967505a",
@@ -784,11 +776,9 @@
   "trigger.line:topic:person@inside > trigger.line:speaks_first:person@outside": {
    "hash": "7eb26f3f9e274f92",
    "station": "pg02",
-   "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-0f2d64426aae.esp",
-   "esp_sha": "87d5268598d1d27a",
-   "rekeyed_from": "ArgoniaProvingGround-05e1d2588e04.esp",
-   "rekeyed_fields": []
+   "log": "hand: walked on 1e3a188dd7c2 on a new game, the sample for the empty-array VMAD carry: begun with Hall Keeper 2 (opened by a console moveto), Keeper 2 walked up and opened in the menu with only Yes and No (7914, 7915); left without answering, he opened again with Yes and No (7919); Yes moved the stage and Anything else was offered (7920, 7921); the last word ended it; recorder PASS (7923)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.line:topic:person@inside > trigger.line:topic:person@inside": {
    "hash": "6fd82993a967505a",
@@ -847,11 +837,9 @@
   "trigger.line:topic:person@outside > trigger.line:speaks_first:person@outside": {
    "hash": "7eb26f3f9e274f92",
    "station": "pg02",
-   "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-0f2d64426aae.esp",
-   "esp_sha": "87d5268598d1d27a",
-   "rekeyed_from": "ArgoniaProvingGround-05e1d2588e04.esp",
-   "rekeyed_fields": []
+   "log": "hand: walked on 1e3a188dd7c2 on a new game, the sample for the empty-array VMAD carry: begun with Hall Keeper 2 (opened by a console moveto), Keeper 2 walked up and opened in the menu with only Yes and No (7914, 7915); left without answering, he opened again with Yes and No (7919); Yes moved the stage and Anything else was offered (7920, 7921); the last word ended it; recorder PASS (7923)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.line:topic:person@outside > trigger.line:topic:person@inside": {
    "hash": "86dd8b400261721c",
