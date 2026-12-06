@@ -143,9 +143,14 @@ game's state is written beside the still and burnt into a caption strip under it
   the keys); a container, the inventory or the magic list, Tab; the tween menu (Skills, Magic, Items, Map), Escape.
   Tab with nothing open opens the tween menu, which happens when a conversation or a container has already closed
   itself (Take All, R, closes the container). A conversation does not show in `state.menu`; Tab ends it.
+- **Talking as a player does**: talk counts as seen when it is opened the player's way. Stand a few hundred units
+  off, walk up with W, turn to face the person, take a still to read the prompt ("E Talk <name>"), then press E.
+  When the crosshair finds something else first (a rack, a bed roll), step round it as a player would. A sleeping
+  person shows no talk prompt, as in Skyrim.
 - **Talking without aiming**: `-Console '<person ref>.activate player'` opens the conversation with that person
   wherever the camera points. A ref given as a form id that starts with a digit does not parse that way: send
-  `prid <id>|activate player`. Say in the walk's notes each time this stands in for E.
+  `prid <id>|activate player`. It stands in for E only: say so in the walk's notes each time, and the talk is seen
+  only once someone at that place has also been opened by a walk-up and E.
 - **A person who will not talk**: when neither E nor the console opens a person who shows "Talk", read what holds
   them before calling it a fault: `sqv <quest>` on the place's arrival scene (`ARG_SC_<Place>_Arrival...`, in
   ArgoniaScenes.esp) and on the place talk quest `ARG_PlaceTalk` shows whether each runs and who fills its
@@ -171,7 +176,11 @@ game's state is written beside the still and burnt into a caption strip under it
   --for <ref>` chooses, on walked ground with the thing in sight, never at an offset picked by hand (an offset stands
   in a channel or behind a tent wall). Take each look twice, from two angles.
 - **Set the hour**: `-Cmd 'hour=22' -Wait` sets the game's hour. Wait about 20 seconds and take the still again,
-  because the sky changes slowly.
+  because the sky changes slowly. Read the hour on every still's caption: it can jump hours between two stills
+  (after a stalled call or a long load), so set it again before any read that depends on it.
+- **A key left held**: a hand call stopped part-way can leave a movement key down, and the player then runs on by
+  themselves. Read the position on two stills a few seconds apart; if it moves while no key is sent, tap that key
+  (`-Keys W`) and read twice again. Never stop a hand call that is mid-move; let it finish.
 - **Try a door, a person, a sign or a bed as a player would**: walk up to it with short steps (`-Keys 'W:0.3'`), and
   turn by a small angle to aim the crosshair at it (`-Mouse '40,0'` turns a little right, `'-40,0'` a little left,
   `'0,30'` a little down). The still is a grab of the screen, so it shows the game's prompt under the crosshair.
