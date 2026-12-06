@@ -5,7 +5,7 @@ description: Write topic dialogue in Morrowind's voice, built as Skyrim topics, 
 
 # Writing dialogue for one person
 
-In the quest path ([quest-system](../quest-system/SKILL.md)) this comes after quest-write's briefs and the designed quest's paper playtest, and before text-review, the intent check (section 6) and quest-build. The written quest is not played on paper again.
+In the quest path ([quest-system](../quest-system/SKILL.md)) this comes after quest-write's briefs and the designed quest's paper playtest, and before text-review, the intent check (section 6) and quest-build. The written lines are checked against their intents (section 6), not played; the built quest is played in quest-playtest moment 2.
 
 The goal: lines that read as if they were Morrowind's, about our people
 and places in the new world; the lines become records made by the generic builder. Bans are in `bans.yaml`, voice evidence in
@@ -149,6 +149,8 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 
 ## 4. Voice rules
 
+A line that speaks of a village's sick Hist follows place-story "Quest states".
+
 - **A line tells; a question is a choice.** A speaker asks the player something ("What name?", "Did you see?", "Give
   me a reason", "Are you crossing?") only when the brief lists the reply topics. With none, the speaker says what
   they know or what they need, as a statement.
@@ -231,8 +233,6 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 - **A thing that was there from the start may already be taken**: "it was left there", never "it still lies there".
 - **The briefing is four short paragraphs at most**; the rest is told by the people on the spot.
 - **One topic per speaker**: a line several people share is one topic each.
-
-**A village's sick Hist.** A line that speaks of a village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from; that village's tree is in `story/data/sick-hist-schedule.jsonl` and built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
 
 ## 5. Process
 

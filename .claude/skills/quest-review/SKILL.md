@@ -26,7 +26,7 @@ true of the built world and buildable inside the ceiling, while changing it is c
   skills; a step whose entry, objective and target do not say what to do and where.
 - **(f) Outside the ceiling**: anything [quest-system](../quest-system/SKILL.md) does not list, even where the form
   would compile it (a line or journal entry that implies a person walks for the quest, an event staged in view, a
-  stage that waits on the player reaching a place); a switch on or off not away from the player; more than one person
+  stage that waits on the player reaching a place other than an arrival zone); a switch on or off not away from the player; more than one person
   speaking first.
 - **(g) Untrue of the built world**: a place, person or thing that is neither a placement row nor in the census; a
   spot not measured; a line, prompt or journal entry that describes what is not there, work the person is not seen
@@ -91,28 +91,17 @@ Premise and truth
 The trail
 4. Does each conclusion have at least three clues in at least two forms?
 5. Can the player finish after missing any one clue, failing any one check, or going in another order? Does the
-   record say, for every person reachable early and every step doable out of order, whether the quest skips ahead
-   cleanly or the person refuses and sends the player back; does the opening send them to one place at a time?
+   record answer out of sequence and too soon (quest-write §3a.9)?
 6. Does the player find out or decide something, rather than being told?
 
 Play
 7. Is each thing to do next its own stage, with its entry, objective and target as quest-write rule 10 and §3a.2
-   give them? Follow every sent journey as the
-   player would, from the giver's line and the journal alone: walk it leg by leg on the world's data (`python3 -m
+   give them? Follow every sent journey as a player would, from the giver's line and the journal alone, against
+   quest-write §4 step 8 and dialogue-write section 4 Directions, walking it leg by leg on the world's data (`python3 -m
    tools.questform.directions facts FROM TO`, `python3 -m tools.questform.routes walk FROM TO --way road|marsh|water`)
-   and at every road, gate or street ask: could I pick this one out of the others at this spot from what I was
-   told (its side, its landmark, its sign, what stands at a street's mouth and whether it climbs), and would I know
-   which way to turn? Is each leg one way, with no second road given by compass name, and does every sign and road
-   stay still while the player acts? Is every thing the giver mentions that I could not know (a travel, a group)
-   something I can ask her about, and is the fare given for a paid travel? Say where you would leave by the wrong way, take the wrong arm at a fork, miss a turn or walk past the place.
-   Is every landmark given there, in that order and on that side, and is the arrival recognisable? Is a compass word
-   the whole of the directions only for something close, and no count of paces anywhere? Does a far place have the
-   network's way and a way on foot, or the network alone with its reason said? Is a minor place told by its major
-   place and "ask there", with tellers there? Read the quest line's directions whole: do any two share one shape
-   (the same distance phrase, the same frame), and are ask-around, Speech and bribe varied across the line? Does
-   every person the quest sends the player to at a place have the ask for a person rows, true to the place's design? Does
-   `python3 -m tools.questform.directions check` (bookkeeping) pass? Does the entry follow §3a.4 (the thing, the place and the obstacle; no menu of ways, lint B22; not too vague)? Does any mention of another route say only that
-   there is one, with its carrier at or before that stage?
+   and listing each place a walker would go wrong. Does `python3 -m tools.questform.directions check` (bookkeeping)
+   pass? Does the entry follow §3a.4 (the thing, the place and the obstacle; no menu of ways, lint B22; not too vague)?
+   Does any mention of another route say only that there is one, with its carrier at or before that stage?
 8. Can the player say each prompt with what they know at that stage, and is each a sentence? Does every question a
    speaker asks have reply topics, and every offer the result that delivers it? Does any line refuse while it moves
    the quest? Stage by stage, who leads, and do they (quest-write rule 8)? Is each core exchange marked `core` and chained

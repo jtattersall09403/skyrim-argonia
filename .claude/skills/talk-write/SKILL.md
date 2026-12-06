@@ -40,11 +40,10 @@ person who is also in a quest's cast says nothing in their own talk that the que
    own notes and ties, the named things near their spot, the gives, the quests. The writer adds no fact (dialogue-write, section 1); a line that needs one goes back to the record (place-people, the place record or the quest record), and the brief is rebuilt.
 4. **Names** (`story/design/quests/35-cast.md` §54, `86-never-reuse-names.md`) are place-people's; talk_check enforces them: at most a third of a place Verb-the-Noun, an image (water, reed, root, stone...) once a place, no
    canon or never-reuse name for a nobody, nothing Nordic.
-5. **One holder per fact; a topic only where there is something to say.** The place is one echo window: the player
-   hears its people one after another. Each told note of the place has one holder, the person whose work, stake or
-   sheet makes it theirs (`talk_place` assigns them, spread over the people); the others never tell it, and point to the holder only where a player would otherwise be stuck. Greetings and `talk.self` are everyone's; `talk.place`,
-   `talk.work` and `talk.directions` are written for a person only where they have something of their own to say.
-   The rest of the place gives the **shared answer**: `newworld/story/talk/<place id>/_place.tsv`, one entry per
+5. **One holder per fact; a topic only where there is something to say** (dialogue-write section 1). The place is one
+   echo window, and `talk_place` assigns each told note of the place to its holder, spread over the people.
+   `talk.place`, `talk.work` and `talk.directions` are written for a person only where they have something of their
+   own to say. The rest of the place gives the **shared answer**: `newworld/story/talk/<place id>/_place.tsv`, one entry per
    topic (no greetings), plain and short, said by anyone of the place's town faction who has no entry of their own.
    A city's many people share **pools** as Skyrim's townsfolk do: `_<faction>.tsv` (`_guard`, `_household.<id>`, a
    faction of the place's `formids.json`), one entry per topic said by that faction's people who have none of their
@@ -57,7 +56,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    it goes into the quest record's `rumours` rows (`place`, `person`, `text`; quest-write); the place's talk store carries none. The build gates each to the quest's start window.
    A quest's ask-around topic (blocks.md "Ask around") is the quest's too: a newly drafted place within reach of a
    place a quest sends the player to gets the topic for the people the rule picks (`python3 -m
-   tools.questform.askaround pick <record> <stage>`), written as that quest's lines.
+   tools.questform.askaround pick <record> <stage>`), written as that quest's lines. A line that speaks of a village's sick Hist follows place-story "Quest states".
 7. **Magic as the people know it.** The brief carries the culture's row of `newworld/sources/magic/magic.json`
    (what its people cast, sell and teach, its hostiles' magic) and the place's `communion` row. People speak of it as folk practice: a tree is heard, a healer mends, the Naga spit sludge. Only foreigners say
    "school" or "Mysticism" (`story/lore/topics/magic-practice.md`). The minder alone tells the deed.
@@ -68,8 +67,6 @@ person who is also in a quest's cast says nothing in their own talk that the que
    it in their greetings, so the player hears it from either.
 9. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
    greeting most of all), and no "ask X" closing recurs across the place (`personality gimmicks` flags both).
-
-**A village's sick Hist.** A line that speaks of a village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from; that village's tree is in `story/data/sick-hist-schedule.jsonl` and built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
 
 ## The loop
 
@@ -91,8 +88,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    reword the later person's line.
 6. **Lengths, gimmicks and reader.** `python3 -m tools.argonia_world.personality gimmicks --place P` reads 0
    faults, and `lengths --place P` flags no kind. Then one
-   `reader` pass over all the place's lines in the order a player meets them (style guide, bans, personification B01
-   and B24 and B25 (a noun butting against a noun, any verb) by name), asked: does everyone sound the same, in
+   `reader` pass over all the place's lines in the order a player meets them (style guide, bans, personification and noun-against-noun (B01, B24, B25) by id), asked: does everyone sound the same, in
    length, rhythm or way of answering? Does anyone read as a gimmick or a caricature? Does any line squash too much
    into too few words? Fix, and rerun steps 5 and 6.
 7. **Build.** The lines are kept at `newworld/story/talk/<place id>/<person id>.tsv` (`<topic>\t<text>`, several lines

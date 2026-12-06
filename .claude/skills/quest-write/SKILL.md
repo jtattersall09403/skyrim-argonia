@@ -28,13 +28,13 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
   back to the story's author (story-line §5).
 - **A minor quest with a row** (most places already have quests as premises: `db query "SELECT id, code, premise
   FROM quest WHERE settlement = '<place id>'"`) starts from it: `python3 -m tools.argonia_world.quest_record export
-  <quest id> -o <quest>.yaml`, its entry in `story/design/quests/50-side-quests.md`, its row in
-  Build on its premise, cast and beats.
+  <quest id> -o <quest>.yaml`, read its entry in `story/design/quests/50-side-quests.md`, and build on its premise,
+  cast and beats.
 - **A communion deed** starts from its tree's row in `newworld/sources/magic/magic.json` (`communion`): the minder
   gives it, the deed and its things are given, its blocks are listed, and it ends with `learn_power` at the scar
   teaching the row's power (the spell record of the magic patch). A deed marked "found at its site" starts on the
   take or the kill there and its journal points to the tree. Write it as a minor quest at the tree's place when that
-  place is drafted; Aroxhu's waits for the potion hand-in block to be proven.
+  place is drafted; A deed that needs a block not yet proven waits for its station (quest-build, Proving a block).
 - **A new premise** with no row: export a small worked quest of the same group (`quest.local.lq25`) as the shape to
   fill, and give it a new id and code. The code is two capitals and two digits: take the prefix the place's quests
   already use (`db query "SELECT code FROM quest WHERE settlement = '<place id>' ORDER BY code"`; the longest run
@@ -237,15 +237,11 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    1. The entry records what the player has just been told, seen or overheard in the world (sometimes with a little
       more detail). Every fact in it has another carrier at or before that stage, so nothing is learnt first from
       the journal.
-   2. Say who saw, heard or read what and what they made of it, in full sentences. A sign, jar, map, stone, vision or
-      tree does not "mean", "show", "say", "tell" or "suggest" (lint B24).
-   3. Do not butt a noun against a noun with the joining word left out, with any verb (lint B25: "a wreck the
-      fishers call cursed", "the temple people pray at"); the sentence forms that join them are in
-      [dialogue-write](../dialogue-write/SKILL.md) section 5 step 3, a different one from the last time. Steps 2
-      and 3 apply to `claim` and plot prose too.
-   4. End with a call to action for the step, varied ("I should", "she asked me to", "I was told to"; "I'm to" at
+   2. Write the entry to [dialogue-write](../dialogue-write/SKILL.md) section 5 step 3 (B24, B25); it applies to
+      `claim` and plot prose too.
+   3. End with a call to action for the step, varied ("I should", "she asked me to", "I was told to"; "I'm to" at
       most once a record, lint B19).
-   5. The objective (the toast and the quest list) is an imperative that uses the place or person as the game shows
+   4. The objective (the toast and the quest list) is an imperative that uses the place or person as the game shows
       them.
    An optional topic is not the only channel for something the next step needs.
 3. **Plan when each fact lands.** A fact comes at the step that needs it, told once in the world; the journal
@@ -314,20 +310,14 @@ The sections are those of [quest-record.md](quest-record.md) §2.
 8. **Stages**: journal, objectives with targets, `successors` and `failForward` with their gates, `onEnter`,
    `ending`, `actions` or `approaches`, `learns`, `directions`, `hidden` for the stage the quest waits at before its
    opening line. A stage that sends the player to another place carries `sends` (quest-form.md, "Directions"),
-   listing the giver's topics in `lines`. Walk the journey first: `python3 -m tools.questform.directions facts FROM TO`
-   gives the usual way and the way with most walking, each leg with what a walker meets in order (where to leave,
-   forks and their signposts, bridges, streams and which way they run, places in sight and their side of the way, the
-   way in and its first sight); open the studio's look view where a leg needs seeing. Every road or way out the way relies on
-   is told by the side of the place it leaves from or the landmark beside it and its signpost; a road relied on with
-   no sign at that spot is a signpost owed (a world patch, listed for the world-build lane). Each leg is one way out
-   followed to what it reaches, with no second road given by its compass point; a street inside a place is pointed
-   out by what stands at its mouth, whether it climbs and which side the player turns to, not by its name alone
-   (street name signs stand only where the place's design has them). A thing the giver mentions that the player
-   cannot know (a travel such as the rootworm) gets a topic to ask what it is; a send by paid travel gives the fare
-   as a result of the line. Choose the way a sensible
+   listing the giver's topics in `lines`; how a way is told is dialogue-write section 4 (Directions). Walk the
+   journey first: `python3 -m tools.questform.directions facts FROM TO` gives the usual way and the way with most
+   walking, each leg with what a walker meets in order; open the studio's look view where a leg needs seeing. A road
+   or way out the way relies on that has no sign at its spot is a signpost owed (a world patch, listed for the
+   world-build lane). A thing the giver mentions that the player cannot know (a travel such as the rootworm) gets a
+   topic to ask what it is; a send by paid travel gives the fare as a result of the line. Choose the way a sensible
    traveller would take, write it into `sends.routes` as your notes, and write the journal entry and the giver's
-   intent from it: landmarks and legs, a compass word only as a broad opening or for something close, a distance word
-   rarely, and no paces. A far place gets the network's way and a way on foot; a travel way alone carries `why`, said
+   intent from it. A far place gets the network's way and a way on foot; a travel way alone carries `why`, said
    in the line. A minor place near a major one is sent to the major place with "ask there", and the major place's
    people get the ask-around topic (blocks.md "Ask around": tellers by `python3 -m tools.questform.askaround pick`);
    vary it across a quest line: some told at once, some only for Speech or a bribe (with a way round that is not
@@ -343,16 +333,14 @@ The sections are those of [quest-record.md](quest-record.md) §2.
     written back there. With it, each shown stage's `information` (§3a). `python3 -m tools.questform.directions check
     <record>` passes (its bookkeeping: `sends`, a journal entry and every teller's line written).
 10b. **Terms**: the quest's `terms` (§3a step 5).
-11. **Topics**, per person and stage window, in the order the player meets them:
-    - the prompt is a sentence the player would say with only the names and facts they have then, not a bare label;
+11. **Topics**, per person and stage window, in the order the player meets them (a line that mentions a village's sick Hist follows place-story "Quest states"):
+    - prompts follow dialogue-write section 4;
     - the `intent` says in plain words every fact the line gives (quest-record.md, the topics section);
     - a line that sets a stage the journal relies on never refuses;
     - a question the speaker asks has one answer topic per reply; otherwise the speaker tells;
     - every person the quest places answers "Who are you?" in each window the player can reach them, true of where
       they stand then; everyone an ending leaves standing has a greeting for that ending;
     - within one place and stage window a fact has one speaker; warm and cool wordings only after a regard change.
-
-**A village's sick Hist.** A line that mentions a village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from; that village's tree is in `story/data/sick-hist-schedule.jsonl` and built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
 
 ## 5. Check it against the lore and the vibe
 

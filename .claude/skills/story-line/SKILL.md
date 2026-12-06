@@ -238,4 +238,4 @@ studio both read it: a story to be rewritten has its rows marked, and a replaced
 
 Each full outline goes to [quest-write](../quest-write/SKILL.md) with its sketch, which the record follows; the
 record's `foundation` gives the line document and the quest's section. A quest writer who finds a gap asks the
-story's author, who answers in the document; the quest writer never invents a person, place, truth or way through the outline does not give.
+story's author, who answers in the document.

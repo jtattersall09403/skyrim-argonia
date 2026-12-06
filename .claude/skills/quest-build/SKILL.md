@@ -8,8 +8,7 @@ description: Take Argonia's quest records into the game - compile every form, ch
 Before this: the written lines checked against their intents ([dialogue-write](../dialogue-write/SKILL.md) section 6). After this: quest-playtest on the built
 plugin, then the owner's walk. The path is in [quest-system](../quest-system/SKILL.md); how a form becomes records is
 [quest-form](../../../docs/design/quest-form.md) "How a form becomes records". No quest has a builder or a script of
-its own: what goes wrong in a build is fixed in the record, or reported to the builder's lane, never worked round in
-one quest. Every step runs on the build VM, the machine the agents work on, where the game data and the staged
+its own: what goes wrong in a build is fixed in the record, or reported to the builder's lane. Every step runs on the build VM, the machine the agents work on, where the game data and the staged
 load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 
 ## 1. The forms, as one game
@@ -42,14 +41,14 @@ a shape no walk has proven is listed with the station to walk, and once the prov
   quests [ids]` compiles each record of `newworld/story/quests/`, lists every quest's refusal in one dry pass (fix
   them all, then run again), seeds `out/ArgoniaQuests.esp` over the new world's load order, reads it back, compares
   it with the forms to zero and runs the quest and placement checks and the proven set. A place's own ref (a cast
-  person, door, key, or a thing the place already holds, such as a Hist in a state) is written `<place>:<its formids key>` and not placed again. An item or a creature is given by its form key in the new world's load order, found
+  person, door, key, or a thing the place already has, such as a Hist in a state) is written `<place>:<its formids key>` and not placed again. An item or a creature is given by its form key in the new world's load order, found
   in the base index (`tools/questform/baseindex.py`): a mod's weapon or creature is the copy `ArgoniaNewWorld.esm`
   carries (an asset-only mod's own plugin is never in the load order), a creature the ecology's base for that kind and
-  level. A new person takes as its template a base the load order holds (a Skyrim.esm or ArgoniaNewWorld.esm NPC whose
+  level. A new person takes as its template a base the load order contains (a Skyrim.esm or ArgoniaNewWorld.esm NPC whose
   race, sex and kit fit), set at the form's fixed `level` and given the form's name; it takes no packages from its
   template; a template described in words is refused by the dry seed. Where the template's kit is wrong for the person,
-  the placement gives its own `outfit` (an outfit the load order holds; a place's people wear `<place>:otft:stock:<person
-  id>`, so a hired blade of Helstrom can wear what Helstrom's people wear) and `weapons`, set on the built NPC and read back. Where only the hands are wrong, `weapons` alone leaves the template's outfit and inventory as they are and adds the weapons given (and a bow's arrows, given as ammunition) beside them. A key is written `ID:Plugin` or `Plugin:ID`; the compiler reads both. The quest that opens the game names its
+  the placement gives its own `outfit` (an outfit the load order contains; a place's people wear `<place>:otft:stock:<person
+  id>`, so a hired blade of Helstrom can wear what Helstrom's people wear) and `weapons`, set on the built NPC and read back. Where only the hands are wrong, `weapons` alone leaves the template's outfit and inventory as they are and adds the weapons given (and a bow's arrows, given as ammunition) beside them. A key is written `ID:Plugin` or `Plugin:ID`; the compiler reads both. The quest that opens the game gives its
   start ref as `opening`. A cast person stands where the built places plugin has them, indoors or out.
 - **The places' scenes are built apart**: `bash tools/ArgoniaPlugin/plugin.sh scenes` seeds every place's town and
   arrival scenes into `out/ArgoniaScenes.esp` over the new world's load order (their speakers are
@@ -92,7 +91,7 @@ and error, so a mistake is found before the play machine is used (the gate runs 
 whenever `papyrus/` changes). Then `tooling/job_guard.sh run papyrus -- bash
 infra/gpu-box/records_jobs.sh papyrus`, which compiles on the play machine with the Creation Kit's compiler and skips
 an unchanged set; the compiler can exit 0 having written nothing, so the step fails unless every `.psc` has its own
-non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save keeps its old
+non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save runs its old
 code and property values. A changed script drops out of the proven set the shapes of every station whose built records
 attach it, and a builder change those whose built records it changed; `plugin.sh pg-test` rekeys the stations on the
 new game files, and the stations it lists are walked again (below). A new operation gets its station in
@@ -149,6 +148,16 @@ A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.
 
 `python3 -m tools.ingame.faults untaught` lists every seen quest fault not yet taught, and `faults churn` counts them.
 
+What no check can see yet, the walker looks at by hand at each step that has it:
+
+- how far a quest enemy stands from friendly people's reach;
+- that a cage's door hangs in its own doorway;
+- that a thing is seen at eye height, with its prompt, from the way the player comes;
+- that a step is won by play and not by a console line;
+- that the theft trigger fires;
+- that a giver's home is open while he is there;
+- that the spell or item a step asks for is the copy the player was given.
+
 ## 7. The owner's walk check
 
 Add the check to the phase's walk file in [phases](../../../docs/phases/README.md) and hand its text to the lead, who
@@ -167,12 +176,14 @@ The rest rests on the read-back, the comparison and the paper runs.
 ini, its SEQ file (the start-game quests, which a new game starts only when a SEQ lists them) and the compiled scripts to the play machine, and refuses while a stream is live: wait for
 the stream to end and deploy then. Stop the machines when done (`tooling/agent_stop.sh`).
 
-The new world's scenes and quests go with the places layer in two runs. The one command that puts work on the play machine is `tooling/update_play_machine.sh`. Its first run,
-`infra/gpu-box/places_deploy.sh --preflight`, is the game files check: it builds and checks everything on the build VM and
-keeps the green build as the checked game files (its files copied with their hashes, the main commit and the checks'
-results, under `~/.argonia/state/seals/<key>/`). `infra/gpu-box/places_deploy.sh` then copies the newest checked game files
-onto the play machine as it is (`--seal=<key>` picks another), whatever main has done since, checking only the hashes.
-To update the play machine with newer work, run new game files check first.
+The new world's scenes and quests go onto the play machine in two steps (`tooling/update_play_machine.sh` runs both):
+
+1. `infra/gpu-box/places_deploy.sh --preflight` builds and checks the game files on the build VM and stores the green
+   set, with its files' hashes, the main commit and the checks' results, under `~/.argonia/state/seals/<key>/`.
+2. `infra/gpu-box/places_deploy.sh` copies the newest checked set onto the play machine as it is, whatever main has
+   done since, checking only the hashes (`--seal=<key>` picks another set).
+
+To put newer work on the play machine, run step 1 again first.
 
 ## Finishing a change
 

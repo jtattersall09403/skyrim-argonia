@@ -82,7 +82,7 @@ characters (one able in every skill, one new); an unreached stage is a finding b
 - **Names.** A ref, item or place the player would see must have a name in the record or the world; the run stops
   on a thing without one, and the fix is in the record.
 - **A harness error** (an unknown word, a quest not loaded, a thing without a name) stops the run: fix its cause in
-  the record, never in the game.
+  the record.
 - A run costs a few cents and a minute or two; run the ways of one quest at once, under `tooling/job_guard.sh` when
   there are many.
 
@@ -103,7 +103,7 @@ player knew at the end), `run.json`.
 | The player | It belongs to | Change |
 |---|---|---|
 | did not know what to do next, where, or how | the record (quest-write) | the journal entry, the objective's words or target, or a line on the path that gives the step |
-| did not see a way through that the stage offers | the record's world and lines | what stands there shows it (the guards, the lock, the trapdoor, a named thing) or a person's line says it; a way the player could not guess is one fact in the entry ("the key is on Jeeta-Sakka"), never a menu of ways |
+| did not see a way through that the stage offers | the record's world and lines | what stands there shows it (the guards, the lock, the trapdoor, a named thing) or a person's line says it; the entry follows quest-write §3a.4 |
 | could not say what to get or do, where, or what stands in the way | the record's journal | the entry gives the thing, the place and the obstacle |
 | did not know why they were doing it, or for whom | the record's lines on the path | the line on the path that gives the fact; never only an optional topic |
 | met a word, name or person with nothing to explain it | the record's `terms` and topics | a plain gloss on the path at first use, and a topic the player can pick for more |

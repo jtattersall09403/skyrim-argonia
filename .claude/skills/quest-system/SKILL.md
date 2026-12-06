@@ -23,7 +23,7 @@ It is a closed list, and the form has no field for anything outside it:
 
 | Kind | A quest may use |
 |---|---|
-| What moves a stage | a line the player picks (a topic, or an answer to a question); taking a named thing; using or reading a named thing (a door, a container, a book, a body); a named person or creature dying; another quest reaching a stage |
+| What moves a stage | a line the player picks (a topic, or an answer to a question); taking a named thing; using or reading a named thing (a door, a container, a book, a body); a named person or creature dying; another quest reaching a stage; the player arriving at a place (`placeEntered`, an arrival zone) |
 | What gates a line or a stage | a quest's stage; a stored number; faction and rank; a thing held, or gold; a skill; a person alive or dead; a person's regard for the player; the player's race or sex; who is speaking; whether they have spoken before |
 | What a line or a stage does | the next stage, its journal entry and its objectives with markers; give or take things and gold; change a stored number, a faction or rank, a regard; switch a named person or thing on or off away from the player (quest-write rule 7 gives where: another interior, across the line between inside and outside, or 18,000 units off outdoors); lock or unlock a door; give the player a container's contents; show a message box; start a quest; (a line only) turn its speaker hostile |
 | A person speaking first | one person per quest, with a marker on them (quest-write rule 8) |
@@ -31,7 +31,7 @@ It is a closed list, and the form has no field for anything outside it:
 | The world per quest | people placed standing where they are needed, at fixed levels; things on a measured surface or in a container (with a lock, a key and an owner where the play needs them); doors locked or unlocked |
 
 In a quest's record a line only moves a stage, and the stage it moves to does everything else
-([buildable.md](../story-line/buildable.md) §2). Nothing else exists: no stage moved by walking into an area, the clock, waiting or being seen; no scene; nobody who
+([buildable.md](../story-line/buildable.md) §2). Nothing else exists: no stage moved by walking into an area other than an arrival zone, the clock, waiting or being seen; no scene; nobody who
 walks, follows, leads or follows a timetable for a quest; nothing appearing, vanishing or moving where the player can
 see it; no music or weather; nothing built or moved in the world; no script of a quest's own. A step that seems to
 need one is rewritten: [principles/general.md](../quest-write/principles/general.md) "What a quest may use" gives
@@ -91,8 +91,7 @@ onto one. Each step takes its facts from what exists at that step and passes on 
   things) is asked what the place is; if they do not say it, the promise is not met.
 - *A quest record* is written only for places that are built, with every person and thing placed at a spot measured
   from the built place.
-- *Dialogue* is written from the surroundings sheet of each speaker (what stands around them in the built place,
-  each fact fixed or moving): lines describe only what the sheet lists and place things by what does not move.
+- *Dialogue* is written from the speaker's surroundings sheet (dialogue-write section 1).
 - *The truth reader* (text-review) and the paper player's `look` are the last check, not the method.
 
 So a story may be written before its places are built; a quest's record and its words may not. Journal entries say
@@ -175,10 +174,7 @@ catches it before the game or a block proven at its station where one can exist.
 recorded by `python3 -m tools.ingame.faults teach` (quest-build, "The agent's walk"); `faults untaught` lists the
 rest. Every skill stays a clean recipe: the rule is stated once, in the skill that owns the step, as a plain recipe.
 
-What no check can see yet, the walk looks at, by hand, at each step that has it: a quest enemy's distance from
-friendly people's reach; a cage's door hung in its own doorway; a thing seen at eye height with its prompt from the
-way the player comes; a step won by play rather than by a console line; the theft trigger firing; a giver's home
-open while he is there; the spell or item a step asks for being the copy the player was given.
+What no check can see yet, the walk looks at by hand (quest-build section 6).
 
 ## Working as lanes
 

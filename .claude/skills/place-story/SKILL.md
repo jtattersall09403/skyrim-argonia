@@ -118,7 +118,7 @@ one row per state, exactly one `default` (the game's start):
 
 `{id, name, default?, set_by: {quest, stage | ending(s), flag}, parents: {<enable parent ref>: true|false}, hide: [people or quest refs switched off], moves: {<id>: [x, y, z]}, key: [refs], why}`
 
-A village whose Hist falls sick during the main quest has its sick state set by that stage and a row in `story/data/sick-hist-schedule.jsonl`; talk that speaks of the sick tree is only said from that stage on (`python3 -m tools.places.sick_hist`).
+A village whose Hist falls sick during the main quest has its sick state set by that stage and a row in `story/data/sick-hist-schedule.jsonl`. A line that speaks of that village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from, and it is only said from that stage on; the tree is built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
 
 1. The promise list's `[state]` sentences say which states the quests need, and the quest record
    says what each does to the people and their talk: who leaves, dies or arrives, what opens or closes. The quest record says what sets each.
