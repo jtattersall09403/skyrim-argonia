@@ -50,6 +50,10 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    holds them: no finding (`same_look`, `outside_race`, `twin`, `near_face`, `same_dress`, `hidden_face`,
    `row_mismatch`, `no_face`, `levelled`, `not_built`); the places deploy reads that result, refuses a place whose
    `faces` is red, and bakes and lays the faces itself (`docs/design/appearances.md` section 5). A `row_mismatch` is fixed in the place's people row or its `base_from`.
+   While curing one class of fault by hand, check it alone: `python3 -m tools.places check <place_id> --only streets[,doors...]`
+   (`--list` prints the names) runs just those checks on the place's current build and prints the rows a full check prints;
+   it stamps nothing, so the full check below is still the one that counts. A stale build is said so and built for that
+   place only.
 5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the eighteen checks green (`plugin`, `seat`, `overlap`, `doors`,
    `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`, `primitives`,
    `stock`, `promises`, `parity`). `parity` holds the game to the studio: every row the studio shows at the start

@@ -79,3 +79,27 @@ def test_load_navs_copies_shared_plugin_navs(monkeypatch, tmp_path):
     a = C.load_navs(tmp_path, {}, None, {"f": n})
     a["f"].space = "changed"
     assert n.space == "exterior"
+
+
+def test_list_prints_the_checks_and_needs_no_place(capsys):
+    assert C.main(["--list"]) == 0
+    assert capsys.readouterr().out.split() == list(C.CHECKS)
+
+
+def test_only_names_are_validated(capsys):
+    assert C.main(["a", "--only", "streets,nope"]) == 2
+    assert "nope" in capsys.readouterr().err
+
+
+def test_only_runs_those_checks_and_writes_nothing(monkeypatch, tmp_path, capsys):
+    ran = []
+    monkeypatch.setattr(C, "CHECKS", {"streets": lambda c: ran.append("streets") or [], "land": lambda c: ran.append("land") or ["x"],
+                                      "seat": lambda c: ran.append("seat") or []})
+    monkeypatch.setattr(C, "_plan_stands", lambda a: True)
+    monkeypatch.setattr(C, "load", lambda pid, out, shared: {})
+    monkeypatch.setattr(C, "accepted_checks", lambda ctx: [])
+    rc = C.main(["fen", "--only", "streets,land", "--out", str(tmp_path), "--places-dir", str(tmp_path)])
+    out = capsys.readouterr().out
+    assert rc == 1 and ran == ["streets", "land"]
+    assert "ok   streets" in out and "FAIL land (1)" in out and "not stamped" in out
+    assert list(tmp_path.iterdir()) == []          # no check.json, no stamp

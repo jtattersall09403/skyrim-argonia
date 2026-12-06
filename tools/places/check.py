@@ -2601,14 +2601,27 @@ def main(argv: list[str]) -> int:
 
 def _main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places check")
-    ap.add_argument("places", nargs="+", metavar="place_id")
+    ap.add_argument("places", nargs="*", metavar="place_id")
     ap.add_argument("--keep-going", action="store_true", help="several places: carry on past a place that fails")
     ap.add_argument("--out", default=str(B.OUT))
     ap.add_argument("--places-dir", default=str(B.PLACES))
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--reach", nargs="?", const="", default=None, metavar="PERSON",
                     help="only the island report (and one person's legs): what is cut off from what")
+    ap.add_argument("--only", metavar="CHECK[,CHECK]", help="just these checks (names as --list prints them) on the place's "
+                    "current build: the rows print as a full check's, nothing is stamped (only a full check stamps)")
+    ap.add_argument("--list", action="store_true", help="print the checks' names")
     a = ap.parse_args(argv)
+    if a.list:
+        print("\n".join(CHECKS))
+        return 0
+    if not a.places:
+        ap.error("a place_id is needed")
+    a.only_names = tuple(dict.fromkeys(x for x in (a.only or "").replace(" ", "").split(",") if x))
+    if a.only is not None and (not a.only_names or any(n not in CHECKS for n in a.only_names)):
+        print(f"--only: unknown check {[n for n in a.only_names if n not in CHECKS] or a.only!r}; checks: {', '.join(CHECKS)}",
+              file=sys.stderr)
+        return 2
     shared: dict = {}   # what the places share: the plugin's dump and navmeshes, read once
     rc = 0
     for pid in a.places:
@@ -2629,11 +2642,21 @@ def check_one(a, place_id: str, shared: dict) -> int:
     """One place's check and its output, as the one-place call prints it."""
     a.place_id = place_id
     t0 = time.time()
+    if a.only_names and not _plan_stands(a):
+        from tools.places import refresh
+        print(f"check {place_id}: the build is stale for what {', '.join(a.only_names)} read "
+              f"({refresh.what(Path(a.places_dir), Path(a.out), place_id, None, 'plan changed')}); building this place only", flush=True)
+        if B.main([place_id, "--places-dir", a.places_dir, "--out", a.out]):
+            print(f"check {place_id}: the build failed; nothing checked", file=sys.stderr)
+            return 1
+        shared.clear()
     ctx = load(a.place_id, Path(a.out), shared)
     if a.reach is not None:
         print("\n".join(island_report(ctx, a.reach or None)))
         return 0
     ctx["place_dir"] = Path(a.places_dir) / a.place_id
+    if a.only_names:
+        return only_checks(a, ctx, t0)
     res = run(ctx)
     counts = ctx["dump"]["counts"]
     esp_sha = hashlib.sha256((Path(a.out) / "plugin" / B.PLUGIN).read_bytes()).hexdigest()  # which build was checked
@@ -2670,6 +2693,31 @@ def check_one(a, place_id: str, shared: dict) -> int:
         timelog.count("checks", len(res))
         print(f"check {a.place_id}: {sum(1 for v in res.values() if not v)}/{len(res)} green in {report['check_s']} s")
         print(handover_line(a.place_id, Path(a.places_dir)))
+    return 0 if not any(res.values()) else 1
+
+
+def _plan_stands(a) -> bool:
+    from tools.places import refresh
+    return refresh.plan_stands(Path(a.places_dir), Path(a.out), a.place_id) and (Path(a.out) / "plugin" / B.PLUGIN).exists()
+
+
+def only_checks(a, ctx: dict, t0: float) -> int:
+    """`check <place> --only a,b`: these checks alone on the place's current build, printed as a full check prints
+    them, the accepted findings applied. Nothing is written: the check.json and its stamp are a full check's."""
+    NOTES.clear()
+    t1 = time.time()
+    res = {n: CHECKS[n](ctx) for n in a.only_names}
+    ran = round(time.time() - t1, 1)
+    res, acc = apply_accepted(res, [r for r in accepted_checks(ctx) if r.get("check") in res])   # the others' rows are theirs
+    for k, v in res.items():
+        ac = acc.get(k, [])
+        print(f"{'ok  ' if not v else 'FAIL'} {k}" + ("" if not v else f" ({len(v)})") + (f" ({len(ac)} accepted)" if ac else ""))
+        for f in v[:20]:
+            print(f"     {f}")
+        for f in ac:
+            print(f"     {f}")
+    print(f"check {a.place_id} --only {','.join(a.only_names)}: {sum(1 for v in res.values() if not v)}/{len(res)} green in "
+          f"{round(time.time() - t0, 1)} s, {ran} s of them the checks, the rest the load (not stamped: a full check stamps)")
     return 0 if not any(res.values()) else 1
 
 

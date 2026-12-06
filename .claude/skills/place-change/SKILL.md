@@ -63,6 +63,8 @@ A place drafted before the carried method has further stages of its own until it
 
 Then verify what the change reaches (`place-check`): a hand change to a structure, a door or the ground is followed
 by the build and its checks; a stage's counts are the whole change.
+After each hand cure of one class of fault, `python3 -m tools.places check <place_id> --only <check>` (a streets, sight-line, parity or
+overlap cure: the one check, not the whole) shows whether it is cured; the full check runs once at the end.
 
 ## Variants: drafts the owner compares
 
