@@ -35,8 +35,8 @@ scene with a phase that has completion conditions (a phase with them waits until
 journal entry. Its speakers are the place's own placed people (`actor:<id>`); the spot is a marker of the quest at
 `near`.
 
-A scene whose speakers' routines never have them both outdoors and awake at one hour could never play: `check` names
-it (`never`). `build` builds every scene that keeps its rules and could play, and names the rest; `check` fails on
+A scene whose speakers' routines never have them both awake within `REACH` of its spot (outdoors, or in a hearing's
+room) at one hour could never play: `check` names it (`never`). `build` builds every scene that keeps its rules and could play, and names the rest; `check` fails on
 any.
 
     python3 -m tools.questform.scenes check [place ...]     # every scene's rules; 0 when all pass
@@ -128,19 +128,41 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
     return out
 
 
-def routine_hours(person: dict, space: str = "exterior") -> set[int]:
+def routine_hours(person: dict, space: str = "exterior", spot=None, refs=None) -> set[int]:
     """The hours a person's routine has them awake in a space (outdoors unless another is named). A patrol stop walks
-    its patrol chain, whose points are outdoors, whatever its `at` names: its hours are outdoor hours."""
+    its patrol chain, whose points are outdoors, whatever its `at` names: its hours are outdoor hours. Given the scene's
+    `spot` (x, y) and the space's ref positions, a stop at a point (its `pos` or its `ref`) farther from the spot than
+    `REACH` and the stop's radius is somewhere else in the space: its hours do not count."""
     out: set[int] = set()
     for r in person.get("routine") or []:
-        where = "exterior" if r.get("kind") == "patrol" else (r.get("at") or {}).get("space")
-        if r.get("kind") != "sleep" and where == space:
-            out |= {(r["start"] + i) % 24 for i in range(r["hours"])}
+        at = r.get("at") or {}
+        where = "exterior" if r.get("kind") == "patrol" else at.get("space")
+        if r.get("kind") == "sleep" or where != space:
+            continue
+        pt = at.get("pos") or (refs or {}).get(at.get("ref"))
+        if spot and pt and r.get("kind") != "patrol" and \
+                ((pt[0] - spot[0]) ** 2 + (pt[1] - spot[1]) ** 2) ** 0.5 > REACH + (at.get("radius") or 0):
+            continue
+        out |= {(r["start"] + i) % 24 for i in range(r["hours"])}
+    return out
+
+
+def ref_positions(place: str, space: str, root: Path = REPO) -> dict[str, list[float]]:
+    """{ref id: [x, y]} of a place's space as drafted (empty when the place has no such space)."""
+    f = root / "newworld/places" / place / "spaces" / space / "refs.jsonl"
+    out = {}
+    if f.exists():
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                if r.get("pos"):
+                    out[r["id"]] = r["pos"][:2]
     return out
 
 
 def shared_hours(doc: dict, s: dict, root: Path = REPO) -> set[int] | None:
-    """The hours both speakers are outdoors and awake; None when a speaker has no routine."""
+    """The hours both speakers are awake within reach of the scene's spot (outdoors, or in a hearing's room); None
+    when a speaker has no routine."""
     f = root / "newworld/places" / doc["place"] / "people.jsonl"
     people = {}
     if f.exists():
@@ -148,11 +170,14 @@ def shared_hours(doc: dict, s: dict, root: Path = REPO) -> set[int] | None:
             if ln.strip():
                 p = json.loads(ln)
                 people[p["id"]] = p
+    space = s.get("space") or "exterior"
+    refs = ref_positions(doc["place"], space, root)
+    spot = refs.get(str(s.get("near") or "").removeprefix("ref:"))
     sets = []
     for pid in dict.fromkeys(ln[0] for ln in s["lines"]):
         if not (people.get(pid) or {}).get("routine"):
             return None
-        sets.append(routine_hours(people[pid], s.get("space") or "exterior"))
+        sets.append(routine_hours(people[pid], space, spot, refs))
     hours = set.intersection(*sets)
     if "at" in s:
         return hours & {s["at"]}
@@ -178,7 +203,7 @@ def window(hours: set[int]) -> list[int] | None:
 
 
 def never(doc: dict, root: Path = REPO) -> list[str]:
-    """Every scene of the place that could never play: its speakers are never both outdoors and awake at one hour."""
+    """Every scene of the place that could never play: its speakers are never both awake near its spot at one hour."""
     out = []
     for s in doc.get("scenes") or []:
         h = shared_hours(doc, s, root)
@@ -187,7 +212,7 @@ def never(doc: dict, root: Path = REPO) -> list[str]:
         elif not h:
             where = f"in {s['space']}" if s.get("space") else "outdoors"
             when = f" at {s['at']}" if "at" in s else ""
-            out.append(f"{doc['place']}/{s['id']}: its speakers' routines never have them both {where} and awake{when}")
+            out.append(f"{doc['place']}/{s['id']}: its speakers' routines never have them both {where}, awake and near its spot{when}")
     return out
 
 

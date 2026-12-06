@@ -149,9 +149,11 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   where it was: the hours at home beside the rest give way. A keeper's outdoor work stop inside shop hours moves
   into the shop.
 - A place's town and arrival scenes (`newworld/story/scenes/<place>.yaml`) play only in the hours both speakers'
-  routines have them outdoors and awake: each pair shares at least one such hour, near the scene's spot.
-  `python3 -m tools.questform.scenes check` names a scene whose pair never does; it is cured here, by the pair's
-  stops, or by giving the scene another pair.
+  routines have them awake within reach of the scene's spot (1024 units and the stop's radius): each pair shares at
+  least one such hour. Being outdoors at the same hour is not enough; a stop across the city is somewhere else. Give
+  the stop an hour's slack for the walk there (about 240 units a game minute), and fit it into a long stop of the
+  person nearest the spot. `python3 -m tools.questform.scenes check` names a scene whose pair never meets at its spot;
+  it is cured here, by the pair's stops, or by giving the scene another pair.
 - No more than three people share one outdoor wander spot. The rest go to the place's other spots: its idle markers
   (each with the thing it plays at), seats, stations and fires, inside the footprint; with none free, to their own
   pitch. More spots are made by `place-dressing`, never by raising the cap.

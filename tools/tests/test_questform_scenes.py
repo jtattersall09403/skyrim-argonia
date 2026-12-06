@@ -55,7 +55,7 @@ def test_a_scene_whose_speakers_never_meet_awake_is_named_and_not_built(tmp_path
     rows[1]["routine"] = [{"start": 22, "hours": 8, "kind": "patrol", "at": {"space": "exterior"}},
                           {"start": 6, "hours": 16, "kind": "sleep", "at": {"space": "home"}}]
     people.write_text("".join(json.dumps(r) + "\n" for r in rows))
-    assert scenes.never(doc, root) == ["p/arrival: its speakers' routines never have them both outdoors and awake"]
+    assert scenes.never(doc, root) == ["p/arrival: its speakers' routines never have them both outdoors, awake and near its spot"]
     assert scenes.shared_hours(doc, doc["scenes"][0], root) == set()
 
 
@@ -125,7 +125,7 @@ def test_a_timed_hearing_is_a_town_scene_of_its_room_in_its_hour(tmp_path):
     assert rules.check(form) == []
     assert form["quest"]["start"]["by"] == "actor_dialogue" and form["quest"]["start"]["hours"] == [10, 11]
     doc["scenes"][1]["at"] = 14                  # p.b has left the hall by then
-    assert scenes.never(doc, root)[-1:] == ["p/hearing: its speakers' routines never have them both in hall and awake at 14"]
+    assert scenes.never(doc, root)[-1:] == ["p/hearing: its speakers' routines never have them both in hall, awake and near its spot at 14"]
 
 
 def test_a_first_entry_hearing_is_played_once_by_a_box_at_the_way_in(tmp_path):
@@ -153,4 +153,26 @@ def test_a_patroller_is_never_in_the_hall_its_patrol_stop_names(tmp_path):
             "p.b": [{"start": 10, "hours": 2, "kind": "work", "at": {"space": "hall"}}]}
     (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
                                                                  for k, v in rows.items()))
-    assert scenes.never(doc, root)[-1:] == ["p/hearing: its speakers' routines never have them both in hall and awake at 10"]
+    assert scenes.never(doc, root)[-1:] == ["p/hearing: its speakers' routines never have them both in hall, awake and near its spot at 10"]
+
+
+def test_speakers_both_outdoors_but_far_apart_never_meet_at_the_spot(tmp_path):
+    """Helstrom's South Gate arrival: the pilgrim host waited by the gate's cypress at eight and ten, the pilgrim guide
+    came at seven in the evening, and at that hour he stood 160 m away by the lodge; both were outdoors, so the old
+    check passed a scene that could never play."""
+    root, doc = _root(tmp_path, GOOD)
+    d = root / "newworld/places/p/spaces/exterior"
+    d.mkdir(parents=True)
+    d.joinpath("refs.jsonl").write_text(json.dumps({"id": "p.post", "pos": [0, 0, 0]}) + "\n"
+                                        + json.dumps({"id": "p.lodge", "pos": [11000, 0, 0]}) + "\n")
+    rows = {"p.a": [{"start": 8, "hours": 1, "kind": "wander", "at": {"space": "exterior", "pos": [100, 0], "radius": 256}},
+                    {"start": 9, "hours": 11, "kind": "wander", "at": {"space": "exterior", "ref": "p.lodge", "radius": 512}}],
+            "p.b": [{"start": 19, "hours": 1, "kind": "wander", "at": {"space": "exterior", "pos": [-200, 0], "radius": 256}}]}
+    (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
+                                                                 for k, v in rows.items()))
+    assert scenes.never(doc, root) == ["p/arrival: its speakers' routines never have them both outdoors, awake and near its spot"]
+    rows["p.a"][1]["hours"] = 10
+    rows["p.a"].append({"start": 19, "hours": 1, "kind": "wander", "at": {"space": "exterior", "pos": [0, 300], "radius": 256}})
+    (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
+                                                                 for k, v in rows.items()))
+    assert scenes.shared_hours(doc, doc["scenes"][0], root) == {19}
