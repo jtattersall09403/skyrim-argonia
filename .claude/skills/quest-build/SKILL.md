@@ -20,7 +20,7 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
    `python3 -m tools.questform check --set out/<lane>/questform`: each quest's own rules and the set's (each quest
    started one way, every stage another form names exists).
 2. `python3 -m tools.questform.scenes check`: every place's scenes keep their rules, and each one's two speakers
-   share an hour outdoors and awake (a scene that never could is named and left out of the build; its cure is in
+   share an hour outdoors and awake (a scene that never could is named and left out of the game files; its cure is in
    place-routines).
 3. `python3 -m tools.questform.directions check`: every sending stage's directions true of the built world and said
    in its line and journal; each world patch owed it prints (a missing signpost) goes to the world-build lane.
@@ -70,17 +70,17 @@ a shape no walk has proven is named with the station to walk, and once the prove
   the place's `quests.jsonl`, which the compiler reads as its `at`; an exterior spot on Aphon or Skeith Isle is
   written in the isle's worldspace at its numbers, by `tools/newworld/worldspaces.py`), a word that resolves to no record is corrected, then
   compile and seed again. `seed --refused-ok` only shows what else would build; nothing seeded that way ships.
-- **The build log** says where each person who speaks first stands and how far from the door, and names each person
+- **The game files log** says where each person who speaks first stands and how far from the door, and names each person
   who stands with no navmesh near and will not walk. Read both.
 
-## 3. Read the build back
+## 3. Read the game files back
 
 1. `bash tools/ArgoniaPlugin/plugin.sh check`: the plugin serialised back with no difference from `plugin/Argonia`
    (the Spriggit round trip), and every override read back.
 2. `bash tools/ArgoniaPlugin/plugin.sh questform-read out/<lane>/built`: every form-built quest turned back into its
    form from the plugin alone.
 3. `python3 -m tools.questform diff out/<lane>/questform/<quest>.json out/<lane>/built/<quest>.json` for each quest,
-   to zero differences. A difference means the build or the design is wrong: fix the one that is, never both.
+   to zero differences. A difference means the game files or the design is wrong: fix the one that is, never both.
 4. `bash tools/ArgoniaPlugin/plugin.sh questcheck` and `bash tools/ArgoniaPlugin/plugin.sh placecheck`: 0 failures
    (every quest's stages, starts, endings, offers and doors; every person's alias filling alive or dead; every spell
    a quest teaches free of conditions tied to its own quest; every person on navmesh and not inside a static, every
@@ -100,7 +100,7 @@ an unchanged set; the compiler can exit 0 having written nothing, so the step fa
 non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save keeps its old
 code and property values. A changed script drops out of the proven set the shapes of every station whose built records
 attach it, and a builder change those whose built records it changed; `plugin.sh pg-test` rekeys the stations on the
-new build, and the stations it names are walked again (below). A new operation gets its station in
+new game files, and the stations it names are walked again (below). A new operation gets its station in
 `tools/questform/provingground/stations.py` (`stations write`, `stations check`, `plugin.sh pg-test`), and no quest
 uses it before the owner has walked that station. Never compile or deploy while the owner streams.
 
@@ -157,8 +157,8 @@ ini, its SEQ file (the start-game quests, which a new game starts only when a SE
 the stream to end and deploy then. Stop the machines when done (`tooling/agent_stop.sh`).
 
 The new world's scenes and quests go with the places layer in two runs. The one command that puts work on the play machine is `tooling/update_play_machine.sh`. Its first run,
-`infra/gpu-box/places_deploy.sh --preflight`, is the build check: it builds and checks everything on the build VM and
-keeps the green build as the checked build (its files copied with their hashes, the main commit and the checks'
-results, under `~/.argonia/state/seals/<key>/`). `infra/gpu-box/places_deploy.sh` then copies the newest checked build
+`infra/gpu-box/places_deploy.sh --preflight`, is the game files check: it builds and checks everything on the build VM and
+keeps the green build as the checked game files (its files copied with their hashes, the main commit and the checks'
+results, under `~/.argonia/state/seals/<key>/`). `infra/gpu-box/places_deploy.sh` then copies the newest checked game files
 onto the play machine as it is (`--seal=<key>` names another), whatever main has done since, checking only the hashes.
-To update the play machine with newer work, run a new build check first.
+To update the play machine with newer work, run new game files check first.

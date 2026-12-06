@@ -419,7 +419,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   that lays whole' sounds like a seal laying an egg! Use plainer English." In anything he reads, the process words
   build, land, lay, stage, deploy, seal, gate, lane and preflight are replaced by what happens: "put onto the play
   machine" (not deployed), "checked and added to the main copy" (not landed), "the part of the world that was
-  changed" (not the lane), "the check that runs before a change is added" (not the gate) (lint B28, run with
+  changed" (not the lane), "the check that runs before a change is added" (not the gate), "the game files" (not the build, nor "the checked build": "the game files were made and checked") (lint B28, run with
   --owner-facing; owner_inbox.py runs it on every post and comment).
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a

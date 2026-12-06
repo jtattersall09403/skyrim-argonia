@@ -1,6 +1,6 @@
 ---
 name: place-check
-description: Verify a drafted place once at the end - draft check, the seat check, the build with the carried walking mesh, the eighteen checks with their accepted findings, truth, units and joints, probe --all and --mesh, the playwalk tour, the survey and the owner captures, then the walk in the game - each heavy step run under job_guard and the machine-wide lock. Use before hand-over and when a check fails, to find which skill owns the failure.
+description: Verify a drafted place once at the end - draft check, the seat check, the game files with the carried walking mesh, the eighteen checks with their accepted findings, truth, units and joints, probe --all and --mesh, the playwalk tour, the survey and the owner captures, then the walk in the game - each heavy step run under job_guard and the machine-wide lock. Use before hand-over and when a check fails, to find which skill owns the failure.
 ---
 
 # Verify once
@@ -10,7 +10,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 
 ## Heavy steps
 
-`draft check`, the build and `check` take minutes each and queue on the machine-wide lock
+`draft check`, the game files and `check` take minutes each and queue on the machine-wide lock
 (`tools/places/heavy_lock.py`):
 
 1. Commit the place files by path, in the lane's own worktree.
@@ -34,16 +34,16 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    `python3 -m tools.places refresh [<place_id> ...]` (default every place; under `tooling/job_guard.sh`) builds them
    all once (one write of the plugin) and then checks them all once, so every check reads the plugin the deploy sends;
    a rerun skips what is current. `refresh --dry-run` says for each place what a refresh would run (a build, its
-   checks again, or one check alone) and why. A place is built again only when a file the build reads changed:
+   checks again, or one check alone) and why. A place is built again only when a file the game files reads changed:
    promises and quest spots rerun the promises check alone. The costly steps of a build, the collision and the
    outside walking mesh, are kept by what they were given and what they read, so a people change re-plans the
    people and reuses them whole. Never build and check places one after another: each build rewrites the plugin, the
    earlier places' checks then read an older one, and the places deploy refuses them. A built check stale only
    because code or shared records changed (the place's own files as checked) is listed by the consistency stage as
    owed, not failed; `refresh` clears it before a deploy. For one place:
-   `python3 -m tools.places build <place_id> --plan` (lists every problem), then the build: the place layer plugin
+   `python3 -m tools.places build <place_id> --plan` (lists every problem), then the game files: the place layer plugin
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
-   it stands on; a stale place is refused by the deploy's build check (`infra/gpu-box/places_deploy.sh --preflight`), which keeps only a green build as the checked build to copy onto the play machine with `tooling/update_play_machine.sh`. A `plugin` failure naming records of
+   it stands on; a stale place is refused by the deploy's game files check (`infra/gpu-box/places_deploy.sh --preflight`), which keeps only a green build as the checked game files to copy onto the play machine with `tooling/update_play_machine.sh`. A `plugin` failure naming records of
    our own plugin means it was written by an older build: build again with this tree's tool. Then
    `python3 -m tools.places.faces plan <place_id>` lists every person's face (their own look, baked; a copy of an
    unchanged source face; or a template's). The place's check `faces` (step 5, and the draft check's build phase)
@@ -62,7 +62,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    mesh reaches the ground by its lowest feet or touches another piece, and an added door stands at a building. The
    other way round: every reference built in the place's cells and rooms is a row the studio draws, at the studio's
    position, rotation and scale, and no room marker, portal, occlusion plane or multibound stands in the open world.
-   `draft check` reports overlaps by the build's own overlap rule and the same `draft.accepted_checks` rows. Mend the row by the skill that owns
+   `draft check` reports overlaps by the game files' own overlap rule and the same `draft.accepted_checks` rows. Mend the row by the skill that owns
    it (`place-site` footing, `place-rooms` doors, `place-dressing` textures and scale), or accept a finding after
    looking.
    Then `python3 -m tools.places spacing <place_id>` (from the place files, in seconds): `hostile` (a hostile or
@@ -105,7 +105,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
        that shows it.
     Then `look <place> survey` and
     `look <place> survey --all` (every unit, one call), each tile read. No capture set is made for the owner: he looks in the studio.
-11. The promises check is green: `python -m tools.places promises <place_id> --check` passes (the build's `promises`
+11. The promises check is green: `python -m tools.places promises <place_id> --check` passes (the game files' `promises`
     check runs the same): every gathered sentence of the record, its people and its quests has a row, every built row
     its evidence in the place files, every quest state its `states.jsonl` row with its key refs. Look at each state
     once (`look <place> at <its key ref> --state <state>`). For each quest need at the place, write down in `STATE.md`
@@ -131,7 +131,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 A finding that is right as built after looking is accepted with what was seen (a reason of at least a sentence),
 shown apart and never failing; an entry that no longer matches a finding fails as stale and is deleted:
 
-- a build check's (`overlap`, `doors`, `clear`, `nordic`): `place.json` `draft.accepted_checks` `[{check, ids, why}]`;
+- a game files check's (`overlap`, `doors`, `clear`, `nordic`): `place.json` `draft.accepted_checks` `[{check, ids, why}]`;
 - a unit's flag: `draft.accepted` `[{unit, flag, why}]` (`place-site`);
 - a probe fault (`draft check` reads the same rows): `draft.accepted_faults` `[{id, fault, why}]` (`place-look`).
 

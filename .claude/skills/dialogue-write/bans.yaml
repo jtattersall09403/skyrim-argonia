@@ -390,14 +390,17 @@
   rule: >-
     In anything the owner reads (issue posts, plans, reports), the process words build, land, lay, stage, deploy,
     seal, gate, lane and preflight are replaced by what happens, in plain words: "put onto the play machine" for
-    deploy, "checked and added to the main copy" for land, "the part of the world that was changed" for lane.
+    deploy, "checked and added to the main copy" for land, "the part of the world that was changed" for lane,
+    "the game files" for build (the files the game loads, made from our records).
     Run with --owner-facing; a warning, counted.
   bad:
     - The change landed and the deploy is next.
     - A seal that lays whole.
     - The lane passed the gate.
+    - The checked build is ready.
   good:
     - The change is added to the main copy and the next step is putting it on the play machine.
     - The check passed.
+    - The checked game files are ready.
   detect: (?i)\b(?:build|builds|built|building|land|lands|landed|landing|lay|lays|laid|laying|stage|stages|staged|deploy\w*|seal|seals|sealed|sealing|gate|gates|gated|lane|lanes|preflight)\b
   severity: warn

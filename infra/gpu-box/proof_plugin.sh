@@ -52,5 +52,5 @@ python3 "$here/stack.py" pscheck stack.ps1 >/dev/null || { echo "proof plugin: s
 "$run" put "$esp" C:/argonia/ours/proof/ArgoniaProvingGround.esp >/dev/null \
   || { echo "proof plugin: the stations plugin not sent (a running game holds it?)" >&2; exit 1; }
 "$run" ps "if ((Get-FileHash -Algorithm SHA256 C:\\argonia\\ours\\proof\\ArgoniaProvingGround.esp).Hash -ne '$(sha256sum "$esp" | cut -d' ' -f1 | tr a-f A-F)') { exit 2 }; Set-Content -NoNewline -Path $to\\stamp -Value '$want'" >/dev/null \
-  || { echo "proof plugin: the staged stations plugin is not this build's by hash" >&2; exit 1; }
+  || { echo "proof plugin: the staged stations plugin is not these game files' by hash" >&2; exit 1; }
 echo "proof plugin: staged ($want)"

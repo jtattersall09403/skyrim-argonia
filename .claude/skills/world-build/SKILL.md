@@ -115,7 +115,7 @@ it is not ready to build.
 - **The owner's water stands.** The waterline, the water kinds and the owner's water edits are the base's. A
   patch never moves the waterline; a change to the water itself is a new base (section 11).
 - **One frame.** Every raster and position is the picture's own pixels and world units, whatever the grid's
-  size: a tool finds a sample through the build's origin (`build.json`, the landcover legend, `units.Grid`),
+  size: a tool finds a sample through the game files' origin (`build.json`, the landcover legend, `units.Grid`),
   never by an index it kept. A new consumer of the grid gets a row and a test in the
   [frame audit](../../../docs/research/world/nw-02-walk5-water-frame.md).
 - **The same inputs build the same bytes.** Noise, rounding and seeds are anchored to the picture's grid, so a
@@ -223,10 +223,10 @@ stage reads. The rebuild hands each its own key for the stage (`tools/newworld/k
 the plan calls stale is always built again and a stopped run resumes where it stopped. Run by hand, each tool keeps
 its own key.
 
-Each check has a key of its own: the build it judges, what the stage's checks alone read, and its own code (the
+Each check has a key of its own: the game files it judges, what the stage's checks alone read, and its own code (the
 module it runs, what that module loads and the modules it calls inside a function, `code:<module>`:
 `tools/newworld/codekey.py`). A changed check runs alone on the standing output; a check whose key stands is not run
-again. The read-back's `verify` goes further: it is told the build it judges, and each of its groups is keyed by that
+again. The read-back's `verify` goes further: it is told the game files it judges, and each of its groups is keyed by that
 build, the dump and the group's own rows and what they use, so a row mended in one group runs that group alone (the
 others give their kept rows, `out/newworld/verify/groups.json`), and the dump of the world file is made again only
 when the file or the dumper changes. The compiled tools are known by the digest of the sources they were compiled
@@ -297,7 +297,7 @@ Then the full run:
   blank map cloud (docs/design/worldspaces.md, Borders in the cells, The world map's cloud). The small world takes the same flag (`rebuild.sh small run --patch border`) and proves the
   stage's code first, as for any run. A change to a patch stage's own code is shipped this way, without waiting for a
   world rebuild.
-- Never run a stage's tool by hand in the main tree to move the build on: the plan cannot tell what it read.
+- Never run a stage's tool by hand in the main tree to move the game files on: the plan cannot tell what it read.
 - The run ends with a summary: stages run, stages skipped, checks passed and failed, what went stale beyond
   this build, and the tracked files it rewrote.
 
@@ -346,7 +346,7 @@ stale beyond this build. The order keeps every long job on a world file that can
      build no longer has (the place maps under `places/` change at every build); a page is never left over files
      of another build;
    - prove: save the artifact's `list_files` answer as JSON, then `python3 tooling/pages.py mark atlas --served
-     <that file>`, which records the publish only when every served file's sha256 equals the build's and commits
+     <that file>`, which records the publish only when every served file's sha256 equals the game files' and commits
      `tools/newworld/atlas.json`. The page names the terrain build it shows (its id, date
    and heightmap checksum, with the height under the pointer) and the builder refuses a heightmap that is not that
    build's own.
@@ -358,7 +358,7 @@ stale beyond this build. The order keeps every long job on a world file that can
 4. **The play machine's copy.** `tooling/update_play_machine.sh` is the one command that puts work on the play machine; for the world file alone: `infra/gpu-box/run.sh up`, then `infra/gpu-box/lod.sh map`, then
    `infra/gpu-box/lod.sh deploy`: it sends the world file with its map data and LOD plan, sets up the NewWorld profile
    (`stack.ps1 -World NewWorld on`, which copies the world file into the game's Data folder) and reads back the
-   SHA-256 of the world file in that Data folder, failing unless it equals the build's. A send alone leaves the
+   SHA-256 of the world file in that Data folder, failing unless it equals the game files'. A send alone leaves the
    game's copy as it was, so `lod.sh deploy` is the whole deploy of a world-file-only change and its last line,
    `DEPLOY OK`, is its proof: the hash of the file in the game's Data folder. Never under the owner's stream:
    `infra/gpu-box/run.sh streaming` prints `streaming`, `idle` or `stopped` (read-only), and `lod.sh deploy` asks
@@ -387,7 +387,7 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
 - The main tree is the one writer of `out/`. A lane in its own worktree changes code and sources, proves them
   with tests on tmp paths and on the small world, and commits on its own branch; the rebuild runs in the main tree
   after the lane has landed.
-- A lane reads the build's outputs and writes none of them: each entry of its `out/newworld` is a link to the
+- A lane reads the game files' outputs and writes none of them: each entry of its `out/newworld` is a link to the
   main tree's, except the folders its own tools write (the Atlas page build `map`, `place_renders`, `roads_check`),
   which are its own (`tools/places/outlink.py` lays out a worktree's `out/` on every run), so a file a lane's run would rewrite is
   copied to a folder of the lane's own first and the tool pointed at the copy (`--out`, `--plugin`); in a worktree

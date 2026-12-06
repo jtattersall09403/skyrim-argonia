@@ -21,7 +21,7 @@ KEY_NOISE=(':(exclude,glob)**/timelog.jsonl' ':(exclude,glob)**/STATE.md' ':(exc
 # rebuilt both, 547 s); the load order's reader (loadorder.py) is the one file there both builds run, keyed as a file
 PG_CHECK_ONLY=(':(exclude)tools/questform/provingground' ':(exclude)newworld/places/proving-ground')
 
-# and, for the build part's keys, what no build step reads or whose change cannot change an output: tests, docs, the heap
+# and, for the game files part's keys, what no build step reads or whose change cannot change an output: tests, docs, the heap
 # bounds (a memory limit never changes what a run writes)
 KEY_BUILD_NOISE=(':(exclude,glob)**/tests/**' ':(exclude,glob)**/test_*.py' ':(exclude,glob)**/conftest.py'
   ':(exclude,glob)**/*.md' ':(exclude)tools/ArgoniaPlugin/heap_bound.sh')
@@ -128,21 +128,21 @@ sync_dir() {
   echo "sync $name: $(grep -c . <<<"$puts") sent, $(grep -c . <<<"$dels") removed${whole:+ (whole)}"
 }
 
-# A checked build: what a green build check leaves for an update, copied where no later build writes, with each file's hash
+# A checked game files: what a green game files check leaves for an update, copied where no later build writes, with each file's hash
 #   seal_make <key> <commit> <checks file> <name>=<path>... [<name>@<path>...]  copies each <path> (file or folder) to
 #                       $SEAL_DIR/<key>/<name>; a <name>@<path> is hashed in place, not copied (the world file, which lod.sh
 #                       copies); writes manifest.json (key, commit, at, each file's sha256, the checks' lines) last, so a
-#                       checked build without a manifest is never shipped; keeps the newest SEAL_KEEP checked builds and deletes the rest
-#   seal_pick [<key>]   prints the named checked build's folder, or the newest whole one's; fails when there is none
+#                       checked game files without a manifest is never shipped; keeps the newest SEAL_KEEP checked game files and deletes the rest
+#   seal_pick [<key>]   prints the named checked game files' folder, or the newest whole one's; fails when there is none
 #   seal_verify <seal folder>  0 when every file the manifest names still has its hash (and nothing is missing);
 #                       SEAL_SKIP=<prefix> leaves out the files a machine step of this update remade (the bake's faces)
 SEAL_DIR="${ARGONIA_STATE:-$HOME/.argonia/state}/seals"
-# one checked build, measured 2026-12-06 at about 400 MB (faces 157, signs 109, banners 97, hist 27 MB, the plugins 25 MB); two
+# one checked game files, measured 2026-12-06 at about 400 MB (faces 157, signs 109, banners 97, hist 27 MB, the plugins 25 MB); two
 # keep the one on the machine and the one about to replace it (0.8 GB of the 82 GB free); older ones are deleted
 SEAL_KEEP=${SEAL_KEEP:-2}
 
-# A checked build is of a commit: the paths the build check's keys read (SEAL_TREE) must be as committed, except the files the
-# build check itself writes (SEAL_GENERATED, committed by it at its green end). tree_foreign prints each other modified
+# A set of checked game files is of a commit: the paths the game files check's keys read (SEAL_TREE) must be as committed, except the files the
+# game files check itself writes (SEAL_GENERATED, committed by it at its green end). tree_foreign prints each other modified
 # or untracked file under them, one a line; nothing printed: the tree is the commit.
 SEAL_TREE=(newworld story tools plugin papyrus infra mods)
 SEAL_GENERATED='^(newworld/places/[^/]+/formids[^/]*\.json|newworld/story/(quests|scenes)/formids\.json)$'
@@ -180,8 +180,8 @@ seal_pick() {
   local d
   if [ -n "${1:-}" ]; then d="$SEAL_DIR/$1"; else d=$(ls -1dt "$SEAL_DIR"/*/ 2>/dev/null | grep -v '\.part/$' | head -1); d=${d%/}; fi
   [ -n "$d" ] && [ -f "$d/manifest.json" ] || return 1
-  # a checked build found wrong is kept, marked bad with its reason, and never copied
-  if [ -f "$d/bad" ]; then echo "checked build $(basename "$d") is marked bad: $(cat "$d/bad")" >&2; return 1; fi
+  # a set of checked game files found wrong is kept, marked bad with its reason, and never copied
+  if [ -f "$d/bad" ]; then echo "checked game files $(basename "$d") is marked bad: $(cat "$d/bad")" >&2; return 1; fi
   echo "$d"
 }
 
@@ -195,7 +195,7 @@ skip = os.environ.get("SEAL_SKIP") or "\0"   # files a machine step of this lay 
 bad = [r for r, s in m["files"].items() if not r.startswith(skip) and h(d / r) != s]
 bad += [f"{n} ({o['path']})" for n, o in m.get("outside", {}).items() if h(Path(o["path"])) != o["sha256"]]
 for b in bad:
-    print(f"checked build {m['key']}: {b} is not the file checked", file=sys.stderr)
+    print(f"checked game files {m['key']}: {b} is not the file checked", file=sys.stderr)
 sys.exit(1 if bad else 0)
 PY
 }

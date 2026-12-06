@@ -11,7 +11,7 @@ def run(tmp_path, ok):
     (repo / "infra/gpu-box").mkdir(parents=True)
     (repo / "newworld/places/helstrom").mkdir(parents=True)
     (repo / "newworld/places/helstrom/people.jsonl").write_text("{}\n")
-    fake = ('mkdir -p "$ARGONIA_STATE/seals/k9"; echo "PLACES BUILD CHECK OK: build k9 (built from main $(git rev-parse --short HEAD))"'
+    fake = ('mkdir -p "$ARGONIA_STATE/seals/k9"; echo "PLACES GAME FILES CHECK OK: build k9 (built from main $(git rev-parse --short HEAD))"'
             if ok else 'echo "FAIL people (2)"; echo "     helstrom.P1 stop off the walking mesh"; '
                        'echo "places deploy refused: helstrom: its plan failed" >&2; exit 1')
     (repo / "infra/gpu-box/places_deploy.sh").write_text(fake + "\n")

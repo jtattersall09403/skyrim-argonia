@@ -41,3 +41,9 @@ def test_owner_text_warnings_cover_both():
 
 def test_b28_only_with_flag():
     assert BANS["B28-process-words"]["scope"] == "owner-facing"
+
+
+def test_b28_build_means_game_files():
+    w = lint.owner_text_warnings("The checked build is ready.")
+    assert sum("B28" in x for x in w) == 1
+    assert not any("B28" in x for x in lint.owner_text_warnings("The checked game files are ready."))

@@ -13,7 +13,7 @@ Measurements and reasons are in [the LOD design](../../../docs/design/lod.md).
 
 ## When the LOD is built
 
-Once, at the very end: when the walks of the places are done and place changes have stopped. The build is slow, and
+Once, at the very end: when the walks of the places are done and place changes have stopped. The game files are slow, and
 every change to a thing with a distant model makes it stale, so a LOD built earlier is built again. Until then no
 LOD stage is run on the whole world. A stale LOD never holds a deploy or a walk: both go ahead on the LOD that is
 laid, or on none. Work on the LOD plan, scripts, settings and tools is proved on the small test world (section 4).
@@ -77,7 +77,7 @@ and stops at the first breach:
 | `prepare` | machine | The NewWorld profile laid fresh without our LOD; the outputs that stand linked into Data again | Runs when a step will | 1 min |
 | `terrain` | machine | xLODGen, then our mesh pass | The ESM's land, water, cell grid and ground textures (each land texture and the texture set it names); the `.lod`; the xLODGen archive; `terrain.tool` for the tool run, `terrain.post` for our pass | 34 min, then 82 s |
 | `texgen` | machine | TexGen with our billboard files, then every planned billboard checked | The billboard files; the ESM's tree and static base records; the DynDOLOD archives; `texgen.tool`, `texgen.post` | 6 min |
-| `dyndolod` | machine | DynDOLOD (preset Medium) with our rule file and the derived LOD models, over the world file and the places plugin | The whole ESM bar markers and names; the places plugin's bytes (the one `places_deploy.sh` laid: `lod.sh send` stops when the machine's differs from the build's); the plan files; the LOD models' key; the terrain and texgen keys; the `dyndolod` settings; the preset; the archives | 16 min |
+| `dyndolod` | machine | DynDOLOD (preset Medium) with our rule file and the derived LOD models, over the world file and the places plugin | The whole ESM bar markers and names; the places plugin's bytes (the one `places_deploy.sh` laid: `lod.sh send` stops when the machine's differs from the game files'); the plan files; the LOD models' key; the terrain and texgen keys; the `dyndolod` settings; the preset; the archives | 16 min |
 | `collect` | machine | The three outputs into the derived mod folder; the profile laid again with it | Skipped when the mod holds the three keys | 2 min |
 | `check` | both | Every expected terrain LOD file a level; then the plan's coverage | | seconds |
 | `archive` | build VM | The mod folder and the LOD models to the private bucket | The three keys | 2 min |
@@ -215,7 +215,7 @@ long step starts on a red preflight.
 - A world-file-only change is deployed by `lod.sh deploy`: `lod.sh send` (the world file to
   `C:\argonia\ours\newworld\`, the `.lod`, the plan files and the LOD models to `C:\argonia\lod\`, each when
   changed), then the NewWorld profile set up (`stack.ps1 -World NewWorld on`), then the SHA-256 of the world file in the
-  game's Data folder read back and compared with the build's (`infra/gpu-box/readback.sh`; exit 1 when it differs).
+  game's Data folder read back and compared with the game files' (`infra/gpu-box/readback.sh`; exit 1 when it differs).
   The game loads the Data copy, which changes only when the profile is set up, so that hash is the proof of a deploy;
   `send` alone proves nothing about it. `collect` sets up the profile again with the LOD folder.
 - The place layer follows with `infra/gpu-box/places_deploy.sh`, and the whole stack with `infra/gpu-box/deploy.sh`;

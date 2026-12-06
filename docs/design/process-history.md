@@ -45,14 +45,14 @@ several changes are folded into one run, and it rebuilds only the parts that cha
 - **The main check** runs on main after each landing, in the background; it never stops a landing.
 - **The deploy check** (`make check-all`) is the longer check, under ten minutes, run once before a deploy and at
   the close of a phase.
-- **A build** turns our records into the game's files: the plugins (the .esp files the game loads), the people's
+- **Making the game files** turns our records into the game's files: the plugins (the .esp files the game loads), the people's
   faces, the place files.
-- **The build check** (`places_deploy.sh --preflight`) builds everything from main on the build machine and checks it,
+- **The game files check** (`places_deploy.sh --preflight`) builds everything from main on the game files machine and checks it,
   without sending anything to the play machine.
-- **The checked build** is the saved result of a build check that passed: a folder holding every built file with its fingerprint (a
+- **The checked game files** is the saved result of a game files check that passed: a folder holding every built file with its fingerprint (a
   hash), the main commit it was built from and the checks it passed. It exists so the play machine is sent exactly
   what was checked, even if main moves on meanwhile.
-- **Updating the play machine** copies the checked build onto the play machine and sets it up there; one command does it all (`tooling/update_play_machine.sh`).
+- **Updating the play machine** copies the checked game files onto the play machine and sets it up there; one command does it all (`tooling/update_play_machine.sh`).
 - **The play machine** is the one Windows computer with a graphics card that runs the game. It is started when
   needed and stops itself when idle.
 - **A walk** is an agent playing the game by hand on the play machine, looking at what was built and judging it by
@@ -68,7 +68,7 @@ several changes are folded into one run, and it rebuilds only the parts that cha
 |---|---|---|---|
 | 2026-11-05 (36e0b2177) | Lanes committed by path into the main tree; chains of jobs moved main and rebuilt what was stale. | Four chains died in one night; five landings had to be done by hand (3e0955a90). | lane_land.sh |
 | 2026-11-11 to 12-05 (999436198, removed 7d1d4800b) | The lead landed each lane: a check in a worktree, then main moved on. | Landings refused again and again (five times in one day, owner 12-04); built outputs re-made inside a landing; one landing's table refresh ran 11 minutes under swap (50bf4d2a1); two landings clashed in the shared output folder (fd31adb7f). | lanes land themselves |
-| 2026-11-29 to 12-05 | A lane borrowed main's built outputs, then built its own, and a landing moved built places into main (publish.py). | Landings failed under load; checks judged stale builds. | nothing of a lane's build is carried; main is built by the build check |
+| 2026-11-29 to 12-05 | A lane borrowed main's built outputs, then built its own, and a landing moved built places into main (publish.py). | Landings failed under load; checks judged stale builds. | nothing of a lane's build is carried; main is built by the game files check |
 | 2026-12-04 to 12-05 (4cb130cb8, a96edafa2; removed 7d1d4800b) | A pre-landing script built every stale place, and a landing queue landed lanes one by one. | The owner called landing the bottleneck again (#117): serial landings, each with a build and a check. | land.sh |
 | 2026-12-05, stands (7d1d4800b) | **A lane lands itself** (`tooling/land.sh`): needs its green lane check, rebases, pushes; seconds, nothing rebuilt. Main is checked afterwards. | | |
 
@@ -85,7 +85,7 @@ whatever is necessary, including overturning earlier rules."
 | 2026-11-17 to 12-04 (af789d7d0, 1300b71eb) | The landing checked that the web pages (the Atlas, the story explorer) were fresh. | Landings were blocked by pages. | the lead publishes pages after landings |
 | 2026-12-04, stands (9f672c4e3) | **The lane check**: tests beside the changed code, a hard two-minute test budget; **the deploy check** (301 seconds measured). | | |
 | 2026-12-06 (a6ff4e782) | The place check's test file took 111 seconds alone, because every check re-read every quest record (10 of every 13 seconds); four landings that day stopped at the 120-second budget. Each record is now read once: 8 seconds. | | |
-| 2026-12-06, stands | Faults that only the build check (the preflight) found: on 2026-12-06 preflight 11 went red because quest lanes had reworded quest text and left place promise lists stale, and because Helstrom had 2 work stops off the walking mesh and 48 street points off the network. Both showed minutes after a landing, on the build machine. | | **After a landing, main's check also runs each drafted place's promise list (3 seconds for six places) and, for a place whose people or streets files changed, the people and streets check on the place as last built (134 seconds); one notice per failing place, naming the commits; it never blocks a landing.** |
+| 2026-12-06, stands | Faults that only the game files check (the preflight) found: on 2026-12-06 preflight 11 went red because quest lanes had reworded quest text and left place promise lists stale, and because Helstrom had 2 work stops off the walking mesh and 48 street points off the network. Both showed minutes after a landing, on the game files machine. | | **After a landing, main's check also runs each drafted place's promise list (3 seconds for six places) and, for a place whose people or streets files changed, the people and streets check on the place as last built (134 seconds); one notice per failing place, naming the commits; it never blocks a landing.** |
 
 ### Building
 
@@ -100,16 +100,16 @@ whatever is necessary, including overturning earlier rules."
 
 | 2026-12-06, stands | Jobs marked progress in docs/work-status.jsonl in the main tree and left it uncommitted for hours; a lane's chained command (a change of folder into a removed worktree, then a hard reset to main) ran in the main tree and threw away two marks. The marking tool now commits each mark at once, and the shell guard refuses a hard reset, a checkout of everything and a forced clean in the main tree. | | |
 
-| 2026-12-06, stands | **Main made ready in the background** (`tooling/ready_build.sh`, started with main's check after every change): the game files for what changed, every place and quest check, then "ready" or a wake to the agent whose change broke it. **The update of the play machine copies the newest ready version** (`tooling/update_play_machine.sh`) and never builds unless nothing was ever ready. | The build check was run by hand before each update, the walker waited 10 to 15 minutes on it, and faults surfaced only then (six places red at 14:14 after green lane checks). | the build check run by hand; the update's own build |
+| 2026-12-06, stands | **Main made ready in the background** (`tooling/ready_build.sh`, started with main's check after every change): the game files for what changed, every place and quest check, then "ready" or a wake to the agent whose change broke it. **The update of the play machine copies the newest ready version** (`tooling/update_play_machine.sh`) and never builds unless nothing was ever ready. | The game files check was run by hand before each update, the walker waited 10 to 15 minutes on it, and faults surfaced only then (six places red at 14:14 after green lane checks). | the game files check run by hand; the update's own build |
 
-### Building for the play machine: build check and checked build
+### Building for the play machine: game files check and checked game files
 
 | When | What we did | Why it changed | What replaced it |
 |---|---|---|---|
-| 2026-11-10 to 12-05 (22ad46c66) | The update read whatever the build folder held when it ran. | The record named one build while another was copied onto the play machine (dcf21d6de); a stale build failed 28 seconds after the machine started (61b87306f); three updates of the play machine re-ran the whole build because main had moved. | build check and checked build |
-| 2026-12-05, stands (5648f779e, a877b2d0c) | **The build check**: every build step on the build machine, nothing sent; resumable, keyed by its inputs. | | |
-| 2026-12-06, stands (9fc421eae) | **The checked build**: a green build check's files kept with fingerprints; the update checks fingerprints only (0.9 s on 401 MB) and never rebuilds. | | |
-| 2026-12-06, the same day | Fixes as each failed: a checked build is only of a commit (a lane's half-edited files had blocked it, 9b8915c9b); it carries Argonia.esp (0ade7dced); it holds every face (one held none for 132 people, and its copy failed half-way, 98f1e3fd4). | Six checked builds were made that day and none was copied onto the play machine whole: a new checked build followed each landing. | checking and saving a build when a walk needs it (below) |
+| 2026-11-10 to 12-05 (22ad46c66) | The update read whatever the game files folder held when it ran. | The record named one build while another was copied onto the play machine (dcf21d6de); a stale build failed 28 seconds after the machine started (61b87306f); three updates of the play machine re-ran the whole build because main had moved. | game files check and checked game files |
+| 2026-12-05, stands (5648f779e, a877b2d0c) | **The game files check**: every build step on the game files machine, nothing sent; resumable, keyed by its inputs. | | |
+| 2026-12-06, stands (9fc421eae) | **The checked game files**: a green game files check's files kept with fingerprints; the update checks fingerprints only (0.9 s on 401 MB) and never rebuilds. | | |
+| 2026-12-06, the same day | Fixes as each failed: a set of checked game files is only of a commit (a lane's half-edited files had blocked it, 9b8915c9b); it carries Argonia.esp (0ade7dced); it holds every face (one held none for 132 people, and its copy failed half-way, 98f1e3fd4). | Six checked game files were made that day and none was copied onto the play machine whole: a new checked game files followed each landing. | checking and saving a build when a walk needs it (below) |
 
 ### Copying onto the play machine on the play machine
 
@@ -117,7 +117,7 @@ whatever is necessary, including overturning earlier rules."
 |---|---|---|---|
 | 2026-10-30 to 11-07 | A full copy to spot machines, with two standby machines. | Spot machines were taken back mid-job (91e5eb233). | the one on-demand machine (decision 0039) |
 | 2026-11-10, stands (22ad46c66) | **places_deploy.sh** updates of the play machine the places plugin, scenes, quests, scripts and faces; since 12-05 in resumable steps that skip what the machine already has. | | |
-| 2026-12-05 to 12-06 (ea39cf259) | `--quests-only`: quests rebuilt and copied onto the play machine over the places the machine held, with no checked build. The first one took 8 tries and about 115 minutes (5 failed). | It copied onto the play machine a build no checked build held, the pattern that copied onto the play machine wrong builds before. | a build check (only stale stages rerun) and an update of the play machine of its checked build |
+| 2026-12-05 to 12-06 (ea39cf259) | `--quests-only`: quests rebuilt and copied onto the play machine over the places the machine held, with no checked game files. The first one took 8 tries and about 115 minutes (5 failed). | It copied onto the play machine a build no checked game files held, the pattern that copied onto the play machine wrong builds before. | a game files check (only stale stages rerun) and an update of the play machine of its checked game files |
 | 2026-12-06, stands | **A dry run of an update of the play machine** (`--seal=<key> --dry-run`) says which machine steps would run and how many files each folder would send and delete, from this machine's record of its last send; each copy step logs its seconds. | | |
 | 2026-12-06, stands | **The game's start fails within 90 seconds** when the game never appears, instead of waiting ten minutes; **a walker may keep the running game** (`walk_ready.sh --keep`) when it holds the same build and the walk needs no save. | Two starts waited ten minutes each on a bare desktop; 16 new games were started on an unchanged build (55 minutes). | |
 | 2026-12-02 (59be59e28) | A scripted walk started by the deploy. | Its one run never reached the main menu. | walks by hand |
@@ -128,7 +128,7 @@ whatever is necessary, including overturning earlier rules."
 |---|---|---|---|
 | 2026-11-06 to 11-29 | One block test, read back in 13 steps. | Grew into the proving ground (owner, #108). | the proving ground |
 | 2026-12-05 (026308b93) | A station's proof was keyed by the builder's source, so any builder change sent every station back to a walk. | A builder change that leaves a station's records the same changes nothing. | keyed by the built records and scripts |
-| 2026-12-06, stands (3ebf88d16) | **Re-keying by difference**: a proof carries to a new build when the records differ only in fields a walk exercised (11 stations carried at once, ac524eca0). | | |
+| 2026-12-06, stands (3ebf88d16) | **Re-keying by difference**: a proof carries to new game files when the records differ only in fields a walk exercised (11 stations carried at once, ac524eca0). | | |
 
 | 2026-12-06 | A proving-ground build of named stations failed on "no station covers" a shape, which only a build of every station can judge (3 runs). Now named, not failed, on a partial run. | | |
 
@@ -142,7 +142,7 @@ whatever is necessary, including overturning earlier rules."
 | 2026-12-03 to 12-04 | One whole walk of everything at the end. | Walk 3 judged an old plugin. Owner: "unacceptable waste". | a walk loop per place |
 | 2026-11-21 to 11-22 | A whole place re-walked after each fix. | 40 minutes a time on Helstrom. | re-look only at what a fix could reach |
 | 2026-12-03, stands (5f9e6059f) | **Hand-driven agent walks** (walk_ready.sh gets the game to a start point). | | |
-| 2026-12-06, stands (a6ff4e782) | **The walk queue** (`tooling/walk_queue.py`): who walks next, what, which build, about how long (measured from the places' time logs). A walker finishing runs `done`, which names who is next. | Walks queued behind updates of the play machine and behind each other with nobody saying who was next. | |
+| 2026-12-06, stands (a6ff4e782) | **The walk queue** (`tooling/walk_queue.py`): who walks next, what, which game files, about how long (measured from the places' time logs). A walker finishing runs `done`, which names who is next. | Walks queued behind updates of the play machine and behind each other with nobody saying who was next. | |
 
 ### Ticks
 
@@ -158,9 +158,9 @@ whatever is necessary, including overturning earlier rules."
 |---|---|---|---|
 | 2026-12-05 to 12-06 | The order in which a quest's dialogue is offered was "fixed" three times by changing the records and testing our source with unit tests; each time it failed in the game (stations pg02 and pg28, quest MN01). | A unit test on our source says what we meant to build, not what the game reads. | a rule about what the game does is checked on the built plugin, read back from the .esp, and counts as proven only when walked |
 
-### Faults found only by the build check (2026-12-06)
+### Faults found only by the game files check (2026-12-06)
 
-The build check of 2026-12-06 14:14 failed on six of seven places, all after green lane checks: five on promises
+The game files check of 2026-12-06 14:14 failed on six of seven places, all after green lane checks: five on promises
 (quest text reworded by two quest lanes left the places' promise rows naming words no longer said) and Helstrom on
 its people (two work stops off the walking mesh) and streets (48 points off the network). The cheapest check for each,
 measured: the promises check of all six places takes 3 seconds and needs no build (a quest change now runs it in the
@@ -173,7 +173,7 @@ parse (once: the lane check's parse of changed data catches it); a world file bu
 
 | Update | Command run by hand before | Now |
 |---|---|---|
-| 2026-12-06 | the build check, its key, then the copy, each by hand | `tooling/update_play_machine.sh`, once, when the machine is free and a walk is next |
+| 2026-12-06 | the game files check, its key, then the copy, each by hand | `tooling/update_play_machine.sh`, once, when the machine is free and a walk is next |
 
 ## Measured: the 48 hours to 2026-12-06 13:00
 
@@ -181,7 +181,7 @@ From the job logs (`~/.argonia/jobs`): runs, minutes, runs that failed.
 
 | Step | Runs | Minutes | Failed |
 |---|---|---|---|
-| Build check and checked build | 14 | 153 | 3 (6 checked builds made, none copied onto the play machine whole; both checked build updates of the play machine stopped at faces) |
+| Game files check and checked game files | 14 | 153 | 3 (6 checked game files made, none copied onto the play machine whole; both checked game files updates of the play machine stopped at faces) |
 | Updates of the play machine | 32 | 268 | 8 |
 | Getting the game to a walk's start point | 46 | 205 | 2 (most runs were repeats) |
 | World rebuilds | 22 | 157 | 16 |
@@ -194,7 +194,7 @@ World rebuilds: 8 were real faults (79 minutes), 2 were stale inputs, and 6 were
 refusals for memory or a tree behind main, three ended red with no check failed).
 
 Why the game was got ready again: 16 times a fresh new game on a build that had not changed (55 minutes); 12 times
-because a new build was copied onto the play machine (51 minutes); 7 times the start failed (63 minutes: four loaded the wrong world, two
+because new game files was copied onto the play machine (51 minutes); 7 times the start failed (63 minutes: four loaded the wrong world, two
 never reached the menu).
 
 The play machine was up for 953 minutes from 2026-12-05 21:00 to 2026-12-06 12:52. Stills taken in the game (6,335
@@ -213,25 +213,25 @@ Three world rebuilds were marked failed with no check failed: a small-world run 
 build written while it ran, and the lane check's world-tables refresh, run beside it, had written its own stamp
 there. That stamp is no longer counted (2026-12-06).
 
-The build check's build rose from 219 seconds to 626 and 789 seconds on 2026-12-06. Its parts, build checks 2 to 10:
+The game files check's build rose from 219 seconds to 626 and 789 seconds on 2026-12-06. Its parts, game files checks 2 to 10:
 checking and rebuilding the changed places took 1 to 1,292 seconds (Helstrom's plan alone 216 seconds, rerun when
-any of its rows changed); scenes 0 to 320 seconds; quests 0 to 227 seconds. Between build checks 9 and 10 only
+any of its rows changed); scenes 0 to 320 seconds; quests 0 to 227 seconds. Between game files checks 9 and 10 only
 proving-ground files changed, yet scenes (320 s) and quests (227 s) were rebuilt: their keys read the whole of
 tools/questform and newworld/places, which hold the proving ground's stations. Tested: the scenes and quests were compiled before and after
 a real station-only change (2a4d45e11: two new stations, the ledger, stations.py): all 68 scene forms and 5 quest
 forms came out byte for byte the same, and neither build imports the proving ground except its load-order reader.
 The proof ledger only decides whether a quest is "from proven blocks", a check. So the scenes' and quests' keys no
 longer read the proving ground (its load-order reader is keyed as a file), and the proven check is its own step
-(under one second) that reruns alone when the ledger or the stations move. Under these keys build check 10 would have
+(under one second) that reruns alone when the ledger or the stations move. Under these keys game files check 10 would have
 kept both builds: 547 seconds saved on every station-only change.
 
-Helstrom's plan ran in build checks 7 to 10 (370, 237, 151 and 216 seconds). In 8, 9 and 10 none of Helstrom's files
+Helstrom's plan ran in game files checks 7 to 10 (370, 237, 151 and 216 seconds). In 8, 9 and 10 none of Helstrom's files
 had changed: its plan had failed on two problems in its people rows (a trainer with no skill; possessions for
-someone who is not a person of the place), and a place whose plan fails is planned again by every build check, which
-then goes on with the old plugin. That is 604 seconds spent on a plan that could only fail the same way. Worse, those build checks then checked the previous
-Helstrom plugin under a commit whose Helstrom rows it did not hold: the "copied onto the play machine the wrong build" pattern again (checked build
+someone who is not a person of the place), and a place whose plan fails is planned again by every game files check, which
+then goes on with the old plugin. That is 604 seconds spent on a plan that could only fail the same way. Worse, those game files checks then checked the previous
+Helstrom plugin under a commit whose Helstrom rows it did not hold: the "copied onto the play machine the wrong game files" pattern again (checked game files
 e6724341e99a79f7 is kept, marked bad with its reason, and the update refuses it). Since 2026-12-06 a changed place whose
-plan fails makes the build check red, naming the place and its rows; nothing is checked. The failure is remembered by
+plan fails makes the game files check red, naming the place and its rows; nothing is checked. The failure is remembered by
 the place's inputs and reported red again, without planning, until they move.
 
 The three biggest costs: building and copying onto the play machine again and again without an update of the play machine that succeeded (421 minutes); getting
@@ -243,9 +243,9 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - Two checks only: the lane check under two minutes, the deploy check under ten. Every finer-grained gate went
   wrong.
 - Heavy jobs start when their measured memory fits. Fixed locks and slots ran out of memory or wasted it.
-- The play machine gets a checked build, never one made at copy time. Copying onto the play machine from a moving build folder copied onto the play machine the
+- The play machine gets a checked game files, never one made at copy time. Copying onto the play machine from a moving build folder copied onto the play machine the
   wrong build.
-- A checked build is made when a walk at the head of the walk queue needs a new build, not after every landing.
+- A set of checked game files is made when a walk at the head of the walk queue needs new game files, not after every landing.
 - Walks are by hand, place by place; a station's proof carries over when its built records did not change.
 
 ## Tried and found slow: do not go back to
@@ -256,13 +256,13 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - Checking the web pages at landing.
 - A single lock, or a fixed number of slots, for heavy jobs.
 - Copying onto the play machine from the live build folder at copy time.
-- Making a new checked build after every landing.
+- Making a new checked game files after every landing.
 - Spot play machines and standby machines.
 - Scripted walks and batches of stills.
 - One whole walk of everything at the end; a whole place re-walked after each fix.
 - Rebuilding the far view (LOD) with every change.
 - Keying a station's proof by the builder's source.
-- Copying onto the play machine a build that no checked build holds (`--quests-only`).
+- Copying onto the play machine game files that no checked game files holds (`--quests-only`).
 - Proving a rule about what the game does with unit tests on our source alone.
 - Keying a build on what only its checks read.
-- A build check that goes on past a failed place plan with the previous plugin.
+- A game files check that goes on past a failed place plan with the previous plugin.

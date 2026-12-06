@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""The play machine's walk queue: who walks next, what walk, which build it needs, and about how long.
+"""The play machine's walk queue: who walks next, what walk, which game files it needs, and about how long.
 
 One file (~/.argonia/state/walk-queue.json), read and written only by this tool, shared by the lead and every lane.
 The machine is never idle while a walk is owed: when a walker finishes it runs `done`, which marks its walk done and
-names who is next and the build that walk needs, so no walker waits on the lead's turn to be told.
+names who is next and the game files that walk needs, so no walker waits on the lead's turn to be told.
 
   walk_queue.py add --who LANE --walk "what is walked" --build KEY|"proof plugin X"|any --minutes N [--source S]
   walk_queue.py next          # the walk at the head starts: marked walking, printed
-  walk_queue.py done [ID]     # the walking walk (or ID) is done; prints who is next and what build it needs
+  walk_queue.py done [ID]     # the walking walk (or ID) is done; prints who is next and which game files it needs
   walk_queue.py list          # the queue, in order, with the minutes owed
   walk_queue.py drop ID       # a walk no longer owed
-  walk_queue.py need          # the commit of main the walk now due needs on the play machine (its build), if any
+  walk_queue.py need          # the commit of main the walk now due needs on the play machine (its game files), if any
 
-The build a walk needs is "any", "proof plugin X", or a commit of main ("main at or after <commit>"): the update
+The game files a walk needs is "any", "proof plugin X", or a commit of main ("main at or after <commit>"): the update
 of the play machine copies a ready version holding that commit, or says it is not ready. `add --first` puts a walk
 at the head (the proving-ground stations a builder change sends back to a walk).
 
 The minutes are measured from the places' time logs (median of a place's walk passes), never guessed; the source
-says where each number came from. A seal is made when a walk that needs a new build reaches the head of the queue,
+says where each number came from. A seal is made when a walk that needs new game files reaches the head of the queue,
 not after each landing (docs/design/process-history.md).
 """
 from __future__ import annotations
@@ -55,7 +55,7 @@ def _held():
 
 
 def _line(w: dict) -> str:
-    return (f"#{w['id']} [{w['state']}] {w['who']}: {w['walk']} (build: {w['build']}; about {w['minutes']} min"
+    return (f"#{w['id']} [{w['state']}] {w['who']}: {w['walk']} (game files: {w['build']}; about {w['minutes']} min"
             f"{', ' + w['source'] if w.get('source') else ''})")
 
 
@@ -116,7 +116,7 @@ def main(argv=None) -> int:
     a = sub.add_parser("add")
     a.add_argument("--who", required=True)
     a.add_argument("--walk", required=True)
-    a.add_argument("--build", required=True, help='a seal key, "proof plugin X", or "any"')
+    a.add_argument("--build", required=True, help='a key of checked game files, "proof plugin X", or "any"')
     a.add_argument("--minutes", required=True, type=int)
     a.add_argument("--source", default="", help="where the minutes were measured")
     a.add_argument("--first", action="store_true", help="at the head of the queue")

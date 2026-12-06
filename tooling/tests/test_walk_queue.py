@@ -18,7 +18,7 @@ def test_queue_order_next_done(tmp_path, monkeypatch, capsys):
     assert "walking: #1" in capsys.readouterr().out
     wq.main(["done"])
     out = capsys.readouterr().out
-    assert "done: #1 pg" in out and "next: #2" in out and "build: any" in out
+    assert "done: #1 pg" in out and "next: #2" in out and "game files: any" in out
     wq.main(["list"])
     assert "1 walk(s) owed, about 34 min" in capsys.readouterr().out
     assert wq.main(["done"]) == 1   # nothing walking

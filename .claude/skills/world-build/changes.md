@@ -25,7 +25,7 @@ placement the placed and navmesh rows, the edits the added row besides, the ecol
 for another stage leaves every other stage current.
 
 A built place, in its turn, stands on records of the world file, never on the file's bytes: the LAND, the navmesh
-and the placed references of the cells it read (the ground bundle its whole reach, the build its own cells and the
+and the placed references of the cells it read (the ground bundle its whole reach, the game files its own cells and the
 ring its navmesh joins), the bases those references name, the worldspace record, the land textures, the file's
 masters and description, and the form ids of the map markers its travel lines land on. Where a row's last column
 names the built places, it means those whose records the change moved: `python3 -m tools.places worldparts
