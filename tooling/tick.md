@@ -26,6 +26,8 @@ lane's work.
 Working by hand and by eye, iteratively, is often exactly right, place building and town planning above all:
 never treat hand work as waste in itself, and never steer a place lane towards placing or routing by script; look
 for the slow way of doing the right thing, and for tools that serve the hand (measuring, checking, showing).
+`python3 tooling/walk_queue.py list` is the play machine's queue: if a walk is owed and nobody is walking, the
+walker at its head is told to start. Before changing a process, read docs/design/process-history.md.
 `python3 tooling/tick_jobs.py` gives the machine's side (results, run times, waits, kernel memory kills): read it
 as a list of symptoms to ask the lanes about, never as the check. Do not put the same questions to a lane again
 within the hour unless something changed: follow up on what you advised and whether it helped. Where a lane is
