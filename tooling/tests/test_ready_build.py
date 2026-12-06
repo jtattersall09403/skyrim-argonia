@@ -195,3 +195,8 @@ def test_a_walk_record_under_the_run_does_not_throw_it_away(tmp_path):
             'git add tools; git -c user.email=a@b -c user.name=a commit -qm "pg42 proven by hand" >/dev/null; ')
     r, state = run(tmp_path, True, extra=move)
     assert "moved under the run" not in r.stdout and (state / "ready.json").exists(), r.stdout
+
+
+def test_the_quests_command_ends_red_on_uncommitted_form_ids():
+    s = (SH.parent / "check_my_quests.sh").read_text()
+    assert "newworld/story/quests/formids.json" in s and "exit $rc" in s and "not committed" in s

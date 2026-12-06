@@ -19,4 +19,10 @@ export ARGONIA_PLUGIN_BIN="${ARGONIA_PLUGIN_BIN:-$HOME/.argonia/plugin-bin/$(bas
 ARGONIA_PLACES_DIR="$places" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests "$@"
 py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 echo "What your change was checked on:"
-"$py" -m tools.places.verdicts --out "$places/.." --commit "$(git rev-parse HEAD)" --quests-only
+"$py" -m tools.places.verdicts --out "$places/.." --commit "$(git rev-parse HEAD)" --quests-only; rc=$?
+# ids this build gave that the tree has not committed: the shared test never gives them, so they go with the change
+if [ -n "$(git status --porcelain -- newworld/story/quests/formids.json newworld/story/scenes/formids.json)" ]; then
+  echo "  NO  form ids given here and not committed: commit newworld/story/quests/formids.json with your change"
+  rc=1
+fi
+exit $rc

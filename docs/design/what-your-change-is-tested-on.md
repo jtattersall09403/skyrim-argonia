@@ -48,7 +48,7 @@ checks on them: `tooling/check_my_quests.sh` (under tooling/job_guard.sh). It pr
 the built files, matching its design) and one for the whole set (seed, talk, quest records, placements, every quest
 starts, core holds, speaks first), the same rows as the table the game files are judged on. Every row must read ok.
 - A change that adds a quest's topic, line, branch, package or ref needs new form ids. `check_my_quests.sh` gives them
-  in your tree's newworld/story/quests/formids.json: commit that file with your change. The shared test never gives
+  in your tree's newworld/story/quests/formids.json and ends red until that file is committed with your change. The shared test never gives
   ids; a missing one is a red "form ids" row that says which change owes it.
 
 
