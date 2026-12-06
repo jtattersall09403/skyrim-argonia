@@ -355,9 +355,15 @@ _LOG = re.compile(r"^(\S+) PASS (\S+)$")
 
 
 def walked_plugin() -> Path:
-    """The proof plugin the play machine holds now (infra/gpu-box/proof_plugin.sh keeps each in state/proof/)."""
+    """The proof plugin the play machine holds now: staged.json, which infra/gpu-box/proof_plugin.sh writes each time
+    it stages a plugin or finds it current. latest.json names only the last green pg-test, which may be a partial run
+    of another lane's and was never staged."""
     d = keys_path().parent / "proof"
-    return Path(json.loads((d / "latest.json").read_text())["esp"])
+    staged = d / "staged.json"
+    if not staged.exists():
+        raise SystemExit("proven: no staged.json: run infra/gpu-box/proof_plugin.sh (walk_ready.sh --proof) first, or "
+                         "name the plugin walked on")
+    return Path(json.loads(staged.read_text())["esp"])
 
 
 def walked_row(station: str, esp: Path, log: str, repo: Path = REPO) -> dict:
@@ -571,8 +577,11 @@ def record_hand(station: str, evidence: str, doc: dict, repo: Path = REPO, esp: 
     covers = [s for s in st["covers"] if not only or s in only]
     if only and (bad := sorted(set(only) - set(st["covers"]))):
         raise SystemExit(f"proven: {station} does not cover {', '.join(bad)} (it covers {', '.join(st['covers'])})")
+    esp = esp or walked_plugin()
+    if not station_records(esp.read_bytes(), st["id"])[1]:
+        raise SystemExit(f"proven: {esp.name} holds no records of {station}: it is not the plugin {station} was walked on")
     for s in covers:
-        doc["shapes"][s] = walked_row(st["id"], esp or walked_plugin(), "hand: " + evidence.strip(), repo)
+        doc["shapes"][s] = walked_row(st["id"], esp, "hand: " + evidence.strip(), repo)
     return covers
 
 

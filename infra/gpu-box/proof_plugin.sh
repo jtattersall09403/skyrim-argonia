@@ -23,7 +23,9 @@ to='C:\argonia\ours\derived-proof'
 gen=("$repo"/out/gpu/papyrus/ARG_*.pex)
 want="$(cd "$repo" && git rev-parse HEAD:skse/ArgoniaRecorder)+scripts:$(cat "${gen[@]}" | sha256sum | cut -c1-12)+stack:$(sha256sum "$here/stack.ps1" | cut -c1-12)+seq+esp:$(sha256sum "$esp" | cut -c1-12)+expect:$(cat "$exp"/*.txt | sha256sum | cut -c1-12)"
 have=$("$run" ps "Get-Content $to\\stamp -EA SilentlyContinue" 2>/dev/null | tr -d '\r\n ' || true)
-if [ "$have" = "$want" ]; then echo "proof plugin: current ($want)"; exit 0; fi
+# what the machine holds, for `proven --hand` (latest.json is only the last green pg-test, partial runs too)
+staged() { python3 -c 'import json,sys; json.dump({"esp": sys.argv[1], "stamp": sys.argv[2]}, open(sys.argv[3], "w"))' "$esp" "$want" "$kept/staged.json"; }
+if [ "$have" = "$want" ]; then staged; echo "proof plugin: current ($want)"; exit 0; fi
 rec="$(cd "$repo" && git rev-parse HEAD:skse/ArgoniaRecorder)"
 if [ "${have%%+*}" != "$rec" ]; then
   echo "proof plugin: staged recorder is ${have%%+*}, this tree's $rec: building"
@@ -53,4 +55,5 @@ python3 "$here/stack.py" pscheck stack.ps1 >/dev/null || { echo "proof plugin: s
   || { echo "proof plugin: the stations plugin not sent (a running game holds it?)" >&2; exit 1; }
 "$run" ps "if ((Get-FileHash -Algorithm SHA256 C:\\argonia\\ours\\proof\\ArgoniaProvingGround.esp).Hash -ne '$(sha256sum "$esp" | cut -d' ' -f1 | tr a-f A-F)') { exit 2 }; Set-Content -NoNewline -Path $to\\stamp -Value '$want'" >/dev/null \
   || { echo "proof plugin: the staged stations plugin is not these game files' by hash" >&2; exit 1; }
+staged
 echo "proof plugin: staged ($want)"

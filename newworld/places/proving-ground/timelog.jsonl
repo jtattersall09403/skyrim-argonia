@@ -693,3 +693,7 @@
 {"t": "phase", "at": 1796572486.63, "name": "tool fix: QuestForm reach", "note": "", "pass": "p1796567917"}
 {"t": "phase", "at": 1796572679.33, "name": "rebuild proof plugin on main", "note": "", "pass": "p1796567917"}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796573012.0, "end": 1796573026.05, "secs": 14.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796567917", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "phase", "at": 1796573054.18, "name": "waiting on lead", "note": "", "pass": "p1796567917"}
+{"t": "pass", "at": 1796573054.37, "edge": "end", "what": "walk pg28 pg36 pg41 pg09 pg37 pg38 pg39 pg40 on a3254a4e2d0c", "pass": "p1796567917"}
+{"t": "pass", "at": 1796573059.21, "edge": "start", "what": "walk on 7146: pg41 far greet, pg42, pg28 theft, then pg09 36 38 39 40 by pex hash, pg13 last", "id": "p1796573059", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796573172.61, "name": "tool fix: proven --hand plugin", "note": "", "pass": "p1796573059"}

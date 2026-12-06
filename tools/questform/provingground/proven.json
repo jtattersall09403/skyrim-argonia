@@ -92,11 +92,13 @@
    "rekeyed_fields": []
   },
   "line.tells": {
-   "hash": "53559871f9eac5ef",
+   "hash": "2a5bce9945586164",
    "station": "pg39",
    "log": "hand: a3254a4e2d0c, stills 6472-6521 (timescale 1; people brought by console moveto as stand-in for walking up, they sandbox 512): Keeper 42 began it; Teller 42 asked the reed pool told the way at once; Watcher 42 offered only Who are you? (core first), said it: stage 12, journal Go to the reed pool, then the reed pool offered and told; walking to the pool: recorder PASS (stage 20)",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "rekeyed_fields": []
   },
   "must_live.fail": {
    "hash": "82689d6c3bb4290b",
@@ -117,11 +119,13 @@
    "rekeyed_fields": []
   },
   "objective.marker:activator": {
-   "hash": "53559871f9eac5ef",
+   "hash": "86875eeac0b24dc8",
    "station": "pg09",
    "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "rekeyed_fields": []
   },
   "objective.marker:book": {
    "hash": "6fd82993a967505a",
@@ -194,12 +198,12 @@
    "esp_sha": "93d1461f11da801a"
   },
   "result.change_regard:person@inside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "81f6b395938dcd5e",
    "station": "pg38",
    "log": "hand: walked on 7c1b1ece263f: Keeper 41 in the hall read relationship rank 0 (Acquaintance) before; Count me a friend set stage 20 and getrelationshiprank player read 1 (Friend) after; talk opened by console activate (her spot is cramped under the stairs; to be reseated), so only the regard shape is recorded; stills 5494-5497",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee",
-   "rekeyed_from": "ArgoniaProvingGround-9a575ce984c3.esp",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
    "rekeyed_fields": []
   },
   "result.change_regard:person@outside": {
@@ -464,11 +468,13 @@
    "rekeyed_fields": []
   },
   "result.switch_off:activator@inside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "86875eeac0b24dc8",
    "station": "pg09",
    "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "rekeyed_fields": []
   },
   "result.switch_on:creature@outside": {
    "hash": "4cd1f71fb7e5bd60",
@@ -480,18 +486,22 @@
    "rekeyed_fields": []
   },
   "result.switch_on:person@inside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "86875eeac0b24dc8",
    "station": "pg09",
    "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "rekeyed_fields": []
   },
   "result.switch_on:person@inside + trigger.death:person@inside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "86875eeac0b24dc8",
    "station": "pg09",
    "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "rekeyed_fields": []
   },
   "result.switch_on:person@outside": {
    "hash": "4cd1f71fb7e5bd60",
@@ -566,11 +576,13 @@
    "rekeyed_fields": []
   },
   "stage.told": {
-   "hash": "53559871f9eac5ef",
+   "hash": "f944604d7545dc03",
    "station": "pg40",
    "log": "hand: a3254a4e2d0c, stills 6598-6662 (people brought by console moveto as stand-in for walking up; 30 gold by console): Keeper 43 began it (stage 10, both hinters marked); Hinter 43: hint, then (Persuade), (25 gold), Never mind offered; Speech 15 persuade said its fallback, 0 gold bribe its fallback, stage stays 10; Second Hinter 43 bribed with 30 gold: 25 taken (5 left), the way told, stage 15; walked to the still pool: recorder PASS (stage 20)",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "rekeyed_fields": []
   },
   "start.game": {
    "hash": "405fb2c9726a5b48",
@@ -627,18 +639,18 @@
    "rekeyed_fields": []
   },
   "trigger.arrive:marker@outside > trigger.line:topic:person@outside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "0d3e0aefb3c3312a",
    "station": "pg36",
    "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a"
   },
   "trigger.arrive:marker@outside > trigger.open:door@outside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "0d3e0aefb3c3312a",
    "station": "pg36",
    "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a"
   },
   "trigger.death:creature@outside": {
    "hash": "4cd1f71fb7e5bd60",
@@ -650,11 +662,13 @@
    "rekeyed_fields": []
   },
   "trigger.death:person@inside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "86875eeac0b24dc8",
    "station": "pg09",
    "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "rekeyed_fields": []
   },
   "trigger.death:person@outside": {
    "hash": "4cd1f71fb7e5bd60",
@@ -693,11 +707,13 @@
    "rekeyed_fields": []
   },
   "trigger.line:speaks_first:person@inside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "86875eeac0b24dc8",
    "station": "pg09",
    "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:speaks_first:person@outside": {
    "hash": "2d5015892ab8d39c",
@@ -826,11 +842,11 @@
    "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.open:door@outside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "0d3e0aefb3c3312a",
    "station": "pg36",
    "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a"
   },
   "trigger.line:topic:person@outside > trigger.take:container@outside": {
    "hash": "86dd8b400261721c",
@@ -860,18 +876,18 @@
    "rekeyed_fields": []
   },
   "trigger.open:door@outside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "0d3e0aefb3c3312a",
    "station": "pg36",
    "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a"
   },
   "trigger.open:door@outside > trigger.line:topic:person@outside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "0d3e0aefb3c3312a",
    "station": "pg36",
    "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a"
   },
   "trigger.quest_stage": {
    "hash": "405fb2c9726a5b48",
@@ -1027,18 +1043,22 @@
    "rekeyed_fields": []
   },
   "trigger.use:activator@inside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "86875eeac0b24dc8",
    "station": "pg09",
    "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "rekeyed_fields": []
   },
   "trigger.use:activator@inside > trigger.death:person@inside": {
-   "hash": "53559871f9eac5ef",
+   "hash": "86875eeac0b24dc8",
    "station": "pg09",
    "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
-   "esp_sha": "92f813560a385dee"
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4",
+   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "rekeyed_fields": []
   },
   "trigger.use:activator@outside > trigger.use:door@outside": {
    "hash": "4f1ac85823395d8c",

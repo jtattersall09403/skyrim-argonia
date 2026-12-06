@@ -54,13 +54,14 @@ def state(tmp_path, monkeypatch):
     (repo / "papyrus/ARG_AliasEffects.psc").write_text("alias 1")
     esp = st / "proof/ArgoniaProvingGround-aaaaaaaaaaaa.esp"
     esp.write_bytes(_esp(_recs()))
-    (st / "proof/latest.json").write_text(json.dumps({"esp": str(esp)}))
+    (st / "proof/staged.json").write_text(json.dumps({"esp": str(esp)}))
     return st, repo, esp
 
 
 def _recs(pg03=b"chest 1"):
     return [("QUST", "ARG_PG_PG01", b"VMADARG_LineEffects"), ("QUST", "ARG_PG_PG03", b"VMADARG_AliasEffects"),
-            ("CONT", "ARG_R_thing_pg03_chest_Cont", pg03), ("QUST", "ARG_PG_PG11A", b"x")]
+            ("CONT", "ARG_R_thing_pg03_chest_Cont", pg03), ("QUST", "ARG_PG_PG11A", b"x"),
+            ("QUST", "ARG_PG_PG18", b"VMADARG_LineEffects"), ("QUST", "ARG_PG_PG20", b"VMADARG_LineEffects")]
 
 
 def _proven(doc, shape, repo):
@@ -337,3 +338,17 @@ def test_a_form_id_the_two_plugins_only_number_differently_is_no_difference():
     assert proven.station_diff(old, new, "pg16") == set()
     other = _esp_with_masters(["Skyrim.esm", "B.esp", "A.esp"], [("QUST", "ARG_PG_PG16", _sub("ALFR", bytes([0x2A, 0, 4, 1])))])
     assert proven.station_diff(old, other, "pg16") == {"QUST.ALFR"}
+
+
+def test_a_hand_pass_is_recorded_against_the_staged_plugin_never_a_later_partial_one(state):
+    st, repo, esp = state
+    # another lane's partial pg-test (one station) became the last green plugin after this one was staged
+    part = st / "proof/ArgoniaProvingGround-bbbbbbbbbbbb.esp"
+    part.write_bytes(_esp([("QUST", "ARG_PG_PG03", b"VMADARG_AliasEffects")]))
+    (st / "proof/latest.json").write_text(json.dumps({"esp": str(part)}))
+    doc = {"strict": True, "shapes": {}}
+    proven.record_hand("pg01", "stills 1", doc, repo)
+    assert {r["esp"] for r in doc["shapes"].values()} == {esp.name}
+    # a plugin that does not hold the station is refused, whichever it is
+    with pytest.raises(SystemExit, match="holds no records of pg01"):
+        proven.record_hand("pg01", "stills 1", doc, repo, esp=part)
