@@ -39,6 +39,7 @@
 - Every tower unit is at an absolute 1.02, not 0.72 x 1.02: at 0.72 a door mouth is about 133 against a person's 128 (lead, 2026-12-06); where a street clashes, the street gives way.
 - The 2 Dec shrink answered owner item 118.36 (doors two or three times the player's height), F056: no return to 1.3.
 - The load-order theory for F059 was measured wrong: foreign bases are copied into the places plugin.
+- Before landing a change to stops, walks or exterior pieces: build the tree and run `check helstrom --only people,streets` (the lane check's draft check has no built mesh; F060's rocks and the Smokehouse stops passed it red).
 - End the time log pass before every landing: the landing's own build logs to it while a pass is open.
 - A look call with negative coordinates puts its options first and its positionals after `--`.
 
