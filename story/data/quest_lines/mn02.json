@@ -345,5 +345,106 @@
     "facts": []
    }
   ]
+ },
+ "topic.mn02-find-vosh-leera@npc.mn02.find-vaxu-teel": {
+  "speaker": "npc.mn02.find-vaxu-teel",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Vosh-Leera",
+    "lines": [
+     "Vosh-Leera is our root-herald. When Stormhold's buyers or anyone else from outside want the elders, she speaks for them.",
+     "She lives in the elders' hut, a little east of the town's Hist. The door bears her name."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-find-vosh-leera@npc.mn02.find-neexa-sul": {
+  "speaker": "npc.mn02.find-neexa-sul",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Vosh-Leera",
+    "lines": [
+     "Vosh-Leera is the root-herald. The elders give her their word, and she carries it to outsiders.",
+     "I walk past her house every night, on my round of the mud banks about the Hist.",
+     "Go to the tree first. The elders' hut stands just east of it, and the door is marked with her name."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-find-vosh-leera@npc.mn02.find-jeshun-tal": {
+  "speaker": "npc.mn02.find-jeshun-tal",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Vosh-Leera",
+    "lines": [
+     "The root-herald? She is the voice of our elders. When they have something to say to Stormhold, it is Vosh-Leera who says it.",
+     "Walk to the middle of Jal-Veesa, where the Hist stands on its mound. From there, look east.",
+     "Her house is close by on that side. It is the elders' hut, and \"Vosh-Leera's House\" is on the door."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-find-vosh-leera@npc.mn02.find-mizeera": {
+  "speaker": "npc.mn02.find-mizeera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Vosh-Leera",
+    "lines": [
+     "Vosh-Leera speaks for the elders. Ask her, not me.",
+     "Her hut is east of the Hist, with her name on the door. Go and knock. I have fish on the racks."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-find-vosh-leera@npc.mn02.find-sells-dry-fish": {
+  "speaker": "npc.mn02.find-sells-dry-fish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Vosh-Leera",
+    "lines": [
+     "Vosh-Leera! Every buyer from Stormhold meets her sooner or later, because she is the one who speaks for our elders.",
+     "Walk up from the jetty market and you will see the Hist above the walks before anything else.",
+     "Hers is the elders' hut, near the tree on its east side. Then come back to me for a mat or a coil of rope."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-find-vosh-leera@npc.mn02.find-dazhul-tei": {
+  "speaker": "npc.mn02.find-dazhul-tei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Vosh-Leera",
+    "lines": [
+     "I build boats, so I have had little to say to the root-herald. But everybody here knows where she lives.",
+     "Look for the Hist on its mound. Vosh-Leera has the elders' hut, a short way to the east of it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-find-vosh-leera@npc.mn02.find-keeshu-ra": {
+  "speaker": "npc.mn02.find-keeshu-ra",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Vosh-Leera",
+    "lines": [
+     "Vosh-Leera is root-herald of Jal-Veesa. Strangers who want a word with the elders all go to her.",
+     "Read the doors on the east side of the Hist. Her name is on the door of the elders' hut, and that is where she is."
+    ],
+    "facts": []
+   }
+  ]
  }
 }

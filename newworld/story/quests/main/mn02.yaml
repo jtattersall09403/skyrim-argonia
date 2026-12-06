@@ -41,6 +41,20 @@ touches:
   access: write
 - id: topic.mn-umbriel
   access: write
+- id: npc.mn02.find-vaxu-teel
+  access: read
+- id: npc.mn02.find-neexa-sul
+  access: read
+- id: npc.mn02.find-sells-dry-fish
+  access: read
+- id: npc.mn02.find-jeshun-tal
+  access: read
+- id: npc.mn02.find-mizeera
+  access: read
+- id: npc.mn02.find-keeshu-ra
+  access: read
+- id: npc.mn02.find-dazhul-tei
+  access: read
 sources:
 - story/design/quests/lines/main-plot.md §2 §3 §5 quest 2 §9
 essentialTopics:
@@ -167,6 +181,55 @@ cast:
     fact.mn02.why-me: knows
     fact.mn02.umbriel: knows
     fact.mn02.sick: knows
+- id: npc.mn02.find-vaxu-teel
+  persona:
+    status: existing in the Jal-Veesa draft (newworld/sources/people/jal-veesa.json)
+    race: Argonian
+    sex: male
+    role: the town levy, leads the day watch of Jal-Veesa
+  name: Vaxu-Teel
+- id: npc.mn02.find-neexa-sul
+  persona:
+    status: existing in the Jal-Veesa draft (newworld/sources/people/jal-veesa.json)
+    race: Argonian
+    sex: female
+    role: the town levy, night watch of Jal-Veesa
+  name: Neexa-Sul
+- id: npc.mn02.find-sells-dry-fish
+  persona:
+    status: existing in the Jal-Veesa draft (newworld/sources/people/jal-veesa.json)
+    race: Argonian
+    sex: female
+    role: seller of reed boats, mats, rope and dried fish at the jetty market of Jal-Veesa
+  name: Sells-Dry-Fish
+- id: npc.mn02.find-jeshun-tal
+  persona:
+    status: existing in the Jal-Veesa draft (newworld/sources/people/jal-veesa.json)
+    race: Argonian
+    sex: male
+    role: weir-warden, collects the fee for each fish trap; sells Water and Cure spells to Apprentice of Jal-Veesa
+  name: Jeshun-Tal
+- id: npc.mn02.find-mizeera
+  persona:
+    status: existing in the Jal-Veesa draft (newworld/sources/people/jal-veesa.json)
+    race: Argonian
+    sex: female
+    role: fish drier and smoker; keeps the fish-smoker's stall by the racks on the lane to the jetty of Jal-Veesa
+  name: Mizeera
+- id: npc.mn02.find-keeshu-ra
+  persona:
+    status: existing in the Jal-Veesa draft (newworld/sources/people/jal-veesa.json)
+    race: Argonian
+    sex: female
+    role: Adept Archery trainer, a ruin-warden of the Veesa-Teeleel of Jal-Veesa
+  name: Keeshu-Ra
+- id: npc.mn02.find-dazhul-tei
+  persona:
+    status: existing in the Jal-Veesa draft (newworld/sources/people/jal-veesa.json)
+    race: Argonian
+    sex: female
+    role: boat-wright of Jal-Veesa
+  name: Dazhul-Tei
 things:
 - id: thing.mn02.sithis-beard
   kind: item
@@ -289,6 +352,41 @@ placements:
       a house with a table and a bed inside
   enabled: true
   placeName: Vosh-Leera's House
+- ref: npc.mn02.find-vaxu-teel
+  kind: person
+  formKey: jal-veesa:actor:jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E
+  enabled: true
+  name: Vaxu-Teel
+- ref: npc.mn02.find-neexa-sul
+  kind: person
+  formKey: jal-veesa:actor:jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK
+  enabled: true
+  name: Neexa-Sul
+- ref: npc.mn02.find-sells-dry-fish
+  kind: person
+  formKey: jal-veesa:actor:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
+  enabled: true
+  name: Sells-Dry-Fish
+- ref: npc.mn02.find-jeshun-tal
+  kind: person
+  formKey: jal-veesa:actor:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+  enabled: true
+  name: Jeshun-Tal
+- ref: npc.mn02.find-mizeera
+  kind: person
+  formKey: jal-veesa:actor:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+  enabled: true
+  name: Mizeera
+- ref: npc.mn02.find-keeshu-ra
+  kind: person
+  formKey: jal-veesa:actor:jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q
+  enabled: true
+  name: Keeshu-Ra
+- ref: npc.mn02.find-dazhul-tei
+  kind: person
+  formKey: jal-veesa:actor:jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6
+  enabled: true
+  name: Dazhul-Tei
 conclusions:
 - id: c1
   statement: The trees are sick for a reason nobody yet knows, and the town dies with its tree.
@@ -348,14 +446,8 @@ stages:
 - id: 10
   place: outpost-m11-m63
   journal: text.journal.mn02.10
-  sends:
-    from: outpost-m13-m65
-    to: outpost-m11-m63
-    lines:
-    - mn01:topic.mn01-dralin-free
-    routes:
-    - - {by: foot, way: road, heading: east, distance: a fair walk}
-  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard, a grey moss hanging on the woven weir at Reed-Sill Weir, a good walk east along the road from the landing. Crocodiles lie under the weir; they will come for me if they see me. First I need to pick the moss."
+  sends: {"from": "outpost-m13-m65", "to": "outpost-m11-m63", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m13-m65:road", "sign:signs0001"]}]]}
+  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard, a grey moss hanging on the woven weir at Reed-Sill Weir, The road leaves the landing heading east; at the signpost I take the arm for Reed-Sill Weir, and the lantern posts of the weir's trap line are the first thing I will see of it. Crocodiles lie under the weir; they will come for me if they see me. First I need to pick the moss."
   objectives:
   - id: moss
     text: text.objective.mn02.moss
@@ -421,14 +513,8 @@ stages:
 - id: 20
   place: jal-veesa
   journal: text.journal.mn02.20
-  sends:
-    from: outpost-m11-m63
-    to: jal-veesa
-    lines:
-    - mn01:topic.mn01-dralin-free
-    routes:
-    - - {by: foot, way: road, heading: east, distance: a fair walk}
-  journalText: "I picked Sithis' beard at Reed-Sill Weir. I should bring it to Vosh-Leera at her house in Jal-Veesa, a good walk on east along the road."
+  sends: {"from": "outpost-m11-m63", "to": "jal-veesa", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m11-m63:road", "sign:signs0002"]}]]}
+  journalText: "I picked Sithis' beard at Reed-Sill Weir. I should bring it to Vosh-Leera at her house in Jal-Veesa. I go back out by the lane to the north road and keep east past the signpost for Jal-Veesa; the town's Hist shows above the walks before the houses do."
   objectives:
   - id: vosh-moss
     text: text.objective.mn02.vosh-moss
@@ -458,7 +544,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.vosh-leera
-  directions: Jal-Veesa is a good walk on east along the road from the weir. Vosh-Leera's House is the elders' hut,
+  directions: Back out by the weir's lane to the north road, then east past the signpost for Jal-Veesa; the town's Hist shows above the walks first. Vosh-Leera's House is the elders' hut,
     a short way east of the town's Hist; its door bears her name.
   information:
     going: I have the moss Vosh-Leera asked for; she will have work for me when I bring it.
@@ -849,7 +935,7 @@ topics:
   stages: [10, 20]
   essential: false
   intent: "Weeltul, before Vosh-Leera has sent the player to her with the moss. Tells: she is waiting on Sithis' beard
-    from Reed-Sill Weir, a good walk west down the road, for her cooling pool. Vosh-Leera
+    from Reed-Sill Weir, back west down the road past the signpost, for her cooling pool. Vosh-Leera
     asked for the moss and will see it before Weeltul does, so a player who comes with the moss (stage 20) is sent to her first. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-give-moss
@@ -1016,6 +1102,109 @@ topics:
     faction''s use, and why the order exists. Checks: nothing. Does: nothing.'
   uses:
   - fact.mn02.umbriel
+  new: true
+- id: topic.mn02-find-vosh-leera
+  label: Vosh-Leera
+  person: npc.mn02.find-vaxu-teel
+  stages: [10, 20]
+  essential: false
+  intent: 'Vaxu-Teel, the town levy, leads the day watch of Jal-Veesa, asked about Vosh-Leera while the player is sent to
+    them. Tells, in their own words: what they would know of Vosh-Leera and the way to Vosh-Leera''s House from where they
+    stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does:
+    nothing.'
+  tells:
+    person: npc.mn.vosh-leera
+    place: jal-veesa
+    within: Vosh-Leera's House
+    knows: true
+  new: true
+- id: topic.mn02-find-vosh-leera
+  label: Vosh-Leera
+  person: npc.mn02.find-neexa-sul
+  stages: [10, 20]
+  essential: false
+  intent: 'Neexa-Sul, the town levy, night watch of Jal-Veesa, asked about Vosh-Leera while the player is sent to them. Tells,
+    in their own words: what they would know of Vosh-Leera and the way to Vosh-Leera''s House from where they stand, by the
+    place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.vosh-leera
+    place: jal-veesa
+    within: Vosh-Leera's House
+    knows: true
+  new: true
+- id: topic.mn02-find-vosh-leera
+  label: Vosh-Leera
+  person: npc.mn02.find-sells-dry-fish
+  stages: [10, 20]
+  essential: false
+  intent: 'Sells-Dry-Fish, seller of reed boats, mats, rope and dried fish at the jetty market of Jal-Veesa, asked about Vosh-Leera
+    while the player is sent to them. Tells, in their own words: what they would know of Vosh-Leera and the way to Vosh-Leera''s
+    House from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest.
+    Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.vosh-leera
+    place: jal-veesa
+    within: Vosh-Leera's House
+    knows: true
+  new: true
+- id: topic.mn02-find-vosh-leera
+  label: Vosh-Leera
+  person: npc.mn02.find-jeshun-tal
+  stages: [10, 20]
+  essential: false
+  intent: 'Jeshun-Tal, weir-warden, collects the fee for each fish trap; sells Water and Cure spells to Apprentice of Jal-Veesa,
+    asked about Vosh-Leera while the player is sent to them. Tells, in their own words: what they would know of Vosh-Leera
+    and the way to Vosh-Leera''s House from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md):
+    nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.vosh-leera
+    place: jal-veesa
+    within: Vosh-Leera's House
+    knows: true
+  new: true
+- id: topic.mn02-find-vosh-leera
+  label: Vosh-Leera
+  person: npc.mn02.find-mizeera
+  stages: [10, 20]
+  essential: false
+  intent: 'Mizeera, fish drier and smoker; keeps the fish-smoker''s stall by the racks on the lane to the jetty of Jal-Veesa,
+    asked about Vosh-Leera while the player is sent to them. Tells, in their own words: what they would know of Vosh-Leera
+    and the way to Vosh-Leera''s House from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md):
+    nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.vosh-leera
+    place: jal-veesa
+    within: Vosh-Leera's House
+    knows: true
+  new: true
+- id: topic.mn02-find-vosh-leera
+  label: Vosh-Leera
+  person: npc.mn02.find-keeshu-ra
+  stages: [10, 20]
+  essential: false
+  intent: 'Keeshu-Ra, Adept Archery trainer, a ruin-warden of the Veesa-Teeleel of Jal-Veesa, asked about Vosh-Leera while
+    the player is sent to them. Tells, in their own words: what they would know of Vosh-Leera and the way to Vosh-Leera''s
+    House from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest.
+    Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.vosh-leera
+    place: jal-veesa
+    within: Vosh-Leera's House
+    knows: true
+  new: true
+- id: topic.mn02-find-vosh-leera
+  label: Vosh-Leera
+  person: npc.mn02.find-dazhul-tei
+  stages: [10, 20]
+  essential: false
+  intent: 'Dazhul-Tei, boat-wright of Jal-Veesa, asked about Vosh-Leera while the player is sent to them. Tells, in their
+    own words: what they would know of Vosh-Leera and the way to Vosh-Leera''s House from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.vosh-leera
+    place: jal-veesa
+    within: Vosh-Leera's House
+    knows: true
   new: true
 review:
   reviewer: writer lore checks (quest-write §5); quest-reviewer round to follow

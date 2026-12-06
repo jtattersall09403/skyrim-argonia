@@ -46,6 +46,130 @@ touches:
   access: write
 - id: topic.mn-order-history
   access: write
+- id: npc.mn05.find-okeem-zuul
+  access: read
+- id: npc.mn05.find-hulun-kesh
+  access: read
+- id: npc.mn05.find-neeza-kai
+  access: read
+- id: npc.mn05.find-gahzeel
+  access: read
+- id: npc.mn05.find-vuh-jeedus
+  access: read
+- id: npc.mn05.find-tuxeel-ra
+  access: read
+- id: npc.mn05.find-nine-teeth
+  access: read
+- id: npc.mn05.find-ruweel-ta
+  access: read
+- id: npc.mn05.find-tzalun
+  access: read
+- id: npc.mn05.find-sleeps-last
+  access: read
+- id: npc.mn05.find-wujeel
+  access: read
+- id: npc.mn05.find-haj-teesh
+  access: read
+- id: npc.mn05.find-weighs-every-coin
+  access: read
+- id: npc.mn05.find-raxeela-hut
+  access: read
+- id: npc.mn05.find-uxal-dee
+  access: read
+- id: npc.mn05.find-sakka-zuul
+  access: read
+- id: npc.mn05.find-seesa-lur
+  access: read
+- id: npc.mn05.find-meshu-ka
+  access: read
+- id: npc.mn05.find-taleeka-ma
+  access: read
+- id: npc.mn05.find-poles-upriver
+  access: read
+- id: npc.mn05.find-okaw-neesa
+  access: read
+- id: npc.mn05.find-nuexa-lei
+  access: read
+- id: npc.mn05.find-lumeexa
+  access: read
+- id: npc.mn05.find-jeenaxi
+  access: read
+- id: npc.mn05.find-lieshu
+  access: read
+- id: npc.mn05.find-jeelixus
+  access: read
+- id: npc.mn05.find-paxu-lei
+  access: read
+- id: npc.mn05.find-neeshal
+  access: read
+- id: npc.mn05.find-ruusa-wan
+  access: read
+- id: npc.mn05.find-xuhal-teeus
+  access: read
+- id: npc.mn05.find-deetsa-hul
+  access: read
+- id: npc.mn05.find-hixee-ra
+  access: read
+- id: npc.mn05.find-oleeka-tsun
+  access: read
+- id: npc.mn05.find-saxeena
+  access: read
+- id: npc.mn05.find-shuxeeta
+  access: read
+- id: npc.mn05.find-huzeel-tan
+  access: read
+- id: npc.mn05.find-bexeeh-tul
+  access: read
+- id: npc.mn05.find-xilsa-jee
+  access: read
+- id: npc.mn05.find-ekaneesh
+  access: read
+- id: npc.mn05.find-taxeel-wan
+  access: read
+- id: npc.mn05.find-juxee-meen
+  access: read
+- id: npc.mn05.find-nolu-jeel
+  access: read
+- id: npc.mn05.find-heeshu
+  access: read
+- id: npc.mn05.find-ohanga-tsei
+  access: read
+- id: npc.mn05.find-meeja-tsoi
+  access: read
+- id: npc.mn05.find-tsiraxi
+  access: read
+- id: npc.mn05.find-ajum-teel
+  access: read
+- id: npc.mn05.find-eleexa-bur
+  access: read
+- id: npc.mn05.find-ooxa-leet
+  access: read
+- id: npc.mn05.find-heetaxi
+  access: read
+- id: npc.mn05.find-kassa-weel
+  access: read
+- id: npc.mn05.find-zeexa-num
+  access: read
+- id: npc.mn05.find-tsaxi-rei
+  access: read
+- id: npc.mn05.find-gathe-ru
+  access: read
+- id: npc.mn05.find-kuxeesh
+  access: read
+- id: npc.mn05.find-weeruk-ta
+  access: read
+- id: npc.mn05.find-ruxa-neel
+  access: read
+- id: npc.mn05.find-gaxeel-oru
+  access: read
+- id: npc.mn05.find-tseeja-num
+  access: read
+- id: npc.mn05.find-ooleesha
+  access: read
+- id: npc.mn05.find-mulaxi-re
+  access: read
+- id: npc.mn05.find-xeeko-dul
+  access: read
 sources:
 - story/design/quests/lines/main-plot.md §3 §4 §5 quest 5 and the rank table §9
 essentialTopics:
@@ -227,6 +351,440 @@ cast:
     sex: male
     role: the rootworm handler at the root landing
   name: Cheeval-Xu
+- id: npc.mn05.find-okeem-zuul
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: the city levy, warden of the council house by night of Helstrom
+  name: Okeem-Zuul
+- id: npc.mn05.find-hulun-kesh
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: the city levy, night watch of Helstrom
+  name: Hulun-Kesh
+- id: npc.mn05.find-neeza-kai
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: the city levy, warden of the council house by night of Helstrom
+  name: Neeza-Kai
+- id: npc.mn05.find-gahzeel
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: the city levy, night watch of Helstrom
+  name: Gahzeel
+- id: npc.mn05.find-vuh-jeedus
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: the city levy, warden of the council house by night of Helstrom
+  name: Vuh-Jeedus
+- id: npc.mn05.find-tuxeel-ra
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: the city levy, warden of the council house by night of Helstrom
+  name: Tuxeel-Ra
+- id: npc.mn05.find-nine-teeth
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: the city levy, night watch of Helstrom
+  name: Nine-Teeth
+- id: npc.mn05.find-ruweel-ta
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: the city levy, day watch of Helstrom
+  name: Ruweel-Ta
+- id: npc.mn05.find-tzalun
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: the city levy, leads the day watch; teaches the one-handed blade at the Levy's Post of Helstrom
+  name: Tzalun
+- id: npc.mn05.find-sleeps-last
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: keeper of the boatmen's lodge of Helstrom
+  name: Sleeps-Last
+- id: npc.mn05.find-wujeel
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: sap and herb seller; teaches alchemy of Helstrom
+  name: Wujeel
+- id: npc.mn05.find-haj-teesh
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: the city levy, warden of the council house by night of Helstrom
+  name: Haj-Teesh
+- id: npc.mn05.find-weighs-every-coin
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: market trader in Murkwood feathers, sap, eggs and river fish of Helstrom
+  name: Weighs-Every-Coin
+- id: npc.mn05.find-raxeela-hut
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: the city levy, day watch of Helstrom
+  name: Raxeela-Hut
+- id: npc.mn05.find-uxal-dee
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: the city levy, night watch of Helstrom
+  name: Uxal-Dee
+- id: npc.mn05.find-sakka-zuul
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: the city levy, day watch of Helstrom
+  name: Sakka-Zuul
+- id: npc.mn05.find-seesa-lur
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: the city levy, warden of the council house by night of Helstrom
+  name: Seesa-Lur
+- id: npc.mn05.find-meshu-ka
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: Root-Folk smith at the market smithy; teaches smithing of Helstrom
+  name: Meshu-Ka
+- id: npc.mn05.find-taleeka-ma
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: tree-minder and healer; sells Restoration and Alteration tomes of Helstrom
+  name: Taleeka-Ma
+- id: npc.mn05.find-poles-upriver
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: raft-master at the city landing of Helstrom
+  name: Poles-Upriver
+- id: npc.mn05.find-okaw-neesa
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: net-maker of Helstrom
+  name: Okaw-Neesa
+- id: npc.mn05.find-nuexa-lei
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: feather-dresser of Helstrom
+  name: Nuexa-Lei
+- id: npc.mn05.find-lumeexa
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: lumberry gatherer and cook of Helstrom
+  name: Lumeexa
+- id: npc.mn05.find-jeenaxi
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: egg-tender of Helstrom
+  name: Jeenaxi
+- id: npc.mn05.find-lieshu
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: herb-gatherer of Helstrom
+  name: Lieshu
+- id: npc.mn05.find-jeelixus
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: trodh fisher of Helstrom
+  name: Jeelixus
+- id: npc.mn05.find-paxu-lei
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: scale-groomer; sells balms at her hut of Helstrom
+  name: Paxu-Lei
+- id: npc.mn05.find-neeshal
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: tanner of Helstrom
+  name: Neeshal
+- id: npc.mn05.find-ruusa-wan
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: lets a room behind the market's stalls of Helstrom
+  name: Ruusa-Wan
+- id: npc.mn05.find-xuhal-teeus
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: raft-builder of Helstrom
+  name: Xuhal-Teeus
+- id: npc.mn05.find-deetsa-hul
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: porter at the landing of Helstrom
+  name: Deetsa-Hul
+- id: npc.mn05.find-hixee-ra
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: naheesh of the assembly of Helstrom
+  name: Hixee-Ra
+- id: npc.mn05.find-oleeka-tsun
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: depth-stick carver of Helstrom
+  name: Oleeka-Tsun
+- id: npc.mn05.find-saxeena
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: plank-walk mender of Helstrom
+  name: Saxeena
+- id: npc.mn05.find-shuxeeta
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: porter at the landing of Helstrom
+  name: Shuxeeta
+- id: npc.mn05.find-huzeel-tan
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: grave-stake carver of Helstrom
+  name: Huzeel-Tan
+- id: npc.mn05.find-bexeeh-tul
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: apprentice smith of Helstrom
+  name: Bexeeh-Tul
+- id: npc.mn05.find-xilsa-jee
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: root-tender, learning the tree-minder's work of Helstrom
+  name: Xilsa-Jee
+- id: npc.mn05.find-ekaneesh
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: grave-singer of Helstrom
+  name: Ekaneesh
+- id: npc.mn05.find-taxeel-wan
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: fisher; serves turns in the levy of Helstrom
+  name: Taxeel-Wan
+- id: npc.mn05.find-juxee-meen
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: pickler of frog's eyes of Helstrom
+  name: Juxee-Meen
+- id: npc.mn05.find-nolu-jeel
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: builder of plank walks of Helstrom
+  name: Nolu-Jeel
+- id: npc.mn05.find-heeshu
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: sap-gatherer of Helstrom
+  name: Heeshu
+- id: npc.mn05.find-ohanga-tsei
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: net-mender of Helstrom
+  name: Ohanga-Tsei
+- id: npc.mn05.find-meeja-tsoi
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: pilgrim guide of Helstrom
+  name: Meeja-Tsoi
+- id: npc.mn05.find-tsiraxi
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: river fisher of Helstrom
+  name: Tsiraxi
+- id: npc.mn05.find-ajum-teel
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: maker of fleshfly emollient and scale balm; sells balms at the Balm House of Helstrom
+  name: Ajum-Teel
+- id: npc.mn05.find-eleexa-bur
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: Heart-Mud digger of Helstrom
+  name: Eleexa-Bur
+- id: npc.mn05.find-ooxa-leet
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: naheesh of the assembly of Helstrom
+  name: Ooxa-Leet
+- id: npc.mn05.find-heetaxi
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: resin-caulker of Helstrom
+  name: Heetaxi
+- id: npc.mn05.find-kassa-weel
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: porter, working off an Owing of Helstrom
+  name: Kassa-Weel
+- id: npc.mn05.find-zeexa-num
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: frog-catcher of Helstrom
+  name: Zeexa-Num
+- id: npc.mn05.find-tsaxi-rei
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: rootworm courier of Helstrom
+  name: Tsaxi-Rei
+- id: npc.mn05.find-gathe-ru
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: cook to the council house of Helstrom
+  name: Gathe-Ru
+- id: npc.mn05.find-kuxeesh
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: pilgrim host and river fisher; lets mats and sells food at the Pilgrims' Rest of Helstrom
+  name: Kuxeesh
+- id: npc.mn05.find-weeruk-ta
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: bark-shingle cutter of Helstrom
+  name: Weeruk-Ta
+- id: npc.mn05.find-ruxa-neel
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: water-carrier of Helstrom
+  name: Ruxa-Neel
+- id: npc.mn05.find-gaxeel-oru
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: river fisher of Helstrom
+  name: Gaxeel-Oru
+- id: npc.mn05.find-tseeja-num
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: sinker-stone shaper of Helstrom
+  name: Tseeja-Num
+- id: npc.mn05.find-ooleesha
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: net-mender of Helstrom
+  name: Ooleesha
+- id: npc.mn05.find-mulaxi-re
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: female
+    role: fish-smoker; sells smoked fish at the Smokehouse of Helstrom
+  name: Mulaxi-Re
+- id: npc.mn05.find-xeeko-dul
+  persona:
+    status: existing in the Helstrom draft (newworld/sources/people/helstrom.json)
+    race: Argonian
+    sex: male
+    role: fish-gutter, learning the nets of Helstrom
+  name: Xeeko-Dul
 things:
 - id: door.mn.tally-room
   kind: door
@@ -414,6 +972,316 @@ placements:
     need: the Boatmen's Lodge's door by the city landing (its ship's hold interior), showing "Boatmen's Lodge"
   enabled: true
   placeName: Boatmen's Lodge
+- ref: npc.mn05.find-okeem-zuul
+  kind: person
+  formKey: helstrom:actor:helstrom.0J7C4M95NPCBJYGSFHACG9FWP5
+  enabled: true
+  name: Okeem-Zuul
+- ref: npc.mn05.find-hulun-kesh
+  kind: person
+  formKey: helstrom:actor:helstrom.1WMHR9CC0ASZH8S4KYVNRGTYW0
+  enabled: true
+  name: Hulun-Kesh
+- ref: npc.mn05.find-neeza-kai
+  kind: person
+  formKey: helstrom:actor:helstrom.4AMYC78958ZTBFVYW3CJSSAYHP
+  enabled: true
+  name: Neeza-Kai
+- ref: npc.mn05.find-gahzeel
+  kind: person
+  formKey: helstrom:actor:helstrom.4GBW9ZEQ76A1V9ZGQ97EVH2G8Y
+  enabled: true
+  name: Gahzeel
+- ref: npc.mn05.find-vuh-jeedus
+  kind: person
+  formKey: helstrom:actor:helstrom.5R90EQ7W21933RPBYHCSFY327T
+  enabled: true
+  name: Vuh-Jeedus
+- ref: npc.mn05.find-tuxeel-ra
+  kind: person
+  formKey: helstrom:actor:helstrom.61JP2A6CW1AQA3223ZEBEF74XP
+  enabled: true
+  name: Tuxeel-Ra
+- ref: npc.mn05.find-nine-teeth
+  kind: person
+  formKey: helstrom:actor:helstrom.6E8A5X2P02B4VC5QE4D7CPY62V
+  enabled: true
+  name: Nine-Teeth
+- ref: npc.mn05.find-ruweel-ta
+  kind: person
+  formKey: helstrom:actor:helstrom.6K5TAAAS7NZWRCPFSWQ7K7H912
+  enabled: true
+  name: Ruweel-Ta
+- ref: npc.mn05.find-tzalun
+  kind: person
+  formKey: helstrom:actor:helstrom.87WTH0EW4WJ6AQ9CTRC7GXAZTS
+  enabled: true
+  name: Tzalun
+- ref: npc.mn05.find-sleeps-last
+  kind: person
+  formKey: helstrom:actor:helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F
+  enabled: true
+  name: Sleeps-Last
+- ref: npc.mn05.find-wujeel
+  kind: person
+  formKey: helstrom:actor:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+  enabled: true
+  name: Wujeel
+- ref: npc.mn05.find-haj-teesh
+  kind: person
+  formKey: helstrom:actor:helstrom.CWA9CJ68VPK5676GCNK6NK109T
+  enabled: true
+  name: Haj-Teesh
+- ref: npc.mn05.find-weighs-every-coin
+  kind: person
+  formKey: helstrom:actor:helstrom.FSF6529VRX65YHFS9SDR8JD794
+  enabled: true
+  name: Weighs-Every-Coin
+- ref: npc.mn05.find-raxeela-hut
+  kind: person
+  formKey: helstrom:actor:helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
+  enabled: true
+  name: Raxeela-Hut
+- ref: npc.mn05.find-uxal-dee
+  kind: person
+  formKey: helstrom:actor:helstrom.K4PGMQRCH4TMQD9YTKRX4889CV
+  enabled: true
+  name: Uxal-Dee
+- ref: npc.mn05.find-sakka-zuul
+  kind: person
+  formKey: helstrom:actor:helstrom.KXGAGQM60ANV7DVJBNTY46FYAN
+  enabled: true
+  name: Sakka-Zuul
+- ref: npc.mn05.find-seesa-lur
+  kind: person
+  formKey: helstrom:actor:helstrom.QEY7K2WJP4FPXTKFPDZ9CM5BFT
+  enabled: true
+  name: Seesa-Lur
+- ref: npc.mn05.find-meshu-ka
+  kind: person
+  formKey: helstrom:actor:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS
+  enabled: true
+  name: Meshu-Ka
+- ref: npc.mn05.find-taleeka-ma
+  kind: person
+  formKey: helstrom:actor:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN
+  enabled: true
+  name: Taleeka-Ma
+- ref: npc.mn05.find-poles-upriver
+  kind: person
+  formKey: helstrom:actor:helstrom.YFMTJK20VGQ52AK51GM46YJQYR
+  enabled: true
+  name: Poles-Upriver
+- ref: npc.mn05.find-okaw-neesa
+  kind: person
+  formKey: helstrom:actor:helstrom.235848SZ2REAN855Y2BFV3TP49
+  enabled: true
+  name: Okaw-Neesa
+- ref: npc.mn05.find-nuexa-lei
+  kind: person
+  formKey: helstrom:actor:helstrom.27HEYZ8JQ16G29JJ49V6PW551Z
+  enabled: true
+  name: Nuexa-Lei
+- ref: npc.mn05.find-lumeexa
+  kind: person
+  formKey: helstrom:actor:helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC
+  enabled: true
+  name: Lumeexa
+- ref: npc.mn05.find-jeenaxi
+  kind: person
+  formKey: helstrom:actor:helstrom.2XC26VFV49CVC6MMG24SW81Z5N
+  enabled: true
+  name: Jeenaxi
+- ref: npc.mn05.find-lieshu
+  kind: person
+  formKey: helstrom:actor:helstrom.2XGAS6151RPSP9V039WAPCAVWE
+  enabled: true
+  name: Lieshu
+- ref: npc.mn05.find-jeelixus
+  kind: person
+  formKey: helstrom:actor:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+  enabled: true
+  name: Jeelixus
+- ref: npc.mn05.find-paxu-lei
+  kind: person
+  formKey: helstrom:actor:helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E
+  enabled: true
+  name: Paxu-Lei
+- ref: npc.mn05.find-neeshal
+  kind: person
+  formKey: helstrom:actor:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+  enabled: true
+  name: Neeshal
+- ref: npc.mn05.find-ruusa-wan
+  kind: person
+  formKey: helstrom:actor:helstrom.7Z7FD862R24F7SFGXB2226RMJ8
+  enabled: true
+  name: Ruusa-Wan
+- ref: npc.mn05.find-xuhal-teeus
+  kind: person
+  formKey: helstrom:actor:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G
+  enabled: true
+  name: Xuhal-Teeus
+- ref: npc.mn05.find-deetsa-hul
+  kind: person
+  formKey: helstrom:actor:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA
+  enabled: true
+  name: Deetsa-Hul
+- ref: npc.mn05.find-hixee-ra
+  kind: person
+  formKey: helstrom:actor:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+  enabled: true
+  name: Hixee-Ra
+- ref: npc.mn05.find-oleeka-tsun
+  kind: person
+  formKey: helstrom:actor:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
+  enabled: true
+  name: Oleeka-Tsun
+- ref: npc.mn05.find-saxeena
+  kind: person
+  formKey: helstrom:actor:helstrom.AADTD3DNC5VXN4R7TWAZXV034D
+  enabled: true
+  name: Saxeena
+- ref: npc.mn05.find-shuxeeta
+  kind: person
+  formKey: helstrom:actor:helstrom.AZBB3MKKD7RXK477V5P4Q20373
+  enabled: true
+  name: Shuxeeta
+- ref: npc.mn05.find-huzeel-tan
+  kind: person
+  formKey: helstrom:actor:helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
+  enabled: true
+  name: Huzeel-Tan
+- ref: npc.mn05.find-bexeeh-tul
+  kind: person
+  formKey: helstrom:actor:helstrom.C27961WTY6QXSFMPVKFY3T2FPH
+  enabled: true
+  name: Bexeeh-Tul
+- ref: npc.mn05.find-xilsa-jee
+  kind: person
+  formKey: helstrom:actor:helstrom.C72K61PGJ6NNZ53Z8RWKR1SMY7
+  enabled: true
+  name: Xilsa-Jee
+- ref: npc.mn05.find-ekaneesh
+  kind: person
+  formKey: helstrom:actor:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC
+  enabled: true
+  name: Ekaneesh
+- ref: npc.mn05.find-taxeel-wan
+  kind: person
+  formKey: helstrom:actor:helstrom.GB97J7STHRZRTTP72ZHG4RN4BE
+  enabled: true
+  name: Taxeel-Wan
+- ref: npc.mn05.find-juxee-meen
+  kind: person
+  formKey: helstrom:actor:helstrom.GSD19Y7FZNH25ASYFXRF61NYYT
+  enabled: true
+  name: Juxee-Meen
+- ref: npc.mn05.find-nolu-jeel
+  kind: person
+  formKey: helstrom:actor:helstrom.HV5320ZME61ST3NG6ANDRGJSAS
+  enabled: true
+  name: Nolu-Jeel
+- ref: npc.mn05.find-heeshu
+  kind: person
+  formKey: helstrom:actor:helstrom.JBHQ2KBMH5X4HR0WQWJY5TMH1K
+  enabled: true
+  name: Heeshu
+- ref: npc.mn05.find-ohanga-tsei
+  kind: person
+  formKey: helstrom:actor:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0
+  enabled: true
+  name: Ohanga-Tsei
+- ref: npc.mn05.find-meeja-tsoi
+  kind: person
+  formKey: helstrom:actor:helstrom.JTM30R0H4G18Z3F47P0AS01C6B
+  enabled: true
+  name: Meeja-Tsoi
+- ref: npc.mn05.find-tsiraxi
+  kind: person
+  formKey: helstrom:actor:helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+  enabled: true
+  name: Tsiraxi
+- ref: npc.mn05.find-ajum-teel
+  kind: person
+  formKey: helstrom:actor:helstrom.P47W625FPEBNNT468NCZNW8Q41
+  enabled: true
+  name: Ajum-Teel
+- ref: npc.mn05.find-eleexa-bur
+  kind: person
+  formKey: helstrom:actor:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE
+  enabled: true
+  name: Eleexa-Bur
+- ref: npc.mn05.find-ooxa-leet
+  kind: person
+  formKey: helstrom:actor:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+  enabled: true
+  name: Ooxa-Leet
+- ref: npc.mn05.find-heetaxi
+  kind: person
+  formKey: helstrom:actor:helstrom.QX0K55RYNW76K37N2DWEGSDHEP
+  enabled: true
+  name: Heetaxi
+- ref: npc.mn05.find-kassa-weel
+  kind: person
+  formKey: helstrom:actor:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW
+  enabled: true
+  name: Kassa-Weel
+- ref: npc.mn05.find-zeexa-num
+  kind: person
+  formKey: helstrom:actor:helstrom.T6GST0YXKCQPYBXWZ0JP71REBA
+  enabled: true
+  name: Zeexa-Num
+- ref: npc.mn05.find-tsaxi-rei
+  kind: person
+  formKey: helstrom:actor:helstrom.TQRTJ0F942RQNR31D17MBB4J60
+  enabled: true
+  name: Tsaxi-Rei
+- ref: npc.mn05.find-gathe-ru
+  kind: person
+  formKey: helstrom:actor:helstrom.V8XSN0ZJXPXDQZ7YC5R2EQYRBK
+  enabled: true
+  name: Gathe-Ru
+- ref: npc.mn05.find-kuxeesh
+  kind: person
+  formKey: helstrom:actor:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+  enabled: true
+  name: Kuxeesh
+- ref: npc.mn05.find-weeruk-ta
+  kind: person
+  formKey: helstrom:actor:helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A
+  enabled: true
+  name: Weeruk-Ta
+- ref: npc.mn05.find-ruxa-neel
+  kind: person
+  formKey: helstrom:actor:helstrom.Y46N24V2QMQMA14C1EF3ZC8NP0
+  enabled: true
+  name: Ruxa-Neel
+- ref: npc.mn05.find-gaxeel-oru
+  kind: person
+  formKey: helstrom:actor:helstrom.RRR4CMCSQPTR9F46FDDSWE8QA1
+  enabled: true
+  name: Gaxeel-Oru
+- ref: npc.mn05.find-tseeja-num
+  kind: person
+  formKey: helstrom:actor:helstrom.V5Y1EKPHX5PAP9G9GECDA0AHFT
+  enabled: true
+  name: Tseeja-Num
+- ref: npc.mn05.find-ooleesha
+  kind: person
+  formKey: helstrom:actor:helstrom.79KD1MDRY5KH2ER77056CDDDZK
+  enabled: true
+  name: Ooleesha
+- ref: npc.mn05.find-mulaxi-re
+  kind: person
+  formKey: helstrom:actor:helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA
+  enabled: true
+  name: Mulaxi-Re
+- ref: npc.mn05.find-xeeko-dul
+  kind: person
+  formKey: helstrom:actor:helstrom.VT71KAR18C85YJV38BTMS9WE2X
+  enabled: true
+  name: Xeeko-Dul
 conclusions:
 - id: c1
   statement: Cuts-the-Old-Knot hunts the Eye of Argonia at the Root, and her draught is to kill what guards it.
@@ -464,18 +1332,9 @@ stages:
     - door.mn.tally-room
     - unlocked
   journal: text.journal.mn05.10
-  sends:
-    from: jal-veesa
-    to: helstrom
-    lines:
-    - mn04:topic.mn04-ride
-    - mn04:topic.mn04-vosh-report
-    routes:
-    - - {by: rootworm, to: helstrom, fare: 25}
-    - - {by: foot, way: road, to: outpost-m6-m66, heading: south, distance: a fair walk}
-      - {by: foot, way: marsh, heading: south, distance: a long walk}
+  sends: {"from": "jal-veesa", "to": "helstrom", "lines": ["mn04:topic.mn04-ride", "mn04:topic.mn04-vosh-report"], "why": "the overland way to Helstrom is too dangerous for the player yet", "routes": [[{"by": "rootworm", "to": "helstrom", "fare": 25}]]}
   journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. She keeps the city's runners in the Runners' Room of the Xanmeer, the great stone hall at the far end of Helstrom's main street.
-    Weeltul can send me there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold. To walk instead, Vosh-Leera said to take the road south to Teel-Fen Weir, a good walk, then go on south across the marsh, a long walk, to Helstrom. The worm comes up at the
+    Weeltul sends riders there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold, and Vosh-Leera told me to go that way and no other: the overland way to Helstrom is too dangerous for me yet. The worm comes up at the
     root landing under Helstrom's city tree, and the rootworm handler there can point the way to the Xanmeer."
   objectives:
   - id: nesh
@@ -1058,6 +1917,1768 @@ topics:
   essential: false
   intent: 'Nesh-Deeka. Tells: the relic-dealers'' city on the western frontier, full of Imperials and old records; it keeps
     the Xeech-Leel at arm''s length. Its market sells anything said to be old. Checks: nothing. Does: nothing.'
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-okeem-zuul
+  stages: [10]
+  essential: false
+  intent: 'Okeem-Zuul, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
+    is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-hulun-kesh
+  stages: [10]
+  essential: false
+  intent: 'Hulun-Kesh, the city levy, night watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-neeza-kai
+  stages: [10]
+  essential: false
+  intent: 'Neeza-Kai, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
+    is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-gahzeel
+  stages: [10]
+  essential: false
+  intent: 'Gahzeel, the city levy, night watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-vuh-jeedus
+  stages: [10]
+  essential: false
+  intent: 'Vuh-Jeedus, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
+    is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-tuxeel-ra
+  stages: [10]
+  essential: false
+  intent: 'Tuxeel-Ra, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
+    is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-nine-teeth
+  stages: [10]
+  essential: false
+  intent: 'Nine-Teeth, the city levy, night watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-ruweel-ta
+  stages: [10]
+  essential: false
+  intent: 'Ruweel-Ta, the city levy, day watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-tzalun
+  stages: [10]
+  essential: false
+  intent: 'Tzalun, the city levy, leads the day watch; teaches the one-handed blade at the Levy''s Post of Helstrom, asked
+    about Nesh-Deeka while the player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the
+    way to Runners'' Room from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing
+    of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-sleeps-last
+  stages: [10]
+  essential: false
+  intent: 'Sleeps-Last, keeper of the boatmen''s lodge of Helstrom, asked about Nesh-Deeka while the player is sent to them.
+    Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by
+    the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-wujeel
+  stages: [10]
+  essential: false
+  intent: 'Wujeel, sap and herb seller; teaches alchemy of Helstrom, asked about Nesh-Deeka while the player is sent to them.
+    Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by
+    the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-haj-teesh
+  stages: [10]
+  essential: false
+  intent: 'Haj-Teesh, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
+    is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-weighs-every-coin
+  stages: [10]
+  essential: false
+  intent: 'Weighs-Every-Coin, market trader in Murkwood feathers, sap, eggs and river fish of Helstrom, asked about Nesh-Deeka
+    while the player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners''
+    Room from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest.
+    Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-raxeela-hut
+  stages: [10]
+  essential: false
+  intent: 'Raxeela-Hut, the city levy, day watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-uxal-dee
+  stages: [10]
+  essential: false
+  intent: 'Uxal-Dee, the city levy, night watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-sakka-zuul
+  stages: [10]
+  essential: false
+  intent: 'Sakka-Zuul, the city levy, day watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-seesa-lur
+  stages: [10]
+  essential: false
+  intent: 'Seesa-Lur, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
+    is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-meshu-ka
+  stages: [10]
+  essential: false
+  intent: 'Meshu-Ka, Root-Folk smith at the market smithy; teaches smithing of Helstrom, asked about Nesh-Deeka while the
+    player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from
+    where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-taleeka-ma
+  stages: [10]
+  essential: false
+  intent: 'Taleeka-Ma, tree-minder and healer; sells Restoration and Alteration tomes of Helstrom, asked about Nesh-Deeka
+    while the player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners''
+    Room from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest.
+    Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-poles-upriver
+  stages: [10]
+  essential: false
+  intent: 'Poles-Upriver, raft-master at the city landing of Helstrom, asked about Nesh-Deeka while the player is sent to
+    them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand,
+    by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-okaw-neesa
+  stages: [10]
+  essential: false
+  intent: 'Okaw-Neesa, net-maker of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
+    words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-nuexa-lei
+  stages: [10]
+  essential: false
+  intent: 'Nuexa-Lei, feather-dresser of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
+    own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-lumeexa
+  stages: [10]
+  essential: false
+  intent: 'Lumeexa, lumberry gatherer and cook of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-jeenaxi
+  stages: [10]
+  essential: false
+  intent: 'Jeenaxi, egg-tender of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own words:
+    what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets and landmarks.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-lieshu
+  stages: [10]
+  essential: false
+  intent: 'Lieshu, herb-gatherer of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
+    words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-jeelixus
+  stages: [10]
+  essential: false
+  intent: 'Jeelixus, trodh fisher of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
+    words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a person (blocks.md):
+    nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: false
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-paxu-lei
+  stages: [10]
+  essential: false
+  intent: 'Paxu-Lei, scale-groomer; sells balms at her hut of Helstrom, asked about Nesh-Deeka while the player is sent to
+    them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand,
+    by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-neeshal
+  stages: [10]
+  essential: false
+  intent: 'Neeshal, tanner of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own words:
+    what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets and landmarks.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-ruusa-wan
+  stages: [10]
+  essential: false
+  intent: 'Ruusa-Wan, lets a room behind the market''s stalls of Helstrom, asked about Nesh-Deeka while the player is sent
+    to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand,
+    by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-xuhal-teeus
+  stages: [10]
+  essential: false
+  intent: 'Xuhal-Teeus, raft-builder of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
+    own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-deetsa-hul
+  stages: [10]
+  essential: false
+  intent: 'Deetsa-Hul, porter at the landing of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-hixee-ra
+  stages: [10]
+  essential: false
+  intent: 'Hixee-Ra, naheesh of the assembly of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a person
+    (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: false
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-oleeka-tsun
+  stages: [10]
+  essential: false
+  intent: 'Oleeka-Tsun, depth-stick carver of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in
+    their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-saxeena
+  stages: [10]
+  essential: false
+  intent: 'Saxeena, plank-walk mender of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
+    own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-shuxeeta
+  stages: [10]
+  essential: false
+  intent: 'Shuxeeta, porter at the landing of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in
+    their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-huzeel-tan
+  stages: [10]
+  essential: false
+  intent: 'Huzeel-Tan, grave-stake carver of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in
+    their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-bexeeh-tul
+  stages: [10]
+  essential: false
+  intent: 'Bexeeh-Tul, apprentice smith of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
+    own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-xilsa-jee
+  stages: [10]
+  essential: false
+  intent: 'Xilsa-Jee, root-tender, learning the tree-minder''s work of Helstrom, asked about Nesh-Deeka while the player is
+    sent to them. Tells, in their own words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: false
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-ekaneesh
+  stages: [10]
+  essential: false
+  intent: 'Ekaneesh, grave-singer of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
+    words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-taxeel-wan
+  stages: [10]
+  essential: false
+  intent: 'Taxeel-Wan, fisher; serves turns in the levy of Helstrom, asked about Nesh-Deeka while the player is sent to them.
+    Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by
+    the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-juxee-meen
+  stages: [10]
+  essential: false
+  intent: 'Juxee-Meen, pickler of frog''s eyes of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-nolu-jeel
+  stages: [10]
+  essential: false
+  intent: 'Nolu-Jeel, builder of plank walks of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-heeshu
+  stages: [10]
+  essential: false
+  intent: 'Heeshu, sap-gatherer of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
+    words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-ohanga-tsei
+  stages: [10]
+  essential: false
+  intent: 'Ohanga-Tsei, net-mender of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
+    words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a person (blocks.md):
+    nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: false
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-meeja-tsoi
+  stages: [10]
+  essential: false
+  intent: 'Meeja-Tsoi, pilgrim guide of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
+    own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-tsiraxi
+  stages: [10]
+  essential: false
+  intent: 'Tsiraxi, river fisher of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
+    words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-ajum-teel
+  stages: [10]
+  essential: false
+  intent: 'Ajum-Teel, maker of fleshfly emollient and scale balm; sells balms at the Balm House of Helstrom, asked about Nesh-Deeka
+    while the player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners''
+    Room from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest.
+    Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-eleexa-bur
+  stages: [10]
+  essential: false
+  intent: 'Eleexa-Bur, Heart-Mud digger of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
+    own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-ooxa-leet
+  stages: [10]
+  essential: false
+  intent: 'Ooxa-Leet, naheesh of the assembly of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-heetaxi
+  stages: [10]
+  essential: false
+  intent: 'Heetaxi, resin-caulker of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
+    words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a person (blocks.md):
+    nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: false
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-kassa-weel
+  stages: [10]
+  essential: false
+  intent: 'Kassa-Weel, porter, working off an Owing of Helstrom, asked about Nesh-Deeka while the player is sent to them.
+    Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by
+    the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-zeexa-num
+  stages: [10]
+  essential: false
+  intent: 'Zeexa-Num, frog-catcher of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
+    words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-tsaxi-rei
+  stages: [10]
+  essential: false
+  intent: 'Tsaxi-Rei, rootworm courier of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
+    own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-gathe-ru
+  stages: [10]
+  essential: false
+  intent: 'Gathe-Ru, cook to the council house of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
+    in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-kuxeesh
+  stages: [10]
+  essential: false
+  intent: 'Kuxeesh, pilgrim host and river fisher; lets mats and sells food at the Pilgrims'' Rest of Helstrom, asked about
+    Nesh-Deeka while the player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way
+    to Runners'' Room from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing
+    of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-weeruk-ta
+  stages: [10]
+  essential: false
+  intent: 'Weeruk-Ta, bark-shingle cutter of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in
+    their own words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a person (blocks.md):
+    nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: false
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-ruxa-neel
+  stages: [10]
+  essential: false
+  intent: 'Ruxa-Neel, water-carrier of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
+    own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-gaxeel-oru
+  stages: [10]
+  essential: false
+  intent: 'Gaxeel-Oru, river fisher of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
+    own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-tseeja-num
+  stages: [10]
+  essential: false
+  intent: 'Tseeja-Num, sinker-stone shaper of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in
+    their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-ooleesha
+  stages: [10]
+  essential: false
+  intent: 'Ooleesha, net-mender of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
+    words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-mulaxi-re
+  stages: [10]
+  essential: false
+  intent: 'Mulaxi-Re, fish-smoker; sells smoked fish at the Smokehouse of Helstrom, asked about Nesh-Deeka while the player
+    is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: true
+  new: true
+- id: topic.mn05-find-nesh-deeka
+  label: Nesh-Deeka
+  person: npc.mn05.find-xeeko-dul
+  stages: [10]
+  essential: false
+  intent: 'Xeeko-Dul, fish-gutter, learning the nets of Helstrom, asked about Nesh-Deeka while the player is sent to them.
+    Tells, in their own words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a
+    person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.nesh-deeka
+    place: helstrom
+    within: Runners' Room
+    knows: false
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-okeem-zuul
+  stages: [20]
+  essential: false
+  intent: 'Okeem-Zuul, the city levy, warden of the council house by night of Helstrom, asked about Keel-Raa while the player
+    is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-hulun-kesh
+  stages: [20]
+  essential: false
+  intent: 'Hulun-Kesh, the city levy, night watch of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-neeza-kai
+  stages: [20]
+  essential: false
+  intent: 'Neeza-Kai, the city levy, warden of the council house by night of Helstrom, asked about Keel-Raa while the player
+    is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-gahzeel
+  stages: [20]
+  essential: false
+  intent: 'Gahzeel, the city levy, night watch of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-vuh-jeedus
+  stages: [20]
+  essential: false
+  intent: 'Vuh-Jeedus, the city levy, warden of the council house by night of Helstrom, asked about Keel-Raa while the player
+    is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-tuxeel-ra
+  stages: [20]
+  essential: false
+  intent: 'Tuxeel-Ra, the city levy, warden of the council house by night of Helstrom, asked about Keel-Raa while the player
+    is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-nine-teeth
+  stages: [20]
+  essential: false
+  intent: 'Nine-Teeth, the city levy, night watch of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-ruweel-ta
+  stages: [20]
+  essential: false
+  intent: 'Ruweel-Ta, the city levy, day watch of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-tzalun
+  stages: [20]
+  essential: false
+  intent: 'Tzalun, the city levy, leads the day watch; teaches the one-handed blade at the Levy''s Post of Helstrom, asked
+    about Keel-Raa while the player is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way
+    to Boatmen''s Lodge from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing
+    of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-sleeps-last
+  stages: [20]
+  essential: false
+  intent: 'Sleeps-Last, keeper of the boatmen''s lodge of Helstrom, asked about Keel-Raa while the player is sent to them.
+    Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by
+    the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-wujeel
+  stages: [20]
+  essential: false
+  intent: 'Wujeel, sap and herb seller; teaches alchemy of Helstrom, asked about Keel-Raa while the player is sent to them.
+    Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by
+    the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-haj-teesh
+  stages: [20]
+  essential: false
+  intent: 'Haj-Teesh, the city levy, warden of the council house by night of Helstrom, asked about Keel-Raa while the player
+    is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-weighs-every-coin
+  stages: [20]
+  essential: false
+  intent: 'Weighs-Every-Coin, market trader in Murkwood feathers, sap, eggs and river fish of Helstrom, asked about Keel-Raa
+    while the player is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s
+    Lodge from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest.
+    Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-raxeela-hut
+  stages: [20]
+  essential: false
+  intent: 'Raxeela-Hut, the city levy, day watch of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-uxal-dee
+  stages: [20]
+  essential: false
+  intent: 'Uxal-Dee, the city levy, night watch of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-sakka-zuul
+  stages: [20]
+  essential: false
+  intent: 'Sakka-Zuul, the city levy, day watch of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-seesa-lur
+  stages: [20]
+  essential: false
+  intent: 'Seesa-Lur, the city levy, warden of the council house by night of Helstrom, asked about Keel-Raa while the player
+    is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-meshu-ka
+  stages: [20]
+  essential: false
+  intent: 'Meshu-Ka, Root-Folk smith at the market smithy; teaches smithing of Helstrom, asked about Keel-Raa while the player
+    is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-taleeka-ma
+  stages: [20]
+  essential: false
+  intent: 'Taleeka-Ma, tree-minder and healer; sells Restoration and Alteration tomes of Helstrom, asked about Keel-Raa while
+    the player is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge
+    from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks:
+    nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-poles-upriver
+  stages: [20]
+  essential: false
+  intent: 'Poles-Upriver, raft-master at the city landing of Helstrom, asked about Keel-Raa while the player is sent to them.
+    Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by
+    the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-okaw-neesa
+  stages: [20]
+  essential: false
+  intent: 'Okaw-Neesa, net-maker of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own words:
+    what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets and landmarks.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-nuexa-lei
+  stages: [20]
+  essential: false
+  intent: 'Nuexa-Lei, feather-dresser of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their
+    own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-lumeexa
+  stages: [20]
+  essential: false
+  intent: 'Lumeexa, lumberry gatherer and cook of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-jeenaxi
+  stages: [20]
+  essential: false
+  intent: 'Jeenaxi, egg-tender of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own words:
+    what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets and landmarks.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-lieshu
+  stages: [20]
+  essential: false
+  intent: 'Lieshu, herb-gatherer of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own words:
+    what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets and landmarks.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-jeelixus
+  stages: [20]
+  essential: false
+  intent: 'Jeelixus, trodh fisher of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own
+    words: that they do not know Keel-Raa, in a way that fits who they are, and who might. Ask for a person (blocks.md): nothing
+    of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: false
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-paxu-lei
+  stages: [20]
+  essential: false
+  intent: 'Paxu-Lei, scale-groomer; sells balms at her hut of Helstrom, asked about Keel-Raa while the player is sent to them.
+    Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by
+    the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-neeshal
+  stages: [20]
+  essential: false
+  intent: 'Neeshal, tanner of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own words:
+    what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets and landmarks.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-ruusa-wan
+  stages: [20]
+  essential: false
+  intent: 'Ruusa-Wan, lets a room behind the market''s stalls of Helstrom, asked about Keel-Raa while the player is sent to
+    them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand,
+    by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-xuhal-teeus
+  stages: [20]
+  essential: false
+  intent: 'Xuhal-Teeus, raft-builder of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own
+    words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-deetsa-hul
+  stages: [20]
+  essential: false
+  intent: 'Deetsa-Hul, porter at the landing of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in
+    their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-hixee-ra
+  stages: [20]
+  essential: false
+  intent: 'Hixee-Ra, naheesh of the assembly of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in
+    their own words: that they do not know Keel-Raa, in a way that fits who they are, and who might. Ask for a person (blocks.md):
+    nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: false
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-oleeka-tsun
+  stages: [20]
+  essential: false
+  intent: 'Oleeka-Tsun, depth-stick carver of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their
+    own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-saxeena
+  stages: [20]
+  essential: false
+  intent: 'Saxeena, plank-walk mender of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their
+    own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-shuxeeta
+  stages: [20]
+  essential: false
+  intent: 'Shuxeeta, porter at the landing of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their
+    own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-huzeel-tan
+  stages: [20]
+  essential: false
+  intent: 'Huzeel-Tan, grave-stake carver of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their
+    own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-bexeeh-tul
+  stages: [20]
+  essential: false
+  intent: 'Bexeeh-Tul, apprentice smith of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their
+    own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-xilsa-jee
+  stages: [20]
+  essential: false
+  intent: 'Xilsa-Jee, root-tender, learning the tree-minder''s work of Helstrom, asked about Keel-Raa while the player is
+    sent to them. Tells, in their own words: that they do not know Keel-Raa, in a way that fits who they are, and who might.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: false
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-ekaneesh
+  stages: [20]
+  essential: false
+  intent: 'Ekaneesh, grave-singer of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own
+    words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-taxeel-wan
+  stages: [20]
+  essential: false
+  intent: 'Taxeel-Wan, fisher; serves turns in the levy of Helstrom, asked about Keel-Raa while the player is sent to them.
+    Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by
+    the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-juxee-meen
+  stages: [20]
+  essential: false
+  intent: 'Juxee-Meen, pickler of frog''s eyes of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-nolu-jeel
+  stages: [20]
+  essential: false
+  intent: 'Nolu-Jeel, builder of plank walks of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in
+    their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-heeshu
+  stages: [20]
+  essential: false
+  intent: 'Heeshu, sap-gatherer of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own words:
+    what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets and landmarks.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-ohanga-tsei
+  stages: [20]
+  essential: false
+  intent: 'Ohanga-Tsei, net-mender of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own
+    words: that they do not know Keel-Raa, in a way that fits who they are, and who might. Ask for a person (blocks.md): nothing
+    of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: false
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-meeja-tsoi
+  stages: [20]
+  essential: false
+  intent: 'Meeja-Tsoi, pilgrim guide of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own
+    words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-tsiraxi
+  stages: [20]
+  essential: false
+  intent: 'Tsiraxi, river fisher of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own words:
+    what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets and landmarks.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-ajum-teel
+  stages: [20]
+  essential: false
+  intent: 'Ajum-Teel, maker of fleshfly emollient and scale balm; sells balms at the Balm House of Helstrom, asked about Keel-Raa
+    while the player is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s
+    Lodge from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest.
+    Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-eleexa-bur
+  stages: [20]
+  essential: false
+  intent: 'Eleexa-Bur, Heart-Mud digger of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their
+    own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-ooxa-leet
+  stages: [20]
+  essential: false
+  intent: 'Ooxa-Leet, naheesh of the assembly of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in
+    their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-heetaxi
+  stages: [20]
+  essential: false
+  intent: 'Heetaxi, resin-caulker of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own
+    words: that they do not know Keel-Raa, in a way that fits who they are, and who might. Ask for a person (blocks.md): nothing
+    of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: false
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-kassa-weel
+  stages: [20]
+  essential: false
+  intent: 'Kassa-Weel, porter, working off an Owing of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-zeexa-num
+  stages: [20]
+  essential: false
+  intent: 'Zeexa-Num, frog-catcher of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own
+    words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-tsaxi-rei
+  stages: [20]
+  essential: false
+  intent: 'Tsaxi-Rei, rootworm courier of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their
+    own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-gathe-ru
+  stages: [20]
+  essential: false
+  intent: 'Gathe-Ru, cook to the council house of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s
+    streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-kuxeesh
+  stages: [20]
+  essential: false
+  intent: 'Kuxeesh, pilgrim host and river fisher; lets mats and sells food at the Pilgrims'' Rest of Helstrom, asked about
+    Keel-Raa while the player is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to
+    Boatmen''s Lodge from where they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of
+    the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-weeruk-ta
+  stages: [20]
+  essential: false
+  intent: 'Weeruk-Ta, bark-shingle cutter of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their
+    own words: that they do not know Keel-Raa, in a way that fits who they are, and who might. Ask for a person (blocks.md):
+    nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: false
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-ruxa-neel
+  stages: [20]
+  essential: false
+  intent: 'Ruxa-Neel, water-carrier of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own
+    words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-gaxeel-oru
+  stages: [20]
+  essential: false
+  intent: 'Gaxeel-Oru, river fisher of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own
+    words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-tseeja-num
+  stages: [20]
+  essential: false
+  intent: 'Tseeja-Num, sinker-stone shaper of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their
+    own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets
+    and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-ooleesha
+  stages: [20]
+  essential: false
+  intent: 'Ooleesha, net-mender of Helstrom, asked about Keel-Raa while the player is sent to them. Tells, in their own words:
+    what they would know of Keel-Raa and the way to Boatmen''s Lodge from where they stand, by the place''s streets and landmarks.
+    Ask for a person (blocks.md): nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-mulaxi-re
+  stages: [20]
+  essential: false
+  intent: 'Mulaxi-Re, fish-smoker; sells smoked fish at the Smokehouse of Helstrom, asked about Keel-Raa while the player
+    is sent to them. Tells, in their own words: what they would know of Keel-Raa and the way to Boatmen''s Lodge from where
+    they stand, by the place''s streets and landmarks. Ask for a person (blocks.md): nothing of the quest. Checks: nothing.
+    Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: true
+  new: true
+- id: topic.mn05-find-keel-raa
+  label: Keel-Raa
+  person: npc.mn05.find-xeeko-dul
+  stages: [20]
+  essential: false
+  intent: 'Xeeko-Dul, fish-gutter, learning the nets of Helstrom, asked about Keel-Raa while the player is sent to them. Tells,
+    in their own words: that they do not know Keel-Raa, in a way that fits who they are, and who might. Ask for a person (blocks.md):
+    nothing of the quest. Checks: nothing. Does: nothing.'
+  tells:
+    person: npc.mn.keel-raa
+    place: helstrom
+    within: Boatmen's Lodge
+    knows: false
   new: true
 review:
   reviewer: writer lore checks (quest-write §5); quest-reviewer round to follow

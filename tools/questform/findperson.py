@@ -60,7 +60,8 @@ def plan(q: dict, ref: str) -> dict:
             k += 1
             knows = k % FEW != 0
         got.append({"person": p["id"], "name": p["name"], "role": p.get("role"), "trade": p.get("trade"),
-                    "household": (p.get("household") or {}).get("id"), "knows": knows})
+                    "household": (p.get("household") or {}).get("id"), "knows": knows,
+                    "race": (p.get("race") or "").replace("Race", ""), "sex": p.get("sex")})
     return {"target": t, "of": len(ppl), "tellers": got}
 
 
@@ -79,6 +80,7 @@ def block(q: dict, stages: list[int], ref: str) -> dict:
         rows["touches"].append({"id": r, "access": "read"})
         rows["cast"].append({"id": r, "persona": {"status": f"existing in the {D.name(t['place'])} draft "
                                                             f"(newworld/sources/people/{t['place']}.json)",
+                                                  "race": g["race"], "sex": g["sex"],
                                                   "role": f"{g['trade'] or g['role']} of {D.name(t['place'])}"},
                              "name": g["name"]})
         rows["placements"].append({"ref": r, "kind": "person", "formKey": f"{t['place']}:actor:{g['person']}",

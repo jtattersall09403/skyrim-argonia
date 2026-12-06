@@ -1187,7 +1187,7 @@ stages:
 - id: 90
   place: outpost-m13-m65
   journal: text.journal.mn01.90
-  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning he struck my name from his roll, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. She will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir. I need to gather Sithis' beard at Reed-Sill Weir first, a good walk east along the road where it meets the creek. Then I must take it to Vosh-Leera's house in Jal-Veesa, a good walk further east along the road past the weir."
+  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning he struck my name from his roll, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. She will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir. I need to gather Sithis' beard at Reed-Sill Weir first: the road leaves the landing heading east, and a signpost points the way to the weir. Then I must take it to Vosh-Leera's house in Jal-Veesa, on east past the weir where the next signpost points."
   learns:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh
@@ -1195,7 +1195,7 @@ stages:
   - fact.mn01.gear
   ending: complete
   endingId: e-freed
-  directions: "Reed-Sill Weir is the first camp on the road east from the camp, where the road meets the creek, a good walk away; Jal-Veesa is a good walk further east along the road past the weir."
+  directions: "Reed-Sill Weir is the first camp on the road east from the landing, where a signpost points to it and the road meets the creek; Jal-Veesa is on east past the weir, at the next signpost's arm."
   information:
     going: 'I am free of the Owing: Vosh-Leera, root-herald of Jal-Veesa, had my name struck from the roll. I do not know
       why. She will have work for me if I bring her Sithis'' beard.'
@@ -1311,7 +1311,7 @@ terms:
   told: 'the pick lines: what the dead cutter who carried each piece called it'
 - term: Reed-Sill Weir
   meets: 40, topic.mn01-dralin-free
-  told: '"a good walk east along the road"'
+  told: '"east along the road, where the signpost points"'
   ask: topic.mn01-moss
 topics:
 - id: topic.mn01-where
@@ -1964,7 +1964,7 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'Okeeh. Tells: the town of the Veesa-Teeleel, the Sedge-Wardens, east up the road: Reed-Sill Weir, where the road meets the creek, is a good walk east, and the town a good walk further on past it; stilt houses on mud banks round
+  intent: 'Okeeh. Tells: the town of the Veesa-Teeleel, the Sedge-Wardens, east up the road: Reed-Sill Weir, where the road meets the creek, is the first camp east, where a signpost points to it, and the town lies on beyond it; stilt houses on mud banks round
     its Hist, a lane down to the jetty on the creek, nets and fish drying on racks. She buys the gang''s dried fish there. Checks: nothing. Does: nothing.'
   uses: []
   new: true
@@ -1974,7 +1974,7 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'Dralin. Tells: the Sedge-Wardens'' town, east up the road past Reed-Sill Weir, the weir a good walk east and the town a good walk further on: stilt houses with
+  intent: 'Dralin. Tells: the Sedge-Wardens'' town, east up the road past Reed-Sill Weir, the weir first, where the signpost points, and the town beyond it: stilt houses with
     their Hist at the heart of them. Its elders answer to nobody in Stormhold, and its root-herald, Vosh-Leera, speaks for them
     to outsiders. Her house is in the town; any warden will point to it. Checks: nothing. Does: nothing.'
   uses:
@@ -2038,7 +2038,7 @@ topics:
   essential: true
   intent: "Dralin Uveran, a step from the hold's door as the player comes out. Tells: he is Dralin Uveran, gang-master.
     He struck the player from his roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa. She will have
-    work for the player if they bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir, a good walk east along the road. Her house is in Jal-Veesa, a good walk further east along the road. She speaks for the town's elders and its Hist, the great
+    work for the player if they bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir, east along the road where the signpost points. Her house is in Jal-Veesa, on east past the weir. She speaks for the town's elders and its Hist, the great
     tree it is built round, so he could not refuse. Then he offers one piece of what dead cutters left: a flint warhammer
     for two hands, a flint sword for one, a bow and knife, or a tome of Sparks, a lightning spell; or none. His lost days
     are told in his topic.mn-owing, the crocodiles in topic.mn01-moss, that she never said why in topic.mn01-root-herald,

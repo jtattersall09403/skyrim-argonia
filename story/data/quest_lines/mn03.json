@@ -257,5 +257,33 @@
     "facts": []
    }
   ]
+ },
+ "topic.mn03-find-heem-jasa@npc.mn03.find-hulzeeth": {
+  "speaker": "npc.mn03.find-hulzeeth",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Heem-Jasa",
+    "lines": [
+     "Heem-Jasa is the tree-minder. She also sells remedies, made from the swamp fungus that grows on the young Hist's roots.",
+     "By day you will find her kneeling at the west side of the tree. Go softly with her; she is short with strangers."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn03-find-heem-jasa@npc.mn03.find-paa-shei": {
+  "speaker": "npc.mn03.find-paa-shei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Heem-Jasa",
+    "lines": [
+     "The minder? Heem-Jasa will not leave the young tree now. I carry her food to her, or she would not eat at all.",
+     "Go round to the tree's west side. She kneels there all day. Tell her the pot is still warm, if you think of it."
+    ],
+    "facts": []
+   }
+  ]
  }
 }
