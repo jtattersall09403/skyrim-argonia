@@ -456,9 +456,11 @@ public static class Wins {
       # -Coc <cell>: the game is entered from the main menu by the console (`coc`, typed as scan codes, which the
       # game's DirectInput reads), as a fresh character; after 90 s it holds the engine's own evidence that the world was
       # entered (a console save and the location its header names, read by stack.py), never a judgement of the still.
-      # It stands; it never walks the player: walks in the world are the owner's (#117).
+      # It stands; it never walks the player: walks in the world are the owner's (#117). The cell is typed in lower
+      # case: a capital letter is typed with Shift, and Shift with a letter can open a mod's panel over the menu
+      # (Open Animation Replacer's window took `coc ANWOutpostM13M65`), so the coc never reaches the console.
       if ($Coc) {
-        $cmd = "coc $Coc"
+        $cmd = "coc $($Coc.ToLower())"
   Add-Type @"
 using System; using System.Runtime.InteropServices;
 public static class Kb {

@@ -91,7 +91,9 @@ The command refuses unless `infra/gpu-box/run.sh streaming` says `idle` or `stop
 3. It starts the New World card with the hand plugin laid (`stack.py menu --hand`) and keeps the game running.
 4. It enters the world. By default it types `coc <cell>` at the main menu, as the deploy's start check does. With
    `--new-game` it starts a real new game instead: New, then yes, then the race menu with Argonian chosen, then the
-   name. A new game starts at the start place, in the cell ArgoniaNWStart.
+   name. A new game starts at the start place, in the cell ArgoniaNWStart. The coc is typed in lower case (a
+   capital is typed with Shift, and Shift with a letter can open a mod's panel over the menu). Check the ready still:
+   a caption that reads `cell ?` and NOT SETTLED is still the main menu, whatever the job printed.
 5. It closes the console and any menu the start left open, and turns on god mode (`tgm`), so that a fall or a
    creature never ends the walk in a reload.
 6. It takes one still and prints its caption.
@@ -142,7 +144,13 @@ game's state is written beside the still and burnt into a caption strip under it
   Tab with nothing open opens the tween menu, which happens when a conversation or a container has already closed
   itself (Take All, R, closes the container). A conversation does not show in `state.menu`; Tab ends it.
 - **Talking without aiming**: `-Console '<person ref>.activate player'` opens the conversation with that person
-  wherever the camera points.
+  wherever the camera points. A ref given as a form id that starts with a digit does not parse that way: send
+  `prid <id>|activate player`. Say in the walk's notes each time this stands in for E.
+- **A person who will not talk**: when neither E nor the console opens a person who shows "Talk", read what holds
+  them before calling it a fault: `sqv <quest>` on the place's arrival scene (`ARG_SC_<Place>_Arrival...`, in
+  ArgoniaScenes.esp) and on the place talk quest `ARG_PlaceTalk` shows whether each runs and who fills its
+  aliases. On a new game the opening quest (MN01) runs from stage 10; for a place walk (not a quest walk) the
+  console may end it before talk is read (`setstage arg_mn01 90`, its freed ending), said in the walk's notes.
 - **Locked doors and chests**: E on a locked door opens the lockpicking screen and can take the HUD and activation away
   for the rest of the session. Unlock it by console first (`<door ref>.unlock`), then press E.
 - **The animation panel**: Open Animation Replacer's window (a dark list of "Replacer Mods" on the left) takes every
@@ -152,7 +160,10 @@ game's state is written beside the still and burnt into a caption strip under it
   `out/newworld/plugin/map/teleports.md`. The plugin's command
   `-Cmd 'pos=x,y,z|drop=1|angle=pitch,heading|view=first' -Wait` moves the player, puts them on the surface under the
   point and turns them. `-Wait` returns only after the game has finished loading and the player has stood still for
-  a second.
+  a second. `pos` moves the player within the cell they are in: sent from inside a room with outdoor coordinates,
+  it drops them into that room's void. To go outdoors from a room, first move to a person or thing that stands
+  outdoors (`-Console 'player.moveto <ref>'`, `prid <id>|...` style for an id that starts with a digit), then send
+  `pos`.
 - **Look**: `python3 -m tools.ingame.look <place> <from> <at>` stands the player at one point, turns them towards
   another point and takes a still. A point with no height is stood on the place's own ground there (or the water's
   top), never dropped from the sky. Put `--` before points that start with a minus sign. To look at a thing, give
