@@ -71,6 +71,7 @@ whatever is necessary, including overturning earlier rules."
 | 2026-11-17 to 12-04 (af789d7d0, 1300b71eb) | The landing checked that the web pages (the Atlas, the story explorer) were fresh. | Landings were blocked by pages. | the lead publishes pages after landings |
 | 2026-12-04, stands (9f672c4e3) | **The lane check**: tests beside the changed code, a hard two-minute test budget; **the deploy check** (301 seconds measured). | | |
 | 2026-12-06 (a6ff4e782) | The place check's test file took 111 seconds alone, because every check re-read every quest record (10 of every 13 seconds); four landings that day stopped at the 120-second budget. Each record is now read once: 8 seconds. | | |
+| 2026-12-06, stands | Faults that only the build check (the preflight) found: on 2026-12-06 preflight 11 went red because quest lanes had reworded quest text and left place promise lists stale, and because Helstrom had 2 work stops off the walking mesh and 48 street points off the network. Both showed minutes after a landing, on the build machine. | | **After a landing, main's check also runs each drafted place's promise list (3 seconds for six places) and, for a place whose people or streets files changed, the people and streets check on the place as last built (134 seconds); one notice per failing place, naming the commits; it never blocks a landing.** |
 
 ### Building
 
