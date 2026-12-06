@@ -47,7 +47,7 @@ public static class SpeaksFirstCheck
         // an optional step: a reply linked from a line that also links to the reply's own replies is offered alone; each
         // response of a later step holds only once the optional step is said (a number) or when the optional step's own
         // gate fails (the same condition, negated), as Bethesda pairs a topic's responses
-        static string Sig(IConditionGetter c) => c.Data.GetType().Name + string.Join(",", c.Data.GetType().GetProperties()
+        static string Sig(IConditionGetter c) => c.Data.GetType().Name + c.Data.RunOnType + c.Data.Reference.FormKey + string.Join(",", c.Data.GetType().GetProperties()
             .Where(p => p.Name is "Item" or "Reference" or "Global" or "Faction" or "Quest" or "Target" or "ActorValue")
             .Select(p => p.GetValue(c.Data)?.ToString()));
         foreach (var t in m.DialogTopics)
@@ -59,14 +59,35 @@ public static class SpeaksFirstCheck
                         foreach (var later in oi.LinkTo.Select(l => l.FormKey).Where(links.Contains).Where(topics.ContainsKey).Select(k => topics[k]))
                             foreach (var li in later.Responses)
                             {
-                                bool Held(IConditionGetter c) => c.Data is IGetGlobalValueConditionDataGetter
-                                    || oi.Conditions.Any(g => Sig(g) == Sig(c) && ((IConditionFloatGetter)g).ComparisonValue == ((IConditionFloatGetter)c).ComparisonValue && g.CompareOperator != c.CompareOperator);
-                                if (!li.Conditions.Any(Held))
+                                // held: a step number (set by the optional step) or the optional step's own gate exactly negated,
+                                // on the same target, in a condition block with no OR (an OR would let the pair hold at once)
+                                bool Held(IConditionGetter c) => c.Data is IGetGlobalValueConditionDataGetter && c.CompareOperator == CompareOperator.EqualTo && ((IConditionFloatGetter)c).ComparisonValue == 1
+                                    || oi.Conditions.Any(g => Sig(g) == Sig(c) && ((IConditionFloatGetter)g).ComparisonValue == ((IConditionFloatGetter)c).ComparisonValue && c.CompareOperator == QuestForm.Negate(g.CompareOperator)
+                                        && !li.Conditions.Any(x => Sig(x) == Sig(g) && x.CompareOperator == g.CompareOperator));
+                                if (li.Conditions.Any(x => x.Flags.HasFlag(Condition.Flag.OR)) || !li.Conditions.Any(Held))
                                     fails.Add($"{t.EditorID}: offers {o.EditorID} and {later.EditorID} at once (response {li.FormKey} holds whether or not the optional step is said)");
                             }
             }
         foreach (var f in fails) Console.WriteLine($"FAIL speaks-first-leads {f}");
         Console.WriteLine($"speaks-first-leads: {n} opening(s), {fails.Count} fault(s) (openings and exchanges in order)");
         return fails.Count == 0 ? 0 : 1;
+    }
+}
+
+// infos <esp> <text>: each response of the topics whose editor id or name holds the text, with its conditions (function,
+// run on, operator, value, OR flag) and links: a read of the built records for a dialogue fault
+public static class InfoDump
+{
+    public static int Run(string esp, string text)
+    {
+        var m = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE);
+        foreach (var t in m.DialogTopics.Where(t => (t.EditorID ?? "").Contains(text) || (t.Name?.String ?? "").Contains(text)))
+            foreach (var i in t.Responses)
+            {
+                Console.WriteLine($"{t.EditorID} \"{t.Name?.String}\" {i.FormKey} links [{string.Join(" ", i.LinkTo.Select(l => l.FormKey.ID.ToString("X6")))}] frag {(i.VirtualMachineAdapter?.ScriptFragments is { } f ? (f.OnBegin != null ? "begin" : "") + (f.OnEnd != null ? "end" : "") : "-")}");
+                foreach (var c in i.Conditions)
+                    Console.WriteLine($"    {c.Data.GetType().Name} on {c.Data.RunOnType} {c.CompareOperator} {((IConditionFloatGetter)c).ComparisonValue} {(c.Flags.HasFlag(Condition.Flag.OR) ? "OR" : "")} {string.Join(",", c.Data.GetType().GetProperties().Where(p => p.Name is "Item" or "Global" or "Quest" or "Reference").Select(p => p.GetValue(c.Data)))}");
+            }
+        return 0;
     }
 }

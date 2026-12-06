@@ -1750,13 +1750,22 @@ def _pg42(st):
     f.objective(10, "Report to Keeper 45.", [10], [20], [k])
     f.begin(k)
     rep, hand, c1, c2 = (f"{f.sid}.{w}" for w in ("report", "jar", "keep", "free"))
-    f.line(rep, k, "I have come to report.", "Then report. Station 45: the report.", 10, 10, answers=[hand, c1, c2])
+    # as the compiler builds an optional step (quest-form.md, an exchange in order): the jar line alone follows the
+    # report when the jar is carried; each choice is said two ways, once the jar line is said (its step number, set as it
+    # begins, reset by the report) and when no jar is carried
+    flag = f"chain.{f.sid}-jar"
+    has = {"is": "item_count_at_least", "item": jar, "count": 1}
+    pairs = [(c, w) for c in (c1, c2) for w in ("said", "none")]
+    ids = [f"{c}.{w}" for c, w in pairs]
+    f.line(rep, k, "I have come to report.", "Then report. Station 45: the report.", 10, 10,
+           [{"do": "set_number", "number": flag, "value": 0}], answers=[hand, *ids])
     f.line(hand, k, "Here is the jar.", "A torchbug, still lit. Station 45: the hand-in.", 10, 10,
-           conditions=[{"is": "item_count_at_least", "item": jar, "count": 1}], kind="answer", answers=[c1, c2])
-    f.line(c1, k, "Keep it lit.", "So it stays. Station 45: the first choice.", 10, 10,
-           [{"do": "set_stage", "stage": 20}], kind="answer")
-    f.line(c2, k, "Let it go.", "So it goes. Station 45: the second choice.", 10, 10,
-           [{"do": "set_stage", "stage": 20}], kind="answer")
+           [{"do": "set_number", "number": flag, "value": 1}], conditions=[has], kind="answer", answers=ids)
+    for (c, w), i in zip(pairs, ids):
+        prompt, words = ("Keep it lit.", "So it stays. Station 45: the first choice.") if c == c1 else \
+            ("Let it go.", "So it goes. Station 45: the second choice.")
+        cond = {"is": "number_compare", "number": flag, "op": "=", "value": 1} if w == "said" else {**has, "not": True}
+        f.line(i, k, prompt, words, 10, 10, [{"do": "set_stage", "stage": 20}], conditions=[cond], kind="answer")
     f.step("ask Keeper 45 to begin; take the torchbug in a jar by his post", [f"stage {f.edid} >= 10"],
            [f"objective {f.edid} 10 shown"])
     f.step("with the jar, talk to him: only the report is offered (no jar line, no choice at the top)",

@@ -128,13 +128,21 @@
    "text": "Then report. Station 45: the report.",
    "written": true,
    "conditions": [],
-   "results": [],
+   "results": [
+    {
+     "do": "set_number",
+     "number": "chain.pg42-jar",
+     "value": 0
+    }
+   ],
    "first_stage": 10,
    "last_stage": 10,
    "answers": [
     "pg42.jar",
-    "pg42.keep",
-    "pg42.free"
+    "pg42.keep.said",
+    "pg42.keep.none",
+    "pg42.free.said",
+    "pg42.free.none"
    ]
   },
   {
@@ -151,22 +159,37 @@
      "count": 1
     }
    ],
-   "results": [],
+   "results": [
+    {
+     "do": "set_number",
+     "number": "chain.pg42-jar",
+     "value": 1
+    }
+   ],
    "first_stage": 10,
    "last_stage": 10,
    "answers": [
-    "pg42.keep",
-    "pg42.free"
+    "pg42.keep.said",
+    "pg42.keep.none",
+    "pg42.free.said",
+    "pg42.free.none"
    ]
   },
   {
-   "id": "pg42.keep",
+   "id": "pg42.keep.said",
    "speaker": "person.pg42.keeper",
    "kind": "answer",
    "prompt": "Keep it lit.",
    "text": "So it stays. Station 45: the first choice.",
    "written": true,
-   "conditions": [],
+   "conditions": [
+    {
+     "is": "number_compare",
+     "number": "chain.pg42-jar",
+     "op": "=",
+     "value": 1
+    }
+   ],
    "results": [
     {
      "do": "set_stage",
@@ -178,13 +201,70 @@
    "answers": []
   },
   {
-   "id": "pg42.free",
+   "id": "pg42.keep.none",
+   "speaker": "person.pg42.keeper",
+   "kind": "answer",
+   "prompt": "Keep it lit.",
+   "text": "So it stays. Station 45: the first choice.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "item_count_at_least",
+     "item": "0FBC3A:Skyrim.esm",
+     "count": 1,
+     "not": true
+    }
+   ],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg42.free.said",
    "speaker": "person.pg42.keeper",
    "kind": "answer",
    "prompt": "Let it go.",
    "text": "So it goes. Station 45: the second choice.",
    "written": true,
-   "conditions": [],
+   "conditions": [
+    {
+     "is": "number_compare",
+     "number": "chain.pg42-jar",
+     "op": "=",
+     "value": 1
+    }
+   ],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg42.free.none",
+   "speaker": "person.pg42.keeper",
+   "kind": "answer",
+   "prompt": "Let it go.",
+   "text": "So it goes. Station 45: the second choice.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "item_count_at_least",
+     "item": "0FBC3A:Skyrim.esm",
+     "count": 1,
+     "not": true
+    }
+   ],
    "results": [
     {
      "do": "set_stage",
