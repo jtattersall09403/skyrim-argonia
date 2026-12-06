@@ -54,7 +54,10 @@ tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" 
       ARGONIA_PHASES="${ARGONIA_PHASES:-$HOME/.argonia/state/seed-phases/$(basename "$3" .esp).jsonl}" \
       python3 -m tools.places.heavy_lock run --kind "$2 $(basename "$3" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "${@:2}" 2> >(tee "$err" >&2); }
   # questcheck's form checks peak at 4 GB in a burst (full proving ground) and outgrow the bound: they run unbounded
+  # the scenes plugin's seed (every place's talk and scene, 1889 records) peaks at 3.3 GB: bounded at 4 GB, never
+  # run twice
   local bound="${ARGONIA_SEED_HEAP:-0xA0000000}"; case "$1" in questcheck|placecheck) bound="" ;; esac
+  [ "$1 $(basename "$2" .esp)" = "seed-forms ArgoniaScenes" ] && [ -z "${ARGONIA_SEED_HEAP:-}" ] && bound=0x100000000
   local rc=0; run "$bound" "$@" || rc=$?
   if [ "$rc" != 0 ] && [ -n "$bound" ] && grep -qE "OutOfMemory|Out of memory" "$err"; then
     echo "plugin.sh: $1 outgrew its heap bound (ARGONIA_SEED_HEAP): run again unbounded (measure it: ARGONIA_MEMLOG=gc)" >&2
