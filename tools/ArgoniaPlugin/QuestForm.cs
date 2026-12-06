@@ -73,7 +73,7 @@ static class QuestForm
     public const string StayPackage = "DefaultSandboxEditorLocation512";   // a new person's own package (Person)
     // a held person's (a captive in a cage or bonds): the package of Skyrim's caged captives (Helgen's cage-room
     // prisoners, Ansilvund's; measured by captivestudy), standing on the spot until a quest package moves them
-    public const string HeldPackage = "DefaultStayAtEditorLocation";
+    public const string HeldPackage = "DefaultStayAtEditorLocation", HeldStayId = "ARG_HeldStayAtEditorLocation";
     public const string StagesScript = "ARG_QuestStages", LineScript = "ARG_LineEffects", AliasScript = "ARG_AliasEffects";
     public static readonly string FormIdsPath = Environment.GetEnvironmentVariable("QUESTFORM_IDS") ?? "plugin/questform-formids.json";
     public const string Kind = "questform";
@@ -944,6 +944,10 @@ static class QuestForm
             if (j0.TryGetProperty("contents", out var contents)) r.Base = Contents(c, b, r, bk, bid, contents);
             else if (bk == "existing_base" && So(j0, "name") != null && IsContainer(c.Mods, r.Base)) r.Base = Contents(c, b, r, bk, bid, null);
             if (r.Kind == "door" && !c.Mods.Any(m => m.Doors.Any(d => d.FormKey == r.Base))) throw c.No("placement", $"{r.Id}: base {bid} is not a door");
+            // a door the player opens needs a name: an unnamed base (MetalCageDoor01NoName, a ruin prop on the same mesh as
+            // MetalCageDoor01) shows no prompt and cannot be opened
+            if (r.Kind == "door" && c.Mods.SelectMany(m => m.Doors).LastOrDefault(d => d.FormKey == r.Base) is { } dn && string.IsNullOrEmpty(dn.Name?.String))
+                throw c.No("placement", $"{r.Id}: door base {bid} ({dn.EditorID}) has no name, so the game shows no prompt on it");
             if (S(anchor, "rule") == "surface") at = Seat(c, b, r, cell, world, interior, at, r.Base);
             var o = new PlacedObject(key, SkyrimRelease.SkyrimSE) { EditorID = edid, MajorRecordFlagsRaw = flags, Placement = new Placement { Position = at, Rotation = new P3Float(0, 0, Heading(r)) } };
             o.Base.SetTo(r.Base); placed = o;
@@ -1412,6 +1416,17 @@ static class QuestForm
     // order's actors with the ring on). Its aggression is the template's when that is Aggressive or more (it fights by
     // its factions, as Skyrim's crab does, never a camp for being people); a template not aggressive at all is raised
     // to Very Aggressive inside its ring; brave at least, so it fights on.
+    // the one held stay package of the plugin: DefaultStayAtEditorLocation duplicated with Ignore Combat (captivestudy flags)
+    static FormKey HeldStay(Ctx c, IPackageGetter stay)
+    {
+        var key = c.Key("pack:held-stay");
+        if (c.Mod.Packages.ContainsKey(key)) return key;
+        var p = stay.Duplicate(key);
+        p.EditorID = HeldStayId;
+        p.Flags |= Package.Flag.IgnoreCombat;
+        c.Mod.Packages.Add(p);
+        return key;
+    }
     static AIData HostileAI(Ctx c, INpcGetter t)
     {
         var seen = new HashSet<FormKey>();
@@ -1466,7 +1481,10 @@ static class QuestForm
         var stayId = held ? HeldPackage : StayPackage;
         var stay = c.Mods[0].Packages.FirstOrDefault(p => p.EditorID == stayId)
             ?? throw c.No("person", $"vanilla {stayId} is not in the load order");
-        n.Packages.Add(new FormLink<IPackageGetter>(stay.FormKey));
+        // a held person stands on our copy of it with Ignore Combat, as Bethesda's caged prisoner does
+        // (dunFellglow_CagedPrisonerStandStill 09362C): no fight nearby takes her out to watch it
+        var stayKey = held ? HeldStay(c, stay) : stay.FormKey;
+        n.Packages.Add(new FormLink<IPackageGetter>(stayKey));
         // the name the player sees is the form's: base data (the name among it) is then ours, not the template's
         if (So(r.Json, "name") is { } name) { n.Name = name; n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.BaseData; }
         // a fixed level: the form's, else the template's own

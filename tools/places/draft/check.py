@@ -91,6 +91,23 @@ def _place_rows(place_id: str, bundles: Path, places: Path) -> dict:
         edits.PEOPLE_LAZY = False
 
 
+UNNAMED_USE = ("DOOR", "CONT")
+
+
+def unnamed_use(refs: list[dict], bases: dict) -> list[str]:
+    """A door or container we add (no source ref) is one the player uses: its base must have a name, or the game shows
+    no prompt on it (MetalCageDoor01NoName, a ruin prop on MetalCageDoor01's mesh, cannot be opened)."""
+    out = []
+    for r in refs:
+        b = bases.get(r.get("base")) or {}
+        if (r.get("src") or r.get("removed") or b.get("type") not in UNNAMED_USE or b.get("name") or not b.get("model")
+                or "marker" in str(b.get("model")).lower()):   # a marker door (PrisonMarker) is never seen
+            continue
+        out.append(f"{r['id']} ({b.get('edid')}): an added {b['type'].lower()} whose base has no name shows no prompt; "
+                   "use the named record of the same model")
+    return out
+
+
 def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode: str, geo: dict | None = None):
     """mode "all" every row; "place" the place's rows, returned with what the people rows read of them; "people"
     the people rows, given that."""
@@ -134,6 +151,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # the record is the brief: a plan against it, and nothing of the source's it does not bring
     bad += plan_checks(place, refs)
     bad += unplaceable(refs)
+    bad += unnamed_use(refs, {**io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)), **bases})
     from tools.places import leftovers                      # no source actor, dead, blood or note left in a room
     bad += leftovers.faults(place_id, places, bundles)
     bad += unresolved(pdir, bases)

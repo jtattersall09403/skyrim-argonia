@@ -209,9 +209,15 @@ static class QuestFormRead
                         || b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.DefPackList))
                         throw No($"{a.Name} takes its template's packages: it would walk to the template's home");
                     var pks = b.Packages.Select(p => (c.Recs.GetValueOrDefault(p.FormKey) as IPackageGetter)?.EditorID).ToList();
-                    if (pks.Count != 1 || pks[0] is not (QuestForm.StayPackage or QuestForm.HeldPackage))
-                        throw No($"{a.Name} has packages {string.Join(", ", pks)}, not {QuestForm.StayPackage} or {QuestForm.HeldPackage}: it would leave the place it stands in");
-                    if (pks[0] == QuestForm.HeldPackage) j["held"] = true;
+                    if (pks.Count != 1 || pks[0] is not (QuestForm.StayPackage or QuestForm.HeldStayId))
+                        throw No($"{a.Name} has packages {string.Join(", ", pks)}, not {QuestForm.StayPackage} or {QuestForm.HeldStayId}: it would leave the place it stands in");
+                    if (pks[0] == QuestForm.HeldStayId)
+                    {
+                        // a held person ignores a fight nearby (Bethesda's caged prisoner's flag), else she walks out to watch it
+                        if (c.Recs.GetValueOrDefault(b.Packages[0].FormKey) is not IPackageGetter hp || !hp.Flags.HasFlag(Package.Flag.IgnoreCombat))
+                            throw No($"{a.Name}'s held stay package has no Ignore Combat: a fight nearby would take her out of her cage to watch");
+                        j["held"] = true;
+                    }
                     bas = new JsonObject { ["kind"] = "template_person", ["id"] = b.Template.FormKey.ToString() };
                     // its own kit: an outfit of its own in place of the template's inventory, and the weapons it carries
                     if (!b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Inventory))

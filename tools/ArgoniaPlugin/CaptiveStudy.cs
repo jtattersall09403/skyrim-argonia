@@ -43,6 +43,31 @@ static class CaptiveStudy
             }
             return 0;
         }
+        // captivestudy flags <Skyrim.esm>: the stay packages carrying Ignore Combat, with the NPCs that run them; and the
+        // Hello lines spoken by captives and prisoners (subtype, conditions) - how Bethesda's prisoner keeps still and calls
+        if (a[0] == "flags")
+        {
+            using var sm = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);
+            var ig = sm.Packages.Where(p => p.Flags.HasFlag(Package.Flag.IgnoreCombat)).ToDictionary(p => p.FormKey);
+            foreach (var p in ig.Values.Where(p => (p.EditorID ?? "").Contains("Stay") || (p.EditorID ?? "").Contains("Captive") || (p.EditorID ?? "").Contains("Prisoner")))
+            {
+                var who = sm.Npcs.Where(n => n.Packages.Any(l => l.FormKey == p.FormKey)).Select(n => n.EditorID).Take(4);
+                Console.WriteLine($"pkg {p.EditorID} {p.FormKey} tmpl={p.PackageTemplate.FormKey} flags={p.Flags} npcs={string.Join(",", who)}");
+            }
+            var quests = sm.Quests.ToDictionary(q => q.FormKey, q => q.EditorID);
+            var pris = sm.Npcs.Where(n => (n.EditorID ?? "").Contains("Prisoner") || (n.EditorID ?? "").Contains("Captive")).Select(n => n.FormKey).ToHashSet();
+            Console.WriteLine($"hello topics {sm.DialogTopics.Count(d => d.Subtype == DialogTopic.SubtypeEnum.Hello)} infos {sm.DialogTopics.Where(d => d.Subtype == DialogTopic.SubtypeEnum.Hello).Sum(d => d.Responses.Count)}");
+            foreach (var d in sm.DialogTopics.Where(d => d.Subtype == DialogTopic.SubtypeEnum.Hello))
+                foreach (var i in d.Responses)
+                {
+                    var cs = i.Conditions.OfType<IConditionFloatGetter>().ToList();
+                    var qn = quests.TryGetValue(d.Quest.FormKey, out var qe) ? qe ?? "" : "";
+                    var hit = cs.Any(c => c.Data is IGetIsIDConditionDataGetter g && pris.Contains(g.Object.Link.FormKey)) || qn.StartsWith("dunFellglow") || qn.StartsWith("MQ201");
+                    if (!hit && a.Length < 3) continue;
+                    Console.WriteLine($"hello {qn} {d.EditorID} info {i.FormKey} quest={d.Quest.FormKey} flags={i.Flags?.Flags} cond: " + string.Join(" ; ", cs.Select(c => $"{c.Data.GetType().Name.Replace("ConditionData", "").Replace("BinaryOverlay", "")}({(c.Data is IGetIsIDConditionDataGetter g ? g.Object.Link.FormKey.ToString() : c.Data is IGetDistanceConditionDataGetter gd ? "dist " + gd.RunOnType : "")}) {c.CompareOperator} {c.ComparisonValue}")));
+                }
+            return 0;
+        }
         var mod = SkyrimMod.CreateFromBinaryOverlay(a[0], SkyrimRelease.SkyrimSE, Survey.NoStrings);
         var facs = mod.Factions.Where(f => (f.EditorID ?? "").Contains("Captive") || f.EditorID == "dunPrisonerFaction").ToDictionary(f => f.FormKey, f => f.EditorID);
         var packs = mod.Packages.ToDictionary(p => p.FormKey);
