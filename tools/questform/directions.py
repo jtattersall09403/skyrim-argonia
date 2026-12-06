@@ -205,7 +205,7 @@ def signs_on(path: list[str], end: str, rids: list[str] = ()) -> list[str]:
 
 # ----------------------------------------------------------------------------------------------- one leg, measured
 
-def leg_faults(leg: dict, a: str, b: str, owed: list[str]) -> tuple[list[str], list[str]]:
+def leg_faults(leg: dict, a: str, b: str, owed: list[str], first: bool = True) -> tuple[list[str], list[str]]:
     """(faults, the words the line and journal must say) of one leg from a to b."""
     places, _, _, _, routes, _, _ = world()
     out, words = [], [called(b)]
@@ -251,24 +251,71 @@ def leg_faults(leg: dict, a: str, b: str, owed: list[str]) -> tuple[list[str], l
         out.append(f"{name(a)} -> {name(b)}: heading '{h}' told, bearing {brg:.0f} measured ({' or '.join(heads)})")
     else:
         words.append(h)
-    d = leg.get("distance")
-    if not d:
-        out.append(f"{name(a)} -> {name(b)}: no distance ({walked:.0f} m: '{say_band(walked)}')")
-    elif not band_of(d):
+    d = leg.get("distance")               # a distance word is the exception: Bethesda's givers place by landmark
+    if d and not band_of(d):
         out.append(f"{name(a)} -> {name(b)}: distance '{d}' is not a phrase of the distance table")
-    elif not in_band(walked, d):
+    elif d and not in_band(walked, d):
         out.append(f"{name(a)} -> {name(b)}: '{d}' told, {walked:.0f} m measured ('{say_band(walked)}')")
-    else:
+    elif d:
         words.append(tuple(next(ws for lo, hi, ws in BANDS if ws is band_ws(d))))
-    for p in leg.get("past") or []:
-        if p not in places:
-            out.append(f"{name(a)} -> {name(b)}: landmark '{p}' is not a census place (untestable)")
-        elif not drafted(p):
-            out.append(f"{name(a)} -> {name(b)}: landmark {name(p)} is not drafted, so not yet built (untestable)")
-        elif (o := off_leg(p, a, b)) > PAST_M:
-            out.append(f"{name(a)} -> {name(b)}: {name(p)} lies {o:.0f} m off the way (at most {PAST_M:.0f})")
-        else:
-            words.append(called(p))
+    f, w = landmark_faults(leg, a, b, way, first)
+    return out + f, words + w
+
+
+WORDS = {   # what a line must say of a landmark of each kind (any one of them)
+    "crossing": ("stream", "creek", "river", "water", "channel", "pool", "lake", "bay", "sea", "inlet", "ford",
+                 "brook", "cut", "wade", "swim"),
+    "bridge": ("bridge", "plank", "planks", "boards", "crossing"),
+    "signpost": ("sign", "signpost", "post", "arm", "board"),
+    "fork": ("fork", "forks", "split", "splits", "branch", "branches", "crossroads", "turn", "turning"),
+    "rise": ("rise", "rises", "ridge", "climb", "slope", "hill", "higher", "up"),
+    "drop": ("dip", "drop", "drops", "falls", "down", "lower", "slope", "hollow"),
+}
+SMALL = {"the", "from", "road", "path", "lane", "way", "with", "that", "into", "onto", "over", "camp's", "its", "own"}
+
+
+def keyword(text: str) -> tuple[str, ...]:
+    """The words of a landmark's name a teller would use: its longer words, the generic ones left out."""
+    ws = [w.strip(",.'") for w in re.findall(r"[\w'-]+", text or "")]
+    return tuple(w for w in ws if len(w) >= 4 and w.lower() not in SMALL) or tuple(ws[-1:])
+
+
+def landmark_faults(leg: dict, a: str, b: str, way: str, first: bool) -> tuple[list[str], list[str]]:
+    """The leg's `past` held to the walk as measured (tools/questform/routes.py): each landmark is met on this leg,
+    they are told in the order met, the first leg says where it leaves, and a leg with things to meet names one.
+    An entry is a landmark id of the walk (`water:`, `sign:`, `fork:`, `place:`, `ground:`, `way:`) or a drafted
+    place id. A travel-stop leg is not walked."""
+    from tools.questform import routes as R
+    if R.water() is None:
+        return [f"{name(a)} -> {name(b)}: the world's water raster is not built here (untestable)"], []
+    w = R.walk(a, b, way)
+    marks = {m["id"]: m for m in w["landmarks"]}
+    order = [m["id"] for m in w["landmarks"]]
+    out, words, at = [], [], -1
+    for x in leg.get("past") or []:
+        key = x if ":" in x else f"place:{x}"
+        if key not in marks:
+            got = ", ".join(f"{m['id']} ({m['says']})" for m in w["landmarks"][:-1]) or "nothing"
+            out.append(f"{name(a)} -> {name(b)}: '{x}' is not met on this way (met, in order: {got})")
+            continue
+        if order.index(key) < at:
+            out.append(f"{name(a)} -> {name(b)}: '{x}' is told out of order")
+        at = max(at, order.index(key))
+        m = marks[key]
+        if m["kind"] == "place":
+            words.append(called(key.split(":", 1)[1]))
+        elif m["kind"] == "leave":
+            words.append(keyword(m["says"].replace("leave by ", "")))
+        elif m["kind"] in WORDS:
+            words.append(WORDS[m["kind"]])
+    told_ = {(x if ":" in x else f"place:{x}") for x in leg.get("past") or []}
+    leave = next((m for m in w["landmarks"] if m["kind"] == "leave"), None)
+    if first and leave and leave["id"] not in told_:
+        out.append(f"{name(a)} -> {name(b)}: the way does not say where it leaves ({leave['id']}: {leave['says']})")
+    between = [m for m in w["landmarks"] if m["kind"] not in ("leave", "arrive")]
+    if between and not told_ & {m["id"] for m in between} and w["length_m"] > 150:
+        out.append(f"{name(a)} -> {name(b)}: {w['length_m']} m with nothing named on the way (met: "
+                   + "; ".join(f"{m['id']}: {m['says']}" for m in between) + ")")
     return out, words
 
 
@@ -309,15 +356,15 @@ def check_sends(s: dict, code: str, journal: str) -> tuple[list[str], list[str]]
             if b is None:
                 faults.append(f"route {i + 1} leg {j + 1}: no `to`")
                 break
-            f, w = leg_faults(leg, a, b, owed)
+            f, w = leg_faults(leg, a, b, owed, j == 0)
             faults += [f"route {i + 1}: {x}" for x in f]
             words += w
             a = b
         if a != end:
             faults.append(f"route {i + 1} ends at {a}, not {end}")
     if m >= FAR_M:
-        if not any(all(leg.get("by", "foot") == "foot" for leg in legs) for legs in routes):
-            faults.append(f"far ({m:.0f} m): no route on foot")
+        if not any(all(leg.get("by", "foot") == "foot" for leg in legs) for legs in routes) and not sd.get("why"):
+            faults.append(f"far ({m:.0f} m): no route on foot, and no `why` for a travel route alone")
         kinds = {leg.get("by", "foot") for legs in routes for leg in legs}
         if not kinds & set(SERVICE) and (net := served_near(a0, end)):
             faults.append(f"far ({m:.0f} m): the travel network serves it ({net}) and no route says so")

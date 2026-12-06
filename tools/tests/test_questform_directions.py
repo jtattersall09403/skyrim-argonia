@@ -11,15 +11,18 @@ def stage(sends, journal):
 
 def test_a_true_road_leg_passes_and_a_wrong_heading_or_distance_fails():
     owed: list = []
-    f, _ = D.leg_faults({"by": "foot", "way": "road", "heading": "south", "distance": "a fair walk"}, JAL, TEEL, owed)
+    f, _ = D.leg_faults({"by": "foot", "way": "road", "heading": "south", "past": ["way:jal-veesa:north", "sign:16"]},
+                        JAL, TEEL, owed)
     assert f == []
-    f, _ = D.leg_faults({"by": "foot", "way": "road", "heading": "north", "distance": "a short walk"}, JAL, TEEL, owed)
+    f, _ = D.leg_faults({"by": "foot", "way": "road", "heading": "north", "distance": "a short walk",
+                         "past": ["way:jal-veesa:north", "sign:16"]}, JAL, TEEL, owed)
     assert any("heading 'north'" in x for x in f) and any("'a short walk' told" in x for x in f)
 
 
 def test_a_road_heading_may_be_the_way_the_road_leaves():
     # Reed-Sill lies north-east of Ashgate in a straight line; the road leaves east ("follow the road east")
-    f, _ = D.leg_faults({"by": "foot", "way": "road", "heading": "east", "distance": "a fair walk"}, ASHGATE, REED, [])
+    f, _ = D.leg_faults({"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m13-m65:road"]},
+                        ASHGATE, REED, [])
     assert f == []
 
 
@@ -42,20 +45,29 @@ def test_a_far_place_needs_a_foot_route_and_the_networks_route():
 
 def test_the_journal_must_say_every_claim():
     s = {"from": JAL, "to": TEEL, "back": True,
-         "routes": [[{"by": "foot", "way": "road", "heading": "south", "distance": "a fair walk"}]]}
-    good = "Teel-Fen Weir is a good walk south of Jal-Veesa along the road."
+         "routes": [[{"by": "foot", "way": "road", "heading": "south", "past": ["way:jal-veesa:north", "sign:16"]}]]}
+    good = "Leave Jal-Veesa by the north road walks and go south along the road to the signpost; Teel-Fen Weir is there."
     assert D.check_sends(stage(s, good), "MN03", good)[0] == []
     f, _ = D.check_sends(stage(s, "Teel-Fen Weir is near."), "MN03", "Teel-Fen Weir is near.")
     assert any("does not say" in x and "south" in x for x in f)
 
 
-def test_a_landmark_must_lie_on_the_way_and_be_built():
-    f, _ = D.leg_faults({"by": "foot", "way": "marsh", "heading": "north-west", "distance": "a long walk",
-                         "past": [TEEL]}, KARSH, JAL, [])
-    assert f == []
-    f, _ = D.leg_faults({"by": "foot", "way": "marsh", "heading": "north-west", "distance": "a long walk",
-                         "past": [HELSTROM]}, KARSH, JAL, [])
-    assert any("off the way" in x for x in f)
+def test_landmarks_are_held_to_the_walk_in_order_and_the_way_out_is_told():
+    leg = {"by": "foot", "way": "marsh", "heading": "south-east"}
+    f, _ = D.leg_faults(leg, TEEL, KARSH, [])
+    assert any("does not say where it leaves" in x for x in f) and any("nothing named" in x for x in f)
+    good = dict(leg, past=["way:outpost-m6-m66:road", "water:wb-1437-712", "water:wb-1571-767"])
+    assert D.leg_faults(good, TEEL, KARSH, [])[0] == []
+    wrong = dict(leg, past=["way:outpost-m6-m66:road", "water:wb-1571-767", "water:wb-1437-712"])
+    assert any("out of order" in x for x in D.leg_faults(wrong, TEEL, KARSH, [])[0])
+    assert any("not met on this way" in x for x in D.leg_faults(dict(leg, past=["nenria"]), TEEL, KARSH, [])[0])
+
+
+def test_a_travel_route_alone_needs_its_why():
+    s = {"from": JAL, "to": HELSTROM, "lines": [], "back": True, "routes": [[{"by": "rootworm"}]]}
+    assert any("no route on foot" in x for x in D.check_sends(stage(s, ""), "MN05", "")[0])
+    s["why"] = "the overland way is too dangerous yet"
+    assert not any("no route on foot" in x for x in D.check_sends(stage(s, ""), "MN05", "")[0])
 
 
 def test_a_road_with_no_sign_naming_its_end_is_a_world_patch_owed(monkeypatch):
