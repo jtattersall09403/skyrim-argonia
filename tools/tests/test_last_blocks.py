@@ -144,3 +144,15 @@ def test_a_person_placed_in_a_hostile_held_place_stands_with_its_people():
     from tools.questform import compile as qc
     assert qc._hostile_held("tribal-camp-m2-m68") and not qc._hostile_held("outpost-m6-m66")
     assert qc._place_faction("tribal-camp-m2-m68", "town").endswith(":ArgoniaNWPlaces.esp")
+
+
+def test_a_new_person_keeps_the_law_of_the_place_it_stands_in():
+    from tools.questform import compile as qc
+    assert qc._place_faction("outpost-m6-m66", "crime").endswith(":ArgoniaNWPlaces.esp")
+    assert qc._place_faction("proving-ground", "crime") is None   # no people of its own: no law of its own
+    f = station("pg31")
+    bad = json.loads(json.dumps(f))
+    keeper = next(r for r in bad["refs"] if r["id"] == "person.pg31.keeper")
+    keeper["crime_faction"] = "000D01:ArgoniaNWPlaces.esp"
+    keeper["placement"] = {"existing": "000014:Skyrim.esm"}
+    assert any(x[0] == "hostile" and "crime_faction" in x[1] for x in rules.check(bad))

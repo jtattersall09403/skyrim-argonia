@@ -1002,6 +1002,10 @@ def hostility_problems(n: dict, got: dict) -> list[str]:
             bad.append(f"{who}: built with an aggro radius (warn, then attack), which the game counts as hostile to the player")
         if got.get("ai_from_template"):
             bad.append(f"{who}: takes their AI data from a template, so their aggression is the template's, not ours")
+    cf = str(got.get("crime_faction") or "")
+    if cf not in ("", "Null") and not cf.split(":")[-1].lower().startswith("argonia"):
+        bad.append(f"{who}: crime faction {cf} is not ours: a crime against them is charged to a Skyrim hold, not the "
+                   f"place's own law")
     src = str(n.get("from") or "").split(":")[0]
     if src and src not in SKYRIM_MASTERS:
         for f in got.get("faction_keys") or []:

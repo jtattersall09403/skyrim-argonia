@@ -180,6 +180,7 @@
           "owner": {"$ref": "#/$defs/id"},
           "parent": {"$ref": "#/$defs/id"},
           "allies": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+          "crime_faction": {"$ref": "#/$defs/id"},
           "parent_opposite": {"type": "boolean"},
           "contents": {
             "type": "array",

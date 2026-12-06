@@ -942,6 +942,11 @@ class Compiler:
                                 "faction is not known")
                 elif (fac := _place_faction(r["place"], "town")) is not None:
                     o["allies"] = [fac]
+            elif (r["kind"] == "person" and r["place"] and not r["form_key"] and not cast and not r["hostile"]
+                  and (crime := _place_faction(r["place"], "crime")) is not None):
+                # a new person at a drafted place keeps that place's law, as its own people do (its crime faction:
+                # a murder there is the place's bounty, served by its jail or the Owing), never its template's hold
+                o["crime_faction"] = crime
             if r["kill_choice"]:
                 self.kill_choice.add(ref)
             if r["lock_level"]:

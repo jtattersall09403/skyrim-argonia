@@ -908,3 +908,10 @@ def test_a_stop_built_under_a_deck_a_step_or_more_below_the_mesh_fails_people():
     assert len(f) == 1 and "t.person" in f[0] and "from 18:00 for 4.0 h" in f[0] and "nearest main mesh point" in f[0]
     c["dump"]["refs"][4]["pos"] = [2500.0, 1500.0, 780.0]   # within a step: stands on it
     assert not [x for x in C.run(c)["people"] if "does not stand" in x]
+
+
+def test_a_person_charged_to_a_skyrim_hold_fails():
+    from tools.places.check import hostility_problems
+    calm = {"aggression": "Unaggressive"}
+    assert hostility_problems({"id": "p"}, calm | {"crime_faction": "000D01:ArgoniaNWPlaces.esp"}) == []
+    assert any("Skyrim hold" in b for b in hostility_problems({"id": "p"}, calm | {"crime_faction": "0267E3:Skyrim.esm"}))

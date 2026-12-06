@@ -1406,14 +1406,25 @@ static class QuestForm
         }
         if (r.Hostile)
             n.AIData = HostileAI(c, t);
+        // a person of ours keeps the law of where it stands, never a Skyrim hold's: the template's factions are written
+        // on the base without any faction that tracks crime outside our plugins (a Windhelm template's
+        // CrimeFactionEastmarch would charge a murder in Black Marsh to Eastmarch), and its crime faction is the
+        // place's own (`crime_faction`, the compiler's, from the place's draft) or none, as Skyrim's bandits have none
+        n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Factions;
+        foreach (var f in TemplateFactions(c, t).Where(f => !ForeignCrime(c, f.faction)))
+            n.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(f.faction), Rank = f.rank });
+        if (So(r.Json, "crime_faction") is { } crime && !r.Hostile)
+        {
+            var ck = Exists<IFactionGetter>(c, crime, "crime faction");
+            n.CrimeFaction.SetTo(ck);
+            if (!n.Factions.Any(x => x.Faction.FormKey == ck)) n.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(ck), Rank = 0 });
+        }
         var allies = A(r.Json, "allies").Select(x => x.GetString()!).ToList();
         if (allies.Count > 0)
         {
             // a person of ours stands with a group (a fighter of a hostile-held place with its people, as a bandit camp's
-            // fighters share one faction with everyone in it): the template's factions written on the base, then the
-            // group's: a load-order faction by its key (a place's), or a faction of the form by its id
-            n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Factions;
-            foreach (var f in TemplateFactions(c, t)) n.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(f.faction), Rank = f.rank });
+            // fighters share one faction with everyone in it): the group's faction beside the template's: a load-order
+            // faction by its key (a place's), or a faction of the form by its id
             foreach (var a in allies)
             {
                 var fk = a.Contains(':') ? Exists<IFactionGetter>(c, a, "ally faction") : Faction(c, a);
@@ -1423,6 +1434,18 @@ static class QuestForm
         }
         c.Mod.Npcs.Add(n);
         return k;
+    }
+
+    // A faction that tracks crime (a hold's or a town's law) and is not of our own plugins: Skyrim's and its mods'
+    public static bool IsForeignCrime(IFactionGetter? f) =>
+        f != null && f.Flags.HasFlag(Mutagen.Bethesda.Skyrim.Faction.FactionFlag.TrackCrime) && !f.FormKey.ModKey.FileName.String.StartsWith("Argonia", StringComparison.OrdinalIgnoreCase);
+    static readonly Dictionary<FormKey, bool> Foreign = [];
+    static bool ForeignCrime(Ctx c, FormKey k)
+    {
+        if (Foreign.TryGetValue(k, out var hit)) return hit;
+        IFactionGetter? f = null;
+        for (var i = c.Mods.Count - 1; i >= 0 && f == null; i--) f = c.Mods[i].Factions.FirstOrDefault(x => x.FormKey == k);
+        return Foreign[k] = IsForeignCrime(f);
     }
 
     /// The factions a template's people carry: its own, or its template's where it takes them from it.

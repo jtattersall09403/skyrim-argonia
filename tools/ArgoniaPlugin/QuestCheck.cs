@@ -579,6 +579,7 @@ static partial class QuestCheck
         Survey.Lap("checks");
         fails.AddRange(FormLoadAndRun(mods, out var forms));
         fails.AddRange(HostileRings(mods[^1]));
+        fails.AddRange(ForeignLaw(mods));
         Survey.Lap("form checks");
         foreach (var f in fails) Console.WriteLine(f);
         var n = m.Checked.Count();
@@ -612,6 +613,28 @@ static partial class QuestCheck
                 && !n.Template.IsNull && !n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData)
                 && (!n.AIData.AggroRadiusBehavior || n.AIData.Attack == 0))
             .Select(n => $"FAIL hostile: {n.EditorID} fights the player with no aggro radius (it would engage or chase anyone it sees)")];
+
+    /// A form-built person keeps our law, never a Skyrim hold's: it takes no factions from its template (a Windhelm
+    /// template's would bring CrimeFactionEastmarch), and neither its crime faction nor any faction it is in is one that
+    /// tracks crime outside our plugins (QuestForm.Person).
+    public static List<string> ForeignLaw(List<ISkyrimModGetter> mods)
+    {
+        var mod = mods[^1];
+        var facs = new Dictionary<FormKey, IFactionGetter>();
+        foreach (var m in mods) foreach (var f in m.Factions) facs[f.FormKey] = f;
+        bool Foreign(FormKey k) => facs.TryGetValue(k, out var f) && QuestForm.IsForeignCrime(f);
+        var bad = new List<string>();
+        foreach (var n in mod.Npcs.Where(n => n.FormKey.ModKey == mod.ModKey && n.EditorID is { } e && e.StartsWith("ARG_R_") && e.EndsWith("_Base")))
+        {
+            if (!n.Template.IsNull && n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Factions))
+                bad.Add($"FAIL law: {n.EditorID} takes its template's factions and crime faction (a Skyrim hold's law)");
+            if (!n.CrimeFaction.IsNull && Foreign(n.CrimeFaction.FormKey))
+                bad.Add($"FAIL law: {n.EditorID}'s crime faction {n.CrimeFaction.FormKey} is a Skyrim hold's: a crime against it is charged there");
+            foreach (var f in n.Factions.Where(f => Foreign(f.Faction.FormKey)))
+                bad.Add($"FAIL law: {n.EditorID} is in {f.Faction.FormKey}, a faction that keeps a Skyrim hold's law");
+        }
+        return bad;
+    }
 
     /// A summon's actor: in our plugin, summonable, a fixed level equal to its source's, no player-level multiplier, no
     /// template, of its source's race.

@@ -229,15 +229,18 @@ static class QuestFormRead
                     }
                     var hostile = !b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData) && b.AIData.Aggression >= Aggression.Aggressive;
                     if (hostile) j["hostile"] = true;
-                    // the place's people a fighter stands with: the base's factions past the template's own
+                    // the place's law a person keeps (its crime faction), and the place's people a fighter stands with:
+                    // the base's factions past the template's own (the template's written on the base, less any
+                    // foreign crime faction) and past its crime faction
                     if (!b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Factions))
                     {
                         var tf = c.Recs.GetValueOrDefault(b.Template.FormKey) is INpcGetter tn
                             ? QuestForm.TemplateFactions(k2 => c.Recs.GetValueOrDefault(k2) as INpcGetter, tn).Select(x => x.faction).ToHashSet() : [];
-                        var al = b.Factions.Select(x => x.Faction.FormKey).Where(f => !tf.Contains(f)).ToList();
+                        if (!b.CrimeFaction.IsNull) j["crime_faction"] = b.CrimeFaction.FormKey.ToString();
+                        var al = b.Factions.Select(x => x.Faction.FormKey).Where(f => !tf.Contains(f) && f != b.CrimeFaction.FormKey).ToList();
                         var allyWords = al.Select(f => Name("faction", f)).ToList();
-                        if (al.Count == 0 || !labels.Contains($"allies={a.Name}|{string.Join(",", allyWords)}")) throw No($"{a.Name}: factions of its own that are no group it stands with");
-                        j["allies"] = new JsonArray([.. allyWords.Select(f => (JsonNode)f)]);
+                        if (al.Count > 0 && !labels.Contains($"allies={a.Name}|{string.Join(",", allyWords)}")) throw No($"{a.Name}: factions of its own that are no group it stands with");
+                        if (al.Count > 0) j["allies"] = new JsonArray([.. allyWords.Select(f => (JsonNode)f)]);
                     }
                 }
                 else

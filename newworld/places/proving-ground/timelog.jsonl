@@ -595,3 +595,7 @@
 {"t": "phase", "at": 1796523677.13, "name": "land", "note": "", "pass": "p1796519087"}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796523708.35, "end": 1796523719.25, "secs": 10.9, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796519087", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "pass", "at": 1796523748.16, "edge": "end", "what": "re-walk pg13 pg08 pg15 pg16 pg20 pg35 pg36 on a2e420200cfd, filmed", "pass": "p1796519087"}
+{"t": "pass", "at": 1796523796.97, "edge": "start", "what": "F016 crime faction cure, F015 plants at post 38, MN01-MN05 proof table and next slot", "id": "p1796523796", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796523797.09, "name": "F016: research", "note": "", "pass": "p1796523796"}
+{"t": "phase", "at": 1796524185.43, "name": "F015: ruling", "note": "", "pass": "p1796523796"}
+{"t": "phase", "at": 1796524190.72, "name": "F016: builder cure, pg-test", "note": "", "pass": "p1796523796"}

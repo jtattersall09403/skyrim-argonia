@@ -541,6 +541,9 @@ def _builder(fm: Form):
         if r.get("hostile") and (r["kind"] != "person" or "existing" in p):
             out.append(("hostile", f"ref {r['id']}: only a new person is hostile (its base of ours is made "
                         "aggressive)"))
+        if r.get("crime_faction") and (r["kind"] != "person" or "existing" in p or r.get("hostile")):
+            out.append(("hostile", f"ref {r['id']}: only a new person who is not hostile keeps a place's law "
+                        "(crime_faction); a placed person keeps its own, a hostile one has none"))
         if r.get("allies") and (r["kind"] != "person" or "existing" in p):
             out.append(("hostile", f"ref {r['id']}: only a new person stands with a group (allies): a person the "
                         "place already holds is in its people's factions"))
