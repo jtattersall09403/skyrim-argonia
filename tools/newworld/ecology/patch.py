@@ -1,0 +1,273 @@
+"""The world's creatures as a fixed base with local patches (the skill world-build, section "The fixed base").
+
+The ecology stage's output as it stood when pinned (out/newworld/plugin/placed/ecology: creatures, critters,
+harvestables) is never placed again unless the owner asks. A change reaches the world only through a row of
+newworld/sources/ecology_patches.jsonl; this stage writes the patched ecology (out/newworld/plugin/ecology), which
+everything after it reads. A row is one of:
+
+- {"op": "swap", "from": SRC, "to": SRC}: every creature of base SRC (plugin:editor id) becomes the other record, in
+  place: position, rotation, identity and form id kept; its band actor copied with the new record's own toughness;
+- {"op": "remove", "base": SRC}: every creature of that base taken out (ids freed, nothing put in its place);
+- {"op": "replace", "cells": [[cx, cy], ...]}: those cells placed again by today's rules (a place change's cells);
+  a thing the rules put where the base had it keeps its form id, a new one takes a free one.
+
+`swap` and `remove` may name "cells" to act there only. Every row names "why" and "by". With no rows the patched
+ecology is the base, byte for byte.
+
+    python3 -m tools.newworld.ecology.patch adopt    # the ecology stage's fresh output becomes the base (owner's ask only)
+    python3 -m tools.newworld.ecology.patch plan     # per row: refs swapped, removed; per replaced cell kept/added/removed
+    python3 -m tools.newworld.ecology.patch apply    # prints the plan, then writes the patched ecology
+    python3 -m tools.newworld.ecology.patch check    # untouched rows the base's to the byte; form ids given once
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import sys
+import tempfile
+from collections import Counter
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+PLUGIN = REPO / "out/newworld/plugin"
+BASE = PLUGIN / "placed/ecology"
+OUT = PLUGIN / "ecology"
+PATCHES = REPO / "newworld/sources/ecology_patches.jsonl"
+SHARDS = ("", "critters", "harvest")     # the folders of cy*.jsonl rows, relative to the ecology folder
+OPS = ("swap", "remove", "replace")
+
+
+def rows(path: Path | None = None) -> list[dict]:
+    p = Path(path or PATCHES)
+    if not p.exists():
+        return []
+    out = []
+    for n, ln in enumerate(p.read_text().splitlines(), 1):
+        if not ln.strip():
+            continue
+        r = json.loads(ln)
+        if r.get("op") not in OPS or not r.get("why") or not r.get("by"):
+            raise SystemExit(f"{p.name} row {n}: a patch names its op ({', '.join(OPS)}), why and by whom")
+        if r["op"] == "swap" and not (r.get("from") and r.get("to")):
+            raise SystemExit(f"{p.name} row {n}: a swap names from and to")
+        if r["op"] == "remove" and not r.get("base"):
+            raise SystemExit(f"{p.name} row {n}: a remove names its base")
+        if r["op"] == "replace" and not r.get("cells"):
+            raise SystemExit(f"{p.name} row {n}: a replace names its cells")
+        out.append(r)
+    return out
+
+
+def _cells(r: dict) -> set | None:
+    return {(int(c[0]), int(c[1])) for c in r["cells"]} if r.get("cells") else None
+
+
+def src_of(actor: str) -> str:
+    """The source record of a band actor's name (`plugin:edid@band[/size...]`, a kit `~` or cast `+` tag kept off)."""
+    return actor.rsplit("@", 1)[0].split("~")[0].split("+")[0]
+
+
+def _shard_files(root: Path) -> list[Path]:
+    return sorted(f for s in SHARDS for f in (root / s if s else root).glob("cy*.jsonl"))
+
+
+def _fresh(base: Path, want: set) -> dict:
+    """Today's rules' rows in the wanted cells: the ecology stage run whole into a scratch copy of the plugin folder
+    (every other folder linked), {relative shard path: [row]} for those cells, and its actors by name."""
+    from tools.newworld.ecology import harvest as H, place as P
+    with tempfile.TemporaryDirectory(dir=PLUGIN.parent) as tmp:
+        root = Path(tmp)
+        for d in PLUGIN.iterdir():
+            if d.name not in ("ecology", "placed"):
+                os.symlink(d, root / d.name)
+        (root / "placed").mkdir()
+        for d in (PLUGIN / "placed").iterdir():
+            if d.name != "ecology":
+                os.symlink(d, root / "placed" / d.name)
+        P.build(root)
+        H.build(root)
+        got: dict = {}
+        for f in _shard_files(root / "ecology"):
+            rel = str(f.relative_to(root / "ecology"))
+            got[rel] = [json.loads(ln) for ln in f.read_text().splitlines()
+                        if ln and tuple(json.loads(ln)["cell"]) in want]
+        acts = {a["name"]: a for a in json.loads((root / "ecology/actors.json").read_text())["actors"]}
+    return {"rows": got, "actors": acts}
+
+
+def _bonus(src: str, a: dict) -> int:
+    from tools.newworld.ecology import toughness
+    return toughness.bonus(src, a["size"], a["band"], toughness.load())
+
+
+def patch(base: Path, pats: list[dict], log=print) -> dict:
+    """The patched shards ({relative path: [line]}), actors and per-row tallies; nothing written."""
+    from tools.newworld.ecology.place import edid_suffix
+    shards = {str(f.relative_to(base)): f.read_text().splitlines() for f in _shard_files(base)}
+    actors = {a["name"]: a for a in json.loads((base / "actors.json").read_text())["actors"]}
+    taken = {json.loads(ln)["fid"] for lines in shards.values() for ln in lines if ln}
+    tally = []
+    for r in pats:
+        where, n = _cells(r), Counter()
+        if r["op"] == "replace":
+            fresh = _fresh(base, where)
+            for rel, lines in shards.items():
+                old = [json.loads(ln) for ln in lines if ln and tuple(json.loads(ln)["cell"]) in where]
+                keep = [ln for ln in lines if ln and tuple(json.loads(ln)["cell"]) not in where]
+                fid_of = {o["id"]: o["fid"] for o in old}
+                for o in old:
+                    taken.discard(o["fid"])
+                new = fresh["rows"].get(rel, [])
+                for o in new:
+                    if o["id"] in fid_of and fid_of[o["id"]] not in taken:
+                        o["fid"] = fid_of[o["id"]]
+                    else:
+                        i = int(o["fid"], 16)
+                        while f"{i:06X}" in taken:
+                            i += 1
+                        o["fid"] = f"{i:06X}"
+                    taken.add(o["fid"])
+                    if "actor" in o and o["actor"] not in actors:
+                        actors[o["actor"]] = fresh["actors"][o["actor"]]
+                    keep.append(json.dumps(o, sort_keys=True))
+                ids_old, ids_new = set(fid_of), {o["id"] for o in new}
+                n["kept"] += len(ids_old & ids_new)
+                n["added"] += len(ids_new - ids_old)
+                n["removed"] += len(ids_old - ids_new)
+                shards[rel] = keep
+            log(f"ecology patch: replace {len(where)} cells: {n['kept']} kept, {n['added']} added, {n['removed']} removed")
+        else:
+            src = r["from"] if r["op"] == "swap" else r["base"]
+            for rel, lines in shards.items():
+                out = []
+                for ln in lines:
+                    if not ln:
+                        continue
+                    o = json.loads(ln)
+                    if "actor" not in o or src_of(o["actor"]) != src or (where and tuple(o["cell"]) not in where):
+                        out.append(ln)
+                        continue
+                    if r["op"] == "remove":
+                        taken.discard(o["fid"])
+                        n["removed"] += 1
+                        continue
+                    old = actors[o["actor"]]
+                    name = r["to"] + o["actor"][len(src):]
+                    if name not in actors:
+                        actors[name] = dict(old, name=name, src=r["to"], edid_suffix=edid_suffix(name, old["band"]),
+                                            damage_bonus=_bonus(r["to"], old))
+                    o["actor"] = name
+                    n["swapped"] += 1
+                    out.append(json.dumps(o, sort_keys=True))
+                shards[rel] = out
+            log(f"ecology patch: {r['op']} {src}{' -> ' + r['to'] if r['op'] == 'swap' else ''}: "
+                f"{n['swapped'] or n['removed']} creatures{' in ' + str(len(where)) + ' cells' if where else ''}")
+        tally.append(dict(n))
+    used = {json.loads(ln)["actor"] for lines in shards.values() for ln in lines if ln and '"actor"' in ln}
+    actors = {k: v for k, v in actors.items() if k in used}
+    return {"shards": shards, "actors": actors, "tally": tally}
+
+
+def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print) -> dict:
+    base, out = Path(base or BASE), Path(out or OUT)
+    pats = rows(patches)
+    if out.exists():
+        shutil.rmtree(out)
+    shutil.copytree(base, out)
+    if not pats:
+        log("ecology patch: no rows; the patched ecology is the base, byte for byte")
+        return {"rows": 0}
+    got = patch(base, pats, log)
+    for rel, lines in got["shards"].items():
+        (out / rel).write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    doc = json.loads((base / "actors.json").read_text())
+    order = [a["name"] for a in doc["actors"] if a["name"] in got["actors"]]
+    order += sorted(k for k in got["actors"] if k not in set(order))
+    doc["actors"] = [got["actors"][k] for k in order]
+    (out / "actors.json").write_text(json.dumps(doc, indent=1))
+    h = hashlib.sha256()
+    for f in sorted((out).glob("cy*.jsonl")):
+        h.update(f.read_bytes())
+    man = json.loads((base / "manifest.json").read_text())
+    man.update(shard_sha256=h.hexdigest(), refs=sum(len(got["shards"][str(f.relative_to(out))]) for f in out.glob("cy*.jsonl")),
+               patches_sha256=hashlib.sha256(Path(patches or PATCHES).read_bytes()).hexdigest()[:16], patched=got["tally"])
+    (out / "manifest.json").write_text(json.dumps(man, indent=1))
+    return {"rows": len(pats)}
+
+
+def check(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print) -> int:
+    """Every row a patch does not touch is the base's to the byte; every form id given once; every actor a row names
+    is in actors.json."""
+    base, out = Path(base or BASE), Path(out or OUT)
+    pats = rows(patches)
+    faults = []
+    replaced = set().union(*[_cells(r) for r in pats if r["op"] == "replace"] or [set()])
+    srcs = {(r.get("from") or r.get("base")): _cells(r) for r in pats if r["op"] != "replace"}
+
+    def touched(o: dict) -> bool:
+        if tuple(o["cell"]) in replaced:
+            return True
+        s = src_of(o["actor"]) if "actor" in o else None
+        return s in srcs and (srcs[s] is None or tuple(o["cell"]) in srcs[s])
+
+    fids, names = set(), {a["name"] for a in json.loads((out / "actors.json").read_text())["actors"]}
+    for f in _shard_files(base):
+        g = out / f.relative_to(base)
+        a = [ln for ln in f.read_text().splitlines() if ln and not touched(json.loads(ln))]
+        b = [ln for ln in (g.read_text().splitlines() if g.exists() else []) if ln]
+        b_keep = [ln for ln in b if ln in set(a)]
+        if a != b_keep:
+            faults.append(f"{f.relative_to(base)}: rows no patch touches differ from the base's")
+        for ln in b:
+            o = json.loads(ln)
+            if o["fid"] in fids:
+                faults.append(f"form id {o['fid']} given twice")
+            fids.add(o["fid"])
+            if "actor" in o and o["actor"] not in names:
+                faults.append(f"{o['id']}: actor {o['actor']} not in actors.json")
+    if not pats:
+        for f in sorted(p for p in base.rglob("*") if p.is_file()):
+            g = out / f.relative_to(base)
+            if not g.exists() or g.read_bytes() != f.read_bytes():
+                faults.append(f"{f.relative_to(base)}: not the base's with no patch rows")
+    for x in faults[:20]:
+        log(f"FAIL {x}")
+    log(f"ecology patch check: {len(pats)} rows, {len(fids)} things: {'FAIL' if faults else 'PASS'}")
+    return 1 if faults else 0
+
+
+def adopt(log=print) -> None:
+    """The ecology stage's fresh output (out/newworld/plugin/ecology) becomes the base: run only when the owner asks
+    for the creatures to be placed again."""
+    if BASE.exists():
+        shutil.rmtree(BASE)
+    BASE.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(OUT, BASE)
+    log(f"ecology base adopted: {BASE}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="tools.newworld.ecology.patch")
+    ap.add_argument("step", choices=("adopt", "plan", "apply", "check"))
+    a = ap.parse_args(argv)
+    if a.step == "adopt":
+        adopt()
+        return 0
+    if a.step == "plan":
+        pats = rows()
+        if pats:
+            patch(BASE, pats)
+        else:
+            print("ecology patch: no rows")
+        return 0
+    if a.step == "apply":
+        apply()
+        return 0
+    return check()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

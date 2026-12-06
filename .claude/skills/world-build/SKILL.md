@@ -1,6 +1,6 @@
 ---
 name: world-build
-description: Change the new world and rebuild it with one command that runs only the stages a change made stale, each check straight after its stage. The province's ground (relief, water, land, landcover, paint) and the world's plants are a fixed base that is never regenerated; every change of either is a local patch over it. Holds the rules that keep a change from breaking what stands on the ground, what goes stale on the other machines, and how lanes work beside a build. Use for any change to the new world's generated content or world file, for any change of ground, and whenever the world is rebuilt.
+description: Change the new world and rebuild it with one command that runs only the stages a change made stale, each check straight after its stage. The province's ground (relief, water, land, landcover, paint) the world's plants and the world's creatures are a fixed base that is never regenerated; every change of any of them is a local patch over it. Holds the rules that keep a change from breaking what stands on the ground, what goes stale on the other machines, and how lanes work beside a build. Use for any change to the new world's generated content or world file, for any change of ground, and whenever the world is rebuilt.
 ---
 
 # Change and rebuild the new world
@@ -9,8 +9,9 @@ The new world is built by stages under `out/newworld/` into one world file, `Arg
 knows the stages, their order and what each reads: `tools/newworld/rebuild.sh`. A stage runs only when something it
 reads has changed. Nothing that is current is built again, here or on the other machines.
 
-The province's ground and the world's plants are a **fixed base**: the stages that make them (`scope`, `regions`,
-`terrain`, `water`, `land`, `landcover`, `cells`, `paint`, and `place` for the trees, plants, rocks and road dressing)
+The province's ground, the world's plants and its creatures are a **fixed base**: the stages that make them (`scope`,
+`regions`, `terrain`, `water`, `land`, `landcover`, `cells`, `paint`, `place` for the trees, plants, rocks and road
+dressing, and `ecology` for the creatures, critters and harvestables)
 are never run. Their outputs are held to the identity recorded in `newworld/sources/ground_base.json`, and the
 rebuild refuses to run while any of them differs. Every change after the base is a **local patch** laid over it in a
 bounded area:
@@ -37,6 +38,21 @@ bounded area:
   (`place.stream`), so a rule that changes one kind in one cell moves nothing else. With no rows the patched
   placement is the base byte for byte, and so is every output after it: a change to the placer's code alone
   moves no plant.
+
+- the world's creatures change only by a row of `newworld/sources/ecology_patches.jsonl`, laid by the
+  `ecology-patch` stage (`tools/newworld/ecology/patch.py`) from the base (`out/newworld/plugin/placed/ecology`) into
+  `out/newworld/plugin/ecology`, which everything after it reads. A row is one of: `{"op": "swap", "from": SRC, "to":
+  SRC}`, every creature of one record made another in place (position, rotation, identity and form id kept, the band
+  actor copied with the new record's own toughness); `{"op": "remove", "base": SRC}`, every creature of one record
+  taken out with nothing in its place; `{"op": "replace", "cells": [[cx, cy], ...]}`, those cells placed again by
+  today's rules (the cells a place change touched), a thing that lands where the base had it keeping its form id.
+  A swap or remove may name `cells` to act there only; every row names `why` and `by`. Before it writes, the stage
+  prints each row's count (swapped, removed; kept, added, removed per replaced cell); `python -m
+  tools.newworld.ecology.patch plan` prints the same without writing. With no rows the patched ecology is the base
+  byte for byte. Its checks are the creatures' own: the patch check (every row no patch touches the base's to the
+  byte, form ids given once), the placement and harvest checks, the roster and the animation audit (a mod's
+  creature on a vanilla race whose gait and voice are jarring for the animal fails unless reviewed onto its allow
+  list).
 
 A patch is re-run alone, and its staleness never reaches the base. The base is made again only when the owner asks
 for it in so many words (section 11).

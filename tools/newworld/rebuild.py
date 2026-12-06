@@ -118,7 +118,7 @@ class Stage:
     lock: str | None = None
     alone: bool = False
     adds: tuple = ()        # those of its reads its own commands may add to: read again after them, so the run that added is current
-    base: bool = False      # the province's ground and the world's plants: a fixed base, pinned by identity (BASE_PIN), never regenerated
+    base: bool = False      # the province's ground, the world's plants and creatures: a fixed base, pinned by identity (BASE_PIN), never regenerated
     patch: bool = False     # laid over its output as it stands: `run --patch` runs it, its waits and what reads it, alone
     check_code: tuple = ()  # the Python modules its checks run: each read by everything of ours it executes (`code:`)
     owns: bool | tuple = False   # its outputs are its alone (True: all of them; or the named ones): their digests are kept
@@ -142,7 +142,9 @@ PATCH_LAND = "out:newworld/plugin/patch/land/manifest.json"  # the patched rows'
 # the world's own in GROUND_PATCHES).
 BASE_PIN = "newworld/sources/ground_base.json"
 OVERRIDE = "--regenerate-the-provinces-ground-because-the-owner-asked"
-BASE_DIRS = ("out:newworld/plugin/land", "out:newworld/plugin/tex", "out:newworld/landcover", "out:newworld/plugin/placed/flora")
+BASE_DIRS = ("out:newworld/plugin/land", "out:newworld/plugin/tex", "out:newworld/landcover", "out:newworld/plugin/placed/flora",
+             "out:newworld/plugin/placed/ecology")
+ECOLOGY_PATCHES = "newworld/sources/ecology_patches.jsonl"   # the world's creatures' local patches
 FLORA_PATCHES = "newworld/sources/flora_patches.jsonl"     # the world's plants' local patches: the cells each re-places
 CELLS = "out:newworld/plugin/cells.json"
 # The compiled tools are read by their sources: the same sources compile to different bytes from one build to the next.
@@ -486,22 +488,37 @@ STAGES: tuple[Stage, ...] = (
           agree=(("out:newworld/plugin/map/teleports.json#build_id", "out:newworld/plugin/land/manifest.json#build_id", "eq"),
                  ("out:newworld/plugin/map/lodplan.json#bases_key", "out:newworld/plugin/refs/flora/bases.json#key", "eq")),
           gb=1.5, minutes=1.0),
-    Stage("ecology", "the creatures and roaming hostile people between places, by region, band and hyperlocal ground; checked",
+    Stage("ecology", "the creatures, critters and harvestables between places, by region, band and hyperlocal ground: the world's creatures' fixed base",
           cmds=((PY, "-m", "tools.newworld.ecology.place", "run", "--out", PLUGIN),
-                (PY, "-m", "tools.newworld.ecology.harvest", "run", "--out", PLUGIN)),
-          checks=((PY, "-m", "tools.newworld.ecology.place", "check", "--out", PLUGIN),
+                (PY, "-m", "tools.newworld.ecology.harvest", "run", "--out", PLUGIN),
+                (PY, "-m", "tools.newworld.ecology.patch", "adopt")),
+          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
+                 "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/magic/magic.json#hostile_spells", "src:newworld/sources/terrain_held.json",
+                 "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/critter_audit.py", "src:tools/newworld/ecology/country.py", "src:newworld/sources/ecology/skyrim_country.json", "src:newworld/sources/ecology/marsh_critters.json", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
+                 "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR, "src:tools/newworld/ecology/patch.py"),
+          writes=("out:newworld/plugin/placed/ecology/manifest.json", "out:newworld/plugin/placed/ecology/actors.json",
+                  "out:newworld/plugin/placed/ecology/harvest/manifest.json", "out:newworld/plugin/placed/ecology/harvest/records.json"),
+          agree=(("out:newworld/plugin/placed/ecology/manifest.json#build_id", "out:newworld/plugin/land/manifest.json#build_id", "eq"),),
+          after=("navmesh",), base=True, gb=1.0, minutes=0.5),
+    Stage("ecology-patch", "the world's creatures' local patches over their fixed base: each row of ecology_patches.jsonl "
+                           "swaps a record, removes one or re-places named cells; every other row the base's to the byte "
+                           "(tools/newworld/ecology/patch.py); checked",
+          cmds=((PY, "-m", "tools.newworld.ecology.patch", "apply"),),
+          checks=((PY, "-m", "tools.newworld.ecology.patch", "check"),
+                  (PY, "-m", "tools.newworld.ecology.place", "check", "--out", PLUGIN),
                   (PY, "-m", "tools.newworld.ecology.harvest", "check", "--out", PLUGIN),
                   (PY, "-m", "tools.newworld.ecology.roster_check"),
                   (PY, "-m", "tools.newworld.ecology.anim_audit", "--actors", PLUGIN + "/ecology/actors.json", "--esm", "")),
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
                  "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/magic/magic.json#hostile_spells", "src:newworld/sources/terrain_held.json",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/critter_audit.py", "src:tools/newworld/ecology/country.py", "src:newworld/sources/ecology/skyrim_country.json", "src:newworld/sources/ecology/marsh_critters.json", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
-                 "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR),
+                 "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR,
+                 "out:newworld/plugin/placed/ecology/manifest.json", "out:newworld/plugin/placed/ecology/actors.json",
+                 f"src:{ECOLOGY_PATCHES}", "src:tools/newworld/ecology/patch.py"),
           writes=("out:newworld/plugin/ecology/manifest.json", "out:newworld/plugin/ecology/actors.json",
                   "out:newworld/plugin/ecology/check.json", "out:newworld/plugin/ecology/harvest/manifest.json",
                   "out:newworld/plugin/ecology/harvest/records.json", "out:newworld/plugin/ecology/harvest/check.json"),
-          agree=(("out:newworld/plugin/ecology/manifest.json#build_id", "out:newworld/plugin/land/manifest.json#build_id", "eq"),),
-          after=("navmesh",), gb=1.0, minutes=0.5),
+          patch=True, gb=1.0, minutes=0.5),
     Stage("dressing", "the small signature things of each region (two kinds no neighbour has), by Skyrim's rate per sort; checked",
           cmds=((PY, "-m", "tools.newworld.dressing.place", "run"),),
           checks=((PY, "-m", "tools.newworld.dressing.place", "check"),),
