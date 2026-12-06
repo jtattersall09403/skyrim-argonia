@@ -160,6 +160,15 @@ def add_item(issue, comment_id, text, state="open", commit="", confirm="", one_o
                  "state": state, "commit": commit, "confirm": confirm} | ({"one_off": True} if one_off else {}))
     save(rows)
     print(f"#{issue} item {k} [{state}]: {text}")
+    if not one_off and not os.environ.get("OWNER_ITEMS"):     # an issue item and its pile item are one act: the ask enters the pile (all three steps; trim
+        try:            # with `work_status.py add` by hand where it has nothing to deploy or see)
+            sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+            import work_status
+            work_status.add_ask(f"i{issue}-{k}", " ".join(text.split())[:140], ["landed", "deployed", "seen"],
+                                f"issue #{issue} item {k}", ROOT)
+            print(f"pile: ask:i{issue}-{k} added (commit docs/asks.jsonl with the ledger)")
+        except SystemExit as e:
+            print(f"pile: ask not added ({e})")
 
 
 def multi_point(body):

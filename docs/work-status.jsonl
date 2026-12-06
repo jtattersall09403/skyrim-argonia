@@ -47,3 +47,21 @@
 {"item": "talk:outpost-m13-m65:seen", "state": "open", "evidence": "lines read on screen 2026-12-06 (4509-4522) but opened by console activate; delivery needs a walk-up and E (D-walk-delivered-by-eye)", "at": "2026-12-06T08:07:33Z"}
 {"item": "quest:MN02:walked", "state": "done", "evidence": "by hand, by play: stage 10 (the moss, Weeltul) in film mn02-1; 20 to 90 and MN03 started in film mn02-6 on build 09e3da453 (the opening and the moss pick by console stand-in there); endings 95/96 not walked", "at": "2026-12-06T10:24:21Z"}
 {"item": "quest:MN03:walked", "state": "done", "evidence": "Walked by hand in film mn03-1: stages 10 to 60 by play; ending 90 (truth) and, from save mn03s60, ending 91 (comfort) by Heem-Jasa's dialogue; each completed MN03 and started MN04 at 10. Stand-ins: setstage ARG_MN02 90, teleports, kill on the three, the note activated from the console. Not walked: failed ending 92 and the other failed endings; the Wall of Trees spell unchecked (its form id did not resolve).", "at": "2026-12-06T10:43:11Z"}
+{"item": "ask:homes-by-day:landed", "state": "done", "evidence": "75174677c", "at": "2026-12-06T08:41:36Z"}
+{"item": "ask:homes-by-day:deployed", "state": "done", "evidence": "build 09e3da453", "at": "2026-12-06T09:20:56Z"}
+{"item": "ask:homes-by-day:seen", "state": "done", "evidence": "film mn02-6, build 09e3da453", "at": "2026-12-06T10:24:21Z"}
+{"item": "ask:jarring-creatures:landed", "state": "done", "evidence": "41bcc8a31", "at": "2026-12-06T09:34:22Z"}
+{"item": "ask:mn01-creatures:landed", "state": "done", "evidence": "b3b4be284", "at": "2026-12-06T09:58:50Z"}
+{"item": "ask:core-exchange-first:landed", "state": "done", "evidence": "f8eddbbdf", "at": "2026-12-06T10:01:59Z"}
+{"item": "ask:first-speaker-leads:landed", "state": "done", "evidence": "f8eddbbdf", "at": "2026-12-06T10:01:59Z"}
+{"item": "ask:opening-spells:landed", "state": "done", "evidence": "f6872825b", "at": "2026-12-06T10:00:09Z"}
+{"item": "ask:ashgate-dralin:landed", "state": "done", "evidence": "5853ceb8a", "at": "2026-12-06T09:50:40Z"}
+{"item": "ask:helstrom-market-cave:landed", "state": "done", "evidence": "1ae458a7c", "at": "2026-12-06T09:59:57Z"}
+{"item": "ask:helstrom-signs-still:landed", "state": "done", "evidence": "3f7eb991c", "at": "2026-12-03T20:50:25Z"}
+{"item": "ask:helstrom-signs-still:deployed", "state": "done", "evidence": "build 09e3da453 holds 3f7eb991c", "at": "2026-12-06T09:20:56Z"}
+{"item": "ask:place-talk-shows:landed", "state": "done", "evidence": "16a2156c7", "at": "2026-12-06T06:37:36Z"}
+{"item": "ask:place-talk-shows:deployed", "state": "done", "evidence": "build 09e3da453 holds 16a2156c7", "at": "2026-12-06T09:20:56Z"}
+{"item": "ask:place-talk-shows:seen", "state": "done", "evidence": "talk seen in game 2026-12-06", "at": "2026-12-06T10:59:57Z"}
+{"item": "ask:helstrom-hearings:landed", "state": "done", "evidence": "908f66e91", "at": "2026-12-06T09:05:32Z"}
+{"item": "ask:helstrom-hearings:deployed", "state": "done", "evidence": "build 09e3da453 holds 908f66e91", "at": "2026-12-06T09:20:56Z"}
+{"item": "ask:captive-and-regard:landed", "state": "done", "evidence": "f56745986", "at": "2026-12-06T10:51:57Z"}

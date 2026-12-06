@@ -18,6 +18,10 @@
    "label": "Tools and process"
   },
   {
+   "id": "ask",
+   "label": "The owner's asks"
+  },
+  {
    "id": "chain",
    "label": "End-of-work chain"
   }

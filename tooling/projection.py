@@ -326,8 +326,33 @@ def load_pile(repo: Path = ROOT) -> dict:
                               "like": s.get("like"), "scale": s.get("scale"),
                               "count": g.get("counts", {}).get(x),
                               "done_by": {k: sub(v) for k, v in (s.get("done") or {}).items()}})
+    items += ask_items(repo)
     d["items"] = items
     return d
+
+
+ASKS = "docs/asks.jsonl"
+ASK_STEPS = {"landed": ("landed on main", None),
+             "deployed": ("in the game (deployed to the play machine)", "deploy"),
+             "seen": ("seen in the game by an agent's hand walk", "hand_walk")}
+
+
+def ask_items(repo: Path) -> list[dict]:
+    """The owner's asks (docs/asks.jsonl, one row per ask, added by tooling/work_status.py add) as pile items, one per
+    step. A step's time is the median of the measured kind it is like: a deploy, an agent's hand walk. Landing has no
+    measured kind, so it carries no time until one is measured. Each item enters the pile at its ask's time."""
+    f = repo / ASKS
+    out = []
+    for line in (f.read_text().splitlines() if f.exists() else []):
+        if not line.strip():
+            continue
+        a = json.loads(line)
+        for st in a["steps"]:
+            what, like = ASK_STEPS[st]
+            out.append({"id": f"ask:{a['slug']}:{st}", "what": f"ask: {a['title']} ({what})", "category": "ask",
+                        "like": like, "scale": None, "count": None, "done_by": {},
+                        "added": ts(a["at"]) if a.get("at") else None})
+    return out
 
 
 def first_commit(repo: Path, rel: str) -> float | None:
@@ -384,7 +409,7 @@ def pile_items(repo: Path, pile: dict, now: float) -> list[dict]:
     """The pile's items with the time they entered the pile (the pile file's first commit) and their done time."""
     added = first_commit(repo, "tooling/work_pile.json") or now
     done = pile_done(repo, pile)
-    return [{**it, "added": added, "done": done.get(it["id"])} for it in pile["items"]]
+    return [{**it, "added": it.get("added") or added, "done": done.get(it["id"])} for it in pile["items"]]
 
 
 AGENT_LOGS = Path(os.environ.get("ARGONIA_AGENT_LOGS",
