@@ -11,7 +11,9 @@
 #   2. It takes the newest ready version, and says which changes on main are not in it yet. If the walk at the head
 #      of the walk queue needs a change that is not in it, it says so and copies nothing.
 #   3. The mods and the game profile, when mods/dependencies.json changed since the play machine's last update.
-#   4. The world map, when the world file changed since the map was last made (the map alone, never the far landscape).
+#   4. The world file and its map, when the world file changed since the map was last made: the map made again on it (the
+#      map alone, never the far landscape), then the world file sent (lod.sh send: each file only when the machine's
+#      copy differs); the places' lay reads the world file back from the game's Data folder.
 #   5. The places, quests, scenes, scripts and faces of the ready version (only files that differ), then the game is
 #      started and checked to reach its main menu.
 #   6. The far landscape (LOD) is never built or copied here: it is made once at the very end.
@@ -86,11 +88,13 @@ else say "Mods: unchanged since the play machine's last update."; fi
 # 4. the world map
 if [ -z "$(world_key)" ]; then say "World map: no world file on this machine; skipped."
 elif map_moved; then
-  if [ $dry = 1 ]; then say "World map: the world file changed since the map was made; it would be made again."
+  if [ $dry = 1 ]; then say "World map: the world file changed since the map was made; it would be made again and the world file sent."
   else
     echo "== The world map"
     bash "$gpu/lod.sh" map-only || { say "The world map failed (above); the places were not copied."; finish 1; }
-    world_key > "$state/play-machine-map.key"; say "World map: made again for the new world file."
+    "$gpu/run.sh" up >/dev/null && bash "$gpu/lod.sh" send \
+      || { say "The world file could not be sent (above); the places were not copied."; finish 1; }
+    world_key > "$state/play-machine-map.key"; say "World map: made again for the new world file, and the world file sent."
   fi
 else say "World map: current."; fi
 
