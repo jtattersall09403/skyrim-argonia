@@ -152,3 +152,19 @@ def test_an_interrupt_between_extract_and_clearance_leaves_the_place_behind(tmp_
     assert R.bring_level(["b"])[0] == 1 and R.ground_behind("b")
     monkeypatch.setattr(draft, "main", lambda argv: 0)
     assert R.bring_level(["b"]) == (0, ["b"]) and not R.ground_behind("b")
+
+
+def test_a_stored_red_is_judged_again_when_the_check_code_changes():
+    """Reed-Sill's stored draft red came from a partial recheck path cured in check.py; no per-check key moved, so
+    the red stood as current until removed by hand."""
+    from tools.places import check as C, handover
+    rep = {"results": {"draft": {"ok": False, "n": 17}, "streets": {"ok": True, "n": 0}}}
+    assert handover.red_under_old_code(rep, {"check_code": "old"})
+    assert not handover.red_under_old_code(rep, {"check_code": C.check_code_key()})
+    assert not handover.red_under_old_code({"results": {"streets": {"ok": True}}}, {"check_code": "old"})
+
+
+def test_the_agents_command_takes_the_shared_tests_refresh():
+    from pathlib import Path
+    s = (Path(__file__).resolve().parents[2] / "tooling/check_my_place.sh").read_text()
+    assert "tools.places refresh" in s and "tools.places build" not in s

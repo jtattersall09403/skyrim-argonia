@@ -14,7 +14,7 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 
 A change to any of these is finished only when you have made that place's game files in your own tree and run its
 checks on them, as part of the work, like a walk: `tooling/check_my_place.sh <place>` (run it under
-tooling/job_guard.sh). It makes the place, runs all its checks and prints the same table the game files are judged
+tooling/job_guard.sh). It runs the very refresh the shared test runs for your change (it makes and checks again what your change made out of date) and prints the same table the game files are judged
 on after the change reaches main, one row a place, ok or its red checks. Your tree shares main's heavy caches by
 itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5 minutes to check.
 

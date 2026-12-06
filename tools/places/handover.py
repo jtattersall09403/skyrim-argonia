@@ -65,6 +65,15 @@ def keep_by_content(shard: Path, report: dict) -> None:
         pass   # a read-only out/: the check itself still stands
 
 
+
+def red_under_old_code(report: dict, stamp: dict) -> bool:
+    """A stored red is judged again whenever any of check.py changed: a red may come from a path of the checks no
+    single check's own key covers (a partial recheck judging accepted rows of checks it had not run), and a red is
+    rare enough that judging it again costs little. A green check keeps its per-check keys."""
+    from tools.places import check as C
+    red = any(not (v or {}).get("ok", True) for v in (report.get("results") or {}).values())
+    return red and stamp.get("check_code") != C.check_code_key()
+
 def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, str]:
     """(the built check that stands for the place as this tree has it, current, a line saying so): by content, every
     file the build and the checks read unchanged, and the code and records the plan stands on (check.stamp_stale);
@@ -87,6 +96,8 @@ def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, s
                             f"by the place files' last commit until its next check stamps it by content")
     pdir = root / "newworld/places" / pid
     why = C.stamp_stale(stamp, pdir, shard)
+    if not why and red_under_old_code(report, stamp):
+        why = ["a check is red and the check code changed since: judged again"]
     if not why:
         if own:   # never write into another tree's out/
             keep_by_content(shard, report)

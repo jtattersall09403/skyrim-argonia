@@ -10,7 +10,8 @@
 set -uo pipefail
 [ $# -ge 1 ] || { sed -n 2,9p "$0"; exit 2; }
 py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
-"$py" -m tools.places build "$@" || { echo "check_my_place: the place could not be made (above)"; exit 1; }
-"$py" -m tools.places check "$@" >/dev/null || true
+# the same refresh the shared test runs for this change (only what the change made stale is made and checked again),
+# so the two can never disagree
+"$py" -m tools.places refresh "$@" || true
 echo "What your change was checked on:"
 "$py" -m tools.places.verdicts --commit "$(git rev-parse HEAD)" --places "$@"
