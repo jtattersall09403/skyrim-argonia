@@ -289,3 +289,11 @@ def test_a_hostile_place_s_rooms_are_no_one_s_as_a_bandit_lair_s(monkeypatch):
     plan.lock_doors({"place": {"place_id": "p"}, "people": PEOPLE}, S, {"factions": []}, st, _ids, out, npc_of, used)
     house = S["interiors"][0]
     assert not house.get("owner") and "lock_list" not in house and "lock" not in refs[0] and not out["keys"]
+
+
+def test_a_worker_in_someone_elses_private_room_is_named():
+    people = [{"id": "p.a", "name": "A", "role": "resident", "home": "HouseA", "work": {"space": "exterior"}},
+              {"id": "p.w", "name": "W", "role": "resident", "home": "HouseW", "work": {"space": "HouseA"}}]
+    rooms = doors.kinds(people, {"h.a": {"home_space": "HouseA"}, "h.w": {"home_space": "HouseW"}},
+                        {"p.a": {"household_id": "h.a"}, "p.w": {"household_id": "h.w"}})
+    assert doors.strangers(people, rooms) == [("W", "HouseA")]

@@ -54,6 +54,18 @@ def kinds(people: list[dict], households: dict[str, dict], persons: dict[str, di
     return out
 
 
+def strangers(people: list[dict], rooms: dict[str, dict]) -> list[tuple[str, str]]:
+    """Each person who works in a private room (a home or a shop) whose lock list leaves them out: the room opens only
+    for its list, so a player sent to them there is a trespasser. [(person name or id, space)]."""
+    out = []
+    for r in people:
+        space = (r.get("work") or {}).get("space")
+        room = rooms.get(space or "")
+        if room and room.get("kind") != "public" and r.get("id") not in room.get("holders", []):
+            out.append((r.get("name") or r["id"], space))
+    return out
+
+
 def level(room: dict) -> str | None:
     """The lock on a room's way in: none for a public room, Adept for a shop, a home's by its richest member
     (Novice for the poorest, as Alvor's): every lived-in home is locked, its lock list opening it while

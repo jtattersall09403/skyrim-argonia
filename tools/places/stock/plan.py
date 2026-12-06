@@ -33,7 +33,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from tools.places.stock import split
+from tools.places.stock import doors, split
 from tools.places.stock.records import GOLD, ITEM_SIGS, Records
 
 REPO = Path(__file__).resolve().parents[3]
@@ -400,6 +400,8 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
 
     # rooms: owner, public flag, the way-in door's lock and its key with every member (stock/doors.py)
     lock_doors(P, S, people, st, ids, out, npc_of, households_used)
+    for who, space in doors.strangers(P.get("people") or [], _rooms(P, st)):
+        problem(f"stock: {who} works in {space}, a private room not on its lock list: a player sent to them there trespasses")
 
     # household factions: one of ours per owning household, every member at rank 0
     for hid in sorted(households_used):
@@ -415,12 +417,17 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
     return out
 
 
+def _rooms(P: dict, st) -> dict:
+    persons = {k: {"household_id": getattr(p, "household_id", None), "wealth": getattr(p, "person_wealth_band_id", None)} for k, p in st.persons.items()}
+    households = {k: {"home_space": getattr(h, "home_space", None)} for k, h in (getattr(st, "households", None) or {}).items()}
+    return doors.kinds(P.get("people") or [], households, persons)
+
+
 def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict, households_used: set) -> None:
     """Each lived-in or worked room as Skyrim keeps its towns' (stock/doors.py): owned by its household (a shop with no
     household by its trader's vendor faction), public only for an inn or barracks, and its way-in door locked by the
     household's wealth (Adept for a shop) with a key of ours in every holder's inventory. What a hand already set (a
     room's owner, a door's lock) stands."""
-    from tools.places.stock import doors
     pid = P["place"]["place_id"]
     persons = {k: {"household_id": getattr(p, "household_id", None), "wealth": getattr(p, "person_wealth_band_id", None)} for k, p in st.persons.items()}
     households = {k: {"home_space": getattr(h, "home_space", None)} for k, h in (getattr(st, "households", None) or {}).items()}
