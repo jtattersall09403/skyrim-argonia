@@ -1,70 +1,68 @@
 #!/usr/bin/env bash
-# Update the play machine: put everything that is ready on main onto the play machine, in one go.
+# Update the play machine: copy the newest ready version of main onto it, start the game, and say what went on.
 #
-#   tooling/update_play_machine.sh            build what changed on main, check it, and copy it onto the play machine (a failed check changes nothing)
-#   tooling/update_play_machine.sh --dry-run  say what an update would do now; build nothing, change nothing
+#   tooling/update_play_machine.sh            update the play machine now
+#   tooling/update_play_machine.sh --dry-run  say what an update would do now; copy nothing, start nothing
 #
-# Run it when the play machine is free and a walk is next (tooling/walk_queue.py next says so). In order:
-#   1. It refuses while the owner is streaming from the play machine.
-#   2. The build check: main as it is now is built (only the parts its changes made out of date) and checked. If any
-#      check fails it names the faults and the commits that touched them, and changes nothing on the play machine.
+# A walker runs it at the start of its turn (tooling/walk_queue.py next says so). Main is kept ready by a background
+# job started whenever a change reaches main (tooling/ready_build.sh): it makes the game files for what changed and
+# checks them; this command builds nothing unless no version has ever been ready. In order:
+#   1. It refuses while the owner is watching the play machine (a connected Moonlight or DCV viewer).
+#   2. It takes the newest ready version, and says which changes on main are not in it yet. If the walk at the head
+#      of the walk queue needs a change that is not in it, it says so and copies nothing.
 #   3. The mods and the game profile, when mods/dependencies.json changed since the play machine's last update.
-#   4. The world map, when the world file changed since the map was last made.
-#   5. The places, quests, scenes, scripts and faces of the checked build (only files that changed are copied).
-#   6. The far landscape (LOD) only when its own build exists for this world; it is never built here.
+#   4. The world map, when the world file changed since the map was last made (the map alone, never the far landscape).
+#   5. The places, quests, scenes, scripts and faces of the ready version (only files that differ), then the game is
+#      started and checked to reach its main menu.
+#   6. The far landscape (LOD) is never built or copied here: it is made once at the very end.
 # It ends with one summary: what went on, what was skipped and why, what failed.
 set -uo pipefail
-# always the main tree, levelled with main first: the update puts main as it is onto the machine, never a lane's tree
 repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}; cd "$repo" || exit 1
-[ "${1:-}" = --dry-run ] || tooling/level_main.sh >/dev/null 2>&1 || true
 gpu=$repo/infra/gpu-box
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
 dry=0; [ "${1:-}" = --dry-run ] && dry=1
-[ "${1:-}" = -h ] || [ "${1:-}" = --help ] && { sed -n '2,16p' "$0"; exit 0; }
+case "${1:-}" in -h|--help) sed -n '2,19p' "$0"; exit 0 ;; esac
 log=$(mktemp); summary=()
 say() { summary+=("$1"); }
 finish() { echo; echo "Summary:"; for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"; exit "$1"; }
 mods_key() { sha256sum mods/dependencies.json | cut -c1-16; }
 world_key() { [ -f out/newworld/plugin/ArgoniaNewWorld.esm ] && sha256sum < out/newworld/plugin/ArgoniaNewWorld.esm | cut -c1-16; }
-mods_moved() { [ "$(cat "$state/play-machine-mods.key" 2>/dev/null)" != "$(mods_key)" ]; }
+mods_moved() { [ "$(cat "$state/play-machine-mods.key" 2>/dev/null)" != "$(mods_key)" ]; }   # no record yet: sent once
 map_moved() { [ "$(cat "$state/play-machine-map.key" 2>/dev/null)" != "$(world_key)" ]; }
+ready_field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$state/ready.json" "$1" 2>/dev/null; }
 
-# 1. the owner's stream
+# 1. the owner watching
 . "$gpu/stream_guard.sh"
 if [ $dry = 0 ]; then
-  stream_guard || { say "Nothing changed: the owner is streaming from the play machine. Run again when he stops."; finish 4; }
+  stream_guard || { say "Nothing changed: the owner is watching the play machine. Run again when he stops."; finish 4; }
 else
-  say "Streaming: $(stream_state 2>/dev/null || echo unknown) (a real update refuses while the owner streams)."
+  say "The owner watching the play machine: $( [ "$(stream_state 2>/dev/null)" = streaming ] && echo yes || echo no)."
 fi
 
-# 2. the build check
-if [ $dry = 1 ]; then
-  stale=$("${HOME}/.argonia/venv/bin/python" -m tools.places refresh --dry-run 2>/dev/null | awk -F: '/: to refresh/{print $1}' | tr '\n' ' ' | sed 's/ *$//')
-  say "Build check: main is at $(git rev-parse --short HEAD); places to rebuild: ${stale:-none}."
-  if [ -f "$state/deploy-keys/refresh-failed.txt" ]; then
-    say "Build check: the last attempt failed, and these faults stand until their files change:"
-    while IFS= read -r l; do say "    $l"; done < <(grep -E "^FAIL|^ {3,}\S|problem" "$state/deploy-keys/refresh-failed.txt" | grep -v accepted: | cut -c1-160 | head -8)
-  fi
-  newest=$(ls -1dt "$state"/seals/*/ 2>/dev/null | grep -v '\.part/$' | head -1); newest=${newest%/}
-  if [ -n "$newest" ]; then
-    built=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"][:9])' "$newest/manifest.json" 2>/dev/null)
-    bad=$( [ -f "$newest/bad" ] && echo "; it is marked not to be used: $(cat "$newest/bad")" )
-    say "The last checked build was made from main at $built (main is now $(git rev-parse --short HEAD))$bad."
+# 2. the newest ready version
+ready=$(ready_field commit); build=$(ready_field build)
+if [ -z "$ready" ] || [ ! -d "$state/seals/$build" ]; then
+  if [ $dry = 1 ]; then say "No version of main is ready yet: the update would make one first (about 5 to 15 minutes)."; ready=""
   else
-    say "There is no checked build yet: the update would build one first."
+    echo "== No version of main is ready yet: making one now"
+    "$repo/tooling/ready_build.sh" | tee "$log"
+    ready=$(ready_field commit); build=$(ready_field build)
+    [ -n "$ready" ] || { say "Nothing changed on the play machine: main failed its checks (above; the notice names the faults)."; finish 1; }
   fi
-else
-  echo "== The build check (main at $(git rev-parse --short HEAD)): building only what changed, then checking it"
-  if ! bash "$gpu/places_deploy.sh" --preflight 2>&1 | tee "$log"; then
-    say "Nothing changed on the play machine: the build check failed."
-    places=$(grep -oE "^(places deploy refused: )?[a-z0-9-]+-?[a-z0-9-]*: (its plan failed|its check|still stale)" "$log" | sed 's/places deploy refused: //' | cut -d: -f1 | sort -u)
-    while IFS= read -r l; do [ -n "$l" ] && say "  fault: $l"; done < <(grep -E "^\s*FAIL|refused|problem" "$log" | grep -v '^heavy' | head -12)
-    for p in $places; do
-      say "  $p: last changed by $(git log -1 --format='%h %s' -- "newworld/places/$p" | cut -c1-100)"
-    done
-    finish 1
+fi
+if [ -n "$ready" ]; then
+  missing=$(git log --format='%h %s' "$ready..HEAD" -- newworld plugin papyrus tools mods infra 2>/dev/null | cut -c1-90)
+  say "Ready version: main at ${ready:0:9}, checked $(ready_field at)."
+  if [ -n "$missing" ]; then
+    say "Changes on main not in it yet ($(grep -c . <<<"$missing"); the background check is making them ready or found faults in them):"
+    while IFS= read -r l; do say "    $l"; done < <(head -5 <<<"$missing")
+  else say "Every change on main is in it."; fi
+  # the walk at the head of the queue: a commit it needs must be in the ready version
+  need=$(python3 tooling/walk_queue.py need 2>/dev/null || true)
+  if [[ "$need" =~ ^[0-9a-f]{7,40}$ ]] && ! git merge-base --is-ancestor "$need" "$ready" 2>/dev/null; then
+    say "The walk now due needs main at ${need:0:9}, which is not ready yet: nothing copied. The walk queue's next walker whose change is ready can go first."
+    finish 3
   fi
-  say "Build check passed: main at $(git rev-parse --short HEAD) built and checked."
 fi
 
 # 3. mods and profile
@@ -73,7 +71,7 @@ if mods_moved; then
   else
     echo "== Mods and the game profile"
     "$gpu/run.sh" up >/dev/null && python3 "$gpu/stack.py" fetch && python3 "$gpu/stack.py" stage && python3 "$gpu/stack.py" push \
-      || { say "The mods could not be copied (above); the places were not updated either, so the machine is as it was."; finish 1; }
+      || { say "The mods could not be copied (above); nothing else was copied, so the machine is as it was."; finish 1; }
     mods_key > "$state/play-machine-mods.key"; say "Mods: the changed mods and the game profile were copied."
   fi
 else say "Mods: unchanged since the play machine's last update."; fi
@@ -84,27 +82,23 @@ elif map_moved; then
   if [ $dry = 1 ]; then say "World map: the world file changed since the map was made; it would be made again."
   else
     echo "== The world map"
-    bash "$gpu/lod.sh" map-only || { say "The world map failed (above); nothing else was copied."; finish 1; }
+    bash "$gpu/lod.sh" map-only || { say "The world map failed (above); the places were not copied."; finish 1; }
     world_key > "$state/play-machine-map.key"; say "World map: made again for the new world file."
   fi
 else say "World map: current."; fi
 
-# 5. places, quests, scenes, scripts, faces
+# 5. places, quests, scenes, scripts, faces; the game started
 if [ $dry = 1 ]; then
-  if [ -n "${newest:-}" ] && [ ! -f "$newest/bad" ]; then
-    say "Places and plugins: what copying the last checked build would do now:"
-    while IFS= read -r l; do say "  $l"; done < <(bash "$gpu/places_deploy.sh" --dry-run 2>&1 | grep -E "^\s+(step|folder)" | sed 's/^ *//')
-  else say "Places and plugins: would be copied from the new checked build the update makes first."; fi
+  if [ -n "$build" ] && [ -d "$state/seals/$build" ]; then
+    say "Places and plugins: what copying the ready version would do now:"
+    while IFS= read -r l; do say "  $l"; done < <(bash "$gpu/places_deploy.sh" --seal="$build" --dry-run 2>&1 | grep -E "^\s+(step|folder)" | sed 's/^ *//')
+  fi
 else
-  echo "== Copying the checked build onto the play machine"
-  bash "$gpu/places_deploy.sh" 2>&1 | tee "$log" || { say "Copying stopped part way (above); run the update again: it starts where it stopped."; finish 1; }
-  say "Places, quests, scenes, scripts and faces: copied (only the files that changed)."
+  echo "== Copying the ready version onto the play machine"
+  bash "$gpu/places_deploy.sh" --seal="$build" 2>&1 | tee "$log" || { say "Copying stopped part way (above); run the update again: it carries on where it stopped."; finish 1; }
+  say "Places, quests, scenes, scripts and faces of main at ${ready:0:9}: copied (only files that differ); the game reached its main menu."
 fi
 
 # 6. the far landscape
-say "Far landscape (LOD): not copied; it is built once at the very end (the world-lod skill), and nothing here builds it."
-
-if [ $dry = 0 ]; then
-  python3 tooling/walk_queue.py list 2>/dev/null | head -1 | sed 's/^/Next walk: /'
-fi
+say "Far landscape (LOD): not copied; it is made once at the very end."
 finish 0

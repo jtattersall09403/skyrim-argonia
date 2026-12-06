@@ -24,3 +24,20 @@ def test_queue_order_next_done(tmp_path, monkeypatch, capsys):
     assert wq.main(["done"]) == 1   # nothing walking
     log = (tmp_path / "q-log.jsonl").read_text().splitlines()
     assert [ln.split('"event": "')[1][:4] for ln in log] == ["star", "done"]
+
+
+def test_need_first_and_the_next_walker_woken(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("WALK_QUEUE", str(tmp_path / "q.json"))
+    import walk_queue
+    wq = importlib.reload(walk_queue)
+    wq.main(["add", "--who", "a", "--walk", "outposts", "--build", "main at abc1234", "--minutes", "34"])
+    wq.main(["add", "--who", "pg", "--walk", "stations", "--build", "proof plugin pg", "--minutes", "14", "--first"])
+    capsys.readouterr()
+    wq.main(["need"])
+    assert capsys.readouterr().out.strip() == ""          # the proving ground's walk is first: no commit needed
+    wq.main(["next"])
+    wq.main(["done"])
+    assert "a walks next: outposts" in (tmp_path / "agent-wake-pending").read_text()
+    capsys.readouterr()
+    wq.main(["need"])
+    assert capsys.readouterr().out.strip() == "abc1234"

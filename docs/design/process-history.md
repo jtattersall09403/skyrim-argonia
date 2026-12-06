@@ -5,22 +5,36 @@ walk it, with why each was changed. Read it before changing any of these, and ad
 change, so we never go back to something already found slow.
 
 
-## How a change gets into the game
+## How a change gets from an agent to a walk in the game
 
-A lane writes a change and runs the lane check (under two minutes) on what it changed, then puts the change onto
-main itself in seconds. Within minutes main's own check runs the place checks of every place the change touched, on
-the places as last built, and names any fault and the lane that caused it. When the play machine is free and a walk
-is next in the walk queue, the walker runs one command, `tooling/update_play_machine.sh`, which builds only what
-changed on main, checks it, and copies everything that is ready onto the machine in order, or changes nothing and
-names the faults and who owns them. The walker then walks it by hand and marks the walk done in the walk queue,
-which names who is next. Nothing else is needed: no build is made or copied by hand, and the far landscape is built
-once at the very end.
+1. **An agent finishes a change.** It runs the quick check on what it changed (under two minutes: data that will
+   not load, the place's own drafting rules, the promises a quest's words make to its places) and puts the change on
+   the shared copy of the project (main) itself, in seconds.
+2. **Main makes itself ready, in the background.** Every change that arrives starts one background job, which nobody
+   starts or waits on. It makes the game files for only what changed and runs every check of the places and quests.
+   If they pass, that version of main is marked ready for the play machine. If they fail, the job wakes the agent
+   whose change broke it with the failing rows, and the last ready version stays. Changes arriving while it runs are
+   covered by its next run, so it keeps up: on 2026-12-06 there were 56 changes to game files in a day, at most 13
+   in an hour, and a run takes 3 to 15 minutes.
+3. **A walker's turn.** The walk queue (`tooling/walk_queue.py`) says who walks next and which change each walk must
+   see. The walker runs one command, `tooling/update_play_machine.sh`: it copies the newest ready version onto the
+   play machine (only the files that differ; the mods first when the mod list changed), starts the game, and says in
+   plain words what went on and which changes are not in it yet. If the walk needs a change that is not ready, it
+   copies nothing and the next walker whose change is ready goes first.
+4. **The walk.** The walker plays the game by hand and judges what it sees. When it finishes it marks the walk done,
+   and the queue wakes the next walker directly.
+5. **The far landscape** (the distant view) is made once at the very end, never on the way.
 
-The owner, 2026-12-06: "the language is annoying. 'A seal that lays whole' sounds like a seal laying an egg! Use
-plainer English. I don't really get it anyway. Can't you just plan and sequence properly so that when the play
-machine is ready for a new lot of stuff to be put on it, you then just...put everything on it? Whatever's ready at
-that point." So the words below are the plain ones; the script and folder names (seals/, --preflight) stay as they
-were only because renaming them would break the tools.
+The owner, 2026-12-06: "I don't care how you do it, what I care is that you deliver work and get it walked by
+agents on the play machine. I don't want that held up by any bad patterns or processes. Sort it out. It still looks
+like a weird patchwork to me. Don't be afraid to design again from the ground up." And: "I never know what build,
+land, lay, stage, deploy etc any of that I don't know what it means, use plain English for everything." Earlier the
+same day: "Can't you just plan and sequence properly so that when the play machine is ready for a new lot of stuff
+to be put on it, you then just...put everything on it? Whatever's ready at that point."
+
+Why this is not the "build after every change" that was dropped before: that was started by hand, people waited for
+it, and its result was often out of date by the time anyone used it. This job starts itself, nobody waits for it,
+several changes are folded into one run, and it rebuilds only the parts that changed.
 
 ## The words used here
 
@@ -85,6 +99,8 @@ whatever is necessary, including overturning earlier rules."
 | until 2026-12-05 | The far view (LOD) rebuilt with changes. | Owner: "super slow ... keep redoing it". | LOD built once, at the very end |
 
 | 2026-12-06, stands | Jobs marked progress in docs/work-status.jsonl in the main tree and left it uncommitted for hours; a lane's chained command (a change of folder into a removed worktree, then a hard reset to main) ran in the main tree and threw away two marks. The marking tool now commits each mark at once, and the shell guard refuses a hard reset, a checkout of everything and a forced clean in the main tree. | | |
+
+| 2026-12-06, stands | **Main made ready in the background** (`tooling/ready_build.sh`, started with main's check after every change): the game files for what changed, every place and quest check, then "ready" or a wake to the agent whose change broke it. **The update of the play machine copies the newest ready version** (`tooling/update_play_machine.sh`) and never builds unless nothing was ever ready. | The build check was run by hand before each update, the walker waited 10 to 15 minutes on it, and faults surfaced only then (six places red at 14:14 after green lane checks). | the build check run by hand; the update's own build |
 
 ### Building for the play machine: build check and checked build
 

@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Keeps main ready to go onto the play machine. Started after every change reaches main (tooling/main_check.sh
+# --start, called by land.sh); nobody starts it or waits on it by hand.
+#
+#   tooling/ready_build.sh --start   run as the background job `ready-build`, or, when one is running, ask it to run
+#                                    once more when it ends (changes that arrive meanwhile are covered by that run)
+#   tooling/ready_build.sh           one pass now, in the foreground
+#
+# Each pass makes the game files for only what changed on main since the last pass and runs the full place and
+# quest checks (infra/gpu-box/places_deploy.sh --preflight; heavy steps wait for memory, tools/places/heavy_lock.py).
+# Passed: state/ready.json names the commit now ready to copy onto the play machine
+# (tooling/update_play_machine.sh copies it). Failed: one notice and a wake naming the faults and the commits since the
+# last ready version that touched those places, so the lane that broke it fixes it; the last ready version stands.
+set -uo pipefail
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}
+state=${ARGONIA_STATE:-$HOME/.argonia/state}
+again=$state/ready-build.again
+if [ "${1:-}" = --start ]; then
+  if [ -f "$HOME/.argonia/jobs/ready-build.pid" ] && kill -0 "$(cat "$HOME/.argonia/jobs/ready-build.pid")" 2>/dev/null; then
+    mkdir -p "$state"; touch "$again"; exit 0
+  fi
+  exec "$here/job_guard.sh" run ready-build -- "$here/ready_build.sh"
+fi
+
+note() {   # one notice for the tick, and a wake line for the session
+  python3 - "$state" "$1" <<'PY'
+import json, sys
+from datetime import datetime, timezone
+from pathlib import Path
+s = Path(sys.argv[1]); s.mkdir(parents=True, exist_ok=True)
+at = f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}"
+with open(s / "notices.jsonl", "a") as w:
+    w.write(json.dumps({"at": at, "by": "ready_build", "what": sys.argv[2]}) + "\n")
+with open(s / "agent-wake-pending", "a") as w:
+    w.write(f"{at} job ready-build: {sys.argv[2].splitlines()[0]}\n")
+PY
+}
+
+cd "$repo" || exit 1
+while :; do
+  rm -f "$again"
+  "${READY_LEVEL:-$here/level_main.sh}" >/dev/null 2>&1 || true
+  head=$(git rev-parse HEAD)
+  last=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
+  if [ "$head" = "$last" ]; then echo "ready-build: main at ${head:0:9} is already ready"
+  else
+    log=$(mktemp); t0=$SECONDS
+    echo "ready-build: making main at ${head:0:9} ready (only what changed since ${last:0:9})"
+    if bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; then
+      built=$(grep -oE "built from main [0-9a-f]+" "$log" | tail -1 | awk '{print $4}')
+      key=$(ls -1dt "$state"/seals/*/ 2>/dev/null | grep -v '\.part/$' | head -1 | xargs -r basename)
+      python3 - "$state/ready.json" "$(git rev-parse "${built:-$head}" 2>/dev/null || echo "$head")" "$key" "$(( SECONDS - t0 ))" <<'PY'
+import json, sys, time
+json.dump({"commit": sys.argv[2], "build": sys.argv[3], "seconds": int(sys.argv[4]),
+           "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(sys.argv[1], "w"), indent=1)
+PY
+      echo "ready-build: main at ${head:0:9} is ready to copy onto the play machine ($(( SECONDS - t0 )) s)"
+    else
+      faults=$(grep -E "^\s*FAIL|refused|problem|^\s{3,}\S" "$log" | grep -vE "^heavy|accepted:" | cut -c1-200 | head -12)
+      places=$(grep -oE "refused: [a-z0-9 -]+:" "$log" | sed 's/refused: //; s/://' | tr ' ' '\n' | grep -E '^[a-z0-9-]+$' | sort -u)
+      who=""; for p in $places; do
+        who+=$'\n'"  $p: $(git log -1 --format='%h %s' ${last:+$last..}HEAD -- "newworld/places/$p" | cut -c1-90)"
+      done
+      note "main at ${head:0:9} is not ready for the play machine: its checks failed ($(( SECONDS - t0 )) s); the last ready version (${last:0:9}) stands.
+${faults}${who:+
+changed since the last ready version by:$who}"
+      echo "ready-build: main at ${head:0:9} failed its checks (notice sent)"
+    fi
+    rm -f "$log"
+  fi
+  [ -f "$again" ] || break
+done

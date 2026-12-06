@@ -10,6 +10,11 @@ names who is next and the build that walk needs, so no walker waits on the lead'
   walk_queue.py done [ID]     # the walking walk (or ID) is done; prints who is next and what build it needs
   walk_queue.py list          # the queue, in order, with the minutes owed
   walk_queue.py drop ID       # a walk no longer owed
+  walk_queue.py need          # the commit of main the walk now due needs on the play machine (its build), if any
+
+The build a walk needs is "any", "proof plugin X", or a commit of main ("main at or after <commit>"): the update
+of the play machine copies a ready version holding that commit, or says it is not ready. `add --first` puts a walk
+at the head (the proving-ground stations a builder change sends back to a walk).
 
 The minutes are measured from the places' time logs (median of a place's walk passes), never guessed; the source
 says where each number came from. A seal is made when a walk that needs a new build reaches the head of the queue,
@@ -66,11 +71,20 @@ def _next_line(q: dict) -> str:
     return f"next: {_line(w)}"
 
 
-def add(q, who, walk, build, minutes, source="") -> dict:
+def wake(line: str) -> None:
+    """The next walker is woken directly (the session reads state/agent-wake-pending), not told by the lead."""
+    with QUEUE.with_name("agent-wake-pending").open("a") as fh:
+        fh.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} job walk-queue: {line}\n")
+
+
+def add(q, who, walk, build, minutes, source="", first=False) -> dict:
     w = {"id": q["next_id"], "who": who, "walk": walk, "build": build, "minutes": int(minutes), "source": source,
          "state": "queued", "added": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     q["next_id"] += 1
-    q["walks"].append(w)
+    if first:
+        q["walks"].insert(0, w)
+    else:
+        q["walks"].append(w)
     return w
 
 
@@ -105,6 +119,8 @@ def main(argv=None) -> int:
     a.add_argument("--build", required=True, help='a seal key, "proof plugin X", or "any"')
     a.add_argument("--minutes", required=True, type=int)
     a.add_argument("--source", default="", help="where the minutes were measured")
+    a.add_argument("--first", action="store_true", help="at the head of the queue")
+    sub.add_parser("need")
     sub.add_parser("next")
     d = sub.add_parser("done")
     d.add_argument("id", nargs="?", type=int)
@@ -114,12 +130,16 @@ def main(argv=None) -> int:
     o = ap.parse_args(argv)
     with _held() as q:
         if o.cmd == "add":
-            print("queued", _line(add(q, o.who, o.walk, o.build, o.minutes, o.source)))
+            print("queued", _line(add(q, o.who, o.walk, o.build, o.minutes, o.source, o.first)))
+        elif o.cmd == "need":
+            due = [w for w in q["walks"] if w["state"] == "walking"] or [w for w in q["walks"] if w["state"] == "queued"]
+            b = due[0]["build"] if due else ""
+            print(b.split()[-1] if b.startswith("main at") else "")
         elif o.cmd == "next":
             w = start_next(q)
             print(f"walking: {_line(w)}" if w else _next_line(q))
             if w and not w["build"].startswith(("proof plugin", "any")):
-                print("first put main's latest work on the play machine: tooling/update_play_machine.sh")
+                print("first update the play machine with main's newest ready work: tooling/update_play_machine.sh")
         elif o.cmd == "done":
             w = finish(q, o.id)
             if not w:
@@ -127,6 +147,9 @@ def main(argv=None) -> int:
                 return 1
             print(f"done: #{w['id']} {w['who']}" + (f" in {w['took']} min" if "took" in w else ""))
             print(_next_line(q))
+            nxt = [x for x in q["walks"] if x["state"] == "queued"]
+            if nxt:
+                wake(f"{nxt[0]['who']} walks next: {nxt[0]['walk']} (start with tooling/walk_queue.py next)")
         elif o.cmd == "drop":
             q["walks"] = [w for w in q["walks"] if w["id"] != o.id]
         else:
