@@ -620,3 +620,5 @@
 {"t": "phase", "at": 1796530520.1, "name": "tool fix: faults seen", "note": "", "pass": "p1796530520"}
 {"t": "phase", "at": 1796530726.71, "name": "three-spell teach station", "note": "", "pass": "p1796530520"}
 {"t": "phase", "at": 1796531545.07, "name": "land", "note": "", "pass": "p1796530520"}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796531557.15, "end": 1796531569.47, "secs": 12.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796530520", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "pass", "at": 1796531583.3, "edge": "end", "what": "faults seen judged on its build; three-spell teach station; F016 seen", "pass": "p1796530520"}

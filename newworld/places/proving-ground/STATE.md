@@ -29,10 +29,7 @@ Looked: from the arrival and the second walk's west end (two rows of one ground)
 
 ## Block proof (2026-12-05)
 - Walk by hand on a new game (walk_ready --new-game --proof, film per sitting); `proven --hand <st> [--shapes a,b] "..."`.
-- Walked on e28251179a6d (film mn01c): 69 shapes. Builder cures since then (onward set_stage last; pg08 crab far up
-  the path, pg09 thief turns by his line, pg13 witness-dead line, pg05 notes ownership) stale 38: pg01 (30) and
-  pg18 (1) hold.
-- Plugin ready to lay: ~/.argonia/state/proof/ArgoniaProvingGround-0fca567cdc5f.esp (38 forms, all but pg35; pg05 now gives its mat indoors).
+- Older plugins (e28251179a6d, 0fca567cdc5f) walked and superseded; their proofs carried or re-walked since.
 - Walked on 0fca567cdc5f (film pgproof-0fca, stills 2764-3037): PASS and recorded pg11 pg05 pg09 pg03 pg04 pg06 pg36 (106 proven).
 - Fix batch landed (plugin 754d8a6b4c7b, all 39 forms incl. pg35): pg13 witness window to 10 (station data); the
   recorder reads a failed ending (kFailed); pg08 crab 5,000 beyond the bandit (it came down and killed him), spell
