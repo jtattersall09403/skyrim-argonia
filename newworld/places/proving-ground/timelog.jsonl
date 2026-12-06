@@ -681,3 +681,4 @@
 {"t": "pass", "at": 1796566455.42, "edge": "start", "what": "pg41: an existing place person leads; pg28 reshaped; proof plugin on main", "id": "p1796566455", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
 {"t": "phase", "at": 1796566703.55, "name": "pg41: an existing place person leads", "note": "", "pass": "p1796566455"}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796567414.6, "end": 1796567426.92, "secs": 12.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796566455", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "pass", "at": 1796567442.97, "edge": "end", "what": "pg41: an existing place person leads; pg28 reshaped; proof plugin on main", "pass": "p1796566455"}
