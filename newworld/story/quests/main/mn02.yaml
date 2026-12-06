@@ -213,7 +213,7 @@ placements:
   anchor:
     place: outpost-m11-m63
     rule: navmesh
-    need: in the shallows below the weir, a few strides from the moss
+    need: in the pool below the weir, in water deep enough to hide its body, a few strides from the moss
   enabled: true
 - ref: npc.mn02.crocodile-2
   kind: person
@@ -226,7 +226,7 @@ placements:
   anchor:
     place: outpost-m11-m63
     rule: navmesh
-    need: on the mud below the weir, facing the offal stones, its back to the weir where the moss hangs
+    need: in the pool below the weir, facing the offal stones, its back to the weir where the moss hangs
   enabled: true
 - ref: npc.mn02.mudcrab-1
   kind: person
@@ -336,7 +336,7 @@ shapeData:
   predator: two young crocodiles below Reed-Sill Weir
   lair: the shallows under the weir where the offal goes in
   hunt: fight them, shoot them from the log walk or keep out of sight while picking the moss
-  habit: they lie in the shallows and on the mud below the weir where the wardens throw the offal, and go for anyone
+  habit: they lie in the pool below the weir where the wardens throw the offal, and go for anyone
     who comes down to the water in their sight
   whyUnsolved: the wardens keep off the slick log walk since the crocodiles took the weir, and nobody has gone down
     to kill them
