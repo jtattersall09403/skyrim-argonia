@@ -22,7 +22,9 @@ using Noggog;
 //   Inside: an object our plugin places (a new reference, not an override of another plugin's) fails when its bounds (the base's, under the ref's
 //   rotation and scale, shrunk by 4 units on every side so the floor it rests on and a wall it leans on never count) are
 //   crossed by a triangle of the mesh of another winning static, moveable static, furniture or activator of the load order
-//   (separating-axis triangle-box test on the meshes, never the other's bounding box).
+//   (separating-axis triangle-box test on the meshes, never the other's bounding box), deeper than it lies bedded: a
+//   thing in by no more than the seat's sink (24) and a third of its own thinnest extent rests on or leans into what it
+//   touches (moss on a log, a scar on bark) and passes; one swallowed by most of its thickness fails.
 //   Nordic: every object our plugin places (a new reference, not an override of another plugin's) fails when its base's model path holds a Nordic
 //   fragment (NordicFragments, decision 0006). Actors are not checked.
 // Settle (seed, after every builder): each object that fails is moved up or down onto the surface the check measured.
@@ -81,6 +83,21 @@ static class PlaceCheck
 
     const float InsideMargin = 4;
 
+    // A thing reaching into another by no more than the seat's sink (SettleDrop) and a third of its own thinnest extent
+    // rests bedded in it; deeper, or most of its thickness, it is inside.
+    public static bool Bedded(float depth, float thinnest) => depth <= MathF.Min(QuestForm.SettleDrop, thinnest / 3);
+
+    // placecheck --selftest: the bedded rule on the two things that found it (MN02's moss 3 into the weir's log, 14
+    // thin; MN03's scar 7 into the Hist, 53 thin) and on swallowed ones (the moss 12 in, a crate 30 into a wall)
+    public static int SelfTest()
+    {
+        (float d, float t, bool bedded)[] cases = [(3, 14, true), (7, 53, true), (12, 14, false), (30, 120, false), (14, 14, false)];
+        var bad = cases.Where(c => Bedded(c.d, c.t) != c.bedded).ToList();
+        foreach (var c in bad) Console.WriteLine($"FAIL depth {c.d} thinnest {c.t}: expected {(c.bedded ? "bedded" : "inside")}");
+        Console.WriteLine($"placecheck selftest: {(bad.Count == 0 ? "PASS" : "FAIL")}");
+        return bad.Count == 0 ? 0 : 1;
+    }
+
     // The inside check: see the header.
     public static List<Result> Inside(List<ISkyrimModGetter> all, ModKey ours, Surface.Assets assets)
     {
@@ -128,6 +145,11 @@ static class PlaceCheck
                 }
                 if (best > 0 && (worst == null || best > worst.Value.depth)) worst = (best, bs.EditorID ?? model, other.FormKey);
             }
+            // bedded, not inside: a thing a little into the surface it rests or leans on (moss on a log, a scar on bark)
+            // is as the seat keeps a hand-set spot (QuestForm.Seat, sunk up to SettleDrop); a thing swallowed reaches
+            // in by most of its own thickness
+            var thin = MathF.Min(ob.Second.X - ob.First.X, MathF.Min(ob.Second.Y - ob.First.Y, ob.Second.Z - ob.First.Z)) * s;
+            if (worst is { } wb && Bedded(wb.depth, thin)) worst = null;
             var fail = worst is { } w ? $"inside {w.name} ({w.id.IDString()}:{w.id.ModKey}) by {w.depth:F0} units" : null;
             results.Add(new Result(key, where, o.EditorID, pl.Position, fail, fail ?? "clear", null, false));
         }
