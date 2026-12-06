@@ -653,3 +653,6 @@
 {"t": "phase", "at": 1796550590.04, "name": "land", "note": "", "pass": "p1796549537"}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796550621.67, "end": 1796550633.27, "secs": 11.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796549537", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "pass", "at": 1796550639.13, "edge": "end", "what": "Ashgate: Hara-Jeel off the hold-door line, Dralin met first (owner)", "pass": "p1796549537"}
+{"t": "pass", "at": 1796550680.72, "edge": "start", "what": "look: ship pieces are floor; MN01 Hara-Jeel cast need", "id": "p1796550680", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796550680.97, "name": "tool fix: look", "note": "", "pass": "p1796550680"}
+{"t": "phase", "at": 1796551002.53, "name": "MN01: Hara-Jeel cast need to what is built", "note": "", "pass": "p1796550680"}

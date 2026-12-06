@@ -297,8 +297,8 @@ placements:
   anchor:
     place: outpost-m13-m65
     rule: navmesh
-    need: in the barge's hold, sitting on a crate across from Okeeh
-    room: Barge Hold
+    need: aboard the barge; he sleeps in its hold with the new gang and keeps to the bow by day, away from the way
+      from the hold door down to the landing
   enabled: true
 - ref: npc.mn.dralin-uveran
   kind: person
