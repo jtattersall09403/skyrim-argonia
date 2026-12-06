@@ -65,8 +65,13 @@ def commits_touching(last: str, head: str, pid: str) -> str:
     return "; ".join(ln[:80] for ln in log.splitlines()[:4]) or "none found"
 
 
+def venv_python() -> str:
+    py = Path.home() / ".argonia" / "venv" / "bin" / "python"
+    return str(py if py.exists() else sys.executable)
+
+
 def run_json(tree: Path, code: str, *args: str) -> list[str]:
-    r = subprocess.run([sys.executable, "-c", code, *args], cwd=tree, capture_output=True, text=True)
+    r = subprocess.run([venv_python(), "-c", code, *args], cwd=tree, capture_output=True, text=True)
     try:
         return json.loads(r.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError):
@@ -100,7 +105,7 @@ def place_checks(tree: Path, last: str, head: str, run=subprocess.run, now=None)
             if not any(f in PEOPLE_STREETS for f in files):
                 continue
             t1 = now()
-            r = run(["nice", "-n", "10", sys.executable, "-m", "tools.places", "check", pid, "--only",
+            r = run(["nice", "-n", "10", venv_python(), "-m", "tools.places", "check", pid, "--only",
                      "people,streets"], cwd=REPO, capture_output=True, text=True)
             if r.returncode != 0:
                 bad += 1
