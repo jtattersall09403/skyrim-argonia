@@ -425,11 +425,11 @@
    "rekeyed_fields": []
   },
   "result.speaker_hostile": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "result.start_quest": {
    "hash": "35063ca3f4e42f73",
@@ -450,11 +450,11 @@
    "rekeyed_fields": []
   },
   "result.switch_on:creature@outside": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "result.switch_on:person@inside": {
    "hash": "4aa340dd423fead4",
@@ -475,18 +475,18 @@
    "rekeyed_fields": []
   },
   "result.switch_on:person@outside": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "result.switch_on:person@outside + trigger.line:speaks_first:person@outside": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "result.take_gold": {
    "hash": "8478730c9e830948",
@@ -507,18 +507,18 @@
    "rekeyed_fields": []
   },
   "result.teach_spell:load_order_spell": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "result.teach_spell:load_order_spell + trigger.death:person@outside": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "result.unlock_door:door@outside": {
    "hash": "95b44e7cf9ae5eea",
@@ -611,11 +611,11 @@
    "rekeyed_fields": []
   },
   "trigger.death:creature@outside": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "trigger.death:person@inside": {
    "hash": "4aa340dd423fead4",
@@ -627,18 +627,18 @@
    "rekeyed_fields": []
   },
   "trigger.death:person@outside": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "trigger.death:person@outside > trigger.take:thing@outside": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "trigger.line:answer:person@outside": {
    "hash": "fc9352882216dd46",
@@ -650,11 +650,11 @@
    "rekeyed_fields": []
   },
   "trigger.line:answer:person@outside > trigger.death:person@outside": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "trigger.line:speaks_first:person@inside": {
    "hash": "4aa340dd423fead4",
@@ -756,11 +756,11 @@
    "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.death:person@outside": {
-   "hash": "78cb3ab746048b6d",
+   "hash": "a2517744c442aca5",
    "station": "pg08",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3730-3744: Keeper 6 Begin; the Proving Bandit spoke first up the path (Kill the bandit), About my purse, Never: in combat targeting the player (3736 state); getinfaction crimefactioneastmarch 0; killed, no bounty notice; his pick taken (Take All); mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "esp_sha": "3f6827ed27a38039"
+   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
+   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp_sha": "55a8745c5f555478"
   },
   "trigger.line:topic:person@outside > trigger.line:speaks_first:person@outside": {
    "hash": "fc9352882216dd46",
