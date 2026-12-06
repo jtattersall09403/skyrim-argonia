@@ -219,3 +219,47 @@ def test_a_station_only_change_leaves_the_quests_and_scenes_keys_kept(tmp_path):
     assert key("tools/questform/provingground/loadorder.py") != k0
     k1 = key()
     assert key("tools/questform/compile.py") != k1
+
+
+FAKE_PLACES = '''import sys
+a = sys.argv[1:]
+if a[:1] == ["refresh"] and "--dry-run" in a:
+    print("helstrom: to refresh (its people changed)")
+elif a[:1] == ["refresh"]:
+    open("refresh-ran", "a").write("x")
+    print("helstrom: people.jsonl: helstrom.P1: trainer skill None")
+    print("build helstrom: planned in 1 s; 1 problems")
+    sys.exit(1)
+'''
+
+
+def test_a_failed_plan_is_the_preflights_failure_and_is_remembered_until_its_inputs_move(tmp_path):
+    repo, state = repo_with_build(tmp_path)
+    (repo / "tools/places").mkdir(parents=True)
+    (repo / "tools/__init__.py").write_text("")
+    (repo / "tools/places/__init__.py").write_text("")
+    (repo / "tools/places/__main__.py").write_text(FAKE_PLACES)
+    (repo / "newworld/places/helstrom").mkdir(parents=True)
+    (repo / "newworld/places/helstrom/people.jsonl").write_text("{}\n")
+    (repo / ".gitignore").write_text("refresh-ran\n__pycache__/\n")
+    sh(repo, "git add -A && git -c user.email=a@b -c user.name=a commit -qm p", state)
+    r = sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
+    assert r.returncode == 1 and "PREFLIGHT OK" not in r.stdout
+    assert "helstrom: its plan failed" in r.stderr and "trainer skill None" in r.stdout
+    # again, nothing moved: red from the remembered result, not planned again
+    r = sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
+    assert r.returncode == 1 and "remembered" in r.stderr and "trainer skill None" in r.stderr
+    assert (repo / "refresh-ran").read_text() == "x"
+    # its rows move: planned again
+    (repo / "newworld/places/helstrom/people.jsonl").write_text('{"id": 1}\n')
+    sh(repo, "git -c user.email=a@b -c user.name=a commit -qam rows", state)
+    sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
+    assert (repo / "refresh-ran").read_text() == "xx"
+
+
+def test_a_seal_marked_bad_is_never_laid(tmp_path):
+    repo, state = repo_with_build(tmp_path)
+    seal(repo, state, tmp_path, "k1")
+    (state / "seals/k1/bad").write_text("Helstrom's rows are not in its plugin")
+    r = sh(repo, "bash infra/gpu-box/places_deploy.sh --dry-run", state, check=False)
+    assert r.returncode == 1 and "marked bad: Helstrom's rows" in r.stderr

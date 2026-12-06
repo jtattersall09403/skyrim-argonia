@@ -176,7 +176,11 @@ kept both builds: 547 seconds saved on every station-only change.
 Helstrom's plan ran in preflights 7 to 10 (370, 237, 151 and 216 seconds). In 8, 9 and 10 none of Helstrom's files
 had changed: its plan had failed on two problems in its people rows (a trainer with no skill; possessions for
 someone who is not a person of the place), and a place whose plan fails is planned again by every preflight, which
-then goes on with the old plugin. That is 604 seconds spent on a plan that could only fail the same way.
+then goes on with the old plugin. That is 604 seconds spent on a plan that could only fail the same way. Worse, those preflights then sealed the previous
+Helstrom plugin under a commit whose Helstrom rows it did not hold: the "laid the wrong build" pattern again (seal
+e6724341e99a79f7 is kept, marked bad with its reason, and the lay refuses it). Since 2026-12-06 a changed place whose
+plan fails makes the preflight red, naming the place and its rows; nothing is sealed. The failure is remembered by
+the place's inputs and reported red again, without planning, until they move.
 
 The three biggest costs: building and laying again and again without a lay that succeeded (421 minutes); getting
 the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and proving-ground builds (38 failed runs).
@@ -209,3 +213,4 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - Laying a build that no seal holds (`--quests-only`).
 - Proving a rule about what the game does with unit tests on our source alone.
 - Keying a build on what only its checks read.
+- A preflight that goes on past a failed place plan with the previous plugin.

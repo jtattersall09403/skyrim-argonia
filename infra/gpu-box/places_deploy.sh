@@ -82,7 +82,24 @@ if [ $from_seal = 0 ]; then
 stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
 if [ -n "$stale" ] || [ ! -f "$esp" ]; then
   echo "places deploy: refreshing first: ${stale:-the plugin is missing}"
-  "$hs_py" -m tools.places refresh $stale || echo "places deploy: the refresh names reds (above); the deploy holds to its own rule below"
+  # a changed place whose plan fails is this build's failure: never the previous plugin sealed under a commit whose
+  # rows it does not hold. A failed plan is remembered by its inputs and reported red again, unplanned, until they move
+  # shellcheck disable=SC2086
+  fail_key=$(input_key -- $(for p in $stale; do echo "newworld/places/$p"; done) tools/places "${KEY_NOISE[@]}" "${KEY_BUILD_NOISE[@]}")
+  if [ -f "$KEY_DIR/refresh-failed.key" ] && [ "$(cat "$KEY_DIR/refresh-failed.key")" = "$fail_key" ]; then
+    cat "$KEY_DIR/refresh-failed.txt" >&2
+    echo "places deploy refused: ${stale}: its plan failed (above, remembered: its inputs have not moved since)" >&2; exit 1
+  fi
+  rout=$(mktemp); rrc=0
+  "$hs_py" -m tools.places refresh $stale 2>&1 | tee "$rout" || rrc=$?   # pipefail: the refresh's own code
+  if [ "$rrc" != 0 ]; then
+    grep -E "problem|: |failed" "$rout" | grep -vE "^heavy:|^\{" | tail -20 > "$KEY_DIR/refresh-failed.txt" || true
+    echo "$fail_key" > "$KEY_DIR/refresh-failed.key"
+    echo "places deploy refused: ${stale}: its plan failed (rows above); nothing sealed or laid" >&2; rm -f "$rout"; exit 1
+  fi
+  rm -f "$rout" "$KEY_DIR/refresh-failed.key" "$KEY_DIR/refresh-failed.txt"
+  left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | tr '\n' ' ')
+  [ -z "${left// }" ] || { echo "places deploy refused: still stale after the refresh: $left" >&2; exit 1; }
 fi
 step "refresh (plan, write, dump, checks of the places that changed)"
 # our own SKSE pack (argonia-skse: door and sign names, the dodge buffer) staged here at its recorded sha256, pushed

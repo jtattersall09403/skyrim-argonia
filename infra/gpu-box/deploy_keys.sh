@@ -179,7 +179,10 @@ PY
 seal_pick() {
   local d
   if [ -n "${1:-}" ]; then d="$SEAL_DIR/$1"; else d=$(ls -1dt "$SEAL_DIR"/*/ 2>/dev/null | grep -v '\.part/$' | head -1); d=${d%/}; fi
-  [ -n "$d" ] && [ -f "$d/manifest.json" ] && echo "$d"
+  [ -n "$d" ] && [ -f "$d/manifest.json" ] || return 1
+  # a seal found untruthful is kept, marked bad with its reason, and never laid
+  if [ -f "$d/bad" ]; then echo "seal $(basename "$d") is marked bad: $(cat "$d/bad")" >&2; return 1; fi
+  echo "$d"
 }
 
 seal_verify() {
