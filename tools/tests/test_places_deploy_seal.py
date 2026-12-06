@@ -85,3 +85,14 @@ def test_the_record_names_the_seals_commit(tmp_path):
     (plug / "build.json").write_text(json.dumps({"esp_sha256": hashlib.sha256(b"laid").hexdigest(), "held": ["a"]}))
     row = faults.record_deploy(tmp_path / "s", deploys=tmp_path / "d.jsonl", commit="abc123")
     assert row["commit"] == "abc123"
+
+
+def test_argonia_esp_is_rebuilt_when_its_source_moves_and_is_sealed_and_laid():
+    s = (GPU / "places_deploy.sh").read_text()
+    assert 'argonia_key=$(input_key -- plugin/Argonia tools/ArgoniaPlugin' in s
+    assert "plugin.sh build" in s
+    for key in ("scenes_key=", "quests_key=", "lay_key="):
+        line = next(ln for ln in s.splitlines() if ln.lstrip().startswith(key + "$(input_key"))
+        assert '"$argonia"' in line, key
+    assert 'Argonia.esp="$argonia"' in s
+    assert 'C:/argonia/ours/Argonia.esp' in s

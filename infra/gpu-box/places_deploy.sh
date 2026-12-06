@@ -52,7 +52,7 @@ if [ $quests_only = 0 ] && [ $preflight = 0 ]; then
   echo "places deploy: shipping the sealed build $lay_key (main ${seal_commit:0:9}), its files checked in $(( SECONDS - t )) s"
   from_seal=1; stg=$seal
   esp=$seal/places/plugin/ArgoniaNWPlaces.esp; seq=$seal/places/plugin/SEQ/ArgoniaNWPlaces.seq
-  scenes=$seal/ArgoniaScenes.esp; scenes_seq=$seal/SEQ/ArgoniaScenes.seq
+  argonia=$seal/Argonia.esp; scenes=$seal/ArgoniaScenes.esp; scenes_seq=$seal/SEQ/ArgoniaScenes.seq
   quests=$seal/ArgoniaQuests.esp; quests_seq=$seal/SEQ/ArgoniaQuests.seq
   pex=("$seal"/scripts/*.pex)
   export ARGONIA_DERIVED=$seal/derived
@@ -104,12 +104,21 @@ for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records
 # built again only when an input changed: the two plugins under it, the rumours' windows, the scene, talk and quest
 # sources, and the builder's own code (deploy_keys.sh); the same inputs build the same plugin, already checked
 . "$(dirname "$0")/deploy_keys.sh"
-scenes_key=$(input_key "$esp" "$esm" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
+# Argonia.esp (spells, books, the generic quests' records the scenes and quests plugins name) built from its YAML
+# whenever its source or builder moved, so the scenes and quests below are built over it and the seal carries it
+argonia=out/Argonia.esp
+argonia_key=$(input_key -- plugin/Argonia tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
+if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: sources unchanged, $argonia kept"; else
+  bash tools/ArgoniaPlugin/plugin.sh build || { echo "places deploy refused: plugin.sh build (Argonia.esp, above)" >&2; exit 1; }
+  key_mark argonia "$argonia_key"
+fi
+step "Argonia.esp"
+scenes_key=$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
   -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}")
 if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes \
     || { echo "places deploy refused: plugin.sh scenes (above)" >&2; exit 1; }
-  key_mark scenes "$(input_key "$esp" "$esm" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
+  key_mark scenes "$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
     -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}")"
 fi
 step "SKSE stage, papyrus, scenes"
@@ -117,11 +126,11 @@ step "SKSE stage, papyrus, scenes"
 # the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
 quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=out/SEQ/ArgoniaScenes.seq
 [ -f "$scenes_seq" ] || { echo "no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)" >&2; exit 1; }
-quests_key=$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}")
+quests_key=$(input_key "$esp" "$esm" "$argonia" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}")
 if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"; else
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
     || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
-  key_mark quests "$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}")"
+  key_mark quests "$(input_key "$esp" "$esm" "$argonia" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}")"
 fi
 step "quests (seed, read back, diff, checks)"
 # (the places plugin kept as laid by --quests-only was held to these at its own deploy)
@@ -208,7 +217,7 @@ sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
 mark "faces, banners, signs, still copies (build VM)"
 # the build this lay carries: every machine step below is stamped with it, so a rerun of the same build starts at the
 # first step not done, and any change of what is laid lays it all again
-lay_key=$(input_key "$esm" "$esp" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
+lay_key=$(input_key "$esm" "$esp" "$argonia" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
   -- infra/gpu-box tools/places/hist_states.py tools/newart)
 if [ $preflight = 1 ]; then
   # the seal: only a green preflight writes one, of exactly the files it built and checked
@@ -216,7 +225,7 @@ if [ $preflight = 1 ]; then
   ps=(); for p in "${pex[@]}"; do ps+=("scripts/$(basename "$p")=$p"); done
   seal_make "$lay_key" "$(git rev-parse HEAD)" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
-    ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
+    Argonia.esp="$argonia" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
     "${ps[@]}" "${ds[@]}" "world@$esm" || { echo "places preflight: the seal could not be written" >&2; exit 1; }
   echo "PLACES PREFLIGHT OK: build $lay_key sealed at $SEAL_DIR/$lay_key (main $(git rev-parse --short HEAD)); nothing sent"; exit 0
 fi
@@ -248,6 +257,7 @@ put_plugins() {
   "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\ours\newworld\SEQ, C:\argonia\ours\scripts, C:\argonia\infra | Out-Null' &&
   "$run" put "$esp" C:/argonia/ours/newworld/ArgoniaNWPlaces.esp &&
   "$run" put "$scenes" C:/argonia/ours/newworld/ArgoniaScenes.esp &&   # laid after the places plugin by stack.ps1
+  { [ ! -f "$argonia" ] || "$run" put "$argonia" C:/argonia/ours/Argonia.esp; } &&   # the plugin the quests and scenes name (stack.ps1 OursPlugins)   # laid after the places plugin by stack.ps1
   "$run" ps 'Remove-Item C:\argonia\ours\newworld\SEQ\*.seq -Force -EA SilentlyContinue' &&
   { [ ! -f "$seq" ] || "$run" put "$seq" C:/argonia/ours/newworld/SEQ/; } &&
   { [ ! -f "$quests" ] || "$run" put "$quests" C:/argonia/ours/newworld/ArgoniaQuests.esp; } &&
