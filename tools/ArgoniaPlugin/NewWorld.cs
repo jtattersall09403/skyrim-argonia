@@ -647,10 +647,11 @@ static class NewWorld
     static Dictionary<(int, int), List<(FormKey, P3Float, float, uint)>> Critters(string plugDir, ForeignCopy fc, FormIds ids, SkyrimMod mod)
     {
         var res = new Dictionary<(int, int), List<(FormKey, P3Float, float, uint)>>();
-        var dir = Path.Combine(plugDir, "ecology", "critters");
-        if (!Directory.Exists(dir)) return res;
+        // ecology/critters: the spawners; ecology/landing: Skyrim's critter landing markers round them (patch.py `landing`)
+        var dirs = new[] { "critters", "landing" }.Select(d => Path.Combine(plugDir, "ecology", d)).Where(Directory.Exists).ToList();
+        if (dirs.Count == 0) return res;
         var bases = new Dictionary<string, FormKey>();
-        foreach (var f in Directory.EnumerateFiles(dir, "cy*.jsonl").Order())
+        foreach (var f in dirs.SelectMany(dir => Directory.EnumerateFiles(dir, "cy*.jsonl").Order()))
             foreach (var line in File.ReadAllLines(f))
             {
                 if (line.Length == 0) continue;

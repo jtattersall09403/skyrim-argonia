@@ -563,6 +563,7 @@ STORES = (
     Store("base harvest", O, "plugin/placed/ecology/harvest/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
     Store("creatures", O, "plugin/ecology/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
     Store("critters", O, "plugin/ecology/critters/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
+    Store("landing", O, "plugin/ecology/landing/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
     Store("harvest", O, "plugin/ecology/harvest/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
     Store("dressing", O, "plugin/dressing/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
     Store("map", O, "plugin/map/map.json", m_map, made=True, how="its boxes of cells; the LOD grid by its rule"),
@@ -717,7 +718,7 @@ def digests_fixed(out: Path) -> list[Path]:
                 if pm.exists():
                     doc["placed"]["shard_sha256"] = json.loads(pm.read_text())["shard_sha256"]
             put(man, doc, indent=indent)
-    for d, dirs in (("ecology", ("ecology", "ecology/critters")), ("ecology/harvest", ("ecology/harvest",)),
+    for d, dirs in (("ecology", ("ecology", "ecology/critters", "ecology/landing")), ("ecology/harvest", ("ecology/harvest",)),
                     ("dressing", ("dressing",))):
         man = out / "plugin" / d / "manifest.json"
         if man.exists():

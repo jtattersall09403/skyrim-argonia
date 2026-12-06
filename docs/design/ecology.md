@@ -117,7 +117,14 @@ hands its share to the next (`country_target`):
    spawners start torchbugs (401 `critterSpawnInsects_Many`, 58 `_Few`, 24 `DragonfliesFireflies24x7`, 15
    `Firefly24x7`, 9 night-only); 436 per km2 of inland still water within 60 m of it (marsh, pools, hot springs),
    245 at rivers, none at sea; a median 1 m from a tree and 115 m from a door. A place's Hists and sap pools take
-   theirs by hand (place-dressing, Hist sap).
+   theirs by hand (place-dressing, Hist sap). A torchbug, moth, bee or flesh fly flies to a reference of Skyrim's
+   moth plant list (`AAAMothPlantTypes` 0006F3F7: Skyrim's flowers and shrubs and its critter landing marker
+   00022201) within 1000 units of its spawner and deletes itself ten seconds after finding none (`FireFly.psc`,
+   `critterMoth.psc`). Our plants are not on the list, so every insect spawner has four of Skyrim's landing markers
+   150 to 600 units round it, 40 units above it: the world's by the ecology patch row `landing`, a place's by the
+   places' writer (`build.py` `landing_markers`). Skyrim's Tamriel has 2,427 of those markers, and 503 of its 507
+   insect spawners have a listed plant or marker in reach; `tools.newworld.ecology.landing_check` reads ours from
+   the written files.
 4. The record by band from the kind's list, weakest in D0 and strongest in D5. Its band copy (one NPC_ per record
    and band, `ANW_Eco_<source>_<band>`) has a fixed level, the band's foe level times the size class's share
    (insect 0.4, small 0.6, game 0.8, predator 1, giant 1.25), never the player's (decision 0035; no PC level

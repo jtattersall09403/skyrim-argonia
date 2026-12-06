@@ -101,3 +101,25 @@ def test_a_swap_onto_a_record_already_an_actor_at_another_level_gets_its_own_act
     acts = {a["name"]: a for a in json.loads((out / "actors.json").read_text())["actors"]}
     assert got["0,0/croc/0"]["actor"] == "B.esp:RealCroc@D2/predator"
     assert acts["B.esp:RealCroc@D2/predator"]["level"] == 10
+
+
+def test_landing_rings_each_listed_spawner_and_leaves_the_rest(tmp_path):
+    b = _base(tmp_path)
+    (b / "critters/cy+000.jsonl").write_text(
+        json.dumps({"base": "Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly", "cell": [0, 0], "fid": "F00009",
+                    "id": "c/torch", "x": 100.0, "y": 100.0, "z": 50.0, "region": "r"}) + "\n"
+        + json.dumps({"base": "S", "cell": [0, 0], "fid": "F0000A", "id": "c/other", "x": 1.0, "y": 1.0, "z": 0.0}) + "\n")
+    pat = tmp_path / "p.jsonl"
+    pat.write_text(json.dumps({"op": "landing", "marker": "Skyrim.esm:CritterLandingMarker_Small",
+                               "spawners": ["Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly"], "per": 3,
+                               "ring": [150, 600], "lift": 40, "why": "w", "by": "t"}) + "\n")
+    out = tmp_path / "out"
+    E.apply(b, out, pat, log=lambda *_: None)
+    got = _shard(out / "landing/cy+000.jsonl")
+    assert len(got) == 3 and {g["base"] for g in got} == {"Skyrim.esm:CritterLandingMarker_Small"}
+    for g in got:
+        d = ((g["x"] - 100) ** 2 + (g["y"] - 100) ** 2) ** 0.5
+        assert 149 <= d <= 601 and g["z"] == 90.0     # inside the 1000 units a torchbug looks for a plant
+    assert len({g["fid"] for g in got} | {"F00001", "F00002", "F00003", "F00004", "F00009", "F0000A"}) == 9
+    assert (out / "critters/cy+000.jsonl").read_bytes() == (b / "critters/cy+000.jsonl").read_bytes()
+    assert E.check(b, out, pat, log=lambda *_: None) == 0

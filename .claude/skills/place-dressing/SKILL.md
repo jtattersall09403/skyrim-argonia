@@ -127,7 +127,9 @@ door's threshold. The world gives the wild Hists theirs; a place's Hist stands o
 its torchbugs are the place's own. `draft check` fails every Hist or pool with none within 12 m
 (`python -m tools.places.draft.torchbugs list <place>` lists them) unless the place's `torchbugs_owed.json` lets it
 stand with a reason (`{"finding": ..., "why": ...}`, for a Hist whose ring holds no free spot); a place that adds
-them runs `owe` to drop the cured row. A night still at each Hist and pool given torchbugs goes on the place's
+them runs `owe` to drop the cured row. The places' writer rings each insect spawner with four of Skyrim's critter
+landing markers (torchbugs fly only to a listed plant or a marker within 14 m, and Skyrim's list holds none of our
+plants), so a spawner row needs nothing more. A night still at each Hist and pool given torchbugs goes on the place's
 `STATE.md` in-game list.
 
 A pool the record's look promises that is not a Hist's (black mud, a still pond) is the same puddle outline with the

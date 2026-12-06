@@ -45,7 +45,10 @@ bounded area:
   SRC}`, every creature of one record made another in place (position, rotation, identity and form id kept, the band
   actor copied with the new record's own toughness); `{"op": "remove", "base": SRC}`, every creature of one record
   taken out with nothing in its place; `{"op": "replace", "cells": [[cx, cy], ...]}`, those cells placed again by
-  today's rules (the cells a place change touched), a thing that lands where the base had it keeping its form id.
+  today's rules (the cells a place change touched), a thing that lands where the base had it keeping its form id;
+  `{"op": "landing", "marker": SRC, "spawners": [SRC, ...], "per": N}`, N landing markers round every critter of
+  those spawner records, in `ecology/landing` (flying insects die at once without a plant of Skyrim's list or a
+  landing marker in reach: docs/design/ecology.md, Torchbugs).
   A swap or remove may name `cells` to act there only; every row names `why` and `by`. Before it writes, the stage
   prints each row's count (swapped, removed; kept, added, removed per replaced cell); `python -m
   tools.newworld.ecology.patch plan` prints the same without writing. With no rows the patched ecology is the base

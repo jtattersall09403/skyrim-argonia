@@ -9,7 +9,12 @@ everything after it reads. A row is one of:
   place: position, rotation, identity and form id kept; its band actor copied with the new record's own toughness;
 - {"op": "remove", "base": SRC}: every creature of that base taken out (ids freed, nothing put in its place);
 - {"op": "replace", "cells": [[cx, cy], ...]}: those cells placed again by today's rules (a place change's cells);
-  a thing the rules put where the base had it keeps its form id, a new one takes a free one.
+  a thing the rules put where the base had it keeps its form id, a new one takes a free one;
+- {"op": "landing", "marker": SRC, "spawners": [SRC, ...], "per": N, "ring": [near, far], "lift": U}: N of Skyrim's
+  critter landing markers round every critter spawner of those bases, in the `landing` folder. A torchbug or moth
+  goes to a plant of Skyrim's moth plant list (AAAMothPlantTypes, the marker its first entry) within 1000 units of
+  its spawner and deletes itself ten seconds after it finds none (FireFly.psc, critterMoth.psc); our world's plants
+  are not on the list, so each spawner gets the markers Skyrim places beside its own (2,427 in Tamriel).
 
 `swap` and `remove` may name "cells" to act there only. Every row names "why" and "by". With no rows the patched
 ecology is the base, byte for byte.
@@ -24,6 +29,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import shutil
 import sys
@@ -36,8 +42,8 @@ PLUGIN = REPO / "out/newworld/plugin"
 BASE = PLUGIN / "placed/ecology"
 OUT = PLUGIN / "ecology"
 PATCHES = REPO / "newworld/sources/ecology_patches.jsonl"
-SHARDS = ("", "critters", "harvest")     # the folders of cy*.jsonl rows, relative to the ecology folder
-OPS = ("swap", "remove", "replace")
+SHARDS = ("", "critters", "harvest", "landing")     # the folders of cy*.jsonl rows, relative to the ecology folder
+OPS = ("swap", "remove", "replace", "landing")
 
 
 def rows(path: Path | None = None) -> list[dict]:
@@ -55,6 +61,8 @@ def rows(path: Path | None = None) -> list[dict]:
             raise SystemExit(f"{p.name} row {n}: a swap names from and to")
         if r["op"] == "remove" and not r.get("base"):
             raise SystemExit(f"{p.name} row {n}: a remove names its base")
+        if r["op"] == "landing" and not (r.get("marker") and r.get("spawners") and r.get("per")):
+            raise SystemExit(f"{p.name} row {n}: a landing names its marker, spawners and per")
         if r["op"] == "replace" and not r.get("cells"):
             raise SystemExit(f"{p.name} row {n}: a replace names its cells")
         out.append(r)
@@ -103,6 +111,37 @@ def _bonus(src: str, a: dict) -> int:
     return toughness.bonus(src, a["size"], a["band"], toughness.load())
 
 
+def _landing(shards: dict, r: dict, taken: set) -> int:
+    """Add r["per"] landing markers round every critter row of r["spawners"], each at a fixed spot from its spawner's
+    identity (a ring of r["ring"] units, r["lift"] above it), into the shard of the same name under landing/."""
+    from tools.newworld.ecology.place import ECO_FIRST, ECO_LAST, fid_of
+    want, near, far = set(r["spawners"]), *r.get("ring", (150.0, 600.0))
+    lift, given, added = float(r.get("lift", 40.0)), {int(f, 16) for f in taken}, 0
+    for rel in sorted(k for k in shards if k.startswith("critters/")):
+        out = shards.setdefault("landing/" + rel.split("/", 1)[1], [])
+        for ln in shards[rel]:
+            if not ln:
+                continue
+            o = json.loads(ln)
+            if o.get("base") not in want:
+                continue
+            for k in range(int(r["per"])):
+                ident = f"{o['id']}/landing/{k}"
+                d = hashlib.sha256(ident.encode()).digest()
+                ang = (k + d[0] / 256.0) * 2 * math.pi / int(r["per"])
+                rad = near + (far - near) * d[1] / 255.0
+                x, y = o["x"] + rad * math.cos(ang), o["y"] + rad * math.sin(ang)
+                fid = fid_of(ident, given)
+                assert ECO_FIRST <= fid <= ECO_LAST
+                taken.add(f"{fid:06X}")
+                out.append(json.dumps({"base": r["marker"], "cell": [math.floor(x / 4096), math.floor(y / 4096)],
+                                       "fid": f"{fid:06X}", "fn": "landing", "id": ident, "kind": "landing-marker",
+                                       "region": o.get("region"), "rz": 0.0, "x": round(x, 1), "y": round(y, 1),
+                                       "z": round(o["z"] + lift, 1)}, sort_keys=True))
+                added += 1
+    return added
+
+
 def patch(base: Path, pats: list[dict], log=print) -> dict:
     """The patched shards ({relative path: [line]}), actors and per-row tallies; nothing written."""
     from tools.newworld.ecology.place import edid_suffix
@@ -112,7 +151,10 @@ def patch(base: Path, pats: list[dict], log=print) -> dict:
     tally = []
     for r in pats:
         where, n = _cells(r), Counter()
-        if r["op"] == "replace":
+        if r["op"] == "landing":
+            n["added"] = _landing(shards, r, taken)
+            log(f"ecology patch: landing {r['marker']}: {n['added']} markers round {len(r['spawners'])} spawner kinds")
+        elif r["op"] == "replace":
             fresh = _fresh(base, where)
             for rel, lines in shards.items():
                 old = [json.loads(ln) for ln in lines if ln and tuple(json.loads(ln)["cell"]) in where]
@@ -186,6 +228,7 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
         return {"rows": 0}
     got = patch(base, pats, log)
     for rel, lines in got["shards"].items():
+        (out / rel).parent.mkdir(parents=True, exist_ok=True)
         (out / rel).write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     doc = json.loads((base / "actors.json").read_text())
     order = [a["name"] for a in doc["actors"] if a["name"] in got["actors"]]
@@ -232,6 +275,13 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
             fids.add(o["fid"])
             if "actor" in o and o["actor"] not in names:
                 faults.append(f"{o['id']}: actor {o['actor']} not in actors.json")
+    for g in sorted((out / "landing").glob("cy*.jsonl")) if not (base / "landing").exists() else []:
+        for ln in g.read_text().splitlines():
+            if ln:
+                o = json.loads(ln)
+                if o["fid"] in fids:
+                    faults.append(f"form id {o['fid']} given twice")
+                fids.add(o["fid"])
     if not pats:
         for f in sorted(p for p in base.rglob("*") if p.is_file()):
             g = out / f.relative_to(base)

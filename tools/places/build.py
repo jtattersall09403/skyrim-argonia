@@ -1193,6 +1193,41 @@ def source_light_fields(source_id: str | None) -> dict[str, dict]:
             or "dont_havok_settle" in (r.get("flags") or [])}
 
 
+# Skyrim.esm's flying-insect spawners (torchbugs, moths, bees) by local id, and its critter landing marker. The
+# insects go to a reference of Skyrim's moth plant list (AAAMothPlantTypes: its flowers and shrubs and this marker)
+# within 1000 units of the spawner and delete themselves when none is near (FireFly.psc, critterMoth.psc); our
+# plants are not on the list, so each spawner a place holds gets LANDING_PER markers round it, as Skyrim places its
+# own beside its spawners (tools/newworld/ecology/landing_check.py reads the written files).
+INSECT_SPAWNERS = frozenset({0x0D96C3, 0x0D96C2, 0x0C5209, 0x0C5208, 0x0C51FF, 0x0DDF4C, 0x0C9AF7, 0x0A914E})
+LANDING_MARKER = "Skyrim.esm:022201"     # CritterLandingMarker_Small
+LANDING_PER, LANDING_RING, LANDING_LIFT = 4, (150.0, 600.0), 40.0
+
+
+def landing_markers(row: dict, ids) -> list[dict]:
+    """The landing markers round one exterior row when it is an insect spawner of Skyrim's, else none."""
+    base = str(row.get("base") or "")
+    if not base.startswith("Skyrim.esm:") or not row.get("pos"):
+        return []
+    try:
+        local = int(base.split(":", 1)[1], 16)
+    except ValueError:
+        return []
+    if local not in INSECT_SPAWNERS:
+        return []
+    out = []
+    for k in range(LANDING_PER):
+        mid = f"{row['id']}/landing/{k}"
+        d = hashlib.sha256(mid.encode()).digest()
+        ang = (k + d[0] / 256.0) * 2 * math.pi / LANDING_PER
+        rad = LANDING_RING[0] + (LANDING_RING[1] - LANDING_RING[0]) * d[1] / 255.0
+        x, y, z = row["pos"][0] + rad * math.cos(ang), row["pos"][1] + rad * math.sin(ang), row["pos"][2] + LANDING_LIFT
+        out.append({"id": mid, "base": LANDING_MARKER, "pos": [round(x, 1), round(y, 1), round(z, 1)], "rot": [0.0, 0.0, 0.0],
+                    "scale": 1.0, "kind": "marker", "fk": ids(f"ref:{mid}"), "space": "exterior", "cell": list(cell_of(x, y)),
+                    "persistent": False, "disabled": row.get("disabled", False), "visible_when_distant": False,
+                    "dont_havok_settle": False})
+    return out
+
+
 def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: dict | None = None) -> dict:
     """Every space's refs as rows of ours; interiors with their copied header and navmesh source.
 
@@ -1219,6 +1254,7 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
                 row.pop("flags", None)
                 refs.append(row)
                 by_our[r["id"]] = row
+                refs += landing_markers(row, ids)
             continue
         sp = S["space"]
         plugin, cell_edid = resolve_copy(sp["copy_of"]) if sp.get("copy_of") else (None, None)
