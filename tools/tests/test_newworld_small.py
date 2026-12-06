@@ -189,3 +189,8 @@ def test_the_block_lays_the_road_paint_its_esm_check_judges():
     from tools.newworld import small
     # the esm stage's ground check holds every road vertex at no grass, which only road-paint's patch gives
     assert small.STAGES.index("ground-patch") < small.STAGES.index("road-paint") < small.STAGES.index("esm")
+
+
+def test_the_block_lays_the_flora_patch_its_edits_read():
+    from tools.newworld import small
+    assert small.STAGES.index("place") < small.STAGES.index("flora-patch") < small.STAGES.index("edits")
