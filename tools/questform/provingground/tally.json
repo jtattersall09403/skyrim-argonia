@@ -105,6 +105,11 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
+  "line.chain": {
+   "used_by": [
+    "MN03"
+   ]
+  },
   "line.leads:existing": {
    "used_by": [
     "MN01"

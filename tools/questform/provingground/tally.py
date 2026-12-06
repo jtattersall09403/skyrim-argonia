@@ -215,7 +215,11 @@ def from_records(records: Path = RECORDS) -> tuple[dict, dict]:
                 shapes["ending." + ("failed" if s["id"] >= 90 else "completed")].add(code)
             if s.get("told") is not None:      # the stage a hint's telling sets, its journal writing down the way
                 shapes["stage.told"].add(code)
+        replied = {r for t in rec.get("topics") or [] for r in t.get("replies") or []}
         for t in rec.get("topics") or []:
+            if t.get("replies") and t["id"] in replied:
+                # an exchange in order: a reply with replies of its own (a report, a hand-in, then a choice)
+                shapes["line.chain"].add(code)
             if t.get("tells"):                # a teller asked the way while a stage sends the player (blocks.md "Ask around")
                 shapes["line.tells"].add(code)
             if t.get("kind") == "speaks-first" and t.get("replies") and (t.get("person") or "").startswith("npc."):

@@ -75,6 +75,8 @@ By hand: `tools/ingame/hand.sh`.
    nothing about its prompt. A locked door is unlocked by the console before E (the door tool does this and says
    the lock); E on a lock opens the lockpicking screen, and leaving it leaves the game without its HUD or a working
    E. A caption's pointer marked "the console's pick" is what `prid` selected, not what the crosshair rests on.
+   A person whose AI is stopped by the console (`tai`) stays put but cannot speak a reply (his topic greys, a generic
+   line comes back and nothing the line does happens): turn his AI on before talking to him.
 4. **Each room**: the cold look from three views (the door, the far corner, the hearth or counter close up), as
    `place-look` (The cold look) says.
 

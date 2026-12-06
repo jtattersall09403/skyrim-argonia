@@ -29,9 +29,7 @@ Checks (after the second row): draft check PASS; check 17/17; promises PASS; pro
   check; walk_ready --proof takes the new game to the proving ground.
 - Fade holds black by Skyrim's imods (ARG_Effects, approved); a hostile person keeps its template's AI with the aggro
   radius on (builder HostileAI, approved; questcheck HostileRings fails a ringless one). Green plugin a2e420200cfd.
-- Re-walked on a2e420200cfd (film pg-rewalk-a2e4, stills 3262-3609): pg08 pg13 pg15 pg16 pg20 pg35 pg36 proven
-  (118). F010-F013 seen cured; F014 not a fault (the walker's D key after the lock closed). Recorder cures: done read
-  by the game's GetStageDone (pg13 90, pg15 20, pg33 20, pg34 20 read not done before), play clock still under menus.
+- Re-walked on a2e420200cfd: pg08 13 15 16 20 35 36 proven; F010-F013 cured; recorder reads done by GetStageDone.
 - F015 not a fault (ruling S). F016 cured in the builder (a new person: template factions less any foreign crime
   faction, the place's crime_faction or none; questcheck law check) and shown on 3d4e0aae0a27 (still 3774: crime gold
   0, no Eastmarch murder); seen waits for a still on the current places build. pg01 02 08 13 hand-walked on
@@ -44,7 +42,9 @@ Checks (after the second row): draft check PASS; check 17/17; promises PASS; pro
   stage 10 by console: theft trigger F017 open) and pg08 (four spells, Never., attack) PASS; pg09 thief attacks, line
   not caught. a8ab: pg28 bedroll PlayerFaction-owned, pg09 thief by the lever, pg37 cage+door at 398, pg39/pg40
   Ask around (posts 42, 43). a3254a4e2d0c (main c12a2c6b4: openings move no stage): pg41 a place's own person leads
-  (post 44 = Ashgate's way in; Naa-wulm 018174:ArgoniaNWPlaces.esp, no MN cast, work post 1,630 W; a Flawless
-  Amethyst no other station places; pg-test loads ArgoniaScenes.esp so CoreHolds hold his place talk). Rekey ignores
-  ids only renumbered by master order. To walk: pg28 41 36 (witnesses), 03 05 06 09 15 35 37 38 39 40, places list,
-  settings check (cde65469d). Keeper 13 sandboxes through the hall door.
+  (post 44 = Ashgate's way in; Naa-wulm 018174:ArgoniaNWPlaces.esp). Walked on a3254: pg28 36 09 39 40 PASS (stand-ins:
+  console moveto/kill/gold; keepers 13/39 wander far); pg41 all but the far greet (builder gave existing people 500:
+  fixed, GreetRadius, Existing flag; MN01 Dralin read 500 on main). pg42 (post 45, -26000,208600): report, jar
+  hand-in, two choices (line.chain). A `tai`-held person cannot reply (recipe in place-walk). Next: rekey on the
+  rebuilt plugin; walk pg41 far greet, pg28 theft by real play (86d71008e), pg42, pg37 when its change lands; places
+  lists, arrest check, settings check (cde65469d); play-machine update only when main is called ready.

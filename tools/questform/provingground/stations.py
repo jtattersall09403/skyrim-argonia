@@ -63,13 +63,15 @@ RESTORE_HEALTH = "03EB15:Skyrim.esm"           # AlchRestoreHealth: the effect o
 ITEMS = {"token": "00000A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": "034CDF:Skyrim.esm",
          "garlic": "034D22:Skyrim.esm", "note": "0E1640:Skyrim.esm",
          "stew": "064B3A:Skyrim.esm", "flower": "077E1C:Skyrim.esm", "wheat": "04B0BA:Skyrim.esm",
-         "healing": "03EADD:Skyrim.esm", "amethyst": "06851E:Skyrim.esm"}
+         "healing": "03EADD:Skyrim.esm", "amethyst": "06851E:Skyrim.esm",
+         "jar": "0FBC3A:Skyrim.esm"}
 BOOKS = {ITEMS["note"]}                        # items the game holds as books: the reader's item table names none
 # the names the player sees of the items a station gives, takes or asks for, as the game shows them (the reader
 # names them from the game; base_faults holds this table to the load order's own names)
 ITEM_NAMES = {"00000A:Skyrim.esm": "Lockpick", "034CDF:Skyrim.esm": "Salt Pile", "034D22:Skyrim.esm": "Garlic",
               "0E1640:Skyrim.esm": "Ulfr's Book", "077E1C:Skyrim.esm": "Blue Mountain Flower", "04B0BA:Skyrim.esm": "Wheat",
               "03EADD:Skyrim.esm": "Potion of Minor Healing", "06851E:Skyrim.esm": "Flawless Amethyst",
+              "0FBC3A:Skyrim.esm": "Torchbug in a Jar",
               "000804:Magic.esp": "Spell Tome: Mark",
               "000803:Magic.esp": "Spell Tome: Recall", "900029:Argonia.esp": "Spell Tome: Conjure Mudcrab"}
 # Magic Expanded's tomes of Mark and Recall and the spells they teach (station 35): the magic plan's two spells, whose
@@ -317,6 +319,12 @@ STATIONS = [
             "first, the menu open on his opening with two answers and none of his place talk; the stage stays 10 until "
             "an answer; walked away from, he greets again; after the answer sets 20 his routine and place talk return",
      "covers": ["line.leads:existing"]},
+    {"id": "pg42", "post": 45, "title": "An exchange in order: a report, a hand-in, a choice",
+     "why": "a report topic whose reply goes on to a hand-in offered only while the player holds the jar, then two "
+            "choices that each set the stage; the report's reply also goes straight to the choices for a player without "
+            "the jar; no step of the chain is a topic of its own, so walking away mid-chain leaves only the report "
+            "(MQ104 05DD45, MS05 0534DF; mn03's Heem-Jasa)",
+     "covers": ["line.chain"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
      "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
@@ -1711,6 +1719,36 @@ def _pg41(st):
            [f"stage {f.edid} = 10"], [f"stage {f.edid} = 10"])
     f.step("walk away mid-menu: he follows and greets again", [f"stage {f.edid} = 10"], [f"stage {f.edid} = 10"])
     f.step("pick an answer: stage 20; he walks back to his post; E on him: his place talk again",
+           [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg42(st):
+    f = Form(st); k = f.keeper()
+    jar = ITEMS["jar"]
+    t = f.ref(f"thing.{f.sid}.jar", "thing", "item", jar)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 45 wants my report. There is a torchbug in a jar by his post.")
+    f.stage(20, "I made my report to Keeper 45 and chose.", ending="completed")
+    f.objective(10, "Report to Keeper 45.", [10], [20], [k])
+    f.begin(k)
+    rep, hand, c1, c2 = (f"{f.sid}.{w}" for w in ("report", "jar", "keep", "free"))
+    f.line(rep, k, "I have come to report.", "Then report. Station 45: the report.", 10, 10, answers=[hand, c1, c2])
+    f.line(hand, k, "Here is the jar.", "A torchbug, still lit. Station 45: the hand-in.", 10, 10,
+           conditions=[{"is": "item_count_at_least", "item": jar, "count": 1}], kind="answer", answers=[c1, c2])
+    f.line(c1, k, "Keep it lit.", "So it stays. Station 45: the first choice.", 10, 10,
+           [{"do": "set_stage", "stage": 20}], kind="answer")
+    f.line(c2, k, "Let it go.", "So it goes. Station 45: the second choice.", 10, 10,
+           [{"do": "set_stage", "stage": 20}], kind="answer")
+    f.step("ask Keeper 45 to begin; take the torchbug in a jar by his post", [f"stage {f.edid} >= 10"],
+           [f"objective {f.edid} 10 shown"])
+    f.step("with the jar, talk to him: only the report is offered (no jar line, no choice at the top)",
+           [f"stage {f.edid} = 10"], [f"stage {f.edid} = 10"])
+    f.step("say the report: the jar line follows it; say that: the two choices; the stage stays 10 until a choice",
+           [f"stage {f.edid} = 10"], [f"stage {f.edid} = 10"])
+    f.step("walk away mid-chain and come back: only the report is offered again", [f"stage {f.edid} = 10"],
+           [f"stage {f.edid} = 10"])
+    f.step("without the jar (drop it), the report goes straight to the two choices; pick one: stage 20",
            [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
     return [f]
 

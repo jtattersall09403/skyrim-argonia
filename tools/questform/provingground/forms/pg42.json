@@ -1,0 +1,201 @@
+{
+ "version": 1,
+ "names": {
+  "0FBC3A:Skyrim.esm": "Torchbug in a Jar"
+ },
+ "quest": {
+  "id": "quest.pg.pg42",
+  "editor_id": "ARG_PG_PG42",
+  "name": "Proving Ground 45: An exchange in order: a report, a hand-in, a choice",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 45 wants my report. There is a torchbug in a jar by his post."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I made my report to Keeper 45 and chose."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Report to Keeper 45.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg42.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg42.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -26000.0,
+    "y": 208600.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 45"
+  },
+  {
+   "id": "thing.pg42.jar",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "0FBC3A:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -25930.0,
+    "y": 208690.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "name": "Torchbug in a Jar"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg42.begin",
+   "speaker": "person.pg42.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 45.",
+   "text": "Station 45: An exchange in order: a report, a hand-in, a choice.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg42.report",
+   "speaker": "person.pg42.keeper",
+   "kind": "topic",
+   "prompt": "I have come to report.",
+   "text": "Then report. Station 45: the report.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [
+    "pg42.jar",
+    "pg42.keep",
+    "pg42.free"
+   ]
+  },
+  {
+   "id": "pg42.jar",
+   "speaker": "person.pg42.keeper",
+   "kind": "answer",
+   "prompt": "Here is the jar.",
+   "text": "A torchbug, still lit. Station 45: the hand-in.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "item_count_at_least",
+     "item": "0FBC3A:Skyrim.esm",
+     "count": 1
+    }
+   ],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [
+    "pg42.keep",
+    "pg42.free"
+   ]
+  },
+  {
+   "id": "pg42.keep",
+   "speaker": "person.pg42.keeper",
+   "kind": "answer",
+   "prompt": "Keep it lit.",
+   "text": "So it stays. Station 45: the first choice.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg42.free",
+   "speaker": "person.pg42.keeper",
+   "kind": "answer",
+   "prompt": "Let it go.",
+   "text": "So it goes. Station 45: the second choice.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  }
+ ],
+ "triggers": [],
+ "must_live": []
+}

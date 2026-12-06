@@ -159,6 +159,10 @@ game's state is written beside the still and burnt into a caption strip under it
   wherever the camera points. A ref given as a form id that starts with a digit does not parse that way: send
   `prid <id>|activate player`. It stands in for E only: say so in the walk's notes each time, and the talk is seen
   only once someone at that place has also been opened by a walk-up and E.
+- **Holding a person still**: `prid <id>|tai` stops that person's AI so he stays where he is put, but a person with
+  his AI stopped cannot speak a reply: his topics grey as said, he answers with a generic line ("All right, then.")
+  and the line's results never run. Turn his AI back on (`tai` again) before pressing E; to keep a wanderer near, put
+  him by the player with `moveto player` and talk at once.
 - **A person who will not talk**: when neither E nor the console opens a person who shows "Talk", read what holds
   them before calling it a fault: `sqv <quest>` on the place's arrival scene (`ARG_SC_<Place>_Arrival...`, in
   ArgoniaScenes.esp) and on the place talk quest `ARG_PlaceTalk` shows whether each runs and who fills its
