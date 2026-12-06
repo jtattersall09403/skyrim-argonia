@@ -165,7 +165,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 - **Every skill or gold check has its own refusal** (quest-write rule 9) in the speaker's voice, which says what would change it (B09): the skill, the thing to bring or the price, in kind (a better tongue, a surer hand, coin, the thing itself in hand) and without a number. No failing check stands
   alone on the honest way through: the low-skill player gets a lesser outcome that still moves on.
 - **A talked route is an argument that settles the matter itself**: the player has nothing to promise or do afterwards.
-- **People by the name the game shows.** A person the player can meet is named as their base is named, with the role
+- **People by the name the game shows.** A person the player can meet is called what their base is called, with the role
   beside it once; pronouns follow the brief's sex for that person.
 - **One speaker, one fact, per place** (section 1). Give this speaker's own fact or their view of it in one clause.
 - **Wordings by regard.** The default wording is written for every line. A warm (regard 1 or more) and a cool (below

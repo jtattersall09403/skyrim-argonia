@@ -48,9 +48,9 @@ Nothing else is blocking: write it as a note with its weight (`high`, `low`), ra
   variant of it, unless a change reopens it (say how).
 - **Prefer subtraction**: a fix cuts, or rewrites a step with [principles/general.md](../quest-write/principles/general.md)'s
   table of dramatic jobs; it never adds a stage, branch, ending or mechanism a cut would answer.
-- **Rounds.** Round 1 reads the whole record. A later round reads only the rows changed since the last review
+- **Rounds**, as quest-system "How rounds converge" sets out. Round 1 reads the whole record. A later round reads only the rows changed since the last review
   (`git diff <last reviewed sha> -- story/data/` read against the export) and every row that cites them; the loop
-  ends when a round raises nothing blocking. A line record or outline is judged at its own level (spirit, arc, lore,
+  ends as quest-system says. A line record or outline is judged at its own level (spirit, arc, lore,
   motifs, branching, clashes); placements (g) are checked on a full record.
 - The lead decides which notes are acted on and when the loop ends.
 

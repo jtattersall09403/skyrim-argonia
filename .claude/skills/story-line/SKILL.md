@@ -142,7 +142,7 @@ be built. Places are those the game loads, with their form keys.
      outcome, none better in every column; a standing is written only with what it opens. A choice with a row that
      says only what people will say, or only that a standing moves, is not finished;
    - *the moment a player retells*;
-   - *a table of step, skill and ceiling block*: every step's mechanism named from quest-system's list, so the quest
+   - *a table of step, skill and ceiling block*: every step's mechanism taken from quest-system's list, so the quest
      writer never has to invent one;
    - *its sketch*: the stage table as the quest form will carry it, a fenced `sketch` block under the stage table
      ([buildable.md](buildable.md) §4), passing `python3 -m tools.questform sketch <the line's file>`, and then checked by its writer against

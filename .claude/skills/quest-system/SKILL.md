@@ -69,7 +69,7 @@ scene (a fade to black, the ending's music and the trees shown changing, then me
 cannot go on without; if one dies the quest fails with a journal entry. Quest-write rule 5 gives the windows, the
 message of a main or faction quest and the person needed only until a stage.
 
-**Every objective has a marker**, save a riddle side quest's place before it is found (quest-write rule 10).
+**Every objective has a marker**, save a riddle side quest's place before it is found (the block above: an objective with no marker until the player reaches its place).
 Directions in words are given as well, and every stage that sends the player to another place carries `sends`
 (quest-form.md, "Directions"; quest-write §4 step 8), which the reviewer follows on the world's data (quest-review).
 
@@ -104,7 +104,7 @@ quest-write rule 10.
 | 6 | The written lines checked against their intents | dialogue-write, section 6 (a reader, not the writer) | a row per topic: intent, delivered yes or no; every no answered |
 | 7 | Records into the game | [quest-build](../quest-build/SKILL.md) | the plugin seeded, read back, compared to zero, checked |
 | 8 | The built quest played on paper | quest-playtest, moment 2 | runs recorded |
-| 9 | The owner's walk check, then deploy | quest-build, last steps | an owner check posted; deployed when no stream is live |
+| 9 | Deploy, the agent's walk, then the owner's walk check | quest-build sections 6 to 8 | deployed when no stream is live; a walk sheet; an owner check posted |
 
 - **A minor quest** (one place's people, no line) starts at step 2 from a premise; steps 3 to 9 are the same.
 - **A whole line** runs step 1 once, then steps 2 to 8 per quest in the line's order, so each later quest is played

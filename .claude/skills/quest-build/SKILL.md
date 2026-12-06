@@ -8,7 +8,7 @@ description: Take Argonia's quest records into the game - compile every form, ch
 Before this: the written lines checked against their intents ([dialogue-write](../dialogue-write/SKILL.md) section 6). After this: quest-playtest on the built
 plugin, then the owner's walk. The path is in [quest-system](../quest-system/SKILL.md); how a form becomes records is
 [quest-form](../../../docs/design/quest-form.md) "How a form becomes records". No quest has a builder or a script of
-its own: what goes wrong in a build is fixed in the record, or reported to the builder's lane. Every step runs on the build VM, the machine the agents work on, where the game data and the staged
+its own: what goes wrong in a build is fixed in the record, or reported to the builder's lane. Sections 1 to 5 run on the build VM, the machine the agents work on, where the game data and the staged
 load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 
 ## 1. The forms, as one game
@@ -58,7 +58,7 @@ a shape no walk has proven is listed with the station to walk, and once the prov
   seeds once more on the merged tree before deploy. Quests the lead has marked as being rewritten whole (`rewriting`
   in `plugin.sh`) are left out when refused; every other quest's refusal fails the seed.
 - **A refusal** is one line, `questform <quest>: <rule>: <what>`, and fails the seed (the
-  [quest-form](../../../docs/design/quest-form.md) "refusals" list says what each rule means). Fix it in the record:
+  [quest-form](../../../docs/design/quest-form.md) "The rules" says what each rule means). Fix it in the record:
   a spot with no navmesh within 300 units is moved to a measured one (`bash tools/ArgoniaPlugin/plugin.sh inspect
   navnear:<x>:<y>:<z>`, `cellgrid:<cell>:<x>:<y>:<z>:<step>`), a `not-placed` thing at a new-world place gets its spot in the place studio's Quests layer (finalise writes it to
   the place's `quests.jsonl`, which the compiler reads as its `at`; an exterior spot on Aphon or Skeith Isle is
