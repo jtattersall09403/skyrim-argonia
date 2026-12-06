@@ -678,3 +678,6 @@
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796563813.31, "end": 1796563829.64, "secs": 16.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796553785", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "phase", "at": 1796563857.8, "name": "waiting on lead", "note": "", "pass": "p1796553785"}
 {"t": "pass", "at": 1796563857.89, "edge": "end", "what": "stations on b2c1f32d6027: pg02 pg08 pg36 pg09 pg28", "pass": "p1796553785"}
+{"t": "pass", "at": 1796566455.42, "edge": "start", "what": "pg41: an existing place person leads; pg28 reshaped; proof plugin on main", "id": "p1796566455", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796566703.55, "name": "pg41: an existing place person leads", "note": "", "pass": "p1796566455"}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796567414.6, "end": 1796567426.92, "secs": 12.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796566455", "args": "check proving-ground --no-build", "counts": {}}
