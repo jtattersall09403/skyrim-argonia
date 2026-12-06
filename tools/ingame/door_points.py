@@ -51,16 +51,35 @@ def turn(state: dict, inner: str) -> str:
     return f"{round(state['facing']['z'] + 180) % 360} {round(math.degrees(math.atan2(ix - x, iy - y)) % 360)}"
 
 
+def pointed(state: dict) -> str:
+    """The hex id of the reference under the crosshair, for `-Cmd 'ref=<id>'`; '' when none."""
+    p = state.get("pointer") or {}
+    return (p.get("ref") or "").split()[-1] if p.get("ref") and not p.get("picked") else ""
+
+
+def lock(state: dict) -> str:
+    """'locked <level>' when the reference read with `ref=` is locked, else 'open'. A locked door is unlocked by the
+    console before E: E on it opens the lockpicking screen, and leaving that screen leaves the game without its HUD
+    or a working E, which wedges every later still."""
+    from tools.ingame.state import LOCKS
+    r = state.get("ref") or {}
+    return f"locked {LOCKS.get(r.get('lock_level'), r.get('lock_level'))}" if r.get("found") and r.get("locked") else "open"
+
+
 def where(state: dict) -> str:
     """'outside' when the player stands in a world (an exterior cell), 'inside <cell>' in a room; with what the crosshair
     rested on, so a door that took nobody anywhere says whether the tool aimed at it."""
     p = state.get("pointer")
-    aim = f"pointer {p['ref']}" if p else "pointer none (the tool aimed at nothing)"
+    aim = (f"pointer {p['ref']}" if p and not p.get("picked") else
+           "pointer none (the tool aimed at nothing)" if not p else f"pointer none (only the console's pick, {p['ref']})")
     return ("outside" if state.get("worldspace") else f"inside {state.get('cell')}") + f" | {aim}"
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "--where":
+    if sys.argv[1] in ("--pointed", "--lock"):
+        st = json.load(open(sys.argv[2]))["state"] or {}
+        print(pointed(st) if sys.argv[1] == "--pointed" else lock(st))
+    elif sys.argv[1] == "--where":
         print(where(json.load(open(sys.argv[2]))["state"] or {}))
     elif sys.argv[1] == "--turn":
         print(turn(json.load(open(sys.argv[2]))["state"], sys.argv[3]))

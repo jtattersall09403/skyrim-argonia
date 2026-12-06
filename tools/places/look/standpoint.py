@@ -28,6 +28,7 @@ SAMPLES = 48          # points read on the subject's surface
 TRIES = 80            # stands whose view is read, best placed first
 GOOD = 0.9            # a stand with this share in view is taken at once
 DOOR_GOOD = 0.6       # a door's stand square on to its leaf is taken with this share (its frame hides its edges)
+DOOR_STEP = 64.0      # a door's stand floor is within a step of its leaf's foot (never the bed under a ship's deck)
 ENOUGH = 0.5          # under this share in view, no stand is offered
 
 
@@ -72,7 +73,8 @@ def subject(pieces: list[dict], door=None, point=None, ground=None) -> dict:
             "ids": {p["id"] for p in pieces}, "door": door_b,
             "building": any(p.get("kind") in ("building", "house") for p in pieces),
             "door_leaf": bool(pieces) and all(p.get("kind") == "door" for p in pieces),
-            "door_axis": _axis(pieces[0]) if pieces else None}
+            "door_axis": _axis(pieces[0]) if pieces else None,
+            "foot": float(lo[2])}
 
 
 def _axis(piece: dict) -> float | None:
@@ -180,6 +182,8 @@ def find(pieces: list[dict], ground, sub: dict, start=None, mesh=None, near: boo
         return r
     cands.sort(key=rank)
     best, tried = None, 0
+    if sub.get("door_leaf") and sub.get("foot") is not None:   # stood at from the floor its leaf opens onto
+        cands = [q for q in cands if abs(q[2] - sub["foot"]) <= DOOR_STEP]
     for q in cands:
         if tried >= TRIES:
             break

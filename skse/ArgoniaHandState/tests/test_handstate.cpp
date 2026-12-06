@@ -62,6 +62,8 @@ int main() {
   assert(k.find("{\"name\":\"Neeba\",\"id\":\"0A00AB12\",\"cell\":\"ANP_Longhouse\",\"package\":\"ANW_Sleep22\","
                 "\"furniture\":\"BedRoll 0001\",\"pos\":[1,0,0],\"sitting\":false,\"sleeping\":true") != std::string::npos);
   assert(k.find("},{\"name\"") != std::string::npos && k.back() == '}');
+  q.pointer_picked = true;   // the console's selection, not the crosshair: said so
+  assert(json(q, true).find("\"base\":\"WRDoor 000123\",\"picked\":true}") != std::string::npos);
   // the package's procedure, the scene holding the actor and its AI: a run-time package is told apart by them
   assert(k.find("\"procedure\":-1,\"scene\":\"\",\"ai\":true}") != std::string::npos);
   pr.procedure = 15; pr.scene = "MQ_Scene 00ABCD"; pr.ai = false; q.people = {pr};

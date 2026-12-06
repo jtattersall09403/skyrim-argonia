@@ -109,6 +109,7 @@ struct Sample {
   long done = 0;                     // the last command id applied
   // what the crosshair rests on, as the game's own pick has it (empty when nothing): "<name> <id>" and its base
   std::string pointer, pointer_base;
+  bool pointer_picked = false;       // no crosshair pick: the pointer is the console's selected reference (prid)
   // the people of the loaded cells: who, where, what each is doing (filled every couple of seconds)
   struct Person {
     std::string name, id, cell, package, furniture;
@@ -233,7 +234,8 @@ inline std::string json(const Sample& s, bool settled) {
            (s.ref_locked ? "true" : "false") + ",\"lock_level\":" + std::to_string(s.ref_lock) + ",\"owner\":\"" +
            esc(s.ref_owner) + "\",\"cell_owner\":\"" + esc(s.ref_cell_owner) + "\"}") +
          ",\"pointer\":" + (s.pointer.empty() ? std::string("null") :
-           "{\"ref\":\"" + esc(s.pointer) + "\",\"base\":\"" + esc(s.pointer_base) + "\"}") +
+           "{\"ref\":\"" + esc(s.pointer) + "\",\"base\":\"" + esc(s.pointer_base) + "\"" +
+           (s.pointer_picked ? std::string(",\"picked\":true") : std::string()) + "}") +
          ",\"people\":" + people_json(s.people) + ",\"spawners\":" + spawners_json(s.spawners) + "}";
 }
 

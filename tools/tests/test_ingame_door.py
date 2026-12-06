@@ -60,3 +60,26 @@ def test_a_tall_hut_door_is_aimed_at_eye_height_on_its_panel():
     lx, ly = x - row["pos"][0], y - row["pos"][1]          # on the panel: inside the bounds across, turned back
     t = row["rot"][2]
     assert -120 <= lx * math.cos(t) - ly * math.sin(t) <= 72 and -51 <= lx * math.sin(t) + ly * math.cos(t) <= 14
+
+
+def test_a_locked_door_is_unlocked_by_the_console_never_opened_with_e():
+    """Nesh-Deeka's door (Helstrom walk 4, still 3642): locked Apprentice; E opened lockpicking, and leaving it left
+    the game with no HUD and no working E for the rest of the walk."""
+    st = {"pointer": {"ref": "1B0112CE", "base": "1B0011F3"},
+          "ref": {"id": "1B0112CE", "found": True, "locked": True, "lock_level": 1}}
+    assert door_points.pointed(st) == "1B0112CE"
+    assert door_points.lock(st) == "locked apprentice"
+    assert door_points.lock({"ref": {"found": True, "locked": False, "lock_level": -1}}) == "open"
+    assert door_points.pointed({"pointer": None}) == ""
+    src = Path(__file__).parents[1].joinpath("ingame/door.sh").read_text()
+    assert src.index("prid $ptr|unlock") < src.index('"$L-2inside" -Keys E')
+
+
+def test_the_consoles_pick_is_never_read_as_what_the_crosshair_rests_on():
+    """After `prid`, the plugin falls back to the console's selection when the crosshair rests on nothing; walk 4 read
+    that stale pick (1B0112CE) as the pointer at three other doors."""
+    from tools.ingame import state
+    st = {"pointer": {"ref": "1B0112CE", "base": "1B0011F3", "picked": True}, "worldspace": "ArgoniaBlackMarsh"}
+    assert door_points.pointed(st) == ""
+    assert door_points.where(st) == "outside | pointer none (only the console's pick, 1B0112CE)"
+    assert "the console's pick, not the crosshair" in state.reads({"state": st})

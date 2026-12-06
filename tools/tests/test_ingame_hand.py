@@ -207,7 +207,7 @@ def test_inv_closes_the_console_after_its_still():
 
 def test_pointer_falls_back_to_the_selected_ref():
     src = Path(__file__).parents[2].joinpath("skse/ArgoniaHandState/src/main.cpp").read_text()
-    assert "if (!r) r = RE::Console::GetSelectedRef();" in src
+    assert "if (!r) { r = RE::Console::GetSelectedRef(); s.pointer_picked = static_cast<bool>(r); }" in src
 
 
 def test_a_machine_without_the_move_script_is_sent_it_once(tmp_path):
@@ -218,3 +218,10 @@ def test_a_machine_without_the_move_script_is_sent_it_once(tmp_path):
     r = call(tmp_path, run, "gate", "-Keys", "W")
     assert r.returncode == 0, r.stderr
     assert "hand_move.ps1" in log.read_text() and Path(r.stdout.strip()).exists()
+
+
+def test_a_console_clear_is_dropped_as_the_game_has_none():
+    """Helstrom walk 4: 'clr' typed in the console answered 'Script command "clr" not found'."""
+    from pathlib import Path
+    src = Path(__file__).parents[2].joinpath("infra/gpu-box/hand.ps1").read_text()
+    assert "@('clr', 'cls', 'clear')" in src and "continue" in src

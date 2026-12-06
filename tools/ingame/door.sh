@@ -17,6 +17,15 @@ shot() { "$@" 2>/dev/null | tail -1; }
 at_() { "$py" "$here/door_points.py" --where "${1%.jpg}.json"; }
 p=$(cd "$repo" && shot "$py" -m tools.ingame.look --label "$L-1door" -- "$place" "$st" "$at"); echo "$p"
 w=$(at_ "$p"); echo "  at the door: $w"
+# a locked door is unlocked by the console first, never opened with E: E brings up the lockpicking screen, and leaving
+# it leaves the game without its HUD or a working E for every later still
+ptr=$("$py" "$here/door_points.py" --pointed "${p%.jpg}.json")
+if [ -n "$ptr" ]; then
+  q=$(shot "$H" "$L-lock" -Cmd "ref=$ptr" -Wait); lk=$("$py" "$here/door_points.py" --lock "${q%.jpg}.json")
+  rm -f "${q%.jpg}".*
+  case $lk in locked*) echo "  the door is $lk: unlocked by the console for this walk (the session is not saved)"
+    shot "$H" "$L-unlock" -Console "prid $ptr|unlock" -Wait | { read -r u; rm -f "${u%.jpg}".*; } ;; esac
+fi
 p=$(shot "$H" "$L-2inside" -Keys E -Wait); echo "$p"
 w=$(at_ "$p")
 case $w in outside*) echo "DOOR DID NOT TAKE THE PLAYER IN: $w" >&2; exit 4 ;; esac

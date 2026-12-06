@@ -126,3 +126,18 @@ def test_a_door_alone_is_stood_at_within_the_games_reach_of_its_leaf():
     wide = {"radius": 170.0, "building": False}
     assert standpoint.stand_off(dict(wide, door_leaf=True)) <= standpoint.DOOR_REACH
     assert standpoint.stand_off(dict(wide, door_leaf=False)) > 300.0
+
+
+def test_a_door_is_stood_at_from_the_floor_its_leaf_opens_onto(monkeypatch):
+    """The Boatmen's Lodge door on a ship's deck (foot z 149): a stand on the bed under the deck (z -130) is square on
+    and in reach, but no player stands there; the stand is the one on the deck."""
+    from tools.places.look import standpoint
+    monkeypatch.setattr(shape, "REAL", False)
+    _mesh("m/shipdoor.nif", ([-60, -5, 0], [60, 5, 200]))
+    door = _piece("d", (0, 0, 149), (-60, -5, 149), (60, 5, 349), "door", "ShipDoor", "m/shipdoor.nif")
+    sub = standpoint.subject([door])
+    assert sub["door_leaf"] and abs(sub["foot"] - 149) < 1
+    under, deck = [0.0, 100.0, -130.0], [0.0, 120.0, 150.0]
+    monkeypatch.setattr(standpoint, "candidates", lambda *a, **k: [under, deck])
+    got = standpoint.find([door], None, sub)
+    assert got["stand"] is not None and abs(got["stand"][2] - (150.0 + standpoint.framing.STAND_EYE)) < 1

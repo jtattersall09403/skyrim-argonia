@@ -273,7 +273,7 @@ void Tick() {
   }
   // the crosshair's reference; when its event names none (actors, skinned pieces), the console's selected reference
   auto r = pointed.get();
-  if (!r) r = RE::Console::GetSelectedRef();
+  if (!r) { r = RE::Console::GetSelectedRef(); s.pointer_picked = static_cast<bool>(r); }
   if (r) { s.pointer = Key(r.get()); s.pointer_base = Key(r->GetBaseObject()); }
   if (tick++ % 8 == 0) { people = People(p); spawners = Spawners(p); }   // every two seconds
   s.people = people;

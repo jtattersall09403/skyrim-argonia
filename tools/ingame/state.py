@@ -53,7 +53,8 @@ def reads(answer: dict) -> str:
             lock = "locked, " + LOCKS.get(r.get("lock_level"), str(r.get("lock_level"))) if r.get("locked") else "unlocked"
             parts.append(f"ref {r.get('id')}: {lock}, owner {r.get('owner') or 'none'}, its cell's owner {r.get('cell_owner') or 'none'}")
     p = s.get("pointer")
-    parts.append(f"pointer {p['ref']} ({p['base']})" if p else "pointer none")
+    parts.append((f"pointer {p['ref']} ({p['base']})" + (", the console's pick, not the crosshair" if p.get("picked") else ""))
+                 if p else "pointer none")
     if "people" in s:
         parts.append(f"people {len(s['people'])}")
     return " | ".join(parts)
