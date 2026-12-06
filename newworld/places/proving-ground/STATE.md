@@ -23,10 +23,6 @@ Hist: young HistTree04 + dead twin on LOOK013 by post 9; states hist-living / hi
 Checks (after the second row): draft check PASS; check 17/17; promises PASS; probe --mesh: rows on the main mesh.
 ## Block proof (2026-12-05)
 - Walk by hand on a new game (walk_ready --new-game --proof, film per sitting); `proven --hand <st> [--shapes a,b] "..."`.
-- Fix batch landed (plugin 754d8a6b4c7b, all 39 forms incl. pg35): pg13 witness window to 10 (station data); the
-  recorder reads a failed ending (kFailed); pg08 crab 5,000 beyond the bandit (it came down and killed him), spell
-  asked by our copy 80005F; pg15 Keeper 15; pg20 arrival box 900 east of post 23 (it held the talker) + arrival_faults
-  check; walk_ready --proof takes the new game to the proving ground.
 - Fade by Skyrim imods; a hostile keeps its template AI with aggro radius (HostileAI, approved).
 - Re-walked on a2e420200cfd: pg08 13 15 16 20 35 36 proven; F010-F013 cured. F015 not a fault (ruling S).
 - F016 cured in the builder (a new person: template factions less any foreign crime faction, the place's crime_faction or none; questcheck law check) and shown on 3d4e0aae0a27 (still 3774: crime gold
@@ -45,6 +41,10 @@ Checks (after the second row): draft check PASS; check 17/17; promises PASS; pro
   fixed, GreetRadius, Existing flag; MN01 Dralin read 500 on main). pg42 (post 45, -26000,208600): report, jar
   hand-in, two choices (line.chain). On 7146: pg41 42 28 36 13 walked. Recorder: eye steps end RECORDED, never PASS.
   05e1d2588e04: pg37 walked (held; faults b,c to the quest lane); pg42's new chain FAILS (three lines after the report).
-  proven diff: a VMAD differing only by empty arrays is the same (rekeyed_alike). Hostiles come in at their station's
-  arrival (pg31 raider, pg37 crab; switch-cause allows arrive); pg24b is a deer's death; 13/39 held; door.sh
-  says every unlock. Plugin ebfa5db87b90. Next turn: pg42 pg02 pg09 pg36 pg31 pg37(cage by play) pg24b; lists, arrest.
+  Station 43 (post 46, MN05's alias order: holders first) PASS. Walked on 1e3a188dd7c2 and proven: pg42 (three ways),
+  pg02 (empty-array VMAD carry), pg09 and pg36 (keepers hold), pg31 (raider on at arrival). pg37 FAIL: the captive
+  unlocks her own cage in the crab fight (with her off the door stays locked; Expert no help); cured by a key nobody
+  holds (044E78, blocks.md). pg24b: the deer wandered ~9,000 off; now switched on at arrival (zone.pg24b.post). Both
+  cures in plugin dfcf6b793bcf (a074d1770): walk on the next update. Still tool: 0-byte stills were an unknown key
+  name (hand.ps1 checks keys first; hand.sh fails with the log; 81c05a2c1). Next: pg37 + pg24b walks, outposts'
+  lists, arrest, beard by play, settings page (HAND_PUT=1 on the first move).
