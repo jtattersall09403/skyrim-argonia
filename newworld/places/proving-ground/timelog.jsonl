@@ -675,3 +675,4 @@
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796556513.72, "end": 1796556514.88, "secs": 1.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796553785", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "phase", "at": 1796556569.4, "name": "walk: new game on 7c1b1ece263f", "note": "", "pass": "p1796553785"}
 {"t": "phase", "at": 1796560442.21, "name": "walk pg28 pg09 on 5d10f407a2bd", "note": "", "pass": "p1796553785"}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796563813.31, "end": 1796563829.64, "secs": 16.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796553785", "args": "check proving-ground --no-build", "counts": {}}
