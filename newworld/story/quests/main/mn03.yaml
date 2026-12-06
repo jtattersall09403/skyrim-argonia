@@ -547,7 +547,7 @@ stages:
   place: outpost-m6-m66
   journal: text.journal.mn03.40
   sends: {"from": "jal-veesa", "to": "outpost-m6-m66", "lines": ["topic.mn03-tell-hide"], "routes": [[{"by": "foot", "way": "road", "heading": "south", "past": ["way:jal-veesa:north", "sign:16", "sign:36"]}]]}
-  journalText: "Vosh-Leera knew the place from what I told her. It is Teel-Fen Weir, a weir-wardens' camp south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own. I leave town by the walks off the north road and follow the road south; it forks twice, and both times the signpost's arm for Teel-Fen Weir shows the way. The young Hist is the first thing I will see there. Heem-Jasa minds its tree there, and
+  journalText: "Vosh-Leera knew the place from what I told her. It is Teel-Fen Weir, a camp of the Sedge-Wardens south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own. I leave town by the walks off the north road and follow the road south; it forks twice, and both times the signpost's arm for Teel-Fen Weir shows the way. The young Hist is the first thing I will see there. Heem-Jasa minds its tree there, and
     Vosh-Leera told me to see what she knows before I go near the hide."
   objectives:
   - id: heem

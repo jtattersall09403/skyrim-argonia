@@ -188,7 +188,7 @@ foundation: 'Built from main-plot.md §5 quest 5 and the rank table. The player 
   (the travel network''s fare line, 25 gold) to Helstrom''s city tree, where Cheeval-Xu works the rootworm, and finds Nesh-Deeka in the Runners'' Room, behind the east door at the back of the Xanmeer''s throne hall, where she keeps the city''s runners under her cover; the main quest unlocks its door at stage 10. Nesh-Deeka hears the report and tells the
   player what the Eye of Argonia is and where it lies; the player says what the draught must be for and she agrees. To prove
   the player she sends them for a jar of stolen sap kept by Keel-Raa, an Unbound go-between who lodges at the Boatmen''s
-  Lodge (Helstrom''s inn, a ship''s hold interior kept by Sleeps-Last) with two hired men beside him, none hostile, in a
+  Lodge (Helstrom''s inn, a ship''s hold interior kept by Sleeps-Last) with two hired blades beside him, none hostile, in a
   band of ours whose members'' wrongs Helstrom''s levy does not punish (Skyrim''s flag that reports no crimes against its
   members). The jar is in his pack, a knapsack on the crates behind the three. The player lifts it from the pack unseen
   (Sneak), buys it for 100 gold (he gives the player the pack, and so the one jar in it), or fights the three for it. On the
@@ -211,7 +211,7 @@ actionPlan:
   reason: the jar is in Keel-Raa's pack on the crates behind him and his men, who face the lodge's door
 - skill: One-Handed
   use: fight-people
-  reason: Keel-Raa and two hired men; attacking his band is no crime
+  reason: Keel-Raa and two hired blades; attacking his band is no crime
 - skill: Destruction
   use: fight-people
   reason: the same fight in a cramped hold
@@ -225,7 +225,7 @@ truth:
   - npc.mn.keel-raa
   where: Helstrom
   what: Keel-Raa, a tribeless Argonian who carries sap between the Unbound's crews and buyers, came to Helstrom with a jar
-    of stolen sap in his pack and two hired men, Varus Atrius and Ah-Meesei, and took a room at the Boatmen's Lodge to wait
+    of stolen sap in his pack and two hired blades, Varus Atrius and Ah-Meesei, and took a room at the Boatmen's Lodge to wait
     for a buyer. His band pays the levy to look away.
 - id: t2
   when: unknown
@@ -250,7 +250,7 @@ facts:
   claim: Cuts-the-Old-Knot's draught is to make her strong enough to kill the beast that keeps the Root, as the old songs tell it.
   from: t3
 - id: fact.mn05.go-between
-  claim: Keel-Raa, an Unbound go-between, lodges at the Boatmen's Lodge with two hired men and a jar of stolen sap in his
+  claim: Keel-Raa, an Unbound go-between, lodges at the Boatmen's Lodge with two hired blades and a jar of stolen sap in his
     pack.
   from: t1
 - id: fact.mn05.aim
@@ -349,7 +349,7 @@ cast:
     status: existing in the Helstrom draft (newworld/places/helstrom/people.jsonl)
     race: Argonian
     sex: male
-    role: the rootworm handler at the root landing
+    role: the root-tender at the root landing
   name: Cheeval-Xu
 - id: npc.mn05.find-okeem-zuul
   persona:
@@ -849,7 +849,7 @@ placements:
   anchor:
     place: helstrom
     rule: navmesh
-    need: in the Runners' Room of the Xanmeer (HelstromXanmeer), standing at its table, 9 to 18 by her place routine, at her house (01ArgonianHouseinside.8) at night; the marker is on her, so the quest does not rest on the hours
+    need: in the Runners' Room of the Xanmeer (HelstromXanmeer), standing at its table, 9 to 11 and 13 to 18 by her place routine, at her house (01ArgonianHouseinside.8) at night; the marker is on her, so the quest does not rest on the hours
     room: Runners' Room
   enabled: true
 - ref: door.mn.tally-room
@@ -1335,7 +1335,7 @@ stages:
   sends: {"from": "jal-veesa", "to": "helstrom", "lines": ["mn04:topic.mn04-ride", "mn04:topic.mn04-vosh-report"], "why": "the overland way to Helstrom is too dangerous for the player yet", "routes": [[{"by": "rootworm", "to": "helstrom", "fare": 25}]]}
   journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. She keeps the city's runners in the Runners' Room of the Xanmeer, the great stone hall at the far end of Helstrom's main street.
     Weeltul sends riders there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold, and Vosh-Leera told me to go that way and no other: the overland way to Helstrom is too dangerous for me yet. The worm comes up at the
-    root landing under Helstrom's city tree, and the rootworm handler there can point the way to the Xanmeer."
+    root landing under Helstrom's city tree, and Cheeval-Xu, the root-tender there, can point the way to the Xanmeer."
   objectives:
   - id: nesh
     text: text.objective.mn05.nesh
@@ -1376,7 +1376,7 @@ stages:
 - id: 20
   place: helstrom
   journal: text.journal.mn05.20
-  journalText: "Nesh-Deeka heard my report. The Eye is the Eye of Argonia, the old priest-kings' jewel of Hist amber. It lies at the Root, where every tree's roots meet under the sea, behind a gate that the old kings sealed, and no living diver has found it. In the old songs a beast guards the Root, but nobody living has seen it. I said the draught must be to kill that beast, and she agreed. To prove me, she wants a jar of stolen sap from Keel-Raa, an Unbound go-between lodging at the Boatmen's Lodge. He keeps it in his pack, with his two hired men beside him. They will fight me if they catch me at it, and the levy does not count a fight with his band as a crime. He will sell it for a hundred gold. She wants the jar brought to her."
+  journalText: "Nesh-Deeka heard my report. The Eye is the Eye of Argonia, the old priest-kings' jewel of Hist amber. It lies at the Root, where every tree's roots meet under the sea, behind a gate that the old kings sealed, and no living diver has found it. In the old songs a beast guards the Root, but nobody living has seen it. I said the draught must be to kill that beast, and she agreed. To prove me, she wants a jar of stolen sap from Keel-Raa, an Unbound go-between lodging at the Boatmen's Lodge. He keeps it in his pack, with his two hired blades beside him. They will fight me if they catch me at it, and the levy does not count a fight with his band as a crime. He will sell it for a hundred gold. She wants the jar brought to her."
   onEnter:
   - setFactionRank:
     - faction.toh-reel-ka-contact
@@ -1384,7 +1384,7 @@ stages:
   objectives:
   - id: jar
     text: text.objective.mn05.jar
-    objectiveText: "Get Keel-Raa's jar of sap at the Boatmen's Lodge, where his two hired men guard him."
+    objectiveText: "Get Keel-Raa's jar of sap at the Boatmen's Lodge, where his two hired blades guard him."
     target: npc.mn.keel-raa, thing.mn05.keel-raa-pack, thing.mn.stolen-sap-jar
     completeWhen:
       questStage:
@@ -1420,7 +1420,7 @@ stages:
       wants proof of me.
     next: Get Keel-Raa's jar at the Boatmen's Lodge and bring it to Nesh-Deeka.
     ways: 'Take the jar from his pack on the crates behind him unseen (Sneak); buy it for 100 gold, and he gives me the
-      pack; or fight him and his two hired men (no crime: the levy ignores their band).'
+      pack; or fight him and his two hired blades (no crime: the levy ignores their band).'
     carriers:
     - know: the Eye and the Root
       by:
@@ -1463,7 +1463,7 @@ stages:
     actions:
     - skill: One-Handed
       use: fight-people
-      target: Keel-Raa and his two hired men
+      target: Keel-Raa and his two hired blades
     - skill: Destruction
       use: fight-people
       target: the three
@@ -1557,7 +1557,7 @@ stages:
   journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka, with the order's
     armour, two hundred gold and a key to the Runners' Room. A chest in that room is mine now, and she gave me a key to her house, where the spare mat is mine to sleep on; the order's traders will deal with me now. The order means to find the Root before the
     Unbound, and she wants me to use the Eye where it sits to heal the trees. Her one lead is that an \"Eye of Argonia\" is
-    for sale in Gideon's market. Cheeval-Xu, the rootworm handler at the root landing under Helstrom's city tree, can send me there
+    for sale in Gideon's market. Cheeval-Xu, the root-tender at the root landing under Helstrom's city tree, can send me there
     by the rootworm."
   onEnter:
   - changeDisposition:
@@ -1688,7 +1688,7 @@ topics:
   stages:
   - 10
   essential: false
-  intent: "Cheeval-Xu, the rootworm handler at the root landing under the city tree, where the rootworm comes up. Tells: he
+  intent: "Cheeval-Xu, the root-tender at the root landing under the city tree, where the rootworm comes up. Tells: he
     takes the rootworm's fares here and shows riders where to go down to it. Nesh-Deeka keeps the city's runners in the Xanmeer, the great stone hall at the far end of the main street: through the Lamp Walk, across the hall, and the east door behind the empty throne, named Runners' Room. Checks: nothing. Does:
     nothing."
   new: true
@@ -1731,7 +1731,7 @@ topics:
   essential: true
   intent: "Nesh-Deeka. Tells: (after topic.mn05-report: the Eye of Argonia is the priest-kings' jewel of Hist amber, at
     the Root under the sea behind a sealed gate) she agrees: Cuts-the-Old-Knot means to kill the beast that keeps the Root. Now she wants proof of the player. Keel-Raa, an Unbound go-between, lodges at the Boatmen's Lodge, the inn by
-    the raft landing on the river, with two hired men and a jar of stolen sap in his pack. Bring her the jar. He is not
+    the raft landing on the river, with two hired blades and a jar of stolen sap in his pack. Bring her the jar. He is not
     looking for a fight and will talk, so lift it from his pack (if he or his men catch the player at it, all three
     will fight), buy it, or take it by force: his band pays the levy to look away from them, so the levy will not count
     it a crime either. Does: sets stage 20. Checks: nothing."
@@ -1886,7 +1886,7 @@ topics:
     with them now. The order's aim: the Root must be found before the Unbound find it, and the player is to use the Eye
     where it sits to heal the trees. She has one lead: an \"Eye of Argonia\" is for sale in Gideon's market, the
     relic-dealers' city to the west. Most such eyes are glass; find out where this one came from. The rootworm runs
-    from the root landing under Helstrom's city tree to Gideon; Cheeval-Xu, the rootworm handler at the root landing, takes the fare. Does:
+    from the root landing under Helstrom's city tree to Gideon; Cheeval-Xu, the root-tender at the root landing, takes the fare. Does:
     sets stage 90. "
   uses:
   - fact.mn05.aim

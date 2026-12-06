@@ -386,6 +386,10 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   to get the nuance, just have agents check against the world themselves" (OR 2026-12-06).
 - A place not yet built may be named as a landmark "if they will be genuinely good landmarks/way points, as we will
   come on to build them later" (OR 2026-12-06).
+- A way out is never a name alone: "Should say which road the Ushaan Camp road is as well - is it north, east,
+  south, west? How will I know which one it is? Is there a sign? Consider this for all such directions." Say the side
+  of the place it leaves from or the landmark beside it, and its signpost; inside a place, which side of the square a
+  street or building stands and what it stands beside (OR 2026-12-06).
 - A speaker never describes their own doings in an accuser's words (a robber does not say "robbery"). No
   closing question that does not follow from the line. The player does not know a speaker's trade until told. No
   two people share a sentence word for word. Talk of trade or of danger is true of what the player will then meet

@@ -101,7 +101,8 @@ Play
    to action), an objective in the imperative and a target switched on at it? Follow every sent journey as the
    player would, from the giver's line and the journal alone: walk it leg by leg on the world's data (`python3 -m
    tools.questform.directions facts FROM TO`, `python3 -m tools.questform.routes walk FROM TO --way road|marsh|water`)
-   and say where you would leave by the wrong way, take the wrong arm at a fork, miss a turn or walk past the place.
+   and at every road, gate or street ask: could I pick this one out of the others at this spot from what I was
+   told (its side, its landmark, its sign)? Say where you would leave by the wrong way, take the wrong arm at a fork, miss a turn or walk past the place.
    Is every landmark named there, in that order and on that side, and is the arrival recognisable? Is a compass word
    the whole of the directions only for something close, and no count of paces anywhere? Does a far place have the
    network's way and a way on foot, or the network alone with its reason said? Is a minor place told by its major

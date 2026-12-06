@@ -28,3 +28,4 @@
 {"slug": "directions-checked-by-agents", "title": "Directions checked by agents against the world, not by an automated tool", "steps": ["landed"], "evidence": "owner, chat, 2026-12-06", "at": "2026-12-06T17:11:13Z"}
 {"slug": "undrafted-landmarks", "title": "Places not yet built may be named as landmarks, listed for their draft", "steps": ["landed"], "evidence": "owner, chat, 2026-12-06", "at": "2026-12-06T17:11:13Z"}
 {"slug": "places-in-main-quest-order", "title": "The next slice of places drafted in the order the main quest reaches them", "steps": ["landed"], "evidence": "owner, chat, 2026-12-06", "at": "2026-12-06T17:11:13Z"}
+{"slug": "way-out-known", "title": "A road or way out is told so the player can pick it out where he stands: its side, its landmark, its sign", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-06", "at": "2026-12-06T17:32:47Z"}

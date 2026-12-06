@@ -672,11 +672,11 @@ stages:
 - id: 30
   place: jal-veesa
   journal: text.journal.mn04.30
-  sends: {"from": "tribal-camp-m2-m68", "to": "jal-veesa", "back": true, "routes": [[{"by": "foot", "way": "marsh", "heading": "north-west", "past": ["way:tribal-camp-m2-m68:path", "water:wb-1571-767", "place:outpost-m6-m66"]}]]}
+  sends: {"from": "tribal-camp-m2-m68", "to": "jal-veesa", "back": true, "routes": [[{"by": "foot", "way": "marsh", "heading": "north-west", "to": "outpost-m6-m66", "past": ["water:wb-1571-767", "place:nenria"]}, {"by": "foot", "way": "road", "heading": "north", "past": ["sign:36", "sign:16"]}]]}
   journalText: "Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose
     leader is Cuts-the-Old-Knot, an Argonian woman. She brews the sap into a draught, and the draught has something
     to do with \"the Eye\". They call the grey paste in the scars \"the seal\". Why drain a tree and then seal it, if
-    they only want its sap? Vosh-Leera in Jal-Veesa should hear this. I leave by the camp's own path to the south, wade the wide stream below the camp and go north-west across the marsh. Teel-Fen Weir lies south-west of my way about halfway, and the great swamp tree over Jal-Veesa's east walk marks the town."
+    they only want its sap? Vosh-Leera in Jal-Veesa should hear this. I go back the way I came: over the wide stream below the camp, north-west past the ruin of Nenria to Teel-Fen Weir, and from the weir up the road north to Jal-Veesa, taking the signposts' arms for the town."
   objectives:
   - id: report
     text: text.objective.mn04.report

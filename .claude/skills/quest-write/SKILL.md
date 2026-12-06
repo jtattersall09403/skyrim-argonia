@@ -281,7 +281,9 @@ The sections are those of [quest-record.md](quest-record.md) §2.
    naming the giver's topics in `lines`. Walk the journey first: `python3 -m tools.questform.directions facts FROM TO`
    gives the usual way and the way with most walking, each leg with what a walker meets in order (where to leave,
    forks and their signposts, bridges, streams and which way they run, places in sight and their side of the way, the
-   way in and its first sight); open the studio's look view where a leg needs seeing. Choose the way a sensible
+   way in and its first sight); open the studio's look view where a leg needs seeing. Every road or way out the way relies on
+   is told by the side of the place it leaves from or the landmark beside it and its signpost; a road relied on with
+   no sign at that spot is a signpost owed (a world patch, listed for the world-build lane). Choose the way a sensible
    traveller would take, write it into `sends.routes` as your notes, and write the journal entry and the giver's
    intent from it: landmarks and legs, a compass word only as a broad opening or for something close, a distance word
    rarely, never paces. A far place gets the network's way and a way on foot; a travel way alone carries `why`, said

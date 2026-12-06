@@ -187,7 +187,9 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   is told by what the player will see as they walk it: where to leave, the road, path, shore or river and where it
   goes, each fork and which arm of its signpost to take, bridges and fords, streams and which way they run, buildings
   and ruins in sight and which side of the road or water they stand on, and the landmark that says you are there.
-  Never paces, steps or metres (B13). A compass word is a broad brushstroke: the whole of the directions only for
+  A road, gate, path or way out is never a name alone: say how the player knows it where he stands, the side of
+  the place it leaves from or the landmark beside it, and the signpost that marks it; inside a place, which side of
+  the square a street or building stands and what it stands beside. Never paces, steps or metres (B13). A compass word is a broad brushstroke: the whole of the directions only for
   something close ("the hide is west of the weir"); for a far place an opening ("it lies far to the north-west of
   here") followed by the proper way. Distance words are rare. A quest giver tells the brief's way leg by leg, and for
   a far place the boat, coach or rootworm and where to take it, beside the way on foot unless the brief gives the
