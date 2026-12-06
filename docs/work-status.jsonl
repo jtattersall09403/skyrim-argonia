@@ -45,3 +45,4 @@
 {"item": "talk:outpost-m11-m63:seen", "state": "done", "evidence": "talk return 2026-12-06: Dee-kai by walk-up and E (4584-4588), Zee-nassa (4603-4606)", "at": "2026-12-06T08:06:58Z"}
 {"item": "talk:tribal-camp-m2-m68:seen", "state": "open", "evidence": "lines read on screen 2026-12-06 (4396-4407) but opened by console activate; delivery needs a walk-up and E (D-walk-delivered-by-eye)", "at": "2026-12-06T08:07:33Z"}
 {"item": "talk:outpost-m13-m65:seen", "state": "open", "evidence": "lines read on screen 2026-12-06 (4509-4522) but opened by console activate; delivery needs a walk-up and E (D-walk-delivered-by-eye)", "at": "2026-12-06T08:07:33Z"}
+{"item": "quest:MN02:walked", "state": "done", "evidence": "by hand, by play: stage 10 (the moss, Weeltul) in film mn02-1; 20 to 90 and MN03 started in film mn02-6 on build 09e3da453 (the opening and the moss pick by console stand-in there); endings 95/96 not walked", "at": "2026-12-06T10:24:21Z"}
