@@ -625,3 +625,8 @@
 {"t": "pass", "at": 1796531634.15, "edge": "start", "what": "prepare routes: pg08 + outposts' owed walks", "id": "p1796531634", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
 {"t": "phase", "at": 1796531730.28, "name": "tool fix: faults landed cure", "note": "", "pass": "p1796531634"}
 {"t": "pass", "at": 1796531747.07, "edge": "end", "what": "prepare routes: pg08 + outposts' owed walks", "pass": "p1796531634"}
+{"t": "pass", "at": 1796532940.06, "edge": "start", "what": "pg08 on d1c38015d718; outposts' owed walks", "id": "p1796532940", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796532940.12, "name": "walk: new game on d1c38015d718", "note": "", "pass": "p1796532940"}
+{"t": "phase", "at": 1796533705.52, "name": "walk: Ashgate (outpost-m13-m65)", "note": "", "pass": "p1796532940"}
+{"t": "phase", "at": 1796535324.73, "name": "waiting on lead", "note": "", "pass": "p1796532940"}
+{"t": "pass", "at": 1796535324.79, "edge": "end", "what": "pg08 on d1c38015d718; outposts' owed walks", "pass": "p1796532940"}
