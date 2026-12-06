@@ -703,7 +703,6 @@
   },
   "trigger.line:speaks_first:person@outside": {
    "used_by": [
-    "MN01",
     "MN13",
     "MN17"
    ],
@@ -999,17 +998,11 @@
   },
   "trigger.line:speaks_first:person@outside > trigger.line:topic:person@outside": {
    "used_by": [
-    "MN01",
     "MN13",
     "MN17"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
-   ]
-  },
-  "trigger.line:topic:person@inside > trigger.line:speaks_first:person@outside": {
-   "used_by": [
-    "MN01"
    ]
   },
   "trigger.line:topic:person@inside > trigger.line:topic:person@inside": {
@@ -1024,6 +1017,7 @@
   },
   "trigger.line:topic:person@inside > trigger.line:topic:person@outside": {
    "used_by": [
+    "MN01",
     "MN02",
     "MN03",
     "MN04"
