@@ -696,8 +696,8 @@
    "at": {
     "cell": "0400B0:ArgoniaNWPlaces.esp",
     "interior": true,
-    "x": 7700.0,
-    "y": -4250.0,
+    "x": 7540.0,
+    "y": -3880.0,
     "z": 5868.0,
     "rz": 0.0
    },
@@ -730,8 +730,8 @@
    "at": {
     "cell": "0400B0:ArgoniaNWPlaces.esp",
     "interior": true,
-    "x": 7780.0,
-    "y": -4050.0,
+    "x": 7660.0,
+    "y": -3800.0,
     "z": 5868.0,
     "rz": 0.0
    }

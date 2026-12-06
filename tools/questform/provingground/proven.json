@@ -219,6 +219,13 @@
     "DIAL.PNAM"
    ]
   },
+  "result.change_regard:person@inside": {
+   "hash": "53559871f9eac5ef",
+   "station": "pg38",
+   "log": "hand: walked on 7c1b1ece263f: Keeper 41 in the hall read relationship rank 0 (Acquaintance) before; Count me a friend set stage 20 and getrelationshiprank player read 1 (Friend) after; talk opened by console activate (her spot is cramped under the stairs; to be reseated), so only the regard shape is recorded; stills 5494-5497",
+   "esp": "ArgoniaProvingGround-9a575ce984c3.esp",
+   "esp_sha": "226951bfeb7a49ea"
+  },
   "result.change_regard:person@outside": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
@@ -718,15 +725,11 @@
    ]
   },
   "trigger.arrive:marker@outside > trigger.open:door@outside": {
-   "hash": "b2aa9cc662e31f37",
+   "hash": "53559871f9eac5ef",
    "station": "pg36",
-   "log": "hand: re-walk on a2e420200cfd, new game, by hand: walking up to post 39 began it; Keeper 39 gave lockpicks (4 held); trying the trapdoor and backing out of the lock moved nothing (stage 15); the first four picks broke, ten more by console, the lock picked, the trapdoor opened itself, Keeper 39 told; PASS box; the player never moved while in the lock (stills 3404-3472)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "log": "hand: walked on 7c1b1ece263f: the trapdoor read closed (GetOpenState 3) and locked (GetLocked 1) at the new game's start and again at stages 10 and 15; a lockpicking try at the wrong angle backed out moved nothing (stage 15, picks 3); one successful pick unlocked and opened it and that single act set stage 20 (Completed: Open the trapdoor); Keeper 39 (talk by activate, he wanders) completed it at 30; stills 5508-5543",
+   "esp": "ArgoniaProvingGround-9a575ce984c3.esp",
+   "esp_sha": "226951bfeb7a49ea"
   },
   "trigger.death:creature@outside": {
    "hash": "a2517744c442aca5",
@@ -956,15 +959,11 @@
    ]
   },
   "trigger.open:door@outside": {
-   "hash": "b2aa9cc662e31f37",
+   "hash": "53559871f9eac5ef",
    "station": "pg36",
-   "log": "hand: re-walk on a2e420200cfd, new game, by hand: walking up to post 39 began it; Keeper 39 gave lockpicks (4 held); trying the trapdoor and backing out of the lock moved nothing (stage 15); the first four picks broke, ten more by console, the lock picked, the trapdoor opened itself, Keeper 39 told; PASS box; the player never moved while in the lock (stills 3404-3472)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "log": "hand: walked on 7c1b1ece263f: the trapdoor read closed (GetOpenState 3) and locked (GetLocked 1) at the new game's start and again at stages 10 and 15; a lockpicking try at the wrong angle backed out moved nothing (stage 15, picks 3); one successful pick unlocked and opened it and that single act set stage 20 (Completed: Open the trapdoor); Keeper 39 (talk by activate, he wanders) completed it at 30; stills 5508-5543",
+   "esp": "ArgoniaProvingGround-9a575ce984c3.esp",
+   "esp_sha": "226951bfeb7a49ea"
   },
   "trigger.open:door@outside > trigger.line:topic:person@outside": {
    "hash": "b2aa9cc662e31f37",

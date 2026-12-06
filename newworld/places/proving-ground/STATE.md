@@ -22,9 +22,7 @@ Hist: young HistTree04 + dead twin on LOOK013 by post 9; states hist-living / hi
 
 Checks (last, after the second row): draft check fast phase PASS; build; check 17/17 green, built check current;
 promises PASS (46); probe --mesh: row 2, trigger and brawl ground on the main mesh.
-Looked: from the arrival and the second walk's west end (two rows of one ground), from above (canopy cut).
 
-## Walk 1 and benches (2026-12-04): every row seen or not-a-fault on plugin b244b10f; doors named; wildlife 3/3.
 
 ## Block proof (2026-12-05)
 - Walk by hand on a new game (walk_ready --new-game --proof, film per sitting); `proven --hand <st> [--shapes a,b] "..."`.
@@ -47,4 +45,6 @@ Looked: from the arrival and the second walk's west end (two rows of one ground)
   pick (Flames, Oakflesh, Conjure Familiar, a skill raised before each; hasspell per spell on the builder's copies):
   plugin d1c38015d718: pg08 walked (film pg08-d1c3; all four spells held, Flames/Oakflesh as copies) and proven.
   F016 seen. Outposts: camp F019, Teel-Fen F003 cured; Ashgate Dralin first out of the hold (owner). Core exchange
-  first (f8eddbbdf): pg-test green, plugin b2c1f32d6027; walk pg02 (--fields DIAL.PNAM) pg08 pg09 pg28, then rekey.
+  first (f8eddbbdf); b2c1: pg02 failed (fixed 0f0655bb8). pg37 (held captive, post 40: hall keeper, cage outside)
+  and pg38 (regard indoors, post 41) added; plugin 7c1b1ece263f: pg02 PASS, 13 rekeyed; pg09 in walk; then pg28
+  pg37 pg38 pg36 (lock seen), seal 13dea2b11056077a, pg08, places list.
