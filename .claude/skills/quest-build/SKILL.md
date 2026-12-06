@@ -136,7 +136,9 @@ setstage" and names the trigger it skips. The plan also names the proving-ground
 (`python3 -m tools.questform proven`). The lead orders the deploy and the walk; the lane never walks. The walker films
 the walk with `python3 -m tools.ingame.walkfilm start <walk id> --quest <quest code>` (a resumed walk with
 `--continue`, its parts joined into one film); the film reaches the progress dashboard's "Quest walks" group and the
-Atlas page of the place the quest starts in as the walk ends.
+Atlas page of the place the quest starts in as the walk ends. The walk also takes the owed in-game checks of every place on its route
+(each place's `STATE.md` in-game list and open fault rows), recorded against those places' rows, and its queue entry
+lists those places (`walk_queue.py add ... --places`), as agent-walks "A quest's walk" sets out.
 
 ## 7. The owner's walk check
 

@@ -54,7 +54,9 @@ show it, with a download link, when they are next built.
 
 Write the route down before the machine starts, from the place's files: `approaches.json` (every way in and its
 stations), the design's table of buildings (`place-design`), the rooms and their doors, the open items of the
-walk sheet. One loaded game serves the whole route; set the hour by console where an item is about the day.
+walk sheet. One loaded game serves the whole route; set the hour by console where an item is about the day. A quest walk that passes through the place takes
+the same owed stills on its way (its queue entry lists the place) and records them against the place's rows, so a
+place's open items are kept current in `STATE.md` and the fault rows for any walker to pick up.
 
 ## The stills
 

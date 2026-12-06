@@ -6,6 +6,7 @@ The machine is never idle while a walk is owed: when a walker finishes it runs `
 names who is next and the game files that walk needs, so no walker waits on the lead's turn to be told.
 
   walk_queue.py add --who LANE --walk "what is walked" --build KEY|"proof plugin X"|any --minutes N [--source S]
+                    [--places P ...]   # places on the route whose owed in-game checks ride along
   walk_queue.py next          # the walk at the head starts: marked walking, printed
   walk_queue.py done [ID]     # the walking walk (or ID) is done; prints who is next and which game files it needs
   walk_queue.py list          # the queue, in order, with the minutes owed
@@ -56,7 +57,8 @@ def _held():
 
 def _line(w: dict) -> str:
     return (f"#{w['id']} [{w['state']}] {w['who']}: {w['walk']} (game files: {w['build']}; about {w['minutes']} min"
-            f"{', ' + w['source'] if w.get('source') else ''})")
+            f"{', ' + w['source'] if w.get('source') else ''})"
+            + (f"; place checks on the way: {', '.join(w['places'])}" if w.get("places") else ""))
 
 
 def _owed(q: dict) -> list[dict]:
@@ -77,8 +79,8 @@ def wake(line: str) -> None:
         fh.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} job walk-queue: {line}\n")
 
 
-def add(q, who, walk, build, minutes, source="", first=False) -> dict:
-    w = {"id": q["next_id"], "who": who, "walk": walk, "build": build, "minutes": int(minutes), "source": source,
+def add(q, who, walk, build, minutes, source="", first=False, places=()) -> dict:
+    w = {"id": q["next_id"], "who": who, "walk": walk, "build": build, "minutes": int(minutes), "source": source, "places": list(places),
          "state": "queued", "added": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     q["next_id"] += 1
     if first:
@@ -120,6 +122,7 @@ def main(argv=None) -> int:
     a.add_argument("--minutes", required=True, type=int)
     a.add_argument("--source", default="", help="where the minutes were measured")
     a.add_argument("--first", action="store_true", help="at the head of the queue")
+    a.add_argument("--places", nargs="*", default=[], help="places on the route whose owed in-game checks ride along")
     sub.add_parser("need")
     sub.add_parser("next")
     d = sub.add_parser("done")
@@ -130,7 +133,7 @@ def main(argv=None) -> int:
     o = ap.parse_args(argv)
     with _held() as q:
         if o.cmd == "add":
-            print("queued", _line(add(q, o.who, o.walk, o.build, o.minutes, o.source, o.first)))
+            print("queued", _line(add(q, o.who, o.walk, o.build, o.minutes, o.source, o.first, o.places)))
         elif o.cmd == "need":
             due = [w for w in q["walks"] if w["state"] == "walking"] or [w for w in q["walks"] if w["state"] == "queued"]
             b = due[0]["build"] if due else ""

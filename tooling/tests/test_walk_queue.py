@@ -41,3 +41,12 @@ def test_need_first_and_the_next_walker_woken(tmp_path, monkeypatch, capsys):
     capsys.readouterr()
     wq.main(["need"])
     assert capsys.readouterr().out.strip() == "abc1234"
+
+
+def test_place_checks_ride_along(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("WALK_QUEUE", str(tmp_path / "q.json"))
+    import walk_queue
+    wq = importlib.reload(walk_queue)
+    assert wq.main(["add", "--who", "mn", "--walk", "MN04", "--build", "any", "--minutes", "40",
+                    "--places", "outpost-m6-m66", "tribal-camp-m2-m68"]) == 0
+    assert "place checks on the way: outpost-m6-m66, tribal-camp-m2-m68" in capsys.readouterr().out

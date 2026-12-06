@@ -76,6 +76,14 @@ The film is kept as quest-<code>, and as the walk ends it reaches the progress d
 the quest's name as its title, and the Atlas page of the place the quest starts in. The film is silent when the play
 machine hears no sound.
 
+Place checks ride along. Before the walk, for each place on the quest's route, read the place's `STATE.md` in-game
+list and its open fault rows (`python3 -m tools.ingame.faults list <place> --state open`); the walk's queue entry
+lists those places (`walk_queue.py add ... --places <place> ...`). On the way through each place, take those stills
+from their spots and hours as well, and record each against the place's row: `faults state <place> <id> seen
+--still N` when it is cured, `reopen --still N --what "..."` when it is not, each still read with the version of the
+game files it was taken on. An in-game list item with no fault row is ticked in the place's `STATE.md` with the still
+and the version, or added as a fault row.
+
 ## The machine and the start
 
 The play machine is the Windows game machine (`infra/gpu-box/run.sh`). One command takes it from stopped to a
