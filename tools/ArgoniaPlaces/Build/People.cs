@@ -207,6 +207,10 @@ static class People
                 fa.VendorBuySellList.SetTo(C.Fk(v.GetProperty("list").GetString()!));
                 fa.MerchantContainer.SetTo(C.Fk(v.GetProperty("chest").GetString()!));
             }
+            // a faction that owns a room (a household's, a shop's vendor faction) can be an owner, as Skyrim.esm's
+            // RiverwoodAlvorsHouseFaction (DATA 0x8000) and our crime factions
+            if (fa.Flags.HasFlag(Faction.FactionFlag.Vendor) || (fa.EditorID ?? "").Contains("_Household_"))
+                fa.Flags |= Faction.FactionFlag.CanBeOwner;
             mod.Factions.Add(fa);
         }
         // packages: copies of the vanilla templated package of each kind, our schedule and place
