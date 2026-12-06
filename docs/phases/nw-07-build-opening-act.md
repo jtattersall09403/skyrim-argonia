@@ -47,7 +47,6 @@ ref). The quest is read by its editor id.
 | the hold's inner door | `<xx>018000` | `prid <xx>018000`, `getlocked` (1 until 31 to 36 or 40) |
 | the hold key | `<xx>0184E1` | |
 | the bunk mat (the start) | `<xx>0182C3` | the player wakes standing on it |
-| mudcrabs, crocodile | `<yy>800001`, `<yy>800003`, `<yy>800005` | `prid`, `getdead` |
 
 Each stage's still: the screen at the moment the row's "Seen" names, plus the journal and the map's marker once per
 stage (the quest's objective and its marker on Okeeh or Dralin). Stills are read cold, tile by tile, from more than

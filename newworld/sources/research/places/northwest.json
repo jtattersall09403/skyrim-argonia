@@ -6373,7 +6373,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The camp is safe. Mudcrabs work the river bank and one young crocodile lies in the reed beds.",
+     "text": "The camp is safe, and so is its landing: the river's mudcrabs and crocodiles keep to the wild banks well away from both.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6472,12 +6472,6 @@
      "kind": "harvest-common",
      "detail": "sedge and swamp fungus on the reed beds",
      "count": 2
-    },
-    {
-     "kind": "combat-creature",
-     "detail": "mudcrabs on the river bank and one young crocodile in the reed beds",
-     "count": 3,
-     "reward": "treasure"
     },
     {
      "kind": "treasure",

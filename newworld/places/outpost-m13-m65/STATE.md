@@ -13,8 +13,8 @@ at the landing, moved the two MN01 mudcrabs to the pool's far bank (g4) and took
 unit (g16).
 
 ## Standing decisions
-- Hostiles: crocodile on the river bank SW behind the hill (97 m, seen from no stop); mudcrabs up the pool's north
-  bank, 61-62 m from the nearest beds (his rule: distance, not sight, for creatures).
+- Hostiles: none of main quest 1's own (its two mudcrabs and young crocodile edited out, owner 2026-12-06: "so you
+  don't get attacked in the camp or by the landing"); the world's wild ones keep to the banks away from the landing.
 - Signs: Okeeh's trader disc hangs from a mooring piling at the jetty's land end (LOOK001), facing the lane.
   No faction banner: no faction holds the camp (an Owing gang under a gang-master), and none of the nine fits.
 - LOOK006/LOOK007 (hull and masts of one ship) stay accepted as overlap.
