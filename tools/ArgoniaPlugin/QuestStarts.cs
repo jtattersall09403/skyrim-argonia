@@ -62,7 +62,7 @@ static class QuestStarts
         foreach (var q in esp.Quests.Where(q => (q.EditorID ?? "").StartsWith("ARG_")))
         {
             var refs = q.Aliases.Where(x => x.Type == QuestAlias.TypeEnum.Reference).ToDictionary(x => (int)x.ID);
-            var order = q.Aliases.Select((x, i) => (x.ID, i)).GroupBy(x => x.ID).ToDictionary(g => g.Key, g => g.First().i);
+            var fillAt = q.Aliases.Select((x, i) => (x.ID, i)).GroupBy(x => x.ID).ToDictionary(g => g.Key, g => g.First().i);
             string? Why(IQuestAliasGetter al, int depth)
             {
                 if (depth > 8) return "a loop of created-at aliases";
@@ -84,7 +84,7 @@ static class QuestStarts
                     if (!bases.Contains(cr.Object.FormKey)) return $"it creates {cr.Object.FormKey}, which is in no plugin";
                     // the game fills a quest's aliases in their order: an alias created in another alias needs that one
                     // filled already, so it must come after it
-                    if (cr.AliasID is { } before && refs.TryGetValue(before, out var hold) && order[hold.ID] > order[al.ID])
+                    if (cr.AliasID is { } before && refs.TryGetValue(before, out var hold) && fillAt[hold.ID] > fillAt[al.ID])
                         return $"it is created in alias {hold.Name}, which comes after it, so that one is still empty when it fills";
                     if (cr.AliasID is { } at && refs.TryGetValue(at, out var spot) && Why(spot, depth + 1) is { } sw)
                         return $"it is created at alias {spot.Name}, which cannot fill: {sw}";
