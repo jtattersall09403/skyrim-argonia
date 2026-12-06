@@ -48,6 +48,19 @@ if [ $quests_only = 0 ] && [ $preflight = 0 ]; then
   t=$SECONDS
   if key_fresh lay-bake "$lay_key"; then SEAL_SKIP=derived/argonia-faces/ seal_verify "$seal"; else seal_verify "$seal"; fi \
     || { echo "places deploy refused: the seal $lay_key no longer holds the files it sealed: run places_deploy.sh --preflight" >&2; exit 1; }
+  # a seal whose faces fall short of its people is refused before the machine is touched
+  python3 - "$seal" <<'PY' || { echo "places deploy refused: the seal $lay_key's faces fall short of its people (above)" >&2; exit 1; }
+import json, sys
+from pathlib import Path
+s = Path(sys.argv[1])
+f = json.loads((s / "faces.json").read_text()) if (s / "faces.json").exists() else None
+nifs = sum(1 for p in (s / "derived/argonia-faces").rglob("*.nif")) if (s / "derived/argonia-faces").is_dir() else 0
+if f is None:
+    sys.exit(print("the seal records no faces count (sealed before faces.json): preflight again") or 1)
+need = f["people"] - f["to_bake"]
+print(f"seal faces: {nifs} heads for {f['people']} people ({f['to_bake']} to bake after the lay)")
+sys.exit(1 if nifs < need else 0)
+PY
   seal_commit=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$seal/manifest.json")
   echo "places deploy: shipping the sealed build $lay_key (main ${seal_commit:0:9}), its files checked in $(( SECONDS - t )) s"
   from_seal=1; stg=$seal
@@ -202,6 +215,10 @@ step "seq, faces restore"
 mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
 "$hs_py" -m tools.places.faces build
 "$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }
+# the seal is whole or not made: every person of every place the plugin holds has a face (a few new ones baked after
+# the lay); a build that saw no people, or lost a folder, stops here (2026-12-06: a seal of 0 faces for 132 people)
+"$hs_py" -m tools.places.faces whole > "$stg/faces.json" || { cat "$stg/faces.json"; echo "places deploy refused: the faces are not whole (above)" >&2; exit 1; }
+cat "$stg/faces.json"
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
 [ $dry = 1 ] && { echo "dry run: nothing sent"; exit 0; }
 # the made files, built and checked here before anything reaches the machine: the Hist's sick and dead textures
@@ -242,7 +259,7 @@ if [ $preflight = 1 ]; then
     || { echo "places preflight refused: the tree moved under the build ($built_from to $(git rev-parse --short HEAD)): run again" >&2; exit 1; }
   seal_make "$lay_key" "$built_from" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
-    Argonia.esp="$argonia" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
+    Argonia.esp="$argonia" faces.json="$stg/faces.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
     "${ps[@]}" "${ds[@]}" "world@$esm" || { echo "places preflight: the seal could not be written" >&2; exit 1; }
   echo "PLACES PREFLIGHT OK: build $lay_key sealed at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after}); nothing sent"; exit 0
 fi

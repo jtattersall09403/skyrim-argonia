@@ -275,7 +275,9 @@ def place_findings(pid: str, npcs: list[dict], dump_npcs: dict[str, dict], resol
 
 def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
     b = json.loads((out / "plugin" / "build.json").read_text())
-    pids = sorted(p for p in (b.get("places") or {}) if not only or p in only)
+    # every place the plugin holds (build.json held), not only those the last build rebuilt (places): a build of one
+    # place left the rest out, and the faces of every other person were removed (2026-12-06)
+    pids = sorted(p for p in (b.get("held") or b.get("places") or {}) if not only or p in only)
     dump = {n["fk"]: n for n in _dump(out)["npcs"]}
     if resolver is None:
         from tools.places.assets.resolve import Resolver
@@ -308,6 +310,20 @@ def _baked_ok(e: dict, f: Path, stamps: dict) -> bool:
     return bool(e.get("sig")) and stamps.get("bake:" + e["bake"]) == e["sig"] and all((f / p).exists() for p in e["dst"])
 
 
+PRUNE_MAX_SHARE = 25   # percent of the folder one build may remove
+BAKE_AFTER_MAX_SHARE = 10   # percent of the people a sealed build may leave to bake after its lay
+
+
+def whole(people: list[dict], root: Path | None = None) -> dict:
+    """What a lay needs of the faces folder: every person's pair present, but those on the bake list (baked after the
+    lay). {people, have, to_bake, missing: [form key]}."""
+    f = folder(root)
+    todo = bake_list(people, root)
+    missing = [e["fk"] for e in people if e.get("dst") and not all((f / p).exists() for p in e["dst"])
+               and e.get("bake") not in todo]
+    return {"people": len(people), "have": len(people) - len(missing), "to_bake": len(todo), "missing": missing}
+
+
 def build(people: list[dict], resolver, root: Path | None = None) -> dict:
     """Make every copy's pair that is missing or stale, keep every current bake, remove what no person needs."""
     f = folder(root)
@@ -335,6 +351,11 @@ def build(people: list[dict], resolver, root: Path | None = None) -> dict:
         _write(f / "stamps.json", json.dumps(stamps, indent=1, sort_keys=True).encode())
         made += 1
     gone = 0
+    have = [p for p in f.rglob("*") if p.is_file() and p.relative_to(f).as_posix() not in ("stamps.json", "bake.json")]
+    drop = [p for p in have if p.relative_to(f).as_posix() not in want]
+    if len(have) >= 20 and len(drop) * 100 > len(have) * PRUNE_MAX_SHARE and not os.environ.get("FACES_ALLOW_PRUNE"):
+        raise SystemExit(f"faces build refused: it would remove {len(drop)} of {len(have)} face files for "
+                         f"{len(people)} people (over {PRUNE_MAX_SHARE}%): is the people list whole? FACES_ALLOW_PRUNE=1 if so")
     for p in sorted(f.rglob("*")):
         rel = p.relative_to(f).as_posix()
         if p.is_file() and rel not in ("stamps.json", "bake.json") and rel not in want:
@@ -432,6 +453,15 @@ def main(argv: list[str]) -> int:
         print(json.dumps(build(people, res)))
     elif cmd == "take":
         print(json.dumps(take_baked(src, people)))
+    elif cmd == "whole":
+        # the seal's test: every person of every place the plugin holds has its face, but those to bake after the lay
+        b = json.loads((OUT / "plugin" / "build.json").read_text())
+        npcs = sum(len((json.loads((OUT / "shards" / pid / "plan.json").read_text()).get("people") or {}).get("npcs", []))
+                   for pid in (b.get("held") or b.get("places") or []))
+        w = dict(whole(people), plugin_people=npcs)
+        print(json.dumps({k: v for k, v in w.items() if k != "missing"} | {"missing": w["missing"][:10]}))
+        # a few new people baked after the lay are its normal course; most of them unbaked is a lost folder
+        return 1 if (w["missing"] or w["people"] < npcs or w["to_bake"] * 100 > w["people"] * BAKE_AFTER_MAX_SHARE) else 0
     elif cmd == "check":
         findings += [f for f in built_findings(people, res) if not (before_bake and f[0] == "not_baked")]
     else:

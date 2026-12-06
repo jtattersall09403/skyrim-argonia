@@ -26,6 +26,7 @@ def repo_with_build(tmp_path):
     (tmp_path / "faces/meshes").mkdir(parents=True)
     (tmp_path / "faces/meshes/a.nif").write_bytes(b"face")
     (tmp_path / "checks.txt").write_text("helstrom: 21/21 checks green\n")
+    (tmp_path / "faces.json").write_text('{"people": 1, "have": 1, "to_bake": 0, "missing": []}')
     sh(repo, "git init -q && git add -A && git -c user.email=a@b -c user.name=a commit -qm built", state)
     return repo, state
 
@@ -35,7 +36,8 @@ def seal(repo, state, tmp_path, key):
     sh(repo, f". infra/gpu-box/deploy_keys.sh; seal_make {key} {sha} {tmp_path}/checks.txt "
              "places/plugin/ArgoniaNWPlaces.esp=out/places/plugin/ArgoniaNWPlaces.esp "
              "places/plugin/build.json=out/places/plugin/build.json ArgoniaScenes.esp=out/ArgoniaScenes.esp "
-             f"ArgoniaQuests.esp=out/none.esp derived/argonia-faces={tmp_path}/faces world@out/world.esm", state)
+             f"ArgoniaQuests.esp=out/none.esp derived/argonia-faces={tmp_path}/faces faces.json={tmp_path}/faces.json "
+             "world@out/world.esm", state)
     return sha
 
 
@@ -123,3 +125,45 @@ def test_a_preflight_seals_only_a_commit(tmp_path):
     assert s.index("tooling/lane_commit.sh") < s.index('seal_make "$lay_key"')
     assert s.index("built_from=$(git rev-parse HEAD)") < s.index("refresh --dry-run")
     assert 'seal_make "$lay_key" "$built_from"' in s
+
+
+def _fake_run(tmp_path, held_files):
+    """A run.sh that logs each ps command and reports nothing held, with the machine's manifest as given."""
+    run = tmp_path / "run.sh"
+    run.write_text("#!/bin/bash\necho \"$@\" >> " + str(tmp_path / "calls.log") + "\n")
+    run.chmod(0o755)
+    return run
+
+
+def test_sync_dir_deletes_in_batches_and_refuses_a_large_share(tmp_path):
+    state = tmp_path / "state"
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "keep.nif").write_bytes(b"k")
+    keys = state / "deploy-keys/sent"
+    keys.mkdir(parents=True)
+    old = "".join(f"x  ./{i:03d}.nif\n" for i in range(100)) + "x  ./keep.nif\n"
+    run = _fake_run(tmp_path, old)
+    lib = f"export run={run}; . {GPU}/deploy_keys.sh; "
+    # the machine holds the last manifest: tree_manifest's lines for 100 files and keep.nif
+    def go(share, batch):
+        (keys / "faces.manifest").write_text(old)
+        key = subprocess.run(["bash", "-c", f"sha256sum < {keys}/faces.manifest | cut -c1-16"], capture_output=True, text=True).stdout.strip()
+        run.write_text(f"#!/bin/bash\nif [[ \"$2\" == Get-Content* ]]; then echo {key}; fi\necho \"$@\" >> {tmp_path}/calls.log\n")
+        (tmp_path / "calls.log").write_text("")
+        return subprocess.run(["bash", "-c", lib + f"SYNC_MAX_DEL_SHARE={share} SYNC_DEL_BATCH={batch} sync_dir {src} C:/x faces"],
+                              capture_output=True, text=True, env={"PATH": "/usr/bin:/bin", "HOME": str(state), "ARGONIA_STATE": str(state)})
+    r = go(25, 40)
+    assert r.returncode != 0 and "refused" in r.stderr
+    assert "Remove-Item -LiteralPath" not in (tmp_path / "calls.log").read_text()
+    r = go(100, 40)
+    calls = [ln for ln in (tmp_path / "calls.log").read_text().splitlines() if "Remove-Item -LiteralPath" in ln]
+    assert len(calls) >= 3 and all(ln.count("Remove-Item -LiteralPath") <= 40 for ln in calls)
+
+
+def test_the_lay_refuses_a_seal_whose_faces_fall_short(tmp_path):
+    repo, state = repo_with_build(tmp_path)
+    (tmp_path / "faces.json").write_text('{"people": 132, "have": 132, "to_bake": 0, "missing": []}')
+    seal(repo, state, tmp_path, "k9")
+    r = sh(repo, "bash infra/gpu-box/places_deploy.sh --dry-run", state, check=False)
+    assert r.returncode != 0 and "faces fall short" in r.stderr and "1 heads for 132 people" in r.stdout

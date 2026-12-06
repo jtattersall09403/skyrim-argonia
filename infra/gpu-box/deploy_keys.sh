@@ -75,10 +75,22 @@ sync_dir() {
   puts=$(grep '^put ' <<<"$plan" | cut -c5- || true); dels=$(grep '^del ' <<<"$plan" | cut -c5- || true)
   local ps_cmd="New-Item -ItemType Directory -Force '$win', C:\\argonia\\state\\sent | Out-Null; Remove-Item '$win\\.stamp' -Force -EA SilentlyContinue"
   [ -n "$whole" ] && ps_cmd="Remove-Item '$win' -Recurse -Force -EA SilentlyContinue; $ps_cmd"
-  if [ -n "$dels" ]; then
-    while IFS= read -r rel; do ps_cmd+="; Remove-Item -LiteralPath '$win\\${rel#./}' -Force -EA SilentlyContinue"; done <<<"$dels"
+  # a lay that would delete more than SYNC_MAX_DEL_SHARE percent of a folder the machine holds stops and says so
+  local nold ndel; nold=$(grep -c . "$tmp/old" || true); ndel=$(grep -c . <<<"$dels" || true)
+  if [ -z "$whole" ] && [ "$nold" -gt 0 ] && [ $(( ndel * 100 )) -gt $(( nold * ${SYNC_MAX_DEL_SHARE:-25} )) ]; then
+    echo "sync $name refused: it would delete $ndel of the $nold files the machine holds (over ${SYNC_MAX_DEL_SHARE:-25}%)" >&2
+    rm -rf "$tmp"; return 1
   fi
   "$r" ps "$ps_cmd" >/dev/null || { rm -rf "$tmp"; return 1; }
+  # the deletes in batches: a long list as one command fails (264 faces did, 2026-12-06)
+  if [ -n "$dels" ]; then
+    local batch="" n=0 rel
+    while IFS= read -r rel; do
+      batch+="Remove-Item -LiteralPath '$win\\${rel#./}' -Force -EA SilentlyContinue; "; n=$((n + 1))
+      if [ $n -ge "${SYNC_DEL_BATCH:-40}" ]; then "$r" ps "$batch" >/dev/null || { rm -rf "$tmp"; return 1; }; batch=""; n=0; fi
+    done <<<"$dels"
+    [ -z "$batch" ] || "$r" ps "$batch" >/dev/null || { rm -rf "$tmp"; return 1; }
+  fi
   if [ -n "$puts" ]; then
     (cd "$src" && tr '\n' '\0' <<<"$puts" | tar --null -T - -cf "$tmp/send.tar")
     "$r" put "$tmp/send.tar" "C:/argonia/state/sent/$name.tar" >/dev/null || { rm -rf "$tmp"; return 1; }

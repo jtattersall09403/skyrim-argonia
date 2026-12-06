@@ -142,3 +142,26 @@ def test_guards_share_a_uniform_but_no_one_else_shares_a_dress():
     mixed = F.dress_findings({"id": "x", "npcs": guards[:1] + weavers[:1]},
                              {"g0": {"outfit_items": robe}, "w0": {"outfit_items": robe}}, lambda k: False)
     assert [c for c, *_ in mixed] == ["same_dress"]
+
+
+def test_a_build_that_would_remove_most_faces_refuses(tmp_path, monkeypatch):
+    monkeypatch.delenv("FACES_ALLOW_PRUNE", raising=False)
+    f = F.folder(tmp_path)
+    for i in range(30):
+        (f / "meshes").mkdir(parents=True, exist_ok=True)
+        (f / f"meshes/{i}.nif").write_bytes(b"x")
+    import pytest
+    with pytest.raises(SystemExit, match="would remove 30 of 30"):
+        F.build([], None, tmp_path)
+    assert len(list((f / "meshes").glob("*.nif"))) == 30
+
+
+def test_whole_counts_a_person_without_files_as_missing_unless_to_bake(tmp_path):
+    f = F.folder(tmp_path)
+    (f / "meshes").mkdir(parents=True)
+    (f / "meshes/a.nif").write_bytes(b"x")
+    (f / "meshes/a.dds").write_bytes(b"x")
+    people = [{"fk": "P:1", "kind": "copy", "dst": ["meshes/a.nif", "meshes/a.dds"]},
+              {"fk": "P:2", "kind": "copy", "dst": ["meshes/b.nif", "meshes/b.dds"]}]
+    w = F.whole(people, tmp_path)
+    assert w["people"] == 2 and w["have"] == 1 and w["missing"] == ["P:2"]
