@@ -84,7 +84,7 @@ elif map_moved; then
   if [ $dry = 1 ]; then say "World map: the world file changed since the map was made; it would be made again."
   else
     echo "== The world map"
-    bash "$gpu/lod.sh" map || { say "The world map failed (above); nothing else was copied."; finish 1; }
+    bash "$gpu/lod.sh" map-only || { say "The world map failed (above); nothing else was copied."; finish 1; }
     world_key > "$state/play-machine-map.key"; say "World map: made again for the new world file."
   fi
 else say "World map: current."; fi

@@ -72,3 +72,11 @@ def test_lod_refuses_before_any_write(fake, step):
     assert "the owner is streaming" in p.stderr
     sent = log.read_text() if log.exists() else ""
     assert "scp" not in sent and "Get-FileHash" not in sent and "New-Item" not in sent
+
+
+def test_only_a_connected_viewer_is_the_owners_stream():
+    """An agent's own traffic (stills and films over SSH) never reads as the owner streaming."""
+    from pathlib import Path
+    ps1 = (Path(__file__).resolve().parents[2] / "infra/gpu-box/stream-activity.ps1").read_text()
+    line = next(ln for ln in ps1.splitlines() if ln.strip().startswith("@{ streaming ="))
+    assert "outKbps -gt" not in line and "$clients.Count -gt 0" in line

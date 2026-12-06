@@ -137,6 +137,14 @@ do_map() {
   fi
 }
 
+do_map_only() {  # the world map alone (map data, applied and checked), no far-off models and no LOD plan: the far
+  # landscape is made once at the very end, and the play machine's update must never remake its inputs
+  mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
+  "$PY" -m tools.newworld.world.mapdata build --plugin "$plug"
+  dotnet "$bin/ArgoniaPlugin.dll" nwmap apply "$esm" "$plug/map" "$data"
+  dotnet "$bin/ArgoniaPlugin.dll" nwmap check "$esm" "$plug/map" | tee "$out/map-check.txt"
+}
+
 do_tools() {
   "$PY" - "$here" <<'EOF'
 import sys, json, subprocess
@@ -380,6 +388,7 @@ case "$cmd:${NW_LOD:-0}" in
 esac
 case "$cmd" in
   map) do_map ;;
+  map-only) do_map_only ;;
   models) do_models ;;
   preflight) put_ps1; do_preflight ;;
   keys) put_ps1; keys; echo "wanted: terrain=$(want terrain) texgen=$(want texgen) dyndolod=$(want dyndolod)"; echo "machine: $(machine_keys | tr '\n' ' ')"

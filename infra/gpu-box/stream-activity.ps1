@@ -30,5 +30,7 @@ function Get-StreamActivity([switch]$ClientsOnly) {
   Start-Sleep -Seconds 3
   $b = (Get-NetAdapterStatistics | Measure-Object -Property SentBytes -Sum).Sum
   $outKbps = [math]::Round(($b - $a) * 8 / 3000)
-  @{ streaming = ($clients.Count -gt 0 -or $outKbps -gt 300); clients = $clients; outKbps = $outKbps }
+  # the owner's stream is a connected viewer (Moonlight through Sunshine, or DCV); outbound traffic alone is not: an
+  # agent's walk sends its stills and films over SSH, which read as a stream and refused updates (2026-12-06)
+  @{ streaming = ($clients.Count -gt 0); clients = $clients; outKbps = $outKbps }
 }
