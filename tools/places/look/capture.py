@@ -118,16 +118,17 @@ def shell(p: dict) -> bool:
 
 
 def camera_inside(pos, pieces: list[dict], ground_z: float | None, room: bool = False,
-                  crowns_cut: float | None = None, floor_id: str | None = None) -> str | None:
+                  crowns_cut: float | None = None, floor: set[str] | None = None) -> str | None:
     """Why the camera stands where it cannot see: under the ground, or inside a piece's box (a tree's: its crown,
-    unless the crowns are cut away under the camera). The piece the camera stands on (floor_id: a ship's deck with
-    its rails and rigging round it, a jetty) is its floor, never a piece it is inside."""
+    unless the crowns are cut away under the camera). The thing the camera stands on (floor: the ids of the piece
+    under it and every building of its cluster, as a ship's hull, masts and rigging) is its floor, never a piece it
+    is inside."""
     if ground_z is not None and pos[2] < ground_z - 2 and not room:
         return f"the camera is under the ground ({ground_z - pos[2]:.0f} u under it)"
     for p in pieces:
         if p.get("kind") not in SOLID_KINDS or helper_kind(p) or not p.get("model"):
             continue
-        if floor_id is not None and p.get("id") == floor_id:
+        if floor and p.get("id") in floor:
             continue
         if p.get("kind") == "clutter" and _size(p) < 120:
             continue
@@ -276,12 +277,13 @@ def _size(p: dict) -> float:
 
 def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict | None, names: dict,
           inside: str | None = None, ground_needed: bool = True, part: bool = False, near: dict | None = None,
-          on_subject: str | None = None, backdrop: set | None = None, eye_in_room: bool = False) -> dict:
+          on_subject: str | None = None, backdrop: set | None = None, eye_in_room: bool = False,
+          floor: set | None = None) -> dict:
     """The capture's score. backdrop: ids drawn behind everything as the room itself (a room's shell, a cave mound
     round it), never counted as covering the lens. names: ref id -> {edid, kind} for the occluder list. part: the view frames a part of its
     subject (a tall thing's base), so what is seen is measured against the subject inside the frame. near: ref id ->
     its distance from the camera, for the pieces that cover the frame. on_subject: why the camera stands on or in its
-    subject."""
+    subject. floor: ids of the thing the camera stands on (a ship's deck), counted as its ground."""
     h, w = ids.shape
     n = float(w * h)
     vals, counts = np.unique(ids, return_counts=True)
@@ -299,6 +301,8 @@ def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict 
             rid = table[v - id0][0]
             if rid in subject:
                 subj += c
+            elif floor and rid in floor:
+                land += c
             else:
                 by[rid] = by.get(rid, 0) + c
         elif v == LAND:

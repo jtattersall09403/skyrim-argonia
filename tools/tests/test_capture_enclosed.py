@@ -79,4 +79,33 @@ def test_the_piece_stood_on_is_the_floor_not_an_enclosure(monkeypatch):
     monkeypatch.setattr(shape, "posed", lambda p: _Shell())
     h = _house()
     assert capture.camera_inside((500, 300, 160), [h], 0.0) is not None
-    assert capture.camera_inside((500, 300, 160), [h], 0.0, floor_id="h") is None
+    assert capture.camera_inside((500, 300, 160), [h], 0.0, floor={"h"}) is None
+
+
+def test_every_building_of_the_ship_stood_on_is_floor(monkeypatch):
+    """On a ship's deck the camera stands in its rigging's box too: the hull and the rigging are one cluster, and a
+    building of another cluster round the camera still blocks."""
+    from tools.places.look import framing
+    monkeypatch.setattr(shape, "posed", lambda p: _Shell())
+    hull = _house() | {"id": "hull", "cluster": "ship"}
+    rig = _house() | {"id": "rig", "cluster": "ship"}
+    other = _house() | {"id": "shed", "cluster": "b02", "m": [[1, 0, 0, 150], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]}
+    class _Flat:
+        def height(self, x, y):
+            return 0.0
+    assert framing.blocker([hull, rig], _Flat())((500, 300, 160)) is not None
+    assert framing.blocker([hull, rig], _Flat())((500, 300, 160), None, "hull") is None
+    assert framing.blocker([hull, rig, other], _Flat())((500, 300, 160), None, "hull") is not None
+    loose = [hull | {"cluster": None}, rig | {"cluster": None}]   # no cluster: laid at one origin is one thing
+    assert framing.blocker(loose, _Flat())((500, 300, 160), None, "hull") is None
+
+
+def test_the_deck_stood_on_is_ground_not_an_occluder():
+    """A view along a ship's deck: the deck under the camera fills most of the frame as its ground."""
+    ids = np.full((30, 30), 100)
+    ids[:5] = capture.NOTHING
+    table = [("hull",)]
+    s = capture.score(ids, table, 100, set(), None, {"hull": {"edid": "Ship", "kind": "building"}})
+    assert "covers" in " ".join(s.get("why") or [s.get("capture", "")]) or s["capture"] == "failed"
+    s = capture.score(ids, table, 100, set(), None, {}, floor={"hull"})
+    assert s["capture"] == "good" and s["land"] > 0.8

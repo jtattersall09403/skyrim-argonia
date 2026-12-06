@@ -666,8 +666,9 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
         sc._names = {p["id"]: {"edid": p.get("edid"), "kind": p.get("kind")} for p in sc.everything()}
     ins = None
     if not c.get("ortho"):
-        ins = _blocker(sc, inside, bool(c.get("noplants")))(c["pos"], (c.get("canopy") or {}).get("z"),
-                                                            (c.get("stood") or {}).get("on"))
+        blk = _blocker(sc, inside, bool(c.get("noplants")))
+        ins = blk(c["pos"], (c.get("canopy") or {}).get("z"), (c.get("stood") or {}).get("on"))
+    floor = (blk.floor_of((c.get("stood") or {}).get("on")) if not c.get("ortho") else None) or set()
     subj = {p["id"] for p in (th or {}).get("pieces", [])}
     near, on = {}, None
     if not c.get("ortho"):
@@ -677,7 +678,7 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
         for v, k in zip(vals.tolist(), counts.tolist()):   # how far each piece that covers the frame lies from the lens
             if v >= r["id0"] and v - r["id0"] < len(r["table"]) and k / n > capture.NEAR_SHARE:
                 p = sc.by_id.get(r["table"][v - r["id0"]][0])
-                if p is not None:
+                if p is not None and p["id"] not in floor:   # the deck stood on is the camera's ground
                     near[p["id"]] = lens_distance(p, pos)
         if th and th.get("pieces") and not c.get("part"):   # taken from on or inside its own subject
             lo, hi = np.asarray(th["lo"], float), np.asarray(th["hi"], float)
@@ -685,7 +686,8 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
                 on = "the camera stands on or inside its own subject"
     s = capture.score(scored, r["table"], r["id0"], subj, r.get("wide"), sc._names, ins,
                       ground_needed=not inside and not c.get("ortho"), part=bool(c.get("part")), near=near, on_subject=on,
-                      backdrop=room_shells(sc) if inside else None, eye_in_room=bool(inside and not c.get("ortho")))
+                      backdrop=room_shells(sc) if inside else None, eye_in_room=bool(inside and not c.get("ortho")),
+                      floor=floor)
     return s, ids
 
 

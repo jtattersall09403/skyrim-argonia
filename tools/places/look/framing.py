@@ -81,16 +81,33 @@ def stand(target, away, want: float, floor, blocked, scales=(1.0, 0.8, 1.25, 0.6
     return None
 
 
+SAME_ORIGIN = 96.0   # buildings posed this near one origin are pieces of one thing (a ship's hull and its rigging)
+
+
 def blocker(pieces: list[dict], ground) -> callable:
     """blocked(eye): why a camera there cannot see (capture.camera_inside), over the pieces near it; with no ground
     the pieces are a room's, and the room's own shell never blocks."""
     boxes = [(p, *geom.aabb(p)) for p in pieces if p.get("model")]
 
+    def floor_of(on):
+        """The ids of the thing a camera stands on: the piece under it and every building of it, those of its
+        cluster and those posed at its own origin (a ship's hull, masts and rigging are pieces laid at one point)."""
+        if not on:
+            return None
+        under = next((p for p, _, _ in boxes if p.get("id") == on), None)
+        if under is None:
+            return {on}
+        cl, o = under.get("cluster"), np.asarray(under["m"], float)[:3, 3]
+        return {on} | {p["id"] for p, _, _ in boxes if p.get("kind") == "building" and (
+            (cl and p.get("cluster") == cl) or np.linalg.norm(np.asarray(p["m"], float)[:3, 3] - o) <= SAME_ORIGIN)}
+
     def blocked(eye, crowns_cut=None, floor_id=None):
         near = [p for p, lo, hi in boxes if lo[0] - 8 <= eye[0] <= hi[0] + 8 and lo[1] - 8 <= eye[1] <= hi[1] + 8
                 and lo[2] - 8 <= eye[2] <= hi[2] + 8]
         g = ground.height(eye[0], eye[1]) if ground is not None else None
-        return capture.camera_inside(eye, near, g, room=ground is None, crowns_cut=crowns_cut, floor_id=floor_id)
+        return capture.camera_inside(eye, near, g, room=ground is None, crowns_cut=crowns_cut,
+                                     floor=floor_of(floor_id))
+    blocked.floor_of = floor_of
     return blocked
 
 
