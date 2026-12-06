@@ -182,3 +182,10 @@ def test_the_small_world_writes_the_travel_menu_under_its_own_tree_not_the_track
         assert not any(b.get("cell") == "ANWProvingGround" for b in doc["pages"]["root"]["buttons"])
         assert not [f for f in T.faults(doc, {"ArgoniaNWStart"}) if "no cell" in f]
     assert (T.MENU, T.PROVING_GROUND, T.DB) == before
+
+
+
+def test_the_block_lays_the_road_paint_its_esm_check_judges():
+    from tools.newworld import small
+    # the esm stage's ground check holds every road vertex at no grass, which only road-paint's patch gives
+    assert small.STAGES.index("ground-patch") < small.STAGES.index("road-paint") < small.STAGES.index("esm")
