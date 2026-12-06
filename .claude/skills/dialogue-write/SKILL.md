@@ -108,6 +108,10 @@ rows of one topic in order), cut where a sentence ends so each reads whole. Skyr
 median (a player-chosen topic's 19, with three sentences; a greeting's 11) and rarely over 50 (2% reach 60): a
 response is one to three sentences, about 12 to 20 words, and a Morrowind-size answer is two to four of them.
 
+**A quest greeting that leads.** Where a quest's person takes the initiative, their greeting at that stage is
+their opening: they know who the player is and say what they want, ending where the player's next prompt (already in
+the record) answers them; it never introduces what that answer will say.
+
 **Greetings.** Each person has two or three greetings for each standing, each its own row of `talk.greet-stranger`
 or `talk.greet-friend`; the game picks one of a person's greetings at random each time, as Skyrim's are. A greeting
 carries the person's situation, attitude or a tie, never their name and trade. The builder makes the rows of one topic one INFO with a response per row, and cuts a row

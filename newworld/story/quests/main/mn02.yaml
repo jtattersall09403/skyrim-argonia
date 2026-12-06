@@ -765,9 +765,21 @@ topics:
     helps the town's tree-minder first, and the tree-minder needs Sithis' beard. Go back to Reed-Sill Weir, west down
     the road, pick the moss that hangs on it, and bring it here. Checks: nothing. Does: nothing."
   new: true
+- id: topic.mn02-vosh-opens
+  label: (greeting)
+  person: npc.mn.vosh-leera
+  kind: greeting
+  stages: [20]
+  essential: false
+  intent: 'Vosh-Leera, in her house, when the player who carries the moss speaks to her. She leads: she knows who the
+    player is (the stranger Dralin struck from his roll on her word) and asks whether they have brought the Sithis''
+    beard (its answer is topic.mn02-vosh-moss, which says who she is). Checks: nothing. Does: nothing.'
+  uses: []
+  new: true
 - id: topic.mn02-vosh-moss
   label: I brought the Sithis' beard, as you asked.
   person: npc.mn.vosh-leera
+  core: true
   stages: [20]
   essential: true
   intent: "Vosh-Leera, in her house. Checks: hasItem [thing.mn02.sithis-beard, 1]. Tells: she greets the player: she is
@@ -790,6 +802,7 @@ topics:
 - id: topic.mn02-moss-what
   label: "What will you do with the moss?"
   person: npc.mn.jal-veesa-minder
+  core: true
   stages: [25]
   essential: false
   intent: "Weeltul, while the player holds the moss. Tells: laid in an egg-pool as a poultice, Sithis' beard warms the
@@ -799,7 +812,7 @@ topics:
 - id: topic.mn-hist
   label: What is a Hist?
   person: npc.mn.jal-veesa-minder
-  stages: [25, 30, 90]
+  stages: [30, 90]
   essential: false
   intent: 'Weeltul. Tells: the great thinking tree every Argonian town stands round; this one is the tall grey tree on its
     mound behind her, Jal-Veesa''s own. Its bark should be pale and soft; feel how dry it is now. Checks: nothing. Does:
@@ -808,7 +821,7 @@ topics:
 - id: topic.mn02-weeltul-who
   label: Who are you?
   person: npc.mn.jal-veesa-minder
-  stages: [10, 20, 25, 30, 90]
+  stages: [10, 20, 30, 90]
   essential: false
   intent: "Weeltul. Tells: she is Weeltul, tree-minder of Jal-Veesa: she tends the town's Hist, keeps its egg-pool and
     draws its sap; every hatchling of the town comes to her on its naming day. Checks: nothing. Does: nothing."
@@ -825,6 +838,7 @@ topics:
 - id: topic.mn02-give-moss
   label: I brought Sithis' beard from the weir.
   person: npc.mn.jal-veesa-minder
+  core: true
   stages: [25]
   essential: true
   when:
@@ -846,7 +860,7 @@ topics:
 - id: topic.mn-eggs
   label: Tell me about the eggs.
   person: npc.mn.jal-veesa-minder
-  stages: [25, 30, 90]
+  stages: [30, 90]
   essential: false
   intent: 'Weeltul. Tells: Argonian eggs are laid in the pool among a Hist''s roots, and the tree keeps them warm and alive
     through its roots. If a tree''s bond with its eggs is cut, the unborn die in the shell. A village whose tree dies has
@@ -890,7 +904,7 @@ topics:
 - id: topic.mn02-vosh-who
   label: Who are you?
   person: npc.mn.vosh-leera
-  stages: [10, 20, 25, 30, 40]
+  stages: [10, 25, 40]
   essential: false
   intent: 'Vosh-Leera. Tells: root-herald of Jal-Veesa: she speaks for the town''s elders and its tree to anyone from outside,
     Dunmer buyers and Stormhold''s halls and gang-masters among them. Checks: nothing. Does: nothing.'
@@ -898,6 +912,7 @@ topics:
 - id: topic.mn02-vosh-work
   label: Why did you have me freed?
   person: npc.mn.vosh-leera
+  core: true
   stages:
   - 30
   essential: true
@@ -920,6 +935,7 @@ topics:
 - id: topic.mn02-join
   label: I will work for the order.
   person: npc.mn.vosh-leera
+  core: true
   stages:
   - 30
   essential: true
@@ -929,6 +945,7 @@ topics:
 - id: topic.mn02-decline
   label: No. I will not work for them.
   person: npc.mn.vosh-leera
+  core: true
   stages:
   - 30
   essential: true

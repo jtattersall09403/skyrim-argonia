@@ -137,8 +137,19 @@ general.md's table of dramatic jobs, never scripted.
    character menu), `placeEntered` (the player arriving at a place moves the quest: the arrival's trigger box gets
    its spot at the place), and `spellCastNear` [school, person] on a topic's `when` (the line waits for a spell of
    that school cast at the person; only spells that land on them count, never a self-cast).
-8. **One person may speak first**: placed a step from the door the player arrives through, they greet the player
-   there (the quest's one force-greet), with a marker on them and the same line open as a topic.
+8. **Whoever the player expects to take the initiative leads.** One who sent for the player, one the player is
+   brought before, a guard who stops them, one reacting to what the player carries or did: their line opens the
+   exchange and the player's first prompt answers it, never a prompt that starts the matter. One person may speak
+   first (the quest's one force-greet): placed a step from the door the player arrives through, with a marker on them;
+   the speaks-first topic is their opening line alone, never copied as a topic. Anyone else who leads does it by a
+   greeting gated to that stage, which their first topic answers.
+8a. **Core exchange first.** Mark `core: true` on each of a person's topics that make up an exchange the player must
+   finish for the quest to make sense: a first meeting the quest stages, the naming, the offer, the choice, the report
+   back (a question that only leads into the hand-in is part of it). At those stages give that person no other topic:
+   their general topics (who they are, the place, the lore) open at the stages after, and at the quest's endings
+   where they still make sense. Inside a core exchange, one step opens the next: each core topic's stages are the
+   stage its step reaches, so the player meets them in order. A person with no open core exchange is unaffected; the
+   build holds their place talk and other quests' topics while it is open.
 9. **Every check is its own line with its fallback**: the line that passes, then the line said when the check fails,
    gated on everything but the check; a refusal names what would change it. The compiler adds the check's label to
    the prompt (`(Persuade)`, `(Alchemy)`, `(20 gold)`); a label written by hand must be that one, and never a

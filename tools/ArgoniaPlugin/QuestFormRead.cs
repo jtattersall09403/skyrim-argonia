@@ -726,16 +726,15 @@ static class QuestFormRead
             foreach (var l in mine) lines.Remove(l);
             foreach (var (a, k) in acts.Select((a, k) => (a, k))) lines.Insert(Math.Min(first + k, lines.Count), mine.Single(l => (string?)l!["id"] == a.Name).DeepClone());
         }
-        // a speaks-first line with no rows has no begin fragment: its greeting copy is the greeting of the same line id
+        // a greeting under a speaks-first line's id is a copy of it, which the form no longer makes
         foreach (var g in lines.Where(l => (string?)l!["kind"] == "greeting" && speaksFirst.ContainsKey((string)l!["id"]!)).ToList())
         {
             helloCopies.Add(((string)g!["id"]!, (string)g["text"]!, g["conditions"]!.ToJsonString(), g["results"]!.ToJsonString()));
             lines.Remove(g);
             answersOf.RemoveAll(x => x.line == g);
         }
-        foreach (var (id, text, cj, rj) in helloCopies)
-            if (!speaksFirst.TryGetValue(id, out var sf) || sf != (text, cj, rj)) throw No($"greeting {id} runs its rows as it begins and is no speaks-first line's copy");
-        foreach (var id in speaksFirst.Keys) if (!helloCopies.Any(h => h.id == id)) throw No($"speaks-first {id} has no copy under the greeting");
+        // a speaks-first line is its Blocking branch's start topic alone, as Skyrim's force-greets are: never copied under the greeting
+        foreach (var (id, _, _, _) in helloCopies) throw No($"greeting {id} copies a speaks-first line: the Blocking branch alone carries it");
         foreach (var (j, info) in answersOf)
             foreach (var link in info.LinkTo)
             {

@@ -59,8 +59,9 @@ def offer_outlives_ending(f):
     line(f, "contact.ask")["last_stage"] = 40
 
 
-def speaks_first_alone(f):
-    f["lines"] = [ln for ln in f["lines"] if ln["id"] != "roll-man.roll"]
+def speaks_first_copied(f):
+    first = next(ln for ln in f["lines"] if ln["id"] == "roll-man.first")
+    f["lines"].append({**first, "id": "roll-man.copy", "kind": "topic", "prompt": "You wanted me?"})
 
 
 def too_many_results(f):
@@ -86,7 +87,7 @@ def curly_quote_in_a_line(f):
     (kill_a_bystander, "death-hostile"),
     (ungated_hand_in, "hand-in"),
     (offer_outlives_ending, "line-window"),
-    (speaks_first_alone, "speaks-first-has-line"),
+    (speaks_first_copied, "speaks-first-leads"),
 ])
 def test_each_broken_copy_fails_exactly_its_rule(breaks, rule):
     f = example()

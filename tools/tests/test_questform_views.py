@@ -124,3 +124,22 @@ def test_a_speaks_first_line_opens_at_every_stage_its_topic_holds(world):
     assert [(ln["first_stage"], ln["last_stage"]) for ln in sf] == [(31, 40)]
     assert [c for c in sf[0]["conditions"] if c["is"] == "stage_is"] == [
         {"is": "stage_is", "quest": "quest.main.mn01", "stage": 37, "not": True}]
+
+
+def test_a_general_topic_during_a_core_exchange_is_refused(world, tmp_path, mn04):
+    """Core exchange first (blocks.md): while Sesk's core exchange is open (her call from the cage, stage 15), her
+    general topic is not offered; opened at that stage, the record is refused, and as built it is clean."""
+    import copy
+    assert not [r for r in lint(world, tmp_path, mn04)[0] if r[0] == "core exchange first"]
+    rec = copy.deepcopy(mn04)
+    who = next(t for t in rec["topics"] if t["id"] == "topic.mn04-sesk-who")
+    who["stages"] = sorted(set(who["stages"]) | {15})
+    refused, _ = lint(world, tmp_path, rec)
+    assert [r for r in refused if r[0] == "core exchange first" and "topic.mn04-sesk-who" in r[1]], refused
+
+
+def test_a_new_world_view_is_never_imported(world):
+    """A new-world record is its YAML view: the importer says so, never a database constraint error."""
+    from tools.argonia_world import quest_record
+    errs = quest_record.import_record(world, quest_record.load_yaml(quest_record.view_path("quest.main.mn01")))
+    assert len(errs) == 1 and "never imported" in errs[0], errs

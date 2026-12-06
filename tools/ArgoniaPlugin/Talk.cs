@@ -160,7 +160,7 @@ static class Talk
             {
                 var id = "ARG_Talk_" + string.Concat(g.Key.Split('.')[1].Split('-').Select(p => char.ToUpper(p[0]) + p[1..]));
                 var branch = new DialogBranch(Key($"branch:{g.Key}"), SkyrimRelease.SkyrimSE) { EditorID = id + "Branch", Category = DialogBranch.CategoryType.Player, Flags = DialogBranch.Flag.TopLevel };
-                t = new DialogTopic(Key($"topic:{g.Key}"), SkyrimRelease.SkyrimSE) { EditorID = id, Name = prompts[g.Key], Priority = 50 };
+                t = new DialogTopic(Key($"topic:{g.Key}"), SkyrimRelease.SkyrimSE) { EditorID = id, Name = prompts[g.Key], Priority = 40 }; // below the quests' topics (60), as Skyrim's town talk (30-40) sits below its quest topics
                 branch.Quest.SetTo(q.FormKey); branch.StartingTopic.SetTo(t.FormKey);
                 t.Quest.SetTo(q.FormKey); t.Branch.SetTo(branch.FormKey);
                 t.Category = DialogTopic.CategoryEnum.Topic; t.Subtype = DialogTopic.SubtypeEnum.Custom; t.SubtypeName = new RecordType("CUST");
@@ -259,7 +259,7 @@ static class Talk
         FormKey Key(string name) => new(mod.ModKey, ids.Take("questform", "talk:" + name));
         const string prompt = "Have you heard any rumours?";
         var branch = new DialogBranch(Key("branch:talk.rumours"), SkyrimRelease.SkyrimSE) { EditorID = "ARG_Talk_RumoursBranch", Category = DialogBranch.CategoryType.Player, Flags = DialogBranch.Flag.TopLevel };
-        var t = new DialogTopic(Key("topic:talk.rumours"), SkyrimRelease.SkyrimSE) { EditorID = "ARG_Talk_Rumours", Name = "Rumours", Priority = 50 };
+        var t = new DialogTopic(Key("topic:talk.rumours"), SkyrimRelease.SkyrimSE) { EditorID = "ARG_Talk_Rumours", Name = "Rumours", Priority = 40 };
         branch.Quest.SetTo(q.FormKey); branch.StartingTopic.SetTo(t.FormKey);
         t.Quest.SetTo(q.FormKey); t.Branch.SetTo(branch.FormKey);
         t.Category = DialogTopic.CategoryEnum.Topic; t.Subtype = DialogTopic.SubtypeEnum.Custom; t.SubtypeName = new RecordType("CUST");

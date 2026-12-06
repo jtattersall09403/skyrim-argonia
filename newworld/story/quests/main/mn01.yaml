@@ -1273,9 +1273,21 @@ topics:
   - fact.mn01.where
   - fact.mn01.owing
   new: true
+- id: topic.mn01-okeeh-opens
+  label: (greeting)
+  person: npc.mn.okeeh
+  kind: greeting
+  stages: [10]
+  essential: false
+  intent: 'Okeeh, the first time the player speaks to her after waking in the hold. She leads: she has been watching the
+    stranger sleep, says so, and asks their name, because she does not know their face (its answer is topic.mn01-name).
+    Checks: nothing. Does: nothing.'
+  uses: []
+  new: true
 - id: topic.mn01-name
   label: My name? I'll tell you.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 10
   essential: true
@@ -1297,6 +1309,7 @@ topics:
 - id: topic.mn01-trade
   label: What do you mean, my trade?
   person: npc.mn.okeeh
+  core: true
   stages:
   - 20
   essential: true
@@ -1312,6 +1325,7 @@ topics:
 - id: topic.mn01-trade-warrior
   label: I was a warrior.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 20
   essential: true
@@ -1322,6 +1336,7 @@ topics:
 - id: topic.mn01-trade-hunter
   label: I was a hunter.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 20
   essential: true
@@ -1332,6 +1347,7 @@ topics:
 - id: topic.mn01-trade-thief
   label: I was a thief.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 20
   essential: true
@@ -1343,6 +1359,7 @@ topics:
 - id: topic.mn01-trade-battlemage
   label: I was a battlemage.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 20
   essential: true
@@ -1353,6 +1370,7 @@ topics:
 - id: topic.mn01-trade-healer
   label: I was a healer.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 20
   essential: true
@@ -1364,6 +1382,7 @@ topics:
 - id: topic.mn01-trade-nightblade
   label: I was a nightblade.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 20
   essential: true
@@ -1375,6 +1394,7 @@ topics:
 - id: topic.mn01-trade-own
   label: None of those. I'll name my own five.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 20
   essential: true
@@ -1385,6 +1405,7 @@ topics:
 - id: topic.mn01-pick-one-handed
   label: One-Handed.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1407,6 +1428,7 @@ topics:
 - id: topic.mn01-pick-two-handed
   label: Two-Handed.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1429,6 +1451,7 @@ topics:
 - id: topic.mn01-pick-archery
   label: Archery.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1451,6 +1474,7 @@ topics:
 - id: topic.mn01-pick-block
   label: Block.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1473,6 +1497,7 @@ topics:
 - id: topic.mn01-pick-heavy-armor
   label: Heavy Armor.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1495,6 +1520,7 @@ topics:
 - id: topic.mn01-pick-light-armor
   label: Light Armor.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1517,6 +1543,7 @@ topics:
 - id: topic.mn01-pick-smithing
   label: Smithing.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1539,6 +1566,7 @@ topics:
 - id: topic.mn01-pick-destruction
   label: Destruction.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1562,6 +1590,7 @@ topics:
 - id: topic.mn01-pick-alteration
   label: Alteration.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1585,6 +1614,7 @@ topics:
 - id: topic.mn01-pick-illusion
   label: Illusion.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1608,6 +1638,7 @@ topics:
 - id: topic.mn01-pick-conjuration
   label: Conjuration.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1631,6 +1662,7 @@ topics:
 - id: topic.mn01-pick-restoration
   label: Restoration.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1654,6 +1686,7 @@ topics:
 - id: topic.mn01-pick-enchanting
   label: Enchanting.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1676,6 +1709,7 @@ topics:
 - id: topic.mn01-pick-alchemy
   label: Alchemy.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1698,6 +1732,7 @@ topics:
 - id: topic.mn01-pick-sneak
   label: Sneak.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1720,6 +1755,7 @@ topics:
 - id: topic.mn01-pick-lockpicking
   label: Lockpicking.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1742,6 +1778,7 @@ topics:
 - id: topic.mn01-pick-pickpocket
   label: Pickpocket.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1764,6 +1801,7 @@ topics:
 - id: topic.mn01-pick-speech
   label: Speech.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1786,6 +1824,7 @@ topics:
 - id: topic.mn01-five
   label: That is all five.
   person: npc.mn.okeeh
+  core: true
   stages:
   - 37
   essential: true
@@ -1821,7 +1860,6 @@ topics:
   label: What is the Owing?
   person: npc.mn.dralin-uveran
   stages:
-  - 50
   - 90
   essential: false
   intent: 'Dralin. Tells: days of work owed instead of a cell; he buys them from the broker at Stormhold and his cutters
@@ -1850,7 +1888,6 @@ topics:
   label: What is a Hist?
   person: npc.mn.dralin-uveran
   stages:
-  - 50
   - 90
   essential: false
   intent: 'Dralin, a Dunmer. Tells: the Argonians'' great trees, as big as towers and older than anyone can say, with an egg-pool at the
@@ -1875,7 +1912,6 @@ topics:
   label: What is Jal-Veesa?
   person: npc.mn.dralin-uveran
   stages:
-  - 50
   - 90
   essential: false
   intent: 'Dralin. Tells: the Sedge-Wardens'' town, east up the road past Reed-Sill Weir: stilt houses with
@@ -1923,6 +1959,7 @@ topics:
 - id: topic.mn01-dralin-free
   label: (speaks first) You. Off the barge.
   person: npc.mn.dralin-uveran
+  core: true
   kind: speaks-first
   stages:
   - 31
@@ -1951,6 +1988,7 @@ topics:
 - id: topic.mn01-pick-warhammer
   label: I'll take the warhammer.
   person: npc.mn.dralin-uveran
+  core: true
   stages:
   - 50
   essential: true
@@ -1961,6 +1999,7 @@ topics:
 - id: topic.mn01-pick-sword
   label: I'll take the sword.
   person: npc.mn.dralin-uveran
+  core: true
   stages:
   - 50
   essential: true
@@ -1971,6 +2010,7 @@ topics:
 - id: topic.mn01-pick-bow
   label: I'll take the bow.
   person: npc.mn.dralin-uveran
+  core: true
   stages:
   - 50
   essential: true
@@ -1981,6 +2021,7 @@ topics:
 - id: topic.mn01-pick-tome
   label: I'll take the spell tome.
   person: npc.mn.dralin-uveran
+  core: true
   stages:
   - 50
   essential: true
@@ -1991,6 +2032,7 @@ topics:
 - id: topic.mn01-pick-none
   label: I'll manage without.
   person: npc.mn.dralin-uveran
+  core: true
   stages:
   - 50
   essential: true
@@ -2002,7 +2044,6 @@ topics:
   label: Who are you?
   person: npc.mn.dralin-uveran
   stages:
-  - 50
   - 90
   essential: false
   intent: 'Dralin. Tells: the gang-master of Ashgate Landing, a Dunmer of Stormhold who buys Owing days and works them
@@ -2012,7 +2053,6 @@ topics:
   label: Who is Vosh-Leera?
   person: npc.mn.dralin-uveran
   stages:
-  - 50
   - 90
   essential: false
   intent: 'Dralin. Tells: Jal-Veesa''s root-herald. A root-herald speaks for a town''s elders and its tree to anyone from
@@ -2025,7 +2065,6 @@ topics:
   label: What is Sithis' beard?
   person: npc.mn.dralin-uveran
   stages:
-  - 50
   - 90
   essential: false
   intent: "Dralin. Tells: a long grey moss that hangs on the woven weir at Reed-Sill Weir, the first

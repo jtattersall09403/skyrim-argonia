@@ -28,7 +28,24 @@ throughout). Ids, form keys, editor ids and positions are plain strings and numb
 | `must_live[]` | `ref`, `fail_stage` (a failed ending), `main_message` (the death also shows the kind's message once: only on a main or faction quest, where it is true; a minor quest's death only fails it), optional `message` (must be the kind's own words), optional `from` and `to` (stages: the row holds only while the quest's stage is from `from` up to `to`; either may be left out; `from` is never before the quest's first shown stage; a person must live until a stage: `to` is the stage below it, and a `death` trigger of the same ref may open only above `to`, so the death fails the quest up to `to` and from the next stage moves it on or does nothing, never both at one stage, which the compiler refuses as `death both ways`); the builder makes the quest's start check they are alive when its window holds the start stage |
 
 A **speaks-first** line is the one package a quest has: the person stands where `at` says, a few steps from where the player appears, and says it; he does not walk.
-The form says nothing more about it.
+The line is the person's own opening: he knows the player and says what he came to say, and the player's choices
+that follow answer it (its `answers`, or the topics its stage opens). It is never copied as a topic the player starts
+or as a greeting (`speaks-first-leads`).
+
+**Core exchange first.** A line may carry `core: true`: it belongs to its speaker's core exchange (a first meeting the
+quest stages, the naming, the offer, the choice, the report back: what the player must finish for the quest to make
+sense). At a stage where a person has a core line open, that person offers nothing else the player can choose: no
+other topic of the quest (the compiler refuses one: `core exchange first`), no other quest's topic, no place talk and
+no rumour (the builder adds GetStage(quest) != n for each such stage to every other player-chosen response of that
+person, in whichever plugin it is built: `CoreHolds`). The general topics come back the moment the stage moves on. A
+greeting stands beside a core line: it is the person's own opening, never a choice.
+
+**Who leads.** A person the player would expect to take the initiative (one who sent for the player, one the player
+is brought before, a guard who stops them, one reacting to what the player carries or did) leads: he speaks first
+where he would walk up, else his greeting at that stage is his opening line and the player's first prompt answers it.
+
+**Topic order.** A quest's topics have topic priority 60 and place talk and rumours 40, so the quest's head the menu
+(Skyrim's quest-line topics sit at 50 to 99, its town talk at 30 to 40).
 
 **Stages are by done.** As in the engine, setting a stage that is already done does nothing (its journal entry and
 results never come twice), and a quest's stage as a line's window reads it is the highest stage done: `stage-order`
@@ -107,7 +124,7 @@ failure is one line naming its rule.
 | `must-live-window` | a who-must-live row holds before the quest's first shown stage (its death would fail a quest the player has not begun), or its `from` is after its `to` |
 | `main-message` | a minor quest's who-must-live row shows the message |
 | `death-hostile` | a death trigger names a person neither hostile nor who-must-live, and the kill is not marked the player's choice |
-| `speaks-first-has-line` | a speaks-first line has no topic or greeting line with the same speaker, words, results and window |
+| `speaks-first-leads` | a speaks-first line is copied as a topic or greeting of the same speaker and words in its window (the person leads; the player answers) |
 | `stage-order` | a stage's result sets a stage not above it, a line's not above its last stage, a trigger's not above its prerequisite, or a who-must-live row's failed ending is not above every stage of its window |
 | `trigger` | a ref carries two death or two use triggers (a who-must-live row without the message is a death script too), or a thing is taken towards more stages than the builder can watch (two for a new placement of ours, one for any other) |
 | `speaks-first` | more than one speaks-first line |
@@ -270,8 +287,10 @@ first stage; at most the last stage; then the form's conditions (`not` inverts t
 - A `topic` is a topic under its own top-level branch; lines with the same prompt share one topic and are tried in
   order. An `answer` is a topic in its question's branch, and the question's response links to it.
 - A `greeting` is a Hello response of the quest.
-- A `speaks_first` line is a topic in a blocking branch, plus the same line under the quest's Hello topic (so he
-  also says it when spoken to), plus the quest's one force-greet package on the speaker: a copy of vanilla's
+- A `speaks_first` line is the start topic of a Blocking branch, alone (Bethesda's shape: MQ102AlvorHelpForcegreet,
+  MQ103FarengarIntroForcegreet): while its window holds it pre-empts the rest of the speaker's dialogue, so he says
+  it whether he walks up or the player speaks to him first; its answers join the same branch. With it goes the
+  quest's one force-greet package on the speaker: a copy of vanilla's
   `MS05InductionForcegreet` (template ForceGreet), held while the line's window is open, never in combat or while the
   player moves into a new space. He waits at his reference, greets a player within 500 units and walks up to 300. A quest
   has one such package, so one person speaks first. Placed by a load door, he stands a step from where the player comes
@@ -320,7 +339,7 @@ quests. `questcheck` reads it back.
 
 **Form ids** come from `plugin/questform-formids.json` (block `questform`, `0x800000-0x8FFFFF`), by name, so adding a
 quest never moves another's id: `quest:<quest>`, `ref:<ref>`, `npc:<ref>`, `dial:<quest>:<key>`,
-`branch:<quest>:<key>`, `info:<quest>:<line>` (and `hello:` for the Hello copy of a speaks-first line),
+`branch:<quest>:<key>`, `info:<quest>:<line>`,
 `pack:<quest>:<line>`, `msg:<quest>:<hash>`, `glob:<number>`, `fac:<faction>`, `watch`, `watchmsg:<kind>`.
 
 **How the seed gets the forms.** `plugin.sh seed` compiles every quest record that fits to `out/questform`

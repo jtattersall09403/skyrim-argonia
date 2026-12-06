@@ -332,5 +332,18 @@
     ]
    }
   ]
+ },
+ "topic.mn02-vosh-opens": {
+  "speaker": "npc.mn.vosh-leera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You are the stranger from Dralin Uveran's barge. Have you brought the Sithis' beard?"
+    ],
+    "facts": []
+   }
+  ]
  }
 }

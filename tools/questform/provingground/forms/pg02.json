@@ -163,7 +163,7 @@
    "speaker": "person.pg02.keeper",
    "kind": "speaks_first",
    "prompt": null,
-   "text": "You. Station 2: I spoke first. Ask me about my question.",
+   "text": "You. Station 2: I spoke first, and I lead. Yes or no?",
    "written": true,
    "conditions": [],
    "results": [
@@ -174,41 +174,11 @@
    ],
    "first_stage": 5,
    "last_stage": 5,
-   "answers": []
-  },
-  {
-   "id": "pg02.first-topic",
-   "speaker": "person.pg02.keeper",
-   "kind": "topic",
-   "prompt": "You wanted me?",
-   "text": "You. Station 2: I spoke first. Ask me about my question.",
-   "written": true,
-   "conditions": [],
-   "results": [
-    {
-     "do": "set_stage",
-     "stage": 10
-    }
-   ],
-   "first_stage": 5,
-   "last_stage": 5,
-   "answers": []
-  },
-  {
-   "id": "pg02.ask",
-   "speaker": "person.pg02.keeper",
-   "kind": "topic",
-   "prompt": "About your question.",
-   "text": "Yes or no?",
-   "written": true,
-   "conditions": [],
-   "results": [],
-   "first_stage": 10,
-   "last_stage": 10,
    "answers": [
     "pg02.yes",
     "pg02.no"
-   ]
+   ],
+   "core": true
   },
   {
    "id": "pg02.yes",
@@ -226,7 +196,8 @@
    ],
    "first_stage": 10,
    "last_stage": 10,
-   "answers": []
+   "answers": [],
+   "core": true
   },
   {
    "id": "pg02.no",
@@ -244,6 +215,20 @@
    ],
    "first_stage": 10,
    "last_stage": 10,
+   "answers": [],
+   "core": true
+  },
+  {
+   "id": "pg02.general",
+   "speaker": "person.pg02.keeper",
+   "kind": "topic",
+   "prompt": "Anything else?",
+   "text": "Station 2: my general talk opens only after my question.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 20,
+   "last_stage": 30,
    "answers": []
   },
   {

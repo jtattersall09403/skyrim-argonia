@@ -187,7 +187,7 @@ def _covered(node):
 # record's source (VIEWS), and never stored as rows.
 VIEW_ONLY = {"opening", "placements.anchor.need", "placements.anchor.room", "placements.base.about", "cast.name", "cast.persona",
              "cast.hides", "clues.note", "endings.gives", "endings.costs", "topics.replies",
-             "hooks", "rumours"}
+             "hooks", "rumours", "topics.core"}
 VIEW_ACTIONS = {"topics.grants"}     # a list whose entries may be actions (a topic's grants), read by the compiler
 VIEWS = Path(__file__).resolve().parents[2] / "newworld/story/quests"   # the new world's records, as YAML views
 
@@ -349,10 +349,15 @@ def _owned(w, qid):
 def import_record(w: db.World, q: dict) -> list[str]:
     """Replace the quest's record rows with the YAML view's. Returns the errors (nothing changed when any); the
     caller saves. The quest row's registry columns (packet, registry status and note) are kept."""
+    qid = q["id"]
+    if w.get("quest", qid) is None and view_path(qid) is not None:
+        # a new-world record is its YAML view (VIEWS): the compiler reads it there, and its places, people and cast
+        # persona are not database rows, so it is never imported
+        return [f"{qid}: a new-world record is its YAML view under newworld/story/quests and is never imported: "
+                "compile it with `python3 -m tools.questform compile <quest id>`"]
     out = to_rows(q)
     if out.errors:
         return out.errors
-    qid = q["id"]
     w._begin()
     w.con.execute("SAVEPOINT import_record")
     try:

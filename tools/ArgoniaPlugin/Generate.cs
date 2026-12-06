@@ -132,6 +132,7 @@ static class Generate
         var built = QuestForm.Build(mod, mods, forms, ids);
         if (refused.Count > 0) Console.WriteLine($"questform: {refused.Count} quests refused, not built ({string.Join(", ", refused)})");
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
+        CoreHolds.Apply(mod, mods, forms); // a person in a core exchange offers no other quest's topic (blocks.md: core exchange first)
         Talk.SaveWindows(Environment.GetEnvironmentVariable("QUEST_WINDOWS") ?? Path.Combine("out", "questform-windows.json"), forms); // each quest's start window, for its rumours in ArgoniaScenes.esp
         ids.Save();
         Magic.Build(mod, mods); // the magic patch: other mods' spells re-costed and re-tiered (Magic.cs)

@@ -42,6 +42,7 @@ switch (args.FirstOrDefault())
     case "questcheck": return args.Length > 1 && args[1] == "--selftest" ? QuestCheck.SelfTest() : QuestCheck.Run(args[1], args[2], args[3..]);
     case "mortal": return args.Length > 1 && args[1] == "--selftest" ? MortalityTest.Run() : 2;
     case "talkreach": return TalkReach.Run(args[1..]);
+    case "coreholds": return args.Length > 1 && args[1] == "--selftest" ? CoreHolds.SelfTest() : 2;
     case "talk": return args.Length > 1 && args[1] == "--selftest" ? Talk.SelfTest() : 2;
     case "questform": return QuestFormTest.Run(args[1..]);
     case "questform-read": return QuestFormRead.Run(args[1], args[2], args[3..]);

@@ -233,6 +233,23 @@ class Compiler:
         return x
 
     # -- conditions --------------------------------------------------------------------------------------------
+    def _core_first(self, rows) -> None:
+        """Core exchange first (blocks.md): at a stage where a person offers a line marked `core`, that person offers
+        no other player-chosen line of the quest; their general topics wait for the stage to move on. A greeting is
+        no choice of the player's, so it stands beside the core lines."""
+        core: dict[str, set] = {}
+        for t in rows:
+            if t.get("core"):
+                core.setdefault(t["person"], set()).update(t.get("stages") or [])
+        for t in rows:
+            if t.get("core") or t.get("kind") == "greeting" or t["person"] not in core:
+                continue
+            clash = sorted(core[t["person"]] & set(t.get("stages") or []))
+            if clash:
+                self.refuse("core exchange first", f"topic {t['id']} ({t['person']})",
+                            f"offered at stage(s) {clash}, where {t['person']} is in a core exchange: open it only "
+                            "at the stages after the core exchange closes, or mark it `core` if the exchange needs it")
+
     def gate(self, c, where) -> list[dict]:
         """A condition as the form's gates (all must hold), or a refusal."""
         term, a = _one(c)
@@ -790,6 +807,7 @@ class Compiler:
         written = self._written(q["code"])
         rows = [dict(t) for t in q.get("topics") or []]
         have = {(t["id"], t["person"]) for t in rows}
+        self._core_first(rows)
         for (topic, npc, frm) in self.movers:
             if (topic, npc) not in have:
                 lab = self.w.query("SELECT label FROM topic WHERE id = ?", topic)
@@ -813,11 +831,10 @@ class Compiler:
             text, prompt, ok, answers = self._text(written, t)
             kind = "answer" if topic in replies else {"greeting": "greeting", "speaks-first": "topic"}.get(
                 t.get("kind"), "topic")
-            if ok and prompt and "(speaks first)" in prompt:     # a written line's prompt is the player's words
-                self.refuse("unwritten prompt", where, "the line's prompt is its record label \"(speaks first)…\": give "
-                            "the written line a prompt the player says, for when the person did not get to speak first")
             base = {"speaker": npc, "kind": kind, "prompt": None if kind == "greeting" else prompt, "text": text,
                     "written": ok, "answers": answers}
+            if t.get("core"):     # a line of the person's core exchange (blocks.md: core exchange first)
+                base["core"] = True
             made, fall = [], []
             st = sorted(t.get("stages") or [])
             plain = [s for s in st if (topic, npc, s) not in self.movers]
@@ -870,8 +887,10 @@ class Compiler:
                 lo, hi = min(held), max(held)
                 skip = [{"is": "stage_is", "quest": self.qid, "stage": n, "not": True}
                         for n in order if lo < n < hi and n not in held]
-                made.append({**made[0], "kind": "speaks_first", "prompt": None, "first_stage": lo, "last_stage": hi,
-                             "conditions": made[0]["conditions"] + skip})
+                # the person's own opening line and nothing else: it leads, and the player's choices answer it
+                # (Skyrim's force-greets are Blocking start topics with no player-prompted copy)
+                made = [{**made[0], "kind": "speaks_first", "prompt": None, "first_stage": lo, "last_stage": hi,
+                         "conditions": made[0]["conditions"] + skip}]
             for i, m in enumerate(made):
                 m["id"] = f"{topic}@{npc}#{m['first_stage']}-{m['last_stage']}" + (f".{i}" if len(made) > 1 else "")
                 ids_of.setdefault(topic, []).append(m)
@@ -881,7 +900,8 @@ class Compiler:
                             if a["speaker"] == m["speaker"] and a["first_stage"] <= m["last_stage"]
                             and m["first_stage"] <= a["last_stage"]]
         return [{k: m[k] for k in ("id", "speaker", "kind", "prompt", "text", "written", "conditions", "results",
-                                   "first_stage", "last_stage", "answers")} for m in out]
+                                   "first_stage", "last_stage", "answers")} | ({"core": True} if m.get("core") else {})
+                for m in out]
 
     def _text(self, written, t, fail: bool = False):
         """(words, prompt, written, answers) of a topic's line, or of its fallback (None when the record has none)."""

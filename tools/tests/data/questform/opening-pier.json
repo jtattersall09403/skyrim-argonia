@@ -158,7 +158,7 @@
    "speaker": "npc.example.roll-man",
    "kind": "topic",
    "prompt": "What is this roll?",
-   "text": "Your name is not on my roll. You owe nobody here, so get off my pier. Want work? Find Sample-Contact at the Sample House in Lilmoth.",
+   "text": "The gang-master's roll of who works the pier. Your name is not on it, so get off my pier. Find Sample-Contact at the Sample House in Lilmoth.",
    "written": true,
    "conditions": [],
    "results": [

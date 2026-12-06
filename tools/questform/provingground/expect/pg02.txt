@@ -2,11 +2,11 @@ station pg02 ARG_PG_PG02 Station 2: Speaks first, and answers
 step 1 ask Hall Keeper 2 in the hall to begin
 when stage ARG_PG_PG02 >= 5
 expect objective ARG_PG_PG02 5 shown
-step 2 walk out to Keeper 2 (he speaks first)
+step 2 walk out to Keeper 2: he walks up and leads with his own line (no greeting of his voice before it); only Yes and No are offered, not Anything else
 when stage ARG_PG_PG02 >= 10
 expect objective ARG_PG_PG02 5 completed
 expect objective ARG_PG_PG02 10 shown
-step 3 answer him yes or no
+step 3 answer him yes or no; Anything else is offered now
 when stage ARG_PG_PG02 >= 20
 expect objective ARG_PG_PG02 10 completed
 step 4 have the last word

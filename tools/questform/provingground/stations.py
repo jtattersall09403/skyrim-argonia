@@ -507,10 +507,12 @@ class Form:
         self.form["objectives"].append({"number": n, "text": text, "shown_at": shown, "completed_at": done,
                                         "targets": targets})
 
-    def line(self, lid, speaker, prompt, text, first, last, results=(), conditions=(), kind="topic", answers=()):
+    def line(self, lid, speaker, prompt, text, first, last, results=(), conditions=(), kind="topic", answers=(),
+             core=False):
         self.form["lines"].append({"id": lid, "speaker": speaker, "kind": kind, "prompt": prompt, "text": text,
                                    "written": True, "conditions": list(conditions), "results": list(results),
-                                   "first_stage": first, "last_stage": last, "answers": list(answers)})
+                                   "first_stage": first, "last_stage": last, "answers": list(answers)}
+                                  | ({"core": True} if core else {}))
 
     def trigger(self, kind, ref, frm, to, **extra):  # ref None: a trigger on the player (fixed up by the station)
         self.form["triggers"].append({"id": f"{kind}.{ref}.{frm}-{to}", "kind": kind, "ref": ref,
@@ -630,18 +632,20 @@ def _pg02(st):
     f.objective(20, "Have a last word with Keeper 2.", [20], [30], [k])
     f.line(f"{f.sid}.send", h, "Begin station 2.", "Go out to Keeper 2. Station 2: he will speak first.", 0, 0,
            [{"do": "set_stage", "stage": 5}])
-    words = "You. Station 2: I spoke first. Ask me about my question."
-    f.line(f"{f.sid}.first", k, None, words, 5, 5, [{"do": "set_stage", "stage": 10}], kind="speaks_first")
-    f.line(f"{f.sid}.first-topic", k, "You wanted me?", words, 5, 5, [{"do": "set_stage", "stage": 10}])
-    f.line(f"{f.sid}.ask", k, "About your question.", "Yes or no?", 10, 10, answers=[f"{f.sid}.yes", f"{f.sid}.no"])
+    # he leads: his opening line is the Blocking branch's start topic, and the player's first choices answer it
+    f.line(f"{f.sid}.first", k, None, "You. Station 2: I spoke first, and I lead. Yes or no?", 5, 5,
+           [{"do": "set_stage", "stage": 10}], kind="speaks_first", answers=[f"{f.sid}.yes", f"{f.sid}.no"], core=True)
     for a in ("yes", "no"):
         f.line(f"{f.sid}.{a}", k, a.capitalize() + ".", f"{a.capitalize()} it is. Station 2: an answer moved the stage.",
-               10, 10, [{"do": "set_stage", "stage": 20}], kind="answer")
+               10, 10, [{"do": "set_stage", "stage": 20}], kind="answer", core=True)
+    # core exchange first: his general topic waits until the core exchange (stages 5 and 10) has closed
+    f.line(f"{f.sid}.general", k, "Anything else?", "Station 2: my general talk opens only after my question.", 20, 30)
     f.line(f"{f.sid}.last", k, "A last word.", "That is all. Station 2 is done.", 20, 20, [{"do": "set_stage", "stage": 30}])
     f.step("ask Hall Keeper 2 in the hall to begin", [f"stage {f.edid} >= 5"], [f"objective {f.edid} 5 shown"])
-    f.step("walk out to Keeper 2 (he speaks first)", [f"stage {f.edid} >= 10"],
+    f.step("walk out to Keeper 2: he walks up and leads with his own line (no greeting of his voice before it); "
+           "only Yes and No are offered, not Anything else", [f"stage {f.edid} >= 10"],
            [f"objective {f.edid} 5 completed", f"objective {f.edid} 10 shown"])
-    f.step("answer him yes or no", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 10 completed"])
+    f.step("answer him yes or no; Anything else is offered now", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 10 completed"])
     f.step("have the last word", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
     return [f]
 
@@ -806,9 +810,8 @@ def _pg08(st):
     f.objective(40, "Kill the mudcrab.", [40], [50], [cr])
     f.begin(k)
     words = "Station 6: I spoke first. Your purse or your life?"
-    f.line(f"{f.sid}.first", b, None, words, 10, 10, [{"do": "set_stage", "stage": 20}], kind="speaks_first")
-    f.line(f"{f.sid}.first-topic", b, "What do you want?", words, 10, 10, [{"do": "set_stage", "stage": 20}])
-    f.line(f"{f.sid}.ask", b, "About my purse.", "Well?", 20, 20, answers=[f"{f.sid}.never"])
+    f.line(f"{f.sid}.first", b, None, words, 10, 10, [{"do": "set_stage", "stage": 20}], kind="speaks_first",
+           answers=[f"{f.sid}.never"])
     f.line(f"{f.sid}.never", b, "Never.", "Then die. Station 6: the speaker turned hostile.", 20, 20,
            [{"do": "speaker_hostile"}], kind="answer")
     f.trigger("death", b, 20, 30, choice=True); f.trigger("take", key, 30, 40); f.trigger("death", cr, 40, 50)
@@ -843,7 +846,6 @@ def _pg09(st):
            [{"do": "set_stage", "stage": 40}])
     words = "That lever was mine to pull. Station 13: I come for you."
     f.line(f"{f.sid}.out", p, None, words, 20, 20, [{"do": "speaker_hostile"}], kind="speaks_first")
-    f.line(f"{f.sid}.out-topic", p, "What is it to you?", words, 20, 20, [{"do": "speaker_hostile"}])
     f.step("ask Keeper 13 by the hall door to begin, then go in", [f"stage {f.edid} >= 10"], [f"enabled {f.a(p)} yes"])
     f.step("pull the lever: the thief speaks first and attacks", [f"stage {f.edid} >= 20"],
            [f"objective {f.edid} 20 shown"])
@@ -1295,7 +1297,6 @@ def _pg28(st):
         tr.pop("ref")
     words = "You took what was not yours. Station 31: I came as you woke."
     f.line(f"{f.sid}.first", v, None, words, 20, 20, [{"do": "set_stage", "stage": 30}], kind="speaks_first")
-    f.line(f"{f.sid}.first-topic", v, "Who are you?", words, 20, 20, [{"do": "set_stage", "stage": 30}])
     f.step("take the salt pile by Keeper 31 (it is his: a theft): a quest starts with no giver", [f"stage {f.edid} >= 10"],
            [f"objective {f.edid} 10 shown", f"enabled {f.a(v)} no"])
     f.step("sleep an hour in the bed roll by post 31: as you wake the visitor is beside you", [f"stage {f.edid} >= 20"],

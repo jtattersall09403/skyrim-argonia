@@ -516,7 +516,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I came off the barge.",
+    "prompt": null,
     "lines": [
      "You, off the barge. I am Dralin Uveran, gang-master. I struck you from my roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa.",
      "She will have work for you if you bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir, a short walk east along the road.",
@@ -679,6 +679,20 @@
     "lines": [
      "That is a good name. I will shout it across the barge at every meal, so you know the pot is ready.",
      "Every gang has a fighter, a hunter, a thief and someone who knows a poultice. What were you?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-okeeh-opens": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Awake at last. I have been watching you sleep.",
+     "I do not know your face. What is your name?"
     ],
     "facts": []
    }

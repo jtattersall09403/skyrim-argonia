@@ -180,24 +180,6 @@
    "first_stage": 20,
    "last_stage": 20,
    "answers": []
-  },
-  {
-   "id": "pg28.first-topic",
-   "speaker": "person.pg28.visitor",
-   "kind": "topic",
-   "prompt": "Who are you?",
-   "text": "You took what was not yours. Station 31: I came as you woke.",
-   "written": true,
-   "conditions": [],
-   "results": [
-    {
-     "do": "set_stage",
-     "stage": 30
-    }
-   ],
-   "first_stage": 20,
-   "last_stage": 20,
-   "answers": []
   }
  ],
  "triggers": [

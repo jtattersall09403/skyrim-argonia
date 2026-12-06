@@ -256,5 +256,32 @@
     "facts": []
    }
   ]
+ },
+ "topic.mn04-sesk-opens": {
+  "speaker": "npc.mn.sesk",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Keep your voice low and come closer to the bars. The guards at the fire must not hear us."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-sesk-free-opens": {
+  "speaker": "npc.mn.sesk",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You got me out, so I will keep my word.",
+     "Ask quickly, before anyone at the fire looks this way."
+    ],
+    "facts": []
+   }
+  ]
  }
 }

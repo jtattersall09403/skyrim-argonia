@@ -47,7 +47,7 @@
    "written": true, "conditions": [], "results": [{"do": "set_stage", "stage": 20}],
    "first_stage": 10, "last_stage": 10, "answers": []},
   {"id": "roll-man.roll", "speaker": "npc.example.roll-man", "kind": "topic", "prompt": "What is this roll?",
-   "text": "Your name is not on my roll. You owe nobody here, so get off my pier. Want work? Find Sample-Contact at the Sample House in Lilmoth.",
+   "text": "The gang-master's roll of who works the pier. Your name is not on it, so get off my pier. Find Sample-Contact at the Sample House in Lilmoth.",
    "written": true, "conditions": [], "results": [{"do": "set_stage", "stage": 20}],
    "first_stage": 10, "last_stage": 10, "answers": []},
   {"id": "contact.work", "speaker": "npc.example.contact", "kind": "topic", "prompt": "I was told you have work.",

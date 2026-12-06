@@ -830,6 +830,7 @@ topics:
 - id: topic.mn03-task
   label: You said you had a second task for me.
   person: npc.mn.vosh-leera
+  core: true
   stages:
   - 10
   essential: true
@@ -842,6 +843,7 @@ topics:
 - id: topic.mn03-drink
   label: I'll drink it now.
   person: npc.mn.vosh-leera
+  core: true
   stages:
   - 20
   essential: true
@@ -855,6 +857,7 @@ topics:
 - id: topic.mn03-tell-tree
   label: I saw a young Hist beside a platform of tents.
   person: npc.mn.vosh-leera
+  core: true
   stages:
   - 30
   essential: true
@@ -866,6 +869,7 @@ topics:
 - id: topic.mn03-tell-weir
   label: A woven weir across a creek, beside the tree.
   person: npc.mn.vosh-leera
+  core: true
   stages:
   - 30
   essential: true
@@ -877,6 +881,7 @@ topics:
 - id: topic.mn03-tell-hide
   label: West of the weir, a reed hide by a lone dead tree, with jars in its shade.
   person: npc.mn.vosh-leera
+  core: true
   stages:
   - 30
   essential: true
@@ -902,7 +907,7 @@ topics:
 - id: topic.mn03-heem-who
   label: Who are you?
   person: npc.mn.heem-jasa
-  stages: [40, 50, 60]
+  stages: [50, 90, 91]
   essential: false
   intent: "Heem-Jasa. Tells: tree-minder of Teel-Fen Weir; she tends the young tree and makes remedies from the fungus on
     its roots, never its sap, and sells them to the wardens. Checks: nothing. Does: nothing."
@@ -919,6 +924,7 @@ topics:
 - id: topic.mn03-heem-scar
   label: Vosh-Leera of Jal-Veesa sent me. What is wrong with your tree?
   person: npc.mn.heem-jasa
+  core: true
   stages:
   - 40
   essential: true
@@ -935,6 +941,7 @@ topics:
 - id: topic.mn03-heem-where
   label: Where are these strangers?
   person: npc.mn.heem-jasa
+  core: true
   stages:
   - 40
   essential: true
@@ -948,6 +955,7 @@ topics:
 - id: topic.mn03-heem-ask
   label: I found the hide.
   person: npc.mn.heem-jasa
+  core: true
   stages: [60]
   essential: true
   intent: "Heem-Jasa. Tells: she sees the note the player took from the hide. She asks whether her tree will live (a
@@ -959,6 +967,7 @@ topics:
 - id: topic.mn03-heem-jar
   label: I brought a jar of sap from the hide.
   person: npc.mn.heem-jasa
+  core: true
   stages: [60]
   essential: false
   when:
@@ -971,6 +980,7 @@ topics:
 - id: topic.mn03-truth
   label: It may die. I won't lie to you.
   person: npc.mn.heem-jasa
+  core: true
   stages:
   - 60
   essential: true
@@ -980,6 +990,7 @@ topics:
 - id: topic.mn03-comfort
   label: It will live.
   person: npc.mn.heem-jasa
+  core: true
   stages:
   - 60
   essential: true
@@ -990,9 +1001,7 @@ topics:
   label: Will you teach me, or sell to me?
   person: npc.mn.heem-jasa
   stages:
-  - 40
   - 50
-  - 60
   - 91
   essential: false
   intent: 'Heem-Jasa, before the truth or after a comfort. Tells: she teaches and trades only with kin and with those who
@@ -1002,7 +1011,8 @@ topics:
   label: What is Karsh-Naal Camp?
   person: npc.mn.heem-jasa
   stages:
-  - 60
+  - 90
+  - 91
   essential: false
   intent: 'Heem-Jasa. Tells: a camp of tribeless Naga in the marsh east of the weir, about as far again as Jal-Veesa is
     from here; they rob the road and sell their blades to whoever pays. Nobody from the weir goes there. Checks: nothing.
@@ -1012,9 +1022,9 @@ topics:
   label: What was Umbriel?
   person: npc.mn.heem-jasa
   stages:
-  - 40
   - 50
-  - 60
+  - 90
+  - 91
   essential: false
   intent: 'Heem-Jasa. Tells, in a line: the An-Xileel called a flying city down on Lilmoth through its mad tree; she hopes
     no one is doing anything like it to hers. Checks: nothing. Does: nothing.'

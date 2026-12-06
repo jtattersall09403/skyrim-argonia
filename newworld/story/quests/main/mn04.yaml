@@ -863,9 +863,31 @@ terms:
   told: '"a worm that swallows riders and carries them through the tunnels of the Hist roots"'
   ask: topic.mn-rootworm
 topics:
+- id: topic.mn04-sesk-opens
+  label: (greeting)
+  person: npc.mn.sesk
+  kind: greeting
+  stages: [15]
+  essential: false
+  intent: 'Sesk, caged, when the player speaks to her at the cage. She leads, low, so the guards at the fire do not
+    hear: she tells the stranger to keep their voice down and come closer to the bars, and asks nothing, so the
+    player''s "Who''s in the cage?" follows on (its answer is topic.mn04-sesk-call). Never called out across the camp. Checks: nothing. Does: nothing.'
+  uses: []
+  new: true
+- id: topic.mn04-sesk-free-opens
+  label: (greeting)
+  person: npc.mn.sesk
+  kind: greeting
+  stages: [25]
+  essential: false
+  intent: 'Sesk, out of the opened cage. She leads: the cage is open, she keeps her word, and the player must ask quickly,
+    before the guards at the fire look this way (its answer is topic.mn04-sesk-talk). Checks: nothing. Does: nothing.'
+  uses: []
+  new: true
 - id: topic.mn04-sesk-call
   label: "Who's in the cage?"
   person: npc.mn.sesk
+  core: true
   stages: [15]
   essential: true
   intent: "Sesk, low, through the bars, when the player speaks to her (she never calls out; a sneaking player stays
@@ -878,7 +900,7 @@ topics:
 - id: topic.mn04-sesk-who
   label: Who are you?
   person: npc.mn.sesk
-  stages: [15, 20, 25, 30, 40]
+  stages: [20, 30, 40]
   essential: false
   intent: 'Sesk. Tells: a Naga: the Naga are tribeless Argonians of the deep marsh, tall and hard, who sell their blades
     or their hands to whoever pays. She drew sap for the Unbound and tried to leave with her pay. Checks: nothing. Does:
@@ -887,6 +909,7 @@ topics:
 - id: topic.mn04-sesk-talk
   label: "The cage is open. Tell me about the sap."
   person: npc.mn.sesk
+  core: true
   stages: [25]
   essential: true
   intent: "Sesk, the moment the cage door is open (she stands inside the cage, so these are her first words once
@@ -943,6 +966,7 @@ topics:
 - id: topic.mn04-vosh-report
   label: I found where the sap goes.
   person: npc.mn.vosh-leera
+  core: true
   stages:
   - 30
   essential: true
@@ -1019,6 +1043,7 @@ topics:
 - id: topic.mn04-ride
   label: Vosh-Leera says you can send me to Helstrom by the rootworm.
   person: npc.mn.jal-veesa-minder
+  core: true
   stages:
   - 40
   essential: true
@@ -1032,6 +1057,7 @@ topics:
 - id: topic.mn-rootworm
   label: What is the rootworm?
   person: npc.mn.jal-veesa-minder
+  core: true
   stages: [40]
   essential: false
   intent: 'Weeltul. Tells: a worm about eight feet long, with clear flesh, that moves fast through tunnels the Hist

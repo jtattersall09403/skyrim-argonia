@@ -283,37 +283,6 @@
    ],
    "first_stage": 10,
    "last_stage": 10,
-   "answers": []
-  },
-  {
-   "id": "pg08.first-topic",
-   "speaker": "person.pg08.bandit",
-   "kind": "topic",
-   "prompt": "What do you want?",
-   "text": "Station 6: I spoke first. Your purse or your life?",
-   "written": true,
-   "conditions": [],
-   "results": [
-    {
-     "do": "set_stage",
-     "stage": 20
-    }
-   ],
-   "first_stage": 10,
-   "last_stage": 10,
-   "answers": []
-  },
-  {
-   "id": "pg08.ask",
-   "speaker": "person.pg08.bandit",
-   "kind": "topic",
-   "prompt": "About my purse.",
-   "text": "Well?",
-   "written": true,
-   "conditions": [],
-   "results": [],
-   "first_stage": 20,
-   "last_stage": 20,
    "answers": [
     "pg08.never"
    ]

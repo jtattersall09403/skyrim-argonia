@@ -37,7 +37,7 @@ RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "pl
          "item-id", "journal-text", "text-ascii",
          "way-out", "reachable", "objective-target-on", "asked-is-target", "completes-on-target", "hand-in", "held-take",
          "line-window", "switch-cause", "away", "must-live-fails", "must-live-window", "main-message", "death-hostile",
-         "result-limits", "speaks-first-has-line", "stage-order", "trigger", "speaks-first", "answer", "prompt",
+         "result-limits", "speaks-first-leads", "stage-order", "trigger", "speaks-first", "answer", "prompt",
          "speaker", "hostile", "created", "line-said", "regard-range", "objective-left", "late-trigger", "check-label",
          "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue")
 
@@ -1050,18 +1050,16 @@ def _must_live(fm: Form):
 
 
 def _speaks_first(fm: Form):
+    """A person who speaks first leads: their line is the Blocking branch's start topic alone, never copied as a topic
+    the player starts or as a greeting (Skyrim's force-greets have no such copy); the player's choices answer it."""
     out = []
     for ln in fm.lines:
         if ln["kind"] != "speaks_first":
             continue
-        # its twins (the same words as ordinary lines) between them cover where it opens and where it closes
-        twin = [m for m in fm.lines if m["kind"] in ("topic", "greeting") and m["speaker"] == ln["speaker"]
-                and m["text"] == ln["text"] and m["results"] == ln["results"]
-                and ln["first_stage"] <= m["last_stage"] and m["first_stage"] <= ln["last_stage"]]
-        ends = (ln["first_stage"], ln["last_stage"])
-        if not all(any(m["first_stage"] <= e <= m["last_stage"] for m in twin) for e in ends):
-            out.append(("speaks-first-has-line", f"line {ln['id']} speaks first and has no ordinary line with the "
-                        "same speaker, words, results and stages"))
+        if any(m["kind"] in ("topic", "greeting") and m["speaker"] == ln["speaker"] and m["text"] == ln["text"]
+               and ln["first_stage"] <= m["last_stage"] and m["first_stage"] <= ln["last_stage"] for m in fm.lines):
+            out.append(("speaks-first-leads", f"line {ln['id']} speaks first and is copied as a line the player "
+                        "starts: the person leads; drop the copy and let the player's choices answer the line"))
     return out
 
 

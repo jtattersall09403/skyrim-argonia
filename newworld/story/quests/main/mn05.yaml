@@ -824,10 +824,9 @@ topics:
   label: Who are you?
   person: npc.mn.nesh-deeka
   stages:
-  - 10
   - 20
   - 26
-  - 30
+  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: the Toh-Reel-Ka''s handler at Helstrom: she takes the reports of the order''s people in this
     country and gives them their work. Vosh-Leera sends her word now and then. Checks: nothing. Does: nothing.'
@@ -835,6 +834,7 @@ topics:
 - id: topic.mn05-report
   label: Vosh-Leera sent me. The Unbound are draining the trees.
   person: npc.mn.nesh-deeka
+  core: true
   stages:
   - 10
   essential: true
@@ -853,6 +853,7 @@ topics:
 - id: topic.mn05-draught
   label: Sap makes a fighter strong. She means to kill the beast that keeps the Root.
   person: npc.mn.nesh-deeka
+  core: true
   stages:
   - 10
   essential: true
@@ -872,7 +873,7 @@ topics:
   stages:
   - 20
   - 26
-  - 30
+  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: the priest-kings cut it from Hist amber in the oldest days, when the trees still made sap
     hard as stone. It is said to be the knot that joins every root to every other; used where it sits, it can pour strength
@@ -886,7 +887,7 @@ topics:
   stages:
   - 20
   - 26
-  - 30
+  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: every Hist is joined to every other at the root. Under the sea, somewhere off the coast, the
     roots of every tree meet in one place: the Root. The priest-kings built over it, and the last of them sealed its gate.
@@ -898,7 +899,7 @@ topics:
   stages:
   - 20
   - 26
-  - 30
+  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: Toh-Reel-Ka is Jel for Secret Warriors. The Xeech-Leel made the order in the Void Nights,
     4E 98 to 100, when the moons vanished and the province feared its trees were turning again, as the sworn guard of the
@@ -912,7 +913,7 @@ topics:
   stages:
   - 20
   - 26
-  - 30
+  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: lowest first, Voh-Vastei, "Apprentice"; Toh-Wo, "Secret-Speaker", one who brings secrets in;
     Reel-Ka, "Warrior", a full member; Ka-Deelith, "War-Teacher", who trains the warriors; and Toh-Nassa, "Leader of the
@@ -924,7 +925,7 @@ topics:
   stages:
   - 20
   - 26
-  - 30
+  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells: the party that rules the province, the People of the New Beginning; their council sits here in Helstrom, and holds its open sittings in the hall outside this room. They swore to govern in the open. She says it without a smile. Checks: nothing.
     Does: nothing.'
@@ -935,7 +936,7 @@ topics:
   stages:
   - 20
   - 26
-  - 30
+  - 90
   essential: false
   intent: 'Nesh-Deeka. Tells, in a line or two: the flying city called down through Lilmoth''s mad tree by the An-Xileel; the
     order exists so that it never happens again. Checks: nothing. Does: nothing.'
@@ -945,7 +946,6 @@ topics:
   person: npc.mn.keel-raa
   stages:
   - 10
-  - 20
   - 26
   - 30
   essential: false
@@ -955,6 +955,7 @@ topics:
 - id: topic.mn05-keel-jar
   label: I hear you have a jar of sap.
   person: npc.mn.keel-raa
+  core: true
   stages:
   - 20
   essential: false
@@ -966,6 +967,7 @@ topics:
 - id: topic.mn05-buy
   label: A hundred gold for the jar. (100 gold)
   person: npc.mn.keel-raa
+  core: true
   stages:
   - 20
   essential: true
@@ -1000,6 +1002,7 @@ topics:
 - id: topic.mn05-give-jar
   label: Here is Keel-Raa's jar.
   person: npc.mn.nesh-deeka
+  core: true
   stages: [30]
   essential: true
   when:

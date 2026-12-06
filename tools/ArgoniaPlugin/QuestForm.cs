@@ -20,7 +20,7 @@ using Noggog;
 //   the stage rows  ARG_QuestStages on the quest: every stage's work as rows of three arrays (Op, What, Num) that
 //                   ARG_Effects carries out; one fragment per stage that has rows
 //   the lines       topics and responses; ARG_LineEffects on every response with the line's rows; the speaks-first
-//                   person's one force-greet package (template ForceGreet) and the same line under their greeting
+//                   person's one force-greet package (template ForceGreet), the line a Blocking branch's start topic
 //   the triggers    vanilla's default alias scripts (take, use, read, death); another quest's stage as rows in that quest
 //   who must live   a failed ending on their death (vanilla's death script; for a main or faction quest the mortal
 //                   watch, ARG_MortalWatch, with the message box), and the start's check that they are alive
@@ -1562,7 +1562,7 @@ static class QuestForm
         DialogTopic Topic(string key, string edid, Quest owner, Func<DialogTopic, DialogBranch?> branch)
         {
             if (topics.TryGetValue(key, out var t)) return t;
-            t = new DialogTopic(c.Key($"dial:{b.Qid}:{key}"), SkyrimRelease.SkyrimSE) { EditorID = edid, Priority = 50 };
+            t = new DialogTopic(c.Key($"dial:{b.Qid}:{key}"), SkyrimRelease.SkyrimSE) { EditorID = edid, Priority = 60 }; // above place talk (40): a quest's topics head the menu, as Skyrim's quest topics (50-99) sit above town talk (30-40)
             t.Quest.SetTo(owner.FormKey);
             var br = branch(t);
             if (br != null) t.Branch.SetTo(br.FormKey);
@@ -1633,6 +1633,22 @@ static class QuestForm
                 foreach (var a in A(l, "answers"))
                     if (!answerBranch.ContainsKey(a.GetString()!)) answerBranch[a.GetString()!] = (c.Mod.DialogBranches.First(x => x.FormKey == t.Branch.FormKey), owner);
             }
+            else if (kind is "speaks_first")
+            {
+                // Bethesda's shape (MQ102AlvorHelpForcegreet, MQ103FarengarIntroForcegreet): the person's opening line is the
+                // start topic of a Blocking branch, which pre-empts the rest of their dialogue while its window holds, whether
+                // the force-greet brings him to the player or the player speaks to him first; the player's choices are its
+                // answers, in the same branch. No Hello copy and no player-prompted copy: Skyrim's core quests have neither.
+                if (owner != b.Q) throw c.No("speaks-first", $"{id} is open after the quest ends");
+                var key = $"speaks-first:{id}";
+                var t = Topic(key, $"{b.Edid}_SF_{Sha(key)[..8]}", owner, t =>
+                {
+                    t.Category = DialogTopic.CategoryEnum.Topic; t.Subtype = DialogTopic.SubtypeEnum.Custom; t.SubtypeName = new RecordType("CUST");
+                    return Branch(key, $"{b.Edid}_SFB_{Sha(key)[..8]}", owner, t, DialogBranch.Flag.Blocking);
+                });
+                foreach (var a in A(l, "answers"))
+                    if (!answerBranch.ContainsKey(a.GetString()!)) answerBranch[a.GetString()!] = (c.Mod.DialogBranches.First(x => x.FormKey == t.Branch.FormKey), owner);
+            }
         }
         foreach (var l in lines)
         {
@@ -1663,16 +1679,10 @@ static class QuestForm
                 }
                 case "speaks_first":
                 {
-                    if (owner != b.Q) throw c.No("speaks-first", $"{id} is open after the quest ends");
                     var key = $"speaks-first:{id}";
-                    var t = Topic(key, $"{b.Edid}_SF_{Sha(key)[..8]}", owner, t =>
-                    {
-                        t.Category = DialogTopic.CategoryEnum.Topic; t.Subtype = DialogTopic.SubtypeEnum.Custom; t.SubtypeName = new RecordType("CUST");
-                        return Branch(key, $"{b.Edid}_SFB_{Sha(key)[..8]}", owner, t, DialogBranch.Flag.Blocking);
-                    });
+                    var t = Topic(key, $"{b.Edid}_SF_{Sha(key)[..8]}", owner, _ => throw new InvalidOperationException("made above"));
                     if (t.Responses.Count > 0) throw c.No("speaks-first", $"{id}: one speaks-first line per topic");
                     t.Responses.Add(Info("info", l, owner, true));
-                    Hello(owner).Responses.Add(Info("hello", l, owner, true));
                     ForceGreet(c, b, l, t);
                     break;
                 }
