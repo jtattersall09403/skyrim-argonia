@@ -4909,6 +4909,386 @@
     "newworld/places/helstrom/design.md",
     "place_give:helstrom/22"
    ]
+  },
+  {
+   "person": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
+   "give_seq": 23,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:805D0A",
+     "count": 5,
+     "why": "swamp-leaf soup from the Pilgrims' Rest's pot, the cook Lumeexa's (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+     "count": 4,
+     "why": "cooked crocodile, the pilgrims' meal (made here)"
+    },
+    {
+     "item": "Skyrim.esm:023D6F",
+     "count": 6,
+     "why": "marsh-bird eggs (made here)"
+    },
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 3,
+     "why": "bread"
+    },
+    {
+     "item": "Skyrim.esm:064B3B",
+     "count": 4,
+     "why": "cooked river fish (river fish is made here)"
+    }
+   ],
+   "why": "the host of the Pilgrims' Rest, who lets its mats and sells the cook's soup and the city's eggs and fish: made here first; vanilla's innkeeper gold 100 times P4's 1.25"
+  },
+  {
+   "person": "helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E",
+   "give_seq": 25,
+   "gold": 625,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 2,
+     "why": "a scale-groomer's balm: T1 RestoreHealth (grade 1)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 2,
+     "why": "a scale-groomer's balm: T1 RestoreMagicka (grade 1)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 2,
+     "why": "a scale-groomer's balm: T1 RestoreStamina (grade 1)"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 2,
+     "why": "a scale-groomer's balm: T2 RestoreHealth (grade 2)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE1",
+     "count": 2,
+     "why": "a scale-groomer's balm: T2 RestoreMagicka (grade 2)"
+    },
+    {
+     "item": "Skyrim.esm:039BE8",
+     "count": 2,
+     "why": "a scale-groomer's balm: T2 RestoreStamina (grade 2)"
+    },
+    {
+     "item": "Skyrim.esm:03EADF",
+     "count": 1,
+     "why": "a scale-groomer's balm: T3 RestoreHealth (grade 3)"
+    }
+   ],
+   "why": "the scale-groomer at her hut, who sells balms for scale and skin: a short list of the plainer draughts; vanilla's apothecary gold 500 times P4's 1.25"
+  },
+  {
+   "person": "helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ",
+   "give_seq": 26,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 8,
+     "why": "cured leather from the Hide House's own racks (made here)"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 12,
+     "why": "leather strips cut at the Hide House (made here)"
+    },
+    {
+     "item": "King of the Murkmire.esp:000A09",
+     "count": 2,
+     "why": "crocodile hides cured here (made here)"
+    },
+    {
+     "item": "King of the Murkmire.esp:000964",
+     "count": 3,
+     "why": "wamasu scales, traded in by the trappers"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:44001F",
+     "count": 1,
+     "why": "a jaguar pelt, carried in from the forest camps"
+    }
+   ],
+   "why": "the hide-curer of the Hide House: leather, strips and hides cured here first and in number, a pelt carried in; vanilla's hunter gold 100 times P4's 1.25"
+  },
+  {
+   "person": "helstrom.94S90JY82158FHN5AY5YP5ZZDD",
+   "give_seq": 27,
+   "gold": 937,
+   "items": [
+    {
+     "item": "Bamboo Bows.esp:000D64",
+     "count": 40,
+     "why": "bamboo arrows fletched at the Feather Exchange with Murkwood feathers (made here)"
+    },
+    {
+     "item": "Skyrim.esm:01397D",
+     "count": 20,
+     "why": "iron arrows, carried in by the rafts"
+    },
+    {
+     "item": "Bamboo Bows.esp:002852",
+     "count": 2,
+     "why": "bamboo bows strung at the Feather Exchange (made here)"
+    },
+    {
+     "item": "Bamboo Bows.esp:002DB8",
+     "count": 1,
+     "why": "a bamboo bow of osage wood, strung here (made here)"
+    },
+    {
+     "item": "Skyrim.esm:0E7ED0",
+     "count": 10,
+     "why": "Murkwood feathers sorted for fletching (made here)"
+    }
+   ],
+   "why": "the fletcher of the Feather Exchange: bamboo arrows and bows made here with Murkwood feathers, iron arrows carried in by the rafts; vanilla's fletcher gold 750 times P4's 1.25"
+  },
+  {
+   "person": "helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA",
+   "give_seq": 29,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3B",
+     "count": 8,
+     "why": "smoked river fish, the Smokehouse's own (river fish is made here)"
+    },
+    {
+     "item": "Skyrim.esm:065C9F",
+     "count": 4,
+     "why": "raw river fish for smoking at home (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+     "count": 4,
+     "why": "smoked trogfish (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
+     "count": 3,
+     "why": "smoked swamp ray (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+     "count": 4,
+     "why": "pickling leaves, the pickler Juxee-Meen's (made here)"
+    }
+   ],
+   "why": "the fish-smoker of the Smokehouse: smoked fish and the pickler's leaves, all made here; vanilla's food-seller gold 100 times P4's 1.25"
+  },
+  {
+   "person": "helstrom.9KTJXVEC98AQMA102H36RAZ4NC",
+   "give_seq": 30,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:36F36A",
+     "count": 6,
+     "why": "turtle soup from the Stew Pot's pot (made here)"
+    },
+    {
+     "item": "Skyrim.esm:0F431E",
+     "count": 4,
+     "why": "the Stew Pot's vegetable stew"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BD7",
+     "count": 4,
+     "why": "cooked mud-runner (made here)"
+    },
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 4,
+     "why": "bread"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "leeks"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+     "count": 4,
+     "why": "theilul, the marsh's own drink (made here)"
+    },
+    {
+     "item": "Skyrim.esm:03133C",
+     "count": 2,
+     "why": "wine carried in by the rafts"
+    }
+   ],
+   "why": "the keeper of the Stew Pot, the city's second hearth: its soups, cooked meat and theilul made here, wine carried in; vanilla's innkeeper gold 100 times P4's 1.25"
+  },
+  {
+   "person": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+   "give_seq": 31,
+   "gold": 937,
+   "items": [
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 4,
+     "why": "silver rings, carried in and sold beside the carvers' own work"
+    },
+    {
+     "item": "Skyrim.esm:09171B",
+     "count": 3,
+     "why": "silver necklaces, carried in"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 2,
+     "why": "gold rings, carried in by the rafts"
+    },
+    {
+     "item": "Skyrim.esm:0877AB",
+     "count": 1,
+     "why": "a silver ring set with a garnet, carried in"
+    },
+    {
+     "item": "Skyrim.esm:0877D5",
+     "count": 1,
+     "why": "a gold necklace, carried in"
+    }
+   ],
+   "why": "the bone-needle carver of the Carvers' Hall: the held lists have no charm of bone or feather, so she sells the plain silver and gold pieces carried in by the rafts, one set stone at the top; vanilla's jeweller gold 750 times P4's 1.25"
+  },
+  {
+   "person": "helstrom.P47W625FPEBNNT468NCZNW8Q41",
+   "give_seq": 32,
+   "gold": 625,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 5,
+     "why": "Ajum-Teel's own balm, sold under his father's price: T1 RestoreHealth (grade 1)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 5,
+     "why": "Ajum-Teel's own balm, sold under his father's price: T1 RestoreMagicka (grade 1)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 5,
+     "why": "Ajum-Teel's own balm, sold under his father's price: T1 RestoreStamina (grade 1)"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 4,
+     "why": "Ajum-Teel's own balm, sold under his father's price: T2 RestoreHealth (grade 2)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE1",
+     "count": 4,
+     "why": "Ajum-Teel's own balm, sold under his father's price: T2 RestoreMagicka (grade 2)"
+    },
+    {
+     "item": "Skyrim.esm:039BE8",
+     "count": 4,
+     "why": "Ajum-Teel's own balm, sold under his father's price: T2 RestoreStamina (grade 2)"
+    },
+    {
+     "item": "Skyrim.esm:03EADF",
+     "count": 3,
+     "why": "Ajum-Teel's own balm, sold under his father's price: T3 RestoreHealth (grade 3)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE3",
+     "count": 2,
+     "why": "Ajum-Teel's own balm, sold under his father's price: T4 RestoreHealth (grade 4)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE4",
+     "count": 2,
+     "why": "Ajum-Teel's own balm, sold under his father's price: T4 RestoreMagicka (grade 4)"
+    },
+    {
+     "item": "Skyrim.esm:039BE4",
+     "count": 1,
+     "why": "Ajum-Teel's own balm, sold under his father's price: T5 RestoreHealth (grade 5)"
+    }
+   ],
+   "why": "Ajum-Teel at the Balm House, who sells the same draughts as his father's stall for less: vanilla's apothecary gold 500 times P4's 1.25"
+  },
+  {
+   "person": "helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q",
+   "give_seq": 33,
+   "gold": 625,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 4,
+     "why": "woven native clothes from the Weavers' Hall (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 4,
+     "why": "woven native clothes, dyed by Hurixa-Pen (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 3,
+     "why": "woven native clothes (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 3,
+     "why": "woven reed hats (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:4A12F1",
+     "count": 2,
+     "why": "woven reed hats (made here)"
+    },
+    {
+     "item": "Skyrim.esm:086991",
+     "count": 1,
+     "why": "fine clothes, carried in by the rafts"
+    }
+   ],
+   "why": "the reed-mat weaver of the Weavers' Hall: woven clothes and reed hats made and dyed here, one fine suit carried in; vanilla's clothier gold 500 times P4's 1.25"
+  },
+  {
+   "person": "helstrom.BHNM413RZTQSZ9GQEBBHED0W6G",
+   "give_seq": 34,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:0E7ED0",
+     "count": 8,
+     "why": "Murkwood feathers from the traplines (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0BDB9E",
+     "count": 4,
+     "why": "crocodile meat from the traplines (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:37E802",
+     "count": 4,
+     "why": "duckbill meat, small game (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:43AECC",
+     "count": 3,
+     "why": "brushboar meat (made here)"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 6,
+     "why": "leather strips for snares"
+    }
+   ],
+   "why": "the snare-maker of the Trappers' Hut: feathers and small game from the traplines, strips for snares, all made here; vanilla's hunter gold 100 times P4's 1.25"
   }
  ],
  "deliveries": [],

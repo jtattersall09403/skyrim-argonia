@@ -1,0 +1,75 @@
+{
+ "save_id": "agent-20261206T124600",
+ "place_id": "helstrom",
+ "name": "the Pilgrims' Rest's mat to rent: a sleeping mat a player can lie on in place of the clutter mat (the inn-room give)",
+ "at": "2026-12-06T12:46:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "HR01PilgrimsRest",
+   "id": "helstrom.RPHR01001",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.RPHR01001",
+    "base": "King of the Murkmire.esp:03608A",
+    "kind": "clutter",
+    "pos": [
+     9359.7,
+     -5592.0,
+     5839.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31613
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat laid out for a pilgrim, rented by the night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T12:46:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR01PilgrimsRest",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK106PLACE",
+    "base": "ArgoniaOwn.esp:000A4A",
+    "kind": "furniture",
+    "pos": [
+     9360.0,
+     -5592.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05788
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Pilgrims' Rest's mat to rent for the night (the inn-room give, Kuxeesh's), a sleeping mat a player can lie on where the clutter mat lay",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-06T12:46:00Z"
+  }
+ ]
+}

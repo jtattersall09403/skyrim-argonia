@@ -381,6 +381,76 @@
      "kind": "trader-general",
      "detail": "offerings for the Hist and the Root Talk's lore book (the pilgrim guide's stand in the Xanmeer's Lamp Walk)",
      "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the Pilgrims' Rest: Kuxeesh lets its mats and sells the cook's stew",
+     "count": 1
+    },
+    {
+     "kind": "inn-room",
+     "detail": "the Pilgrims' Rest, a mat for the night cheaper than the lodge's",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "the scale-groomer's balms and combs at her hut",
+     "count": 1
+    },
+    {
+     "kind": "trader-hunter",
+     "detail": "the Hide House's leather and hides",
+     "count": 1
+    },
+    {
+     "kind": "trader-fletcher",
+     "detail": "the Feather Exchange's arrows and bows",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Archery (the fletcher of the Feather Exchange)",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the Smokehouse: smoked fish and pickled frogs' eyes",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the Stew Pot, the city's second hearth, open until midnight",
+     "count": 1
+    },
+    {
+     "kind": "trader-jeweller",
+     "detail": "the Carvers' Hall's charms of bone and feather",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "the Balm House: scale balm and fleshfly emollient at half the price of Wujeel's salve",
+     "count": 1
+    },
+    {
+     "kind": "trader-clothier",
+     "detail": "the Weavers' Hall's reed mats and dyed cloth",
+     "count": 1
+    },
+    {
+     "kind": "trader-hunter",
+     "detail": "the Trappers' Hut's snares, feathers and small game",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman One-handed (the levy's leader, at the Levy's Post)",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Smithing (the Root-Folk smith)",
+     "count": 1
     }
    ],
    "symbol_id": "settlement.metropolis"

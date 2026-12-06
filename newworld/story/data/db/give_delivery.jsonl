@@ -376,6 +376,20 @@
 {"place_id":"helstrom","give_seq":20,"seq":0,"by":"person","person_id":"helstrom.V7CK5843EKQS34ZEHS9HJ39CHN","status":"delivered","why":"Taleeka-Ma (spell-trader) gives it (people.jsonl services)"}
 {"place_id":"helstrom","give_seq":21,"seq":0,"by":"person","person_id":"helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK","status":"delivered","why":"Hixee-Ra (resident) gives it (people.jsonl services)"}
 {"place_id":"helstrom","give_seq":22,"seq":0,"by":"person","person_id":"helstrom.JTM30R0H4G18Z3F47P0AS01C6B","status":"delivered","why":"Meeja-Tsoi (resident) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":23,"seq":0,"by":"person","person_id":"helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN","status":"delivered","why":"Kuxeesh (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":24,"seq":0,"by":"person","person_id":"helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN","status":"delivered","why":"Kuxeesh (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":25,"seq":0,"by":"person","person_id":"helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E","status":"delivered","why":"Paxu-Lei (apothecary) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":26,"seq":0,"by":"person","person_id":"helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ","status":"delivered","why":"Xaleet-Ur (merchant) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":27,"seq":0,"by":"person","person_id":"helstrom.94S90JY82158FHN5AY5YP5ZZDD","status":"delivered","why":"Ishaxa (merchant) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":28,"seq":0,"by":"person","person_id":"helstrom.94S90JY82158FHN5AY5YP5ZZDD","status":"delivered","why":"Ishaxa (merchant) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":29,"seq":0,"by":"person","person_id":"helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA","status":"delivered","why":"Mulaxi-Re (merchant) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":30,"seq":0,"by":"person","person_id":"helstrom.9KTJXVEC98AQMA102H36RAZ4NC","status":"delivered","why":"Leeshaa (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":31,"seq":0,"by":"person","person_id":"helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04","status":"delivered","why":"Fuleeka (merchant) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":32,"seq":0,"by":"person","person_id":"helstrom.P47W625FPEBNNT468NCZNW8Q41","status":"delivered","why":"Ajum-Teel (apothecary) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":33,"seq":0,"by":"person","person_id":"helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q","status":"delivered","why":"Dasheel-Ko (merchant) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":34,"seq":0,"by":"person","person_id":"helstrom.BHNM413RZTQSZ9GQEBBHED0W6G","status":"delivered","why":"Wahzeel (merchant) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":35,"seq":0,"by":"person","person_id":"helstrom.87WTH0EW4WJ6AQ9CTRC7GXAZTS","status":"delivered","why":"Tzalun (guard) gives it (people.jsonl services)"}
+{"place_id":"helstrom","give_seq":36,"seq":0,"by":"person","person_id":"helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS","status":"delivered","why":"Meshu-Ka (smith) gives it (people.jsonl services)"}
 {"place_id":"hirecan","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls; magic sheet: adds Hush and Mute; the Adept marsh summons)"}
 {"place_id":"hirecan","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Illusion, Expert, the same illusionist)"}
 {"place_id":"hirecan","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-bookseller: the keeper of the mission books, who also sells spell tomes)"}

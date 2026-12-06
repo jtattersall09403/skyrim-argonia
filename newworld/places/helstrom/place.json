@@ -2261,6 +2261,62 @@
     {
      "kind": "trader-general",
      "by": "Meeja-Tsoi, the pilgrim guide, at her offering stand in the Xanmeer's Lamp Walk, 9 to 12"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Kuxeesh, the host, in the Pilgrims' Rest (building 1) from 11 to 16"
+    },
+    {
+     "kind": "inn-room",
+     "by": "Kuxeesh lets the Pilgrims' Rest's mat (helstrom.LOOK106PLACE) for the night"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Paxu-Lei, the scale-groomer, in her hut (building 3) from 9 to 18"
+    },
+    {
+     "kind": "trader-hunter",
+     "by": "Xaleet-Ur, the hide-curer, in the Hide House (building 6) from 8 to 20"
+    },
+    {
+     "kind": "trader-fletcher",
+     "by": "Ishaxa, the fletcher, in the Feather Exchange (building 10) from 8 to 20"
+    },
+    {
+     "kind": "trainer",
+     "by": "Ishaxa teaches Archery in the Feather Exchange (building 10) from 8 to 20"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Mulaxi-Re, the fish-smoker, in the Smokehouse (building 17) from 8 to 19"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Leeshaa, the stew-pot keeper, in the Stew Pot (building 18) from noon to midnight"
+    },
+    {
+     "kind": "trader-jeweller",
+     "by": "Fuleeka, the bone-needle carver, in the Carvers' Hall (building 23) from 8 to 15"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Ajum-Teel in the Balm House (building 25) from 8 to 20, but for the balm hearing at the Xanmeer at one"
+    },
+    {
+     "kind": "trader-clothier",
+     "by": "Dasheel-Ko, the reed-mat weaver, in the Weavers' Hall (building 37) from 10 to 19"
+    },
+    {
+     "kind": "trader-hunter",
+     "by": "Wahzeel, the snare-maker, in the Trappers' Hut (building 39) from 8 to 15"
+    },
+    {
+     "kind": "trainer",
+     "by": "Tzalun, who leads the levy, teaches One-handed in the Levy's Post (building 16) from 15 to 19"
+    },
+    {
+     "kind": "trainer",
+     "by": "Meshu-Ka, the Root-Folk smith, teaches Smithing at the Market Smithy (building 28)"
     }
    ],
    "structures": [
@@ -4521,7 +4577,8 @@
   "agent-20261206T040649",
   "agent-20261206T044206",
   "agent-20261206T044916",
-  "agent-20261206T095005"
+  "agent-20261206T095005",
+  "agent-20261206T124600"
  ],
  "wholesale": {
   "offset": 180.0,
