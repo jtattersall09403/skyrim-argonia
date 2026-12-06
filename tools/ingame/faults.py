@@ -50,6 +50,7 @@ import sys
 from pathlib import Path
 
 from tools.ingame import fault_origin as FO
+from tools.places.plugin_places import all_places
 from tools.ingame.fault_origin import ORIGINS
 
 REPO = Path(__file__).resolve().parents[2]
@@ -185,12 +186,12 @@ def stage_from_machine(dest: Path, get=None) -> Path:
         get = lambda p: subprocess.run([str(run), "get", "C:/argonia/ours/newworld/ArgoniaNWPlaces.esp", str(p)], check=True, capture_output=True)
     get(esp)
     held = places_in(esp)
-    (plug / "build.json").write_text(json.dumps({"esp_sha256": sha256(esp), "held": held, "places": held, "from": "the game machine"}))
+    (plug / "build.json").write_text(json.dumps({"esp_sha256": sha256(esp), "all_places": held, "from": "the game machine"}))
     return dest
 
 
 def record_deploy(out: Path | None = None, repo: Path = REPO, deploys: Path | None = None, commit: str | None = None) -> dict:
-    """Append the deploy of out/places/plugin: its hashes (build.json), every place it holds (build.json's "held", the
+    """Append the deploy of out/places/plugin: its hashes (build.json), every place it holds (plugin_places.all_places, the
     places it was written from, not only those that build rebuilt) and the commit it was built from: a sealed build's
     own (places_deploy.sh passes it), else this tree's."""
     out = OUT if out is None else out
@@ -198,7 +199,7 @@ def record_deploy(out: Path | None = None, repo: Path = REPO, deploys: Path | No
     b = json.loads((out / "places" / "plugin" / "build.json").read_text())
     commit = commit or subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     row = {"at": today(), "esp_sha256": b["esp_sha256"], "world_sha256": b.get("world_sha256"),
-           "places": sorted(b.get("held") or b.get("places") or {}), "commit": commit}
+           "places": all_places(b), "commit": commit}
     if not b.get("esp_sha256") or sha256(out / "places" / "plugin" / "ArgoniaNWPlaces.esp") != b["esp_sha256"]:
         raise SystemExit("faults deployed: out/places/plugin holds no plugin matching its build.json: nothing to record")
     keep = deploys.parent / "deployed-plugins" / b["esp_sha256"]

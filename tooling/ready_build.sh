@@ -63,15 +63,24 @@ while :; do
   last=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
   if [ "$head" = "$last" ]; then echo "ready-build: main at ${head:0:9} is already ready"
   else
-    log=$(mktemp); t0=$SECONDS
+    # each run keeps its own log, named for the commit it judged; the newest eight are kept
+    logs=$HOME/.argonia/jobs/ready-build-runs; mkdir -p "$logs"; log=$logs/ready-build-${head:0:9}.log; t0=$SECONDS
+    ls -1t "$logs"/ready-build-*.log 2>/dev/null | tail -n +8 | xargs -r rm -f
     echo "ready-build: making main at ${head:0:9} ready (only what changed since ${last:0:9})"
     if bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; then
       built=$(grep -oE "built from main [0-9a-f]+" "$log" | tail -1 | awk '{print $4}')
-      key=$(ls -1dt "$state"/seals/*/ 2>/dev/null | grep -v '\.part/$' | head -1 | xargs -r basename)
-      python3 - "$state/ready.json" "$(git rev-parse "${built:-$head}" 2>/dev/null || echo "$head")" "$key" "$(( SECONDS - t0 ))" <<'PY'
+      key=$(grep -oE "build [0-9a-f]{16} checked at" "$log" | tail -1 | awk '{print $2}')
+      # "ready" only when the table inside those game files is green on every row, judged against them
+      if [ -z "$key" ] || ! python3 "$here/ready_table.py" "$state/seals/$key" | tee -a "$log"; then
+        note "table:$key" "main at ${head:0:9} passed its checks but the table it was judged from is not all green (game files ${key:-none}): not ready; log $log"
+        echo "ready-build: main at ${head:0:9} NOT ready: its table is not all green (log $log)"
+        [ -f "$again" ] || break; continue
+      fi
+      python3 - "$state/ready.json" "$(git rev-parse "${built:-$head}" 2>/dev/null || echo "$head")" "$key" "$(( SECONDS - t0 ))" "$state/seals/$key/verdicts.json" "$log" <<'PY'
 import json, sys, time
 json.dump({"commit": sys.argv[2], "build": sys.argv[3], "seconds": int(sys.argv[4]),
-           "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(sys.argv[1], "w"), indent=1)
+           "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "log": sys.argv[6],
+           "judged": json.load(open(sys.argv[5]))}, open(sys.argv[1], "w"), indent=1)
 PY
       rm -f "$state/ready-build.cause"
       echo "ready-build: main at ${head:0:9} is ready to copy onto the play machine ($(( SECONDS - t0 )) s)"
@@ -86,7 +95,6 @@ ${faults}${who:+
 changed since the last ready version by:$who}"
       echo "ready-build: main at ${head:0:9} failed its checks (notice sent)"
     fi
-    rm -f "$log"
   fi
   [ -f "$again" ] || break
 done

@@ -180,18 +180,22 @@ if ! key_fresh proven "$proven_key"; then
   key_mark proven "$proven_key"
 fi
 step "quests held to the proven set"
-python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || exit 1
-import json, sys
+VERDICTS_OUT="$stg/verdicts.json" python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || exit 1
+import json, os, sys
 sys.path.insert(0, "")
 from pathlib import Path
 esm, esp = Path(sys.argv[1]), Path(sys.argv[2])
 b = json.loads((esp.parent / "build.json").read_text())
 from tools.places import refresh, worldparts
+from tools.places.plugin_places import all_places
 bad = refresh.deploy_faults(esp.parent.parent)   # a check of exactly this plugin, nothing else (owed or not)
 from tools.places import variant
 bad += [f"{pid}: not in the plugin (its plan reads world records that moved): python -m tools.places refresh {pid}"
-        for pid in sorted(set(variant.game_places(Path("newworld/places"))) - set(b.get("held") or []))]
-for pid in sorted(b.get("places") or {}):
+        for pid in sorted(set(variant.game_places(Path("newworld/places"))) - set(all_places(b)))]
+# every place the plugin holds (all_places), never only those remade in this run: a place carried over keeps its
+# records and its check, and both must be green against these game files
+table = []
+for pid in all_places(b):
     bad += [f"{pid}: {w}" for w in worldparts.stale(pid, esm.resolve())]
     c = Path("out/places/shards") / pid / "check.json"
     r = json.loads(c.read_text()) if c.exists() else {}
@@ -204,6 +208,11 @@ for pid in sorted(b.get("places") or {}):
             bad.append(f"{pid}: its checks failed: {', '.join(red)} (python -m tools.places check {pid})")
     else:
         bad.append(f"{pid}: not checked against these game files (python -m tools.places refresh {pid})")
+    table.append({"place": pid, "checked_against": (r.get("esp_sha256") or "")[:16],
+                  "checks": {k: ("green" if v["ok"] else f"red {v['n']}") for k, v in sorted((r.get("results") or {}).items())}})
+# the table this verdict was judged from, kept with the game files so anyone can check "ready" in one look
+Path(os.environ.get("VERDICTS_OUT", "/dev/null")).write_text(json.dumps(
+    {"game_files": (b.get("esp_sha256") or "")[:16], "places": table}, indent=1) + "\n")
 if bad:
     print("\n".join(bad))
 sys.exit(1 if bad else 0)
@@ -291,7 +300,7 @@ if [ $preflight = 1 ]; then
     || { echo "places game-files check refused: the tree moved under the game files ($built_from to $(git rev-parse --short HEAD)): run again" >&2; exit 1; }
   seal_make "$lay_key" "$built_from" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
-    Argonia.esp="$argonia" faces.json="$stg/faces.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
+    Argonia.esp="$argonia" faces.json="$stg/faces.json" verdicts.json="$stg/verdicts.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
     "${ps[@]}" "${ds[@]}" "world@$esm" || { echo "places game-files check: the checked game files could not be written" >&2; exit 1; }
   echo "PLACES GAME FILES CHECK OK: build $lay_key checked at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after}); nothing sent"; exit 0
 fi

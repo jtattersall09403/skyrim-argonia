@@ -700,7 +700,8 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
             return
         b = json.loads((pl / "build.json").read_text())
         from tools.places import worldparts
-        for pid in sorted(b.get("places") or {}):
+        from tools.places.plugin_places import all_places
+        for pid in all_places(b):
             # current while the world records the place stands on are the file's still, whatever else was rewritten
             why = worldparts.stale(pid, plugin / ESM)
             rep.row("places", f"{pid}: the world records its ground bundle and its build stand on are unchanged",

@@ -2963,7 +2963,7 @@ def main(argv: list[str]) -> int:
         return 2
     build_tool()
     world_sha = sha256(WORLD_ESM)
-    report = {"places": {}, "world_sha256": world_sha}
+    report = {"remade_this_run": {}, "world_sha256": world_sha}
     for pid in ids:
         pdir = root / pid
         if not (pdir / "place.json").exists():
@@ -2977,14 +2977,14 @@ def main(argv: list[str]) -> int:
         if key and (shard / "plan.json").exists():
             if kp.read_text() != key:   # the same files under the old key: the plan takes the new key in place
                 kp.write_text(key)
-            report["places"][pid] = {"rebuilt": False}
+            report["remade_this_run"][pid] = {"rebuilt": False}
             log(f"build {pid}: unchanged")
             if not kept_problems(pid, shard, a.keep_going):
                 return 1
             continue
         got = None if a.force or a.plan else shared_shard(pid, pdir, out, a.no_navmesh)
         if got is not None:
-            report["places"][pid] = {"rebuilt": False, "shared_from": str(got)}
+            report["remade_this_run"][pid] = {"rebuilt": False, "shared_from": str(got)}
             log(f"build {pid}: its plan for these place files, world and code taken from {got}")
             if not kept_problems(pid, shard, a.keep_going):
                 return 1
@@ -3007,7 +3007,7 @@ def main(argv: list[str]) -> int:
         atomic_json(shard / "files.json", built_files(pdir))   # what this plan read, by content (plan_stale)
         atomic_json(shard / "keyparts.json", key_parts(pdir, world["key"]))   # what its key was made of (plan_why)
         kp.write_text(place_key(pdir, world["key"]) + (":nonav" if a.no_navmesh else ""))
-        report["places"][pid] = {"rebuilt": True, "plan_s": round(time.time() - t1, 1), "notes": plan["notes"]}
+        report["remade_this_run"][pid] = {"rebuilt": True, "plan_s": round(time.time() - t1, 1), "notes": plan["notes"]}
         log(f"build {pid}: planned in {time.time() - t1:.1f} s; {len(plan['refs'])} refs, {len(plan['interiors'])} interiors, "
             f"{len(plan['land'])} land cells, {len(plan['clear'])} cleared, {len(plan['navmesh']['navm'])} navmeshes")
         from tools.places import timelog
@@ -3046,9 +3046,9 @@ def main(argv: list[str]) -> int:
         if bad := _gtx.empty_layers(esp):
             raise SystemExit(f"write: {len(bad)} empty alpha layers in {esp.name}, e.g. {bad[:3]}")
         wkp.write_text(wk)
-    # every place the plugin holds (each shard it is written from), beside "places", the ones this build rebuilt:
-    # a deploy records these, so a still of any held place proves the deployed build
-    report["held"] = sorted(Path(s).parent.name for s in shards)
+    # every place the plugin holds (each shard it is written from), beside "remade_this_run": read both through
+    # tools/places/plugin_places.py, never by key
+    report["all_places"] = sorted(Path(s).parent.name for s in shards)
     report["write_s"] = round(time.time() - t2, 1)
     report["total_s"] = round(time.time() - t0, 1)
     from tools.places import heavy_lock as _hl

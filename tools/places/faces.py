@@ -33,6 +33,7 @@ Findings fail the deploy, each naming the place and the person:
 from __future__ import annotations
 
 import hashlib
+from tools.places import plugin_places as PP
 import json
 import os
 import re
@@ -277,7 +278,7 @@ def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
     b = json.loads((out / "plugin" / "build.json").read_text())
     # every place the plugin holds (build.json held), not only those the last build rebuilt (places): a build of one
     # place left the rest out, and the faces of every other person were removed (2026-12-06)
-    pids = sorted(p for p in (b.get("held") or b.get("places") or {}) if not only or p in only)
+    pids = sorted(p for p in PP.all_places(b) if not only or p in only)
     dump = {n["fk"]: n for n in _dump(out)["npcs"]}
     if resolver is None:
         from tools.places.assets.resolve import Resolver
@@ -457,7 +458,7 @@ def main(argv: list[str]) -> int:
         # the seal's test: every person of every place the plugin holds has its face, but those to bake after the lay
         b = json.loads((OUT / "plugin" / "build.json").read_text())
         npcs = sum(len((json.loads((OUT / "shards" / pid / "plan.json").read_text()).get("people") or {}).get("npcs", []))
-                   for pid in (b.get("held") or b.get("places") or []))
+                   for pid in PP.all_places(b))
         w = dict(whole(people), plugin_people=npcs)
         print(json.dumps({k: v for k, v in w.items() if k != "missing"} | {"missing": w["missing"][:10]}))
         # a few new people baked after the lay are its normal course; most of them unbaked is a lost folder

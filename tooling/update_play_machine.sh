@@ -52,7 +52,14 @@ if [ -z "$ready" ] || [ ! -d "$state/seals/$build" ]; then
 fi
 if [ -n "$ready" ]; then
   missing=$(git log --format='%h %s' "$ready..HEAD" -- newworld plugin papyrus tools mods infra 2>/dev/null | cut -c1-90)
-  say "Ready version: main at ${ready:0:9}, checked $(ready_field at)."
+  say "Ready version: main at ${ready:0:9}, checked $(ready_field at). What it was judged on:"
+  # the table inside the game files: every place, each check, the game files each was run against; a row not green,
+  # or judged against other game files, and nothing is copied
+  if ! table=$(python3 "$repo/tooling/ready_table.py" "$state/seals/$build"); then
+    while IFS= read -r l; do say "$l"; done <<<"$table"
+    say "Nothing changed on the play machine: the ready version's table is not all green against its own game files."; finish 1
+  fi
+  while IFS= read -r l; do say "$l"; done <<<"$table"
   if [ -n "$missing" ]; then
     say "Changes on main not in it yet ($(grep -c . <<<"$missing"); the background check is making them ready or found faults in them):"
     while IFS= read -r l; do say "    $l"; done < <(head -5 <<<"$missing")

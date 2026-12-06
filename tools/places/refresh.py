@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from tools.places import plugin_places as PP
 import json
 import sys
 from pathlib import Path
@@ -101,7 +102,7 @@ def deploy_faults(out: Path) -> list[str]:
     exactly this plugin (infra/gpu-box/places_deploy.sh refuses otherwise)."""
     b = json.loads((out / "plugin" / "build.json").read_text())
     return [f"{pid}: its check did not read this build: python -m tools.places refresh {pid}"
-            for pid in sorted(b.get("places") or {}) if check_of(out, pid).get("esp_sha256") != b.get("esp_sha256")]
+            for pid in PP.all_places(b) if check_of(out, pid).get("esp_sha256") != b.get("esp_sha256")]
 
 
 def plan_stands(pdir: Path, out: Path, pid: str) -> bool:
