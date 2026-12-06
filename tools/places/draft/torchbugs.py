@@ -7,9 +7,9 @@ torchbugs are the place's own row: Skyrim's spawner SPAWNER (torchbugs and luna 
 added by hand in the studio scene, HIST_RING_M from the trunk, over the pool or at its rim, never on a path or a door's
 threshold.
 
-The check ratchets: a place's findings when the rule came are written once to `torchbugs_owed.json` in its folder
-(`python -m tools.places.draft.torchbugs owe <place_id>`) and are owed to its agent; only a finding not owed fails.
-A place cures one by adding the spawner, and the owed row it cured is dropped by the next `owe`.
+Every finding fails the draft check unless the place's `torchbugs_owed.json` lets it stand with a reason (a row
+{"finding": ..., "why": ...}); a bare owed row still fails. A place cures one by adding the spawners, and the next
+`python -m tools.places.draft.torchbugs owe <place_id>` drops the cured row and keeps each reason given.
 
     python -m tools.places.draft.torchbugs list <place_id>     the findings, owed or new
     python -m tools.places.draft.torchbugs owe <place_id>      write today's findings as owed
@@ -51,15 +51,18 @@ def findings(ext: list[dict], bases: dict) -> list[str]:
     return out
 
 
-def owed(pdir: Path) -> set[str]:
+def owed(pdir: Path) -> dict[str, str]:
+    """The owed findings with the reason each is let stand ("" where a row gives none)."""
     f = pdir / OWED
-    return set(json.loads(f.read_text())["owed"]) if f.exists() else set()
+    rows = json.loads(f.read_text())["owed"] if f.exists() else []
+    return {r: "" for r in rows if isinstance(r, str)} | {r["finding"]: r.get("why") or "" for r in rows if isinstance(r, dict)}
 
 
 def faults(ext: list[dict], bases: dict, pdir: Path) -> list[str]:
-    """The findings the place does not owe."""
+    """Every finding but one the place lets stand with a reason: an owed row with none is still a fault."""
     o = owed(pdir)
-    return [f for f in findings(ext, bases) if f not in o]
+    return [f if f not in o else f"{f} (owed in {OWED} with no reason: add the torchbugs, or give its row a why)"
+            for f in findings(ext, bases) if not o.get(f)]
 
 
 def main(argv=None) -> int:
@@ -72,8 +75,10 @@ def main(argv=None) -> int:
     pdir = st.pdir if hasattr(st, "pdir") else Path(__file__).resolve().parents[3] / "newworld/places" / a.place_id
     found = findings(st.ext, st.bases)
     if a.what == "owe":
+        keep = owed(pdir)   # a reason given stays with its finding
+        rows = [{"finding": f, "why": keep[f]} if keep.get(f) else f for f in sorted(found)]
         (pdir / OWED).write_text(json.dumps({"rule": "every living Hist and sap pool has torchbugs (tools/places/draft/torchbugs.py)",
-                                             "owed": sorted(found)}, indent=1) + "\n")
+                                             "owed": rows}, indent=1) + "\n")
     o = owed(pdir)
     for f in found:
         print(("owed  " if f in o else "NEW   ") + f)

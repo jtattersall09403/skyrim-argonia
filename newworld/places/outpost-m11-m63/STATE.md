@@ -21,6 +21,7 @@ cook fire set on its burner; the Owing's mat on the dry bank by the fire. Banner
 ## Audit 2026-12-06
 scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, rooms, population green; everyone has talk; traders' lists built.
 ## In-game list (next lay)
+- Night, 20-23 h, at the Hist-shoot post: its torchbugs fly on the bank east of the pole (two spawners, added 2026-12-06; none by day).
 - Arrival from the north road: the trap line's two lanterns lit, the landing deck, the clawed hide banner.
 - 7-18 at the landing: the arrival scene (Nur-daro's nine traps, the cut rope; Dee-kai and the bucket).
 - Walk-up and E: Zee-nassa (guard, her law chest on her deck), Dee-kai, Nur-daro answer; arrest talk of the Owing.

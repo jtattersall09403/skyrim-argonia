@@ -21,8 +21,9 @@ def test_a_hist_and_its_pool_without_torchbugs_are_found_and_one_near_cures_both
     assert len(torchbugs.findings(ext(far), BASES)) == 2
 
 
-def test_owed_findings_pass_and_only_new_ones_fail(tmp_path):
+def test_only_an_owed_finding_with_a_reason_passes(tmp_path):
     found = torchbugs.findings(ext(), BASES)
-    (tmp_path / torchbugs.OWED).write_text(json.dumps({"owed": found[:1]}))
-    assert torchbugs.faults(ext(), BASES, tmp_path) == found[1:]
+    (tmp_path / torchbugs.OWED).write_text(json.dumps({"owed": [{"finding": found[0], "why": "roots fill the ring"}, found[1]]}))
+    got = torchbugs.faults(ext(), BASES, tmp_path)
+    assert len(got) == len(found) - 1 and "no reason" in got[0]          # the bare owed row still fails
     assert torchbugs.faults(ext(), BASES, tmp_path / "none") == found

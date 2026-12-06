@@ -124,9 +124,11 @@ Every living Hist and every sap pool has torchbugs at night: Skyrim's `critterSp
 (Skyrim.esm:0D96C3; torchbugs and luna moths from 20 to 23 h, three at most), as a group: two placed by hand within 3 m of each other as
 exterior rows 4 to 12 m from the trunk, over the pool or at its rim, by a root or a tree, never on a street, a walk or a
 door's threshold. The world gives the wild Hists theirs; a place's Hist stands on ground the world keeps clear, so
-its torchbugs are the place's own. `draft check` fails a Hist or pool with none within 12 m that the place's
-`torchbugs_owed.json` does not list (`python -m tools.places.draft.torchbugs list <place>` names them); a place
-that cures an owed one runs `owe` to drop it.
+its torchbugs are the place's own. `draft check` fails every Hist or pool with none within 12 m
+(`python -m tools.places.draft.torchbugs list <place>` lists them) unless the place's `torchbugs_owed.json` lets it
+stand with a reason (`{"finding": ..., "why": ...}`, for a Hist whose ring holds no free spot); a place that adds
+them runs `owe` to drop the cured row. A night still at each Hist and pool given torchbugs goes on the place's
+`STATE.md` in-game list.
 
 A pool the record's look promises that is not a Hist's (black mud, a still pond) is the same puddle outline with the
 water type that reads as it (Skyrim's `WaterPuddle`, `PuddleWater`, near black, for black mud), set by hand as an

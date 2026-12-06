@@ -1,7 +1,9 @@
 {
  "rule": "every living Hist and sap pool has torchbugs (tools/places/draft/torchbugs.py)",
  "owed": [
-  "jal-veesa.7SWK29SQSJ276Q5JVM1M6FCTK4: a Hist with no torchbugs within 12 m",
-  "jal-veesa.sap.7SWK29SQSJ276Q5JVM1M6FCTK4: a sap pool with no torchbugs within 12 m"
+  {
+   "finding": "jal-veesa.7SWK29SQSJ276Q5JVM1M6FCTK4: a Hist with no torchbugs within 12 m",
+   "why": "the great Hist's roots and rocks fill its ring: a pair tried 6 to 7 m west, east, north and south of the trunk stood inside a root or rock each time (draft check overlap, 2026-12-06); its torchbugs fly at the sap pool 20 m off, at the tree's foot"
+  }
  ]
 }

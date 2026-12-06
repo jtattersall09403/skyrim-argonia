@@ -48,3 +48,6 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   (window 1.25-1.35). Dock spur ends on the bunk walk; bunk walk round its east side; edge rocks; lamps 170-175.
   Next: filmed re-walk at the next deploy that holds it (F022 steps, F025 three doors, the sign) closes F025.
 ## Earlier: walk 1's 21 rows closed (a01fe2f3f, 80480cce4); foul pool by default; mud bank, ramp not flight.
+
+## In-game list
+- Night, 20-23 h, at the Hist's sap pool: its torchbugs fly at the rim east of the pool (two spawners, added 2026-12-06; none by day).
