@@ -52,6 +52,21 @@ static class CaptiveStudy
                 Console.WriteLine($"{d.EditorID} name null={d.Name == null} str={d.Name?.String ?? "(null)"} type={d.Name?.GetType().Name}");
             return 0;
         }
+        if (a[0] == "fgconds")
+        {
+            using var fm = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);
+            var fg = FormKey.Factory("03C1C4:Skyrim.esm");
+            var ct = new Dictionary<string, int>(); var total = 0;
+            foreach (var p in fm.Packages.Where(p => p.PackageTemplate.FormKey == fg))
+            {
+                total++;
+                foreach (var c in p.Conditions.Select(c => c.Data.GetType().Name.Replace("ConditionData", "").Replace("BinaryOverlay", "")).Distinct())
+                    ct[c] = ct.GetValueOrDefault(c) + 1;
+            }
+            Console.WriteLine($"force-greet packages {total}");
+            foreach (var (k, v) in ct.OrderByDescending(x => x.Value)) Console.WriteLine($"  {k}: {v}");
+            return 0;
+        }
         if (a[0] == "flags")
         {
             using var sm = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);

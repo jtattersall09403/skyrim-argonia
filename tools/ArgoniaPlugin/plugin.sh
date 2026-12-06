@@ -130,7 +130,7 @@ case "${1:-}" in
     # since the last green run; with none, every station (the full run before a lane returns)
     "$py" -m tools.questform.provingground.stations ready "$tmp/forms" "${@:2}"
     ls "$tmp"/forms/*.json >/dev/null 2>&1 || { echo "pg-test: no station to build"; exit 0; }
-    tool seed-forms out/ArgoniaProvingGround.esp "$pg/formids.json" "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
+    tool seed-forms out/ArgoniaProvingGround.esp "$pg/formids.json" "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality|^empty script"
     tool questform-read out/ArgoniaProvingGround.esp "$tmp/read" "${lo[@]}"
     rm -rf out/pg-read; cp -r "$tmp/read" out/pg-read   # the read-back forms, kept for a look
     for f in "$tmp"/forms/*.json; do "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" || diffs=1; done
@@ -159,7 +159,8 @@ case "${1:-}" in
       "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" >/dev/null || diffs=1; done
     [ -z "${diffs:-}" ] || { echo "scenes: the designed and built forms differ (above)"; exit 1; }
     "$py" -m tools.questform check "$tmp"/read/*.json | grep -v ": passes$" || true
-    tool questcheck out/ArgoniaScenes.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck)" ;;
+    tool questcheck out/ArgoniaScenes.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck)"
+    tool queststarts out/ArgoniaScenes.esp "${lo[@]}" ;;
   quests)
     # the new world's quests (their YAML views, newworld/story/quests): every one that fits the form, or the ids given,
     # seeded alone by the forms-only seed over the new world's load order into out/ArgoniaQuests.esp (its form ids kept
@@ -178,7 +179,7 @@ case "${1:-}" in
     "$py" -m tools.questform check --set out/questform-nw | grep -v ": passes$" || true
     # every quest's refusal named in one pass before anything is written, then the seed in the same load (SEED_DRY:
     # SeedForms.cs)
-    SEED_DRY=1 QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
+    SEED_DRY=1 QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | grep -E "^questform|^wrote|^mortality|^empty script"
     [ "${PIPESTATUS[0]}" = 0 ] || { echo "quests: the seed failed or refused forms (above): fix each in its record"; exit 1; }
     tool seq out/ArgoniaQuests.esp out/SEQ/ArgoniaQuests.seq
     tool talkreach out/ArgoniaQuests.esp --seq out/SEQ/ArgoniaQuests.seq | grep -E "^(FAIL|talkreach)"

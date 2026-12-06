@@ -42,6 +42,10 @@ static class QuestStarts
             foreach (var r in m.EnumerateMajorRecords<IMajorRecordGetter>()) bases.Add(r.FormKey);
         }
         var bad = 0;
+        if (Environment.GetEnvironmentVariable("QS_VMAD") is { } vq)
+            foreach (var q in esp.Quests.Where(q => q.EditorID == vq))
+                foreach (var sc in q.VirtualMachineAdapter?.Scripts ?? [])
+                    foreach (var pr in sc.Properties) Console.WriteLine($"{q.EditorID} {sc.Name}.{pr.Name}: {pr.GetType().Name.Replace("BinaryOverlay", "")} n={(pr is IScriptIntListPropertyGetter il ? il.Data.Count : pr is IScriptObjectListPropertyGetter ol ? ol.Objects.Count : pr is IScriptFloatListPropertyGetter fl ? fl.Data.Count : -1)}");
         if (Environment.GetEnvironmentVariable("QS_SHARE") is { } sq)
         {
             var mine = order.SelectMany(m => m.Quests).Where(q => q.EditorID == sq).SelectMany(q => q.Aliases).Select(x => x.ForcedReference.FormKey).Where(f => !f.IsNull).ToHashSet();
@@ -93,6 +97,42 @@ static class QuestStarts
                 if (Why(al, 0) is { } why) { bad++; Console.WriteLine($"queststarts {q.EditorID}: alias {al.Name} cannot fill, so the quest will not start: {why}"); }
             }
         }
+        // every script property of ours: its type is the one its source declares, and an array is never written empty (the
+        // game refuses an empty array at load and leaves the property None)
+        var decl = new Dictionary<(string, string), string>();
+        foreach (var f in Directory.Exists("papyrus") ? Directory.GetFiles("papyrus", "*.psc") : [])
+            foreach (var m in System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), @"^\s*(\w+(?:\[\])?)\s+Property\s+(\w+)", System.Text.RegularExpressions.RegexOptions.Multiline | System.Text.RegularExpressions.RegexOptions.IgnoreCase).Cast<System.Text.RegularExpressions.Match>())
+                decl[(Path.GetFileNameWithoutExtension(f).ToLowerInvariant(), m.Groups[2].Value.ToLowerInvariant())] = m.Groups[1].Value.ToLowerInvariant();
+        static string Kind(IScriptPropertyGetter p) => p switch
+        {
+            IScriptIntListPropertyGetter => "int[]", IScriptFloatListPropertyGetter => "float[]", IScriptStringListPropertyGetter => "string[]",
+            IScriptBoolListPropertyGetter => "bool[]", IScriptObjectListPropertyGetter => "object[]", IScriptIntPropertyGetter => "int",
+            IScriptFloatPropertyGetter => "float", IScriptStringPropertyGetter => "string", IScriptBoolPropertyGetter => "bool",
+            IScriptObjectPropertyGetter => "object", _ => "?",
+        };
+        static bool Empty(IScriptPropertyGetter p) => p switch
+        {
+            IScriptIntListPropertyGetter l => l.Data.Count == 0, IScriptFloatListPropertyGetter l => l.Data.Count == 0,
+            IScriptStringListPropertyGetter l => l.Data.Count == 0, IScriptBoolListPropertyGetter l => l.Data.Count == 0,
+            IScriptObjectListPropertyGetter l => l.Objects.Count == 0, _ => false,
+        };
+        var props = 0;
+        foreach (var rec in esp.EnumerateMajorRecords<IMajorRecordGetter>())
+        {
+            var vm = (rec as IHaveVirtualMachineAdapterGetter)?.VirtualMachineAdapter;
+            foreach (var sc in vm?.Scripts ?? [])
+                foreach (var pr in sc.Properties)
+                {
+                    props++;
+                    if (Empty(pr)) { bad++; Console.WriteLine($"queststarts {rec.EditorID ?? rec.FormKey.ToString()} ({rec.GetType().Name.Replace("BinaryOverlay", "")}): {sc.Name}.{pr.Name} is an empty array, which the game refuses at load"); }
+                    if (decl.TryGetValue((sc.Name.ToLowerInvariant(), pr.Name.ToLowerInvariant()), out var d))
+                    {
+                        var want = d.EndsWith("[]") ? (d is "int[]" or "float[]" or "string[]" or "bool[]" ? d : "object[]") : (d is "int" or "float" or "string" or "bool" ? d : "object");
+                        if (Kind(pr) != want) { bad++; Console.WriteLine($"queststarts {rec.EditorID ?? rec.FormKey.ToString()}: {sc.Name}.{pr.Name} is written as {Kind(pr)}, but {sc.Name}.psc declares {d}"); }
+                    }
+                }
+        }
+        Console.WriteLine($"queststarts: {props} script properties read against papyrus/*.psc");
         Console.WriteLine($"queststarts: {esp.Quests.Count(q => (q.EditorID ?? "").StartsWith("ARG_"))} quest(s), {bad} alias(es) that stop a start");
         return bad == 0 ? 0 : 1;
     }

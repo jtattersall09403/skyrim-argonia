@@ -80,6 +80,7 @@ static class SeedForms
         PlaceCheck.Settle(mod, mods, paths);
         Survey.Lap("settle");
         Generate.InfoOrder(mod);
+        Console.WriteLine($"empty script arrays dropped: {DropEmptyArrays(mod)}");
         var order = mods.Select(m => m.ModKey).Append(key).ToList();
         mod.BeginWrite.ToPath(outPath).WithLoadOrder(order).WithNoDataFolder().WithExtraIncludedMasters([.. Overrides.Masters]).Write();
         Console.WriteLine($"wrote {outPath}: {mod.EnumerateMajorRecords().Count()} records");
@@ -92,5 +93,27 @@ static class SeedForms
             if (d.Count > 0) return 1;
         }
         return 0;
+    }
+
+    // An empty array property is refused at load ("cannot be initialized because the value is the incorrect type") and
+    // left None, as an unset one is: the scripts read an unset array as nothing to do, so an empty one is not written.
+    public static int DropEmptyArrays(SkyrimMod mod)
+    {
+        var n = 0;
+        foreach (var rec in mod.EnumerateMajorRecords().OfType<IHaveVirtualMachineAdapter>())
+            foreach (var sc in rec.VirtualMachineAdapter?.Scripts ?? [])
+                n += sc.Properties.RemoveAll(p => p switch
+                {
+                    ScriptIntListProperty l => l.Data.Count == 0,
+                    ScriptFloatListProperty l => l.Data.Count == 0,
+                    ScriptStringListProperty l => l.Data.Count == 0,
+                    ScriptBoolListProperty l => l.Data.Count == 0,
+                    ScriptObjectListProperty l => l.Objects.Count == 0,
+                    _ => false,
+                });
+        foreach (var info in mod.EnumerateMajorRecords<DialogResponses>())
+            foreach (var sc in info.VirtualMachineAdapter?.Scripts ?? [])
+                n += sc.Properties.RemoveAll(p => p is ScriptIntListProperty { Data.Count: 0 } or ScriptFloatListProperty { Data.Count: 0 } or ScriptObjectListProperty { Objects.Count: 0 } or ScriptStringListProperty { Data.Count: 0 });
+        return n;
     }
 }
