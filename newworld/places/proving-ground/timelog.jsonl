@@ -647,3 +647,9 @@
 {"t": "phase", "at": 1796544709.3, "name": "Teel-Fen F003", "note": "", "pass": "p1796544406"}
 {"t": "phase", "at": 1796544775.15, "name": "recipe: agent-walks lessons", "note": "", "pass": "p1796544406"}
 {"t": "pass", "at": 1796544807.76, "edge": "end", "what": "status marks, camp F019, Teel-Fen F003, F017 plan, walk recipe lessons", "pass": "p1796544406"}
+{"t": "pass", "at": 1796549537.03, "edge": "start", "what": "Ashgate: Hara-Jeel off the hold-door line, Dralin met first (owner)", "id": "p1796549537", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796549537.11, "name": "Ashgate: who a player meets first out of the hold", "note": "", "pass": "p1796549537"}
+{"t": "phase", "at": 1796549941.34, "name": "Ashgate: build and check the moved stops", "note": "", "pass": "p1796549537"}
+{"t": "phase", "at": 1796550590.04, "name": "land", "note": "", "pass": "p1796549537"}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796550621.67, "end": 1796550633.27, "secs": 11.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796549537", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "pass", "at": 1796550639.13, "edge": "end", "what": "Ashgate: Hara-Jeel off the hold-door line, Dralin met first (owner)", "pass": "p1796549537"}
