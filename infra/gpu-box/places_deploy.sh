@@ -101,7 +101,8 @@ fi
 step "SKSE stage, papyrus, scenes"
 [ -f "$scenes" ] || { echo "no $scenes: plugin.sh scenes built none" >&2; exit 1; }
 # the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
-quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq
+quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=out/SEQ/ArgoniaScenes.seq
+[ -f "$scenes_seq" ] || { echo "no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)" >&2; exit 1; }
 quests_key=$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}")
 if [ $built = 1 ] || key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"; else
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
@@ -205,7 +206,7 @@ sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
 mark "faces, banners, signs, still copies (build VM)"
 # the build this lay carries: every machine step below is stamped with it, so a rerun of the same build starts at the
 # first step not done, and any change of what is laid lays it all again
-lay_key=$(input_key "$esm" "$esp" "$scenes" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
+lay_key=$(input_key "$esm" "$esp" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
   -- infra/gpu-box tools/places/hist_states.py tools/newart)
 if [ $preflight = 1 ]; then
   mkdir -p "$KEY_DIR"; cp "$esp" "$plugdir/build.json" "$KEY_DIR/" 2>/dev/null || true
@@ -224,6 +225,7 @@ put_plugins() {
   "$run" ps 'Remove-Item C:\argonia\ours\newworld\SEQ\*.seq -Force -EA SilentlyContinue' &&
   { [ ! -f "$seq" ] || "$run" put "$seq" C:/argonia/ours/newworld/SEQ/; } &&
   { [ ! -f "$quests" ] || "$run" put "$quests" C:/argonia/ours/newworld/ArgoniaQuests.esp; } &&
+  "$run" put "$scenes_seq" C:/argonia/ours/newworld/SEQ/ &&
   { [ ! -f "$quests_seq" ] || "$run" put "$quests_seq" C:/argonia/ours/newworld/SEQ/; } &&
   "$run" put "${pex[@]}" C:/argonia/ours/scripts/
 }

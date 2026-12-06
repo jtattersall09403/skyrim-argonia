@@ -144,7 +144,7 @@ Every quest is one form built by one generic builder into the same shape of reco
   `ArgoniaNewWorld.esm` and `ArgoniaNWPlaces.esp`, `tools/questform/provingground/loadorder.py`): the proving
   ground's stations into `ArgoniaProvingGround.esp` (`plugin.sh pg-test`), and every quest record of the new world
   (`newworld/story/quests/<line>/*.yaml`) into the quest plugin, `ArgoniaQuests.esp`, by `plugin.sh quests [ids]`: a dry
-  seed first names every quest's refusal in one pass, then the seed, its SEQ, the read-back compared to zero, the
+  seed first names every quest's refusal in one pass, then the seed, its SEQ and `talkreach` (talk the engine would offer), the read-back compared to zero, the
   quest and placement checks and the proven set. Its form ids stay in `newworld/story/quests/formids.json`; the places
   deploy builds and lays it after `ArgoniaScenes.esp`. A quest's person or thing that is a place's own (a cast person,
   a door, a key) is named `<place>:<its formids key>` and built as that existing ref.

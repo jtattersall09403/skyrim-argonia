@@ -145,6 +145,9 @@ case "${1:-}" in
     [ -f out/questform-windows.json ] || echo "scenes: no out/questform-windows.json (plugin.sh seed writes it): no rumours built"
     TALK_DIR=newworld/story/talk RUMOUR_FORMS="$tmp/quests" QUEST_WINDOWS=out/questform-windows.json tool seed-forms out/ArgoniaScenes.esp newworld/story/scenes/formids.json "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality|^talk"
     [ "${PIPESTATUS[0]}" = 0 ] || { echo "scenes: the seed or the talk read-back failed (above)"; exit 1; }
+    tool seq out/ArgoniaScenes.esp out/SEQ/ArgoniaScenes.seq   # ARG_PlaceTalk and the scenes are Start Game Enabled: no SEQ, no talk on a new game
+    tool talkreach out/ArgoniaScenes.esp --seq out/SEQ/ArgoniaScenes.seq | grep -E "^(FAIL|talkreach)"
+    [ "${PIPESTATUS[0]}" = 0 ] || { echo "scenes: talk the engine would not offer (above)"; exit 1; }
     tool questform-read out/ArgoniaScenes.esp "$tmp/read" "${lo[@]}" | tail -1
     for f in "$tmp"/forms/*.json; do "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" | grep -v " 0 difference" || true
       "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" >/dev/null || diffs=1; done
@@ -169,6 +172,8 @@ case "${1:-}" in
     SEED_DRY=1 QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
     [ "${PIPESTATUS[0]}" = 0 ] || { echo "quests: the seed failed or refused forms (above): fix each in its record"; exit 1; }
     tool seq out/ArgoniaQuests.esp out/SEQ/ArgoniaQuests.seq
+    tool talkreach out/ArgoniaQuests.esp --seq out/SEQ/ArgoniaQuests.seq | grep -E "^(FAIL|talkreach)"
+    [ "${PIPESTATUS[0]}" = 0 ] || { echo "quests: talk the engine would not offer (above)"; exit 1; }
     tool questform-read out/ArgoniaQuests.esp out/questform-nw-read "${lo[@]}" | tail -1
     for f in out/questform-nw/*.json; do "$py" -m tools.questform diff "$f" "out/questform-nw-read/$(basename "$f")" || diffs=1; done
     [ -z "${diffs:-}" ] || { echo "quests: the designed and built forms differ (above)"; exit 1; }

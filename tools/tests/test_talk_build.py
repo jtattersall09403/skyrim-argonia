@@ -35,7 +35,7 @@ def env():
     return e
 
 
-@pytest.mark.parametrize("cmd,passed", [("talk", "talk selftest: PASS"), ("mortal", "mortal selftest: PASS")])
+@pytest.mark.parametrize("cmd,passed", [("talk", "talk selftest: PASS"), ("talkreach", "talkreach selftest: PASS"), ("mortal", "mortal selftest: PASS")])
 def test_selftest(env, cmd, passed):
     r = subprocess.run(["dotnet", str(OUT / "ArgoniaPlugin.dll"), cmd, "--selftest"], cwd=REPO, env=env,
                        capture_output=True, text=True)

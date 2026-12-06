@@ -330,7 +330,7 @@ function Lay-Small-Data {
   if (-not [HL3]::CreateHardLink("$Work\game\SkyrimSE.exe", "$Game\SkyrimSE.exe", [IntPtr]::Zero)) { throw 'link failed: SkyrimSE.exe' }
   $skip = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
   if (Test-Path $RealMod) { foreach ($f in [IO.Directory]::EnumerateFiles($RealMod, '*', 'AllDirectories')) { [void]$skip.Add($f.Substring($RealMod.Length)) } }
-  foreach ($f in '\ArgoniaNewWorld.esm', '\ArgoniaNWPlaces.esp', '\ArgoniaScenes.esp', '\SEQ\ArgoniaNWPlaces.seq') { [void]$skip.Add($f) }
+  foreach ($f in '\ArgoniaNewWorld.esm', '\ArgoniaNWPlaces.esp', '\ArgoniaScenes.esp', '\SEQ\ArgoniaNWPlaces.seq', '\SEQ\ArgoniaScenes.seq') { [void]$skip.Add($f) }
   $n = 0
   foreach ($f in [IO.Directory]::EnumerateFiles($GameData, '*', 'AllDirectories')) {
     $rel = $f.Substring($GameData.Length); if ($skip.Contains($rel)) { continue }

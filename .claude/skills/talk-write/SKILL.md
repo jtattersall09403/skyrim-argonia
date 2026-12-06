@@ -114,8 +114,13 @@ person who is also in a quest's cast says nothing in their own talk that the que
    place's town faction (`fact:town`) and laid after every person's own entry of the topic, so a person's own answer
    is said first; a pool (`_<faction>.tsv`) is gated GetInFaction to its faction and laid between the two; greetings go in one Hello topic by `GetRelationshipRank` (below
    1 stranger, 1 or more friend). A person with no placed ref, or a topic outside `topics.json`, stops the build, and
-   the written plugin is read back against the store to zero differences. `ArgoniaPlugin talk --selftest` proves the
-   build on a fixture. The places deploy builds and sends the plugin (`infra/gpu-box/places_deploy.sh`).
+   the written plugin is read back against the store to zero differences. `ARG_PlaceTalk` is Start Game Enabled, so the
+   build writes the plugin's SEQ file (`out/SEQ/ArgoniaScenes.seq`; without it a new game never loads the quest's
+   dialogue, though the quest reads as running) and `ArgoniaPlugin talkreach` refuses talk the engine would not offer:
+   a start-enabled quest with dialogue missing from the SEQ, a greeting outside a Misc-category Hello topic, a player
+   topic no answer links to that starts no top-level branch, a speaker of no master. `ArgoniaPlugin talk --selftest`
+   and `talkreach --selftest` prove both on fixtures. The places deploy builds and sends the plugin and its SEQ
+   (`infra/gpu-box/places_deploy.sh`).
 8. **Progress.** Each stage of a place's talk is marked `start` as it begins and `done` as it finishes, for the
    time-left dashboard, committed with it: `python3 tooling/work_status.py done talk:<place id>:<stage> --evidence "<commit or job>"`, the stages
    `sheets` (lines kept, done by itself once the place's folder is committed), `rewrite`, `built` (the scenes build
