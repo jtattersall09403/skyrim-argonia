@@ -13,7 +13,7 @@ using Noggog;
 //                   one log entry per stage (text when shown; Complete or Fail Quest on an ending); its objectives
 //   the people and things  one forced-reference alias per ref (the alias's name is the ref id); an existing ref made
 //                   persistent; a new one placed from its anchor (Snap on the navmesh, or the Surface under it),
-//                   persistent; a person on a base of ours templated on the form's base (hostile: aggressive and brave);
+//                   persistent; a person on a base of ours templated on the form's base (hostile: its template's AI, ringed);
 //                   a thing in a container, or in a person's pocket, by a create-in alias; a lock (XLOC) and an owner (XOWN) on
 //                   a door or a thing placed or overridden; a new container's contents, its own copy of the base with those items
 //                   and no respawn

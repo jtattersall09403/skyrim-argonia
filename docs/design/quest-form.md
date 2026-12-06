@@ -173,8 +173,10 @@ persistent placed reference (flagged disabled when it starts off) at the spot it
 **The persons.** A new person is a base of ours (`ARG_R_<ref>_Base`) templated on the form's base with everything taken
 from the template but the stats (the form's `level`, else the template's own; automatic stats; its sex) and, when the
 form names them, the base data: the name the player sees is the ref's `name`. A person the player is asked to
-fight (`hostile`) takes its AI data from ours instead: very aggressive, brave, no crime, helps allies. An existing
-person cannot be hostile.
+fight (`hostile`) keeps its template's AI data with the aggro radius on, as Skyrim's placed hostiles do: the
+template's ring, else Skyrim's commonest ring for its race, so it never engages or chases beyond it; its aggression is
+the template's when Aggressive or more (it fights by its factions), else very aggressive inside the ring; brave at
+least, no crime. An existing person cannot be hostile.
 
 **The stage rows.** The quest carries `ARG_QuestStages` (`papyrus/ARG_QuestStages.psc`), one script for every form. Its
 properties:
