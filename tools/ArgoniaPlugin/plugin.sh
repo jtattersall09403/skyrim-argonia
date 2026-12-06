@@ -118,6 +118,11 @@ case "${1:-}" in
     # forms-only seed, read back, compared with their forms, checked, and their shapes held to the proven set; the
     # plugin is out/ArgoniaProvingGround.esp, deployed only for a walk
     mapfile -t lo < <("$py" -m tools.questform.provingground.loadorder)
+    # the places' talk loads before the stations, as before the quests: a place's own person in a station's core
+    # exchange has his place talk held while it is open (CoreHolds.cs)
+    scenes=${ARGONIA_SCENES:-$("$py" -c "from tools.questform.provingground import loadorder as l; print(l.MAIN / 'out/ArgoniaScenes.esp')")}
+    [ -f "$scenes" ] || { echo "pg-test: no $scenes (plugin.sh scenes first): its talk is held during core exchanges"; exit 1; }
+    lo+=("$scenes")
     PG_SEEDING=1 PG_PARTIAL=$([ $# -gt 1 ] && echo 1 || true) "$py" -m tools.questform.provingground.stations check
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
     pg=tools/questform/provingground

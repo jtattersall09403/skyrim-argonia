@@ -21,7 +21,6 @@ Posts (posts.json holds every post as the quest form's `at`, for the stations):
 Hist: young HistTree04 + dead twin on LOOK013 by post 9; states hist-living / hist-dead.
 
 Checks (after the second row): draft check PASS; check 17/17; promises PASS; probe --mesh: rows on the main mesh.
-
 ## Block proof (2026-12-05)
 - Walk by hand on a new game (walk_ready --new-game --proof, film per sitting); `proven --hand <st> [--shapes a,b] "..."`.
 - Fix batch landed (plugin 754d8a6b4c7b, all 39 forms incl. pg35): pg13 witness window to 10 (station data); the
@@ -43,8 +42,9 @@ Checks (after the second row): draft check PASS; check 17/17; promises PASS; pro
   F016 seen. Outposts: camp F019, Teel-Fen F003 cured; Ashgate Dralin first out of the hold (owner). Core exchange
   first (f8eddbbdf). 7c1b: pg02, pg36 (lock seen), pg38 PASS. 5d10 (with a1c4's Argonia.esp): pg28 (wake, visitor;
   stage 10 by console: theft trigger F017 open) and pg08 (four spells, Never., attack) PASS; pg09 thief attacks, line
-  not caught. a8abf843620d (main 2b+ seating fix): pg28 bedroll owned by PlayerFaction (Keeper 31 slept in it);
-  pg09 thief beside the lever (line in view); pg37 cage and door both at 398 (seated together); pg39 Ask around
-  direct (post 42, goal -20600,206500) and pg40 hint then tell (post 43, goal -22400,207600) added; tally reads
-  `tells` and `told`. Rekeyed 9; to walk: pg03 05 06 09 15 28 35 36 37 38 39 40, then the places list and the
-  settings check (cde65469d) on the next seal (a1c4 bad: empty faces). Keeper 13 sandboxes through the hall door.
+  not caught. a8ab: pg28 bedroll PlayerFaction-owned, pg09 thief by the lever, pg37 cage+door at 398, pg39/pg40
+  Ask around (posts 42, 43). a3254a4e2d0c (main c12a2c6b4: openings move no stage): pg41 a place's own person leads
+  (post 44 = Ashgate's way in; Naa-wulm 018174:ArgoniaNWPlaces.esp, no MN cast, work post 1,630 W; a Flawless
+  Amethyst no other station places; pg-test loads ArgoniaScenes.esp so CoreHolds hold his place talk). Rekey ignores
+  ids only renumbered by master order. To walk: pg28 41 36 (witnesses), 03 05 06 09 15 35 37 38 39 40, places list,
+  settings check (cde65469d). Keeper 13 sandboxes through the hall door.

@@ -803,6 +803,24 @@
     "z": 216.0,
     "rz": 0.0
    }
+  },
+  "44": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -131600.0,
+    "y": 151400.0,
+    "z": 346.0,
+    "rz": 0.0
+   },
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -131600.0,
+    "y": 151400.0,
+    "z": 346.0,
+    "rz": 0.0
+   }
   }
  },
  "trigger_ground": {

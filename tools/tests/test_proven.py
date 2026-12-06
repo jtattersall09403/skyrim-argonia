@@ -322,3 +322,18 @@ def test_a_hand_walk_with_fields_carries_the_other_stations_by_diff(monkeypatch,
     out = capsys.readouterr().out
     assert "pg02: rekeyed (NPC_.SNAM)" in out and "pg03: walk: DIAL changed" in out
     assert "1 more station(s) carried by diff" in out and saved
+
+
+def _esp_with_masters(masters: list[str], recs: list[tuple[str, str, bytes]]) -> bytes:
+    head = b"".join(_sub("MAST", m.encode() + b"\0") for m in masters)
+    plain = _esp(recs)
+    return b"TES4" + struct.pack("<IIIII", len(head), 0, 0, 0, 0) + head + plain[24:]
+
+
+def test_a_form_id_the_two_plugins_only_number_differently_is_no_difference():
+    # a master added before another (the places' talk before the stations) moves its index: the same alias target
+    old = _esp_with_masters(["Skyrim.esm", "A.esp", "B.esp"], [("QUST", "ARG_PG_PG16", _sub("ALFR", bytes([0x29, 0, 4, 2])))])
+    new = _esp_with_masters(["Skyrim.esm", "B.esp", "A.esp"], [("QUST", "ARG_PG_PG16", _sub("ALFR", bytes([0x29, 0, 4, 1])))])
+    assert proven.station_diff(old, new, "pg16") == set()
+    other = _esp_with_masters(["Skyrim.esm", "B.esp", "A.esp"], [("QUST", "ARG_PG_PG16", _sub("ALFR", bytes([0x2A, 0, 4, 1])))])
+    assert proven.station_diff(old, other, "pg16") == {"QUST.ALFR"}

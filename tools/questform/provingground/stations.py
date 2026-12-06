@@ -63,13 +63,14 @@ RESTORE_HEALTH = "03EB15:Skyrim.esm"           # AlchRestoreHealth: the effect o
 ITEMS = {"token": "00000A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": "034CDF:Skyrim.esm",
          "garlic": "034D22:Skyrim.esm", "note": "0E1640:Skyrim.esm",
          "stew": "064B3A:Skyrim.esm", "flower": "077E1C:Skyrim.esm", "wheat": "04B0BA:Skyrim.esm",
-         "healing": "03EADD:Skyrim.esm"}
+         "healing": "03EADD:Skyrim.esm", "amethyst": "06851E:Skyrim.esm"}
 BOOKS = {ITEMS["note"]}                        # items the game holds as books: the reader's item table names none
 # the names the player sees of the items a station gives, takes or asks for, as the game shows them (the reader
 # names them from the game; base_faults holds this table to the load order's own names)
 ITEM_NAMES = {"00000A:Skyrim.esm": "Lockpick", "034CDF:Skyrim.esm": "Salt Pile", "034D22:Skyrim.esm": "Garlic",
               "0E1640:Skyrim.esm": "Ulfr's Book", "077E1C:Skyrim.esm": "Blue Mountain Flower", "04B0BA:Skyrim.esm": "Wheat",
-              "03EADD:Skyrim.esm": "Potion of Minor Healing", "000804:Magic.esp": "Spell Tome: Mark",
+              "03EADD:Skyrim.esm": "Potion of Minor Healing", "06851E:Skyrim.esm": "Flawless Amethyst",
+              "000804:Magic.esp": "Spell Tome: Mark",
               "000803:Magic.esp": "Spell Tome: Recall", "900029:Argonia.esp": "Spell Tome: Conjure Mudcrab"}
 # Magic Expanded's tomes of Mark and Recall and the spells they teach (station 35): the magic plan's two spells, whose
 # sellers (Stormhold, Thorn, Soulrest) are not built yet; the patch plugin re-costs the spells to 40 magicka
@@ -310,6 +311,12 @@ STATIONS = [
             "fallback, a (25 gold) answer that takes the gold, and a way to leave; the telling sets the told stage whose "
             "journal writes the way down (blocks.md \"Ask around\": hint, then tell)",
      "covers": ["stage.told"]},
+    {"id": "pg41", "post": 44, "title": "A place's own person leaves his post and leads",
+     "why": "a person the places plugin stands (Ashgate's Naa-wulm, a cutter whose day's sandbox is 1,600 units west of "
+            "the way in), held by no other quest: an item taken at the way in sets stage 10; he walks the gap and speaks "
+            "first, the menu open on his opening with two answers and none of his place talk; the stage stays 10 until "
+            "an answer; walked away from, he greets again; after the answer sets 20 his routine and place talk return",
+     "covers": ["line.leads:existing"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
      "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
@@ -1671,6 +1678,39 @@ def _pg40(st):
     return [f]
 
 
+NAA_WULM = "018174:ArgoniaNWPlaces.esp"   # Ashgate's cutter (newworld/places/outpost-m13-m65/formids.json actor row)
+
+
+def _pg41(st):
+    f = Form(st)
+    # a stone no other station places, so holding one from another walk never starts this quest
+    t = f.ref(f"thing.{f.sid}.stone", "thing", "item", ITEMS["amethyst"])
+    # a person the places plugin stands where his day puts him: his spot, routine and place talk are his own
+    n = f"person.{f.sid}.cutter"
+    f.form["refs"].append({"id": n, "kind": "person", "enabled": True, "placement": {"existing": NAA_WULM}})
+    f.stage(0, "", shown=False)
+    f.stage(10, "I picked up an amethyst at Ashgate's way in. A cutter came over to me about it.")
+    f.stage(20, "I answered the cutter at Ashgate.", ending="completed")
+    f.objective(10, "Answer the cutter.", [10], [20], [n])
+    f.trigger("take", t, 0, 10)
+    f.form["stages"][0]["results"].append(_held(ITEMS["amethyst"], 10))
+    a1, a2 = f"{f.sid}.mine", f"{f.sid}.yours"
+    f.line(f"{f.sid}.first", n, None, "That stone was the gang-master's. Station 44: I left my post to say so.", 10, 10,
+           kind="speaks_first", answers=[a1, a2], core=True)
+    f.line(a1, n, "I found it. It is mine now.", "Then keep it. Station 44: the first answer.", 10, 10,
+           [{"do": "set_stage", "stage": 20}], kind="answer", core=True)
+    f.line(a2, n, "I will give it back.", "Leave it on his step. Station 44: the second answer.", 10, 10,
+           [{"do": "set_stage", "stage": 20}], kind="answer", core=True)
+    f.step("coc to Ashgate's way in by day (10:00, outside the 17-19 scene); take the amethyst there: stage 10",
+           [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("Naa-wulm walks from his post and speaks first: both answers offered, none of his place talk; stage still 10",
+           [f"stage {f.edid} = 10"], [f"stage {f.edid} = 10"])
+    f.step("walk away mid-menu: he follows and greets again", [f"stage {f.edid} = 10"], [f"stage {f.edid} = 10"])
+    f.step("pick an answer: stage 20; he walks back to his post; E on him: his place talk again",
+           [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
+    return [f]
+
+
 def records() -> list[dict]:
     """Each station's placements in a quest record's shape (`placements` anchored at the proving ground, its
     switches as `enableRef`/`disableRef`), so the place studio's Quests layer shows and moves its spots like any
@@ -1915,10 +1955,11 @@ def _hash(f: Path) -> str:
 
 
 def placed(form: dict) -> bool:
-    """Every ref of the form has its spot (or lies in a container or on a person), and no form id waits on the
-    place's draft."""
+    """Every ref of the form has its spot (or lies in a container or on a person, or is a reference another plugin
+    stands where its own day puts it), and no form id waits on the place's draft."""
     return UNDRAFTED not in json.dumps(form) and all(
-        "at" in r or "container" in r["placement"] or "carried_by" in r["placement"] for r in form["refs"])
+        "at" in r or "container" in r["placement"] or "carried_by" in r["placement"] or "existing" in r["placement"]
+        for r in form["refs"])
 
 
 HALL_WHY = ("the station stands it at its hall post's `at` or `beside` in posts.json, on the ground floor's walking mesh, "

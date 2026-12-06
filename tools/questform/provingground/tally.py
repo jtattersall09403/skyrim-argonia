@@ -218,6 +218,9 @@ def from_records(records: Path = RECORDS) -> tuple[dict, dict]:
         for t in rec.get("topics") or []:
             if t.get("tells"):                # a teller asked the way while a stage sends the player (blocks.md "Ask around")
                 shapes["line.tells"].add(code)
+            if t.get("kind") == "speaks-first" and t.get("replies") and (t.get("person") or "").startswith("npc."):
+                # a place's own person, his day's routine and place talk his, leaves his post and leads with answers
+                shapes["line.leads:existing"].add(code)
             if t.get("grants"):               # a line that runs rows of its own (compile.py: the topic's results)
                 shapes["line.results"].add(code)
                 for r in (q.result(g) for g in t["grants"] if isinstance(g, dict)):

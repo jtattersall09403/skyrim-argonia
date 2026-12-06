@@ -416,10 +416,34 @@ def _part(typ: str, f: str, a: list[bytes] | None, b: list[bytes] | None) -> str
     return f"{typ}.{f}"
 
 
+def _masters(esp: bytes) -> list[str]:
+    """A plugin's masters in order: a form id's top byte indexes them, and the plugin itself is the next index."""
+    import struct
+    size = struct.unpack_from("<I", esp, 4)[0]
+    return [m[:-1].decode("latin-1") for m in _fields(esp[24:24 + size]).get("MAST", [])]
+
+
+def _same_but_renumbered(x: bytes, y: bytes, remap: dict[int, int]) -> bool:
+    """x and y differ only in form ids whose master index the two plugins number differently (a master added before
+    another moves its index): every differing byte is the top byte of a 4-byte id whose low bytes agree and whose
+    index maps from x's numbering to y's."""
+    if len(x) != len(y):
+        return False
+    for i in (i for i in range(len(x)) if x[i] != y[i]):
+        if i < 3 or x[i - 3:i] != y[i - 3:i] or remap.get(x[i]) != y[i]:
+            return False
+    return True
+
+
 def station_diff(old: bytes, new: bytes, station: str) -> set[str]:
     """The (record type, field) pairs that differ between a station's records in two plugins, as `NPC_.SNAM`; a record
-    on one side only is `<type>.+record` or `<type>.-record`."""
+    on one side only is `<type>.+record` or `<type>.-record`. A form id the two plugins only number differently (their
+    master lists differ) is the same form, never a difference."""
     want = _station_re(station)
+    om, nm = _masters(old), _masters(new)
+    remap = {i: nm.index(m) for i, m in enumerate(om) if m in nm and nm.index(m) != i}
+    if len(om) != len(nm):
+        remap[len(om)] = len(nm)       # the plugin's own forms
 
     def by(esp):
         got: dict[tuple, list[bytes]] = {}
@@ -442,8 +466,10 @@ def station_diff(old: bytes, new: bytes, station: str) -> set[str]:
             for x, y in zip(sorted(a[k]), sorted(b[k])):
                 fx, fy = _fields(x), _fields(y)
                 for f in set(fx) | set(fy):
-                    if fx.get(f) != fy.get(f):
-                        out.add(_part(typ, f, fx.get(f), fy.get(f)))
+                    u, v = fx.get(f), fy.get(f)
+                    if u != v and not (u and v and len(u) == len(v)
+                                       and all(_same_but_renumbered(p, q, remap) for p, q in zip(u, v))):
+                        out.add(_part(typ, f, u, v))
     return out
 
 

@@ -1,0 +1,161 @@
+{
+ "version": 1,
+ "names": {
+  "06851E:Skyrim.esm": "Flawless Amethyst"
+ },
+ "quest": {
+  "id": "quest.pg.pg41",
+  "editor_id": "ARG_PG_PG41",
+  "name": "Proving Ground 44: A place's own person leaves his post and leads",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10,
+     "if_held": "06851E:Skyrim.esm"
+    }
+   ],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I picked up an amethyst at Ashgate's way in. A cutter came over to me about it."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I answered the cutter at Ashgate."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Answer the cutter.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg41.cutter"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "thing.pg41.stone",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "06851E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -131600.0,
+    "y": 151400.0,
+    "z": 346.0,
+    "rz": 0.0
+   },
+   "name": "Flawless Amethyst"
+  },
+  {
+   "id": "person.pg41.cutter",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "existing": "018174:ArgoniaNWPlaces.esp"
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg41.first",
+   "speaker": "person.pg41.cutter",
+   "kind": "speaks_first",
+   "prompt": null,
+   "text": "That stone was the gang-master's. Station 44: I left my post to say so.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [
+    "pg41.mine",
+    "pg41.yours"
+   ],
+   "core": true
+  },
+  {
+   "id": "pg41.mine",
+   "speaker": "person.pg41.cutter",
+   "kind": "answer",
+   "prompt": "I found it. It is mine now.",
+   "text": "Then keep it. Station 44: the first answer.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [],
+   "core": true
+  },
+  {
+   "id": "pg41.yours",
+   "speaker": "person.pg41.cutter",
+   "kind": "answer",
+   "prompt": "I will give it back.",
+   "text": "Leave it on his step. Station 44: the second answer.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [],
+   "core": true
+  }
+ ],
+ "triggers": [
+  {
+   "id": "take.thing.pg41.stone.0-10",
+   "kind": "take",
+   "ref": "thing.pg41.stone",
+   "prerequisite": 0,
+   "sets": 10
+  }
+ ],
+ "must_live": []
+}
