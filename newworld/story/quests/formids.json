@@ -4,6 +4,11 @@
  },
  "ids": {
   "questform": {
+   "branch:quest.main.mn01:answer:topic.mn01-pick-bow@npc.mn.dralin-uveran#50-50:I will take the bow.": "0x8008ED",
+   "branch:quest.main.mn01:answer:topic.mn01-pick-none@npc.mn.dralin-uveran#50-50:I will manage without.": "0x8008F1",
+   "branch:quest.main.mn01:answer:topic.mn01-pick-sword@npc.mn.dralin-uveran#50-50:I will take the sword.": "0x8008EB",
+   "branch:quest.main.mn01:answer:topic.mn01-pick-tome@npc.mn.dralin-uveran#50-50:I will take the spell tome.": "0x8008EF",
+   "branch:quest.main.mn01:answer:topic.mn01-pick-warhammer@npc.mn.dralin-uveran#50-50:I will take the warhammer.": "0x8008E9",
    "branch:quest.main.mn01:speaks-first:topic.mn01-dralin-free@npc.mn.dralin-uveran#31-31.7": "0x8000BB",
    "branch:quest.main.mn01:speaks-first:topic.mn01-dralin-free@npc.mn.dralin-uveran#31-40": "0x8008A8",
    "branch:quest.main.mn01:speaks-first:topic.mn01-dralin-free@npc.mn.dralin-uveran#31-40.7": "0x8008A0",
@@ -146,6 +151,11 @@
    "branch:quest.main.mn05:topic:after:Who are the Xeech-Leel?": "0x8008E0",
    "branch:quest.main.mn05:topic:after:Who are you?": "0x8008CC",
    "cont:thing.mn05.keel-raa-pack": "0x8001AA",
+   "dial:quest.main.mn01:answer:topic.mn01-pick-bow@npc.mn.dralin-uveran#50-50:I will take the bow.": "0x8008EC",
+   "dial:quest.main.mn01:answer:topic.mn01-pick-none@npc.mn.dralin-uveran#50-50:I will manage without.": "0x8008F0",
+   "dial:quest.main.mn01:answer:topic.mn01-pick-sword@npc.mn.dralin-uveran#50-50:I will take the sword.": "0x8008EA",
+   "dial:quest.main.mn01:answer:topic.mn01-pick-tome@npc.mn.dralin-uveran#50-50:I will take the spell tome.": "0x8008EE",
+   "dial:quest.main.mn01:answer:topic.mn01-pick-warhammer@npc.mn.dralin-uveran#50-50:I will take the warhammer.": "0x8008E8",
    "dial:quest.main.mn01:hello": "0x8000BD",
    "dial:quest.main.mn01:speaks-first:topic.mn01-dralin-free@npc.mn.dralin-uveran#31-31.7": "0x8000BA",
    "dial:quest.main.mn01:speaks-first:topic.mn01-dralin-free@npc.mn.dralin-uveran#31-40": "0x8008A7",
