@@ -1291,7 +1291,8 @@ def _pg27(st):
 def _pg28(st):
     f = Form(st); k = f.keeper()
     f.ref(f"thing.{f.sid}.salt", "thing", "item", ITEMS["salt"], owner=k)
-    bed = f.ref(f"thing.{f.sid}.bedroll", "thing", "existing_base", BEDROLL, dx=-300)
+    # the player's own bed, as Bethesda marks one (PlayerFaction owns it): the keeper's sandbox never sleeps in it
+    bed = f.ref(f"thing.{f.sid}.bedroll", "thing", "existing_base", BEDROLL, dx=-300, owner="000DB1:Skyrim.esm")
     v = f.ref(f"person.{f.sid}.visitor", "person", "template_person", PERSON, side="beside", name="Visitor 31",
               enabled=False)
     f.stage(0, "", shown=False)
