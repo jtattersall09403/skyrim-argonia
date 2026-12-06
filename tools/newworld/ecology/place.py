@@ -359,17 +359,24 @@ def torchbugs(cv, have: list, rng, tally: Counter | None = None) -> list[dict]:
 
     def add(ry: float, rx: float, why: str) -> None:
         x, y = cv.world(ry, rx)
-        wet = bool(cv.water[int(ry), int(rx)])
+        wet = bool(fresh[int(ry), int(rx)])
         row = {"habitat": "water-fresh" if wet else "marsh", "size_class": "insect"}
         out.append({"base": TORCHBUG, "kind": "torchbug", "fn": "insects", "time": "night", "row_time": "night",
                     "hab": "water-fresh" if wet else "marsh", "why": why, "x": round(x, 1), "y": round(y, 1),
                     "z": round(z_for(cv, row, ry, rx), 1), "rz": round(float(rng.uniform(0, 2 * math.pi)), 3)})
 
-    def spot_at(ry: float, rx: float, why: str) -> None:
-        """A group: SPOT spawners within SPOT_M of (ry, rx), each kept in the cell."""
+    def spot_at(ry: float, rx: float, why: str, allow: np.ndarray) -> None:
+        """A group: SPOT spawners within SPOT_M of (ry, rx), each kept in the cell and on a sample `allow` holds
+        (the first spot's own sample where no other within SPOT_M is)."""
         for n in range(SPOT):
-            a, r = rng.uniform(0, 2 * math.pi), (SPOT_M * 70 / SAMPLE) * (n > 0)
-            add(min(31.95, max(0.05, ry + r * math.sin(a))), min(31.95, max(0.05, rx + r * math.cos(a))), why)
+            py, px = ry, rx
+            for _ in range(8 if n else 0):
+                a, r = rng.uniform(0, 2 * math.pi), SPOT_M * 70 / SAMPLE
+                qy, qx = min(31.95, max(0.05, ry + r * math.sin(a))), min(31.95, max(0.05, rx + r * math.cos(a)))
+                if allow[int(qy), int(qx)]:
+                    py, px = qy, qx
+                    break
+            add(py, px, why)
 
     km2 = float(still.sum()) * (SAMPLE / 70.0) ** 2 / 1e6
     if tally is not None:
@@ -383,7 +390,7 @@ def torchbugs(cv, have: list, rng, tally: Counter | None = None) -> list[dict]:
             w = np.where(cv._near(cv.flora["tree"], TREE_M)[:32, :32][ys, xs], 4.0, 1.0)
             for _ in range(min(int(rng.poisson(owed / SPOT)), max(0, room) // SPOT)):
                 k = int(rng.choice(len(ys), p=w / w.sum()))
-                spot_at(ys[k] + 0.05 + 0.9 * rng.random(), xs[k] + 0.05 + 0.9 * rng.random(), "still")
+                spot_at(ys[k] + 0.05 + 0.9 * rng.random(), xs[k] + 0.05 + 0.9 * rng.random(), "still", cand)
     ok = dry | (cv.surface["water-fresh"][:32, :32])
     for hx, hy in hist_trees(cv.flora["hist"]):
         if any(math.hypot(p["x"] - hx, p["y"] - hy) <= HIST_RING_M[1] * 70 for p in [*have, *out]
@@ -396,7 +403,7 @@ def torchbugs(cv, have: list, rng, tally: Counter | None = None) -> list[dict]:
             x, y = hx + r * math.cos(a), hy + r * math.sin(a)
             rx, ry = (x - cv.ox) / SAMPLE - cv.i * 32, (cv.oy - y) / SAMPLE - cv.north
             if 0 <= rx < 32 and 0 <= ry < 32 and ok[int(ry), int(rx)]:
-                spot_at(ry, rx, "hist")
+                spot_at(ry, rx, "hist", ok)
                 break
     return out
 

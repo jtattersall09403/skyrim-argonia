@@ -148,3 +148,14 @@ def test_torchbugs_never_take_a_cell_past_the_critter_cap_and_tally_still_water(
             got = place.torchbugs(cv, have, np.random.default_rng(seed), tally)
             assert k + len(got) <= place.CRITTER_CAP
             assert tally["still_km2"] > 0
+
+
+def test_every_member_of_a_spot_stands_on_ground_its_spot_may_use():
+    cv = real_cell("pond", 16, {})
+    still = cv.water[:32, :32] & np.isin(cv.kind[:32, :32], place.STILL)
+    allow = (cv.surface["water-fresh"][:32, :32] & still) | (cv.masks["any"][:32, :32] & place.grow(still, int(place.STILL_BAND_M * 70 / place.SAMPLE)))
+    for seed in range(100):
+        for g in place.torchbugs(cv, [], np.random.default_rng(seed)):
+            ry, rx = int((cv.oy - g["y"]) / place.SAMPLE - cv.north), int((g["x"] - cv.ox) / place.SAMPLE - cv.i * 32)
+            assert allow[ry, rx]
+            assert (g["hab"] == "water-fresh") == bool(still[ry, rx])
