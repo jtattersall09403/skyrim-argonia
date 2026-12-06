@@ -1218,9 +1218,9 @@ def _pg24(st):
     kb = b.ref(f"person.{b.sid}.keeper", "person", "template_person", PERSON, name="Keeper 27", side="beside")
     t = a.ref(f"thing.{a.sid}.note", "thing", "item", ITEMS["note"], dx=200,
               text="Station 27: whoever finds this, tell the keeper by the post.")
-    # the crab lives from the new game on: 900 units north of the path, out of reach of every keeper's 512 sandbox,
+    # the crab lives from the new game on: 1,800 units north of the path, out of reach of every keeper's 512 sandbox,
     # so no keeper fights it before the player comes
-    crab = b.ref(f"creature.{b.sid}.crab", "person", "template_person", CREATURE, dy=900, hostile=True)
+    crab = b.ref(f"creature.{b.sid}.crab", "person", "template_person", CREATURE, dy=1800, hostile=True)
     for f, how, who in ((a, "took the book by post 27", k), (b, "killed the mudcrab north of post 27", kb)):
         f.stage(0, "", shown=False)
         f.stage(10, f"I {how}. Keeper 27 should hear of it.")
@@ -1407,11 +1407,17 @@ def _pg30(st):
 def _pg31(st):
     f = Form(st)
     camp = f"{f.sid}.camp"
-    f.form["quest"]["start"] = {"by": "game", "stage": 10}
+    f.form["quest"]["start"] = {"by": "game", "stage": 0}
     k = f.ref(f"person.{f.sid}.keeper", "person", "template_person", PERSON, name="Keeper 34", allies=[camp])
+    # the raider comes in when the player arrives, as Bethesda enables an ambush at its stage: alive from the new game,
+    # the other posts' keepers fought him before anyone came
     rd = f.ref(f"person.{f.sid}.raider", "person", "template_person", PERSON, side="beside", hostile=True,
-               name="Raider 34", level=4, allies=[camp])
-    f.stage(10, "At post 34 a raider stands with a camp's keeper. He will fight me, never the keeper.")
+               name="Raider 34", level=4, allies=[camp], enabled=False)
+    z = f.ref(f"zone.{f.sid}.post", "marker", "existing_base", ZONE_BASE, side="things")
+    f.stage(0, "", shown=False)
+    f.stage(10, "At post 34 a raider stands with a camp's keeper. He will fight me, never the keeper.",
+            [{"do": "switch_on", "ref": rd}])
+    f.trigger("arrive", z, 0, 10)
     f.stage(20, "I killed the raider; the keeper stood unharmed.", ending="completed")
     f.stage(90, "The raider killed the keeper of his own camp.", ending="failed")
     f.objective(10, "Kill Raider 34 by post 34.", [10], [20], [rd])
@@ -1566,8 +1572,12 @@ def _pg37(st):
             r["at"]["rz"] = _posts()["40"]["things"]["rz"]
     item = ITEMS["lockpick"]
     f.stage(0, "", shown=False)
-    f.stage(10, "Keeper 40 in the hall let a mudcrab loose by the cage at post 40 outside. The captive in the cage must stay inside.",
-            [{"do": "switch_on", "ref": cr}])
+    # the crab comes in when the player reaches the cage, as Bethesda enables an ambush at its stage: loosed while the
+    # player was still in the hall, the keepers outside killed it before he came out
+    z = f.ref(f"zone.{f.sid}.cage", "marker", "existing_base", ZONE_BASE, side="things")
+    f.stage(10, "Keeper 40 in the hall says a mudcrab is loose by the cage at post 40 outside. The captive in the cage must stay inside.")
+    f.stage(15, "", [{"do": "switch_on", "ref": cr}], shown=False)
+    f.trigger("arrive", z, 10, 15)
     f.stage(20, "I killed the mudcrab. The captive is still in her cage.")
     f.stage(30, "The captive spoke to me through the bars. Keeper 40 gave me lockpicks for the cage.",
             [{"do": "give_item", "item": item, "count": 3}])
@@ -1579,7 +1589,7 @@ def _pg37(st):
     f.objective(30, "Open the cage.", [30], [40], [d])
     f.objective(40, "Tell Keeper 40 in the hall the cage is open.", [40], [50], [k])
     f.begin(k)
-    f.trigger("death", cr, 10, 20)
+    f.trigger("death", cr, 15, 20)
     # a held person who leads opens the talk herself where she stands once she has seen the player come up to the cage (a
     # speaks-first line, no walking), so the player never aims at her through the cage's collision
     f.line(f"{f.sid}.first", c, None, "Quietly. I am still here. Station 40: the captive speaks first.", 20, 20,
@@ -1588,7 +1598,7 @@ def _pg37(st):
            20, 20, [{"do": "set_stage", "stage": 30}], kind="answer")
     f.trigger("open", d, 30, 40)
     f.line(f"{f.sid}.told", k, "The cage is open.", "Then she goes. Station 40.", 40, 40, [{"do": "set_stage", "stage": 50}])
-    f.step("ask Keeper 40 in the hall to begin, then go out to the cage at post 40: a mudcrab comes; watch the captive through the fight", [f"stage {f.edid} >= 10"],
+    f.step("ask Keeper 40 in the hall to begin, then go out to the cage at post 40: a mudcrab comes; watch the captive through the fight", [f"stage {f.edid} >= 15"],
            [f"enabled {f.a(cr)} yes"])
     f.step("kill the mudcrab; the captive is still inside the cage", [f"stage {f.edid} >= 20"],
            [f"objective {f.edid} 20 shown"])

@@ -441,10 +441,58 @@ def _same_but_renumbered(x: bytes, y: bytes, remap: dict[int, int]) -> bool:
     return True
 
 
-def station_diff(old: bytes, new: bytes, station: str) -> set[str]:
+def _vmad_bare(vmad: bytes):
+    """A VMAD's scripts with every array property that has no entries left out, and the bytes after them as they are:
+    the game refuses an empty array property at load and leaves it None, so a VMAD that differs from another only
+    by such properties runs the same. None when it cannot be read (then it is compared as bytes)."""
+    import struct
+
+    def ws(i):
+        n = struct.unpack_from("<H", vmad, i)[0]
+        return vmad[i + 2:i + 2 + n], i + 2 + n
+
+    def val(i, t):
+        if t == 1:
+            return vmad[i:i + 8], i + 8
+        if t == 2:
+            return ws(i)
+        if t in (3, 4):
+            return vmad[i:i + 4], i + 4
+        if t == 5:
+            return vmad[i:i + 1], i + 1
+        if 11 <= t <= 15:
+            n = struct.unpack_from("<I", vmad, i)[0]
+            out, i = [], i + 4
+            for _ in range(n):
+                v, i = val(i, t - 10)
+                out.append(v)
+            return tuple(out), i
+        raise ValueError(t)
+    try:
+        _, _, count = struct.unpack_from("<hhH", vmad, 0)
+        i, scripts = 6, []
+        for _ in range(count):
+            name, i = ws(i)
+            status, n = vmad[i], struct.unpack_from("<H", vmad, i + 1)[0]
+            i += 3
+            props = []
+            for _ in range(n):
+                pname, i = ws(i)
+                t, s = vmad[i], vmad[i + 1]
+                v, i = val(i + 2, t)
+                if not (11 <= t <= 15 and v == ()):
+                    props.append((pname, t, s, v))
+            scripts.append((name, status, props))
+        return vmad[:4], scripts, vmad[i:]
+    except (ValueError, struct.error, IndexError):
+        return None
+
+
+def station_diff(old: bytes, new: bytes, station: str, same: set[str] | None = None) -> set[str]:
     """The (record type, field) pairs that differ between a station's records in two plugins, as `NPC_.SNAM`; a record
     on one side only is `<type>.+record` or `<type>.-record`. A form id the two plugins only number differently (their
-    master lists differ) is the same form, never a difference."""
+    master lists differ) is the same form, never a difference. A field judged the same though its bytes differ is
+    added to `same` with why."""
     want = _station_re(station)
     om, nm = _masters(old), _masters(new)
     remap = {i: nm.index(m) for i, m in enumerate(om) if m in nm and nm.index(m) != i}
@@ -473,6 +521,11 @@ def station_diff(old: bytes, new: bytes, station: str) -> set[str]:
                 fx, fy = _fields(x), _fields(y)
                 for f in set(fx) | set(fy):
                     u, v = fx.get(f), fy.get(f)
+                    if f == "VMAD" and u and v and len(u) == len(v) == 1 and (bare := _vmad_bare(u[0])) is not None \
+                            and bare == _vmad_bare(v[0]):
+                        if same is not None:
+                            same.add(f"{typ}.VMAD: only empty array properties differ (the game leaves them None)")
+                        continue
                     if u != v and not (u and v and len(u) == len(v)
                                        and all(_same_but_renumbered(p, q, remap) for p, q in zip(u, v))):
                         out.add(_part(typ, f, u, v))
@@ -509,7 +562,7 @@ def rekey_by_diff(doc: dict, new: Path, proof_dir: Path | None = None, repo: Pat
         if any(doc["shapes"][s].get("esp_sha") == sha for s in shapes) and len(olds) == 1:
             out.append((st, [], "walked on it"))
             continue
-        verdicts = []
+        verdicts, alike = [], set()
         for s in shapes:
             row = doc["shapes"][s]
             if row.get("esp_sha") == sha:
@@ -527,7 +580,7 @@ def rekey_by_diff(doc: dict, new: Path, proof_dir: Path | None = None, repo: Pat
             if osc != nsc:
                 verdicts.append((s, None, "walk: it attaches other generic scripts"))
                 continue
-            d = sorted(station_diff(od, nd, st))
+            d = sorted(station_diff(od, nd, st, alike))
             rest = [x for x in d if x not in ex]
             verdicts.append((s, d, f"walk: {', '.join(rest)} changed and no walk on it exercised them" if rest
                              else "rekeyed"))
@@ -541,7 +594,8 @@ def rekey_by_diff(doc: dict, new: Path, proof_dir: Path | None = None, repo: Pat
             for s, _, _ in verdicts:
                 old = doc["shapes"][s]
                 doc["shapes"][s] = walked_row(st, new, old.get("log", ""), repo) | {
-                    "rekeyed_from": old.get("esp"), "rekeyed_fields": fields}
+                    "rekeyed_from": old.get("esp"), "rekeyed_fields": fields} | (
+                    {"rekeyed_alike": sorted(alike)} if alike else {})
     return out
 
 

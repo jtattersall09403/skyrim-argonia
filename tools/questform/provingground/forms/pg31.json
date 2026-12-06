@@ -8,15 +8,27 @@
   "kind": "minor",
   "start": {
    "by": "game",
-   "stage": 10
+   "stage": 0
   }
  },
  "stages": [
   {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
    "number": 10,
    "shown": true,
    "ending": "none",
-   "results": [],
+   "results": [
+    {
+     "do": "switch_on",
+     "ref": "person.pg31.raider"
+    }
+   ],
    "journal": "At post 34 a raider stands with a camp's keeper. He will fight me, never the keeper."
   },
   {
@@ -80,7 +92,7 @@
   {
    "id": "person.pg31.raider",
    "kind": "person",
-   "enabled": true,
+   "enabled": false,
    "placement": {
     "base": {
      "kind": "template_person",
@@ -105,10 +117,40 @@
    "allies": [
     "pg31.camp"
    ]
+  },
+  {
+   "id": "zone.pg31.post",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "033F50:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -20218.0,
+    "y": 209426.0,
+    "z": 441.4,
+    "rz": 0.0
+   }
   }
  ],
  "lines": [],
  "triggers": [
+  {
+   "id": "arrive.zone.pg31.post.0-10",
+   "kind": "arrive",
+   "ref": "zone.pg31.post",
+   "prerequisite": 0,
+   "sets": 10
+  },
   {
    "id": "death.person.pg31.raider.10-20",
    "kind": "death",

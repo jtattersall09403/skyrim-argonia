@@ -27,11 +27,9 @@ Checks (after the second row): draft check PASS; check 17/17; promises PASS; pro
   recorder reads a failed ending (kFailed); pg08 crab 5,000 beyond the bandit (it came down and killed him), spell
   asked by our copy 80005F; pg15 Keeper 15; pg20 arrival box 900 east of post 23 (it held the talker) + arrival_faults
   check; walk_ready --proof takes the new game to the proving ground.
-- Fade holds black by Skyrim's imods (ARG_Effects, approved); a hostile person keeps its template's AI with the aggro
-  radius on (builder HostileAI, approved; questcheck HostileRings fails a ringless one). Green plugin a2e420200cfd.
-- Re-walked on a2e420200cfd: pg08 13 15 16 20 35 36 proven; F010-F013 cured; recorder reads done by GetStageDone.
-- F015 not a fault (ruling S). F016 cured in the builder (a new person: template factions less any foreign crime
-  faction, the place's crime_faction or none; questcheck law check) and shown on 3d4e0aae0a27 (still 3774: crime gold
+- Fade by Skyrim imods; a hostile keeps its template AI with aggro radius (HostileAI, approved).
+- Re-walked on a2e420200cfd: pg08 13 15 16 20 35 36 proven; F010-F013 cured. F015 not a fault (ruling S).
+- F016 cured in the builder (a new person: template factions less any foreign crime faction, the place's crime_faction or none; questcheck law check) and shown on 3d4e0aae0a27 (still 3774: crime gold
   0, no Eastmarch murder); seen waits for a still on the current places build. pg01 02 08 13 hand-walked on
   3d4e0aae0a27 (--fields NPC_.SNAM, NPC_.ACBS.template); `proven --rekey-by-diff` carried 11 stations (lead's
   decision 2026-12-06); pg03 walked (film pg03-3d4e): MN01-MN05 fully proven. pg08's stage 10 now also teaches a battlemage's
@@ -45,6 +43,8 @@ Checks (after the second row): draft check PASS; check 17/17; promises PASS; pro
   (post 44 = Ashgate's way in; Naa-wulm 018174:ArgoniaNWPlaces.esp). Walked on a3254: pg28 36 09 39 40 PASS (stand-ins:
   console moveto/kill/gold; keepers 13/39 wander far); pg41 all but the far greet (builder gave existing people 500:
   fixed, GreetRadius, Existing flag; MN01 Dralin read 500 on main). pg42 (post 45, -26000,208600): report, jar
-  hand-in, two choices (line.chain). On 7146c1cecb23 (134 proven): pg41 far greet, pg42, pg28 (real-play theft:
-  a world pile raises the event, Items Stolen already risen), pg36, pg13 walked; pg09 38 39 40 carried by .pex diff. Next:
-  pg37 when its change lands; places lists, arrest check, settings check (cde65469d); play-machine update when main is ready.
+  hand-in, two choices (line.chain). On 7146: pg41 42 28 36 13 walked. Recorder: eye steps end RECORDED, never PASS.
+  05e1d2588e04: pg37 walked (held; faults b,c to the quest lane); pg42's new chain FAILS (three lines after the report).
+  proven diff: a VMAD differing only by empty arrays is the same (rekeyed_alike). Hostiles come in at their station's
+  arrival (pg31 raider, pg37 crab); pg24b crab 1,800 north; keepers 13/39 held. Next machine turn: walk pg02 (sample of
+  the VMAD carry), pg09, pg36, pg31, pg37's crab, pg24b's crab; then places lists, arrest check, settings check.

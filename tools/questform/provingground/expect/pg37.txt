@@ -1,6 +1,6 @@
 station pg37 ARG_PG_PG37 Station 40: A captive who stays in her cage
 step 1 ask Keeper 40 in the hall to begin, then go out to the cage at post 40: a mudcrab comes; watch the captive through the fight
-when stage ARG_PG_PG37 >= 10
+when stage ARG_PG_PG37 >= 15
 expect enabled alias:ARG_PG_PG37:person.pg37.crab yes
 step 2 kill the mudcrab; the captive is still inside the cage
 when stage ARG_PG_PG37 >= 20

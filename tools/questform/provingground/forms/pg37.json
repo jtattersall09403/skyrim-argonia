@@ -25,13 +25,20 @@
    "number": 10,
    "shown": true,
    "ending": "none",
+   "results": [],
+   "journal": "Keeper 40 in the hall says a mudcrab is loose by the cage at post 40 outside. The captive in the cage must stay inside."
+  },
+  {
+   "number": 15,
+   "shown": false,
+   "ending": "none",
    "results": [
     {
      "do": "switch_on",
      "ref": "person.pg37.crab"
     }
    ],
-   "journal": "Keeper 40 in the hall let a mudcrab loose by the cage at post 40 outside. The captive in the cage must stay inside."
+   "journal": null
   },
   {
    "number": 20,
@@ -248,6 +255,29 @@
     "rz": 0.0
    },
    "hostile": true
+  },
+  {
+   "id": "zone.pg37.cage",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "033F50:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21900.0,
+    "y": 208950.0,
+    "z": 390.0,
+    "rz": 0.0
+   }
   }
  ],
  "lines": [
@@ -324,10 +354,17 @@
  ],
  "triggers": [
   {
-   "id": "death.person.pg37.crab.10-20",
+   "id": "arrive.zone.pg37.cage.10-15",
+   "kind": "arrive",
+   "ref": "zone.pg37.cage",
+   "prerequisite": 10,
+   "sets": 15
+  },
+  {
+   "id": "death.person.pg37.crab.15-20",
    "kind": "death",
    "ref": "person.pg37.crab",
-   "prerequisite": 10,
+   "prerequisite": 15,
    "sets": 20
   },
   {

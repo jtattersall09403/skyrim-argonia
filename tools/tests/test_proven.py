@@ -371,3 +371,25 @@ def test_a_hand_pass_is_recorded_against_the_staged_plugin_never_a_later_partial
     # a plugin that does not hold the station is refused, whichever it is
     with pytest.raises(SystemExit, match="holds no records of pg01"):
         proven.record_hand("pg01", "stills 1", doc, repo, esp=part)
+
+
+def _vmad(props):
+    import struct
+    def ws(s):
+        return struct.pack("<H", len(s)) + s
+    out = struct.pack("<hhH", 5, 2, 1) + ws(b"ARG_Info") + bytes([0]) + struct.pack("<H", len(props))
+    for name, t, body in props:
+        out += ws(name) + bytes([t, 1]) + body
+    return out + b"\x02tail"
+
+
+def test_a_vmad_that_drops_only_empty_arrays_is_the_same_and_any_other_change_is_not():
+    import struct
+    empty = (b"Items", 13, struct.pack("<I", 0))
+    stage = (b"Stage", 3, struct.pack("<i", 20))
+    old, new = _vmad([stage, empty]), _vmad([stage])
+    assert proven._vmad_bare(old) == proven._vmad_bare(new)
+    full = (b"Items", 13, struct.pack("<I", 1) + struct.pack("<i", 7))
+    assert proven._vmad_bare(_vmad([stage, full])) != proven._vmad_bare(new)
+    assert proven._vmad_bare(_vmad([(b"Stage", 3, struct.pack("<i", 30))])) != proven._vmad_bare(new)
+    assert proven._vmad_bare(b"\x05") is None
