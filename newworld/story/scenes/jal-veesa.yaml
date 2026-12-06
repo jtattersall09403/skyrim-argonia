@@ -115,7 +115,7 @@ scenes:
     - Then I will bring this one to the jetty tomorrow, where the buyers can hear it.
 - id: town-08
   kind: town
-  near: ref:jal-veesa.CRR8HGXCH3JQV9N12T8HFD7JJ7
+  near: ref:jal-veesa.LOOK033PLACE
   cites: person_note:jal-veesa.PT329S5J02ND56EMP6XQYX391H/news
   lines:
   - - jal-veesa.PT329S5J02ND56EMP6XQYX391H

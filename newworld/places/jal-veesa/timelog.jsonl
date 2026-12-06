@@ -1160,3 +1160,7 @@
 {"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796493983.79, "end": 1796494039.8, "secs": 56.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796480198", "args": "check jal-veesa --no-build", "counts": {}}
 {"t": "cmd", "place": "jal-veesa", "verb": "draft", "sub": "", "kind": "editing", "start": 1796494068.75, "end": 1796494124.7, "secs": 56.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796480198", "args": "check jal-veesa --no-build", "counts": {}}
 {"t": "pass", "at": 1796494138.54, "edge": "end", "what": "F025 cure: restore the Alten group's source scales; doors in their openings", "pass": "p1796480198"}
+{"t": "pass", "at": 1796563307.3, "edge": "start", "what": "scenes reach cure, people/talk audit, locks and arrest talk, re-walk list (#118)", "id": "p1796563307", "tree": "/home/ubuntu/.argonia/wt/jal-veesa-118", "branch": "lane/jal-veesa-118"}
+{"t": "phase", "at": 1796563309.89, "name": "scenes reach cure", "note": "", "pass": "p1796563307"}
+{"t": "cmd", "place": "jal-veesa", "verb": "rulings", "sub": "", "kind": "other", "start": 1796563368.1, "end": 1796563368.13, "secs": 0.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796563307", "args": "jal-veesa", "counts": {}}
+{"t": "cmd", "place": "jal-veesa", "verb": "check", "sub": "", "kind": "checking", "start": 1796563368.53, "end": 1796563378.64, "secs": 10.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796563307", "args": "jal-veesa --list", "counts": {}}
