@@ -1,0 +1,149 @@
+{
+ "save_id": "agent-20261206T095005",
+ "place_id": "helstrom",
+ "name": "helstrom: the Market Cave's entrance raised 160 back over its door, as the source had them (a cluster's height change on 11-21 sank the entrance and not the door, and the door was then raised through its arch); its mouth set into the place's own mud rock either side and over its roof, so the cave reads as a cave from the street",
+ "at": "2026-12-06T09:50:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Y104RDFNPZM7Z44FZ790ASBSAY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82823.45,
+     70525.18,
+     218.9
+    ],
+    "rot": [
+     0,
+     0,
+     7.836
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82823.45,
+     70525.18,
+     378.9
+    ],
+    "rot": [
+     0,
+     0,
+     7.836
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T09:50:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK112PLACE",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -83290.0,
+     70470.0,
+     303.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 3.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -60.0
+    },
+    "why": "the Market Cave's mouth set into rock so the cave behind it reads as a cave from the street",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-06T09:50:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK113PLACE",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -82360.0,
+     70470.0,
+     216.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 3.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -60.0
+    },
+    "why": "the Market Cave's mouth set into rock so the cave behind it reads as a cave from the street",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-06T09:50:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK114PLACE",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -82823.0,
+     70250.0,
+     374.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 4.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -60.0
+    },
+    "why": "the Market Cave's mouth set into rock so the cave behind it reads as a cave from the street",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-06T09:50:05Z"
+  }
+ ]
+}

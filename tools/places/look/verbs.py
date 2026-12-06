@@ -1890,6 +1890,10 @@ def _place(sc, pos, o, sess) -> list[dict]:
         except Exception:  # noqa: BLE001 - no catalogue here: the kind falls back below
             pass
     b = ((bases or {}).get(pos[0]) or {}) if isinstance(bases, dict) else {}
+    if isinstance(bases, dict) and bases and not b:
+        # an editor id or a typo is no base: the piece would be written with a base no build or scene can place
+        raise ValueError(f"place: {pos[0]!r} is no base the place or the catalogue holds; give its form key "
+                         f"(Plugin.esp:XXXXXX), as `search` names it")
     if above is not None:
         seat = {"mode": "above", "dz": float(above)}
         g = sc.ground.height(xyz[0], xyz[1])

@@ -413,9 +413,15 @@ def key_of(fault: str) -> str:
     return f"doorfit {w[1]} {kind}"
 
 
+THROUGH = {"eave"}   # a leaf or frame passing up through what surrounds it: never owed on the baseline alone
+
+
 def owed(pdir: Path) -> set[str]:
+    """The owed keys. A finding of a door passing through its surround (THROUGH) is owed only with the `why` of
+    someone who looked at it (a ship's hatch on its deck, read as an eave): a baseline never hides one."""
     f = pdir / OWED
-    return {json.loads(ln)["key"] for ln in f.read_text().splitlines() if ln.strip()} if f.exists() else set()
+    rows = [json.loads(ln) for ln in f.read_text().splitlines() if ln.strip()] if f.exists() else []
+    return {r["key"] for r in rows if r["key"].split()[-1] not in THROUGH or str(r.get("why") or "").strip()}
 
 
 def ratchet(found: list[str], pdir: Path) -> list[str]:

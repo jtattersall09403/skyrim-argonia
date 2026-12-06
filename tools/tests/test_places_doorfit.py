@@ -126,3 +126,16 @@ def test_a_door_on_a_mound_of_the_land_brush_is_read_on_the_mound(tmp_path):
         {"cell": [0, -1], "verts": [[row, col, 100.0] for row in (30, 31, 32) for col in (0, 1, 2)]}) + "\n")
     built = doorfit.with_land(Ground({k: list(v) for k, v in flat.items()}, {}), tmp_path)
     assert abs(doorfit.measure(refs[0], refs, BASES, built)["sill"]) <= 8
+
+
+def test_a_door_through_its_surround_is_never_owed_on_the_baseline_alone(tmp_path):
+    """Helstrom's Market Cave (owner, film helstrom-4 at 1:15): its double door passed up through its arch's underside;
+    doorfit read the head 160 over the eave, but the baseline had listed that finding as owed, so it never failed."""
+    from tools.places.draft import doorfit
+    (tmp_path / doorfit.OWED).write_text(
+        '{"key": "doorfit p.CAVE eave"}\n{"key": "doorfit p.SHIP eave", "why": "a hatch on its deck, looked at"}\n'
+        '{"key": "doorfit p.CAVE wide"}\n')
+    found = ["door p.CAVE (Door to Cave, frame None, building Arch): head 320 above the eave 160 by 160 (limit 93)",
+             "door p.CAVE (Door to Cave, frame None, building Arch): door 357 wide (Skyrim's doors: 88 to 208)",
+             "door p.SHIP (Hatch to Ship, frame None, building Ship): head 277 above the eave 139 by 137 (limit 93)"]
+    assert doorfit.ratchet(found, tmp_path) == found[:1]

@@ -584,6 +584,8 @@ def test_a_hand_places_any_base_and_a_studio_op_as_one_stroke(tmp_path):
     assert op4["ref"]["kind"] == "other"                                 # the base's own kind, not "static"
     (op5,) = verbs._hand(sc, "place", ["B:egg", "1,2,300", "--within", "p.nest", "--why", "an egg in its nest"], sess)
     assert op5["ref"]["seat"]["carrier"] == "p.nest" and op5["ref"]["kind"] == "static"
+    with pytest.raises(ValueError, match="no base"):                     # an editor id is no base (walk 5: 01mudrock)
+        verbs._hand(sc, "place", ["01mudrock", "1,2,300", "--why", "rock by a cave mouth"], sess)
     with pytest.raises(ValueError):
         verbs._hand(sc, "place", ["B:pole", "1,2,300"], sess)          # no reason, no piece
     f = tmp_path / "op.json"
