@@ -28,7 +28,9 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
    walked to a completed ending. A quest that now fits leaves the owed list with `python3 -m tools.questform owed
    --write`.
 5. Read each form's enemies (a creature, or a person the player fights) before it is built. An enemy is switched on at
-   the stage that needs it, never earlier, and it stands where nothing friendly is within its reach. A person made
+   the stage that needs it, never earlier, and it stands where nothing friendly is within its reach. An enemy that
+   waits at a spot is switched on by the player's arrival in a zone there, as Bethesda's ambush trigger enables its
+   attackers when the player walks in. A person made
    hostile by the form fights everyone near him. In a place full of friendly people, he starts unhostile and turns on
    the player by his own line (`speaker_hostile`). An enemy switched on early fights whoever is near: the place's
    people kill it before the player's step, or its fight drags another quest person off his spot.

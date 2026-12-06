@@ -1006,11 +1006,13 @@ def _switch_cause(fm: Form):
         for kind, c in sorted(set(fm.causes(n)), key=str):
             # a timer's end switches the attackers of a defence on wherever the player waits out the hour: the block's
             # own moment (blocks.md "A defence with an hour to prepare")
-            if kind not in ("line", "take", "use", "open", "timer"):
+            # the player's arrival in a zone switches an enemy on where the player stands, as Bethesda's ambush trigger
+            # enables its attackers when the player walks in
+            if kind not in ("line", "take", "use", "open", "timer", "arrive"):
                 what = {"death": f"the death of {c}", "quest_stage": "another quest's stage",
                         "start": "the quest's start", "stage": "another stage's results"}[kind]
                 out.append(("switch-cause", f"stage {n} switches a reference and can be set by {what}, where the "
-                            "player could be anywhere: switch only on a line, a take or a use"))
+                            "player could be anywhere: switch only on a line, a take, a use or the player's arrival"))
     return out
 
 

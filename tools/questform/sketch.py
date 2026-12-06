@@ -1150,7 +1150,7 @@ GLOSS = {
     "hand-in": "a hand-in that takes a thing is not gated on holding it, or is not open while the thing can be held",
     "held-take": "a thing taken before its stage would move nothing",
     "line-window": "a line is offered at stages that cannot both hold",
-    "switch-cause": "a switch made where the player may be standing: switch only by a line, a take or a use",
+    "switch-cause": "a switch made where the player may be standing: switch only by a line, a take, a use or the player's arrival",
     "away": "a switch made in sight: what is switched must stand in another indoor place, or a far outdoor one, "
             "from the speaker or thing that causes it",
     "must-live-fails": "a who-must-live row's stage is not a failed ending",

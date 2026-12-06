@@ -561,3 +561,18 @@ def test_a_speaks_first_line_holds_its_answers():
         if ln["kind"] == "speaks_first":
             ln["answers"] = []
     assert [m for k, m in rules._builder(rules.Form(f)) if k == "answer"]
+
+
+def test_the_players_arrival_may_switch_an_enemy_on():
+    import copy
+    f = example()
+    first = copy.deepcopy(stage(f, 10))
+    first.update({"number": 15, "shown": False, "journal": None, "ending": "none",
+                  "results": [{"do": "switch_off", "ref": "door.example.hold"}]})
+    f["stages"].append(first)
+    f["stages"].sort(key=lambda x: x["number"])
+    f["triggers"].append({"id": "arrive.zone", "kind": "arrive", "ref": "door.example.hold", "prerequisite": 10,
+                          "sets": 15})
+    assert "switch-cause" not in failed_rules(f)
+    f["triggers"][-1]["kind"] = "death"
+    assert "switch-cause" in failed_rules(f)

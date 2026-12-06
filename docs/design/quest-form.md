@@ -134,7 +134,7 @@ failure is one line naming its rule.
 | `hand-in` | a line that takes a thing is not gated on holding it, or is not open from the stage a take trigger of that thing opens to the stage the trigger sets (holding it early still works; the take moves only an in-between stage) |
 | `held-take` | a take trigger's prerequisite stage does not set the trigger's stage `if_held` its item (a thing taken before the stage began would move nothing) |
 | `line-window` | a first stage is after the last; a line offered before the first ending stays open into it |
-| `switch-cause` | a stage that switches a reference can be set by a death, another quest's stage, the start or another stage (the player could be anywhere) |
+| `switch-cause` | a stage that switches a reference can be set by a death, another quest's stage, the start or another stage (the player could be anywhere); a line, a take, a use, an open, a timer's end or the player's arrival in a zone may set it |
 | `away` | a switched reference is in the same cell as the speaker or the taken or used thing, or, both outdoors, under `AWAY_UNITS` (18,000) from it; a position is missing (another interior, or across the interior/exterior line, is away) |
 | `result-limits` | the stages hold more than `MAX_STAGE_RESULTS` (128) rows once built, counted as the builder writes them (`rules.built_rows`: the start checks, every result with `if_held` as two, each objective completed and shown, SetActive, and on each ending its closing row, the side-quest count and Stop; `check --set` adds the rows other forms put on its stages), or a line more than `MAX_LINE_RESULTS` (128) |
 | `must-live-fails` | a who-must-live row's stage is not a failed ending |
