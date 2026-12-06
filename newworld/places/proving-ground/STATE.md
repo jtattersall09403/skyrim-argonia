@@ -46,5 +46,6 @@ Looked: from the arrival and the second walk's west end (two rows of one ground)
   decision 2026-12-06); pg03 walked (film pg03-3d4e): MN01-MN05 fully proven. pg08's stage 10 now also teaches a battlemage's
   pick (Flames, Oakflesh, Conjure Familiar, a skill raised before each; hasspell per spell on the builder's copies):
   plugin d1c38015d718: pg08 walked (film pg08-d1c3; all four spells held, Flames/Oakflesh as copies) and proven.
-  F016 seen. Outposts walked: Ashgate, Teel-Fen, Reed-Sill rows seen; camp F014-16, F018 seen, F019 open (rock shells
-  SW water edge, runtime form FF0009C3), F017 unjudged (guards' combat). Talk answers at all four on a new game. Next: F019.
+  F016 seen. Outposts walked: Ashgate, Teel-Fen, Reed-Sill rows seen; camp F014-16, F018 seen; F019 cured (river
+  bottom's rock grass in shallows: paint); Teel-Fen F003 cured (foul sap water record). Next slot: F017 with tdetect,
+  camp and Ashgate talk by walk-up and E, F019/F003 seen after the next places deploy.

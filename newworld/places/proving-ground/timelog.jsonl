@@ -641,3 +641,9 @@
 {"t": "phase", "at": 1796542594.2, "name": "talk returns: Ashgate, Teel-Fen, Reed-Sill", "note": "", "pass": "p1796540830"}
 {"t": "phase", "at": 1796543782.94, "name": "Reed-Sill arrival crash trials", "note": "", "pass": "p1796540830"}
 {"t": "pass", "at": 1796544341.22, "edge": "end", "what": "the camp walk and talk returns on the new build", "pass": "p1796540830"}
+{"t": "pass", "at": 1796544406.06, "edge": "start", "what": "status marks, camp F019, Teel-Fen F003, F017 plan, walk recipe lessons", "id": "p1796544406", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796544406.13, "name": "status marks", "note": "", "pass": "p1796544406"}
+{"t": "phase", "at": 1796544426.11, "name": "cure: camp F019 rock shells", "note": "", "pass": "p1796544406"}
+{"t": "phase", "at": 1796544709.3, "name": "Teel-Fen F003", "note": "", "pass": "p1796544406"}
+{"t": "phase", "at": 1796544775.15, "name": "recipe: agent-walks lessons", "note": "", "pass": "p1796544406"}
+{"t": "pass", "at": 1796544807.76, "edge": "end", "what": "status marks, camp F019, Teel-Fen F003, F017 plan, walk recipe lessons", "pass": "p1796544406"}
