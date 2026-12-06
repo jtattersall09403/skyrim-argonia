@@ -106,17 +106,19 @@ def test_a_preflight_seals_only_a_commit(tmp_path):
     repo, state = repo_with_build(tmp_path)
     (repo / "newworld/places/ashgate").mkdir(parents=True)
     (repo / "newworld/story/quests").mkdir(parents=True)
+    (repo / "newworld/story/scenes").mkdir(parents=True)
     (repo / "tools").mkdir()
-    for f in ("newworld/places/ashgate/formids.json", "newworld/story/quests/formids.json", "tools/a.py"):
+    for f in ("newworld/places/ashgate/formids.json", "newworld/story/quests/formids.json", "newworld/story/scenes/formids.json", "tools/a.py"):
         (repo / f).write_text("{}")
     sh(repo, "git add -A && git -c user.email=a@b -c user.name=a commit -qm more", state)
     src = ". infra/gpu-box/deploy_keys.sh; "
     assert sh(repo, src + "tree_foreign", state).stdout == ""
     (repo / "newworld/places/ashgate/formids.json").write_text('{"a": 1}')
     (repo / "newworld/story/quests/formids.json").write_text('{"a": 1}')
+    (repo / "newworld/story/scenes/formids.json").write_text('{"a": 1}')
     assert sh(repo, src + "tree_foreign", state).stdout == ""
     assert sh(repo, src + "tree_generated", state).stdout.split() == [
-        "newworld/places/ashgate/formids.json", "newworld/story/quests/formids.json"]
+        "newworld/places/ashgate/formids.json", "newworld/story/quests/formids.json", "newworld/story/scenes/formids.json"]
     (repo / "tools/a.py").write_text("x = 1")
     (repo / "tools/b.py").write_text("y = 1")
     assert sh(repo, src + "tree_foreign", state).stdout.split() == ["tools/a.py", "tools/b.py"]
