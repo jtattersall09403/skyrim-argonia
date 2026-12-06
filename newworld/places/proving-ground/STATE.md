@@ -45,6 +45,6 @@ Checks (after the second row): draft check PASS; check 17/17; promises PASS; pro
   (post 44 = Ashgate's way in; Naa-wulm 018174:ArgoniaNWPlaces.esp). Walked on a3254: pg28 36 09 39 40 PASS (stand-ins:
   console moveto/kill/gold; keepers 13/39 wander far); pg41 all but the far greet (builder gave existing people 500:
   fixed, GreetRadius, Existing flag; MN01 Dralin read 500 on main). pg42 (post 45, -26000,208600): report, jar
-  hand-in, two choices (line.chain). A `tai`-held person cannot reply (recipe in place-walk). Next: rekey on the
-  rebuilt plugin; walk pg41 far greet, pg28 theft by real play (86d71008e), pg42, pg37 when its change lands; places
-  lists, arrest check, settings check (cde65469d); play-machine update only when main is called ready.
+  hand-in, two choices (line.chain). On 7146c1cecb23 (134 proven): pg41 far greet, pg42, pg28 (real-play theft:
+  a world pile raises the event, Items Stolen already risen), pg36, pg13 walked; pg09 38 39 40 carried by .pex diff. Next:
+  pg37 when its change lands; places lists, arrest check, settings check (cde65469d); play-machine update when main is ready.

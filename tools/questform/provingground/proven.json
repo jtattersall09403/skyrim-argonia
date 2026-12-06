@@ -11,13 +11,11 @@
    "rekeyed_fields": []
   },
   "ending.failed": {
-   "hash": "82689d6c3bb4290b",
+   "hash": "f43a4bed0ed75e90",
    "station": "pg13",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3747-3774: Keeper 10 Begin (10); witness Vouch for me (I vouch, 20); keeper and witness getinfaction crimefactioneastmarch 0; witness killed, Is the witness dead? She is (dead holds); Keeper 10 killed: the root-cut message, on-screen PASS Station 10 (recorder), getstagedone 90 = 1; player.getcrimegold 0, getpcfactionmurder crimefactioneastmarch: did not murder; no bounty notice",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a",
-   "rekeyed_from": "ArgoniaProvingGround-a8abf843620d.esp",
-   "rekeyed_fields": []
+   "log": "hand: 7146c1cecb23, stills 7062-7096: Keeper 10 (activate by console, a stand-in for walking up): Begin station 10, stage 10; Proving Witness: Vouch for me., stage 20; witness killed (console kill, stand-in for a fight): quest went on at 20; Keeper 10 offered Let me go. and Is the witness dead? -> She is. Station 10: dead holds.; Keeper 10 killed (console kill): the faction message (With this death the root of what was to come is cut...) showed once, stage 90 done",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "gate.alive": {
    "hash": "22489b60f38836a7",
@@ -29,13 +27,11 @@
    "rekeyed_fields": []
   },
   "gate.dead": {
-   "hash": "82689d6c3bb4290b",
+   "hash": "f43a4bed0ed75e90",
    "station": "pg13",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3747-3774: Keeper 10 Begin (10); witness Vouch for me (I vouch, 20); keeper and witness getinfaction crimefactioneastmarch 0; witness killed, Is the witness dead? She is (dead holds); Keeper 10 killed: the root-cut message, on-screen PASS Station 10 (recorder), getstagedone 90 = 1; player.getcrimegold 0, getpcfactionmurder crimefactioneastmarch: did not murder; no bounty notice",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a",
-   "rekeyed_from": "ArgoniaProvingGround-a8abf843620d.esp",
-   "rekeyed_fields": []
+   "log": "hand: 7146c1cecb23, stills 7062-7096: Keeper 10 (activate by console, a stand-in for walking up): Begin station 10, stage 10; Proving Witness: Vouch for me., stage 20; witness killed (console kill, stand-in for a fight): quest went on at 20; Keeper 10 offered Let me go. and Is the witness dead? -> She is. Station 10: dead holds.; Keeper 10 killed (console kill): the faction message (With this death the root of what was to come is cut...) showed once, stage 90 done",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "gate.gold": {
    "hash": "22489b60f38836a7",
@@ -82,6 +78,13 @@
    "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
    "rekeyed_fields": []
   },
+  "line.chain": {
+   "hash": "112ff9463ebe3681",
+   "station": "pg42",
+   "log": "hand: 7146c1cecb23, stills 6781-6836, real play: Keeper 45 offered only Begin at stage 0; begun (10). Without the jar: only I have come to report. offered; said: Then report. Station 45: the report.; then the two choices only (Keep it lit., Let it go.); walked away mid-chain (Tab), stage 10. Took the Torchbug in a Jar (count 1); back to him: only the report offered again; said: then Here is the jar. first, with Keep it lit. and Let it go. beside it (the report's own link to the choices shows them too); said the jar line: A torchbug, still lit. Station 45: the hand-in.; then the two choices; Keep it lit.: So it stays. Station 45: the first choice.; stage 20, completed. 20 was set only by a choice.",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
+  },
   "line.leads:existing": {
    "hash": "1abf941f09ee404d",
    "station": "pg41",
@@ -108,22 +111,18 @@
    "rekeyed_fields": []
   },
   "must_live.fail": {
-   "hash": "82689d6c3bb4290b",
+   "hash": "f43a4bed0ed75e90",
    "station": "pg13",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3747-3774: Keeper 10 Begin (10); witness Vouch for me (I vouch, 20); keeper and witness getinfaction crimefactioneastmarch 0; witness killed, Is the witness dead? She is (dead holds); Keeper 10 killed: the root-cut message, on-screen PASS Station 10 (recorder), getstagedone 90 = 1; player.getcrimegold 0, getpcfactionmurder crimefactioneastmarch: did not murder; no bounty notice",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a",
-   "rekeyed_from": "ArgoniaProvingGround-a8abf843620d.esp",
-   "rekeyed_fields": []
+   "log": "hand: 7146c1cecb23, stills 7062-7096: Keeper 10 (activate by console, a stand-in for walking up): Begin station 10, stage 10; Proving Witness: Vouch for me., stage 20; witness killed (console kill, stand-in for a fight): quest went on at 20; Keeper 10 offered Let me go. and Is the witness dead? -> She is. Station 10: dead holds.; Keeper 10 killed (console kill): the faction message (With this death the root of what was to come is cut...) showed once, stage 90 done",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "must_live.until": {
-   "hash": "82689d6c3bb4290b",
+   "hash": "f43a4bed0ed75e90",
    "station": "pg13",
-   "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3747-3774: Keeper 10 Begin (10); witness Vouch for me (I vouch, 20); keeper and witness getinfaction crimefactioneastmarch 0; witness killed, Is the witness dead? She is (dead holds); Keeper 10 killed: the root-cut message, on-screen PASS Station 10 (recorder), getstagedone 90 = 1; player.getcrimegold 0, getpcfactionmurder crimefactioneastmarch: did not murder; no bounty notice",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a",
-   "rekeyed_from": "ArgoniaProvingGround-a8abf843620d.esp",
-   "rekeyed_fields": []
+   "log": "hand: 7146c1cecb23, stills 7062-7096: Keeper 10 (activate by console, a stand-in for walking up): Begin station 10, stage 10; Proving Witness: Vouch for me., stage 20; witness killed (console kill, stand-in for a fight): quest went on at 20; Keeper 10 offered Let me go. and Is the witness dead? -> She is. Station 10: dead holds.; Keeper 10 killed (console kill): the faction message (With this death the root of what was to come is cut...) showed once, stage 90 done",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "objective.marker:activator": {
    "hash": "86875eeac0b24dc8",
@@ -198,11 +197,11 @@
    "rekeyed_fields": []
   },
   "result.bring_to_player": {
-   "hash": "b3171067c88894bd",
+   "hash": "e4077dcbce965f65",
    "station": "pg28",
-   "log": "hand: a3254a4e2d0c, stills 6151-6186: salt stolen (Steal, Keeper 31 'You can't take that!') but stage stayed 0 (theft trigger F017 still open); stage 10 by console stand-in; bedroll by marker, Sleep white (PlayerFaction's), seated flat; slept 1 h: Visitor 31 beside, spoke first, menu open with only Who sent you?, stage 20 at the opening (moves no stage); the answer set 40",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a"
+   "log": "hand: 7146c1cecb23 (theft trigger as TGRNTPlayer, 86d71008e; its script staged with the plugin), stills 6878-6892, real play: E on Steal Salt Pile by post 31 (Keeper 31 saw: Hey! Hands off!): at once Started: Proving Ground 31, stage 10 (no console); slept 1 hour in the bed roll: You awaken, Visitor 31 beside me speaking first (You took what was not yours. Station 31: I came as you woke.), stage 20, menu open on Who sent you?; asked: Nobody you know. Station 31: the menu stayed open on my line.; stage 40, completed",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "result.change_regard:person@inside": {
    "hash": "81f6b395938dcd5e",
@@ -646,18 +645,18 @@
    "rekeyed_fields": []
   },
   "trigger.arrive:marker@outside > trigger.line:topic:person@outside": {
-   "hash": "0d3e0aefb3c3312a",
+   "hash": "c5f60f169687b083",
    "station": "pg36",
-   "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a"
+   "log": "hand: 7146c1cecb23 (ARG_AliasEffects of 86d71008e), stills 6955-7016: walked into post 39's arrival: stage 10; Keeper 39 (brought by moveto, a stand-in for walking up: he sandboxes far): Give me lockpicks: 3 lockpicks, stage 15; the trapdoor unlocked by console (stand-in for picking; the lock attempt and backing out were seen on 7c1b) left stage 15; opened it by E: Completed Open the trapdoor, stage 20; Keeper 39: The trapdoor is open. -> So it is. Station 39.; stage 30, completed",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "trigger.arrive:marker@outside > trigger.open:door@outside": {
-   "hash": "0d3e0aefb3c3312a",
+   "hash": "c5f60f169687b083",
    "station": "pg36",
-   "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a"
+   "log": "hand: 7146c1cecb23 (ARG_AliasEffects of 86d71008e), stills 6955-7016: walked into post 39's arrival: stage 10; Keeper 39 (brought by moveto, a stand-in for walking up: he sandboxes far): Give me lockpicks: 3 lockpicks, stage 15; the trapdoor unlocked by console (stand-in for picking; the lock attempt and backing out were seen on 7c1b) left stage 15; opened it by E: Completed Open the trapdoor, stage 20; Keeper 39: The trapdoor is open. -> So it is. Station 39.; stage 30, completed",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "trigger.death:creature@outside": {
    "hash": "4cd1f71fb7e5bd60",
@@ -849,11 +848,11 @@
    "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.open:door@outside": {
-   "hash": "0d3e0aefb3c3312a",
+   "hash": "c5f60f169687b083",
    "station": "pg36",
-   "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a"
+   "log": "hand: 7146c1cecb23 (ARG_AliasEffects of 86d71008e), stills 6955-7016: walked into post 39's arrival: stage 10; Keeper 39 (brought by moveto, a stand-in for walking up: he sandboxes far): Give me lockpicks: 3 lockpicks, stage 15; the trapdoor unlocked by console (stand-in for picking; the lock attempt and backing out were seen on 7c1b) left stage 15; opened it by E: Completed Open the trapdoor, stage 20; Keeper 39: The trapdoor is open. -> So it is. Station 39.; stage 30, completed",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "trigger.line:topic:person@outside > trigger.take:container@outside": {
    "hash": "86dd8b400261721c",
@@ -883,18 +882,18 @@
    "rekeyed_fields": []
   },
   "trigger.open:door@outside": {
-   "hash": "0d3e0aefb3c3312a",
+   "hash": "c5f60f169687b083",
    "station": "pg36",
-   "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a"
+   "log": "hand: 7146c1cecb23 (ARG_AliasEffects of 86d71008e), stills 6955-7016: walked into post 39's arrival: stage 10; Keeper 39 (brought by moveto, a stand-in for walking up: he sandboxes far): Give me lockpicks: 3 lockpicks, stage 15; the trapdoor unlocked by console (stand-in for picking; the lock attempt and backing out were seen on 7c1b) left stage 15; opened it by E: Completed Open the trapdoor, stage 20; Keeper 39: The trapdoor is open. -> So it is. Station 39.; stage 30, completed",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "trigger.open:door@outside > trigger.line:topic:person@outside": {
-   "hash": "0d3e0aefb3c3312a",
+   "hash": "c5f60f169687b083",
    "station": "pg36",
-   "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a"
+   "log": "hand: 7146c1cecb23 (ARG_AliasEffects of 86d71008e), stills 6955-7016: walked into post 39's arrival: stage 10; Keeper 39 (brought by moveto, a stand-in for walking up: he sandboxes far): Give me lockpicks: 3 lockpicks, stage 15; the trapdoor unlocked by console (stand-in for picking; the lock attempt and backing out were seen on 7c1b) left stage 15; opened it by E: Completed Open the trapdoor, stage 20; Keeper 39: The trapdoor is open. -> So it is. Station 39.; stage 30, completed",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "trigger.quest_stage": {
    "hash": "405fb2c9726a5b48",
@@ -1049,6 +1048,20 @@
    "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
    "rekeyed_fields": []
   },
+  "trigger.theft": {
+   "hash": "e4077dcbce965f65",
+   "station": "pg28",
+   "log": "hand: 7146c1cecb23 (theft trigger as TGRNTPlayer, 86d71008e; its script staged with the plugin), stills 6878-6892, real play: E on Steal Salt Pile by post 31 (Keeper 31 saw: Hey! Hands off!): at once Started: Proving Ground 31, stage 10 (no console); slept 1 hour in the bed roll: You awaken, Visitor 31 beside me speaking first (You took what was not yours. Station 31: I came as you woke.), stage 20, menu open on Who sent you?; asked: Nobody you know. Station 31: the menu stayed open on my line.; stage 40, completed",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
+  },
+  "trigger.theft > trigger.wake": {
+   "hash": "e4077dcbce965f65",
+   "station": "pg28",
+   "log": "hand: 7146c1cecb23 (theft trigger as TGRNTPlayer, 86d71008e; its script staged with the plugin), stills 6878-6892, real play: E on Steal Salt Pile by post 31 (Keeper 31 saw: Hey! Hands off!): at once Started: Proving Ground 31, stage 10 (no console); slept 1 hour in the bed roll: You awaken, Visitor 31 beside me speaking first (You took what was not yours. Station 31: I came as you woke.), stage 20, menu open on Who sent you?; asked: Nobody you know. Station 31: the menu stayed open on my line.; stage 40, completed",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
+  },
   "trigger.use:activator@inside": {
    "hash": "86875eeac0b24dc8",
    "station": "pg09",
@@ -1149,18 +1162,18 @@
    "rekeyed_fields": []
   },
   "trigger.wake": {
-   "hash": "b3171067c88894bd",
+   "hash": "e4077dcbce965f65",
    "station": "pg28",
-   "log": "hand: a3254a4e2d0c, stills 6151-6186: salt stolen (Steal, Keeper 31 'You can't take that!') but stage stayed 0 (theft trigger F017 still open); stage 10 by console stand-in; bedroll by marker, Sleep white (PlayerFaction's), seated flat; slept 1 h: Visitor 31 beside, spoke first, menu open with only Who sent you?, stage 20 at the opening (moves no stage); the answer set 40",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a"
+   "log": "hand: 7146c1cecb23 (theft trigger as TGRNTPlayer, 86d71008e; its script staged with the plugin), stills 6878-6892, real play: E on Steal Salt Pile by post 31 (Keeper 31 saw: Hey! Hands off!): at once Started: Proving Ground 31, stage 10 (no console); slept 1 hour in the bed roll: You awaken, Visitor 31 beside me speaking first (You took what was not yours. Station 31: I came as you woke.), stage 20, menu open on Who sent you?; asked: Nobody you know. Station 31: the menu stayed open on my line.; stage 40, completed",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   },
   "trigger.wake > trigger.line:speaks_first:person@outside": {
-   "hash": "b3171067c88894bd",
+   "hash": "e4077dcbce965f65",
    "station": "pg28",
-   "log": "hand: a3254a4e2d0c, stills 6151-6186: salt stolen (Steal, Keeper 31 'You can't take that!') but stage stayed 0 (theft trigger F017 still open); stage 10 by console stand-in; bedroll by marker, Sleep white (PlayerFaction's), seated flat; slept 1 h: Visitor 31 beside, spoke first, menu open with only Who sent you?, stage 20 at the opening (moves no stage); the answer set 40",
-   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "esp_sha": "93d1461f11da801a"
+   "log": "hand: 7146c1cecb23 (theft trigger as TGRNTPlayer, 86d71008e; its script staged with the plugin), stills 6878-6892, real play: E on Steal Salt Pile by post 31 (Keeper 31 saw: Hey! Hands off!): at once Started: Proving Ground 31, stage 10 (no console); slept 1 hour in the bed roll: You awaken, Visitor 31 beside me speaking first (You took what was not yours. Station 31: I came as you woke.), stage 20, menu open on Who sent you?; asked: Nobody you know. Station 31: the menu stayed open on my line.; stage 40, completed",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
   }
  },
  "exercised": {
