@@ -74,3 +74,12 @@
 {"item": "ask:compass-off-minimal-heading:landed", "state": "done", "evidence": "7b66b1450", "at": "2026-12-06T13:56:38Z"}
 {"item": "ask:directions-in-quests:landed", "state": "done", "evidence": "c8b86a1d6, a2e1e320d", "at": "2026-12-06T13:58:19Z"}
 {"item": "ask:ask-around-for-places:landed", "state": "done", "evidence": "e74d0c3d8", "at": "2026-12-06T13:58:19Z"}
+{"item": "ask:directions-varied-shapes:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
+{"item": "ask:directions-walked-landmarks:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
+{"item": "ask:helstrom-first-by-rootworm:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
+{"item": "ask:named-person-topic:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
+{"item": "ask:mixed-routes-and-ask-there:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
+{"item": "ask:directions-no-paces:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
+{"item": "ask:directions-checked-by-agents:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
+{"item": "ask:undrafted-landmarks:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
+{"item": "ask:places-in-main-quest-order:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
