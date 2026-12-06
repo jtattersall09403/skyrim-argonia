@@ -29,8 +29,10 @@ throughout). Ids, form keys, editor ids and positions are plain strings and numb
 
 A **speaks-first** line is the one package a quest has: the person stands where `at` says, a few steps from where the player appears, and says it; he does not walk.
 The line is the person's own opening: he knows the player and says what he came to say, and the player's choices
-that follow answer it (its `answers`, or the topics its stage opens). It is never copied as a topic the player starts
-or as a greeting (`speaks-first-leads`).
+that follow answer it. With `answers`, the opening moves no stage: each answer sets the stage that closes the window,
+so a player who walks away mid-exchange meets the same opening again; without answers, the opening may move the stage
+itself and the topics that stage opens follow it. It is never copied as a topic the player starts or as a greeting
+(`speaks-first-leads` refuses both a copy and an opening with answers that moves the stage).
 
 **Core exchange first.** A line may carry `core: true`: it belongs to its speaker's core exchange (a first meeting the
 quest stages, the naming, the offer, the choice, the report back: what the player must finish for the quest to make
@@ -287,10 +289,11 @@ first stage; at most the last stage; then the form's conditions (`not` inverts t
 - A `topic` is a topic under its own top-level branch; lines with the same prompt share one topic and are tried in
   order. An `answer` is a topic in its question's branch, and the question's response links to it.
 - A `greeting` is a Hello response of the quest.
-- A `speaks_first` line is the start topic of a Blocking branch, alone (Bethesda's shape: MQ102AlvorHelpForcegreet,
-  MQ103FarengarIntroForcegreet): while its window holds it pre-empts the rest of the speaker's dialogue, so he says
-  it whether he walks up or the player speaks to him first; its answers join the same branch. With it goes the
-  quest's one force-greet package on the speaker: a copy of vanilla's
+- A `speaks_first` line is the start topic of a Blocking branch, alone (Bethesda's shape: MQ103FarengarIntroForcegreet,
+  MQ102AlvorHelpForcegreet), its response gated on the force-greet package being current (GetIsCurrentPackage), so it
+  opens the dialogue whenever the package brings him to the player; its answers are top-level topics it links to
+  (Bethesda's continuation sits in a Top-level branch, MQ103FarengarIntroA0), offered in the menu while the window
+  holds. With it goes the quest's one force-greet package on the speaker: a copy of vanilla's
   `MS05InductionForcegreet` (template ForceGreet), held while the line's window is open, never in combat or while the
   player moves into a new space. He waits at his reference, greets a player within 500 units and walks up to 300. A quest
   has one such package, so one person speaks first. Placed by a load door, he stands a step from where the player comes

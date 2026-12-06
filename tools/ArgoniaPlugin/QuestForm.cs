@@ -1620,7 +1620,7 @@ static class QuestForm
         }
         var scenes = new Dictionary<string, List<(JsonElement l, DialogTopic t)>>();
         // the questions first, so each answer joins its question's branch
-        var answerBranch = new Dictionary<string, (DialogBranch br, Quest owner)>();
+        var answerBranch = new Dictionary<string, (DialogBranch? br, Quest owner)>();
         foreach (var l in lines)
         {
             var id = S(l, "id"); var kind = S(l, "kind"); var owner = Owner(l);
@@ -1640,10 +1640,12 @@ static class QuestForm
             }
             else if (kind is "speaks_first")
             {
-                // Bethesda's shape (MQ102AlvorHelpForcegreet, MQ103FarengarIntroForcegreet): the person's opening line is the
-                // start topic of a Blocking branch, which pre-empts the rest of their dialogue while its window holds, whether
-                // the force-greet brings him to the player or the player speaks to him first; the player's choices are its
-                // answers, in the same branch. No Hello copy and no player-prompted copy: Skyrim's core quests have neither.
+                // Bethesda's shape (MQ103FarengarIntroForcegreet 0DD02D, MQ102AlvorHelpForcegreet 0996DA): the opening line is
+                // the start topic of a Blocking branch, its response gated on the force-greet package being current, so it
+                // opens the dialogue whenever the package brings him to the player, and again if the player walks away and
+                // he comes back; it never moves the stage when the player answers it. Its answers are top-level topics
+                // (Bethesda's continuation sits in a Top-level branch, MQ103FarengarIntroA0): linked from the opening, and
+                // offered in the menu while the window holds; the answer sets the stage that closes it.
                 if (owner != b.Q) throw c.No("speaks-first", $"{id} is open after the quest ends");
                 var key = $"speaks-first:{id}";
                 var t = Topic(key, $"{b.Edid}_SF_{Sha(key)[..8]}", owner, t =>
@@ -1652,7 +1654,7 @@ static class QuestForm
                     return Branch(key, $"{b.Edid}_SFB_{Sha(key)[..8]}", owner, t, DialogBranch.Flag.Blocking);
                 });
                 foreach (var a in A(l, "answers"))
-                    if (!answerBranch.ContainsKey(a.GetString()!)) answerBranch[a.GetString()!] = (c.Mod.DialogBranches.First(x => x.FormKey == t.Branch.FormKey), owner);
+                    if (!answerBranch.ContainsKey(a.GetString()!)) answerBranch[a.GetString()!] = (null, owner);
             }
         }
         foreach (var l in lines)
@@ -1665,11 +1667,11 @@ static class QuestForm
                 {
                     if (!answerBranch.TryGetValue(id, out var ab)) throw c.No("answer", $"answer line {id} is no question's answer");
                     var prompt = So(l, "prompt") ?? throw c.No("schema", $"answer line {id} has no prompt");
-                    var key = $"answer:{ab.br.EditorID}:{prompt}";
+                    var key = $"answer:{ab.br?.EditorID ?? id}:{prompt}";
                     var t = Topic(key, $"{b.Edid}_A_{Sha(key)[..8]}", ab.owner, t =>
                     {
                         t.Name = prompt; t.Category = DialogTopic.CategoryEnum.Topic; t.Subtype = DialogTopic.SubtypeEnum.Custom; t.SubtypeName = new RecordType("CUST");
-                        return ab.br;
+                        return ab.br ?? Branch(key, $"{b.Edid}_AB_{Sha(key)[..8]}", ab.owner, t, DialogBranch.Flag.TopLevel);
                     });
                     t.Responses.Add(Info("info", l, ab.owner, false));
                     break;
@@ -1875,6 +1877,12 @@ static class QuestForm
         ((PackageDataLocation)p.Data[75]).Location.Radius = 300;   // he walks up to 300 from the player
         c.Mod.Packages.Add(p);
         r.A.PackageData.Add(p.ToLink());
+        // the opening holds while the force-greet is his current package (Bethesda's GetIsCurrentPackage on 0DD039, 0996DB)
+        foreach (var info in topic.Responses)
+        {
+            var cp = new GetIsCurrentPackageConditionData(); cp.Package.Link.SetTo(p.FormKey);
+            info.Conditions.Add(Cond(cp, CompareOperator.EqualTo, 1));
+        }
     }
 
     // ---- conditions

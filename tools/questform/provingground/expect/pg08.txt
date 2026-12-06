@@ -7,10 +7,10 @@ expect spell 900060:Argonia.esp known
 expect spell 900028:Argonia.esp known
 expect enabled alias:ARG_PG_PG08:person.pg08.bandit yes
 expect objective ARG_PG_PG08 10 shown
-step 2 walk out and up the path to the bandit (he speaks first)
+step 2 walk out and up the path to the bandit: he speaks first, in the dialogue menu, and Never is offered; answer Never
 when stage ARG_PG_PG08 >= 20
 expect objective ARG_PG_PG08 20 shown
-step 3 answer him Never, and kill him
+step 3 kill him
 when stage ARG_PG_PG08 >= 30
 expect objective ARG_PG_PG08 20 completed
 step 4 take his pick

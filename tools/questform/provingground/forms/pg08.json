@@ -275,12 +275,7 @@
    "text": "Station 6: I spoke first. Your purse or your life?",
    "written": true,
    "conditions": [],
-   "results": [
-    {
-     "do": "set_stage",
-     "stage": 20
-    }
-   ],
+   "results": [],
    "first_stage": 10,
    "last_stage": 10,
    "answers": [
@@ -297,11 +292,15 @@
    "conditions": [],
    "results": [
     {
+     "do": "set_stage",
+     "stage": 20
+    },
+    {
      "do": "speaker_hostile"
     }
    ],
-   "first_stage": 20,
-   "last_stage": 20,
+   "first_stage": 10,
+   "last_stage": 10,
    "answers": []
   }
  ],

@@ -27,13 +27,6 @@
    "journal": "Hall Keeper 2 sent me out to Keeper 2, who will speak to me first."
   },
   {
-   "number": 10,
-   "shown": true,
-   "ending": "none",
-   "results": [],
-   "journal": "Keeper 2 spoke to me as I came up, and asked me a question."
-  },
-  {
    "number": 20,
    "shown": true,
    "ending": "none",
@@ -51,22 +44,9 @@
  "objectives": [
   {
    "number": 5,
-   "text": "Go out to Keeper 2.",
+   "text": "Go out to Keeper 2 and answer him.",
    "shown_at": [
     5
-   ],
-   "completed_at": [
-    10
-   ],
-   "targets": [
-    "person.pg02.keeper"
-   ]
-  },
-  {
-   "number": 10,
-   "text": "Answer Keeper 2.",
-   "shown_at": [
-    10
    ],
    "completed_at": [
     20
@@ -166,12 +146,7 @@
    "text": "You. Station 2: I spoke first, and I lead. Yes or no?",
    "written": true,
    "conditions": [],
-   "results": [
-    {
-     "do": "set_stage",
-     "stage": 10
-    }
-   ],
+   "results": [],
    "first_stage": 5,
    "last_stage": 5,
    "answers": [
@@ -194,8 +169,8 @@
      "stage": 20
     }
    ],
-   "first_stage": 10,
-   "last_stage": 10,
+   "first_stage": 5,
+   "last_stage": 5,
    "answers": [],
    "core": true
   },
@@ -213,8 +188,8 @@
      "stage": 20
     }
    ],
-   "first_stage": 10,
-   "last_stage": 10,
+   "first_stage": 5,
+   "last_stage": 5,
    "answers": [],
    "core": true
   },

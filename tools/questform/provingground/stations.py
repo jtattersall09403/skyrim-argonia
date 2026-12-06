@@ -624,28 +624,29 @@ def _pg02(st):
     h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, dx=-200, name="Hall Keeper 2")
     f.stage(0, "", shown=False)
     f.stage(5, "Hall Keeper 2 sent me out to Keeper 2, who will speak to me first.")
-    f.stage(10, "Keeper 2 spoke to me as I came up, and asked me a question.")
     f.stage(20, "I answered Keeper 2's question. He wants a last word.")
     f.stage(30, "Keeper 2 had his last word.", ending="completed")
-    f.objective(5, "Go out to Keeper 2.", [5], [10], [k])
-    f.objective(10, "Answer Keeper 2.", [10], [20], [k])
+    f.objective(5, "Go out to Keeper 2 and answer him.", [5], [20], [k])
     f.objective(20, "Have a last word with Keeper 2.", [20], [30], [k])
     f.line(f"{f.sid}.send", h, "Begin station 2.", "Go out to Keeper 2. Station 2: he will speak first.", 0, 0,
            [{"do": "set_stage", "stage": 5}])
-    # he leads: his opening line is the Blocking branch's start topic, and the player's first choices answer it
+    # he leads: his opening is the Blocking branch's start topic while his force-greet is current; it moves no stage,
+    # its answers (top-level topics it links to) do, so walking away leaves it open and he opens with it again
     f.line(f"{f.sid}.first", k, None, "You. Station 2: I spoke first, and I lead. Yes or no?", 5, 5,
-           [{"do": "set_stage", "stage": 10}], kind="speaks_first", answers=[f"{f.sid}.yes", f"{f.sid}.no"], core=True)
+           kind="speaks_first", answers=[f"{f.sid}.yes", f"{f.sid}.no"], core=True)
     for a in ("yes", "no"):
         f.line(f"{f.sid}.{a}", k, a.capitalize() + ".", f"{a.capitalize()} it is. Station 2: an answer moved the stage.",
-               10, 10, [{"do": "set_stage", "stage": 20}], kind="answer", core=True)
-    # core exchange first: his general topic waits until the core exchange (stages 5 and 10) has closed
+               5, 5, [{"do": "set_stage", "stage": 20}], kind="answer", core=True)
+    # core exchange first: his general topic waits until the core exchange (stage 5) has closed
     f.line(f"{f.sid}.general", k, "Anything else?", "Station 2: my general talk opens only after my question.", 20, 20)
     f.line(f"{f.sid}.last", k, "A last word.", "That is all. Station 2 is done.", 20, 20, [{"do": "set_stage", "stage": 30}])
     f.step("ask Hall Keeper 2 in the hall to begin", [f"stage {f.edid} >= 5"], [f"objective {f.edid} 5 shown"])
-    f.step("walk out to Keeper 2: he walks up and leads with his own line (no greeting of his voice before it); "
-           "only Yes and No are offered, not Anything else", [f"stage {f.edid} >= 10"],
-           [f"objective {f.edid} 5 completed", f"objective {f.edid} 10 shown"])
-    f.step("answer him yes or no; Anything else is offered now", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 10 completed"])
+    f.step("walk out to Keeper 2: he walks up and, with no greeting of his voice before it, says his opening in the "
+           "dialogue menu; only Yes and No are offered, not Anything else; the stage stays 5", [f"stage {f.edid} >= 5"],
+           [f"objective {f.edid} 5 shown"])
+    f.step("leave the menu without answering and step away; he comes back (or press E on him) and opens with the same "
+           "line, Yes and No offered again; the stage stays 5", [f"stage {f.edid} >= 5"], [f"objective {f.edid} 5 shown"])
+    f.step("answer him yes or no; Anything else is offered now", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 5 completed"])
     f.step("have the last word", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
     return [f]
 
@@ -810,17 +811,16 @@ def _pg08(st):
     f.objective(40, "Kill the mudcrab.", [40], [50], [cr])
     f.begin(k)
     words = "Station 6: I spoke first. Your purse or your life?"
-    f.line(f"{f.sid}.first", b, None, words, 10, 10, [{"do": "set_stage", "stage": 20}], kind="speaks_first",
-           answers=[f"{f.sid}.never"])
-    f.line(f"{f.sid}.never", b, "Never.", "Then die. Station 6: the speaker turned hostile.", 20, 20,
-           [{"do": "speaker_hostile"}], kind="answer")
+    f.line(f"{f.sid}.first", b, None, words, 10, 10, kind="speaks_first", answers=[f"{f.sid}.never"])
+    f.line(f"{f.sid}.never", b, "Never.", "Then die. Station 6: the speaker turned hostile.", 10, 10,
+           [{"do": "set_stage", "stage": 20}, {"do": "speaker_hostile"}], kind="answer")
     f.trigger("death", b, 20, 30, choice=True); f.trigger("take", key, 30, 40); f.trigger("death", cr, 40, 50)
     f.step("ask Hall Keeper 6 in the hall to begin", [f"stage {f.edid} >= 10"],
            [f"spell {taught(SPELL)} known", *(f"spell {taught(sp)} known" for _, sp, _ in PICK),
             f"enabled {f.a(b)} yes", f"objective {f.edid} 10 shown"])
-    f.step("walk out and up the path to the bandit (he speaks first)", [f"stage {f.edid} >= 20"],
-           [f"objective {f.edid} 20 shown"])
-    f.step("answer him Never, and kill him", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
+    f.step("walk out and up the path to the bandit: he speaks first, in the dialogue menu, and Never is offered; "
+           "answer Never", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("kill him", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
     f.step("take his pick", [f"stage {f.edid} >= 40"], [f"items player {item} >= 1"])
     f.step("kill the mudcrab", [f"stage {f.edid} >= 50"], [f"quest {f.edid} completed"])
     return [f]

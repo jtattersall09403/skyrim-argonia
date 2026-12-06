@@ -67,3 +67,52 @@ town talk below it (Whiterun, Riften, Markarth, Windhelm town topics mostly 30 t
 Topic/Choice Lists): topic priority sorts the top-level menu only; quest priority only decides which quest's INFO wins
 and which Blocking branch wins; the wiki does not say whether higher shows first (verify in game; the 90/99 quest
 topics against 30/40 town talk suggest higher first). Recommend: our quest topics 60 to 90 (90 for the live call to action), place talk 40.
+
+## How Bethesda wires a force-greet
+
+Read from Skyrim.esm (Mutagen) and the vanilla Papyrus fragment sources. Two Riverwood/Whiterun cases and Hadvar.
+
+**The pieces, Farengar (MQ103) and Alvor (MQ102A)**
+- Package: MQ103FarengarForcegreetPlayer (0D8C5A) and MQ102AlvorForceGreet (0996DE), both from template ForceGreet (03C1C4).
+  Each has one PackageDataTopic naming the opening topic. Neither is an alias package: each is played by a scene action
+  (type Package) in MQ103IntroScene (0D50F6) and MQ102HadvarAlvorScene (02BFAC). The Farengar package carries its own
+  condition GetStageDone(MQ103,50)==0 (flag PreferredSpeed); the Alvor package has none, its scene phases carry the
+  stage conditions (start GetStageDone(MQ102A,50)==0, plus player near and friendly).
+- Opening DIAL: MQ103FarengarIntroForcegreetTopic (0DD02D) and MQ102AlvorHelpForcegreetTopic (0996DA): category Topic,
+  subtype Custom (not ForceGreet, not Hello), priority 50, in a branch of its own flagged Blocking only
+  (MQ103FarengarIntroForcegreet 0DD059, MQ102AlvorHelpForcegreet 0996DF), never Top-level, no prompt.
+- Opening INFO (one each): 0DD039 and 0996DB, flag InvisibleContinue (no player turn: the NPC speaks, then flows on).
+  Farengar: GetIsID(FarengarSecretFire) ; GetStageDone(MQ103,20)==1 ; GetStageDone(MQ103,50)==0 ;
+  GetIsCurrentPackage(MQ103FarengarForcegreetPlayer)==1. Alvor: GetIsAliasRef(alias 3) ; GetStage(MQ102A)>=47 ;
+  GetIsCurrentPackage(MQ102AlvorForceGreet)==1 ; GetStageDone(MQ102A,50)==0. Alvor's INFO has an end fragment
+  (TIF__000996DB: ShowGiftMenu); Farengar's has none. Neither sets a stage. LinkTo: MQ103FarengarIntroA0 (0DD02C) and
+  MQ102AlvorHelpD1 (0D231C).
+- The exchange continues in an ordinary branch: Farengar's MQ103FarengarIntro (0D50FB, Top-level), Alvor's
+  MQ102RiverwoodHelp (02D758, Top-level). A0 (0DD038, no conditions but GetIsID) links the three player replies A1, A2, A3
+  (all Custom, priority 50), which link to B1 (MQ103FarengarIntroB1, 0D50B2).
+- The stage that closes the window: Farengar, B1's INFO 0D50E1 (player holds the Dragonstone: begin fragment SetStage(50),
+  end fragment SetStage(180)) or INFO 0E0EBA (no stone: begin fragment SetStage(50)). So stage 50 is set the moment B1 is
+  reached, at the start of the reply, not at the end of the opening. Alvor, D1's INFO 0D2327 (GetIsID(Alvor), two
+  responses): end fragment SetStage(50) (owning quest MQ102A), set when his lines finish.
+- The scene: MQ103IntroScene's phase "Wait for player to get quest from Farengar" ends on GetStageDone(MQ103,50)==1; its
+  start phase needs 50 not done. MQ102HadvarAlvorScene's late phases start on GetStageDone(MQ102A,50)==0.
+
+**What keeps the opening valid, and walking away**
+- The opening is valid only while its stage window is open and the package is current (GetIsCurrentPackage), so it is
+  heard once per force-greet, with the NPC walking to the player. If the player walks off mid-exchange the stage is not set (50
+  comes only from B1 or D1), so the window stays open and the next conversation depends on the scene/package: while the
+  package is not current the Blocking opening is invalid and nothing blocks; the NPC's Top-level branch then serves
+  the same content on request: MQ103FarengarIntroTopic (0D50BB, priority 90): INFO 0D50E7, InvisibleContinue, GetStageDone
+  20==1 and 50==0, links to A0 (the same exchange); and for Alvor MQ102RiverwoodHelpTopic (02D74B, priority 90): INFOs on
+  GetStageDone(MQ102A,40)==1 and 50==0 (0D2325, 02C44F), links to D0/B1 variants. So a walk-away talk gives the same
+  quest talk as a normal topic, until stage 50; the general topics are never lost while the package is not current.
+
+**Hadvar (MQ101)**: package MQ101HadvarForceGreet (03DE32), template ForceGreetFromSitting (09C220), an alias package
+on MQ101 alias 1 (Ralof: MQ101RalofForceGreet 03DE36, alias 12); flags OncePerDay, PreferredSpeed, IgnoreCombat; conditions
+GetStage(MQ101)>=180 ; <200 ; GetStageDone(MQ101,190)==0; its topic is MQ101DecisionTopic (03CCE6), in branch
+MQ101Decision, flagged Blocking.
+
+**Recipe distilled**: a Blocking branch with one Custom start topic; its INFO InvisibleContinue and GetIsCurrentPackage on
+the greeting package so it is heard only when the package opens it; a scene (or alias) package from the ForceGreet
+template naming that topic; the conversation then runs in a normal branch; the stage that ends the window is set by a
+fragment on the reply INFO the player's choice reaches (begin or end), and every gate reads that one stage.

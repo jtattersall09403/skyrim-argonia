@@ -1061,6 +1061,9 @@ def _speaks_first(fm: Form):
                and ln["first_stage"] <= m["last_stage"] and m["first_stage"] <= ln["last_stage"] for m in fm.lines):
             out.append(("speaks-first-leads", f"line {ln['id']} speaks first and is copied as a line the player "
                         "starts: the person leads; drop the copy and let the player's choices answer the line"))
+        if ln["answers"] and any(r.get("do") == "set_stage" for r in ln["results"]):
+            out.append(("speaks-first-leads", f"line {ln['id']} speaks first and moves the stage itself, closing its "
+                        "own window before its answers can be picked: its answers move the stage, the opening never"))
     return out
 
 

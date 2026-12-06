@@ -639,6 +639,10 @@ static class QuestFormRead
         var helloCopies = new List<(string id, string text, string conds, string rows)>();
         var lineOfInfo = new Dictionary<FormKey, string>();
         var answersOf = new List<(JsonObject line, IDialogResponsesGetter info)>();
+        // a speaks-first line's answers are top-level topics its opening links to (Bethesda's continuation, MQ103FarengarIntroA0)
+        bool BlockingStart(IDialogTopicGetter t) => c.Mod.DialogBranches.FirstOrDefault(b => b.FormKey == t.Branch.FormKey) is { } b
+            && ((b.Flags ?? 0) & DialogBranch.Flag.Blocking) != 0 && b.StartingTopic.FormKey == t.FormKey;
+        var openingLinks = c.Mod.DialogTopics.Where(BlockingStart).SelectMany(t => t.Responses).SelectMany(i => i.LinkTo).Select(x => x.FormKey).ToHashSet();
         foreach (var t in c.Mod.DialogTopics)
         {
             var br = c.Mod.DialogBranches.FirstOrDefault(b => b.FormKey == t.Branch.FormKey);
@@ -662,6 +666,8 @@ static class QuestFormRead
                     || g1.Quest.Link.FormKey != q.FormKey || g2.Quest.Link.FormKey != q.FormKey || conds[1].CompareOperator != CompareOperator.GreaterThanOrEqualTo || conds[2].CompareOperator != CompareOperator.LessThanOrEqualTo)
                     throw No($"line {id}: its first conditions are not the speaker and the stage window");
                 var speaker = RefName(sp.Target.Link.FormKey, $"line {id}'s speaker");
+                // the opening of a speaks-first line holds while its force-greet is current: read with the package, not the form
+                if (BlockingStart(t)) conds.RemoveAll(cd => cd.Data is IGetIsCurrentPackageConditionDataGetter cp && c.Mod.Packages.Any(p => p.FormKey == cp.Package.Link.FormKey && p.OwnerQuest.FormKey == q.FormKey));
                 var cj = new JsonArray([.. conds.Skip(3).Select(cd => (JsonNode)Condition(c, cd, No, Name, QuestName, RefName, $"line {id}"))]);
                 var rj = new JsonArray();
                 for (var li = 0; li < lrows.Count; li++)
@@ -682,7 +688,7 @@ static class QuestFormRead
                 else if (t.Subtype == DialogTopic.SubtypeEnum.Hello) lkind = "greeting";
                 // a speaks-first line starts its Blocking branch; its answers are the branch's other topics
                 else if (br != null && ((br.Flags ?? 0) & DialogBranch.Flag.Blocking) != 0 && br.StartingTopic.FormKey == t.FormKey) lkind = "speaks_first";
-                else if (br != null && br.StartingTopic.FormKey == t.FormKey && ((br.Flags ?? 0) & DialogBranch.Flag.TopLevel) != 0) { lkind = "topic"; prompt = t.Name?.String; }
+                else if (br != null && br.StartingTopic.FormKey == t.FormKey && ((br.Flags ?? 0) & DialogBranch.Flag.TopLevel) != 0) { lkind = openingLinks.Contains(t.FormKey) ? "answer" : "topic"; prompt = t.Name?.String; }
                 else if (br != null && br.StartingTopic.FormKey != t.FormKey) { lkind = "answer"; prompt = t.Name?.String; }
                 else throw No($"line {id}: topic {t.EditorID} is neither a greeting, a topic, an answer nor a force-greet");
                 if (info.Prompt?.String is { } ip && ip != prompt) throw No($"line {id}: its response's own prompt '{ip}'");
