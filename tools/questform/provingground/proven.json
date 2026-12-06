@@ -195,6 +195,13 @@
    "rekeyed_from": "ArgoniaProvingGround-05e1d2588e04.esp",
    "rekeyed_fields": []
   },
+  "ref.allies": {
+   "hash": "9f39cbc9a4214c1d",
+   "station": "pg31",
+   "log": "hand: raider switched on at arrival, walked on 1e3a188dd7c2, new game: from 1100 units off the raider was disabled and the stage 0; walking up through post 34 by play, he came on and fought (combat music, my health hit, 8011), then was killed by the keepers who joined (Keeper 27 and Keeper 34), so stage 20 and the quest complete without my blow",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
+  },
   "ref.created:container": {
    "hash": "58bc3110395613c2",
    "station": "pg43",
