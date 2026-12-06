@@ -173,6 +173,26 @@ static class QuestFormTest
             if (!ok) bad++;
             Console.WriteLine($"{(ok ? "PASS" : "FAIL")} a stage's own onward move runs after its other rows: {string.Join(",", got.Select(r => $"{r.Op}:{r.Num}"))}");
         }
+        {
+            // a speaks-first person's greeting reach: a person of the place the form uses as he stands leaves his post for a
+            // player anywhere across his space, whether or not a load door leads to him; one the form places by a door
+            // greets from where the player comes out of it; any other the form places, within the usual reach
+            var cases = new (string, bool, float?, float)[] {
+                ("a person of the place, no door", true, null, QuestForm.GreetFar),
+                ("a person of the place by a near door", true, 120f, QuestForm.GreetFar),
+                ("a person of the place by a far door", true, 900f, QuestForm.GreetFar),
+                ("a placed person, no door", false, null, QuestForm.GreetReach),
+                ("a placed person by a near door", false, 120f, QuestForm.GreetReach),
+                ("a placed person by a door across a landing", false, 900f, 1200f),
+                ("a placed person by a door beyond reach", false, 5000f, QuestForm.GreetFar) };
+            foreach (var (name, existing, far, want) in cases)
+            {
+                var got = QuestForm.GreetRadius(existing, far);
+                var ok = MathF.Abs(got - want) < 0.01f;
+                if (!ok) bad++;
+                Console.WriteLine($"{(ok ? "PASS" : "FAIL")} greeting reach, {name}: {got} (want {want})");
+            }
+        }
         Console.WriteLine(bad == 0 ? "questform selftest: PASS" : $"questform selftest: FAIL ({bad} wrong)");
         // a thing settles onto the first real surface beneath it: seated by hand on a bridge's logs it stays there; in the air
         // over bare ground it drops to the land; just under the land it comes up onto it

@@ -124,7 +124,7 @@ static class QuestForm
         public string Id = "", Kind = ""; public uint Alias; public JsonElement Json;
         public FormKey Placed;              // the placed reference (null for a thing created in a container)
         public FormKey Base;                // its base (the item for a thing in a container)
-        public bool Created, Enabled, Hostile, Npc, Fresh;
+        public bool Created, Enabled, Hostile, Npc, Fresh, Existing;   // Existing: a reference another plugin stands, used as it is
         public bool Standing;               // a person at the form's exact spot where there is no navmesh (they will not walk)
         public (FormKey door, P3Float arrival)? Door;   // the load door it stands by: where the player comes out of it
         public QuestAlias A = null!;
@@ -907,7 +907,7 @@ static class QuestForm
             if (r.Kind == "door" && !c.Mods.Any(m => m.Doors.Any(d => d.FormKey == r.Base))) throw c.No("placement", $"{r.Id}: {k} is not a door");
             var parent = rec switch { IPlacedNpcGetter pn => pn.EnableParent, IPlacedObjectGetter po => po.EnableParent, _ => null };
             if (parent != null && !parent.Reference.IsNull) throw c.No("placement", $"{r.Id}: {k} hangs on an enable parent, so the form cannot say when it is on");
-            r.Placed = k;
+            r.Placed = k; r.Existing = true;
             Persist(c, k, r.Enabled, j0.TryGetProperty("lock", out _) || j0.TryGetProperty("owner", out _));
             return;
         }
@@ -1941,6 +1941,15 @@ static class QuestForm
         }
     }
 
+    /// How far from his post a speaks-first person greets the player. A person of the place the form uses as he stands
+    /// (another plugin's reference, at his own post with his day routine), by a door or not: anywhere in sight across his
+    /// space, since the quest window keeps it to the moment the story sends the player to him. A person the form places by
+    /// a load door: from where the player comes out of it when that is farther than the usual reach (a gang-master at his
+    /// post across a landing), so he leaves his post as the player comes out. Any other the form places: the usual reach.
+    internal static float GreetRadius(bool existing, float? doorFar) =>
+        existing ? GreetFar
+        : doorFar is { } far && far + 300 > GreetReach ? MathF.Min(far + 300, GreetFar) : GreetReach;
+
     /// The one package a quest has: its speaks-first person walks up and opens the line (a copy of vanilla's
     /// MS05InductionForcegreet, template ForceGreet), while the line is open, never in combat or through a load door.
     static void ForceGreet(Ctx c, Built b, JsonElement l, DialogTopic topic)
@@ -1970,19 +1979,14 @@ static class QuestForm
                     + (arrivalOn ? "a walk over navmesh joins them" : $"no navmesh where the player comes out, so he greets once the player is within {GreetReach} of him"));
             }
         }
-        // he greets once the player is within reach of his post: from where the player comes out of the door that leads
-        // to him, when that is farther than the usual reach (a gang-master at his post across a landing), so he leaves
-        // his post and walks up as the player comes out
-        var reach = (float)GreetReach;
+        // he greets once the player is within reach of his post (GreetRadius)
+        float? doorFar = null;
         if (r.Door is { } d2 && c.Wheres.TryGetValue(r.Placed, out var w2))
         {
-            var far = MathF.Sqrt((w2.Pos.X - d2.arrival.X) * (w2.Pos.X - d2.arrival.X) + (w2.Pos.Y - d2.arrival.Y) * (w2.Pos.Y - d2.arrival.Y));
-            if (far + 300 > reach) reach = MathF.Min(far + 300, GreetFar);
-            Console.WriteLine($"questform {c.Q}: {r.Id} greets a player within {reach:F0} of his post ({far:F0} from where the player comes out of {d2.door})");
+            doorFar = MathF.Sqrt((w2.Pos.X - d2.arrival.X) * (w2.Pos.X - d2.arrival.X) + (w2.Pos.Y - d2.arrival.Y) * (w2.Pos.Y - d2.arrival.Y));
+            Console.WriteLine($"questform {c.Q}: {r.Id} greets a player within {GreetRadius(r.Existing, doorFar):F0} of his post ({doorFar:F0} from where the player comes out of {d2.door})");
         }
-        // a person of the place, at his own post with his day routine: he leaves it for a player anywhere in sight across
-        // his space (the quest window keeps it to the moment the story sends the player to him)
-        else if (!r.Fresh) reach = GreetFar;
+        var reach = GreetRadius(r.Existing, doorFar);
         var src = c.Mods[0].Packages.FirstOrDefault(p => p.FormKey == ForceGreetCopy) ?? throw c.No("speaks-first", "vanilla MS05InductionForcegreet is not in the load order");
         var p = src.Duplicate(c.Key($"pack:{b.Qid}:{S(l, "id")}"));
         p.EditorID = $"{b.Edid}_ForceGreet";
