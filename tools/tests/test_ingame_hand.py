@@ -101,7 +101,7 @@ def test_every_still_is_stamped_with_the_hashes_the_game_holds(tmp_path):
     run, log = fake_run(tmp_path)
     still = Path(call(tmp_path, run, "gate", "-Keys", "W").stdout.strip())
     side = json.loads(still.with_suffix(".json").read_text())
-    assert side["stamp"] == {"plugin": PLUGIN_SHA, "world": WORLD_SHA}
+    assert side["stamp"] == {"plugin": PLUGIN_SHA, "world": WORLD_SHA, "proof": None}
     assert log.read_text().count("desktop") == 1   # one remote call for the move, its stamp and its still
 
 
@@ -109,7 +109,7 @@ def test_a_game_that_cannot_be_hashed_leaves_the_stamp_empty(tmp_path):
     run, _ = fake_run(tmp_path)
     run.write_text(run.read_text().replace("STAMP Argonia", "NOSTAMP Argonia"))
     still = Path(call(tmp_path, run, "gate", "-Keys", "W").stdout.strip())
-    assert json.loads(still.with_suffix(".json").read_text())["stamp"] == {"plugin": None, "world": None}
+    assert json.loads(still.with_suffix(".json").read_text())["stamp"] == {"plugin": None, "world": None, "proof": None}
 
 
 def test_caption_and_refusal_read_the_games_answer():
