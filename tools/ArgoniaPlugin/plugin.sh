@@ -37,7 +37,7 @@ repo=$(cd "$(dirname "$0")/../.." && pwd); cd "$repo"
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 spriggit=("$HOME/.argonia/spriggit/0.41.0/Spriggit.CLI")  # pinned in infra/build-vm/toolchain.lock
 spr=(-p Spriggit.Yaml -v 0.41.0)
-yaml=plugin/Argonia; esp=${ARGONIA_ESP:-out/Argonia.esp}; bin=out/tools/ArgoniaPlugin
+yaml=plugin/Argonia; esp=${ARGONIA_ESP:-out/Argonia.esp}; bin=${ARGONIA_PLUGIN_BIN:-out/tools/ArgoniaPlugin}
 py=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || echo python3)
 rewriting=  # quests being rewritten whole (comma-separated ids): the seed may leave these out
 forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out/questform --owed-ok >/dev/null; }  # every record that fits
@@ -207,7 +207,7 @@ case "${1:-}" in
     o=$ok; tool queststarts out/ArgoniaQuests.esp "${lo[@]}" || ok=1
     [ "$ok" = "$o" ] && mark "" "every quest starts" true || mark "" "every quest starts" false
     "$py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)"
-    tool coreholds --check out/ArgoniaQuests.esp "${lo[-3]}" out/questform-nw "$scenes" out/ArgoniaQuests.esp | grep -E "^core holds check"
+    tool coreholds --check out/ArgoniaQuests.esp "${lo[-3]}" out/questform-nw "${lo[@]}" out/ArgoniaQuests.esp | grep -E "^core holds check"
     [ "${PIPESTATUS[0]}" = 0 ] && mark "" "core holds" true || { mark "" "core holds" false; ok=1; }
     tool speaksfirst out/ArgoniaQuests.esp | grep -E "^(FAIL|speaks-first)"
     [ "${PIPESTATUS[0]}" = 0 ] && mark "" "speaks first" true || { mark "" "speaks first" false; ok=1; }

@@ -20,15 +20,18 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Vosh-Leera of Jal-Veesa sent me. What is wrong with your tree?",
+    "prompt": null,
     "lines": [
-     "Vosh-Leera, the root-herald of Jal-Veesa? I trust that name. Look at the trunk, low on its east side, above the sap pool.",
+     "I do not know your face. Did Vosh-Leera, the root-herald of Jal-Veesa, send you to my tree? If she did, look at the trunk, low on its east side, above the sap pool.",
      "A few nights ago the scar there closed over a grey paste. None of my people put it there. Someone cut the tree, drained it and sealed it.",
      "Three strangers keep jars of sap at a reed hide, and they watch over it closely. The wardens stay away from them.",
      "A warden heard a stranger call the others 'Unbound'. I take it to mean that they have no tree and answer to no kin."
     ],
     "facts": [
      "fact.mn03.paste"
+    ],
+    "replies": [
+     "topic.mn03-heem-where"
     ]
    }
   ]

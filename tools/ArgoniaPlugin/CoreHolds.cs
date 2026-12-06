@@ -12,6 +12,8 @@ using Mutagen.Bethesda.Skyrim;
 // general topics come back the moment the stage moves on.
 public static class CoreHolds
 {
+    const string GreetTag = "#greetings";   // a window that holds greetings (Hello) only
+    static bool Hello(IDialogTopicGetter t) => t.Subtype == DialogTopic.SubtypeEnum.Hello;
     /// Each form's core windows: (the person's placed actor, the quest's editor id, the core stages: those of the
     /// person's core lines, less any stage a line skips by its own GetStage != n).
     public static List<(FormKey who, string quest, SortedSet<int> stages)> Windows(IEnumerable<(string path, JsonElement form)> forms)
@@ -43,6 +45,12 @@ public static class CoreHolds
                 { Console.WriteLine($"core holds: {edid} {sp} is placed by the quest itself, so no other talk of theirs is held"); continue; }
                 o.Add((FormKey.Factory(ex.GetString()!), edid, set));
             }
+            // greetings: every person of the place the quest casts says no place greeting while any of its core
+            // exchanges is open (a captive in the hold is not welcomed to the town)
+            var all = new SortedSet<int>(by.Values.SelectMany(x => x));
+            if (all.Count > 0)
+                foreach (var r in refs.Values.Where(r => r.TryGetProperty("kind", out var rk) && rk.GetString() == "person" && r.GetProperty("placement").TryGetProperty("existing", out _)))
+                    o.Add((FormKey.Factory(r.GetProperty("placement").GetProperty("existing").GetString()!), edid + GreetTag, all));
         }
         return o;
     }
@@ -60,8 +68,10 @@ public static class CoreHolds
     /// the speaker), 0 not theirs.
     static int Says(IReadOnlyList<IConditionGetter> conds, FormKey who, HashSet<FormKey> factions)
     {
-        if (conds.Any(c => c.CompareOperator == CompareOperator.EqualTo && c.Data is IGetIsReferenceConditionDataGetter g && g.Target.Link.FormKey == who)) return 1;
-        if (conds.Any(c => c.Data is IGetIsReferenceConditionDataGetter && c.CompareOperator == CompareOperator.EqualTo)) return 0;
+        // GetIsReference(x) == 1 says whose a response is; == 0 is a hold pair's (another person's hold), never an owner
+        static bool Is1(IConditionGetter c) => c.CompareOperator == CompareOperator.EqualTo && c is IConditionFloatGetter f && f.ComparisonValue == 1;
+        if (conds.Any(c => Is1(c) && c.Data is IGetIsReferenceConditionDataGetter g && g.Target.Link.FormKey == who)) return 1;
+        if (conds.Any(c => c.Data is IGetIsReferenceConditionDataGetter && Is1(c))) return 0;
         return conds.Any(c => c.CompareOperator == CompareOperator.EqualTo && c.Data is IGetInFactionConditionDataGetter f
             && f.RunOnType == Mutagen.Bethesda.Skyrim.Condition.RunOnType.Subject && factions.Contains(f.Faction.Link.FormKey)) ? 2 : 0;
     }
@@ -77,13 +87,13 @@ public static class CoreHolds
             if ((c.Flags & Condition.Flag.OR) != 0)
             {
                 if (c.Data is IGetIsReferenceConditionDataGetter g && g.Target.Link.FormKey == who && c.CompareOperator == CompareOperator.EqualTo
-                    && ((IConditionFloatGetter)c).ComparisonValue == 0 && i + 1 < conds.Count && conds[i + 1].Data is IGetStageConditionDataGetter s2
-                    && s2.Quest.Link.FormKey == q && conds[i + 1].CompareOperator == CompareOperator.NotEqualTo && (int)((IConditionFloatGetter)conds[i + 1]).ComparisonValue == n)
+                    && c is IConditionFloatGetter c0 && c0.ComparisonValue == 0 && i + 1 < conds.Count && conds[i + 1].Data is IGetStageConditionDataGetter s2
+                    && s2.Quest.Link.FormKey == q && conds[i + 1].CompareOperator == CompareOperator.NotEqualTo && conds[i + 1] is IConditionFloatGetter c1 && (int)c1.ComparisonValue == n)
                     return false;
                 i++; continue;
             }
             if (c.Data is not IGetStageConditionDataGetter s || s.Quest.Link.FormKey != q) continue;
-            var v = ((IConditionFloatGetter)c).ComparisonValue;
+            if (c is not IConditionFloatGetter cf) continue; var v = cf.ComparisonValue;
             var ok = c.CompareOperator switch
             {
                 CompareOperator.EqualTo => n == v, CompareOperator.NotEqualTo => n != v, CompareOperator.LessThan => n < v,
@@ -117,12 +127,30 @@ public static class CoreHolds
         FormKey? QuestKey(string edid) => mod.Quests.FirstOrDefault(q => q.EditorID == edid)?.FormKey
             ?? mods.SelectMany(m => m.Quests).LastOrDefault(q => q.EditorID == edid)?.FormKey;
         var top = mods.Append(mod).SelectMany(m => m.DialogBranches).Where(b => (b.Flags & DialogBranch.Flag.TopLevel) != 0).Select(b => b.FormKey).ToHashSet();
-        var foreign = over == null ? [] : mods.Where(m => over.Contains(m.ModKey.FileName.String)).SelectMany(m => m.DialogTopics).Where(t => top.Contains(t.Branch.FormKey)).ToList();
+        // every earlier plugin's player-chosen topics (the places' talk, travel, the game's services and training, as
+        // Bethesda's DA06 gates a trainer's training on its stage) and our own plugins' greetings, at their winning copies
+        var winT = new Dictionary<FormKey, IDialogTopicGetter>(); var winI = new Dictionary<FormKey, IDialogResponsesGetter>();
+        if (over != null)
+            foreach (var m in mods)
+                foreach (var t in m.DialogTopics)
+                {
+                    if (!(top.Contains(t.Branch.FormKey) || Hello(t) && m.ModKey.FileName.String.StartsWith("Argonia"))) continue;
+                    winT[t.FormKey] = t;
+                    foreach (var i in t.Responses) winI[i.FormKey] = i;
+                }
+        var infosOf = new Dictionary<FormKey, List<IDialogResponsesGetter>>();
+        foreach (var m in mods) foreach (var t in m.DialogTopics.Where(t => winT.ContainsKey(t.FormKey)))
+            foreach (var i in t.Responses) { winI[i.FormKey] = i; if (!infosOf.TryGetValue(t.FormKey, out var l)) infosOf[t.FormKey] = l = []; if (l.All(x => x.FormKey != i.FormKey)) l.Add(i); }
+        var foreign = winT.Values.Where(t => !Hello(t)).ToList();
+        var foreignHello = winT.Values.Where(Hello).ToList();
         var held = 0;
-        foreach (var (who, edid, stages) in w)
+        var hellos = mods.Append(mod).SelectMany(m => m.DialogTopics).Where(Hello).Select(t => t.FormKey).ToHashSet();
+        foreach (var (who, tagged, stages) in w)
         {
+            var greet = tagged.EndsWith(GreetTag); var edid = greet ? tagged[..^GreetTag.Length] : tagged;
             if (QuestKey(edid) is not { } qk) { Console.WriteLine($"core holds: {edid} is not built, so it holds nothing"); continue; }
             var factions = FactionsOf(who, mods);
+            if (Environment.GetEnvironmentVariable("CORE_TRACE") == "1") Console.WriteLine($"core holds: {tagged} {who} factions {string.Join(" ", factions)}");
             void Each(DialogTopic t)
             {
                 foreach (var info in t.Responses)
@@ -135,14 +163,15 @@ public static class CoreHolds
                     if (open.Count > 0) held++;
                 }
             }
-            foreach (var t in mod.DialogTopics.Where(t => top.Contains(t.Branch.FormKey) && t.Quest.FormKey != qk)) Each(t);
-            foreach (var g in foreign.Where(t => t.Quest.FormKey != qk))
+            bool Mine(IDialogTopicGetter t) => greet ? hellos.Contains(t.FormKey) : top.Contains(t.Branch.FormKey);
+            foreach (var t in mod.DialogTopics.Where(t => Mine(t) && t.Quest.FormKey != qk)) Each(t);
+            foreach (var g in (greet ? foreignHello : foreign).Where(t => t.Quest.FormKey != qk))
             {
-                var conds = g.Responses.Select(i => i.Conditions.Cast<IConditionGetter>().ToList());
-                if (!conds.Any(cs => Says(cs, who, factions) > 0 && stages.Any(n => OpenAt(cs, qk, n, who)))) continue;
-                // the override carries the earlier plugin's responses (an override's INFOs are its own copies)
-                var o = mod.DialogTopics.GetOrAddAsOverride(g);
-                foreach (var i in g.Responses.Where(i => o.Responses.All(x => x.FormKey != i.FormKey)))
+                var gi = infosOf.GetValueOrDefault(g.FormKey, []).Select(i => winI.TryGetValue(i.FormKey, out var w2) ? w2 : i).ToList();
+                if (!gi.Any(i => { var cs = i.Conditions.Cast<IConditionGetter>().ToList(); return Says(cs, who, factions) > 0 && stages.Any(n => OpenAt(cs, qk, n, who)); })) continue;
+                // the override carries the winning copies of the responses it holds (an override's INFOs are its own)
+                var o = mod.DialogTopics.FirstOrDefault(x => x.FormKey == g.FormKey) ?? AddTopic(mod, g);
+                foreach (var i in gi.Where(i => o.Responses.All(x => x.FormKey != i.FormKey)))
                 {
                     var cs = i.Conditions.Cast<IConditionGetter>().ToList();
                     if (Says(cs, who, factions) > 0 && stages.Any(n => OpenAt(cs, qk, n, who))) o.Responses.Add(i.DeepCopy());
@@ -169,28 +198,36 @@ public static class CoreHolds
         // the winning copy of each response: the last plugin's, as the game reads it
         var win = new Dictionary<FormKey, (IDialogTopicGetter t, IDialogResponsesGetter i, string esp)>();
         foreach (var m in talks)
-            foreach (var t in m.DialogTopics.Where(t => top.Contains(t.Branch.FormKey)))
+            foreach (var t in m.DialogTopics.Where(t => top.Contains(t.Branch.FormKey) || Hello(t) && m.ModKey.FileName.String.StartsWith("Argonia")))
                 foreach (var i in t.Responses) win[i.FormKey] = (t, i, Path.GetFileName(m.ModKey.FileName));
         var misses = 0;
-        foreach (var (who, edid, stages) in Windows(forms))
+        foreach (var (who, tagged, stages) in Windows(forms))
         {
+            var greet = tagged.EndsWith(GreetTag); var edid = greet ? tagged[..^GreetTag.Length] : tagged;
             var q = quests.Quests.FirstOrDefault(x => x.EditorID == edid);
             if (q == null) { Console.WriteLine($"core holds check: {edid} is not in {questsEsp}"); misses++; continue; }
             var factions = FactionsOf(who, all);
-            foreach (var (t, info, esp) in win.Values.Where(x => x.t.Quest.FormKey != q.FormKey))
+            foreach (var (t, info, esp) in win.Values.Where(x => x.t.Quest.FormKey != q.FormKey && Hello(x.t) == greet))
             {
                 var conds = info.Conditions.ToList();
                 if (Says(conds, who, factions) == 0) continue;
                 var open = stages.Where(n => OpenAt(conds, q.FormKey, n, who)).ToList();
                 if (open.Count == 0) { if (verbose) Console.WriteLine($"core holds check: ok {t.EditorID} {info.FormKey}"); continue; }
                 misses++;
-                Console.WriteLine($"core holds check: FAIL {esp} {t.EditorID} ({t.Name?.String}) {info.FormKey}: said by {who} at {edid} stage(s) {string.Join(",", open)}, its core exchange");
+                Console.WriteLine($"core holds check: FAIL {esp} {t.EditorID} ({NameOf(t)}) {info.FormKey}: said by {who} at {edid} stage(s) {string.Join(",", open)}, its core exchange");
             }
         }
         if (verbose) foreach (var m in talks) foreach (var t in m.DialogTopics.Where(t => t.FormKey.ModKey != m.ModKey)) Console.WriteLine($"core holds check: {m.ModKey} overrides {t.EditorID} with {t.Responses.Count} response(s): {string.Join(" ", t.Responses.Select(i => i.FormKey.ID.ToString("X6") + "/" + i.Conditions.Count))}");
         Console.WriteLine($"core holds check: {misses} response(s) not held");
         return misses;
     }
+
+    static DialogTopic AddTopic(SkyrimMod mod, IDialogTopicGetter g)
+    {
+        var o = g.DeepCopy(); o.Responses.Clear(); mod.DialogTopics.Add(o); return o;
+    }
+
+    static string NameOf(IDialogTopicGetter t) { try { return t.Name?.String ?? ""; } catch (Exception) { return "?"; } }
 
     public static int SelfTest()
     {

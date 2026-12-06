@@ -13,6 +13,9 @@ case "${1:-}" in -h|--help) sed -n 2,10p "$0"; exit 0 ;; esac
 main=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}
 places=out/places/plugin; [ -f "$places/ArgoniaNWPlaces.esp" ] || places=$main/out/places/plugin
 scenes=out/ArgoniaScenes.esp; [ -f "$scenes" ] || scenes=$main/out/ArgoniaScenes.esp
+# the builder this tree builds, in a folder of its own: out/tools is shared by every worktree, and another lane's
+# build there between this build and its run would check this change with that lane's builder
+export ARGONIA_PLUGIN_BIN="${ARGONIA_PLUGIN_BIN:-$HOME/.argonia/plugin-bin/$(basename "$(git rev-parse --show-toplevel)")}"
 ARGONIA_PLACES_DIR="$places" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests "$@"
 py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 echo "What your change was checked on:"

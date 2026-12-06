@@ -955,9 +955,10 @@ topics:
     its troubles to strangers. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn03-heem-scar
-  label: Vosh-Leera of Jal-Veesa sent me. What is wrong with your tree?
+  label: (speaks first) The scar on the young tree.
   person: npc.mn.heem-jasa
   core: true
+  kind: speaks-first
   stages:
   - 40
   essential: true

@@ -41,7 +41,7 @@ public static class SpeaksFirstCheck
         // topic, so it comes only after the line before it; a force-greet's continuation is the one exception
         var starts = m.DialogBranches.Where(b => (b.Flags & DialogBranch.Flag.TopLevel) != 0).Select(b => b.StartingTopic.FormKey).ToHashSet();
         var openings = blocking.Select(b => b.StartingTopic.FormKey).ToHashSet();
-        foreach (var t in m.DialogTopics.Where(t => !openings.Contains(t.FormKey)))
+        foreach (var t in m.DialogTopics.Where(t => t.FormKey.ModKey == m.ModKey && !openings.Contains(t.FormKey)))
             foreach (var l in t.Responses.SelectMany(i => i.LinkTo).Select(l => l.FormKey).Distinct().Where(starts.Contains))
                 fails.Add($"{t.EditorID}: its reply {(topics.TryGetValue(l, out var lt) ? lt.EditorID : l.ToString())} is also a top-level topic, offered before the line it follows");
         // an optional step: a reply linked from a line that also links to the reply's own replies is offered alone; each
@@ -50,7 +50,7 @@ public static class SpeaksFirstCheck
         static string Sig(IConditionGetter c) => c.Data.GetType().Name + c.Data.RunOnType + c.Data.Reference.FormKey + string.Join(",", c.Data.GetType().GetProperties()
             .Where(p => p.Name is "Item" or "Reference" or "Global" or "Faction" or "Quest" or "Target" or "ActorValue")
             .Select(p => p.GetValue(c.Data)?.ToString()));
-        foreach (var t in m.DialogTopics)
+        foreach (var t in m.DialogTopics.Where(t => t.FormKey.ModKey == m.ModKey))
             foreach (var i in t.Responses)
             {
                 var links = i.LinkTo.Select(l => l.FormKey).ToHashSet();
@@ -86,8 +86,35 @@ public static class InfoDump
             {
                 Console.WriteLine($"{t.EditorID} \"{t.Name?.String}\" {i.FormKey} links [{string.Join(" ", i.LinkTo.Select(l => l.FormKey.ID.ToString("X6")))}] frag {(i.VirtualMachineAdapter?.ScriptFragments is { } f ? (f.OnBegin != null ? "begin" : "") + (f.OnEnd != null ? "end" : "") : "-")}");
                 foreach (var c in i.Conditions)
-                    Console.WriteLine($"    {c.Data.GetType().Name} on {c.Data.RunOnType} {c.CompareOperator} {((IConditionFloatGetter)c).ComparisonValue} {(c.Flags.HasFlag(Condition.Flag.OR) ? "OR" : "")} {string.Join(",", c.Data.GetType().GetProperties().Where(p => p.Name is "Item" or "Global" or "Quest" or "Reference").Select(p => p.GetValue(c.Data)))}");
+                    Console.WriteLine($"    {c.Data.GetType().Name} on {c.Data.RunOnType} {c.CompareOperator} {((IConditionFloatGetter)c).ComparisonValue} {(c.Flags.HasFlag(Condition.Flag.OR) ? "OR" : "")} {string.Join(",", c.Data.GetType().GetProperties().Where(p => p.Name is "Item" or "Global" or "Quest" or "Target" or "Faction").Select(p => p.GetValue(c.Data) is IFormLinkGetter fl ? fl.FormKey.ToString() : p.GetValue(c.Data) is { } v && v.GetType().GetProperty("Link")?.GetValue(v) is IFormLinkGetter l2 ? l2.FormKey.ToString() : "?"))} {(c.Data.RunOnType == Mutagen.Bethesda.Skyrim.Condition.RunOnType.Reference ? "ref " + c.Data.Reference.FormKey : "")}");
             }
+        return 0;
+    }
+}
+
+// npcfac <plugin...> <placed ref>: the factions of a placed person's base, as the last plugin gives them
+public static class NpcFactions
+{
+    public static int Run(string[] a)
+    {
+        var who = FormKey.Factory(a[^1]);
+        var mods = a[..^1].Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
+        var refr = mods.SelectMany(m => m.EnumerateMajorRecords<IPlacedNpcGetter>()).LastOrDefault(r => r.FormKey == who);
+        Console.WriteLine($"ref {who}: {(refr == null ? "not found" : "base " + refr.Base.FormKey)}");
+        if (refr == null) return 1;
+        foreach (var m in mods) foreach (var n in m.Npcs.Where(n => n.FormKey == refr.Base.FormKey))
+            Console.WriteLine($"  {m.ModKey}: {n.EditorID} factions {string.Join(" ", n.Factions.Select(f => f.Faction.FormKey.ToString()))} template {n.Template.FormKey}");
+        return 0;
+    }
+}
+
+// refsof <plugin> <base>: placed references of a base
+public static class RefsOf
+{
+    public static int Run(string esp, string b)
+    {
+        var m = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE); var k = FormKey.Factory(b);
+        foreach (var r in m.EnumerateMajorRecords<IPlacedNpcGetter>().Where(r => r.Base.FormKey == k)) Console.WriteLine(r.FormKey);
         return 0;
     }
 }

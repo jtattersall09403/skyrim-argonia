@@ -287,3 +287,6 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - Proving a rule about what the game does with unit tests on our source alone.
 - Keying a build on what only its checks read.
 - A game files check that goes on past a failed place plan with the previous plugin.
+- Building a lane's quest builder into the shared out/tools folder for its own checks (another lane's build there
+  between a build and its run checked a change with the other lane's builder; check_my_quests builds into a folder of
+  the tree's own, ARGONIA_PLUGIN_BIN).

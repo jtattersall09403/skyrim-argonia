@@ -65,8 +65,9 @@ static class SeedForms
         }
         // a person in a core exchange offers no other player-chosen topic while it is open (blocks.md: core exchange
         // first). The holding quests are built here, so the holds are made here: on this plugin's own topics, and on
-        // the places' talk and rumours (ArgoniaScenes.esp, in the load order before this plugin), overridden into it
-        if (talkDir == null) CoreHolds.Apply(mod, mods, forms, ["ArgoniaScenes.esp"]);
+        // every earlier plugin's player-chosen topics (place talk, rumours, travel, the game's services and training)
+        // and our plugins' greetings, overridden into it
+        if (talkDir == null) CoreHolds.Apply(mod, mods, forms, ["*"]);
         Survey.Lap("build");
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
         ids.Save();
