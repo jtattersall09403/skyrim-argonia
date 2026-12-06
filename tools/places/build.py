@@ -1051,8 +1051,9 @@ def plan_clear(rows: list[dict], facts: dict) -> list[dict]:
                     f"({twice.get('ref') or twice.get('id')} and {r.get('ref') or r.get('id')}, by {twice.get('by')} and {r.get('by')}): "
                     f"one of them goes")
             continue
-        if best is None:
-            problem(f"clear.jsonl: {r.get('id')}: no world ref of {r['base']} within {CLEAR_TOL:.0f} units of {x:.0f},{y:.0f}")
+        if best is None:     # the world no longer lays it: the clearing is satisfied, and the row stays as its record
+            log(f"note clear.jsonl: {r.get('id') or r.get('by')}: no world ref of {r['base']} within {CLEAR_TOL:.0f} "
+                f"units of {x:.0f},{y:.0f}: nothing to clear there now")
             continue
         taken[best["fk"]] = r
         out.append({"fk": best["fk"], "base": best["base"], "pos": best["pos"], "cell": list(cell_of(*best["pos"][:2])),
