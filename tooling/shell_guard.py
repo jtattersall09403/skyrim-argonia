@@ -20,7 +20,8 @@ RULES = [
     (START + r"git\s+restore\b", "git restore discards work: use the Edit tool (to bring the main tree level with origin/main: tooling/level_main.sh, which clears only stale copies)"),
     (START + r"git\s+stash\b", "git stash hides work from other lanes: commit or leave it (to bring the main tree level with origin/main: tooling/level_main.sh, which clears only stale copies)"),
     (r"--autostash\b|rebase\.autoStash|merge\.autoStash", "autostash is a git stash of other lanes' work (2026-10-30): pull only on a clean tree, or commit by pathspec without pulling"),
-    (START + r"git\s+reset\s+--hard\b", "git reset --hard discards work (to bring the main tree level with origin/main: tooling/level_main.sh, which clears only stale copies)"),
+    (START + r"git\s+(?:-C\s+\S+\s+)?reset\s+--hard\b", "git reset --hard discards work in the main tree (2026-12-06: a chained `cd <removed worktree> && ...; git reset --hard` ran in the main tree and discarded two uncommitted work-status lines). Safe form in a worktree: `git -C ~/.argonia/wt/<lane> reset --hard ...`; to level the main tree with origin/main: tooling/level_main.sh; a deliberate revert: LANE_ALLOW_REVERT=1"),
+    (START + r"git\s+(?:-C\s+\S+\s+)?clean\s+-[a-zA-Z]*f", "git clean -f deletes other lanes' untracked files in the main tree: in a worktree use `git -C ~/.argonia/wt/<lane> clean ...`; a deliberate one: LANE_ALLOW_REVERT=1"),
     (START + r"git\s+update-ref\b", "git update-ref can drop other lanes' commits (2026-10-30): commit by pathspec"),
     (r"\bGIT_INDEX_FILE=", "a temporary git index commits a stale view of shared files (2026-10-30, twice): git add + git commit -- <paths>"),
     (START + r"(pkill|killall)\b", "pkill/killall can hit other lanes: kill one pid you started"),
@@ -30,10 +31,32 @@ RULES = [
 ]
 
 
+# Work-discarding commands that stay allowed inside a lane's worktree, or with LANE_ALLOW_REVERT=1.
+WT = r"(?:~|\$HOME|\$\{HOME\}|/home/ubuntu)/\.argonia/wt/[\w.-]+|(?:\S*/)?\.claude/worktrees/[\w.-]+"
+EXEMPT = (r"git\s+(?:-C\s+\S+\s+)?reset\s+--hard", r"git\s+(?:-C\s+\S+\s+)?clean\s+-[a-zA-Z]*f",
+          r"git\s+checkout\s+--(\s|$)", r"git\s+checkout\s+[^-\s;&|][^\s;&|]*[./]|git\s+checkout\s+\.")
+
+
+def in_worktree(cmd, start):
+    """True when the command at `start` surely runs in a worktree: `git -C <worktree>`, or a `cd <worktree> &&`
+    earlier in the same && chain (after a `;`, `||`, `|` or newline a failed cd would leave the main tree)."""
+    if re.match(r"git\s+-C\s+[\"']?(?:" + WT + r")(?=[\s/\"']|$)", cmd[start:]):
+        return True
+    chain = re.split(r";|\|\||\||\n", cmd[:start])[-1]
+    return any(re.match(r"\s*\(?\s*cd\s+[\"']?(?:" + WT + r")(?=[\s/\"']|$)[^;&|]*$", seg)
+               for seg in chain.split("&&")[:-1])
+
+
 def reason(cmd):
     """Why a command is refused, or ''."""
     for pat, why in RULES:
-        if re.search(pat, cmd, re.M):
+        for m in re.finditer(pat, cmd, re.M):
+            if any(re.search(e, m.group(0)) for e in EXEMPT):
+                if re.search(r"\bLANE_ALLOW_REVERT=1\b", cmd[:m.end()]):
+                    continue
+                g = re.search(r"git\s", cmd[m.start():])
+                if g and in_worktree(cmd, m.start() + g.start()):
+                    continue
             return why
     return ""
 

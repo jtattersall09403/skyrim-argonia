@@ -81,6 +81,21 @@ def mark_quests(step: str, quests: list[str], evidence: str, repo: Path = P.ROOT
     return items
 
 
+def commit_mark(label: str, paths: list[str], repo: Path = P.ROOT) -> bool:
+    """A mark made in the main tree is committed by path at once (lane_commit.sh); in a worktree the lane commits it.
+    The mark is already written: a failed commit prints its cure and never fails the mark."""
+    if not (repo / ".git").is_dir():
+        print(f"work_status: {', '.join(paths)} changed in a worktree: commit it with the lane's other paths")
+        return False
+    import subprocess
+    r = subprocess.run([str(repo / "tooling/lane_commit.sh"), "-m", f"work status: {label}", "--", *paths],
+                       cwd=repo, capture_output=True, text=True)
+    if r.returncode:
+        print(f"work_status: the mark is written but not committed ({(r.stderr or r.stdout).strip()[:200]}); "
+              f"commit it: tooling/lane_commit.sh -m 'work status: {label}' -- {' '.join(paths)}")
+    return r.returncode == 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("verb", choices=("start", "done", "open", "list", "quests", "add"))
@@ -107,8 +122,10 @@ def main(argv=None) -> int:
         ap.error("name the item")
     if a.verb == "add":
         print(json.dumps(add_ask(a.item, a.title, [x for x in a.steps.split(",") if x], a.evidence, at=a.at)))
+        commit_mark(f"{a.item} add", ["docs/work-status.jsonl", "docs/asks.jsonl"])
         return 0
     print(json.dumps(mark(a.item, a.verb, a.evidence, at=a.at)))
+    commit_mark(f"{a.item} {a.verb}", ["docs/work-status.jsonl"])
     return 0
 
 

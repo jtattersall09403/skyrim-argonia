@@ -31,3 +31,27 @@ def test_refused(cmd):
     "kill 123", "echo sleeping", "head -c 10 /dev/zero > f", "read -r -t 5 <> fifo", "grep secrets docs/x.md", "make check"])
 def test_allowed(cmd):
     assert run(cmd)[0] == 0
+
+
+@pytest.mark.parametrize("cmd", [
+    "git reset --hard origin/main", "cd /removed/wt && ls; git reset --hard origin/main",
+    "cd ~/.argonia/wt/a || true; git reset --hard", "cd ~/.argonia/wt/a && ls; git reset --hard",
+    "git -C /home/ubuntu/skyrim-argonia reset --hard", "git checkout .", "git checkout -- .", "git clean -fd",
+    "git clean -f", "cd /home/ubuntu/skyrim-argonia && git reset --hard"])
+def test_main_tree_discards_refused(cmd):
+    code, err = run(cmd)
+    assert code == 2 and err.startswith("shell_guard:")
+
+
+def test_the_reset_refusal_names_why_and_the_safe_form():
+    err = run("cd /gone && x; git reset --hard origin/main")[1]
+    assert "2026-12-06" in err and "git -C ~/.argonia/wt/<lane> reset --hard" in err
+
+
+@pytest.mark.parametrize("cmd", [
+    "git -C ~/.argonia/wt/a reset --hard origin/main", "git -C /home/ubuntu/.argonia/wt/a clean -fd",
+    "cd ~/.argonia/wt/a && git reset --hard origin/main", "cd ~/.argonia/wt/a && git status && git checkout -- .",
+    "(cd /home/ubuntu/.argonia/wt/a && git reset --hard)", "cd .claude/worktrees/x && git clean -fdx",
+    "LANE_ALLOW_REVERT=1 git reset --hard HEAD", "git clean -n"])
+def test_worktree_or_override_allowed(cmd):
+    assert run(cmd)[0] == 0

@@ -21,6 +21,28 @@ def test_tools_mark_each_quest_once_and_pass_unknown_ones(tmp_path, monkeypatch)
     assert len(runs) == 1 and runs[0][-1] == "docs/work-status.jsonl"
 
 
+def test_a_mark_commits_in_the_main_tree_and_leaves_a_worktree_to_the_lane(tmp_path, monkeypatch, capsys):
+    runs = []
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **k: runs.append(cmd) or subprocess.CompletedProcess(cmd, 0, "", ""))
+    main_tree, wt = tmp_path / "main", tmp_path / "wt"
+    (main_tree / ".git").mkdir(parents=True)
+    wt.mkdir()
+    (wt / ".git").write_text("gitdir: elsewhere")          # a worktree's .git is a file
+    assert W.commit_mark("x start", ["docs/work-status.jsonl"], main_tree) is True
+    assert runs[0][0].endswith("tooling/lane_commit.sh") and runs[0][-1] == "docs/work-status.jsonl"
+    assert runs[0][2] == "work status: x start"
+    assert W.commit_mark("x start", ["docs/work-status.jsonl"], wt) is False
+    assert len(runs) == 1 and "commit it with the lane" in capsys.readouterr().out
+
+
+def test_a_failed_commit_prints_the_cure_and_does_not_raise(tmp_path, monkeypatch, capsys):
+    (tmp_path / ".git").mkdir()
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **k: subprocess.CompletedProcess(cmd, 1, "", "dirty"))
+    assert W.commit_mark("x done", ["docs/work-status.jsonl"], tmp_path) is False
+    out = capsys.readouterr().out
+    assert "not committed" in out and "lane_commit.sh -m" in out
+
+
 def test_an_ask_enters_the_pile_with_its_steps_and_is_counted(tmp_path):
     (tmp_path / "docs").mkdir()
     W.add_ask("ask:homes", "homes open by day", ["landed", "deployed", "seen"], "chat 2026-12-06", tmp_path,
