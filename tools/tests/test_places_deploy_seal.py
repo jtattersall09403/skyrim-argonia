@@ -245,10 +245,10 @@ def test_a_failed_plan_is_the_preflights_failure_and_is_remembered_until_its_inp
     sh(repo, "git add -A && git -c user.email=a@b -c user.name=a commit -qm p", state)
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
     assert r.returncode == 1 and "GAME FILES CHECK OK" not in r.stdout
-    assert "helstrom: its plan failed" in r.stderr and "trainer skill None" in r.stdout
+    assert "helstrom: its plan has problems" in r.stderr and "trainer skill None" in r.stdout
     # again, nothing moved: red from the remembered result, not planned again
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
-    assert r.returncode == 1 and "remembered" in r.stderr and "trainer skill None" in r.stderr
+    assert r.returncode == 1 and "same faults as last time" in r.stderr and "trainer skill None" in r.stderr
     assert (repo / "refresh-ran").read_text() == "x"
     # its rows move: planned again
     (repo / "newworld/places/helstrom/people.jsonl").write_text('{"id": 1}\n')
@@ -263,3 +263,38 @@ def test_a_seal_marked_bad_is_never_laid(tmp_path):
     (state / "seals/k1/bad").write_text("Helstrom's rows are not in its plugin")
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --dry-run", state, check=False)
     assert r.returncode == 1 and "marked bad: Helstrom's rows" in r.stderr
+
+
+FAKE_CHECKS = '''import sys
+a = sys.argv[1:]
+if a[:1] == ["refresh"] and "--dry-run" in a:
+    print("helstrom: to refresh (its people changed)")
+    print("tribal-camp-m2-m68: to refresh (its people changed)")
+elif a[:1] == ["refresh"]:
+    print("FAIL people (2)")
+    print("     helstrom.P1: stop off the walking mesh")
+    print("FAIL streets (48) (1 accepted)")
+    print("check helstrom: 19/21 green in 3 s")
+    print("ok   faces")
+    print("check tribal-camp-m2-m68: 21/21 green in 1 s")
+    sys.exit(1)
+'''
+
+
+def test_a_refusal_names_only_the_places_whose_checks_failed(tmp_path):
+    repo, state = repo_with_build(tmp_path)
+    (repo / "tools/places").mkdir(parents=True)
+    (repo / "tools/__init__.py").write_text("")
+    (repo / "tools/places/__init__.py").write_text("")
+    (repo / "tools/places/__main__.py").write_text(FAKE_CHECKS)
+    (repo / ".gitignore").write_text("__pycache__/\n")
+    sh(repo, "git add -A && git -c user.email=a@b -c user.name=a commit -qm p", state)
+    r = sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
+    assert r.returncode == 1
+    assert "helstrom: its checks failed: people (2), streets (48)" in r.stderr and "tribal-camp" not in r.stderr
+
+
+def test_every_red_place_check_holds_the_game_files_back():
+    s = (GPU / "places_deploy.sh").read_text()
+    assert 'REFUSE = ("faces",)' not in s and "its checks failed: {', '.join(red)}" in s
+    assert "not checked against these game files" in s

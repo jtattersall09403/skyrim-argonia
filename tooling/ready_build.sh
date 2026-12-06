@@ -77,7 +77,7 @@ PY
       echo "ready-build: main at ${head:0:9} is ready to copy onto the play machine ($(( SECONDS - t0 )) s)"
     else
       faults=$(grep -E "^\s*FAIL|refused|problem|^\s{3,}\S" "$log" | grep -vE "^heavy|accepted:" | cut -c1-200 | head -12)
-      places=$(grep -oE "refused: [a-z0-9 -]+:" "$log" | sed 's/refused: //; s/://' | tr ' ' '\n' | grep -E '^[a-z0-9-]+$' | sort -u)
+      places=$(grep -oE "^\s*[a-z0-9-]+: (its checks failed|its plan has problems|not checked)" "$log" | sed -E 's/^\s*//; s/:.*//' | sort -u)
       who=""; for p in $places; do
         who+=$'\n'"  $p: $(git log -1 --format='%h %s' ${last:+$last..}HEAD -- "newworld/places/$p" | cut -c1-90)"
       done

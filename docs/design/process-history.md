@@ -102,6 +102,8 @@ whatever is necessary, including overturning earlier rules."
 
 | 2026-12-06, stands | **Main made ready in the background** (`tooling/ready_build.sh`, started with main's check after every change): the game files for what changed, every place and quest check, then "ready" or a wake to the agent whose change broke it. **The update of the play machine copies the newest ready version** (`tooling/update_play_machine.sh`) and never builds unless nothing was ever ready. | The game files check was run by hand before each update, the walker waited 10 to 15 minutes on it, and faults surfaced only then (six places red at 14:14 after green lane checks). | the game files check run by hand; the update's own build |
 
+| 2026-12-06 | Main at 86d71008e was marked ready although Helstrom's place checks were red (people 2, streets 48): the last step before copying held back only a red faces check, and Helstrom was not remade in that run because its plan had already been written. | A version marked ready must have every place check green against these very game files. | every red place check, and any place checked against older game files, holds the game files back; the false ready version was withdrawn and its saved copy marked not to be used; a place checked against older game files is checked again once by itself |
+
 ### Building for the play machine: game files check and checked game files
 
 | When | What we did | Why it changed | What replaced it |

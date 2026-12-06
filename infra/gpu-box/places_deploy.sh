@@ -89,18 +89,29 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
   fail_key=$(input_key -- $(for p in $stale; do echo "newworld/places/$p"; done) tools/places "${KEY_NOISE[@]}" "${KEY_BUILD_NOISE[@]}")
   if [ -f "$KEY_DIR/refresh-failed.key" ] && [ "$(cat "$KEY_DIR/refresh-failed.key")" = "$fail_key" ]; then
     cat "$KEY_DIR/refresh-failed.txt" >&2
-    echo "places deploy refused: ${stale}: its plan failed (above, remembered: its inputs have not moved since)" >&2; exit 1
+    echo "making the game files stopped on the same faults as last time (above; the files of ${stale% } have not changed since)" >&2; exit 1
   fi
   rout=$(mktemp); rrc=0
   "$hs_py" -m tools.places refresh $stale 2>&1 | tee "$rout" || rrc=$?   # pipefail: the refresh's own code
   if [ "$rrc" != 0 ]; then
     awk '/^FAIL /{n=3} n>0{print; n--} /^[a-z0-9-]+: /{print} /problems?$/{print}' "$rout" | grep -vE "^heavy:" | head -40 > "$KEY_DIR/refresh-failed.txt" || true
     echo "$fail_key" > "$KEY_DIR/refresh-failed.key"
-    echo "places deploy refused: ${stale}: its plan failed (rows above); nothing checked or copied" >&2; rm -f "$rout"; exit 1
+    # only the places that failed, each with its red checks (a plan with problems, or checks short of all green)
+    why=$(awk '/^FAIL /{f = f (f ? ", " : "") $2 " " $3} /^check [a-z0-9-]+: [0-9]+\/[0-9]+ green/{split($3, n, "/"); if (n[1] < n[2]) print $2 " its checks failed: " f; f = ""} /^build [a-z0-9-]+: planned .* [1-9][0-9]* problems?$/{print $2 " its plan has problems (rows above)"}' "$rout")
+    echo "$why" >> "$KEY_DIR/refresh-failed.txt"
+    echo "making the game files stopped on faults; nothing checked or copied:" >&2
+    echo "${why:-  the refresh failed (above)}" | sed 's/^/  /' >&2; rm -f "$rout"; exit 1
   fi
   rm -f "$rout" "$KEY_DIR/refresh-failed.key" "$KEY_DIR/refresh-failed.txt"
+  # places checked against the plugin before this refresh changed it are checked again once, against the new one
   left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | tr '\n' ' ')
-  [ -z "${left// }" ] || { echo "places deploy refused: still stale after the refresh: $left" >&2; exit 1; }
+  if [ -n "${left// }" ]; then
+    echo "places deploy: checking again against the new game files: $left"
+    # shellcheck disable=SC2086
+    "$hs_py" -m tools.places refresh $left || { echo "making the game files stopped: checking $left again failed (above)" >&2; exit 1; }
+    left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | tr '\n' ' ')
+  fi
+  [ -z "${left// }" ] || { echo "making the game files stopped: still out of date after checking again: $left" >&2; exit 1; }
 fi
 step "refresh (plan, write, dump, checks of the places that changed)"
 # our own SKSE pack (argonia-skse: door and sign names, the dodge buffer) staged here at its recorded sha256, pushed
@@ -176,7 +187,6 @@ from pathlib import Path
 esm, esp = Path(sys.argv[1]), Path(sys.argv[2])
 b = json.loads((esp.parent / "build.json").read_text())
 from tools.places import refresh, worldparts
-REFUSE = ("faces",)   # every person's face and dress: a fault here is seen by every player
 bad = refresh.deploy_faults(esp.parent.parent)   # a check of exactly this plugin, nothing else (owed or not)
 from tools.places import variant
 bad += [f"{pid}: not in the plugin (its plan reads world records that moved): python -m tools.places refresh {pid}"
@@ -188,8 +198,12 @@ for pid in sorted(b.get("places") or {}):
     if r.get("esp_sha256") == b.get("esp_sha256"):
         red = [f"{k} {v['n']}" for k, v in sorted(r["results"].items()) if not v["ok"]]
         print(f"{pid}: {len(r['results']) - len(red)}/{len(r['results'])} checks green" + (f" (red: {', '.join(red)})" if red else ""))
-        # the checks the deploy holds to, read from the place's own check (judged at its landing), never judged here
-        bad += [f"{pid}: its check {k} is red: python -m tools.places check {pid}" for k in REFUSE if k in r["results"] and not r["results"][k]["ok"]]
+        # every red check holds the game files back (accepted findings are already green): a place with red checks
+        # was once let through here, and game files with Helstrom's people and streets red were called ready
+        if red:
+            bad.append(f"{pid}: its checks failed: {', '.join(red)} (python -m tools.places check {pid})")
+    else:
+        bad.append(f"{pid}: not checked against these game files (python -m tools.places refresh {pid})")
 if bad:
     print("\n".join(bad))
 sys.exit(1 if bad else 0)

@@ -13,7 +13,7 @@ def run(tmp_path, ok):
     (repo / "newworld/places/helstrom/people.jsonl").write_text("{}\n")
     fake = ('mkdir -p "$ARGONIA_STATE/seals/k9"; echo "PLACES GAME FILES CHECK OK: build k9 (built from main $(git rev-parse --short HEAD))"'
             if ok else 'echo "FAIL people (2)"; echo "     helstrom.P1 stop off the walking mesh"; '
-                       'echo "places deploy refused: helstrom: its plan failed" >&2; exit 1')
+                       'echo "  helstrom: its checks failed: people (2)" >&2; exit 1')
     (repo / "infra/gpu-box/places_deploy.sh").write_text(fake + "\n")
     env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(state), "ARGONIA_MAIN": str(repo),
            "READY_LEVEL": "true"}
