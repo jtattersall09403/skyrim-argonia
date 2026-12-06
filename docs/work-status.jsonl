@@ -104,3 +104,4 @@
 {"item": "ask:named-person-topic:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:36Z"}
 {"item": "ask:mixed-routes-and-ask-there:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:36Z"}
 {"item": "ask:first-speaker-leads:deployed", "state": "done", "evidence": "update_play_machine run upm2, 2026-12-06", "at": "2026-12-06T20:48:12Z"}
+{"item": "ask:first-speaker-leads:seen", "state": "done", "evidence": "walk film mn01-1: Dralin walked up and spoke first, his exchange led (no place talk)", "at": "2026-12-06T20:48:27Z"}
