@@ -210,7 +210,13 @@ static class People
             // a faction that owns a room (a household's, a shop's vendor faction) can be an owner, as Skyrim.esm's
             // RiverwoodAlvorsHouseFaction (DATA 0x8000) and our crime factions
             if (fa.Flags.HasFlag(Faction.FactionFlag.Vendor) || (fa.EditorID ?? "").Contains("_Household_"))
+            {
                 fa.Flags |= Faction.FactionFlag.CanBeOwner;
+                // and carries crime values and vendor values as all 66 of Skyrim.esm's house factions do
+                // (RiverwoodAlvorsHouseFaction: CRVA arrest 1, attack on sight 1, the rest 0; VENV all 0)
+                fa.CrimeValues ??= new CrimeValues { Arrest = true, AttackOnSight = true };
+                fa.VendorValues ??= new VendorValues();
+            }
             mod.Factions.Add(fa);
         }
         // packages: copies of the vanilla templated package of each kind, our schedule and place
