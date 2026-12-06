@@ -9,11 +9,11 @@
    "esp_sha": "a37d1608ce5c3fb3"
   },
   "ending.failed": {
-   "hash": "53559871f9eac5ef",
+   "hash": "1353fb338461425c",
    "station": "pg13",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 10: 'Begin station 10.' -> stage 10, 'Speak with the witness.' E on the Proving Witness: 'Vouch for me.' -> stage 20. Killed Keeper 10 by command -> the must-live box: 'With this death the root of what was to come is cut: this faction's story can no longer be finished...' Ok; stage 90 done, the quest ended (failed ending, journal 'Keeper 10 is dead...'). FAULT (station, batched): the witness's 'Is the keeper dead?' line is gated to stage 20, but the death moves the quest to 90 at once, so the line can never show; gate.dead needs its own step before the death ends the quest. must_live.until (the witness may die after stage 20) was not walked. Stills 2531, 2534, 2536, 2540, 2543, 2545.",
-   "esp": "ArgoniaProvingGround-5e653c92e114.esp",
-   "esp_sha": "33d4d6bf1a79b1ea"
+   "log": "hand: re-walk on a2e420200cfd, new game, by hand: Keeper 10 began it; the witness vouched (stage 20); killed after vouching, the quest stayed at 20 (not failed); Keeper 10 answered Is the witness dead?; killing Keeper 10 showed the must-live message and failed the quest at 90 (stills 3475-3498). The recorder's FAIL on that walk was its own stage-done read (the quest's executed-stage list), replaced by the game's GetStageDone, which then passed pg15 and pg33 on the same kind of stage; a second walk on the fixed recorder (3590-3605) passed steps 1 and 2 and the witness's death, then the walker picked Let me go, which ends the quest (stage 30) as designed",
+   "esp": "ArgoniaProvingGround-a2e420200cfd.esp",
+   "esp_sha": "9cf3cbd459cbc5c7"
   },
   "gate.alive": {
    "hash": "932b90e723644b3f",
@@ -21,6 +21,13 @@
    "log": "hand: Plugin e28251179a6d on a new game, film 2026-12-05-proving-ground-mn01c. Stepped to Keeper 1 and talked (moveto + activate, as E at arm's length): 'Begin station 1.' -> stage 10: lockpick 1, gold 10, objective 10 shown, marker over him, count 2. 'Test what I hold' before counting -> 'You do not hold it all yet.' (gate holds at count 2). 'Count me in.' -> 'Counted...', count 3, the line gone next time. 'Test what I hold. (Persuade) (10 gold)' -> 'You hold it all. Station 1: every gate held.', stage 20, quest completed, objective 10 completed, lockpick 0 and gold 0. Stills 2414, 2415, 2417, 2421, 2423, 2424, 2426.",
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
+  },
+  "gate.dead": {
+   "hash": "1353fb338461425c",
+   "station": "pg13",
+   "log": "hand: re-walk on a2e420200cfd, new game, by hand: Keeper 10 began it; the witness vouched (stage 20); killed after vouching, the quest stayed at 20 (not failed); Keeper 10 answered Is the witness dead?; killing Keeper 10 showed the must-live message and failed the quest at 90 (stills 3475-3498). The recorder's FAIL on that walk was its own stage-done read (the quest's executed-stage list), replaced by the game's GetStageDone, which then passed pg15 and pg33 on the same kind of stage; a second walk on the fixed recorder (3590-3605) passed steps 1 and 2 and the witness's death, then the walker picked Let me go, which ends the quest (stage 30) as designed",
+   "esp": "ArgoniaProvingGround-a2e420200cfd.esp",
+   "esp_sha": "9cf3cbd459cbc5c7"
   },
   "gate.gold": {
    "hash": "932b90e723644b3f",
@@ -65,11 +72,18 @@
    "esp_sha": "4e5bb06957198e53"
   },
   "must_live.fail": {
-   "hash": "53559871f9eac5ef",
+   "hash": "1353fb338461425c",
    "station": "pg13",
-   "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 10: 'Begin station 10.' -> stage 10, 'Speak with the witness.' E on the Proving Witness: 'Vouch for me.' -> stage 20. Killed Keeper 10 by command -> the must-live box: 'With this death the root of what was to come is cut: this faction's story can no longer be finished...' Ok; stage 90 done, the quest ended (failed ending, journal 'Keeper 10 is dead...'). FAULT (station, batched): the witness's 'Is the keeper dead?' line is gated to stage 20, but the death moves the quest to 90 at once, so the line can never show; gate.dead needs its own step before the death ends the quest. must_live.until (the witness may die after stage 20) was not walked. Stills 2531, 2534, 2536, 2540, 2543, 2545.",
-   "esp": "ArgoniaProvingGround-5e653c92e114.esp",
-   "esp_sha": "33d4d6bf1a79b1ea"
+   "log": "hand: re-walk on a2e420200cfd, new game, by hand: Keeper 10 began it; the witness vouched (stage 20); killed after vouching, the quest stayed at 20 (not failed); Keeper 10 answered Is the witness dead?; killing Keeper 10 showed the must-live message and failed the quest at 90 (stills 3475-3498). The recorder's FAIL on that walk was its own stage-done read (the quest's executed-stage list), replaced by the game's GetStageDone, which then passed pg15 and pg33 on the same kind of stage; a second walk on the fixed recorder (3590-3605) passed steps 1 and 2 and the witness's death, then the walker picked Let me go, which ends the quest (stage 30) as designed",
+   "esp": "ArgoniaProvingGround-a2e420200cfd.esp",
+   "esp_sha": "9cf3cbd459cbc5c7"
+  },
+  "must_live.until": {
+   "hash": "1353fb338461425c",
+   "station": "pg13",
+   "log": "hand: re-walk on a2e420200cfd, new game, by hand: Keeper 10 began it; the witness vouched (stage 20); killed after vouching, the quest stayed at 20 (not failed); Keeper 10 answered Is the witness dead?; killing Keeper 10 showed the must-live message and failed the quest at 90 (stills 3475-3498). The recorder's FAIL on that walk was its own stage-done read (the quest's executed-stage list), replaced by the game's GetStageDone, which then passed pg15 and pg33 on the same kind of stage; a second walk on the fixed recorder (3590-3605) passed steps 1 and 2 and the witness's death, then the walker picked Let me go, which ends the quest (stage 30) as designed",
+   "esp": "ArgoniaProvingGround-a2e420200cfd.esp",
+   "esp_sha": "9cf3cbd459cbc5c7"
   },
   "objective.marker:activator": {
    "hash": "abdb050b26c47868",
@@ -140,6 +154,27 @@
    "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 21: 'Begin station 21.' -> stage 10. 'I will give my name.' -> stage 20: the character menu opened (Race, Body, Head; name Prover). Done (R), 'Finish and name your character?' Ok, typed the name, Enter -> back in the world, stage 20, quest completed. Stills 2518, 2521, 2523, 2524, 2525, 2528.",
    "esp": "ArgoniaProvingGround-e28251179a6d.esp",
    "esp_sha": "4e5bb06957198e53"
+  },
+  "result.choice": {
+   "hash": "f749680d58754b89",
+   "station": "pg15",
+   "log": "hand: re-walk on a2e420200cfd, new game, with the recorder reading done by the game's GetStageDone: Keeper 15 began it; taking the salt opened the box (Ask for a hearing, Walk away); Ask for a hearing set 30 and the PASS box; the hearing's message showed over black; then the hall came back lit (stills 3582-3587)",
+   "esp": "ArgoniaProvingGround-a2e420200cfd.esp",
+   "esp_sha": "9cf3cbd459cbc5c7"
+  },
+  "result.choice > result.fade": {
+   "hash": "f749680d58754b89",
+   "station": "pg15",
+   "log": "hand: re-walk on a2e420200cfd, new game, with the recorder reading done by the game's GetStageDone: Keeper 15 began it; taking the salt opened the box (Ask for a hearing, Walk away); Ask for a hearing set 30 and the PASS box; the hearing's message showed over black; then the hall came back lit (stills 3582-3587)",
+   "esp": "ArgoniaProvingGround-a2e420200cfd.esp",
+   "esp_sha": "9cf3cbd459cbc5c7"
+  },
+  "result.fade": {
+   "hash": "f749680d58754b89",
+   "station": "pg15",
+   "log": "hand: re-walk on a2e420200cfd, new game, with the recorder reading done by the game's GetStageDone: Keeper 15 began it; taking the salt opened the box (Ask for a hearing, Walk away); Ask for a hearing set 30 and the PASS box; the hearing's message showed over black; then the hall came back lit (stills 3582-3587)",
+   "esp": "ArgoniaProvingGround-a2e420200cfd.esp",
+   "esp_sha": "9cf3cbd459cbc5c7"
   },
   "result.fade_gone": {
    "hash": "8b16eb47fab5b09b",
@@ -658,6 +693,13 @@
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
    "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
    "esp_sha": "a37d1608ce5c3fb3"
+  },
+  "trigger.take:thing@inside > result.choice": {
+   "hash": "f749680d58754b89",
+   "station": "pg15",
+   "log": "hand: re-walk on a2e420200cfd, new game, with the recorder reading done by the game's GetStageDone: Keeper 15 began it; taking the salt opened the box (Ask for a hearing, Walk away); Ask for a hearing set 30 and the PASS box; the hearing's message showed over black; then the hall came back lit (stills 3582-3587)",
+   "esp": "ArgoniaProvingGround-a2e420200cfd.esp",
+   "esp_sha": "9cf3cbd459cbc5c7"
   },
   "trigger.take:thing@inside > trigger.use:container@inside": {
    "hash": "10e224d6f9c8126d",

@@ -198,3 +198,9 @@ def test_join_makes_one_film_of_the_parts(tmp_path):
     idx = wf.record("a", "a-1b", {"made": "2", "secs": 1, "shots": 1, "mib": 0.01, "sound": False}, tmp_path, True)
     out = wf.join(tmp_path, idx["a"])
     assert 1.8 < wf.probe_secs(out) < 2.3 and not wf.has_audio(out)
+
+
+def test_a_walk_with_no_caption_gets_no_subtitles_filter():
+    shots = [{"a": 1.0, "b": 2.0, "caption": ""}]
+    assert "subtitles" not in wf.graph(shots, False)
+    assert "subtitles" in wf.graph([{"a": 1.0, "b": 2.0, "caption": "pg08"}], False)

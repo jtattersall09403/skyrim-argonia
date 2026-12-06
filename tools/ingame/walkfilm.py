@@ -194,11 +194,12 @@ def has_audio(p: Path) -> bool:
 def graph(sh: list[dict], audio: bool, height: int = HEIGHT) -> str:
     """The filter graph: one pass that keeps the frames inside a shot (its sound by the same times, so it stays in
     step) and restamps them back to back, then scales and captions. One select, never a trim per shot: a trim per
-    shot buffers the whole recording once for each shot."""
+    shot buffers the whole recording once for each shot. A walk with no captioned shot gets no subtitles filter
+    (an empty captions file stops ffmpeg)."""
     keep = "+".join(f"between(t,{s['a']},{s['b']})" for s in sh)
     v = f"[0:v]select='{keep}',setpts=N/FRAME_RATE/TB,scale=-2:{height},fps=15"
     style = "FontName=DejaVu Sans,FontSize=14,BorderStyle=3,Outline=1,Shadow=0,BackColour=&H80000000,MarginV=18"
-    v += f",subtitles=captions.srt:force_style='{style}'[o]"
+    v += (f",subtitles=captions.srt:force_style='{style}'" if any(s["caption"] for s in sh) else "") + "[o]"
     return v + (f";[0:a]aselect='{keep}',asetpts=N/SR/TB[ca]" if audio else "")
 
 

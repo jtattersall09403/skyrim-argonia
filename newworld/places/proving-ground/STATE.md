@@ -46,5 +46,8 @@ Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's
   check; walk_ready --proof takes the new game to the proving ground.
 - Fade holds black by Skyrim's imods (ARG_Effects, approved); a hostile person keeps its template's AI with the aggro
   radius on (builder HostileAI, approved; questcheck HostileRings fails a ringless one). Green plugin a2e420200cfd.
-- Re-walk on "machine free": pg13 pg08 (its 11 shapes returned) pg15 pg16 pg20 pg35, pg36 for F014 (lid push, stand
-  south as at pg06); faults F010-F013 cured, F014 open.
+- Re-walked on a2e420200cfd (film pg-rewalk-a2e4, stills 3262-3609): pg08 pg13 pg15 pg16 pg20 pg35 pg36 proven
+  (118). F010-F013 seen cured; F014 not a fault (the walker's D key after the lock closed). Recorder cures: done read
+  by the game's GetStageDone (pg13 90, pg15 20, pg33 20, pg34 20 read not done before), play clock still under menus.
+- Open: F015 post 38's mat and chest in waist-high cattails (clear the world's plants there); F016 killing Keeper 10
+  charged a bounty to Eastmarch (find the crime faction: template or location).

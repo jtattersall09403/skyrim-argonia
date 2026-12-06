@@ -591,3 +591,5 @@
 {"t": "phase", "at": 1796521274.06, "name": "walk: pg13", "note": "", "pass": "p1796519087"}
 {"t": "phase", "at": 1796521650.45, "name": "walk: relay with recorder play clock", "note": "", "pass": "p1796519087"}
 {"t": "phase", "at": 1796521980.89, "name": "walk: pg15 again", "note": "", "pass": "p1796519087"}
+{"t": "phase", "at": 1796523134.39, "name": "walk: pg13 again", "note": "", "pass": "p1796519087"}
+{"t": "phase", "at": 1796523677.13, "name": "land", "note": "", "pass": "p1796519087"}
