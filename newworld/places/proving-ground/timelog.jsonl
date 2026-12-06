@@ -706,3 +706,4 @@
 {"t": "phase", "at": 1796575696.65, "name": "walk pg13", "note": "", "pass": "p1796573059"}
 {"t": "phase", "at": 1796576277.16, "name": "land", "note": "", "pass": "p1796573059"}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796576285.66, "end": 1796576301.65, "secs": 16.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796573059", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "phase", "at": 1796576492.74, "name": "tool fix: recorder", "note": "", "pass": "p1796573059"}
