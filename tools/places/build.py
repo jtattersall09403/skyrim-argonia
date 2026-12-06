@@ -743,7 +743,7 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
     for k in sorted(paint_keys):
         if k not in world_keys and split_key(k)[0] not in PLACE_MASTERS:
             problem(f"paint: land texture {k} is in no plugin the place layer loads")
-    if not specs and not painted:
+    if not specs and not painted and not zero:
         return {}
     # per cell vertex: the path with the strongest pull there, and its materials' weights
     best: dict[tuple[int, int], dict] = {}
@@ -929,6 +929,49 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
                 Q["keep"].append(pick)
                 Q["gone"].discard(pick)
                 fixed.add(pick)
+    # a quadrant of the zero set keeping no grassless texture: its lightest grass-bearing texture is its grassless twin
+    # outright, over the whole quadrant (the look unchanged, only the grass gone), so the zero set has a taker
+    for gq, Q in quads.items():
+        if not zmask(gq).any() or any(edid_of.get(k, k) not in grassy for k in Q["keep"]):
+            continue
+        swap = sorted((k for k in Q["keep"] if k in twin_of and twin_of[k] not in Q["keep"]),
+                      key=lambda k: float(Q["w"][k].sum()))
+        if not swap:
+            continue
+        k, t = swap[0], twin_of[swap[0]]
+        Q["w"] = dict(Q["w"])
+        Q["w"][t] = Q["w"].get(t, np.zeros(289)) + Q["w"].pop(k)
+        Q["keep"] = [t if x == k else x for x in Q["keep"]]
+    # a zero-set vertex two or four quadrants share takes only what they all keep: they all keep one grassless texture
+    for x, y in sorted(zero):
+        touch = [n for n in {(x // 16 - ox, y // 16 - oy) for ox in ((0, 1) if x % 16 == 0 else (0,))
+                             for oy in ((0, 1) if y % 16 == 0 else (0,))} if n in quads]
+        if len(touch) < 2:
+            continue
+        common = set.intersection(*(set(quads[n]["keep"]) for n in touch))
+        if any(edid_of.get(k, k) not in grassy for k in common):
+            continue
+        score: dict = {}
+        for n in touch:
+            i = (x - n[0] * 16) + (y - n[1] * 16) * 17
+            for k in quads[n]["keep"]:
+                if edid_of.get(k, k) not in grassy:
+                    score[k] = score.get(k, 0.0) + float(quads[n]["w"].get(k, np.zeros(289))[i]) + 1e-6
+        if not score:
+            continue
+        pick = max(sorted(score), key=lambda k: score[k])
+        for n in touch:
+            Q = quads[n]
+            if pick in Q["keep"]:
+                continue
+            if len(Q["keep"]) >= tx.MAXL:
+                gl = [k for k in Q["keep"] if edid_of.get(k, k) not in grassy]
+                out_k = min((k for k in Q["keep"] if not (len(gl) == 1 and k == gl[0])),
+                            key=lambda k: float(Q["w"].get(k, np.zeros(289)).sum()))
+                Q["keep"].remove(out_k)
+                Q["gone"].add(out_k)
+            Q["keep"].append(pick)
+            Q["gone"].discard(pick)
     if not quads:
         return {}
     # the repainted quadrants' vertices as one lattice, so every shared vertex is painted once and read by each quadrant
@@ -2797,6 +2840,9 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
                         key=lambda r: (r["x"], r["y"])),
         "refs": S["refs"], "interiors": [{k: v for k, v in I.items() if k != "fk_of_src"} for I in S["interiors"]],
         "land": sorted(by_cell.values(), key=lambda r: (r["x"], r["y"])), "clear": clear,
+        # each land texture the world file holds: its editor id and whether it grows grass (walkclear reads the
+        # ground the build wrote by it)
+        "ltex": {t["fk"]: {"edid": t.get("edid"), "grass": bool(t["grass"])} for t in facts["ltex"] if "grass" in t},
         "navmesh": {"masters": NAV_MASTERS, "self": PLUGIN, "navi": key_of("Skyrim.esm", NAVI_FID), "navm": nav_rows},
         "people": people, "boats": boats, "travel_waiting": waiting, "shrines": shrines, "own": own, "stock": stock, "notes": notes,
         "stats": {"plan_s": round(time.time() - t0, 1), "nav": nav_info},

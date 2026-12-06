@@ -226,3 +226,22 @@ def test_a_clear_row_whose_target_the_world_no_longer_lays_is_satisfied(monkeypa
     monkeypatch.setattr(build, "problem", probs.append)
     out = build.plan_clear([{"base": "W:000001", "pos": [10.0, 10.0, 0.0], "by": "owner"}], facts)
     assert out == [] and probs == []
+
+
+def test_a_zero_set_quadrant_of_only_grassy_textures_takes_a_twin_and_fails_nothing():
+    # six textures, all grassy but the path's: the lightest grassy one is its twin outright, so the zero set is bare
+    from tools.places.draft import walkclear as wc
+    twins = [{"edid": f"ANW_Ground_{n}~nograss", "fk": f"{W}{950 + i:06X}", "grass": 0} for i, n in enumerate(sorted(GRASSY))]
+    f = facts(("meadow", "forest_floor", "moss", "swamp_mud"))
+    f["ltex"] = LTEX + twins
+    zero = wc.zero_vertices([{"points": [[2000.0, 3000.0], [2600.0, 3000.0]], "half": 64.0}])   # trodden, unpainted
+    out = build.plan_paths([], f, None, None, zero)
+    assert not build.PROBLEMS
+    grassy = {KEY[n] for n in GRASSY}
+    for (cx, cy), quads in out.items():
+        for q in quads:
+            gq = (2 * cx + q["quadrant"] % 2, 2 * cy + q["quadrant"] // 2)
+            z = np.array([(gq[0] * 16 + i % 17, gq[1] * 16 + i // 17) in zero for i in range(289)])
+            g = sum((v for k, v in composite(q).items() if k in grassy), np.zeros(289))
+            assert g[z].max(initial=0) == 0
+    assert out

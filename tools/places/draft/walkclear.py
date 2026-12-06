@@ -103,8 +103,13 @@ class Ground:
         lt = json.loads(terrain.read_text()).get("ltex", {}) if terrain.exists() else {}
         self.grassy = {k: bool(v.get("grasses")) for k, v in lt.items()}
         self.names = {k: str(v.get("edid") or k) for k, v in lt.items()}
+        doc = json.loads(plan.read_text())
+        # the world file's own land textures as the build read them win: a bundle may predate the world file
+        for k, v in (doc.get("ltex") or {}).items():
+            self.grassy[k] = bool(v["grass"])
+            self.names[k] = str(v.get("edid") or k)
         self.place: dict[tuple[int, int, int], tuple[np.ndarray, list[str]]] = {}
-        for row in json.loads(plan.read_text()).get("land", []):
+        for row in doc.get("land", []):
             for qd in row.get("quads", []):
                 keys = [qd["base"]] + [a["texture"] for a in qd["layers"]]
                 W = np.zeros((len(keys), Q * Q))
