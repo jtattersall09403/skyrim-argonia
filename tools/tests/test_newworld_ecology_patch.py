@@ -123,3 +123,21 @@ def test_landing_rings_each_listed_spawner_and_leaves_the_rest(tmp_path):
     assert len({g["fid"] for g in got} | {"F00001", "F00002", "F00003", "F00004", "F00009", "F0000A"}) == 9
     assert (out / "critters/cy+000.jsonl").read_bytes() == (b / "critters/cy+000.jsonl").read_bytes()
     assert E.check(b, out, pat, log=lambda *_: None) == 0
+
+
+def test_landing_markers_stand_on_the_ground_at_their_own_spot(tmp_path):
+    b = _base(tmp_path)
+    (b / "critters/cy+000.jsonl").write_text(
+        json.dumps({"base": "Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly", "cell": [0, 0], "fid": "F00009",
+                    "id": "c/torch", "x": 100.0, "y": 100.0, "z": 50.0, "region": "r"}) + "\n")
+    pat = tmp_path / "p.jsonl"
+    pat.write_text(json.dumps({"op": "landing", "marker": "M", "spawners": ["Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly"],
+                               "per": 4, "ring": [150, 600], "lift": 40, "why": "w", "by": "t"}) + "\n")
+    bank = lambda x, y: x - 100.0        # a bank rising east: a spot 600 units east is 600 above the spawner's ground
+    out = tmp_path / "out"
+    E.apply(b, out, pat, log=lambda *_: None, ground=bank)
+    for g in _shard(out / "landing/cy+000.jsonl"):
+        assert g["z"] == round(max(bank(g["x"], g["y"]), 0.0) + 40, 1)
+    assert E.check(b, out, pat, log=lambda *_: None, ground=bank) == 0
+    E.apply(b, out, pat, log=lambda *_: None)                  # set from the spawner's height: buried up the bank
+    assert E.check(b, out, pat, log=lambda *_: None, ground=bank) == 1

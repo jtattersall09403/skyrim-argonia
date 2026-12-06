@@ -111,9 +111,12 @@ def _bonus(src: str, a: dict) -> int:
     return toughness.bonus(src, a["size"], a["band"], toughness.load())
 
 
-def _landing(shards: dict, r: dict, taken: set) -> int:
+def _landing(shards: dict, r: dict, taken: set, ground=None) -> int:
     """Add r["per"] landing markers round every critter row of r["spawners"], each at a fixed spot from its spawner's
-    identity (a ring of r["ring"] units, r["lift"] above it), into the shard of the same name under landing/."""
+    identity (a ring of r["ring"] units), r["lift"] above the ground at that spot (`ground(x, y)`; over water, the
+    surface at 0, as the placer sets an insect over water) or, with no ground given, above the spawner, into the shard
+    of the same name under landing/. A spot 600 units off on a 30-degree bank is 350 units above or below its
+    spawner: a marker set from the spawner's height alone is buried or floats."""
     from tools.newworld.ecology.place import ECO_FIRST, ECO_LAST, fid_of
     want, near, far = set(r["spawners"]), *r.get("ring", (150.0, 600.0))
     lift, given, added = float(r.get("lift", 40.0)), {int(f, 16) for f in taken}, 0
@@ -137,12 +140,18 @@ def _landing(shards: dict, r: dict, taken: set) -> int:
                 out.append(json.dumps({"base": r["marker"], "cell": [math.floor(x / 4096), math.floor(y / 4096)],
                                        "fid": f"{fid:06X}", "fn": "landing", "id": ident, "kind": "landing-marker",
                                        "region": o.get("region"), "rz": 0.0, "x": round(x, 1), "y": round(y, 1),
-                                       "z": round(o["z"] + lift, 1)}, sort_keys=True))
+                                       "z": round((max(float(ground(x, y)), 0.0) if ground else o["z"]) + lift, 1)}, sort_keys=True))
                 added += 1
     return added
 
 
-def patch(base: Path, pats: list[dict], log=print) -> dict:
+def world_ground():
+    """The ground height at (x, y) from the placement's own reader of the world's land (place.py, World)."""
+    from tools.newworld.place.place import World
+    return World().ground
+
+
+def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
     """The patched shards ({relative path: [line]}), actors and per-row tallies; nothing written."""
     from tools.newworld.ecology.place import edid_suffix
     shards = {str(f.relative_to(base)): f.read_text().splitlines() for f in _shard_files(base)}
@@ -152,7 +161,7 @@ def patch(base: Path, pats: list[dict], log=print) -> dict:
     for r in pats:
         where, n = _cells(r), Counter()
         if r["op"] == "landing":
-            n["added"] = _landing(shards, r, taken)
+            n["added"] = _landing(shards, r, taken, ground)
             log(f"ecology patch: landing {r['marker']}: {n['added']} markers round {len(r['spawners'])} spawner kinds")
         elif r["op"] == "replace":
             fresh = _fresh(base, where)
@@ -217,7 +226,7 @@ def patch(base: Path, pats: list[dict], log=print) -> dict:
     return {"shards": shards, "actors": actors, "tally": tally}
 
 
-def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print) -> dict:
+def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print, ground=None) -> dict:
     base, out = Path(base or BASE), Path(out or OUT)
     pats = rows(patches)
     if out.exists():
@@ -226,7 +235,7 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
     if not pats:
         log("ecology patch: no rows; the patched ecology is the base, byte for byte")
         return {"rows": 0}
-    got = patch(base, pats, log)
+    got = patch(base, pats, log, ground)
     for rel, lines in got["shards"].items():
         (out / rel).parent.mkdir(parents=True, exist_ok=True)
         (out / rel).write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
@@ -245,9 +254,9 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
     return {"rows": len(pats)}
 
 
-def check(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print) -> int:
+def check(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print, ground=None) -> int:
     """Every row a patch does not touch is the base's to the byte; every form id given once; every actor a row names
-    is in actors.json."""
+    is in actors.json; with `ground`, every landing marker above the ground (or the water) under it."""
     base, out = Path(base or BASE), Path(out or OUT)
     pats = rows(patches)
     faults = []
@@ -282,6 +291,8 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
                 if o["fid"] in fids:
                     faults.append(f"form id {o['fid']} given twice")
                 fids.add(o["fid"])
+                if ground and o["z"] < max(float(ground(o["x"], o["y"])), 0.0) - 1:
+                    faults.append(f"{o['id']}: landing marker at z {o['z']:.0f} under the ground there")
     if not pats:
         for f in sorted(p for p in base.rglob("*") if p.is_file()):
             g = out / f.relative_to(base)
@@ -313,14 +324,15 @@ def main(argv: list[str] | None = None) -> int:
     if a.step == "plan":
         pats = rows()
         if pats:
-            patch(BASE, pats)
+            patch(BASE, pats, ground=world_ground() if any(r["op"] == "landing" for r in pats) else None)
         else:
             print("ecology patch: no rows")
         return 0
+    land = any(r["op"] == "landing" for r in rows())
     if a.step == "apply":
-        apply()
+        apply(ground=world_ground() if land else None)
         return 0
-    return check()
+    return check(ground=world_ground() if land else None)
 
 
 if __name__ == "__main__":

@@ -47,7 +47,8 @@ bounded area:
   taken out with nothing in its place; `{"op": "replace", "cells": [[cx, cy], ...]}`, those cells placed again by
   today's rules (the cells a place change touched), a thing that lands where the base had it keeping its form id;
   `{"op": "landing", "marker": SRC, "spawners": [SRC, ...], "per": N}`, N landing markers round every critter of
-  those spawner records, in `ecology/landing` (flying insects die at once without a plant of Skyrim's list or a
+  those spawner records, each its `lift` above the ground at its own spot (over water, above the surface), in
+  `ecology/landing` (flying insects die at once without a plant of Skyrim's list or a
   landing marker in reach: docs/design/ecology.md, Torchbugs).
   A swap or remove may name `cells` to act there only; every row names `why` and `by`. Before it writes, the stage
   prints each row's count (swapped, removed; kept, added, removed per replaced cell); `python -m
