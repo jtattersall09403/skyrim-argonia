@@ -62,4 +62,13 @@ LANE_ALLOW_REVERT=1 "$script" -m "revert" -- m1.txt m2.txt added.txt >/dev/null 
 git -C "$t/o.git" cat-file -e main:added.txt 2>/dev/null && fail "origin still has the added file"
 [ -z "$(git status --porcelain)" ] || fail "tree not clean: $(git status --porcelain)"
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || fail "a lane's refused commit was made"
+
+# 5: the scratch-worktree route with someone else's staged file: the local commit never stays ahead of origin
+cd "$t/b"; git fetch -q origin; git merge -q --ff-only origin/main; echo five > five.txt
+"$script" -m "add five" -- five.txt >/dev/null || fail "b push five"
+cd "$t/a"; echo staged > st.txt; git add st.txt; echo six > six.txt
+out=$("$script" -m "add six" -- six.txt) || fail "route with staged: $out"
+git -C "$t/o.git" cat-file -e main:six.txt || fail "origin lacks six"
+[ "$(git rev-list --count origin/main..HEAD)" = 0 ] || fail "local commit left ahead of origin: $out"
+git diff --cached --name-only | grep -q st.txt || fail "the staged file of another was touched"
 echo PASS

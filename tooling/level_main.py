@@ -315,6 +315,25 @@ def resolved(tree: Path) -> None:
     mark.unlink(missing_ok=True)
 
 
+
+def drop_landed(tree: Path, target: str) -> list[str]:
+    """Local commits whose change is already on origin (git cherry marks each "-": lane_commit.sh landed it through a
+    scratch worktree) are dropped: the branch moves back past them, the files stay as they are (copies of origin's,
+    cleared as stale by the fast-forward). A staged file identical to origin's is unstaged. Returns what was done."""
+    done = []
+    cherry = out(tree, "cherry", target, "HEAD").splitlines()
+    if cherry and all(ln.startswith("- ") for ln in cherry):
+        base = out(tree, "merge-base", target, "HEAD")
+        git(tree, "update-ref", "refs/heads/main", base, out(tree, "rev-parse", "HEAD"))
+        done.append(f"dropped {len(cherry)} local commit(s) already on origin")
+    for p in out(tree, "diff", "--cached", "--name-only").splitlines():
+        idx = git(tree, "rev-parse", f":{p}", check=False).stdout.strip()
+        org = git(tree, "rev-parse", f"{target}:{p}", check=False).stdout.strip()
+        if idx and idx == org:
+            git(tree, "reset", "-q", "--", p)
+            done.append(f"unstaged {p} (identical to origin's)")
+    return done
+
 def level(tree: Path, mode: str, auto: bool) -> dict:
     res = {"code": 0, "tree": str(tree), "stale": [], "cleared": [], "real": [], "collide": [], "deferred": "",
            "places_behind": [], "behind": 0}
@@ -331,6 +350,10 @@ def level(tree: Path, mode: str, auto: bool) -> dict:
     target = "origin/main"
     head, origin = out(tree, "rev-parse", "HEAD"), out(tree, "rev-parse", target)
     res.update(head=head, origin=origin)
+    if mode not in ("report", "check", "line", "line-nofetch"):
+        res["dropped"] = drop_landed(tree, target)
+        head = out(tree, "rev-parse", "HEAD")
+        res["head"] = head
     res["behind"] = int(out(tree, "rev-list", "--count", f"HEAD..{target}"))
     ahead = int(out(tree, "rev-list", "--count", f"{target}..HEAD"))
     incoming = set(out(tree, "diff", "--name-only", "--no-renames", "HEAD", target).splitlines()) if res["behind"] else set()

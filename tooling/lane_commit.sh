@@ -128,9 +128,15 @@ if [ "$branch" = "refs/heads/main" ] && [ "$(git rev-parse HEAD)" = "$new" ] && 
   if git read-tree -m -u "$new" origin/main 2>/dev/null; then
     git update-ref refs/heads/main origin/main "$new" && echo "local main moved to origin/main"
   else
-    echo "local main NOT moved (a dirty file collides with upstream changes); it is behind origin/main."
+    # the change is on origin under another commit: the local one goes, its files stay, and the leveller brings the
+    # tree level (never left ahead of origin by a commit origin already holds)
+    git update-ref refs/heads/main "$new^" "$new" && echo "local main moved back past $new (its change is on origin as $landed)"
+    echo "local main NOT moved forward (a dirty file collides with upstream changes); it is behind origin/main."
     echo "do NOT run: git pull / git stash / git reset --hard / git checkout -- <paths>"
   fi
+elif [ "$branch" = "refs/heads/main" ] && [ "$(git rev-parse HEAD)" = "$new" ]; then
+  # staged changes of others stand in the way of moving forward: the local commit still goes (its change is on origin)
+  git update-ref refs/heads/main "$new^" "$new" && echo "local main moved back past $new (its change is on origin as $landed); staged changes left as they are"
 else
   echo "local HEAD left as is (not main at the new commit, or staged changes exist); it is diverged from origin/main."
   echo "do NOT run: git pull / git stash / git reset --hard / git checkout -- <paths>"

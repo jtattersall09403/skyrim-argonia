@@ -236,3 +236,20 @@ def test_a_jobs_time_log_rows_never_hold_the_main_tree(scene):
     assert (main / log).read_text() == '{"a": 1}\n{"lane": 2}\n{"job": 3}\n'   # every row kept, none twice
 
 
+
+
+def test_a_local_commit_already_on_origin_is_dropped_and_an_identical_staged_file_unstaged(scene):
+    """The main tree stuck "ahead 1, behind 4": its one commit had reached origin under another hash (lane_commit's
+    scratch worktree), and a staged file identical to origin's sat beside it."""
+    env, main, other, tmp = scene
+    commit_in(env, other, {"p.txt": "projection row\n"}, "projection row, landed elsewhere")
+    commit_in(env, other, {"w.json": "{\"x\": 1}\n"}, "world form ids")
+    (main / "p.txt").write_text("projection row\n")
+    g(env, main, "add", "p.txt")
+    g(env, main, "commit", "-qm", "projection row")       # the same change, as a local commit
+    (main / "w.json").write_text("{\"x\": 1}\n")
+    g(env, main, "add", "w.json")                         # staged, identical to origin's
+    r = level(env, main)
+    assert r.returncode in (0, 3), r.stdout + r.stderr
+    assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
+    assert g(env, main, "diff", "--cached", "--name-only") == ""
