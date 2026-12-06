@@ -426,8 +426,6 @@ def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict,
     households = {k: {"home_space": getattr(h, "home_space", None)} for k, h in (getattr(st, "households", None) or {}).items()}
     rooms = doors.kinds(P.get("people") or [], households, persons)
     vendor = {f["fk"] for f in (people or {}).get("factions", []) if f.get("vendor")}
-    from tools.places.life import place_kind
-    unlocked = doors.open_homes(rooms, place_kind(pid)[0])
     # a hostile place's rooms are no one's, as Skyrim's bandit lairs (LostKnifeHideout01, BleakFallsBarrow01: no
     # owner): a stranger there is an intruder to fight, never a trespasser to warn; each sleeper keeps their own bed and
     # each chest the owner its stock row names
@@ -444,20 +442,19 @@ def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict,
             elif room.get("trader") in npc_of:
                 I["owner"] = next((f["faction"] for f in npc_of[room["trader"]]["factions"] if f["faction"] in vendor), None)
         I["public"] = room["kind"] == "public"
-        lvl = None if I["space"] in unlocked else doors.level(room)
+        lvl = doors.level(room)
         holders = [h for h in room["holders"] if h in npc_of]
         # a private room with people: its Lock List (every holder's actor base: the household of a home, the workers of
         # a shop) and its locked way-in doors owned by the room's owner, as Skyrim.esm's (WhiterunBelethorsGoodsFormList
         # on Belethor's shop, the inner door owned by WhiterunBelethorsGoodsFaction): the owner's work or eat package
-        # unlocks the owned doors, and they relock when the last one on the list leaves or sleeps. An unlocked home's
-        # door is no one's (Korir's, Lemkil's: 21 of Skyrim.esm's 25 open private homes). A public room has none.
+        # unlocks the owned doors, and they relock when the last one on the list leaves or sleeps. A public room has none.
         I.pop("lock_list", None)
         if room["kind"] != "public" and holders and I.get("owner"):
             n = sum(1 for J in S.get("interiors") or [] if J.get("lock_list")) + 1
             I["lock_list"] = {"fk": ids(f"flst:lock:{I['space']}"), "edid": f"ANP_{pid}_LockList{n:03d}",
                               "members": [npc_of[h]["fk"] for h in holders]}
             for d in doors.way_in(S["refs"], I["space"]):
-                if lvl is not None and holders and not d.get("owner"):  # an unlocked home's door is no one's
+                if not d.get("owner"):
                     d["owner"] = I["owner"]
                 d["persistent"] = True
         if lvl is None or not holders:

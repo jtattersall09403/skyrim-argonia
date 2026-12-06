@@ -6,7 +6,6 @@ from collections import Counter
 
 from tools.places import life
 from tools.places.draft import people as dp
-from tools.places.stock import doors
 
 BASES = {
     "b:roll": {"edid": "AshlanderBedrollL", "type": "Furniture"},
@@ -114,14 +113,6 @@ def test_floors():
     refs = [{"id": f"w{i}", "base": "b:warm", "space": "exterior", "pos": [0, 0, 0]} for i in range(3)] + \
            [{"id": f"b{i}", "base": "b:bench", "space": "exterior", "pos": [0, 0, 0]} for i in range(3)]
     assert not life.floor_faults(P(folk, refs))
-
-
-def test_open_homes_by_kind():
-    rooms = {f"h{i}": {"kind": "home", "wealth": "W4" if i < 2 else "W2"} for i in range(10)}
-    rooms["shop"] = {"kind": "shop"}
-    city = doors.open_homes(rooms, "city")
-    assert len(city) == 5 and "h0" not in city and "h1" not in city and "shop" not in city
-    assert len(doors.open_homes(rooms, "town")) == 8
 
 
 def test_a_copied_room_counts_its_source_pieces(tmp_path, monkeypatch):

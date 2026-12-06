@@ -8,11 +8,10 @@ Skyrim.esm's towns (Riverwood, Whiterun, Riften, Ivarstead, measured by `Argonia
 - a shop is owned by its shop's faction, not public, locked Adept (13 of 15), its key with every person who works it;
 - an inn, a temple (a spell-trader's hall),  a jail, a barracks or a guard house is owned and public, with no lock on its door;
   a spell-trader's own household home stays a private home (an inn stays public though its keeper lives there) (Falion's House, Arcadia's Cauldron);
-- an unlocked home's way-in door has no owner (21 of the 25 open private homes, Korir's and Lemkil's).
 """
 from __future__ import annotations
 
-HOME_LEVEL = {"W1": None, "W2": "Novice", "W3": "Apprentice", "W4": "Adept", "W5": "Expert"}
+HOME_LEVEL = {"W1": "Novice", "W2": "Novice", "W3": "Apprentice", "W4": "Adept", "W5": "Expert"}
 SHOP_LEVEL = "Adept"
 LEVELS = {"Novice": 1, "Apprentice": 25, "Adept": 50, "Expert": 75}
 WEALTH_RANK = {"W1": 1, "W2": 2, "W3": 3, "W4": 4, "W5": 5}
@@ -55,23 +54,10 @@ def kinds(people: list[dict], households: dict[str, dict], persons: dict[str, di
     return out
 
 
-# The share of homes Skyrim keeps locked, by kind of place (people-in-places.md section 1, finding 5; town-life.md
-# rule 34): a city's 48%, a town's 21%, a village's or farm's 0 to 30%; a camp's huts as a village's.
-LOCKED_SHARE = {"city": 0.48, "hold-capital": 0.35, "town": 0.21}
-LOCKED_SHARE_ELSE = 0.15
-
-
-def open_homes(rooms: dict[str, dict], kind: str | None) -> set[str]:
-    """The homes left unlocked so the kind's share stays locked: the poorest first (the richest keep their locks),
-    ties by the room's name. Returns their spaces."""
-    homes = sorted((sp for sp, r in rooms.items() if r.get("kind") == "home"),
-                   key=lambda sp: (WEALTH_RANK.get(rooms[sp].get("wealth") or "W2", 2), sp))
-    locked = round(LOCKED_SHARE.get(kind or "", LOCKED_SHARE_ELSE) * len(homes))
-    return set(homes[:len(homes) - locked])
-
-
 def level(room: dict) -> str | None:
-    """The lock on a room's way in: none for a public room, Adept for a shop, a home's by its richest member."""
+    """The lock on a room's way in: none for a public room, Adept for a shop, a home's by its richest member
+    (Novice for the poorest, as Alvor's): every lived-in home is locked, its lock list opening it while
+    one of its household is home and awake; a home with no lock is trespass to enter at any hour."""
     if room["kind"] == "public":
         return None
     if room["kind"] == "shop":

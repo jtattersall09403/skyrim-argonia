@@ -30,23 +30,24 @@ def test_kinds_follow_skyrims_towns():
     assert rooms["Barracks"]["kind"] == "public"           # only guards live there
     assert rooms["Hall"]["kind"] == "public"               # a healer's hall, as Skyrim's temples
     assert "exterior" not in rooms
-    assert doors.level({"kind": "home", "wealth": "W1"}) is None and doors.level({"kind": "home", "wealth": "W2"}) == "Novice"
+    assert doors.level({"kind": "home", "wealth": "W1"}) == "Novice" and doors.level({"kind": "home", "wealth": "W2"}) == "Novice"
 
 
-def test_a_trader_working_in_their_own_home_keeps_it_private_and_an_open_homes_door_is_no_ones(monkeypatch):
+def test_a_trader_working_in_their_own_home_keeps_it_private_and_every_home_is_locked_as_alvors(monkeypatch):
     people = [{"id": "p.t", "role": "spell-trader", "home": "Hut", "work": {"space": "Hut"}}]
-    rooms = doors.kinds(people, {"h.t": {"home_space": "Hut"}}, {"p.t": {"household_id": "h.t", "wealth": "W2"}})
+    rooms = doors.kinds(people, {"h.t": {"home_space": "Hut"}}, {"p.t": {"household_id": "h.t", "wealth": "W1"}})
     assert rooms["Hut"]["kind"] == "home"                   # Falion's House, Arcadia's Cauldron: private
     from tools.places import life
     monkeypatch.setattr(life, "place_kind", lambda pid: ("village", None))
-    st = NS(persons={"p.t": NS(household_id="h.t", person_wealth_band_id="W2")},
+    st = NS(persons={"p.t": NS(household_id="h.t", person_wealth_band_id="W1")},
             households={"h.t": NS(home_space="Hut")}, locks={"Novice": 1})
     refs = [{"id": "d", "fk": "Ours.esp:000B01", "space": "Hut", "door": {"to_space": "exterior"}}]
     S = {"refs": refs, "interiors": [{"space": "Hut", "name": "Hut"}]}
     npc_of = {"p.t": {"id": "p.t", "fk": _ids("p.t"), "factions": []}}
     plan.lock_doors({"place": {"place_id": "p"}, "people": people}, S, {"factions": []}, st, _ids, {"keys": []}, npc_of, set())
     hut = S["interiors"][0]
-    assert hut["public"] is False and hut["lock_list"] and "lock" not in refs[0] and "owner" not in refs[0]
+    # the poorest home locked Novice and its door owned, as Alvor's: the lock list opens it while one is home
+    assert hut["public"] is False and hut["lock_list"] and refs[0]["lock"]["level"] == 1 and refs[0]["owner"] == hut["owner"]
 
 
 def _ids(s):
