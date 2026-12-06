@@ -804,3 +804,4 @@
 {"t": "phase", "at": 1796588135.66, "name": "survey: the hold from the wake", "note": "", "pass": "p1796588135"}
 {"t": "cmd", "place": "outpost-m13-m65", "verb": "look", "sub": "in", "kind": "looking", "start": 1796588135.94, "end": 1796588276.48, "secs": 140.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796588135", "args": "outpost-m13-m65 in 01dock3to4 walk Black Marsh.esm:1BEC76 door --people", "counts": {}}
 {"t": "cmd", "place": "outpost-m13-m65", "verb": "look", "sub": "in", "kind": "looking", "start": 1796588454.35, "end": 1796588604.54, "secs": 150.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796588135", "args": "outpost-m13-m65 in 01dock3to4 walk Black Marsh.esm:1BEC76 door --people", "counts": {}}
+{"t": "pass", "at": 1796589924.71, "edge": "end", "what": "lead: hold unreachable from the wake; Reed-Sill beard hidden", "pass": "p1796588135"}
