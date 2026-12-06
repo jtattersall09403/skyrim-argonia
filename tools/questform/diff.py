@@ -235,6 +235,9 @@ def diff_form(d: dict, b: dict, res: Resolver) -> list[str]:
     out += [f"{q}: line {x['id']}: designed only" for x in od] + [f"{q}: line {x['id']}: built only" for x in ob]
     for x, y in pairs:
         x = {**x, "answers": [ids.get(a, a) for a in x["answers"]]}
+        # another quest's core-exchange holds (CoreHolds.cs: GetStage(other) != n) are the build's, never designed
+        y = {**y, "conditions": [c for c in y["conditions"] if c in x["conditions"] or not (
+            c.get("is") == "stage_is" and c.get("not") and c.get("quest") not in (None, q))]}
         out += [f"{q}: {line}" for line in _fields(
             f"line {x['id']}", x, y, ("speaker", "kind", "prompt", "text", "written", "conditions", "results",
                                       "first_stage", "last_stage", "answers"), sets=("conditions",))]

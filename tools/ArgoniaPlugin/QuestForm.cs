@@ -64,6 +64,7 @@ static class QuestForm
     public sealed record Row(int Op, FormKey What, float Num);
     public const int MaxRows = 128;
     public const int DoorStand = 150;    // a person placed by a load door stands within this many units of where the player comes out
+    public const int GreetFar = 2000;   // the farthest a speaks-first person leaves his post to greet
     public const int GreetReach = 500;   // a speaks-first person greets a player within this many units   // a Papyrus array made by `new` holds 128; no vanilla property array exceeds 35
 
     public static readonly FormKey XMarker = FormKey.Factory("00003B:Skyrim.esm"), MapMarker = FormKey.Factory("000010:Skyrim.esm"), Player = FormKey.Factory("000014:Skyrim.esm"),
@@ -1941,6 +1942,19 @@ static class QuestForm
                     + (arrivalOn ? "a walk over navmesh joins them" : $"no navmesh where the player comes out, so he greets once the player is within {GreetReach} of him"));
             }
         }
+        // he greets once the player is within reach of his post: from where the player comes out of the door that leads
+        // to him, when that is farther than the usual reach (a gang-master at his post across a landing), so he leaves
+        // his post and walks up as the player comes out
+        var reach = (float)GreetReach;
+        if (r.Door is { } d2 && c.Wheres.TryGetValue(r.Placed, out var w2))
+        {
+            var far = MathF.Sqrt((w2.Pos.X - d2.arrival.X) * (w2.Pos.X - d2.arrival.X) + (w2.Pos.Y - d2.arrival.Y) * (w2.Pos.Y - d2.arrival.Y));
+            if (far + 300 > reach) reach = MathF.Min(far + 300, GreetFar);
+            Console.WriteLine($"questform {c.Q}: {r.Id} greets a player within {reach:F0} of his post ({far:F0} from where the player comes out of {d2.door})");
+        }
+        // a person of the place, at his own post with his day routine: he leaves it for a player anywhere in sight across
+        // his space (the quest window keeps it to the moment the story sends the player to him)
+        else if (!r.Fresh) reach = GreetFar;
         var src = c.Mods[0].Packages.FirstOrDefault(p => p.FormKey == ForceGreetCopy) ?? throw c.No("speaks-first", "vanilla MS05InductionForcegreet is not in the load order");
         var p = src.Duplicate(c.Key($"pack:{b.Qid}:{S(l, "id")}"));
         p.EditorID = $"{b.Edid}_ForceGreet";
@@ -1956,7 +1970,7 @@ static class QuestForm
         ((PackageDataTopic)p.Data[7]).Topics.Add(new TopicReference { Reference = { FormKey = topic.FormKey } });
         var wait = new LocationTarget(); wait.Link.SetTo(r.Placed);
         ((PackageDataLocation)p.Data[8]).Location = new LocationTargetRadius { Target = wait, Radius = 150 };
-        ((PackageDataLocation)p.Data[62]).Location.Radius = GreetReach;   // the player within 500 of the package start greets
+        ((PackageDataLocation)p.Data[62]).Location.Radius = (uint)reach;   // the player within reach of the package start greets
         ((PackageDataLocation)p.Data[75]).Location.Radius = 300;   // he walks up to 300 from the player
         c.Mod.Packages.Add(p);
         r.A.PackageData.Add(p.ToLink());

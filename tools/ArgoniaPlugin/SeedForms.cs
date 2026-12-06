@@ -62,8 +62,11 @@ static class SeedForms
             Talk.AddPlaceQuest(mod, ids); Talk.Place(mod, talkDir, talkPlaces, ids, Talk.PlaceQuest, mods);
             if (rumourForms != null) Talk.Rumours(mod, rumourForms, talkPlaces, ids, Talk.LoadWindows(windows!), Talk.PlaceQuest);
             // a person in a core exchange tells no place talk or rumour while it is open (blocks.md: core exchange first)
-            if (rumourForms != null) CoreHolds.Apply(mod, mods, rumourForms);
         }
+        // a person in a core exchange offers no other player-chosen topic while it is open (blocks.md: core exchange
+        // first). The holding quests are built here, so the holds are made here: on this plugin's own topics, and on
+        // the places' talk and rumours (ArgoniaScenes.esp, in the load order before this plugin), overridden into it
+        if (talkDir == null) CoreHolds.Apply(mod, mods, forms, ["ArgoniaScenes.esp"]);
         Survey.Lap("build");
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
         ids.Save();

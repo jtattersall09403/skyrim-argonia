@@ -132,6 +132,7 @@ case "${1:-}" in
     [ -z "${diffs:-}" ] || { echo "pg-test: the designed and built forms differ (above)"; exit 1; }
     "$py" -m tools.questform check "$tmp"/read/*.json
     tool questcheck out/ArgoniaProvingGround.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)"
+    tool speaksfirst out/ArgoniaProvingGround.esp | grep -E "^(FAIL|speaks-first)"
     # each built station's records and scripts keyed on this builder, so its proof holds while they stay the same
     "$py" -m tools.questform proven --note-build out/ArgoniaProvingGround.esp $(ls "$tmp"/forms/*.json | xargs -n1 basename | sed 's/[a-z]*\.json$//; s/\.json$//' | sort -u)
     "$py" -m tools.questform proven "$tmp"/read
@@ -161,6 +162,9 @@ case "${1:-}" in
     # placechecked, their shapes held to the proven set; out/questform-nw keeps the forms and out/questform-nw-read
     # the read-back ones
     mapfile -t lo < <("$py" -m tools.questform.provingground.loadorder ${ARGONIA_PLACES_DIR:+--places "$ARGONIA_PLACES_DIR"})
+    # the places' talk loads before the quests: the seed holds its responses during each core exchange (CoreHolds.cs)
+    scenes=${ARGONIA_SCENES:-out/ArgoniaScenes.esp}; [ -f "$scenes" ] || { echo "quests: no $scenes (plugin.sh scenes first): its talk is held during core exchanges"; exit 1; }
+    lo+=("$scenes")
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
     rm -rf out/questform-nw out/questform-nw-read
     if [ $# -gt 1 ]; then "$py" -m tools.questform compile "${@:2}" --out out/questform-nw || { echo "quests: a named quest does not fit (above)"; exit 1; }
@@ -182,7 +186,11 @@ case "${1:-}" in
     tool questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)" || ok=1
     tool placecheck out/ArgoniaQuests.esp "${lo[@]}" | grep -E "^ *(FAIL|placecheck)" || ok=1
     "$py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)"
-    [ "$ok" = 0 ] || { echo "quests: questcheck or placecheck failed (above)" >&2; exit 1; }
+    tool coreholds --check out/ArgoniaQuests.esp "${lo[-3]}" out/questform-nw "$scenes" out/ArgoniaQuests.esp | grep -E "^core holds check"
+    [ "${PIPESTATUS[0]}" = 0 ] || ok=1
+    tool speaksfirst out/ArgoniaQuests.esp | grep -E "^(FAIL|speaks-first)"
+    [ "${PIPESTATUS[0]}" = 0 ] || ok=1
+    [ "$ok" = 0 ] || { echo "quests: questcheck, placecheck, core holds or speaks-first failed (above)" >&2; exit 1; }
     # a clean seed and read-back: each quest built marks its step on the work dashboard
     "$py" tooling/work_status.py quests built $(basename -s .json -a out/questform-nw/*.json) \
       --evidence "plugin.sh quests: seeded, read back to zero, checked" || true ;;

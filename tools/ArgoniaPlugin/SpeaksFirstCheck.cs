@@ -1,0 +1,44 @@
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Skyrim;
+
+// speaks-first-leads, on the built plugin (blocks.md: speaks first): each Blocking start topic of a quest is a
+// force-greet's: one ForceGreet package names it and sits on a quest alias's package list (an alias's packages
+// outrank the actor's own, so a person of a place leaves his routine for it); every opening response holds only
+// while that package is the speaker's current one; an opening that links on to answers runs no fragment (the
+// answers move the stage); and every response it links to exists and belongs to the quest.
+public static class SpeaksFirstCheck
+{
+    public static int Run(string esp)
+    {
+        var m = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE);
+        var blocking = m.DialogBranches.Where(b => (b.Flags & DialogBranch.Flag.Blocking) != 0).ToList();
+        var topics = m.DialogTopics.ToDictionary(t => t.FormKey);
+        var fails = new List<string>(); var n = 0;
+        foreach (var br in blocking)
+        {
+            if (!topics.TryGetValue(br.StartingTopic.FormKey, out var t)) continue;
+            var q = m.Quests.FirstOrDefault(x => x.FormKey == t.Quest.FormKey);
+            if (q == null) continue;
+            n++;
+            var name = $"{q.EditorID} {t.EditorID}";
+            var packs = m.Packages.Where(p => p.Data.Values.OfType<IPackageDataTopicGetter>().Any(d => d.Topics.OfType<ITopicReferenceGetter>().Any(r => r.Reference.FormKey == t.FormKey))).ToList();
+            if (packs.Count != 1) { fails.Add($"{name}: {packs.Count} force-greet package(s) name the opening, not one"); continue; }
+            var pk = packs[0];
+            var on = q.Aliases.Where(a => a.PackageData.Any(l => l.FormKey == pk.FormKey)).ToList();
+            if (on.Count != 1) fails.Add($"{name}: package {pk.EditorID} is on {on.Count} alias(es) of the quest, not one: the person's routine would outrank it");
+            foreach (var i in t.Responses)
+            {
+                var gated = i.Conditions.Any(c => c.Data is IGetIsCurrentPackageConditionDataGetter g && g.Package.Link.FormKey == pk.FormKey && c.CompareOperator == CompareOperator.EqualTo && ((IConditionFloatGetter)c).ComparisonValue == 1);
+                if (!gated) fails.Add($"{name} {i.FormKey}: an opening not held to its force-greet (GetIsCurrentPackage {pk.EditorID})");
+                var frag = i.VirtualMachineAdapter?.ScriptFragments is { } f && (f.OnBegin != null || f.OnEnd != null);
+                if (i.LinkTo.Count > 0 && frag) fails.Add($"{name} {i.FormKey}: an opening that links on runs a fragment: its answers move the stage, never the opening");
+                foreach (var l in i.LinkTo.Where(l => !topics.TryGetValue(l.FormKey, out var lt) || lt.Quest.FormKey != q.FormKey))
+                    fails.Add($"{name} {i.FormKey}: links to {l.FormKey}, no topic of the quest");
+            }
+        }
+        foreach (var f in fails) Console.WriteLine($"FAIL speaks-first-leads {f}");
+        Console.WriteLine($"speaks-first-leads: {n} opening(s), {fails.Count} fault(s)");
+        return fails.Count == 0 ? 0 : 1;
+    }
+}

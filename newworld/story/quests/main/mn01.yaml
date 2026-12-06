@@ -515,10 +515,30 @@ stages:
       - ≥
       - 90
   successors:
-  - to: 50
+  - to: 51
     when:
       topicHeardFrom:
-      - topic.mn01-dralin-free
+      - topic.mn01-pick-warhammer
+      - npc.mn.dralin-uveran
+  - to: 52
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-sword
+      - npc.mn.dralin-uveran
+  - to: 53
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-bow
+      - npc.mn.dralin-uveran
+  - to: 54
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-tome
+      - npc.mn.dralin-uveran
+  - to: 90
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-none
       - npc.mn.dralin-uveran
   failForward:
   - to: 96
@@ -571,10 +591,30 @@ stages:
       - ≥
       - 90
   successors:
-  - to: 50
+  - to: 51
     when:
       topicHeardFrom:
-      - topic.mn01-dralin-free
+      - topic.mn01-pick-warhammer
+      - npc.mn.dralin-uveran
+  - to: 52
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-sword
+      - npc.mn.dralin-uveran
+  - to: 53
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-bow
+      - npc.mn.dralin-uveran
+  - to: 54
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-tome
+      - npc.mn.dralin-uveran
+  - to: 90
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-none
       - npc.mn.dralin-uveran
   failForward:
   - to: 96
@@ -627,10 +667,30 @@ stages:
       - ≥
       - 90
   successors:
-  - to: 50
+  - to: 51
     when:
       topicHeardFrom:
-      - topic.mn01-dralin-free
+      - topic.mn01-pick-warhammer
+      - npc.mn.dralin-uveran
+  - to: 52
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-sword
+      - npc.mn.dralin-uveran
+  - to: 53
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-bow
+      - npc.mn.dralin-uveran
+  - to: 54
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-tome
+      - npc.mn.dralin-uveran
+  - to: 90
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-none
       - npc.mn.dralin-uveran
   failForward:
   - to: 96
@@ -692,10 +752,30 @@ stages:
       - ≥
       - 90
   successors:
-  - to: 50
+  - to: 51
     when:
       topicHeardFrom:
-      - topic.mn01-dralin-free
+      - topic.mn01-pick-warhammer
+      - npc.mn.dralin-uveran
+  - to: 52
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-sword
+      - npc.mn.dralin-uveran
+  - to: 53
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-bow
+      - npc.mn.dralin-uveran
+  - to: 54
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-tome
+      - npc.mn.dralin-uveran
+  - to: 90
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-none
       - npc.mn.dralin-uveran
   failForward:
   - to: 96
@@ -757,10 +837,30 @@ stages:
       - ≥
       - 90
   successors:
-  - to: 50
+  - to: 51
     when:
       topicHeardFrom:
-      - topic.mn01-dralin-free
+      - topic.mn01-pick-warhammer
+      - npc.mn.dralin-uveran
+  - to: 52
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-sword
+      - npc.mn.dralin-uveran
+  - to: 53
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-bow
+      - npc.mn.dralin-uveran
+  - to: 54
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-tome
+      - npc.mn.dralin-uveran
+  - to: 90
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-none
       - npc.mn.dralin-uveran
   failForward:
   - to: 96
@@ -819,10 +919,30 @@ stages:
       - ≥
       - 90
   successors:
-  - to: 50
+  - to: 51
     when:
       topicHeardFrom:
-      - topic.mn01-dralin-free
+      - topic.mn01-pick-warhammer
+      - npc.mn.dralin-uveran
+  - to: 52
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-sword
+      - npc.mn.dralin-uveran
+  - to: 53
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-bow
+      - npc.mn.dralin-uveran
+  - to: 54
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-tome
+      - npc.mn.dralin-uveran
+  - to: 90
+    when:
+      topicHeardFrom:
+      - topic.mn01-pick-none
       - npc.mn.dralin-uveran
   failForward:
   - to: 96
@@ -897,47 +1017,6 @@ stages:
       - ≥
       - 90
   successors:
-  - to: 50
-    when:
-      topicHeardFrom:
-      - topic.mn01-dralin-free
-      - npc.mn.dralin-uveran
-  failForward:
-  - to: 96
-    when:
-      not:
-        npcAlive: npc.mn.dralin-uveran
-  information:
-    going: My trade is told. The bar was lifted from the hold's door outside, and Okeeh told me I can go out onto the landing, where the gang-master waits.
-    next: Go out through the door onto the landing.
-    ways: One way, through the door.
-    carriers:
-    - know: the door is unlocked and Okeeh told me to go out
-      by:
-      - journal
-      - objective
-      - marker:thing.mn01.hold-door
-      - name:thing.mn01.hold-door
-- id: 50
-  place: outpost-m13-m65
-  journal: text.journal.mn01.50
-  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning he struck my name from his roll, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. He told me she will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir, a good walk east along the road. He also offered me one piece of the gear that dead cutters left behind, and I should take my pick of a flint warhammer, a flint sword, a bow and knife, or a spell tome of Sparks, or tell him I will manage without."
-  learns:
-  - fact.mn01.struck
-  - fact.mn01.go-to-vosh
-  - fact.mn01.moss
-  - fact.mn01.gear
-  objectives:
-  - id: pick-gear
-    text: text.objective.mn01.pick-gear
-    objectiveText: Take your pick of Dralin's gear, or tell him you will manage.
-    target: npc.mn.dralin-uveran
-    completeWhen:
-      questStage:
-      - quest.main.mn01
-      - ≥
-      - 90
-  successors:
   - to: 51
     when:
       topicHeardFrom:
@@ -964,42 +1043,21 @@ stages:
       - topic.mn01-pick-none
       - npc.mn.dralin-uveran
   failForward:
-  - to: 90
+  - to: 96
     when:
       not:
         npcAlive: npc.mn.dralin-uveran
   information:
-    going: 'I am free of the Owing: Vosh-Leera, root-herald of Jal-Veesa, had my name struck from the roll. I do not know
-      why. She will have work for me if I bring her Sithis'' beard. Dralin offers me one piece of dead cutters'' gear for
-      the road.'
-    next: Choose one of Dralin's four pieces of gear, or tell him I will manage; then the moss at Reed-Sill Weir.
-    ways: 'A choice of one: the warhammer (Two-Handed), the sword (One-Handed), the bow with arrows and a knife (Archery),
-      or the tome of Sparks (Destruction); or none. Whichever I take, the others are gone.'
+    going: My trade is told. The bar was lifted from the hold's door outside, and Okeeh told me I can go out onto the landing, where the gang-master waits.
+    next: Go out through the door onto the landing.
+    ways: One way, through the door.
     carriers:
-    - know: I am free and who freed me
-      by:
-      - journal
-      - line:topic.mn01-dralin-free
-    - know: a root-herald speaks for a town and its tree
-      by:
-      - line:topic.mn01-dralin-free
-      - ask:topic.mn01-root-herald
-    - know: bring the moss to Vosh-Leera's house in Jal-Veesa, the moss first
-      by:
-      - journal
-      - line:topic.mn01-dralin-free
-      - ask:topic.mn01-moss
-    - know: what a Hist is and that Jal-Veesa has one
-      by:
-      - line:topic.mn01-dralin-free
-      - ask:topic.mn-hist
-      - ask:topic.mn-jal-veesa
-    - know: Dralin offers one of four pieces of gear, or none, and which skill each serves
+    - know: the door is unlocked and Okeeh told me to go out
       by:
       - journal
       - objective
-      - marker:npc.mn.dralin-uveran
-      - line:topic.mn01-dralin-free
+      - marker:thing.mn01.hold-door
+      - name:thing.mn01.hold-door
 - id: 51
   place: outpost-m13-m65
   journal: text.journal.mn01.51
@@ -1130,6 +1188,11 @@ stages:
   place: outpost-m13-m65
   journal: text.journal.mn01.90
   journalText: "I need to gather Sithis' beard at Reed-Sill Weir first, a good walk east along the road where it meets the creek. Then I must take it to Vosh-Leera's house in Jal-Veesa, a good walk further east along the road past the weir."
+  learns:
+  - fact.mn01.struck
+  - fact.mn01.go-to-vosh
+  - fact.mn01.moss
+  - fact.mn01.gear
   ending: complete
   endingId: e-freed
   directions: "Reed-Sill Weir is the first camp on the road east from the camp, where the road meets the creek, a good walk away; Jal-Veesa is a good walk further east along the road past the weir."
@@ -1218,36 +1281,36 @@ terms:
   meets: 20, the trade answers (topic.mn01-trade-warrior and the rest), or 37, topic.mn01-five on the own-five path
   told: 'the trade answers and topic.mn01-five: the gang-master, the man who runs the gang, out on the landing'
 - term: Vosh-Leera
-  meets: 50, topic.mn01-dralin-free
+  meets: 40, topic.mn01-dralin-free
   told: '"the root-herald of Jal-Veesa"'
   ask: topic.mn01-root-herald
 - term: root-herald
-  meets: 50, topic.mn01-dralin-free
+  meets: 40, topic.mn01-dralin-free
   told: '"She speaks for its elders and its Hist"'
   ask: topic.mn01-root-herald
 - term: Jal-Veesa
-  meets: 50, topic.mn01-dralin-free
+  meets: 40, topic.mn01-dralin-free
   told: '"Her house is in Jal-Veesa, a little past the weir"'
   ask: topic.mn-jal-veesa
 - term: Hist
-  meets: 50, topic.mn01-dralin-free
+  meets: 40, topic.mn01-dralin-free
   told: '"its Hist, the great tree it is built round"'
   ask: topic.mn-hist
 - term: Sithis' beard
-  meets: 50, topic.mn01-dralin-free
+  meets: 40, topic.mn01-dralin-free
   told: '"a grey moss that grows on Reed-Sill Weir"'
   ask: topic.mn01-moss
 - term: Naga
-  meets: 50, the pick lines (topic.mn01-pick-warhammer, -sword, -bow)
+  meets: 40, the pick lines (topic.mn01-pick-warhammer, -sword, -bow)
   told: '"Naga work, from the deep-swamp tribes who set flint in wood"'
 - term: Sparks
-  meets: 50, topic.mn01-dralin-free
+  meets: 40, topic.mn01-dralin-free
   told: '"a tome of Sparks, a lightning spell"'
 - term: cuauololli, macana, yaomitl, tecpatl
   meets: 51 to 53, the names the game gives the Naga pieces
   told: 'the pick lines: what the dead cutter who carried each piece called it'
 - term: Reed-Sill Weir
-  meets: 50, topic.mn01-dralin-free
+  meets: 40, topic.mn01-dralin-free
   told: '"a good walk east along the road"'
   ask: topic.mn01-moss
 topics:
@@ -1871,7 +1934,6 @@ topics:
   label: What is a Hist?
   person: npc.mn.okeeh
   stages:
-  - 50
   - 90
   essential: false
   intent: 'Okeeh, an Argonian. Tells: a Hist is one of the great trees of Black Marsh, and they think. A Hist is as tall
@@ -1900,7 +1962,6 @@ topics:
   label: What is Jal-Veesa?
   person: npc.mn.okeeh
   stages:
-  - 50
   - 90
   essential: false
   intent: 'Okeeh. Tells: the town of the Veesa-Teeleel, the Sedge-Wardens, east up the road: Reed-Sill Weir, where the road meets the creek, is a good walk east, and the town a good walk further on past it; stilt houses on mud banks round
@@ -1994,7 +2055,13 @@ topics:
   person: npc.mn.dralin-uveran
   core: true
   stages:
-  - 50
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 40
   essential: true
   intent: "Dralin. Tells: the warhammer is Naga work, from the deep-swamp tribes who set flint in wood; the cutter who carried it called it a cuauololli; heavy, but with a strong arm the flint will crack a skull; take it, and he stows the other three. Does: sets stage 51, which gives the Naga Cuauololli. Checks: nothing."
   uses:
@@ -2005,7 +2072,13 @@ topics:
   person: npc.mn.dralin-uveran
   core: true
   stages:
-  - 50
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 40
   essential: true
   intent: "Dralin. Tells: the sword is a wooden blade edged with flint, made by the Naga, the tribes that live deepest in the swamp; its owner called it a macana; keep the edge off stone, because it chips; the player keeps the sword, and he puts the rest back. Does: sets stage 52, which gives the Naga Macana. Checks: nothing."
   uses:
@@ -2016,7 +2089,13 @@ topics:
   person: npc.mn.dralin-uveran
   core: true
   stages:
-  - 50
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 40
   essential: true
   intent: "Dralin. Tells: the bow and the knife; the Naga, the tribes far out in the swamp, chipped the knife from flint; the cutter who carried them called the arrows yaomitl and the knife a tecpatl; the arrows will not last, so pick them up after shooting; take the lot. Does: sets stage 53, which gives the Bamboo Bow, twenty Naga Yaomitl and the Naga Tecpatl. Checks: nothing."
   uses:
@@ -2027,7 +2106,13 @@ topics:
   person: npc.mn.dralin-uveran
   core: true
   stages:
-  - 50
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 40
   essential: true
   intent: "Dralin. Tells: the tome teaches Sparks, a spell that throws lightning from the hand; he never read it, and would rather the player had it than the damp; take it. Does: sets stage 54, which gives the Spell Tome: Sparks. Checks: nothing."
   uses:
@@ -2038,7 +2123,13 @@ topics:
   person: npc.mn.dralin-uveran
   core: true
   stages:
-  - 50
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 40
   essential: true
   intent: "Dralin. Says: \"Suit yourself. I'll put it all away. Follow the road east and you will reach the weir.\" Does: sets stage 90, which gives nothing. Checks: nothing."
   uses:

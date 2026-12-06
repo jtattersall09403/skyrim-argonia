@@ -1308,27 +1308,25 @@ def _pg28(st):
     f.stage(0, "", shown=False)
     f.stage(10, "I stole for the first time. Someone will come to me when I sleep.")
     f.stage(20, "", [{"do": "bring_to_player", "ref": v}], shown=False)
-    f.stage(30, "A visitor woke me and spoke to me. He wants an answer.")
-    f.stage(40, "I answered the visitor.", ending="completed")
-    f.objective(10, "Sleep in the bed roll by post 31.", [10], [20, 30], [bed])
-    f.objective(30, "Answer the visitor.", [30], [40], [v])
+    f.stage(40, "A visitor woke me, and I answered him.", ending="completed")
+    f.objective(10, "Sleep in the bed roll by post 31.", [10], [20], [bed])
+    f.objective(20, "Answer the visitor.", [20], [40], [v])
     f.trigger("theft", None, 0, 10)
     f.trigger("wake", None, 10, 20)
     for tr in f.form["triggers"]:
         tr["id"] = f"{tr['kind']}.{f.sid}.{tr['prerequisite']}-{tr['sets']}"
         tr.pop("ref")
-    # the opening moves the stage and links to what follows, open where it goes: the menu stays open on it (Dralin's shape)
+    # the opening moves no stage and links to what follows: the menu stays open on it, and the answer moves the stage
     words = "You took what was not yours. Station 31: I came as you woke."
-    f.line(f"{f.sid}.first", v, None, words, 20, 20, [{"do": "set_stage", "stage": 30}], kind="speaks_first",
-           answers=[f"{f.sid}.who"])
-    f.line(f"{f.sid}.who", v, "Who sent you?", "Nobody you know. Station 31: the menu stayed open on my line.", 30, 30,
+    f.line(f"{f.sid}.first", v, None, words, 20, 20, kind="speaks_first", answers=[f"{f.sid}.who"])
+    f.line(f"{f.sid}.who", v, "Who sent you?", "Nobody you know. Station 31: the menu stayed open on my line.", 20, 20,
            [{"do": "set_stage", "stage": 40}], kind="answer")
     f.step("take the salt pile by Keeper 31 (it is his: a theft): a quest starts with no giver", [f"stage {f.edid} >= 10"],
            [f"objective {f.edid} 10 shown", f"enabled {f.a(v)} no"])
     f.step("sleep an hour in the bed roll by post 31: as you wake the visitor is beside you", [f"stage {f.edid} >= 20"],
            [f"enabled {f.a(v)} yes"])
-    f.step("the visitor speaks first, in the dialogue menu, which stays open with Who sent you? offered",
-           [f"stage {f.edid} >= 30"], [f"objective {f.edid} 10 completed"])
+    f.step("the visitor speaks first, in the dialogue menu, which stays open with Who sent you? offered; the stage "
+           "stays 20", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
     f.step("ask Who sent you?", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
     return [f]
 

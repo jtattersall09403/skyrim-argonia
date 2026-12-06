@@ -143,7 +143,7 @@ general.md's table of dramatic jobs, never scripted.
    first (the quest's one force-greet): placed a step from the door the player arrives through, with a marker on them;
    the speaks-first topic is their opening line alone, never copied as a topic, and it always leads into what
    follows: its `replies` are the exchange's next topics (the choice it puts), which keep the conversation open; they
-   move the stage, or are open at the stage the opening moves to. Only a threat before a fight, with nothing to
+   move the stage, never the opening. Only a threat before a fight, with nothing to
    follow, is marked `passing: true`. Anyone else who leads does it by a
    greeting gated to that stage, which their first topic answers.
 8a. **Core exchange first.** Mark `core: true` on each of a person's topics that make up an exchange the player must

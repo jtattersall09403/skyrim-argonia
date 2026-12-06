@@ -41,18 +41,11 @@
    "journal": null
   },
   {
-   "number": 30,
-   "shown": true,
-   "ending": "none",
-   "results": [],
-   "journal": "A visitor woke me and spoke to me. He wants an answer."
-  },
-  {
    "number": 40,
    "shown": true,
    "ending": "completed",
    "results": [],
-   "journal": "I answered the visitor."
+   "journal": "A visitor woke me, and I answered him."
   }
  ],
  "objectives": [
@@ -63,18 +56,17 @@
     10
    ],
    "completed_at": [
-    20,
-    30
+    20
    ],
    "targets": [
     "thing.pg28.bedroll"
    ]
   },
   {
-   "number": 30,
+   "number": 20,
    "text": "Answer the visitor.",
    "shown_at": [
-    30
+    20
    ],
    "completed_at": [
     40
@@ -192,12 +184,7 @@
    "text": "You took what was not yours. Station 31: I came as you woke.",
    "written": true,
    "conditions": [],
-   "results": [
-    {
-     "do": "set_stage",
-     "stage": 30
-    }
-   ],
+   "results": [],
    "first_stage": 20,
    "last_stage": 20,
    "answers": [
@@ -218,8 +205,8 @@
      "stage": 40
     }
    ],
-   "first_stage": 30,
-   "last_stage": 30,
+   "first_stage": 20,
+   "last_stage": 20,
    "answers": []
   }
  ],

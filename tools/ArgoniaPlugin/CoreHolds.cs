@@ -12,7 +12,8 @@ using Mutagen.Bethesda.Skyrim;
 // general topics come back the moment the stage moves on.
 public static class CoreHolds
 {
-    /// Each form's core windows: (the person's placed actor, the quest's editor id, the core stages).
+    /// Each form's core windows: (the person's placed actor, the quest's editor id, the core stages: those of the
+    /// person's core lines, less any stage a line skips by its own GetStage != n).
     public static List<(FormKey who, string quest, SortedSet<int> stages)> Windows(IEnumerable<(string path, JsonElement form)> forms)
     {
         var o = new List<(FormKey, string, SortedSet<int>)>();
@@ -20,6 +21,7 @@ public static class CoreHolds
         {
             if (!f.TryGetProperty("lines", out var lines)) continue;
             var edid = f.GetProperty("quest").GetProperty("editor_id").GetString()!;
+            var qid = f.GetProperty("quest").TryGetProperty("id", out var qi) ? qi.GetString() : null;
             var order = f.GetProperty("stages").EnumerateArray().Select(s => s.GetProperty("number").GetInt32()).OrderBy(n => n).ToList();
             var refs = f.GetProperty("refs").EnumerateArray().ToDictionary(r => r.GetProperty("id").GetString()!);
             var by = new Dictionary<string, SortedSet<int>>();
@@ -28,8 +30,12 @@ public static class CoreHolds
                 if (!l.TryGetProperty("core", out var c) || c.ValueKind != JsonValueKind.True) continue;
                 var sp = l.GetProperty("speaker").GetString()!;
                 int a = l.GetProperty("first_stage").GetInt32(), b = l.GetProperty("last_stage").GetInt32();
+                var skips = l.TryGetProperty("conditions", out var cs) ? cs.EnumerateArray()
+                    .Where(x => x.TryGetProperty("is", out var k) && k.GetString() == "stage_is" && x.TryGetProperty("not", out var nt) && nt.ValueKind == JsonValueKind.True
+                                && (!x.TryGetProperty("quest", out var xq) || xq.GetString() == qid))
+                    .Select(x => x.GetProperty("stage").GetInt32()).ToHashSet() : [];
                 if (!by.TryGetValue(sp, out var set)) by[sp] = set = [];
-                foreach (var n in order.Where(n => n >= a && n <= b)) set.Add(n);
+                foreach (var n in order.Where(n => n >= a && n <= b && !skips.Contains(n))) set.Add(n);
             }
             foreach (var (sp, set) in by.OrderBy(x => x.Key, StringComparer.Ordinal))
             {
@@ -41,33 +47,149 @@ public static class CoreHolds
         return o;
     }
 
-    /// Adds the holds to `mod`'s player-chosen INFOs (topics in a Top-level branch) spoken by a held person, other than
-    /// the holding quest's own; a quest not found in `mod` or the load order holds nothing (it is not built). Returns
-    /// the number of INFOs held.
-    public static int Apply(SkyrimMod mod, IReadOnlyList<ISkyrimModGetter> mods, IEnumerable<(string path, JsonElement form)> forms)
+    /// The factions of a placed person's base, from the load order (a pool's answer is gated on them).
+    static HashSet<FormKey> FactionsOf(FormKey who, IEnumerable<ISkyrimModGetter> mods)
+    {
+        var refr = mods.Where(m => m.ModKey == who.ModKey).SelectMany(m => m.EnumerateMajorRecords<IPlacedNpcGetter>()).FirstOrDefault(r => r.FormKey == who);
+        if (refr == null) return [];
+        var npc = mods.SelectMany(m => m.Npcs).LastOrDefault(n => n.FormKey == refr.Base.FormKey);
+        return npc?.Factions.Select(f => f.Faction.FormKey).ToHashSet() ?? [];
+    }
+
+    /// How a response is said by the person: 1 their own (GetIsReference), 2 a pool's they belong to (GetInFaction on
+    /// the speaker), 0 not theirs.
+    static int Says(IReadOnlyList<IConditionGetter> conds, FormKey who, HashSet<FormKey> factions)
+    {
+        if (conds.Any(c => c.CompareOperator == CompareOperator.EqualTo && c.Data is IGetIsReferenceConditionDataGetter g && g.Target.Link.FormKey == who)) return 1;
+        if (conds.Any(c => c.Data is IGetIsReferenceConditionDataGetter && c.CompareOperator == CompareOperator.EqualTo)) return 0;
+        return conds.Any(c => c.CompareOperator == CompareOperator.EqualTo && c.Data is IGetInFactionConditionDataGetter f
+            && f.RunOnType == Mutagen.Bethesda.Skyrim.Condition.RunOnType.Subject && factions.Contains(f.Faction.Link.FormKey)) ? 2 : 0;
+    }
+
+    /// Whether a response can be said at the quest's stage n by its own stage conditions on that quest (AND only: a
+    /// response with OR groups on the quest's stage is read as possible).
+    static bool OpenAt(IReadOnlyList<IConditionGetter> conds, FormKey q, int n, FormKey who)
+    {
+        for (var i = 0; i < conds.Count; i++)
+        {
+            var c = conds[i];
+            // a hold pair (GetIsReference(who) == 0 OR GetStage != n) shuts n for the person
+            if ((c.Flags & Condition.Flag.OR) != 0)
+            {
+                if (c.Data is IGetIsReferenceConditionDataGetter g && g.Target.Link.FormKey == who && c.CompareOperator == CompareOperator.EqualTo
+                    && ((IConditionFloatGetter)c).ComparisonValue == 0 && i + 1 < conds.Count && conds[i + 1].Data is IGetStageConditionDataGetter s2
+                    && s2.Quest.Link.FormKey == q && conds[i + 1].CompareOperator == CompareOperator.NotEqualTo && (int)((IConditionFloatGetter)conds[i + 1]).ComparisonValue == n)
+                    return false;
+                i++; continue;
+            }
+            if (c.Data is not IGetStageConditionDataGetter s || s.Quest.Link.FormKey != q) continue;
+            var v = ((IConditionFloatGetter)c).ComparisonValue;
+            var ok = c.CompareOperator switch
+            {
+                CompareOperator.EqualTo => n == v, CompareOperator.NotEqualTo => n != v, CompareOperator.LessThan => n < v,
+                CompareOperator.LessThanOrEqualTo => n <= v, CompareOperator.GreaterThan => n > v, _ => n >= v,
+            };
+            if (!ok) return false;
+        }
+        return true;
+    }
+
+    static void Hold(DialogResponses info, int says, FormKey who, FormKey q, int n)
+    {
+        var d = new GetStageConditionData(); d.Quest.Link.SetTo(q);
+        if (says == 2)
+        {
+            // a pool's answer: shut for this person only (GetIsReference(who) == 0 OR GetStage(q) != n)
+            var r = new GetIsReferenceConditionData(); r.Target.Link.SetTo(who);
+            info.Conditions.Add(new ConditionFloat { Data = r, CompareOperator = CompareOperator.EqualTo, ComparisonValue = 0, Flags = Condition.Flag.OR });
+        }
+        info.Conditions.Add(new ConditionFloat { Data = d, CompareOperator = CompareOperator.NotEqualTo, ComparisonValue = n });
+    }
+
+    /// Adds the holds to every player-chosen response (a topic in a Top-level branch) a held person can say at a core
+    /// stage, other than the holding quest's own: `mod`'s own, and, overridden into `mod`, those of the earlier plugins
+    /// named in `over` (the places' talk, ArgoniaScenes.esp, which the quests plugin loads after). A quest not built
+    /// holds nothing. Returns the number of responses held.
+    public static int Apply(SkyrimMod mod, IReadOnlyList<ISkyrimModGetter> mods, IEnumerable<(string path, JsonElement form)> forms, IReadOnlyCollection<string>? over = null)
     {
         var w = Windows(forms);
         if (w.Count == 0) return 0;
-        var topLevel = mod.DialogBranches.Where(b => (b.Flags & DialogBranch.Flag.TopLevel) != 0).Select(b => b.FormKey).ToHashSet();
         FormKey? QuestKey(string edid) => mod.Quests.FirstOrDefault(q => q.EditorID == edid)?.FormKey
             ?? mods.SelectMany(m => m.Quests).LastOrDefault(q => q.EditorID == edid)?.FormKey;
+        var top = mods.Append(mod).SelectMany(m => m.DialogBranches).Where(b => (b.Flags & DialogBranch.Flag.TopLevel) != 0).Select(b => b.FormKey).ToHashSet();
+        var foreign = over == null ? [] : mods.Where(m => over.Contains(m.ModKey.FileName.String)).SelectMany(m => m.DialogTopics).Where(t => top.Contains(t.Branch.FormKey)).ToList();
         var held = 0;
         foreach (var (who, edid, stages) in w)
         {
             if (QuestKey(edid) is not { } qk) { Console.WriteLine($"core holds: {edid} is not built, so it holds nothing"); continue; }
-            foreach (var t in mod.DialogTopics.Where(t => topLevel.Contains(t.Branch.FormKey) && t.Quest.FormKey != qk))
-                foreach (var info in t.Responses.Where(i => i.Conditions.Any(c => c.Data is IGetIsReferenceConditionDataGetter g && g.Target.Link.FormKey == who && c.CompareOperator == CompareOperator.EqualTo)))
+            var factions = FactionsOf(who, mods);
+            void Each(DialogTopic t)
+            {
+                foreach (var info in t.Responses)
                 {
-                    foreach (var n in stages)
-                    {
-                        var d = new GetStageConditionData(); d.Quest.Link.SetTo(qk);
-                        info.Conditions.Add(new ConditionFloat { Data = d, CompareOperator = CompareOperator.NotEqualTo, ComparisonValue = n });
-                    }
-                    held++;
+                    var conds = info.Conditions.Cast<IConditionGetter>().ToList();
+                    var says = Says(conds, who, factions);
+                    if (says == 0) continue;
+                    var open = stages.Where(n => OpenAt(conds, qk, n, who)).ToList();
+                    foreach (var n in open) Hold(info, says, who, qk, n);
+                    if (open.Count > 0) held++;
                 }
+            }
+            foreach (var t in mod.DialogTopics.Where(t => top.Contains(t.Branch.FormKey) && t.Quest.FormKey != qk)) Each(t);
+            foreach (var g in foreign.Where(t => t.Quest.FormKey != qk))
+            {
+                var conds = g.Responses.Select(i => i.Conditions.Cast<IConditionGetter>().ToList());
+                if (!conds.Any(cs => Says(cs, who, factions) > 0 && stages.Any(n => OpenAt(cs, qk, n, who)))) continue;
+                // the override carries the earlier plugin's responses (an override's INFOs are its own copies)
+                var o = mod.DialogTopics.GetOrAddAsOverride(g);
+                foreach (var i in g.Responses.Where(i => o.Responses.All(x => x.FormKey != i.FormKey)))
+                {
+                    var cs = i.Conditions.Cast<IConditionGetter>().ToList();
+                    if (Says(cs, who, factions) > 0 && stages.Any(n => OpenAt(cs, qk, n, who))) o.Responses.Add(i.DeepCopy());
+                }
+                Each(o);
+            }
         }
-        Console.WriteLine($"core holds: {w.Count} core window(s), {held} other INFO(s) held while one is open");
+        Console.WriteLine($"core holds: {w.Count} core window(s), {held} other response(s) held while one is open");
         return held;
+    }
+
+    /// The built check (plugin.sh quests, which the places deploy runs before it seals): every player-chosen response a held person can say in the built
+    /// plugins (their own, by GetIsReference, or a pool's, by GetInFaction of a faction their base is in) outside the
+    /// holding quest carries, for each core stage n, a condition that is false when the quest's stage is n. Prints each
+    /// miss and returns their count.
+    public static int CheckBuilt(string questsEsp, IReadOnlyList<string> talkEsps, string placesEsp, string formsDir, bool verbose = false)
+    {
+        var forms = QuestForm.Load([formsDir]);
+        var quests = SkyrimMod.CreateFromBinaryOverlay(questsEsp, SkyrimRelease.SkyrimSE);
+        var places = SkyrimMod.CreateFromBinaryOverlay(placesEsp, SkyrimRelease.SkyrimSE);
+        var talks = talkEsps.Select(t => SkyrimMod.CreateFromBinaryOverlay(t, SkyrimRelease.SkyrimSE)).ToList();
+        var all = talks.Prepend(places).ToList();
+        var top = all.SelectMany(m => m.DialogBranches).Where(b => (b.Flags & DialogBranch.Flag.TopLevel) != 0).Select(b => b.FormKey).ToHashSet();
+        // the winning copy of each response: the last plugin's, as the game reads it
+        var win = new Dictionary<FormKey, (IDialogTopicGetter t, IDialogResponsesGetter i, string esp)>();
+        foreach (var m in talks)
+            foreach (var t in m.DialogTopics.Where(t => top.Contains(t.Branch.FormKey)))
+                foreach (var i in t.Responses) win[i.FormKey] = (t, i, Path.GetFileName(m.ModKey.FileName));
+        var misses = 0;
+        foreach (var (who, edid, stages) in Windows(forms))
+        {
+            var q = quests.Quests.FirstOrDefault(x => x.EditorID == edid);
+            if (q == null) { Console.WriteLine($"core holds check: {edid} is not in {questsEsp}"); misses++; continue; }
+            var factions = FactionsOf(who, all);
+            foreach (var (t, info, esp) in win.Values.Where(x => x.t.Quest.FormKey != q.FormKey))
+            {
+                var conds = info.Conditions.ToList();
+                if (Says(conds, who, factions) == 0) continue;
+                var open = stages.Where(n => OpenAt(conds, q.FormKey, n, who)).ToList();
+                if (open.Count == 0) { if (verbose) Console.WriteLine($"core holds check: ok {t.EditorID} {info.FormKey}"); continue; }
+                misses++;
+                Console.WriteLine($"core holds check: FAIL {esp} {t.EditorID} ({t.Name?.String}) {info.FormKey}: said by {who} at {edid} stage(s) {string.Join(",", open)}, its core exchange");
+            }
+        }
+        if (verbose) foreach (var m in talks) foreach (var t in m.DialogTopics.Where(t => t.FormKey.ModKey != m.ModKey)) Console.WriteLine($"core holds check: {m.ModKey} overrides {t.EditorID} with {t.Responses.Count} response(s): {string.Join(" ", t.Responses.Select(i => i.FormKey.ID.ToString("X6") + "/" + i.Conditions.Count))}");
+        Console.WriteLine($"core holds check: {misses} response(s) not held");
+        return misses;
     }
 
     public static int SelfTest()

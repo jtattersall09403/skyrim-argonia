@@ -52,7 +52,8 @@ static class TalkReach
             if (seq == null) f.Add($"{q.EditorID}: Start Game Enabled with dialogue, and no SEQ file given for the plugin");
             else if (!seq.Contains(q.FormKey.ID)) f.Add($"{q.EditorID}: Start Game Enabled with dialogue, not in the plugin's SEQ file");
         }
-        foreach (var t in mod.DialogTopics)
+        // an override of an earlier plugin's topic (the places' talk held during a core exchange) is reached there
+        foreach (var t in mod.DialogTopics.Where(t => t.FormKey.ModKey == mod.ModKey))
         {
             var name = t.EditorID ?? t.FormKey.ToString();
             if (t.Quest.IsNull || !quests.ContainsKey(t.Quest.FormKey) && t.Quest.FormKey.ModKey == mod.ModKey) f.Add($"{name}: no quest of the plugin owns it");

@@ -154,11 +154,11 @@ step "SKSE stage, papyrus, scenes"
 # the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
 quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=out/SEQ/ArgoniaScenes.seq
 [ -f "$scenes_seq" ] || { echo "no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)" >&2; exit 1; }
-quests_key=$(input_key "$esp" "$esm" "$argonia" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
+quests_key=$(input_key "$esp" "$esm" "$argonia" "$scenes" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
 if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"; else
-  ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
+  ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
     || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
-  key_mark quests "$(input_key "$esp" "$esm" "$argonia" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
+  key_mark quests "$(input_key "$esp" "$esm" "$argonia" "$scenes" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
 fi
 step "quests (seed, read back, diff, checks)"
 # the quests held to the proven set: a check alone, rerun when the ledger, the stations or the quest forms move

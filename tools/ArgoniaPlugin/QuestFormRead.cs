@@ -643,7 +643,8 @@ static class QuestFormRead
         bool BlockingStart(IDialogTopicGetter t) => c.Mod.DialogBranches.FirstOrDefault(b => b.FormKey == t.Branch.FormKey) is { } b
             && ((b.Flags ?? 0) & DialogBranch.Flag.Blocking) != 0 && b.StartingTopic.FormKey == t.FormKey;
         var openingLinks = c.Mod.DialogTopics.Where(BlockingStart).SelectMany(t => t.Responses).SelectMany(i => i.LinkTo).Select(x => x.FormKey).ToHashSet();
-        foreach (var t in c.Mod.DialogTopics)
+        // an earlier plugin's topic overridden here carries only the core-exchange holds (CoreHolds.cs), no line of ours
+        foreach (var t in c.Mod.DialogTopics.Where(t => t.FormKey.ModKey == c.Mod.ModKey))
         {
             var br = c.Mod.DialogBranches.FirstOrDefault(b => b.FormKey == t.Branch.FormKey);
             foreach (var info in Ordered(t.Responses, No))

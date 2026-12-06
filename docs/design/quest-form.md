@@ -30,12 +30,17 @@ throughout). Ids, form keys, editor ids and positions are plain strings and numb
 A **speaks-first** line is the one package a quest has: the person stands where `at` says, a few steps from where the player appears, and says it; he does not walk.
 The line is the person's own opening: he knows the player and says what he came to say, and the player's choices
 that follow answer it: its `answers`, which its response links to, are what keeps the dialogue open after it (a
-force-greet whose response links nowhere is said in passing and the menu never opens). An opening that moves no
-stage leaves its answers to set the stage that closes the window, so a player who walks away meets it again; one
-that moves the stage links to answers open at the stage it moves to (Dralin's: his five gear picks at stage 50). A
-line with nothing to follow (a threat before a fight) carries `passing: true` and links nowhere. It is never copied as
-a topic the player starts or as a greeting. `speaks-first-leads` refuses a copy, an unmarked opening with no answers,
-and an opening that moves the stage to where its answers are shut.
+force-greet whose response links nowhere is said in passing and the menu never opens). The opening moves no stage:
+its answers set the stage that closes the window (Dralin's five gear picks), so a player who walks away meets it
+again. A line with nothing to follow (a threat before a fight) carries `passing: true`, links nowhere and may move
+the stage. It is never copied as a topic the player starts or as a greeting. `speaks-first-leads` refuses a copy, an
+unmarked opening with no answers, and an opening with answers that moves the stage. The force-greet package sits on the
+person's quest alias, whose packages outrank his own routine; a person the quest places greets a player within 500
+units of his spot (farther when the door the player comes out of is farther), a person of the place within 2000 of his
+post. A person in a core exchange offers no other player-chosen topic while it is open: the quests' seed adds
+GetStage != n to his other quests' topics and overrides the places' talk and rumours (ArgoniaScenes.esp, loaded before
+it) with the same holds. `plugin.sh quests` reads the built plugin back for both: `coreholds --check` and
+`speaksfirst`.
 
 **Core exchange first.** A line may carry `core: true`: it belongs to its speaker's core exchange (a first meeting the
 quest stages, the naming, the offer, the choice, the report back: what the player must finish for the quest to make

@@ -1070,15 +1070,9 @@ def _speaks_first(fm: Form):
             out.append(("speaks-first-leads", f"line {ln['id']} speaks first and links to nothing, so it is said in "
                         "passing and the menu never opens: give it answers (the exchange's next topics), or mark it "
                         "`passing` (a threat before a fight)"))
-        by_id = {m["id"]: m for m in fm.lines}
-        for r in ln["results"]:
-            if r.get("do") != "set_stage":
-                continue
-            shut = [a for a in ln["answers"] if a in by_id
-                    and not by_id[a]["first_stage"] <= r["stage"] <= by_id[a]["last_stage"]]
-            if shut:
-                out.append(("speaks-first-leads", f"line {ln['id']} speaks first and moves the stage to {r['stage']}, "
-                            f"where its answers {shut} are shut: its answers move the stage, or are open where it goes"))
+        if ln["answers"] and any(r.get("do") == "set_stage" for r in ln["results"]):
+            out.append(("speaks-first-leads", f"line {ln['id']} speaks first and moves the stage itself: its answers "
+                        "move the stage, never the opening (Bethesda's openings set no stage; the reply does)"))
     return out
 
 
