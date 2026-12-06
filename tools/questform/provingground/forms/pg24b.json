@@ -20,6 +20,18 @@
    "journal": null
   },
   {
+   "number": 5,
+   "shown": false,
+   "ending": "none",
+   "results": [
+    {
+     "do": "switch_on",
+     "ref": "creature.pg24b.deer"
+    }
+   ],
+   "journal": null
+  },
+  {
    "number": 10,
    "shown": true,
    "ending": "none",
@@ -77,7 +89,7 @@
   {
    "id": "creature.pg24b.deer",
    "kind": "person",
-   "enabled": true,
+   "enabled": false,
    "placement": {
     "base": {
      "kind": "template_person",
@@ -94,6 +106,29 @@
     "x": -22768.0,
     "y": 210036.0,
     "z": 248.0,
+    "rz": 0.0
+   }
+  },
+  {
+   "id": "zone.pg24b.post",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "033F50:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22618.0,
+    "y": 209426.0,
+    "z": 266.4,
     "rz": 0.0
    }
   }
@@ -120,10 +155,17 @@
  ],
  "triggers": [
   {
-   "id": "death.creature.pg24b.deer.0-10",
+   "id": "arrive.zone.pg24b.post.0-5",
+   "kind": "arrive",
+   "ref": "zone.pg24b.post",
+   "prerequisite": 0,
+   "sets": 5
+  },
+  {
+   "id": "death.creature.pg24b.deer.5-10",
    "kind": "death",
    "ref": "creature.pg24b.deer",
-   "prerequisite": 0,
+   "prerequisite": 5,
    "sets": 10,
    "choice": true
   }
