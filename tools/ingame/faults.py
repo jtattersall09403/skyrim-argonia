@@ -85,8 +85,8 @@ def write(place: str, rows: list[dict], places: Path = PLACES) -> None:
 
 def still(n, stills: Path = STILLS) -> tuple[str, dict]:
     """The still numbered n, or named by its name's start (`424-B9` where two share 424): its file name without .json,
-    and its spot. The settled one when several match."""
-    k = str(n)
+    and its spot. The settled one when several match. A still's path is taken by its file name."""
+    k = Path(str(n)).name.removesuffix(".jpg").removesuffix(".json")
     hits = sorted(stills.glob(f"{int(k):03d}-*.json")) if k.isdigit() else sorted(stills.glob(f"{k}*.json"))
     if not hits:
         raise SystemExit(f"faults: no still {n} in {stills}")

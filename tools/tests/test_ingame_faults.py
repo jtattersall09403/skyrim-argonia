@@ -462,3 +462,9 @@ def test_a_deployed_plugin_is_kept_past_the_next_build(env, tmp_path, monkeypatc
     assert F.add("town", 9, "x", places=places, stills=stills, **O)["name"] == "009-kept"
     with pytest.raises(SystemExit, match="nothing to record"):
         F.record_deploy(tmp_path / "built")
+
+
+def test_a_still_is_named_by_number_name_or_path(tmp_path):
+    (tmp_path / "3329-ck.json").write_text(json.dumps({"state": {}}))
+    for n in (3329, "3329-ck", str(tmp_path / "3329-ck.jpg"), "/elsewhere/3329-ck.json"):
+        assert F.still(n, tmp_path)[0] == "3329-ck"

@@ -580,3 +580,12 @@
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796518722.05, "end": 1796518742.18, "secs": 20.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796518347", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "phase", "at": 1796518761.17, "name": "waiting on lead", "note": "", "pass": "p1796518347"}
 {"t": "pass", "at": 1796518761.32, "edge": "end", "what": "builder: a hostile person keeps its template's AI, aggro radius on; read-back check; rebuild; re-walk", "pass": "p1796518347"}
+{"t": "pass", "at": 1796519087.53, "edge": "start", "what": "re-walk pg13 pg08 pg15 pg16 pg20 pg35 pg36 on a2e420200cfd, filmed", "id": "p1796519087", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796519087.59, "name": "walk: lay and start", "note": "", "pass": "p1796519087"}
+{"t": "phase", "at": 1796519362.48, "name": "walk: pg13", "note": "", "pass": "p1796519087"}
+{"t": "phase", "at": 1796519998.54, "name": "walk: pg15", "note": "", "pass": "p1796519087"}
+{"t": "phase", "at": 1796520279.59, "name": "walk: pg16", "note": "", "pass": "p1796519087"}
+{"t": "phase", "at": 1796520418.28, "name": "walk: pg20", "note": "", "pass": "p1796519087"}
+{"t": "phase", "at": 1796520594.09, "name": "walk: pg35", "note": "", "pass": "p1796519087"}
+{"t": "phase", "at": 1796520775.29, "name": "walk: pg36", "note": "", "pass": "p1796519087"}
+{"t": "phase", "at": 1796521274.06, "name": "walk: pg13", "note": "", "pass": "p1796519087"}

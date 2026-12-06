@@ -122,6 +122,19 @@ class Walk {
   std::vector<std::string> lines_;
 };
 
+// The walk's clock: seconds of play, which stand still while a menu pauses the game. A step's settle time is
+// counted on it, so a stage whose fragment waits on a message box (or the console held open) is read once the
+// player has answered, and no verdict box is raised over another box.
+struct PlayClock {
+  double played{0};
+  double last{-1};
+  double advance(double now, bool paused) {
+    if (last >= 0 && !paused) played += now - last;
+    last = now;
+    return played;
+  }
+};
+
 // The log's file name for a walk of a station (the Saves folder's sync carries ArgoniaProof-* to the pool).
 inline std::string log_name(const std::string& station, const std::string& utc_stamp) {
   return "ArgoniaProof-" + station + "-" + utc_stamp + ".log";

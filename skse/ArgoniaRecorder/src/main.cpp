@@ -136,6 +136,7 @@ struct Recorder {
   std::map<std::string, std::string> shown;
   std::string stamp;
   std::atomic<bool> armed{false};
+  PlayClock clock;  // the walk's seconds of play: still while a menu pauses the game
 
   void Load() {
     for (auto& e : fs::directory_iterator("Data/SKSE/Plugins/ArgoniaRecorder")) {
@@ -155,13 +156,16 @@ struct Recorder {
 
   void Tick() {
     if (!armed) return;
+    auto real = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+    bool paused = RE::UI::GetSingleton()->GameIsPaused();
+    auto secs = clock.advance(real, paused);
+    if (paused) return;  // nothing is read or judged under a menu: a stage's fragment may be waiting on it
     for (auto& s : stations) {
       auto* q = QuestOf(s.quest);
       if (!q || !q->IsRunning()) { if (!walks.contains(s.id)) continue; }
       auto [it, fresh] = walks.try_emplace(s.id, s);
       auto& w = it->second;
       auto before = w.lines().size();
-      auto secs = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
       auto st = w.tick(secs, ReadState);
       if (w.lines().size() != before) {
         std::ofstream out(LogPath(s.id), std::ios::app);
@@ -188,6 +192,7 @@ void OnMessage(SKSE::MessagingInterface::Message* m) {
     std::strftime(buf, sizeof buf, "%Y%m%dT%H%M%SZ", std::gmtime(&t));
     g.stamp = buf;
     g.walks.clear();
+    g.clock = {};
     g.armed = true;
   }
   if (m->type == SKSE::MessagingInterface::kPostLoadGame) {

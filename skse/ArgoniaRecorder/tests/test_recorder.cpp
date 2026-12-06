@@ -108,6 +108,20 @@ int main() {
   CHECK(plain(spell, "unknown") == "you should know 0001:X.esp, but you do not");
   Check en = parse("station a Q t\nstep 1 x\nwhen enabled 0002:X.esp no\n").station.steps[0].when[0];
   CHECK(plain(en, "yes") == "0002:X.esp should be gone, but it is there");
+  // the play clock stands still while the game is paused: a stage held by a message box for 30 s is not a miss
+  PlayClock clock;
+  CHECK(clock.advance(100, false) == 0);
+  CHECK(clock.advance(102, false) == 2);
+  CHECK(clock.advance(132, true) == 2);
+  CHECK(clock.advance(133, false) == 3);
+  Walk w3(p.station);
+  set("stage ARG_PG_TakeInside >= 10", "20");
+  set("objective ARG_PG_TakeInside 10 shown", "shown");
+  set("items player 000A02:ArgoniaProvingGround.esp = 0", "0");
+  set("done ARG_PG_TakeInside 20", "not done");
+  CHECK(w3.tick(clock.advance(140, false), read) != Status::Fail);
+  CHECK(w3.tick(clock.advance(141, false), read) != Status::Fail);
+  CHECK(w3.tick(clock.advance(180, true), read) != Status::Fail);
   CHECK(log_name("pg-take-inside", "20261129T120000Z") == "ArgoniaProof-pg-take-inside-20261129T120000Z.log");
 
   if (failed) std::fprintf(stderr, "%d failed\n", failed);
