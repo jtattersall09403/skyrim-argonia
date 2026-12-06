@@ -95,8 +95,7 @@ People of one place may give the place's own answer to a place topic in much the
 rule allows; the person shows in their greeting, their own topics and their attitude.
 
 **Length by kind.** A reply's length follows its kind (`voices.md`, "Length by kind"), each kind at its own length with room to say its whole: a greeting is a short hello coloured by the person's situation and attitude, with their name and trade left for `self`; a topic answer commonly 20 to 70 words; directions and rumours longer still.
-A line says one thing clearly, in full readable sentences with one fact to a clause. A long reply is several clear sentences (their lengths: the next paragraph). A term an outsider would not know ("the Owing", "root-herald",
-"the city's runners") is explained in a clause the first time a speaker tells it to the player. Say a thing once and stop there (B29 refuses a tag by negation such as "and no other way").
+A line says one thing clearly, in full readable sentences with one fact to a clause. A long reply is several clear sentences (their lengths: the next paragraph). A term an outsider would not know is glossed as section 4 says ("A person's first topic reply"). Say a thing once and stop there (B29 refuses a tag by negation such as "and no other way").
 
 **An answer is shown a response at a time.** The lengths above are an answer's total. The game shows it as
 Skyrim does, one response at a time, a line or two on screen: Skyrim's responses run 12 words at the median (a

@@ -106,8 +106,8 @@ general.md's table of dramatic jobs, not scripted.
    the record's `rumours` rows, one each (`place`, `person` by people-source id, `text`), which the build gates on the
    quest's start window. A rumour never tells how the quest ends.
 2. **A stage moves only by an allowed trigger**: a line the player picks, a named thing taken, a named thing used or
-   read, a named person dying, another quest's stage. To have the player find a place, put a named thing there to
-   use, read or take, or a person there to speak to. A person who must be elsewhere next is switched off while the
+   read, a named person dying, another quest's stage, the player's arrival in an arrival zone (7a). To have the player
+   find a place, put a named thing there to use, read or take, a person there to speak to, or an arrival zone. A person who must be elsewhere next is switched off while the
    player is in another cell and on where they are found, and their line says they went ahead.
 3. **A hand-in is gated on the thing held**, however it was got. Taking a thing writes only a journal note; a thing
    held before its step opens moves the quest as the step begins (`set_stage` `if_held`).
@@ -210,8 +210,7 @@ general.md's table of dramatic jobs, not scripted.
       to `to`, a marker past the place's edge, and the ending switches her off.
 12. **True of the built world.** Every place, person and thing the record or a line mentions is a placement or stands
     there in the census; a place is called what its building reads as; a person's work is work they are seen doing.
-    When a host, prop or person is cut or moved, search the quest's rows and lines for its nouns and change every hit
-    in the same commit.
+    A cut or a move is a search (§7 step 4).
 13. **Simple and active.** At most two real choices and three endings; about 8 stages for a middle-sized quest, 12
     for a large one. Action, danger and discovery drive it; law and procedure are background, never the climax.
 
@@ -234,7 +233,7 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    - *a message box* for what happens off screen or in a vision, and *a note or book to read* where the fact is
      written in the world.
    An optional topic is never the only channel for something the next step needs.
-   Writing the journal entry and its objective, in order:
+2b. **Writing the journal entry and its objective**, in order:
    1. The entry records what the player has just been told, seen or overheard in the world (sometimes with a little
       more detail). Every fact in it has another carrier at or before that stage, so nothing is learnt first from
       the journal.
@@ -321,7 +320,7 @@ The sections are those of [quest-record.md](quest-record.md) §2.
    Speech), some by the giver giving only a town to ask in. Every person the quest sends the player to at a place gets the ask for
    a person block (`python3 -m tools.questform.findperson add <record> <stage> <person>`). A place not drafted yet
    that makes a good landmark may be named; promise it (`python3 -m tools.questform.routes promise PLACE CODE "<seen
-   from>"`). Conditions and actions only in the terms the compiler accepts (quest-record.md §intro; a use or a
+   from>"`). Conditions and actions only in the terms the compiler accepts (quest-record.md, its opening paragraphs; a use or a
    read is a `thing_hook` row there); a term the compiler refuses is outside the ceiling.
 9. **Endings**: two or more, each with its outcome table ([principles/choices.md](principles/choices.md)): what the
    player gains and loses in play, who pays and where the player sees it, and the record's `world` and `rewards`
