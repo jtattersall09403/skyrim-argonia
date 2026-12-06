@@ -60,3 +60,5 @@ owner's request covers. Do not read agent transcript files. Unattended: reply wi
 naming what was improved, or "fine" only after the lanes were asked. If no lane is running and nothing is left to
 do, delete this cron.
 ```
+
+- A red that the game files show only after a change reached main is a gap in what agents are told: the same day, add its sentence to docs/design/what-your-change-is-tested-on.md (with its row in the table at its end) and give agents a check that shows it on their own change first.

@@ -56,3 +56,5 @@ several lanes feed, the overall story) is the lead's own work, started when the 
 **Cost.** A note is tens of lines and an answer a dozen; the lead never opens a lane's transcript and never
 re-runs its research. Where a blocker is the owner's (a credit, a call), the lead posts it at once on the issue it
 comes from (`owner_inbox.py --post call --on N`) and the lane carries on with everything else, leaving one idempotent command that finishes the blocked part.
+
+- A red that the game files show only after a change reached main is a gap in what agents are told: the same day, add its sentence to docs/design/what-your-change-is-tested-on.md (with its row in the table at its end) and give agents a check that shows it on their own change first.

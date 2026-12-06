@@ -191,3 +191,7 @@ read-back at zero), `deployed`, `walked` (an agent's hand walk in the deployed g
 walk sheet) and `confirmed` (the owner's word on his issue); and `quest:plumbing` for the first new-world quest
 build. A station of the block proof is done when `proven --hand` records it. A step found broken again is marked
 `open` the same way. `python3 tooling/work_status.py list quest` shows where each stands.
+
+## Tested on
+
+Every quest, form or station change faces the tests in docs/design/what-your-change-is-tested-on.md. Read the section for the change before starting it, and run its command before the change joins main.

@@ -1,0 +1,62 @@
+# What your change will be tested on
+
+Read this before you start a change, and design the change to pass these tests the first time. Every test here also
+runs after your change reaches main, when the game files are made; a test that goes red there holds back the game
+files for everyone, so run it yourself first. The test of every place check below is named in bold; the list is
+checked against the checks themselves (tools/tests/test_what_your_change_is_tested_on.py), so it cannot fall behind.
+
+## Every change
+
+- Every place's promise list must still agree with what the quests, stations and places say. `make land` runs it on
+  every change (about 4 seconds), whatever kind of file you touched.
+
+## A person, a household or a work stop
+
+- Every person's schedule stop (**people**) must stand on the walking mesh, in a room that exists, at an hour the
+  person is not elsewhere. One command: `python -m tools.places check <place> --only people,streets` (about 2 minutes).
+- The number of people (**population**) stays within the place's kind, at most four to a room.
+- Every person has a face and clothes the player's files hold, and no two people of a place share one (**faces**).
+- A trader, smith or innkeeper has their service, stock and hours (**services**, **stock**).
+
+## A walk, a street, an outdoor piece or the ground
+
+- Every street, path and patrol point (**streets**) lies on the walkable network at its own level, never along water.
+  Same command as people.
+- Every outdoor piece sits on the built ground (**seat**, **land**), is cleared of world plants where it stands
+  (**clear**), and does not sink into another piece (**overlap**).
+- The walking mesh joins across the place (**navmesh**); every door leads somewhere and back (**doors**).
+
+## A room, a source piece or a sign
+
+- Each carried room is built whole (**rooms**), with its collision boxes (**primitives**); nothing Nordic is added
+  (**nordic**); no piece breaks the place's standing rulings (**rulings**).
+- What the studio shows is what the game shows (**parity**); every link in the place's records resolves (**plugin**).
+- The place's law and jail follow its kind (**jail**); nothing is levelled against the player (**levelled**).
+
+## A quest, a quest form or a proving-ground station
+
+- Every placement of a quest or station has the words its promise row quotes: a placement whose name is left empty
+  makes the promise read "None" and fails (**promises**). `make land` shows this; then
+  `python -m tools.places check <place> --only promises`.
+
+## A change to the tools that make places
+
+- A change to tools/places can change every place. Run `python -m tools.places refresh` (it makes and checks every
+  place whose files it touches) before the change joins main.
+
+## A script
+
+- Papyrus scripts are compiled when the game files are made; a script that does not compile fails them. Compile it
+  first as the quest-build skill says.
+
+## Reds found only after a change reached main, 2026-12-06
+
+Each became a sentence above the same day.
+
+| Time | Red | Sentence above | Could you have seen it first? |
+|---|---|---|---|
+| 14:49 | Helstrom still out of date after remaking: its plan had problems | A place change: run `check <place>` | yes, `python -m tools.places check helstrom` |
+| 14:56 | Helstrom **people** (2): work stops off the walking mesh | A person or work stop | yes, about 2 minutes |
+| 15:20 | Helstrom **streets** (5): street points off the walkable network | A walk or street | yes, about 2 minutes |
+| 15:35 | the game files' own form-id commit not pushed | (a tool fault, fixed) | no |
+| 16:17 | proving-ground **promises** (2): a station placement with no name | A quest or station | yes, now in `make land` |

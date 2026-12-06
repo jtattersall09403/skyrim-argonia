@@ -342,6 +342,12 @@ def main(argv=None) -> int:
         ok = step("places' promises (quest text)", [_py(), "-m", "tools.places", "promises", "--quest-text"],
                   "a place's promise row says quest text that changed: python -m tools.places promises <place> --fill, "
                   "then judge and write each row by hand against the new words (place-story; consistency.md)")
+    if ok:   # every place's promises, about 3 s: any red the game-files check would show, shown at landing
+        main_faults = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / "main-promise-faults.json"
+        ok = step("every place's promises", [_py(), "-m", "tools.places.promises_all", "--new-against",
+                                             str(main_faults)],
+                  "this change breaks a place's promise list (above): python -m tools.places promises <place> --check, "
+                  "then fix the quest, station or place row it reads (place-story)")
     for pid in places_of(paths) if ok else []:   # its place rows kept by what they read (tools/places/draft/rowcache.py)
         ok = draft_check(pid, a.base) and ok
     if ok and any(p.startswith("story/data/sick-hist-") or p.endswith("/states.jsonl") for p in paths):

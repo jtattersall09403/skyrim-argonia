@@ -218,3 +218,7 @@ with builds and checks run beside his editing:
 ## How the skills learn
 
 The owner's finalised edits run `place-lessons`, which rewrites the sub-skill that owns each fault class.
+
+## Tested on
+
+Every place change faces the tests in docs/design/what-your-change-is-tested-on.md. Read the section for the change before starting it, and run its command before the change joins main.

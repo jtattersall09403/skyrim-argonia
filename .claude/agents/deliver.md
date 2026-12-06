@@ -42,3 +42,5 @@ Spawns: find, run, research, deliver-small, reader. Never: deliver, check.
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.
 - You never post to the owner (no issue, no comment): return the text for him and the number of the owner's issue it belongs on; the lead posts it.
+
+Before any change, read docs/design/what-your-change-is-tested-on.md: the tests your kind of change will face, each with its one command. Design the change to pass them, and run that command before the change joins main.

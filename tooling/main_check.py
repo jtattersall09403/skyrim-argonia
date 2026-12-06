@@ -90,6 +90,10 @@ def place_checks(tree: Path, last: str, head: str, run=subprocess.run, now=None)
     t0, bad = now(), 0
     try:
         changed = changed_places(last, head)
+        allf = run_json(tree, "import json\nfrom tools.places import promises_all\nprint(json.dumps(promises_all.all_faults()))", "-")
+        if isinstance(allf, dict):   # main's own faults: a landing is held only for faults it brings (land_gate.py)
+            STATE.mkdir(parents=True, exist_ok=True)
+            (STATE / "main-promise-faults.json").write_text(json.dumps(allf))
         for pdir in sorted((tree / "newworld" / "places").glob("*/place.json")):
             pid = pdir.parent.name
             if not (pdir.parent / "promises.jsonl").exists():
