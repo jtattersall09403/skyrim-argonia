@@ -143,3 +143,14 @@ def test_a_first_entry_hearing_is_played_once_by_a_box_at_the_way_in(tmp_path):
     assert not any(s["shown"] or s["ending"] != "none" for s in form["stages"])
     doc["scenes"][1]["at"] = 10
     assert any("not both" in f for f in scenes.faults(doc, root))
+
+
+def test_a_patroller_is_never_in_the_hall_its_patrol_stop_names(tmp_path):
+    """Raxeela-Hut (Helstrom walk 5): her day's 8 to 8 stop was a patrol naming the Xanmeer's door post, but a patrol
+    walks its chain of outdoor points, so she walked the city all day and neither hearing ever played."""
+    root, doc = _hall(tmp_path, at=10)
+    rows = {"p.a": [{"start": 8, "hours": 12, "kind": "patrol", "at": {"space": "hall", "ref": "p.post"}}],
+            "p.b": [{"start": 10, "hours": 2, "kind": "work", "at": {"space": "hall"}}]}
+    (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
+                                                                 for k, v in rows.items()))
+    assert scenes.never(doc, root)[-1:] == ["p/hearing: its speakers' routines never have them both in hall and awake at 10"]

@@ -128,7 +128,7 @@ game's state is written beside the still and burnt into a caption strip under it
     tools/ingame/hand.sh <label> <action>
 
 - **Keys**: `-Keys 'W:1.5,SPACE'` holds W for 1.5 seconds and then presses Space. E activates, Tab closes a menu,
-  and the tilde key opens or closes the console.
+  and `TILDE` (by that name) opens or closes the console.
 - **Mouse**: `-Mouse '400,0'` turns the view. `-Mouse 'wheel,10'` zooms in and `'wheel,-10'` zooms out.
   `-Mouse click` clicks. When the console is open, `-Mouse 'pick,x,y'` selects the thing under that screen pixel.
 - **Console**: `-Console 'line|line'` opens the console, enters each line and closes it again. `-KeepConsole` leaves

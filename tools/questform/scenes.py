@@ -129,10 +129,12 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
 
 
 def routine_hours(person: dict, space: str = "exterior") -> set[int]:
-    """The hours a person's routine has them awake in a space (outdoors unless another is named)."""
+    """The hours a person's routine has them awake in a space (outdoors unless another is named). A patrol stop walks
+    its patrol chain, whose points are outdoors, whatever its `at` names: its hours are outdoor hours."""
     out: set[int] = set()
     for r in person.get("routine") or []:
-        if r.get("kind") != "sleep" and (r.get("at") or {}).get("space") == space:
+        where = "exterior" if r.get("kind") == "patrol" else (r.get("at") or {}).get("space")
+        if r.get("kind") != "sleep" and where == space:
             out |= {(r["start"] + i) % 24 for i in range(r["hours"])}
     return out
 

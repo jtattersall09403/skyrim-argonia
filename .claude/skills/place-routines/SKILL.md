@@ -36,7 +36,11 @@ the stop. Where a person
 must take one way to a stop (round the back of the tents, along the jetty), draw it: the stop's Draw the way here in
 the People panel, taps along the way, Done (a stop's `route`); the build lays it as a marker chain the person walks
 point by point before the stop, which `check people` reads back. A person has at most ten drawn ways. A round walked
-all the while, a guard's, is a patrol (at least two points).
+all the while, a guard's, is a patrol (at least two points). A patrol stop walks its chain of outdoor points
+whatever its own place names, so a post in a room (a door warden in a hall) is a `work` stop at its marker, never a
+patrol; a patroller never stands still to speak a scene, and `scenes` names a scene whose speaker patrols as never
+played. A stop is reached by walking at about 240 units a game minute, so a day whose stops lie far apart starts
+each stop early enough to arrive before what it is for (a hearing, a stall's hours).
 
 ## How complete people are
 
