@@ -522,3 +522,14 @@ def test_a_lane_commit_named_in_a_note_is_found_as_it_landed(tmp_path):
     git("commit", "-q", "--allow-empty", "-m", "the cure")   # the cure as it landed, rebased
     main = git("rev-parse", "HEAD")
     assert F.landed(lane, tmp_path) == main[:12] and F.landed(main, tmp_path) == main
+
+
+def test_the_same_fault_found_again_reopens_its_row(tmp_path):
+    from tools.ingame import faults as FA
+    p = tmp_path / "places"; (p / "town").mkdir(parents=True)
+    r1 = FA.add("town", None, "the gate floats", "r1c2", None, "seat", places=p, origin=FA.ORIGINS[0], evidence="walk 1")
+    rows = FA.read("town", p); rows[0]["state"] = "cured"; FA.write("town", rows, p)
+    r2 = FA.add("town", None, "The gate  floats", None, None, None, places=p, origin=FA.ORIGINS[0], evidence="walk 2")
+    rows = FA.read("town", p)
+    assert len(rows) == 1 and r2["id"] == r1["id"] and rows[0]["state"] == "open"
+    assert rows[0]["log"][-1]["state"] == "reopened"

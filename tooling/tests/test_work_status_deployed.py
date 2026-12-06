@@ -28,3 +28,22 @@ def test_landed_at_or_before_the_copied_commit_is_marked_deployed(tmp_path, monk
     marked, unknown = W.mark_deployed(two, tmp_path)
     assert sorted(marked) == ["ask:a:deployed", "ask:d:deployed"] and unknown == ["ask:c:landed"]
     assert W.mark_deployed(two, tmp_path)[0] == []
+
+
+def test_a_failed_cure_reopens_its_own_item_and_a_refound_ask_merges(tmp_path, monkeypatch):
+    import projection as P
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/asks.jsonl").write_text(
+        json.dumps({"slug": "directions-in-quests", "title": "t", "steps": ["landed", "deployed", "seen"],
+                    "evidence": "e", "at": "2026-12-06T10:00:00Z"}) + "\n"
+        + json.dumps({"slug": "directions-no-paces", "title": "t2", "steps": ["landed"], "evidence": "e",
+                      "at": "2026-12-06T17:00:00Z"}) + "\n")
+    (tmp_path / "docs/work-status.jsonl").write_text("")
+    monkeypatch.setattr(W.P, "load_pile", lambda repo: {"items": P.ask_items(repo)})
+    before = len(P.ask_items(tmp_path))
+    assert W.reopen("ask:directions-in-quests", "the cure did not hold in game", repo=tmp_path) == \
+        ["ask:directions-in-quests:seen"]
+    assert W.reopen("ask:directions-in-quests:seen", "again", redo=True, repo=tmp_path) == \
+        ["ask:directions-in-quests:seen", "ask:directions-in-quests:landed", "ask:directions-in-quests:deployed"]
+    W.merge("ask:directions-no-paces", "ask:directions-in-quests", "a rule of the same directions work", tmp_path)
+    assert len(P.ask_items(tmp_path)) == before - 1

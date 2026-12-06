@@ -58,3 +58,5 @@ re-runs its research. Where a blocker is the owner's (a credit, a call), the lea
 comes from (`owner_inbox.py --post call --on N`) and the lane carries on with everything else, leaving one idempotent command that finishes the blocked part.
 
 - A red that the game files show only after a change reached main is a gap in what agents are told: the same day, add its sentence to docs/design/what-your-change-is-tested-on.md (with its row in the table at its end) and give agents a check that shows it on their own change first.
+
+- Walks prove owed items; they do not hunt for new faults. A cure that fails in game reopens its own pile item (`python3 tooling/work_status.py reopen <id> --evidence "<why>"`, with `--redo` when the cure must be made again; `faults add` opens the ledger's own row again), never a new item; an ask that repeats earlier work is merged into it (`work_status.py merge`).

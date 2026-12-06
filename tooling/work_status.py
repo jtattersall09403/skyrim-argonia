@@ -13,6 +13,11 @@
     python3 tooling/work_status.py deployed <commit>   after the play machine was updated with main at <commit>
                                                     (tooling/update_play_machine.sh runs it): every item landed at a
                                                     commit at or before it gets `deployed` done
+    python3 tooling/work_status.py reopen <ask:slug | item> --evidence "<why>" [--redo]
+                                                    a cure that failed in game: its `seen` step opens again (with
+                                                    --redo `landed` and `deployed` too); never a new item
+    python3 tooling/work_status.py merge ask:<slug> --into ask:<earlier> --evidence "<why>"
+                                                    an ask that is the same work as an earlier one: counted once
     python3 tooling/work_status.py list [category]      each item of the pile with its state
     python3 tooling/work_status.py quests <built|deployed> <quest id...> --evidence "<the job>"
                                                     what the tools mark themselves: each quest's step done (plugin.sh
@@ -118,6 +123,33 @@ def mark_deployed(commit: str, repo: Path = P.ROOT) -> tuple[list[str], list[str
     return marked, unknown
 
 
+def reopen(item: str, why: str, redo: bool = False, repo: Path = P.ROOT) -> list[str]:
+    """A cure that failed in game is the same work as before: its item's `seen` step opens again (and `landed` and
+    `deployed` too with redo, when the cure must be made again), never a new item. `item` is ask:<slug> or a step id."""
+    ids = {i["id"] for i in P.load_pile(repo)["items"]}
+    base = item.rsplit(":", 1)[0] if item.rsplit(":", 1)[-1] in P.ASK_STEPS else item
+    steps = ["seen"] + (["landed", "deployed"] if redo else [])
+    out = [f"{base}:{s}" for s in steps if f"{base}:{s}" in ids]
+    if not out:
+        raise SystemExit(f"work_status: {item!r} has no step to open again (python3 tooling/work_status.py list)")
+    for i in out:
+        mark(i, "open", f"reopened: {why}", repo)
+    return out
+
+
+def merge(slug: str, into: str, why: str, repo: Path = P.ROOT) -> dict:
+    """An ask that is the same work as an earlier one is merged into it: counted once, as the earlier ask."""
+    slug, into = slug.removeprefix("ask:"), into.removeprefix("ask:")
+    known = {json.loads(x)["slug"] for x in (repo / P.ASKS).read_text().splitlines() if x.strip()}
+    if slug not in known or into not in known or slug == into or not why.strip():
+        raise SystemExit("work_status: merge ask:<slug> --into ask:<earlier slug> --evidence <why>")
+    row = {"slug": slug, "into": into, "why": why.strip(),
+           "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    with (repo / P.ASKS_MERGED).open("a") as h:
+        h.write(json.dumps(row) + "\n")
+    return row
+
+
 def commit_mark(label: str, paths: list[str], repo: Path = P.ROOT) -> bool:
     """A mark made in the main tree is committed by path at once (lane_commit.sh); in a worktree the lane commits it.
     The mark is already written: a failed commit prints its cure and never fails the mark."""
@@ -135,7 +167,9 @@ def commit_mark(label: str, paths: list[str], repo: Path = P.ROOT) -> bool:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("start", "done", "open", "list", "quests", "add", "deployed"))
+    ap.add_argument("verb", choices=("start", "done", "open", "list", "quests", "add", "deployed", "reopen", "merge"))
+    ap.add_argument("--into", default="")
+    ap.add_argument("--redo", action="store_true", help="reopen: the cure must be made again (landed, deployed too)")
     ap.add_argument("item", nargs="?")
     ap.add_argument("quests", nargs="*")
     ap.add_argument("--evidence", default="")
@@ -154,6 +188,14 @@ def main(argv=None) -> int:
         if a.item not in ("built", "deployed") or not a.quests:
             ap.error("quests <built|deployed> <quest id...>")
         print("marked:", ", ".join(mark_quests(a.item, a.quests, a.evidence or "the tool's run")) or "nothing new")
+        return 0
+    if a.verb == "reopen":
+        print("open again:", ", ".join(reopen(a.item or "", a.evidence or "the cure did not work in game", a.redo)))
+        commit_mark(f"{a.item} reopened", ["docs/work-status.jsonl"])
+        return 0
+    if a.verb == "merge":
+        print(json.dumps(merge(a.item or "", a.into, a.evidence)))
+        commit_mark(f"{a.item} merged into {a.into}", [P.ASKS_MERGED])
         return 0
     if a.verb == "deployed":
         if not a.item:

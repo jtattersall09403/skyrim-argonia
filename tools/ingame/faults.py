@@ -461,12 +461,30 @@ def extra_stills(place: str, also: list | None, stills: Path, out: Path | None, 
     return res
 
 
+
+def refind(row: dict, what: str, item: str | None, check: str | None, tile: str | None) -> bool:
+    """Whether a new finding is a row the ledger already holds: the same owner item, the same check at the same
+    tile, or the same words."""
+    norm = lambda t: " ".join(str(t or "").lower().split())
+    return bool((item and row.get("owner_item") == item)
+                or (check and tile and row.get("check") == check and row.get("tile") == tile)
+                or (norm(what) and norm(row.get("what")) == norm(what)))
+
 def add(place: str, n: int, what: str, tile: str | None = None, item: str | None = None, check: str | None = None,
         places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None,
         out: Path | None = None, also: list | None = None) -> dict:
     if origin not in ORIGINS or not evidence:
         raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
     rows = read(place, places)
+    # the same fault found again (a cure that did not work in game) is its own row opened again, never a new row
+    same = next((r for r in rows if refind(r, what, item, check, tile)), None)
+    if same is not None:
+        if same["state"] != "open":
+            same["log"].append({"at": today(), "state": "reopened", "still": n, "evidence": evidence})
+            same["state"] = "open"
+            write(place, rows, places)
+        same["refound"] = True
+        return same
     if n is None:   # a fault found in the records (at a deploy, a check), not yet seen in a still: marked unseen
         if not evidence:
             raise SystemExit("faults: an unseen fault needs --origin-evidence saying where it was found")
@@ -896,7 +914,7 @@ def main(argv: list[str]) -> int:
         if (o.still is None) != o.unseen:
             raise SystemExit("faults add: give --still, or --unseen for a fault no still shows yet")
         row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also)
-        print(f"{row['id']} open: {row['name'] or 'unseen'}")
+        print(f"{row['id']} " + ("opened again (the same fault as before, not a new one)" if row.pop("refound", False) else f"open: {row['name'] or 'unseen'}"))
     elif o.verb == "deployed":
         if o.from_machine:
             import tempfile

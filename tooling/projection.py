@@ -337,6 +337,16 @@ ASK_STEPS = {"landed": ("landed on main", None),
              "seen": ("seen in the game by an agent's hand walk", "per_check")}
 
 
+ASKS_MERGED = "docs/asks-merged.jsonl"
+
+
+def asks_merged(repo: Path) -> dict[str, str]:
+    """{ask slug: the earlier ask it is the same work as} (tooling/work_status.py merge)."""
+    f = repo / ASKS_MERGED
+    rows = [json.loads(x) for x in (f.read_text().splitlines() if f.exists() else []) if x.strip()]
+    return {r["slug"]: r["into"] for r in rows}
+
+
 def ask_items(repo: Path) -> list[dict]:
     """The owner's asks (docs/asks.jsonl, one row per ask, added by tooling/work_status.py add) as pile items, one per
     step. One deploy lays every landed ask at once and is already the tail's deploy step, so `deployed` carries no time
@@ -345,10 +355,13 @@ def ask_items(repo: Path) -> list[dict]:
     time."""
     f = repo / ASKS
     out = []
+    merged = asks_merged(repo)
     for line in (f.read_text().splitlines() if f.exists() else []):
         if not line.strip():
             continue
         a = json.loads(line)
+        if a["slug"] in merged:   # the same work as an earlier ask: counted once, as that ask
+            continue
         for st in a["steps"]:
             what, like = ASK_STEPS[st]
             out.append({"id": f"ask:{a['slug']}:{st}", "what": f"ask: {a['title']} ({what})", "category": "ask",
