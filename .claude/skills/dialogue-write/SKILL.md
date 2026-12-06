@@ -118,8 +118,7 @@ speaker on how recognisable they are from a few lines. The reader pass reads all
 player meets it (and later several places together) and answers, with examples: does everyone sound the same, in
 length, rhythm or way of answering? Does anyone read as a gimmick or a caricature?
 
-
-The speaker and the player can each be any of the ten races. Use the speaker's voice card in `voices.md`
+**Listener variants.** The speaker and the player can each be any of the ten races. Use the speaker's voice card in `voices.md`
 (contraction rate, sentence length, self-reference, address). Write listener variants where the line
 changes:
 
@@ -133,7 +132,7 @@ changes:
 Every run finds its models first, a rewrite of one line included. The corpus
 (`$ARGONIA_PRIVATE/dialogue/morrowind/morrowind-full.json`, never committed; `ARGONIA_PRIVATE` is
 `/home/ubuntu/argonia-private`) is split by topic kind into `groups/` by `corpus_split.py` (run it once if the
-folder is missing). The writer is started directly by the lane that orchestrates, never through a driver agent between them: only then can it
+folder is missing). The writer is started directly by the lane that orchestrates: only then can it
 start agents. Spawn one `corpus-find` agent per group the brief's topics touch, in parallel, each given its
 group file, the speaker (race, sex, role, chattiness, friendliness), its topics with their bands, and its report
 path `$ARGONIA_PRIVATE/dialogue/morrowind/finds/<speaker ref6 or brief name>/<group>.txt`. The groups: greetings
@@ -149,8 +148,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 
 ## 4. Voice rules
 
-A line that speaks of a village's sick Hist follows place-story "Quest states".
-
+- **A line about a village's sick Hist** follows place-story "Quest states".
 - **A line tells; a question is a choice.** A speaker asks the player something ("What name?", "Did you see?", "Give
   me a reason", "Are you crossing?") only when the brief lists the reply topics. With none, the speaker says what
   they know or what they need, as a statement.

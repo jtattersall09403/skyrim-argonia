@@ -34,7 +34,7 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
   gives it, the deed and its things are given, its blocks are listed, and it ends with `learn_power` at the scar
   teaching the row's power (the spell record of the magic patch). A deed marked "found at its site" starts on the
   take or the kill there and its journal points to the tree. Write it as a minor quest at the tree's place when that
-  place is drafted; A deed that needs a block not yet proven waits for its station (quest-build, Proving a block).
+  place is drafted; a deed that needs a block not yet proven waits for its station (quest-build, Proving a block).
 - **A new premise** with no row: export a small worked quest of the same group (`quest.local.lq25`) as the shape to
   fill, and give it a new id and code. The code is two capitals and two digits: take the prefix the place's quests
   already use (`db query "SELECT code FROM quest WHERE settlement = '<place id>' ORDER BY code"`; the longest run
@@ -239,8 +239,7 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
       the journal.
    2. Write the entry to [dialogue-write](../dialogue-write/SKILL.md) section 5 step 3 (B24, B25); it applies to
       `claim` and plot prose too.
-   3. End with a call to action for the step, varied ("I should", "she asked me to", "I was told to"; "I'm to" at
-      most once a record, lint B19).
+   3. End with the call to action of rule 10; "I'm to" at most once a record (lint B19).
    4. The objective (the toast and the quest list) is an imperative that uses the place or person as the game shows
       them.
    An optional topic is not the only channel for something the next step needs.
@@ -333,8 +332,9 @@ The sections are those of [quest-record.md](quest-record.md) §2.
     written back there. With it, each shown stage's `information` (§3a). `python3 -m tools.questform.directions check
     <record>` passes (its bookkeeping: `sends`, a journal entry and every teller's line written).
 10b. **Terms**: the quest's `terms` (§3a step 5).
-11. **Topics**, per person and stage window, in the order the player meets them (a line that mentions a village's sick Hist follows place-story "Quest states"):
+11. **Topics**, per person and stage window, in the order the player meets them:
     - prompts follow dialogue-write section 4;
+    - a line about a village's sick Hist follows place-story "Quest states";
     - the `intent` says in plain words every fact the line gives (quest-record.md, the topics section);
     - a line that sets a stage the journal relies on never refuses;
     - a question the speaker asks has one answer topic per reply; otherwise the speaker tells;

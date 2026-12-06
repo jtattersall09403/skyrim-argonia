@@ -56,7 +56,7 @@ Nothing else is blocking: write it as a note with its weight (`high`, `low`), ra
 
 ## 2. Set-up
 
-- You are a fresh agent given only the quest id, the world data and this skill; never the author's reasoning.
+- You are a fresh agent given only the quest id, the world data and this skill.
 - The record: `python3 -m tools.argonia_world.quest_record export <quest id>`. The world:
   `python3 -m tools.argonia_world.db query "SELECT ..."` (`fact` by `place_id`, `npc`, `npc_faction`, `stance*`,
   `culture_*`, the place's other quests; for a place of the new world its record and people in `newworld/story/data` and `newworld/places/<place>/`). The lore: `story/lore/`; the vibe:

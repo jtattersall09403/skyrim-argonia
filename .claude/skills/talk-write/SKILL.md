@@ -11,7 +11,7 @@ are committed, so that no place stands silent while it waits on the owner; the f
 still without a lines file (loop step 4), at most eight at once; a writer that fails leaves its person without
 lines and the others have theirs; `python -m tools.places finalise <place> <save> --retalk` writes the rest. The
 echoes and reader passes (steps 5 and 6) follow by hand over the written lines. Quest lines are the quest's
-(`quest-write`, "The briefs").
+(quest-write, "Hand on", step 3).
 
 `P` is a drafted place of the new world (`outpost-m6-m66`, Teel-Fen Weir). Its inputs are records alone: the
 people source `newworld/sources/people/P.json` (place-people), the placement `newworld/places/P/people.jsonl`,
@@ -56,7 +56,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    it goes into the quest record's `rumours` rows (`place`, `person`, `text`; quest-write); the place's talk store carries none. The build gates each to the quest's start window.
    A quest's ask-around topic (blocks.md "Ask around") is the quest's too: a newly drafted place within reach of a
    place a quest sends the player to gets the topic for the people the rule picks (`python3 -m
-   tools.questform.askaround pick <record> <stage>`), written as that quest's lines. A line that speaks of a village's sick Hist follows place-story "Quest states".
+   tools.questform.askaround pick <record> <stage>`), written as that quest's lines.
 7. **Magic as the people know it.** The brief carries the culture's row of `newworld/sources/magic/magic.json`
    (what its people cast, sell and teach, its hostiles' magic) and the place's `communion` row. People speak of it as folk practice: a tree is heard, a healer mends, the Naga spit sludge. Only foreigners say
    "school" or "Mysticism" (`story/lore/topics/magic-practice.md`). The minder alone tells the deed.

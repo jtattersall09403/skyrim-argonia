@@ -131,7 +131,7 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
   writer turns an outline into a record without inventing; a gap in the outline goes back to the story's author.
 - **Readers and players are fresh agents** who see only what their step allows (quest-review: the record and the
   world; paper players: the game; story readers: the story as a player meets it), without the author's reasoning.
-- **The owner judges look and fun in game**; agents never test in game.
+- **The owner judges look and fun in game**; an agent's hand walk (quest-build section 6) checks that the built quest works.
 
 ## How rounds converge
 
@@ -173,8 +173,6 @@ build fault), by rewriting the section it belongs in so the skill still reads as
 catches it before the game or a block proven at its station where one can exist. A walk's fault is closed only then,
 recorded by `python3 -m tools.ingame.faults teach` (quest-build, "The agent's walk"); `faults untaught` lists the
 rest. Every skill stays a clean recipe: the rule is stated once, in the skill that owns the step, as a plain recipe.
-
-What no check can see yet, the walk looks at by hand (quest-build section 6).
 
 ## Working as lanes
 

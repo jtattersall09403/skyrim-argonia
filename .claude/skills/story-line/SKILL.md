@@ -213,10 +213,8 @@ converge" says.
    It reads for what `sketch` cannot see (buildable.md §7): that the sketch says what the outline says, journal
    entries true of every way, the needs of places, a hostile band away from the speaker at its edge, and one story
    told by stand-ins, choices and switches.
-4. **Gather every finding**, then make one set of changes that answers them together, written into the document, and
-   record the round in "Read on paper". A change for one reader's taste alone is not made; readers splitting on a conflict
-   meant to be ambiguous is welcome and is not a finding; readers agreeing is not a failure either.
-5. **Next round, fresh readers** on the changed version.
+4. **Gather and answer the findings** as quest-system "How rounds converge" sets out, and record the round in "Read
+   on paper". Readers splitting on a conflict meant to be ambiguous is welcome and is not a finding.
 
 **Stop** when a round can retell the story, wants the next chapter, `sketch` passes, the deliverability reader finds
 every step buildable, and nothing new is raised that the author agrees with. Whether readers split on a choice is
