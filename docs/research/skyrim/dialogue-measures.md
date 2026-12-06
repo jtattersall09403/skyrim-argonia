@@ -25,3 +25,13 @@ Skyrim shows one response at a time as a subtitle. An INFO is one turn of the sp
   from their voice type's pool (median 3 Hellos available, 90th percentile 8). Of 1,239 named people, 86 have Hellos
   of their own (median 5, max 15). Of 457 Hellos naming a speaker, 128 are gated on a quest's state. Time of day
   gates 22 of 649 Hellos (GameHour); relationship rank 19.
+
+## Characters per response, all kinds together, and how ours are cut
+
+Over all 44,470 responses of the five files: 64 characters at the median, 95 at the 75th percentile, 120 at the
+90th, 132 at the 95th, 145 at the 99th, 149 at the 99.9th, 158 the longest. 5,559 of 36,110 INFOs hold more than one
+response. The builder cuts a line into responses the same way (tools/ArgoniaPlugin/QuestForm.cs, `Pieces`): whole
+sentences packed while a response stays within 120 characters (`Pack`, Skyrim's 90th percentile), never cut inside a
+sentence; one sentence alone may run to 150 (`SentenceMax`, Skyrim's 99th percentile rounded up), and the prose
+linter's B30 warns on any longer sentence, which the writer splits. The selftest (`questform --selftest`, "pieces")
+holds the rule.

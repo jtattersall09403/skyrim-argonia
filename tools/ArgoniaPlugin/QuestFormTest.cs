@@ -37,6 +37,16 @@ static class QuestFormTest
     static int Cases(string idsPath)
     {
         var bad = 0;
+        // responses: whole sentences packed within QuestForm.Pack, a long sentence never cut
+        {
+            var s40 = new string('a', 39) + ".";
+            var p = QuestForm.Pieces($"{s40} {s40} {s40} {s40}");
+            var longOne = new string('b', 139) + ".";
+            var q = QuestForm.Pieces($"{s40} {longOne} {s40}");
+            if (p.Count != 2 || p.Any(x => x.Length > QuestForm.Pack) || q.Count != 3 || q[1] != longOne)
+            { Console.WriteLine($"FAIL pieces: {string.Join(" | ", p.Select(x => x.Length))} / {string.Join(" | ", q.Select(x => x.Length))}"); bad++; }
+            else Console.WriteLine("ok pieces: packed within 120, a long sentence whole");
+        }
         // the load order: one plugin with one interior cell holding one persistent person; its placed key goes into each form
         var fx = new SkyrimMod(ModKey.FromFileName("Fixture.esm"), SkyrimRelease.SkyrimSE);
         var npc = new Npc(fx) { EditorID = "FxBase" };

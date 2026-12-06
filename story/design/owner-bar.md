@@ -464,9 +464,14 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   way' is sort of annoying here for some reason, and I think I would find that shape of followup annoying everywhere".
   Never add "and no other way", "and nothing else", "and no one else", "and not before" after a statement: say the
   thing once (lint B29).
-- **Keep stays capped in directions and find-person lines** (owner, chat, 2026-12-06): "'Nesh-Deeka keeps the city's
-  runners' - breaks the 'overuse of keeps' rule". Say what the person does there (sends the runners, runs the lodge);
-  her title, keeper of the city's runners, is used sparingly.
+- **Keep stays capped for a person's charge or trade** (owner, chat, 2026-12-06): "'Nesh-Deeka keeps the city's
+  runners' - breaks the 'overuse of keeps' rule"; "'Keeps' overuse should have already been in the rules". The cap
+  on "keep" for holding a place (OR 2026-11-18) covers keeps, keeper and minds for what a person runs or works: say
+  what the person does there ("is in charge of the city's runners", "runs the lodge", "tends the young Hist"); her
+  cover title, keeper of the city's runners, is used sparingly (lint B31).
+- **A term an outsider would not know is explained the first time** (owner, chat, 2026-12-06, approving "Nesh-Deeka
+  is in charge of the city's runners, who carry the elders' word out to the towns"): the first telling of a term the
+  player cannot know ("the city's runners", "the Owing", "root-herald", "Sedge-Wardens") explains it in a clause.
 - **Never "names" as a verb of saying** (owner, chat, 2026-12-06): "ai agents overuse 'names', as in 'names the fault' or 'names the antagonist' or 'the villain is named' or using name in various other ways like this. Should use a variety of different constructions to express these sentiments instead." The tic is the verb, not the noun: a
   character having a name is fine. Say "the note says which part is faulty", "the second scene tells you who the
   villain is", "the file points to the record", "the page lists the places", "the plan shows the order", "the

@@ -1625,12 +1625,15 @@ static class QuestForm
 
     // ---- the lines
     static readonly char[] Ends = ['.', '!', '?'];
-    /// A line's words as responses: split at sentence ends into pieces of about 150 characters (a subtitle each).
+    /// A line's words as responses, a subtitle each: whole sentences packed while a response stays within Pack
+    /// characters (Skyrim's: nine in ten responses under 120, docs/research/skyrim/dialogue-measures.md), never cut
+    /// inside a sentence; a sentence alone may run to SentenceMax (lint B30), the most Skyrim shows at once.
+    public const int Pack = 120, SentenceMax = 150;
     public static List<string> Pieces(string text)
     {
         var lines = new List<string>();
         foreach (var sentence in System.Text.RegularExpressions.Regex.Split(text.Trim(), @"(?<=[.!?])\s+"))
-            if (lines.Count > 0 && lines[^1].Length + 1 + sentence.Length <= 150) lines[^1] += " " + sentence; else lines.Add(sentence);
+            if (lines.Count > 0 && lines[^1].Length + 1 + sentence.Length <= Pack) lines[^1] += " " + sentence; else lines.Add(sentence);
         return lines;
     }
 

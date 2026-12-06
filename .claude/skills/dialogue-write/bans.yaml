@@ -426,3 +426,19 @@
     - Take the north road past the first signpost. Go on past the old ferry stage to the creek lane. The gang cuts reeds there.
   detect: (?:^|(?<=[.!?]\s))[^.!?]{151,}[.!?]
   severity: warn
+- id: B31-keeps-a-charge
+  rule: >-
+    "Keep", "keeper" and "minds" for a person's charge or trade are capped as "hold" and "keep" for a place are (B14):
+    say what the person does there. Nesh-Deeka's cover title, keeper of the city's runners, stands, used sparingly.
+  bad:
+    - Nesh-Deeka keeps the city's runners.
+    - Sleeps-Last keeps the beds at the lodge.
+    - Heem-Jasa minds the young Hist.
+    - The estate's keeper set her a hundred days.
+  good:
+    - Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns.
+    - Sleeps-Last runs the Boatmen's Lodge and lets its beds.
+    - Heem-Jasa tends the young Hist.
+    - Hulm-Tei, who keeps the estate's count, set her a hundred days.
+  detect: (?i)\b(?:keeps|kept|keeping|keep|minds)\s+(?:the|a|an|her|his|their|our|my)\s+(?!(?:word|voice|hands?|distance|feet|head|mouth|eyes|purse|edge|key|bucket|own)\b)[a-z'-]+|\bkeeper\b(?!\s+of\s+the\s+city's\s+runners)
+  severity: warn

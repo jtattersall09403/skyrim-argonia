@@ -101,8 +101,10 @@ rule allows; the person shows in their greeting, their own topics and their atti
 never squashed: a greeting is a short hello coloured by the person's situation and attitude, and their name and trade wait for `self`; a topic answer commonly 20 to 70 words; directions and rumours longer still.
 A line says one thing clearly in full, readable sentences, with no two facts packed into one clause and no clipped
 fragments. A long reply is several clear sentences, each under 150 characters (B30): the builder cuts a reply into
-responses only at sentence ends, and each response shows a line or two on screen, as Skyrim's do (median 64
-characters, nine in ten under 120). Say a thing once; no tag by negation after it ("and no other way", B29).
+responses at sentence ends, packing whole sentences while a response stays within 120 characters, so each shows a
+line or two on screen as Skyrim's do (docs/research/skyrim/dialogue-measures.md). Write the reply as plain
+sentences; never break it into responses by hand. A term an outsider would not know ("the Owing", "root-herald",
+"the city's runners") is explained in a clause the first time a speaker tells it to the player. Say a thing once; no tag by negation after it ("and no other way", B29).
 
 **An answer is shown a response at a time.** The lengths above are an answer's total. The game shows it as
 Skyrim does, one response at a time: write each response as its own row of the lines file (`<topic>\t<text>`,

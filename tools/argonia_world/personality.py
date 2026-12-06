@@ -49,8 +49,8 @@ GREETS = {"talk.greet-stranger", "talk.greet-friend"}
 KIND = {"greeting": (6, 11), "local": (26, 70), "directions": (52, 84), "rumour": (36, 72), "service": (23, 74)}
 TOPIC_KIND = {"talk.greet-stranger": "greeting", "talk.greet-friend": "greeting", "talk.self": "local",
               "talk.place": "local", "talk.work": "local", "talk.news": "local", "talk.directions": "directions"}
-# A response, the piece of an answer shown at once, is cut at sentence ends to at most PIECE characters
-# (tools/ArgoniaPlugin QuestForm.Pieces); a single sentence longer than this cannot be cut and is a fault.
+# A response, the piece of an answer shown at once, is whole sentences packed within 120 characters
+# (tools/ArgoniaPlugin QuestForm.Pieces, Pack); a single sentence longer than PIECE (SentenceMax) is a fault.
 PIECE = 150
 # Responses in one info: Skyrim's answers to a player-chosen topic or quest line run 1 / 1 / 3 / 4 responses at the
 # 10th / 50th / 90th / 99th percentile (docs/research/skyrim/dialogue-measures.md); the 99th is the most one info holds.
