@@ -23,17 +23,35 @@ if [ "${1:-}" = --start ]; then
   exec "$here/job_guard.sh" run ready-build -- "$here/ready_build.sh"
 fi
 
-note() {   # one notice for the tick, and a wake line for the session
-  python3 - "$state" "$1" <<'PY'
-import json, sys
+note() {   # $1 the cause (the fault lines), $2 the whole message. One notice and one wake per new cause: the same
+  # fault found again by a later run says nothing more; the wake names the lanes whose landings brought the commits
+  python3 - "$state" "$1" "$2" <<'PY'
+import hashlib, json, re, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 s = Path(sys.argv[1]); s.mkdir(parents=True, exist_ok=True)
+cause = "\n".join(sorted(re.sub(r"\d+ s\b", "", ln).strip() for ln in sys.argv[2].splitlines() if ln.strip()))
+sig = hashlib.sha256(cause.encode()).hexdigest()[:16]
+seen = s / "ready-build.cause"
+if seen.exists() and seen.read_text().strip() == sig:
+    print("ready-build: the same faults as the last failed run: no new notice"); sys.exit(0)
+seen.write_text(sig + "\n")
+msg = sys.argv[3]
+lanes = []
+try:
+    lands = [json.loads(ln) for ln in open(s / "landings.jsonl")]
+except OSError:
+    lands = []
+for sha in re.findall(r"^  [a-z0-9-]+: ([0-9a-f]{7,}) ", msg, re.M):
+    for ld in lands:   # the first landing whose pushed head holds the commit is the lane that brought it
+        if subprocess.run(["git", "merge-base", "--is-ancestor", sha, ld["sha"]], capture_output=True).returncode == 0:
+            lanes.append(ld.get("branch", "?")); break
 at = f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}"
+to = f" (to {', '.join(dict.fromkeys(lanes))})" if lanes else ""
 with open(s / "notices.jsonl", "a") as w:
-    w.write(json.dumps({"at": at, "by": "ready_build", "what": sys.argv[2]}) + "\n")
+    w.write(json.dumps({"at": at, "by": "ready_build", "lanes": list(dict.fromkeys(lanes)), "what": msg}) + "\n")
 with open(s / "agent-wake-pending", "a") as w:
-    w.write(f"{at} job ready-build: {sys.argv[2].splitlines()[0]}\n")
+    w.write(f"{at} job ready-build{to}: {msg.splitlines()[0]}\n")
 PY
 }
 
@@ -55,6 +73,7 @@ import json, sys, time
 json.dump({"commit": sys.argv[2], "build": sys.argv[3], "seconds": int(sys.argv[4]),
            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(sys.argv[1], "w"), indent=1)
 PY
+      rm -f "$state/ready-build.cause"
       echo "ready-build: main at ${head:0:9} is ready to copy onto the play machine ($(( SECONDS - t0 )) s)"
     else
       faults=$(grep -E "^\s*FAIL|refused|problem|^\s{3,}\S" "$log" | grep -vE "^heavy|accepted:" | cut -c1-200 | head -12)
@@ -62,7 +81,7 @@ PY
       who=""; for p in $places; do
         who+=$'\n'"  $p: $(git log -1 --format='%h %s' ${last:+$last..}HEAD -- "newworld/places/$p" | cut -c1-90)"
       done
-      note "main at ${head:0:9} is not ready for the play machine: its checks failed ($(( SECONDS - t0 )) s); the last ready version (${last:0:9}) stands.
+      note "$faults" "main at ${head:0:9} is not ready for the play machine: its checks failed ($(( SECONDS - t0 )) s); the last ready version (${last:0:9}) stands.
 ${faults}${who:+
 changed since the last ready version by:$who}"
       echo "ready-build: main at ${head:0:9} failed its checks (notice sent)"

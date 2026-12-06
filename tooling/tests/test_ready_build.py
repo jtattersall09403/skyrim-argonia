@@ -35,3 +35,14 @@ def test_a_failure_wakes_with_the_faults_and_keeps_the_last_ready(tmp_path):
     n = json.loads((state / "notices.jsonl").read_text().splitlines()[-1])["what"]
     assert "not ready for the play machine" in n and "stop off the walking mesh" in n and "helstrom:" in n
     assert "ready-build" in (state / "agent-wake-pending").read_text()
+
+
+def test_the_same_fault_wakes_once(tmp_path):
+    r, state = run(tmp_path, False)
+    repo = tmp_path / "repo"
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(state), "ARGONIA_MAIN": str(repo),
+           "READY_LEVEL": "true"}
+    subprocess.run("git -c user.email=a@b -c user.name=a commit -qm two --allow-empty", shell=True, cwd=repo, env=env)
+    r2 = subprocess.run(["bash", str(SH)], cwd=repo, env=env, capture_output=True, text=True)
+    assert "no new notice" in r2.stdout
+    assert len((state / "agent-wake-pending").read_text().splitlines()) == 1
