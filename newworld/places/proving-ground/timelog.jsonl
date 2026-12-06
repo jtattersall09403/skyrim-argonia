@@ -616,3 +616,7 @@
 {"t": "pass", "at": 1796529658.68, "edge": "start", "what": "walk pg03; F016 seen still; pg02 speak-first distance; multi-spell teach check", "id": "p1796529658", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
 {"t": "phase", "at": 1796529672.2, "name": "walk: new game on 3d4e0aae0a27", "note": "", "pass": "p1796529658"}
 {"t": "pass", "at": 1796530487.81, "edge": "end", "what": "walk pg03; F016 seen still; pg02 speak-first distance; multi-spell teach check", "pass": "p1796529658"}
+{"t": "pass", "at": 1796530520.04, "edge": "start", "what": "faults seen judged on its build; three-spell teach station; F016 seen", "id": "p1796530520", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796530520.1, "name": "tool fix: faults seen", "note": "", "pass": "p1796530520"}
+{"t": "phase", "at": 1796530726.71, "name": "three-spell teach station", "note": "", "pass": "p1796530520"}
+{"t": "phase", "at": 1796531545.07, "name": "land", "note": "", "pass": "p1796530520"}

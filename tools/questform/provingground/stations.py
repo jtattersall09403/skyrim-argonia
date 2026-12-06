@@ -79,13 +79,19 @@ TOME_SUMMON, SPELL_SUMMON = "900029:Argonia.esp", "900028:Argonia.esp"
 POTION_MAGICKA = "03EAF7:Skyrim.esm"           # FortifyMagicka01, Potion of Extra Magicka: more magicka for a minute
 SPELL = "02B96B:Skyrim.esm"                    # Frostbite: a load-order spell taught under our name
 SPELL_NAME = "Proving Frost"
+# a trade's pick (MN01's battlemage): three load-order spells taught in one stage, each after its school's skill
+PICK = [("Destruction", "012FCD:Skyrim.esm", "Flames"), ("Alteration", "05AD5C:Skyrim.esm", "Oakflesh"),
+        ("Conjuration", "0640B6:Skyrim.esm", "Conjure Familiar")]
 
 
 def taught(spell):
     """The spell the player holds once SPELL is taught under SPELL_NAME: the builder's copy carrying that name, by its
     key in the stations' formids.json (`spell:<form key>`), so the recorder asks for the spell the player learns."""
     ids = json.loads(Path(__file__).with_name("formids.json").read_text())
-    return f"{int(ids['ids']['questform']['spell:' + spell], 16) & 0xFFFFFF:06X}:{PLUGIN}"
+    got = ids["ids"]["questform"].get("spell:" + spell)
+    if got is None:   # taught under the winning record's own name (no copy: the spell itself), or not built yet
+        return spell
+    return f"{int(got, 16) & 0xFFFFFF:06X}:{PLUGIN}"
 BOUNTY_FACTION = "10CEE9:Skyrim.esm"
 ENEMY_FACTION = "039F26:Skyrim.esm"
 
@@ -783,9 +789,13 @@ def _pg08(st):
     item = ITEMS["lockpick"]
     key = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=b)
     f.form["names"][SPELL] = SPELL_NAME
+    pick = []
+    for skill, spell, name in PICK:     # a trade's pick: each school's skill raised, then its first spell taught
+        f.form["names"][spell] = name
+        pick += [{"do": "raise_skill", "skill": skill, "by": 5}, {"do": "teach_spell", "spell": spell}]
     f.stage(0, "", shown=False)
-    f.stage(10, "Hall Keeper 6 taught me a frost spell and sent me to the bandit up the path outside.",
-            [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}, {"do": "switch_on", "ref": cr}])
+    f.stage(10, "Hall Keeper 6 taught me a frost spell and a battlemage's three, and sent me to the bandit up the path outside.",
+            [{"do": "teach_spell", "spell": SPELL}, *pick, {"do": "switch_on", "ref": b}, {"do": "switch_on", "ref": cr}])
     f.stage(20, "The bandit spoke to me first.")
     f.stage(30, "I killed the bandit.", [_held(item, 40)])
     f.stage(40, "I took the bandit's pick. A mudcrab waits further up the path.")
@@ -803,7 +813,8 @@ def _pg08(st):
            [{"do": "speaker_hostile"}], kind="answer")
     f.trigger("death", b, 20, 30, choice=True); f.trigger("take", key, 30, 40); f.trigger("death", cr, 40, 50)
     f.step("ask Hall Keeper 6 in the hall to begin", [f"stage {f.edid} >= 10"],
-           [f"spell {taught(SPELL)} known", f"enabled {f.a(b)} yes", f"objective {f.edid} 10 shown"])
+           [f"spell {taught(SPELL)} known", *(f"spell {taught(sp)} known" for _, sp, _ in PICK),
+            f"enabled {f.a(b)} yes", f"objective {f.edid} 10 shown"])
     f.step("walk out and up the path to the bandit (he speaks first)", [f"stage {f.edid} >= 20"],
            [f"objective {f.edid} 20 shown"])
     f.step("answer him Never, and kill him", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])

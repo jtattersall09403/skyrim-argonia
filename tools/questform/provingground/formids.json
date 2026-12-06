@@ -518,7 +518,9 @@
    "scene:quest.pg.pg34:pg34.hearing": "0x8001D8",
    "smnode:actor_dialogue": "0x8001CB",
    "smnode:quest.pg.pg33": "0x8001CC",
+   "spell:012FCD:Skyrim.esm": "0x800205",
    "spell:02B96B:Skyrim.esm": "0x80005F",
+   "spell:05AD5C:Skyrim.esm": "0x800206",
    "watch": "0x800035",
    "watchmsg:faction": "0x800036"
   }

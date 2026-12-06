@@ -47,4 +47,6 @@ Looked: from the arrival and the second walk's west end (two rows of one ground)
   faction, the place's crime_faction or none; questcheck law check) and shown on 3d4e0aae0a27 (still 3774: crime gold
   0, no Eastmarch murder); seen waits for a still on the current places build. pg01 02 08 13 hand-walked on
   3d4e0aae0a27 (--fields NPC_.SNAM, NPC_.ACBS.template); `proven --rekey-by-diff` carried 11 stations (lead's
-  decision 2026-12-06); pg03 walked (film pg03-3d4e): MN01-MN05 fully proven. Next: F016 seen after a places deploy.
+  decision 2026-12-06); pg03 walked (film pg03-3d4e): MN01-MN05 fully proven. pg08's stage 10 now also teaches a battlemage's
+  pick (Flames, Oakflesh, Conjure Familiar, a skill raised before each; hasspell per spell on the builder's copies):
+  plugin d1c38015d718, pg08 to walk. F016 seen: a still stamped with a proof plugin holding 1fc332369.
