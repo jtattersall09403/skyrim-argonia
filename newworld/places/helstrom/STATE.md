@@ -1,12 +1,9 @@
 # Helstrom: state (current truth)
 
-- Helstrom is the capital of the Root-Folk, the Argonian tribes of Black Marsh's interior, and it is built round the Hist, their sacred tree. The place is the Helstrom of the earlier Black Marsh & Valenwood mod, carried over whole and built as a city to the design in docs/design/places/helstrom-city.md (issue #118).
+- Helstrom is the capital of the Root-Folk, the Argonian tribes of Black Marsh's interior, and it is built round the Hist, their sacred tree. The place is the Helstrom of the earlier Black Marsh & Valenwood mod, carried over whole and built as a city to the design in newworld/places/helstrom/design.md (issue #118).
   The walk after the places deploy 7f0d780c4 is being done in the worktree ~/.argonia/wt/helstrom-walk3, on the branch lane/helstrom-walk3.
 ## Walk (2026-12-05)
-- Part one: film walkfilm/helstrom-3 (46 shots). Seen cured: F001 F005 F013 F002 F022. Open: F014 (rock gloss),
-  F007 (mossy posts), F019 (not judged). Location read Helstrom 1 / Murkwood 1 at three spots.
-- Part two (paused): film walkfilm/helstrom-3b. Save header: exterior 'Argonia', Xanmeer 'Helstrom Xanmeer';
-  Whiterun control owed. Xanmeer doors read right. Offering stand reads right. F059 opened and cured (below).
+- Walks helstrom-3 and 3b: F001 F005 F013 F002 F022 F059 seen cured; Xanmeer doors and offering stand read right.
 - Walk helstrom-4 (2026-12-06, deploy with 1.02 houses, council move, Runners' Room, F059 cure): tower door
   headroom good; council front and back doors open from their landings; Runners' Room door named, Adept, both
   sides; F059 seen; F014 F007 F019 not faults; F050 not seen from 40 m (a near world cypress). Session wedged
@@ -35,6 +32,10 @@
   the rebuild re-laid the world flora and the first refresh died before the clearance. Proper refresh: 171 to 8.
 - Hand: 8 far-west source plants seated; 6 world trees and the source's great tree out of the A4 lines; the east
   street bent north of the Causeway Watch (kept at 1.02) on the mesh; west road bent south round two mesh holes.
+## City design on the Atlas (2026-12-06)
+- The city's design lives in design.md here (moved from docs/design/places/helstrom-city.md), current as built, story
+  parked; the Atlas shows any place's design.md. Owed by it: staffing of 20 trade buildings, 10 traders, 3 trainers.
+- 13 town scenes whose pairs never met at the spot cured by routine stops; scenes check now tests nearness.
 ## Decisions
 - Every tower unit is at an absolute 1.02, not 0.72 x 1.02: at 0.72 a door mouth is about 133 against a person's 128 (lead, 2026-12-06); where a street clashes, the street gives way.
 - The 2 Dec shrink answered owner item 118.36 (doors two or three times the player's height), F056: no return to 1.3.

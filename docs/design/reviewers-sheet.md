@@ -17,7 +17,7 @@ IDR = [interior-dressing](../research/new-art/interior-dressing.md); RG = [room-
 [town-life](../research/skyrim/town-life.md) rules; LT = [living-towns](../research/skyrim/living-towns.md); PIP =
 [people-in-places](../research/skyrim/people-in-places.md); AW = [approaches-and-ways-in](../research/skyrim/approaches-and-ways-in.md)
 and [town-approaches](town-approaches.md); TC = [town-character](town-character.md); HC =
-[helstrom-city](places/helstrom-city.md); SD = [skyrim-does-it-this-way](../research/skyrim/skyrim-does-it-this-way.md).
+[Helstrom's design](../../newworld/places/helstrom/design.md); SD = [skyrim-does-it-this-way](../research/skyrim/skyrim-does-it-this-way.md).
 
 ## What a studio still cannot show
 

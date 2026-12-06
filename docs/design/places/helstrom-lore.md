@@ -1,6 +1,6 @@
 # Helstrom: its lore and its feel
 
-This page sets out the facts that the lore gives us for Helstrom, the points that it leaves open, and what should make the city feel unlike any other. Helstrom is a great city in the middle of Black Marsh, the Argonians' province, built round a sacred tree called the Hist. The city's buildings are designed in [helstrom-city](helstrom-city.md). Its stories and side quests are not planned yet, because the owner will write them later (owner, 2026-12-05). Sources are the files under `story/lore/`, cited as `file:line`.
+This page sets out the facts that the lore gives us for Helstrom, the points that it leaves open, and what should make the city feel unlike any other. Helstrom is a great city in the middle of Black Marsh, the Argonians' province, built round a sacred tree called the Hist. The city's buildings are designed in [the city's design](../../../newworld/places/helstrom/design.md). Its stories and side quests are not planned yet, because the owner will write them later (owner, 2026-12-05). Sources are the files under `story/lore/`, cited as `file:line`.
 
 ## What the lore establishes
 

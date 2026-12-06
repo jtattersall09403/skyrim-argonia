@@ -1,0 +1,182 @@
+# Helstrom: the city's design
+
+This page sets out what Helstrom is as a city in the game: its quarters, what each building is for, who runs what, what a walker sees first at each way in and the signs that mark its doors. The owner agreed this design on issues #118 and #119. It is kept here with the place's files and brought level with what is built. Where the design and the build still differ, the section concerned names the difference. The last section lists what is designed and not yet built.
+
+The city's stories and side quests are not on this page. The owner set them aside on 5 December 2026, to author them himself later, so the design covers the living city alone.
+
+Helstrom stands in the middle of Black Marsh, built round a sacred tree called the Hist. Its people are Argonians, the reptilian people of Black Marsh. The lore behind the city is in [helstrom-lore](../../../docs/design/places/helstrom-lore.md), and its ways in are designed in full in [helstrom-approaches](../../../docs/design/places/helstrom-approaches.md). The building numbers on this page are the numbers on the city's plan drawing.
+
+## What Helstrom is
+
+Helstrom has never needed a wall. Its dangers come from inside it. The levy is the city's armed guard, raised from the tribes, and it answers to no outsider. An assembly of elders quarrels over whom to let in. Every household in the city watches whose word brought a stranger through the gate. Goods come down the river to Helstrom and are shared out there, and the city sends nothing away.
+
+The city has 105 people, and every one of them has a trade. It has 46 buildings and 52 rooms that open from its streets.
+
+## The quarters
+
+Each quarter has one character, so that a player learns the city as a few places and not as 46 doors. A quarter is a neighbourhood and not a street, so buildings 32 and 33 both stand on the West Road.
+
+| Quarter | Buildings | Character |
+|---|---|---|
+| The Gate | 1, 2, and Mound Lane 3, 6, 10 | What a pilgrim meets first: a bed, offerings, hides and feathers |
+| Mud Lane | 8, 11, 12, 14, 17, 20 | The working quarter, with nets, jars, sap, smoke and the house of the dead |
+| The Hist Square and the Landing | 5, 13, 16, 19, 21, 24, 28, 31 | The heart of the city: the tree, the market stalls, the smithy, the council and the lodge |
+| Root Lane and Dome Lane | 4, 7, 9, 15, 23, 29, 30 | Old families, the carvers, the tribes' hall and the hut kept for passing preachers of Sithis |
+| Market Street | 18, 22, 25, 26, 27, 32, 34, 41 | The second market: the cave, an eating house and two rival balm sellers |
+| The East Causeway | 36, 39, 40, 42 | The watch on the causeway, the raftwrights, the trappers and the egg house |
+| The Heights and the Seat | 33, 35, 37, 38, 43, 44, 46, and the Xanmeer (45) | Better homes and the weavers, and at the head of the main street the Xanmeer, the city's seat |
+
+The main street is the West Road. It runs from the South Gate past the lodge, the Hist Square with the tree, the Council House and the market, then along Market Street and the Heights to the Xanmeer. As in Skyrim's cities, the seat of power stands at the far end from the gate.
+
+## First sights
+
+A player who comes through any way in sees roofs, light and work, with always something to walk towards.
+
+- **The South Gate,** the main way in. The road passes under a root of the Hist itself, raised over the road, between two banners of the Sisei-Xul and two braziers, with the Levy's Post beside it. Inside, the yard is trodden bare. The mat-keepers' crocodile-hide banner stands at the road's edge, broad face to the gate. The Pilgrims' Rest has its woven lodge banner where its path leaves the Hist Road. Two lamps lead up the terrace to the first houses of the Gate quarter. At about seven in the evening the pilgrim host Kuxeesh and the pilgrim guide Meeja-Tsoi argue on the walk beside the great cypress over which of them should lodge the pilgrims.
+- **The Xanmeer Way,** the road from the north. It runs between fallen pieces of the old stone city, and the walker enters Helstrom under the Xanmeer.
+- **The East Causeway.** A signpost at the road hub names the roads, and two Sisei-Xul banners and braziers stand at the causeway's head. Inside, the flat ground by the channel is worked. The raftwrights' yard has two hulls on racks, splitting blocks, a sawhorse and stacked poles. The trappers' racks have hides and catch drying on them. Nets and reeds hang on drying lines, and a rowboat lies pulled up on the bank. A line of four lamps runs along the road to the Causeway Watch at its head.
+- **The landing,** by water. A raft brings the player in at the foot of the Landing Walk, under the boatmen's lodge banner. At eight in the morning the two elders argue at the landing over whether a stranger may come ashore, until Hixee-Ra speaks for him.
+- **The root landing,** where the rootworm sets a traveller down under the city tree. A carved totem marks it, as the other ways in are marked.
+
+## Who runs what
+
+The city's power, law and learning are divided between four doors, and each door has one job.
+
+| Door | Whose | What a player does there |
+|---|---|---|
+| The Xanmeer (45) | the assembly of elders and tree-minders, the Xeech-Leel's open sittings and the city's runners | is vouched for, learns how the city runs, hears the province's news, trains Speech, buys offerings and reports to the main quest's handler |
+| The Council House (24) | the Xeech-Leel's closed business, with its wardens and its strongroom | the thieves' line of quests |
+| The Levy's Post (16) | the levy, the city's guard | sees the law at work, and finds the Owing chest for stolen goods here |
+| The Tree-Minders' Hall (13) | the tree-minders | learns spells, is healed, trains Restoration and takes the Hist's communion |
+
+The Xeech-Leel are the party that rules Black Marsh in 4E 201. The tree-minders who sit in Helstrom's assembly are the Sisei-Xul, and their leaf-and-urn banner marks the city's public doors and ways in. By the lore the elders are respected but command no one, so the Xanmeer is a seat of talk, and the Xeech-Leel's real force lies in the Council House.
+
+The Toh-Reel-Ka are the Xeech-Leel's secret security order. Their handler for the main quest, Nesh-Deeka, is known in the city as the keeper of its runners, and she works in the Runners' Room of the Xanmeer under that cover. Nothing in the city names the order: no banner, no mark and no name on a door except "Runners' Room". Her house in Mud Lane stays her home, and the order's officer, Never-Writes-Twice, lodges there at night.
+
+Helstrom's law is the native Owing. A wrong is paid for by work owed to the one wronged. Raxeela-Hut, the guard at the Xanmeer's stone door, takes payment as any guard takes a fine, and Ooxa-Leet explains the Owing in words.
+
+## The Xanmeer: the city's seat
+
+A xanmeer is a stone hall in which the priest-kings of an Argonian tribe once kept the tribe's Hist tree. The Xanmeer of Helstrom is one of these, and it is the city's seat of power. It stands where the road from the north reaches the city, at the head of the West Road. The hall is open from 8 to 20.
+
+The elders sit in it twice a day, and the city brings its quarrels to them at two hearings. The throne on its raised floor stays empty, because by the lore the stone seats of the priest-kings are kept as warnings and the assembly decides by agreement.
+
+### The rooms
+
+| Room | What it is for | What is in it |
+|---|---|---|
+| The Lamp Walk, the passage from the outer door to the hall, about 30 m long | where people with business wait | lamps and waiting seats; Meeja-Tsoi's offering stand, a low table with baskets and bowls, whose offering bowl gives the Hist's blessing as a shrine does; a records shelf with Children of the Root, the History of Lilmoth, the first volume of the Blackwater War, the songs of the Stone-Nest people and The Buying Game, a Speech skill book |
+| The hall, about 45 m across | the sitting and the hearings | the empty throne on its raised floor; six stone benches in two arcs on the west side; the speaker's mat before the benches; the courier's mat by the north door; four Xanmeer banners on cypress poles, two on each side of the throne; carved totem posts; braziers |
+| The Name Room, through the south door | where a young Argonian of the city waits out the night before being given an adult name | two sleeping mats, a sap bowl on a low stand, pegs with necklaces of teeth and one lamp |
+| The Runners' Room, through the east door behind the throne | where the city's runners collect their loads and their pay, and where the main quest's handler works | a table with two seats, shelves of parcels and wrapped loads, reed bundles, one lamp and three chests of loads. The door has an Adept lock. One chest is Nesh-Deeka's, which becomes the player's at main quest 5; the other two are the city's |
+| The stone door in the west wall | shut | the old halls behind it are dark and locked, and nothing is planned behind them |
+
+Outside the Xanmeer's door hang the clawed hide banner, the sign of a house where a tribe's elders gather, and the assembly's two banners, one on each side of the stone door.
+
+### Who is there
+
+| Who | Where | Hours | What a player gets |
+|---|---|---|---|
+| Hixee-Ra, elder | her bench in the north arc | 9 to 14 | vouching and directions for a newcomer, how the city is run and Journeyman Speech training |
+| Ooxa-Leet, elder | her bench in the south arc | 9 to 12 and 15 to 20 | the city's law in words: what an Owing is and how it is worked off |
+| Raxeela-Hut, day watch | the stone door in the west wall | 8 to 20 | a guard, with whom a fine or an Owing is settled |
+| Tsaxi-Rei, rootworm courier | the courier's mat by the north door | 9 to 12 and 16 to 19 | news from the villages |
+| Xilsa-Jee, the tree-minders' learner | the back bench | 9 to 11 | what the tree-minders allow; she sends the sick and the curious to the Tree-Minders' Hall |
+| Meeja-Tsoi, pilgrim guide | the offering stand in the Lamp Walk | 8 to 11 | offerings for the Hist and the lore book on the Root Talk |
+| Nesh-Deeka, keeper of runners | the Runners' Room | 9 to 11 and 13 to 18 | the main quest's handler |
+| Never-Writes-Twice, known in the city as a raft-pilot | the back of the Runners' Room | 9 to 18 | takes the main quest's reports from quest 10 |
+
+Two elders stand in the place of Skyrim's jarl and a guard in the place of the housecarl. The courier and the keeper of runners stand in the steward's place, and the hall has one trainer and one trader. An elder is in the hall for ten of its twelve open hours.
+
+### The hearings
+
+A seat of power is seen deciding. At 10 and at 16 the day guard brings a matter of the city to the speaker's mat, the elder on the bench answers and anyone in the hall may listen. Each hearing is a short scene of a few lines, and none of them is a quest.
+
+- **The first coming in.** On the player's first step into the hall, the guard tells Ooxa-Leet that a boy of the city tore a net-maker's net, and she explains the Owing that he works off.
+- **At 10.** The guard tells Hixee-Ra that the pilgrim host Kuxeesh and the pilgrim guide Meeja-Tsoi are quarrelling again, each saying that the other cheats the pilgrims. Hixee-Ra will not set the price of a mat for anyone.
+- **At 16.** The guard tells Ooxa-Leet that two porters fought at the landing over which of them reached a raft first. She rules that neither carries from that raft, and that the one who strikes first next time takes on an Owing.
+
+## The buildings
+
+Of the 46 buildings, 19 are homes and the rest are the city's trades and public life. Twenty-two of them stood empty in the source and were given to the trades of the people who already live in Helstrom. No person was added or renamed for them.
+
+"Open" in the tables means that the door is unlocked and being inside is not trespass.
+
+### The trades' and the city's buildings
+
+| No. | Name on the door | What it is | Who works it | Open | What rewards going in |
+|---|---|---|---|---|---|
+| 1 | The Pilgrims' Rest | lodging hall, with a mat for the night cheaper than the lodge's | Kuxeesh, the host; Lumeexa cooks | all hours | a mat to rent and a stew pot |
+| 2 | The Offering House | shop of baskets, reed goods and offerings for the Hist | Opaxi and Epeela, basket weavers; Meeja-Tsoi from 11 to 19 | 8 to 20 | a trader, directions to every way in and to the Xanmeer, and a lore book on the Root Talk |
+| 3 | The Scale-Groomer's Hut | poor hut where scales are oiled and scraped | Paxu-Lei | 9 to 18 | balms and combs for sale, and gossip about the city, because she grooms both elders |
+| 6 | The Hide House | tannery and leather shop | Xaleet-Ur, Ruzeel-Ai and Gojeel-Mur; Neeshal | 8 to 20 | leather and hide goods, a tanning rack and a Light Armour skill book |
+| 8 | The Net Loft | where nets are made and mended | Okaw-Neesa, Ohanga-Tsei and Ooleesha | 7 to 17 | the fishers' talk of the river fork; nothing is sold |
+| 10 | The Feather Exchange | the tower of the feather trade, with a fletcher | Beelum-Sah, Dru-Kaleel and Nuexa-Lei; Ishaxa, the fletcher | 8 to 20 | arrows and bows, Archery training from Ishaxa, and a chest of rare plumes upstairs behind an Adept lock |
+| 11 | The Singing House | the house of the dead, where the dead are sung over and their grave stakes carved | Ekaneesh, the grave-singer; Huzeel-Tan, the carver | all hours | a public hall, never locked, with the marked grave stakes of Helstrom's dead and a Restoration skill book |
+| 12 | The Pottery | where sap jars are thrown, fired and sealed | Yeelu and Soorka; Eleexa-Bur, who makes Heart-Mud | 7 to 17 | Heart-Mud and jars |
+| 14 | The Sap House | where the city's sap is boiled and stored | Aleesh-Ta, Jaxuul-Em, Veexa-Oon and Heeshu | 7 to 18 | an alchemy bench, and the sap store behind an Adept lock; sap is dear, because the tree-minders allow the city only a little |
+| 17 | The Smokehouse | food seller of smoked fish and pickled frogs' eyes | Mulaxi-Re, the smoker; Juxee-Meen, the pickler | 8 to 19 | a food trader; the house stands hidden from the lane, and a player finds it by its smoke |
+| 18 | The Stew Pot | eating house on the Market Cave Square, the city's second hearth | Leeshaa, the stew-pot keeper; Oomee-Tal, who bakes lumberry cakes; Bakheel-Ne, who sells fruit | 7 to 24 | food, drink and rumours; the north of the city spends its evenings here |
+| 20 | Zeexa-Num's Hut | poor home by the water of the frog-catcher, an elder who has moved out alone | lives there | when he is in, behind a Novice lock | a Sneak skill book among the frog baskets |
+| 23 | The Carvers' Hall | shop of bone needles, depth-sticks and charms of bone and feather, this city's jeweller | Fuleeka and Oleeka-Tsun | 8 to 19 | charms and trinkets |
+| 25 | The Balm House | Ajum-Teel's shop of scale balm and fleshfly emollient, at half the price of his father Wujeel's salve | Ajum-Teel | 8 to 20 | a second, cheaper potion seller; the player chooses whether to buy from the son or the father |
+| 29 | The Root Talk House | the tribes' hall, where visiting elders lodge in the holy month | Hixee-Ra from 14 to 18 | 8 to 20 | the marks of the tribes on its posts; Hixee-Ra, who vouches for outsiders; a free mat for a guest whom she vouches for |
+| 30 | Sithis Hut | the hut at the end of the lane by the water, kept for Sithis, the Argonian god of change; it lodges whichever Nisswo, a travelling preacher of Sithis, is passing through | lives empty | all hours, unlocked | a quiet shrine, offerings and a note naming who comes. Sithis is honoured openly in the marsh, and any of the city's people will give directions to the hut |
+| 36 | The Raftwrights' Tower | where rafts are built, poles whittled and rope twisted | Hameel-Jo, Xuhal-Teeus, Nobu-Seeth, Pessa-Kur, Rilsa-Wen, Teexu-Ri and Aweeta | 7 to 18 | a half-built raft, and the rivalry between Rilsa-Wen and the child apprentice Teexu-Ri |
+| 37 | The Weavers' Hall | shop and dye works of reed mats, dyed cloth and thatch, this city's clothier | Dasheel-Ko, Hurixa-Pen the dyer, Kuzuul-Se and Lassi-Oom | 8 to 19 | clothing, mats and dye vats |
+| 38 | Ajum-Teel's House | the home of Wujeel's son, who left his father's crowded house 60 m away to trade against him | lives there | when he is in, behind a Novice lock | his recipe notes, an Alchemy skill book |
+| 39 | The Trappers' Hut | shop of snares, feathers and small game | Wahzeel, the snare-maker | 8 to 19 | a hunter's trader |
+| 40 | The Egg House | where gathered eggs are kept warm and watched before they go to the egg pool at the Hist | Jeenaxi and Kehluk-Aa, the tenders | shut to outsiders, behind an Expert lock | the city's one door that stays shut to a stranger. In the communion deed the player lays the stolen clutch in the egg pool at the Hist. The tenders then give the player the key, and a reward waits inside |
+| 42 | The Causeway Watch | the levy's post on the causeway | one of the day watch and one of the night watch, in turn | all hours | a guard post, never locked, with weapon racks and a notice on the wall saying who may pass and on whose word |
+
+### The buildings that worked in the source
+
+| No. | Building | What it is |
+|---|---|---|
+| 13 | The Tree-Minders' Hall | the city's temple: Taleeka-Ma sells spells and healing, trains Restoration and gives the Hist's communion |
+| 16 | The Levy's Post | the levy's house: Tzalun leads the levy, and Ooxa-Leet sits here from 12 to 15, between her two sittings at the Xanmeer, so that a player meets the other side of the elders' quarrel indoors |
+| 22 | The Market Cave | the general trader Weighs-Every-Coin's shop, in a rock cave set into the hillside off the market |
+| 24 | The Council House of the Xeech-Leel | open 8 to 20, as the thieves' line of quests needs; its Wardens' Quarters and its strongroom open from it |
+| 28 | The Market Smithy | Meshu-Ka, the Root-Folk smith, works and sells here |
+| 31 | The Boatmen's Lodge | the inn, in the hold of the ship moored at the end of the pier; Sleeps-Last keeps it |
+| 34 | Wujeel's House | Wujeel's home; he sells sap, herbs and potions from his stall outside and trains Alchemy |
+| 45 | The Xanmeer | the city's seat, above |
+
+## Homes
+
+There are 19 homes among the 46 buildings: the 17 that already stood (4, 5, 7, 9, 15, 19, 21, 26, 27, 32, 33, 34, 35, 41, 43, 44 and 46), Zeexa-Num's Hut (20) and Ajum-Teel's House (38). Five more houses stand on the two gate streets, so that the first view inside each gate is a street of houses.
+
+| Home | Household | Moved from |
+|---|---|---|
+| The Mat-Keepers' House, on the South Gate's street | Chaleeka, the nest-finder, and Opaxi, the basket weaver | Kehluk-Aa's |
+| Mulaxi-Re's House, on the South Gate's street, with the fenced yard and the fish rack | Mulaxi-Re, the fish-smoker | Gaxeel-Oru's |
+| Gojeel-Mur's House, on the South Gate's street | Gojeel-Mur, the leather-lacer, and Ruzeel-Ai, the hide-scraper | Xaleet-Ur's |
+| The Raftwrights' House, on the East Causeway's street | Rilsa-Wen, the raft-hand, and Aweeta, the pitch-boiler | Hameel-Jo's |
+| The Trappers' House, on the East Causeway's street | Wahzeel, the snare-maker, and Ketsu-Lan, the feather carrier | Beelum-Sah's |
+
+Each of these households is made up of grown brothers and sisters from a crowded house, where six had lived before. Each house that they left still has four or five people in it. Two open sheds stand by the water. One is the boat house on the east bank of the north-west water, where the fishers Jeelixus and Taxeel-Wan work, and the other is the fish-drying racks beside the Smokehouse, where Xeeko-Dul guts the catch.
+
+A home's door behaves as a door in Skyrim does. It is open while a member of the household is inside and awake, and locked when the last one leaves or goes to sleep. Locks are Novice for the plain homes, Apprentice for the craft masters and Adept for the three rich households: the merchant, the smith and the apothecary. In the evenings the city divides between the lodge in the south and the Stew Pot in the north.
+
+## Signs
+
+Discs mark trades and banners mark factions, and Helstrom has no town mark of its own. Every sign stands a few steps from the door that it names.
+
+- **Trade discs.** A woven disc with the trade's mark painted on it hangs on the door frame beside each shop's door: the Pilgrims' Rest, the Offering House, the Hide House, the Feather Exchange, the Smokehouse, the Carvers' Hall, the Balm House, the Weavers' Hall and the Trappers' Hut. The general trader's disc hangs at the Market Cave's mouth. The smith's disc stands by the Market Smithy's door and the sap seller's at Wujeel's stall. The lodging disc marks the pier head, the Boatmen's Lodge's door on the dock and the mat-keepers' stall inside the South Gate.
+- **The Stew Pot** has a board with a cook-pot and a tankard, hung from a rod over the street.
+- **The assembly's banner,** the Sisei-Xul's leaf and urn, stands on cypress poles at the South Gate, the East Causeway and the Xanmeer Way, at the Hist Square's way in from the Hist Road, beside the Tree-Minders' Hall, at both doors of the Council House, on each side of the Xanmeer's door, and at the Levy's Post, the Wardens' Quarters and the Causeway Watch. A waymarker banner on the road 138 m out from the South Gate begins the approach.
+- **The levy's claw banner** stands beside the Levy's Post and the Wardens' Quarters.
+- **The clawed hide banner** hangs over the Xanmeer's door, the sign of a house where a tribe's elders gather. It is used nowhere else.
+- **The Xanmeer's banner** stands where the West Road leaves the Hist Road, pointing the way to the seat.
+- **Lodge banners.** The boatmen's lodge banner stands at the landing, the Pilgrims' Rest's woven reed-mat banner at its path off the Hist Road, and the mat-keepers' crocodile-hide banner at the South Gate's street.
+- **The spell seller's banner** stands beside the mouth of the Tree-Minders' Hall.
+- **Inside,** the Weavers' Hall hangs a clothier's reed-mat banner on its far wall and the Trappers' Hut a bundle of feathers behind its table. The Chainbreakers' scratched mark hangs inside their safe house, Ruusa-Wan's House behind the Market Cave, and never in the open.
+
+## Designed and not yet built
+
+- **The trades' working hours in their buildings.** Of the 22 buildings in the first table, the Offering House and the Root Talk House have their people at work inside. In the other 20 the rooms, doors, names, signs and dressing are built, but the people named in the table still spend their working day at home or about the streets. Their work hours, each at a marker placed for the work (a net frame, a wheel, a vat, a scraping beam or a counter), are owed, with bedtimes spread so that no more than a fifth of the city goes to bed in the same hour.
+- **Traders and trainers.** Of the design's services, the built ones are the Speech trainer Hixee-Ra and the offering trader Meeja-Tsoi in the Xanmeer, beside those that worked in the source. The traders of the Pilgrims' Rest, the Scale-Groomer's Hut, the Hide House, the Feather Exchange, the Smokehouse, the Stew Pot, the Carvers' Hall, the Balm House, the Weavers' Hall and the Trappers' Hut are owed. So are the trainers Ishaxa (Archery), Tzalun (One-handed, at the Levy's Post from 15 to 19) and Meshu-Ka (Smithing), and the finds in the first table that depend on a person, such as a skill book, a locked chest or the Egg House's key and reward.
+- **The Egg House's tenders** inside it at all hours, and the Causeway Watch's two guards in turn.
+- **The Runners' Room as the handler's meeting place.** Nesh-Deeka and Never-Writes-Twice work there by day, but the main quest's meetings are still built at her house. Moving them, and giving the player her chest and a spare mat at her house at main quest 5, belongs to the quest lane.
+- **A hearing on the price of balm** between Wujeel and his son Ajum-Teel was designed as a third hearing. The built hearings are the three above, and this one is not built.
+- **The Helstrom Ancestor Lizard** for the Xanmeer is not placed, because no creature held by our mods fits. It would need new art.

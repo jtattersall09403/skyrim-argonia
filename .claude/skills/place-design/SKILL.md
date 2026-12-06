@@ -20,18 +20,24 @@ The plan's grade of the source (`place-plan`, Choose the source) and the kind of
 
 | Kind | Design |
 |---|---|
-| City | All of this page, written as a design note in `docs/design/places/<place>-city.md` |
+| City | All of this page |
 | Town | The table of buildings, the functions' spread, the first view inside each way in |
 | Village, hut camp | A paragraph in the place's notes: what each building holds, which one draws the player in |
 | Camp, ruin, wreck | A line: what rewards going in, and where |
+
+Whatever its size, the design is written in the place's own folder as `newworld/places/<place>/design.md`, in the
+owner's writing rules, and the Atlas shows it on the place's page (`tools/newworld/map_page.py`). It says what the
+place is to a player and is kept current as built: where the build and the design differ, the section concerned
+says so, and a last section, "Designed and not yet built", lists what is owed. A place's stories and quests are not
+part of it.
 
 A source graded good needs the design only to check that its buildings already earn their doors; a poor one is
 re-planned building by building here.
 
 ## The yardsticks
 
-Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; the worked example, with its
-numbers, is [Helstrom's design](../../../docs/design/places/helstrom-city.md) ("What the two games do").
+Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; the worked example is
+[Helstrom's design](../../../newworld/places/helstrom/design.md).
 
 - **A settlement is mostly not homes.** Homes are about a fifth of a city's buildings and a third of a town's.
 - **Most doors open by day.** About 60% of a Skyrim settlement can be walked into at any hour without a lock

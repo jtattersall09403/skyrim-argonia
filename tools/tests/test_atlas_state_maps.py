@@ -58,3 +58,14 @@ def test_a_places_time_log_parts_never_move_it(tmp_path):
     git(root, "add", "-A")
     git(root, "commit", "-qm", "log")
     assert atlas_state.sources_hash(root) == h
+
+
+def test_a_committed_place_design_moves_it(tmp_path):
+    """A place's design.md is shown on its Atlas page (tools/newworld/map_page.py), so a committed change of it makes
+    the Atlas behind."""
+    root = repo(tmp_path)
+    h = atlas_state.sources_hash(root)
+    (root / "newworld/places/tp/design.md").write_text("# Tp\n\nA hall.\n")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "design")
+    assert atlas_state.sources_hash(root) != h

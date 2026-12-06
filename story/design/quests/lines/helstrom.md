@@ -17,7 +17,7 @@ quests that carry its conflicts. It was written on 2026-12-04 to the owner's not
 the city's first story boring and thin on lore and pointed out that the Xanmeer's inside had not been described. It
 is a plot and not yet a set of outlines: the owner reads it first, and the outlines with their stage tables follow
 when he has passed it. It keeps the city's 46 buildings and its 105 people as they stand
-([helstrom-city](../../../../docs/design/places/helstrom-city.md)). The lore behind it is gathered in
+([helstrom-city](../../../../newworld/places/helstrom/design.md)). The lore behind it is gathered in
 [helstrom-lore](../../../../docs/design/places/helstrom-lore.md). Lore is cited as `file:line` under `story/lore/`,
 and **X** marks this page's own extrapolation from the cited lore. Everything is inside the quest ceiling
 ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)) and asks for no new block.

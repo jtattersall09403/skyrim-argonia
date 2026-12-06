@@ -1036,7 +1036,7 @@
    "items": [],
    "why": "the spare chest of the Runners' Room, Nesh-Deeka's and empty: from MN05 the main story makes it the player's to keep things in (give_ownership at stage 90); it never respawns",
    "cites": [
-    "docs/design/places/helstrom-city.md",
+    "newworld/places/helstrom/design.md",
     "person:helstrom.70XB8VD8S4A3J2CHESHXF26B2C"
    ]
   },
@@ -1058,7 +1058,7 @@
    ],
    "why": "the assembly's dues chest in the Runners' Room (W3, the city's common purse between counts): owned by the town, behind an Adept lock, the lock of its best tier",
    "cites": [
-    "docs/design/places/helstrom-city.md",
+    "newworld/places/helstrom/design.md",
     "place_wealth:helstrom"
    ]
   },
@@ -1073,7 +1073,7 @@
    "items": [],
    "why": "the chest of old wrapping cords in the Runners' Room: owned by the town and unlocked; the cords are dressing, nothing of value",
    "cites": [
-    "docs/design/places/helstrom-city.md"
+    "newworld/places/helstrom/design.md"
    ]
   }
  ],
@@ -4906,7 +4906,7 @@
    ],
    "why": "the pilgrim guide's offering stand in the Xanmeer's Lamp Walk: offerings for the Hist of the city's own goods and the Root Talk's lore book; vanilla's general gold 750 times P4's 1.25",
    "cites": [
-    "docs/design/places/helstrom-city.md",
+    "newworld/places/helstrom/design.md",
     "place_give:helstrom/22"
    ]
   }

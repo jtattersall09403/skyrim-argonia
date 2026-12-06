@@ -73,6 +73,16 @@ dl.facts dt { font: 500 .82rem var(--f-label); letter-spacing: .05em; color: var
 dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .mono { font-family: var(--f-mono); font-size: .84rem; font-variant-numeric: tabular-nums; }
 .note { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px; }
+details.design { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 6px; }
+details.design > summary { font: 700 .86rem var(--f-label); letter-spacing: .07em; color: var(--accent); cursor: pointer; padding: 4px 0; }
+details.design h4 { font: 700 1.05rem var(--f-body); margin: 16px 0 4px; }
+details.design h5 { font: 700 .95rem var(--f-body); margin: 12px 0 4px; }
+details.design ul { margin: 0 0 8px; padding-left: 20px; }
+details.design li { margin-bottom: 4px; }
+.dz-wrap { overflow-x: auto; margin: 4px 0 10px; }
+table.dz { border-collapse: collapse; font-size: .86rem; min-width: 100%; }
+table.dz th, table.dz td { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+table.dz th { font: 500 .78rem var(--f-label); letter-spacing: .04em; color: var(--muted); }
 .note .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; margin-top: 4px; font-size: .82rem; color: var(--muted); }
 .tier { font: 500 .74rem var(--f-label); letter-spacing: .05em; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); }
 .tier.CANON_EXPLICIT { color: var(--d1); border-color: var(--d1); }
@@ -647,6 +657,7 @@ function showPlace(id) {
   <div class="chips"><span class="chip">${esc(p.kind)}</span><span class="chip" title="${esc(D.dispositions[p.disp].about)}">${dispSwatch(p.disp)} ${esc(D.dispositions[p.disp].label)}</span>${bandChip(p.rew, "Reward " + p.rew)}${cul ?`<button class="chip" data-culture="${p.cul}">${esc(cul.n)}</button>` : ""}<button class="chip" data-region="${p.reg}">${esc(reg.n)}</button>${tierTag(p.tier)}</div>
   ${p.sum ? `<p class="lead">${esc(p.sum)}</p>` : `<p class="lead" style="color:var(--muted)">Not researched yet.</p>`}
   ${placeMapHtml(p.id)}
+  ${(D.designs || {})[p.id] ? `<details class="design"><summary>The design of the place</summary>${D.designs[p.id]}</details>` : ""}
   <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${typeof v === "number" ? v : (String(v).startsWith("<") ? v : esc(v))}</dd>`).join("")}</dl>
   <h3>Danger</h3>${p.danger.map(([k, v, id, why]) => `<p><b>${k}</b> ${id ? bandChip(id, v) : esc(v)} <span style="color:var(--muted)">${esc(why)}</span></p>`).join("")}
   ${p.enc && p.enc.length ? `<h3>Encounters near it</h3>${p.enc.map(e => `<p><b>${esc(e.k)}</b>: ${esc(e.d)}, at ${esc(e.spot)} <span class="mono">(${esc(e.at)})</span><br>${bandChip(e.s, e.sl)} <span style="color:var(--muted)">${esc(e.sw)}</span><br>Reward ${bandChip(e.r, e.rl)} <span style="color:var(--muted)">${esc(e.rw)}</span></p>`).join("")}` : ""}

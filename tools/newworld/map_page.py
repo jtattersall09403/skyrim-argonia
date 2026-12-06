@@ -452,6 +452,78 @@ def place_maps() -> dict:
     return out
 
 
+DESIGN = "design.md"   # a place's design, in its own folder (the skill place-design): shown on its Atlas page
+
+
+def _inline(t: str) -> str:
+    """One line of a design's markdown as safe HTML: escaped, **bold**, `code`, and a link kept as its words alone
+    (a repo path does not open from the page)."""
+    import html
+    import re
+    t = html.escape(t, quote=False)
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    return re.sub(r"`([^`]+)`", r'<span class="mono">\1</span>', t)
+
+
+def design_html(md: str) -> str:
+    """A place's design.md as the HTML of its section on the place's page: headings (the page's own title left out,
+    since the panel names the place), paragraphs, lists and tables; any other markdown is shown as its words."""
+    out, para, items, rows = [], [], [], []
+
+    def flush():
+        if para:
+            out.append(f"<p>{_inline(' '.join(para))}</p>")
+            para.clear()
+        if items:
+            out.append("<ul>" + "".join(f"<li>{_inline(i)}</li>" for i in items) + "</ul>")
+            items.clear()
+        if rows:
+            cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows
+                     if not set(r.replace("|", "").strip()) <= set("-: ")]
+            head, body = cells[0], cells[1:]
+            out.append('<div class="dz-wrap"><table class="dz"><thead><tr>' + "".join(f"<th>{_inline(c)}</th>" for c in head)
+                       + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>"
+                                                         for r in body) + "</tbody></table></div>")
+            rows.clear()
+
+    for ln in md.splitlines():
+        s = ln.strip()
+        if s.startswith("|"):
+            if para or items:
+                flush()
+            rows.append(s)
+            continue
+        if rows:
+            flush()
+        if not s:
+            flush()
+        elif s.startswith("#"):
+            flush()
+            level = len(s) - len(s.lstrip("#"))
+            if level > 1:
+                out.append(f"<h{min(level + 2, 6)}>{_inline(s.lstrip('#').strip())}</h{min(level + 2, 6)}>")
+        elif s[:2] in ("- ", "* "):
+            if para:
+                flush()
+            items.append(s[2:])
+        elif items and ln.startswith("  "):
+            items[-1] += " " + s
+        else:
+            if items:
+                flush()
+            para.append(s)
+    flush()
+    return "".join(out)
+
+
+def place_designs() -> dict:
+    """{place_id: the HTML of its design} for every place folder with a design.md, as committed."""
+    places = f.REPO / "newworld" / "places"
+    return {d.name: design_html((d / DESIGN).read_text(encoding="utf-8"))
+            for d in sorted(places.iterdir()) if "@" not in d.name and (d / DESIGN).is_file()}
+
+
 def committed_at(repo: Path, paths: list[str]) -> str:
     """The UTC time of the last commit that touched any of the paths, as 2026-12-04T05:06:07Z ("" when none)."""
     import subprocess
@@ -495,6 +567,7 @@ def main() -> None:
             [[round(x * SCALE, 1), round(y * SCALE, 1), deg, k] + [round(c * SCALE, 1) for c in pts]
              for x, y, deg, k, *pts in arrows], separators=(",", ":")))
     d["placeMaps"] = place_maps()
+    d["designs"] = place_designs()
     html = html.replace("/*__DATA__*/null", json.dumps(d, separators=(",", ":")))
     (OUT / "index.html").write_text(html)
     files = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*") if p.is_file() and p.name != "index.html")
