@@ -7,6 +7,9 @@
 //   when <check>          the step starts once this holds (the player's own pace: no time limit)
 //   expect <check>        each must hold within `settle` seconds of the step starting, or the step fails
 //   settle <seconds>      (optional, default 5) for the steps after it
+//   eye <n> <words...>    a step the walker judges by eye from his stills: the recorder reads nothing for it, and
+//                         its verdict names it as still to judge, never as passed
+// A step whose expect only restates its when passes the moment it starts and proves nothing: the file is refused.
 // A check is one of:
 //   stage <quest> <op> <n>                 the quest's current stage (op: = >= <=)
 //   done <quest> <n>                       the stage has been set (GetStageDone)
@@ -52,6 +55,7 @@ struct Step {
 struct Station {
   std::string id, quest, title;
   std::vector<Step> steps;
+  std::vector<std::string> eye;   // "step <n>: <words>", each judged by the walker's eye, never by the recorder
 };
 
 struct Parsed {
@@ -151,6 +155,12 @@ inline Parsed parse(std::string_view text) {
       Step s; s.number = static_cast<int>(*n); s.settle = settle;
       for (std::size_t i = 2; i < w.size(); ++i) s.does += (i > 2 ? " " : "") + w[i];
       p.station.steps.push_back(std::move(s));
+    } else if (w[0] == "eye") {
+      auto n = w.size() > 2 ? number(w[1]) : std::nullopt;
+      if (!n) { bad("'eye' needs a step number and its words"); continue; }
+      std::string does;
+      for (std::size_t i = 2; i < w.size(); ++i) does += (i > 2 ? " " : "") + w[i];
+      p.station.eye.push_back("step " + w[1] + ": " + does);
     } else if (w[0] == "settle") {
       auto n = w.size() == 2 ? number(w[1]) : std::nullopt;
       if (!n || *n <= 0) { bad("'settle' needs a number of seconds"); continue; }
@@ -170,6 +180,15 @@ inline Parsed parse(std::string_view text) {
   if (p.station.steps.empty()) p.errors.push_back("no steps");
   for (const auto& s : p.station.steps)
     if (s.when.empty()) p.errors.push_back("step " + std::to_string(s.number) + " has no 'when'");
+  for (const auto& s : p.station.steps) {
+    bool restated = !s.expect.empty();
+    for (const auto& e : s.expect) {
+      bool in_when = false;
+      for (const auto& c : s.when) in_when = in_when || c.text == e.text;
+      restated = restated && in_when;
+    }
+    if (restated) p.errors.push_back("step " + std::to_string(s.number) + " only expects what it waits on: it proves nothing");
+  }
   return p;
 }
 

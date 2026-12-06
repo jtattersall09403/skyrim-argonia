@@ -130,6 +130,25 @@ def test_record_never_turns_strict_and_a_failed_walk_proves_nothing(tmp_path):
     assert doc["strict"] is False and "trigger.quest_stage" in doc["shapes"]
 
 
+def test_a_log_never_proves_a_station_with_steps_judged_by_eye(tmp_path):
+    assert proven.eye_steps("pg42") and not proven.eye_steps("pg11")
+    doc = {"strict": False, "shapes": {}}
+    log = tmp_path / "ArgoniaProof-pg42-x.log"
+    log.write_text("pg42 PASS pg42\n")  # an older recorder said PASS over steps it could not read
+    assert proven.record([log], doc) == [] and doc["shapes"] == {}
+
+
+def test_no_station_step_only_restates_what_it_waits_on():
+    for f in stations.EXPECT.glob("*.txt"):
+        step = None
+        for ln in f.read_text().splitlines() + ["step end"]:
+            if ln.startswith("step "):
+                assert step is None or not step[1] or set(step[1]) - set(step[0]), f"{f.name}: {ln}"
+                step = ([], [])
+            elif ln.startswith(("when ", "expect ")) and step is not None:
+                step[ln.startswith("expect ")].append(ln.split(" ", 1)[1])
+
+
 def test_a_hand_pass_names_its_evidence(tmp_path):
     doc = {"strict": False, "shapes": {}}
     covers = proven.record_hand("pg20", "film 2026-12-05-proving-ground, stills 2101 2102", doc)

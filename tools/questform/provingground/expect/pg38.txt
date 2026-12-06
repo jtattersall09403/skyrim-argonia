@@ -5,4 +5,4 @@ expect objective ARG_PG_PG38 10 shown
 step 2 ask her to count you a friend
 when stage ARG_PG_PG38 >= 20
 expect quest ARG_PG_PG38 completed
-# step 3, by eye: step away and come back: she greets you as a friend; getrelationshiprank player on her reads 1
+eye 3 step away and come back: she greets you as a friend; getrelationshiprank player on her reads 1

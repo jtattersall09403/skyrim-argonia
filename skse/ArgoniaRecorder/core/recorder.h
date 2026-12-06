@@ -91,7 +91,8 @@ class Walk {
     }
     if (++index_ == station_.steps.size()) {
       status_ = Status::Pass;
-      log("PASS " + station_.id);
+      // a station with steps judged by eye is recorded, never passed: only the walker's hand record proves it
+      log((station_.eye.empty() ? "PASS " : "RECORDED ") + station_.id);
     } else {
       status_ = Status::Waiting;
     }
@@ -101,7 +102,12 @@ class Walk {
   // What the owner sees on screen.
   std::string banner() const {
     switch (status_) {
-      case Status::Pass: return "PASS: " + station_.title;
+      case Status::Pass: {
+        if (station_.eye.empty()) return "PASS: " + station_.title;
+        std::string b = "RECORDED (not yet a pass): " + station_.title + ". Still to judge by eye:";
+        for (const auto& e : station_.eye) b += " " + e + ".";
+        return b;
+      }
       case Status::Fail: return "FAIL: " + station_.title + ". " + first_mismatch_;
       default: return station_.title + ": step " + std::to_string(station_.steps[index_].number) + " of " +
                       std::to_string(station_.steps.size()) + ", " + station_.steps[index_].does;

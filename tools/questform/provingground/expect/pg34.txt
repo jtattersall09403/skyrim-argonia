@@ -2,4 +2,4 @@ station pg34 ARG_PG_PG34 Station 37: A hearing heard the first time you come in
 step 1 walk into the hall at post 37: Keeper 37 and Elder 37 speak in turn where they stand
 when stage ARG_PG_PG34 >= 20
 expect done ARG_PG_PG34 20
-# step 2, by eye: walk out and in again: nothing plays a second time
+eye 2 walk out and in again: nothing plays a second time

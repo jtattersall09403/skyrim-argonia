@@ -127,6 +127,19 @@ int main() {
   double t = 170;
   for (int i = 0; i < 20; ++i) w3.tick(clock.advance(t += 0.25, false), read);  // 5 s of play with stage 20 not done
   CHECK(w3.tick(clock.advance(t += 0.25, false), read) == Status::Fail);
+  // a step that only expects what it waits on proves nothing: the file is refused
+  auto restated = parse("station a Q t\nstep 1 x\nwhen stage Q = 10\nexpect stage Q = 10\n");
+  CHECK(restated.errors.size() == 1 && restated.errors[0].find("proves nothing") != std::string::npos);
+  CHECK(parse("station a Q t\nstep 1 x\nwhen stage Q >= 10\nexpect stage Q = 10\n").errors.empty());
+  // a station with steps judged by eye ends recorded, never a bare PASS
+  auto eyed = parse("station a Q Talk in order\nstep 1 x\nwhen stage Q >= 10\nexpect done Q 10\neye 2 only the report is offered\n");
+  CHECK(eyed.errors.empty() && eyed.station.eye.size() == 1);
+  Walk w4(eyed.station);
+  set("stage Q >= 10", "10");
+  set("done Q 10", "done");
+  CHECK(w4.tick(200, read) == Status::Pass);
+  CHECK(w4.banner() == "RECORDED (not yet a pass): Talk in order. Still to judge by eye: step 2: only the report is offered.");
+  CHECK(w4.lines().back() == "a RECORDED a");
   CHECK(log_name("pg-take-inside", "20261129T120000Z") == "ArgoniaProof-pg-take-inside-20261129T120000Z.log");
 
   if (failed) std::fprintf(stderr, "%d failed\n", failed);

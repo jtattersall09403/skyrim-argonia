@@ -594,8 +594,10 @@ class Form:
         for i, (does, when, expect) in enumerate(self.steps, 1):
             if not when:  # nothing for the recorder to wait on: the walker's eyes judge it, from his stills
                 assert not expect, f"{self.sid} step {i}: an expect with no when the recorder could wait on"
-                out.append(f"# step {i}, by eye: {does}")
+                out.append(f"eye {i} {does}")
                 continue
+            # a step whose expect only restates what it waits on passes the moment it starts: it proves nothing
+            assert set(expect) - set(when), f"{self.sid} step {i}: its expect only restates its when; make it by eye"
             out.append(f"step {i} {does}")
             out += [f"when {w}" for w in when] + [f"expect {e}" for e in expect]
         return "\n".join(out) + "\n"
@@ -1720,8 +1722,8 @@ def _pg41(st):
     f.step("coc to Ashgate's way in by day (10:00, outside the 17-19 scene); take the amethyst there: stage 10",
            [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
     f.step("Naa-wulm walks from his post and speaks first: both answers offered, none of his place talk; stage still 10",
-           [f"stage {f.edid} = 10"], [f"stage {f.edid} = 10"])
-    f.step("walk away mid-menu: he follows and greets again", [f"stage {f.edid} = 10"], [f"stage {f.edid} = 10"])
+           [], [])
+    f.step("walk away mid-menu: he follows and greets again", [], [])
     f.step("pick an answer: stage 20; he walks back to his post; E on him: his place talk again",
            [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
     return [f]
@@ -1747,11 +1749,10 @@ def _pg42(st):
     f.step("ask Keeper 45 to begin; take the torchbug in a jar by his post", [f"stage {f.edid} >= 10"],
            [f"objective {f.edid} 10 shown"])
     f.step("with the jar, talk to him: only the report is offered (no jar line, no choice at the top)",
-           [f"stage {f.edid} = 10"], [f"stage {f.edid} = 10"])
+           [], [])
     f.step("say the report: the jar line follows it; say that: the two choices; the stage stays 10 until a choice",
-           [f"stage {f.edid} = 10"], [f"stage {f.edid} = 10"])
-    f.step("walk away mid-chain and come back: only the report is offered again", [f"stage {f.edid} = 10"],
-           [f"stage {f.edid} = 10"])
+           [], [])
+    f.step("walk away mid-chain and come back: only the report is offered again", [], [])
     f.step("without the jar (drop it), the report goes straight to the two choices; pick one: stage 20",
            [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
     return [f]

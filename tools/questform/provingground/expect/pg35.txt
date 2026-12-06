@@ -5,4 +5,4 @@ expect objective ARG_PG_PG35 10 shown
 step 2 ask for the chest and the mat
 when stage ARG_PG_PG35 >= 20
 expect quest ARG_PG_PG35 completed
-# step 3, by eye: open the chest: the prompt says Open, not Steal; lie down on the mat: it lets you rest
+eye 3 open the chest: the prompt says Open, not Steal; lie down on the mat: it lets you rest

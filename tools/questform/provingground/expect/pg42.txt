@@ -2,15 +2,9 @@ station pg42 ARG_PG_PG42 Station 45: An exchange in order: a report, a hand-in, 
 step 1 ask Keeper 45 to begin; take the torchbug in a jar by his post
 when stage ARG_PG_PG42 >= 10
 expect objective ARG_PG_PG42 10 shown
-step 2 with the jar, talk to him: only the report is offered (no jar line, no choice at the top)
-when stage ARG_PG_PG42 = 10
-expect stage ARG_PG_PG42 = 10
-step 3 say the report: the jar line follows it; say that: the two choices; the stage stays 10 until a choice
-when stage ARG_PG_PG42 = 10
-expect stage ARG_PG_PG42 = 10
-step 4 walk away mid-chain and come back: only the report is offered again
-when stage ARG_PG_PG42 = 10
-expect stage ARG_PG_PG42 = 10
+eye 2 with the jar, talk to him: only the report is offered (no jar line, no choice at the top)
+eye 3 say the report: the jar line follows it; say that: the two choices; the stage stays 10 until a choice
+eye 4 walk away mid-chain and come back: only the report is offered again
 step 5 without the jar (drop it), the report goes straight to the two choices; pick one: stage 20
 when stage ARG_PG_PG42 >= 20
 expect quest ARG_PG_PG42 completed

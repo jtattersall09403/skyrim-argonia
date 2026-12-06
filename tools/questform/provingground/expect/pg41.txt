@@ -2,12 +2,8 @@ station pg41 ARG_PG_PG41 Station 44: A place's own person leaves his post and le
 step 1 coc to Ashgate's way in by day (10:00, outside the 17-19 scene); take the amethyst there: stage 10
 when stage ARG_PG_PG41 >= 10
 expect objective ARG_PG_PG41 10 shown
-step 2 Naa-wulm walks from his post and speaks first: both answers offered, none of his place talk; stage still 10
-when stage ARG_PG_PG41 = 10
-expect stage ARG_PG_PG41 = 10
-step 3 walk away mid-menu: he follows and greets again
-when stage ARG_PG_PG41 = 10
-expect stage ARG_PG_PG41 = 10
+eye 2 Naa-wulm walks from his post and speaks first: both answers offered, none of his place talk; stage still 10
+eye 3 walk away mid-menu: he follows and greets again
 step 4 pick an answer: stage 20; he walks back to his post; E on him: his place talk again
 when stage ARG_PG_PG41 >= 20
 expect quest ARG_PG_PG41 completed

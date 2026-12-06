@@ -5,7 +5,7 @@ expect objective ARG_PG_PG36 10 shown
 step 2 ask Keeper 39 for lockpicks
 when stage ARG_PG_PG36 >= 15
 expect items player 00000A:Skyrim.esm >= 3
-# step 3, by eye: try the trapdoor and back out of the lock without picking it: nothing moves
+eye 3 try the trapdoor and back out of the lock without picking it: nothing moves
 step 4 pick the lock, then open the trapdoor
 when stage ARG_PG_PG36 >= 20
 expect objective ARG_PG_PG36 20 shown

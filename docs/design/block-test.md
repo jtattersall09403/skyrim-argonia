@@ -126,8 +126,11 @@ station's steps:
 - A step begins when its `when` holds, at the player's own pace. Then every `expect` must hold within the step's
   settle time, which is 5 seconds unless the file says otherwise. The recorder waits for each condition to hold and
   never guesses a time.
+- A step the recorder cannot read (what is offered in a menu, who stands where) is an `eye` line: the walker judges
+  it from his stills. A step whose `expect` only restates its `when` proves nothing, and the file is refused.
 - The owner sees the step and then PASS or FAIL as a notification and a message box. A FAIL names the first
-  mismatch in plain words.
+  mismatch in plain words. A station with eye steps never shows a bare PASS: it shows RECORDED with the eye steps
+  still to judge, its log says RECORDED, and only the walker's `proven --hand` proves it.
 - Every check's wanted and actual state is written to `Saves/ArgoniaProof-<station>-<utc>.log`. The play machine's
   five-minute saves push (`infra/gpu-box/saves-sync.ps1`) carries that log to the pool in S3. An agent reads the
   walk from there, and nobody has to relay it.
@@ -144,7 +147,7 @@ plugin (every record whose editor id names the station, a topic's lines by their
 those records attach.
 
 - `python3 -m tools.questform proven --record <ArgoniaProof-*.log>` records each passed station's shapes, keyed from
-  the plugin the play machine holds (`~/.argonia/state/proof/latest.json`).
+  the plugin the play machine holds (`~/.argonia/state/proof/staged.json`).
 - `python3 -m tools.questform proven <forms>` checks each quest's shapes against the set and names the station to
   walk for each shape that is missing. `plugin.sh questcheck`, the seed and `plugin.sh pg-test` all run it.
 - `plugin.sh pg-test` keys every station it builds on today's builder (`proven --note-build`, kept in

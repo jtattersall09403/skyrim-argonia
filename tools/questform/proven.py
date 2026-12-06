@@ -545,6 +545,13 @@ def rekey_by_diff(doc: dict, new: Path, proof_dir: Path | None = None, repo: Pat
     return out
 
 
+def eye_steps(station: str) -> list[str]:
+    """The station's steps the walker judges by eye (its expect file's `eye` lines): none of them is in a log."""
+    from tools.questform.provingground import stations
+    f = stations.EXPECT / f"{station}.txt"
+    return [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln.startswith("eye ")] if f.exists() else []
+
+
 def record(logs: list[Path], doc: dict, repo: Path = REPO, esp: Path | None = None) -> list[str]:
     """Each station a log passes: its covered shapes proven at today's hashes, with the log that proved them."""
     from tools.questform.provingground import stations
@@ -556,7 +563,7 @@ def record(logs: list[Path], doc: dict, repo: Path = REPO, esp: Path | None = No
             if not m:
                 continue
             st = by.get(re.sub(r"[a-z]$", "", m.group(1))) or by.get(m.group(1))
-            if not st:
+            if not st or eye_steps(st["id"]):  # a station with steps judged by eye is proven only by hand
                 continue
             for s in st["covers"]:
                 doc["shapes"][s] = walked_row(st["id"], esp or walked_plugin(), log.name, repo)
