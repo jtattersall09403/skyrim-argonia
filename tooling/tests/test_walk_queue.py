@@ -22,3 +22,5 @@ def test_queue_order_next_done(tmp_path, monkeypatch, capsys):
     wq.main(["list"])
     assert "1 walk(s) owed, about 34 min" in capsys.readouterr().out
     assert wq.main(["done"]) == 1   # nothing walking
+    log = (tmp_path / "q-log.jsonl").read_text().splitlines()
+    assert [ln.split('"event": "')[1][:4] for ln in log] == ["star", "done"]

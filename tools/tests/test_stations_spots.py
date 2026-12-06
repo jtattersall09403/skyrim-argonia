@@ -121,3 +121,17 @@ def test_an_arrival_box_holding_the_speaker_who_opens_it_is_a_fault():
     assert S.arrival_faults([_arrival_form(400.0)])
     assert not S.arrival_faults([_arrival_form(900.0)])
     assert not S.arrival_faults()    # every station as built
+
+
+def test_a_partial_pg_test_names_coverage_but_never_fails_on_it(monkeypatch, capsys):
+    from tools.questform.provingground import stations as S
+    monkeypatch.setattr(S.tl, "tally", lambda: {"shapes": {"result.x:thing@inside": 1}, "adjacencies": {}})
+    monkeypatch.setattr(S, "coverage", lambda: {})
+    for f in ("site_faults", "base_faults", "id_faults", "existing_faults", "spot_faults", "arrival_faults"):
+        monkeypatch.setattr(S, f, lambda: [])
+    monkeypatch.setattr(S, "STATIONS", [])
+    monkeypatch.setenv("PG_SEEDING", "1")
+    assert S.faults() == ["no station covers result.x:thing@inside"]
+    monkeypatch.setenv("PG_PARTIAL", "1")
+    assert S.faults() == []
+    assert "not judged on a partial run" in capsys.readouterr().err

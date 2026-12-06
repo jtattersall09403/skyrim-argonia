@@ -27,6 +27,14 @@ from contextlib import contextmanager
 from pathlib import Path
 
 QUEUE = Path(os.environ.get("WALK_QUEUE", Path.home() / ".argonia" / "state" / "walk-queue.json"))
+# every walk's start and end, appended, so the play machine's walking time and its idle gaps are measured
+LOG = QUEUE.with_name(QUEUE.stem + "-log.jsonl")
+
+
+def _log(event: str, w: dict) -> None:
+    with LOG.open("a") as fh:
+        fh.write(json.dumps({"at": round(time.time()), "event": event, "id": w["id"], "who": w["who"],
+                             "build": w["build"]}) + "\n")
 
 
 @contextmanager
@@ -72,6 +80,7 @@ def start_next(q) -> dict | None:
     for w in q["walks"]:
         if w["state"] == "queued":
             w["state"], w["started"] = "walking", time.time()
+            _log("start", w)
             return w
     return None
 
@@ -82,6 +91,7 @@ def finish(q, wid: int | None = None) -> dict | None:
             w["state"] = "done"
             if w.get("started"):
                 w["took"] = round((time.time() - w["started"]) / 60)
+            _log("done", w)
             return w
     return None
 

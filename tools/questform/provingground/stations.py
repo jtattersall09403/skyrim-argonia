@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -1749,13 +1750,17 @@ def faults() -> list[str]:
     NEEDS.clear()
     for st in STATIONS:
         build(st)
-    seeding = bool(__import__("os").environ.get("PG_SEEDING"))     # pg-test, which assigns the missing ids
+    seeding = bool(os.environ.get("PG_SEEDING"))     # pg-test, which assigns the missing ids
     needs = [f"stations: {n} (the place agent seats it by hand)" for n in sorted(set(NEEDS))]
     if seeding:    # pg-test builds every placed station; one still waiting for its spots is left out, never blocks,
         # and a station that covers a shape no record uses any more still builds (the gate's check names it)
         for n in needs + [o for o in out if "which no quest uses" in o]:
             print(n.replace("stations: ", "stations: waits: ", 1), file=sys.stderr)
         needs, out = [], [o for o in out if "which no quest uses" not in o]
+        if os.environ.get("PG_PARTIAL"):   # pg-test of named stations: coverage is the whole run's question, named only
+            for o in [o for o in out if o.startswith("no station covers")]:
+                print(f"stations: not judged on a partial run: {o}", file=sys.stderr)
+            out = [o for o in out if not o.startswith("no station covers")]
     return out + needs + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults() + spot_faults() + arrival_faults()
 
 

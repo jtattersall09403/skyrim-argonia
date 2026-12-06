@@ -194,3 +194,16 @@ def test_the_block_lays_the_road_paint_its_esm_check_judges():
 def test_the_block_lays_the_flora_patch_its_edits_read():
     from tools.newworld import small
     assert small.STAGES.index("place") < small.STAGES.index("flora-patch") < small.STAGES.index("edits")
+
+
+def test_a_refresh_beside_the_run_is_not_the_runs_write(tmp_path):
+    """The world tables' refresh (a lane check run beside) writes refresh/stamp.json: never counted against the run."""
+    import time as _t
+    from tools.newworld import small as _small
+    t0 = _t.time() - 1
+    (tmp_path / "refresh").mkdir()
+    (tmp_path / "refresh/stamp.json").write_text("{}")
+    assert _small.untouched(t0, tmp_path) == []
+    (tmp_path / "terrain").mkdir()
+    (tmp_path / "terrain/x.bin").write_text("x")
+    assert _small.untouched(t0, tmp_path) == ["terrain/x.bin"]

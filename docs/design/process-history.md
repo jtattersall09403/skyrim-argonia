@@ -91,6 +91,8 @@ whatever is necessary, including overturning earlier rules."
 | 2026-12-05 (026308b93) | A station's proof was keyed by the builder's source, so any builder change sent every station back to a walk. | A builder change that leaves a station's records the same changes nothing. | keyed by the built records and scripts |
 | 2026-12-06, stands (3ebf88d16) | **Re-keying by difference**: a proof carries to a new build when the records differ only in fields a walk exercised (11 stations carried at once, ac524eca0). | | |
 
+| 2026-12-06 | A proving-ground build of named stations failed on "no station covers" a shape, which only a build of every station can judge (3 runs). Now named, not failed, on a partial run. | | |
+
 ### Walks and the play machine's time
 
 | When | What we did | Why it changed | What replaced it |
@@ -131,8 +133,21 @@ Why the game was got ready again: 16 times a fresh new game on a build that had 
 because a new build was laid (51 minutes); 7 times the start failed (63 minutes: four loaded the wrong world, two
 never reached the menu).
 
-The play machine was up for 945 minutes from 2026-12-05 21:00. Jobs held it for about 102 of them. Hand walks are
-not logged as jobs, so the idle time cannot be measured yet.
+The play machine was up for 953 minutes from 2026-12-05 21:00 to 2026-12-06 12:52. Stills taken in the game (6,335
+of them) show it in use for all but 186 of those minutes: nine gaps of more than ten minutes. In eight of the gaps a
+lay or a proving-ground build was running, so the machine waited on a build being sent; only one gap, 25 minutes
+(03:11 to 03:36), had nothing running. The longest: 44 minutes (23:27 to 00:11) while the quests were laid again
+(mn01-qo), 24 minutes (08:58 to 09:22) during a lay (mn01-lay2), 23 minutes (21:48 to 22:11) during two lay tries.
+From now each walk's start and end is logged by the walk queue (walk-queue-log.jsonl).
+
+Why the game failed to start, 7 times (63 minutes): four (on 12-04) were judged "the wrong world" because the check
+read the save's place name, which in Helstrom is the region's; the game was in fact in Helstrom. The check was fixed
+on 12-05 (852e76ba6). Two (12-05 16:17 and 16:36) never reached the menu: the still shows the desktop with no game
+and the start script wrote nothing back, so each waited out its ten-minute limit. One went to the wrong spot.
+
+Three world rebuilds were marked failed with no check failed: a small-world run refuses if it finds the real world
+build written while it ran, and the lane check's world-tables refresh, run beside it, had written its own stamp
+there. That stamp is no longer counted (2026-12-06).
 
 The three biggest costs: building and laying again and again without a lay that succeeded (421 minutes); getting
 the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and proving-ground builds (38 failed runs).

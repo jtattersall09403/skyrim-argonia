@@ -436,11 +436,16 @@ def tree(src: Path | None = None):
     return rb.Tree(stages=stages(src or source()), state=ROOT / "rebuild", db=ROOT / "db")
 
 
+OTHERS_OWN = ("refresh",)
+
+
 def untouched(since: float, real: Path = REAL) -> list[str]:
     """Files under the real build written since `since`: none, or the small run broke its one rule."""
     hits = []
     if real.exists():
-        for d, _, files in os.walk(real):
+        for d, dirs, files in os.walk(real):
+            if d == str(real):   # the world tables' refresh (a lane check's, run beside) owns refresh/: never this run's write
+                dirs[:] = [x for x in dirs if x not in OTHERS_OWN]
             for f in files:
                 p = os.path.join(d, f)
                 try:
