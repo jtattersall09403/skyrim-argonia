@@ -27,6 +27,7 @@ preflight=0
 for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) quests_only=1 ;; --preflight) preflight=1 ;; *) sed -n '2,13p' "$0"; exit 2 ;; esac; done
 # each step's time, as deploy.sh prints its "== N s" lines
 mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
+step_t=$SECONDS; step() { echo "-- $1: $(( SECONDS - step_t )) s, at $(date +%T)"; step_t=$SECONDS; }   # each part of a mark, timed
 esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp
 seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=()
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
@@ -58,6 +59,7 @@ if [ $quests_only = 0 ] && [ $built = 0 ] && { [ -n "$stale" ] || [ ! -f "$esp" 
   echo "places deploy: refreshing first: ${stale:-the plugin is missing}"
   "$hs_py" -m tools.places refresh $stale || echo "places deploy: the refresh names reds (above); the deploy holds to its own rule below"
 fi
+step "refresh (plan, write, dump, checks of the places that changed)"
 # our own SKSE pack (argonia-skse: door and sign names, the dodge buffer) staged here at its recorded sha256, pushed
 # below before the stack is laid, so a deploy of the places carries the pack main records
 python3 "$(dirname "$0")/stack.py" fetch --only argonia-skse >/dev/null || { echo "places deploy refused: stack.py fetch argonia-skse" >&2; exit 1; }
@@ -96,6 +98,7 @@ if [ $built = 1 ] || key_fresh scenes "$scenes_key"; then echo "scenes: inputs u
   key_mark scenes "$(input_key "$esp" "$esm" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
     -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus)"
 fi
+step "SKSE stage, papyrus, scenes"
 [ -f "$scenes" ] || { echo "no $scenes: plugin.sh scenes built none" >&2; exit 1; }
 # the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
 quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq
@@ -105,6 +108,7 @@ if [ $built = 1 ] || key_fresh quests "$quests_key"; then echo "quests: inputs u
     || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
   key_mark quests "$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus)"
 fi
+step "quests (seed, read back, diff, checks)"
 # (the places plugin kept as laid by --quests-only was held to these at its own deploy)
 [ $quests_only = 1 ] || [ $built = 1 ] || python3 - "$esm" "$esp" <<'PY' || [ -n "${PLACES_FORCE:-}" ]
 import json, sys
@@ -131,6 +135,7 @@ if bad:
     print("\n".join(bad))
 sys.exit(1 if bad else 0)
 PY
+step "deploy faults of the plugin"
 # every cell the place layer (and the proving ground's stations) override lists its worldspace's border as the world
 # file does, and every marker a player is moved to lies inside its border and bounds (docs/design/worldspaces.md,
 # Borders in the cells): a cell override without its border holds the player there ("You cannot go that way")
@@ -142,6 +147,7 @@ if [ $built = 0 ] && ! key_fresh borders "$border_key"; then
     || [ -n "${PLACES_FORCE:-}" ] || { echo "places deploy: a plugin's cells or markers miss their border (above)" >&2; exit 1; }
   key_mark borders "$border_key"
 fi
+step "borders"
 # never under the owner's stream: the lay restarts the stack. It waits for the stream to end (up to 4 hours),
 # re-reading every 5 minutes, unless DEPLOY_STREAM_WAITED=1 says the caller already waited.
 if [ $dry = 0 ] && [ $preflight = 0 ] && [ -z "${DEPLOY_STREAM_WAITED:-}" ]; then
@@ -174,6 +180,7 @@ if ! grep -q '"bake:' "$fc_dir/stamps.json" 2>/dev/null; then
   [ -n "$last" ] && mkdir -p "$(dirname "$fc_dir")" && aws s3 cp --only-show-errors "s3://argonia-private-050977237313/nw/faces/$last" - \
     | tar -C "$(dirname "$fc_dir")" -xf - && echo "faces: restored the bake of $last"
 fi
+step "seq, faces restore"
 mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
 [ $built = 1 ] || "$hs_py" -m tools.places.faces build
 [ $built = 1 ] || "$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }

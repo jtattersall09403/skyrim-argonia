@@ -165,7 +165,7 @@ def acquire(kind: str) -> Path:
                     run.write_text(json.dumps({**me, "est": est,
                                                "since": time.strftime("%H:%M:%S")}))
                     WAITED += time.time() - t0
-                    print(f"heavy: admitted {kind} (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
+                    print(f"heavy: admitted {kind} at {time.strftime('%H:%M:%S')} after {time.time() - t0:.0f} s waiting (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
                     return run
             line = why if first else f"waiting in turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}; {why}"
             head = line.split(": running:")[-1] if "running:" in line else line   # said again only when the jobs change
@@ -202,6 +202,7 @@ def heavy_lock(kind: str = "place build"):
         peak, stop = [0.0], threading.Event()
         if _depth == 0:
             _held = acquire(kind)
+            t_run = time.time()
 
             def sample():
                 while not stop.wait(2.0):
@@ -217,6 +218,8 @@ def heavy_lock(kind: str = "place build"):
                 peak[0] = max(peak[0], tree_rss(os.getpid()))
                 _held.unlink(missing_ok=True)
                 _held = None
+                print(f"heavy: done {kind} at {time.strftime('%H:%M:%S')} in {time.time() - t_run:.0f} s, peak "
+                      f"{peak[0] / GB:.1f} GB", file=sys.stderr, flush=True)   # each heavy step's seconds in the log
                 if peak[0] > 0.2 * GB:      # a run that stopped at once measures nothing
                     record(lock_dir(), kind, peak[0])
 
