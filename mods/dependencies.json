@@ -2100,6 +2100,86 @@
    }
   },
   {
+   "id": "dylbills-papyrus-functions",
+   "group": "core",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 65410,
+    "file": 835780
+   },
+   "name": "Dylbills Papyrus Functions",
+   "author": "Dylbill",
+   "version": "10.16",
+   "archive": "65410-835780-",
+   "size_kb": 42671,
+   "why": "script functions Simple Compass Hud Widget needs (DbSkseFunctions.dll)",
+   "required": true,
+   "profile": "play",
+   "sha256": "f281cf287fbcefd87edaad29e7b33b02cbdb7e8c61646ad511ed8624e251396f",
+   "licence": "none stated",
+   "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant, but forking, copying code or bundling it needs the author's permission.",
+   "permission_ask": true,
+   "runtime": "CommonLib NG with Address Library (its page); the DLL to be checked for 1.7.104 from its file at stage",
+   "conflicts": "to sweep with houseCARL at the next stage",
+   "linked_or_forked_by": "none: depended on as the player’s own download",
+   "plugins": [],
+   "ai_clause_evidence": {
+    "read": "2026-12-06",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/65410",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-12-06",
+    "method": "Nexus API v1 description of skyrimspecialedition/65410",
+    "description_lines": [
+     "kIsAllowedToFly",
+     "Permissions",
+     "Don't include these files with your mods download (to avoid versioning conflicts.) Instead, direct users to download here. It ensures they will have the most recent version. I'll only be adding functions to these, never removing them."
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-12-06)"
+  },
+  {
+   "id": "simple-compass-hud",
+   "group": "core",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 66178,
+    "file": 515575
+   },
+   "name": "Simple Compass Hud Widget",
+   "author": "Dylbill",
+   "version": "1.6",
+   "archive": "66178-515575-",
+   "size_kb": 4803,
+   "why": "a small dial compass that shows only which way the player faces, for play with Skyrim's compass bar off (owner, 2026-12-06)",
+   "required": true,
+   "profile": "play",
+   "sha256": "c3dbb514d9e7ff75db8daec61f9e8a9b9583aeb421f225c7f7399d5fd5cebe49",
+   "licence": "none stated",
+   "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant, but forking, copying code or bundling it needs the author's permission.",
+   "permission_ask": true,
+   "runtime": "Papyrus and a SkyUI widget, no DLL of its own",
+   "conflicts": "to sweep with houseCARL at the next stage",
+   "linked_or_forked_by": "none: depended on as the player’s own download",
+   "plugins": [
+    "SimpleCompassHud.esp"
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-12-06",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/66178",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-12-06",
+    "method": "Nexus API v1 description of skyrimspecialedition/66178",
+    "description_lines": "none found",
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-12-06)"
+  },
+  {
    "id": "smoothcam",
    "group": "combat",
    "source": {
@@ -11113,7 +11193,25 @@
    "pick_note": "the bundle is nineteen sub-packs; only the sign boards are laid: the Only Signs v2 pack as it stands (blank boards, under meshes and textures) and Pt 17's inn board, its nif at meshes/JokerinesResources/SignInn/ and its two textures at textures/ where the nif's bare names signinn.dds and signinn_n.dds look",
    "archive": "Jokerine's Misc Resources - All-In-One Super Bundle-801-.rar",
    "size_kb": 22596,
-   "sha256": "388aa8a938610e4afe8d90d6e4e47699cdd681a1e21ec1de3a967fc428a4a2f1"
+   "sha256": "388aa8a938610e4afe8d90d6e4e47699cdd681a1e21ec1de3a967fc428a4a2f1",
+   "permissions_evidence": {
+    "read": "2026-12-06",
+    "method": "Nexus API v1 description of skyrimspecialedition/801",
+    "description_lines": [
+     "A bunch of meshes I have assembled during my modding adventures, free to use.",
+     "Modders Resource Pack",
+     "in almost all of my houses. But I always wanted to have a little more variety, so after I asked Oaristys for permission, I got started on 3 food variants of all available pottery styles in vanilla Skyrim except for Dwemer and Basic, which are already included in Oaristys and Tony67&#39;s resource pack. Be sure to take a look&#33;",
+     "fame, for inspiration and permission to base my display case on one of the shelves included in the FPI Experiment Pack 1.",
+     "A tiny update - uploaded single-sided and double-sided inn sign meshes and my old generic and blank inn textures as a separate file, for people who may want only those. Also added a Solitude-style sign.",
+     "Today I&#39;m uploading a bunch of stuff I had been hoarding so I could make a proper good update instead of just one or two meshes. First we have a group of colorful basket textures that I recommend you apply to your new baskets through a",
+     ". The upload includes a basket filled with books, a basket filled with fish, and a series of wooden boxes (existing but unused vanilla asset) with different stuff inside, all meant to be used as containers. And, last but not least, some misc stuff. A cute little note in a bottle that can be used as a harvestable to collect the note inside (the scroll will actually disappear, thanks to",
+     "I&#39;ve just uploaded some assorted stuff that I made while I worked on",
+     "A really belated upload. Just a handful of static things today for the mage or necromancer on a budget: sacks with soul gems and scrolls (sack originally from",
+     "As this is a modder&#39;s resource, you can use the meshes and textures in your own mods as long as credit is given and you do not make profit from them. Maybe shoot me a PM so I can check out your mod&#33;",
+     "for help and permission to base my work on theirs. You guys rock&#33;"
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   }
   },
   {
    "id": "simple-straw-hats",

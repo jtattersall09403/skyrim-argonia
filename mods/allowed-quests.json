@@ -10,6 +10,11 @@
    "quest": "ARG_Opening",
    "form": "000801:Argonia.esp",
    "reason": "our opening: race menu, the Lilmoth work-detail marker, the prisoner's clothes, one journal line"
+  },
+  {
+   "quest": "ARG_Settings",
+   "form": "910000:Argonia.esp",
+   "reason": "the player's settings page \"Argonia\" (MCM Helper) and the script that applies it: quest markers, compass bar, map fast travel, cities on the map"
   }
  ],
  "mods": [
@@ -268,6 +273,14 @@
     "USSEPRetroactive429"
    ],
    "reason": "USSEP version tracking and retroactive fix quests: they repair records and saves, start no story"
+  },
+  {
+   "plugin": "SimpleCompassHud.esp",
+   "quests": [
+    "SimpleCompassQuest",
+    "SimpleCompassMenuQuest"
+   ],
+   "reason": "Simple Compass Hud Widget: the dial compass and its MCM menu; no story"
   }
  ],
  "vanilla_kept": [

@@ -2212,5 +2212,23 @@
   "used_by": "the Argonia profile (laid by infra/gpu-box/stack.py; the player downloads it): plant and creature yields (FOMOD module: Plants and Creatures) (owner, #105)",
   "linked_or_forked_by": "none: depended on as the player’s own download",
   "notes": "credited at first use (docs/phases/nw-magic.md M2)"
+ },
+ {
+  "name": "Dylbills Papyrus Functions, by Dylbill (Nexus 65410)",
+  "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/65410?tab=files&file_id=835780",
+  "version": "10.16 (archive sha256 f281cf287fbc..., mods/dependencies.json row dylbills-papyrus-functions)",
+  "licence": "none stated",
+  "used_by": "the Argonia profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it): the script functions Simple Compass Hud Widget needs",
+  "linked_or_forked_by": "none: depended on as the player’s own download",
+  "notes": "permission: no terms stated; a player-downloaded dependency needs no grant. AI clause: none found (Nexus API v1 description read 2026-12-06)"
+ },
+ {
+  "name": "Simple Compass Hud Widget, by Dylbill (Nexus 66178)",
+  "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/66178?tab=files&file_id=515575",
+  "version": "1.6 (archive sha256 c3dbb514d9e7..., mods/dependencies.json row simple-compass-hud)",
+  "licence": "none stated",
+  "used_by": "the Argonia profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it): the small dial compass that shows the player's facing with the compass bar off (owner, 2026-12-06)",
+  "linked_or_forked_by": "none: depended on as the player’s own download",
+  "notes": "permission: no terms stated; a player-downloaded dependency needs no grant. AI clause: none found (Nexus API v1 description read 2026-12-06)"
  }
 ]

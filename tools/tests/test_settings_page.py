@@ -18,8 +18,9 @@ def test_menu_defaults_and_script_agree():
     ini.read(CFG / "settings.ini")
     defaults = {f"{k}:{s}": v for s in ini.sections() for k, v in ini[s].items()}
     script = set(re.findall(r'GetModSettingBool\("([^"]+)"\)', (REPO / "papyrus" / "ARG_Settings.psc").read_text()))
-    assert menu == set(defaults) == script == {"bQuestMarkers:Main", "bFastTravel:Main", "bCitiesOnMap:Main"}
-    assert set(defaults.values()) == {"1"}  # markers on, fast travel on, cities shown
+    assert menu == set(defaults) == script == {"bQuestMarkers:Main", "bCompassBar:Main", "bFastTravel:Main", "bCitiesOnMap:Main"}
+    # markers on, fast travel on, cities shown; the compass bar off (Simple Compass Hud Widget's dial instead)
+    assert {k for k, v in defaults.items() if v == "0"} == {"bCompassBar:Main"}
 
 
 def test_cities_are_the_major_cities():

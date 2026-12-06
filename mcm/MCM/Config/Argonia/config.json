@@ -3,27 +3,45 @@
   "displayName": "Argonia",
   "minMcmVersion": 2,
   "content": [
-    { "text": "Finding your way", "type": "header" },
+    {
+      "text": "Finding your way",
+      "type": "header"
+    },
+    {
+      "id": "bCompassBar:Main",
+      "text": "Compass bar",
+      "help": "The bar at the top of the screen with the directions and markers. Off, the small dial compass shows which way you face; quest markers still show on the map and over the target.",
+      "type": "toggle",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
     {
       "id": "bQuestMarkers:Main",
       "text": "Quest markers",
       "help": "Shows where a quest wants you to go: on the compass, on the map and floating over the target. Off, you find the way from what people tell you. The compass itself stays.",
       "type": "toggle",
-      "valueOptions": { "sourceType": "ModSettingBool" }
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
     },
     {
       "id": "bFastTravel:Main",
       "text": "Fast travel from the map",
       "help": "Lets you travel to a place you have found by choosing it on the map. Boats and other paid passages work either way.",
       "type": "toggle",
-      "valueOptions": { "sourceType": "ModSettingBool" }
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
     },
     {
       "id": "bCitiesOnMap:Main",
       "text": "Major cities on the map",
       "help": "Marks Black Marsh's eight great cities on the map from the start, so you have somewhere to aim for. You can fast travel to one only once you have been there.",
       "type": "toggle",
-      "valueOptions": { "sourceType": "ModSettingBool" }
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
     }
   ]
 }

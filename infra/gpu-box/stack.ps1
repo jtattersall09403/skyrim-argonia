@@ -136,13 +136,14 @@ function Set-GameWindow {
   # the auto-vanity camera: after fAutoVanityModeDelay seconds idle the camera orbits the player and no first-person
   # switch takes; never in the studio
   & $set "$docs\Skyrim.ini" 'Camera' @{ 'fAutoVanityModeDelay' = 1000000 }
-  # The compass is on (owner walk 2026-11-07: "I need the compass so I can follow directions"), and so are the quest
-  # markers on the compass, the map and over the target in the world (owner ruling 2026-11-12: "Quest markers on the map
+  # The quest markers are on on the compass, the map and over the target in the world (owner ruling 2026-11-12: "Quest markers on the map
   # and in game for objectives and things to pick up or use").
   # Subtitles for what people say to each other as well as to the player (general subtitles), so that unvoiced lines
   # overheard in a town (hellos, a place's arrival and town scenes, timed by Fuz Ro D-oh) are read at walking distance
   # (docs/design/town-character.md).
-  & $set "$docs\SkyrimPrefs.ini" 'Interface' @{ 'bShowCompass' = 1; 'bDialogueSubtitles' = 1; 'bGeneralSubtitles' = 1 }
+  # The compass bar starts off (owner, 2026-12-06): Simple Compass Hud Widget's small dial shows the facing instead, and
+  # the settings page "Argonia" (ARG_Settings, switch "Compass bar") turns the bar back on.
+  & $set "$docs\SkyrimPrefs.ini" 'Interface' @{ 'bShowCompass' = 0; 'bDialogueSubtitles' = 1; 'bGeneralSubtitles' = 1 }
   # Light shafts: the engine's volumetric lighting, linked per weather (WTHR HNAM, lane 1.15-r6-light); off by default in the prefs the stack writes.
   & $set "$docs\SkyrimPrefs.ini" 'Display' @{ 'bVolumetricLightingEnable' = 1 }
   & $set "$docs\SkyrimPrefs.ini" 'GamePlay' @{ 'bShowQuestMarkers' = 1; 'bShowFloatingQuestMarkers' = 1 }
