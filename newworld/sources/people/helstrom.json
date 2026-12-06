@@ -626,7 +626,7 @@
     "role": "grown child"
    },
    "role": "resident",
-   "trade": "scale-groomer",
+   "trade": "scale-groomer; sells balms at her hut",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -842,7 +842,7 @@
     "role": "head"
    },
    "role": "guard",
-   "trade": "the city levy, leads the day watch",
+   "trade": "the city levy, leads the day watch; teaches the one-handed blade at the Levy's Post",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -1952,7 +1952,7 @@
     "role": "head"
    },
    "role": "resident",
-   "trade": "maker of fleshfly emollient and scale balm",
+   "trade": "maker of fleshfly emollient and scale balm; sells balms at the Balm House",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -2180,7 +2180,7 @@
     "role": "head"
    },
    "role": "smith",
-   "trade": "Root-Folk smith at the market smithy",
+   "trade": "Root-Folk smith at the market smithy; teaches smithing",
    "wealth": "W4",
    "level": null,
    "status": "alive",
@@ -2452,7 +2452,7 @@
     "role": "head"
    },
    "role": "resident",
-   "trade": "pilgrim host and river fisher",
+   "trade": "pilgrim host and river fisher; lets mats and sells food at the Pilgrims' Rest",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -2759,7 +2759,7 @@
     "role": "grown child"
    },
    "role": "resident",
-   "trade": "fish-smoker",
+   "trade": "fish-smoker; sells smoked fish at the Smokehouse",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -2872,7 +2872,7 @@
     "role": "partner"
    },
    "role": "resident",
-   "trade": "arrow-fletcher",
+   "trade": "arrow-fletcher; sells arrows and bows and teaches archery at the Feather Exchange",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -2944,7 +2944,7 @@
     "role": "grown child"
    },
    "role": "resident",
-   "trade": "snare-maker",
+   "trade": "snare-maker; sells feathers and game at the Trappers' Hut",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -3939,7 +3939,7 @@
     "role": "elder"
    },
    "role": "resident",
-   "trade": "stew-pot keeper",
+   "trade": "stew-pot keeper; sells food and drink at the Stew Pot",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -4109,7 +4109,7 @@
     "role": "head"
    },
    "role": "resident",
-   "trade": "hide-curer",
+   "trade": "hide-curer; sells leather and hides at the Hide House",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -4170,7 +4170,7 @@
     "role": "elder"
    },
    "role": "resident",
-   "trade": "bone-needle carver",
+   "trade": "bone-needle carver; sells rings and necklaces at the Carvers' Hall",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -4350,7 +4350,7 @@
     "role": "head"
    },
    "role": "resident",
-   "trade": "reed-mat weaver",
+   "trade": "reed-mat weaver; sells clothes and hats at the Weavers' Hall",
    "wealth": "W3",
    "level": null,
    "status": "alive",

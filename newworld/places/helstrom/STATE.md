@@ -2,19 +2,18 @@
 
 - Helstrom is the capital of the Root-Folk, the Argonian tribes of Black Marsh's interior, and it is built round the Hist, their sacred tree. The place is the Helstrom of the earlier Black Marsh & Valenwood mod, carried over whole and built as a city to the design in newworld/places/helstrom/design.md (issue #118).
   The walk after the places deploy 7f0d780c4 is being done in the worktree ~/.argonia/wt/helstrom-walk3, on the branch lane/helstrom-walk3.
-## Walk (2026-12-05)
-- Walks helstrom-3 and 3b: F001 F005 F013 F002 F022 F059 seen cured; Xanmeer doors and offering stand read right.
-- Walk helstrom-4 (2026-12-06, deploy with 1.02 houses, council move, Runners' Room, F059 cure): tower door
-  headroom good; council front and back doors open from their landings; Runners' Room door named, Adept, both
-  sides; F059 seen; F014 F007 F019 not faults; F050 not seen from 40 m (a near world cypress). Session wedged
-  after the door tool pressed E on a locked door (lockpicking; HUD and activation gone after ESC): XSGMEE
-  (Boatmen's Lodge), 8G52S8, 11GR3E inside, Whiterun save control, Dragonsreach music still owed.
-## Done this lane
-- F059: the place writer dropped copied rooms' portal links (XPOD, XMBO, linked rooms): Write.cs RoomsAndPortals;
-  tools/places/portals.py in the place check (deployed plugin: 6 bad, Helstrom 3, Dushnikh Yal cellar 3; now 0).
-- Xanmeer music: space.json music "place" (Write.RoomMusic honours music: place | dungeon).
-- Spare mat: people row owns_beds; Nesh-Deeka owns NESHSPAREMAT.
-- faults: owed ratchet files no longer set stills aside.
+## Staffing (2026-12-06, #118: every place done with its people)
+- Landed aa3b5e3b4: working day of the 20 trade buildings (hand-set round scene stops), 10 traders with written
+  lists, trainers Ishaxa Archery, Tzalun One-handed, Meshu-Ka Smithing (Journeyman), Causeway Watch kept in turn,
+  the Pilgrims' Rest's mat to rent (LOOK106PLACE); shop keys with every hand (doors.py); promises p199-p212.
+- Shops lock when their people are out (Adept, lock list); workshops and inns stay open; Egg House Expert, no key.
+- Lane helstrom-talk: talk revised for the 13 whose work changed; the balm hearing (Wujeel, Ajum-Teel, 13:00).
+- Gaps: no bone or feather charm item (the jeweller sells silver and gold); the Egg House key and reward are the
+  parked communion quest's.
+## Walk (last helstrom-4, 2026-12-06)
+- Owed at the next slot: XSGMEE and 11GR3E from inside, 8G52S8, the Whiterun save-name control, Dragonsreach's
+  music, the Xanmeer hearing, three Tally chests, the road in for grass, F060, F015; and from staffing one still
+  per quarter at a working hour, the three trainers' menus and one trader's by E, the balm hearing at 13.
 ## Houses at 1.02 (landed 898c7e67f, Feather Exchange after)
 - Every tower unit (dome, entrance, door, frame) at 1.02, doors seated: open 135 x 188, headroom 184-185, sill 0
   (Stew Pot leaf 119; Causeway Watch 183). Sap House set to the common door offset; Feather Exchange raised 17.
