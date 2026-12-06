@@ -15,6 +15,11 @@ KEY_DIR="${ARGONIA_STATE:-$HOME/.argonia/state}/deploy-keys"
 KEY_NOISE=(':(exclude,glob)**/timelog.jsonl' ':(exclude,glob)**/STATE.md' ':(exclude,glob)**/walk-faults.jsonl'
   ':(exclude)tools/questform/provingground/proven.json')
 
+# and, for the build part's keys, what no build step reads or whose change cannot change an output: tests, docs, the heap
+# bounds (a memory limit never changes what a run writes)
+KEY_BUILD_NOISE=(':(exclude,glob)**/tests/**' ':(exclude,glob)**/test_*.py' ':(exclude,glob)**/conftest.py'
+  ':(exclude,glob)**/*.md' ':(exclude)tools/ArgoniaPlugin/heap_bound.sh')
+
 input_key() {
   local dirs=() files=() seen=0 a
   for a in "$@"; do

@@ -35,11 +35,11 @@ hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # what the refresh names stale (a check of another plugin, place files changed since) is built and checked here
 plugdir=out/places/plugin
 . "$(dirname "$0")/deploy_keys.sh"
-# the build-VM part as one step: its key is every input it reads and every output it leaves, read after a green
+# the build-VM part as one step: its key is every input it reads (tests, docs and heap bounds apart: deploy_keys.sh KEY_BUILD_NOISE) and every output it leaves, read after a green
 # preflight and stamped; a lay whose key matches starts at the machine steps
 build_key() { input_key "$esm" out/places/plugin/ArgoniaNWPlaces.esp out/places/plugin/build.json "$scenes" out/ArgoniaQuests.esp \
   out/ArgoniaProvingGround.esp mods/dependencies.json <(echo "${DEPLOY_QUESTS:-}") \
-  -- newworld story tools papyrus infra/gpu-box; }
+  -- newworld story tools papyrus infra/gpu-box "${KEY_BUILD_NOISE[@]}"; }
 built=0
 if [ $quests_only = 0 ] && [ $preflight = 0 ] && key_fresh preflight "$(build_key)"; then
   built=1; echo "places deploy: the build-VM part is as the last green preflight left it: starting at the machine steps"
@@ -91,22 +91,22 @@ for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records
 # sources, and the builder's own code (deploy_keys.sh); the same inputs build the same plugin, already checked
 . "$(dirname "$0")/deploy_keys.sh"
 scenes_key=$(input_key "$esp" "$esm" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
-  -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus)
+  -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}")
 if [ $built = 1 ] || key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes \
     || { echo "places deploy refused: plugin.sh scenes (above)" >&2; exit 1; }
   key_mark scenes "$(input_key "$esp" "$esm" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
-    -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus)"
+    -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}")"
 fi
 step "SKSE stage, papyrus, scenes"
 [ -f "$scenes" ] || { echo "no $scenes: plugin.sh scenes built none" >&2; exit 1; }
 # the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
 quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq
-quests_key=$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus)
+quests_key=$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}")
 if [ $built = 1 ] || key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"; else
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
     || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
-  key_mark quests "$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus)"
+  key_mark quests "$(input_key "$esp" "$esm" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}")"
 fi
 step "quests (seed, read back, diff, checks)"
 # (the places plugin kept as laid by --quests-only was held to these at its own deploy)
@@ -141,7 +141,7 @@ step "deploy faults of the plugin"
 # Borders in the cells): a cell override without its border holds the player there ("You cannot go that way")
 borders=("$esm" "$esp"); [ -f out/ArgoniaProvingGround.esp ] && borders+=(out/ArgoniaProvingGround.esp)
 # checked once per set of plugins: the same files passed before need no second read
-border_key=$(input_key "${borders[@]}" -- tools/ArgoniaPlugin)
+border_key=$(input_key "${borders[@]}" -- tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
 if [ $built = 0 ] && ! key_fresh borders "$border_key"; then
   DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwborders check "${borders[@]}" \
     || [ -n "${PLACES_FORCE:-}" ] || { echo "places deploy: a plugin's cells or markers miss their border (above)" >&2; exit 1; }

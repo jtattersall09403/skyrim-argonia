@@ -115,3 +115,14 @@ def test_a_new_builder_starts_its_estimate_afresh(tmp_path, monkeypatch):
     assert HL.estimate(tmp_path, "seed-forms X") is None            # no seed estimate: the first run of it runs alone
     HL.record(tmp_path, "seed-forms X", 2.0 * HL.GB)
     assert abs(HL.estimate(tmp_path, "seed-forms X") / HL.GB - 2.0) < 0.01   # never above its largest run
+
+
+def test_a_kinds_heap_bound_is_its_measured_estimate_and_a_quarter_never_a_round_number(tmp_path):
+    lock = tmp_path / "lock"
+    env = {**_env(lock, 16), "ARGONIA_HEAVY_OWN": "1"}
+    from tools.places import heavy_lock as hl
+    kind = "seed-forms Probe"
+    out = lambda k: subprocess.run([sys.executable, "-m", "tools.places.heavy_lock", "bound", "--kind", k], cwd=ROOT, env=env,
+                                   capture_output=True, text=True).stdout.strip()
+    assert out(kind) == ""   # never measured, no seed: no bound (plugin.sh keeps its default)
+    assert out("seed-forms ArgoniaScenes") == hex(int(hl.SEED_GB["seed-forms ArgoniaScenes"] * hl.GB * hl.HEAP_HEADROOM))

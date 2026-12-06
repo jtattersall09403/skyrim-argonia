@@ -43,8 +43,9 @@ rewriting=  # quests being rewritten whole (comma-separated ids): the seed may l
 forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out/questform --owed-ok >/dev/null; }  # every record that fits
 # the load-order readers (seed-forms, questform-read, questcheck, placecheck: 2 to 5 GB unbounded) start only when
 # their measured memory is free (tools/places/heavy_lock.py); workstation GC, conserving memory, the heap bounded to
-# 2.5 GB (ARGONIA_SEED_HEAP): a seed's live data is at most 1.3 GB (the full proving ground, ARGONIA_MEMLOG=gc), and an
+# the kind's measured peak and a quarter (ARGONIA_SEED_HEAP overrides): a seed's live data is at most 1.3 GB (the full proving ground, ARGONIA_MEMLOG=gc), and an
 # unbounded heap let its garbage reach 4 to 6 GB; one that outgrows the bound runs once more unbounded, and says so
+. "$(dirname "${BASH_SOURCE[0]}")/heap_bound.sh"
 tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin > "$HOME/.argonia/dotnet-build.out" \
   || { grep -E " error " "$HOME/.argonia/dotnet-build.out" | sort -u >&2; echo "plugin.sh: the build failed (above)" >&2; return 1; }
   case "$1" in seed-forms|questform-read|questcheck|placecheck) ;; *) dotnet "$bin/ArgoniaPlugin.dll" "$@"; return ;; esac
@@ -54,10 +55,7 @@ tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" 
       ARGONIA_PHASES="${ARGONIA_PHASES:-$HOME/.argonia/state/seed-phases/$(basename "$3" .esp).jsonl}" \
       python3 -m tools.places.heavy_lock run --kind "$2 $(basename "$3" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "${@:2}" 2> >(tee "$err" >&2); }
   # questcheck's form checks peak at 4 GB in a burst (full proving ground) and outgrow the bound: they run unbounded
-  # the scenes plugin's seed (every place's talk and scene, 1889 records) peaks at 3.3 GB: bounded at 4 GB, never
-  # run twice
-  local bound="${ARGONIA_SEED_HEAP:-0xA0000000}"; case "$1" in questcheck|placecheck) bound="" ;; esac
-  [ "$1 $(basename "$2" .esp)" = "seed-forms ArgoniaScenes" ] && [ -z "${ARGONIA_SEED_HEAP:-}" ] && bound=0x100000000
+  local bound; bound=$(heap_bound "$1" "$2")   # heap_bound.sh: the kind's measured peak and a quarter
   local rc=0; run "$bound" "$@" || rc=$?
   if [ "$rc" != 0 ] && [ -n "$bound" ] && grep -qE "OutOfMemory|Out of memory" "$err"; then
     echo "plugin.sh: $1 outgrew its heap bound (ARGONIA_SEED_HEAP): run again unbounded (measure it: ARGONIA_MEMLOG=gc)" >&2

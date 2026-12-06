@@ -13,6 +13,7 @@ the server) and the page cache the builds read through. Seed estimates are today
 
     with heavy_lock("place build"):            # in Python; re-entrant within one process
     python3 -m tools.places.heavy_lock run --kind seed-forms -- <command...>    # from a script (plugin.sh)
+    python3 -m tools.places.heavy_lock bound --kind K   # the heap bound plugin.sh gives a kind: its estimate and a quarter
     python3 -m tools.places.heavy_lock status   # running, waiting, and each kind's estimate
 """
 from __future__ import annotations
@@ -33,6 +34,7 @@ RESERVE = float(os.environ.get("ARGONIA_HEAVY_RESERVE_GB", "2.0")) * GB
 UNMEASURED_GB = 5.5   # what a kind with no measured run is taken to need: the largest peak measured of any kind
 SEED_GB = {"place build": 7.0, "seed-forms ArgoniaProvingGround": 4.4, "seed-forms ArgoniaScenes": 2.9, "place check": 1.0,
            "build_db": 1.0}
+HEAP_HEADROOM = 1.25   # a seed's GC heap bound is its kind's measured peak and a quarter (plugin.sh), never a round number
 STUCK_S = float(os.environ.get("ARGONIA_HEAVY_STUCK_S", "30"))
 _depth = 0
 _held = None
@@ -231,6 +233,8 @@ def main(argv=None) -> int:
     r.add_argument("--kind", default="heavy")
     r.add_argument("command", nargs=argparse.REMAINDER)
     sub.add_parser("status", help="running and waiting jobs, and each kind's estimate")
+    b = sub.add_parser("bound", help="the kind's heap bound in hex bytes (its measured estimate and a quarter), or nothing")
+    b.add_argument("--kind", required=True)
     a = ap.parse_args(argv)
     d = lock_dir()
     if a.cmd == "status":
@@ -240,6 +244,10 @@ def main(argv=None) -> int:
                 print(f"{s}: {e['kind']} pid {e['pid']} in {e['cwd']}")
         for k in sorted((set(SEED_GB) | set(estimates(d))) - {"_code"}):
             print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")
+        return 0
+    if a.cmd == "bound":
+        e = estimate(d, a.kind)
+        print(hex(int(e * HEAP_HEADROOM)) if e else "")
         return 0
     cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
     with heavy_lock(a.kind):
