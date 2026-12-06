@@ -68,3 +68,6 @@
 {"item": "ask:guards-no-jarl:landed", "state": "done", "evidence": "755a1a578", "at": "2026-12-06T12:27:39Z"}
 {"item": "ask:helstrom-identity-on-atlas:landed", "state": "done", "evidence": "c46fc8a6c; Atlas published 1796560325-6a3a", "at": "2026-12-06T12:37:40Z"}
 {"item": "ask:process-review-and-record:landed", "state": "done", "evidence": "a6ff4e782, 0c9709d2d", "at": "2026-12-06T12:50:02Z"}
+{"item": "ask:setting-quest-markers:landed", "state": "done", "evidence": "cde65469d", "at": "2026-12-06T12:57:22Z"}
+{"item": "ask:setting-fast-travel:landed", "state": "done", "evidence": "cde65469d", "at": "2026-12-06T12:57:22Z"}
+{"item": "ask:setting-cities-on-map:landed", "state": "done", "evidence": "cde65469d", "at": "2026-12-06T12:57:22Z"}
