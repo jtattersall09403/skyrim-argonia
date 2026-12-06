@@ -153,11 +153,11 @@
    "esp_sha": "3f6827ed27a38039"
   },
   "objective.marker:thing": {
-   "hash": "99f4966550d426a5",
+   "hash": "ce3dcad115d51f14",
    "station": "pg03",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
-   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
-   "esp_sha": "a37d1608ce5c3fb3"
+   "log": "hand: film pg03-3d4e on plugin 3d4e0aae0a27; stills 3869-3880: Keeper 3 Begin (Take a salt pile by Keeper 3's post), the salt pile taken, the garlic taken from the chest (stage 30, salt 1, garlic 1), Here they are: Garlic Removed; on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
+   "esp_sha": "3f6827ed27a38039"
   },
   "result.add_number": {
    "hash": "8478730c9e830948",
@@ -846,11 +846,11 @@
    ]
   },
   "trigger.line:topic:person@outside > trigger.take:thing@outside": {
-   "hash": "99f4966550d426a5",
+   "hash": "ce3dcad115d51f14",
    "station": "pg03",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
-   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
-   "esp_sha": "a37d1608ce5c3fb3"
+   "log": "hand: film pg03-3d4e on plugin 3d4e0aae0a27; stills 3869-3880: Keeper 3 Begin (Take a salt pile by Keeper 3's post), the salt pile taken, the garlic taken from the chest (stage 30, salt 1, garlic 1), Here they are: Garlic Removed; on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
+   "esp_sha": "3f6827ed27a38039"
   },
   "trigger.line:topic:person@outside > trigger.use:door@outside": {
    "hash": "95b44e7cf9ae5eea",
@@ -1045,11 +1045,11 @@
    ]
   },
   "trigger.take:thing@outside": {
-   "hash": "99f4966550d426a5",
+   "hash": "ce3dcad115d51f14",
    "station": "pg03",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
-   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
-   "esp_sha": "a37d1608ce5c3fb3"
+   "log": "hand: film pg03-3d4e on plugin 3d4e0aae0a27; stills 3869-3880: Keeper 3 Begin (Take a salt pile by Keeper 3's post), the salt pile taken, the garlic taken from the chest (stage 30, salt 1, garlic 1), Here they are: Garlic Removed; on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
+   "esp_sha": "3f6827ed27a38039"
   },
   "trigger.take:thing@outside > trigger.line:topic:person@inside": {
    "hash": "53c8ef0a24abd4d0",
@@ -1064,18 +1064,18 @@
    ]
   },
   "trigger.take:thing@outside > trigger.line:topic:person@outside": {
-   "hash": "99f4966550d426a5",
+   "hash": "ce3dcad115d51f14",
    "station": "pg03",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
-   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
-   "esp_sha": "a37d1608ce5c3fb3"
+   "log": "hand: film pg03-3d4e on plugin 3d4e0aae0a27; stills 3869-3880: Keeper 3 Begin (Take a salt pile by Keeper 3's post), the salt pile taken, the garlic taken from the chest (stage 30, salt 1, garlic 1), Here they are: Garlic Removed; on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
+   "esp_sha": "3f6827ed27a38039"
   },
   "trigger.take:thing@outside > trigger.take:container@outside": {
-   "hash": "99f4966550d426a5",
+   "hash": "ce3dcad115d51f14",
    "station": "pg03",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2903-2909; begin 10, salt pile taken 20, garlic already held (from pg05's chest) met step 3 at once, Here they are: Garlic Removed, Salt Pile Removed, on-screen PASS Station 3",
-   "esp": "ArgoniaProvingGround-0fca567cdc5f.esp",
-   "esp_sha": "a37d1608ce5c3fb3"
+   "log": "hand: film pg03-3d4e on plugin 3d4e0aae0a27; stills 3869-3880: Keeper 3 Begin (Take a salt pile by Keeper 3's post), the salt pile taken, the garlic taken from the chest (stage 30, salt 1, garlic 1), Here they are: Garlic Removed; on-screen PASS Station 3",
+   "esp": "ArgoniaProvingGround-3d4e0aae0a27.esp",
+   "esp_sha": "3f6827ed27a38039"
   },
   "trigger.use:activator@inside": {
    "hash": "4aa340dd423fead4",
