@@ -860,7 +860,8 @@ def door_pairs(ctx) -> dict[str, str]:
 def lock_list_problems(cell: dict, refs: dict, npcs: dict) -> list[str]:
     """A room's Lock List as Skyrim keeps it (docs/research/skyrim/routines-and-locks.md): a public room has none; a
     private room with an owner, a locked way-in door and people of the owner (its household or its shop's workers) has
-    one holding each of them, and its way-in doors are owned by the room's owner. A lock with no people is lock-only."""
+    one holding each of them; its locked way-in doors are owned by the room's owner and its unlocked ones by no one
+    (21 of Skyrim.esm's 25 open private homes, Korir's and Lemkil's among them). A lock with no people is lock-only."""
     name = cell.get("edid") or cell["fk"]
     members = set(cell.get("lock_members") or [])
     if cell.get("public"):
@@ -878,8 +879,10 @@ def lock_list_problems(cell: dict, refs: dict, npcs: dict) -> list[str]:
         if missing := sorted(people - members):
             bad.append(f"room {name}: its Lock List lacks {', '.join(missing)} of its owner {owner}")
         for r in ways:
-            if r.get("owner") != owner:
-                bad.append(f"room {name}: way-in door {r['fk']} owned by {r.get('owner') or 'nobody'}, not the room's owner {owner}")
+            if r.get("lock") is not None and r.get("owner") != owner:
+                bad.append(f"room {name}: locked way-in door {r['fk']} owned by {r.get('owner') or 'nobody'}, not the room's owner {owner}")
+            elif r.get("lock") is None and r.get("owner"):
+                bad.append(f"room {name}: unlocked way-in door {r['fk']} owned by {r['owner']}: an open home's door is no one's")
     return bad
 
 

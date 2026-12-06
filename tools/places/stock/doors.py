@@ -6,7 +6,9 @@ Skyrim.esm's towns (Riverwood, Whiterun, Riften, Ivarstead, measured by `Argonia
   Riverwood and Whiterun's plain homes, Apprentice in Ivarstead and Riften's poorer homes, Adept in Riften's better
   ones, Expert at Black-Briar Manor) whose key every member of the household carries;
 - a shop is owned by its shop's faction, not public, locked Adept (13 of 15), its key with every person who works it;
-- an inn, a temple (a spell-trader's hall),  a jail, a barracks or a guard house is owned and public, with no lock on its door.
+- an inn, a temple (a spell-trader's hall),  a jail, a barracks or a guard house is owned and public, with no lock on its door;
+  a spell-trader's own household home stays a private home (an inn stays public though its keeper lives there) (Falion's House, Arcadia's Cauldron);
+- an unlocked home's way-in door has no owner (21 of the 25 open private homes, Korir's and Lemkil's).
 """
 from __future__ import annotations
 
@@ -40,7 +42,7 @@ def kinds(people: list[dict], households: dict[str, dict], persons: dict[str, di
         if not space or space == "exterior":
             continue
         role = r.get("role")
-        if role in PUBLIC_WORK:
+        if role == "innkeeper" or (role in PUBLIC_WORK and out.get(space, {}).get("kind") != "home"):  # a spell-trader's own home stays private (Falion's)
             room = out.setdefault(space, {"household": None, "holders": [], "wealth": None})
             room["kind"] = "public"
         elif role in TRADERS:

@@ -33,6 +33,22 @@ def test_kinds_follow_skyrims_towns():
     assert doors.level({"kind": "home", "wealth": "W1"}) is None and doors.level({"kind": "home", "wealth": "W2"}) == "Novice"
 
 
+def test_a_trader_working_in_their_own_home_keeps_it_private_and_an_open_homes_door_is_no_ones(monkeypatch):
+    people = [{"id": "p.t", "role": "spell-trader", "home": "Hut", "work": {"space": "Hut"}}]
+    rooms = doors.kinds(people, {"h.t": {"home_space": "Hut"}}, {"p.t": {"household_id": "h.t", "wealth": "W2"}})
+    assert rooms["Hut"]["kind"] == "home"                   # Falion's House, Arcadia's Cauldron: private
+    from tools.places import life
+    monkeypatch.setattr(life, "place_kind", lambda pid: ("village", None))
+    st = NS(persons={"p.t": NS(household_id="h.t", person_wealth_band_id="W2")},
+            households={"h.t": NS(home_space="Hut")}, locks={"Novice": 1})
+    refs = [{"id": "d", "fk": "Ours.esp:000B01", "space": "Hut", "door": {"to_space": "exterior"}}]
+    S = {"refs": refs, "interiors": [{"space": "Hut", "name": "Hut"}]}
+    npc_of = {"p.t": {"id": "p.t", "fk": _ids("p.t"), "factions": []}}
+    plan.lock_doors({"place": {"place_id": "p"}, "people": people}, S, {"factions": []}, st, _ids, {"keys": []}, npc_of, set())
+    hut = S["interiors"][0]
+    assert hut["public"] is False and hut["lock_list"] and "lock" not in refs[0] and "owner" not in refs[0]
+
+
 def _ids(s):
     return f"Ours.esp:{abs(hash(s)) % 0xFFFFFF:06X}"
 
@@ -110,6 +126,11 @@ def test_the_doors_check_wants_a_lock_list_where_skyrim_has_one():
     unowned = {**refs, "in": {**refs["in"], "owner": None}}
     assert any("owned by nobody" in p for p in lock_list_problems({**home, "lock_list": "L:1", "lock_members": ["N:1", "N:2"]}, unowned, npcs))
     assert any("public, yet" in p for p in lock_list_problems({**home, "public": True, "lock_list": "L:1"}, refs, npcs))
+    # an open home: its unlocked way-in door is no one's (Korir's, Lemkil's)
+    listed = {**home, "lock_list": "L:1", "lock_members": ["N:1", "N:2"]}
+    opened = {**refs, "in": {**refs["in"], "lock": None, "owner": None}}
+    assert lock_list_problems(listed, opened, npcs) == []
+    assert any("unlocked way-in door" in p for p in lock_list_problems(listed, {**opened, "in": {**opened["in"], "owner": "F:1"}}, npcs))
     # a store with a lock and nobody of its owner: a lock-only door, no list wanted
     assert lock_list_problems({**home, "owner": "F:9"}, refs, npcs) == []
 
