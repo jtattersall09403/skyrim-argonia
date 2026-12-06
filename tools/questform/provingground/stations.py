@@ -326,6 +326,11 @@ STATIONS = [
             "the jar; no step of the chain is a topic of its own, so walking away mid-chain leaves only the report "
             "(MQ104 05DD45, MS05 0534DF; mn03's Heem-Jasa)",
      "covers": ["line.chain"]},
+    {"id": "pg43", "post": 46, "title": "A quest starts with a thing made in a pack",
+     "why": "a quest started by another quest's stage holds a thing created in a container it places, listed before the "
+            "container as MN05's jar in Keel-Raa's pack is: the builder fills the container's alias first, so the quest "
+            "starts (MN04 stage 90 starting MN05)",
+     "covers": ["start.quest_stage", "ref.created:container"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
      "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
@@ -1740,6 +1745,30 @@ def _pg41(st):
     f.step("pick an answer: stage 20; he walks back to his post; E on him: his place talk again",
            [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
     return [f]
+
+
+def _pg43(st):
+    a, b = Form(st, "a"), Form(st, "b")
+    k = a.keeper()
+    b.form["quest"]["start"] = {"by": "quest_stage", "quest": a.qid, "quest_stage": 10, "stage": 10}
+    a.stage(0, "", shown=False)
+    a.stage(10, "Keeper 46 started a second quest, whose jar is in a pack.", ending="completed")
+    a.begin(k)
+    # copied from MN05: the jar (a template item) created in the pack, listed before the pack; the pack a placed
+    # backpack of Skyrim's (existing base 0B7879), owned by a person of the same quest
+    o = f"person.{b.sid}.owner"
+    jar = b.ref(f"thing.{b.sid}.jar", "thing", "template_item", "08632A:Skyrim.esm", container=f"thing.{b.sid}.pack",
+                name="Keeper 46B's Jar of Sap")
+    pk = b.ref(f"thing.{b.sid}.pack", "thing", "existing_base", "0B7879:Skyrim.esm", owner=o, name="Keeper 46B's Pack")
+    b.ref(o, "person", "template_person", PERSON, dx=200, name="Keeper 46B")
+    b.stage(10, "Keeper 46B's jar of sap is in his pack by post 46.", [_held(jar, 20)])
+    b.stage(20, "I took the jar of sap from Keeper 46B's pack.", ending="completed")
+    b.objective(10, "Take the jar of sap from the pack by post 46.", [10], [20], [jar])
+    b.trigger("take", jar, 10, 20)
+    a.step("ask Keeper 46 to begin: the second quest starts", [f"stage {a.edid} >= 10"],
+           [f"quest {b.edid} running", f"alias {b.edid} {jar} filled", f"alias {b.edid} {pk} filled"])
+    b.step("take the jar from the pack", [f"stage {b.edid} >= 20"], [f"quest {b.edid} completed"])
+    return [a, b]
 
 
 def _pg42(st):

@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg43a",
+  "editor_id": "ARG_PG_PG43A",
+  "name": "Proving Ground 46A: A quest starts with a thing made in a pack",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "Keeper 46 started a second quest, whose jar is in a pack."
+  }
+ ],
+ "objectives": [],
+ "refs": [
+  {
+   "id": "person.pg43a.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -26600.0,
+    "y": 208600.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 46"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg43a.begin",
+   "speaker": "person.pg43a.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 46.",
+   "text": "Station 46: A quest starts with a thing made in a pack.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  }
+ ],
+ "triggers": [],
+ "must_live": []
+}

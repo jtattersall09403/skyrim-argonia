@@ -1,0 +1,6 @@
+station pg43a ARG_PG_PG43A Station 46: A quest starts with a thing made in a pack
+step 1 ask Keeper 46 to begin: the second quest starts
+when stage ARG_PG_PG43A >= 10
+expect quest ARG_PG_PG43B running
+expect alias ARG_PG_PG43B thing.pg43b.jar filled
+expect alias ARG_PG_PG43B thing.pg43b.pack filled

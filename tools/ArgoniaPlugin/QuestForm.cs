@@ -815,10 +815,36 @@ static class QuestForm
     }
 
     // ---- the refs
+    // The game fills a quest's aliases in their order, and a thing created in a container or on a person needs that
+    // alias filled first: a created thing that the form lists before its holder moves to just after it; every other
+    // alias keeps its place.
+    static List<JsonElement> HoldersFirst(List<JsonElement> refs)
+    {
+        static string? Holder(JsonElement j) => j.TryGetProperty("placement", out var p) ? So(p, "container") ?? So(p, "carried_by") : null;
+        var ids = refs.Select(j => S(j, "id")).ToHashSet();
+        var done = new HashSet<string>(); var waiting = new Dictionary<string, List<JsonElement>>(); var outp = new List<JsonElement>();
+        void Add(JsonElement j)
+        {
+            outp.Add(j); var id = S(j, "id"); done.Add(id);
+            if (waiting.Remove(id, out var w)) foreach (var x in w) Add(x);
+        }
+        foreach (var j in refs)
+        {
+            var h = Holder(j);
+            if (h != null && ids.Contains(h) && !done.Contains(h))
+            {
+                if (!waiting.TryGetValue(h, out var l)) waiting[h] = l = [];
+                l.Add(j);
+            }
+            else Add(j);
+        }
+        foreach (var l in waiting.Values) outp.AddRange(l);   // a loop of holders: the start check says so
+        return outp;
+    }
     static void Refs(Ctx c, Built b)
     {
         uint n = 0;
-        var refs = A(b.F, "refs").ToList();
+        var refs = HoldersFirst(A(b.F, "refs").ToList());
         foreach (var j in refs)
         {
             var r = new Ref { Id = S(j, "id"), Kind = S(j, "kind"), Json = j, Alias = n++, Enabled = B(j, "enabled"), Hostile = B(j, "hostile") };

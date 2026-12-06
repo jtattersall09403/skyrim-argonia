@@ -1,0 +1,4 @@
+station pg43b ARG_PG_PG43B Station 46: A quest starts with a thing made in a pack
+step 1 take the jar from the pack
+when stage ARG_PG_PG43B >= 20
+expect quest ARG_PG_PG43B completed

@@ -1,0 +1,128 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg43b",
+  "editor_id": "ARG_PG_PG43B",
+  "name": "Proving Ground 46B: A quest starts with a thing made in a pack",
+  "kind": "minor",
+  "start": {
+   "by": "quest_stage",
+   "quest": "quest.pg.pg43a",
+   "quest_stage": 10,
+   "stage": 10
+  }
+ },
+ "stages": [
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20,
+     "if_held": "thing.pg43b.jar"
+    }
+   ],
+   "journal": "Keeper 46B's jar of sap is in his pack by post 46."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I took the jar of sap from Keeper 46B's pack."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Take the jar of sap from the pack by post 46.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "thing.pg43b.jar"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "thing.pg43b.jar",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_item",
+     "id": "08632A:Skyrim.esm"
+    },
+    "container": "thing.pg43b.pack"
+   },
+   "name": "Keeper 46B's Jar of Sap"
+  },
+  {
+   "id": "thing.pg43b.pack",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "0B7879:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -26530.0,
+    "y": 208690.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "owner": "person.pg43b.owner",
+   "name": "Keeper 46B's Pack"
+  },
+  {
+   "id": "person.pg43b.owner",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -26400.0,
+    "y": 208600.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 46B"
+  }
+ ],
+ "lines": [],
+ "triggers": [
+  {
+   "id": "take.thing.pg43b.jar.10-20",
+   "kind": "take",
+   "ref": "thing.pg43b.jar",
+   "prerequisite": 10,
+   "sets": 20
+  }
+ ],
+ "must_live": []
+}
