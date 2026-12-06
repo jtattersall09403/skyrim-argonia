@@ -13,9 +13,7 @@ native law.
 - Sesk stays caged. Druuz, Ozhi-Rak, Nakhoo and Sileeth went with beds, stock, talk and p10/12/14/16; story DB refreshed.
 - Every stand by a fire keeps 0.8 m clear of its stones (`fires.stand_faults`, in draft check).
 
-**For the quest lane (not this place's files):**
-- Jeeta-Sakka is the place's own person, cast as MN04's hostile Jeeta-Sakka.
-- Every hostile here is built as Skyrim's bandits; the quest compiler gives MN04's guard-1 the town faction.
+**Quest lane.** Jeeta-Sakka is MN04's hostile Jeeta-Sakka; hostiles are built as Skyrim's bandits.
 
 **Signs and banners (2026-12-01, #108 item 37).** The carried sources hang none (Ree-An-Wo 0, Dushnikh Yal 0,
 measured by `signs-count`). Decided: one piece, a Naga bone chime (Mud Mother Grove's, scale 0.5) hung on one tie
@@ -40,10 +38,13 @@ caps read as moss, not water, in bench 5 stills 1187-1195. Bench limit: no navme
 - Tools: consistency counts quest people; navmesh seam check needs both ends to meet; start check lists Scenes.
 - Boat: the one boat (LOOK007PLACE, ALPABoat02) lies flat on the water; no upright boat here.
 - Dress: Mazh-Teel (the Guard) carries a Naga Chimalli (hide shield) with his one-handed macana, so the two guards no longer wear one set (deploy faces check same_dress, 2026-12-05).
-**Stand list for the post-deploy stills** (item | spot | facing):
-- 28 cage | -45150,127636 | W; -45518,127250 | N; -45850,127950 | SE
-- 29 north rock | -45900,129100 (water) | E; -44300,129100 (camp) | W
-- 29 bank | -46400,128900 | E; -46700,128900 | E; -47000,128300 | NE; -46950,127000 | NE
-- 29 south bank | -44750,123500 (water, low) | NE; -44950,124924 | SW; -43000,125100 (east cliff) | E
-- Walk 2026-12-05: F014, F015, F016, F018 seen cured. F017 cured after it: the 20-23 stop now names the scene's own deck mark (DNHPW, z 295, main mesh island with the longhouse door; was z 188 under the deck). Re-look at 21:00 after the next places deploy
-- boat | -46868,127456 | from above
+## Audit 2026-12-06
+scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, rooms, population green; everyone has talk; traders' lists built.
+## In-game list (next lay)
+- Guards attack on sight (hostile camp: no law, so no arrest talk; the jail check holds them out of every guard talk
+  faction): Jeeta-Sakka by day 9-21, Mazh-Teel by night 20-9.
+- 20-23 at the landing fire: the arrival scene (Hesseth and Vuxalt on the jars and the Unbound's coin).
+- Walk-up and E (Hesseth, Vuxalt do not fight): each answers; the longhouse door with its bone chime; the cellar
+  door locked (key 06566A).
+- Stands: cage -45150,127636 W and -45518,127250 N; north rock -45900,129100 E; bank -46700,128900 E; south
+  bank -44750,123500 NE; boat -46868,127456 from above.

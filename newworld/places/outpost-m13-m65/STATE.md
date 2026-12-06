@@ -20,27 +20,19 @@ unit (g16).
 - LOOK006/LOOK007 (hull and masts of one ship) stay accepted as overlap.
 - Worktree `out` must be a link to the main tree's out.
 
-## Pass 2026-12-03 (#118 items 5, 9, 13; people rows wait for the people branch to land)
-- Item 5: the hold's Nordic banners stay down; in their place one woven reed mat banner with the trader's mark
-  (SIGNHOLDA*, signhang flat on a rod with two ties) on the bulkhead over the cook Okeeh's table: she sells dried
-  fish and lamp oil in the hold and sleeps there; reed, as the camp cuts. No faction owns the barge in the story.
-- Item 13: the hold's hidden Whiterun quest ale (built initially disabled) deleted; two sacks brought to 0.75.
-  Parity now 3, all seat-free rows of his units (a thicket, a rock, low mist): left for the mesh footing rule.
-- The warm-hands spot W4EP.. (in his small-tent unit) had no fire: a small fire LOOK004 and its light added in
-  front of it, his row not moved; seats at both fires (2 each).
-- Item 9 scene spots by eye (markers only, no people rows yet): at the reed stack by the jetty (wipe-brow for
-  Xil-neeus, crossed arms for Mee-shei) and beside the hut's path (crossed arms for Dralin Uveran, wipe-brow for
-  Naa-wulm), each pair facing, off the walk.
-- life: idle 6, seats 15 for 15 people; with the 8 of the people branch both floors pass.
-
-- The eight: beds, work spots, the scenes' stop markers in their routines, life floors met; point sounds by use
-
-## Walks and benches (2026-12-04)
-- F001-F012: cured or seen (F002 not-a-fault); the barge door reads Barge Hold; Kee-tul's bedroll LOOK038/039 is the owner's.
-
-## Hut door frame (2026-12-05)
-- VKJ395's frame LOOK013 kept as it stands; doorfit's "frame proud 131" owed as a mismeasure (tool lane).
-
+## Passes 2026-12-03 to 05 (#118)
+- Hold: one woven reed mat banner with the trader's mark (SIGNHOLDA*) over Okeeh's table; the hidden ale deleted;
+  a small fire and light at the warm-hands spot W4EP; scene stops in routines; F001-F012 cured or seen; the hut's
+  frame kept (doorfit "frame proud 131" a tool mismeasure).
+## Audit 2026-12-06
+scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, rooms, population green; everyone has talk; traders' lists built.
+## In-game list (next lay)
+- New game wakes in the hold facing 345, out of the bunk (F014); Okeeh at her pot and table 8-20 (trade: dried
+  fish, lamp oil); the reed mat banner on the bulkhead whole.
+- Up the forecastle stair, over the owner's plank and LOOK071 to the jetty (F013): no rail in the way.
+- 17-19 by the hut's path: the arrival-road scene (Dralin Uveran and Naa-wulm on the bundles and the water).
+- Walk-up and E: Dralin, Okeeh, Hara-Jeel, Naa-wulm each answer; the hut door opens (Dralin's, unlocked, as
+  Skyrim's open homes); the barge door reads Barge Hold; no hostile in camp or at the landing.
 ## MN01 walk 1 faults (2026-12-05)
 - F013 barge to landing: the way off is the forecastle's stair, the forecastle, the owner's plank (left as he laid it)
   to the jetty; LOOK071 (a ship plank at 0.6) bridges the bar at the forecastle's edge; waist-join removed; walk zones
