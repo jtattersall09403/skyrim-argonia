@@ -702,7 +702,9 @@ static class QuestFormRead
                 var condsKey = cj.ToJsonString(); var rowsKey = rj.ToJsonString();
                 if (lkind == "speaks_first") speaksFirst[id] = (text, condsKey, rowsKey);
                 if (lkind == "greeting" && begin) { helloCopies.Add((id, text, condsKey, rowsKey)); continue; }
-                if (begin != (lkind == "speaks_first") && lrows.Count > 0) throw No($"line {id}: a {lkind} runs its rows as it {(begin ? "begins" : "ends")}");
+                // a line whose only rows are its chain's step numbers runs them as it begins (QuestForm.ChainOnly)
+                var chainOnly = rj.Count > 0 && rj.All(r => r?["do"]?.ToString() == "set_number" && (r?["number"]?.ToString() ?? "").StartsWith("chain."));
+                if (begin != (lkind == "speaks_first" || chainOnly) && lrows.Count > 0) throw No($"line {id}: a {lkind} runs its rows as it {(begin ? "begins" : "ends")}");
                 var j = new JsonObject
                 {
                     ["id"] = id, ["speaker"] = speaker, ["kind"] = lkind, ["prompt"] = prompt, ["text"] = text,

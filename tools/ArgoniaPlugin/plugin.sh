@@ -189,7 +189,7 @@ case "${1:-}" in
     tool talkreach out/ArgoniaQuests.esp --seq out/SEQ/ArgoniaQuests.seq | grep -E "^(FAIL|talkreach)"
     [ "${PIPESTATUS[0]}" = 0 ] || { mark "" talk false; echo "quests: talk the engine would not offer (above)"; exit 1; }
     mark "" talk true
-    tool questform-read out/ArgoniaQuests.esp out/questform-nw-read "${lo[@]}" | tail -1
+    tool questform-read out/ArgoniaQuests.esp out/questform-nw-read "${lo[@]}" | grep -E "^FAIL|read back"
     for f in out/questform-nw/*.json; do
       q=$(basename -s .json "$f"); r="out/questform-nw-read/$q.json"
       if [ -f "$r" ]; then mark "$q" "read back" true; else mark "$q" "read back" false; fi
