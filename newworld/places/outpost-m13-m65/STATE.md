@@ -31,8 +31,9 @@ scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, r
   fish, lamp oil); the reed mat banner on the bulkhead whole.
 - Up the forecastle stair, over the owner's plank and LOOK071 to the jetty (F013): no rail in the way.
 - 17-19 by the hut's path: the arrival-road scene (Dralin Uveran and Naa-wulm on the bundles and the water).
-- Walk-up and E: Dralin, Okeeh, Hara-Jeel, Naa-wulm each answer; the hut door opens (Dralin's, unlocked, as
-  Skyrim's open homes); the barge door reads Barge Hold; no hostile in camp or at the landing.
+- Walk-up and E: Dralin, Okeeh, Hara-Jeel, Naa-wulm each answer; no hostile in camp or at the landing.
+- Doors (the homes rule): the hut is Dralin's, owned, Apprentice (W3), his lock list, open while he is in (6-9,
+  19-21), trespass else; the barge hold is Okeeh's shop, Adept, open 8-20; the barge door reads Barge Hold.
 ## MN01 walk 1 faults (2026-12-05)
 - F013 barge to landing: the way off is the forecastle's stair, the forecastle, the owner's plank (left as he laid it)
   to the jetty; LOOK071 (a ship plank at 0.6) bridges the bar at the forecastle's edge; waist-join removed; walk zones
