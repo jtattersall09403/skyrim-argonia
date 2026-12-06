@@ -195,6 +195,7 @@
           "level": {"type": "integer", "minimum": 1, "maximum": 81},
           "outfit": {"$ref": "#/$defs/id"},
           "weapons": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+          "held": {"type": "boolean"},
           "name": {"$ref": "#/$defs/text"},
           "destination": {"$ref": "#/$defs/text"},
           "text": {"$ref": "#/$defs/text"},

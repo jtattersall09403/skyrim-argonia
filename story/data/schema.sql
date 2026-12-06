@@ -1643,7 +1643,9 @@ CREATE TABLE "quest_thing_state" (
 -- `carried_by`: an item thing in a person's pocket (that person's ref). `name`: the name the player sees for a new
 -- placement of ours (a person's, a creature's, a new item's), when the cast or the item has none; `level`: a new
 -- person's or creature's fixed level (decision 0035). `outfit`: a new person's outfit (an OTFT form key the load order holds), worn in place of
--- its template's; `weapons`: the weapons it carries then, form keys separated by commas. `count`: how many of a stock item lie in one placed reference.
+-- its template's; `weapons`: the weapons it carries then, form keys separated by commas. `held`: a new person held captive
+-- (caged or bound) who stays on their spot, as Skyrim's caged captives do (DefaultStayAtEditorLocation), until a quest
+-- package moves them. `count`: how many of a stock item lie in one placed reference.
 -- `lock_level` (novice to master, or key) and `lock_key` (the key: a thing ref of the quest or an item id) lock a
 -- container or a door; `owner`: a container's owner (a person ref of the quest, or a faction id). `text`: a readable
 -- thing's words. `place_name`: the name the player knows the cell of `at` by, where the census names it otherwise.
@@ -1672,6 +1674,7 @@ CREATE TABLE "quest_placement" (
   "level" INTEGER CHECK ("level" BETWEEN 1 AND 81),
   "outfit" TEXT,
   "weapons" TEXT,
+  "held" BOOLEAN CHECK ("held" IN (0, 1)),
   "count" INTEGER CHECK ("count" >= 1),
   "lock_level" TEXT CHECK ("lock_level" IN ('novice', 'apprentice', 'adept', 'expert', 'master', 'key')),
   "lock_key" TEXT,

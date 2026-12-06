@@ -70,6 +70,9 @@ static class QuestForm
         Gold = FormKey.Factory("00000F:Skyrim.esm"), Achievements = FormKey.Factory("0FC85D:Skyrim.esm"),
         ForceGreetTemplate = FormKey.Factory("03C1C4:Skyrim.esm"), ForceGreetCopy = FormKey.Factory("01703F:Skyrim.esm"); // MS05InductionForcegreet
     public const string StayPackage = "DefaultSandboxEditorLocation512";   // a new person's own package (Person)
+    // a held person's (a captive in a cage or bonds): the package of Skyrim's caged captives (Helgen's cage-room
+    // prisoners, Ansilvund's; measured by captivestudy), standing on the spot until a quest package moves them
+    public const string HeldPackage = "DefaultStayAtEditorLocation";
     public const string StagesScript = "ARG_QuestStages", LineScript = "ARG_LineEffects", AliasScript = "ARG_AliasEffects";
     public static readonly string FormIdsPath = Environment.GetEnvironmentVariable("QUESTFORM_IDS") ?? "plugin/questform-formids.json";
     public const string Kind = "questform";
@@ -1375,8 +1378,10 @@ static class QuestForm
         // placed NPCs do (DefaultSandboxEditorLocation512); an alias's packages (speaks first, follow) still come first
         n.Configuration.TemplateFlags = (r.Hostile ? all & ~NpcConfiguration.TemplateFlag.AIData : all)
             & ~NpcConfiguration.TemplateFlag.AIPackages & ~NpcConfiguration.TemplateFlag.DefPackList;
-        var stay = c.Mods[0].Packages.FirstOrDefault(p => p.EditorID == StayPackage)
-            ?? throw c.No("person", $"vanilla {StayPackage} is not in the load order");
+        var held = r.Json.TryGetProperty("held", out var hj) && hj.ValueKind == JsonValueKind.True;
+        var stayId = held ? HeldPackage : StayPackage;
+        var stay = c.Mods[0].Packages.FirstOrDefault(p => p.EditorID == stayId)
+            ?? throw c.No("person", $"vanilla {stayId} is not in the load order");
         n.Packages.Add(new FormLink<IPackageGetter>(stay.FormKey));
         // the name the player sees is the form's: base data (the name among it) is then ours, not the template's
         if (So(r.Json, "name") is { } name) { n.Name = name; n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.BaseData; }

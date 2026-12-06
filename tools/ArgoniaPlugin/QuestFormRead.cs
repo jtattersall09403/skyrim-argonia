@@ -208,8 +208,10 @@ static class QuestFormRead
                     if (b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIPackages)
                         || b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.DefPackList))
                         throw No($"{a.Name} takes its template's packages: it would walk to the template's home");
-                    if (b.Packages.Any(p => c.Recs.GetValueOrDefault(p.FormKey) is not IPackageGetter pk || pk.EditorID != QuestForm.StayPackage))
-                        throw No($"{a.Name} has a package other than {QuestForm.StayPackage}: it would leave the place it stands in");
+                    var pks = b.Packages.Select(p => (c.Recs.GetValueOrDefault(p.FormKey) as IPackageGetter)?.EditorID).ToList();
+                    if (pks.Count != 1 || pks[0] is not (QuestForm.StayPackage or QuestForm.HeldPackage))
+                        throw No($"{a.Name} has packages {string.Join(", ", pks)}, not {QuestForm.StayPackage} or {QuestForm.HeldPackage}: it would leave the place it stands in");
+                    if (pks[0] == QuestForm.HeldPackage) j["held"] = true;
                     bas = new JsonObject { ["kind"] = "template_person", ["id"] = b.Template.FormKey.ToString() };
                     // its own kit: an outfit of its own in place of the template's inventory, and the weapons it carries
                     if (!b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Inventory))

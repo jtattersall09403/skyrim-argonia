@@ -991,6 +991,10 @@ class Compiler:
             if r.get("outfit") or r.get("weapons"):
                 # with an outfit, the person's own kit; alone, carried beside the template's kit
                 o["weapons"] = [place_key(w.strip()) or form_key_of(w.strip()) for w in (r.get("weapons") or "").split(",") if w.strip()]
+            if r.get("held"):
+                if r["kind"] != "person" or r["form_key"] or r["hostile"]:
+                    self.refuse("placement", where, f"{ref}: held is for a new person of ours who does not fight (a captive)")
+                o["held"] = True
             at = self._at(r)
             if at:
                 o["at"] = at

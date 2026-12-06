@@ -117,3 +117,24 @@ def test_weapons_without_an_outfit_keep_the_templates_kit(world):
     axe = ref(form, "npc.mn03.sap-taker-1")
     assert axe["weapons"] == ["020827:ArgoniaNewWorld.esm"] and "outfit" not in axe
     assert "weapons" not in ref(form, "npc.mn03.sap-taker-3")
+
+
+# -- a held person (a captive) stays on her spot, as Skyrim's caged captives do ------------------------------------------
+def test_a_held_person_is_built_held_and_is_a_shape_of_its_own(world):
+    from tools.questform import proven
+    form, refused = qc.compile_quest(world, "quest.main.mn04")
+    assert refused == []
+    assert ref(form, "npc.mn.sesk").get("held") is True
+    assert "held" not in ref(form, "npc.mn04.jeeta-sakka")
+    assert "ref.held" in proven.form_shapes(form)
+
+
+# -- whoever has taken the player on greets them as a friend after: regard +1 at that ending ---------------------------
+@pytest.mark.parametrize("q,stage,who", [("quest.main.mn02", 90, "npc.mn.vosh-leera"),
+                                         ("quest.main.mn03", 90, "npc.mn.heem-jasa"),
+                                         ("quest.main.mn05", 90, "npc.mn.nesh-deeka")])
+def test_who_took_the_player_on_greets_a_friend(world, q, stage, who):
+    form, refused = qc.compile_quest(world, q)
+    assert refused == []
+    st = next(s for s in form["stages"] if s["number"] == stage)
+    assert any(r.get("do") == "change_regard" and r.get("ref") == who for r in st.get("results") or [])

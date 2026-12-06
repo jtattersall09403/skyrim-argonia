@@ -231,6 +231,8 @@ def form_shapes(form: dict) -> set[str]:
             out.add("ref.enable_set")
         if r.get("allies"):
             out.add("ref.allies")
+        if r.get("held"):
+            out.add("ref.held")
     for ln in form.get("lines") or []:
         for r in ln["results"]:
             if r.get("do") in ("take_made_potion", "play_scene", "bring_to_player"):

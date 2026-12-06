@@ -695,6 +695,9 @@ stages:
     new power, Wall of Trees. Next comes Karsh-Naal Camp, the Naga camp in the marsh east of Teel-Fen Weir, where the
     note sends the jars."
   onEnter:
+  - changeDisposition:
+    - npc.mn.heem-jasa
+    - 1
   - learnPower:
     - 90001E:Argonia.esp
     - Wall of Trees

@@ -1600,6 +1600,12 @@
       ]
      ],
      [
+      "held",
+      [
+       "held"
+      ]
+     ],
+     [
       "count",
       [
        "count"
@@ -1649,6 +1655,7 @@
      "level",
      "outfit",
      "weapons",
+     "held",
      "count",
      "anchor",
      "container",

@@ -648,6 +648,10 @@ stages:
   - fact.mn02.order
   - fact.mn02.why-me
   - fact.mn02.umbriel
+  onEnter:
+  - changeDisposition:
+    - npc.mn.vosh-leera
+    - 1
   ending: complete
   endingId: e-told
   information:

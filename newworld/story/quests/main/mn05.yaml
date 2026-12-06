@@ -691,6 +691,9 @@ stages:
     for sale in Gideon's market. Cheeval-Xu, the rootworm handler at the root landing under Helstrom's city tree, can send me there
     by the rootworm."
   onEnter:
+  - changeDisposition:
+    - npc.mn.nesh-deeka
+    - 1
   - takeItem:
     - thing.mn.stolen-sap-jar
     - 1

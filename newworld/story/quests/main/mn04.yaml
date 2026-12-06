@@ -228,6 +228,7 @@ placements:
     about: an Argonian woman in plain clothes (Neetrenaza's base, under Sesk's name), at a fixed level
   name: Sesk
   level: 5
+  held: true
   anchor:
     place: tribal-camp-m2-m68
     rule: navmesh
