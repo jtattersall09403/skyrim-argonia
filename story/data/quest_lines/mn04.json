@@ -137,7 +137,7 @@
     "lines": [
      "You found the Unbound and Cuts-the-Old-Knot, a draught for \"the Eye\" and a grey paste that they call the seal. I have heard all of it.",
      "This is more than a root-herald can judge. It must go to Nesh-Deeka, who hears the order's people in the south and sends them where they are needed.",
-     "In Helstrom she is known as the keeper of the city's runners, in the Runners' Room of the Xanmeer. That is where she sees the order's people.",
+     "In Helstrom she is in charge of the city's runners, who carry the elders' word out to the towns. She sees the order's people in the Runners' Room of the Xanmeer.",
      "Helstrom is the oldest city, a long way to the south, and the Xeech-Leel's council sits there. It is a long journey over dangerous ground. You will take the rootworm. Speak to Weeltul at the Hist pool, and she will call it for you. This hundred is for your work. Here are twenty-five more for the fare."
     ],
     "facts": [
@@ -247,7 +247,7 @@
     "variant": "main",
     "prompt": "Are you Nesh-Deeka?",
     "lines": [
-     "Yes, I am Nesh-Deeka. I keep the city's runners. They carry loads out to the towns and bring word back to the Runners' Room.",
+     "Yes, I am Nesh-Deeka. I am in charge of the city's runners. They carry loads out to the towns and bring word back to the Runners' Room.",
      "I do not take on runners I do not know. Someone I trust must vouch for you before I hire you."
     ],
     "facts": []
@@ -261,7 +261,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "Keep your voice low and come closer to the bars. The guards at the fire must not hear us."
+     "Speak low and come closer to the bars. The guards at the fire must not hear us."
     ],
     "facts": []
    }
@@ -306,7 +306,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "You got me out, so I will keep my word.",
+     "You got me out, so you will have what I promised.",
      "Ask quickly, before anyone at the fire looks this way."
     ],
     "facts": []
@@ -336,9 +336,9 @@
     "variant": "main",
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
-     "Karsh-Naal Camp? You start the way you would for Teel-Fen Weir. Down the market lane you go, past the smokers' racks, and out on the south road.",
+     "Karsh-Naal Camp? You start the way you would for Teel-Fen Weir. Walk the lane through the market, past the smokers' racks, until you come out on the road going south.",
      "Twice the road divides, once outside town and once near the weir. Each time, one arm of the signpost reads Teel-Fen Weir.",
-     "At the weir you leave the platform by its south-east side, and after that you are wading. Two streams lie across your way to the south-east, the second broader. On a knoll beyond it, the Naga keep a timber longhouse.",
+     "At the weir you leave the platform by its south-east side, and after that you are wading. Two streams lie across your way to the south-east, the second broader. On a knoll beyond it, the Naga have a timber longhouse.",
      "Those Naga belong to no tribe. They strip travellers bare, and anyone with gold can hire their swords. Nobody who buys from me goes near them."
     ],
     "facts": []

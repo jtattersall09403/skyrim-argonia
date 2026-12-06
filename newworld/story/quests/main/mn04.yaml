@@ -445,7 +445,11 @@ stages:
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.10
   sends: {"from": "outpost-m6-m66", "to": "tribal-camp-m2-m68", "lines": ["mn03:topic.mn03-heem-karsh"], "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "place:nenria", "water:wb-1571-767"]}]]}
-  journalText: "The note from the reed hide sends the sap-takers' jars to Karsh-Naal Camp, a Naga camp south-east of Teel-Fen Weir, with no road to it. I step down from the weir platform's south-east side, wade the stream just outside it and keep south-east over open marsh, past the Ayleid ruin of Nenria, off to the north-east about halfway, to a second, wider stream; the camp's timber longhouse stands on a knoll beyond it. I should go there and find out who takes them."
+  journalText: The note from the reed hide sends the sap-takers' jars to Karsh-Naal Camp, a Naga camp south-east of
+    Teel-Fen Weir, with no road to it. I step down from the weir platform's south-east side and wade the stream just
+    outside it. Then I go on south-east over open marsh to a second, wider stream, passing the Ayleid ruin of Nenria
+    off to the north-east about halfway. The camp's timber longhouse stands on a knoll beyond that stream. I should
+    go there and find out who takes them.
   onEnter:
   - grantMapMarker: marker.mn04.karsh-naal
   objectives:
@@ -673,10 +677,12 @@ stages:
   place: jal-veesa
   journal: text.journal.mn04.30
   sends: {"from": "tribal-camp-m2-m68", "to": "jal-veesa", "back": true, "routes": [[{"by": "foot", "way": "marsh", "heading": "north-west", "to": "outpost-m6-m66", "past": ["water:wb-1571-767", "place:nenria"]}, {"by": "foot", "way": "road", "heading": "north", "past": ["sign:36", "sign:16"]}]]}
-  journalText: "Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose
+  journalText: Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose
     leader is Cuts-the-Old-Knot, an Argonian woman. She brews the sap into a draught, and the draught has something
-    to do with \"the Eye\". They call the grey paste in the scars \"the seal\". Why drain a tree and then seal it, if
-    they only want its sap? Vosh-Leera in Jal-Veesa should hear this. I go back the way I came: over the wide stream below the camp, north-west past the ruin of Nenria to Teel-Fen Weir, and from the weir up the road north to Jal-Veesa, taking the signposts' arms for the town."
+    to do with "the Eye". They call the grey paste in the scars "the seal". Why drain a tree and then seal it, if
+    they only want its sap? Vosh-Leera in Jal-Veesa should hear this. I go back the way I came, over the wide stream
+    below the camp and north-west past the ruin of Nenria to Teel-Fen Weir. From the weir I follow the road north
+    to Jal-Veesa, taking the signposts' arms for the town.
   objectives:
   - id: report
     text: text.objective.mn04.report
@@ -730,11 +736,11 @@ stages:
 - id: 40
   place: jal-veesa
   journal: text.journal.mn04.40
-  journalText: "Vosh-Leera says this is more than a root-herald can judge. She is sending me to the order's handler,
-    Nesh-Deeka, who is known in Helstrom as the keeper of the city's runners and sees the order's people in the
-    Runners' Room of the Xanmeer. Helstrom is a long way to the south over dangerous ground, so I am to take the
-    rootworm. Weeltul at the Hist pool will call it for me. Vosh-Leera paid me a hundred gold for my work and
-    twenty-five more for the fare."
+  journalText: Vosh-Leera says this is more than a root-herald can judge. She is sending me to the order's handler,
+    Nesh-Deeka, who is in charge of Helstrom's runners, the ones who carry the elders' word out to the towns. She sees the order's people in
+    the Runners' Room of the Xanmeer. Helstrom is a long way to the south over dangerous ground, so I am to take the
+    rootworm. Weeltul at the Hist pool will call it for me. Vosh-Leera paid me a hundred gold for my work and twenty-five
+    more for the fare.
   onEnter:
   - giveGold: 100
   - giveGold: 25

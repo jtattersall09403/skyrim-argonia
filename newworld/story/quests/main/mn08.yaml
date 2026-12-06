@@ -262,7 +262,8 @@ stages:
 - id: 10
   place: toklea
   journal: text.journal.mn08.10
-  journalText: "Nesh-Deeka sent me with the keystone to the Chime-Keepers of Toklea, who keep the Kothringi lore that survives. I should show it to their elder in the Kothringi Greathouse."
+  journalText: Nesh-Deeka sent me with the keystone to the Chime-Keepers of Toklea, who look after the Kothringi lore
+    that survives. I should show it to their elder in the Kothringi Greathouse.
   directions: Poles-Upriver's raft runs from Helstrom to Korydon, and boats go on to Blackrose and Lujei Ferry. From the ferry's raft, cross the
     channel north to Toklea, the town on stone footings where chimes hang from every eave; the greathouse is the old Kothringi
     hall in the middle.
@@ -427,8 +428,9 @@ stages:
 - id: 40
   place: helstrom
   journal: text.journal.mn08.40
-  journalText: "Hums-the-Long-Note took her family's stake and kept her word. The keystone opens the tomb of the knight-captain at Eurydike, a ruin near Gideon. The Kothringi knights of Gideon were the last to guard the kings'
-    road to the Root. Nesh-Deeka in Helstrom should hear of it."
+  journalText: Hums-the-Long-Note took her family's stake and did as she had promised. The keystone opens the tomb
+    of the knight-captain at Eurydike, a ruin near Gideon. The Kothringi knights of Gideon were the last to guard
+    the kings' road to the Root. Nesh-Deeka in Helstrom should hear of it.
   onEnter:
   - takeItem:
     - thing.mn.grave-stake

@@ -268,7 +268,12 @@ stages:
 - id: 10
   place: peak-39-m79
   journal: text.journal.mn11.10
-  journalText: "Never-Writes-Twice read the parchment map from Vicrium and named the tooth-shaped crag. It is the Grey Tooth, the seamark of Skeith Isle. The hired men of the Collector, Ennodius Vanin, an Imperial relic-hunter who hunts the Eye too, are camped at the foot of its goat-path and dig in a small cave on its north face. She wants to know what they found in the Grey Tooth Cave. If they see me, they will fight. She told me to take the boats down to Archon and along the coast to Arorha, whose boatmen cross to the isle's south-west beach. A smugglers' camp stands above that beach, and its lookouts attack strangers."
+  journalText: Never-Writes-Twice read the parchment map from Vicrium and named the tooth-shaped crag. It is the Grey
+    Tooth, the seamark of Skeith Isle. The Collector, Ennodius Vanin, is an Imperial relic-hunter who hunts the Eye
+    too. His hired men are camped at the foot of the crag's goat-path and dig in a small cave on its north face. She
+    wants to know what they found in the Grey Tooth Cave. If they see me, they will fight. She told me to take the
+    boats down to Archon and along the coast to Arorha, whose boatmen cross to the isle's south-west beach. A smugglers'
+    camp stands above that beach, and its lookouts attack strangers.
   onEnter:
   - enableRef: npc.mn.vanin-hireling-1
   - enableRef: npc.mn.vanin-hireling-2
@@ -410,7 +415,8 @@ stages:
 - id: 35
   place: shipwreck-36-m82
   journal: text.journal.mn11.35
-  journalText: "The wounded scout is dead. I should search her. Never-Writes-Twice, in the Runners' Room of Helstrom's Xanmeer, will want the marker stone. Arorha's boat waits on the beach where I landed."
+  journalText: The wounded scout is dead. I should search her. Never-Writes-Twice, in the Runners' Room of Helstrom's
+    Xanmeer, will want the marker stone. Arorha's boat is still on the beach where I landed.
   objectives:
   - id: report35
     text: text.objective.mn11.report35
@@ -441,10 +447,10 @@ stages:
 - id: 40
   place: helstrom
   journal: text.journal.mn11.40
-  journalText: "The wounded scout, Tah-Leesh, told me that her leader, Cuts-the-Old-Knot, says whoever serves the
+  journalText: The wounded scout, Tah-Leesh, told me what her leader, Cuts-the-Old-Knot, says. Whoever serves the
     Toh-Reel-Ka, my order, should ask what moans in the cellar of Fort Chalkmoth. She did not know what it meant.
-    Never-Writes-Twice, in the Runners' Room of Helstrom's Xanmeer, will want the marker stone. Arorha's boat waits on the beach
-    where I landed."
+    Never-Writes-Twice, in the Runners' Room of Helstrom's Xanmeer, will want the marker stone. Arorha's boat is still
+    on the beach where I landed.
   objectives:
   - id: report40
     text: text.objective.mn11.report40
@@ -475,10 +481,11 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn11.90
-  journalText: "Never-Writes-Twice read the marker stone. The marked tower is one of the drowned spires off Lilmoth,
-    and the divers of Bell Station, east of Lilmoth, will know which; finding the tower is the order's hunt, and she
+  journalText: Never-Writes-Twice read the marker stone. The marked tower is one of the drowned spires off Lilmoth,
+    and the divers of Bell Station, east of Lilmoth, will know which. Finding the tower is the order's hunt, and she
     paid me a hundred gold. I asked her about Fort Chalkmoth. She said it is a fort like any other, but the scout
-    told me to ask what moans in its cellar, and I mean to see it for myself on my own account. Bell Station for the hunt, or Fort Chalkmoth first, and either may come first."
+    told me to ask what moans in its cellar, and I mean to see it for myself on my own account. Bell Station for the
+    hunt, or Fort Chalkmoth first, and either may come first.
   onEnter:
   - takeItem: [thing.mn.marker-stone, 1]
   learns: [fact.mn11.lilmoth-spires, fact.mn11.fort-like-any]

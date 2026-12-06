@@ -6,7 +6,7 @@
     "variant": "main",
     "prompt": "Is there more work?",
     "lines": [
-     "Three people are held at the heirs' post on the east shore, in the town. The families who hold the Rose, its heirs, hold them. The Rose is the old prison, far to the north, and you are not going there.",
+     "Three people are held at the heirs' post on the east shore, in the town. The families who own the Rose, its heirs, have them under guard. The Rose is the old prison, far to the north, and you are not going there.",
      "One of the three can be got out. I want the one held for words, the one we can stand beside in daylight.",
      "Tsaxi, whom the heirs set to watch them, stands on the water by the nearest houses, and he will want 300 gold. I will not pay it to loose a stranger I cannot name. If I loose the wrong one, we become the people who loose killers.",
      "So find out which is which first, and read whatever proof you can find before you choose. Until you do, the count is whatever Tsaxi says, and he can say the smoke killed one of the three. Not two.",
@@ -43,7 +43,7 @@
     "variant": "main",
     "prompt": "Tsaxi called the Chainbreakers the Broker's children. Why?",
     "lines": [
-     "I will not say why. That is mine, and I keep it.",
+     "I will not say why. That is mine to tell or not.",
      "The Broker is an old man at Soulrest's dock. That is all I will give you.",
      "Do not ask me twice. Do what I sent you to do, and let Tsaxi's words stay Tsaxi's."
     ],
@@ -59,7 +59,7 @@
     "prompt": "It's done at the post. Walks-Far is out.",
     "lines": [
      "Walks-Far, then. I am pleased, and I am uneasy. He said in the yard that the gate to the dead levels should be opened, and he owes three seasons for it.",
-     "Mends-Nets and Seven-Floods are still held at the heirs' post, and they lost what he gained. Here are 150 gold and ten lockpicks. If you carry the leaves, give them here. I keep all three names.",
+     "Mends-Nets and Seven-Floods are still held at the heirs' post, and they lost what he gained. Here are 150 gold and ten lockpicks. If you carry the leaves, give them here, and I will keep them.",
      "Come to me when you want more work."
     ],
     "facts": [
@@ -80,7 +80,7 @@
     "prompt": "It's done at the post. Mends-Nets is out.",
     "lines": [
      "Mends-Nets. Then I am cold. We will be called the people who loose killers, and it will be true.",
-     "Walks-Far, the one I asked for, and Seven-Floods are still held at the heirs' post. Here are 150 gold and ten lockpicks. If you carry the leaves, give them here. I keep all three names.",
+     "Walks-Far, the one I asked for, and Seven-Floods are still held at the heirs' post. Here are 150 gold and ten lockpicks. If you carry the leaves, give them here, and I will keep them.",
      "Come to me when you want more work."
     ],
     "facts": [],
@@ -99,7 +99,7 @@
     "prompt": "It's done at the post. Seven-Floods is out.",
     "lines": [
      "Seven-Floods. I have nothing to say to that, and then I have one word. Kind.",
-     "Walks-Far, the one I asked for, and Mends-Nets are still held at the heirs' post. Here are 150 gold and ten lockpicks. If you carry the leaves, give them here. I keep all three names.",
+     "Walks-Far, the one I asked for, and Mends-Nets are still held at the heirs' post. Here are 150 gold and ten lockpicks. If you carry the leaves, give them here, and I will keep them.",
      "Come to me when you want more work."
     ],
     "facts": [],
@@ -130,12 +130,12 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "The keeper is dead. Who are you three?",
+    "prompt": "Tsaxi, your guard, is dead. Who are you three?",
     "lines": [
      "If that is so, you have done what nobody at this post could do. I will not thank you for it, and I will not weep for him.",
-     "I am Seven-Floods. The man is Walks-Far. The younger woman, who nurses my cough, is Mends-Nets. The Rose's heirs hold us, and a fire in the Rose, the old prison where they keep their held, is why they brought us north to this post.",
+     "I am Seven-Floods. The man is Walks-Far. The younger woman, who nurses my cough, is Mends-Nets. The Rose's heirs hold us, and a fire in the Rose, the old prison where they lock up those who owe them, is why they brought us north to this post.",
      "Tsaxi counted us each day, and his word was the only count. Now nobody can swear how many we are. Any one of us could walk out of here. So could all three of us. No one is left to say it was wrong.",
-     "Ask Never-Sold, who keeps the Chainbreakers' house on the north side of the town. She knows what that count is worth."
+     "Ask Never-Sold, who lives in the Chainbreakers' house on the north side of the town. She knows what that count is worth."
     ],
     "facts": []
    }
@@ -148,8 +148,8 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "I am Third-Born Tsaxi. The Rose is the old prison, far to the north of here. The heirs hold it now as their home, and they set me to watch these three.",
-     "I was born in the Rose, and the heirs fed me and raised me. They keep the gate shut on the dead levels below it, and they set me to watch the three at their post. I have never been further from the Rose than this shore.",
+     "I am Third-Born Tsaxi. The Rose is the old prison, far to the north of here. The heirs have made it their home now, and they set me to watch these three.",
+     "I was born in the Rose, and the heirs fed me and raised me. They bar the gate to the dead levels below it, and they set me to watch the three at their post. I have never been further from the Rose than this shore.",
      "I cannot read a leaf or a mark, so I know these three by looking, and I say what I see to the heirs without a mistake.",
      "If my count is wrong, my neck answers for it. Ask what you want to know, and ask it plain. I answer plain."
     ],
@@ -162,10 +162,10 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Who are the three you keep here?",
+    "prompt": "Who are these three under your guard?",
     "lines": [
      "You come from the north house. I know the Broker's children when I see them, and I say that once and no more. I will not explain it. Ask the woman who sent you.",
-     "A fire went through the upper floors of the Rose. The heirs sent three of their held up to me, to keep until the Rose's leaves came after them. The leaves are the pages that say what each person is held for. I cannot read them, so a reckoner was to carry them and read them out. A reckoner is the one who reads the Rose's leaves and keeps its count.",
+     "A fire went through the upper floors of the Rose. The heirs sent three of their held up to me, to guard until the Rose's leaves came after them. The leaves are the pages that say what each person is held for. I cannot read them, so a reckoner was to carry them and read them out. A reckoner is the one who reads the Rose's leaves and writes down what each person owes.",
      "The three are a young man, a young woman and an old woman. The old woman is held for a roof: she owes the heirs for the shelter they gave her. One of the two young ones is held for words said in the yard. The other is held for a killing, and when the leaf is read that one will be put under. To be put under is to be sent down below the Rose, past the gate, where the dead still walk. Nobody comes up.",
      "Which of the two young ones is which, I do not know. Both say they are the one held for words. Both can say the words. I was given them at this post, and I did not count what their hands had done.",
      "Hear what I can do. I can lose one of the three to the smoke, and the heirs will believe it, because people die in fires. I cannot lose two. Two is a hunt, and the hunt ends at my neck. So only one can leave this post, and it is for you to say which.",
@@ -206,7 +206,7 @@
     "lines": [
      "You say it plain, and you argue it well enough. I am tired of carrying the whole count on my own neck.",
      "One is smoke. I will swear it before the heirs, and I will swear it to anyone who asks. If you ask me for a second, I will say you lie.",
-     "Now choose which, and tell the one you choose. The other two stay as the heirs set them, and I will keep them on this shore.",
+     "Now choose which, and tell the one you choose. The other two stay as the heirs set them, and I will guard them on this shore.",
      "If you have found my reckoner's leaves, read them before you choose. I cannot read them, so I cannot tell you if you are wrong. Do not send out the wrong one because you were in a hurry."
     ],
     "facts": []
@@ -252,9 +252,9 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Your reckoner's hut is empty and a lamia keeps it. Here are his leaves.",
+    "prompt": "Your reckoner's hut is empty and a lamia lairs in it. Here are his leaves.",
     "lines": [
-     "Empty, and a lamia keeps it. Then he is not coming, and no one is coming after him. I told myself he was only slow.",
+     "Empty, and a lamia in it. Then he is not coming, and no one is coming after him. I told myself he was only slow.",
      "Give them here. I cannot read them, so I will not know what you read. If you have not read them, you should have, because they will not be yours after this.",
      "Then the count is mine, and I say one died. One of the three is smoke, and I will say so to the heirs. Choose which, and tell the one you choose.",
      "I ask one thing. Do not tell the Rose he is dead. A man no one has seen dead may still come in."
@@ -293,8 +293,8 @@
     "lines": [
      "I am Mends-Nets. I was set to mend the heirs' nets, and at night I sit with the old woman, because she coughs through the night with the smoke in her chest. Forgive me if I speak low. She sleeps badly.",
      "I am the one they hold for words. I said them in the yard, and the words are these. \"Open the gate to the dead levels, and leave the Rose.\"",
-     "The whole yard heard it, so I have them by heart. The man here says they are his. I do not argue with him. He is frightened, and a frightened man holds hard to what he has.",
-     "Think of what is lost if he goes. He is loud, and he cannot keep still. He will say it again at the first wall he finds, and the heirs will hear him, and the hunt will follow the sound to the old woman's tree. I know how to be quiet. I have been quiet at this post a long time.",
+     "The whole yard heard it, so I have them by heart. The man here says they are his. I do not argue with him. He is frightened, and a frightened man clutches at whatever is his.",
+     "Think of what is lost if he goes. He is loud, and he cannot be still. He will say it again at the first wall he finds, and the heirs will hear him, and the hunt will follow the sound to the old woman's tree. I know how to be quiet. I have been quiet at this post a long time.",
      "If he goes, I stay. I sit with her until she is gone, and then I sit alone. I do not ask for pity. I ask you to think about it."
     ],
     "facts": []
@@ -311,7 +311,7 @@
      "I am Seven-Floods, an old woman who owes the Rose's heirs for a roof, and always will. An Owing is the work a debt sets on you, and mine will outlast me.",
      "The smoke from the Rose's fire is in my chest, and it does not leave. I cough through the night, and the younger woman here sits up with me.",
      "I want one thing, to die near my Hist. That is the tree I was hatched under, and a woman who dies in the heirs' hands dies far from it.",
-     "My daughter is Rows-For-Another. She works off an Owing of her own on the land north of the town. About that Owing I will tell you this much: the girl who kept the count wept when she wrote my daughter down, and then she wrote it.",
+     "My daughter is Rows-For-Another. She works off an Owing of her own on the land north of the town. About that Owing I will tell you this much: the girl who set down the count wept when she wrote my daughter in, and then she wrote it.",
      "If you have come to take one of us out, I ask that you do not choose me."
     ],
     "facts": [
@@ -384,7 +384,7 @@
     "variant": "main",
     "prompt": "You know which of them killed him. Tell me, gently.",
     "lines": [
-     "You ask it gently. Nobody has asked me anything gently at this post, and I am too tired to hold myself against it.",
+     "You ask it gently. Nobody has asked me anything gently at this post, and I am too tired to stand against it.",
      "It was Mends-Nets. Otheel wrote a third winter on my roof, and I am old, and I could not pay for the first two. She did it in a night, and then she came back to me and held the cup to my mouth. She has never spoken of it.",
      "I did not ask it of her. I did not need to.",
      "She is not a hard woman. She is the gentlest hand I have had. When the reckoner's leaves are read, she is put under for it. Take her before me, if you take any."
@@ -466,7 +466,7 @@
     "prompt": "You are the one. Go when I am gone.",
     "lines": [
      "I asked you not to choose me. You have, and I will not make you say it twice.",
-     "I go to my daughter, if she is still where they keep her. Tell her I am coming, if you pass that way. After her, if I am let, I go home to my Hist, though the smoke may not let me reach it.",
+     "I go to my daughter, if she is still on the land north of the town. Tell her I am coming, if you pass that way. After her, if I am let, I go home to my Hist, though the smoke may not let me reach it.",
      "I go when you have gone from here. I leave two behind me at this post, and I have not told you all there is to tell of either. I will carry that with me, and it will not ease my chest."
     ],
     "facts": [
@@ -517,7 +517,7 @@
     "prompt": "You asked me to take Mends-Nets. I am taking you. Go when I am gone.",
     "lines": [
      "I asked you to take Mends-Nets, not me. You have chosen me all the same, and I will not make you say it twice.",
-     "I go to my daughter, if she is still where they keep her. Tell her I am coming, if you pass that way. After her, if I am let, I go home to my Hist, though the smoke may not let me reach it.",
+     "I go to my daughter, if she is still on the land north of the town. Tell her I am coming, if you pass that way. After her, if I am let, I go home to my Hist, though the smoke may not let me reach it.",
      "I go when you have gone from here. I leave two behind me at this post, and I have not told you all there is to tell of either. I will carry that with me, and it will not ease my chest."
     ],
     "facts": [
@@ -531,12 +531,12 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "The keeper is dead. All of you, go.",
+    "prompt": "Tsaxi, your guard, is dead. All of you, go.",
     "lines": [
-     "So the keeper is dead. I did not wish it, and I do not weep for it. He counted us every morning, and now nobody is left to count.",
+     "So Tsaxi is dead. I did not wish it, and I do not weep for it. He counted us every morning, and now nobody is left to count.",
      "All three go, then, when you have gone. Do not take it for a gift. The heirs will find the water empty and a dead man. They will hunt. The hunt goes to our homes.",
      "I will not run to mine. I go where the hunters would not think to look.",
-     "Ask Never-Sold, in the Chainbreakers' house on the north side of the town, what a dead keeper's count is worth. She will tell you."
+     "Ask Never-Sold, in the Chainbreakers' house on the north side of the town, what a dead guard's count is worth. She will tell you."
     ],
     "facts": []
    }
@@ -547,11 +547,11 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "The keeper is dead. All of you, go.",
+    "prompt": "Tsaxi, your guard, is dead. All of you, go.",
     "lines": [
      "Tsaxi is dead. I am sorry for him. He was afraid for his neck, and he was not cruel to us.",
      "All three of us go, then, when you have gone. The old woman will need an arm on the road, and I have one.",
-     "Go to Never-Sold, on the north side of the town. She will know what the keeper's word was worth."
+     "Go to Never-Sold, on the north side of the town. She will know what the guard's word was worth."
     ],
     "facts": []
    }

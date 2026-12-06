@@ -51,7 +51,7 @@ The city's power, law and learning are divided between four doors, and each door
 
 The Xeech-Leel are the party that rules Black Marsh in 4E 201. The tree-minders who sit in Helstrom's assembly are the Sisei-Xul, and their leaf-and-urn banner marks the city's public doors and ways in. By the lore the elders are respected but command no one, so the Xanmeer is a seat of talk, and the Xeech-Leel's real force lies in the Council House.
 
-The Toh-Reel-Ka are the Xeech-Leel's secret security order. Their handler for the main quest, Nesh-Deeka, is known in the city as the keeper of its runners, and she works in the Runners' Room of the Xanmeer under that cover. Nothing in the city names the order: no banner, no mark and no name on a door except "Runners' Room". Her house in Mud Lane stays her home, and the order's officer, Never-Writes-Twice, lodges there at night.
+The Toh-Reel-Ka are the Xeech-Leel's secret security order. Their handler for the main quest, Nesh-Deeka, is known in the city as the one in charge of its runners, and she works in the Runners' Room of the Xanmeer under that cover. Nothing in the city names the order: no banner, no mark and no name on a door except "Runners' Room". Her house in Mud Lane stays her home, and the order's officer, Never-Writes-Twice, lodges there at night.
 
 Helstrom's law is the native Owing. A wrong is paid for by work owed to the one wronged. Raxeela-Hut, the guard at the Xanmeer's stone door, takes payment as any guard takes a fine, and Ooxa-Leet explains the Owing in words.
 

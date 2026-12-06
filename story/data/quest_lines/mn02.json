@@ -20,7 +20,7 @@
     "variant": "main",
     "prompt": "What will you do with the moss?",
     "lines": [
-     "I will lay it in the water among the roots as a poultice. For a few days Sithis' beard keeps the cold out.",
+     "I will lay it in the water among the roots as a poultice. For a few days Sithis' beard stops the cold getting into the water.",
      "My pool is cooling. I have been turning the eggs twice a day, but the water still loses its warmth.",
      "Give it to me. Then I will show you the tree."
     ],
@@ -69,7 +69,7 @@
     "variant": "main",
     "prompt": "Tell me about the eggs.",
     "lines": [
-     "Argonian eggs are laid in the pool among a Hist's roots. Through those roots the Hist keeps them warm and alive.",
+     "Argonian eggs are laid in the pool among a Hist's roots. Through those roots the Hist gives them warmth and life.",
      "If the bond between a tree and its eggs is cut, the young die in the shell.",
      "A village whose Hist dies has no future. Nothing in its pools will hatch again.",
      "The pool at our Hist's foot has lost much of its heat. Every morning I turn the eggs. These days I turn them a second time before dark."

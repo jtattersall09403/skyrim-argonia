@@ -7,11 +7,11 @@
     "prompt": "Is there more work?",
     "lines": [
      "Ussa-Rekh, the Broker, bought hundreds of people out of their Owings on Soulrest's dock, on the shore a short way east of Lilmoth, and now he hires them out, and each freed person's carved token stays in his chest until they have worked a season for him. Heavy-Rope's crew have worked theirs and one more, and I want their tokens in their hands. There is also a bound book on his shelf with my name on it, and I want that too.",
-     "The tokens lie in his chest in his house, the north house of Soulrest. The old man keeps the key on him, so I am told, and Feldril Nethri keeps about outside the locked north door.",
+     "The tokens lie in his chest in his house, the north house of Soulrest. The old man keeps the key on him, so I am told, and Feldril Nethri stands about outside the locked north door.",
      "You have three ways in. You can lift the key and open the chest. You can talk Feldril Nethri into leaving the door unbarred, or the old man himself into letting the crew go.",
-     "Or you can go to the berth-master, the man who finds hands for the boats and pays their hire. Heavy-Rope keeps about the shore by the docks, and he has the plan. Hear it, and better it if you can.",
+     "Or you can go to the berth-master, the man who finds hands for the boats and pays their hire. Heavy-Rope works about the shore by the docks, and he has the plan. Hear it, and better it if you can.",
      "Know what each way costs. The old man is usually in his room, near the chest, so every way through that house is under his eye, and seen, you are a thief.",
-     "And remember what he is. He bought people out for thirty years and keeps nothing for himself, though one year a berth-master paid coin and a season became two. I do not ask you to hate him. I ask you for the tokens."
+     "And remember what he is. He bought people out for thirty years and takes nothing for himself, though one year a berth-master paid coin and a season became two. I do not ask you to hate him. I ask you for the tokens."
     ],
     "facts": [
      "fact.bc03.tokens",
@@ -28,7 +28,7 @@
     "prompt": "Tell me the job again.",
     "lines": [
      "The tokens into the crew's hands, and my book off his shelf.",
-     "The Broker's house is the north house of Soulrest, up from the shore by the docks. Ussa-Rekh is usually inside it, and Feldril Nethri keeps about outside its locked door. Heavy-Rope keeps about the shore by the docks, and the Khajiit berth-master Ra'Jhan stands on the bare shore where the dock meets the land.",
+     "The Broker's house is the north house of Soulrest, up from the shore by the docks. Ussa-Rekh is usually inside it, and Feldril Nethri stands about outside its locked door. Heavy-Rope works about the shore by the docks, and the Khajiit berth-master Ra'Jhan stands on the bare shore where the dock meets the land.",
      "Lift the key and pick the chest, or talk the old man or the berth-master round. I want the crew free of the season, one way or another."
     ],
     "facts": [
@@ -44,7 +44,7 @@
     "variant": "main",
     "prompt": "Who is the Broker to you?",
     "lines": [
-     "He is an old man who began the work I do. He bought people out for thirty years and keeps nothing for himself.",
+     "He is an old man who began the work I do. He bought people out for thirty years and takes nothing for himself.",
      "I will not say what else he is to me. That is a true answer, and it is the whole of it.",
      "If you stand in front of him, ask him. He will tell it more kindly than I would."
     ],
@@ -79,8 +79,8 @@
     "prompt": "Never-Sold sent me. Where are your tokens?",
     "lines": [
      "Then hear the plan, and better it if you can. When the Broker bought a person out of an Owing, he carved a token for them and kept it in his chest. A person has it back when they have worked a season's hire for him. My crew worked theirs and another. The tokens are still in the chest.",
-     "The chest is in the north one of the three Dock Houses, up from the shore by Soulrest's docks. The old man is usually in his room near it, and he keeps the key on him, so I am told. Feldril Nethri, a Dunmer who says he works off his own months, keeps about outside the north door, which is locked. He might leave it unbarred for coin or a good word.",
-     "A season is paid for by Ra'Jhan, the Khajiit berth-master, who keeps the bare shore by the docks. He pays when it is sailed. Without him there is no season. The old man says the hire is promised to the price of eleven people held at Thorn, where it is worst.",
+     "The chest is in the north one of the three Dock Houses, up from the shore by Soulrest's docks. The old man is usually in his room near it, and he keeps the key on him, so I am told. Feldril Nethri, a Dunmer who says he works off his own months, stands about outside the north door, which is locked. He might leave it unbarred for coin or a good word.",
+     "A season is paid for by Ra'Jhan, the Khajiit berth-master, who works from the bare shore by the docks. He pays when it is sailed. Without him there is no season. The old man says the hire is promised to the price of eleven people who work off Owings at Thorn, where it is worst.",
      "Hear my side. A last season that becomes two is an Owing with a new name, and we were promised an ending. If the old man wins, my crew row again and I do not know where it stops.",
      "Hear his. If we win, the eleven stay at Thorn. I will not tell you he is a bad man. He freed me.",
      "Lift the key or talk the door open, or go to Ra'Jhan. Whatever you do in that house, the old man is in the room, and if he sees you, you are a thief."
@@ -168,7 +168,7 @@
     "prompt": "Sail the season, for the eleven at Thorn.",
     "lines": [
      "I have heard the old man's reasons and I have heard yours, and my crew have worked under both. It is not enough.",
-     "It is not a thing you can fetch. A tongue with more weight than yours might move me to row for strangers. Or put their names in my hand, the names he keeps, and I will read them myself."
+     "It is not a thing you can fetch. A tongue with more weight than yours might move me to row for strangers. Or put their names in my hand, the names on his table, and I will read them myself."
     ],
     "facts": []
    }
@@ -199,10 +199,10 @@
     "prompt": "Who are you?",
     "lines": [
      "I am Ussa-Rekh, and on this dock they call me the Broker. Ask me what you like. I would rather you heard it from me than from someone who dislikes me.",
-     "An Owing is a debt that a person works off, and for thirty years I have bought Owings out from those who held them. For each person I carve a token, and I keep it until they have worked one season's hire for me. That season's hire buys the next person out.",
+     "An Owing is a debt that a person works off, and for thirty years I have bought Owings out from those they were owed to. For each person I carve a token, and I keep it until they have worked one season's hire for me. That season's hire buys the next person out.",
      "One year a berth-master paid me for the whole season of a freed crew, and it bought twenty people out at once. A berth-master is the man who finds hands for the ships at a dock. I remember that year. Since then the seasons have grown to two, and I let them, and I will not tell you otherwise.",
-     "I keep nothing. Look round this room: my chest, and the shelf by it. What I earn goes to those I have not yet bought.",
-     "The best keeper of the count the Tulm-Varo estate ever had cost me what a boat costs. A keeper of the count is the one who sets down each person's months on an estate. She keeps a house of her own in Blackrose now, and she would not take the book I kept of her. Whoever sent you knows her. Ask her whose boat."
+     "I take nothing for myself. Look round this room: my chest, and the shelf by it. What I earn goes to those I have not yet bought.",
+     "The best steward the Tulm-Varo estate ever had cost me what a boat costs. A steward is the one who writes down each person's months on an estate. She has a house of her own in Blackrose now, and she would not take her book from me. Whoever sent you knows her. Ask her whose boat."
     ],
     "facts": [
      "fact.bc03.her-book"
@@ -215,10 +215,10 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Why do you still hold their tokens?",
+    "prompt": "Why are their tokens still in your chest?",
     "lines": [
-     "Because the last season is not mine to spend. Ra'Jhan, the berth-master, pays this season's hire when it is sailed, and all of it is promised to the price of eleven people held at Thorn.",
-     "Thorn is the saltrice country in the north-east of Black Marsh, and it is where an Owing is held hardest. I keep their names on my table. I know of no other buyer for them, and I fear there is none.",
+     "Because the last season is not mine to spend. Ra'Jhan, the berth-master, pays this season's hire when it is sailed, and all of it is promised to the price of eleven people who work off Owings at Thorn.",
+     "Thorn is the saltrice country in the north-east of Black Marsh, and it is where an Owing weighs hardest. Their names lie on my table. I know of no other buyer for them, and I fear there is none.",
      "Heavy-Rope's crew have worked their season and one more. I know what that is, and I will not call it just. If they are freed now, the eleven stay at Thorn, and I do not know who else will ever pay for them.",
      "Carry that to the crew. You will find Heavy-Rope down by the docks. I would have him hear it from you."
     ],
@@ -289,8 +289,8 @@
     "variant": "main",
     "prompt": "I found Never-Sold's book on your shelf.",
     "lines": [
-     "Then it is in your hand, and I will not ask you to put it back. I kept a book of each person I bought out. I offered her this one, and she refused it.",
-     "She was the best keeper that estate had. I bought her for the price of a boat. Ask her whose boat.",
+     "Then it is in your hand, and I will not ask you to put it back. I wrote a book of each person I bought out. I offered her this one, and she refused it.",
+     "She was the best steward that estate had. I bought her for the price of a boat. Ask her whose boat.",
      "Read the first leaf before you go, and then ask her about it. It is hers to tell, not mine.",
      "She is in the Chainbreakers' house on the north side of Blackrose, east along the coast and south through the marsh."
     ],
@@ -385,8 +385,8 @@
     "variant": "main",
     "prompt": "Leave the Broker's door unbarred for me.",
     "lines": [
-     "I'm a guest in this marsh, outlander, no more than you, and a door is only a door. I bar it because I'm told to. I hold nothing behind it.",
-     "I'll say this once. I am held here on the same terms as the crew, days owing and worked off, and I want to be left out of it. Leave my name out and I leave the bar off.",
+     "I'm a guest in this marsh, outlander, no more than you, and a door is only a door. I bar it because I'm told to. Nothing of mine is behind it.",
+     "I'll say this once. I am bound here on the same terms as the crew, days owing and worked off, and I want to be left out of it. Leave my name out and I leave the bar off.",
      "It is off. Go in, and mind yourself. The old man is usually in his room near his chest, and he is old, not blind. Do not say who let you in."
     ],
     "facts": []
@@ -410,7 +410,7 @@
     "prompt": "Here is the gold. Leave the Broker's door unbarred.",
     "lines": [
      "It is little, outlander, but I have little, and I'll take it. Do not tell me what I should have asked.",
-     "The bar is off. Go in, quietly. He keeps to his room. Keep your feet soft.",
+     "The bar is off. Go in, quietly. He stays in his room. Tread softly.",
      "I did not see you. I was about this shore, and I saw nothing."
     ],
     "facts": []
@@ -488,9 +488,9 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "His house is a shack, with eleven names at Thorn on his table. And your name is in his book: keeper of the count at Tulm-Varo.",
+    "prompt": "His house is a shack, with eleven names at Thorn on his table. And your name is in his book: steward at Tulm-Varo.",
     "lines": [
-     "A shack, eleven names on his table, and mine on his shelf. Yes. I kept the count on the Tulm-Varo estate, and Ussa-Rekh bought me out for the price of a boat. He tells it kindly. It is true.",
+     "A shack, eleven names on his table, and mine on his shelf. Yes. I was steward on the Tulm-Varo estate, and Ussa-Rekh bought me out for the price of a boat. He tells it kindly. It is true.",
      "Four months, then the food, then the fever. I wrote small, and I wrote true.",
      "I have been striking that leaf out ever since. I could not do it with my own hand. Give it here. Now tell me how the dock went."
     ],
@@ -505,7 +505,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "That is the Broker settled, one way or another. I keep both halves of him, the man who bought people out for thirty years and kept nothing, and the man whose seasons became two.",
+     "That is the Broker settled, one way or another. I remember both halves of him, the man who bought people out for thirty years and took nothing, and the man whose seasons became two.",
      "Someone always pays for a freeing. Ask me for more work when you are ready."
     ],
     "facts": [
@@ -568,7 +568,7 @@
     "lines": [
      "The crew are free of me. How they came to be free decides what I am now.",
      "If I signed my season to Ra'Jhan, I am a hand due aboard his ship, and the eleven at Thorn wait longer for their price. If you paid, the eleven are bought, and I owe you for it.",
-     "And if I signed, I will say now what I have not said before. Never-Sold was the best keeper the Tulm-Varo estate had, and she is the best of what I did. I bought her out for what a boat costs, and I am proud of it. Go to her, for she will have more work for you."
+     "And if I signed, I will say now what I have not said before. Never-Sold was the best steward the Tulm-Varo estate had, and she is the best of what I did. I bought her out for what a boat costs, and I am proud of it. Go to her, for she will have more work for you."
     ],
     "facts": [
      "fact.bc03.her-book"
@@ -597,7 +597,7 @@
     "variant": "main",
     "prompt": "I need to get into the Broker's house.",
     "lines": [
-     "The crew's matter is settled, outlander. What I was put by that door to keep is kept or gone.",
+     "The crew's matter is settled, outlander. What I was put by that door to guard is still there or gone.",
      "The bar is off. Go in, and leave my name out of whatever you take."
     ],
     "facts": []

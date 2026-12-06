@@ -8,7 +8,7 @@
     "lines": [
      "This is the hold of the work barge, at Ashgate Landing, a reed camp on the river west of Loriasel, in Black Marsh, the Argonians' country.",
      "This gang came up from the sea to serve the Owing, days of work owed in place of a cell. We cut reed for the mat-makers of the city of Stormhold.",
-     "I am Okeeh, the gang's cook. Dralin Uveran, the Dunmer gang-master, keeps the roll out on the landing."
+     "I am Okeeh, the gang's cook. Dralin Uveran, the Dunmer gang-master, is out on the landing with the roll."
     ],
     "facts": [
      "fact.mn01.where",
@@ -334,7 +334,7 @@
     "variant": "main",
     "prompt": "Sneak.",
     "lines": [
-     "Sneak. You keep a quiet step."
+     "Sneak. Your step is a quiet one."
     ],
     "facts": []
    }
@@ -360,7 +360,7 @@
     "variant": "main",
     "prompt": "Pickpocket.",
     "lines": [
-     "Pickpocket. I will keep my purse close."
+     "Pickpocket. Then I will hold on to my purse."
     ],
     "facts": []
    }
@@ -436,10 +436,10 @@
     "variant": "main",
     "prompt": "What is Jal-Veesa?",
     "lines": [
-     "Jal-Veesa is the town of the Veesa-Teeleel, the Sedge-Wardens. Stilt houses stand on mud banks round the town's Hist. A lane runs down from them to the jetty on the creek.",
+     "Jal-Veesa is the town of the Veesa-Teeleel, the Sedge-Wardens, who guard the old ruins in the marsh. Stilt houses stand on mud banks round the town's Hist. A lane runs down from them to the jetty on the creek.",
      "Nets hang everywhere in the town, and fish dry on racks. That is where I buy the gang's dried fish.",
      "Walk north-east from the camp until the road meets the creek. Lantern posts stand down a lane there. That is Reed-Sill Weir, not the town.",
-     "Do not turn down that lane. A little further along the road there is a signpost with an arm for Jal-Veesa. Go the way that arm points."
+     "Do not turn down that lane. A little further along the road there is a signpost. Take its arm for Jal-Veesa."
     ],
     "facts": []
    }
@@ -485,7 +485,7 @@
      "A Hist is one of the Argonians' great trees, as big as a tower, and older than anyone can say.",
      "There is a pool of eggs at its foot, and every Argonian village is built round one.",
      "They say the trees think. I have seen a man stand with a hand on one for an hour.",
-     "Jal-Veesa, the town up the road, has one of its own. It has looked poorly since the rains."
+     "Jal-Veesa, the town along the road, has one of its own. It has looked poorly since the rains."
     ],
     "facts": [
      "fact.mn01.hist"
@@ -519,8 +519,8 @@
     "prompt": null,
     "lines": [
      "You, off the barge. I am Dralin Uveran, gang-master. I struck you from my roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa.",
-     "She will have work for you if you bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir. Take the road north-east out of the landing. Nothing branches off at the first signpost, so keep on past it. Where the road meets the creek, a lane turns off for the weir. You will see the weir's lantern posts from the road. Mind the crocodiles under it.",
-     "Her house is in Jal-Veesa. Go back to the road from the weir and on to the signpost for Jal-Veesa, a short way past the lane. Look out for the town's Hist, the great tree at its heart. It shows above the walks before any house does. She speaks for the town's elders and its Hist, so I could not refuse her.",
+     "She will have work for you if you bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir. Take the road north-east out of the landing. Nothing branches off at the first signpost, so go on past it. Where the road meets the creek, a lane turns off for the weir. You will see the weir's lantern posts from the road. Mind the crocodiles under it.",
+     "Her house is in Jal-Veesa. Go back to the road from the weir and on to the next signpost, a short way past the lane. Take its arm for Jal-Veesa. Look out for the town's Hist, the great tree at its heart. You will see it above the walks before any house. She speaks for the town's elders and its Hist, so I could not refuse her.",
      "Dead cutters left a flint warhammer for two hands, a flint sword for one, a bow and knife and a tome of Sparks, a lightning spell. Take one, or none."
     ],
     "facts": [
@@ -563,7 +563,7 @@
     "prompt": "I will take the sword.",
     "lines": [
      "The sword. It is a wooden blade edged with flint, made by the Naga, the tribes that live deepest in the swamp.",
-     "Its owner called it a macana. Keep the edge off stone, because it chips.",
+     "Its owner called it a macana. Never strike stone with the edge, because it chips.",
      "It is yours now. I will put the rest back."
     ],
     "facts": []
@@ -622,7 +622,7 @@
     "prompt": "Who are you?",
     "lines": [
      "I am the gang-master of Ashgate Landing, a Dunmer from the city of Stormhold.",
-     "I buy Owing days, and my cutters work them off on the reed."
+     "I buy Owing days, the days of work a debtor owes in place of a cell, and my cutters work them off on the reed."
     ],
     "facts": []
    }
@@ -651,9 +651,9 @@
     "variant": "main",
     "prompt": "What is Sithis' beard?",
     "lines": [
-     "Sithis' beard is a long grey moss that hangs on the woven weir at Reed-Sill Weir, the weir-wardens' camp where the road east meets the creek.",
+     "Sithis' beard is a long grey moss that hangs on the woven fences of Reed-Sill Weir. The weir-wardens have their camp there, where the road from the landing meets the creek.",
      "The tree-minders, who tend the Hist, use it for something. I do not know why Vosh-Leera wants it.",
-     "Crocodiles live under the weir, where the wardens throw their offal. Kill them, shoot them from the log walk on top, or keep out of sight."
+     "Crocodiles live under the weir, where the wardens throw their offal. Kill them, shoot them from the log walk on top, or stay out of sight."
     ],
     "facts": [
      "fact.mn01.moss"

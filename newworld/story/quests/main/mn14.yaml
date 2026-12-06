@@ -561,7 +561,11 @@ stages:
 - id: 20
   place: blackrose-prison
   journal: text.journal.mn14.20
-  journalText: "Corvus Ulvius let me through the gate as a guest, and the Blackguards' heirs will not attack me now. The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold, and the vault's lock is an Expert one. The garrison watches the vault and kills thieves on sight. The Collector, Ennodius Vanin, waits in the hall as the chief's guest; his ring of Kothringi silver helps a hand at locks and pockets, but a dead man gives no errands."
+  journalText: Corvus Ulvius let me through the gate as a guest, and the Blackguards' heirs will not attack me now.
+    The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold, and the vault's
+    lock is an Expert one. The garrison watches the vault and kills thieves on sight. The Collector, Ennodius Vanin,
+    waits in the hall as the chief's guest. His ring of Kothringi silver helps a hand at locks and pockets, but a
+    dead man gives no errands.
   onEnter:
   - makePeace: faction.mn.blackrose-heirs
   objectives:

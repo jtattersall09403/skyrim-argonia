@@ -210,7 +210,7 @@ stages:
   objectives:
   - id: in
     text: text.objective.mn12.in
-    objectiveText: "Get into Fort Chalkmoth's keep, which the wall captain keeps shut."
+    objectiveText: Get into Fort Chalkmoth's keep; the wall captain at the gate says who goes in.
     target: npc.mn.chalkmoth-captain
     completeWhen:
       questStage: [quest.main.mn12, ≥, 15]
@@ -298,7 +298,9 @@ stages:
 - id: 15
   place: fort-chalkmoth
   journal: text.journal.mn12.15
-  journalText: "The wall captain, Sakeeus-Wan, says a Toh-Wo may sleep in the barracks, but the keep stays shut to strangers while three Sarpa raiders rob the chalk carts on the western approach. If I kill the three raiders, he will open the keep and pay me. The keep's door opens only to his key."
+  journalText: The wall captain, Sakeeus-Wan, says a Toh-Wo may sleep in the barracks. The keep stays shut to strangers
+    while three Sarpa raiders rob the chalk carts on the western approach. If I kill the three raiders, he will open
+    the keep and pay me. The keep's door opens only to his key.
   objectives:
   - id: raiders
     text: text.objective.mn12.raiders
@@ -345,7 +347,10 @@ stages:
 - id: 20
   place: fort-chalkmoth
   journal: text.journal.mn12.20
-  journalText: "I killed the Sarpa raiders, and the wall captain gave me the key to the keep and a hundred gold. The stair down to the cellar starts in the quartermaster's store, inside the keep, behind a good lock; the Dunmer quartermaster, Theyne Indarys, carries its key. The captain warned me that his leave covers the keep, not the store. If I am caught in the store uninvited, the garrison will treat me as a thief."
+  journalText: I killed the Sarpa raiders, and the wall captain gave me the key to the keep and a hundred gold. The
+    stair down to the cellar starts in the quartermaster's store, inside the keep, behind a good lock. The Dunmer
+    quartermaster, Theyne Indarys, carries its key. The captain warned me that his leave covers the keep, not the
+    store. If I am caught in the store uninvited, the garrison will treat me as a thief.
   onEnter:
   - giveItem: [thing.mn12.keep-key, 1]
   - {giveGold: 100}
@@ -413,11 +418,10 @@ stages:
 - id: 25
   place: fort-chalkmoth
   journal: text.journal.mn12.25
-  journalText: "I am inside the fort without the wall captain's leave; the cellar lies below the keep, by the store's
-    stair or the trapdoor in the yard. If the garrison catches me in here, they
-    will attack. The stair from the guardroom climbs to the
-    quartermaster's store. I want to see what I can of the cellar: the store above, the gaoler at the stair's foot and
-    the inner door."
+  journalText: I am inside the fort without the wall captain's leave; the cellar lies below the keep, by the store's
+    stair or the trapdoor in the yard. If the garrison catches me in here, they will attack. The stair from the guardroom
+    climbs to the quartermaster's store. I want to see what I can of the cellar, from the store above to the gaoler
+    at the stair's foot and the inner door.
   objectives:
   - id: store25
     text: text.objective.mn12.store25
@@ -470,9 +474,9 @@ stages:
 - id: 30
   place: fort-chalkmoth
   journal: text.journal.mn12.30
-  journalText: "Jars of Hist sap are stacked by the cellar stair, each tied with the knot of the tree-minder of Jal-Veesa,
-    the town whose sick Hist I first saw, in a fort with no Hist of its own. I should try the cellar's inner door at
-    the foot of the stair."
+  journalText: Jars of Hist sap are stacked by the cellar stair, in a fort with no Hist of its own. Each is tied with
+    the knot of the tree-minder of Jal-Veesa, the town whose sick Hist I first saw. I should try the cellar's inner
+    door at the foot of the stair.
   objectives:
   - id: gaoler30
     text: text.objective.mn12.gaoler20
@@ -507,10 +511,10 @@ stages:
 - id: 90
   place: fort-chalkmoth
   journal: text.journal.mn12.90
-  journalText: "Jars of Hist sap tied with the knot of the tree-minder of Jal-Veesa, the town whose sick Hist I first
-    saw, are stacked by the cellar stair, in a fort with no Hist of its own. The order's gaoler stood between me and the
-    inner door, Toh-Wo or not. The door is locked, no key I carry fits it, and behind it something moans. Who is down
-    there, and why the order feeds them sap, I cannot learn here. Back to the order's hunt."
+  journalText: Jars of Hist sap are stacked by the cellar stair, in a fort with no Hist of its own. They are tied
+    with the knot of the tree-minder of Jal-Veesa, the town whose sick Hist I first saw. The order's gaoler stood
+    between me and the inner door, Toh-Wo or not. The door is locked, no key I carry fits it, and behind it something
+    moans. Who is down there, and why the order feeds them sap, I cannot learn here. Back to the order's hunt.
   ending: complete
   endingId: e-seen
   information:

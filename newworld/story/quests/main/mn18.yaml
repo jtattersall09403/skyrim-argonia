@@ -330,8 +330,8 @@ stages:
 - id: 90
   place: sunken-ruin-23-m112
   journal: text.journal.mn18.90
-  journalText: The Guardian of the Root is dead, and its body holds the treasure of ages. A door stands at the far end of
-    its hall. Beyond it lies the Root.
+  journalText: The Guardian of the Root is dead, and the treasure of ages is on its body. A door stands at the far
+    end of its hall. Beyond it lies the Root.
   ending: complete
   endingId: e-guardian
   information:

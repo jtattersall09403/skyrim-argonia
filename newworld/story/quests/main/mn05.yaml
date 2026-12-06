@@ -1333,9 +1333,11 @@ stages:
     - unlocked
   journal: text.journal.mn05.10
   sends: {"from": "jal-veesa", "to": "helstrom", "lines": ["mn04:topic.mn04-ride", "mn04:topic.mn04-vosh-report"], "why": "the overland way to Helstrom is too dangerous for the player yet", "routes": [[{"by": "rootworm", "to": "helstrom", "fare": 25}]]}
-  journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. She keeps the city's runners in the Runners' Room of the Xanmeer, the great stone hall at the far end of Helstrom's main street.
-    Weeltul sends riders there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold, and Vosh-Leera told me to go that way and no other: the overland way to Helstrom is too dangerous for me yet. The worm comes up at the
-    root landing under Helstrom's city tree, and Cheeval-Xu, the root-tender there, can point the way to the Xanmeer."
+  journalText: Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. She is in charge
+    of the city's runners in the Runners' Room of the Xanmeer, the great stone hall at the far end of Helstrom's main
+    street. Weeltul sends riders there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold. Vosh-Leera
+    told me to go that way, because the overland way to Helstrom is too dangerous for me yet. The worm comes up at
+    the root landing under Helstrom's city tree, and Cheeval-Xu, the root-tender there, can point the way to the Xanmeer.
   objectives:
   - id: nesh
     text: text.objective.mn05.nesh
@@ -1554,11 +1556,12 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn05.90
-  journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka, with the order's
-    armour, two hundred gold and a key to the Runners' Room. A chest in that room is mine now, and she gave me a key to her house, where the spare mat is mine to sleep on; the order's traders will deal with me now. The order means to find the Root before the
-    Unbound, and she wants me to use the Eye where it sits to heal the trees. Her one lead is that an \"Eye of Argonia\" is
-    for sale in Gideon's market. Cheeval-Xu, the root-tender at the root landing under Helstrom's city tree, can send me there
-    by the rootworm."
+  journalText: Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka. She gave me the
+    order's armour, two hundred gold and a key to the Runners' Room, where a chest is mine now. She also gave me a
+    key to her house, and the spare mat there is mine to sleep on. The order's traders will deal with me now. The
+    order means to find the Root before the Unbound, and she wants me to use the Eye where it sits to heal the trees.
+    Her one lead is that an "Eye of Argonia" is for sale in Gideon's market. Cheeval-Xu, the root-tender at the root
+    landing under Helstrom's city tree, can send me there by the rootworm.
   onEnter:
   - changeDisposition:
     - npc.mn.nesh-deeka

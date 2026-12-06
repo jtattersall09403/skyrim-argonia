@@ -501,10 +501,11 @@ stages:
 - id: 50
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.50
-  journalText: Cuts-the-Old-Knot lifted the Eye of Argonia from its plinth, and the trees parted. I saw about three in ten
-    of them die. The dreamers will see nothing now. She keeps the Eye and makes me a Knot-Breaker, the Unbound's highest
-    rank, her equal among them, one who has broken the old knot that tied every tree to every other. She will come when
-    I call her. Every member and friend of the Toh-Reel-Ka will attack me, and no Hist will bless me again.
+  journalText: Cuts-the-Old-Knot lifted the Eye of Argonia from its plinth, and the trees parted. I saw about three
+    in ten of them die. The dreamers will see nothing now. She has the Eye now. She makes me a Knot-Breaker, the Unbound's
+    highest rank and her equal among them. A Knot-Breaker has broken the old knot that tied every tree to every other.
+    She will come when I call her. Every member and friend of the Toh-Reel-Ka will attack me, and no Hist will bless
+    me again.
   onEnter:
   - endingScene: give
     before:

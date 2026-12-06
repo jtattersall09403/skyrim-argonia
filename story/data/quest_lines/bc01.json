@@ -7,7 +7,7 @@
     "prompt": "What is an Owing?",
     "lines": [
      "There are no jails in Black Marsh. When a person does a wrong, they pay it in work, in nushmeekos. A nushmeeko is one day of work that nobody thanks you for, and once it is worked off nobody mentions it again.",
-     "In the south that has gone bad. Whoever holds the estate or the landing does the reckoning, and he writes food, breakage and sickness onto the months until they never end.",
+     "In the south that has gone bad. Whoever owns the estate or runs the landing does the reckoning, and he writes food, breakage and sickness onto the months until they never end.",
      "A person can be born owing and die owing. I was born owing, and I got out. That is why I do what I do."
     ],
     "facts": []
@@ -22,7 +22,7 @@
     "prompt": "Why do the held go grey?",
     "lines": [
      "The Hist is the tree a tribe is hatched under. Our colour comes from it, and so does the way home when we die.",
-     "A person held for years far from their Hist loses that colour. It fades, and they go grey.",
+     "A person who works an Owing for years far from their Hist loses that colour. It fades, and they go grey.",
      "Rows-For-Another has been eleven years away from hers. She is afraid of going grey, and she is right to be."
     ],
     "facts": [
@@ -40,7 +40,7 @@
     "lines": [
      "We are a few dozen, in Blackrose and round it, and we get the held out. Our oath is three words. Bones go home.",
      "An Owing stands on three legs. The first is the count, which the holder keeps under lock. The second is the word that says it stands. The third is the hand, someone paid to fetch a runaway back.",
-     "Take one leg away and the whole Owing falls. We take them with a key lifted off a belt, a lock opened in the dark, a keeper faced down at his own door and a fetcher met on a channel bank. Nobody else is going to do it."
+     "Take one leg away and the whole Owing falls. We take them with a key lifted off a belt, a lock opened in the dark, a steward faced down at his own door and a fetcher met on a channel bank. Nobody else is going to do it."
     ],
     "facts": []
    }
@@ -68,10 +68,10 @@
     "variant": "main",
     "prompt": "What is the job?",
     "lines": [
-     "Her name is Rows-For-Another. Eleven years ago she holed a boat on the Tulm-Varo estate north of town, and the estate's keeper set her a hundred nushmeekos, a hundred days of work. She owes more now than she did then.",
-     "I give you a leaf in my own hand, five picks and 100 gold. Her leaf lies in the estate's count-box: take it, and leave mine in its place. The gold is the first price. By custom an Owing paid at its first price is closed for good, and Hulm-Tei, the keeper, has refused it from me twice. He may not refuse it from someone who brings more than coin.",
+     "Her name is Rows-For-Another. Eleven years ago she holed a boat on the Tulm-Varo estate north of town, and the estate's steward set her a hundred nushmeekos, a hundred days of work. She owes more now than she did then.",
+     "I give you a leaf in my own hand, five picks and 100 gold. Her leaf lies in the estate's count-box: take it, and leave mine in its place. The gold is the first price. By custom an Owing paid at its first price is closed for good, and Hulm-Tei, the steward, has refused it from me twice. He may not refuse it from someone who brings more than coin.",
      "There are three doors, and any one will do: rob the box, make Hulm-Tei strike her leaf himself, or get past Brings-Them-Back, the fetcher on the channel. Each door costs. Seen at the box, you are a thief on the estate's ground. Kill the fetcher and you have a death on you.",
-     "Go north past the farm with its cattle and its big house, to the channel bank beyond. Hear from Rows-For-Another how she is held."
+     "Go north past the farm with its cattle and its big house, to the channel bank beyond. Hear from Rows-For-Another why she cannot leave."
     ],
     "facts": [
      "fact.bc01.boat",
@@ -131,8 +131,8 @@
     "lines": [
      "I am Rows-For-Another, who was a boat-hand of the Tulm-Varo, and I wait on this bank. A boat I holed put me in an Owing, which is the work a debt sets on you, and that was eleven years ago.",
      "I do not ask strangers for anything. I will say that I have not stood under my Hist, the tree I was hatched under, in all those years, and I am afraid of going grey before I do.",
-     "The big house on the farm south of this bank is the estate house, and its keeper stands inside it, by the cattle. The man who fetches runaways keeps to the channel where it runs on north of here.",
-     "If you want the rest, go back south past the farm to the Chainbreakers' house on the town's north side. The woman who keeps it can tell you my debt."
+     "The big house on the farm south of this bank is the estate house, and its steward stands inside it, by the cattle. The man who fetches runaways stays by the channel where it runs on north of here.",
+     "If you want the rest, go back south past the farm to the Chainbreakers' house on the town's north side. The woman who lives there can tell you my debt."
     ],
     "facts": []
    }
@@ -143,13 +143,13 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Never-Sold sent me. Tell me how you are held.",
+    "prompt": "Never-Sold sent me. Tell me what binds you here.",
     "lines": [
      "I holed a Tulm-Varo boat eleven years ago, and the Owing for it, the work I must do to pay, is not ended yet. The tree my tribe is hatched under is the Hist, and I have not stood under mine in all that time.",
      "Look at my arms. My colour is still mine, but every morning I look for the day it fades, and I think of walking home grey, with my own kin asking whose child I am.",
-     "Three things hold me. The keeper, Hulm-Tei, stands in the big house on the farm by the cattle and carries the key to the count-box in it, where my leaf lies, the page that says what I owe. His word is the second: by custom he may take the first price and close an Owing for good, and he has refused it.",
+     "Three things bind me here. The steward, Hulm-Tei, stands in the big house on the farm by the cattle and carries the key to the count-box in it, where my leaf lies, the page that says what I owe. His word is the second: by custom he may take the first price and close an Owing for good, and he has refused it.",
      "The third is Brings-Them-Back. He fetches runaways on this channel for a head-price, and he stands where it runs on north of this bank. He knows the way to my tree, so if I run while he lives, I can never go home.",
-     "Each way out has its cost, as far as I know it. Lift my leaf from the box and my Owing goes with it. What that costs the keeper I cannot say. Ask for his word and you must move him, and he will tell you every line on my leaf is true: a hundred days, then my food, then a fever. He is right. It has outgrown me.",
+     "Each way out has its cost, as far as I know it. Lift my leaf from the box and my Owing goes with it. What that costs the steward I cannot say. Ask for his word and you must move him, and he will tell you every line on my leaf is true: a hundred days, then my food, then a fever. He is right. It has outgrown me.",
      "The channel costs most: buy the fetcher and he looks away, yet still knows my tree; kill him and I may go home, with a man dead for my sake. That is why I want my Owing closed, not fled. When the channel is clear, because he is dead or has agreed to look away, come and tell me."
     ],
     "facts": [
@@ -203,10 +203,10 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "I am Hulm-Tei, keeper of the count for the Tulm-Varo, who hold this farm. The count is the written account of what each hand on this farm owes. My mistress, who winters in Gideon, far from here, leaves it to me.",
-     "I was hatched owing on this ground. A debt came with my egg, and the work that pays a debt is called an Owing. Every line I write on a hand's leaf, the page that holds the debt, is true.",
+     "I am Hulm-Tei, steward to the Tulm-Varo, who own this farm. I write the count, the account of what each hand on this farm owes. My mistress, who winters in Gideon, far from here, leaves it to me.",
+     "I was hatched owing on this ground. A debt came with my egg, and the work that pays a debt is called an Owing. Every line I write on a hand's leaf, the page where the debt is written, is true.",
      "Forty people eat because the boats go out, and the hands are the ones who row them. When the count is short at the reckoning, when the season's count is closed, the shortage is written on me. So I am hard about a line, and I will not be shamed for it.",
-     "The keeper before me wrote smaller than I do, and more exactly. You will see it in the first lines of the oldest leaves in the count-box. I keep by the count-box, on the farm by the cattle, because the box is mine to keep."
+     "The steward before me wrote smaller than I do, and more exactly. You will see it in the first lines of the oldest leaves in the count-box. I stay by the count-box, on the farm by the cattle, because the box is mine to guard."
     ],
     "facts": [
      "fact.bc01.smaller-hand"
@@ -223,7 +223,7 @@
     "lines": [
      "I have carried worse than a boat-hand. I have carried it since I was hatched, and I am still on my feet.",
      "Then I will take the hundred, and I will strike her leaf with my own hand. Every line on it was true, and I strike it all the same. The eleven years I write onto my own leaf, with my eyes open.",
-     "Hear what that costs, so that you do not think it nothing. Whatever any leaf is short at the reckoning is written onto the keeper's own, and I am the keeper. If my leaf were ever lost, the hands would share it between them, and I will keep mine where it is.",
+     "Hear what that costs, so that you do not think it nothing. Whatever any leaf is short at the reckoning is written onto the steward's own, and I am the steward. If my leaf were ever lost, the hands would share it between them, and I will keep mine where it is.",
      "You argued it fairly, and I do not say that often. Go and tell her on the channel bank."
     ],
     "facts": [
@@ -251,7 +251,7 @@
     "lines": [
      "My leaf. Then you have been in the box, and you know what is written on it. I will not ask how.",
      "Give it here, and the price with it. Hers I strike now, in front of you. If anyone asks where mine went, the damp had it, and that is all I will say.",
-     "I will not be on this ground at the reckoning. Whatever any leaf is short is written onto the keeper's own, and there will be no keeper's leaf to take it. The dozen hands who stay will share it between them. They have done nothing to you, and that is the price of this.",
+     "I will not be on this ground at the reckoning. Whatever any leaf is short is written onto the steward's own, and there will be no steward's leaf to take it. The dozen hands who stay will share it between them. They have done nothing to you, and that is the price of this.",
      "They are good hands. They will row it, and not one of them will know whose days they rowed. Go and tell the boat-hand on the bank she owes nothing."
     ],
     "facts": [
@@ -303,10 +303,10 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "I am Brings-Them-Back. I fetch runaways for the Tulm-Varo, who hold the farm south of here, and for each one I bring home they pay me a head-price, which is a fee for every head. It is 150 gold.",
+     "I am Brings-Them-Back. I fetch runaways for the Tulm-Varo, who own the farm south of here, and for each one I bring home they pay me a head-price, which is a fee for every head. It is 150 gold.",
      "Every hand on that farm has a home tree, the Hist their tribe was hatched under, and I alone know the way to each one. A runaway who gets past me can never walk home.",
      "I call fetching the kind part of this trade. The Tulm-Varo punish the hands left behind when one runs. The runaway I bring back they treat more kindly, and I would sooner bring one home than watch the others pay for it.",
-     "I stand where the channel runs on north of the bank, and I keep to it. Rows-For-Another, on the bank just south of here, can tell you what I am to her."
+     "I stand where the channel runs on north of the bank, and I do not leave it. Rows-For-Another, on the bank just south of here, can tell you what I am to her."
     ],
     "facts": []
    }
@@ -321,7 +321,7 @@
     "lines": [
      "I have fetched her back twice already, in my head, on nights I could not sleep. I never meant to, either time.",
      "You have given me a reason I can carry. I will be looking at the water when she goes, and a man cannot fetch what he does not see.",
-     "Hear what I keep. I still know the way to her tree, and no word of yours takes it out of me. I look away. I do not lead her home.",
+     "Hear what stays with me. I still know the way to her tree, and no word of yours takes it out of me. I look away. I do not lead her home.",
      "Go to her, and be quick, before I think better of it."
     ],
     "facts": []
@@ -346,7 +346,7 @@
     "lines": [
      "Paid is paid. A head-price is what I live on, and I do not ask where a runaway's price came from.",
      "Give it here. I will be looking at the water, and I will not see her go.",
-     "I keep one thing back. I still know the way to her tree, and nobody can buy that with coin. I sell my eyes. I do not sell the road."
+     "One thing stays mine. I still know the way to her tree, and nobody can buy that with coin. I sell my eyes. I do not sell the road."
     ],
     "facts": []
    },
@@ -385,7 +385,7 @@
     "prompt": "I have Rows-For-Another's leaf.",
     "lines": [
      "Give it here.",
-     "Tonight I read it aloud and burn it. If you took the keeper's leaf out of the box with it, that is mine to take as well. If you want to know what her eleven years came to, ask Hulm-Tei.",
+     "Tonight I read it aloud and burn it. If you took the steward's leaf out of the box with it, that is mine to take as well. If you want to know what her eleven years came to, ask Hulm-Tei.",
      "Here are 100 gold and ten lockpicks. You are one of the Chainbreakers now, and you have earned the name. Bones go home."
     ],
     "facts": [],
@@ -422,7 +422,7 @@
     "variant": "main",
     "prompt": "Rows-For-Another is going by the channel. Brings-Them-Back will look away.",
     "lines": [
-     "Then she is going, and her leaf stays in the box and grows on the keeper. That is a head start, not a freeing.",
+     "Then she is going, and her leaf stays in the box and grows on the steward. That is a head start, not a freeing.",
      "Brings-Them-Back still lives, and he still knows the way to her tree, so she can never go home. Hulm-Tei carries her years, and she carries her exile.",
      "I pay half for half a freeing. Here are 50 gold and the first rank. Come to me when you want more work, and we will do better by the next one."
     ],
@@ -440,7 +440,7 @@
     "variant": "main",
     "prompt": "Hulm-Tei struck Rows-For-Another's leaf himself. I talked him round.",
     "lines": [
-     "Then he carries it, and he knows it. Whatever any leaf is short at the reckoning is written onto the keeper's own, so Hulm-Tei has her eleven years on his leaf now, and he took them with his eyes open.",
+     "Then he carries it, and he knows it. Whatever any leaf is short at the reckoning is written onto the steward's own, so Hulm-Tei has her eleven years on his leaf now, and he took them with his eyes open.",
      "Rows-For-Another is free. Here are 100 gold and ten lockpicks, and the first rank. You are one of the Chainbreakers.",
      "Hulm-Tei lost the most, and he chose it. Come to me when you want more work."
     ],
@@ -461,7 +461,7 @@
     "variant": "main",
     "prompt": "Hulm-Tei struck Rows-For-Another's leaf himself. I gave him back his own leaf.",
     "lines": [
-     "Then his own leaf is lost, and the shortfall is shared among all the estate's hands. A dozen hands will each row a season for her, and they will never know why. I would have chosen the keeper.",
+     "Then his own leaf is lost, and the shortfall is shared among all the estate's hands. A dozen hands will each row a season for her, and they will never know why. I would have chosen the steward.",
      "Rows-For-Another is free all the same. Here are 100 gold and ten lockpicks, and the first rank. You are one of the Chainbreakers.",
      "The hands on that farm lost the most, and they will never be told. Come to me when you want more work."
     ],
@@ -499,11 +499,11 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "You knew about the keeper's leaf.",
+    "prompt": "You knew about the steward's leaf.",
     "lines": [
      "Yes. I knew before I sent you.",
      "Every count has a last leaf. If I had told you, you would have stood in that estate house weighing a jailer against a boat-hand, with the box open. I wanted her out, and I did not want you to stop.",
-     "Do not ask me how I knew the shape of a keeper's leaf. I knew it, and I kept it from you for the reason I have given."
+     "Do not ask me how I knew the shape of a steward's leaf. I knew it, and I did not tell you, for the reason I have given."
     ],
     "facts": [
      "fact.bc01.she-knew"
@@ -518,7 +518,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "You are one of us, and Rows-For-Another's Owing is closed. Do not tell me it cost nothing. The rule of the box is that whatever a leaf is short is written onto the keeper's own, so ask who carried it for you, and you will know what your way cost.",
+     "You are one of us, and Rows-For-Another's Owing is closed. Do not tell me it cost nothing. The rule of the box is that whatever a leaf is short is written onto the steward's own, so ask who carried it for you, and you will know what your way cost.",
      "Ask me for more work when you are ready."
     ],
     "facts": [
@@ -534,7 +534,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "Rows-For-Another went by the water, and her years fell on the keeper. Whether she ever stands under her Hist was settled on the channel, by your hand. I do not forget how.",
+     "Rows-For-Another went by the water, and her years fell on the steward. Whether she ever stands under her Hist was settled on the channel, by your hand. I do not forget how.",
      "Ask me for more work when you are ready, and we will do better by the next one."
     ],
     "facts": []
@@ -563,9 +563,9 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "Eleven years of Rows-For-Another's work stand owed on this farm, and I cannot show them paid or struck. At the reckoning someone must answer for it, and I am the keeper.",
+     "Eleven years of Rows-For-Another's work stand owed on this farm, and I cannot show them paid or struck. At the reckoning someone must answer for it, and I am the steward.",
      "I do not know who was at my box. I say that plainly, and you know why I say it so.",
-     "Never-Sold offered me the first price twice, and I refused it twice. Ask her what falls on a keeper when the count is short. She knows it better than I do."
+     "Never-Sold offered me the first price twice, and I refused it twice. Ask her what falls on a steward when the count is short. She knows it better than I do."
     ],
     "facts": []
    }
