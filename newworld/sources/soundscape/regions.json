@@ -1537,7 +1537,7 @@
       "dusk",
       "night"
      ],
-     "why": "bog-dog, red-wolf howling at night"
+     "why": "bog-dog howling at night"
     }
    ]
   },
@@ -1663,15 +1663,6 @@
       "day"
      ],
      "why": "kagouti bellowing far off"
-    },
-    {
-     "layer": "far",
-     "source": "piece:bog-dog-howl",
-     "periods": [
-      "dusk",
-      "night"
-     ],
-     "why": "red-wolf howling at night"
     }
    ]
   },
@@ -4220,7 +4211,6 @@
    "megalania",
    "megalodon",
    "miregaunt",
-   "red-wolf",
    "restless-dead",
    "river-naga-beast",
    "sea-drake",
