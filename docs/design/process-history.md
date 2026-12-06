@@ -165,9 +165,18 @@ The preflight's build rose from 219 seconds to 626 and 789 seconds on 2026-12-06
 checking and rebuilding the changed places took 1 to 1,292 seconds (Helstrom's plan alone 216 seconds, rerun when
 any of its rows changed); scenes 0 to 320 seconds; quests 0 to 227 seconds. Between preflights 9 and 10 only
 proving-ground files changed, yet scenes (320 s) and quests (227 s) were rebuilt: their keys read the whole of
-tools/questform and newworld/places, which hold the proving ground's stations. The quests build also reads the
-proof ledger, so these keys stay as they are until a station change is shown not to change those plugins; from now
-each stale stage names the inputs that moved, so the next preflights measure it.
+tools/questform and newworld/places, which hold the proving ground's stations. Tested: the scenes and quests were compiled before and after
+a real station-only change (2a4d45e11: two new stations, the ledger, stations.py): all 68 scene forms and 5 quest
+forms came out byte for byte the same, and neither build imports the proving ground except its load-order reader.
+The proof ledger only decides whether a quest is "from proven blocks", a check. So the scenes' and quests' keys no
+longer read the proving ground (its load-order reader is keyed as a file), and the proven check is its own step
+(under one second) that reruns alone when the ledger or the stations move. Under these keys preflight 10 would have
+kept both builds: 547 seconds saved on every station-only change.
+
+Helstrom's plan ran in preflights 7 to 10 (370, 237, 151 and 216 seconds). In 8, 9 and 10 none of Helstrom's files
+had changed: its plan had failed on two problems in its people rows (a trainer with no skill; possessions for
+someone who is not a person of the place), and a place whose plan fails is planned again by every preflight, which
+then goes on with the old plugin. That is 604 seconds spent on a plan that could only fail the same way.
 
 The three biggest costs: building and laying again and again without a lay that succeeded (421 minutes); getting
 the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and proving-ground builds (38 failed runs).
@@ -199,3 +208,4 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - Keying a station's proof by the builder's source.
 - Laying a build that no seal holds (`--quests-only`).
 - Proving a rule about what the game does with unit tests on our source alone.
+- Keying a build on what only its checks read.

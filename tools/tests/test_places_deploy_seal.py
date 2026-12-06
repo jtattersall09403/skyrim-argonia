@@ -190,3 +190,32 @@ def test_quests_only_is_retired():
     repo = Path(__file__).resolve().parents[2]
     r = subprocess.run(["bash", "infra/gpu-box/places_deploy.sh", "--quests-only"], cwd=repo, capture_output=True, text=True)
     assert r.returncode == 2 and "retired" in r.stderr
+
+
+def test_a_station_only_change_leaves_the_quests_and_scenes_keys_kept(tmp_path):
+    """The proving ground's stations and ledger are check inputs, not build inputs: changing them leaves the build key
+    as it was; its load-order reader (keyed as a file) and the quest tools still move it."""
+    import subprocess
+    keys = Path(__file__).resolve().parents[2] / "infra/gpu-box/deploy_keys.sh"
+    r = tmp_path / "r"
+    pg = r / "tools/questform/provingground"
+    pg.mkdir(parents=True)
+    (r / "newworld/places/proving-ground").mkdir(parents=True)
+    for f, t in ((pg / "stations.py", "a"), (pg / "loadorder.py", "a"), (r / "tools/questform/compile.py", "a"),
+                 (r / "newworld/places/proving-ground/quests.jsonl", "a")):
+        f.write_text(t)
+
+    def key(change=None):
+        if change:
+            (r / change).write_text("b")
+        sh_ = (f'. {keys}; KEY_DIR={tmp_path}/k; git add -A; git -c user.email=a@b -c user.name=a commit -qm x || true; '
+               'input_key tools/questform/provingground/loadorder.py -- tools/questform newworld/places "${PG_CHECK_ONLY[@]}"')
+        return subprocess.run(["bash", "-c", sh_], cwd=r, capture_output=True, text=True).stdout.strip()
+
+    subprocess.run(["git", "init", "-q"], cwd=r)
+    k0 = key()
+    assert key("tools/questform/provingground/stations.py") == k0
+    assert key("newworld/places/proving-ground/quests.jsonl") == k0
+    assert key("tools/questform/provingground/loadorder.py") != k0
+    k1 = key()
+    assert key("tools/questform/compile.py") != k1

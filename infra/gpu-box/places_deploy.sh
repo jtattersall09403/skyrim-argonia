@@ -124,26 +124,33 @@ if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: so
   key_mark argonia "$argonia_key"
 fi
 step "Argonia.esp"
-scenes_key=$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
-  -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}")
+scenes_key=$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json "$scenes" tools/questform/provingground/loadorder.py \
+  -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
 if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes \
     || { echo "places deploy refused: plugin.sh scenes (above)" >&2; exit 1; }
-  key_mark scenes "$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json out/ArgoniaProvingGround.esp "$scenes" \
-    -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}")"
+  key_mark scenes "$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json "$scenes" tools/questform/provingground/loadorder.py \
+    -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
 fi
 step "SKSE stage, papyrus, scenes"
 [ -f "$scenes" ] || { echo "no $scenes: plugin.sh scenes built none" >&2; exit 1; }
 # the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
 quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=out/SEQ/ArgoniaScenes.seq
 [ -f "$scenes_seq" ] || { echo "no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)" >&2; exit 1; }
-quests_key=$(input_key "$esp" "$esm" "$argonia" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}")
+quests_key=$(input_key "$esp" "$esm" "$argonia" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
 if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"; else
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
     || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
-  key_mark quests "$(input_key "$esp" "$esm" "$argonia" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}")"
+  key_mark quests "$(input_key "$esp" "$esm" "$argonia" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
 fi
 step "quests (seed, read back, diff, checks)"
+# the quests held to the proven set: a check alone, rerun when the ledger, the stations or the quest forms move
+proven_key=$(input_key out/questform-nw/*.json -- tools/questform/provingground tools/questform/proven.py)
+if ! key_fresh proven "$proven_key"; then
+  "$hs_py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)" || true
+  key_mark proven "$proven_key"
+fi
+step "quests held to the proven set"
 python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || exit 1
 import json, sys
 sys.path.insert(0, "")

@@ -15,6 +15,12 @@ KEY_DIR="${ARGONIA_STATE:-$HOME/.argonia/state}/deploy-keys"
 KEY_NOISE=(':(exclude,glob)**/timelog.jsonl' ':(exclude,glob)**/STATE.md' ':(exclude,glob)**/walk-faults.jsonl'
   ':(exclude)tools/questform/provingground/proven.json')
 
+# what only the proving ground's proof reads, kept out of the scenes' and quests' build keys: the stations, their place
+# and the proof ledger decide whether a quest is "from proven blocks" (a check, its own step), never a byte of either
+# plugin (2026-12-06: a station-only change left every compiled scene and quest form byte for byte the same, yet
+# rebuilt both, 547 s); the load order's reader (loadorder.py) is the one file there both builds run, keyed as a file
+PG_CHECK_ONLY=(':(exclude)tools/questform/provingground' ':(exclude)newworld/places/proving-ground')
+
 # and, for the build part's keys, what no build step reads or whose change cannot change an output: tests, docs, the heap
 # bounds (a memory limit never changes what a run writes)
 KEY_BUILD_NOISE=(':(exclude,glob)**/tests/**' ':(exclude,glob)**/test_*.py' ':(exclude,glob)**/conftest.py'
