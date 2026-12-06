@@ -46,5 +46,5 @@ Checks (after the second row): draft check PASS; check 17/17; promises PASS; pro
   hand-in, two choices (line.chain). On 7146: pg41 42 28 36 13 walked. Recorder: eye steps end RECORDED, never PASS.
   05e1d2588e04: pg37 walked (held; faults b,c to the quest lane); pg42's new chain FAILS (three lines after the report).
   proven diff: a VMAD differing only by empty arrays is the same (rekeyed_alike). Hostiles come in at their station's
-  arrival (pg31 raider, pg37 crab); pg24b crab 1,800 north; keepers 13/39 held. Next machine turn: walk pg02 (sample of
-  the VMAD carry), pg09, pg36, pg31, pg37's crab, pg24b's crab; then places lists, arrest check, settings check.
+  arrival (pg31 raider, pg37 crab; switch-cause allows arrive); pg24b is a deer's death; 13/39 held; door.sh
+  says every unlock. Plugin ebfa5db87b90. Next turn: pg42 pg02 pg09 pg36 pg31 pg37(cage by play) pg24b; lists, arrest.
