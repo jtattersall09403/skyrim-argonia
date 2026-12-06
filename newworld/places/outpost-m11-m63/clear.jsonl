@@ -1,18 +1,13 @@
 {"base":"ArgoniaNewWorld.esm:0023BC","pos":[-113843.8,166052.8,68.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:2457BC"}
 {"base":"ArgoniaNewWorld.esm:0023BD","pos":[-115323.5,166045.8,59.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2A9A45"}
-{"base":"ArgoniaNewWorld.esm:0023C6","pos":[-107260,165996.5,52.4],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:4A122F"}
-{"base":"ArgoniaNewWorld.esm:0023C7","pos":[-114774.9,167807.2,104.5],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:2F65A7"}
-{"base":"ArgoniaNewWorld.esm:0023D6","pos":[-114854.3,167391.7,38.5],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:42FE5C"}
-{"base":"ArgoniaNewWorld.esm:0023D6","pos":[-107154.6,166207.1,37.5],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6DF38A"}
+{"base":"ArgoniaNewWorld.esm:0023C7","pos":[-107152.6,166457.4,119.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:2F8682"}
 {"base":"ArgoniaNewWorld.esm:0023E6","pos":[-113053.2,165119,10.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:40431B"}
-{"base":"ArgoniaNewWorld.esm:0023EA","pos":[-107235.3,166276.7,101.6],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:464F7D"}
-{"base":"ArgoniaNewWorld.esm:0023F0","pos":[-115203.1,165959.3,72.2],"ref":"ArgoniaNewWorld.esm:34D0B9","by":"agent","why":"a world hackle-lo plant rooted against the wardens' cook stove, hiding the fire from the camp and the stand touching it (walk F001, stills 644 and 646)"}
-{"base":"ArgoniaNewWorld.esm:0023F0","pos":[-107091.8,166423.9,147.1],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:33E3AD"}
-{"base":"ArgoniaNewWorld.esm:0023F2","pos":[-107419.3,165734.3,64.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:23B8B6"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[-114739.7,167685.9,105.4],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5147CC"}
+{"base":"ArgoniaNewWorld.esm:0023EE","pos":[-114781,167625.1,108.9],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6B3094"}
+{"base":"ArgoniaNewWorld.esm:0023F7","pos":[-114725.7,167507.7,109.2],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:4254A5"}
 {"base":"ArgoniaNewWorld.esm:0023FF","pos":[-114080.0,165911.0,38.5],"ref":"ArgoniaNewWorld.esm:548602","by":"agent","why":"a world raspberry bush on the shore square in front of the trap line from the arrival, hiding its stakes and panels (#118)"}
 {"base":"ArgoniaNewWorld.esm:0023FF","pos":[-113967.0,165857.0,33.0],"ref":"ArgoniaNewWorld.esm:41AF16","by":"agent","why":"the second world raspberry bush beside it at the trap line land end, behind the first from the arrival (#118)"}
-{"base":"ArgoniaNewWorld.esm:00240E","pos":[-115084.5,164694.6,12.0],"by":"owner","why":"his clearing of 25 November (a giant log, ArgoniaTreeMegaLog02, gone since the plants were placed again) carried to the fallen cypress log the world now lays 2.1 m from it; his second clearing 2.5 m away names the same log; his third (a cut cypress log at -114151,163652) has no log there any more"}
+{"base":"ArgoniaNewWorld.esm:002407","pos":[-115166.9,165909.8,7.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:47A0D5"}
+{"base":"ArgoniaNewWorld.esm:002409","pos":[-114908.2,167579.9,118.1],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5A414B"}
+{"base":"ArgoniaNewWorld.esm:00240B","pos":[-114922.3,167334.2,173.5],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5876C1"}
 {"base":"Black Marsh.esm:11DC5A","pos":[-113114.7,165057.9,-66],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:2D92D9"}
 {"base":"Black Marsh.esm:11DC5A","pos":[-113043.8,165251.5,-65.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:4CD826"}
-{"base":"Black Marsh.esm:155105","pos":[-114878.1,167719.3,-29.6],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:500F80"}

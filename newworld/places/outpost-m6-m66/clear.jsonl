@@ -1,11 +1,13 @@
 {"base":"ArgoniaNewWorld.esm:0023BD","pos":[-74534.3,138665.6,72.7],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:50B4D2"}
+{"base":"ArgoniaNewWorld.esm:0023BD","pos":[-74339.5,143219.7,120.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2EEB21"}
+{"base":"ArgoniaNewWorld.esm:0023C2","pos":[-74272.5,143099,114.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5552E4"}
 {"base":"ArgoniaNewWorld.esm:0023D5","pos":[-89552.1,140069.9,122.5],"ref":"ArgoniaNewWorld.esm:4ED6CF","by":"agent","why":"a world fern inside the reed hide's lean-to"}
 {"base":"ArgoniaNewWorld.esm:0023D5","pos":[-89510.9,140210.2,119.0],"ref":"ArgoniaNewWorld.esm:2FB316","by":"agent","why":"a world fern through the reed hide's north screen"}
+{"base":"ArgoniaNewWorld.esm:0023ED","pos":[-74201,142983.3,114.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3ACBF0"}
 {"base":"ArgoniaNewWorld.esm:0023F2","pos":[-89598.3,140174.0,139.9],"ref":"ArgoniaNewWorld.esm:2FFDED","by":"agent","why":"a world chokeberry bush growing through the reed hide's lean-to where the hide now stands"}
 {"base":"ArgoniaNewWorld.esm:0023F2","pos":[-89484.2,140009.5,149.1],"ref":"ArgoniaNewWorld.esm:576AE0","by":"agent","why":"a world chokeberry bush through the reed hide's south-east screen and its cut sticks"}
-{"base":"ArgoniaNewWorld.esm:0023F2","pos":[-74758.6,143910.9,134.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3AE3FC"}
+{"base":"ArgoniaNewWorld.esm:0023F2","pos":[-74758.6,143910.9,127.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3AE3FC"}
 {"base":"ArgoniaNewWorld.esm:0023F2","pos":[-74723.5,138959.3,148.6],"ref":"ArgoniaNewWorld.esm:635497","by":"agent","why":"a world chokeberry bush the rebuild put in the walk from the weir to the camp (path.01): the way is kept clear"}
 {"base":"ArgoniaNewWorld.esm:0023F2","pos":[-74572.6,138982.1,125.2],"ref":"ArgoniaNewWorld.esm:2BD826","by":"agent","why":"a world chokeberry bush the rebuild put in the walk from the weir to the camp (path.01): the way is kept clear"}
 {"base":"ArgoniaNewWorld.esm:0023F6","pos":[-74632.1,138827.2,106.5],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:4A6CD7"}
-{"base":"ArgoniaNewWorld.esm:002401","pos":[-83001.5,138815.7,244.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:29422B"}
 {"base":"ArgoniaNewWorld.esm:002405","pos":[-89531.3,141012.5,101.8],"ref":"ArgoniaNewWorld.esm:5856CB","by":"agent","why":"a world stone cairn 13 m north of the reed hide: stacked stones read as a hand-made marker beside a hide meant to be unfound"}

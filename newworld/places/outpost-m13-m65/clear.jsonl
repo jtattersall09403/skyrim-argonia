@@ -1,14 +1,8 @@
-{"base":"ArgoniaNewWorld.esm:0023C7","pos":[-133844.3,153714.1,26.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:3D05A1"}
-{"base":"ArgoniaNewWorld.esm:0023F0","pos":[-129254.2,150430.5,601.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:2C5EA7"}
-{"base":"ArgoniaNewWorld.esm:0023F2","pos":[-129339.5,150406.3,605.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:4E158E"}
-{"base":"ArgoniaNewWorld.esm:0023F7","pos":[-129337,150329.9,600.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:6F5D3F"}
-{"base":"ArgoniaNewWorld.esm:0023FC","pos":[-129932.5,150599,502.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:473911"}
-{"base":"ArgoniaNewWorld.esm:002407","pos":[-134172.7,153038.1,35.2],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:288CC9"}
-{"base":"ArgoniaNewWorld.esm:002415","pos":[-130943.8,150408.1,472.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:4FA926"}
-{"base":"ArgoniaNewWorld.esm:002415","pos":[-130006.5,151114,470.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:275E5F"}
-{"base":"ArgoniaNewWorld.esm:002419","pos":[-130605.1,151161.2,453.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:35C4F9"}
-{"base":"ArgoniaNewWorld.esm:002419","pos":[-130472,151253.7,458.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3B5D92"}
-{"base":"ArgoniaNewWorld.esm:002419","pos":[-129987.8,150710.5,536.7],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:431C00"}
-{"base":"ArgoniaNewWorld.esm:00241F","pos":[-130137.4,151067.2,522.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:5BDA9C"}
-{"base":"ArgoniaNewWorld.esm:002427","pos":[-129908.8,150751,546.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:4F06BE"}
-{"base":"ArgoniaNewWorld.esm:002429","pos":[-129806.3,151094.9,483.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:2DB0B2"}
+{"base":"ArgoniaNewWorld.esm:0023BD","pos":[-134090.9,153045.5,72.3],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:4474C4"}
+{"base":"ArgoniaNewWorld.esm:0023BD","pos":[-131745.4,153090.8,206.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2B02FA"}
+{"base":"ArgoniaNewWorld.esm:0023F0","pos":[-133802,153636,68.4],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:361741"}
+{"base":"ArgoniaNewWorld.esm:0023F6","pos":[-132446.2,153076.3,153.9],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:558412"}
+{"base":"ArgoniaNewWorld.esm:002401","pos":[-132994,153583.2,53.4],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:3DD9E2"}
+{"base":"ArgoniaNewWorld.esm:002404","pos":[-133122.3,153499.8,74.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4FF757"}
+{"base":"ArgoniaNewWorld.esm:00241A","pos":[-130043.2,150370.1,576.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:4BFF0D"}
+{"base":"Black Marsh.esm:18B96D","pos":[-129939.1,150281.5,571.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:4569C3"}
