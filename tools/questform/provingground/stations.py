@@ -516,11 +516,11 @@ class Form:
                                         "targets": targets})
 
     def line(self, lid, speaker, prompt, text, first, last, results=(), conditions=(), kind="topic", answers=(),
-             core=False):
+             core=False, passing=False):
         self.form["lines"].append({"id": lid, "speaker": speaker, "kind": kind, "prompt": prompt, "text": text,
                                    "written": True, "conditions": list(conditions), "results": list(results),
                                    "first_stage": first, "last_stage": last, "answers": list(answers)}
-                                  | ({"core": True} if core else {}))
+                                  | ({"core": True} if core else {}) | ({"passing": True} if passing else {}))
 
     def trigger(self, kind, ref, frm, to, **extra):  # ref None: a trigger on the player (fixed up by the station)
         self.form["triggers"].append({"id": f"{kind}.{ref}.{frm}-{to}", "kind": kind, "ref": ref,
@@ -853,7 +853,7 @@ def _pg09(st):
     f.line(f"{f.sid}.tell", k, "The thief is dead.", "Then the lever goes. Station 13 is done.", 30, 30,
            [{"do": "set_stage", "stage": 40}])
     words = "That lever was mine to pull. Station 13: I come for you."
-    f.line(f"{f.sid}.out", p, None, words, 20, 20, [{"do": "speaker_hostile"}], kind="speaks_first")
+    f.line(f"{f.sid}.out", p, None, words, 20, 20, [{"do": "speaker_hostile"}], kind="speaks_first", passing=True)
     f.step("ask Keeper 13 by the hall door to begin, then go in", [f"stage {f.edid} >= 10"], [f"enabled {f.a(p)} yes"])
     f.step("pull the lever: the thief speaks first and attacks", [f"stage {f.edid} >= 20"],
            [f"objective {f.edid} 20 shown"])
@@ -1296,20 +1296,28 @@ def _pg28(st):
     f.stage(0, "", shown=False)
     f.stage(10, "I stole for the first time. Someone will come to me when I sleep.")
     f.stage(20, "", [{"do": "bring_to_player", "ref": v}], shown=False)
-    f.stage(30, "A visitor woke me and spoke to me.", ending="completed")
+    f.stage(30, "A visitor woke me and spoke to me. He wants an answer.")
+    f.stage(40, "I answered the visitor.", ending="completed")
     f.objective(10, "Sleep in the bed roll by post 31.", [10], [20, 30], [bed])
+    f.objective(30, "Answer the visitor.", [30], [40], [v])
     f.trigger("theft", None, 0, 10)
     f.trigger("wake", None, 10, 20)
     for tr in f.form["triggers"]:
         tr["id"] = f"{tr['kind']}.{f.sid}.{tr['prerequisite']}-{tr['sets']}"
         tr.pop("ref")
+    # the opening moves the stage and links to what follows, open where it goes: the menu stays open on it (Dralin's shape)
     words = "You took what was not yours. Station 31: I came as you woke."
-    f.line(f"{f.sid}.first", v, None, words, 20, 20, [{"do": "set_stage", "stage": 30}], kind="speaks_first")
+    f.line(f"{f.sid}.first", v, None, words, 20, 20, [{"do": "set_stage", "stage": 30}], kind="speaks_first",
+           answers=[f"{f.sid}.who"])
+    f.line(f"{f.sid}.who", v, "Who sent you?", "Nobody you know. Station 31: the menu stayed open on my line.", 30, 30,
+           [{"do": "set_stage", "stage": 40}], kind="answer")
     f.step("take the salt pile by Keeper 31 (it is his: a theft): a quest starts with no giver", [f"stage {f.edid} >= 10"],
            [f"objective {f.edid} 10 shown", f"enabled {f.a(v)} no"])
     f.step("sleep an hour in the bed roll by post 31: as you wake the visitor is beside you", [f"stage {f.edid} >= 20"],
            [f"enabled {f.a(v)} yes"])
-    f.step("the visitor speaks first", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
+    f.step("the visitor speaks first, in the dialogue menu, which stays open with Who sent you? offered",
+           [f"stage {f.edid} >= 30"], [f"objective {f.edid} 10 completed"])
+    f.step("ask Who sent you?", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
     return [f]
 
 

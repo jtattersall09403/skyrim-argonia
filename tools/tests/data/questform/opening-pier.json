@@ -139,6 +139,7 @@
    "id": "roll-man.first",
    "speaker": "npc.example.roll-man",
    "kind": "speaks_first",
+   "passing": true,
    "prompt": null,
    "text": "Your name is not on my roll. You owe nobody here, so get off my pier. Want work? Find Sample-Contact at the Sample House in Lilmoth.",
    "written": true,

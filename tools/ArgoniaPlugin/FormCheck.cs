@@ -109,7 +109,8 @@ static partial class QuestCheck
             {
                 var r = q.Rows[i];
                 if (r.what != a.Forced) continue;
-                if (r.op == QuestForm.Op.SwitchOn) on = true; else if (r.op == QuestForm.Op.SwitchOff) on = false;
+                // bringing a person to the player switches them on (ARG_Effects op 60)
+                if (r.op is QuestForm.Op.SwitchOn or QuestForm.Op.BringToPlayer) on = true; else if (r.op == QuestForm.Op.SwitchOff) on = false;
             }
         return on;
     }

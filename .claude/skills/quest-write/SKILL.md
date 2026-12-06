@@ -141,8 +141,10 @@ general.md's table of dramatic jobs, never scripted.
    brought before, a guard who stops them, one reacting to what the player carries or did: their line opens the
    exchange and the player's first prompt answers it, never a prompt that starts the matter. One person may speak
    first (the quest's one force-greet): placed a step from the door the player arrives through, with a marker on them;
-   the speaks-first topic is their opening line alone, never copied as a topic; when the player answers it with
-   `replies`, the replies move the stage, never the opening, so a player who walks away meets the opening again. Anyone else who leads does it by a
+   the speaks-first topic is their opening line alone, never copied as a topic, and it always leads into what
+   follows: its `replies` are the exchange's next topics (the choice it puts), which keep the conversation open; they
+   move the stage, or are open at the stage the opening moves to. Only a threat before a fight, with nothing to
+   follow, is marked `passing: true`. Anyone else who leads does it by a
    greeting gated to that stage, which their first topic answers.
 8a. **Core exchange first.** Mark `core: true` on each of a person's topics that make up an exchange the player must
    finish for the quest to make sense: a first meeting the quest stages, the naming, the offer, the choice, the report

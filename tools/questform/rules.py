@@ -207,6 +207,8 @@ class Form:
         out = []
         for n, s in self.stages.items():
             out += [(n, r["ref"], r["do"] == "switch_on") for r in s["results"] if r["do"] in ("switch_on", "switch_off")]
+            # bringing a person to the player switches them on beside the player (blocks.md: the visitor)
+            out += [(n, r["ref"], True) for r in s["results"] if r["do"] == "bring_to_player"]
         for ln in self.lines:
             sets = _stage_sets(ln["results"])
             for r in ln["results"]:
@@ -1061,9 +1063,22 @@ def _speaks_first(fm: Form):
                and ln["first_stage"] <= m["last_stage"] and m["first_stage"] <= ln["last_stage"] for m in fm.lines):
             out.append(("speaks-first-leads", f"line {ln['id']} speaks first and is copied as a line the player "
                         "starts: the person leads; drop the copy and let the player's choices answer the line"))
-        if ln["answers"] and any(r.get("do") == "set_stage" for r in ln["results"]):
-            out.append(("speaks-first-leads", f"line {ln['id']} speaks first and moves the stage itself, closing its "
-                        "own window before its answers can be picked: its answers move the stage, the opening never"))
+        # it leads into what follows: the dialogue stays open only on what its response links to (Bethesda's openings
+        # link into the branch where the talk goes on); a line with nothing to follow is said in passing, as a
+        # force-greet whose response links nowhere ends the dialogue, and only a line marked `passing` may be that
+        if not ln["answers"] and not ln.get("passing"):
+            out.append(("speaks-first-leads", f"line {ln['id']} speaks first and links to nothing, so it is said in "
+                        "passing and the menu never opens: give it answers (the exchange's next topics), or mark it "
+                        "`passing` (a threat before a fight)"))
+        by_id = {m["id"]: m for m in fm.lines}
+        for r in ln["results"]:
+            if r.get("do") != "set_stage":
+                continue
+            shut = [a for a in ln["answers"] if a in by_id
+                    and not by_id[a]["first_stage"] <= r["stage"] <= by_id[a]["last_stage"]]
+            if shut:
+                out.append(("speaks-first-leads", f"line {ln['id']} speaks first and moves the stage to {r['stage']}, "
+                            f"where its answers {shut} are shut: its answers move the stage, or are open where it goes"))
     return out
 
 

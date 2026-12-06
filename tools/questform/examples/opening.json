@@ -42,7 +42,7 @@
    "at": {"cell": "0A0200:Example.esp", "interior": true, "x": 0.0, "y": 0.0, "z": 0.0}}
  ],
  "lines": [
-  {"id": "roll-man.first", "speaker": "npc.example.roll-man", "kind": "speaks_first", "prompt": null,
+  {"id": "roll-man.first", "speaker": "npc.example.roll-man", "kind": "speaks_first", "passing": true, "prompt": null,
    "text": "Your name is not on my roll. You owe nobody here, so get off my pier. Want work? Find Sample-Contact at the Sample House in Lilmoth.",
    "written": true, "conditions": [], "results": [{"do": "set_stage", "stage": 20}],
    "first_stage": 10, "last_stage": 10, "answers": []},

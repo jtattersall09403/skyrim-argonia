@@ -704,6 +704,8 @@ static class QuestFormRead
                     ["first_stage"] = (int)((IConditionFloatGetter)conds[1]).ComparisonValue, ["last_stage"] = (int)((IConditionFloatGetter)conds[2]).ComparisonValue,
                     ["answers"] = new JsonArray(),
                 };
+                // a speaks-first line that links nowhere is said in passing: the form marks it so
+                if (lkind == "speaks_first" && info.LinkTo.Count == 0) j["passing"] = true;
                 if (sceneId != null) j["scene"] = sceneId;
                 lineOfInfo[info.FormKey] = id;
                 answersOf.Add((j, info));

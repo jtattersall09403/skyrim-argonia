@@ -835,6 +835,8 @@ class Compiler:
                     "written": ok, "answers": answers}
             if t.get("core"):     # a line of the person's core exchange (blocks.md: core exchange first)
                 base["core"] = True
+            if t.get("passing"):  # a speaks-first line with nothing to follow: said in passing (a threat before a fight)
+                base["passing"] = True
             made, fall = [], []
             st = sorted(t.get("stages") or [])
             plain = [s for s in st if (topic, npc, s) not in self.movers]
@@ -895,12 +897,16 @@ class Compiler:
                 m["id"] = f"{topic}@{npc}#{m['first_stage']}-{m['last_stage']}" + (f".{i}" if len(made) > 1 else "")
                 ids_of.setdefault(topic, []).append(m)
             out += made
-        for m in out:      # an answer names the answer lines of the same speaker open at an overlapping stage
+        for m in out:      # an answer names the answer lines of the same speaker open at an overlapping stage, or,
+            # for a line that moves the stage, open at the stage it moves to (its links are offered once it has said it)
+            goes = {r["stage"] for r in m["results"] if r.get("do") == "set_stage"}
             m["answers"] = [a["id"] for t in m["answers"] for a in ids_of.get(t, [])
-                            if a["speaker"] == m["speaker"] and a["first_stage"] <= m["last_stage"]
-                            and m["first_stage"] <= a["last_stage"]]
+                            if a["speaker"] == m["speaker"] and ((a["first_stage"] <= m["last_stage"]
+                            and m["first_stage"] <= a["last_stage"])
+                            or any(a["first_stage"] <= g <= a["last_stage"] for g in goes))]
         return [{k: m[k] for k in ("id", "speaker", "kind", "prompt", "text", "written", "conditions", "results",
                                    "first_stage", "last_stage", "answers")} | ({"core": True} if m.get("core") else {})
+                | ({"passing": True} if m.get("passing") else {})
                 for m in out]
 
     def _text(self, written, t, fail: bool = False):

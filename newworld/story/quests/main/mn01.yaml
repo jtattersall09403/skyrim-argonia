@@ -1969,6 +1969,12 @@ topics:
   - 35
   - 36
   - 40
+  replies:
+  - topic.mn01-pick-warhammer
+  - topic.mn01-pick-sword
+  - topic.mn01-pick-bow
+  - topic.mn01-pick-tome
+  - topic.mn01-pick-none
   essential: true
   intent: "Dralin Uveran, a step from the hold's door as the player comes out. Tells: he is Dralin Uveran, gang-master.
     He struck the player from his roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa. She will have

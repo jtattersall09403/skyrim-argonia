@@ -235,7 +235,8 @@
           "first_stage": {"$ref": "#/$defs/stage"},
           "last_stage": {"$ref": "#/$defs/stage"},
           "answers": {"type": "array", "items": {"$ref": "#/$defs/id"}},
-          "core": {"const": true}
+          "core": {"const": true},
+          "passing": {"const": true}
         }
       }
     },

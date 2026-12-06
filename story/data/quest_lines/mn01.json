@@ -529,6 +529,13 @@
      "fact.mn01.moss",
      "fact.mn01.gear",
      "fact.mn01.hist"
+    ],
+    "replies": [
+     "topic.mn01-pick-warhammer",
+     "topic.mn01-pick-sword",
+     "topic.mn01-pick-bow",
+     "topic.mn01-pick-tome",
+     "topic.mn01-pick-none"
     ]
    }
   ]

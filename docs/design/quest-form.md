@@ -29,10 +29,13 @@ throughout). Ids, form keys, editor ids and positions are plain strings and numb
 
 A **speaks-first** line is the one package a quest has: the person stands where `at` says, a few steps from where the player appears, and says it; he does not walk.
 The line is the person's own opening: he knows the player and says what he came to say, and the player's choices
-that follow answer it. With `answers`, the opening moves no stage: each answer sets the stage that closes the window,
-so a player who walks away mid-exchange meets the same opening again; without answers, the opening may move the stage
-itself and the topics that stage opens follow it. It is never copied as a topic the player starts or as a greeting
-(`speaks-first-leads` refuses both a copy and an opening with answers that moves the stage).
+that follow answer it: its `answers`, which its response links to, are what keeps the dialogue open after it (a
+force-greet whose response links nowhere is said in passing and the menu never opens). An opening that moves no
+stage leaves its answers to set the stage that closes the window, so a player who walks away meets it again; one
+that moves the stage links to answers open at the stage it moves to (Dralin's: his five gear picks at stage 50). A
+line with nothing to follow (a threat before a fight) carries `passing: true` and links nowhere. It is never copied as
+a topic the player starts or as a greeting. `speaks-first-leads` refuses a copy, an unmarked opening with no answers,
+and an opening that moves the stage to where its answers are shut.
 
 **Core exchange first.** A line may carry `core: true`: it belongs to its speaker's core exchange (a first meeting the
 quest stages, the naming, the offer, the choice, the report back: what the player must finish for the quest to make

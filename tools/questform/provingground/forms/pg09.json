@@ -224,7 +224,8 @@
    ],
    "first_stage": 20,
    "last_stage": 20,
-   "answers": []
+   "answers": [],
+   "passing": true
   }
  ],
  "triggers": [
