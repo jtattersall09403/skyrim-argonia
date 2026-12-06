@@ -297,3 +297,12 @@ def test_a_worker_in_someone_elses_private_room_is_named():
     rooms = doors.kinds(people, {"h.a": {"home_space": "HouseA"}, "h.w": {"home_space": "HouseW"}},
                         {"p.a": {"household_id": "h.a"}, "p.w": {"household_id": "h.w"}})
     assert doors.strangers(people, rooms) == [("W", "HouseA")]
+
+
+def test_every_hand_of_a_shop_holds_its_key_not_its_trader_alone():
+    """Helstrom's Hide House: the leather trader works it with three tanners; a shop's key is with every person who
+    works it, so its hands are on its lock list and never trespass in their own workplace."""
+    people = PEOPLE + [{"id": "p.h", "role": "resident", "home": "HouseA", "work": {"space": "Store"}}]
+    rooms = doors.kinds(people, HOUSEHOLDS, PERSONS)
+    assert rooms["Store"]["holders"] == ["p.c", "p.h"]
+    assert doors.strangers(people, rooms) == []

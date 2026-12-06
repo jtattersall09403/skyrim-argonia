@@ -51,6 +51,10 @@ def kinds(people: list[dict], households: dict[str, dict], persons: dict[str, di
             if room["kind"] == "shop" and r["id"] not in room["holders"]:
                 room["holders"] = sorted(room["holders"] + [r["id"]])
             room.setdefault("trader", r["id"])
+    for r in people:   # a shop's key is with every person who works it (Skyrim's), its trader's hands as well as its own
+        room = out.get((r.get("work") or {}).get("space") or "")
+        if room and room["kind"] == "shop" and r.get("role") != "guard" and r["id"] not in room["holders"]:
+            room["holders"] = sorted(room["holders"] + [r["id"]])
     return out
 
 
