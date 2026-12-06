@@ -599,3 +599,7 @@
 {"t": "phase", "at": 1796523797.09, "name": "F016: research", "note": "", "pass": "p1796523796"}
 {"t": "phase", "at": 1796524185.43, "name": "F015: ruling", "note": "", "pass": "p1796523796"}
 {"t": "phase", "at": 1796524190.72, "name": "F016: builder cure, pg-test", "note": "", "pass": "p1796523796"}
+{"t": "phase", "at": 1796524711.62, "name": "MN01-MN05 proof table", "note": "", "pass": "p1796523796"}
+{"t": "phase", "at": 1796524790.74, "name": "land", "note": "", "pass": "p1796523796"}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796524852.9, "end": 1796524863.37, "secs": 10.5, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796523796", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796524974.92, "end": 1796524976.19, "secs": 1.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796523796", "args": "check proving-ground --no-build", "counts": {}}
