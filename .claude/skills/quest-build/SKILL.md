@@ -96,7 +96,7 @@ code and property values. A changed script drops out of the proven set the shape
 attach it, and a builder change those whose built records it changed; `plugin.sh pg-test` rekeys the stations on the
 new game files, and the stations it lists are walked again (below). A new operation gets its station in
 `tools/questform/provingground/stations.py` (`stations write`, `stations check`, `plugin.sh pg-test`), and no quest
-uses it before the owner has walked that station. Never compile or deploy while the owner streams.
+uses it before the owner has walked that station.
 
 ### Proving a block
 

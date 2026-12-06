@@ -98,7 +98,7 @@ the document's own extrapolation, derived from cited lore and never from nothing
   what the player has) and what the next step is in that state. The thing the line needs next can be got in
   every state.
 - *Everyone stands somewhere for a reason.* Enemies do not stand among the people they wrong. Say where each
-  person is, and why there. The journal and the marker point to an area or a room to search, never the exact spot.
+  person is, and why there. The journal and the marker point to an area or a room to search.
 - *The player gets there.* The line says how they reach each far place (boat, rootworm or a short walk) and pays
   fixed gold early, enough for the fares.
 - *Each quest is a different kind of job* (a locked box under a household's eyes, an errand into a swamp of

@@ -205,8 +205,8 @@ general.md's table of dramatic jobs, not scripted.
       would fight it before the player comes. A person the player fights among friendly people starts unhostile and
       turns on the player by his own line (`speaker_hostile`).
     - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
-      named cage door with the cage's own frame, so the player sees an Open prompt; the cage stands with every leg on the ground and its door hangs in its own doorway at the cage's origin and turn; a door base with no name shows
-      none. A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
+      named cage door with the cage's own frame (so the Open prompt shows), set on the ground with its door in its own
+      doorway at the cage's origin and turn. A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
       to `to`, a marker past the place's edge, and the ending switches her off.
 12. **True of the built world.** Every place, person and thing the record or a line mentions is a placement or stands
     there in the census; a place is called what its building reads as; a person's work is work they are seen doing.
@@ -241,8 +241,7 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    2. Write the entry to [dialogue-write](../dialogue-write/SKILL.md) section 5 step 3 (B24, B25); it applies to
       `claim` and plot prose too.
    3. End with the call to action of rule 10; "I'm to" at most once a record (lint B19).
-   4. The objective (the toast and the quest list) is an imperative that uses the place or person as the game shows
-      them.
+   4. The objective (the toast and the quest list) follows rule 10.
 3. **Plan when each fact lands.** A fact comes at the step that needs it, told once in the world; the journal
    records it there once. A reminder of a central fact is an optional topic the player can ask whenever they
    like. Where the plot leaves a question open on purpose (a mystery), the plan says the player knows the question,
@@ -340,7 +339,7 @@ The sections are those of [quest-record.md](quest-record.md) §2.
       per answer);
     - every person the quest places answers "Who are you?" in each window the player can reach them, true of where
       they stand then; everyone an ending leaves standing has a greeting for that ending;
-    - within one place and stage window a fact has one speaker; warm and cool wordings only after a regard change.
+    - one teller per fact per window (dialogue-write section 1); warm and cool wordings only after a regard change.
 
 ## 5. Check it against the lore and the vibe
 

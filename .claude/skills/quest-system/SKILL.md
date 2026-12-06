@@ -30,9 +30,9 @@ It is a closed list, and the form has no field for anything outside it:
 | Who leads, and core exchange first | whoever the player expects to take the initiative opens the exchange, and a person's core exchange (`core: true`) comes before their general talk (quest-write rules 8 and 8a) |
 | The world per quest | people placed standing where they are needed, at fixed levels; things on a measured surface or in a container (with a lock, a key and an owner where the play needs them); doors locked or unlocked |
 
-In a quest's record a line only moves a stage, and the stage it moves to does everything else
+In a quest's record a line moves a stage, and its `grants` and the stage it moves to do everything else
 ([buildable.md](../story-line/buildable.md) §2). Nothing else exists: no stage moved by walking into an area other than an arrival zone, the clock, waiting or being seen; no scene; nobody who
-walks, follows, leads or follows a timetable for a quest; nothing appearing, vanishing or moving where the player can
+walks, follows, leads or works to a timetable for a quest; nothing appearing, vanishing or moving where the player can
 see it; no music or weather; nothing built or moved in the world; no script of a quest's own. A step that seems to
 need one is rewritten: [principles/general.md](../quest-write/principles/general.md) "What a quest may use" gives
 the way each such dramatic job is done inside the ceiling.
@@ -94,8 +94,8 @@ onto one. Each step takes its facts from what exists at that step and passes on 
 - *Dialogue* is written from the speaker's surroundings sheet (dialogue-write section 1).
 - *The truth reader* (text-review) and the paper player's `look` are the last check, not the method.
 
-So a story may be written before its places are built; a quest's record and its words may not. Journal entries say
-only what the player has just done; nothing is said that the game's systems do not do.
+So a story may be written before its places are built; a quest's record and its words may not. Journal entries follow
+quest-write rule 10.
 
 Read `docs/design/consistency.md` before any work: one world, told the same everywhere, and which side changes when two disagree.
 
@@ -166,13 +166,11 @@ information plan, answers every miss, and plays it again with a fresh player unt
 ## How the skills learn
 
 A finding from a paper player, a reader, a walk or the owner changes the work at once, and changes a skill once a fix
-has cleared it: for a walk's fault, its cure seen in the game. Then the class of the fault is written into the step
-where it could first have been prevented (a principle file for a design fault, quest-write for the record,
-quest-review for what a reader must ask, dialogue-write for a wording fault, place-story for a spot, quest-build for a
-build fault), by rewriting the section it belongs in so the skill still reads as one recipe, with a check that
-catches it before the game or a block proven at its station where one can exist. A walk's fault is closed only then,
-recorded by `python3 -m tools.ingame.faults teach` (quest-build, "The agent's walk"); `faults untaught` lists the
-rest. Every skill stays a clean recipe: the rule is stated once, in the skill that owns the step, as a plain recipe.
+has cleared it. Then the class of the fault is written into the step where it could first have been prevented (a
+principle file for a design fault, quest-write for the record, quest-review for what a reader must ask,
+dialogue-write for a wording fault, place-story for a spot, quest-build for a build fault), by rewriting the section
+it belongs in, so each rule is stated once, in the skill that owns the step, as plain recipe. A walk's fault closes
+as quest-build "The agent's walk" says.
 
 ## Working as lanes
 
