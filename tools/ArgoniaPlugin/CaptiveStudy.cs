@@ -18,6 +18,31 @@ static class CaptiveStudy
                 Console.WriteLine($"{r.FormKey} base {r.Base.FormKey} at {r.Placement?.Position} rot {r.Placement?.Rotation}");
             return 0;
         }
+        // captivestudy cage <base> <plugin>...: every placed ref of a base (a cage door, a cage) with the three nearest placed
+        // refs in its cell: door against cage, scale, flags, lock, owner, enable parent, linked refs (Skyrim's against ours)
+        if (a[0] == "cage")
+        {
+            var door = FormKey.Factory(a[1]);
+            foreach (var path in a[2..])
+            {
+                using var m = SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE, Survey.NoStrings);
+                using var sk = SkyrimMod.CreateFromBinaryOverlay(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(a[2]))!, "Skyrim.esm"), SkyrimRelease.SkyrimSE, Survey.NoStrings);
+                var names = sk.EnumerateMajorRecords<Mutagen.Bethesda.Plugins.Records.IMajorRecordGetter>().Where(x => x is IDoorGetter || x is IStaticGetter || x is IActivatorGetter || x is IContainerGetter || x is IMoveableStaticGetter).ToDictionary(x => x.FormKey, x => $"{x.GetType().Name.Replace("BinaryOverlay", "")}:{x.EditorID}");
+                var all = new List<(string cell, IPlacedObjectGetter r)>();
+                foreach (var cg in m.EnumerateMajorRecords<ICellGetter>())
+                    foreach (var r in cg.Temporary.Concat(cg.Persistent).OfType<IPlacedObjectGetter>()) all.Add((cg.FormKey.ToString(), r));
+                foreach (var (cell, d) in all.Where(x => x.r.Base.FormKey == door))
+                {
+                    var p = d.Placement!;
+                    var near = all.Where(x => x.cell == cell && x.r.FormKey != d.FormKey && x.r.Placement != null)
+                        .Select(x => (x.r, dist: (x.r.Placement!.Position - p.Position).Magnitude)).OrderBy(x => x.dist).Take(3).ToList();
+                    Console.WriteLine($"{Path.GetFileName(path)} {(names.TryGetValue(door, out var dn) ? dn : "")} ref {d.FormKey} cell {cell} at {p.Position} rot {p.Rotation} scale {d.Scale} flags {d.MajorRecordFlagsRaw:X} lock lvl={d.Lock?.Level} key={d.Lock?.Key.FormKey} lflags={d.Lock?.Flags} owner={d.Owner.FormKey} enpar={d.EnableParent?.Reference.FormKey} linked={d.LinkedReferences.Count}");
+                    foreach (var (r, dist) in near)
+                        Console.WriteLine($"   near {r.FormKey} base {r.Base.FormKey} {(names.TryGetValue(r.Base.FormKey, out var nm) ? nm : "")} d={dist:F0} rel={r.Placement!.Position - p.Position} rot {r.Placement.Rotation} scale {r.Scale} flags {r.MajorRecordFlagsRaw:X}");
+                }
+            }
+            return 0;
+        }
         var mod = SkyrimMod.CreateFromBinaryOverlay(a[0], SkyrimRelease.SkyrimSE, Survey.NoStrings);
         var facs = mod.Factions.Where(f => (f.EditorID ?? "").Contains("Captive") || f.EditorID == "dunPrisonerFaction").ToDictionary(f => f.FormKey, f => f.EditorID);
         var packs = mod.Packages.ToDictionary(p => p.FormKey);

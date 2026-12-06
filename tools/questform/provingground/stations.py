@@ -1537,7 +1537,7 @@ def _pg36(st):
     return [f]
 
 CAGE = "0AA041:Skyrim.esm"                     # MetalCage01: Skyrim's long metal cage (bars), as Karsh-Naal Camp's
-CAGE_DOOR = "10AA96:Skyrim.esm"                # MetalCageDoor01, hung at the cage's own origin and turn as Bethesda pairs them
+CAGE_DOOR = "0AA043:Skyrim.esm"                # MetalCageDoor01 (named, so it shows "Open"; 10AA96 is the unnamed ruin prop MetalCageDoor01NoName), hung at the cage's own origin and turn as Bethesda pairs them
 
 
 def _pg37(st):
