@@ -830,6 +830,25 @@ scenes:
     - Then they will go on shouting at each other, Elder.
   - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
     - Let them shout, as long as the pilgrims keep coming. Send them both to me when the sitting is over.
+- id: hearing-balm
+  kind: hearing
+  space: HelstromXanmeer
+  near: ref:helstrom.XANSPEAKERSPOT
+  at: 13
+  cites: place_note:helstrom/present
+  lines:
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - You sell your balm to the raft crews at half the price of my salve. They think they have found a bargain.
+  - - helstrom.P47W625FPEBNNT468NCZNW8Q41
+    - They have found a bargain. A raft crew cannot pay what you ask for sap.
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - I pay dearly for every jar of sap I buy. My salve costs what the sap costs me.
+  - - helstrom.P47W625FPEBNNT468NCZNW8Q41
+    - Then keep your price, and the crews will keep coming to the Balm House.
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - They will come back to me when your balm fails them.
+  - - helstrom.P47W625FPEBNNT468NCZNW8Q41
+    - My balm will not fail them. They will still pay half your price.
 - id: hearing-afternoon
   kind: hearing
   space: HelstromXanmeer
