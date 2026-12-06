@@ -147,7 +147,7 @@ general.md's table of dramatic jobs, never scripted.
    place's own person (`<place>:<formids key>`) greets from where his routine has him, across his space; a held
    person (a captive in a cage) speaks first where she stands, on the player coming near, since the cage's bars block
    her sight of him. The speaks-first topic is their opening line alone, never copied as a topic, and it always leads
-   into what follows: its `replies` are the exchange's next topics (the choice it puts), which keep the conversation
+   into what follows: its `replies` are the exchange's next topics (the choice it puts), so the conversation stays
    open; they move the stage, never the opening. Only a threat before a fight, with nothing to follow, is marked
    `passing: true`. Anyone else who leads does it by a greeting gated to that stage, which their first topic answers.
 8a. **Core exchange first.** Mark `core: true` on each of a person's topics that make up an exchange the player must
@@ -161,7 +161,7 @@ general.md's table of dramatic jobs, never scripted.
    A step the player may be unable to say (the jar, when he has no jar) is gated on what it needs; the build then
    offers the steps after it once it is said or when its gate fails, so neither the optional step nor the step after
    it is ever offered alone or out of turn. Write nothing to silence the rest of the person's talk: while a core
-   exchange is open the build holds, for the person and the rest of the quest's cast, their place talk (Directions,
+   exchange is open the build silences, for the person and the rest of the quest's cast, their place talk (Directions,
    This place, rumours), the game's services and training, place greetings and other quests' topics. A person with no
    open core exchange is unaffected.
 9. **Every check is its own line with its fallback**: the line that passes, then the line said when the check fails,
@@ -176,7 +176,7 @@ general.md's table of dramatic jobs, never scripted.
 11. **Placements are measured from the world.** Every person, thing, door and marker the quest names is a
     `placements` row: an existing reference by its form key from the census, or a new one with its base and its
     anchor. A new one at a place of the new world is anchored `{place, rule, need, room?}`: `need` says in words
-    where it stands and what it stands by, and the record holds no position; the owner sets the exact spot in the
+    where it stands and what it stands by, and the record gives no position; the owner sets the exact spot in the
     place studio's Quests layer, kept in the place's `quests.jsonl` (quests-on-a-world §4, "Where a quest's thing
     stands"). Write `need` as a spot the place shows (a named room, a piece, a door, a person, "the far end"): the
     place's `draft quests <place_id>` stage drafts the first spot from those words, and is run after a placement at a
@@ -237,7 +237,7 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    An optional topic is never the only channel for something the next step needs.
 3. **Plan when each fact lands.** A fact comes at the step that needs it, told once in the world; the journal
    records it there and never repeats it later. A reminder of a central fact is an optional topic the player can
-   ask whenever they like, never a forced line or a later entry. Where the plot keeps a question open on purpose (a mystery), the plan says the
+   ask whenever they like, never a forced line or a later entry. Where the plot leaves a question open on purpose (a mystery), the plan says the
    player knows the question, and the journal writes it down.
 4. **Name the thing, the place and the obstacle; let the world show the ways.** A journal entry says what must be
    got or done, where, and what stands in the way (guarded, locked, watched, deep water), never a menu of ways
@@ -256,13 +256,14 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
 5. **Give every new term a gloss and a topic.** Each Jel word, name, faction, rank or piece of lore met here is a
    `terms` row: told plainly on the path at first use (a few words beside it), and a topic the player can pick to
    hear more: what the Jel word means, the faction's history and name, the person's backstory. Those topics stay
-   open to the end of the line wherever their speaker stands.
+   open to the end of the line wherever their speaker stands, except while that speaker's core exchange is open
+   (rule 8a).
 6. **Hand over between quests.** The last stage says where the next quest starts and why, with a marker on the
    person or place; a report back is written out as the lines that say what the handler makes of the find and where
    the player goes next. An ending also says what it has closed (a trader who will no longer deal, a door shut).
-7. **Keep the line's centre in reach.** The line's aim and central things (in the main quest the Eye of Argonia
+7. **Bring the line's centre within reach.** The line's aim and central things (in the main quest the Eye of Argonia
    and the Root) are told once where they matter; a topic with the line's handler restates the whole aim and stays
-   open to the end, for the player who forgets. A late quest that turns on something told long before (a twist on
+   open to the end (outside a core exchange, rule 8a), for the player who forgets. A late quest that turns on something told long before (a twist on
    the rulers' history) glosses it again where it is used.
 8. **Make every step reachable from what the player does there.**
    - A stage moves on any line the player could pick to do the step (every way to talk a guard round), and a report
@@ -279,7 +280,7 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
      costs.
 9. **Out of sequence and too soon.** The opening sends the player to one place at a time, never two destinations at
    once. For every person the player can reach early and every step that can be done out of order, the record says
-   which holds: allowed to skip ahead (the quest jumps forward cleanly, the journal coherent) or refused in the world
+   which applies: allowed to skip ahead (the quest jumps forward cleanly, the journal coherent) or refused in the world
    (the person says why and sends the player to the right step).
 
 ## 4. Write the record in order
@@ -403,4 +404,4 @@ Run until all pass, before anyone else reads the quest:
 
 ## Finishing a change
 
-A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh`, run in your own worktree, shows every row ok: each quest read back and matching its design, and every check of the set green. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.
+As [quest-build](../quest-build/SKILL.md), "Finishing a change".

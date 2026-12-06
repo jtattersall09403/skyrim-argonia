@@ -100,7 +100,7 @@ rule allows; the person shows in their greeting, their own topics and their atti
 **Length by kind.** A reply's length follows its kind (`voices.md`, "Length by kind"), never a race average and
 never squashed: a greeting is a short hello coloured by the person's situation and attitude, and their name and trade wait for `self`; a topic answer commonly 20 to 70 words; directions and rumours longer still.
 A line says one thing clearly in full, readable sentences, with no two facts packed into one clause and no clipped
-fragments. A long reply is several clear sentences, each under 150 characters (B30). A term an outsider would not know ("the Owing", "root-herald",
+fragments. A long reply is several clear sentences (their lengths: the next paragraph). A term an outsider would not know ("the Owing", "root-herald",
 "the city's runners") is explained in a clause the first time a speaker tells it to the player. Say a thing once; no tag by negation after it ("and no other way", B29).
 
 **An answer is shown a response at a time.** The lengths above are an answer's total. The game shows it as
@@ -109,7 +109,7 @@ player-chosen topic's 19; a greeting's 11) and rarely over 50 (docs/research/sky
 builder makes the responses: it packs whole sentences into a response while it stays within 120 characters, never
 cuts a sentence, and lets one sentence stand alone up to 150. So a quest line is written as plain sentences, never
 broken by hand; a place's talk row (`<topic>\t<text>`, rows of one topic in order) is a response of its own, which
-the builder cuts further at sentence ends and never joins to the next row. A Morrowind-size answer comes out as two
+the builder cuts further at sentence ends and never joins to the next row (B30 fails a sentence over 150). A Morrowind-size answer comes out as two
 to four responses.
 
 **A quest greeting that leads.** Where a quest's person takes the initiative, their greeting at that stage is
@@ -118,9 +118,8 @@ the record) answers them; it never introduces what that answer will say.
 
 **Greetings.** Each person has two or three greetings for each standing, each its own row of `talk.greet-stranger`
 or `talk.greet-friend`; the game picks one of a person's greetings at random each time, as Skyrim's are. A greeting
-carries the person's situation, attitude or a tie, never their name and trade. The builder makes the rows of one topic one INFO with a response per row, and cuts a row
-further at sentence ends to at most 150 characters (`QuestForm.Pieces`); a single sentence longer than that cannot
-be cut, and `personality lengths` fails it.
+carries the person's situation, attitude or a tie, never their name and trade. The builder makes the rows of one topic one INFO with a response per row, cut as above
+(`QuestForm.Pieces`); `personality lengths` fails a sentence too long to stand alone.
 
 Checks: `python3 -m tools.argonia_world.personality lengths --place P` flags a kind whose answers sit wholly under
 Morrowind's and fails a sentence too long for one response; `python3 -m tools.argonia_world.personality gimmicks --place P` fails a two-word opening or closing in

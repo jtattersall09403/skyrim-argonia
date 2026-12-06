@@ -19,7 +19,7 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
    named and not written), then
    `python3 -m tools.questform check --set out/<lane>/questform`: each quest's own rules and the set's (each quest
    started one way, every stage another form names exists).
-2. `python3 -m tools.questform.scenes check`: every place's scenes keep their rules, and each one's two speakers
+2. `python3 -m tools.questform.scenes check`: every place's scenes obey their rules, and each one's two speakers
    share an hour outdoors and awake (a scene that never could is named and left out of the game files; its cure is in
    place-routines).
 3. `python3 -m tools.questform.directions check`: every sending stage has its `sends`, journal entry and written
@@ -145,7 +145,7 @@ lists those places (`walk_queue.py add ... --places`), as agent-walks "A quest's
 A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.ingame.faults add <place> ... --quest
 <code>`. It is closed only when both are true:
 
-1. its cure is seen in the game, from a still of a build that holds the cure (`faults state ... seen`);
+1. its cure is seen in the game, from a still of a build that contains the cure (`faults state ... seen`);
 2. its class can no longer reach the next quest: the skill that owns the step where it could first have been
    prevented states the right way, and a check catches it before the game (a `check_my_quests.sh` row, a form rule)
    or the block is proven at its proving-ground station. Record both with `python3 -m tools.ingame.faults teach
@@ -182,4 +182,4 @@ To update the play machine with newer work, run new game files check first.
 ## Finishing a change
 
 A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh`, run in your own worktree, shows every row ok: each quest read back and matching its design, and every check of the set green. The run gives any new form ids in `newworld/story/quests/formids.json`:
-commit them with the change, since main's test never gives ids. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.
+commit them with the change; main's test gives none. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.

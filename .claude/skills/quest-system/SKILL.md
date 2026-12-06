@@ -32,7 +32,7 @@ It is a closed list, and the form has no field for anything outside it:
 
 In a quest's record a line only moves a stage, and the stage it moves to does everything else
 ([buildable.md](../story-line/buildable.md) §2). Nothing else exists: no stage moved by walking into an area, the clock, waiting or being seen; no scene; nobody who
-walks, follows, leads or keeps a timetable for a quest; nothing appearing, vanishing or moving where the player can
+walks, follows, leads or follows a timetable for a quest; nothing appearing, vanishing or moving where the player can
 see it; no music or weather; nothing built or moved in the world; no script of a quest's own. A step that seems to
 need one is rewritten: [principles/general.md](../quest-write/principles/general.md) "What a quest may use" gives
 the way each such dramatic job is done inside the ceiling.
@@ -77,10 +77,10 @@ are given as well, never instead, and are enough alone: every stage that sends t
 world's data by the reviewer (quest-review).
 
 **Everything said is true of the built world, by how it is made.** A quest never describes a world; it is written
-onto one. Each step takes its facts from what exists at that step and passes on only what the next can keep:
+onto one. Each step takes its facts from what exists at that step and passes on only what the next can use:
 
 - *A story* names places by what the world's data says they are. Anything physical it needs that the data does not
-  hold (a locked house, a shrine, a wreck, a pen of beasts) is not written into the story as fact: it is listed as a
+  list (a locked house, a shrine, a wreck, a pen of beasts) is not written into the story as fact: it is listed as a
   **need of that place**, in words a place can be built to (story-line, "What each quest needs of its places").
 - *A place's record* takes those needs as promises, and the place is built to them; the build checks each promise
   is there and reads as what it is called (`place-story`). A need the place cannot meet goes back to the story,
@@ -90,11 +90,11 @@ onto one. Each step takes its facts from what exists at that step and passes on 
   them. Deciding in a record that a house is the hatching shed tells the player nothing. So every promised place
   and thing carries how the player will know it, and it is tested by sight: a fresh reader given only what the
   player would see and be told there (the surroundings sheet and the game's labels, never our own names for
-  things) is asked what the place is; if they do not say it, the promise is not kept.
+  things) is asked what the place is; if they do not say it, the promise is not met.
 - *A quest record* is written only for places that are built, with every person and thing placed at a spot measured
   from the built place.
 - *Dialogue* is written from the surroundings sheet of each speaker (what stands around them in the built place,
-  each fact fixed or moving): lines describe only what the sheet holds and place things by what does not move.
+  each fact fixed or moving): lines describe only what the sheet lists and place things by what does not move.
 - *The truth reader* (text-review) and the paper player's `look` are the last check, not the method.
 
 So a story may be written before its places are built; a quest's record and its words may not. Journal entries say
