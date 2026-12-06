@@ -717,3 +717,8 @@
 {"t": "phase", "at": 1796581500.72, "name": "build the next stations plugin", "note": "", "pass": "p1796573059"}
 {"t": "phase", "at": 1796582519.47, "name": "waiting on lead", "note": "", "pass": "p1796573059"}
 {"t": "phase", "at": 1796582559.98, "name": "build 5f66 + stage + walk", "note": "", "pass": "p1796573059"}
+{"t": "cmd", "place": "proving-ground", "verb": "promises", "sub": "", "kind": "checking", "start": 1796583521.44, "end": 1796583521.68, "secs": 0.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796573059", "args": "--gather --new --json proving-ground", "counts": {}}
+{"t": "cmd", "place": "proving-ground", "verb": "promises", "sub": "", "kind": "checking", "start": 1796583523.88, "end": 1796583524.02, "secs": 0.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796573059", "args": "--gather --new --json proving-ground", "counts": {}}
+{"t": "cmd", "place": "proving-ground", "verb": "promises", "sub": "", "kind": "checking", "start": 1796583524.08, "end": 1796583524.27, "secs": 0.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796573059", "args": "--gather --json proving-ground", "counts": {}}
+{"t": "cmd", "place": "proving-ground", "verb": "promises", "sub": "", "kind": "checking", "start": 1796583528.07, "end": 1796583529.48, "secs": 1.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796573059", "args": "--check proving-ground", "counts": {}}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796583554.42, "end": 1796583556.38, "secs": 2.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796573059", "args": "check proving-ground --no-build", "counts": {}}
