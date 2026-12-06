@@ -65,6 +65,7 @@ static class QuestForm
     public const int MaxRows = 128;
     public const int DoorStand = 150;    // a person placed by a load door stands within this many units of where the player comes out
     public const int GreetFar = 2000;   // the farthest a speaks-first person leaves his post to greet
+    public const int HeldReach = 260;    // a held person speaks first to a player this near: a long cage's half-diagonal and a step
     public const int GreetReach = 500;   // a speaks-first person greets a player within this many units   // a Papyrus array made by `new` holds 128; no vanilla property array exceeds 35
 
     public static readonly FormKey XMarker = FormKey.Factory("00003B:Skyrim.esm"), MapMarker = FormKey.Factory("000010:Skyrim.esm"), Player = FormKey.Factory("000014:Skyrim.esm"),
@@ -1959,7 +1960,10 @@ static class QuestForm
         // he walks up to the player: he stands on navmesh, and by a load door within the greeting's reach of where the player
         // comes out of it, with a walk over navmesh between
         // one standing where there is no navmesh greets only from a step from where the player comes out of a load door
-        if (r.Standing && r.Door == null) throw c.No("speaks-first", $"{r.Id} stands where there is no navmesh, so cannot walk up to the player");
+        // a held person (a captive in a cage) speaks first where she stands, without walking: the player need not aim at her
+        // through the cage's collision, which takes the talk key's aim (MetalCage01's walls are solid planes)
+        var held = r.Json.TryGetProperty("held", out var hj) && hj.ValueKind == System.Text.Json.JsonValueKind.True;
+        if (r.Standing && r.Door == null && !held) throw c.No("speaks-first", $"{r.Id} stands where there is no navmesh, so cannot walk up to the player");
         if (r.Fresh && r.Door is { } dr && c.Wheres.TryGetValue(r.Placed, out var wh))
         {
             var dist = MathF.Sqrt((wh.Pos.X - dr.arrival.X) * (wh.Pos.X - dr.arrival.X) + (wh.Pos.Y - dr.arrival.Y) * (wh.Pos.Y - dr.arrival.Y));
@@ -1986,7 +1990,7 @@ static class QuestForm
             doorFar = MathF.Sqrt((w2.Pos.X - d2.arrival.X) * (w2.Pos.X - d2.arrival.X) + (w2.Pos.Y - d2.arrival.Y) * (w2.Pos.Y - d2.arrival.Y));
             Console.WriteLine($"questform {c.Q}: {r.Id} greets a player within {GreetRadius(r.Existing, doorFar):F0} of his post ({doorFar:F0} from where the player comes out of {d2.door})");
         }
-        var reach = GreetRadius(r.Existing, doorFar);
+        var reach = held ? HeldReach : GreetRadius(r.Existing, doorFar);
         var src = c.Mods[0].Packages.FirstOrDefault(p => p.FormKey == ForceGreetCopy) ?? throw c.No("speaks-first", "vanilla MS05InductionForcegreet is not in the load order");
         var p = src.Duplicate(c.Key($"pack:{b.Qid}:{S(l, "id")}"));
         p.EditorID = $"{b.Edid}_ForceGreet";
@@ -2003,7 +2007,7 @@ static class QuestForm
         var wait = new LocationTarget(); wait.Link.SetTo(r.Placed);
         ((PackageDataLocation)p.Data[8]).Location = new LocationTargetRadius { Target = wait, Radius = 150 };
         ((PackageDataLocation)p.Data[62]).Location.Radius = (uint)reach;   // the player within reach of the package start greets
-        ((PackageDataLocation)p.Data[75]).Location.Radius = 300;   // he walks up to 300 from the player
+        ((PackageDataLocation)p.Data[75]).Location.Radius = held ? 0u : 300;   // he walks up to 300 from the player; a held person stays put
         c.Mod.Packages.Add(p);
         r.A.PackageData.Add(p.ToLink());
         // the opening holds while the force-greet is his current package (Bethesda's GetIsCurrentPackage on 0DD039, 0996DB)

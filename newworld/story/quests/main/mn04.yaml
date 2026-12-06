@@ -983,14 +983,18 @@ topics:
       - {by: foot, way: marsh, heading: east, distance: a good walk}
   new: true
 - id: topic.mn04-sesk-opens
-  label: (greeting)
+  label: (speaks first) Keep your voice low.
   person: npc.mn.sesk
-  kind: greeting
+  core: true
+  kind: speaks-first
   stages: [15]
+  replies:
+  - topic.mn04-sesk-call
   essential: false
-  intent: 'Sesk, caged, when the player speaks to her at the cage. She leads, low, so the guards at the fire do not
-    hear: she tells the stranger to keep their voice down and come closer to the bars, and asks nothing, so the
-    player''s "Who''s in the cage?" follows on (its answer is topic.mn04-sesk-call). Never called out across the camp. Checks: nothing. Does: nothing.'
+  intent: 'Sesk, caged, as the player comes up to the cage: she speaks first, where she stands, so the player never has
+    to aim at her through the bars. She leads, low, so the guards at the fire do not hear: she tells the stranger to keep
+    their voice down and come closer to the bars, and asks nothing, so the player''s "Who''s in the cage?" follows on
+    (its answer is topic.mn04-sesk-call). Never called out across the camp. Checks: nothing. Does: nothing.'
   uses: []
   new: true
 - id: topic.mn04-sesk-free-opens

@@ -190,6 +190,8 @@ case "${1:-}" in
     ok=0
     tool questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)" || ok=1
     tool placecheck out/ArgoniaQuests.esp "${lo[@]}" | grep -E "^ *(FAIL|placecheck)" || ok=1
+    # will each quest start: every alias that is not Optional fills from what the plugin loads with (QuestStarts.cs)
+    tool queststarts out/ArgoniaQuests.esp "${lo[@]}" || ok=1
     "$py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)"
     tool coreholds --check out/ArgoniaQuests.esp "${lo[-3]}" out/questform-nw "$scenes" out/ArgoniaQuests.esp | grep -E "^core holds check"
     [ "${PIPESTATUS[0]}" = 0 ] || ok=1

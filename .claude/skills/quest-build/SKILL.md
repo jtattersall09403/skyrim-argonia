@@ -81,7 +81,8 @@ a shape no walk has proven is named with the station to walk, and once the prove
    form from the plugin alone.
 3. `python3 -m tools.questform diff out/<lane>/questform/<quest>.json out/<lane>/built/<quest>.json` for each quest,
    to zero differences. A difference means the game files or the design is wrong: fix the one that is, never both.
-4. `bash tools/ArgoniaPlugin/plugin.sh questcheck` and `bash tools/ArgoniaPlugin/plugin.sh placecheck`: 0 failures
+4. `bash tools/ArgoniaPlugin/plugin.sh questcheck` and `bash tools/ArgoniaPlugin/plugin.sh placecheck`, and `plugin.sh quests`' start check (`queststarts`: every alias that is not
+   Optional fills from the plugins the quest loads with, so the game can start the quest): 0 failures
    (every quest's stages, starts, endings, offers and doors; every person's alias filling alive or dead; every spell
    a quest teaches free of conditions tied to its own quest; every person on navmesh and not inside a static, every
    thing resting on its surface).

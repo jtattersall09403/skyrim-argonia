@@ -283,9 +283,25 @@
    "answers": []
   },
   {
+   "id": "pg37.first",
+   "speaker": "person.pg37.captive",
+   "kind": "speaks_first",
+   "prompt": null,
+   "text": "Quietly. I am still here. Station 40: the captive speaks first.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": [
+    "pg37.bars"
+   ],
+   "core": true
+  },
+  {
    "id": "pg37.bars",
    "speaker": "person.pg37.captive",
-   "kind": "topic",
+   "kind": "answer",
    "prompt": "Are you hurt?",
    "text": "No. I stayed where I stood. Station 40: the captive held her spot.",
    "written": true,
