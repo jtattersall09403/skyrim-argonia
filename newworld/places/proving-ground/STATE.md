@@ -24,7 +24,6 @@ Checks (last, after the second row): draft check fast phase PASS; build; check 1
 promises PASS (46); probe --mesh: row 2, trigger and brawl ground on the main mesh.
 Looked: from the arrival and the second walk's west end (two rows of one ground), from above (canopy cut).
 
-Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's (LOOK045PLACE), not this place.
 
 ## Walk 1 and benches (2026-12-04): every row seen or not-a-fault on plugin b244b10f; doors named; wildlife 3/3.
 
@@ -44,5 +43,8 @@ Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's
 - Re-walked on a2e420200cfd (film pg-rewalk-a2e4, stills 3262-3609): pg08 pg13 pg15 pg16 pg20 pg35 pg36 proven
   (118). F010-F013 seen cured; F014 not a fault (the walker's D key after the lock closed). Recorder cures: done read
   by the game's GetStageDone (pg13 90, pg15 20, pg33 20, pg34 20 read not done before), play clock still under menus.
-- Open: F015 post 38's mat and chest in waist-high cattails (clear the world's plants there); F016 killing Keeper 10
-  charged a bounty to Eastmarch (find the crime faction: template or location).
+- F015 not a fault (ruling S: the proving ground's looks are not fixed; its prompts worked). F016 cured in the builder:
+  a new person writes its template's factions less any foreign crime faction (Neetrenaza's CrimeFactionEastmarch) and
+  keeps the place's crime_faction or none; questcheck law check. Green plugin 3d4e0aae0a27: every station's records
+  changed, so all 118 proofs are to re-walk; next slot MN02 (pg01 03 05 11 13), MN03 (pg15), MN04 (pg06 20 36),
+  MN05 (pg04 35), MN01 (pg02 08 18); F016 re-walk rides pg13 (kill the keeper, no bounty).
