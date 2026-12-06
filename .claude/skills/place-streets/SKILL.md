@@ -92,11 +92,15 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    at least every 30 m, its first services' signs facing it. A second street is narrower and lighter (192, `style`
    path). Lanes are 192, painted as paths, each serving several houses; a door's or an outlier's own walk is 128,
    painted as a path. Every street, lane and walk on the ground, every door's step and its yard, is grassless ground:
-   the game grows grass and reeds from the ground's own texture, so the cure is the paint under the street, to 2.6 m
-   beyond its edge, never a cleared plant. What stands low on the ground (a deck, a stair, a fire, a bedroll, a sap
+   the game grows grass and reeds from the ground's own texture and a blade leans out from where it grows, so the
+   cure is the paint under the street: the build paints each walk wholly its own across its walked corridor (its
+   half width plus a grass blade's reach, `roadpatch.GRASS_REACH_M`, 1.06 m), whatever lies or is brushed under it,
+   then hands over to the ground; never a cleared plant. What stands low on the ground (a deck, a stair, a fire, a bedroll, a sap
    pool) gets the same paint under it from the `bare` stage (`place-dressing`, Bare ground). A road's way in
    (`approaches.json`, kind road) is kept clear of the world's plants by the `clearance` stage like a street, from its
-   route through its threshold to the nearest street. Judge it in a look with grass drawn as the game draws it (`strip`,
+   route through its threshold to the nearest street. The draft check's build check reads every walk's and every
+   way's corridor on the land the build writes, the world file's paint where the place writes none
+   (`tools/places/draft/walkclear.py`), and names each walk that grows grass with the texture that grows it. Judge it in a look with grass drawn as the game draws it (`strip`,
    which draws the grass the land grows) and on the walk (`place-walk`); a walk that runs out of texture slots beside a square takes the square's own
    texture (its `style` the land texture's key). Where two streets meet, make the
    junction deliberate (a widening, a lamp post, a sign). Lay a street a stretch at a time on the plan, then
@@ -157,7 +161,7 @@ A street, lane or path is dressed along its edges as Skyrim's village and town s
 
 | | Skyrim's measure | what to lay by hand |
 |---|---|---|
-| the paint's edge | trodden 0.97 on the street, 0.04 to 0.13 one vertex (1.8 m) out | the path's own paint (a street, lane or path hands over within 2.6 m by itself); no wider grassless skirt |
+| the paint's edge | trodden 0.97 on the street, 0.04 to 0.13 one vertex (1.8 m) out | the path's own paint: wholly the path across its walked corridor (half width plus 1.06 m), then its own hand-over; no wider grassless skirt |
 | plants at the edge | shrubs and ferns densest 0 to 2 m out (1.6 to 1.9 per 100 m²); trees from 0.5 m in a village | keep the world's plants beside the street; clear only what stands on it or across its walking width |
 | pieces within 4 m, per 100 m of each side | boulders 2.5 to 8, rock piles 1 to 4, wood piles 0.5 to 4, barrels and sacks 1 to 2.4, benches 0.6 to 1.5, lamps 0.4 to 2.2, fences 9 to 15 only by fields | the place's own held pieces of these sorts, in twos and threes, never in a row at even spacing |
 | a door's apron | the door 0.4 to 3 m from its street, on trodden ground; within 6 m 1 to 2 small clutter, a barrel or two, a wood pile, a bench or a lamp | paint to the step; two or more pieces against the wall either side of the door, clear of the door's swing and its walk |
@@ -221,8 +225,9 @@ What a hand must keep true for it:
   door's landing along the mesh's own portals, and key the row's `from` as the check keys the door (its `src`, else
   its id). A walk is painted onto the ground by its style. The build keeps grass off it by the world's own rule: a
   quadrant a walk reaches stands on a grassless base (the engine grows a base texture's grass over its whole
-  quadrant), the grassy ground kept as a layer of its own weight, so grass stands up to the verge
-  (`tools/newworld/world/groundtex.py`). `trodden` paints nothing and is for a walk on a deck or a floor only.
+  quadrant), the grassy ground kept as a layer of its own weight, and every vertex of the walk's corridor is the
+  walk's own, so grass stands beyond the verge and none leans over the walk (`tools/newworld/world/groundtex.py`,
+  `build.plan_paths`; the studio paints the same, `path_paint.js`). `trodden` paints nothing and is for a walk on a deck or a floor only.
 - Patrols are the source's own marker chains, kept where they still run on our place; a chain across water or a
   pruned part is redrawn by hand along the walks (`people.jsonl` `patrol`, at least two points).
 - People's ways between their stops follow the walks: the paths and walks are preferred-path triangles on the built

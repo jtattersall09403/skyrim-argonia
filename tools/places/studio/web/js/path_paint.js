@@ -2,13 +2,15 @@
 // (tools/newworld/world/roadpaint.py; tools/places/build.py plan_paths): from the path's edge (its half width) the road
 // holds its straight ramp (PULL_E/PULL_W: full on the path, 0 by 8.55 m out for a road, 0.3 as long for a street,
 // a lane, a path, a dirt track or a boardwalk ashore, as Skyrim's village streets hand over); its track core (two track materials of the ground's road set, shared by
-// the along-road noise roadMix) falls away over 6.5 m and the verge holds the rest. Drawn as three alpha layers over
+// the along-road noise roadMix) falls away over 6.5 m and the verge holds the rest; the path holds the whole of every
+// point of its walked corridor (its half width plus GRASS_REACH_M, a grass blade's reach), so no grass stands over it. Drawn as three alpha layers over
 // the world's ground, bottom first (verge, track B, track A), whose composite is the build's weights. Pure, and node
 // tests it against numbers the Python rule wrote (test/road_rule.json).
 export const M_PER_UNIT = 1 / 70;
 export const PULL_E = [-0.45, 8.55];
 export const PULL_W = [0.97, 0.0];
 export const CORE_IN = -3.45, CORE_OUT = 3.05, TRACK_MIN = 0.15;
+export const GRASS_REACH_M = 1.06;   // tools/newworld/world/roadpatch.py GRASS_REACH_M
 export const SCALE = { major: 1.0, minor: 0.8, lane: 0.3 };
 export const STYLE_CLASS = { road: 'major', street: 'lane', path: 'lane', dirt: 'lane', track: 'lane', boardwalk: 'lane' };
 // a style of one land texture (the world material's id, the end of its editor id); every other style takes the road set
@@ -124,6 +126,8 @@ export function cellLayers(p, cell, t) {
     // a boardwalk's line is walked on its decks: only where it comes ashore is it a path on the ground
     if (water != null && t.h(cell, r, col) < water - 8) continue;
     const o = layerOpacities(e, scale, roadMix(x, y));
+    const sum = o[0] + o[1] + o[2];
+    if (e <= GRASS_REACH_M && sum > 1e-3 && sum < 1) { o[0] += 1 - sum; }   // the corridor: the path's whole, the rest to its verge
     if (o[0] + o[1] + o[2] > 1e-3) { out[0][r * g + col] = o[0]; out[1][r * g + col] = o[1]; out[2][r * g + col] = o[2]; any = true; }
   }
   return any ? out : null;

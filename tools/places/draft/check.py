@@ -727,7 +727,10 @@ def build_check(place_id: str, places: Path = io.PLACES) -> list[str]:
     full.mkdir(parents=True, exist_ok=True)
     for k, v in res.items():
         (full / f"{k}.txt").write_text("".join(f"{f}\n" for f in v))
-    return bad + [f"check {k}: {f}" for k, v in res.items() for f in v] + unsettled(ctx, places / place_id)
+    # every walk's corridor grows no grass on the land this build writes (tools/places/draft/walkclear.py)
+    from tools.places.draft import walkclear
+    grass = walkclear.place_faults(place_id, places, out=walk.check_out(place_id))
+    return bad + [f"check {k}: {f}" for k, v in res.items() for f in v] + grass + unsettled(ctx, places / place_id)
 
 
 def unsettled(ctx: dict, pdir: Path) -> list[str]:

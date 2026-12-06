@@ -11,15 +11,16 @@ less the ramp's inset PULL_E[0]), on
 land (shore distance 0 or more) and inside the base's fade (shore under ROAD_WATER[1]) is painted wholly with the
 quadrant's road materials, in the shares the base gives them there (the nearest such vertex's shares, or the road
 set's common track, when the base gives the road nothing there); every other layer's opacity at that vertex is 0.
-Any other road-surface vertex whose grassy materials pass GRASS_MAX (where two road sets or a road and a junction's
-flare meet) is repainted the same way, so the whole surface reads grassless.
+Any other vertex of the walked corridor (roadpatch.corridor: the half width plus a grass blade's reach,
+GRASS_REACH_M) whose grassy materials pass GRASS_MAX is repainted the same way, so no grass grows on the
+road or close enough beside it to lean over it.
 
 The base (`<plugin>/tex/`) is pinned and never rewritten. Out: `<plugin>/patch/tex/<shard>` for each row of cells the
 rule changes (the base's row, byte for byte, with the changed quadrants rewritten) and `<plugin>/patch/tex/manifest.json`
 (the base's key, the quadrants changed, the rows written). The world file's writer reads a patched row in place of the
 base's (tools/ArgoniaPlugin/NewWorld.cs TexRow). `check` proves every written row is the base's outside the patched
 quadrants, that applying the rule again writes the same bytes, and that no road-surface vertex on land the rule reaches
-keeps a grassy material's opacity (roadclear.paint_faults, over the patched rows).
+keeps a grassy material's opacity, nor any vertex of the walked corridor (roadclear.paint_faults, over the patched rows).
 """
 from __future__ import annotations
 
@@ -37,6 +38,12 @@ from tools.newworld.world import texture as tx
 
 Q = tx.Q
 GRASS_MAX = 0.05  # the grassy materials' opacity a road-surface vertex may keep
+# How far a grass blade reaches sideways from the point it grows on: the widest land grass the ground grows, its OBND
+# half extent x (1 + its height range), measured by tools/newworld/world/grasscheck.py (the widest are TundraGrass01
+# and FrozenMarshGrass01, 57 x 1.30 = 74 units). A road or a walk is grassless to its half width plus this (its walked
+# corridor), so no blade grown beside it stands over it: the world's roads here, a place's paths in the places build
+# (tools/places/build.py plan_paths) and the studio (path_paint.js GRASS_REACH_M).
+GRASS_REACH_M = 1.06
 
 
 def _atomic(p: Path, data: bytes) -> None:
@@ -79,6 +86,13 @@ def surface(rd, rc, sh, land) -> np.ndarray:
     """Road-surface vertices on land: where the base paints the whole road (within the class's half width less the
     ramp's inset, roadpaint.PULL_E[0], as texcheck reads the surface), shore distance 0 or more."""
     half = np.where(rc == 1, rp.HALF_M["major"], rp.HALF_M["minor"]) + rp.PULL_E[0]
+    return (rc > 0) & (rd < half) & land & (sh >= 0)
+
+
+def corridor(rd, rc, sh, land) -> np.ndarray:
+    """The walked corridor on land: the class's half width plus the reach of a grass blade (GRASS_REACH_M),
+    shore distance 0 or more. No grass may grow here: a blade rooted at its edge leans no further than the surface."""
+    half = np.where(rc == 1, rp.HALF_M["major"], rp.HALF_M["minor"]) + GRASS_REACH_M
     return (rc > 0) & (rd < half) & land & (sh >= 0)
 
 
@@ -153,7 +167,7 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list]:
     for name in man["shards"]:
         cy = int(name[2:-4])
         fields = F.row(cy)
-        T, Sf = targets(*fields), surface(*fields)
+        T, Sf = targets(*fields), corridor(*fields)
         if not Sf.any():
             continue
         base = (plugin / "tex" / name).read_bytes()

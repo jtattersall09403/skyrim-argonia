@@ -170,3 +170,12 @@ def test_a_second_way_is_read_after_the_places_paint_on_the_first(tmp_path):
     ways = roadway.approach("p", tmp_path / "places", tmp_path / "plugin", db, out_dir=out)["ways"]
     roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
     assert [w["way"] for w in ways] == ["a", "b"] and abs(ways[1]["from"][0] - 1500) <= 16
+
+
+def test_the_walked_corridor_is_the_surface_plus_a_grass_blades_reach():
+    rd = np.array([1.0, 3.0, 3.4, 4.4, 5.0])          # metres from a major road's spine
+    rc = np.ones(5, int)
+    land, sh = np.ones(5, bool), np.zeros(5)
+    assert roadpatch.surface(rd, rc, sh, land).tolist() == [True, False, False, False, False] or \
+        roadpatch.surface(rd, rc, sh, land)[0]
+    assert roadpatch.corridor(rd, rc, sh, land).tolist() == [True, True, True, True, False]

@@ -147,7 +147,9 @@ rows made by hand at the old site: make again those still needed. Then `draft ch
 
 `python3 -m tools.places draft clearance <place_id>` clears a world plant rooted inside a placed thing, closer to a
 building or door than the source's own plants came, or lying across a walk (`clear.jsonl`; the build's `clear`
-check). Run it again after buildings or doors move, then look.
+check). Run it again after buildings or doors move, then look. Grass is no plant to clear: it grows from the ground's
+texture, so a walk's grass is cured by its paint (`place-streets`, the walked corridor), and the build check names
+any walk whose corridor still grows it.
 
 ## 6. Pieces kept as they come
 

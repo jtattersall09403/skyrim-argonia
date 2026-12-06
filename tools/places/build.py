@@ -669,7 +669,8 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
     """Paths -> the land textures of every quadrant they reach, painted by the world's road rule
     (tools/newworld/world/roadpaint.py, which the studio's path_paint.js follows): from the path's edge (its half width)
     its straight ramp (full on the path, 0 by 8.55 m out for a road or a street, 6.8 m for a path, a dirt track or a
-    boardwalk ashore); the track core (the two track materials of the ground province's road set, varying along it as
+    boardwalk ashore), the path holding the whole of every vertex of its walked corridor (its half width plus a grass
+    blade's reach, roadpatch.GRASS_REACH_M), so no grass grows close enough to stand over it; the track core (the two track materials of the ground province's road set, varying along it as
     the world's roads do) falls away over 6.5 m and the verge holds the rest. A style naming one land texture (`mud`, `sand`, `stone`,
     `skirt`) or a land texture key the owner picked paints that texture alone, on the same ramp; `trodden` paints
     nothing (a walk over ground that already reads as walked: the world's own ground is not repainted to tidy it). Each reached quadrant
@@ -685,6 +686,7 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
     are kept like a path's, and a painted texture a quadrant still cannot keep is a problem."""
     from tools.newworld.world import roadpaint as rp, texture as tx
     from tools.newworld.world import groundtex as gtx
+    from tools.newworld.world.roadpatch import GRASS_REACH_M
     ltex = {t["edid"]: t["fk"] for t in facts["ltex"]}
     edid_of = {t["fk"]: t["edid"] for t in facts["ltex"] if t.get("edid")}
     world_keys = set(ltex.values())
@@ -752,6 +754,12 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
                 e = (d - half) * rp.M_PER_UNIT
                 mix = tx.road_mix(np.floor(-Y / QUAD + 0.5).astype(np.int64), np.floor(X / QUAD + 0.5).astype(np.int64))
                 pull, wa, wb, wv = rp.road_weights(e, scale, mix)
+                # the walked corridor (the half width plus a grass blade's reach) is the path's whole: the ground under
+                # it grows no grass to stand over the path (the studio's path_paint.js does the same)
+                whole = (e <= GRASS_REACH_M) & (pull > 1e-3)
+                if whole.any():   # the rest of the vertex to the path's verge
+                    wv = np.where(whole, wv + (1.0 - pull), wv)
+                    pull = np.where(whole, 1.0, pull)
                 on = d - half < PATH_WALK_REACH
                 if style == "boardwalk":
                     # a boardwalk's line is walked on its decks: only where it comes ashore is it a path on the ground
@@ -767,6 +775,7 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
                 if not (pull > 1e-3).any():
                     continue
                 cur = best.setdefault((cx, cy), {"pull": np.zeros((VERTS, VERTS)), "w": {}, "paths": set()})
+                cur["corr"] = cur.get("corr", np.zeros((VERTS, VERTS), bool)) | whole
                 take = pull > cur["pull"]
                 if not take.any():
                     continue
@@ -917,6 +926,29 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
         ns, as_ = near[..., grp].sum(-1, keepdims=True), allow[..., grp].sum(-1, keepdims=True)
         F[..., grp] += need * np.where(ns > 1e-6, near[..., grp] / np.maximum(ns, 1e-9),
                                        np.where(as_ > 1e-6, allow[..., grp] / np.maximum(as_, 1e-9), 0))
+    # a walked corridor grows no grass from the ground round it, whatever was kept or brushed there: the weight of the
+    # grassy textures that are not the paths' own goes to the paths' grassless textures kept there (else any grassless
+    # texture kept there); a path painted with a grassy texture by choice keeps it (the draft check names it)
+    corr = np.zeros(inside.shape, bool)
+    for gq, Q in quads.items():
+        cb = best.get(Q["cell"], {}).get("corr")
+        if cb is not None:
+            y0, x0 = ((0, 0), (0, 16), (16, 0), (16, 16))[Q["quadrant"]]
+            r, c = (gq[1] - gy0) * 16, (gq[0] - gx0) * 16
+            corr[r:r + 17, c:c + 17] |= cb[y0:y0 + 17, x0:x0 + 17]
+    is_grassy = np.array([edid_of.get(k, k) in grassy for k in keys]) & ~is_path
+    if corr.any() and is_grassy.any():
+        moved = F[..., is_grassy].sum(-1) * corr
+        F[..., is_grassy] *= ~corr[..., None]
+        for grp in (is_path & ~is_grassy, ~is_grassy):
+            if not grp.any():
+                continue
+            have = np.where(allow[..., grp] > 0, np.maximum(F[..., grp], 1e-6), 0)
+            hs = have.sum(-1, keepdims=True)
+            F[..., grp] += moved[..., None] * np.where(hs > 0, have / np.maximum(hs, 1e-9), 0)
+            moved = moved * (hs[..., 0] <= 0)
+        if (moved > 1e-3).any():
+            problem(f"path painting: {int((moved > 1e-3).sum())} vertices of a walked corridor keep no grassless texture")
     bare = inside & (F.sum(-1) < 1e-6)
     if bare.any():
         problem(f"path painting: {int(bare.sum())} land vertices are left with no texture their quadrants all keep")

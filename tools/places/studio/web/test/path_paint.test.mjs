@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PULL_E, PULL_W, CORE_IN, CORE_OUT, TRACK_MIN, SCALE, STYLE_CLASS, ROAD_SETS, PATH_STYLE_LTEX, LTEX_PREFIX, pull, layerOpacities,
-  roadWeights, roadMix, pathLtexes, pathLtex, roadSetName, cellLayers } from '../js/path_paint.js';
+  roadWeights, roadMix, pathLtexes, pathLtex, roadSetName, cellLayers, GRASS_REACH_M } from '../js/path_paint.js';
 
 const rule = readFileSync(new URL('../../../../newworld/world/roadpaint.py', import.meta.url), 'utf8');
 const lanes = readFileSync(new URL('../../../lanes.py', import.meta.url), 'utf8');
@@ -63,10 +63,15 @@ test('a cell gets the three layer opacities at its grid points; a boardwalk only
   const ops = cellLayers(p, [0, 0], t);
   const total = (i) => ops[0][i] + ops[1][i] + ops[2][i];  // the engine adds the layers
   assert.ok(total(16 * 33 + 5) > 0.97);       // on the line
-  assert.ok(total(15 * 33 + 5) > 0.5);        // one grid step (128) off: still mostly path
+  assert.ok(Math.abs(total(15 * 33 + 5) - 1) < 1e-6);   // one grid step (128) off: in the walked corridor, wholly path
   assert.equal(total(14 * 33 + 5), 0);        // two steps: the lane has handed over to the ground
   assert.equal(total(10 * 33 + 5), 0);        // far off
   assert.equal(cellLayers(p, [5, 5], t), null);
   const bw = cellLayers({ ...p, style: 'boardwalk' }, [0, 0], t);
   assert.equal(bw[2][15 * 33 + 5], 0); assert.ok(bw[2][16 * 33 + 5] > 0);  // under water: none; ashore: painted
+});
+
+test('the walked corridor is the half width plus the grass reach roadpatch.py measures', () => {
+  const patch = readFileSync(new URL('../../../../newworld/world/roadpatch.py', import.meta.url), 'utf8');
+  assert.equal(GRASS_REACH_M, Number(patch.match(/^GRASS_REACH_M = ([\d.]+)/m)[1]));
 });

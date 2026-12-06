@@ -8,9 +8,10 @@ Two rules, each a fault list:
 - refs: no placed plant (PLANTS: trees, palms, shrubs, herbs, ferns, reeds, mushrooms, water plants) stands within a
   road's half width (roadpaint.HALF_M by class) of a world road's spine (the database's road vertices; a segment both
   of whose ends lie on water is a bridge and left out, as the landcover leaves it out).
-- paint: no road-surface vertex on land (the landcover's road distance within the half width, shore distance 0 or
-  more) keeps a grassy material's opacity over GRASS_MAX, every layer counted, read from the paint the world file
-  writes (a road paint patch's row over the base's: roadpatch.tex_row).
+- paint: no vertex of a road's walked corridor on land (the landcover's road distance within the half width plus a
+  grass blade's reach, roadpatch.GRASS_REACH_M; shore distance 0 or more: roadpatch.corridor) keeps a grassy
+  material's opacity over GRASS_MAX, every layer counted, read from the paint the world file writes (a road paint
+  patch's row over the base's: roadpatch.tex_row).
 """
 from __future__ import annotations
 
@@ -141,8 +142,8 @@ def grassy_at(plugin: Path, xy: np.ndarray) -> np.ndarray:
 
 
 def paint_faults(plugin: Path = PLUGIN, lc: Path = tx.LC, near_water: bool = False) -> list[str]:
-    """Road-surface vertices on land whose grassy opacity passes GRASS_MAX (near_water: only inside the base's fade
-    toward water, the road paint patch's reach)."""
+    """Vertices of a road's walked corridor on land whose grassy opacity passes GRASS_MAX (near_water: only inside the
+    base's fade toward water)."""
     from tools.newworld.world import roadpatch as rpt
     man = json.loads((plugin / "tex/manifest.json").read_text())
     g = json.loads((plugin / "land/manifest.json").read_text())["grid"]
@@ -154,7 +155,7 @@ def paint_faults(plugin: Path = PLUGIN, lc: Path = tx.LC, near_water: bool = Fal
     for name in man["shards"]:
         cy = int(name[2:-4])
         fields = F.row(cy)
-        S = rpt.targets(*fields) if near_water else rpt.surface(*fields)
+        S = rpt.targets(*fields) if near_water else rpt.corridor(*fields)
         if not S.any():
             continue
         a = np.frombuffer(rpt.tex_row(plugin, name), np.uint8).reshape(-1, qb)
@@ -177,10 +178,10 @@ def paint_faults(plugin: Path = PLUGIN, lc: Path = tx.LC, near_water: bool = Fal
                 worst.append((float(gw[over].max()), (g["cx0"] + int(i)) * 4096 + qx * 2048 + int(vx) * 128,
                               cy * 4096 + qy * 2048 + int(vy) * 128))
     worst.sort(reverse=True)
-    print(f"road paint: {n_surf} road-surface vertices on land{' near water' if near_water else ''}, {bad} with grassy "
+    print(f"road paint: {n_surf} road-corridor vertices on land{' near water' if near_water else ''}, {bad} with grassy "
           f"opacity over {GRASS_MAX}" + (f"; worst {worst[0][0]:.2f} at {worst[0][1]},{worst[0][2]}" if worst else ""))
-    return [f"road surface at {x},{y} keeps grassy paint {w:.2f}" for w, x, y in worst[:50]] + (
-        [f"... {bad - 50} more road-surface vertices with grassy paint"] if bad > 50 else [])
+    return [f"road corridor at {x},{y} keeps grassy paint {w:.2f}" for w, x, y in worst[:50]] + (
+        [f"... {bad - 50} more road-corridor vertices with grassy paint"] if bad > 50 else [])
 
 
 def main(argv=None) -> int:
