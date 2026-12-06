@@ -268,6 +268,8 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   at joining and as quest rewards, in fixed sums (OR 2026-11-17, story explorer notes).
 - A player who is inside a place unseen and is then detected is attacked: that state turns hostile (OR 2026-11-17,
   story explorer notes).
+- A hostile camp's guards attack on sight: a sneaking player is unseen until a guard sees them, wherever that is, and
+  then they attack; "caught at the pouch" is only one place of being seen (OR 2026-12-06, of MN04's Karsh-Naal).
 - An optional act (robbing, killing) has a point in play and a cost, or the option is cut: "What would be the
   point of doing either of these?" (OR 2026-11-17, story explorer notes).
 - A vision is a black screen with the scene described in text, and the player then tells it in dialogue: "Visions

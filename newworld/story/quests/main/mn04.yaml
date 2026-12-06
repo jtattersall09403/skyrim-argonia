@@ -433,17 +433,17 @@ stages:
     - skill: Sneak
       use: slip-past
       target: the guards at the fire
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "The guards attack on sight: a sneaking player is unseen until a guard sees them (anywhere in the camp, at the cage or at Jeeta-Sakka's pouch), and then both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
   - id: pickpocket
     actions:
     - skill: Pickpocket
       use: pickpocket
       target: Jeeta-Sakka
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "The guards attack on sight: a sneaking player is unseen until a guard sees them (anywhere in the camp, at the cage or at Jeeta-Sakka's pouch), and then both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
     - skill: Sneak
       use: slip-past
       target: the guards at the fire
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "The guards attack on sight: a sneaking player is unseen until a guard sees them (anywhere in the camp, at the cage or at Jeeta-Sakka's pouch), and then both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
   - id: fight
     actions:
     - skill: One-Handed
@@ -555,17 +555,17 @@ stages:
     - skill: Sneak
       use: slip-past
       target: the guards at the fire
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "The guards attack on sight: a sneaking player is unseen until a guard sees them (anywhere in the camp, at the cage or at Jeeta-Sakka's pouch), and then both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
   - id: pickpocket
     actions:
     - skill: Pickpocket
       use: pickpocket
       target: Jeeta-Sakka
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "The guards attack on sight: a sneaking player is unseen until a guard sees them (anywhere in the camp, at the cage or at Jeeta-Sakka's pouch), and then both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
     - skill: Sneak
       use: slip-past
       target: the guards at the fire
-      note: "If the player is caught (a guard sees them at the cage or feels a hand in Jeeta-Sakka's pouch), both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
+      note: "The guards attack on sight: a sneaking player is unseen until a guard sees them (anywhere in the camp, at the cage or at Jeeta-Sakka's pouch), and then both guards at the fire attack and it becomes a fight; the cage can still be opened with the key from Jeeta-Sakka's body."
   - id: fight
     actions:
     - skill: One-Handed
