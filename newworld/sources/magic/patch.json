@@ -58,6 +58,27 @@
  "tome_template": "Skyrim.esm:#0A26FD",
  "spells": [
   {
+   "edid": "ARG_SpellLesserSwiftSwim",
+   "name": "Lesser Swift Swim",
+   "template": "Magic.esp:aaaSwiftSwimSpell",
+   "cost": 103,
+   "perk": "AlterationNovice00",
+   "effects": [
+    {
+     "mgef": "Magic.esp:aaaSwiftSwimFFSelf",
+     "mag": 0,
+     "dur": 30,
+     "school": "Alteration",
+     "level": 0
+    }
+   ],
+   "tome": {
+    "name": "Spell Tome: Lesser Swift Swim",
+    "value": 44
+   },
+   "school": "Alteration"
+  },
+  {
    "edid": "ARG_SpellSludge",
    "name": "Sludge",
    "template": "Magic.esp:aaaPoisonSpraySpell",

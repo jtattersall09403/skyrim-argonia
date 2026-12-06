@@ -244,6 +244,15 @@
    "who": "Hist-root zealots; the Unbound"
   },
   {
+   "spell": "Lesser Swift Swim",
+   "school": "Alteration",
+   "tier": "Novice",
+   "cost": "103",
+   "effect": "Magic Expanded's Swift Swim (half again as fast in the water) for 30 seconds",
+   "delivery": "self, fire and forget",
+   "who": "every child of the rivers; the opening's Alteration spell (MN01); sold by each seller of Alteration"
+  },
+  {
    "spell": "Conjure Mudcrab",
    "school": "Conjuration",
    "tier": "Novice",

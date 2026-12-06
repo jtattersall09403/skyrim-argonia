@@ -3,7 +3,7 @@
  "names": {
   "02B96B:Skyrim.esm": "Proving Frost",
   "900000:Argonia.esp": "Sludge",
-  "05AD5C:Skyrim.esm": "Oakflesh",
+  "900060:Argonia.esp": "Lesser Swift Swim",
   "900028:Argonia.esp": "Conjure Mudcrab",
   "00000A:Skyrim.esm": "Lockpick"
  },
@@ -50,7 +50,7 @@
     },
     {
      "do": "teach_spell",
-     "spell": "05AD5C:Skyrim.esm"
+     "spell": "900060:Argonia.esp"
     },
     {
      "do": "raise_skill",

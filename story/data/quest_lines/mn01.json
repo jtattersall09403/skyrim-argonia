@@ -95,7 +95,7 @@
     "variant": "main",
     "prompt": "I was a battlemage.",
     "lines": [
-     "So you are a mage with a blade, and now you will be cutting reed. Sludge, Oakflesh and Conjure Mudcrab are yours.",
+     "So you are a mage with a blade, and now you will be cutting reed. Sludge, Lesser Swift Swim and Conjure Mudcrab are yours.",
      "Now the bar is gone from the door. Up on the landing you will find Dralin Uveran, the Dunmer in charge of this gang."
     ],
     "facts": []
@@ -109,7 +109,7 @@
     "variant": "main",
     "prompt": "I was a healer.",
     "lines": [
-     "The gang will want you when the reed cuts their hands. Healing, Clairvoyance and Oakflesh will be yours from today.",
+     "The gang will want you when the reed cuts their hands. Healing, Clairvoyance and Lesser Swift Swim will be yours from today.",
      "That is the bar lifting, so you may go. Dralin Uveran, master of this gang, is on the landing, expecting you."
     ],
     "facts": []
@@ -256,7 +256,7 @@
     "variant": "main",
     "prompt": "Alteration.",
     "lines": [
-     "Alteration, and with it Oakflesh, which you may cast from today."
+     "Alteration. Its first spell is Lesser Swift Swim, and you may cast it from today."
     ],
     "facts": []
    }

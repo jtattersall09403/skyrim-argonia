@@ -15,11 +15,14 @@
     lightning, stays the spell tome Dralin Uveran offers every player among the dead cutters' gear (owner,
     2026-11-22), so a Destruction player who takes it learns a second native spell.
 - school: Alteration
-  spell: 05AD5C:Skyrim.esm
-  name: Oakflesh
+  spell: 900060:Argonia.esp
+  name: Lesser Swift Swim
   reason: >-
-    Skin hardened like bark: the spell of a people whose life is bound to trees, the Hist and its sap
-    (story/lore/topics/hist-and-sap.md). The one novice Alteration spell that keeps a newcomer alive on the road.
+    The Novice step of the plan's native Alteration line, the marsh's water magic (Swift Swim, Apprentice, from Magic
+    Expanded; docs/research/magic/PROPOSAL.md, the native and foreign families): the same effect, half again as fast in
+    the water, for 30 seconds instead of 60, at the cost of Skyrim's Novice self-cast Alteration spell (Oakflesh, 103).
+    "An Argonian swims to work; an outsider drowns or is eaten" (story/lore/topics/ecology-encounters-loot.md); the
+    landing's channels and MN02's crossings are water.
 - school: Conjuration
   spell: 900028:Argonia.esp
   name: Conjure Mudcrab

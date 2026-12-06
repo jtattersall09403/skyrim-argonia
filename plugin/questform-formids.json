@@ -5,6 +5,7 @@
  },
  "ids": {
   "magic": {
+   "effect:ARG_SpellLesserSwiftSwim:0": "0x900061",
    "effect:ARG_SpellMire:0": "0x90005E",
    "effect:ARG_SpellMire:1": "0x90005F",
    "effect:ARG_SpellSludge:0": "0x90005A",
@@ -57,6 +58,7 @@
    "spell:ARG_SpellConjureStormWamasu": "0x900054",
    "spell:ARG_SpellConjureSwampLeech": "0x90002C",
    "spell:ARG_SpellConjureWamasu": "0x900044",
+   "spell:ARG_SpellLesserSwiftSwim": "0x900060",
    "spell:ARG_SpellMire": "0x900004",
    "spell:ARG_SpellSludge": "0x900000",
    "spell:ARG_SpellSludgeBolt": "0x900002",
@@ -98,6 +100,7 @@
    "tome:ARG_SpellConjureStormWamasu": "0x900055",
    "tome:ARG_SpellConjureSwampLeech": "0x90002D",
    "tome:ARG_SpellConjureWamasu": "0x900045",
+   "tome:ARG_SpellLesserSwiftSwim": "0x900062",
    "tome:ARG_SpellMire": "0x900005",
    "tome:ARG_SpellSludge": "0x900001",
    "tome:ARG_SpellSludgeBolt": "0x900003"

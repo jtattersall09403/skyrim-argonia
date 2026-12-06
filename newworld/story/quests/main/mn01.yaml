@@ -664,8 +664,8 @@ stages:
     - Alteration
     - 5
   - grantAbility:
-    - 05AD5C:Skyrim.esm
-    - Oakflesh
+    - 900060:Argonia.esp
+    - Lesser Swift Swim
   - raiseSkill:
     - Conjuration
     - 5
@@ -738,8 +738,8 @@ stages:
     - Alteration
     - 5
   - grantAbility:
-    - 05AD5C:Skyrim.esm
-    - Oakflesh
+    - 900060:Argonia.esp
+    - Lesser Swift Swim
   - raiseSkill:
     - Speechcraft
     - 5
@@ -1305,7 +1305,7 @@ topics:
     Alteration, Conjuration, One-Handed, Heavy Armor), a healer (Restoration, Alchemy, Illusion, Alteration, Speech), a
     nightblade (Illusion, Sneak, One-Handed, Destruction, Light Armor), or "none of those: name me your own five". The five
     skills of the player''s answer come a little easier from today, and each school of magic among them brings its
-    first spell (Sludge, Oakflesh, Conjure Mudcrab, Clairvoyance or Healing, one for each school).
+    first spell (Sludge, Lesser Swift Swim, Conjure Mudcrab, Clairvoyance or Healing, one for each school).
     Checks: nothing. Does: nothing.'
   uses: []
   new: true
@@ -1348,7 +1348,7 @@ topics:
   essential: true
   intent: "Okeeh. Tells: a mage with a blade, and on a reed gang. As she says it, the bar lifts from the hold's door
     outside; she tells the player they can go out onto the landing now: the gang-master is out there and will want to see them. Does: sets stage 34 (Destruction, Alteration, Conjuration, One-Handed and Heavy Armor each raised by
-    five; Sludge, Oakflesh and Conjure Mudcrab taught; the door unbarred). Checks: nothing."
+    five; Sludge, Lesser Swift Swim and Conjure Mudcrab taught; the door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-healer
   label: I was a healer.
@@ -1359,7 +1359,7 @@ topics:
   intent: "Okeeh. Tells: the gang will want the player when the reed cuts their hands. As she says it, the bar lifts
     from the hold's door outside; she tells the player they can go out onto the landing now: the gang-master is out
     there and will want to see them. Does: sets stage 35 (Restoration, Alchemy, Illusion, Alteration and Speech each
-    raised by five; Healing, Clairvoyance and Oakflesh taught; the door unbarred). Checks: nothing."
+    raised by five; Healing, Clairvoyance and Lesser Swift Swim taught; the door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-nightblade
   label: I was a nightblade.
@@ -1574,11 +1574,11 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Alteration back, that its first spell, Oakflesh, is the player's to keep. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Alteration back, that its first spell, Lesser Swift Swim, is the player's to keep. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Alteration, 5]
-  - grantAbility: ['05AD5C:Skyrim.esm', Oakflesh]
+  - grantAbility: ['900060:Argonia.esp', Lesser Swift Swim]
   - setFlag: [flag.mn01.pick-alteration, true]
   - addCounter: [counter.mn01.picked, 1]
   new: true

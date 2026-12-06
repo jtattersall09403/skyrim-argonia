@@ -3,7 +3,7 @@ step 1 ask Hall Keeper 6 in the hall to begin
 when stage ARG_PG_PG08 >= 10
 expect spell 80005F:ArgoniaProvingGround.esp known
 expect spell 900000:Argonia.esp known
-expect spell 800206:ArgoniaProvingGround.esp known
+expect spell 900060:Argonia.esp known
 expect spell 900028:Argonia.esp known
 expect enabled alias:ARG_PG_PG08:person.pg08.bandit yes
 expect objective ARG_PG_PG08 10 shown
