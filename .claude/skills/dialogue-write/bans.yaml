@@ -366,3 +366,38 @@
     - She has worked the same Owing for eleven years.
     - Last month the gang-master marked two bundles short.
   detect: (?i)\b(?:months?|weeks?)\b(?:\s+[\w'-]+){0,3}?\s+(?:owed?|owes|owing|debt)\b|\b(?:owed?|owes|owing|debt|(?<!-)nushmeekos?|assessed)\b(?:\s+(?!ago\b|last\b)[\w'-]+){0,3}?\s+(?:months?|weeks?)\b(?!\s+ago)|\b(?:months?|weeks?|years?)(?:'|\s+of)\s+(?:owed\s+|the\s+)?(?:work|labou?r|owing)\b|\byears?\s+(?:owed|still\s+owe)\b
+- id: B27-names-as-saying
+  rule: >-
+    "Names", "named" and "naming" are not the verb for every kind of telling ("names the fault", "the villain is
+    named", "named in the record"). Say it another way and vary the way: says which, tells you who, points to, lists,
+    shows, gives, calls it, introduces, mentions, identifies. A character having a name is fine; the fault is the
+    verb. A warning, counted.
+  bad:
+    - The note names the fault.
+    - The villain is named in the second scene.
+    - She is naming the antagonist.
+    - The tax is named in the ledger.
+  good:
+    - The note says which part is faulty.
+    - The second scene tells you who the villain is.
+    - Her name is Tsaxi-Rei.
+    - The names the tribes use differ.
+    - A boatman named Aweeta waits there.
+  detect: (?<!\b[Tt]he\s)(?<!\b[Tt]hese\s)(?<!\b[Tt]hose\s)(?<!\b[Tt]heir\s)(?<!\b[Ii]ts\s)(?<!\b[Hh]is\s)(?<!\b[Hh]er\s)(?<!\b[Oo]ur\s)(?<!\b[Mm]y\s)(?<!\b[Yy]our\s)(?<!\b[Rr]eal\s)(?<!\b[Tt]rue\s)(?<!\b[Oo]f\s)(?<!\b[Aa]nd\s)(?<!\b[Ww]ith\s)(?<!\b[Aa]ll\s)(?<!\b[Ww]hose\s)(?<!\b[Tt]wo\s)(?<!\b[Tt]hree\s)(?<!\b[Mm]any\s)\b(?:[Nn]ames|[Nn]aming)\s+(?:the|a|an|which|who|what|where|whether|how|each|every|its|his|her|their|this|that|those|these|all|both|one|no|any)\b|\b(?:is|are|was|were|be|been|being)\s+named\b(?!\s+(?:[A-Z]|after\b|for\b))|\bnamed\s+(?:in|as|at|on)\b
+  severity: warn
+- id: B28-process-words
+  scope: owner-facing
+  rule: >-
+    In anything the owner reads (issue posts, plans, reports), the process words build, land, lay, stage, deploy,
+    seal, gate, lane and preflight are replaced by what happens, in plain words: "put onto the play machine" for
+    deploy, "checked and added to the main copy" for land, "the part of the world that was changed" for lane.
+    Run with --owner-facing; a warning, counted.
+  bad:
+    - The change landed and the deploy is next.
+    - A seal that lays whole.
+    - The lane passed the gate.
+  good:
+    - The change is added to the main copy and the next step is putting it on the play machine.
+    - The check passed.
+  detect: (?i)\b(?:build|builds|built|building|land|lands|landed|landing|lay|lays|laid|laying|stage|stages|staged|deploy\w*|seal|seals|sealed|sealing|gate|gates|gated|lane|lanes|preflight)\b
+  severity: warn

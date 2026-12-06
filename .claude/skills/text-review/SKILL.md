@@ -44,6 +44,7 @@ One review per change set: one `reader` pass, the truth reader for quest and tal
    (note those). Never swap one device for another or reuse one fix across the set.
 4. **Linter.** Dialogue: `python3 .claude/skills/dialogue-write/lint.py LINES.txt --race <race>`. Other prose:
    the same linter with `--race argonian` (race-scoped bans aside, the bans are shared), on each edited file. Fix every hard hit; the linter is the last check, do
-   not re-run the reader after it.
+   not re-run the reader after it. Text the owner reads (plans, reports, issue text) is linted with `--owner-facing`
+   too, which adds the process-word warnings; `owner_inbox.py` runs both warning rules on every post and comment.
 5. **Finish.** Report files read and edited, hard hits before and after, the three worst before/after pairs and
    any doubts about facts. Commit by pathspec.

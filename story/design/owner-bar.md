@@ -411,6 +411,16 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   different, so it could fit a lot more text on screen at once … for ours, you would need to split a big chunk or wall
   of text out … 1 or 2 lines that come up at a time, like how Skyrim does it". An answer is written as Morrowind's
   and built as several responses of one or two subtitle lines each, cut at sentence ends, never one wall of text.
+- **Never "names" as a verb of saying** (owner, chat, 2026-12-06): "ai agents overuse 'names', as in 'names the fault' or 'names the antagonist' or 'the villain is named' or using name in various other ways like this. Should use a variety of different constructions to express these sentiments instead." The tic is the verb, not the noun: a
+  character having a name is fine. Say "the note says which part is faulty", "the second scene tells you who the
+  villain is", "the file points to the record", "the page lists the places", "the plan shows the order", "the
+  report gives the cause", and vary the choice from one sentence to the next (lint B27, a counted warning).
+- **Plain English for everything the owner reads** (owner, chat, 2026-12-06): "I never know what build, land, lay, stage, deploy etc any of that I don't know what it means, use plain English for everything." Earlier the same day: "'A seal
+  that lays whole' sounds like a seal laying an egg! Use plainer English." In anything he reads, the process words
+  build, land, lay, stage, deploy, seal, gate, lane and preflight are replaced by what happens: "put onto the play
+  machine" (not deployed), "checked and added to the main copy" (not landed), "the part of the world that was
+  changed" (not the lane), "the check that runs before a change is added" (not the gate) (lint B28, run with
+  --owner-facing; owner_inbox.py runs it on every post and comment).
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass.

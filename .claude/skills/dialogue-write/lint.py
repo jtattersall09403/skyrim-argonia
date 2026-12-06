@@ -10,6 +10,8 @@ A ban with `detect: butting-nouns` (B25) is found by butting.py: its hard tier f
 A ban with `severity: warn` is printed as a warning and never fails the run. A ban with `max_per_file: N` fails only
 when it hits more than N times in the file (one person's lines: B11's warm address); with `severity: warn` too it
 only warns (B19, "I'm to" in one quest record's journal text).
+A ban with `scope: owner-facing` (B28, process words) applies only with --owner-facing; owner_inbox.py runs the
+linter that way on every issue post and comment body, printing the warnings before it posts.
 Exit code 1 when any other regex ban hits, 0 when none does, 2 on a usage error. The speaker's race is required
 (any case): a missing or misspelt race used to skip the race bans silently and pass a line that breaks them.
 """
@@ -60,11 +62,13 @@ def pattern(ban: dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("lines")
+    ap.add_argument("--owner-facing", action="store_true", help="also apply the bans with scope: owner-facing (B28)")
     ap.add_argument("--race", required=True, type=str.lower, choices=RACES, help="speaker race, for bans with appliesTo")
     args = ap.parse_args()
 
     bans = [b for b in yaml.safe_load(BANS.read_text())
-            if b.get("appliesTo") is None or args.race in [r.lower() for r in b["appliesTo"]]]
+            if (b.get("appliesTo") is None or args.race in [r.lower() for r in b["appliesTo"]])
+            and (b.get("scope") != "owner-facing" or args.owner_facing)]
     rows = pathlib.Path(args.lines).read_text().splitlines()
     hits = warns = 0
     counted: dict[str, list] = {}
@@ -96,6 +100,15 @@ def main() -> int:
     review = [b["id"] for b in bans if b["detect"] == "review" or b.get("severity") == "warn"]
     print(f"{hits} regex hits, {warns} warnings; review by hand: {', '.join(review)}")
     return 1 if hits else 0
+
+
+def owner_text_warnings(text: str) -> list[str]:
+    """Warnings (B27 names-as-saying, B28 process words) for a text the owner will read; never blocks."""
+    out = []
+    for b in yaml.safe_load(BANS.read_text()):
+        if b["id"].startswith(("B27", "B28")):
+            out += [f"warn {b['id']}: {m!r}" for m, _t in matches(b, text.replace("\n", " "))]
+    return out
 
 
 if __name__ == "__main__":

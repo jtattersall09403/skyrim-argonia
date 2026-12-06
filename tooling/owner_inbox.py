@@ -246,7 +246,21 @@ def dispatch(op, find, **inputs):
     raise SystemExit(f"inbox workflow did not post within 135 s (nonce {nonce}); see the inbox workflow runs")
 
 
+def prose_warnings(body):
+    """Print the prose linter's warnings (B27 'names' as a verb of saying, B28 process words) for a text the owner
+    will read; they never block the post."""
+    import importlib.util
+    path = pathlib.Path(__file__).resolve().parents[1] / ".claude/skills/dialogue-write/lint.py"
+    spec = importlib.util.spec_from_file_location("dialogue_lint", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(path.parent))
+    spec.loader.exec_module(mod)
+    for w in mod.owner_text_warnings(body):
+        print(f"prose lint: {w}", file=sys.stderr)
+
+
 def post(kind, title, body, part):
+    prose_warnings(body)
     def find(nonce):
         for i in api(f"repos/{REPO}/issues?state=all&sort=created&direction=desc&per_page=10"):
             if nonce in (i.get("body") or ""):
@@ -257,6 +271,7 @@ def post(kind, title, body, part):
 
 
 def comment(number, body, op="comment"):
+    prose_warnings(body)
     def find(nonce):
         for c in api(f"repos/{REPO}/issues/{number}/comments?per_page=100"):
             if nonce in (c.get("body") or ""):
