@@ -29,7 +29,7 @@
     - The water is free. We make our living from the beds and the rope we sell to travellers.
     - Off the path, you will sink to the knee in mud.
   detect: subject-act
-  subjects: [roll, rolls, ledger, ledgers, book, books, list, tally, hold, barge, ship, ships, boat, boats, town, towns,
+  subjects: [sign, signs, signpost, signposts, arm, banner, street, streets, lane, lanes, walk, walks, track, roll, rolls, ledger, ledgers, book, books, list, tally, hold, barge, ship, ships, boat, boats, town, towns,
     village, villages, city, camp, house, hall, lodge, place, marsh, marshes, swamp, swamps, bog, fen, river, rivers, water,
     waters, mud, sea, shore, road, roads, path, paths, law, laws, debt, debts, Owing, owing, contract, contracts, letter,
     letters, note, coin, coins, money, gold, market, markets, plantation, estate, estates, dock, docks, pier, fire, reeds,
@@ -37,7 +37,8 @@
     flood, storm, dark, night, season, months, beds, rope, spring, tree, trees, rumour, rumours, ink, page, paper, chest,
     cage, chain, chains, fever, coast, island, border, province, crown, treasury, tariff, tax, taxes, toll, tolls, price,
     prices, trade, sword, blade, knife, net, nets, jungle, forest, ground, land, stone, shed, work, salt, rice, Guild, guild]
-  acts: [say says said saying, add adds added adding, hear hears heard hearing, want wants wanted wanting,
+  acts: [show shows showed showing, point points pointed pointing, lead leads led leading, bring brings brought bringing,
+    guide guides guided guiding, say says said saying, add adds added adding, hear hears heard hearing, want wants wanted wanting,
     know knows knew known knowing, remember remembers remembered remembering, forget forgets forgot forgotten forgetting,
     watch watches watched watching, decide decides decided deciding, wait waits waited waiting, talk talks talked talking,
     tell tells told telling, ask asks asked asking, pay pays paid paying, give gives gave given giving,
@@ -403,4 +404,25 @@
     - The check passed.
     - The checked game files are ready.
   detect: (?i)\b(?:build|builds|built|building|land|lands|landed|landing|lay|lays|laid|laying|stage|stages|staged|deploy\w*|seal|seals|sealed|sealing|gate|gates|gated|lane|lanes|preflight)\b
+  severity: warn
+- id: B29-tag-by-negation
+  rule: >-
+    No emphatic tag by negation after a statement. Say the thing once; never add "and no other way", "and nothing
+    else", "and no one else", "and not before" to press it.
+  bad:
+    - You will go by the rootworm and no other way.
+    - Bring me the jar and nothing else.
+  good:
+    - Go by the rootworm. The country between here and Helstrom is too dangerous for you yet.
+    - Bring me the jar.
+  detect: (?i),?\s+and\s+(?:no\s+other|nothing\s+else|no\s+one\s+else|none\s+other|not\s+before|not\s+after|no\s+sooner)\b
+- id: B30-long-sentence
+  rule: >-
+    No sentence over 150 characters. The builder cuts a line into responses only at sentence ends, and a response
+    shows a line or two on screen as Skyrim's do (median 64 characters, nine in ten under 120). Split it.
+  bad:
+    - Take the north road past the first signpost and the old ferry stage and on to the creek lane, where the gang cuts reeds below the crocodiles' bank.
+  good:
+    - Take the north road past the first signpost. Go on past the old ferry stage to the creek lane. The gang cuts reeds there.
+  detect: (?:^|(?<=[.!?]\s))[^.!?]{151,}[.!?]
   severity: warn

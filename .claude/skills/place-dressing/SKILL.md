@@ -185,6 +185,11 @@ trader, smith, inn and healer by a way's street has its trade's sign within 10 m
 (town-approaches.md; the approach check's A6). Decide where, which and how many case by case, from the record, its
 people and its stories.
 
+Street name signs are a choice the design makes from what the place should feel like: an ordered city (Gideon,
+Archon) may name its streets on posts; an organic, mysterious one (Helstrom) has none, and a walker finds his way by
+landmarks, the trades' signs and the local map's door markers, as in Skyrim's cities. No written guide to a place is
+hung or handed out. Junction signposts on the world's roads stand whatever the place.
+
 **Finding them.** `python -m tools.places search palette [--kind K]` lists every piece by kind with what it shows;
 `search query "<plain words>"` finds one ("smith sign", "inn sign", "Dunmer shop banner", "Argonian sign", "woven
 hanging", "faction banner"), and `--kind sign` keeps a query to signs and banners. The palette's records are

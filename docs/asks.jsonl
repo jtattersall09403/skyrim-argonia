@@ -29,3 +29,13 @@
 {"slug": "undrafted-landmarks", "title": "Places not yet built may be named as landmarks, listed for their draft", "steps": ["landed"], "evidence": "owner, chat, 2026-12-06", "at": "2026-12-06T17:11:13Z"}
 {"slug": "places-in-main-quest-order", "title": "The next slice of places drafted in the order the main quest reaches them", "steps": ["landed"], "evidence": "owner, chat, 2026-12-06", "at": "2026-12-06T17:11:13Z"}
 {"slug": "way-out-known", "title": "A road or way out is told so the player can pick it out where he stands: its side, its landmark, its sign", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-06", "at": "2026-12-06T17:32:47Z"}
+{"slug": "one-way-out-per-route", "title": "One way out per route; sweep listed", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:49Z"}
+{"slug": "signs-do-not-act", "title": "Signs and roads do not act", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:49Z"}
+{"slug": "no-tag-by-negation", "title": "No tag by negation", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:50Z"}
+{"slug": "street-pointed-out", "title": "A street is pointed out, not named", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:50Z"}
+{"slug": "keeps-in-find-lines", "title": "Keep capped in find lines", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:50Z"}
+{"slug": "turn-side-uphill", "title": "Left or right when the way climbs", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:50Z"}
+{"slug": "response-length", "title": "Responses a line or two on screen", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:50Z"}
+{"slug": "rootworm-topic-fare", "title": "Vosh-Leera: What is the rootworm? and 25 gold fare", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:50Z"}
+{"slug": "street-signs-case-by-case", "title": "Street name signs case by case", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:50Z"}
+{"slug": "helstrom-local-map", "title": "Helstrom local map door names checked", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:50Z"}

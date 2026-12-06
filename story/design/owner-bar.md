@@ -390,6 +390,24 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   south, west? How will I know which one it is? Is there a sign? Consider this for all such directions." Say the side
   of the place it leaves from or the landmark beside it, and its signpost; inside a place, which side of the square a
   street or building stands and what it stands beside (OR 2026-12-06).
+- One way out per route: on "Leave by the walks off the north road and follow the road south": "That sentence doesn't
+  make sense to me. Do we have others like it too? Need rules about this." A leg is one road, walk or path, from what
+  the player sees to what he reaches; never a second road named by compass as a waypoint (OR 2026-12-06).
+- A street is pointed out, never named as the instruction: "how would the player know which one market street is, or
+  which way is 'up'? Same for 'climb the main street to its very head'." Say what he sees where he stands (what stands
+  at its mouth, whether it climbs, what it runs toward, left or right at the junction he walks through); the name may
+  follow once it is pointed out; up, head or top only where the slope is plain and uphill or downhill is said. Where a
+  line turns him uphill: "wouldn't hurt to say if you're turning right or left to do this" (OR 2026-12-06).
+- Signs and roads do not act: "'the signpost's arm for Teel-Fen Weir shows the way' breaks the personification
+  rule." The player takes the arm marked Teel-Fen Weir; a lane does not bring him anywhere, he walks it (lint B01;
+  OR 2026-12-06).
+- A thing a giver mentions that the player cannot know gets a topic to ask what it is: Vosh-Leera mentions the
+  rootworm, so "she should then have a dialogue topic added for you to ask about what the rootworm is, and she should
+  tell you"; a giver who sends the player by paid travel gives the fare (25 gold for the rootworm) (OR 2026-12-06).
+- Street name signs inside a place are the drafter's call by what the place should feel like: "no to street signs in
+  helstrom … I don't think it fits the vibe of Helstrom, which is more organic and mysterious. We could have them in
+  the more 'organised' cities like Gideon and Archon". The local map's door markers do the work, as in Skyrim's
+  cities; no written guide to a city ("that's corny") (OR 2026-12-06).
 - A speaker never describes their own doings in an accuser's words (a robber does not say "robbery"). No
   closing question that does not follow from the line. The player does not know a speaker's trade until told. No
   two people share a sentence word for word. Talk of trade or of danger is true of what the player will then meet
@@ -439,6 +457,16 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   different, so it could fit a lot more text on screen at once … for ours, you would need to split a big chunk or wall
   of text out … 1 or 2 lines that come up at a time, like how Skyrim does it". An answer is written as Morrowind's
   and built as several responses of one or two subtitle lines each, cut at sentence ends, never one wall of text.
+  Again (owner, chat, 2026-12-06): "they should be split so there's only ever a couple of lines on screen at once,
+  like Skyrim does." Skyrim's responses run a median of 64 characters, nine in ten under 120, none over about 150; no
+  sentence of ours runs over 150, since the builder cuts only at sentence ends (lint B30).
+- **No tag by negation** (owner, chat, 2026-12-06): "'You will go by the rootworm and no other way' - 'and no other
+  way' is sort of annoying here for some reason, and I think I would find that shape of followup annoying everywhere".
+  Never add "and no other way", "and nothing else", "and no one else", "and not before" after a statement: say the
+  thing once (lint B29).
+- **Keep stays capped in directions and find-person lines** (owner, chat, 2026-12-06): "'Nesh-Deeka keeps the city's
+  runners' - breaks the 'overuse of keeps' rule". Say what the person does there (sends the runners, runs the lodge);
+  her title, keeper of the city's runners, is used sparingly.
 - **Never "names" as a verb of saying** (owner, chat, 2026-12-06): "ai agents overuse 'names', as in 'names the fault' or 'names the antagonist' or 'the villain is named' or using name in various other ways like this. Should use a variety of different constructions to express these sentiments instead." The tic is the verb, not the noun: a
   character having a name is fine. Say "the note says which part is faulty", "the second scene tells you who the
   villain is", "the file points to the record", "the page lists the places", "the plan shows the order", "the

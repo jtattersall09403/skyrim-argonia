@@ -100,7 +100,9 @@ rule allows; the person shows in their greeting, their own topics and their atti
 **Length by kind.** A reply's length follows its kind (`voices.md`, "Length by kind"), never a race average and
 never squashed: a greeting is a short hello coloured by the person's situation and attitude, and their name and trade wait for `self`; a topic answer commonly 20 to 70 words; directions and rumours longer still.
 A line says one thing clearly in full, readable sentences, with no two facts packed into one clause and no clipped
-fragments. A long reply is several clear sentences.
+fragments. A long reply is several clear sentences, each under 150 characters (B30): the builder cuts a reply into
+responses only at sentence ends, and each response shows a line or two on screen, as Skyrim's do (median 64
+characters, nine in ten under 120). Say a thing once; no tag by negation after it ("and no other way", B29).
 
 **An answer is shown a response at a time.** The lengths above are an answer's total. The game shows it as
 Skyrim does, one response at a time: write each response as its own row of the lines file (`<topic>\t<text>`,
@@ -189,7 +191,13 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   and ruins in sight and which side of the road or water they stand on, and the landmark that says you are there.
   A road, gate, path or way out is never a name alone: say how the player knows it where he stands, the side of
   the place it leaves from or the landmark beside it, and the signpost that marks it; inside a place, which side of
-  the square a street or building stands and what it stands beside. Never paces, steps or metres (B13). A compass word is a broad brushstroke: the whole of the directions only for
+  the square a street or building stands and what it stands beside. A leg is one way: leave by one way out and follow
+  it to what you reach, never a second road named by its compass point as a waypoint. A street's name is never the
+  instruction: say what the player sees where he stands (what stands at its mouth, whether it climbs, what it runs
+  toward, left or right at the junction he walks through), and give the name after, if at all; "up", "head" or
+  "top" only where the slope is plain and uphill or downhill is said, with the side he turns to. A sign, road or
+  street does nothing: the player takes the arm marked Teel-Fen Weir and walks the lane (B01). A thing the player
+  cannot yet know (the rootworm) is a topic he can ask about, answered by the speaker. Never paces, steps or metres (B13). A compass word is a broad brushstroke: the whole of the directions only for
   something close ("the hide is west of the weir"); for a far place an opening ("it lies far to the north-west of
   here") followed by the proper way. Distance words are rare. A quest giver tells the brief's way leg by leg, and for
   a far place the boat, coach or rootworm and where to take it, beside the way on foot unless the brief gives the

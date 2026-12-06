@@ -33,7 +33,10 @@ person who is also in a quest's cast says nothing in their own talk that the que
    name its door shows, a station by the one who works it ("Okeeh's cooking fire"), a landmark of `approaches.json`
    by its name there. The writer tells each as a person would, in sentences of varied
    shape: a compass word only as a broad opening or for something close, never a sixteenth point, never paces,
-   never "from here" (the speaker moves), never a list of everyone's bearing, and no landmark the brief lacks. A person
+   never "from here" (the speaker moves), never a list of everyone's bearing, and no landmark the brief lacks. Each
+   leg is one way out followed to what it reaches; a street is pointed out by what the player sees where he stands
+   (what stands at its mouth, whether it climbs, left or right at the junction), its name after, if at all; a sign or
+   lane does nothing, the player takes or walks it (dialogue-write, "Directions"). A person
    gives directions only where they know a way of their own (the ferry from the ferryman); the place's shared answer
    gives the rest.
 2. **Address follows standing.** Topic replies are said to a stranger: neutral or cool by temperament. Two

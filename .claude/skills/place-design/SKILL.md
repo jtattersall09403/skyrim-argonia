@@ -76,7 +76,9 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    something to walk to: a lodge's banner, people at a trade, a lamp line leading on. Write it beside the way's
    storyboard (`place-streets`, A town's plan).
 8. **Signs and locks.** Every shop and hall carries its sign and one thing of its trade at its door
-   (`place-dressing`, Banners and signs); every lock follows the household's wealth and the place's temper.
+   (`place-dressing`, Banners and signs); every lock follows the household's wealth and the place's temper. The
+   design says whether the place names its streets on posts, from what it should feel like (an ordered city may; an
+   organic one does not), and checks that every door a player is sent to shows its name on the local map.
 9. **The table.** One row per building, the design's deliverable:
 
    | No. | Name on the door | What it is | Who works it | Open | Openings | What rewards going in |

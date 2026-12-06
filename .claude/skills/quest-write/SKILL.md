@@ -283,7 +283,12 @@ The sections are those of [quest-record.md](quest-record.md) §2.
    forks and their signposts, bridges, streams and which way they run, places in sight and their side of the way, the
    way in and its first sight); open the studio's look view where a leg needs seeing. Every road or way out the way relies on
    is told by the side of the place it leaves from or the landmark beside it and its signpost; a road relied on with
-   no sign at that spot is a signpost owed (a world patch, listed for the world-build lane). Choose the way a sensible
+   no sign at that spot is a signpost owed (a world patch, listed for the world-build lane). Each leg is one way out
+   followed to what it reaches, never a second road named by its compass point; a street inside a place is pointed
+   out by what stands at its mouth, whether it climbs and which side the player turns to, never by its name alone
+   (street name signs stand only where the place's design has them). A thing the giver mentions that the player
+   cannot know (a travel such as the rootworm) gets a topic to ask what it is; a send by paid travel gives the fare
+   as a result of the line. Choose the way a sensible
    traveller would take, write it into `sends.routes` as your notes, and write the journal entry and the giver's
    intent from it: landmarks and legs, a compass word only as a broad opening or for something close, a distance word
    rarely, never paces. A far place gets the network's way and a way on foot; a travel way alone carries `why`, said
