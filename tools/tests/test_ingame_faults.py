@@ -468,3 +468,43 @@ def test_a_still_is_named_by_number_name_or_path(tmp_path):
     (tmp_path / "3329-ck.json").write_text(json.dumps({"state": {}}))
     for n in (3329, "3329-ck", str(tmp_path / "3329-ck.jpg"), "/elsewhere/3329-ck.json"):
         assert F.still(n, tmp_path)[0] == "3329-ck"
+
+
+def test_a_seen_still_counts_when_the_build_it_was_taken_on_holds_the_cure(env, tmp_path, monkeypatch):
+    places, stills = env
+    old = b"a deploy laid after the cure"
+    led = tmp_path / "deploys.jsonl"
+    led.write_text(json.dumps({"places": ["town"], "commit": "deploycommit", "esp_sha256": H(old)}) + "\n")
+    monkeypatch.setattr(F, "DEPLOYS", led)
+    monkeypatch.setattr(F, "stands", lambda c, p, s, repo=None: False)   # the place's files moved since, elsewhere
+    r = F.add("town", 1, "a fault", places=places, stills=stills, **O)
+    F.move("town", r["id"], "cured", "cured it", places=places, stills=stills, cure="curecommit")
+    assert F.read("town", places)[0]["log"][-1]["cure"] == "curecommit"
+    _still(stills, 11, "after", [0.0, 0.0, 10.0], stamp={"plugin": H(old), "world": H(WORLD)})
+    monkeypatch.setattr(F, "holds", lambda commit, cure, repo=None: False)
+    with pytest.raises(SystemExit, match="changed near it since"):
+        F.move("town", r["id"], "seen", n=11, places=places, stills=stills)
+    monkeypatch.setattr(F, "holds", lambda commit, cure, repo=None: (commit, cure) == ("deploycommit", "curecommit"))
+    got = F.move("town", r["id"], "seen", n=11, places=places, stills=stills)
+    assert got["state"] == "seen" and got["log"][-1]["built_from"] == "deploycommit"
+
+
+def test_a_seen_still_counts_by_the_proof_plugin_it_stamps(env, tmp_path, monkeypatch):
+    places, stills = env
+    kept = tmp_path / "proof"
+    kept.mkdir()
+    (kept / "kept.jsonl").write_text(json.dumps({"esp": "p.esp", "sha256": H(b"proof"), "commit": "proofcommit"}) + "\n")
+    monkeypatch.setenv("ARGONIA_PROOF_KEPT", str(kept))
+    monkeypatch.setattr(F, "stands", lambda c, p, s, repo=None: False)
+    r = F.add("town", 1, "a builder fault", places=places, stills=stills, **O)
+    F.move("town", r["id"], "cured", "the builder's cure, commit curecommit", places=places, stills=stills, cure="curecommit")
+    _still(stills, 12, "proof", [0.0, 0.0, 10.0], stamp={"plugin": H(b"another"), "world": H(WORLD), "proof": H(b"proof")})
+    monkeypatch.setattr(F, "holds", lambda commit, cure, repo=None: commit == "proofcommit")
+    assert F.move("town", r["id"], "seen", n=12, places=places, stills=stills)["log"][-1]["built_from"] == "proofcommit"
+
+
+def test_the_cure_is_read_from_a_cured_rows_note_where_it_names_a_commit():
+    import subprocess
+    head = subprocess.run(["git", "rev-parse", "--short=9", "HEAD"], capture_output=True, text=True).stdout.strip()
+    assert F.cure_of({"log": [{"state": "cured", "note": f"landed ({head}); shown"}]}) == head
+    assert F.cure_of({"log": [{"state": "cured", "note": "no commit named"}]}) is None

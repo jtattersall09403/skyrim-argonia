@@ -342,9 +342,51 @@ def stands(commit: str, place: str, spot: dict, repo: Path = REPO) -> bool:
     return True
 
 
+def holds(commit: str, cure: str, repo: Path = REPO) -> bool:
+    """Whether the build of `commit` was made from a tree holding the cure's commit."""
+    if not commit or not cure:
+        return False
+    return subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", cure, commit],
+                          capture_output=True).returncode == 0
+
+
+def cure_of(row: dict, repo: Path = REPO) -> str | None:
+    """The commit a cured row's cure landed in: its cured event's `cure`, else a commit its note names."""
+    for ev in reversed(row.get("log") or []):
+        if ev.get("state") != "cured":
+            continue
+        if ev.get("cure"):
+            return ev["cure"]
+        for m in re.findall(r"\b[0-9a-f]{7,40}\b", ev.get("note") or ""):
+            if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{m}^{{commit}}"],
+                              capture_output=True).returncode == 0:
+                return m
+    return None
+
+
+def proof_of(plugin: str, kept: Path | None = None) -> dict | None:
+    """The kept proof plugin (the stations' plugin) of this sha256: its commit, from the proof ledger."""
+    kept = (Path(os.environ.get("ARGONIA_PROOF_KEPT", Path.home() / ".argonia/state/proof")) if kept is None else kept)
+    try:
+        lines = (kept / "kept.jsonl").read_text().splitlines()
+    except OSError:
+        return None
+    for ln in reversed(lines):
+        try:
+            d = json.loads(ln)
+        except ValueError:
+            continue
+        if d.get("sha256") == plugin and d.get("commit"):
+            return d
+    return None
+
+
 def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STILLS, out: Path | None = None,
-                spot: dict | None = None, seen_on: bool = False) -> dict:
+                spot: dict | None = None, seen_on: bool = False, cure: str | None = None) -> dict:
     """Refuse a still that does not show this tree's own build of the place: its stamped plugin hash must be one of
+    tree_plugins(place), or (`cure`, a `seen` still) the build it was taken on holds the cure's commit: the places
+    build's commit, or the kept proof plugin's (a still stamps the stations' plugin the game holds), whatever else of
+    the place changed since. Otherwise
     tree_plugins(place), and for a still in the world, its stamped world hash the hash of this tree's world file.
     seen_on (a fault's first still): a still of an earlier build of the place is evidence for the build it was walked
     on, even where the place changed near it since; it comes back with `walked_on`, that build's commit, which the row
@@ -353,6 +395,13 @@ def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STIL
     st = stamp_of(name, stills)
     want = tree_plugins(place, out)
     got = (st.get("plugin") or "").lower()
+    if cure:
+        pr = proof_of((st.get("proof") or "").lower())
+        if pr and holds(pr["commit"], cure):
+            return {**st, "built_from": pr["commit"], "holds_cure": cure, "by": "proof plugin"}
+        b0 = (build_of(got, place) or deploy_of(got, place)) if got and got not in want else None
+        if b0 and holds(b0["commit"], cure):
+            return {**st, "built_from": b0["commit"], "holds_cure": cure}
     if not got:
         raise SystemExit(f"faults: still {name} carries no build stamp (hand.sh reads the game's plugin hash at capture): "
                          f"it proves no build; take it again")
@@ -424,7 +473,8 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
 
 
 def move(place: str, fid: str, to: str, note: str | None = None, n: int | None = None, what: str | None = None,
-         places: Path = PLACES, stills: Path = STILLS, out: Path | None = None, also: list | None = None) -> dict:
+         places: Path = PLACES, stills: Path = STILLS, out: Path | None = None, also: list | None = None,
+         cure: str | None = None) -> dict:
     rows = read(place, places)
     row = next((r for r in rows if r["id"] == fid), None)
     if row is None:
@@ -434,11 +484,14 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         if n is None:
             raise SystemExit(f"faults: {to} needs --still")
         name, spot = still(n, stills)
-        st = prove_build(place, name, spot["worldspace"], stills, out, spot)
+        st = prove_build(place, name, spot["worldspace"], stills, out, spot,
+                         cure=cure_of(row) if to == "seen" else None)
         if row.get("walked_on") and (st.get("plugin") or "").lower() == row["walked_on"]["plugin"]:
             raise SystemExit(f"faults: {fid} was seen on the build of {row['walked_on']['commit'][:12]}; still {name} is "
                              f"of that same build: its re-check is a still of a later build")
         ev.update(still=int(name.split("-")[0]), name=name, session=spot["session"])
+        if st.get("holds_cure"):
+            ev["built_from"] = st["built_from"]
         if also:
             ev["also"] = extra_stills(place, also, stills, out)
     if to == "reopen":
@@ -449,6 +502,9 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         if not note:
             raise SystemExit(f"faults: {to} needs {'--note' if to == 'cured' else '--why'}")
         ev["note"] = note
+        if to == "cured":   # the commit the cure landed in: a seen still is of a build holding it
+            ev["cure"] = cure or subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short=12", "HEAD"],
+                                                capture_output=True, text=True).stdout.strip() or None
     if to == "seen" and row["state"] != "cured":
         raise SystemExit(f"faults: {fid} is {row['state']}; only a cured row is seen")
     row["log"].append(ev)
@@ -792,6 +848,7 @@ def main(argv: list[str]) -> int:
     s = sub.add_parser("state")
     s.add_argument("place"); s.add_argument("id"); s.add_argument("to", choices=("cured", "seen", "reopen", "not-a-fault"))
     s.add_argument("--note"); s.add_argument("--why"); s.add_argument("--still"); s.add_argument("--what")
+    s.add_argument("--cure", help="cured: the commit the cure landed in (default: this tree's HEAD)")
     s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
     ro = sub.add_parser("reopen", help="open a row again on a ruling, with no still")
     ro.add_argument("place"); ro.add_argument("id"); ro.add_argument("--ruling", required=True)
@@ -833,7 +890,7 @@ def main(argv: list[str]) -> int:
     elif o.verb == "list":
         print(table([x for x in read(o.place) if not o.state or x["state"] == o.state]))
     elif o.verb == "state":
-        row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also)
+        row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also, cure=o.cure)
         print(f"{row['id']} {row['state']}")
     elif o.verb == "reopen":
         row = reopen_by_ruling(o.place, o.id, o.ruling)

@@ -4,7 +4,7 @@
 #   hand_move.ps1 -A <base64 of hand.ps1's argument string>
 # Out, line by line: HANDMOVE (this script ran), then either STREAMING <clients>, or the job's log lines as LOG <text>,
 # STAMP <file> <sha256>, JSON <base64> and JPG <base64>.
-# The stamp (the places plugin's and the world file's sha256 as the game's Data holds them) is read once per game
+# The stamp (the places plugin's, the world file's and the stations' proof plugin's sha256 as the game's Data holds them) is read once per game
 # session: kept in C:\argonia\state\hand-stamp.json under a key of the game process's start time and each file's size
 # and write time, and read again whenever any of them differ.
 param([string]$A = '', [int]$WaitS = 240)
@@ -28,7 +28,7 @@ for ($i = 0; $i -lt 4 * $WaitS -and -not (Test-Path "$logs\desktop-$j.done"); $i
 foreach ($l in (Get-Content $o -EA SilentlyContinue)) { "LOG $l" }
 # the build the game holds, read once per game session
 $data = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data'
-$files = 'ArgoniaNWPlaces.esp', 'ArgoniaNewWorld.esm'
+$files = 'ArgoniaNWPlaces.esp', 'ArgoniaNewWorld.esm', 'ArgoniaProvingGround.esp'
 $game = Get-Process SkyrimSE -EA SilentlyContinue | Select-Object -First 1
 $key = (@("$($game.StartTime.Ticks)") + ($files | ForEach-Object { $f = Get-Item "$data\$_" -EA SilentlyContinue; "$_ $($f.Length) $($f.LastWriteTimeUtc.Ticks)" })) -join ';'
 $cache = 'C:\argonia\state\hand-stamp.json'

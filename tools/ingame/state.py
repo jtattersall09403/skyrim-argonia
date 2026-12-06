@@ -144,7 +144,8 @@ def burn(still: Path, answer: dict, stamp: dict | None = None) -> Path:
     out.save(still, quality=90)
     side = still.with_suffix(".json")
     side.write_text(json.dumps({**answer, "caption": text, "reads": more, "refused": bad,
-                                  "stamp": {"plugin": (stamp or {}).get("plugin"), "world": (stamp or {}).get("world")}}, indent=1))
+                                  "stamp": {"plugin": (stamp or {}).get("plugin"), "world": (stamp or {}).get("world"),
+                                            "proof": (stamp or {}).get("proof")}}, indent=1))
     return side
 
 
@@ -152,9 +153,10 @@ def main(argv: list[str]) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="tools.ingame.state")
     ap.add_argument("still"); ap.add_argument("answer"); ap.add_argument("--plugin", default=""); ap.add_argument("--world", default="")
+    ap.add_argument("--proof", default="")
     o = ap.parse_args(argv)
     still, ans = Path(o.still), Path(o.answer)
-    stamp = {"plugin": o.plugin.lower() or None, "world": o.world.lower() or None}
+    stamp = {"plugin": o.plugin.lower() or None, "world": o.world.lower() or None, "proof": o.proof.lower() or None}
     answer = json.loads(ans.read_text(encoding="utf-8-sig")) if ans.exists() and ans.stat().st_size else {"state": None}
     burn(still, answer, stamp)
     bad = refusal(answer)

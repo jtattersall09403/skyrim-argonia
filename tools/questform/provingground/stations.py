@@ -1714,6 +1714,14 @@ def keep(esp: Path, forms: Path) -> Path:
     shutil.copyfile(esp, to)
     (KEPT / "latest.json").write_text(json.dumps({"esp": str(to), "forms": [f.stem for f in built],
                                                   "tree": str(tl.REPO)}, indent=1) + "\n")
+    # the proof ledger: each kept plugin's sha256 and the commit its tree stood at, so a still stamped with it proves
+    # which cures it holds (tools/ingame/faults.py proof_of)
+    import datetime
+    import subprocess
+    commit = subprocess.run(["git", "-C", str(tl.REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    with (KEPT / "kept.jsonl").open("a") as f:
+        f.write(json.dumps({"esp": to.name, "sha256": hashlib.sha256(to.read_bytes()).hexdigest(), "commit": commit,
+                            "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}) + "\n")
     return to
 
 

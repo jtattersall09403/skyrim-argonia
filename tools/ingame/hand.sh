@@ -22,7 +22,7 @@ wf=${ARGONIA_STILLS:-$HOME/.argonia/state/ingame-check}/walkfilm
   >> "$wf/$(cat "$wf/current")/log.jsonl" || true
 # One remote call a move (infra/gpu-box/hand_move.ps1): the stream check (a person connected, Sunshine or DCV client,
 # not the traffic test: this tool's own stills trip that), the desktop job running hand.ps1, the still and its side
-# file, and the build the game holds (the places plugin's and the world file's sha256 as the running game's Data has
+# file, and the build the game holds (the places plugin's, the world file's and the proof plugin's sha256 as the running game's Data has
 # them, read once per game session on the machine and written in the sidecar as `stamp`: the only source of a build
 # hash for the fault ledger, tools/ingame/faults.py). A machine without hand_move.ps1 is sent it once.
 [ "${HAND_PUT:-0}" = 1 ] && "$run" put "$here/infra/gpu-box/hand.ps1" "$here/infra/gpu-box/hand_move.ps1" C:/argonia/infra/ >/dev/null
@@ -45,7 +45,8 @@ sed -n 's/^JSON //p' <<<"$out" | base64 -d > "$dir/$n-$label.answer"
 hs=$(sed -n 's/^STAMP //p' <<<"$out" | tr 'A-Z' 'a-z')
 hp=$(printf '%s\n' "$hs" | sed -n 's/^argonianwplaces\.esp \([0-9a-f]\{64\}\)$/\1/p' | tail -1)
 hw=$(printf '%s\n' "$hs" | sed -n 's/^argonianewworld\.esm \([0-9a-f]\{64\}\)$/\1/p' | tail -1)
-(cd "$here" && "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.state "$dir/$n-$label.jpg" "$dir/$n-$label.answer" --plugin "$hp" --world "$hw" >&2)
+hg=$(printf '%s\n' "$hs" | sed -n 's/^argoniaprovingground\.esp \([0-9a-f]\{64\}\)$/\1/p' | tail -1)
+(cd "$here" && "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.state "$dir/$n-$label.jpg" "$dir/$n-$label.answer" --plugin "$hp" --world "$hw" --proof "$hg" >&2)
 rm -f "$dir/$n-$label.answer"
 # a scene still changing after its wait (things fading in, or rain and leaves past the match): the last frame is kept
 # under an -unsettled name, never lost, and said loudly
