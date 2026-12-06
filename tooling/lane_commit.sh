@@ -123,7 +123,12 @@ done
 
 git fetch -q origin
 branch=$(git symbolic-ref -q HEAD || true)
-if [ "$branch" = "refs/heads/main" ] && [ "$(git rev-parse HEAD)" = "$new" ] && git diff --cached --quiet; then
+if [ -f "$hold" ] && kill -0 "$(cut -d' ' -f1 "$hold")" 2>/dev/null && [ -z "${READY_HOLDER:-}" ] \
+   && [ "$(git rev-parse --show-toplevel)" = "${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}" ] && [ "$branch" = "refs/heads/main" ] && [ "$(git rev-parse HEAD)" = "$new" ]; then
+  # a background run holds the main tree: never moved forward under it; its own commit goes, its change is on origin
+  git update-ref refs/heads/main "$new^" "$new" && echo "local main moved back past $new (on origin as $landed); a run holds the tree: levelled when it ends"
+  echo "main on origin is at $landed"; exit 0
+elif [ "$branch" = "refs/heads/main" ] && [ "$(git rev-parse HEAD)" = "$new" ] && git diff --cached --quiet; then
   # two-way merge keeps local edits; it refuses (changing nothing) if one collides with upstream changes
   if git read-tree -m -u "$new" origin/main 2>/dev/null; then
     git update-ref refs/heads/main origin/main "$new" && echo "local main moved to origin/main"

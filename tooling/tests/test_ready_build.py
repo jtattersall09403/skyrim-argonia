@@ -23,6 +23,7 @@ def run(tmp_path, ok, helstrom="green", extra=""):
             if ok else 'echo "FAIL people (2)"; echo "     helstrom.P1 stop off the walking mesh"; '
                        'echo "  helstrom: its checks failed: people (2)" >&2; exit 1')
     (repo / "infra/gpu-box/places_deploy.sh").write_text(extra + fake + "\n")
+    (repo / "infra/gpu-box/deploy_keys.sh").write_text((SH.parents[1] / "infra/gpu-box/deploy_keys.sh").read_text())
     (repo / "out/places/plugin").mkdir(parents=True)
     (repo / "out/places/plugin/build.json").write_text('{"esp_sha256": "e1e1", "all_places": ["helstrom"]}')
     (repo / "out/places/shards/helstrom").mkdir(parents=True)
@@ -186,3 +187,11 @@ def test_a_run_started_from_a_deleted_tree_uses_the_main_tree_s_tools(tmp_path):
                    shell=True, cwd=repo, env=env, check=True)
     r2 = subprocess.run(["bash", str(elsewhere / "ready_build.sh")], cwd=repo, env=env, capture_output=True, text=True)
     assert "is ready" in r2.stdout and (state / "ready.json").exists(), r2.stdout + r2.stderr
+
+
+def test_a_walk_record_under_the_run_does_not_throw_it_away(tmp_path):
+    """The run on 763784da2 was thrown away for tools/questform/provingground/proven.json, a walk's record."""
+    move = ('mkdir -p tools/questform/provingground; echo "{}" > tools/questform/provingground/proven.json; '
+            'git add tools; git -c user.email=a@b -c user.name=a commit -qm "pg42 proven by hand" >/dev/null; ')
+    r, state = run(tmp_path, True, extra=move)
+    assert "moved under the run" not in r.stdout and (state / "ready.json").exists(), r.stdout
