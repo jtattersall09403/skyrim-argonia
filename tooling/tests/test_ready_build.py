@@ -173,3 +173,16 @@ def test_the_leveller_waits_while_a_run_holds_the_main_tree(tmp_path, monkeypatc
 def test_lane_commit_refuses_game_file_inputs_while_a_run_holds_the_tree():
     s = (SH.parent / "lane_commit.sh").read_text()
     assert "ready-build.hold" in s and "refused: the background run is judging the main tree" in s
+
+
+def test_a_run_started_from_a_deleted_tree_uses_the_main_tree_s_tools(tmp_path):
+    """The run on 12ffeeffa was started from a lane's worktree, deleted when it landed: its table read failed."""
+    r, state = run(tmp_path, True)
+    repo = tmp_path / "repo"; env = ENV(tmp_path, state, repo)
+    (state / "ready.json").unlink()
+    elsewhere = tmp_path / "gone"; elsewhere.mkdir()
+    (elsewhere / "ready_build.sh").write_text((repo / "tooling/ready_build.sh").read_text())
+    subprocess.run("git -c user.email=a@b -c user.name=a commit -qm two --allow-empty && git push -q origin main",
+                   shell=True, cwd=repo, env=env, check=True)
+    r2 = subprocess.run(["bash", str(elsewhere / "ready_build.sh")], cwd=repo, env=env, capture_output=True, text=True)
+    assert "is ready" in r2.stdout and (state / "ready.json").exists(), r2.stdout + r2.stderr

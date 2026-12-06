@@ -20,7 +20,8 @@ if [ "${1:-}" = --start ]; then
   if [ -f "$HOME/.argonia/jobs/ready-build.pid" ] && kill -0 "$(cat "$HOME/.argonia/jobs/ready-build.pid")" 2>/dev/null; then
     mkdir -p "$state"; touch "$again"; exit 0
   fi
-  exec "$here/job_guard.sh" run ready-build -- "$here/ready_build.sh"
+  # always the main tree's own copies: a lane's worktree that started it is deleted when it lands
+  exec "$repo/tooling/job_guard.sh" run ready-build -- "$repo/tooling/ready_build.sh"
 fi
 
 note() {   # $1 the cause (the fault lines), $2 the whole message. One notice and one wake per new cause: the same
@@ -62,7 +63,7 @@ while :; do
   git fetch -q origin 2>/dev/null || true
   if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2>/dev/null)" ]; then
     echo "ready-build: the main tree is not level with origin ($(git rev-parse --short HEAD) against $(git rev-parse --short origin/main 2>/dev/null)): levelling it first"
-    READY_HOLD_OK=1 "${READY_LEVEL:-$here/level_main.sh}" >/dev/null 2>&1 || true
+    READY_HOLD_OK=1 "${READY_LEVEL:-$repo/tooling/level_main.sh}" >/dev/null 2>&1 || true
   fi
   if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2>/dev/null)" ]; then
     note "unlevel:$(git rev-parse --short HEAD)" "ready-build refused: the main tree ($(git rev-parse --short HEAD)) could not be levelled with origin ($(git rev-parse --short origin/main)); nothing was judged. Level it with tooling/level_main.sh."
@@ -101,7 +102,7 @@ while :; do
       built=$(grep -oE "built from main [0-9a-f]+" "$log" | tail -1 | awk '{print $4}')
       key=$(grep -oE "build [0-9a-f]{16} checked at" "$log" | tail -1 | awk '{print $2}')
       # "ready" only when the table inside those game files is green on every row, judged against them
-      if [ -z "$key" ] || ! python3 "$here/ready_table.py" "$state/seals/$key" | tee -a "$log"; then
+      if [ -z "$key" ] || ! python3 "$repo/tooling/ready_table.py" "$state/seals/$key" | tee -a "$log"; then
         note "table:$key" "main at ${head:0:9} passed its checks but the table it was judged from is not all green (game files ${key:-none}): not ready; log $log"
         echo "ready-build: main at ${head:0:9} NOT ready: its table is not all green (log $log)"
         [ -f "$again" ] || break; continue
