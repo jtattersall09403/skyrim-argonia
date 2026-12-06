@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261206T151527",
+ "place_id": "helstrom",
+ "name": "the scale-groomer's balm disc on its post beside her hut's door (a shop's sign, A6)",
+ "at": "2026-12-06T15:15:27Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK107PLACE",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "building",
+    "pos": [
+     -81640.0,
+     58260.0,
+     352.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the sap seller's disc on its post beside the scale-groomer's hut: Paxu-Lei sells balms there (A6, a shop's sign within 10 m of its door)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T15:15:27Z"
+  }
+ ]
+}
