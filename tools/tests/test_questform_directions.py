@@ -58,9 +58,13 @@ def test_a_landmark_must_lie_on_the_way_and_be_built():
     assert any("off the way" in x for x in f)
 
 
-def test_a_road_with_no_sign_naming_its_end_is_a_world_patch_owed():
+def test_a_road_with_no_sign_naming_its_end_is_a_world_patch_owed(monkeypatch):
     owed: list = []
     D.leg_faults({"by": "foot", "way": "road", "heading": "east", "distance": "a fair walk"}, ASHGATE, REED, owed)
+    assert owed == []                                   # signed by the patch post where the road leaves Ashgate
+    with monkeypatch.context() as m:
+        m.setattr(D, "signs_on", lambda *a: [])
+        D.leg_faults({"by": "foot", "way": "road", "heading": "east", "distance": "a fair walk"}, ASHGATE, REED, owed)
     assert owed and "Reed-Sill Weir" in owed[0]
     owed = []
     D.leg_faults({"by": "foot", "way": "road", "heading": "south", "distance": "a fair walk"}, JAL, TEEL, owed)

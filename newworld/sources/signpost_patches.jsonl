@@ -1,0 +1,2 @@
+{"id": "signs.0001", "at": "outpost-m13-m65", "to": "outpost-m11-m63", "why": "MN01 sends the player from Ashgate Landing up the road to Reed-Sill Weir; the road leaves the camp among three, and the junction rule signs no fork inside a place", "by": "agent"}
+{"id": "signs.0002", "at": "outpost-m11-m63", "to": "jal-veesa", "why": "MN02 sends the player from Reed-Sill Weir along the road to Jal-Veesa; the weir is a through stop the junction rule never signs", "by": "agent"}

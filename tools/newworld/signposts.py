@@ -23,6 +23,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 DB = REPO / "newworld/story/data/db"
+PATCHES = REPO / "newworld/sources/signpost_patches.jsonl"   # posts the junction rule does not give, one row each
 PLACES = REPO / "newworld/places"
 OUT = REPO / "out/newworld/plugin"
 UPM = 70.0
@@ -51,6 +52,7 @@ STAND_M = 2.0                                        # the check's stand: on the
 ARM_MAX = 7                                          # arms on one post (Skyrim: 3 to 7 on most, 8 at most)
 ARM_LOOK_M = 50.0                                    # an arm points along its road's first 50 m
 EDGE_CLEAR_M = 0.8                                   # the post's pole beyond the road's surface edge (Skyrim within 1 m)
+OUT_M = 10.0                                         # a patch post stands this far beyond the place's built area
 # The settlements an arm names (Skyrim names cities, towns and villages, never a farm, mine, fort or ruin)
 NAMED_KINDS = {"city", "town", "village", "hamlet", "outpost", "ferry"}
 NAMED_STATUS = {"inhabited", "garrisoned"}
@@ -114,12 +116,58 @@ def heading(rid: str, at: str, roads, poly, look_m: float = ARM_LOOK_M) -> float
     return math.atan2(y - y0, x - x0)
 
 
-def plan(db: Path = DB) -> list[dict]:
+def patched(row: dict, nodes, roads, adj, poly, places, fp) -> dict:
+    """A patch row's post: where the road from place `at` to place `to` leaves `at`'s built area (OUT_M beyond the
+    widest footprint round its node), one arm down the road to `to` and one back to `at`, as a walker leaving the
+    place reads it and one arriving does."""
+    at = next(k for k, n in nodes.items() if n.get("kind") == "place" and n.get("place_id") == row["at"])
+    rid, other, length = next((r, m, L) for r, m, L in sorted(adj[at])
+                              if (first_place(m, L, at, nodes, adj, places) or ("",))[0] == row["to"])
+    pts = poly[rid] if roads[rid]["from_node_id"] == at else list(reversed(poly[rid]))
+    x0, y0 = nodes[at]["world_x"], nodes[at]["world_y"]
+    r = max([rr for a, b, rr in fp if math.hypot(a - x0, b - y0) < rr] + [0.0]) + OUT_M * UPM
+    walked, (px, py) = 0.0, pts[0]
+    for x, y in pts[1:]:
+        seg = math.hypot(x - px, y - py)
+        if math.hypot(x - x0, y - y0) >= r:
+            # the point of this segment at distance r from the node (bisection; the segment crosses the circle)
+            lo, hi = 0.0, 1.0
+            for _ in range(40):
+                mid = (lo + hi) / 2
+                if math.hypot(px + (x - px) * mid - x0, py + (y - py) * mid - y0) < r:
+                    lo = mid
+                else:
+                    hi = mid
+            fx, fy = px + (x - px) * hi, py + (y - py) * hi
+            walked += seg * hi
+            ahead = math.atan2(y - py, x - px)
+            break
+        walked, px, py = walked + seg, x, y
+    else:
+        raise ValueError(f"signpost patch {row['id']}: the road never leaves {row['at']}'s built area")
+    to_m = round(first_place(other, length, at, nodes, adj, places)[1] - walked / UPM, 1)
+    arms = [{"place": row["to"], "name": places[row["to"]]["name"], "road": rid, "road_m": to_m, "heading": round(ahead, 5),
+             "lead": True},
+            {"place": row["at"], "name": places[row["at"]]["name"], "road": rid, "road_m": round(walked / UPM, 1),
+             "heading": round((ahead + math.pi) % (2 * math.pi), 5)}]
+    arms.sort(key=lambda a: (-a["road_m"], a["place"]))
+    return {"node": row["id"].replace(".", "").replace("-", ""), "x": fx, "y": fy, "px": None, "py": None,
+            "arms": arms, "all_headings": [a["heading"] for a in arms], "patch": row["id"], "road": rid}
+
+
+def patch_rows(path: Path = PATCHES) -> list[dict]:
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()] if path.exists() else []
+
+
+def plan(db: Path = DB, patches: Path | None = None) -> list[dict]:
     """Every post the network asks for: [{node, x, y, arms: [{place, name, road, road_m, heading}]}], in node order.
     A junction gets a post when its branches lead to two or more different named settlements; one arm a settlement,
-    by the branch that reaches it soonest; the nearest settlements first when a post would carry more than ARM_MAX."""
+    by the branch that reaches it soonest; the nearest settlements first when a post would carry more than ARM_MAX.
+    Then each row of the patches file (the game's own db only, unless `patches` names one): a post where a road
+    leaves a place, for a way the junction rule leaves unsigned (`patched`)."""
     nodes, roads, adj, poly = network(db)
     places = {p["id"]: p for p in jsonl("place", db)}
+    rows = patch_rows(patches if patches is not None else (PATCHES if db == DB else Path("/nonexistent")))
     out = []
     for nid in sorted(nodes, key=lambda s: (len(s), s)):
         n = nodes[nid]
@@ -139,6 +187,9 @@ def plan(db: Path = DB) -> list[dict]:
         arms = sorted(by_place.values(), key=lambda a: (a["road_m"], a["place"]))[:ARM_MAX]
         arms.sort(key=lambda a: (-a["road_m"], a["place"]))   # the farther place higher (Skyrim leans that way)
         out.append({"node": nid, "x": n["world_x"], "y": n["world_y"], "px": n["px"], "py": n["py"], "arms": arms})
+    if rows:
+        fp = footprints(db)
+        out += [patched(r, nodes, roads, adj, poly, places, fp) for r in rows]
     return out
 
 
@@ -235,8 +286,8 @@ def post_edid(node: str) -> str:
 
 def post_name(arms: list[dict]) -> str:
     """What the crosshair shows on the post: each way in the arms' order with its compass direction, as many as fit
-    NAME_MAX, the nearest kept when they do not all fit."""
-    keep = sorted(arms, key=lambda a: (a["road_m"], a["place"]))
+    NAME_MAX, the nearest kept when they do not all fit (a patch post's way on, its `lead` arm, before all)."""
+    keep = sorted(arms, key=lambda a: (not a.get("lead"), a["road_m"], a["place"]))
     while keep:
         text = ", ".join(f"{a['name']} {compass(a['heading'])}" for a in arms if a in keep)
         if len(text) <= NAME_MAX:
@@ -262,6 +313,8 @@ def with_all_headings(posts: list[dict], db: Path = DB) -> list[dict]:
     """Each post given the headings of every road at its junction (an arm-less road still bounds the post's gap)."""
     nodes, roads, adj, poly = network(db)
     for p in posts:
+        if "patch" in p:
+            continue
         p["all_headings"] = [round(heading(rid, p["node"], roads, poly), 5) for rid, _, _ in sorted(adj[p["node"]])]
     return posts
 

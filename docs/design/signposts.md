@@ -10,6 +10,7 @@ stage (`tools/newworld/signposts.py`).
 | | Skyrim (measured) | Ours |
 |---|---|---|
 | Which junctions | 29% of its 58 posts stand at a fork; many forks have none, and some posts stand on a plain road | Every junction whose roads lead to two or more different settlements. The owner asked for a post at each junction, so we place them more evenly than Skyrim does |
+| Posts the junction rule does not give | Some posts stand on a plain road | A row of `newworld/sources/signpost_patches.jsonl` (`at`, `to`, `why`, `by`) puts a post where the road from one place toward another leaves the first place's built area, 10 m beyond it. It has two arms: one down the road to `to`, one back to `at`. The crosshair names the way on first. This is for a way a quest sends the player along that no junction signs, such as a road that leaves its place among others inside the place, or a through stop |
 | Where the post stands | Within 1 m of the road's edge (median 0.7 to 1.0 m) | In the widest gap between the junction's roads, on the gap's middle line, 0.8 m beyond the edge of every road. The crossbar turns away from the roads |
 | Arms | 3 to 7 on most posts (1 to 8) | One arm per settlement the roads lead to, at most 7 |
 | Which places | Cities, towns and villages; never a farm, mine, fort or ruin | Inhabited or garrisoned cities, towns, villages, hamlets, outposts and ferries. The search passes through any other place and keeps going |

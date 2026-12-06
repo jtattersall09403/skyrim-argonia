@@ -388,6 +388,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "db:road", "db:road_class",
                  "db:road_node", "db:road_vertex", "db:place[id,name,place_kind_id,status,world_x,world_y,footprint_radius_m]",
                  "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:tools/newworld/signposts.py",
+                 "src:newworld/sources/signpost_patches.jsonl",
                  "src:tools/newworld/place/place.py", "src:tools/places/__init__.py", "src:tools/places/variant.py"),
           writes=("out:newworld/plugin/refs/signs/manifest.json",),
           agree=(("out:newworld/plugin/refs/signs/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),

@@ -196,9 +196,11 @@ def drafted(pid: str) -> bool:
     return (PLACES / pid / "place.json").exists()
 
 
-def signs_on(path: list[str], end: str) -> list[str]:
-    on = set(path)
-    return [p["node"] for p in world()[5] if p["node"] in on and any(a["place"] == end for a in p["arms"])]
+def signs_on(path: list[str], end: str, rids: list[str] = ()) -> list[str]:
+    """The posts on the way naming `end`: at a junction passed, or a patch post on a road taken."""
+    on, by = set(path), set(rids)
+    return [p["node"] for p in world()[5] if (p["node"] in on or p.get("road") in by)
+            and any(a["place"] == end for a in p["arms"])]
 
 
 # ----------------------------------------------------------------------------------------------- one leg, measured
@@ -235,7 +237,7 @@ def leg_faults(leg: dict, a: str, b: str, owed: list[str]) -> tuple[list[str], l
         else:
             walked = r[0]
             heads = sorted(set(heads) | set(heading_word(leaving(r[1], r[2]))))   # "follow the road east": as it leaves
-            if not signs_on(r[1], b):
+            if not signs_on(r[1], b, r[2]):
                 owed.append(f"sign: no signpost names {name(b)} on the road from {name(a)} ({r[0]:.0f} m)")
         words.append(WAY_WORDS["road"])
     elif way == "water":
@@ -545,7 +547,7 @@ def facts(a: str, b: str) -> dict:
         out["road_m"] = round(r[0])
         out["road_say"] = say_band(r[0])
         out["road_ok"] = r[0] <= m * ROAD_SLACK
-        out["signs"] = signs_on(r[1], b)
+        out["signs"] = signs_on(r[1], b, r[2])
     places = world()[0]
     out["past"] = sorted((p, places[p]["name"], round(off_leg(p, a, b))) for p in places
                          if p not in (a, b) and off_leg(p, a, b) <= PAST_M

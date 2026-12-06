@@ -108,3 +108,18 @@ def test_the_post_names_its_ways_and_every_arm_is_within_reach(tmp_path):
     assert S.reach_short(post, high, clear) > S.REACH
     long = [dict(a, name="A very long settlement name indeed") for a in posts[0]["arms"]]
     assert len(S.post_name(long)) <= S.NAME_MAX and S.post_name(long).count(",") < 2
+
+
+def test_a_patch_post_stands_where_the_road_leaves_a_place_and_names_the_way_on(tmp_path):
+    db = _db(tmp_path)
+    rows = tmp_path / "patches.jsonl"
+    rows.write_text(json.dumps({"id": "signs.0001", "at": "b", "to": "a", "why": "t", "by": "t"}) + "\n")
+    posts = S.with_all_headings(S.plan(db, rows), db)
+    p = [q for q in posts if q.get("patch") == "signs.0001"][0]
+    # Beta's road 2 runs south to J, then road 1 east to Alpha; the post 50 m (its footprint) + OUT_M down road 2
+    assert p["road"] == "2" and math.isclose(p["y"], (300 - 50 - S.OUT_M) * U, abs_tol=1) and math.isclose(p["x"], 0, abs_tol=1)
+    arms = {a["place"]: a for a in p["arms"]}
+    assert math.isclose(arms["a"]["road_m"], 300 - 50 - S.OUT_M + 500, abs_tol=0.2)
+    assert math.isclose(arms["a"]["heading"], -math.pi / 2, abs_tol=1e-4) and math.isclose(arms["b"]["heading"], math.pi / 2, abs_tol=1e-4)
+    assert S.post_name(p["arms"]).startswith("Alpha")
+    assert [q["node"] for q in S.plan(db)] == ["J"]          # a test db reads no patches unless named
