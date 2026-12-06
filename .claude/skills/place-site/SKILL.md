@@ -130,6 +130,9 @@ and walkway end against what it meets.
   or one word of it (`river_mud`, `silt`). Each call is one stroke of the session (`undo` takes it back; `--view
   <view verb>` for a before/after; `commit` writes it to `paint.jsonl`). Choose the source's own texture for what the
   source shows there, else the world's nearest; no more than six textures meet in one 2048-unit quadrant.
+- **Rock slabs standing in shallow water** that show a hollow, single-sided back from the bank are not pieces: they
+  are the river bottom's underwater rock grass breaking the surface where the water is shallow (no ref of ours stands
+  there). Paint the shallows `riverbed_edge`, which grows no grass, with a stroke along the channel kept to the water.
 
 Enforced by the checks: nothing floating, nothing buried (`draft check`; `look probe --all`), the build's `seat`,
 `overlap` and `land` checks, `seat <place_id>` reporting 0 refs moved.

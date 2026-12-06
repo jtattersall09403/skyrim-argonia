@@ -1,0 +1,45 @@
+{
+ "save_id": "agent-20261206T081115",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "F019: riverbed edge along the creek's shallows by the camp's south-west edge, so the river bottom's underwater rock grass no longer breaks the surface",
+ "at": "2026-12-06T08:11:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0048",
+    "brush": "soft",
+    "by": "agent",
+    "why": "F019: Skyrim's underwater rock grass (RockGrassWater01, the river bottom's grass) breaks the surface in these shallows and shows single-sided shells from the east bank; riverbed edge grows none",
+    "texture": "ArgoniaNewWorld.esm:000936",
+    "size": 448.0,
+    "softness": 0.4,
+    "points": [
+     [
+      -45700.0,
+      123950.0,
+      1.0
+     ],
+     [
+      -45750.0,
+      124400.0,
+      1.0
+     ],
+     [
+      -45850.0,
+      124750.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "F019: Skyrim's underwater rock grass (RockGrassWater01, the river bottom's grass) breaks the surface in these shallows and shows single-sided shells from the east bank; riverbed edge grows none",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T08:11:15Z"
+  }
+ ]
+}
