@@ -219,6 +219,13 @@
     "DIAL.PNAM"
    ]
   },
+  "result.bring_to_player": {
+   "hash": "6e184a39bfaf6e0b",
+   "station": "pg28",
+   "log": "hand: walked on stations 5d10f407a2bd (places da8d22a716ce): stage 10 stood in by console (theft trigger open, F017); Keeper 31 asleep in the quest's bedroll (disabled as a stand-in, a fault to fix); sleeping set 30 (Completed: Sleep in the bed roll; objective Answer the visitor), Visitor 31 was brought beside the player and spoke first on waking, the menu stayed open offering Who sent you?, asking completed it at 40 (PASS); stills 5594-5643",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
+  },
   "result.change_regard:person@inside": {
    "hash": "53559871f9eac5ef",
    "station": "pg38",
@@ -524,11 +531,11 @@
    ]
   },
   "result.speaker_hostile": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "result.start_quest": {
    "hash": "405fb2c9726a5b48",
@@ -551,11 +558,11 @@
    "rekeyed_fields": []
   },
   "result.switch_on:creature@outside": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "result.switch_on:person@inside": {
    "hash": "4aa340dd423fead4",
@@ -576,18 +583,18 @@
    "rekeyed_fields": []
   },
   "result.switch_on:person@outside": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "result.switch_on:person@outside + trigger.line:speaks_first:person@outside": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "result.take_gold": {
    "hash": "22489b60f38836a7",
@@ -612,18 +619,18 @@
    ]
   },
   "result.teach_spell:load_order_spell": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "result.teach_spell:load_order_spell + trigger.death:person@outside": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "result.unlock_door:door@outside": {
    "hash": "722b6cc934031025",
@@ -732,11 +739,11 @@
    "esp_sha": "226951bfeb7a49ea"
   },
   "trigger.death:creature@outside": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "trigger.death:person@inside": {
    "hash": "4aa340dd423fead4",
@@ -748,18 +755,18 @@
    "rekeyed_fields": []
   },
   "trigger.death:person@outside": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "trigger.death:person@outside > trigger.take:thing@outside": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "trigger.line:answer:person@outside": {
    "hash": "2d5015892ab8d39c",
@@ -769,11 +776,11 @@
    "esp_sha": "1049aae89d050028"
   },
   "trigger.line:answer:person@outside > trigger.death:person@outside": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "trigger.line:speaks_first:person@inside": {
    "hash": "4aa340dd423fead4",
@@ -879,11 +886,11 @@
    ]
   },
   "trigger.line:topic:person@outside > trigger.death:person@outside": {
-   "hash": "a2517744c442aca5",
+   "hash": "005f440cbec7ef2e",
    "station": "pg08",
-   "log": "hand: film pg08-d1c3 on plugin d1c38015d718; stills 4069-4090: Keeper 6 Begin (stage 10): hasspell 1d80005f (Proving Frost), 1d800205 (Flames, our copy), 1d800206 (Oakflesh, our copy), 0640b6 (Conjure Familiar itself) all 1; vanilla 012fcd and 05ad5c 0; Destruction 20, Alteration 25, Conjuration 20 (each raised by 5); the bandit spoke first, Never: in combat on the player; killed, pick taken, mudcrab killed; on-screen PASS Station 6",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478"
+   "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   },
   "trigger.line:topic:person@outside > trigger.line:speaks_first:person@outside": {
    "hash": "2d5015892ab8d39c",
@@ -1279,6 +1286,13 @@
    "rekeyed_fields": [
     "DIAL.PNAM"
    ]
+  },
+  "trigger.wake": {
+   "hash": "6e184a39bfaf6e0b",
+   "station": "pg28",
+   "log": "hand: walked on stations 5d10f407a2bd (places da8d22a716ce): stage 10 stood in by console (theft trigger open, F017); Keeper 31 asleep in the quest's bedroll (disabled as a stand-in, a fault to fix); sleeping set 30 (Completed: Sleep in the bed roll; objective Answer the visitor), Visitor 31 was brought beside the player and spoke first on waking, the menu stayed open offering Who sent you?, asking completed it at 40 (PASS); stills 5594-5643",
+   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "esp_sha": "9776013de88409fc"
   }
  },
  "exercised": {
