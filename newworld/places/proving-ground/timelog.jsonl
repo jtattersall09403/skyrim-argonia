@@ -635,3 +635,9 @@
 {"t": "phase", "at": 1796539072.73, "name": "walk: Reed-Sill (outpost-m11-m63)", "note": "", "pass": "p1796538069"}
 {"t": "phase", "at": 1796539611.63, "name": "waiting on lead", "note": "", "pass": "p1796538069"}
 {"t": "pass", "at": 1796539611.68, "edge": "end", "what": "outposts' owed walks: Teel-Fen, Reed-Sill, the camp on 4747a337944d", "pass": "p1796538069"}
+{"t": "pass", "at": 1796540830.75, "edge": "start", "what": "the camp walk and talk returns on the new build", "id": "p1796540830", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796540830.81, "name": "walk: the tribal camp (tribal-camp-m2-m68)", "note": "", "pass": "p1796540830"}
+{"t": "phase", "at": 1796541931.46, "name": "Jal-Veesa trespass tests", "note": "", "pass": "p1796540830"}
+{"t": "phase", "at": 1796542594.2, "name": "talk returns: Ashgate, Teel-Fen, Reed-Sill", "note": "", "pass": "p1796540830"}
+{"t": "phase", "at": 1796543782.94, "name": "Reed-Sill arrival crash trials", "note": "", "pass": "p1796540830"}
+{"t": "pass", "at": 1796544341.22, "edge": "end", "what": "the camp walk and talk returns on the new build", "pass": "p1796540830"}
