@@ -65,6 +65,8 @@ whatever is necessary, including overturning earlier rules."
 | 2026-11-11, stands (307d94974) | **The world rebuild runs only the stages a change made stale**; the ground is never regenerated. | | |
 | until 2026-12-05 | The far view (LOD) rebuilt with changes. | Owner: "super slow ... keep redoing it". | LOD built once, at the very end |
 
+| 2026-12-06, stands | Jobs marked progress in docs/work-status.jsonl in the main tree and left it uncommitted for hours; a lane's chained command (a change of folder into a removed worktree, then a hard reset to main) ran in the main tree and threw away two marks. The marking tool now commits each mark at once, and the shell guard refuses a hard reset, a checkout of everything and a forced clean in the main tree. | | |
+
 ### Building for the play machine: preflight and seal
 
 | When | What we did | Why it changed | What replaced it |
@@ -80,7 +82,9 @@ whatever is necessary, including overturning earlier rules."
 |---|---|---|---|
 | 2026-10-30 to 11-07 | A full lay to spot machines, with two standby machines. | Spot machines were taken back mid-job (91e5eb233). | the one on-demand machine (decision 0039) |
 | 2026-11-10, stands (22ad46c66) | **places_deploy.sh** lays the places plugin, scenes, quests, scripts and faces; since 12-05 in resumable steps that skip what the machine already has. | | |
-| 2026-12-05, stands (ea39cf259) | `--quests-only`: quests rebuilt and laid over the places the machine holds. The first one took 8 tries and about 115 minutes (5 failed). | | |
+| 2026-12-05 to 12-06 (ea39cf259) | `--quests-only`: quests rebuilt and laid over the places the machine held, with no seal. The first one took 8 tries and about 115 minutes (5 failed). | It laid a build no seal held, the pattern that laid wrong builds before. | a preflight (only stale stages rerun) and a lay of its seal |
+| 2026-12-06, stands | **A dry run of a lay** (`--seal=<key> --dry-run`) says which machine steps would run and how many files each folder would send and delete, from this machine's record of its last send; each lay step logs its seconds. | | |
+| 2026-12-06, stands | **The game's start fails within 90 seconds** when the game never appears, instead of waiting ten minutes; **a walker may keep the running game** (`walk_ready.sh --keep`) when it holds the same build and the walk needs no save. | Two starts waited ten minutes each on a bare desktop; 16 new games were started on an unchanged build (55 minutes). | |
 | 2026-12-02 (59be59e28) | A scripted walk started by the deploy. | Its one run never reached the main menu. | walks by hand |
 
 ### The proving ground
@@ -92,6 +96,8 @@ whatever is necessary, including overturning earlier rules."
 | 2026-12-06, stands (3ebf88d16) | **Re-keying by difference**: a proof carries to a new build when the records differ only in fields a walk exercised (11 stations carried at once, ac524eca0). | | |
 
 | 2026-12-06 | A proving-ground build of named stations failed on "no station covers" a shape, which only a build of every station can judge (3 runs). Now named, not failed, on a partial run. | | |
+
+| 2026-12-06, stands | Recording a hand walk with the fields it exercised now re-keys every other station by difference at once, so nobody has to remember to run it. | | |
 
 ### Walks and the play machine's time
 
@@ -110,6 +116,12 @@ whatever is necessary, including overturning earlier rules."
 | 2026-10-31 to 11-29 | Speed ticks: status reports from lanes. | They read commit times, not how the work was done. | the 20-minute tick |
 | 2026-11-29, stands (f31e22863) | **The 20-minute tick**: a conversation with each lane about approach and quality. It reads the walk queue. | | |
 | 2026-12-04, stands (850f90097, c47eb12b7) | **The two-hourly projection tick**: find the bottleneck by measurement and fix it in that tick. | | |
+
+### Proving a rule in the game
+
+| When | What we did | Why it changed | What replaced it |
+|---|---|---|---|
+| 2026-12-05 to 12-06 | The order in which a quest's dialogue is offered was "fixed" three times by changing the records and testing our source with unit tests; each time it failed in the game (stations pg02 and pg28, quest MN01). | A unit test on our source says what we meant to build, not what the game reads. | a rule about what the game does is checked on the built plugin, read back from the .esp, and counts as proven only when walked |
 
 ## Measured: the 48 hours to 2026-12-06 13:00
 
@@ -149,6 +161,14 @@ Three world rebuilds were marked failed with no check failed: a small-world run 
 build written while it ran, and the lane check's world-tables refresh, run beside it, had written its own stamp
 there. That stamp is no longer counted (2026-12-06).
 
+The preflight's build rose from 219 seconds to 626 and 789 seconds on 2026-12-06. Its parts, preflights 2 to 10:
+checking and rebuilding the changed places took 1 to 1,292 seconds (Helstrom's plan alone 216 seconds, rerun when
+any of its rows changed); scenes 0 to 320 seconds; quests 0 to 227 seconds. Between preflights 9 and 10 only
+proving-ground files changed, yet scenes (320 s) and quests (227 s) were rebuilt: their keys read the whole of
+tools/questform and newworld/places, which hold the proving ground's stations. The quests build also reads the
+proof ledger, so these keys stay as they are until a station change is shown not to change those plugins; from now
+each stale stage names the inputs that moved, so the next preflights measure it.
+
 The three biggest costs: building and laying again and again without a lay that succeeded (421 minutes); getting
 the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and proving-ground builds (38 failed runs).
 
@@ -177,3 +197,5 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - One whole walk of everything at the end; a whole place re-walked after each fix.
 - Rebuilding the far view (LOD) with every change.
 - Keying a station's proof by the builder's source.
+- Laying a build that no seal holds (`--quests-only`).
+- Proving a rule about what the game does with unit tests on our source alone.

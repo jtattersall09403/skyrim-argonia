@@ -306,3 +306,19 @@ def test_a_persons_template_flags_are_told_apart_from_the_rest_of_its_acbs():
     assert proven._part("NPC_", "ACBS", [bytes(a)], [bytes(b)]) == "NPC_.ACBS.template"
     b[8] = 5
     assert proven._part("NPC_", "ACBS", [bytes(a)], [bytes(b)]) == "NPC_.ACBS"
+
+
+def test_a_hand_walk_with_fields_carries_the_other_stations_by_diff(monkeypatch, capsys):
+    """Recording a hand walk with the fields it exercised runs the re-key by diff at once; nothing else is walked."""
+    saved = []
+    monkeypatch.setattr(proven, "load", lambda: {"shapes": {}, "strict": False})
+    monkeypatch.setattr(proven, "save", lambda doc: saved.append(doc))
+    monkeypatch.setattr(proven, "record_hand", lambda st, ev, doc, only=None: ["s1"])
+    monkeypatch.setattr(proven, "note_exercised", lambda *a: None)
+    monkeypatch.setattr(proven, "walked_plugin", lambda: Path("x.esp"))
+    monkeypatch.setattr(proven, "rekey_by_diff", lambda doc, new: [
+        ("pg01", [], "walked on it"), ("pg02", ["NPC_.SNAM"], "rekeyed"), ("pg03", [], "walk: DIAL changed")])
+    assert proven.main(["--hand", "pg01", "--fields", "NPC_.SNAM", "walk 12-06"]) == 0
+    out = capsys.readouterr().out
+    assert "pg02: rekeyed (NPC_.SNAM)" in out and "pg03: walk: DIAL changed" in out
+    assert "1 more station(s) carried by diff" in out and saved

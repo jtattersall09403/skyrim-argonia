@@ -22,6 +22,7 @@ KEY_BUILD_NOISE=(':(exclude,glob)**/tests/**' ':(exclude,glob)**/test_*.py' ':(e
 
 input_key() {
   local dirs=() files=() seen=0 a
+  mkdir -p "$KEY_DIR"
   for a in "$@"; do
     if [ "$a" = -- ]; then seen=1; elif [ $seen = 1 ]; then dirs+=("$a"); else files+=("$a"); fi
   done
@@ -29,11 +30,30 @@ input_key() {
     for a in "${files[@]}"; do if [ -f "$a" ]; then sha256sum < "$a"; else echo "missing $a"; fi; done
     if [ ${#dirs[@]} -gt 0 ]; then dirs+=("${KEY_NOISE[@]}")
       git ls-files -s -- "${dirs[@]}"; git diff HEAD -- "${dirs[@]}"; git ls-files -o --exclude-standard -- "${dirs[@]}" | xargs -r sha256sum; fi
-  } | sha256sum | cut -c1-16
+  } | sha256sum | cut -c1-16 | tee "$KEY_DIR/.last-key"
+  # what the key read, one line a path, so a stale step can say which inputs moved (key_fresh)
+  local k; k=$(cat "$KEY_DIR/.last-key"); mkdir -p "$KEY_DIR/inputs"
+  {
+    for a in "${files[@]}"; do if [ -f "$a" ]; then echo "$(sha256sum < "$a" | cut -c1-16) $a"; else echo "missing $a"; fi; done
+    if [ ${#dirs[@]} -gt 0 ]; then dirs+=("${KEY_NOISE[@]}")
+      git ls-files -s -- "${dirs[@]}" | awk -F'\t' '{split($1, m, " "); print substr(m[2], 1, 16), $2}'
+      git diff HEAD --name-only -- "${dirs[@]}" | sed 's/^/uncommitted /'
+      git ls-files -o --exclude-standard -- "${dirs[@]}" | sed 's/^/untracked /'; fi
+  } > "$KEY_DIR/inputs/$k.txt"
+  find "$KEY_DIR/inputs" -name '*.txt' -mmin +2880 -delete 2>/dev/null || true
 }
 
-key_fresh() { [ "$(cat "$KEY_DIR/$1.key" 2>/dev/null)" = "$2" ]; }
-key_mark() { mkdir -p "$KEY_DIR"; echo "$2" > "$KEY_DIR/$1.key"; }
+# a stale step names the inputs that moved since it last finished green (the listing key_mark kept), at most eight
+key_fresh() {
+  [ "$(cat "$KEY_DIR/$1.key" 2>/dev/null)" = "$2" ] && return 0
+  local was="$KEY_DIR/$1.inputs" now="$KEY_DIR/inputs/$2.txt"
+  if [ -f "$was" ] && [ -f "$now" ]; then
+    local moved; moved=$(diff <(sort "$was") <(sort "$now") | awk '/^[<>]/{print $NF}' | sort -u)
+    echo "$1: stale: $(grep -c . <<<"$moved") input(s) moved: $(head -8 <<<"$moved" | tr '\n' ' ')" >&2
+  fi
+  return 1
+}
+key_mark() { mkdir -p "$KEY_DIR"; echo "$2" > "$KEY_DIR/$1.key"; [ ! -f "$KEY_DIR/inputs/$2.txt" ] || cp "$KEY_DIR/inputs/$2.txt" "$KEY_DIR/$1.inputs"; }
 
 tree_manifest() { local d=$1; shift; [ $# -gt 0 ] || set -- .
   (cd "$d" && for s in "$@"; do [ -e "$s" ] && find "./${s#./}" -type f -print0; done | sed -z 's#^\./\./#./#' | sort -z | xargs -0 -r sha256sum); }
@@ -179,10 +199,10 @@ PY
 lay_step() {
   local name=$1 key=$2; shift 2; local rc=0
   if key_fresh "lay-$name" "$key"; then echo "step $name: done for this build, skipped"; return 0; fi
-  echo "step $name: start"
+  echo "step $name: start"; local t=$SECONDS
   if [ "${DEPLOY_FAIL_AT:-}" = "$name" ]; then echo "step $name: failure forced (DEPLOY_FAIL_AT)"; rc=99
   else "$@" || rc=$?; fi
-  echo "step $name: rc=$rc"
+  echo "step $name: rc=$rc in $(( SECONDS - t )) s"
   [ $rc = 0 ] || { echo "places deploy stopped at step $name (rc=$rc); a rerun starts here" >&2; exit $rc; }
   key_mark "lay-$name" "$key"
 }

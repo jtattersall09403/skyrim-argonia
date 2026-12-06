@@ -53,7 +53,9 @@ def test_preflight_seals_and_the_lay_ships_it_after_main_moved_without_rebuildin
     # the lay (dry): no build tool exists in this repo, so anything it rebuilt would fail
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --dry-run", state, check=False)
     assert r.returncode == 0, r.stderr
-    assert f"shipping the sealed build k1 (main {sha[:9]})" in r.stdout and "dry run: nothing sent" in r.stdout
+    assert f"shipping the sealed build k1 (main {sha[:9]})" in r.stdout and "nothing sent" in r.stdout
+    # the dry run says what the lay would do: every step runs (nothing laid yet), the faces folder's one file is sent
+    assert "step stack: runs" in r.stdout and "folder argonia-faces: 1 to send, 0 to delete" in r.stdout
 
 
 def test_a_tampered_seal_or_a_changed_world_file_refuses(tmp_path):
@@ -169,3 +171,22 @@ def test_the_lay_refuses_a_seal_whose_faces_fall_short(tmp_path):
     seal(repo, state, tmp_path, "k9")
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --dry-run", state, check=False)
     assert r.returncode != 0 and "faces fall short" in r.stderr and "1 heads for 132 people" in r.stdout
+
+
+def test_a_stale_step_names_the_inputs_that_moved_and_the_key_is_unchanged(tmp_path):
+    """input_key's listing lets key_fresh say which inputs moved; the key itself is the same hash as before."""
+    import subprocess
+    repo = Path(__file__).resolve().parents[2]
+    f = tmp_path / "a.txt"
+    f.write_text("one")
+    sh_ = f'. infra/gpu-box/deploy_keys.sh; KEY_DIR={tmp_path}/k; k=$(input_key {f}); key_mark s $k; ' \
+          f'echo two > {f}; k2=$(input_key {f}); key_fresh s $k2; echo rc=$?'
+    r = subprocess.run(["bash", "-c", sh_], cwd=repo, capture_output=True, text=True)
+    assert "rc=1" in r.stdout and f"s: stale: 1 input(s) moved: {f}" in r.stderr
+
+
+def test_quests_only_is_retired():
+    import subprocess
+    repo = Path(__file__).resolve().parents[2]
+    r = subprocess.run(["bash", "infra/gpu-box/places_deploy.sh", "--quests-only"], cwd=repo, capture_output=True, text=True)
+    assert r.returncode == 2 and "retired" in r.stderr

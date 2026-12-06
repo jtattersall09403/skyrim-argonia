@@ -12,8 +12,10 @@
 #                                  since; it builds nothing and only checks that every sealed file still has its hash
 #                                  (seconds); no seal, or a changed file, refuses. Each machine step is stamped with the
 #                                  build it laid (deploy_keys.sh lay_step): a rerun after a failure starts at that step
-#   places_deploy.sh --quests-only [--dry-run]   no place built: the places plugin the machine holds (the last places
-#                                  deploy's) kept, and the scenes, quests and scripts built over it and laid
+#   places_deploy.sh --seal=<key> --dry-run   what the lay would do: each machine step run or skipped, each folder's
+#                                  files to send and delete (read against this machine's last send; nothing sent)
+#   A quest-only change is a preflight (its keys rerun only the stale stages: quests, and scenes when their inputs
+#   moved; each stale stage names the inputs that moved) and a lay of its seal (only changed files and steps).
 # Refuses a place whose world records (those it stands on: tools/places/worldparts.py) are no longer
 # out/newworld/plugin's world file's, or a place whose check read another
 # build (PLACES_FORCE=1 overrides). Rerunnable: every file is replaced, nothing else is touched.
@@ -25,10 +27,9 @@ set -euo pipefail
 export ARGONIA_HEAVY_PRIORITY=1   # the play machine waits on this deploy: its heavy steps go first (tools/places/heavy_lock.py)
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 dry=0
-quests_only=0
 preflight=0
 seal_key=""
-for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) quests_only=1 ;; --preflight) preflight=1 ;; --seal=*) seal_key=${a#--seal=} ;; *) sed -n '2,16p' "$0"; exit 2 ;; esac; done
+for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) echo "places deploy: --quests-only is retired (it laid a build no seal held): run --preflight, then lay its seal" >&2; exit 2 ;; --preflight) preflight=1 ;; --seal=*) seal_key=${a#--seal=} ;; *) sed -n '2,16p' "$0"; exit 2 ;; esac; done
 # each step's time, as deploy.sh prints its "== N s" lines
 mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
 step_t=$SECONDS; step() { echo "-- $1: $(( SECONDS - step_t )) s, at $(date +%T)"; step_t=$SECONDS; }   # each part of a mark, timed
@@ -41,7 +42,7 @@ plugdir=out/places/plugin
 . "$(dirname "$0")/deploy_keys.sh"
 from_seal=0
 fc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-faces"
-if [ $quests_only = 0 ] && [ $preflight = 0 ]; then
+if [ $preflight = 0 ]; then
   # the lay: the sealed build, shipped as the preflight that made it left it
   seal=$(seal_pick "$seal_key") || { echo "places deploy refused: no sealed build${seal_key:+ $seal_key}: run places_deploy.sh --preflight" >&2; exit 1; }
   lay_key=$(basename "$seal")
@@ -78,17 +79,8 @@ if [ $preflight = 1 ]; then
   built_from=$(git rev-parse HEAD)   # the commit the build reads; the seal names it, whatever lands meanwhile
 fi
 if [ $from_seal = 0 ]; then
-if [ $quests_only = 1 ]; then
-  # the places plugin the machine holds: the last places deploy's copy, kept by its sha
-  sha=$(tail -1 "$HOME/.argonia/state/places-deploys.jsonl" | python3 -c 'import json,sys; print(json.load(sys.stdin)["esp_sha256"])')
-  plugdir="$HOME/.argonia/state/deployed-plugins/$sha"; esp="$plugdir/ArgoniaNWPlaces.esp"
-  [ -f "$esp" ] || { echo "places deploy --quests-only: no kept copy of the deployed places plugin $sha" >&2; exit 1; }
-  echo "places deploy --quests-only: over the places plugin the machine holds, $sha ($(tail -1 "$HOME/.argonia/state/places-deploys.jsonl" | python3 -c 'import json,sys; print(json.load(sys.stdin)["commit"][:9])'))"
-  stale=""
-else
-  stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
-fi
-if [ $quests_only = 0 ] && { [ -n "$stale" ] || [ ! -f "$esp" ]; }; then
+stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
+if [ -n "$stale" ] || [ ! -f "$esp" ]; then
   echo "places deploy: refreshing first: ${stale:-the plugin is missing}"
   "$hs_py" -m tools.places refresh $stale || echo "places deploy: the refresh names reds (above); the deploy holds to its own rule below"
 fi
@@ -152,8 +144,7 @@ if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests 
   key_mark quests "$(input_key "$esp" "$esm" "$argonia" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}")"
 fi
 step "quests (seed, read back, diff, checks)"
-# (the places plugin kept as laid by --quests-only was held to these at its own deploy)
-[ $quests_only = 1 ] || python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || exit 1
+python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || exit 1
 import json, sys
 sys.path.insert(0, "")
 from pathlib import Path
@@ -272,7 +263,25 @@ sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
 mc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mcm"; [ -d "$mc_dir" ] || mc_dir="$repo/mcm"
-[ $dry = 1 ] && { echo "dry run: nothing sent"; exit 0; }
+# the dry run of a lay: what it would do, read against what this machine last sent (no call to the play machine):
+# each machine step run or skipped for this build, and each folder's files to send and to delete, with the delete
+# share a real lay refuses
+lay_plan() {
+  local n plan nold ndel
+  for n in plugins hist-states banners signs still sway mcm faces stack bake start-proof record; do
+    key_fresh "lay-$n" "$lay_key" 2>/dev/null && echo "  step $n: done for this build, skipped" || echo "  step $n: runs"
+  done
+  for n in "argonia-hist-states=$hs_dir" "argonia-banners=$bn_dir" "argonia-signs=$sg_dir" "argonia-still=$st_dir" \
+           "argonia-sway=$sw_dir" "argonia-mcm=$mc_dir" "argonia-faces=$fc_dir"; do
+    local tmp; tmp=$(mktemp); [ -d "${n#*=}" ] && tree_manifest "${n#*=}" > "$tmp" || : > "$tmp"
+    plan=$(sync_plan "$KEY_DIR/sent/${n%%=*}.manifest" "$tmp" 2>/dev/null || true)
+    nold=$(grep -c . "$KEY_DIR/sent/${n%%=*}.manifest" 2>/dev/null || true); ndel=$(grep -c '^del ' <<<"$plan" || true)
+    echo "  folder ${n%%=*}: $(grep -c '^put ' <<<"$plan" || true) to send, $ndel to delete of ${nold:-0}$( \
+      [ "${nold:-0}" -gt 0 ] && [ $(( ndel * 100 )) -gt $(( ${nold:-0} * ${SYNC_MAX_DEL_SHARE:-25} )) ] && echo ': REFUSED by the delete share')"
+    rm -f "$tmp"
+  done
+}
+if [ $dry = 1 ]; then echo "dry run of the lay of build $lay_key: nothing sent"; lay_plan; exit 0; fi
 # never under the owner's stream: the lay restarts the stack. It waits for the stream to end (up to 4 hours),
 # re-reading every 5 minutes, unless DEPLOY_STREAM_WAITED=1 says the caller already waited.
 if [ $dry = 0 ] && [ $preflight = 0 ] && [ -z "${DEPLOY_STREAM_WAITED:-}" ]; then

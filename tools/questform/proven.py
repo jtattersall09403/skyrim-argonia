@@ -602,8 +602,15 @@ def main(argv: list[str]) -> int:
         n = record_hand(argv[1], " ".join(argv[2:]), doc, only=only)
         if fields:
             note_exercised(doc, walked_plugin(), argv[1], fields)
-        save(doc)
         print(f"proven: {argv[1]} recorded by hand ({len(n)} shapes and joints); {len(doc['shapes'])} proven")
+        if fields:   # the fields this walk exercised carry every other station whose records differ only in them
+            got = rekey_by_diff(doc, walked_plugin())
+            for st, fl, v in got:
+                if v != "walked on it":
+                    print(f"  {st}: {v}" + (f" ({' '.join(fl)})" if fl and v == "rekeyed" else ""))
+            print(f"proven: {sum(v == 'rekeyed' for _, _, v in got)} more station(s) carried by diff; the rest named "
+                  "above are walked")
+        save(doc)
         return 0
     if argv and argv[0] == "--rekey-by-diff":
         dry = "--dry" in argv
