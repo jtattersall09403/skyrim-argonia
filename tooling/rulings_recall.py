@@ -21,11 +21,20 @@ RULINGS_MD = ROOT / "docs" / "owner-rulings.md"
 MAX, WORDS, MIN_SCORE = 6, 30, 2
 
 
+NEEDED = ("id", "rule", "words", "source")
+
+
 def load(path: Path = INDEX) -> list[dict]:
+    """The index's rows; a row missing a needed field is refused with its line and id."""
     rows = []
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if line.strip():
-            rows.append(json.loads(line))
+            row = json.loads(line)
+            missing = [k for k in NEEDED if not row.get(k)]
+            if missing:
+                raise SystemExit(f"{path.name}:{n} ({row.get('id', '?')}): no {', '.join(missing)}; "
+                                 "every row carries id, rule, words and source")
+            rows.append(row)
     return rows
 
 

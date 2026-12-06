@@ -71,3 +71,10 @@ def test_audit_flags_unindexed_new_section(tmp_path):
 
 def test_index_audit_passes():
     assert rr.audit() == []
+
+
+def test_a_row_without_its_source_is_refused_by_line(tmp_path):
+    p = tmp_path / "index.jsonl"
+    p.write_text('{"id": "A", "rule": "r", "words": "w", "source": "s"}\n{"id": "B", "rule": "r", "words": "w"}\n')
+    with pytest.raises(SystemExit, match=r"index.jsonl:2 \(B\): no source"):
+        rr.load(p)
