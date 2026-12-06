@@ -37,8 +37,12 @@ POST_SINK = 12.0                                     # units of the foot set int
 ARM_FROM = "15B32D:Journey to Baan Malur.esp"        # SOMRRoadSignBaanMalur, whose board mesh the arm is
 ARM_MODEL = "morrowind\\pancake\\signs\\roadsigncity01.nif"
 ARM_SHAPE = "RoadSignCity01:0"
-ARM_TEXTURE = ("textures\\sheogorad\\dagon fel\\woodpost02.dds",          # the post's own wood (BM&V)
-               "textures\\morrowind\\pancake\\signs\\citysign01_n.dds")    # the board's own normal map
+# A texture set's paths are under Data\Textures, written without "textures\" as Skyrim.esm's are
+# (VaerminaRobes: "Clothes\Monk\VaerminaVariantRobes.dds"); with it the game looks in Textures\textures\, finds
+# nothing and draws the board flat purple. The board's own nif names textures\hana\signs\citysign01.dds, which no
+# mod we hold carries, so the swap is what the board shows.
+ARM_TEXTURE = ("sheogorad\\dagon fel\\woodpost02.dds",          # the post's own wood (BM&V)
+               "morrowind\\pancake\\signs\\citysign01_n.dds")    # the board's own normal map
 ARM_BOUNDS = [[-85, -3, -11], [-5, 3, 11]]
 POST_MODEL = "architecture\\phitt\\aldredanyia\\signpost.nif"
 POST_BOUNDS = [[-85, -7, -202], [85, 6, 212]]
@@ -438,6 +442,23 @@ def reach_short(post: dict, arms: list[dict], clear) -> float:
     return worst if worst > REACH else 0.0
 
 
+def texture_faults(bases_rows: list[dict], where) -> list[str]:
+    """Every texture an arm's texture set names, as the game reads it (Data\\Textures\\<path>), found in the load
+    order by `where(path)` (the stack's resolver); a path written with its own "textures\\" is a fault."""
+    out = []
+    for b in bases_rows:
+        n = b["named"]
+        for slot in ("diffuse", "normal"):
+            p = n.get(slot)
+            if not p:
+                continue
+            if p.lower().replace("/", "\\").startswith("textures\\"):
+                out.append(f"{n['edid']}: its {slot} {p!r} starts with textures\\ (the game would look in Textures\\textures\\)")
+            elif not where("textures\\" + p.lower().replace("/", "\\")):
+                out.append(f"{n['edid']}: its {slot} textures\\{p} is in no loose file or archive of the load order")
+    return out
+
+
 def check(out: Path = OUT) -> int:
     d = out / "refs/signs"
     refs = [json.loads(ln) for f in sorted(d.glob("cy*.jsonl")) for ln in f.read_text().splitlines() if ln.strip()]
@@ -447,6 +468,8 @@ def check(out: Path = OUT) -> int:
     _, _, clear, ok, within = ground_tools()
     excused = {p["node"]: w for p in posts if (w := within(p["x"], p["y"]))}
     f = faults(posts, refs, names, clear, ok, built, frozenset(excused))
+    from tools.places.assets import resolve
+    f += texture_faults(json.loads((d / "bases.json").read_text())["bases"], resolve.default().where)
     print(f"signposts check: {len(posts)} junctions, {sum(len(p['arms']) for p in posts)} arms, {len(excused)} inside a "
           f"place or on water (no post), {len(f)} faults")
     for x in f[:40]:

@@ -123,3 +123,14 @@ def test_a_patch_post_stands_where_the_road_leaves_a_place_and_names_the_way_on(
     assert math.isclose(arms["a"]["heading"], -math.pi / 2, abs_tol=1e-4) and math.isclose(arms["b"]["heading"], math.pi / 2, abs_tol=1e-4)
     assert S.post_name(p["arms"]).startswith("Alpha")
     assert [q["node"] for q in S.plan(db)] == ["J"]          # a test db reads no patches unless named
+
+
+def test_an_arm_texture_is_read_under_textures_and_found_in_the_load_order():
+    have = {"textures\\sheogorad\\dagon fel\\woodpost02.dds", "textures\\morrowind\\pancake\\signs\\citysign01_n.dds"}
+    where = lambda p: "mod:x" if p in have else None
+    good = S.bases([{"node": "J", "arms": [{"place": "a", "name": "Alpha", "road_m": 1, "heading": 0.0}]}])
+    assert S.texture_faults(good, where) == []
+    prefixed = [dict(b, named=dict(b["named"], diffuse="textures\\" + b["named"]["diffuse"])) if "diffuse" in b["named"] else b
+                for b in good]
+    assert any("starts with textures" in f for f in S.texture_faults(prefixed, where))
+    assert any("in no loose file" in f for f in S.texture_faults(good, lambda p: None))

@@ -75,6 +75,12 @@ the post and each arm are named activators with no script, built the same way as
   that every arm's board lies within the 180-unit reach.
 - The Atlas shows each post as a mark at its junction, with the places its arms name.
 
+Each arm's board takes a texture set of ours (the post's own wood as its colour, the board's own normal map). Its paths
+are written as Skyrim.esm writes them, under Data\Textures without a leading "textures\": with it, the game looks in
+Textures\textures\, finds nothing and draws the board flat purple. The board's own nif names a texture no mod we hold
+carries, so the swap is what the board shows. The stage's check fails an arm whose texture path starts with
+"textures\" or is in no loose file or archive of the load order.
+
 ## What the network gives (2026-12-04)
 
 The network has 114 junctions, and 101 of them lead to two or more settlements. Of those 101, 17 lie inside a
