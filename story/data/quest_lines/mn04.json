@@ -272,6 +272,36 @@
    }
   ]
  },
+ "topic.mn04-ask-karsh@npc.mn04.paa-shei": {
+  "speaker": "npc.mn04.paa-shei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you know of Karsh-Naal Camp?",
+    "lines": [
+     "Karsh-Naal Camp is east of the weir. Go out across the marsh that way, and it is a good walk before you reach it.",
+     "Naga live there, and they have no tribe of their own. They take whatever a traveller carries, and they fight for anyone who pays them.",
+     "Nobody with any sense goes near them. If you must go, take care."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-ask-karsh@npc.mn04.hulzeeth": {
+  "speaker": "npc.mn04.hulzeeth",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you know of Karsh-Naal Camp?",
+    "lines": [
+     "From the weir, Karsh-Naal Camp lies a good walk to the east, over open marsh.",
+     "The tribeless Naga there rob travellers and sell their blades to whoever has the coin.",
+     "I watch the creek by night for their kind. Nobody sensible goes near that camp."
+    ],
+    "facts": []
+   }
+  ]
+ },
  "topic.mn04-sesk-free-opens": {
   "speaker": "npc.mn.sesk",
   "infos": [
@@ -281,6 +311,37 @@
     "lines": [
      "You got me out, so I will keep my word.",
      "Ask quickly, before anyone at the fire looks this way."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-ask-karsh@npc.mn04.mizeera": {
+  "speaker": "npc.mn04.mizeera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you know of Karsh-Naal Camp?",
+    "lines": [
+     "Karsh-Naal? Take the road south to Teel-Fen Weir. That is a good walk.",
+     "From the weir, go east across the marsh, another good walk, and you come to Karsh-Naal.",
+     "The Naga in that camp answer to no tribe. They rob whoever passes, and they hire themselves out as swords.",
+     "I would not send one basket of smoked fish that way."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn04-ask-karsh@npc.mn04.sells-dry-fish": {
+  "speaker": "npc.mn04.sells-dry-fish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you know of Karsh-Naal Camp?",
+    "lines": [
+     "I would not send one coil of rope to Karsh-Naal Camp. If you must go, follow the road south as far as Teel-Fen Weir, a good walk.",
+     "At the weir, turn east into the marsh, and the camp is some way on.",
+     "Those Naga belong to no tribe. They strip travellers bare, and anyone with gold can hire their swords."
     ],
     "facts": []
    }

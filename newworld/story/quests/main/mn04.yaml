@@ -20,6 +20,14 @@ premise: At the Naga camp where the sap goes, the player frees Sesk from her cag
 costTier: M
 milestone: 1
 touches:
+- id: npc.mn04.paa-shei
+  access: read
+- id: npc.mn04.hulzeeth
+  access: read
+- id: npc.mn04.mizeera
+  access: read
+- id: npc.mn04.sells-dry-fish
+  access: read
 - id: npc.mn.sesk
   access: write
 - id: npc.mn.vosh-leera
@@ -131,6 +139,34 @@ facts:
   claim: The rootworm runs through the Hist roots' tunnels from under Jal-Veesa's Hist to Helstrom; anyone may ride; the tree-minder takes the 25-gold fare.
   from: jal-veesa
 cast:
+- id: npc.mn04.paa-shei
+  persona:
+    status: existing in the Teel-Fen Weir draft (newworld/sources/people/outpost-m6-m66.json)
+    race: Argonian
+    sex: female
+    role: the cook at the pot by the drying rack at Teel-Fen Weir
+  name: Paa-shei
+- id: npc.mn04.hulzeeth
+  persona:
+    status: existing in the Teel-Fen Weir draft (newworld/sources/people/outpost-m6-m66.json)
+    race: Argonian
+    sex: male
+    role: the guard of Teel-Fen Weir
+  name: Hulzeeth
+- id: npc.mn04.mizeera
+  persona:
+    status: existing in the Jal-Veesa draft (newworld/sources/people/jal-veesa.json)
+    race: Argonian
+    sex: female
+    role: a merchant of Jal-Veesa
+  name: Mizeera
+- id: npc.mn04.sells-dry-fish
+  persona:
+    status: existing in the Jal-Veesa draft (newworld/sources/people/jal-veesa.json)
+    race: Argonian
+    sex: female
+    role: a fish merchant of Jal-Veesa
+  name: Sells-Dry-Fish
 - id: npc.mn.sesk
   persona:
     status: invented
@@ -220,6 +256,26 @@ hooks:
   hook: open
   setsFlag: flag.mn04.cage-opened
 placements:
+- ref: npc.mn04.paa-shei
+  kind: person
+  formKey: outpost-m6-m66:actor:outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82
+  enabled: true
+  name: Paa-shei
+- ref: npc.mn04.hulzeeth
+  kind: person
+  formKey: outpost-m6-m66:actor:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD
+  enabled: true
+  name: Hulzeeth
+- ref: npc.mn04.mizeera
+  kind: person
+  formKey: jal-veesa:actor:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+  enabled: true
+  name: Mizeera
+- ref: npc.mn04.sells-dry-fish
+  kind: person
+  formKey: jal-veesa:actor:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
+  enabled: true
+  name: Sells-Dry-Fish
 - ref: npc.mn.sesk
   kind: person
   base:
@@ -876,6 +932,56 @@ terms:
   told: '"a worm that swallows riders and carries them through the tunnels of the Hist roots"'
   ask: topic.mn-rootworm
 topics:
+- id: topic.mn04-ask-karsh
+  label: What do you know of Karsh-Naal Camp?
+  person: npc.mn04.paa-shei
+  stages:
+  - 10
+  essential: false
+  intent: "Paa-shei, the cook at the pot by the drying rack at Teel-Fen Weir, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: Karsh-Naal Camp lies a good walk east of the weir, across the marsh; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  tells:
+    to: tribal-camp-m2-m68
+    routes:
+    - - {by: foot, way: marsh, heading: east, distance: a good walk}
+  new: true
+- id: topic.mn04-ask-karsh
+  label: What do you know of Karsh-Naal Camp?
+  person: npc.mn04.hulzeeth
+  stages:
+  - 10
+  essential: false
+  intent: "Hulzeeth, the guard of Teel-Fen Weir, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: Karsh-Naal Camp lies a good walk east of the weir, across the marsh; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  tells:
+    to: tribal-camp-m2-m68
+    routes:
+    - - {by: foot, way: marsh, heading: east, distance: a good walk}
+  new: true
+- id: topic.mn04-ask-karsh
+  label: What do you know of Karsh-Naal Camp?
+  person: npc.mn04.mizeera
+  stages:
+  - 10
+  essential: false
+  intent: "Mizeera, a merchant of Jal-Veesa, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: take the road south to Teel-Fen Weir, a good walk, then go east from the weir across the marsh, a good walk, to Karsh-Naal Camp; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  tells:
+    to: tribal-camp-m2-m68
+    routes:
+    - - {by: foot, way: road, to: outpost-m6-m66, heading: south, distance: a good walk}
+      - {by: foot, way: marsh, heading: east, distance: a good walk}
+  new: true
+- id: topic.mn04-ask-karsh
+  label: What do you know of Karsh-Naal Camp?
+  person: npc.mn04.sells-dry-fish
+  stages:
+  - 10
+  essential: false
+  intent: "Sells-Dry-Fish, a fish merchant of Jal-Veesa, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: take the road south to Teel-Fen Weir, a good walk, then go east from the weir across the marsh, a good walk, to Karsh-Naal Camp; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  tells:
+    to: tribal-camp-m2-m68
+    routes:
+    - - {by: foot, way: road, to: outpost-m6-m66, heading: south, distance: a good walk}
+      - {by: foot, way: marsh, heading: east, distance: a good walk}
+  new: true
 - id: topic.mn04-sesk-opens
   label: (greeting)
   person: npc.mn.sesk

@@ -187,7 +187,7 @@ def _covered(node):
 # record's source (VIEWS), and never stored as rows.
 VIEW_ONLY = {"opening", "placements.anchor.need", "placements.anchor.room", "placements.base.about", "cast.name", "cast.persona",
              "cast.hides", "clues.note", "endings.gives", "endings.costs", "topics.replies",
-             "hooks", "rumours", "topics.core", "topics.passing", "stages.sends"}
+             "hooks", "rumours", "topics.core", "topics.passing", "stages.sends", "topics.tells", "stages.told"}
 VIEW_ACTIONS = {"topics.grants"}     # a list whose entries may be actions (a topic's grants), read by the compiler
 VIEWS = Path(__file__).resolve().parents[2] / "newworld/story/quests"   # the new world's records, as YAML views
 

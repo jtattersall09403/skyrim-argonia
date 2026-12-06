@@ -65,3 +65,22 @@ def test_a_road_with_no_sign_naming_its_end_is_a_world_patch_owed():
     owed = []
     D.leg_faults({"by": "foot", "way": "road", "heading": "south", "distance": "a fair walk"}, JAL, TEEL, owed)
     assert owed == []
+
+
+def test_ask_around_picks_the_way_first_and_never_the_cast():
+    from tools.questform import askaround as A
+    sd = {"from": TEEL, "to": KARSH, "routes": [[{"by": "foot", "way": "marsh"}]]}
+    got, _ = A.pick(sd, set(), {JAL})
+    assert got and got[0]["place"] == TEEL                      # a hostile camp's people never; the way first
+    assert all(not any(p.get("cast") for p in A.people(g["place"]) if p["id"] == g["person"]) for g in got)
+    assert len(got) <= A.MOST
+
+
+def test_a_teller_open_where_no_stage_sends_there_fails():
+    q = {"id": "q", "code": "T", "stages": [{"id": 10, "place": TEEL,
+                                            "sends": {"from": JAL, "to": TEEL}}, {"id": 20, "place": KARSH}],
+         "placements": [{"ref": "p", "formKey": f"{JAL}:actor:x"}],
+         "topics": [{"id": "topic.t", "person": "p", "stages": [20], "tells": {"to": TEEL, "routes": [
+             [{"by": "foot", "way": "road", "heading": "south", "distance": "a fair walk"}]]}}]}
+    f, _ = D.tells_faults(q)
+    assert any("no stage sends the player" in x for x in f)

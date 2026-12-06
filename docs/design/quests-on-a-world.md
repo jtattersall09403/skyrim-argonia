@@ -187,7 +187,7 @@ player played the record with those intents, so the written quest is not played 
 choice with a topic per reply; a line offers only what its result delivers, and a line that moves a stage never
 refuses. A prompt is a sentence the player would say with what they know. A stage that sends the player elsewhere has its `sends` (quest-form.md, "Directions"): the giver tells the way on
 foot and, for a far place, by the travel network, and the journal writes it down; `python3 -m
-tools.questform.directions check` measures every claim. Journal entries tell one step each, in the
+tools.questform.directions check` measures every claim. Where the story suits it the destination is also a topic of people who would know it ([blocks](blocks.md), "Ask around"), each telling their own measured way. Journal entries tell one step each, in the
 first person and the past tense, only what the player has done; objectives are imperatives with a target. Every
 word the player reads is plain ASCII (straight quotes, "-" for a dash, "..." for a trailing-off): the game's fonts
 draw the typographer's marks as a box or nothing.

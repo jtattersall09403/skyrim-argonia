@@ -385,6 +385,38 @@ banner folder: the sign reads "General trader" alone. Proved by `skse/ArgoniaSig
 `tools/tests/test_sign_names.py` (every sign and banner model is in its folders, no harvest is) and one in-game
 reading per deploy; shipped in the stack's `argonia-skse` row.
 
+## Ask around
+
+While a stage sends the player to a place (its `sends`, quest-form.md "Directions"), people who would know the place
+hold a topic named for it and tell their own way there from where they live. It is the form's own vocabulary, with
+no engine piece of its own: each teller is a ref of the record placed on the drafted place's person
+(`formKey: <place>:actor:<person id>`), and each speaks a topic row of one shared id (`topic.<code>-ask-<place>`,
+its prompt "What do you know of <the place>?") whose `stages` are the stages that send the player there, with `tells`: `{to, routes}`
+measured from the teller's place exactly as a `sends` is.
+
+- **Who.** `python3 -m tools.questform.askaround pick <record> <stage>` applies the rule: the place's own people (not a
+  hostile camp's); then the place the player is sent from and the stops and places on the routes; then the places
+  within 1.2 km where the line has already taken the player; then the other places within 1.2 km, nearest first; in
+  each place its travel operators, innkeepers and merchants first, then residents, then guards; never the quest's
+  cast; two a place, four in all. A place within reach that is not drafted is listed as owed: when it is drafted, its
+  people are picked and given the topic.
+- **Direct.** The topic tells the way at once.
+- **Hint, then tell.** The giver names only a town to ask in ("ask around in Stormhold; you may need to grease some
+  palms"). Several people there hold the topic. Their first line hints that they know something and offers the
+  player choices, built as Skyrim builds them (measured in Skyrim.esm: a `(Persuade)` prompt gated GetActorValue
+  Speechcraft >= the SpeechAverage global, 50, its fallback the same prompt with no check; a bribe's prompt names the
+  gold, `(25 gold)`, gated GetItemCount Gold >= 25 and paid by the line's fragment): a persuade answer gated
+  `skill_at_least {skill: speechcraft, value: 50}` with its fallback, a bribe answer gated `gold_at_least` that
+  `take_gold`s, and a way to leave. The telling answer sets the stage that records it: a shown stage numbered between
+  the sending stage and the next, marked `told: <the sending stage>`, whose journal writes down the way as told, whose objectives are the sending stage's,
+  and which every topic and successor open at the sending stage also lists.
+- **Checks.** `directions check` measures every `tells` and reads it in its line, and fails a teller's topic open at
+  a stage that neither sends the player to its place nor is `told` of one that does. Core exchange first holds: a teller with a core line open says
+  only that.
+- **Station.** At the proving ground, one station for each shape (direct; hint then persuade, bribe or leave), each
+  showing the topic only while its stage sends the player, the way told matching the measured way, and the telling's
+  journal entry.
+
 ## How record terms map to blocks
 
 The compiler maps every record term to the form's blocks, and refuses each term outside them, in

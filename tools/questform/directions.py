@@ -277,7 +277,8 @@ def line_text(ref: str, code: str) -> str | None:
     p = LINES / f"{(c or code).lower()}.json"
     if not p.exists():
         return None
-    t = json.loads(p.read_text(encoding="utf-8")).get(topic)
+    d = json.loads(p.read_text(encoding="utf-8"))
+    t = d.get(topic) or d.get(topic.partition("@")[0])
     if not t:
         return None
     return " ".join(" ".join(i.get("lines") or []) for i in t.get("infos") or [])
@@ -318,7 +319,7 @@ def check_sends(s: dict, code: str, journal: str) -> tuple[list[str], list[str]]
         kinds = {leg.get("by", "foot") for legs in routes for leg in legs}
         if not kinds & set(SERVICE) and (net := served_near(a0, end)):
             faults.append(f"far ({m:.0f} m): the travel network serves it ({net}) and no route says so")
-    texts = {"journal": journal or ""}
+    texts = {} if journal is None else {"journal": journal}
     refs = sd.get("lines") or []
     if not refs and not sd.get("back"):
         faults.append("sends: no `lines` name who tells the way (`back: true` only for a way the player came)")
@@ -330,6 +331,39 @@ def check_sends(s: dict, code: str, journal: str) -> tuple[list[str], list[str]]
         miss = [x if isinstance(x, str) else "/".join(x) for x in dict.fromkeys(words) if x and not told(t, x)]
         if miss:
             faults.append(f"the {k} do{'es' if k == 'journal' else ''} not say: {', '.join(miss)}")
+    return faults, owed
+
+
+def tells_faults(q: dict) -> tuple[list[str], list[str]]:
+    """Each ask-around topic (a topic with `tells`: blocks.md "Ask around"): its way from where its speaker lives,
+    measured and said in its line, and open only while a stage sends the player to that place."""
+    code = q.get("code", q["id"])
+    home = {}
+    for pl in q.get("placements") or []:
+        fk = (pl.get("formKey") or "").partition(":")[0]
+        home[pl.get("ref")] = fk if fk in world()[0] else (pl.get("anchor") or {}).get("place")
+    st = {s["id"]: s for s in q.get("stages") or []}
+    sending = {n: (s.get("sends") or {}).get("to") for n, s in st.items()}   # a told stage echoes its sending stage
+    sending.update({n: sending.get(s["told"]) for n, s in st.items() if s.get("told") in st})
+    faults, owed = [], []
+    for t in q.get("topics") or []:
+        tl = t.get("tells")
+        if not tl:
+            continue
+        where = f"{code} {t['id']} ({t.get('person')})"
+        frm, dest = home.get(t.get("person")), tl.get("to")
+        bad = [n for n in t.get("stages") or [] if sending.get(n) != dest]
+        if bad:
+            faults.append(f"{where}: open at stage(s) {bad}, where no stage sends the player to {dest}")
+        if frm not in world()[0] or dest not in world()[0]:
+            faults.append(f"{where}: from {frm} / to {dest}: not census places")
+            continue
+        sd = {"from": frm, "to": dest, "routes": tl.get("routes") or [], "lines": [f"{t['id']}@{t['person']}"]}
+        if frm == dest:
+            sd["routes"] = []
+        f, o = check_sends({"sends": sd}, code, None) if sd["routes"] else ([], [])
+        faults += [f"{where}: {x}" for x in f if not x.startswith("the journal")]
+        owed += o
     return faults, owed
 
 
@@ -485,6 +519,12 @@ def run_check(paths: list[str], quiet: bool = False) -> int:
         for x in f:
             print(f"{where_}: {x}")
         bad += len(f)
+    for qid in sorted(want):
+        f, o = tells_faults(allrecs[qid])
+        for x in f:
+            print(x)
+        bad += len(f)
+        owed_all += o
     for qid in sorted(want - late):
         for x in said_elsewhere(allrecs[qid], before):
             print(f"{allrecs[qid].get('code', qid)} said elsewhere: {x}")

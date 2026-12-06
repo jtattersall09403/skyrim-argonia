@@ -62,6 +62,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
    ends. A rumour line is the quest's: the writer puts it in its own file beside the lines (`<person>.rumours.tsv`), and
    it goes into the quest record's `rumours` rows (`place`, `person`, `text`; quest-write), never into the place's
    talk store. The build gates each to the quest's start window.
+   A quest's ask-around topic (blocks.md "Ask around") is the quest's too: a newly drafted place within reach of a
+   place a quest sends the player to gets the topic for the people the rule picks (`python3 -m
+   tools.questform.askaround pick <record> <stage>`), written as that quest's lines, never into the place's talk store.
 7. **Magic as the people know it.** The brief carries the culture's row of `newworld/sources/magic/magic.json`
    (what its people cast, sell and teach, its hostiles' magic) and the place's `communion` row. People speak of it
    as folk practice, never as a college: a tree is heard, a healer mends, the Naga spit sludge. Only foreigners say

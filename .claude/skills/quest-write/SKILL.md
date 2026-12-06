@@ -279,7 +279,10 @@ The sections are those of [quest-record.md](quest-record.md) §2.
    `python3 -m tools.questform.directions facts FROM TO` take the road, the heading, the distance word, a drafted
    landmark on the way and, for a place 1 km or more away, the travel network's route as well as a way on foot; name
    the giver's topics in `lines`. Its journal entry writes down that way as the giver told it, and the giver's line
-   brief carries it. Conditions and actions only in the terms the compiler accepts (quest-record.md §intro; a use or a
+   brief carries it. Where the story suits it (a place people nearby would know, a hunt for somewhere unmapped), give
+   the destination an ask-around topic (blocks.md "Ask around"): tellers picked by `python3 -m
+   tools.questform.askaround pick`, each with `tells` measured from their own place; or have the giver name only a
+   town to ask in, and build the hint, Speech and bribe answers and the stage that records the telling. Conditions and actions only in the terms the compiler accepts (quest-record.md §intro; a use or a
    read is a `thing_hook` row there); a term the compiler refuses is outside the ceiling.
 9. **Endings**: two or more, each with its outcome table ([principles/choices.md](principles/choices.md)): what the
    player gains and loses in play, who pays and where the player sees it, and the record's `world` and `rewards`
