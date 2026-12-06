@@ -128,20 +128,6 @@
    "extrapolation": "ruin ghosts and undead named in region dangers of the Velothi ruin country"
   },
   {
-   "kind": "red-wolf",
-   "size_class": "predator",
-   "hostility": "hostile",
-   "habitat": "open",
-   "time": "night",
-   "group": [
-    2,
-    4
-   ],
-   "signature": false,
-   "asset": "bmv",
-   "extrapolation": "Black Marsh mod 2 ships red wolf for open drier ground"
-  },
-  {
    "kind": "giant-centipede",
    "size_class": "insect",
    "hostility": "hostile",

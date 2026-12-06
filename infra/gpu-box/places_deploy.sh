@@ -58,6 +58,11 @@ if [ $quests_only = 0 ] && [ $preflight = 0 ]; then
   export ARGONIA_DERIVED=$seal/derived
   fc_dir=$ARGONIA_DERIVED/argonia-faces
 fi
+if [ $preflight = 1 ]; then
+  # a seal is of a commit: refused while the tree holds edits not committed (the preflight's own files excepted)
+  foreign=$(tree_foreign)
+  [ -z "$foreign" ] || { echo "places preflight refused: the tree is not its commit; commit or clear these first:" >&2; echo "$foreign" >&2; exit 1; }
+fi
 if [ $from_seal = 0 ]; then
 if [ $quests_only = 1 ]; then
   # the places plugin the machine holds: the last places deploy's copy, kept by its sha
@@ -223,6 +228,15 @@ if [ $preflight = 1 ]; then
   # the seal: only a green preflight writes one, of exactly the files it built and checked
   ds=(); for d in "$fc_dir" "$hs_dir" "$bn_dir" "$sg_dir" "$st_dir" "$sw_dir"; do ds+=("derived/$(basename "$d")=$d"); done
   ps=(); for p in "${pex[@]}"; do ps+=("scripts/$(basename "$p")=$p"); done
+  # the files the preflight wrote (form ids) committed by path, so the seal's commit is exactly what was built
+  gen=$(tree_generated)
+  if [ -n "$gen" ]; then
+    foreign=$(tree_foreign)
+    [ -z "$foreign" ] || { echo "places preflight refused: the tree changed under the build:" >&2; echo "$foreign" >&2; exit 1; }
+    # shellcheck disable=SC2086
+    tooling/lane_commit.sh -m "places preflight: the form ids its build gave" -- $gen \
+      || { echo "places preflight: its form ids could not be committed" >&2; exit 1; }
+  fi
   seal_make "$lay_key" "$(git rev-parse HEAD)" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
     Argonia.esp="$argonia" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \

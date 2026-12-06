@@ -103,6 +103,18 @@ SEAL_DIR="${ARGONIA_STATE:-$HOME/.argonia/state}/seals"
 # keep the one on the machine and the one about to replace it (0.8 GB of the 82 GB free); older ones are deleted
 SEAL_KEEP=${SEAL_KEEP:-2}
 
+# A seal is of a commit: the paths the preflight's keys read (SEAL_TREE) must be as committed, except the files the
+# preflight itself writes (SEAL_GENERATED, committed by it at its green end). tree_foreign prints each other modified
+# or untracked file under them, one a line; nothing printed: the tree is the commit.
+SEAL_TREE=(newworld story tools plugin papyrus infra mods)
+SEAL_GENERATED='^(newworld/places/[^/]+/formids[^/]*\.json|newworld/story/quests/formids\.json)$'
+tree_foreign() {
+  git status --porcelain --untracked-files=all -- "${SEAL_TREE[@]}" | cut -c4- | sed 's/.* -> //' | grep -Ev "$SEAL_GENERATED" || true
+}
+tree_generated() {
+  git status --porcelain --untracked-files=all -- "${SEAL_TREE[@]}" | cut -c4- | sed 's/.* -> //' | grep -E "$SEAL_GENERATED" || true
+}
+
 seal_make() {
   local key=$1 commit=$2 checks=$3; shift 3; local d="$SEAL_DIR/$key" a name src
   rm -rf "$d.part"; mkdir -p "$d.part"

@@ -471,15 +471,6 @@
     1000
    ]
   },
-  "red-wolf": {
-   "records": [
-    "Skyrim.esm:EncWolfRed"
-   ],
-   "why": "vanilla red wolf; templated",
-   "levels": [
-    2
-   ]
-  },
   "restless-dead": {
    "records": [
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonNaga1",

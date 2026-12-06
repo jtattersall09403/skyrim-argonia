@@ -14,7 +14,9 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 
 ## 1. The forms, as one game
 
-1. `python3 -m tools.questform compile --all --out out/<lane>/questform`, then
+1. `python3 -m tools.questform compile --all --world --out out/<lane>/questform` (`--all` is the story database's
+   staged quests, `--world` the new world's, MN01 onwards, by their YAML views; a world quest that does not fit yet is
+   named and not written), then
    `python3 -m tools.questform check --set out/<lane>/questform`: each quest's own rules and the set's (each quest
    started one way, every stage another form names exists).
 2. `python3 -m tools.questform.scenes check`: every place's scenes keep their rules, and each one's two speakers

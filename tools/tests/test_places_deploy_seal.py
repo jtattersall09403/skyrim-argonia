@@ -96,3 +96,28 @@ def test_argonia_esp_is_rebuilt_when_its_source_moves_and_is_sealed_and_laid():
         assert '"$argonia"' in line, key
     assert 'Argonia.esp="$argonia"' in s
     assert 'C:/argonia/ours/Argonia.esp' in s
+
+
+def test_a_preflight_seals_only_a_commit(tmp_path):
+    """tree_foreign names every edit not committed under the keyed paths, but the preflight's own form ids, which
+    tree_generated names for it to commit; the preflight refuses on the first and commits the second."""
+    repo, state = repo_with_build(tmp_path)
+    (repo / "newworld/places/ashgate").mkdir(parents=True)
+    (repo / "newworld/story/quests").mkdir(parents=True)
+    (repo / "tools").mkdir()
+    for f in ("newworld/places/ashgate/formids.json", "newworld/story/quests/formids.json", "tools/a.py"):
+        (repo / f).write_text("{}")
+    sh(repo, "git add -A && git -c user.email=a@b -c user.name=a commit -qm more", state)
+    src = ". infra/gpu-box/deploy_keys.sh; "
+    assert sh(repo, src + "tree_foreign", state).stdout == ""
+    (repo / "newworld/places/ashgate/formids.json").write_text('{"a": 1}')
+    (repo / "newworld/story/quests/formids.json").write_text('{"a": 1}')
+    assert sh(repo, src + "tree_foreign", state).stdout == ""
+    assert sh(repo, src + "tree_generated", state).stdout.split() == [
+        "newworld/places/ashgate/formids.json", "newworld/story/quests/formids.json"]
+    (repo / "tools/a.py").write_text("x = 1")
+    (repo / "tools/b.py").write_text("y = 1")
+    assert sh(repo, src + "tree_foreign", state).stdout.split() == ["tools/a.py", "tools/b.py"]
+    s = (GPU / "places_deploy.sh").read_text()
+    assert s.index("foreign=$(tree_foreign)") < s.index("refresh --dry-run")
+    assert s.index("tooling/lane_commit.sh") < s.index('seal_make "$lay_key"')

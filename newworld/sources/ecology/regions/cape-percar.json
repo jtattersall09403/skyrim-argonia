@@ -72,20 +72,6 @@
    "cite": "story/lore/topics/fauna-hazards.md#Everyday hazards"
   },
   {
-   "kind": "red-wolf",
-   "size_class": "predator",
-   "hostility": "hostile",
-   "habitat": "open",
-   "time": "night",
-   "group": [
-    2,
-    4
-   ],
-   "signature": true,
-   "asset": "bmv",
-   "extrapolation": "Black Marsh mod 2 ships red wolf for open drier ground"
-  },
-  {
    "kind": "alit",
    "size_class": "game",
    "hostility": "hostile",
