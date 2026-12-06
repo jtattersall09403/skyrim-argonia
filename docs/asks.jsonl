@@ -10,3 +10,5 @@
 {"slug": "place-talk-shows", "title": "Place talk shows in the game (the SEQ file)", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06", "at": "2026-12-06T06:37:36Z"}
 {"slug": "helstrom-hearings", "title": "Helstrom's hearings play (routines)", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06", "at": "2026-12-06T09:05:32Z"}
 {"slug": "captive-and-regard", "title": "A held captive stays in her cage; people who know you greet you so", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06", "at": "2026-12-06T10:51:57Z"}
+{"slug": "guards-no-jarl", "title": "Guards never speak of a Jarl: arrest and guard talk fit Black Marsh", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat 2026-12-06", "at": "2026-12-06T12:06:14Z"}
+{"slug": "helstrom-identity-on-atlas", "title": "Helstrom's city identity plan recorded with the place and shown on its Atlas page", "steps": ["landed"], "evidence": "owner, chat 2026-12-06", "at": "2026-12-06T12:07:32Z"}
