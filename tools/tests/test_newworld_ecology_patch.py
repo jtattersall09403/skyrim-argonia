@@ -82,3 +82,22 @@ def test_check_fails_a_row_no_patch_touches_that_changed(tmp_path):
     f = out / "cy+000.jsonl"
     f.write_text(f.read_text().replace('"x": 4.0', '"x": 5.0'))
     assert E.check(b, out, pat, log=lambda *_: None) == 1
+
+
+def test_a_swap_onto_a_record_already_an_actor_at_another_level_gets_its_own_actor(tmp_path, monkeypatch):
+    monkeypatch.setattr(E, "_bonus", lambda src, a: 0)
+    b = _base(tmp_path)
+    doc = json.loads((b / "actors.json").read_text())
+    doc["actors"].append({"name": "B.esp:RealCroc@D2", "src": "B.esp:RealCroc", "band": "D2", "size": "giant", "level": 30,
+                          "edid_suffix": "D2", "damage_bonus": 0, "hostile": True})
+    for a in doc["actors"]:
+        a.setdefault("hostile", True)
+    (b / "actors.json").write_text(json.dumps(doc))
+    pat = tmp_path / "p.jsonl"
+    pat.write_text(json.dumps({"op": "swap", "from": "A.esp:Croc", "to": "B.esp:RealCroc", "why": "w", "by": "t"}) + "\n")
+    out = tmp_path / "out"
+    E.apply(b, out, pat, log=lambda *_: None)
+    got = {r["id"]: r for r in _shard(out / "cy+000.jsonl")}
+    acts = {a["name"]: a for a in json.loads((out / "actors.json").read_text())["actors"]}
+    assert got["0,0/croc/0"]["actor"] == "B.esp:RealCroc@D2/predator"
+    assert acts["B.esp:RealCroc@D2/predator"]["level"] == 10

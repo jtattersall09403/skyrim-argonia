@@ -156,6 +156,10 @@ def patch(base: Path, pats: list[dict], log=print) -> dict:
                         continue
                     old = actors[o["actor"]]
                     name = r["to"] + o["actor"][len(src):]
+                    if name in actors and actors[name]["level"] != old["level"]:   # the new record already an actor
+                        name += ("_" if "/" in name else "/") + old["size"]                  # at another size (place.py)
+                    if name in actors and actors[name]["hostile"] != old["hostile"]:
+                        name += ("-" if "/" in name else "/") + ("hostile" if old["hostile"] else "calm")
                     if name not in actors:
                         actors[name] = dict(old, name=name, src=r["to"], edid_suffix=edid_suffix(name, old["band"]),
                                             damage_bonus=_bonus(r["to"], old))
