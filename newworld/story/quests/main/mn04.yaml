@@ -388,8 +388,14 @@ stages:
 - id: 10
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.10
-  journalText: "The note from the reed hide sends the sap-takers' jars to Karsh-Naal Camp, a Naga camp in the marsh east of
-    Teel-Fen Weir. I should go there and find out who takes them."
+  sends:
+    from: outpost-m6-m66
+    to: tribal-camp-m2-m68
+    lines:
+    - mn03:topic.mn03-heem-karsh
+    routes:
+    - - {by: foot, way: marsh, heading: east, distance: a fair walk}
+  journalText: "The note from the reed hide sends the sap-takers' jars to Karsh-Naal Camp, a Naga camp a good walk east of Teel-Fen Weir across the marsh. I should go there and find out who takes them."
   onEnter:
   - grantMapMarker: marker.mn04.karsh-naal
   objectives:
@@ -411,7 +417,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.sesk
-  directions: Karsh-Naal Camp lies in the marsh east of Teel-Fen Weir, about as far as Jal-Veesa is from the weir. The cage
+  directions: Karsh-Naal Camp lies a good walk east of Teel-Fen Weir across the marsh, about as far as Jal-Veesa is from the weir. The cage
     stands at the camp's west edge on the creek side, past the old stone ruin. The guards stand at the fire by the longhouse.
   information:
     going: The sap goes to Karsh-Naal Camp, a camp of Naga.
@@ -616,10 +622,16 @@ stages:
 - id: 30
   place: jal-veesa
   journal: text.journal.mn04.30
+  sends:
+    from: tribal-camp-m2-m68
+    to: jal-veesa
+    back: true
+    routes:
+    - - {by: foot, way: marsh, heading: north-west, distance: a long walk, past: [outpost-m6-m66]}
   journalText: "Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose
     leader is Cuts-the-Old-Knot, an Argonian woman. She brews the sap into a draught, and the draught has something
     to do with \"the Eye\". They call the grey paste in the scars \"the seal\". Why drain a tree and then seal it, if
-    they only want its sap? Vosh-Leera in Jal-Veesa should hear this."
+    they only want its sap? Vosh-Leera in Jal-Veesa should hear this. It is a long walk back north-west across the marsh, past Teel-Fen Weir."
   objectives:
   - id: report
     text: text.objective.mn04.report
@@ -857,7 +869,7 @@ terms:
   ask: topic.mn04-vosh-handler
 - term: Helstrom
   meets: 40, topic.mn04-vosh-report
-  told: '"the oldest city, far to the south, where the council sits"'
+  told: '"the oldest city, a long way to the south, where the council sits"'
   ask: topic.mn04-vosh-handler
 - term: the rootworm
   meets: 40, topic.mn04-vosh-report
@@ -972,8 +984,7 @@ topics:
   - 30
   essential: true
   intent: "Vosh-Leera. Tells: she hears it all: the Unbound, Cuts-the-Old-Knot, a draught, \"the Eye\", the seal. This
-    is more than a herald can judge. The order's handler for this country is Nesh-Deeka, who passes in the city as the keeper of its runners, in the Runners' Room of the Xanmeer at Helstrom, the oldest city, far to the south, where the Xeech-Leel's council sits; that is where she sees the order's people. The road
-    there runs through deadly country, so the player is to ride the rootworm, and she tells them what it is: a worm about eight feet long, with clear flesh, that races through the tunnels of the Hist roots under the mud. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree's roots there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Here the root-tender is Weeltul, at the Hist in the middle of the town; the
+    is more than a herald can judge. The order's handler for this country is Nesh-Deeka, who passes in the city as the keeper of its runners, in the Runners' Room of the Xanmeer at Helstrom, the oldest city, a long way to the south, where the Xeech-Leel's council sits; that is where she sees the order's people. On foot the way is the road south to Teel-Fen Weir, a good walk, then on south across the marsh, a long walk, to Helstrom, through deadly country, so the player is better to ride the rootworm, and she tells them what it is: a worm about eight feet long, with clear flesh, that races through the tunnels of the Hist roots under the mud. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree's roots there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Here the root-tender is Weeltul, at the Hist in the middle of the town; the
     fare is twenty-five gold. At Helstrom it comes up under the city tree, and the root-tender there can
     point the way to the Xanmeer. She pays the player a hundred gold. Does: sets stage 40, whose start gives the
     gold. Checks: nothing."
@@ -1048,8 +1059,7 @@ topics:
   stages:
   - 40
   essential: true
-  intent: 'Weeltul. Tells: she is glad to send the player, who brought the moss for her tree, and calls the worm whenever
-    they are ready; the fare is twenty-five gold, paid to her when the player is ready to go; at Helstrom, Cheeval-Xu, the
+  intent: 'Weeltul. Tells: she is glad to send the player, who brought the moss for her tree, and calls the rootworm whenever they are ready; the fare is twenty-five gold, paid to her when the player is ready to go; at Helstrom, Cheeval-Xu, the
     root-tender there, can point the way to the Xanmeer, the great stone hall of the city. (How the worm is ridden is
     Vosh-Leera''s, told just before.) Does: sets stage 90. Checks: nothing.'
   uses:

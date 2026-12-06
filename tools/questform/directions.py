@@ -352,15 +352,19 @@ def route_words(sd: dict) -> str:
     return " | or: ".join(out)
 
 
-def said_elsewhere(q: dict) -> list[str]:
-    """Every sentence of the record's written lines that names one other place with a phrase of the distance table:
-    the phrase, and any compass word with it, against the way from where its speaker stands (or from the place it
-    names with "of")."""
+def said_elsewhere(q: dict, before: dict | None = None) -> list[str]:
+    """Every sentence of the record's written lines and journal entries that names one other place with a phrase of
+    the distance table: the phrase, and any compass word with it, against the way from where its speaker stands (a
+    journal entry: where the player stands when it is written, the stage's place before it) or from the place it
+    names with "of"."""
     code = q.get("code", q["id"]).lower()
     p = LINES / f"{code}.json"
-    if not p.exists():
-        return []
     places = world()[0]
+    said: list[tuple[str, str, str]] = []      # (where it is said, who stands where, the text)
+    for s in q.get("stages") or []:
+        here = (before or {}).get((q["id"], s["id"])) or s.get("place")
+        if s.get("journalText") and here in places:
+            said.append((f"journal {s['id']}", here, s["journalText"]))
     home = {}
     for pl in q.get("placements") or []:
         anc = pl.get("anchor") or {}
@@ -373,12 +377,12 @@ def said_elsewhere(q: dict) -> list[str]:
     names = sorted(((v["name"], k) for k, v in places.items() if v.get("name")), key=lambda x: -len(x[0]))
     phrases = [w for _, _, ws in BANDS for w in ws]
     out = []
-    for topic, t in json.loads(p.read_text(encoding="utf-8")).items():
-        here = home.get(t.get("speaker"))
-        if not here:
-            continue
-        for info in t.get("infos") or []:
-            for sent in re.split(r"(?<=[.!?])\s+", " ".join(info.get("lines") or [])):
+    for topic, t in (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}).items():
+        if home.get(t.get("speaker")):
+            said += [(topic, home[t["speaker"]], " ".join(i.get("lines") or [])) for i in t.get("infos") or []]
+    for topic, here, text in said:
+        if True:
+            for sent in re.split(r"(?<=[.!?])\s+", text):
                 said = [w for w in phrases if says(sent, w) and not re.search(
                     rf"{re.escape(w)}\s+(?:on\s+)?(?:past|beyond|further)", sent, re.I)]
                 if not said:
@@ -461,6 +465,7 @@ def run_check(paths: list[str], quiet: bool = False) -> int:
     want = {load(p)["id"] for p in records(paths)}
     bad = 0
     owed_all = []
+    before = predecessors(allrecs)
     late = set(json.loads(OWED.read_text(encoding="utf-8"))["quests"]) if OWED.exists() else set()
     for qid, q, s, a, b in sending(allrecs):
         if qid not in want:
@@ -481,7 +486,7 @@ def run_check(paths: list[str], quiet: bool = False) -> int:
             print(f"{where_}: {x}")
         bad += len(f)
     for qid in sorted(want - late):
-        for x in said_elsewhere(allrecs[qid]):
+        for x in said_elsewhere(allrecs[qid], before):
             print(f"{allrecs[qid].get('code', qid)} said elsewhere: {x}")
             bad += 1
     for o in dict.fromkeys(owed_all):

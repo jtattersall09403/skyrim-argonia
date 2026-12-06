@@ -138,7 +138,9 @@
      "You found the Unbound and Cuts-the-Old-Knot, a draught for \"the Eye\" and a grey paste that they call the seal. I have heard all of it.",
      "This is more than a root-herald can judge. It must go to Nesh-Deeka, who hears the order's people in the south and sends them where they are needed.",
      "In Helstrom she is known as the keeper of the city's runners, in the Runners' Room of the Xanmeer. That is where she sees the order's people.",
-     "Helstrom is the oldest city, far to the south, and the Xeech-Leel's council sits there. Take these hundred gold for your work."
+     "Helstrom is the oldest city, a long way to the south, and the Xeech-Leel's council sits there.",
+     "On foot, take the road south to Teel-Fen Weir, which is a good walk. From the weir, go on south across the marsh to Helstrom.",
+     "That is a long walk through deadly country, so you would do better to ride the rootworm. Take these hundred gold for your work."
     ],
     "facts": [
      "fact.mn04.handler"
@@ -216,7 +218,7 @@
     "variant": "main",
     "prompt": "Vosh-Leera says you can send me to Helstrom by the rootworm.",
     "lines": [
-     "You brought the moss for my tree, so I am glad to send you. I will call the worm whenever you are ready.",
+     "You brought the moss for my tree, so I am glad to send you. I will call the rootworm whenever you are ready.",
      "The fare is twenty-five gold. Pay me when you are ready to go.",
      "At Helstrom, ask Cheeval-Xu, the root-tender there, for the way to the Xanmeer, the great stone hall of the city."
     ],

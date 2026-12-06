@@ -464,8 +464,18 @@ stages:
     - door.mn.tally-room
     - unlocked
   journal: text.journal.mn05.10
+  sends:
+    from: jal-veesa
+    to: helstrom
+    lines:
+    - mn04:topic.mn04-ride
+    - mn04:topic.mn04-vosh-report
+    routes:
+    - - {by: rootworm, to: helstrom, fare: 25}
+    - - {by: foot, way: road, to: outpost-m6-m66, heading: south, distance: a fair walk}
+      - {by: foot, way: marsh, heading: south, distance: a long walk}
   journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. She keeps the city's runners in the Runners' Room of the Xanmeer, the great stone hall at the far end of Helstrom's main street.
-    Weeltul can send me there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold. The worm comes up at the
+    Weeltul can send me there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold. To walk instead, Vosh-Leera said to take the road south to Teel-Fen Weir, a good walk, then go on south across the marsh, a long walk, to Helstrom. The worm comes up at the
     root landing under Helstrom's city tree, and the rootworm handler there can point the way to the Xanmeer."
   objectives:
   - id: nesh

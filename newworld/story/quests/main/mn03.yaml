@@ -518,8 +518,14 @@ stages:
 - id: 40
   place: outpost-m6-m66
   journal: text.journal.mn03.40
-  journalText: "Vosh-Leera knew the place from what I told her. It is Teel-Fen Weir, a weir-wardens' camp south of
-    Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own. Heem-Jasa minds its tree there, and
+  sends:
+    from: jal-veesa
+    to: outpost-m6-m66
+    lines:
+    - topic.mn03-tell-hide
+    routes:
+    - - {by: foot, way: road, heading: south, distance: a fair walk}
+  journalText: "Vosh-Leera knew the place from what I told her. It is Teel-Fen Weir, a weir-wardens' camp a good walk south of Jal-Veesa by the road down the creek, where a young Hist grew from the roots of Jal-Veesa's own. Heem-Jasa minds its tree there, and
     Vosh-Leera told me to see what she knows before I go near the hide."
   objectives:
   - id: heem
@@ -544,7 +550,7 @@ stages:
         npcAlive: npc.mn.heem-jasa
   learns:
   - fact.mn03.teel-fen
-  directions: Teel-Fen Weir is south of Jal-Veesa down the creek, a short walk; its tents stand on a platform round
+  directions: Teel-Fen Weir is a good walk south of Jal-Veesa by the road down the creek; its tents stand on a platform round
     the young tree beside a woven weir.
   information:
     going: In the vision, I saw Teel-Fen Weir, whose young Hist grew from Jal-Veesa's roots.
@@ -888,8 +894,7 @@ topics:
   stages:
   - 30
   essential: true
-  intent: 'Vosh-Leera. Tells: that is Teel-Fen Weir, a weir-wardens'' camp of the Sedge-Wardens a short walk south of the
-    town down the creek, where a young Hist grew from the roots of Jal-Veesa''s own tree. Its minder is Heem-Jasa; go to
+  intent: 'Vosh-Leera. Tells: that is Teel-Fen Weir, a weir-wardens'' camp of the Sedge-Wardens a good walk south of the town by the road down the creek, where a young Hist grew from the roots of Jal-Veesa''s own tree. Its minder is Heem-Jasa; go to
     her on the platform round the tree. In the vision the player saw a stack of jars at the entrance of a concealed hide, and it looked like someone might be keeping stolen sap in them; the player is to see what Heem-Jasa
     knows first, and be careful at the hide. Does: sets stage 40. Checks: nothing.'
   uses:
@@ -903,7 +908,7 @@ topics:
   - 50
   - 60
   essential: false
-  intent: 'Vosh-Leera. Tells: a few wardens'' tents on platforms at the weir south of the town, where they work eel traps;
+  intent: 'Vosh-Leera. Tells: a few wardens'' tents on platforms at the weir a good walk south of the town by the road down the creek, where they work eel traps;
     their young tree rose from Jal-Veesa''s roots within living memory, and they are wary of strangers. Checks: nothing.
     Does: nothing.'
   new: true
@@ -912,7 +917,7 @@ topics:
   person: npc.mn.heem-jasa
   stages: [50, 90, 91]
   essential: false
-  intent: "Heem-Jasa. Tells: tree-minder of Teel-Fen Weir; she tends the young tree and makes remedies from the fungus on
+  intent: "Heem-Jasa. Tells: tree-minder of Teel-Fen Weir, with Jal-Veesa a good walk north up the road; she tends the young tree and makes remedies from the fungus on
     its roots, never its sap, and sells them to the wardens. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn03-heem-who-early
@@ -1017,7 +1022,7 @@ topics:
   - 90
   - 91
   essential: false
-  intent: 'Heem-Jasa. Tells: a camp of tribeless Naga in the marsh east of the weir, about as far again as Jal-Veesa is
+  intent: 'Heem-Jasa. Tells: a camp of tribeless Naga a good walk east of the weir across the marsh, about as far again as Jal-Veesa is
     from here; they rob the road and sell their blades to whoever pays. Nobody from the weir goes there. Checks: nothing.
     Does: nothing.'
   new: true
