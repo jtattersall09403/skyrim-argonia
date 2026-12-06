@@ -83,9 +83,22 @@
  "objectives": [
   {
    "number": 10,
-   "text": "Kill the mudcrab by the cage.",
+   "text": "Go out to the cage at post 40.",
    "shown_at": [
     10
+   ],
+   "completed_at": [
+    15
+   ],
+   "targets": [
+    "door.pg37.cage"
+   ]
+  },
+  {
+   "number": 15,
+   "text": "Kill the mudcrab by the cage.",
+   "shown_at": [
+    15
    ],
    "completed_at": [
     20

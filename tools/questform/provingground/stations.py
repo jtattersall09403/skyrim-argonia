@@ -1584,7 +1584,8 @@ def _pg37(st):
     f.stage(40, "I opened the cage. Keeper 40 should hear of it.")
     f.stage(50, "Keeper 40 heard that the cage is open. The captive is gone.", [{"do": "switch_off", "ref": c}],
             ending="completed")
-    f.objective(10, "Kill the mudcrab by the cage.", [10], [20], [cr])
+    f.objective(10, "Go out to the cage at post 40.", [10], [15], [d])
+    f.objective(15, "Kill the mudcrab by the cage.", [15], [20], [cr])
     f.objective(20, "Speak to the captive through the bars.", [20], [30], [c])
     f.objective(30, "Open the cage.", [30], [40], [d])
     f.objective(40, "Tell Keeper 40 in the hall the cage is open.", [40], [50], [k])
