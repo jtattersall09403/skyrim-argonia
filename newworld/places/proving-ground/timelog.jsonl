@@ -622,3 +622,6 @@
 {"t": "phase", "at": 1796531545.07, "name": "land", "note": "", "pass": "p1796530520"}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796531557.15, "end": 1796531569.47, "secs": 12.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796530520", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "pass", "at": 1796531583.3, "edge": "end", "what": "faults seen judged on its build; three-spell teach station; F016 seen", "pass": "p1796530520"}
+{"t": "pass", "at": 1796531634.15, "edge": "start", "what": "prepare routes: pg08 + outposts' owed walks", "id": "p1796531634", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796531730.28, "name": "tool fix: faults landed cure", "note": "", "pass": "p1796531634"}
+{"t": "pass", "at": 1796531747.07, "edge": "end", "what": "prepare routes: pg08 + outposts' owed walks", "pass": "p1796531634"}
