@@ -216,7 +216,8 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   forward (OR 2026-11-06).
 - Every stage makes plain what to do (#50). The opening needs a quest stage and a journal entry for each thing to
   do next (walk 4, OR 2026-11-08). Quest markers on the map and in the game for objectives and for things to pick
-  up or use; directions in dialogue are not relied on alone (walk 6).
+  up or use; directions in dialogue are not relied on alone (walk 6). The player may hide the markers (the settings
+  page "Argonia", chat 2026-12-06, #118), so every stage still carries its marker and its directions.
 - The opening must not be slow (#50), and happens where the player already is, so a new player cannot wander off
   before it completes (OR 2026-11-10). It is now small and Morrowind-like: the man outside the barge's door speaks
   first, the player is not on his list, and is sent to a named person who inducts them into the main quest's

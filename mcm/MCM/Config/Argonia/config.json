@@ -1,0 +1,29 @@
+{
+  "modName": "Argonia",
+  "displayName": "Argonia",
+  "minMcmVersion": 2,
+  "content": [
+    { "text": "Finding your way", "type": "header" },
+    {
+      "id": "bQuestMarkers:Main",
+      "text": "Quest markers",
+      "help": "Shows where a quest wants you to go: on the compass, on the map and floating over the target. Off, you find the way from what people tell you. The compass itself stays.",
+      "type": "toggle",
+      "valueOptions": { "sourceType": "ModSettingBool" }
+    },
+    {
+      "id": "bFastTravel:Main",
+      "text": "Fast travel from the map",
+      "help": "Lets you travel to a place you have found by choosing it on the map. Boats and other paid passages work either way.",
+      "type": "toggle",
+      "valueOptions": { "sourceType": "ModSettingBool" }
+    },
+    {
+      "id": "bCitiesOnMap:Main",
+      "text": "Major cities on the map",
+      "help": "Marks Black Marsh's eight great cities on the map from the start, so you have somewhere to aim for. You can fast travel to one only once you have been there.",
+      "type": "toggle",
+      "valueOptions": { "sourceType": "ModSettingBool" }
+    }
+  ]
+}

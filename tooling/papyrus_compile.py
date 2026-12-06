@@ -28,6 +28,12 @@ SOURCES = HOME / ".argonia" / "ref" / "vanilla-scripts" / "Source" / "Scripts"
 FLAGS = SOURCES / "TESV_Papyrus_Flags.flg"
 # SKSE's own script sources (the staged mod's), imported before the game's: our scripts call SKSE's Papyrus functions
 SKSE = HOME / ".argonia" / "stack" / "MO2" / "mods" / "skse" / "Scripts" / "Source"
+# SkyUI's and MCM Helper's script headers (MCM Helper's public sources, MIT: github Exit-9B/MCM-Helper scripts/public, and
+# its SKI_PlayerLoadGameAlias), for ARG_Settings (an MCM menu); fetched once by `build`, never committed
+MCM = HOME / ".argonia" / "ref" / "mcm-sources"
+MCM_URL = "https://raw.githubusercontent.com/Exit-9B/MCM-Helper/main/scripts/"
+MCM_FILES = ("public/MCM.psc", "public/MCM_ConfigBase.psc", "public/SKI_ConfigBase.psc", "public/SKI_QuestBase.psc",
+             "private/SKI_PlayerLoadGameAlias.psc")
 PIN = "e4dee0860914d75e770d3f9ab374f7aba474b701"
 PATCH = REPO / "tooling" / "caprica-linux.patch"
 CXXFLAGS = "-fms-extensions -fpermissive -w -msse4.2"
@@ -40,10 +46,21 @@ def ready() -> str:
     if not FLAGS.exists():
         return (f"the game's script sources are missing ({SOURCES}): copy the Creation Kit's Scripts.zip from the play "
                 f"machine to ~/.argonia/ref/vanilla-scripts/ and unpack it there")
+    if any(not (MCM / Path(f).name).exists() for f in MCM_FILES):
+        return f"SkyUI's and MCM Helper's script headers are missing ({MCM}): run tooling/papyrus_compile.py build"
     return ""
 
 
+def headers() -> None:
+    """SkyUI's and MCM Helper's headers under MCM, fetched once."""
+    MCM.mkdir(parents=True, exist_ok=True)
+    for f in MCM_FILES:
+        if not (MCM / Path(f).name).exists():
+            subprocess.run(["curl", "-sfL", "-o", str(MCM / Path(f).name), MCM_URL + f], check=True)
+
+
 def build() -> int:
+    headers()
     TOOLS.mkdir(parents=True, exist_ok=True)
     if not SRC.exists():
         subprocess.run(["git", "clone", "-q", "https://github.com/Orvid/Caprica.git", str(SRC)], check=True)
@@ -68,7 +85,8 @@ def compile_dirs(dirs: list[Path]) -> tuple[int, str]:
         return 0, "no scripts"
     out = Path(tempfile.mkdtemp(prefix="papyrus-check-"))
     try:
-        imports = ";".join([*map(str, dirs), *([str(SKSE)] if SKSE.is_dir() else []), str(SOURCES)])
+        imports = ";".join([*map(str, dirs), *([str(SKSE)] if SKSE.is_dir() else []), *([str(MCM)] if MCM.is_dir() else []),
+                            str(SOURCES)])
         r = subprocess.run([str(EXE), "-g", "skyrim", "-f", str(FLAGS), "-i", imports, "-o", str(out), "-q",
                             "--ignorecwd", *map(str, dirs)], capture_output=True, text=True, cwd=out)
         text = (r.stdout + r.stderr).strip()

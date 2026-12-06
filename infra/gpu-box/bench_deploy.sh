@@ -155,12 +155,13 @@ else
   # when its content differs from the stamp the last send left on the machine: a sign disc names
   # argonia/still/...wallhanging01.nif, and a bench without it shows the disc's ties and no disc
   "$py" -m tools.newart.still build >/dev/null || echo "bench: tools.newart.still build failed: the still copies are not laid" >&2
-  for d in argonia-still argonia-sway argonia-signs argonia-banners; do
-    src="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/$d"; [ -d "$src" ] || continue
+  # and the player's settings page (MCM Helper's MCM/Config/Argonia), our own committed files under mcm/
+  for d in argonia-still argonia-sway argonia-signs argonia-banners argonia-mcm; do
+    src="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/$d"; [ "$d" = argonia-mcm ] && src="$repo/mcm"; [ -d "$src" ] || continue
     dsha=$(cd "$src" && find . -type f ! -name .stamp -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-64)
     [ "$("$run" ps "Get-Content C:\\argonia\\ours\\derived-NewWorld\\$d\\.stamp -EA SilentlyContinue" | tr -d '\r' | tail -1)" = "$dsha" ] && continue
     "$run" ps "Remove-Item C:\\argonia\\ours\\derived-NewWorld\\$d -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\\argonia\\ours\\derived-NewWorld\\$d | Out-Null" >/dev/null
-    for sub in meshes textures; do [ -d "$src/$sub" ] && "$run" put "$src/$sub" "C:/argonia/ours/derived-NewWorld/$d/" >/dev/null; done
+    for sub in meshes textures MCM; do [ -d "$src/$sub" ] && "$run" put "$src/$sub" "C:/argonia/ours/derived-NewWorld/$d/" >/dev/null; done
     "$run" ps "Set-Content C:\\argonia\\ours\\derived-NewWorld\\$d\\.stamp $dsha" >/dev/null; echo "bench: $d laid"
   done
   step derived

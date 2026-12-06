@@ -109,6 +109,7 @@ static class Generate
         // the seed fails when a quest off that list is refused; unset, the first refusal stops the seed.
         var ids = FormIds.Load(QuestForm.FormIdsPath);
         Magic.BuildNew(mod, mods, ids); // the magic patch's own spells, tomes and powers (Magic.cs), before the quests that teach them
+        Settings.Add(mod, mods, ids); // the player's settings page and the quest that applies it (Settings.cs)
         var refused = new List<string>();
         var retired = plan.GetProperty("quests_retired").EnumerateArray().Select(e => e.GetString()!).ToHashSet();
         var forms = all.Where(f => !retired.Contains(QuestForm.QuestIdOf(f.form))).ToList(); // BM&V-era quest records: in the story data, left out of the build

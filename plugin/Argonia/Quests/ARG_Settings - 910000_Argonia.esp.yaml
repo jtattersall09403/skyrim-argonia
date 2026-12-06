@@ -1,0 +1,38 @@
+FormKey: 910000:Argonia.esp
+EditorID: ARG_Settings
+VirtualMachineAdapter:
+  Scripts:
+  - Name: ARG_Settings
+    Properties:
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: Cities
+      Objects:
+      - Name: ''
+        Object: FF0003:ArgoniaNewWorld.esm
+      - Name: ''
+        Object: FF0009:ArgoniaNewWorld.esm
+      - Name: ''
+        Object: FF000C:ArgoniaNewWorld.esm
+      - Name: ''
+        Object: FF0010:ArgoniaNewWorld.esm
+      - Name: ''
+        Object: FF001F:ArgoniaNewWorld.esm
+      - Name: ''
+        Object: FF005F:ArgoniaNewWorld.esm
+      - Name: ''
+        Object: FF0060:ArgoniaNewWorld.esm
+      - Name: ''
+        Object: FF0065:ArgoniaNewWorld.esm
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 910000:Argonia.esp
+      Alias: 0
+    Scripts:
+    - Name: SKI_PlayerLoadGameAlias
+Flags:
+- StartGameEnabled
+Aliases:
+- Name: Player
+  ForcedReference: 000014:Skyrim.esm

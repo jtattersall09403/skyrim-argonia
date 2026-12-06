@@ -1,7 +1,8 @@
 {
  "blocks": {
   "magic": "0x900000-0x90FFFF",
-  "questform": "0x800000-0x8FFFFF"
+  "questform": "0x800000-0x8FFFFF",
+  "settings": "0x910000-0x9100FF"
  },
  "ids": {
   "magic": {
@@ -1913,6 +1914,9 @@
    "watch": "0x800098",
    "watchmsg:faction": "0x800099",
    "watchmsg:main": "0x800204"
+  },
+  "settings": {
+   "quest:ARG_Settings": "0x910000"
   }
  }
 }

@@ -230,6 +230,7 @@ bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
 sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
+mc_dir="$repo/mcm"   # the player's settings page (MCM Helper's MCM/Config/Argonia), our own committed files
 "$hs_py" -m tools.places.hist_states build
 "$hs_py" -m tools.newart.banners build
 "$hs_py" -m tools.newart.banners check >/dev/null || { echo "places deploy refused: tools.newart.banners check" >&2; exit 1; }
@@ -241,10 +242,11 @@ mark "faces, banners, signs, still copies (build VM)"
 # the build this lay carries: every machine step below is stamped with it, so a rerun of the same build starts at the
 # first step not done, and any change of what is laid lays it all again
 lay_key=$(input_key "$esm" "$esp" "$argonia" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
-  -- infra/gpu-box tools/places/hist_states.py tools/newart)
+  -- infra/gpu-box tools/places/hist_states.py tools/newart mcm)
 if [ $preflight = 1 ]; then
   # the seal: only a green preflight writes one, of exactly the files it built and checked
   ds=(); for d in "$fc_dir" "$hs_dir" "$bn_dir" "$sg_dir" "$st_dir" "$sw_dir"; do ds+=("derived/$(basename "$d")=$d"); done
+  ds+=("derived/argonia-mcm=$mc_dir")
   ps=(); for p in "${pex[@]}"; do ps+=("scripts/$(basename "$p")=$p"); done
   # the files the preflight wrote (form ids) committed by path, so the seal's commit is exactly what was built
   gen=$(tree_generated)
@@ -269,6 +271,7 @@ bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
 sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
+mc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mcm"; [ -d "$mc_dir" ] || mc_dir="$repo/mcm"
 [ $dry = 1 ] && { echo "dry run: nothing sent"; exit 0; }
 # never under the owner's stream: the lay restarts the stack. It waits for the stream to end (up to 4 hours),
 # re-reading every 5 minutes, unless DEPLOY_STREAM_WAITED=1 says the caller already waited.
@@ -307,6 +310,7 @@ lay_step banners "$lay_key" sync_dir "$bn_dir" C:/argonia/ours/derived-NewWorld/
 lay_step signs "$lay_key" sync_dir "$sg_dir" C:/argonia/ours/derived-NewWorld/argonia-signs argonia-signs textures
 lay_step still "$lay_key" sync_dir "$st_dir" C:/argonia/ours/derived-NewWorld/argonia-still argonia-still meshes
 lay_step sway "$lay_key" sync_dir "$sw_dir" C:/argonia/ours/derived-NewWorld/argonia-sway argonia-sway meshes
+lay_step mcm "$lay_key" sync_dir "$mc_dir" C:/argonia/ours/derived-NewWorld/argonia-mcm argonia-mcm MCM
 send_faces() { sync_dir "$fc_dir" C:/argonia/ours/derived-NewWorld/argonia-faces argonia-faces meshes textures; }
 lay_step faces "$lay_key" send_faces
 # the one lay and read-back (readback.sh): the Data copy of each plugin must equal the build's

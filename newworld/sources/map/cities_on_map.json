@@ -1,0 +1,4 @@
+{
+  "why": "The province's eight major cities, shown on the world map from a new game so the player has somewhere to aim for; they can be travelled to only once found, as Skyrim shows its hold capitals. The eight are the place records of importance 5 with a population of 60 or more (newworld/sources/research/places). Each names its map marker in ArgoniaNewWorld.esm by its editor id, ANW_MapMarker_<place>. The player's 'Major cities on the map' setting (MCM page Argonia) hides them again.",
+  "cities": ["archon", "blackrose", "gideon", "helstrom", "lilmoth", "soulrest", "stormhold", "thorn"]
+}

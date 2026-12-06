@@ -94,7 +94,7 @@ def test_a_relaunch_lays_the_derived_pieces_the_plugin_names():
     shows the disc's ties and no disc, so the relaunch lays the derived folders before the game starts."""
     s = SCRIPT.read_text()
     start = s.index("stack.ps1 menu -World NewWorld -Hand -Bench")
-    laid = s.index("for d in argonia-still argonia-sway argonia-signs argonia-banners")
+    laid = s.index("for d in argonia-still argonia-sway argonia-signs argonia-banners argonia-mcm")
     assert laid < start
     assert "tools.newart.still build" in s[:laid]
     assert "derived-NewWorld\\\\$d\\\\.stamp" in s[laid:start]
