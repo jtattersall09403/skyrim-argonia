@@ -362,6 +362,23 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   topic of people who would know it, for further directions from where they stand; a giver may only name a town to
   ask in ("You may need to grease some palms"), where several people hint and tell on Speech or a bribe. Markers
   stay (OR 2026-12-06).
+- Directions come in many shapes, never one or two of the same shape: "overuse of the 'a good walk'/'a fair walk'
+  format. This is like the problem we had with 'I'm to' earlier [...] don't just swap for one other thing because
+  then that will be overused instead". Bethesda's givers place a thing by landmark and leg, not by length; a
+  distance word is the exception (OR 2026-12-06).
+- Directions follow the journey "step by step as the player will make it", with "specific landmarks": "I am pretty
+  sure I would miss it if I were just told 'a good walk east'" (OR 2026-12-06).
+- The first trip to Helstrom in the main quest: "they shouldn't tell you the on foot directions, they should just
+  tell you to take the rootworm because the overland route is too dangerous for you right now". Where a send gives a
+  travel route alone, the line says why (OR 2026-12-06; this replaces the earlier rule that every send also gives
+  an on-foot way, where they differ).
+- A named person the player is sent to in a place: "most people in that place have that person's name as one of
+  their general topics and will tell you what they know about them and give you directions to them (or something
+  could also say they don't know [...] but generally most should, to help you find them)" (OR 2026-12-06).
+- Routes are "a combination of things [...] road south to x, then from there a boat to y [...] then walk east
+  until you hit a river, then follow the river south"; a minor place near a major one: "direct you to the more
+  major place and tell you to ask around"; "sometimes you should have to speech/bribe people to get local
+  directions" (OR 2026-12-06).
 - A speaker never describes their own doings in an accuser's words (a robber does not say "robbery"). No
   closing question that does not follow from the line. The player does not know a speaker's trade until told. No
   two people share a sentence word for word. Talk of trade or of danger is true of what the player will then meet
