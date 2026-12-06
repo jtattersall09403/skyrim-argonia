@@ -13,7 +13,8 @@
 ## Walk (last helstrom-4, 2026-12-06)
 - Owed at the next slot: XSGMEE and 11GR3E from inside, 8G52S8, the Whiterun save-name control, Dragonsreach's
   music, the Xanmeer hearing, three Tally chests, the road in for grass, F060, F015; and from staffing one still
-  per quarter at a working hour, the three trainers' menus and one trader's by E, the balm hearing at 13.
+  per quarter at a working hour, the three trainers' menus and one trader's by E, the balm hearing at 13; a night
+  still (20 to 23 h) at the city Hist and its sap pool for the torchbugs (LOOK108, LOOK109).
 ## Houses at 1.02 (landed 898c7e67f, Feather Exchange after)
 - Every tower unit (dome, entrance, door, frame) at 1.02, doors seated: open 135 x 188, headroom 184-185, sill 0
   (Stew Pot leaf 119; Causeway Watch 183). Sap House set to the common door offset; Feather Exchange raised 17.

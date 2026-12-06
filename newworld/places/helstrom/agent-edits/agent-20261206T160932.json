@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261206T160932",
+ "place_id": "helstrom",
+ "name": "torchbugs at night by the city Hist and over its sap pool's north rim",
+ "at": "2026-12-06T16:09:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK108PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -67560.0,
+     53900.0,
+     150.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "torchbugs at night by the city Hist and over its sap pool's north rim (Skyrim's nocturnal insect spawner, two together)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T16:09:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK109PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -67470.0,
+     53840.0,
+     152.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "torchbugs at night by the city Hist and over its sap pool's north rim (Skyrim's nocturnal insect spawner, two together)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-06T16:09:32Z"
+  }
+ ]
+}
