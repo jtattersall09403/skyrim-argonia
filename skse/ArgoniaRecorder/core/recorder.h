@@ -133,7 +133,7 @@ struct PlayClock {
   double last{-1};
   double max_step{0.5};
   double advance(double now, bool paused) {
-    if (last >= 0 && !paused && now > last) played += std::min(now - last, max_step);
+    if (last >= 0 && !paused && now > last) played += (std::min)(now - last, max_step);
     last = now;
     return played;
   }
