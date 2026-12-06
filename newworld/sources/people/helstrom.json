@@ -320,7 +320,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she keeps the gathered eggs warm in the Egg House by day until they go to the egg pool at the Hist",
+    "attitude": "curt",
+    "cares": "the eggs and their clutches; who comes near the Egg House",
+    "register": "brisk",
+    "why": "the egg-tender of a house shut to strangers, wary of anyone she does not know"
+   }
   },
   {
    "id": "helstrom.2XGAS6151RPSP9V039WAPCAVWE",
@@ -643,7 +650,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she oils and scrapes scales and sells plain balms from her hut, and grooms both elders",
+    "attitude": "warm",
+    "cares": "scales and skin, balms, and the gossip she hears while she grooms",
+    "register": "plain",
+    "why": "a poor grown child of her house who talks to everyone she grooms"
+   }
   },
   {
    "id": "helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT",
@@ -861,7 +875,14 @@
    ],
    "relations": [],
    "age_band_why": "the backstory: 'oldest'",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "he leads the levy's day watch, teaches the blade at the Levy's Post in the afternoons and walks the evening patrol",
+    "attitude": "civil",
+    "cares": "the levy and its quarrels, the city's peace, the blade",
+    "register": "official",
+    "why": "the oldest who serves in the levy and the one who keeps its order"
+   }
   },
   {
    "id": "helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F",
@@ -1978,7 +1999,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he left his father Wujeel's crowded house and sells balm at the Balm House for half the price of his father's salve",
+    "attitude": "civil",
+    "cares": "his balms, their price, and beating his father's trade",
+    "register": "salesman",
+    "why": "a young seller who enjoys underselling his father"
+   }
   },
   {
    "id": "helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE",
@@ -2777,7 +2805,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she smokes fish at the Smokehouse and sells it from there; the house stands back from the lane",
+    "attitude": "civil",
+    "cares": "smoked fish, trogfish and swamp ray, and the smoke that brings buyers",
+    "register": "plain",
+    "why": "a grown child of her house who works the smokehouse all day"
+   }
   },
   {
    "id": "helstrom.VT71KAR18C85YJV38BTMS9WE2X",
@@ -2895,7 +2930,14 @@
     }
    ],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she fletches and sells arrows and bows at the Feather Exchange and teaches archery to buyers who shoot badly",
+    "attitude": "civil",
+    "cares": "feathers, straight arrows and good shooting; Beelum-Sah's trapping",
+    "register": "plain",
+    "why": "a fletcher whose fletching hunters of three tribes buy"
+   }
   },
   {
    "id": "helstrom.041MSR40K1Q7QSE19P9WVQ8YEK",
@@ -2962,7 +3004,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she makes snares and sells feathers and game at the Trappers' Hut in the mornings",
+    "attitude": "civil",
+    "cares": "snares, traplines, feathers and small game",
+    "register": "brisk",
+    "why": "a trapper's grown child who works the traplines with her household"
+   }
   },
   {
    "id": "helstrom.KF9XW7089ABBAK7Q4EFG3DH3QH",
@@ -3962,7 +4011,14 @@
     }
    ],
    "age_band_why": "a grandparent (a parent of a parent)",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she keeps the Stew Pot from noon to midnight, and the north of the city eats there in the evenings",
+    "attitude": "warm",
+    "cares": "her pot, her eaters, and who is hungry",
+    "register": "plain",
+    "why": "the elder of her house, who keeps the city's second hearth"
+   }
   },
   {
    "id": "helstrom.HD30TDCTDY5CBQWW164SXD9DA4",

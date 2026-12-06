@@ -2186,7 +2186,7 @@
     },
     {
      "kind": "trader-apothecary",
-     "by": "Wujeel, the sap and herb seller, at the mixing bench of her healer's hut (Wujeel's House)"
+     "by": "Wujeel, the sap and herb seller, at the mixing bench of his healer's hut (Wujeel's House)"
     },
     {
      "kind": "trader-spells",
@@ -2244,7 +2244,7 @@
     {
      "kind": "trainer",
      "line": "Journeyman Alchemy (the sap-seller)",
-     "by": "Wujeel, at the mixing bench of her healer's hut"
+     "by": "Wujeel, at the mixing bench of his healer's hut"
     },
     {
      "kind": "shrine-blessing",
@@ -2399,7 +2399,7 @@
      {
       "space": "01ArgonianHouseinside.4",
       "holds": "service",
-      "why": "Wujeel's sap and herbs, and alchemy taught, at her bench"
+      "why": "Wujeel's sap and herbs, and alchemy taught, at his bench"
      },
      {
       "space": "01BlackRoseJail",

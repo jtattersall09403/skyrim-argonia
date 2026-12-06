@@ -384,7 +384,7 @@
 {"place_id":"helstrom","seq":28,"give_kind_id":"trainer","detail":"Journeyman Archery (the fletcher of the Feather Exchange)","count":1}
 {"place_id":"helstrom","seq":29,"give_kind_id":"trader-innkeeper","detail":"the Smokehouse: smoked fish and pickled frogs' eyes","count":1}
 {"place_id":"helstrom","seq":30,"give_kind_id":"trader-innkeeper","detail":"the Stew Pot, the city's second hearth, open until midnight","count":1}
-{"place_id":"helstrom","seq":31,"give_kind_id":"trader-jeweller","detail":"the Carvers' Hall's charms of bone and feather","count":1}
+{"place_id":"helstrom","seq":31,"give_kind_id":"trader-jeweller","detail":"the Carvers' Hall's rings and necklaces, carried in by the rafts","count":1}
 {"place_id":"helstrom","seq":32,"give_kind_id":"trader-apothecary","detail":"the Balm House: scale balm and fleshfly emollient at half the price of Wujeel's salve","count":1}
 {"place_id":"helstrom","seq":33,"give_kind_id":"trader-clothier","detail":"the Weavers' Hall's reed mats and dyed cloth","count":1}
 {"place_id":"helstrom","seq":34,"give_kind_id":"trader-hunter","detail":"the Trappers' Hut's snares, feathers and small game","count":1}
