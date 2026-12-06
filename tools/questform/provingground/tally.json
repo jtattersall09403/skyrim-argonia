@@ -126,7 +126,10 @@
   },
   "line.tells": {
    "used_by": [
-    "MN04"
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05"
    ]
   },
   "must_live.fail": {
