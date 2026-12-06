@@ -132,3 +132,12 @@ def test_run_fails_placed_kinds_only_and_checks_the_copy():
     copies["ANW_T_XRace"]["M"]["project"] = "Actors\\Y\\YProject.hkx"
     res = A.run(actors, bindings, a, copies)
     assert res["failing"] == ["good"] and "copy of the race differs" in res["kinds"]["good"]["reason"]
+
+
+def test_borrowed_vanilla_race_fails_unless_allowed():
+    from tools.newworld.ecology.anim_audit import borrowed_race
+    assert borrowed_race("Black Marsh.esm:1Crocodile", "01D320:Skyrim.esm")
+    assert not borrowed_race("Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMCrocodile",
+                             "000D62:Here There Be Monsters - Curse of Cipactli.esp")
+    assert not borrowed_race("Skyrim.esm:EncDeer", "0CF89B:Skyrim.esm")
+    assert not borrowed_race("Black Marsh.esm:0Forestspider", "04E507:Skyrim.esm")

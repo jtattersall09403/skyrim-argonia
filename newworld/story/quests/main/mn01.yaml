@@ -352,8 +352,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: 'ArgoniaNewWorld.esm:020076'
-    about: the ecology's weakest crocodile (ANW_BM_1Crocodile, bindings.json kind crocodile, level 1 there)
+    id: 'ArgoniaNewWorld.esm:020245'
+    about: Here There Be Monsters' crocodile at the ecology's weakest band (eco:CIPHTBMCrocodileSalt@D2, bindings.json kind crocodile; its own race, never the wolf-race Black Marsh one)
   name: Young Crocodile
   level: 3
   hostile: true

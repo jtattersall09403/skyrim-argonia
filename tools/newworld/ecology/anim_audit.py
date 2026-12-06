@@ -89,6 +89,33 @@ def nif_info(data: bytes) -> dict:
         return {"skinned": None, "strings": set()}
 
 
+BETHESDA = {"skyrim.esm", "update.esm", "dawnguard.esm", "hearthfires.esm", "dragonborn.esm"}
+# The owner's rule (2026-12-06): a borrowed race is a problem only where its movement and sounds are really jarring
+# for the animal (a crocodile that runs, barks and howls as a wolf). Creatures reviewed and kept on a vanilla race they borrow, each with its reason. Any other placed creature of a
+# mod that wears a vanilla race fails: it moves, sounds and attacks as that vanilla animal (a crocodile that barks).
+BORROWED_RACE_ALLOWED = {
+    "Black Marsh.esm:0Forestspider": "a spider on the frostbite spider's race: the race fits the animal; no own-race "
+                                     "forest spider in our mods",
+    "Black Marsh.esm:0Forestspidergiant": "as the forest spider",
+    "Black Marsh.esm:0ForestGuardian": "a tree spirit on the flame atronach's race (it floats, no fire attack); no "
+                                       "own-race treant in our mods; candidates listed for the lead 2026-12-06",
+    "Black Marsh.esm:0GuardianNature": "as the forest guardian",
+    "Black Marsh.esm:HornedLizard": "a small lizard on the skeever's race: it scuttles and squeaks like a small animal",
+    "Black Marsh.esm:bluelizard": "as the horned lizard",
+    "Black Marsh.esm:Leopard": "a big cat on the sabre cat's race: it stalks, leaps and snarls as a big cat does",
+    "Black Marsh.esm:Panther": "as the leopard",
+}
+PEOPLE_RACES = {"ArgonianRace", "ArgonianRaceVampire", "KhajiitRace", "NordRace", "ImperialRace", "BretonRace",
+                "RedguardRace", "DarkElfRace", "HighElfRace", "WoodElfRace", "OrcRace"}
+
+
+def borrowed_race(src: str, race_key: str) -> bool:
+    """A mod's creature wearing a race of Skyrim's own masters, not reviewed onto the allow list."""
+    plugin = src.split(":", 1)[0].lower()
+    race_plugin = race_key.split(":", 1)[-1].lower()
+    return plugin not in BETHESDA and race_plugin in BETHESDA and src not in BORROWED_RACE_ALLOWED
+
+
 def race_files(race) -> dict:
     """A RACE's skeleton (ANAM) and behaviour project (MODL .hkx) per sex, by its MNAM / FNAM sections."""
     out: dict[str, dict] = {"M": {}, "F": {}}
@@ -221,6 +248,9 @@ class Audit:
             bad.append("race record not found")
             return out
         out["race"] = {"key": rk, "edid": race.edid}
+        if race.edid not in PEOPLE_RACES and borrowed_race(src, rk):
+            bad.append(f"wears the vanilla race {race.edid}: it moves, sounds and attacks as that animal; use a "
+                       "mod's creature with its own race, or review it onto BORROWED_RACE_ALLOWED with a reason")
         female = bool((eff.sub("ACBS") or b"\0\0\0\0")[0] & 1)
         out["female"] = female
         files = race_files(race)["F" if female else "M"]

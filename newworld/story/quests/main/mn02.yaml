@@ -206,7 +206,7 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: '020076:ArgoniaNewWorld.esm'
+    id: '020245:ArgoniaNewWorld.esm'
   name: Young Crocodile
   level: 3
   hostile: true
@@ -219,7 +219,7 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: '020076:ArgoniaNewWorld.esm'
+    id: '020245:ArgoniaNewWorld.esm'
   name: Young Crocodile
   level: 3
   hostile: true

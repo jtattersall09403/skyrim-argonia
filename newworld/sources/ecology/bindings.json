@@ -155,7 +155,7 @@
    "records": [
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMWamasu",
     "King of the Murkmire.esp:Wamasu01",
-    "Black Marsh.esm:01Wamasu1"
+    "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMWamasu"
    ],
    "why": "wamasu from three Black Marsh mods",
    "levels": [
@@ -207,7 +207,7 @@
    "records": [
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMCrocodile",
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMCrocodileSalt",
-    "Black Marsh.esm:1Crocodile",
+    "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMCrocodile",
     "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
     "King of the Murkmire.esp:EncCrocodileBlackMarsh02"
    ],
@@ -235,7 +235,7 @@
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2",
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3",
     "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER",
-    "Black Marsh.esm:Viper2"
+    "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER"
    ],
    "why": "HTBM small snakes",
    "levels": [
@@ -379,7 +379,7 @@
   },
   "marsh-turtle": {
    "records": [
-    "Black Marsh.esm:Turtle",
+    "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale",
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung",
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
    ],
@@ -521,7 +521,7 @@
   },
   "haj-mota": {
    "records": [
-    "Black Marsh.esm:Turtle",
+    "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale",
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
    ],
    "why": "the lore's haj mota is a large armoured swamp turtle: Black Marsh's and HTBM's turtles",
