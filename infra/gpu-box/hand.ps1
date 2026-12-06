@@ -46,6 +46,12 @@ $sc = @{ ESC = 0x01; ENTER = 0x1C; TAB = 0x0F; SPACE = 0x39; TILDE = 0x29; E = 0
          R = 0x13; F = 0x21; Q = 0x10; T = 0x14; Y = 0x15; Z = 0x2C; X = 0x2D; C = 0x2E; V = 0x2F; M = 0x32; J = 0x24
          SHIFT = 0x2A; CTRL = 0x1D; ALT = 0x38; BACK = 0x0E; F5 = 0x3F; F9 = 0x43
          UP = 0x1C8; DOWN = 0x1D0; LEFT = 0x1CB; RIGHT = 0x1CD }
+$sc.ESCAPE = $sc.ESC; $sc.RETURN = $sc.ENTER; $sc.BACKSPACE = $sc.BACK
+# every key is known before any is pressed: a name neither in the table nor a hex scancode stops the call with the names
+foreach ($k in ($Keys -split ',' | Where-Object { $_.Trim() })) {
+  $n = ($k.Trim() -split ':')[0]
+  if (-not $sc.ContainsKey($n) -and $n -notmatch '^(0x)?[0-9A-Fa-f]{1,3}$') {
+    throw "unknown key $n (known: $(($sc.Keys | Sort-Object) -join ', '), or a hex scancode)" } }
 $g = Get-Process SkyrimSE -EA SilentlyContinue | Select -First 1
 if ($g -and $g.MainWindowHandle -ne 0) { [Hand]::SetForegroundWindow($g.MainWindowHandle) | Out-Null }
 function Press($tok) {

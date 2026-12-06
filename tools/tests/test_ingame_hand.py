@@ -97,6 +97,17 @@ def test_every_still_has_its_state_beside_it_and_a_caption_strip(tmp_path):
     assert not list(still.parent.glob("*.answer"))
 
 
+def test_a_move_that_brings_back_no_still_fails_with_the_machines_log_and_leaves_no_empty_files(tmp_path):
+    run, _ = fake_run(tmp_path)
+    lines = [("          printf 'LOG TERMINATING ERROR: unknown key ESCAPE\\r\\n' ;;" if "JPG %s" in ln else ln)
+             for ln in run.read_text().splitlines()]
+    run.write_text("\n".join(lines) + "\n")
+    r = call(tmp_path, run, "menu", "-Keys", "ESCAPE")
+    assert r.returncode == 1
+    assert "no still" in r.stderr and "unknown key ESCAPE" in r.stderr
+    assert not list((tmp_path / "shots").glob("*"))
+
+
 def test_every_still_is_stamped_with_the_hashes_the_game_holds(tmp_path):
     run, log = fake_run(tmp_path)
     still = Path(call(tmp_path, run, "gate", "-Keys", "W").stdout.strip())

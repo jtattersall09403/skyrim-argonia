@@ -37,6 +37,10 @@ fi
 c=$(sed -n 's/^STREAMING //p' <<<"$out")
 [ -n "$c" ] && { echo "owner is streaming ($c): refused" >&2; exit 3; }
 sed -n 's/^LOG //p' <<<"$out"
+# hand.ps1 stopped before its still (an unknown key, a terminating error): its log says why; nothing empty is kept
+if ! grep -q '^JPG ' <<<"$out"; then
+  { echo "hand.sh: no still came back from the machine; its log:"; sed -n 's/^LOG /  /p' <<<"$out"; } >&2; exit 1
+fi
 # one past the highest number held, so a still deleted for a retake never has its number reused
 last=$(ls "$dir" 2>/dev/null | sed -n 's/^\([0-9][0-9]*\)-.*\.[pj][np]g$/\1/p' | sort -n | tail -1)
 n=$(printf '%03d' $(( 10#${last:-0} + 1 )))
