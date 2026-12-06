@@ -1726,7 +1726,7 @@ def _pg41(st):
 def _pg42(st):
     f = Form(st); k = f.keeper()
     jar = ITEMS["jar"]
-    t = f.ref(f"thing.{f.sid}.jar", "thing", "item", jar)
+    f.ref(f"thing.{f.sid}.jar", "thing", "item", jar)
     f.stage(0, "", shown=False)
     f.stage(10, "Keeper 45 wants my report. There is a torchbug in a jar by his post.")
     f.stage(20, "I made my report to Keeper 45 and chose.", ending="completed")
