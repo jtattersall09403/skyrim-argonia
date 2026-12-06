@@ -43,3 +43,5 @@
 {"item": "talk:outpost-m13-m65:seen", "state": "done", "evidence": "talk return 2026-12-06 new game: Hara-Jeel, Naa-wulm greeting and two topics (stills 4509-4522)", "at": "2026-12-06T08:06:58Z"}
 {"item": "talk:outpost-m6-m66:seen", "state": "done", "evidence": "talk return 2026-12-06: Paa-shei by walk-up and E, greeting and two topics (stills 4541-4545); Hulzeeth Yourself (4563)", "at": "2026-12-06T08:06:58Z"}
 {"item": "talk:outpost-m11-m63:seen", "state": "done", "evidence": "talk return 2026-12-06: Dee-kai by walk-up and E (4584-4588), Zee-nassa (4603-4606)", "at": "2026-12-06T08:06:58Z"}
+{"item": "talk:tribal-camp-m2-m68:seen", "state": "open", "evidence": "lines read on screen 2026-12-06 (4396-4407) but opened by console activate; delivery needs a walk-up and E (D-walk-delivered-by-eye)", "at": "2026-12-06T08:07:33Z"}
+{"item": "talk:outpost-m13-m65:seen", "state": "open", "evidence": "lines read on screen 2026-12-06 (4509-4522) but opened by console activate; delivery needs a walk-up and E (D-walk-delivered-by-eye)", "at": "2026-12-06T08:07:33Z"}
