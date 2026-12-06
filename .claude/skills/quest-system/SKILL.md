@@ -97,7 +97,7 @@ quest-write rule 10.
 | # | Step | Skill | Leaves behind |
 |---|---|---|---|
 | 1 | The story of the main quest or a faction's line | [story-line](../story-line/SKILL.md) | a line story read on paper: each quest an outline with its sketch, passing `python3 -m tools.questform sketch` |
-| 2 | Each quest as a record that compiles to the form, with what the player is given at each stage | [quest-write](../quest-write/SKILL.md) | the record in the database (a new-world record as its YAML view until its places are in it); its form passing `check` and `reach` |
+| 2 | Each quest as a record that compiles to the form, with what the player is given at each stage | [quest-write](../quest-write/SKILL.md) | the record (quest-write §1 says where it lives); its form passing `check` and `reach` |
 | 3 | A fresh review of the record | [quest-review](../quest-review/SKILL.md) | findings; nothing blocking left |
 | 4 | The designed quest played on paper, milestone by milestone, until a run passes | [quest-playtest](../quest-playtest/SKILL.md), moment 1 | a passing run per way through; its notes carried to the next quest |
 | 5 | The quest's dialogue, then its review | [dialogue-write](../dialogue-write/SKILL.md), [text-review](../text-review/SKILL.md) (its style reader, and its truth reader against the speaker's measured surroundings) | lines in `story/data/quest_lines/`; review hits applied |
@@ -180,8 +180,8 @@ as it finishes, so its real duration times the next like step: `python3 tooling/
 change. The items are `quest:<MN0N>:<step>`, the steps in order `fit` (the record fitted to the built places),
 `dialogue` (written by dialogue-write), `intents` (lines checked against their intents), `built` (quest-build's
 read-back at zero), `deployed`, `walked` (an agent's hand walk in the deployed game, judged by eye with captures on a
-walk sheet) and `confirmed` (the owner's word on his issue); and `quest:plumbing` for the first new-world quest
-build. A station of the block proof is done when `proven --hand` records it. A step found broken again is marked
+walk sheet) and `confirmed` (the owner's word on his issue); and `quest:plumbing`, the builder's own run on the
+new world. A station of the block proof is done when `proven --hand` records it. A step found broken again is marked
 `open` the same way. `python3 tooling/work_status.py list quest` shows where each stands.
 
 ## Tested on

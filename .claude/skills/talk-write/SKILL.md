@@ -80,7 +80,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    (both greetings and `talk.self`; the place, their work and directions where they have their own to say; the news where they have some; a rumour where they carry one, for the quest record), and **Already said near you**. The
    shared answer, `_place.tsv`, is written once by the lead writer of the place from the record, after the people.
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One
-   `dialogue-writer` agent per person, in parallel (at most 20 at once), each given its brief and an output path
+   `dialogue-writer` agent per person, started as dialogue-write section 3 says, in parallel (at most 20 at once), each given its brief and an output path
    (TSV `<topic>\t<text>`); each runs its own find step (dialogue-write section 3) and lint with `--race`.
 5. **Echoes.** Within the place no two people share a fact, a seven-word run or a greeting's opening, and no one
    says a seven-word run in two topics: `python3 -m tools.argonia_world.echoes place --place P` reads 0 clusters;

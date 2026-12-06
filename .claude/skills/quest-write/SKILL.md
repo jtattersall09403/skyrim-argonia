@@ -10,8 +10,8 @@ its outline from [story-line](../story-line/SKILL.md). After this: [quest-review
 [quest-playtest](../quest-playtest/SKILL.md) on the designed form, then the briefs for
 [dialogue-write](../dialogue-write/SKILL.md).
 
-A quest is one **record**: rows in the story database (`story/data`), the only source of truth, edited through its
-YAML view ([quest-record.md](quest-record.md)) and compiled to the quest form
+A quest is one **record**: a quest of the new world is its YAML view (§6 step 1), every other quest rows in the
+story database (`story/data`), each edited through its YAML view ([quest-record.md](quest-record.md)) and compiled to the quest form
 ([quest-form](../../../docs/design/quest-form.md)), which the generic builder turns into the game. Read the database
 only through `python3 -m tools.argonia_world.db query "SELECT ..."` or `db show <table> <id>`. Worked records at the
 ceiling, read from the database so they are current: `python3 -m tools.argonia_world.quest_record export
@@ -391,7 +391,7 @@ Run until all pass, before anyone else reads the quest:
    topics in the record (every person the quest places has at least "Who are you?") and a journal brief. It writes nothing while the record is not whole
    (a missing reference, vocabulary term, `shapeData` section or ending, a step with no skill, a form that fails its
    rules). Then [dialogue-write](../dialogue-write/SKILL.md) per brief, by one `dialogue-writer` agent per person
-   that this lane starts itself (a writer starts its own find agents, which an agent started through another cannot).
+   started by the lane as dialogue-write section 3 says.
    The lane puts the returned lines into the quest's lines file (quest-record.md "The lines file") and compiles
    again: the lines replace the gists. A writer's fact request comes back here: add the fact to the record and rebuild the briefs.
 4. **A fact lives in one row; a cut is a search.** To change or cut a thing, `grep -rn` its id, name and words over

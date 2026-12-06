@@ -240,7 +240,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 - **An ending says who lost what.** Its last words and the greetings after it speak of the job as settled, say what
   it cost whom, and send the player back to whoever gave it.
 - **Evidence the player must read** is pointed to by the journal and the objective, is short, and is handed on to
-  the person it concerns; the turn of a quest never rests on an optional line.
+  the person it concerns (quest-write §3a.2: an optional topic is never the only channel).
 - **A thing that was there from the start may already be taken**: "it was left there", never "it still lies there".
 - **A giver's briefing of the task is four short paragraphs at most**; the rest is told by the people on the spot.
 - **One topic per speaker**: a line several people share is one topic each.
