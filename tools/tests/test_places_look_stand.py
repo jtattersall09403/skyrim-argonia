@@ -119,3 +119,10 @@ def test_a_survey_sheet_spends_no_more_than_its_budget():
     finally:
         survey._cam = orig
     assert Page.calls == 0 and got["failed"] == got["tiles"]
+
+
+def test_a_door_alone_is_stood_at_within_the_games_reach_of_its_leaf():
+    from tools.places.look import standpoint
+    wide = {"radius": 170.0, "building": False}
+    assert standpoint.stand_off(dict(wide, door_leaf=True)) <= standpoint.DOOR_REACH
+    assert standpoint.stand_off(dict(wide, door_leaf=False)) > 300.0

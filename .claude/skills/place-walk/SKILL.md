@@ -65,7 +65,10 @@ By hand: `tools/ingame/hand.sh`.
    way.
 2. **Each building**: a still facing it from the street at eye height, its door and front in frame.
 3. **Each door**: `tools/ingame/hand.sh door <place> <door>` takes the five stills of a door used as a player uses it
-   (the door and its prompt; inside on arriving; turned round; the room's door back out; outside again).
+   (the door and its prompt; inside on arriving; turned round; the room's door back out; outside again). A door
+   inside a room is stood at from `look <place> in <room> stand <door>`, square on to its leaf and within the game's
+   reach of it; a door's leaf can stand hundreds of units off its origin, so a stand by its coordinates proves
+   nothing about its prompt.
 4. **Each room**: the cold look from three views (the door, the far corner, the hearth or counter close up), as
    `place-look` (The cold look) says.
 

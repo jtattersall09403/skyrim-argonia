@@ -22,10 +22,12 @@ FOV = 60.0            # the lens a stand is chosen for (the game's and the look'
 STAND_FILL = 0.8      # the subject spans this share of the frame's width at the stand-off
 MIN_OFF = 128.0       # never nearer the subject's centre than this (plan): a small thing is looked at from two paces
 BUILDING_OFF = 700.0  # a building is seen from 10 m at least, square on
+DOOR_REACH = 140.0    # a door alone is stood at within the game's reach of it (its prompt and name show from here)
 MAX_OFF = 2000.0
 SAMPLES = 48          # points read on the subject's surface
 TRIES = 80            # stands whose view is read, best placed first
 GOOD = 0.9            # a stand with this share in view is taken at once
+DOOR_GOOD = 0.6       # a door's stand square on to its leaf is taken with this share (its frame hides its edges)
 ENOUGH = 0.5          # under this share in view, no stand is offered
 
 
@@ -68,13 +70,27 @@ def subject(pieces: list[dict], door=None, point=None, ground=None) -> dict:
         door_b = math.degrees(math.atan2(door[0] - c[0], door[1] - c[1])) % 360
     return {"P": P, "N": N[k], "centre": c, "radius": float(np.linalg.norm(hi[:2] - lo[:2])) / 2,
             "ids": {p["id"] for p in pieces}, "door": door_b,
-            "building": any(p.get("kind") in ("building", "house") for p in pieces)}
+            "building": any(p.get("kind") in ("building", "house") for p in pieces),
+            "door_leaf": bool(pieces) and all(p.get("kind") == "door" for p in pieces),
+            "door_axis": _axis(pieces[0]) if pieces else None}
+
+
+def _axis(piece: dict) -> float | None:
+    """The bearing a piece's own y axis points (a door's leaf faces along it), from its pose matrix, else its turn."""
+    m = piece.get("m")
+    if m is not None:
+        y = np.asarray(m, float)[:3, 1]
+        return math.degrees(math.atan2(y[0], y[1])) % 360 if abs(y[0]) + abs(y[1]) > 1e-9 else None
+    return math.degrees(float((piece.get("rot") or [0, 0, 0])[2])) % 360
 
 
 def stand_off(sub: dict, fov: float = FOV) -> float:
     """How far off the subject's centre a stand fits it in the frame (its plan's half width filling STAND_FILL of
-    the lens's half width, past the subject's own near side)."""
+    the lens's half width, past the subject's own near side). A door alone is stood at within DOOR_REACH of its
+    leaf, where the game shows its prompt: framing a wide door whole would stand past the reach that is the point."""
     d = sub["radius"] / (STAND_FILL * math.tan(math.radians(fov) / 2)) + sub["radius"] * 0.5
+    if sub.get("door_leaf"):
+        return float(min(d, DOOR_REACH))
     return float(min(MAX_OFF, max(d, BUILDING_OFF if sub["building"] else MIN_OFF)))
 
 
@@ -158,6 +174,9 @@ def find(pieces: list[dict], ground, sub: dict, start=None, mesh=None, near: boo
         r = abs(math.dist(q[:2], c[:2]) - off) / off
         if side is not None:
             r += abs(math.remainder(_bearing(c, q) - side, 360.0)) / 180.0
+        if sub.get("door_leaf") and sub.get("door_axis") is not None:   # square on to the leaf, either face
+            b = _bearing(c, q) - sub["door_axis"]
+            r += min(abs(math.remainder(b, 360.0)), abs(math.remainder(b + 180.0, 360.0))) / 45.0
         return r
     cands.sort(key=rank)
     best, tried = None, 0
@@ -171,7 +190,7 @@ def find(pieces: list[dict], ground, sub: dict, start=None, mesh=None, near: boo
         frac, by = in_view(boxes, sub, eye)
         if best is None or frac > best[0] + 1e-9:
             best = (frac, eye, by)
-        if frac >= GOOD:
+        if frac >= (DOOR_GOOD if sub.get("door_leaf") else GOOD):
             break
     if best is None or best[0] < ENOUGH:
         return {"stand": None, "in_view": round(best[0], 2) if best else 0.0, "tried": tried, "stand_off": round(off),
