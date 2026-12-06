@@ -1048,10 +1048,12 @@ def _speaks_first(fm: Form):
     for ln in fm.lines:
         if ln["kind"] != "speaks_first":
             continue
+        # its twins (the same words as ordinary lines) between them cover where it opens and where it closes
         twin = [m for m in fm.lines if m["kind"] in ("topic", "greeting") and m["speaker"] == ln["speaker"]
                 and m["text"] == ln["text"] and m["results"] == ln["results"]
-                and m["first_stage"] <= ln["first_stage"] and ln["last_stage"] <= m["last_stage"]]
-        if not twin:
+                and ln["first_stage"] <= m["last_stage"] and m["first_stage"] <= ln["last_stage"]]
+        ends = (ln["first_stage"], ln["last_stage"])
+        if not all(any(m["first_stage"] <= e <= m["last_stage"] for m in twin) for e in ends):
             out.append(("speaks-first-has-line", f"line {ln['id']} speaks first and has no ordinary line with the "
                         "same speaker, words, results and stages"))
     return out

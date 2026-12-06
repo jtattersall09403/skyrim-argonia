@@ -863,8 +863,15 @@ class Compiler:
             for m in made:
                 if m["prompt"]:
                     m["prompt"] = rules.labelled(m["prompt"], want)
-            if t.get("kind") == "speaks-first" and made:     # a quest has one speaks-first line: the first
-                made.append({**made[0], "kind": "speaks_first", "prompt": None})
+            if t.get("kind") == "speaks-first" and made:     # a quest has one speaks-first line, open over the topic's
+                # whole window (its package's stage condition): never only the first of its stages, which one way skips
+                # (its package checks one stage range, so the run of the quest's stages the topic holds unbroken
+                # from its first; a stage the topic skips closes it)
+                held = {n for m in made for n in order if m["first_stage"] <= n <= m["last_stage"]}
+                lo = min(held)
+                run = [n for n in order if n >= lo]
+                hi = next((run[i - 1] for i in range(1, len(run)) if run[i] not in held), max(held))
+                made.append({**made[0], "kind": "speaks_first", "prompt": None, "first_stage": lo, "last_stage": hi})
             for i, m in enumerate(made):
                 m["id"] = f"{topic}@{npc}#{m['first_stage']}-{m['last_stage']}" + (f".{i}" if len(made) > 1 else "")
                 ids_of.setdefault(topic, []).append(m)

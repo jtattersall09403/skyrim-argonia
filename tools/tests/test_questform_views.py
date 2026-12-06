@@ -113,3 +113,11 @@ def test_a_given_load_order_item_takes_its_name_from_the_records_things(world):
     form, refused = qc.compile_quest(world, "quest.main.mn03")
     assert form is not None, refused
     assert form["names"]["065A64:Skyrim.esm"] == "Potion of Cure Poison"
+
+
+def test_a_speaks_first_line_holds_the_unbroken_run_of_its_topics_stages(world):
+    # Dralin's topic is open at 31 to 36 (one stage per trade pick) and 40; his package checks one range, so the line
+    # holds 31 to 36, never 31 alone (every pick but the first skipped it) nor across stage 37, which the topic skips
+    form, refused = qc.compile_quest(world, "quest.main.mn01")
+    assert form is not None, refused
+    assert [(ln["first_stage"], ln["last_stage"]) for ln in form["lines"] if ln["kind"] == "speaks_first"] == [(31, 36)]
