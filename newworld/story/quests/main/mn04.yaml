@@ -730,14 +730,14 @@ stages:
 - id: 40
   place: jal-veesa
   journal: text.journal.mn04.40
-  journalText: "Vosh-Leera says this is more than a herald can judge, and paid me a hundred gold. She is sending me to
-    the order's handler, Nesh-Deeka. In the city she keeps the runners, in the Runners' Room of the Xanmeer at Helstrom, far to the south through deadly country. She told me to
-    ride the rootworm, a worm with clear flesh that races through the tunnels made by the Hist roots, swallows its rider
-    whole and lets them off where an air pocket lies under a tree's roots. A root-tender at each stop takes the
-    fare. Here the tender is Weeltul, at the Hist in the middle of the town, and the fare is twenty-five gold. I
-    should ask her to send me."
+  journalText: "Vosh-Leera says this is more than a root-herald can judge. She is sending me to the order's handler,
+    Nesh-Deeka, who is known in Helstrom as the keeper of the city's runners and sees the order's people in the
+    Runners' Room of the Xanmeer. Helstrom is a long way to the south over dangerous ground, so I am to take the
+    rootworm. Weeltul at the Hist pool will call it for me. Vosh-Leera paid me a hundred gold for my work and
+    twenty-five more for the fare."
   onEnter:
   - giveGold: 100
+  - giveGold: 25
   objectives:
   - id: worm
     text: text.objective.mn04.worm
@@ -1069,20 +1069,21 @@ topics:
   - 30
   essential: true
   intent: "Vosh-Leera. Tells: she hears it all: the Unbound, Cuts-the-Old-Knot, a draught, \"the Eye\", the seal. This
-    is more than a herald can judge. The order's handler for this country is Nesh-Deeka, who passes in the city as the keeper of its runners, in the Runners' Room of the Xanmeer at Helstrom, the oldest city, a long way to the south, where the Xeech-Leel's council sits; that is where she sees the order's people. The player is to go by the rootworm and no other way: the overland way to Helstrom is too dangerous for them yet. She tells them what the rootworm is: a worm about eight feet long, with clear flesh, that races through the tunnels of the Hist roots under the mud. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree's roots there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Here the root-tender is Weeltul, at the Hist in the middle of the town; the
-    fare is twenty-five gold. At Helstrom it comes up under the city tree, and the root-tender there can
-    point the way to the Xanmeer. She pays the player a hundred gold. Does: sets stage 40, whose start gives the
-    gold. Checks: nothing."
+    is more than a root-herald can judge. It goes to Nesh-Deeka, the order's handler, known in Helstrom as the keeper of
+    the city's runners, who sees the order's people in the Runners' Room of the Xanmeer. Helstrom is the oldest city, a
+    long way to the south, where the Xeech-Leel's council sits; it is a long journey over dangerous ground, so the
+    player takes the rootworm: Weeltul at the Hist pool calls it. She pays a hundred gold for the work and twenty-five
+    more for the fare (the owner's approved text, 2026-12-06). Does: sets stage 40, whose start gives the gold.
+    Checks: nothing."
   uses:
   - fact.mn04.handler
   new: true
 - id: topic.mn04-vosh-report-2
-  label: How do I get to Helstrom?
+  label: What is the rootworm?
   person: npc.mn.vosh-leera
   stages: [40]
   essential: false
-  intent: 'Vosh-Leera, straight after her report (the report''s second part). Tells: by the rootworm and no other way, because
-    the overland way to Helstrom is too dangerous for the player yet (there is no road past Teel-Fen Weir); the rootworm is a worm about eight feet long, with clear flesh, racing through the tunnels of the
+  intent: 'Vosh-Leera, asked about the rootworm she has just mentioned. Tells: the rootworm is a worm about eight feet long, with clear flesh, racing through the tunnels of the
     Hist roots under the mud; it swallows a rider whole and digests so slowly that a rider could live
     in its belly for months; the rider watches for bubbles, an air pocket, and pushes up through its soft skin there.
     Checks: nothing. Does: nothing.'

@@ -48,3 +48,6 @@
 - Nesh-Deeka's topics told two ways (the block in docs/design/blocks.md): in the Runners' Room ask "The Runners' Room" (the cover answer); `help ARG_F_faction_toh_reel_ka_contact 4`, `player.addfac <id> 0`, ask again (neither answer); `help ARG_F_faction_toh_reel_ka 4`, `player.addfac <id> 0`, ask again (the order's answer only); `player.removefac` both, ask again (the cover answer).
 - Ah-Meesei's own kit (MN05, at the Boatmen's Lodge): woven clothes and a bamboo hat, an Argonian hunting bow and bone dagger; no Dark Brotherhood armour.
 - Xanmeer hall at a hearing's hour (the built scene's hour, set by console): one hearing watched through, every line read; speaker, courier and Meeja-Tsoi at their posts, a greeting and two topics each (talk:helstrom:seen); the three Tally chests. Stills each (#119 items 4, 5).
+## Judged in game (owner, 2026-12-06)
+- Local map: open it in Helstrom; every trader's door and every hall the quests send the player to shows its name
+  on its door marker, as in Whiterun. No street name signs in Helstrom and no written guide to the city.

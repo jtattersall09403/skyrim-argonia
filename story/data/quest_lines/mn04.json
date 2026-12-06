@@ -138,7 +138,7 @@
      "You found the Unbound and Cuts-the-Old-Knot, a draught for \"the Eye\" and a grey paste that they call the seal. I have heard all of it.",
      "This is more than a root-herald can judge. It must go to Nesh-Deeka, who hears the order's people in the south and sends them where they are needed.",
      "In Helstrom she is known as the keeper of the city's runners, in the Runners' Room of the Xanmeer. That is where she sees the order's people.",
-     "Helstrom is the oldest city, a long way to the south, and the Xeech-Leel's council sits there. You will go by the rootworm and no other way, because the country between here and Helstrom is too dangerous for you yet. Take these hundred gold for your work."
+     "Helstrom is the oldest city, a long way to the south, and the Xeech-Leel's council sits there. It is a long journey over dangerous ground. You will take the rootworm. Speak to Weeltul at the Hist pool, and she will call it for you. This hundred is for your work. Here are twenty-five more for the fare."
     ],
     "facts": [
      "fact.mn04.handler"
@@ -151,12 +151,9 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "How do I get to Helstrom?",
+    "prompt": "What is the rootworm?",
     "lines": [
-     "Ride the rootworm; I will send you no other way. No road runs on past Teel-Fen Weir, and you are not ready for the country beyond it.",
-     "The rootworm is a worm about eight feet long, with clear flesh. It races through the tunnels of the Hist roots, under the mud.",
-     "It swallows its rider whole. It digests so slowly that a rider could live in its belly for months.",
-     "Watch through its clear flesh for bubbles, because where you see them there is an air pocket. Push up through its soft skin there to get off."
+     "A worm about eight feet long, with clear flesh. It races through the tunnels of the Hist roots, under the mud. It swallows its rider whole, and digests so slowly that a rider could live in its belly for months. Watch through its flesh for bubbles. Where you see them there is an air pocket, and you push up through the skin there to get off."
     ],
     "facts": []
    }
