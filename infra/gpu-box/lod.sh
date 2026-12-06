@@ -191,8 +191,9 @@ do_send() {  # each file only when the machine's copy differs
     # the machine's copy, read back after the send: the verifier's deploy row compares it with the build
     [ -n "$SMALL" ] || case "$f" in *.esm) mkdir -p "$repo/out/newworld/verify"; echo "$have" > "$repo/out/newworld/verify/play-esm.sha256" ;; esac
   done
-  # the places plugin is laid by places_deploy.sh alone (with its SEQ and scripts); the LOD is made over the one laid
-  if [ -n "$PLACES" ]; then
+  # the places plugin is laid by places_deploy.sh alone (with its SEQ and scripts); the LOD is made over the one laid.
+  # PLACES_NEXT=1: the caller lays the places straight after this send (update_play_machine.sh), so they are not asked for
+  if [ -n "$PLACES" ] && [ -z "${PLACES_NEXT:-}" ]; then
     have=$("$run" ps "(Get-FileHash 'C:\\argonia\\ours\\newworld\\ArgoniaNWPlaces.esp' -Algorithm SHA256 -EA SilentlyContinue).Hash" | tr -d '\r' | tr 'A-F' 'a-f' | tail -1)
     [ "$have" = "$(sha256sum "$PLACES" | cut -c1-64)" ] || { echo "send: the machine's ArgoniaNWPlaces.esp is not the build's: infra/gpu-box/places_deploy.sh first" >&2; exit 1; }
     echo "send: ArgoniaNWPlaces.esp current"

@@ -189,6 +189,7 @@ parse (once: the lane check's parse of changed data catches it); a world file bu
 | Update | Command run by hand before | Now |
 |---|---|---|
 | 2026-12-06 | the game files check, its key, then the copy, each by hand | `tooling/update_play_machine.sh`, once, when the machine is free and a walk is next |
+| 2026-12-06 | (the update refused its own first run: the world file send asked for the places plugin to be on the machine already, and the update lays the places after it) | the same command; the send leaves the places check to the places step that follows it (PLACES_NEXT) |
 
 ## Measured: the 48 hours to 2026-12-06 13:00
 

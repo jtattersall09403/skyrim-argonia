@@ -92,7 +92,7 @@ elif map_moved; then
   else
     echo "== The world map"
     bash "$gpu/lod.sh" map-only || { say "The world map failed (above); the places were not copied."; finish 1; }
-    "$gpu/run.sh" up >/dev/null && bash "$gpu/lod.sh" send \
+    "$gpu/run.sh" up >/dev/null && PLACES_NEXT=1 bash "$gpu/lod.sh" send \
       || { say "The world file could not be sent (above); the places were not copied."; finish 1; }
     world_key > "$state/play-machine-map.key"; say "World map: made again for the new world file, and the world file sent."
   fi
