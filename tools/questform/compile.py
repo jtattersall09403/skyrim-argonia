@@ -826,6 +826,31 @@ class Compiler:
         replies = {r for v in written.values() for info in v["infos"] for r in info.get("replies", [])} | \
             {r for t in rows for r in t.get("replies") or []}
         order = sorted(set(self.stage_ids) | {0})
+        # an optional step in a chain (blocks.md: core exchange first): a reply gated on what the player holds whose own
+        # replies the line before also offers (the report, the jar if carried, then the choice). As Bethesda pairs a
+        # topic's responses, each later step is said two ways: once the optional step is said (a number it sets, which
+        # the line before resets), and when its gate does not hold; so the optional step alone follows the line before
+        by_row = {(t["id"], t["person"]): t for t in rows}
+        after_opt, opt_flag, resets = {}, {}, {}
+        for t in rows:
+            for r in t.get("replies") or []:
+                o = by_row.get((r, t["person"]))
+                if not o or not o.get("when"):
+                    continue
+                later = [x for x in o.get("replies") or [] if x in (t.get("replies") or [])]
+                if not later:
+                    continue
+                g = self.gate(o["when"], f"topic {r} (an optional step)")
+                if len(g) != 1 or g[0]["is"] == "number_compare":
+                    self.refuse("optional step", f"topic {r}", "an optional step in a chain has one gate the player "
+                                "holds or not (hasItem, goldAtLeast, a skill): the steps after it are said when it "
+                                "does not hold")
+                    continue
+                flag = f"chain.{r.split('.', 1)[-1]}"
+                opt_flag[(r, t["person"])] = flag
+                resets.setdefault((t["id"], t["person"]), set()).add(flag)
+                for x in later:
+                    after_opt[(x, t["person"])] = (flag, {**g[0], "not": not g[0].get("not", False)})
         out, ids_of = [], {}
         for t in rows:
             topic, npc = t["id"], self.use(t["person"], f"topic {t['id']}")
@@ -858,8 +883,16 @@ class Compiler:
             # what saying the line does besides a stage: its `grants` actions (a bare topic id there grants a topic,
             # which the line's stage window already opens)
             grants = self.results([g for g in t.get("grants") or [] if isinstance(g, dict)], f"{where} grants")
+            if (topic, t["person"]) in opt_flag:
+                grants = grants + [{"do": "set_number", "number": opt_flag[(topic, t["person"])], "value": 1}]
+            grants = grants + [{"do": "set_number", "number": f, "value": 0} for f in sorted(resets.get((topic, t["person"]), ()))]
             for m in made:
                 m["results"] = grants + m["results"]
+            if (topic, t["person"]) in after_opt:
+                flag, ungated = after_opt[(topic, t["person"])]
+                made = [x for m in made for x in (
+                    {**m, "conditions": m["conditions"] + [{"is": "number_compare", "number": flag, "op": "=", "value": 1}]},
+                    {**m, "conditions": m["conditions"] + [ungated]})]
             for a, b, gate_sets in fall:
                 hard = any(_bare_hard(gs, gate_sets) for gs in gate_sets)
                 fb = self._text(written, t, fail=True)

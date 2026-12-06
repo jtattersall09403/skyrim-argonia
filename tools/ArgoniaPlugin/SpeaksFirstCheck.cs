@@ -44,6 +44,27 @@ public static class SpeaksFirstCheck
         foreach (var t in m.DialogTopics.Where(t => !openings.Contains(t.FormKey)))
             foreach (var l in t.Responses.SelectMany(i => i.LinkTo).Select(l => l.FormKey).Distinct().Where(starts.Contains))
                 fails.Add($"{t.EditorID}: its reply {(topics.TryGetValue(l, out var lt) ? lt.EditorID : l.ToString())} is also a top-level topic, offered before the line it follows");
+        // an optional step: a reply linked from a line that also links to the reply's own replies is offered alone; each
+        // response of a later step holds only once the optional step is said (a number) or when the optional step's own
+        // gate fails (the same condition, negated), as Bethesda pairs a topic's responses
+        static string Sig(IConditionGetter c) => c.Data.GetType().Name + string.Join(",", c.Data.GetType().GetProperties()
+            .Where(p => p.Name is "Item" or "Reference" or "Global" or "Faction" or "Quest" or "Target" or "ActorValue")
+            .Select(p => p.GetValue(c.Data)?.ToString()));
+        foreach (var t in m.DialogTopics)
+            foreach (var i in t.Responses)
+            {
+                var links = i.LinkTo.Select(l => l.FormKey).ToHashSet();
+                foreach (var o in links.Where(topics.ContainsKey).Select(k => topics[k]))
+                    foreach (var oi in o.Responses.Where(oi => oi.Conditions.Count > 0))
+                        foreach (var later in oi.LinkTo.Select(l => l.FormKey).Where(links.Contains).Where(topics.ContainsKey).Select(k => topics[k]))
+                            foreach (var li in later.Responses)
+                            {
+                                bool Held(IConditionGetter c) => c.Data is IGetGlobalValueConditionDataGetter
+                                    || oi.Conditions.Any(g => Sig(g) == Sig(c) && ((IConditionFloatGetter)g).ComparisonValue == ((IConditionFloatGetter)c).ComparisonValue && g.CompareOperator != c.CompareOperator);
+                                if (!li.Conditions.Any(Held))
+                                    fails.Add($"{t.EditorID}: offers {o.EditorID} and {later.EditorID} at once (response {li.FormKey} holds whether or not the optional step is said)");
+                            }
+            }
         foreach (var f in fails) Console.WriteLine($"FAIL speaks-first-leads {f}");
         Console.WriteLine($"speaks-first-leads: {n} opening(s), {fails.Count} fault(s) (openings and exchanges in order)");
         return fails.Count == 0 ? 0 : 1;

@@ -44,7 +44,10 @@ it) with the same holds. `plugin.sh quests` reads the built plugin back for both
 05DD45, MS05 0534DF): a topic's `replies` (on the record, or on its written line) are offered only as linked replies to
 its line, in its branch and never as top-level topics, and a reply may have replies of its own; the last step sets the
 stage, and a reply open after the stage its line moves to keeps the stage it lands on in its window. `speaksfirst`
-fails a reply that is also a top-level topic.
+fails a reply that is also a top-level topic. An optional step (a reply gated on what the player holds, whose own replies the line before
+also offers: the jar between the report and the choice) is offered alone: each later step is said two ways, as
+Bethesda pairs a topic's responses: once the optional step is said (a `chain.` number it sets as it begins, which the
+line before resets), and when the optional step's gate fails; `speaksfirst` fails a line that offers both at once.
 
 **Core exchange first.** A line may carry `core: true`: it belongs to its speaker's core exchange (a first meeting the
 quest stages, the naming, the offer, the choice, the report back: what the player must finish for the quest to make

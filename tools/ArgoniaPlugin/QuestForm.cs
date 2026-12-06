@@ -1738,7 +1738,7 @@ static class QuestForm
                     t.Name = prompt; t.Category = DialogTopic.CategoryEnum.Topic; t.Subtype = DialogTopic.SubtypeEnum.Custom; t.SubtypeName = new RecordType("CUST");
                     return made = Branch(key, $"{b.Edid}_B_{Sha(key)[..8]}", owner, t, DialogBranch.Flag.TopLevel);
                 });
-                t.Responses.Add(Info("info", l, owner, false));
+                t.Responses.Add(Info("info", l, owner, ChainOnly(l)));
                 foreach (var a in A(l, "answers"))
                     if (!answerBranch.ContainsKey(a.GetString()!)) answerBranch[a.GetString()!] = (c.Mod.DialogBranches.First(x => x.FormKey == t.Branch.FormKey), owner);
             }
@@ -1786,7 +1786,7 @@ static class QuestForm
                         t.Name = prompt; t.Category = DialogTopic.CategoryEnum.Topic; t.Subtype = DialogTopic.SubtypeEnum.Custom; t.SubtypeName = new RecordType("CUST");
                         return ab.br ?? Branch(key, $"{b.Edid}_AB_{Sha(key)[..8]}", ab.owner, t, DialogBranch.Flag.TopLevel);
                     });
-                    t.Responses.Add(Info("info", l, ab.owner, false));
+                    t.Responses.Add(Info("info", l, ab.owner, ChainOnly(l)));
                     break;
                 }
                 case "greeting":
@@ -2019,6 +2019,10 @@ static class QuestForm
             info.Conditions.Add(Cond(cp, CompareOperator.EqualTo, 1));
         }
     }
+
+    // a line whose only results are its chain's step numbers runs them as it begins, so the replies linked from it are
+    // offered by them (the replies a line links to are put before its end fragment runs)
+    static bool ChainOnly(JsonElement l) => A(l, "results").Any() && A(l, "results").All(r => S(r, "do") == "set_number" && (So(r, "number") ?? "").StartsWith("chain."));
 
     // ---- conditions
     static ConditionFloat Cond(ConditionData d, CompareOperator op, float v) => new() { CompareOperator = op, ComparisonValue = v, Data = d };
