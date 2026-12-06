@@ -291,6 +291,14 @@ STATIONS = [
                 "trigger.arrive:marker@outside > trigger.open:door@outside",
                 "trigger.arrive:marker@outside > trigger.line:topic:person@outside",
                 "trigger.open:door@outside > trigger.line:topic:person@outside"]},
+    {"id": "pg37", "post": 40, "title": "A captive who stays in her cage",
+     "why": "a held person (a captive of ours who does not fight) stands inside Skyrim's metal cage with its door Novice-"
+            "locked; a mudcrab switched on beside it fights, hours pass, and she stays on her spot as Skyrim's caged "
+            "captives do; her talk opens through the bars; the cage opened, the ending switches her away",
+     "covers": ["ref.held"]},
+    {"id": "pg38", "post": 41, "title": "Regard raised indoors",
+     "why": "a person in the hall whose stage raises her regard of the player by one: a stranger before, a friend after",
+     "covers": ["result.change_regard:person@inside"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
      "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
@@ -1502,6 +1510,69 @@ def _pg36(st):
     f.step("pick the lock, then open the trapdoor", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
     f.step("tell Keeper 39", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
     return [f]
+
+CAGE = "0AA041:Skyrim.esm"                     # MetalCage01: Skyrim's long metal cage (bars), as Karsh-Naal Camp's
+CAGE_DOOR = "10AA96:Skyrim.esm"                # MetalCageDoor01, hung at the cage's own origin and turn as Bethesda pairs them
+
+
+def _pg37(st):
+    f = Form(st); k = f.keeper(inside=True)   # in the hall: the crab is switched on and the captive off away from the player
+    f.ref(f"thing.{f.sid}.cage", "thing", "existing_base", CAGE, side="things")
+    d = f.ref(f"door.{f.sid}.cage", "door", "existing_base", CAGE_DOOR, side="things", lock={"level": "novice"})
+    c = f.ref(f"person.{f.sid}.captive", "person", "template_person", PERSON, side="beside", held=True,
+              name="Proving Captive")
+    cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, side="loose", enabled=False, hostile=True)
+    for r in f.form["refs"]:      # the cage, its door and the captive keep the post's turn: the door in its doorway
+        if r["id"] != k and r["id"] != cr and "at" in r:
+            r["at"]["rz"] = _posts()["40"]["things"]["rz"]
+    item = ITEMS["lockpick"]
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 40 in the hall let a mudcrab loose by the cage at post 40 outside. The captive in the cage must stay inside.",
+            [{"do": "switch_on", "ref": cr}])
+    f.stage(20, "I killed the mudcrab. The captive is still in her cage.")
+    f.stage(30, "The captive spoke to me through the bars. Keeper 40 gave me lockpicks for the cage.",
+            [{"do": "give_item", "item": item, "count": 3}])
+    f.stage(40, "I opened the cage. Keeper 40 should hear of it.")
+    f.stage(50, "Keeper 40 heard that the cage is open. The captive is gone.", [{"do": "switch_off", "ref": c}],
+            ending="completed")
+    f.objective(10, "Kill the mudcrab by the cage.", [10], [20], [cr])
+    f.objective(20, "Speak to the captive through the bars.", [20], [30], [c])
+    f.objective(30, "Open the cage.", [30], [40], [d])
+    f.objective(40, "Tell Keeper 40 in the hall the cage is open.", [40], [50], [k])
+    f.begin(k)
+    f.trigger("death", cr, 10, 20)
+    f.line(f"{f.sid}.bars", c, "Are you hurt?", "No. I stayed where I stood. Station 40: the captive held her spot.",
+           20, 20, [{"do": "set_stage", "stage": 30}])
+    f.trigger("open", d, 30, 40)
+    f.line(f"{f.sid}.told", k, "The cage is open.", "Then she goes. Station 40.", 40, 40, [{"do": "set_stage", "stage": 50}])
+    f.step("ask Keeper 40 in the hall to begin, then go out to the cage at post 40: a mudcrab comes; watch the captive through the fight", [f"stage {f.edid} >= 10"],
+           [f"enabled {f.a(cr)} yes"])
+    f.step("kill the mudcrab; the captive is still inside the cage", [f"stage {f.edid} >= 20"],
+           [f"objective {f.edid} 20 shown"])
+    f.step("wait three hours by the cage: she is still on her spot", [], [])     # by eye: her spot after the wait
+    f.step("walk up to the bars and press E on her: her talk opens; ask her", [f"stage {f.edid} >= 30"],
+           [f"items player {item} >= 3"])
+    f.step("pick the cage's lock and open it", [f"stage {f.edid} >= 40"], [f"objective {f.edid} 40 shown"])
+    f.step("tell Keeper 40 in the hall", [f"stage {f.edid} >= 50"], [f"enabled {f.a(c)} no", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg38(st):
+    f = Form(st); k = f.keeper(inside=True)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 41 in the hall does not know me yet.")
+    f.stage(20, "Keeper 41 counts me a friend now.", [{"do": "change_regard", "ref": k, "by": 1}], ending="completed")
+    f.objective(10, "Ask Keeper 41 in the hall to count you a friend.", [10], [20], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.friend", k, "Count me a friend.", "I do. Station 41: my regard of you is raised.", 10, 10,
+           [{"do": "set_stage", "stage": 20}])
+    f.step("walk up to Keeper 41 in the hall and press E: she greets you as a stranger; ask her to begin",
+           [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("ask her to count you a friend", [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
+    f.step("step away and come back: she greets you as a friend; getrelationshiprank player on her reads 1", [], [])
+    return [f]
+
+
 
 def records() -> list[dict]:
     """Each station's placements in a quest record's shape (`placements` anchored at the proving ground, its

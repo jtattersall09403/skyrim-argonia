@@ -691,6 +691,50 @@
     "z": 230.0,
     "rz": 0.0
    }
+  },
+  "40": {
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7700.0,
+    "y": -4250.0,
+    "z": 5868.0,
+    "rz": 0.0
+   },
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21900.0,
+    "y": 208950.0,
+    "z": 390.0,
+    "rz": 1.5708
+   },
+   "beside": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22030.0,
+    "y": 208985.0,
+    "z": 298.0,
+    "rz": 1.5708
+   },
+   "loose": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21300.0,
+    "y": 208600.0,
+    "z": 265.0,
+    "rz": 0.0
+   }
+  },
+  "41": {
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7780.0,
+    "y": -4050.0,
+    "z": 5868.0,
+    "rz": 0.0
+   }
   }
  },
  "trigger_ground": {

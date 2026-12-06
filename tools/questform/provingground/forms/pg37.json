@@ -1,0 +1,326 @@
+{
+ "version": 1,
+ "names": {
+  "00000A:Skyrim.esm": "Lockpick"
+ },
+ "quest": {
+  "id": "quest.pg.pg37",
+  "editor_id": "ARG_PG_PG37",
+  "name": "Proving Ground 40: A captive who stays in her cage",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "switch_on",
+     "ref": "person.pg37.crab"
+    }
+   ],
+   "journal": "Keeper 40 in the hall let a mudcrab loose by the cage at post 40 outside. The captive in the cage must stay inside."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I killed the mudcrab. The captive is still in her cage."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "give_item",
+     "item": "00000A:Skyrim.esm",
+     "count": 3
+    }
+   ],
+   "journal": "The captive spoke to me through the bars. Keeper 40 gave me lockpicks for the cage."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I opened the cage. Keeper 40 should hear of it."
+  },
+  {
+   "number": 50,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "switch_off",
+     "ref": "person.pg37.captive"
+    }
+   ],
+   "journal": "Keeper 40 heard that the cage is open. The captive is gone."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Kill the mudcrab by the cage.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg37.crab"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Speak to the captive through the bars.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg37.captive"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Open the cage.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
+   ],
+   "targets": [
+    "door.pg37.cage"
+   ]
+  },
+  {
+   "number": 40,
+   "text": "Tell Keeper 40 in the hall the cage is open.",
+   "shown_at": [
+    40
+   ],
+   "completed_at": [
+    50
+   ],
+   "targets": [
+    "person.pg37.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg37.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7700.0,
+    "y": -4250.0,
+    "z": 5868.0
+   },
+   "name": "Keeper 40"
+  },
+  {
+   "id": "thing.pg37.cage",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "0AA041:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21900.0,
+    "y": 208950.0,
+    "z": 390.0,
+    "rz": 1.5708
+   }
+  },
+  {
+   "id": "door.pg37.cage",
+   "kind": "door",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "10AA96:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21900.0,
+    "y": 208950.0,
+    "z": 390.0,
+    "rz": 1.5708
+   },
+   "lock": {
+    "level": "novice"
+   }
+  },
+  {
+   "id": "person.pg37.captive",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22030.0,
+    "y": 208985.0,
+    "z": 298.0,
+    "rz": 1.5708
+   },
+   "held": true,
+   "name": "Proving Captive"
+  },
+  {
+   "id": "person.pg37.crab",
+   "kind": "person",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "0E4011:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21300.0,
+    "y": 208600.0,
+    "z": 265.0,
+    "rz": 0.0
+   },
+   "hostile": true
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg37.begin",
+   "speaker": "person.pg37.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 40.",
+   "text": "Station 40: A captive who stays in her cage.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg37.bars",
+   "speaker": "person.pg37.captive",
+   "kind": "topic",
+   "prompt": "Are you hurt?",
+   "text": "No. I stayed where I stood. Station 40: the captive held her spot.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  },
+  {
+   "id": "pg37.told",
+   "speaker": "person.pg37.keeper",
+   "kind": "topic",
+   "prompt": "The cage is open.",
+   "text": "Then she goes. Station 40.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 50
+    }
+   ],
+   "first_stage": 40,
+   "last_stage": 40,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "death.person.pg37.crab.10-20",
+   "kind": "death",
+   "ref": "person.pg37.crab",
+   "prerequisite": 10,
+   "sets": 20
+  },
+  {
+   "id": "open.door.pg37.cage.30-40",
+   "kind": "open",
+   "ref": "door.pg37.cage",
+   "prerequisite": 30,
+   "sets": 40
+  }
+ ],
+ "must_live": []
+}

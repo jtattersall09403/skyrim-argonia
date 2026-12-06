@@ -1,0 +1,123 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg38",
+  "editor_id": "ARG_PG_PG38",
+  "name": "Proving Ground 41: Regard raised indoors",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 41 in the hall does not know me yet."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "change_regard",
+     "ref": "person.pg38.keeper",
+     "by": 1
+    }
+   ],
+   "journal": "Keeper 41 counts me a friend now."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Ask Keeper 41 in the hall to count you a friend.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg38.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg38.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7780.0,
+    "y": -4050.0,
+    "z": 5868.0
+   },
+   "name": "Keeper 41"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg38.begin",
+   "speaker": "person.pg38.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 41.",
+   "text": "Station 41: Regard raised indoors.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg38.friend",
+   "speaker": "person.pg38.keeper",
+   "kind": "topic",
+   "prompt": "Count me a friend.",
+   "text": "I do. Station 41: my regard of you is raised.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  }
+ ],
+ "triggers": [],
+ "must_live": []
+}
