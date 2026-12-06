@@ -727,3 +727,4 @@
 {"t": "phase", "at": 1796585913.58, "name": "diagnose MN05 start from records", "note": "", "pass": "p1796585913"}
 {"t": "phase", "at": 1796586011.27, "name": "builder: created alias after its container", "note": "", "pass": "p1796585913"}
 {"t": "cmd", "place": "proving-ground", "verb": "promises", "sub": "", "kind": "checking", "start": 1796586249.75, "end": 1796586251.14, "secs": 1.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796585913", "args": "--check proving-ground", "counts": {}}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796586565.72, "end": 1796586577.03, "secs": 11.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796585913", "args": "check proving-ground --no-build", "counts": {}}
