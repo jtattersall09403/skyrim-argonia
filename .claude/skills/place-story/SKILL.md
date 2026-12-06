@@ -102,9 +102,8 @@ A faction's hall, camp, ship or hidden room that a story mentions may be told to
 ## Needs and the sight test
 
 1. `python3 -m tools.places needs open <place_id>` lists the needs not yet judged. Judge each from the player's
-   side only: met when it is in the place files and a player told nothing would know it by its look, its game label
-   (a room's name, a map marker, a named thing), what stands by it, or a named person who tells them. A building that
-   could serve is not met: say what narrow addition (a name, a lock, a thing, a person's spot) closes the gap.
+   side only, by the test of story-line "What each quest needs of its places" (how the player will know it): met
+   when it is in the place files and passes that test. A building that could serve is not met: say what narrow addition (a name, a lock, a thing, a person's spot) closes the gap.
 2. `python3 -m tools.places sight <place_id>` prepares what a player sees at each need's spot; one fresh `reader`
    says what each spot is before being shown the needs; record each need's result with
    `python3 -m tools.places needs sight <place_id> <seq> --result recognised|"not recognised" --said "<the reader's words>"`.

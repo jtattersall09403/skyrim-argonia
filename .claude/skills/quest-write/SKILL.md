@@ -25,7 +25,7 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
 
 - **A quest of a line** starts from its outline in `story/design/quests/lines/<line>.md`: its people, places, things,
   ways through, stages, choice and endings are given. Build them; invent nothing the outline does not give. A gap goes
-  back to the story's author (story-line §5).
+  back to the story's author (story-line §6, "Hand on").
 - **A minor quest with a row** (most places already have quests as premises: `db query "SELECT id, code, premise
   FROM quest WHERE settlement = '<place id>'"`) starts from it: `python3 -m tools.argonia_world.quest_record export
   <quest id> -o <quest>.yaml`, read its entry in `story/design/quests/50-side-quests.md`, and build on its premise,
@@ -238,7 +238,7 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    1. The entry records what the player has just been told, seen or overheard in the world (sometimes with a little
       more detail). Every fact in it has another carrier at or before that stage, so nothing is learnt first from
       the journal.
-   2. Write the entry to [dialogue-write](../dialogue-write/SKILL.md) section 5 step 3 (B24, B25); it applies to
+   2. Write the entry to [dialogue-write](../dialogue-write/SKILL.md) section 4 (Voice rules, B01, B24, B25); it applies to
       `claim` and plot prose too.
    3. End with the call to action of rule 10; "I'm to" at most once a record (lint B19).
    4. The objective (the toast and the quest list) follows rule 10.
@@ -308,15 +308,14 @@ The sections are those of [quest-record.md](quest-record.md) §2.
 8. **Stages**: journal, objectives with targets, `successors` and `failForward` with their gates, `onEnter`,
    `ending`, `actions` or `approaches`, `learns`, `directions`, `hidden` for the stage the quest waits at before its
    opening line. A stage that sends the player to another place carries `sends` (quest-form.md, "Directions"),
-   listing the giver's topics in `lines`; how a way is told is dialogue-write section 4 (Directions). Walk the
+   listing the giver's topics in `lines`; how a way is told (the way on foot, the network's way, the rootworm, "ask
+   there") is dialogue-write section 4 (Directions). Walk the
    journey first: `python3 -m tools.questform.directions facts FROM TO` gives the usual way and the way with most
    walking, each leg with what a walker meets in order; open the studio's look view where a leg needs seeing. A road
    or way out the way relies on that has no sign at its spot is a signpost owed (a world patch, listed for the
-   world-build lane). A thing the giver mentions that the player cannot know (a travel such as the rootworm) gets a
-   topic to ask what it is; a send by paid travel gives the fare as a result of the line. Choose the way a sensible
+   world-build lane). A send by paid travel gives the fare as a result of the line. Choose the way a sensible
    traveller would take, write it into `sends.routes` as your notes, and write the journal entry and the giver's
-   intent from it. A far place gets the network's way and a way on foot; a travel way alone carries `why`, said
-   in the line. A minor place near a major one is sent to the major place with "ask there", and the major place's
+   intent from it; a travel way alone carries `why`. Where a minor place is sent to a major one, the major place's
    people get the ask-around topic (blocks.md "Ask around": tellers by `python3 -m tools.questform.askaround pick`);
    vary it across a quest line: some told at once, some only for Speech or a bribe (with a way round that is not
    Speech), some by the giver giving only a town to ask in. Every person the quest sends the player to at a place gets the ask for

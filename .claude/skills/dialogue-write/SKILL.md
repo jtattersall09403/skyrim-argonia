@@ -188,8 +188,8 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   cannot yet know (the rootworm) is a topic he can ask about, answered by the speaker. Never paces, steps or metres (B13). A compass word is a broad brushstroke: the whole of the directions only for
   something close ("the hide is west of the weir"); for a far place an opening ("it lies far to the north-west of
   here") followed by the proper way. Distance words are rare. A quest giver tells the brief's way leg by leg, and for
-  a far place the boat, coach or rootworm and where to take it, beside the way on foot unless the brief gives the
-  reason it is the travel way alone; the journal writes down what the line told. A minor place may be told as the
+  a far place the boat, coach or rootworm and where to take it, beside the way on foot unless the brief gives its `why`
+  (the reason it is the travel way alone); the journal writes down what the line told. A minor place may be told as the
   town near it and "ask there". Never add a landmark the brief's walk lacks, change a heading, or skip a turn.
   Vary the shape across speakers and across a quest line: no two people and no two quests of a line built on one
   frame, and a phrase taken out is not replaced by one other phrase used everywhere. The shapes Morrowind and
@@ -208,6 +208,20 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   - A warning in place of a distance: "if you reach the sea, you've gone too far".
   - The hand-off: "ask in Seyda Neen; someone there will know", sometimes for a price.
   A speaker may hedge ("I think", "they say") as their personality would.
+- **Every act belongs to a person (B01).** A roll, a hold, a town, a ship or a law never hears, wants, adds, knows or
+  decides; say who does it, or state the plain fact.
+- **A thing never means, shows, says, tells, suggests or proves something (B24: "jars by a hide mean someone is
+  keeping sap").** Say who saw what and what they made of it, in full sentences ("I saw a stack of jars at the
+  entrance of a concealed hide. It looked like someone might be keeping stolen sap in them.").
+- **Never butt a noun against a noun with the joining word left out, with any verb (B25: "the temple people pray
+  at", "a wreck the fishers call cursed", "a Hist its people say is asleep").** Choose the form the line needs and
+  change it from line to line: the doer leads ("Cats climb that tree"); the fact on the noun ("a sleeping Hist",
+  "sacred ground"); who says it leads ("According to the people who live there, the Hist around which the town is
+  built is asleep"); a passive where the doer does not matter ("ground that is left untouched"); two sentences for
+  two facts; who says it as the verb ("Each crew swears by its ship's figurehead"); a full relative with "that",
+  "which", "where" or "through which", sparingly. "That" every time is one way, not the way. A speaker whose voice
+  card is blunt or brisk (Nord, Orc, Redguard, Breton, Bosmer) may use one short plain clause of at most six words
+  in a reply, never the who-says kind.
 - **Plain and explicit:** who did what and why, in plain clauses (B05); every quest line can be acted on.
 - **British English** spelling and punctuation, no serial comma (B08); the style guide
   (`../../../story/design/text/style-guide.md`) and its culture registers bind every line.
@@ -240,12 +254,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
    under 150 characters): an item that does not fit goes to the topic the record gives it, or comes back as a fact request. Then write each topic's wordings and the listener variants it needs, modelling
    shape and cadence on the picks. Parallel replies (a pick list, a trade's answers) are each worded on their own from
    the start, each a full sentence with its verb and the same items its intent gives, so that no later pass has to
-   vary them. Give
-   every act to a person: a roll, a hold, a town, a ship or a law never hears, wants, adds, knows or decides (B01);
-   say who does it, or state the plain fact. A thing never means, shows, says, tells, suggests or proves something
-   either (B24: "jars by a hide mean someone is keeping sap"): say who saw what and what they made of it, in full
-   sentences ("I saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping
-   stolen sap in them."). Never butt a noun against a noun with the joining word left out, with any verb (B25: "the temple people pray at", "a wreck the fishers call cursed", "a Hist its people say is asleep"): choose the form the line needs and change it from line to line: the doer leads ("Cats climb that tree"); the fact on the noun ("a sleeping Hist", "sacred ground"); who says it leads ("According to the people who live there, the Hist around which the town is built is asleep"); a passive where the doer does not matter ("ground that is left untouched"); two sentences for two facts; who says it as the verb ("Each crew swears by its ship's figurehead"); a full relative with "that", "which", "where" or "through which", sparingly. "That" every time is one way, not the way. A speaker whose voice card is blunt or brisk (Nord, Orc, Redguard, Breton, Bosmer) may use one short plain clause of at most six words in a reply, never the who-says kind.
+   vary them. Word every line under section 4's voice rules (B01, B24, B25).
 4. Run `python3 .claude/skills/dialogue-write/lint.py LINES.txt --race <speaker race>` (required; exit 1 on
    any hit, 0 when clean; a `warn` hit such as B10 never fails the run); fix every hit or note why it stands, and
    justify each B10 warning against `story/design/province-vibe.md` §9 or reword it; then check each `review`

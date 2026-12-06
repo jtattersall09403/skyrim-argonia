@@ -69,9 +69,8 @@ scene (a fade to black, the ending's music and the trees shown changing, then me
 cannot go on without; if one dies the quest fails with a journal entry. Quest-write rule 5 gives the windows, the
 message of a main or faction quest and the person needed only until a stage.
 
-**Every objective has a marker**, save a riddle side quest's place before it is found. Every shown stage has an
-objective with a target switched on; the quest becomes the tracked one with its first objective. Directions in words
-are given as well, and are enough alone: every stage that sends the player to another place carries `sends`
+**Every objective has a marker**, save a riddle side quest's place before it is found (quest-write rule 10).
+Directions in words are given as well, and every stage that sends the player to another place carries `sends`
 (quest-form.md, "Directions"; quest-write §4 step 8), which the reviewer follows on the world's data (quest-review).
 
 **Everything said is true of the built world, by how it is made.** A quest never describes a world; it is written
@@ -83,12 +82,8 @@ onto one. Each step takes its facts from what exists at that step and passes on 
 - *A place's record* takes those needs as promises, and the place is built to them; the build checks each promise
   is there and reads as what it is called (`place-story`). A need the place cannot meet goes back to the story,
   which changes.
-- *Reads as* is judged from the player's side. The player knows only what the game shows: what a thing looks like,
-  the names the game puts on doors, rooms, map markers and things, what stands there, and what people have told
-  them. Deciding in a record that a house is the hatching shed tells the player nothing. So every promised place
-  and thing carries how the player will know it, and it is tested by sight: a fresh reader given only what the
-  player would see and be told there (the surroundings sheet and the game's labels, without our own names for
-  things) is asked what the place is; if they do not say it, the promise is not met.
+- *Reads as* is judged from the player's side and tested by sight, as story-line "What each quest needs of its places"
+  words it (how the player will know it).
 - *A quest record* is written only for places that are built, with every person and thing placed at a spot measured
   from the built place.
 - *Dialogue* is written from the speaker's surroundings sheet (dialogue-write section 1).
@@ -96,8 +91,6 @@ onto one. Each step takes its facts from what exists at that step and passes on 
 
 So a story may be written before its places are built; a quest's record and its words may not. Journal entries follow
 quest-write rule 10.
-
-Read `docs/design/consistency.md` before any work: one world, told the same everywhere, and which side changes when two disagree.
 
 ## The order of work
 
@@ -154,6 +147,7 @@ information plan, answers every miss, and plays it again with a fresh player unt
 
 ## Where the bar and the research live
 
+- Read `docs/design/consistency.md` before any work: one world, told the same everywhere, and which side changes when two disagree.
 - [owner-bar](../../../story/design/owner-bar.md): what the owner wants quests, story and writing to be. Every
   writer and reader reads it first.
 - [province-vibe](../../../story/design/province-vibe.md): the province's mood, cited to the lore; `story/lore/`:

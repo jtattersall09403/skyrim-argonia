@@ -33,22 +33,22 @@ person who is also in a quest's cast says nothing in their own talk that the que
    name its door shows, a station by the one who works it ("Okeeh's cooking fire"), a landmark of `approaches.json`
    by its name there. The writer tells each as dialogue-write sets out, with no "from here" (the speaker moves) and no list of everyone's bearing. A person gives directions only where they know a way of their own (the ferry from the ferryman); the place's shared answer
    gives the rest.
-2. **Address follows standing.** Topic replies are said to a stranger: neutral or cool by temperament. Two
-   greetings a person, `talk.greet-stranger` and `talk.greet-friend` (gated on GetRelationshipRank with the player,
-   < 1 and >= 1, Skyrim's Hello way). At most two warm address terms in all of a person's lines, none to a stranger.
+2. **Address follows standing.** Topic replies are said to a stranger: neutral or cool by temperament. Greetings
+   follow dialogue-write section 2, split at relationship rank 1 into `talk.greet-stranger` and `talk.greet-friend`
+   (Skyrim's Hello way). At most two warm address terms in all of a person's lines, none to a stranger.
 3. **Facts are the place's.** A line states only what the brief contains: the place record and notes, the person's
    own notes and ties, the named things near their spot, the gives, the quests. The writer adds no fact (dialogue-write, section 1); a line that needs one goes back to the record (place-people, the place record or the quest record), and the brief is rebuilt.
 4. **Names** (`story/design/quests/35-cast.md` §54, `86-never-reuse-names.md`) are place-people's; talk_check enforces them: at most a third of a place Verb-the-Noun, an image (water, reed, root, stone...) once a place, no
    canon or never-reuse name for a nobody, nothing Nordic.
-5. **One holder per fact; a topic only where there is something to say** (dialogue-write section 1). The place is one
-   echo window, and `talk_place` assigns each told note of the place to its holder, spread over the people.
+5. **One owner per fact; a topic only where there is something to say** (dialogue-write section 1). The place is one
+   echo window, and `talk_place` assigns each told note of the place to its owner, spread over the people.
    `talk.place`, `talk.work` and `talk.directions` are written for a person only where they have something of their
    own to say. The rest of the place gives the **shared answer**: `newworld/story/talk/<place id>/_place.tsv`, one entry per
    topic (no greetings), plain and short, said by anyone of the place's town faction who has no entry of their own.
    A city's many people share **pools** as Skyrim's townsfolk do: `_<faction>.tsv` (`_guard`, `_household.<id>`, a
    faction of the place's `formids.json`), one entry per topic said by that faction's people who have none of their
    own; a pool member has their own greetings and `talk.self` and needs no sheet. A city gives its own lines to the
-   people a player deals with or hears of (traders, services, quest people, holders of news, the heads), about a
+   people a player deals with or hears of (traders, services, quest people, those who carry news, the heads), about a
    third, and pools the rest by quarter (household) and trade (the levy).
 6. **Rumours are retold.** A quest anchored at the place that none of its people is cast in is carried
    as a rumour by at most two people, each from where they stand, in their own words (quest-write 1b). A rumour line is the quest's: the writer puts it in its own file beside the lines (`<person>.rumours.tsv`), and
@@ -75,7 +75,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
 3. **Briefs.** `python3 -m tools.argonia_world.personality check --place P` reads 0 faults first: every person
    has a sheet (place-people gives it). `python3 -m tools.argonia_world.talk_place briefs --place P
    --out out/talk/P` (one per person; `brief --person ID` for one). Each brief contains who the person is, their
-   sheet (situation, attitude, cares, register) and their voice card, the place, the facts they tell and those they leave to a holder, where they stand, the directions they can give, the story here and their
+   sheet (situation, attitude, cares, register) and their voice card, the place, the facts they tell and those they leave to an owner, where they stand, the directions they can give, the story here and their
    part in it, the place's idea and quarrel from its record, the news they tell (`talk.news`), the topics they answer
    (both greetings and `talk.self`; the place, their work and directions where they have their own to say; the news where they have some; a rumour where they carry one, for the quest record), and **Already said near you**. The
    shared answer, `_place.tsv`, is written once by the lead writer of the place from the record, after the people.
