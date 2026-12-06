@@ -28,3 +28,21 @@ def test_the_tables_refresh_progress_lines_are_not_files():
 def test_a_time_log_runs_no_place_check():
     assert g.places_of(["newworld/places/proving-ground/timelog.jsonl"]) == []
     assert g.places_of(["newworld/places/proving-ground/people.jsonl"]) == ["proving-ground"]
+
+
+def test_a_quest_record_or_line_change_runs_the_places_promises_check():
+    assert g.quest_text_changed(["newworld/story/quests/main/mn01.yaml"])
+    assert g.quest_text_changed(["story/data/quest_lines/mn01.json"])
+    assert not g.quest_text_changed(["tools/ArgoniaPlugin/QuestForm.cs"])
+
+
+def test_the_promises_check_names_a_row_whose_quest_words_went(tmp_path):
+    import json
+    from tools.places import promises
+    d = tmp_path / "p"
+    d.mkdir()
+    (d / "promises.jsonl").write_text(json.dumps({"id": "p01", "said": [{"key": "gone", "where": "MN01 stage 50 journal",
+                                                                        "words": "old"}]}) + "\n")
+    got = promises.said_faults("outpost-m13-m65", d)
+    assert any("p01" in x and "no longer said" in x for x in got)
+    assert any(x.startswith("unsaid:") for x in got)

@@ -366,8 +366,38 @@ def faults(place_id: str, pdir: Path | None = None, cands: list[dict] | None = N
     return bad + S.faults(pdir)
 
 
+def said_faults(place_id: str, pdir: Path | None = None, db: Path = DB, quests: Path = QUESTS) -> list[str]:
+    """The part of the promise list a quest's text moves (seconds, no place files read): a row that says a sentence no
+    longer gathered, and a gathered sentence no row says. The lane check runs it for every listed place when a quest
+    record or its lines change."""
+    pdir = Path(pdir or PLACES / place_id)
+    rows = load(pdir)
+    if not rows:
+        return []
+    have = {c["key"] for c in gather(place_id, db, quests)}
+    said = {s.get("key") for r in rows for s in r.get("said") or []}
+    bad = [f"promise {r.get('id')}: says {s.get('where')}: \"{s.get('words')}\", which is no longer said (the words "
+           f"changed or went: judge them again)" for r in rows for s in r.get("said") or [] if s.get("key") not in have]
+    return bad + [f"unsaid: {c['where']}: \"{c['words']}\" ({c['key']}): no promise row says it"
+                  for c in gather(place_id, db, quests) if c["key"] not in said]
+
+
+def quest_text(places: Path = PLACES) -> int:
+    """`promises --quest-text`: said_faults over every place with a promise list."""
+    n = 0
+    for f in sorted(places.glob("*/promises.jsonl")):
+        for x in said_faults(f.parent.name, f.parent):
+            print(f"{f.parent.name}: {x}")
+            n += 1
+    print(f"promises (quest text): {n} fault(s); cure each by `python -m tools.places promises <place> --fill`, "
+          "then judge and write the row by hand (place-story, the promise list)")
+    return 1 if n else 0
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places promises")
+    if argv[:1] == ["--quest-text"]:
+        return quest_text()
     ap.add_argument("place_id")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--gather", action="store_true")

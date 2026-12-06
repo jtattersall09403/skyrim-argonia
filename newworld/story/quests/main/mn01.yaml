@@ -1187,7 +1187,7 @@ stages:
 - id: 90
   place: outpost-m13-m65
   journal: text.journal.mn01.90
-  journalText: "I need to gather Sithis' beard at Reed-Sill Weir first, a good walk east along the road where it meets the creek. Then I must take it to Vosh-Leera's house in Jal-Veesa, a good walk further east along the road past the weir."
+  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning he struck my name from his roll, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. She will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir. I need to gather Sithis' beard at Reed-Sill Weir first, a good walk east along the road where it meets the creek. Then I must take it to Vosh-Leera's house in Jal-Veesa, a good walk further east along the road past the weir."
   learns:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh

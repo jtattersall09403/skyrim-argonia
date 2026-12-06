@@ -183,6 +183,12 @@ def directions_records(paths: list[str]) -> list[str]:
     return sorted(out)
 
 
+def quest_text_changed(paths: list[str]) -> bool:
+    """A change that can move what a quest says of a place: a quest record, its lines, or the place database."""
+    return any(p.startswith(("newworld/story/quests/", "story/data/quest_lines/", "newworld/story/data/db/",
+                              "tools/places/promises.py")) for p in paths)
+
+
 def tables_made(stdout: str) -> list[str]:
     """The committed table files the refresh changed: the last line it prints (the tools it runs print their own
     progress lines above it, which are not files)."""
@@ -332,6 +338,10 @@ def main(argv=None) -> int:
         ok = step(f"directions ({len(recs)} quests)", [_py(), "-m", "tools.questform.directions", "check", *recs],
                   "python -m tools.questform.directions check <record> names each claim with the measured fact: fix "
                   "the stage's `sends`, its journal or its line (docs/design/quest-form.md, Directions)")
+    if ok and quest_text_changed(paths):
+        ok = step("places' promises (quest text)", [_py(), "-m", "tools.places", "promises", "--quest-text"],
+                  "a place's promise row says quest text that changed: python -m tools.places promises <place> --fill, "
+                  "then judge and write each row by hand against the new words (place-story; consistency.md)")
     for pid in places_of(paths) if ok else []:   # its place rows kept by what they read (tools/places/draft/rowcache.py)
         ok = draft_check(pid, a.base) and ok
     if ok and any(p.startswith("story/data/sick-hist-") or p.endswith("/states.jsonl") for p in paths):
