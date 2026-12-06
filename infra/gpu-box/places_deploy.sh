@@ -94,7 +94,7 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
   rout=$(mktemp); rrc=0
   "$hs_py" -m tools.places refresh $stale 2>&1 | tee "$rout" || rrc=$?   # pipefail: the refresh's own code
   if [ "$rrc" != 0 ]; then
-    grep -E "problem|: |failed" "$rout" | grep -vE "^heavy:|^\{" | tail -20 > "$KEY_DIR/refresh-failed.txt" || true
+    awk '/^FAIL /{n=3} n>0{print; n--} /^[a-z0-9-]+: /{print} /problems?$/{print}' "$rout" | grep -vE "^heavy:" | head -40 > "$KEY_DIR/refresh-failed.txt" || true
     echo "$fail_key" > "$KEY_DIR/refresh-failed.key"
     echo "places deploy refused: ${stale}: its plan failed (rows above); nothing checked or copied" >&2; rm -f "$rout"; exit 1
   fi

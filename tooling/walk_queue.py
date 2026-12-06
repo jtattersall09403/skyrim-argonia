@@ -118,6 +118,8 @@ def main(argv=None) -> int:
         elif o.cmd == "next":
             w = start_next(q)
             print(f"walking: {_line(w)}" if w else _next_line(q))
+            if w and not w["build"].startswith(("proof plugin", "any")):
+                print("first put main's latest work on the play machine: tooling/update_play_machine.sh")
         elif o.cmd == "done":
             w = finish(q, o.id)
             if not w:

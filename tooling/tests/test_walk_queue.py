@@ -13,7 +13,7 @@ def test_queue_order_next_done(tmp_path, monkeypatch, capsys):
     assert wq.main(["add", "--who", "pg", "--walk", "stations", "--build", "proof plugin pg", "--minutes", "14"]) == 0
     assert wq.main(["add", "--who", "ash", "--walk", "outposts", "--build", "any", "--minutes", "34"]) == 0
     wq.main(["next"])
-    assert "walking: #1" in capsys.readouterr().out
+    assert "walking: #1" in capsys.readouterr().out   # a proof walk: the proof plugin, no update named
     wq.main(["next"])   # one walk at a time: the walking one is named again
     assert "walking: #1" in capsys.readouterr().out
     wq.main(["done"])
