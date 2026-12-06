@@ -72,3 +72,11 @@ def test_scale_figure_stands_in_a_doorway_when_asked():
     assert draw.figure_foot(cam, lambda x, y: 5.0, dict(sub, figure=[3.0, -20.0])) == (3.0, -20.0, 5.0)
     x, y, z = draw.figure_foot(cam, lambda x, y: 5.0, sub)
     assert abs(x) >= 50 + draw.FIGURE_GAP - 1e-6 and z == 5.0
+
+
+def test_the_piece_stood_on_is_the_floor_not_an_enclosure(monkeypatch):
+    """A camera on a ship's deck, rails and rigging round it, stands on the ship: it is not inside it."""
+    monkeypatch.setattr(shape, "posed", lambda p: _Shell())
+    h = _house()
+    assert capture.camera_inside((500, 300, 160), [h], 0.0) is not None
+    assert capture.camera_inside((500, 300, 160), [h], 0.0, floor_id="h") is None

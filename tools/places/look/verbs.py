@@ -666,7 +666,8 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
         sc._names = {p["id"]: {"edid": p.get("edid"), "kind": p.get("kind")} for p in sc.everything()}
     ins = None
     if not c.get("ortho"):
-        ins = _blocker(sc, inside, bool(c.get("noplants")))(c["pos"], (c.get("canopy") or {}).get("z"))
+        ins = _blocker(sc, inside, bool(c.get("noplants")))(c["pos"], (c.get("canopy") or {}).get("z"),
+                                                            (c.get("stood") or {}).get("on"))
     subj = {p["id"] for p in (th or {}).get("pieces", [])}
     near, on = {}, None
     if not c.get("ortho"):

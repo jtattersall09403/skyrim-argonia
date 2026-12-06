@@ -118,13 +118,16 @@ def shell(p: dict) -> bool:
 
 
 def camera_inside(pos, pieces: list[dict], ground_z: float | None, room: bool = False,
-                  crowns_cut: float | None = None) -> str | None:
+                  crowns_cut: float | None = None, floor_id: str | None = None) -> str | None:
     """Why the camera stands where it cannot see: under the ground, or inside a piece's box (a tree's: its crown,
-    unless the crowns are cut away under the camera)."""
+    unless the crowns are cut away under the camera). The piece the camera stands on (floor_id: a ship's deck with
+    its rails and rigging round it, a jetty) is its floor, never a piece it is inside."""
     if ground_z is not None and pos[2] < ground_z - 2 and not room:
         return f"the camera is under the ground ({ground_z - pos[2]:.0f} u under it)"
     for p in pieces:
         if p.get("kind") not in SOLID_KINDS or helper_kind(p) or not p.get("model"):
+            continue
+        if floor_id is not None and p.get("id") == floor_id:
             continue
         if p.get("kind") == "clutter" and _size(p) < 120:
             continue
