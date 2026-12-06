@@ -533,3 +533,31 @@ def test_the_same_fault_found_again_reopens_its_row(tmp_path):
     rows = FA.read("town", p)
     assert len(rows) == 1 and r2["id"] == r1["id"] and rows[0]["state"] == "open"
     assert rows[0]["log"][-1]["state"] == "reopened"
+
+
+def test_teach_closes_a_seen_quest_fault(env, tmp_path):
+    places, stills = env
+    repo = tmp_path / "repo"
+    (repo / "skill").mkdir(parents=True)
+    (repo / "skill" / "SKILL.md").write_text("x")
+    F.add("town", 1, "the jailer does not speak first", places=places, stills=stills, **O)
+    rows = F.read("town", places)
+    rows[0]["quest"] = "MN05"
+    F.write("town", rows, places)
+    F.move("town", "F001", "cured", "condition dropped", places=places, stills=stills)
+    F.move("town", "F001", "seen", n=5, places=places, stills=stills)
+    assert [r["id"] for _, r in F.untaught(places)] == ["F001"]
+    with pytest.raises(SystemExit):
+        F.teach("town", "F001", "skill/SKILL.md", places=places, repo=repo)   # a check, a block or why none
+    with pytest.raises(SystemExit):
+        F.teach("town", "F001", "skill/NONE.md", check="speaks first", places=places, repo=repo)
+    F.teach("town", "F001", "skill/SKILL.md", check="speaks first", places=places, repo=repo)
+    assert F.untaught(places) == [] and F.read("town", places)[0]["taught"]["check"] == "speaks first"
+
+
+def test_teach_refuses_a_place_fault(env, tmp_path):
+    places, stills = env
+    (tmp_path / "s.md").write_text("x")
+    F.add("town", 1, "a disc on its rim", places=places, stills=stills, **O)
+    with pytest.raises(SystemExit):
+        F.teach("town", "F001", "s.md", check="seat", places=places, repo=tmp_path)

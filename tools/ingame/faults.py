@@ -22,6 +22,10 @@ python3 -m tools.ingame.faults reopen <place> <id> --ruling "<the owner's or the
                                      one changed only with --amend)
     python3 -m tools.ingame.faults void-walk <day | 823-891> --why "..."      (sets the walk's seen and reopen aside)
     python3 -m tools.ingame.faults churn [<place>] [--json]                     (progress per place and walk round)
+    python3 -m tools.ingame.faults teach <place> <id> --skill <file> (--check <name> | --block <station> | --no-check "<why>")
+                                     (a quest fault's class: the skill line that now prevents it, and the check that
+                                     catches it or the proving-ground station that proves its block)
+    python3 -m tools.ingame.faults untaught [<place>]                          (closed quest faults not yet taught; exit 1)
 
 The ledger is `newworld/places/<place>/walk-faults.jsonl`, committed with the place; no build or map reads it. A row
 keeps every event (`log`); its state is the last event's. The spot (position, heading, pitch, cell, hour) is read from
@@ -30,7 +34,10 @@ session is the day the still was taken. A still shows the current build only by 
 the places plugin (and the world file) in the running game's Data, written at capture by hand.sh; a row is added,
 seen or reopened from a still only when that hash is the hash of this tree's own built plugin of the place (the bench
 plugin out/places/bench/plugin made for it, or the deployed out/places/plugin) and, for a still in the world, of this
-tree's world file. A still with no stamp, or another, is refused. No hash is typed. A row's origin (regression, missed, new-scope) is set when it is added and
+tree's world file. A still with no stamp, or another, is refused. No hash is typed. A quest fault (added with `--quest <id>`) is
+closed only when it is seen cured in the game and taught: its class has a line in the skill that owns the step and a
+check or a proven block where one can exist (`teach`); `untaught` and `churn` list the seen quest rows that are not.
+A row's origin (regression, missed, new-scope) is set when it is added and
 overruled with `origin`; a cure that did not hold is the state `reopened`. A walk's record (`walks.jsonl` beside the
 places) holds the plugin and world hashes its stills carry and the tree's commit: a walk without it is "build not proven" and
 churn does not count it. A voided walk's events stay in the log marked `void` and no longer set a row's state.
@@ -561,6 +568,34 @@ def reopen_by_ruling(place: str, fid: str, ruling: str, places: Path = PLACES) -
     return row
 
 
+def teach(place: str, fid: str, skill: str, check: str | None = None, block: str | None = None,
+          no_check: str | None = None, quest: str | None = None, places: Path = PLACES, repo: Path = REPO) -> dict:
+    """Record what now prevents a quest fault's class: the skill file whose step states it, and the check that catches
+    it before the game, or the proving-ground station that proves its block, or why no check can exist."""
+    if not (repo / skill).is_file():
+        raise SystemExit(f"faults: teach --skill {skill}: no such file in the tree")
+    if not (check or block or (no_check or "").strip()):
+        raise SystemExit("faults: teach needs --check, --block or --no-check \"<why no check can exist>\"")
+    rows = read(place, places)
+    row = next((r for r in rows if r["id"] == fid), None)
+    if row is None:
+        raise SystemExit(f"faults: no row {fid} in {place}")
+    if quest:
+        row["quest"] = quest
+    if not row.get("quest"):
+        raise SystemExit(f"faults: {fid} is not a quest fault (give --quest <id>)")
+    row["taught"] = {"skill": skill, "check": check, "block": block, "no_check": no_check, "at": today()}
+    write(place, rows, places)
+    return row
+
+
+def untaught(places: Path = PLACES, place: str | None = None) -> list[tuple[str, dict]]:
+    """Quest faults seen cured in the game whose class is not yet taught to the skills."""
+    names = [place] if place else sorted(p.parent.name for p in places.glob(f"*/{NAME}"))
+    return [(p, r) for p in names for r in read(p, places)
+            if r.get("quest") and r["state"] == "seen" and not r.get("taught")]
+
+
 def settle(row: dict) -> str:
     """A row's state: its last event that is not void."""
     live = [ev for ev in row["log"] if not ev.get("void")]
@@ -870,6 +905,7 @@ def main(argv: list[str]) -> int:
     a.add_argument("--unseen", action="store_true", help="a fault found in the records with no still yet (its evidence says where)"); a.add_argument("--tile")
     a.add_argument("--also", action="append", help="another still of the same thing from another stand (repeat for each)")
     a.add_argument("--what", required=True); a.add_argument("--owner-item"); a.add_argument("--check")
+    a.add_argument("--quest", help="the quest or proving-ground station whose walk found it (a quest fault)")
     a.add_argument("--origin", required=True, choices=ORIGINS)
     a.add_argument("--origin-evidence", required=True, help="what shows it: the commit and the row it cured, or the earlier still")
     sub.add_parser("deployed", help="record the places deploy of out/places/plugin (places_deploy.sh runs it)").add_argument(
@@ -909,11 +945,20 @@ def main(argv: list[str]) -> int:
     ch = sub.add_parser("churn", description="Churn verdicts" + FO.__doc__.split("Churn verdicts")[1],
                         formatter_class=argparse.RawDescriptionHelpFormatter)
     ch.add_argument("place", nargs="?"); ch.add_argument("--json", action="store_true")
+    te = sub.add_parser("teach", help="the skill line and check that now cover a quest fault's class")
+    te.add_argument("place"); te.add_argument("id"); te.add_argument("--skill", required=True)
+    te.add_argument("--check"); te.add_argument("--block"); te.add_argument("--no-check"); te.add_argument("--quest")
+    ut = sub.add_parser("untaught", help="closed quest faults whose class no skill line or check covers yet")
+    ut.add_argument("place", nargs="?")
     o = ap.parse_args(argv)
     if o.verb == "add":
         if (o.still is None) != o.unseen:
             raise SystemExit("faults add: give --still, or --unseen for a fault no still shows yet")
         row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also)
+        if o.quest:
+            rows = read(o.place)
+            next(r for r in rows if r["id"] == row["id"])["quest"] = o.quest
+            write(o.place, rows)
         print(f"{row['id']} " + ("opened again (the same fault as before, not a new one)" if row.pop("refound", False) else f"open: {row['name'] or 'unseen'}"))
     elif o.verb == "deployed":
         if o.from_machine:
@@ -966,6 +1011,17 @@ def main(argv: list[str]) -> int:
         names = [o.place] if o.place else sorted(p.parent.name for p in PLACES.glob(f"*/{NAME}"))
         c = FO.churn(PLACES, names, walks())
         print(json.dumps(c, indent=1, default=str) if o.json else FO.churn_text(c))
+        left = untaught(place=o.place)
+        if left and not o.json:
+            print(f"untaught quest faults {len(left)}: " + ", ".join(f"{p} {r['id']}" for p, r in left))
+    elif o.verb == "teach":
+        row = teach(o.place, o.id, o.skill, o.check, o.block, o.no_check, o.quest)
+        print(f"{row['id']} taught: {row['taught']['skill']}")
+    elif o.verb == "untaught":
+        left = untaught(place=o.place)
+        for p, r in left:
+            print(f"{p} {r['id']} {r['quest']}: {r['what'][:90]}")
+        return 1 if left else 0
     else:
         print(tally(place=o.place))
     return 0
