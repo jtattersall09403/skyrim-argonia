@@ -35,9 +35,8 @@
   the rebuild re-laid the world flora and the first refresh died before the clearance. Proper refresh: 171 to 8.
 - Hand: 8 far-west source plants seated; 6 world trees and the source's great tree out of the A4 lines; the east
   street bent north of the Causeway Watch (kept at 1.02) on the mesh; west road bent south round two mesh holes.
-- Owed: 19 other tower pieces at an absolute 1.02 from 0.72 (council among them), sent to the lead to rule.
 ## Decisions
-- The Causeway Watch stays at 1.02 (door headroom); its street gives way, not the house.
+- Every tower unit is at an absolute 1.02, not 0.72 x 1.02: at 0.72 a door mouth is about 133 against a person's 128 (lead, 2026-12-06); where a street clashes, the street gives way.
 - The 2 Dec shrink answered owner item 118.36 (doors two or three times the player's height), F056: no return to 1.3.
 - The load-order theory for F059 was measured wrong: foreign bases are copied into the places plugin.
 - End the time log pass before every landing: the landing's own build logs to it while a pass is open.

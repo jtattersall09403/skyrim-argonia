@@ -1328,3 +1328,5 @@
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796532557.37, "end": 1796532623.69, "secs": 66.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796525320", "args": "check helstrom --no-build", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "refresh", "sub": "", "kind": "other", "start": 1796532630.46, "end": 1796532999.4, "secs": 368.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796525320", "args": "helstrom", "counts": {"refs": 11693, "dotnet_s": 37, "checks_green": 21, "checks": 21}}
 {"t": "pass", "at": 1796533012.8, "edge": "end", "what": "level Helstrom over the rebuilt world; measure the 171 reds' cause; three in-game tool fixes", "pass": "p1796525320"}
+{"t": "pass", "at": 1796533307.12, "edge": "start", "what": "record the ruling: tower units at an absolute 1.02", "id": "p1796533307", "tree": "/home/ubuntu/.argonia/wt/helstrom-state", "branch": "lane/helstrom-state"}
+{"t": "pass", "at": 1796533312.72, "edge": "end", "what": "record the ruling: tower units at an absolute 1.02", "pass": "p1796533307"}
