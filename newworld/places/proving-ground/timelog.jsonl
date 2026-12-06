@@ -682,3 +682,8 @@
 {"t": "phase", "at": 1796566703.55, "name": "pg41: an existing place person leads", "note": "", "pass": "p1796566455"}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796567414.6, "end": 1796567426.92, "secs": 12.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796566455", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "pass", "at": 1796567442.97, "edge": "end", "what": "pg41: an existing place person leads; pg28 reshaped; proof plugin on main", "pass": "p1796566455"}
+{"t": "pass", "at": 1796567917.54, "edge": "start", "what": "walk pg28 pg36 pg41 pg09 pg37 pg38 pg39 pg40 on a3254a4e2d0c", "id": "p1796567917", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796567955.84, "name": "walk: lay the proof plugin and a new game", "note": "", "pass": "p1796567917"}
+{"t": "phase", "at": 1796568234.9, "name": "walk pg28", "note": "", "pass": "p1796567917"}
+{"t": "phase", "at": 1796568678.12, "name": "walk pg36", "note": "", "pass": "p1796567917"}
+{"t": "phase", "at": 1796569434.53, "name": "walk pg41", "note": "", "pass": "p1796567917"}

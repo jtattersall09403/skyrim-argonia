@@ -119,14 +119,14 @@
    "rekeyed_fields": []
   },
   "objective.marker:book": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "objective.marker:container": {
@@ -139,14 +139,14 @@
    "rekeyed_fields": []
   },
   "objective.marker:door": {
-   "hash": "722b6cc934031025",
+   "hash": "4f1ac85823395d8c",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "objective.marker:marker": {
@@ -168,14 +168,14 @@
    "rekeyed_fields": []
   },
   "objective.marker:thing": {
-   "hash": "51025fc7a65c178f",
+   "hash": "98e5aff3c795f4bf",
    "station": "pg03",
    "log": "hand: film pg03-3d4e on plugin 3d4e0aae0a27; stills 3869-3880: Keeper 3 Begin (Take a salt pile by Keeper 3's post), the salt pile taken, the garlic taken from the chest (stage 30, salt 1, garlic 1), Here they are: Garlic Removed; on-screen PASS Station 3",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.add_number": {
@@ -188,18 +188,20 @@
    "rekeyed_fields": []
   },
   "result.bring_to_player": {
-   "hash": "6e184a39bfaf6e0b",
+   "hash": "b3171067c88894bd",
    "station": "pg28",
-   "log": "hand: walked on stations 5d10f407a2bd (places da8d22a716ce): stage 10 stood in by console (theft trigger open, F017); Keeper 31 asleep in the quest's bedroll (disabled as a stand-in, a fault to fix); sleeping set 30 (Completed: Sleep in the bed roll; objective Answer the visitor), Visitor 31 was brought beside the player and spoke first on waking, the menu stayed open offering Who sent you?, asking completed it at 40 (PASS); stills 5594-5643",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "log": "hand: a3254a4e2d0c, stills 6151-6186: salt stolen (Steal, Keeper 31 'You can't take that!') but stage stayed 0 (theft trigger F017 still open); stage 10 by console stand-in; bedroll by marker, Sleep white (PlayerFaction's), seated flat; slept 1 h: Visitor 31 beside, spoke first, menu open with only Who sent you?, stage 20 at the opening (moves no stage); the answer set 40",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a"
   },
   "result.change_regard:person@inside": {
    "hash": "53559871f9eac5ef",
    "station": "pg38",
    "log": "hand: walked on 7c1b1ece263f: Keeper 41 in the hall read relationship rank 0 (Acquaintance) before; Count me a friend set stage 20 and getrelationshiprank player read 1 (Friend) after; talk opened by console activate (her spot is cramped under the stairs; to be reseated), so only the regard shape is recorded; stills 5494-5497",
-   "esp": "ArgoniaProvingGround-9a575ce984c3.esp",
-   "esp_sha": "226951bfeb7a49ea"
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee",
+   "rekeyed_from": "ArgoniaProvingGround-9a575ce984c3.esp",
+   "rekeyed_fields": []
   },
   "result.change_regard:person@outside": {
    "hash": "22489b60f38836a7",
@@ -220,36 +222,36 @@
    "rekeyed_fields": []
   },
   "result.choice": {
-   "hash": "6182934773f07aab",
+   "hash": "dcaa8ae928ba63e8",
    "station": "pg15",
    "log": "hand: re-walk on a2e420200cfd, new game, with the recorder reading done by the game's GetStageDone: Keeper 15 began it; taking the salt opened the box (Ask for a hearing, Walk away); Ask for a hearing set 30 and the PASS box; the hearing's message showed over black; then the hall came back lit (stills 3582-3587)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.choice > result.fade": {
-   "hash": "6182934773f07aab",
+   "hash": "dcaa8ae928ba63e8",
    "station": "pg15",
    "log": "hand: re-walk on a2e420200cfd, new game, with the recorder reading done by the game's GetStageDone: Keeper 15 began it; taking the salt opened the box (Ask for a hearing, Walk away); Ask for a hearing set 30 and the PASS box; the hearing's message showed over black; then the hall came back lit (stills 3582-3587)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.fade": {
-   "hash": "6182934773f07aab",
+   "hash": "dcaa8ae928ba63e8",
    "station": "pg15",
    "log": "hand: re-walk on a2e420200cfd, new game, with the recorder reading done by the game's GetStageDone: Keeper 15 began it; taking the salt opened the box (Ask for a hearing, Walk away); Ask for a hearing set 30 and the PASS box; the hearing's message showed over black; then the hall came back lit (stills 3582-3587)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.fade_gone": {
@@ -280,58 +282,58 @@
    "rekeyed_fields": []
   },
   "result.give_ownership:activator@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.give_ownership:container@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.give_ownership:container@outside": {
-   "hash": "9adc2bf972b23711",
+   "hash": "45f179615e6969c2",
    "station": "pg35",
    "log": "hand: re-walk on a2e420200cfd (mat-38 laid with tonight's places deploy), new game, by hand: Keeper 38 began it and gave the chest and the mat; PASS box; the chest's prompt reads Search Chest (not Steal), the mat's reads Sleep Bed Roll and opens Rest how long (stills 3388-3400)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.give_ownership:thing@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.give_ownership:thing@outside": {
-   "hash": "9adc2bf972b23711",
+   "hash": "45f179615e6969c2",
    "station": "pg35",
    "log": "hand: re-walk on a2e420200cfd (mat-38 laid with tonight's places deploy), new game, by hand: Keeper 38 began it and gave the chest and the mat; PASS box; the chest's prompt reads Search Chest (not Steal), the mat's reads Sleep Bed Roll and opens Rest how long (stills 3388-3400)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.join_faction": {
@@ -380,36 +382,36 @@
    "rekeyed_fields": []
   },
   "result.open_recipe": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.open_recipe + trigger.take:thing@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.own_room": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.raise_skill": {
@@ -575,25 +577,25 @@
    "rekeyed_fields": []
   },
   "result.unlock_door:door@outside": {
-   "hash": "722b6cc934031025",
+   "hash": "4f1ac85823395d8c",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "result.unlock_door:door@outside + trigger.use:door@outside": {
-   "hash": "722b6cc934031025",
+   "hash": "4f1ac85823395d8c",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "start.game": {
@@ -651,22 +653,18 @@
    "rekeyed_fields": []
   },
   "trigger.arrive:marker@outside > trigger.line:topic:person@outside": {
-   "hash": "b2aa9cc662e31f37",
+   "hash": "53559871f9eac5ef",
    "station": "pg36",
-   "log": "hand: re-walk on a2e420200cfd, new game, by hand: walking up to post 39 began it; Keeper 39 gave lockpicks (4 held); trying the trapdoor and backing out of the lock moved nothing (stage 15); the first four picks broke, ten more by console, the lock picked, the trapdoor opened itself, Keeper 39 told; PASS box; the player never moved while in the lock (stills 3404-3472)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "trigger.arrive:marker@outside > trigger.open:door@outside": {
    "hash": "53559871f9eac5ef",
    "station": "pg36",
-   "log": "hand: walked on 7c1b1ece263f: the trapdoor read closed (GetOpenState 3) and locked (GetLocked 1) at the new game's start and again at stages 10 and 15; a lockpicking try at the wrong angle backed out moved nothing (stage 15, picks 3); one successful pick unlocked and opened it and that single act set stage 20 (Completed: Open the trapdoor); Keeper 39 (talk by activate, he wanders) completed it at 30; stills 5508-5543",
-   "esp": "ArgoniaProvingGround-9a575ce984c3.esp",
-   "esp_sha": "226951bfeb7a49ea"
+   "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "trigger.death:creature@outside": {
    "hash": "4cd1f71fb7e5bd60",
@@ -759,14 +757,14 @@
    "rekeyed_fields": []
   },
   "trigger.line:topic:person@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.line:topic:person@inside > trigger.line:speaks_first:person@outside": {
@@ -779,14 +777,14 @@
    "rekeyed_fields": []
   },
   "trigger.line:topic:person@inside > trigger.line:topic:person@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.line:topic:person@inside > trigger.line:topic:person@outside": {
@@ -799,25 +797,25 @@
    "rekeyed_fields": []
   },
   "trigger.line:topic:person@inside > trigger.take:container@outside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.line:topic:person@inside > trigger.take:thing@outside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.line:topic:person@outside": {
@@ -866,15 +864,11 @@
    "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.open:door@outside": {
-   "hash": "b2aa9cc662e31f37",
+   "hash": "53559871f9eac5ef",
    "station": "pg36",
-   "log": "hand: re-walk on a2e420200cfd, new game, by hand: walking up to post 39 began it; Keeper 39 gave lockpicks (4 held); trying the trapdoor and backing out of the lock moved nothing (stage 15); the first four picks broke, ten more by console, the lock picked, the trapdoor opened itself, Keeper 39 told; PASS box; the player never moved while in the lock (stills 3404-3472)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "trigger.line:topic:person@outside > trigger.take:container@outside": {
    "hash": "86dd8b400261721c",
@@ -886,44 +880,40 @@
    "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.take:thing@outside": {
-   "hash": "51025fc7a65c178f",
+   "hash": "98e5aff3c795f4bf",
    "station": "pg03",
    "log": "hand: film pg03-3d4e on plugin 3d4e0aae0a27; stills 3869-3880: Keeper 3 Begin (Take a salt pile by Keeper 3's post), the salt pile taken, the garlic taken from the chest (stage 30, salt 1, garlic 1), Here they are: Garlic Removed; on-screen PASS Station 3",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.line:topic:person@outside > trigger.use:door@outside": {
-   "hash": "722b6cc934031025",
+   "hash": "4f1ac85823395d8c",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.open:door@outside": {
    "hash": "53559871f9eac5ef",
    "station": "pg36",
-   "log": "hand: walked on 7c1b1ece263f: the trapdoor read closed (GetOpenState 3) and locked (GetLocked 1) at the new game's start and again at stages 10 and 15; a lockpicking try at the wrong angle backed out moved nothing (stage 15, picks 3); one successful pick unlocked and opened it and that single act set stage 20 (Completed: Open the trapdoor); Keeper 39 (talk by activate, he wanders) completed it at 30; stills 5508-5543",
-   "esp": "ArgoniaProvingGround-9a575ce984c3.esp",
-   "esp_sha": "226951bfeb7a49ea"
+   "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "trigger.open:door@outside > trigger.line:topic:person@outside": {
-   "hash": "b2aa9cc662e31f37",
+   "hash": "53559871f9eac5ef",
    "station": "pg36",
-   "log": "hand: re-walk on a2e420200cfd, new game, by hand: walking up to post 39 began it; Keeper 39 gave lockpicks (4 held); trying the trapdoor and backing out of the lock moved nothing (stage 15); the first four picks broke, ten more by console, the lock picked, the trapdoor opened itself, Keeper 39 told; PASS box; the player never moved while in the lock (stills 3404-3472)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "log": "hand: a3254a4e2d0c, stills 6197-6269: arrival at post 39 started it (stage 10); Keeper 39 sandboxed through the reeds, so stage 15 by console stand-in (setstage 15: 3 lockpicks given); E on the trapdoor showed Unlock Novice; backed out of the lock: stage stayed 15; unlock by console stand-in (lock rotation keys do not reach the menu); E opened it: stage 20 objective; tai stand-in to talk: The trapdoor is open set 30",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "trigger.quest_stage": {
    "hash": "405fb2c9726a5b48",
@@ -953,14 +943,14 @@
    "rekeyed_fields": []
   },
   "trigger.take:container@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.take:container@outside": {
@@ -1000,102 +990,102 @@
    "rekeyed_fields": []
   },
   "trigger.take:thing@inside": {
-   "hash": "722b6cc934031025",
+   "hash": "4f1ac85823395d8c",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.take:thing@inside > result.choice": {
-   "hash": "6182934773f07aab",
+   "hash": "dcaa8ae928ba63e8",
    "station": "pg15",
    "log": "hand: re-walk on a2e420200cfd, new game, with the recorder reading done by the game's GetStageDone: Keeper 15 began it; taking the salt opened the box (Ask for a hearing, Walk away); Ask for a hearing set 30 and the PASS box; the hearing's message showed over black; then the hall came back lit (stills 3582-3587)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.take:thing@inside > trigger.use:container@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.take:thing@inside > trigger.use:door@inside": {
-   "hash": "722b6cc934031025",
+   "hash": "4f1ac85823395d8c",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.take:thing@inside > trigger.use:read:book@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.take:thing@outside": {
-   "hash": "51025fc7a65c178f",
+   "hash": "98e5aff3c795f4bf",
    "station": "pg03",
    "log": "hand: film pg03-3d4e on plugin 3d4e0aae0a27; stills 3869-3880: Keeper 3 Begin (Take a salt pile by Keeper 3's post), the salt pile taken, the garlic taken from the chest (stage 30, salt 1, garlic 1), Here they are: Garlic Removed; on-screen PASS Station 3",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.take:thing@outside > trigger.line:topic:person@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.take:thing@outside > trigger.line:topic:person@outside": {
-   "hash": "51025fc7a65c178f",
+   "hash": "98e5aff3c795f4bf",
    "station": "pg03",
    "log": "hand: film pg03-3d4e on plugin 3d4e0aae0a27; stills 3869-3880: Keeper 3 Begin (Take a salt pile by Keeper 3's post), the salt pile taken, the garlic taken from the chest (stage 30, salt 1, garlic 1), Here they are: Garlic Removed; on-screen PASS Station 3",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.take:thing@outside > trigger.take:container@outside": {
-   "hash": "51025fc7a65c178f",
+   "hash": "98e5aff3c795f4bf",
    "station": "pg03",
    "log": "hand: film pg03-3d4e on plugin 3d4e0aae0a27; stills 3869-3880: Keeper 3 Begin (Take a salt pile by Keeper 3's post), the salt pile taken, the garlic taken from the chest (stage 30, salt 1, garlic 1), Here they are: Garlic Removed; on-screen PASS Station 3",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.use:activator@inside": {
@@ -1117,36 +1107,36 @@
    "rekeyed_fields": []
   },
   "trigger.use:activator@outside > trigger.use:door@outside": {
-   "hash": "722b6cc934031025",
+   "hash": "4f1ac85823395d8c",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.use:container@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.use:container@inside > trigger.take:container@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.use:container@outside": {
@@ -1159,14 +1149,14 @@
    "rekeyed_fields": []
   },
   "trigger.use:door@inside": {
-   "hash": "722b6cc934031025",
+   "hash": "4f1ac85823395d8c",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.use:door@inside > result.fade_gone": {
@@ -1179,44 +1169,51 @@
    "rekeyed_fields": []
   },
   "trigger.use:door@inside > trigger.take:thing@inside": {
-   "hash": "722b6cc934031025",
+   "hash": "4f1ac85823395d8c",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.use:door@outside": {
-   "hash": "722b6cc934031025",
+   "hash": "4f1ac85823395d8c",
    "station": "pg06",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2928-2947; begin 10, lever 20 (Open the trapdoor), trapdoor 30 (Go into the hall), E on Proving Hall door into ANP_hall 40, salt 50, E on the door Argonia: on-screen PASS Station 5",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.use:read:book@inside": {
-   "hash": "dab1d11ea9fac4cf",
+   "hash": "6fd82993a967505a",
    "station": "pg05",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2806-2829; chest opened, garlic taken, notes read: on-screen PASS Station 11; by eye her mat (1D8001F9) shows E Sleep Bed Roll and opens Rest how long",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
    "rekeyed_fields": [
-    "DIAL.PNAM"
+    "REFR.DATA"
    ]
   },
   "trigger.wake": {
-   "hash": "6e184a39bfaf6e0b",
+   "hash": "b3171067c88894bd",
    "station": "pg28",
-   "log": "hand: walked on stations 5d10f407a2bd (places da8d22a716ce): stage 10 stood in by console (theft trigger open, F017); Keeper 31 asleep in the quest's bedroll (disabled as a stand-in, a fault to fix); sleeping set 30 (Completed: Sleep in the bed roll; objective Answer the visitor), Visitor 31 was brought beside the player and spoke first on waking, the menu stayed open offering Who sent you?, asking completed it at 40 (PASS); stills 5594-5643",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "log": "hand: a3254a4e2d0c, stills 6151-6186: salt stolen (Steal, Keeper 31 'You can't take that!') but stage stayed 0 (theft trigger F017 still open); stage 10 by console stand-in; bedroll by marker, Sleep white (PlayerFaction's), seated flat; slept 1 h: Visitor 31 beside, spoke first, menu open with only Who sent you?, stage 20 at the opening (moves no stage); the answer set 40",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a"
+  },
+  "trigger.wake > trigger.line:speaks_first:person@outside": {
+   "hash": "b3171067c88894bd",
+   "station": "pg28",
+   "log": "hand: a3254a4e2d0c, stills 6151-6186: salt stolen (Steal, Keeper 31 'You can't take that!') but stage stayed 0 (theft trigger F017 still open); stage 10 by console stand-in; bedroll by marker, Sleep white (PlayerFaction's), seated flat; slept 1 h: Visitor 31 beside, spoke first, menu open with only Who sent you?, stage 20 at the opening (moves no stage); the answer set 40",
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "esp_sha": "93d1461f11da801a"
   }
  },
  "exercised": {
@@ -1242,6 +1239,25 @@
    "fields": {
     "DIAL.PNAM": [
      "pg02"
+    ]
+   }
+  },
+  "93d1461f11da801a": {
+   "esp": "ArgoniaProvingGround-a3254a4e2d0c.esp",
+   "fields": {
+    "REFR.DATA": [
+     "pg28"
+    ],
+    "REFR.XOWN": [
+     "pg28"
+    ]
+   }
+  },
+  "92f813560a385dee": {
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "fields": {
+    "REFR.DATA": [
+     "pg36"
     ]
    }
   }
