@@ -106,3 +106,4 @@
 {"item": "ask:first-speaker-leads:deployed", "state": "done", "evidence": "update_play_machine run upm2, 2026-12-06", "at": "2026-12-06T20:48:12Z"}
 {"item": "ask:first-speaker-leads:seen", "state": "done", "evidence": "walk film mn01-1: Dralin walked up and spoke first, his exchange led (no place talk)", "at": "2026-12-06T20:48:27Z"}
 {"item": "ask:walk-lessons-into-quest-skills:landed", "state": "done", "evidence": "318d91491", "at": "2026-12-06T21:50:14Z"}
+{"item": "station:pg37", "state": "open", "evidence": "walk on 1e3a188dd7c2: the cage door again open and unlocked at stage 30; replayed by console: with the captive on, the crab fight leaves the door unlocked and open even at Expert (2 of 2); with her off it stays closed and locked: she opens it herself", "at": "2026-12-06T22:00:13Z"}
