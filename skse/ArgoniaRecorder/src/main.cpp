@@ -48,12 +48,19 @@ std::string KeyOf(const RE::TESForm* f) {
 
 RE::TESQuest* QuestOf(const std::string& edid) { return RE::TESForm::LookupByEditorID<RE::TESQuest>(edid); }
 
-// a stage is done once the quest has run it: it stands in the quest's executed stages (the engine's GetStageDone)
+// a stage is done as the game itself says it, by its GetStageDone condition (the console's getstagedone): the quest's
+// own stage lists do not hold every stage the game counts as done (a stage set from an alias's script or a scene)
 bool StageDone(RE::TESQuest* q, std::uint16_t stage) {
-  if (!q->executedStages) return false;
-  for (auto& s : *q->executedStages)
-    if (s.data.index == stage) return true;
-  return false;
+  RE::TESConditionItem c;
+  c.data.object = RE::CONDITIONITEMOBJECT::kSelf;
+  c.data.functionData.function = RE::FUNCTION_DATA::FunctionID::kGetStageDone;
+  c.data.functionData.params[0] = q;
+  c.data.functionData.params[1] = reinterpret_cast<void*>(static_cast<std::uintptr_t>(stage));
+  c.data.flags.opCode = RE::CONDITION_ITEM_DATA::OpCode::kEqualTo;
+  c.data.comparisonValue.f = 1.0f;
+  auto* player = RE::PlayerCharacter::GetSingleton();
+  RE::ConditionCheckParams params(player, player);
+  return c.IsTrue(params);
 }
 
 std::string ReadState(const Check& c) {
