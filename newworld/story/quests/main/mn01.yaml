@@ -450,8 +450,7 @@ stages:
 - id: 20
   place: outpost-m13-m65
   journal: text.journal.mn01.20
-  journalText: "Okeeh told me where I am. It is the hold of an Owing barge moored at Ashgate Landing, a reed-cutters' camp in Black Marsh, where the gang cut reed for the days they owe. I gave her my name, and now she wants to know what my
-    trade was. She says the door stays barred until the gang-master takes our names."
+  journalText: I gave Okeeh my name. Now she wants to know what my trade was.
   onEnter:
   - setPlayerName: true
   objectives:
@@ -505,27 +504,12 @@ stages:
     when:
       not:
         npcAlive: npc.mn.okeeh
-  learns:
-  - fact.mn01.where
-  - fact.mn01.owing
-  - fact.mn01.locked
   information:
-    going: 'I am in the hold of an Owing barge at Ashgate Landing, a reed-cutters'' camp in Black Marsh. The Owing is the
-      marsh''s sentence: days of owed work in place of a cell. The door stays locked until the gang-master takes the new
-      gang''s names.'
+    going: I am locked in a barge's hold among strangers, and I have told Okeeh my name.
     next: Tell Okeeh what my trade was.
     ways: 'Seven answers: warrior, hunter, thief, battlemage, healer, nightblade (each names its five skills, raised by five), or naming my own five skills one by one. Each school of magic among the five also teaches me its first
       spell.'
     carriers:
-    - know: where I am and what the Owing is
-      by:
-      - journal
-      - ask:topic.mn01-where
-      - ask:topic.mn-owing
-    - know: the door opens when the gang-master takes names
-      by:
-      - journal
-      - ask:topic.mn01-where
     - know: tell her my trade, and what each trade gives
       by:
       - journal
@@ -1315,27 +1299,22 @@ topics:
   label: Where am I?
   person: npc.mn.okeeh
   stages:
-  - 10
-  - 20
   - 31
   - 32
   - 33
   - 34
   - 35
   - 36
-  - 37
   - 40
   essential: true
   intent: 'Okeeh. Tells: "You''re in the hold of the work barge, moored at Ashgate Landing, a reed-cutters'' camp on the
     river west of Loriasel. This is Black Marsh, the Argonians'' country." The barge brought this gang up from the sea to
     serve the Owing: days of owed work given by the marsh in place of a cell, served here cutting reed for the mat-makers
-    of Stormhold. She is Okeeh, the gang''s cook. The door is locked from outside, as it is for every new gang, until the
-    gang-master, a Dunmer named Dralin Uveran, takes their names onto his roll; it will not be long. She does not know the
-    player''s face, and asks their name (a question; its answer is topic.mn01-name). Checks: nothing. Does: nothing.'
+    of Stormhold. She is Okeeh, the gang''s cook. The gang-master, a Dunmer named Dralin Uveran, keeps the roll out on
+    the landing. Checks: nothing. Does: nothing.'
   uses:
   - fact.mn01.where
   - fact.mn01.owing
-  - fact.mn01.locked
   new: true
 - id: topic.mn01-name
   label: My name? I'll tell you.
@@ -1867,15 +1846,12 @@ topics:
   label: What is the Owing?
   person: npc.mn.okeeh
   stages:
-  - 10
-  - 20
   - 31
   - 32
   - 33
   - 34
   - 35
   - 36
-  - 37
   - 40
   - 90
   essential: false
@@ -1903,15 +1879,12 @@ topics:
   label: What is a Hist?
   person: npc.mn.okeeh
   stages:
-  - 10
-  - 20
   - 31
   - 32
   - 33
   - 34
   - 35
   - 36
-  - 37
   - 40
   - 90
   essential: false
@@ -1942,15 +1915,12 @@ topics:
   label: What is Jal-Veesa?
   person: npc.mn.okeeh
   stages:
-  - 10
-  - 20
   - 31
   - 32
   - 33
   - 34
   - 35
   - 36
-  - 37
   - 40
   - 90
   essential: false
@@ -1976,15 +1946,12 @@ topics:
   label: Who are you?
   person: npc.mn.okeeh
   stages:
-  - 10
-  - 20
   - 31
   - 32
   - 33
   - 34
   - 35
   - 36
-  - 37
   - 40
   - 90
   essential: false

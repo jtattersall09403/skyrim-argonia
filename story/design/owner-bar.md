@@ -326,6 +326,9 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 
 ## People and talk
 
+- The opening offers one topic at a time: "Okeeh initial new game topics first needs to just be the one about your name, then your trade, then unlock the others" (owner, session, 2026-12-05). At a new game
+  Okeeh offers the name topic alone, then the trade topic alone, and her other topics only once the trade is picked.
+  The lead's reading, labelled as his: a first conversation that sets the character up offers one topic at a time.
 - Guards are not named: "It's actually surprisingly confusing having them have names rather than being called
   just 'guard'" (#118, 2026-12-02). A guard is "Guard"; who else is left unnamed follows Skyrim's own practice,
   measured.
