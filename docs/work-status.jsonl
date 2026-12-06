@@ -21,3 +21,18 @@
 {"item": "quest:MN04:built", "state": "done", "evidence": "plugin.sh quests MN01-MN04 rc 0: read-back 0 diffs, questcheck 0, placecheck 0; walk plan mn04.walk.md", "at": "2026-12-05T20:09:13Z"}
 {"item": "quest:MN05:built", "state": "done", "evidence": "6a5a91aa9: plugin.sh quests MN01-MN05: dry seed 0 refused, read-back 0 differences (Ah-Meesei's outfit and weapons), questcheck 0 failed, placecheck 0 failed; walk plan mn05.walk.md", "at": "2026-12-05T21:31:19Z"}
 {"item": "quest:MN03:dialogue", "state": "done", "evidence": "Heem-Jasa and Vosh-Leera lines, lint 0, echoes 0, reader intent rows 17 of 17 delivered after fixes; build mn03-quests10 read-back 0", "at": "2026-12-05T21:59:11Z"}
+{"item": "quest:MN01:fit", "state": "done", "evidence": "built on main with read-back 0 against the built places (preflight build 1842a37aa6c33ce2)", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN01:built", "state": "done", "evidence": "seed refused 0, read-back 0, preflight 1842a37aa6c33ce2 (ce3610fdd)", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN02:fit", "state": "done", "evidence": "built on main with read-back 0 against the built places (preflight build 1842a37aa6c33ce2)", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN02:built", "state": "done", "evidence": "seed refused 0, read-back 0, preflight 1842a37aa6c33ce2 (ce3610fdd)", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN03:fit", "state": "done", "evidence": "built on main with read-back 0 against the built places (preflight build 1842a37aa6c33ce2)", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN03:built", "state": "done", "evidence": "seed refused 0, read-back 0, preflight 1842a37aa6c33ce2 (ce3610fdd)", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN01:dialogue", "state": "done", "evidence": "lines on main; walked on screen 5 Dec (film mn01-1)", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN02:dialogue", "state": "done", "evidence": "lines on main (9d5136d2f)", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN03:intents", "state": "done", "evidence": "reader rounds, 82e0ed379", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:plumbing", "state": "done", "evidence": "places deploy with quests OK, mn01-lay job", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN01:deployed", "state": "done", "evidence": "PLACES DEPLOY OK, job mn01-lay, 6 Dec 00:0x, DEPLOY_QUESTS mn01..mn05", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN02:deployed", "state": "done", "evidence": "PLACES DEPLOY OK, job mn01-lay, 6 Dec 00:0x, DEPLOY_QUESTS mn01..mn05", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN03:deployed", "state": "done", "evidence": "PLACES DEPLOY OK, job mn01-lay, 6 Dec 00:0x, DEPLOY_QUESTS mn01..mn05", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN04:deployed", "state": "done", "evidence": "PLACES DEPLOY OK, job mn01-lay, 6 Dec 00:0x, DEPLOY_QUESTS mn01..mn05", "at": "2026-12-06T00:24:36Z"}
+{"item": "quest:MN05:deployed", "state": "done", "evidence": "PLACES DEPLOY OK, job mn01-lay, 6 Dec 00:0x, DEPLOY_QUESTS mn01..mn05", "at": "2026-12-06T00:24:36Z"}
