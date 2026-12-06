@@ -98,11 +98,17 @@ The trail
 Play
 7. Is each thing to do next its own stage, with an entry that records only what the player was just told, saw or
    overheard (each fact with a carrier in the world) and tells that step only (first person, past tense, a varied call
-   to action), an objective in the imperative and a target switched on at it? Can the step also be followed from the
-   entry's words (landmark, direction, a word for how far)? Does every stage that sends the player to another place
-   carry `sends`, with a way on foot and, for a far place, the travel network's way, said by the giver and written in
-   the entry, and does `python3 -m tools.questform.directions check` pass? Where the place has ask-around tellers, were
-   they picked by the rule, and is each open only while the player is sent there? Does the entry name the thing to get or do, the place
+   to action), an objective in the imperative and a target switched on at it? Follow every sent journey as the
+   player would, from the giver's line and the journal alone: walk it leg by leg on the world's data (`python3 -m
+   tools.questform.directions facts FROM TO`, `python3 -m tools.questform.routes walk FROM TO --way road|marsh|water`)
+   and say where you would leave by the wrong way, take the wrong arm at a fork, miss a turn or walk past the place.
+   Is every landmark named there, in that order and on that side, and is the arrival recognisable? Is a compass word
+   the whole of the directions only for something close, and no count of paces anywhere? Does a far place have the
+   network's way and a way on foot, or the network alone with its reason said? Is a minor place told by its major
+   place and "ask there", with tellers there? Read the quest line's directions whole: do any two share one shape
+   (the same distance phrase, the same frame), and are ask-around, Speech and bribe varied across the line? Does
+   every person the quest names at a place have the ask for a person rows, true to the place's design? Does
+   `python3 -m tools.questform.directions check` (bookkeeping) pass? Does the entry name the thing to get or do, the place
    and what stands in the way, without a menu of ways through (lint B22), and without being so vague that a new
    player could not say what to get, where, and what is in the way? Does any mention of another route say only that
    there is one, with its carrier at or before that stage?

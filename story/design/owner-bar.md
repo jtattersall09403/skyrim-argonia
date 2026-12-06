@@ -379,6 +379,13 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   until you hit a river, then follow the river south"; a minor place near a major one: "direct you to the more
   major place and tell you to ask around"; "sometimes you should have to speech/bribe people to get local
   directions" (OR 2026-12-06).
+- No paces: "we don't actually want paces anywhere [...] Compass directions are ok as broad brushstroke but rarely the
+  whole set of directions (can be if close, like the hide west of the Weir for that quest, and broadly if far, e.g.
+  'it lies far to the north west of here' as long as there are then proper directions too)" (OR 2026-12-06).
+- Directions are checked by agents walking the world's data, never by a tool judging the prose: "it won't be able
+  to get the nuance, just have agents check against the world themselves" (OR 2026-12-06).
+- A place not yet built may be named as a landmark "if they will be genuinely good landmarks/way points, as we will
+  come on to build them later" (OR 2026-12-06).
 - A speaker never describes their own doings in an accuser's words (a robber does not say "robbery"). No
   closing question that does not follow from the line. The player does not know a speaker's trade until told. No
   two people share a sentence word for word. Talk of trade or of danger is true of what the player will then meet

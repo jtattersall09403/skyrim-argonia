@@ -402,14 +402,21 @@ def main() -> int:
                 L += [f"  - {x['skill']}: {x['use']}" + (f" ({x['target']})" if x.get("target") else "")
                       + (f", {x['setting']}" if x.get("setting") else "") for x in acts]
             dirs = [s_["directions"] for s_ in q["stages"] if s_["id"] in t["stages"] and s_.get("directions")]
-            L += [f"- Directions to give (landmarks, the way, compass points and a word for how far; never a count): "
-                  f"{talk_route.in_words(d)}" for d in dirs]
+            L += [f"- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a "
+                  f"broad opening or for something close): {talk_route.in_words(d)}" for d in dirs]
             from tools.questform import directions as qd
             for s_ in q["stages"]:
                 sd = s_.get("sends") or {}
                 if any(r.rpartition(":")[2] == t["id"] for r in sd.get("lines") or []):
-                    L.append(f"- The way to tell, every leg in order (the journal of stage {s_['id']} writes it down; "
-                             f"the directions check reads both): {qd.route_words(sd)}")
+                    try:
+                        ways = qd.facts(sd["from"], sd["to"])["ways"]
+                    except Exception as e:                  # the world's rasters are not built on this machine
+                        ways = [f"(walk it with `python3 -m tools.questform.directions facts {sd['from']} "
+                                f"{sd['to']}` on the build machine: {e})"]
+                    L.append(f"- The way, as a walker meets it (the journal of stage {s_['id']} writes down what this "
+                             f"line tells; tell it from these, by landmarks, in this speaker's own shape)"
+                             + (f"; told as a travel route alone because {sd['why']}" if sd.get("why") else "") + ":")
+                    L += [f"  - {w}" for w in ways]
             L += [f"- {p['name']}'s knowledge at stage {first}:"] + [f"  - `{f}`: {v_}" for f, v_ in column(c, first).items()]
             L += [f"- The player already knows at stage {first} (anything else is explained when first named):"]
             L += [f"  - `{f}`: {claims.get(f, f)}" for f in knows_at(first)]

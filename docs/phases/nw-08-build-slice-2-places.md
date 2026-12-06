@@ -13,3 +13,83 @@ Do not rebuild LOD at this point.
 ## New art in this phase (added by the lead)
 
 - The faction openings hang their factions' emblems (A6) and the traders their signs (A7); the tribes' made weapons, or their stand-ins, in the kits (A12); a first Xanmeer place drafted here stops at `place-plan` step 3 for the overgrown pieces' trial and the owner's check (A13); the room kit in every home (A15). The rows are in [nw-art](nw-art.md).
+
+## Order of the places (owner, chat, 2026-12-06)
+
+"For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through."
+
+The proposed order, from MN06 on: each place the main quest reaches or passes by the usual way of each leg (the
+travel stops, the places reached on foot, the places in sight of the way, the quest's own places), made by
+`python3 -m tools.questform.routes order` and remade by it when a quest's places or the travel network change:
+
+1. Gideon (gideon), not drafted: MN06: a travel stop
+2. Giovesse (giovesse), not drafted: MN06: passed near the end
+3. Gideon South Watch (imperial-ruin-m25-m85), not drafted: MN06 stage 20: the quest's place
+4. Helstrom (helstrom), drafted: MN06: a travel stop
+5. Truowa (truowa), not drafted: MN07: a travel stop
+6. Uluo (uluo), not drafted: MN07: a travel stop
+7. Archon (archon), not drafted: MN07: a travel stop
+8. Thorn (thorn), not drafted: MN07: a travel stop
+9. Marshgate Watch (outpost-29-m66), not drafted: MN07: passed on the way from Thorn
+10. Bala Karag (bala-karag), not drafted: MN07: passed on the way from Thorn
+11. Fort Thornmoth (fort-thornmoth), not drafted: MN07: passed on the way from Thorn
+12. Guxal (guxal), not drafted: MN07: passed on the way from Thorn
+13. Coldbrine Mine (mine-28-m65), not drafted: MN07: passed on the way from Thorn
+14. Ysan (ysan), not drafted: MN07: passed on the way from Marshgate Watch
+15. Wreck of the Pale Harvest (shipwreck-33-m67), not drafted: MN07: passed on the way from Marshgate Watch
+16. Kornakim (kornakim), not drafted: MN07: passed near the end
+17. Wreck of the Brindle Gull (shipwreck-35-m71), not drafted: MN07: passed near the end
+18. Korydon (korydon), not drafted: MN08: a travel stop
+19. Blackrose (blackrose), not drafted: MN08: a travel stop
+20. Toklea (toklea), not drafted: MN08: passed on the way from Blackrose
+21. Sheh-Ara (abandoned-village-2-m104), not drafted: MN08: passed on the way from Blackrose
+22. Blackrose Prison (blackrose-prison), not drafted: MN08: passed on the way from Blackrose
+23. Bucalos (bucalos), not drafted: MN08: passed on the way from Blackrose
+24. Mir-Xal (mir-xal), not drafted: MN08: a travel stop
+25. Zul-Etha (abandoned-village-m4-m109), not drafted: MN08 stage 20: the quest's place
+26. Lujei (lujei), not drafted: MN08: passed on the way from Zul-Etha
+27. Lujei Ferry (lujei-ferry), not drafted: MN08: passed on the way from Zul-Etha
+28. Natai (natai), not drafted: MN08: passed on the way from Zul-Etha
+29. Hixinoag (hixinoag), not drafted: MN09: passed on the way from Gideon
+30. Eurydike (kothringi-ruin-m25-m80), not drafted: MN09: passed on the way from Gideon
+31. Sarth-Hul Station (outpost-m23-m80), not drafted: MN09: passed on the way from Gideon
+32. Redclay Watch (outpost-28-m86), not drafted: MN10: passed on the way from Truowa
+33. Badal (badal), not drafted: MN10: passed on the way from Truowa
+34. Brineflat Farm (farm-28-m87), not drafted: MN10: passed on the way from Truowa
+35. Gaweja (gaweja), not drafted: MN10: passed on the way from Truowa
+36. Tidewatch Homestead (homestead-29-m88), not drafted: MN10: passed on the way from Truowa
+37. Renhu (renhu), not drafted: MN10: passed on the way from Truowa
+38. Anvadas (velothi-ruin-24-m84), not drafted: MN10: passed on the way from Truowa
+39. Vicrium (vicrium), not drafted: MN10: passed on the way from Truowa
+40. Xibcan (xibcan), not drafted: MN10: passed on the way from Truowa
+41. Saltmeadow Farm (farm-28-m89), not drafted: MN10: passed on the way from Redclay Watch
+42. Arorha (arorha), not drafted: MN11: a travel stop
+43. Hollow Tide Camp (outlaw-camp-36-m80), not drafted: MN11: passed near the end
+44. Marque Landing (outlaw-camp-38-m77), not drafted: MN11: passed near the end
+45. Rainbreaker Keep (rainbreaker-keep), not drafted: MN11: passed near the end
+46. The Grey Tooth (peak-39-m79), not drafted: MN11 stage 10: the quest's place
+47. Wreck of the Stormwidow (shipwreck-36-m82), not drafted: MN11 stage 20: the quest's place
+48. Aroxhu (aroxhu), not drafted: MN12: a travel stop
+49. Fort Chalkmoth (fort-chalkmoth), not drafted: MN12: passed on the way from Aroxhu
+50. Chalkmoth Pit (mine-20-m70), not drafted: MN12: passed on the way from Aroxhu
+51. Noota Nara (noota-nara), not drafted: MN12: passed on the way from Aroxhu
+52. Inoja (inoja), not drafted: MN13: a travel stop
+53. Lilmoth (lilmoth), not drafted: MN13: a travel stop
+54. Bell Station (bell-station), not drafted: MN13: a travel stop
+55. Dunhallow Plantation (estate-15-m110), not drafted: MN13: passed near the end
+56. Ixa-Ruu Farm (farm-14-m112), not drafted: MN13: passed near the end
+57. Seeku Farm (farm-15-m111), not drafted: MN13: passed near the end
+58. Wattle-Pool Farm (farm-18-m110), not drafted: MN13: passed near the end
+59. Brackwater Waystation (imperial-ruin-18-m112), not drafted: MN13: passed near the end
+60. Kitsa Burrow (lilmothiit-ruin-14-m113), not drafted: MN13: passed near the end
+61. Reknaa-iit Mound (lilmothiit-ruin-19-m110), not drafted: MN13: passed near the end
+62. Teku-Sul Spire (sunken-ruin-23-m112), not drafted: MN13 stage 15: the quest's place
+63. Soulrest (soulrest), not drafted: MN13: a travel stop
+64. Jal-Veesa (jal-veesa), drafted: MN15: a travel stop
+65. Urvyn Farm (farm-m6-m64), not drafted: MN15: passed near the end
+66. Calvian Waystation (imperial-ruin-m7-m61), not drafted: MN15: passed near the end
+67. Gemin (gemin), not drafted: MN15 stage 10: the quest's place
+68. Hirecan (hirecan), not drafted: MN16: passed on the way from Aroxhu
+69. Joxhi (joxhi), not drafted: MN16: passed on the way from Hirecan
+70. Tazhul (outpost-22-m77), not drafted: MN16: passed on the way from Hirecan
+71. Vorannuhl (velothi-ruin-23-m73), not drafted: MN16: passed on the way from Hirecan

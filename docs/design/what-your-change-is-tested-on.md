@@ -46,6 +46,10 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
 - Every placement of a quest or station has the words its promise row quotes: a placement whose name is left empty
   makes the promise read "None" and fails (**promises**). `make land` shows this; then
   `python -m tools.places check <place> --only promises`.
+- A stage that sends the player somewhere needs its `sends`, a journal entry and every teller's line written; a teller
+  topic (ask around, ask for a person) is open only while a stage sends the player there (**directions
+  bookkeeping**): `python3 -m tools.questform.directions check <record>`. Whether the way told is right is the quest
+  reviewer's, never a test.
 
 ## A change to the tools that make places
 

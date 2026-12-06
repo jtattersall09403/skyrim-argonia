@@ -150,6 +150,13 @@ whatever is necessary, including overturning earlier rules."
 | 2026-12-03, stands (5f9e6059f) | **Hand-driven agent walks** (walk_ready.sh gets the game to a start point). | | |
 | 2026-12-06, stands (a6ff4e782) | **The walk queue** (`tooling/walk_queue.py`): who walks next, what, which game files, about how long (measured from the places' time logs). A walker finishing runs `done`, which names who is next. | Walks queued behind updates of the play machine and behind each other with nobody saying who was next. | |
 
+### Checking a quest's directions
+
+| When | What we did | Why it changed | What replaced it |
+|---|---|---|---|
+| 2026-12-06 | The directions check read each told heading, distance phrase and landmark in the prose against the world's tables, and capped distance phrases by count. | Owner: "We shouldn't have an automated tool checking against the world anyway, it won't be able to get the nuance, just have agents check against the world themselves." | agents follow the ways on the world's data |
+| 2026-12-06, stands | **Agents check the ways**: the author walks each journey on `directions facts` (the route planner) and writes from it; the quest reviewer follows the written way leg by leg and says where a player would go wrong. The lane check keeps only bookkeeping (`sends`, a journal entry, every teller's line written). | | |
+
 ### Ticks
 
 | When | What we did | Why it changed | What replaced it |
@@ -260,6 +267,7 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - A hand-kept map of which tests each file reaches (the scoped gate).
 - The lead landing lanes, a landing queue, or any build inside a landing.
 - Checking the web pages at landing.
+- A tool judging directions prose against the world (headings, landmark order, distance words, a phrase cap).
 - A single lock, or a fixed number of slots, for heavy jobs.
 - Copying onto the play machine from the live build folder at copy time.
 - Making a new checked game files after every landing.

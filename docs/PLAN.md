@@ -92,6 +92,9 @@ Each phase is one file in [phases/](phases/README.md) and ends when the owner sa
 | [nw-magic](phases/nw-magic.md) | magic, delivered through the phases above as each meets it (#105) |
 | [nw-art](phases/nw-art.md) | new art, delivered through the phases above as each meets it (#94) |
 
+The next slice of places is drafted in the order the main quest reaches them (owner, chat, 2026-12-06): "For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through." The
+list is in [nw-08](phases/nw-08-build-slice-2-places.md), "Order of the places"
+
 The world's LOD (far terrain, trees, objects and the map) is not part of any phase's close. It is built once, at
 the very end, when the walks are done and place changes have stopped, by the skill `world-lod`.
 

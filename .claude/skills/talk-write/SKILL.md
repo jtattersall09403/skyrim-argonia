@@ -32,7 +32,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    (a far place no way leads to is left out). Its landmarks carry the names the place gives them: a building by the
    name its door shows, a station by the one who works it ("Okeeh's cooking fire"), a landmark of `approaches.json`
    by its name there. The writer tells each as a person would, in sentences of varied
-   shape: a plain compass word (north, south-east) only where it helps, never a sixteenth point, never a count,
+   shape: a compass word only as a broad opening or for something close, never a sixteenth point, never paces,
    never "from here" (the speaker moves), never a list of everyone's bearing, and no landmark the brief lacks. A person
    gives directions only where they know a way of their own (the ferry from the ferryman); the place's shared answer
    gives the rest.

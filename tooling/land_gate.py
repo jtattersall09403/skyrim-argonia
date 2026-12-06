@@ -335,9 +335,11 @@ def main(argv=None) -> int:
             ok = False
     recs = directions_records(paths) if ok else []
     if recs:
-        ok = step(f"directions ({len(recs)} quests)", [_py(), "-m", "tools.questform.directions", "check", *recs],
-                  "python -m tools.questform.directions check <record> names each claim with the measured fact: fix "
-                  "the stage's `sends`, its journal or its line (docs/design/quest-form.md, Directions)")
+        ok = step(f"directions bookkeeping ({len(recs)} quests)",
+                  [_py(), "-m", "tools.questform.directions", "check", *recs],
+                  "python -m tools.questform.directions check <record>: a sending stage without `sends`, a journal "
+                  "entry or a written teller's line (bookkeeping only; the directions themselves are checked by the "
+                  "quest-review agent; docs/design/quest-form.md, Directions)")
     if ok and quest_text_changed(paths):
         ok = step("places' promises (quest text)", [_py(), "-m", "tools.places", "promises", "--quest-text"],
                   "a place's promise row says quest text that changed: python -m tools.places promises <place> --fill, "

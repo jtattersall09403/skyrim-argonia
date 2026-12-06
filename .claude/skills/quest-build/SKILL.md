@@ -22,8 +22,8 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 2. `python3 -m tools.questform.scenes check`: every place's scenes keep their rules, and each one's two speakers
    share an hour outdoors and awake (a scene that never could is named and left out of the game files; its cure is in
    place-routines).
-3. `python3 -m tools.questform.directions check`: every sending stage's directions true of the built world and said
-   in its line and journal; each world patch owed it prints (a missing signpost) goes to the world-build lane.
+3. `python3 -m tools.questform.directions check`: every sending stage has its `sends`, journal entry and written
+   lines, and every teller topic its line (bookkeeping; the ways themselves were followed by the reviewer).
 4. `make questform reach`: the gate's form check against `story/data/questform_owed.json` and every compiled quest
    walked to a completed ending. A quest that now fits leaves the owed list with `python3 -m tools.questform owed
    --write`.

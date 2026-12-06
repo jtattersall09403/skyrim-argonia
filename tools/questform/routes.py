@@ -4,14 +4,16 @@
     python3 -m tools.questform.routes plan FROM TO          the sensible ways, leg by leg, as plain sentences
     python3 -m tools.questform.routes walk FROM TO [--way road|marsh|water|follow]   one leg's landmarks, in order
     python3 -m tools.questform.routes plan FROM TO --json
+    python3 -m tools.questform.routes promise PLACE QUEST "<seen from where>"   an undrafted place named as a landmark
+    python3 -m tools.questform.routes order          the places the main quest reaches or passes, from MN06, in order
 
 What a walker meets, from the world's own data:
 - the road and its forks, with the signposts the signposts stage plants and the places each arm names;
 - bridges and fords where a road crosses water (the road's `crosses_water_m`), and every stream, river, lake or
   stretch of sea a way off the road crosses, from the water-body raster, with its kind, its width and the way it runs;
 - the travel stops at a leg's ends (a jetty, a rootworm landing) from the travel network;
-- drafted places in sight of the way (SIGHT_M) and the side of the way they stand on; an undrafted place is never a
-  thing to see, only listed as owed for when it is drafted;
+- places in sight of the way (SIGHT_M) and the side of the way they stand on; a place not drafted yet may be named
+  where it will be a good landmark, and its use is then promised to its draft (`promise`, below);
 - a climb or a drop of RISE_M or more along the way, from the heightmap;
 - where the ground changes from marsh to open water or back.
 
@@ -132,10 +134,14 @@ def approaches(pid: str) -> dict:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
 
-def way_toward(pid: str, x: float, y: float) -> dict | None:
-    """The drafted place's way in or out (approaches.json) nearest a point, with the landmark it faces."""
+def way_toward(pid: str, x: float, y: float, by: str = "foot") -> dict | None:
+    """The drafted place's way in or out (approaches.json) nearest a point, with the landmark it faces: a walker's
+    way (road, path) on foot, the travel stop's own way by boat or rootworm."""
     ap = approaches(pid)
-    ways = [w for w in ap.get("ways") or [] if w.get("threshold")]
+    walked = ("road", "path", "track", "lane", "gate", "walk")
+    ways = [w for w in ap.get("ways") or [] if w.get("threshold")
+            and ((w.get("kind") in walked or w.get("kind") not in ("rootworm", "water", "boat", "coach")) if by == "foot"
+                 else w.get("kind") == by)]
     if not ways:
         return None
     w = min(ways, key=lambda w: math.hypot(w["threshold"][0] - x, w["threshold"][1] - y))
@@ -189,7 +195,7 @@ def walk(a: str, b: str, way: str = "marsh") -> dict:
                         "says": f"{'a bridge over' if bridge else 'across'} {'an' if kind[0] in 'aeiou' else 'a'} "
                                 f"{kind} about {width} m wide{runs}"})
         last_body = bid
-        h = height_at(x, y)
+        h = None if bd and bd["water_kind_id"] not in ("stream", "creek") else height_at(x, y)
         if h is not None:
             if last_h is None:
                 low = high = last_h = h
@@ -209,12 +215,13 @@ def walk(a: str, b: str, way: str = "marsh") -> dict:
             if d <= SIGHT_M and (best is None or d < best[1]):
                 best = (m, d, p["world_x"] - x, p["world_y"] - y, hx, hy)
         if best:
-            if D.drafted(pid):
-                seq.append({"at_m": round(best[0]), "kind": "place", "id": f"place:{pid}",
-                            "says": f"{p['name']} ({p['place_kind_id']}) about {round(best[1])} m off, on the "
-                                    f"{side(*best[2:])} side of the way"})
-            else:
-                owed.append(f"{p['name']} ({pid}), {round(best[1])} m off the way: not drafted, so not a landmark yet")
+            built = D.drafted(pid)
+            seq.append({"at_m": round(best[0]), "kind": "place", "id": f"place:{pid}", "drafted": built,
+                        "says": f"{p['name']} ({p['place_kind_id']}) about {round(best[1])} m off, on the "
+                                f"{side(*best[2:])} side of the way" + ("" if built else
+                                                                         "; not drafted yet: if named, promise it")})
+            if not built:
+                owed.append(f"{p['name']} ({pid}), {round(best[1])} m off the way: not drafted yet")
     if way == "road" and (r := D.road(a, b)):
         nodes = D.world()[1]
         posts = {p["node"]: p for p in D.world()[5]}
@@ -228,6 +235,14 @@ def walk(a: str, b: str, way: str = "marsh") -> dict:
                             "says": f"a fork with a signpost (arms: {arms})"})
             elif nodes[n].get("kind") == "junction":
                 seq.append({"at_m": round(acc), "kind": "fork", "id": f"fork:{n}", "says": "a fork in the road"})
+        if way == "road":
+            for post in D.world()[5]:           # a patch post stands on a road taken, where the road leaves a place
+                if post.get("road") in r[2]:
+                    d = min(range(len(samples)), key=lambda i: math.hypot(samples[i][1] - post["x"],
+                                                                          samples[i][2] - post["y"]))
+                    arms = ", ".join(x["name"] for x in post["arms"])
+                    seq.append({"at_m": round(samples[d][0]), "kind": "signpost", "id": f"sign:{post['node']}",
+                                "says": f"a signpost (arms: {arms})"})
     seq.sort(key=lambda s: s["at_m"])
     near_start = next(((x, y) for m, x, y, _ in samples if m >= 60), pts[-1])
     if out := way_toward(a, *near_start):
@@ -302,10 +317,14 @@ def search(a: str, b: str, walk_weight: float = 1.0) -> list[tuple[str, str]] | 
 
 
 def nearest_major(pid: str) -> str | None:
-    if major(pid) or D.world()[0][pid].get("population"):
+    """A place of people is its own hub; a minor place is reached by the major place within MAJOR_M that a teller
+    would send a traveller to: near, and the bigger the likelier (distance over the fourth root of its people)."""
+    places = D.world()[0]
+    if major(pid) or places[pid].get("population"):
         return pid
-    near = sorted((D.straight(p, pid)[0], p) for p in D.world()[0] if major(p) and p != pid)
-    return near[0][1] if near and near[0][0] <= MAJOR_M else None
+    near = [(D.straight(p, pid)[0], p) for p in places if major(p) and p != pid]
+    near = [(m / max(1, places[p].get("population") or 1) ** 0.25, p) for m, p in near if m <= MAJOR_M]
+    return min(near)[1] if near else None
 
 
 def legs_of(a: str, chain: list) -> list[dict]:
@@ -362,6 +381,57 @@ def sentences(p: dict) -> list[str]:
     return out
 
 
+def order(first: int = 6, last: int = 17, start: str = "helstrom") -> list[tuple[str, str]]:
+    """The places a player reaches or passes, in order, following the main quest's places from MN<first> by the
+    usual way of each leg: travel stops, places reached on foot, places in sight of the way, the quest's places."""
+    import yaml
+    places, seen = D.world()[0], {}
+
+    def add(p, why):
+        if p in places and p not in seen:
+            seen[p] = why
+    prev = start
+    for n in range(first, last + 1):
+        f = D.VIEWS / "main" / f"mn{n:02}.yaml"
+        if not f.exists():
+            continue
+        for s in yaml.safe_load(f.read_text(encoding="utf-8"))["stages"]:
+            p = s.get("place")
+            if not p or p == prev or p not in places:
+                continue
+            got, a = plan(prev, p), prev
+            for leg in (got["ways"][0]["legs"] if got["ways"] else []):
+                if leg["by"] == "foot":
+                    for m in leg["walk"]["landmarks"]:
+                        if m["id"].startswith("place:"):
+                            add(m["id"][6:], f"MN{n:02}: passed on the way from {D.name(a)}")
+                    for o in leg["walk"]["owed"]:
+                        add(o.split("(")[1].split(")")[0], f"MN{n:02}: passed on the way from {D.name(a)}")
+                add(leg["to"], f"MN{n:02}: {'a travel stop' if leg['by'] != 'foot' else 'reached on foot'}")
+                a = leg["to"]
+            for o in (got["last"] or {}).get("walk", {}).get("owed", []):
+                add(o.split("(")[1].split(")")[0], f"MN{n:02}: passed near the end")
+            add(p, f"MN{n:02} stage {s['id']}: the quest's place")
+            prev = p
+    return list(seen.items())
+
+
+PROMISES = D.REPO / "story/data/landmark_promises"
+
+
+def promise(place: str, quest: str, seen_from: str) -> Path:
+    """A place not drafted yet, named as a landmark by a quest: one row in its file, which place-plan's promise list
+    reads when the place is drafted."""
+    PROMISES.mkdir(parents=True, exist_ok=True)
+    f = PROMISES / f"{place}.jsonl"
+    row = {"place": place, "promise": f"promised as a landmark by {quest}, seen from {seen_from}", "quest": quest,
+           "seen_from": seen_from}
+    have = f.read_text(encoding="utf-8").splitlines() if f.exists() else []
+    if json.dumps(row) not in have:
+        f.write_text("\n".join(have + [json.dumps(row)]) + "\n", encoding="utf-8")
+    return f
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -373,7 +443,19 @@ def main(argv=None) -> int:
     w.add_argument("frm")
     w.add_argument("to")
     w.add_argument("--way", default="marsh")
+    sub.add_parser("order")
+    pr = sub.add_parser("promise")
+    pr.add_argument("place")
+    pr.add_argument("quest")
+    pr.add_argument("seen_from")
     a = ap.parse_args(argv)
+    if a.cmd == "promise":
+        print(promise(a.place, a.quest, a.seen_from))
+        return 0
+    if a.cmd == "order":
+        for i, (p, why) in enumerate(order(), 1):
+            print(f"{i}. {D.name(p)} ({p}), {'drafted' if D.drafted(p) else 'not drafted'}: {why}")
+        return 0
     if a.cmd == "walk":
         print(json.dumps(walk(a.frm, a.to, a.way), indent=1))
         return 0

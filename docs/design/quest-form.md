@@ -478,38 +478,45 @@ world entries they name, the walk's settings and the walker's code, so only what
 Every quest can be finished by following what people say and what the world shows (road signs, the boats, coaches and
 rootworms of the [travel network](travel-network.md)), without the marker; the marker stays as well. A stage that sends
 the player to another place (its `place` differs from the stage before it, in its quest or in the quest that starts
-it) carries `sends` in its record, and the giver's line and the stage's journal entry say every part of it:
+it) carries `sends`, and the giver's line tells the way, which the stage's journal entry writes down:
 
     sends:
       from: jal-veesa                      # where the player stands when told
       to: helstrom                         # where they go
       lines: [mn04:topic.mn04-ride]        # the topics that tell the way (`<code>:` for another record's)
-      routes:
+      why: the overland way is too dangerous for the player yet   # only for a travel route told alone
+      routes:                              # the author's notes of the way told, legs in order (optional)
       - - {by: rootworm, to: helstrom, fare: 25}
-      - - {by: foot, way: road, to: outpost-m6-m66, heading: south, distance: a fair walk}
-        - {by: foot, way: marsh, heading: south, distance: a long walk}
 
-- A **leg** runs from the end of the one before (the first from `from`) to its `to` (the last leg's is `sends.to`).
-  On foot: `way` is `road` (a road joins its ends, no more than a third longer than the straight line), `marsh` or
-  `water`; `heading` is an eight-point compass word for the leg's bearing, or for the way its road leaves ("follow
-  the road east"); `distance` is a phrase of the distance table for the length walked (`a short walk` under 200 m,
-  `a fair walk` under 600 m, `a long walk` under 2 km, `far off` beyond: dialogue-write's bands); `past` names
-  drafted places on the way. By `boat`, `coach` or `rootworm`: a route of the travel network, with its fare if told.
-- A place 1 km or more away (straight) is far: it gets a route on foot and, where the network serves it, the
-  network's route.
-- `lines` name who tells it; a way back the player already came may instead be `back: true`, told by the journal.
-- The journal entry and the lines between them say every place, heading, road, distance word, landmark and
-  service; the journal records only what the line said (the giver tells the way, the entry writes it down).
-- A riddle side quest's place is the one exception: no directions and no marker until it is found.
+How a way is told. Bethesda's givers place a thing by landmark and leg, not by length: a distance word is the
+exception, never paces, and a compass point is a broad brushstroke, the whole of the directions only for something
+close by ("the hide is west of the weir"), or the opening of a far way ("it lies far to the north-west of here")
+followed by the proper directions. A way is told as the player will walk it: where to leave, each turn or choice (a
+fork and its signpost's arm, a bridge, a ford), what is crossed and passed in order (streams and which way they run,
+places in sight and which side of the road or water they stand on), and the landmark that says you have arrived. It
+pieces together whatever makes most sense: a road, a boat, a rootworm, a river or coast to follow, a walk across
+country. A far place gets the travel network's way and a way on foot; a travel route is told alone only with the
+reason the line gives (`why`). A minor place near a major one (a cave by a town, a wreck off a hamlet) is told as the
+way to the major place and "ask there"; its people give the last stretch ([ask around](blocks.md#ask-around)), some
+only for Speech or a bribe, varied across a quest line. A person named at a place is a topic of most of that place's
+people ([ask for a person](blocks.md#ask-for-a-person)). A place not drafted yet may be named where it will be a good
+landmark; the use is promised to its draft (`python3 -m tools.questform.routes promise PLACE QUEST "<seen from>"`,
+read by place-plan's promise list). A riddle side quest's place is the one exception: no directions and no marker
+until it is found.
 
-`python3 -m tools.questform.directions check <record>` measures each claim against the world's tables (place
-positions, the road graph, the travel network, the signposts the world's signposts stage plants) and prints each
-fault beside the measured fact. It also reads every written line of the record that names one other place with a
-distance phrase, against the way from where its speaker stands. A road leg with no signpost naming its end is printed
-as a world patch owed (a sign), never a fault of the quest. `sends` lists the stages that send, and `facts FROM TO`
-gives a writer the measured route. Records written before the rule are listed in `story/data/directions_owed.json`
-and leave it when their directions are written. The lane check runs it for every changed record and the record of
-every changed line file.
+Who checks it. Agents, against the world, never a tool reading the prose: the author walks each sent journey on the
+world's data and writes from it (`python3 -m tools.questform.directions facts FROM TO`: the sensible ways, the usual
+mix and the one with most walking, each leg with what a walker meets in order, from the roads, signposts, travel
+network, water bodies, relief, the places in sight and each drafted place's ways in; `python3 -m
+tools.questform.routes walk FROM TO --way road|marsh|water` for one leg); a fresh reviewer follows the written
+directions and the journal alone, leg by leg, as a player would, and says where they would go wrong or miss the place
+(quest-review). Variety of wording is judged by the reviewer reading the quest line whole, with the shapes measured in
+Morrowind and Skyrim as the writer's guide (dialogue-write). What stays automatic is bookkeeping:
+`python3 -m tools.questform.directions check <record>` fails a sending stage with no `sends`, no journal entry or an
+unwritten teller's line, and an ask-around or ask-for-a-person topic open where no stage sends the player there or
+with no line; the lane check runs it for every changed record and the record of every changed line file. Records
+written before the rule are listed in `story/data/directions_owed.json` and leave it when their directions are
+written.
 
 ## The gate
 

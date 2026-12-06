@@ -185,9 +185,12 @@ each line beside its speaker's measured surroundings and lists every claim the f
 the writer checks each topic's lines against its intent and the facts its stage's plan needs told there (the paper
 player played the record with those intents, so the written quest is not played again). Lines live in the story data (`story/data/quest_lines/<code>.json` beside the record) and nowhere else. A line tells; a question is a
 choice with a topic per reply; a line offers only what its result delivers, and a line that moves a stage never
-refuses. A prompt is a sentence the player would say with what they know. A stage that sends the player elsewhere has its `sends` (quest-form.md, "Directions"): the giver tells the way on
-foot and, for a far place, by the travel network, and the journal writes it down; `python3 -m
-tools.questform.directions check` measures every claim. Where the story suits it the destination is also a topic of people who would know it ([blocks](blocks.md), "Ask around"), each telling their own measured way. Journal entries tell one step each, in the
+refuses. A prompt is a sentence the player would say with what they know. A stage that sends the player elsewhere has its `sends` (quest-form.md, "Directions"): the giver tells the way as
+it is walked, by landmarks and legs (a far place by the travel network and on foot, or the network alone with the
+reason said), and the journal writes it down; the author walks each journey on `python3 -m tools.questform.directions
+facts FROM TO` and the reviewer follows the written way on the world's data. A minor place is told as its major place
+and "ask there", whose people tell the rest ([blocks](blocks.md), "Ask around"); a person named at a place is a topic of
+most of its people ([blocks](blocks.md), "Ask for a person"). Journal entries tell one step each, in the
 first person and the past tense, only what the player has done; objectives are imperatives with a target. Every
 word the player reads is plain ASCII (straight quotes, "-" for a dash, "..." for a trailing-off): the game's fonts
 draw the typographer's marks as a box or nothing.

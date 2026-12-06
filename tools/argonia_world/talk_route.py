@@ -915,55 +915,6 @@ def _off(a: float, b: float) -> float:
     return abs((a - b + 180) % 360 - 180)
 
 
-def check_told(text: str, src: str) -> list[str]:
-    """What a told direction says that its route does not: a count of paces or another unit; a compass point no leg
-    (nor the target's bearing) heads within 50 degrees of, or out of the legs' order; landmarks out of route order;
-    a distance word more than one band off the leg it falls in. Empty when the telling is true to the route."""
-    out = [f"a count: {m.group(0)!r}" for m in COUNT.finditer(text)]
-    p = _parse(src)
-    if not p:
-        return out
-    legs, way, (sx, sy), (tx, ty) = p
-    told = [lg for lg in legs if lg[0] not in ("ask", "none")] or [("close", 0, _deg((sx, sy), (tx, ty)), "")]
-    target = _deg((sx, sy), (tx, ty))
-    heads = [lg[2] for lg in told] + [lg[2] for lg in legs if lg[0] == "ask"]
-    low = text.lower()
-    # landmarks in route order
-    # (a summary may name a landmark before the legs do: each is looked for after the one before it on the way)
-    pos, prev = -1, None
-    for what, _, _ in way:
-        core = re.sub(r"^(?:the|a|an) ", "", what.lower())
-        if core not in low:
-            continue
-        i = low.find(core, pos + 1)
-        if i < 0:
-            out.append(f"landmarks out of order: {core!r} is told before {prev!r}, which comes first on the way")
-            continue
-        pos, prev = i, core
-    # compass points: each on a leg at or after the last one matched, or the target's bearing
-    k = 0
-    for m in WORD_DIR.finditer(text):
-        if re.match(r"(?:side|edge|end|bank|shore|gate|wall)\b", low[m.end():].lstrip()):
-            continue  # "the north side": where a thing is, not a heading
-        a = _bearing_word(m)
-        hit = next((j for j in range(k, len(heads)) if _off(a, heads[j]) <= 50), None)
-        if hit is None and _off(a, target) <= 50:
-            continue
-        if hit is None:
-            back = any(_off(a, h) <= 50 for h in heads[:k])
-            out.append(f"{m.group(0)!r} " + ("out of the legs' order" if back else
-                                             f"is no leg's heading ({', '.join(str(h) for h in heads)} degrees)"))
-            continue
-        k = hit
-    # distance words: each within one band of a leg (or the whole way)
-    bands = [band(lg[1] * PACE / UNITS_M) for lg in told] + [band(sum(lg[1] for lg in told) * PACE / UNITS_M)]
-    for name, rx in BAND_RE:
-        for m in rx.finditer(text):
-            if not any(abs(BAND_ORDER.index(name) - BAND_ORDER.index(b)) <= 1 for b in bands):
-                out.append(f"{m.group(0)!r} says {name}; the way is {', '.join(bands[:-1])}")
-    return out
-
-
 def source(r: dict, speaker: str, target: str) -> str:
     wps = [f"{m['key']} {m['what']} ({m['x']}, {m['y']})"
            for lg in r.get("legs", []) for m in lg.get("past", []) + [lg.get("landmark")] if m]

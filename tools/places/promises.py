@@ -162,6 +162,9 @@ def gather(place_id: str, db: Path = DB, quests: Path = QUESTS) -> list[dict]:
             _cand(out, seen, f"trader {who}", f"{who} trades: {t.get('why') or ''}", always=True)
     for q in _records(quests):
         _quest(out, seen, q, rec, names)
+    lm = Path(__file__).resolve().parents[2] / "story/data/landmark_promises" / f"{rec}.jsonl"
+    for i, r in enumerate(jsonl(lm) if lm.exists() else []):     # named as a landmark before it was drafted
+        _cand(out, seen, f"landmark {r.get('quest')} {i}", f"Seen as a landmark: {r.get('promise')}.", always=True)
     for c in out:
         c.pop("words_", None)
     return out

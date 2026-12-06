@@ -412,13 +412,33 @@ measured from the teller's place exactly as a `sends` is.
   `take_gold`s, and a way to leave. The telling answer sets the stage that records it: a shown stage numbered between
   the sending stage and the next, marked `told: <the sending stage>`, whose journal writes down the way as told, whose objectives are the sending stage's,
   and which every topic and successor open at the sending stage also lists.
-- **Checks.** `directions check` measures every `tells` and reads it in its line, and fails a teller's topic open at
-  a stage that neither sends the player to its place nor is `told` of one that does. Core exchange first holds: a teller with a core line open says
-  only that.
+- **Checks.** `directions check` fails a teller's topic open at a stage that neither sends the player to its place
+  nor is `told` of one that does, and a teller with no line; whether the way told is true is the reviewer's (quest-form
+  "Directions"). Core exchange first holds: a teller with a core line open says only that.
 - **Station.** At the proving ground, one station for each shape (direct; hint then persuade, bribe or leave), each
   showing the topic only while its stage sends the player, the way told matching the measured way, and the telling's
   journal entry.
 
+
+## Ask for a person
+
+While a stage sends the player to a named person at a place, most of that place's people hold a topic named for the
+person and tell, each in their own words, what they would know of them and the way to them inside the place: the
+building and the street, quarter or landmark it stands by, true to the place's design (`design.md`). A few, where it
+fits who they are, say they do not know, and may say who would. It is the form's own vocabulary, as the ask-around's:
+each teller a ref of the record placed on the drafted place's person (`formKey: <place>:actor:<person id>`), one topic
+id `topic.<code>-find-<person>` with the person's name as its prompt, `stages` the stages it is open at (the stage
+that sends the player there, or whose journal names the person), and `tells: {person, place, within, knows}`.
+
+- **Who.** `python3 -m tools.questform.findperson plan <record> <stage> <person ref>` applies the rule, and `add`
+  writes the rows: three in five of the place's people with lines, never the quest's cast or the person sought (all of
+  them where there are three or fewer); those who meet strangers first (travel operators, innkeepers, traders,
+  guards), then residents; about one in six of the residents does not know. A person who is the target of several
+  stages' topics is one ref with one topic row per person sought.
+- **Lines.** Written by dialogue-write, one speaker at a time from their sheet, in the place's voice; no two share a
+  sentence, and the way is the street-level way from where the speaker lives or works.
+- **Checks.** `directions check` fails a row open where no stage sends the player to the person, and a row with no
+  line; the reviewer reads the ways told against the place's design.
 ## How record terms map to blocks
 
 The compiler maps every record term to the form's blocks, and refuses each term outside them, in

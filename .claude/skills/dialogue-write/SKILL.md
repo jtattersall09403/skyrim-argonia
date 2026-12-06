@@ -183,19 +183,33 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   0) wording are written only where the brief marks the line "after a regard change". All three wordings state the
   same facts and make the same commitment as the line's `sets`; only manner and length differ. Length follows
   warmth: cool is short, only warm is chatty.
-- **Directions as Morrowind gives them.** A way is told by what the player will see: named places, the path or
-  shore and where it goes, bridges, buildings and ruins, with compass points in words (B13: never a count of
-  paces, steps or metres). How far is a word from the brief's distance band: "just" (in sight, under 60 m), "a
-  short way" or "not far" (under 200 m), "a fair way" (under 600 m), "a long walk" (under 2 km), "far" beyond; or
-  it is the landmark itself ("until you reach the wreck", "just past the burnt-out house"). Most often a place is
-  placed beside another the player knows ("it is just north of the dock"); a route is two to four steps in order,
-  each ending at its landmark and its side, and a longer way names the place to ask at next. A quest giver who sends
-  the player somewhere tells the brief's whole route, every leg in order: the road or water, the compass word, the
-  distance word, the landmark, and for a far place the boat, coach or rootworm and where to take it as well as the
-  way on foot; the journal writes down exactly this, and the directions check reads both. A speaker may hedge
-  ("I think", "they say") or warn of a miss ("if you reach the water, you have gone too far") as their personality
-  would. Never add a landmark, change a heading, skip a turn or make a way longer or shorter than its word;
-  `talk_check` reads compass points, landmark order and distance words back against the measured route.
+- **Directions as Morrowind gives them.** Bethesda's givers place a thing by landmark and leg, not by length. A way
+  is told by what the player will see as they walk it: where to leave, the road, path, shore or river and where it
+  goes, each fork and which arm of its signpost to take, bridges and fords, streams and which way they run, buildings
+  and ruins in sight and which side of the road or water they stand on, and the landmark that says you are there.
+  Never paces, steps or metres (B13). A compass word is a broad brushstroke: the whole of the directions only for
+  something close ("the hide is west of the weir"); for a far place an opening ("it lies far to the north-west of
+  here") followed by the proper way. Distance words are rare. A quest giver tells the brief's way leg by leg, and for
+  a far place the boat, coach or rootworm and where to take it, beside the way on foot unless the brief gives the
+  reason it is the travel way alone; the journal writes down what the line told. A minor place may be told as the
+  town near it and "ask there". Never add a landmark the brief's walk lacks, change a heading, or skip a turn.
+  Vary the shape across speakers and across a quest line: no two people and no two quests of a line built on one
+  frame, and a phrase taken out is not replaced by one other phrase used everywhere. The shapes Morrowind and
+  Skyrim use, measured over their direction lines (the corpus's `place-and-directions` groups, read there for the
+  real lines; the examples here are our own wording of each shape):
+  - A place set beside a known one by compass, no distance (the commonest): "Ald Velothi is north of Gnisis along the
+    coast", "the camp lies southwest of Balmora, across the Odai".
+  - Leg by leg, each ending at its landmark: "go out the north gate, follow the road until it forks, then take the
+    path west over the bridge".
+  - By what you pass, cross or turn at: "past the old tower, cross the stream, and you'll see it on the far bank".
+  - By the means: "take the silt strider to Vivec, then walk east along the shore"; "a guild guide can send you".
+  - By effort or ground: "there's no track; high ridges lie in the way", "go by day".
+  - The landmark alone: "look for the great tree; you can't miss it", "you'll see the smoke first".
+  - Near and far in plain words, rarely: "not far from the dock", "a long way south".
+  - Halfway between two places, or "as the cliff racer flies".
+  - A warning in place of a distance: "if you reach the sea, you've gone too far".
+  - The hand-off: "ask in Seyda Neen; someone there will know", sometimes for a price.
+  A speaker may hedge ("I think", "they say") as their personality would.
 - **A refusal says what would change it** (B09): the skill, the thing to bring or the price.
 - **Plain and explicit:** who did what and why, in plain clauses (B05); every quest line can be acted on.
 - **British English** spelling and punctuation, no serial comma (B08); the style guide

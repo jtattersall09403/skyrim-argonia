@@ -277,21 +277,28 @@ The sections are those of [quest-record.md](quest-record.md) §2.
 7. **`shapeData`** for each shape.
 8. **Stages**: journal, objectives with targets, `successors` and `failForward` with their gates, `onEnter`,
    `ending`, `actions` or `approaches`, `learns`, `directions`, `hidden` for the stage the quest waits at before its
-   opening line. A stage that sends the player to another place carries `sends` (quest-form.md, "Directions"): from
-   `python3 -m tools.questform.directions facts FROM TO` take the road, the heading, the distance word, a drafted
-   landmark on the way and, for a place 1 km or more away, the travel network's route as well as a way on foot; name
-   the giver's topics in `lines`. Its journal entry writes down that way as the giver told it, and the giver's line
-   brief carries it. Where the story suits it (a place people nearby would know, a hunt for somewhere unmapped), give
-   the destination an ask-around topic (blocks.md "Ask around"): tellers picked by `python3 -m
-   tools.questform.askaround pick`, each with `tells` measured from their own place; or have the giver name only a
-   town to ask in, and build the hint, Speech and bribe answers and the stage that records the telling. Conditions and actions only in the terms the compiler accepts (quest-record.md §intro; a use or a
+   opening line. A stage that sends the player to another place carries `sends` (quest-form.md, "Directions"),
+   naming the giver's topics in `lines`. Walk the journey first: `python3 -m tools.questform.directions facts FROM TO`
+   gives the usual way and the way with most walking, each leg with what a walker meets in order (where to leave,
+   forks and their signposts, bridges, streams and which way they run, places in sight and their side of the way, the
+   way in and its first sight); open the studio's look view where a leg needs seeing. Choose the way a sensible
+   traveller would take, write it into `sends.routes` as your notes, and write the journal entry and the giver's
+   intent from it: landmarks and legs, a compass word only as a broad opening or for something close, a distance word
+   rarely, never paces. A far place gets the network's way and a way on foot; a travel way alone carries `why`, said
+   in the line. A minor place near a major one is sent to the major place with "ask there", and the major place's
+   people get the ask-around topic (blocks.md "Ask around": tellers by `python3 -m tools.questform.askaround pick`);
+   vary it across a quest line: some told at once, some only for Speech or a bribe (with a way round that is not
+   Speech), some by the giver naming only a town to ask in. Every person the quest names at a place gets the ask for
+   a person block (`python3 -m tools.questform.findperson add <record> <stage> <person>`). A place not drafted yet
+   that makes a good landmark may be named; promise it (`python3 -m tools.questform.routes promise PLACE CODE "<seen
+   from>"`). Conditions and actions only in the terms the compiler accepts (quest-record.md §intro; a use or a
    read is a `thing_hook` row there); a term the compiler refuses is outside the ceiling.
 9. **Endings**: two or more, each with its outcome table ([principles/choices.md](principles/choices.md)): what the
    player gains and loses in play, who pays and where the player sees it, and the record's `world` and `rewards`
    actions that build each row; fixed rewards.
 10. **Journal text** is each stage's `journalText` in the record, its one home; a rewrite from the journal brief is
     written back there. With it, each shown stage's `information` (§3a). `python3 -m tools.questform.directions check
-    <record>` passes: every `sends` claim true of the world, and said in the entry and the giver's line.
+    <record>` passes (its bookkeeping: `sends`, a journal entry and every teller's line written).
 10b. **Terms**: the quest's `terms` (§3a step 5).
 11. **Topics**, per person and stage window, in the order the player meets them:
     - the prompt is a sentence the player would say with only the names and facts they have then, never a bare label;
