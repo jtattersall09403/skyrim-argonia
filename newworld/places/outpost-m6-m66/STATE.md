@@ -29,6 +29,7 @@ scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, r
 - Walk-up and E: Heem-Jasa trades (fungus, remedies) at the kneel by day; Hulzeeth on the creek path; Paa-shei;
   MN04's ask: Paa-shei and Hulzeeth tell the way east to Karsh-Naal while MN04 sends there.
 - A guard's arrest stop speaks of the Owing, never a Jarl; F003 retake from its still.
+- Night, 20-23 h, at the young Hist west of the trunk: its torchbugs fly by the roots (two spawners, added 2026-12-06; none fly by day).
 ## Walk 1 (2026-12-04): bare painted (28 rows), wardens' banner plumb (skinned banners hang at no tilt), cook stand on the burner with pot over the flame (F001); deck grass cured by bare (F002); sap pool green slab is art (F003, nw-art); F004 retake. Retake 672-685.
 
 ## Benches (2026-12-04)
