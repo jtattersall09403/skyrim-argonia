@@ -657,3 +657,13 @@
 {"t": "phase", "at": 1796550680.97, "name": "tool fix: look", "note": "", "pass": "p1796550680"}
 {"t": "phase", "at": 1796551002.53, "name": "MN01: Hara-Jeel cast need to what is built", "note": "", "pass": "p1796550680"}
 {"t": "pass", "at": 1796551092.27, "edge": "end", "what": "look: ship pieces are floor; MN01 Hara-Jeel cast need", "pass": "p1796550680"}
+{"t": "pass", "at": 1796551399.62, "edge": "start", "what": "proof plugin on main: core exchange first, opening spells; stations owed", "id": "p1796551399", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796551399.69, "name": "read the new blocks", "note": "", "pass": "p1796551399"}
+{"t": "phase", "at": 1796551414.6, "name": "pg-test on main f8eddbbdf", "note": "", "pass": "p1796551399"}
+{"t": "phase", "at": 1796551445.68, "name": "tool fix: pg loadorder takes the lane's Argonia.esp", "note": "", "pass": "p1796551399"}
+{"t": "phase", "at": 1796551465.89, "name": "pg-test on main f8eddbbdf", "note": "", "pass": "p1796551399"}
+{"t": "phase", "at": 1796551747.9, "name": "tool fix: questform-read answers in a Blocking branch", "note": "", "pass": "p1796551399"}
+{"t": "phase", "at": 1796552063.69, "name": "proven --rekey-by-diff --dry", "note": "", "pass": "p1796551399"}
+{"t": "phase", "at": 1796552111.89, "name": "land", "note": "", "pass": "p1796551399"}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796552126.65, "end": 1796552138.72, "secs": 12.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796551399", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "pass", "at": 1796552145.86, "edge": "end", "what": "proof plugin on main: core exchange first, opening spells; stations owed", "pass": "p1796551399"}
