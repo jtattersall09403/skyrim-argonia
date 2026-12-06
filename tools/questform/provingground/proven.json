@@ -135,13 +135,11 @@
    "rekeyed_fields": []
   },
   "objective.marker:activator": {
-   "hash": "86875eeac0b24dc8",
+   "hash": "a59d4146923903f8",
    "station": "pg09",
-   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4",
-   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "rekeyed_fields": []
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game, some four game hours in: Keeper 13 stood 49 units from his spot by the hall door at the start and again at the end (7933, 7971); begun, lever pulled (console activate: the hall's keepers crowd it), the thief attacked at stage 20 (7961), killed by console, told Keeper 13: recorder PASS (7974)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "objective.marker:book": {
    "hash": "6fd82993a967505a",
@@ -500,13 +498,11 @@
    "rekeyed_fields": []
   },
   "result.switch_off:activator@inside": {
-   "hash": "86875eeac0b24dc8",
+   "hash": "a59d4146923903f8",
    "station": "pg09",
-   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4",
-   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "rekeyed_fields": []
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game, some four game hours in: Keeper 13 stood 49 units from his spot by the hall door at the start and again at the end (7933, 7971); begun, lever pulled (console activate: the hall's keepers crowd it), the thief attacked at stage 20 (7961), killed by console, told Keeper 13: recorder PASS (7974)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "result.switch_on:creature@outside": {
    "hash": "b4c39b6e3c9ac07b",
@@ -518,22 +514,18 @@
    "rekeyed_fields": []
   },
   "result.switch_on:person@inside": {
-   "hash": "86875eeac0b24dc8",
+   "hash": "a59d4146923903f8",
    "station": "pg09",
-   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4",
-   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "rekeyed_fields": []
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game, some four game hours in: Keeper 13 stood 49 units from his spot by the hall door at the start and again at the end (7933, 7971); begun, lever pulled (console activate: the hall's keepers crowd it), the thief attacked at stage 20 (7961), killed by console, told Keeper 13: recorder PASS (7974)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "result.switch_on:person@inside + trigger.death:person@inside": {
-   "hash": "86875eeac0b24dc8",
+   "hash": "a59d4146923903f8",
    "station": "pg09",
-   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4",
-   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "rekeyed_fields": []
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game, some four game hours in: Keeper 13 stood 49 units from his spot by the hall door at the start and again at the end (7933, 7971); begun, lever pulled (console activate: the hall's keepers crowd it), the thief attacked at stage 20 (7961), killed by console, told Keeper 13: recorder PASS (7974)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "result.switch_on:person@outside": {
    "hash": "b4c39b6e3c9ac07b",
@@ -669,18 +661,18 @@
    "rekeyed_fields": []
   },
   "trigger.arrive:marker@outside > trigger.line:topic:person@outside": {
-   "hash": "c5f60f169687b083",
+   "hash": "15171fb59291fd59",
    "station": "pg36",
-   "log": "hand: 7146c1cecb23 (ARG_AliasEffects of 86d71008e), stills 6955-7016: walked into post 39's arrival: stage 10; Keeper 39 (brought by moveto, a stand-in for walking up: he sandboxes far): Give me lockpicks: 3 lockpicks, stage 15; the trapdoor unlocked by console (stand-in for picking; the lock attempt and backing out were seen on 7c1b) left stage 15; opened it by E: Completed Open the trapdoor, stage 20; Keeper 39: The trapdoor is open. -> So it is. Station 39.; stage 30, completed",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4"
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game: Keeper 39 stood exactly on his spot (-22800,208600) and was talked to there, no moveto (7979, 7986); 3 lockpicks given, stage 15; trapdoor unlocked by console (a stand-in for picking), stage 20; told him: done (8000, 8002)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.arrive:marker@outside > trigger.open:door@outside": {
-   "hash": "c5f60f169687b083",
+   "hash": "15171fb59291fd59",
    "station": "pg36",
-   "log": "hand: 7146c1cecb23 (ARG_AliasEffects of 86d71008e), stills 6955-7016: walked into post 39's arrival: stage 10; Keeper 39 (brought by moveto, a stand-in for walking up: he sandboxes far): Give me lockpicks: 3 lockpicks, stage 15; the trapdoor unlocked by console (stand-in for picking; the lock attempt and backing out were seen on 7c1b) left stage 15; opened it by E: Completed Open the trapdoor, stage 20; Keeper 39: The trapdoor is open. -> So it is. Station 39.; stage 30, completed",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4"
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game: Keeper 39 stood exactly on his spot (-22800,208600) and was talked to there, no moveto (7979, 7986); 3 lockpicks given, stage 15; trapdoor unlocked by console (a stand-in for picking), stage 20; told him: done (8000, 8002)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.death:creature@outside": {
    "hash": "b4c39b6e3c9ac07b",
@@ -692,13 +684,11 @@
    "rekeyed_fields": []
   },
   "trigger.death:person@inside": {
-   "hash": "86875eeac0b24dc8",
+   "hash": "a59d4146923903f8",
    "station": "pg09",
-   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4",
-   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "rekeyed_fields": []
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game, some four game hours in: Keeper 13 stood 49 units from his spot by the hall door at the start and again at the end (7933, 7971); begun, lever pulled (console activate: the hall's keepers crowd it), the thief attacked at stage 20 (7961), killed by console, told Keeper 13: recorder PASS (7974)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.death:person@outside": {
    "hash": "b4c39b6e3c9ac07b",
@@ -735,13 +725,11 @@
    "rekeyed_fields": []
   },
   "trigger.line:speaks_first:person@inside": {
-   "hash": "86875eeac0b24dc8",
+   "hash": "a59d4146923903f8",
    "station": "pg09",
-   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4",
-   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "rekeyed_fields": []
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game, some four game hours in: Keeper 13 stood 49 units from his spot by the hall door at the start and again at the end (7933, 7971); begun, lever pulled (console activate: the hall's keepers crowd it), the thief attacked at stage 20 (7961), killed by console, told Keeper 13: recorder PASS (7974)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.line:speaks_first:person@outside": {
    "hash": "7eb26f3f9e274f92",
@@ -860,11 +848,11 @@
    "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.open:door@outside": {
-   "hash": "c5f60f169687b083",
+   "hash": "15171fb59291fd59",
    "station": "pg36",
-   "log": "hand: 7146c1cecb23 (ARG_AliasEffects of 86d71008e), stills 6955-7016: walked into post 39's arrival: stage 10; Keeper 39 (brought by moveto, a stand-in for walking up: he sandboxes far): Give me lockpicks: 3 lockpicks, stage 15; the trapdoor unlocked by console (stand-in for picking; the lock attempt and backing out were seen on 7c1b) left stage 15; opened it by E: Completed Open the trapdoor, stage 20; Keeper 39: The trapdoor is open. -> So it is. Station 39.; stage 30, completed",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4"
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game: Keeper 39 stood exactly on his spot (-22800,208600) and was talked to there, no moveto (7979, 7986); 3 lockpicks given, stage 15; trapdoor unlocked by console (a stand-in for picking), stage 20; told him: done (8000, 8002)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.line:topic:person@outside > trigger.take:container@outside": {
    "hash": "86dd8b400261721c",
@@ -894,18 +882,18 @@
    "rekeyed_fields": []
   },
   "trigger.open:door@outside": {
-   "hash": "c5f60f169687b083",
+   "hash": "15171fb59291fd59",
    "station": "pg36",
-   "log": "hand: 7146c1cecb23 (ARG_AliasEffects of 86d71008e), stills 6955-7016: walked into post 39's arrival: stage 10; Keeper 39 (brought by moveto, a stand-in for walking up: he sandboxes far): Give me lockpicks: 3 lockpicks, stage 15; the trapdoor unlocked by console (stand-in for picking; the lock attempt and backing out were seen on 7c1b) left stage 15; opened it by E: Completed Open the trapdoor, stage 20; Keeper 39: The trapdoor is open. -> So it is. Station 39.; stage 30, completed",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4"
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game: Keeper 39 stood exactly on his spot (-22800,208600) and was talked to there, no moveto (7979, 7986); 3 lockpicks given, stage 15; trapdoor unlocked by console (a stand-in for picking), stage 20; told him: done (8000, 8002)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.open:door@outside > trigger.line:topic:person@outside": {
-   "hash": "c5f60f169687b083",
+   "hash": "15171fb59291fd59",
    "station": "pg36",
-   "log": "hand: 7146c1cecb23 (ARG_AliasEffects of 86d71008e), stills 6955-7016: walked into post 39's arrival: stage 10; Keeper 39 (brought by moveto, a stand-in for walking up: he sandboxes far): Give me lockpicks: 3 lockpicks, stage 15; the trapdoor unlocked by console (stand-in for picking; the lock attempt and backing out were seen on 7c1b) left stage 15; opened it by E: Completed Open the trapdoor, stage 20; Keeper 39: The trapdoor is open. -> So it is. Station 39.; stage 30, completed",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4"
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game: Keeper 39 stood exactly on his spot (-22800,208600) and was talked to there, no moveto (7979, 7986); 3 lockpicks given, stage 15; trapdoor unlocked by console (a stand-in for picking), stage 20; told him: done (8000, 8002)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.quest_stage": {
    "hash": "405fb2c9726a5b48",
@@ -1079,22 +1067,18 @@
    "rekeyed_fields": []
   },
   "trigger.use:activator@inside": {
-   "hash": "86875eeac0b24dc8",
+   "hash": "a59d4146923903f8",
    "station": "pg09",
-   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4",
-   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "rekeyed_fields": []
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game, some four game hours in: Keeper 13 stood 49 units from his spot by the hall door at the start and again at the end (7933, 7971); begun, lever pulled (console activate: the hall's keepers crowd it), the thief attacked at stage 20 (7961), killed by console, told Keeper 13: recorder PASS (7974)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.use:activator@inside > trigger.death:person@inside": {
-   "hash": "86875eeac0b24dc8",
+   "hash": "a59d4146923903f8",
    "station": "pg09",
-   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
-   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
-   "esp_sha": "1e3e5b088aa54cf4",
-   "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
-   "rekeyed_fields": []
+   "log": "hand: held keeper walked on 1e3a188dd7c2, new game, some four game hours in: Keeper 13 stood 49 units from his spot by the hall door at the start and again at the end (7933, 7971); begun, lever pulled (console activate: the hall's keepers crowd it), the thief attacked at stage 20 (7961), killed by console, told Keeper 13: recorder PASS (7974)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.use:activator@outside > trigger.use:door@outside": {
    "hash": "4f1ac85823395d8c",
