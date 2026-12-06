@@ -2,9 +2,9 @@
  "version": 1,
  "names": {
   "02B96B:Skyrim.esm": "Proving Frost",
-  "012FCD:Skyrim.esm": "Flames",
+  "900000:Argonia.esp": "Sludge",
   "05AD5C:Skyrim.esm": "Oakflesh",
-  "0640B6:Skyrim.esm": "Conjure Familiar",
+  "900028:Argonia.esp": "Conjure Mudcrab",
   "00000A:Skyrim.esm": "Lockpick"
  },
  "quest": {
@@ -41,7 +41,7 @@
     },
     {
      "do": "teach_spell",
-     "spell": "012FCD:Skyrim.esm"
+     "spell": "900000:Argonia.esp"
     },
     {
      "do": "raise_skill",
@@ -59,7 +59,7 @@
     },
     {
      "do": "teach_spell",
-     "spell": "0640B6:Skyrim.esm"
+     "spell": "900028:Argonia.esp"
     },
     {
      "do": "switch_on",

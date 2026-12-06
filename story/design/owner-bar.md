@@ -58,6 +58,7 @@ reads this first; a new ruling is added here the day it is made, as well as to o
 - A build is a mix of melee (of several kinds), ranged, stealth and magic, or one of them alone; stealth is always
   paired with another. "Talker" is not a build: "no one is playing Skyrim purely for speechcraft". A few quests may
   have a Speech way, and no quest assumes a player's main build is Speech (OR 2026-11-13, story explorer notes).
+- The spells the opening gives for a magic trade or a named magic skill are low-level spells from our magic plan, the Argonian ones we authored, not generic Flames and Healing: "Part of immersing you in the world immediately" (OR 2026-12-06). Where the plan has no native Novice spell for a school, Skyrim's stands with its reason in the table.
 - Faction quests are tied to the faction's own skills, "for consistency and immersion" (#50); "factions have
   their own build leanings" (OR 2026-11-12).
 - A quest that does not use the player's in-game skills is not fun, and that is a blocking review finding

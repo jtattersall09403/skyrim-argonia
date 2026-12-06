@@ -95,7 +95,7 @@
     "variant": "main",
     "prompt": "I was a battlemage.",
     "lines": [
-     "So you are a mage with a blade, and now you will be cutting reed. Flames, Oakflesh and Conjure Familiar are yours.",
+     "So you are a mage with a blade, and now you will be cutting reed. Sludge, Oakflesh and Conjure Mudcrab are yours.",
      "Now the bar is gone from the door. Up on the landing you will find Dralin Uveran, the Dunmer in charge of this gang."
     ],
     "facts": []
@@ -123,7 +123,7 @@
     "variant": "main",
     "prompt": "I was a nightblade.",
     "lines": [
-     "I will not ask what you did by night. Clairvoyance and Flames come to you now.",
+     "I will not ask what you did by night. Clairvoyance and Sludge come to you now.",
      "The bar is lifting. Go out on the landing, where the Dunmer who runs this gang, Dralin Uveran, is waiting to see you."
     ],
     "facts": []
@@ -243,7 +243,7 @@
     "variant": "main",
     "prompt": "Destruction.",
     "lines": [
-     "Destruction. Flames, the first of its spells, is now yours."
+     "Destruction. Sludge, the first of its spells, is now yours."
     ],
     "facts": []
    }
@@ -282,7 +282,7 @@
     "variant": "main",
     "prompt": "Conjuration.",
     "lines": [
-     "Conjuration. Conjure Familiar comes to you with it."
+     "Conjuration. Conjure Mudcrab comes to you with it."
     ],
     "facts": []
    }

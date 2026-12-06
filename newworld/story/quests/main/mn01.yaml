@@ -271,7 +271,7 @@ things:
 - id: item.spell-tome-sparks
   kind: item
   name: 'Spell Tome: Sparks'
-  source: 'Skyrim.esm:09CD53 (SpellTomeSparks), Skyrim''s novice Destruction tome, value 46; Sparks rather than Flames because a trade that raises Destruction already teaches Flames (newworld/story/data/opening-school-spells.yaml)'
+  source: 'Skyrim.esm:09CD53 (SpellTomeSparks), Skyrim''s novice Destruction tome, value 46; Sparks, the marsh''s lightning, beside the Sludge a trade that raises Destruction teaches (newworld/story/data/opening-school-spells.yaml)'
   states:
     all: with Dralin until picked, then carried
   where: given by Dralin on the landing at the pick
@@ -700,8 +700,8 @@ stages:
     - Destruction
     - 5
   - grantAbility:
-    - 012FCD:Skyrim.esm
-    - Flames
+    - 900000:Argonia.esp
+    - Sludge
   - raiseSkill:
     - Alteration
     - 5
@@ -712,8 +712,8 @@ stages:
     - Conjuration
     - 5
   - grantAbility:
-    - 0640B6:Skyrim.esm
-    - Conjure Familiar
+    - 900028:Argonia.esp
+    - Conjure Mudcrab
   - raiseSkill:
     - OneHanded
     - 5
@@ -842,8 +842,8 @@ stages:
     - Destruction
     - 5
   - grantAbility:
-    - 012FCD:Skyrim.esm
-    - Flames
+    - 900000:Argonia.esp
+    - Sludge
   - raiseSkill:
     - LightArmor
     - 5
@@ -1347,7 +1347,7 @@ topics:
     Alteration, Conjuration, One-Handed, Heavy Armor), a healer (Restoration, Alchemy, Illusion, Alteration, Speech), a
     nightblade (Illusion, Sneak, One-Handed, Destruction, Light Armor), or "none of those: name me your own five". The five
     skills of the player''s answer come a little easier from today, and each school of magic among them brings its
-    first spell (Flames, Oakflesh, Conjure Familiar, Clairvoyance or Healing, one for each school).
+    first spell (Sludge, Oakflesh, Conjure Mudcrab, Clairvoyance or Healing, one for each school).
     Checks: nothing. Does: nothing.'
   uses: []
   new: true
@@ -1390,7 +1390,7 @@ topics:
   essential: true
   intent: "Okeeh. Tells: a mage with a blade, and on a reed gang. As she says it, the bar lifts from the hold's door
     outside; she tells the player they can go out onto the landing now: the gang-master is out there and will want to see them. Does: sets stage 34 (Destruction, Alteration, Conjuration, One-Handed and Heavy Armor each raised by
-    five; Flames, Oakflesh and Conjure Familiar taught; the door unbarred). Checks: nothing."
+    five; Sludge, Oakflesh and Conjure Mudcrab taught; the door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-healer
   label: I was a healer.
@@ -1411,7 +1411,7 @@ topics:
   essential: true
   intent: "Okeeh. Tells: she will not ask whose nights. As she says it, the bar lifts from the hold's door outside; she
     tells the player they can go out onto the landing now: the gang-master is out there and will want to see them. Does:
-    sets stage 36 (Illusion, Sneak, One-Handed, Destruction and Light Armor each raised by five; Clairvoyance and Flames taught; the door unbarred).
+    sets stage 36 (Illusion, Sneak, One-Handed, Destruction and Light Armor each raised by five; Clairvoyance and Sludge taught; the door unbarred).
     Checks: nothing."
   new: true
 - id: topic.mn01-trade-own
@@ -1593,11 +1593,11 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Destruction back, that its first spell, Flames, is the player's to keep. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Destruction back, that its first spell, Sludge, is the player's to keep. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Destruction, 5]
-  - grantAbility: ['012FCD:Skyrim.esm', Flames]
+  - grantAbility: ['900000:Argonia.esp', Sludge]
   - setFlag: [flag.mn01.pick-destruction, true]
   - addCounter: [counter.mn01.picked, 1]
   new: true
@@ -1662,11 +1662,11 @@ topics:
         counterAtLeast:
         - counter.mn01.picked
         - 5
-  intent: "Okeeh. Tells: she says Conjuration back, that its first spell, Conjure Familiar, is the player's to keep. Does: raises this skill by five and counts
+  intent: "Okeeh. Tells: she says Conjuration back, that its first spell, Conjure Mudcrab, is the player's to keep. Does: raises this skill by five and counts
     it. Closed once five are named. Checks: nothing."
   grants:
   - raiseSkill: [Conjuration, 5]
-  - grantAbility: ['0640B6:Skyrim.esm', Conjure Familiar]
+  - grantAbility: ['900028:Argonia.esp', Conjure Mudcrab]
   - setFlag: [flag.mn01.pick-conjuration, true]
   - addCounter: [counter.mn01.picked, 1]
   new: true

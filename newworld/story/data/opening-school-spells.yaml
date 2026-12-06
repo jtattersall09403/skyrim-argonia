@@ -1,16 +1,19 @@
 # The opening's spells: one novice spell for each school of magic among the five skills the player's trade raises in
 # the opening (quest.main.mn01, Okeeh's question in the barge's hold). Each stage of mn01 that raises a school's skill
-# teaches that school's spell here and no other spell; tools/tests/test_opening_school_spells.py holds the record to
+# teaches that school's spell here and no other spell. Each is the magic plan's native Novice spell of its school where the plan
+# authors or adopts one (owner, 2026-12-06: the opening's spells come from our magic plan); tools/tests/test_opening_school_spells.py holds the record to
 # this table. The player's base record carries no starting spell (tools/ArgoniaPlugin/Combat.cs), so a new character
 # knows exactly one novice spell per chosen school and none of a school not chosen. To swap a spell, change its row
 # here and the grantAbility of each stage that raises its school; the test names every stage that disagrees.
 - school: Destruction
-  spell: 012FCD:Skyrim.esm
-  name: Flames
+  spell: 900000:Argonia.esp
+  name: Sludge
   reason: >-
-    Skyrim's own first Destruction spell. Sparks, the marsh's lightning, is already the spell tome Dralin Uveran offers
-    every player among the dead cutters' gear on the landing (owner, 2026-11-22); with Flames from the trade, a
-    Destruction player who takes that tome learns a second spell, not one they already know.
+    The magic plan's first marsh spell (docs/research/magic/PROPOSAL.md section 11; ARG_SpellSludge, Novice, 14
+    magicka a second): a stream of marsh poison that slows a charging beast, the Naga raiders' spell and a starting
+    poisoner's (newworld/sources/magic/magic.json `authored`). It slows the crocodile at the landing. Sparks, the marsh's
+    lightning, stays the spell tome Dralin Uveran offers every player among the dead cutters' gear (owner,
+    2026-11-22), so a Destruction player who takes it learns a second native spell.
 - school: Alteration
   spell: 05AD5C:Skyrim.esm
   name: Oakflesh
@@ -18,12 +21,14 @@
     Skin hardened like bark: the spell of a people whose life is bound to trees, the Hist and its sap
     (story/lore/topics/hist-and-sap.md). The one novice Alteration spell that keeps a newcomer alive on the road.
 - school: Conjuration
-  spell: 0640B6:Skyrim.esm
-  name: Conjure Familiar
+  spell: 900028:Argonia.esp
+  name: Conjure Mudcrab
   reason: >-
-    A spirit called to fight beside the caster. The marsh's magic is folk practice, a neighbour's knack, not a
-    scholar's Daedric art (story/lore/topics/magic-practice.md section 2), so a called spirit fits it better than
-    Bound Sword's Daedric blade.
+    The magic plan's first marsh summon (PROPOSAL section 11; ARG_SpellConjureMudcrab, Novice, 107 magicka, the
+    vanilla cost of a Novice summon): a mudcrab called from the shallows, the Naka-Desh river folk's and hunting
+    children's spell. The marsh's magic is folk practice, not a scholar's Daedric art
+    (story/lore/topics/magic-practice.md section 2), and Argonians abhor raising the dead, so a marsh creature, never
+    a Daedric familiar or a corpse.
 - school: Illusion
   spell: 021143:Skyrim.esm
   name: Clairvoyance

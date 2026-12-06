@@ -80,8 +80,8 @@ POTION_MAGICKA = "03EAF7:Skyrim.esm"           # FortifyMagicka01, Potion of Ext
 SPELL = "02B96B:Skyrim.esm"                    # Frostbite: a load-order spell taught under our name
 SPELL_NAME = "Proving Frost"
 # a trade's pick (MN01's battlemage): three load-order spells taught in one stage, each after its school's skill
-PICK = [("Destruction", "012FCD:Skyrim.esm", "Flames"), ("Alteration", "05AD5C:Skyrim.esm", "Oakflesh"),
-        ("Conjuration", "0640B6:Skyrim.esm", "Conjure Familiar")]
+PICK = [("Destruction", "900000:Argonia.esp", "Sludge"), ("Alteration", "05AD5C:Skyrim.esm", "Oakflesh"),
+        ("Conjuration", "900028:Argonia.esp", "Conjure Mudcrab")]
 
 
 def taught(spell):

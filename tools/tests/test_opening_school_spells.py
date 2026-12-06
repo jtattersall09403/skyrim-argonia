@@ -20,7 +20,7 @@ def _table():
     rows = yaml.safe_load(TABLE.read_text())
     assert {r["school"] for r in rows} == SCHOOLS and len(rows) == 5
     for r in rows:
-        assert r["spell"].endswith(":Skyrim.esm") and r["name"] and len(r["reason"]) > 40
+        assert r["spell"].endswith((":Skyrim.esm", ":Argonia.esp")) and r["name"] and len(r["reason"]) > 40
     return {r["school"]: r for r in rows}
 
 
@@ -51,6 +51,6 @@ def test_one_novice_spell_per_chosen_school():
 
 def test_no_starting_spell_on_the_player():
     text = PLAYER.read_text()
-    for k in ("012FCD:Skyrim.esm", "012FCC:Skyrim.esm"):
+    for k in ("012FCD:Skyrim.esm", "012FCC:Skyrim.esm"):  # Skyrim's starting Flames and Healing
         assert k not in text
         assert k in (ROOT / "tools/ArgoniaPlugin/Combat.cs").read_text()
