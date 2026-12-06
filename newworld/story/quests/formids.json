@@ -686,6 +686,7 @@
    "npc:npc.mn03.sap-taker-3": "0x800129",
    "npc:npc.mn04.guard-1": "0x800166",
    "npc:npc.mn04.sesk-landing": "0x800168",
+   "pack:held-stay": "0x80096E",
    "pack:quest.main.mn01:topic.mn01-dralin-free@npc.mn.dralin-uveran#31-31.7": "0x8000BF",
    "pack:quest.main.mn01:topic.mn01-dralin-free@npc.mn.dralin-uveran#31-40": "0x8008AE",
    "pack:quest.main.mn01:topic.mn01-dralin-free@npc.mn.dralin-uveran#31-40.7": "0x8008A3",
