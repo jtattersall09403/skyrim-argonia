@@ -30,7 +30,8 @@ The plan of the city, one line each: what runs where and why. Laid by hand on th
   at the city's centre.
 - **Market Street** (second street, narrower, painted as a lane): the walks' own trunk from the Xanmeer past the
   Market Cave Square to the Hist Road, kept on the source's course where it climbs the terraces over the rock,
-  straightened where nothing in the ground bent it.
+  straightened where nothing in the ground bent it. It ends at the Xanmeer's door, so it is the way from the Hist
+  Square to the Xanmeer; the West Road's head passes 40 m below the door and meets Market Street's last stretch.
 - **The East Causeway** (painted street, 256 wide): from the road hub, carried dry over the ford 50 m outside the
   city on a timber deck of the landing's pier pieces, landing at the gate head between its two banner poles; in past
   the Causeway Watch's tower, the first roof a walker reaches, its door on the road; west across the flat ground by

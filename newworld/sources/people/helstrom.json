@@ -152,7 +152,14 @@
     }
    ],
    "age_band_why": "the household's levy",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he keeps the Council House by night and sleeps through the morning",
+    "attitude": "curt",
+    "cares": "the Council House's doors and who may pass them at night; the levy's rota",
+    "register": "official",
+    "why": "a warden of the levy, wary of anyone near the council's house after dark"
+   }
   },
   {
    "id": "helstrom.1WMHR9CC0ASZH8S4KYVNRGTYW0",
@@ -183,7 +190,14 @@
     }
    ],
    "relations": [],
-   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)",
+   "personality": {
+    "situation": "he walks the night watch and holds the Causeway Watch through the small hours",
+    "attitude": "civil",
+    "cares": "the causeway, the night's comings and goings, the boats that land late",
+    "register": "brisk",
+    "why": "a lodger of the levy whose watch is the quiet hours"
+   }
   },
   {
    "id": "helstrom.235848SZ2REAN855Y2BFV3TP49",
@@ -227,7 +241,14 @@
     }
    ],
    "age_band_why": "the household's elder",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she runs the Net Loft, the eldest of its menders, and the river fork's fishers bring her their torn nets",
+    "attitude": "warm",
+    "cares": "nets, the river fork's fishing, the young menders she teaches",
+    "register": "plain",
+    "why": "an elder of the net-makers whom every fisher knows"
+   }
   },
   {
    "id": "helstrom.27HEYZ8JQ16G29JJ49V6PW551Z",
@@ -258,7 +279,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she dresses feathers at the Feather Exchange into the evening",
+    "attitude": "civil",
+    "cares": "feathers and their colours, the hunters who bring them, Ishaxa's fletching",
+    "register": "plain",
+    "why": "a feather-dresser of a busy household of trappers and fletchers"
+   }
   },
   {
    "id": "helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC",
@@ -289,7 +317,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she gathers lumberries in the morning and cooks at the Pilgrims' Rest through the afternoon",
+    "attitude": "warm",
+    "cares": "lumberries, the Rest's pot, the pilgrims she feeds",
+    "register": "plain",
+    "why": "a cook in the pilgrim host's household, at ease with strangers"
+   }
   },
   {
    "id": "helstrom.2XC26VFV49CVC6MMG24SW81Z5N",
@@ -407,7 +442,14 @@
     }
    ],
    "age_band_why": "the household's levy",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she wards the Council House by night",
+    "attitude": "civil",
+    "cares": "the council's house and its doors; the levy's turns",
+    "register": "official",
+    "why": "a warden of the levy who keeps to the form of her post"
+   }
   },
   {
    "id": "helstrom.4GBW9ZEQ76A1V9ZGQ97EVH2G8Y",
@@ -439,7 +481,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's levy",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he walks the city's night watch",
+    "attitude": "curt",
+    "cares": "the streets after dark, thieves and drunks, the levy's orders",
+    "register": "brisk",
+    "why": "a young guard of the night watch with little patience"
+   }
   },
   {
    "id": "helstrom.5R90EQ7W21933RPBYHCSFY327T",
@@ -468,7 +517,14 @@
     }
    ],
    "age_band_why": "the row: 'youngest'",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he wards the Council House by night and knows the elders' comings and goings",
+    "attitude": "civil",
+    "cares": "the Council House, the elders, the Xanmeer's sittings",
+    "register": "careful",
+    "why": "a warden of the levy who weighs his words near the elders"
+   }
   },
   {
    "id": "helstrom.61JP2A6CW1AQA3223ZEBEF74XP",
@@ -497,7 +553,14 @@
     }
    ],
    "age_band_why": "the household's levy",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he wards the Council House by night",
+    "attitude": "civil",
+    "cares": "the levy, the elders' house, the runners who come and go",
+    "register": "plain",
+    "why": "a warden of the levy, plain-spoken"
+   }
   },
   {
    "id": "helstrom.6E8A5X2P02B4VC5QE4D7CPY62V",
@@ -530,7 +593,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's levy",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she walks the night watch and has broken up more fights than she can count",
+    "attitude": "hostile",
+    "cares": "fights, drunks and thieves; the night streets",
+    "register": "brisk",
+    "why": "a hard guard of the night watch who trusts no stranger"
+   }
   },
   {
    "id": "helstrom.6K5TAAAS7NZWRCPFSWQ7K7H912",
@@ -561,7 +631,14 @@
     }
    ],
    "relations": [],
-   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)",
+   "personality": {
+    "situation": "he holds the Causeway Watch in the afternoon and walks the day patrol in the morning",
+    "attitude": "civil",
+    "cares": "the East Causeway, who comes in from the hub, the watch's notice",
+    "register": "official",
+    "why": "a lodger of the levy who reads the watch's notice to newcomers"
+   }
   },
   {
    "id": "helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B",
@@ -812,7 +889,14 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she lets a room behind the market's stalls and listens to the stall-keepers' talk",
+    "attitude": "warm",
+    "cares": "her lodgers, the market's gossip, the Runners' Room's comings and goings",
+    "register": "salesman",
+    "why": "a householder who lives by letting a room and is glad of a lodger"
+   }
   },
   {
    "id": "helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G",
@@ -843,7 +927,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he builds rafts at the Raftwrights' Tower by day",
+    "attitude": "civil",
+    "cares": "rafts, poles and rope, the river and the raft crews",
+    "register": "plain",
+    "why": "a raft-builder of a working household"
+   }
   },
   {
    "id": "helstrom.87WTH0EW4WJ6AQ9CTRC7GXAZTS",
@@ -1097,7 +1188,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's elder",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she carves depth-sticks at the Carvers' Hall in the afternoons",
+    "attitude": "civil",
+    "cares": "depth-sticks, the river's depths, old carving ways",
+    "register": "careful",
+    "why": "an elder carver who takes her time over words as over wood"
+   }
   },
   {
    "id": "helstrom.AADTD3DNC5VXN4R7TWAZXV034D",
@@ -1127,7 +1225,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she mends the city's plank walks",
+    "attitude": "civil",
+    "cares": "the walks and where they are rotten, every way through the city",
+    "register": "plain",
+    "why": "a mender who knows each walk by its loose boards"
+   }
   },
   {
    "id": "helstrom.AZBB3MKKD7RXK477V5P4Q20373",
@@ -1157,7 +1262,14 @@
     }
    ],
    "relations": [],
-   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)"
+   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)",
+   "personality": {
+    "situation": "she carries loads up from the landing for the boats",
+    "attitude": "curt",
+    "cares": "loads, the landing, the boatmen who pay late",
+    "register": "brisk",
+    "why": "a porter who is always between two loads"
+   }
   },
   {
    "id": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
@@ -1279,7 +1391,14 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he carves grave stakes at the Singing House in the afternoons",
+    "attitude": "civil",
+    "cares": "the dead and their stakes, the singing, the grave rows",
+    "register": "careful",
+    "why": "a carver of the house of the dead, quiet and exact"
+   }
   },
   {
    "id": "helstrom.C27961WTY6QXSFMPVKFY3T2FPH",
@@ -1323,7 +1442,14 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he works the forge under Meshu-Ka at the Market Smithy by day",
+    "attitude": "warm",
+    "cares": "the forge, what he is learning, Meshu-Ka's iron",
+    "register": "plain",
+    "why": "a young apprentice glad of his trade"
+   }
   },
   {
    "id": "helstrom.C2855503QH3SHVRJDJSG1E9MKM",
@@ -1406,7 +1532,14 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she tends the Hist's roots and is learning the tree-minder's work",
+    "attitude": "civil",
+    "cares": "the city tree, its roots and sap, the tree-minders' rules",
+    "register": "careful",
+    "why": "a learner among the tree-minders, careful of what she may say"
+   }
   },
   {
    "id": "helstrom.CWA9CJ68VPK5676GCNK6NK109T",
@@ -1435,7 +1568,14 @@
     }
    ],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he heads his household and wards the Council House by night",
+    "attitude": "grand",
+    "cares": "the council, his standing in the levy, his household",
+    "register": "official",
+    "why": "a warden of standing who likes to be known for it"
+   }
   },
   {
    "id": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
@@ -1587,7 +1727,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he fishes by day and serves his turns in the levy",
+    "attitude": "civil",
+    "cares": "fish, the river, his turns on watch",
+    "register": "plain",
+    "why": "a fisher who stands watch when the levy calls"
+   }
   },
   {
    "id": "helstrom.GSD19Y7FZNH25ASYFXRF61NYYT",
@@ -1617,7 +1764,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she pickles frog's eyes at the Smokehouse by day",
+    "attitude": "civil",
+    "cares": "pickles, frogs, the Smokehouse's trade",
+    "register": "plain",
+    "why": "a pickler in the fish-smoker's house"
+   }
   },
   {
    "id": "helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02",
@@ -1692,7 +1846,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's head",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he builds the city's plank walks and heads his household",
+    "attitude": "civil",
+    "cares": "walks, timber, the ways across the city",
+    "register": "plain",
+    "why": "a walk-builder who knows the ways and says so"
+   }
   },
   {
    "id": "helstrom.JBHQ2KBMH5X4HR0WQWJY5TMH1K",
@@ -1723,7 +1884,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she gathers sap in the morning and boils it at the Sap House in the afternoon",
+    "attitude": "civil",
+    "cares": "sap, the trees it may be taken from, the tree-minders' allowance",
+    "register": "plain",
+    "why": "a gatherer who works the little sap the city is allowed"
+   }
   },
   {
    "id": "helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0",
@@ -1754,7 +1922,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's elder",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she mends nets at the Net Loft",
+    "attitude": "warm",
+    "cares": "nets, the river fork, the elders she has known",
+    "register": "plain",
+    "why": "an elder net-mender who likes to talk while she works"
+   }
   },
   {
    "id": "helstrom.JTM30R0H4G18Z3F47P0AS01C6B",
@@ -1898,7 +2073,14 @@
     }
    ],
    "relations": [],
-   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)",
+   "personality": {
+    "situation": "he walks the night watch",
+    "attitude": "curt",
+    "cares": "the night streets, the levy's orders",
+    "register": "brisk",
+    "why": "a lodger of the levy, short with strangers"
+   }
   },
   {
    "id": "helstrom.KXGAGQM60ANV7DVJBNTY46FYAN",
@@ -1929,7 +2111,14 @@
     }
    ],
    "relations": [],
-   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)",
+   "personality": {
+    "situation": "he walks the day watch",
+    "attitude": "civil",
+    "cares": "the streets by day, the gates, the banners",
+    "register": "official",
+    "why": "a lodger of the levy who keeps to his post"
+   }
   },
   {
    "id": "helstrom.NJMSPRDE0S07463DPEQBAYTKY4",
@@ -1960,7 +2149,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she fishes the river",
+    "attitude": "civil",
+    "cares": "fish, the river and its moods",
+    "register": "plain",
+    "why": "a river fisher of a fishing household"
+   }
   },
   {
    "id": "helstrom.P47W625FPEBNNT468NCZNW8Q41",
@@ -2037,7 +2233,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she digs Heart-Mud in the morning and works at the Pottery in the afternoon",
+    "attitude": "civil",
+    "cares": "Heart-Mud, jars, the gully's clay",
+    "register": "plain",
+    "why": "a digger for the potters"
+   }
   },
   {
    "id": "helstrom.PADKRG87WPNXXSJ0N7W8TWYS51",
@@ -2122,7 +2325,14 @@
     }
    ],
    "age_band_why": "the household's levy",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she wards the Council House by night",
+    "attitude": "curt",
+    "cares": "the council's doors, the levy's rota",
+    "register": "official",
+    "why": "a warden of the levy who keeps strangers at arm's length"
+   }
   },
   {
    "id": "helstrom.QX0K55RYNW76K37N2DWEGSDHEP",
@@ -2153,7 +2363,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he caulks hulls and raft seams with resin",
+    "attitude": "civil",
+    "cares": "resin, seams, the boats at the landing",
+    "register": "plain",
+    "why": "a caulker who works where the boats are"
+   }
   },
   {
    "id": "helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW",
@@ -2195,7 +2412,14 @@
      "kind": "owes"
     }
    ],
-   "age_band_why": "nothing in the records says (a cousin with no age in the backstory)"
+   "age_band_why": "nothing in the records says (a cousin with no age in the backstory)",
+   "personality": {
+    "situation": "she carries loads to work off an Owing",
+    "attitude": "curt",
+    "cares": "what she owes and to whom, the loads she carries",
+    "register": "brisk",
+    "why": "a poor porter working off a debt, wary and tired"
+   }
   },
   {
    "id": "helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS",
@@ -2289,7 +2513,14 @@
    ],
    "relations": [],
    "age_band_why": "the household's elder",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she catches frogs in the shallows and heads her household",
+    "attitude": "civil",
+    "cares": "frogs, the shallows, her household",
+    "register": "plain",
+    "why": "a frog-catcher who keeps a household on little"
+   }
   },
   {
    "id": "helstrom.TQRTJ0F942RQNR31D17MBB4J60",
@@ -2566,7 +2797,14 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he cuts bark shingles for the city's roofs",
+    "attitude": "civil",
+    "cares": "bark, roofs, the trees he may cut",
+    "register": "plain",
+    "why": "a shingle cutter who works the roofs"
+   }
   },
   {
    "id": "helstrom.Y46N24V2QMQMA14C1EF3ZC8NP0",
@@ -2597,7 +2835,14 @@
     }
    ],
    "relations": [],
-   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)"
+   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)",
+   "personality": {
+    "situation": "she carries water through the city",
+    "attitude": "civil",
+    "cares": "water, the wells and channels, the houses she serves",
+    "register": "plain",
+    "why": "a water-carrier who passes every door"
+   }
   },
   {
    "id": "helstrom.YFMTJK20VGQ52AK51GM46YJQYR",
@@ -2738,7 +2983,14 @@
     }
    ],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "he shapes sinker stones for the nets",
+    "attitude": "civil",
+    "cares": "stones, nets, the fishers who buy his sinkers",
+    "register": "plain",
+    "why": "a stone-shaper for the net-makers"
+   }
   },
   {
    "id": "helstrom.79KD1MDRY5KH2ER77056CDDDZK",
@@ -2774,7 +3026,14 @@
     }
    ],
    "age_band_why": "a grandparent (a parent of a parent)",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she mends nets at the Net Loft",
+    "attitude": "civil",
+    "cares": "nets, the river fork's fishers",
+    "register": "plain",
+    "why": "an elder net-mender"
+   }
   },
   {
    "id": "helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA",
@@ -2843,7 +3102,14 @@
    ],
    "relations": [],
    "age_band_why": "a child of the household",
-   "age_band": "child"
+   "age_band": "child",
+   "personality": {
+    "situation": "he guts fish and is learning the nets",
+    "attitude": "warm",
+    "cares": "fish, the nets, what the menders teach him",
+    "register": "plain",
+    "why": "a child of a fishing household, eager to talk"
+   }
   },
   {
    "id": "helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT",
@@ -2973,7 +3239,14 @@
     }
    ],
    "age_band_why": "a grandparent (a parent of a parent)",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "he sorts feathers at the Feather Exchange",
+    "attitude": "civil",
+    "cares": "feathers by kind and quality, the hunters who bring them",
+    "register": "careful",
+    "why": "an elder sorter who judges every feather"
+   }
   },
   {
    "id": "helstrom.BHNM413RZTQSZ9GQEBBHED0W6G",
@@ -3042,7 +3315,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she carries feathers between the trappers and the Exchange",
+    "attitude": "civil",
+    "cares": "feathers, the trappers' lines, the Exchange",
+    "register": "plain",
+    "why": "a carrier of a trapping household"
+   }
   },
   {
    "id": "helstrom.VPMG44DPGP6JWZDYSAW9DBG459",
@@ -3073,7 +3353,14 @@
    ],
    "relations": [],
    "age_band_why": "a child of the household",
-   "age_band": "child"
+   "age_band": "child",
+   "personality": {
+    "situation": "she helps mind the snares",
+    "attitude": "warm",
+    "cares": "snares, small game, her household",
+    "register": "plain",
+    "why": "a child who helps the snare-maker"
+   }
   },
   {
    "id": "helstrom.XZ2V2NQ5YES9X1SP8SQ8P072SH",
@@ -3174,7 +3461,14 @@
     }
    ],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she boils the city's sap at the Sap House",
+    "attitude": "civil",
+    "cares": "sap and its boiling, the store behind its lock, the tree-minders' allowance",
+    "register": "careful",
+    "why": "the sap-boiler, who answers for what the store holds"
+   }
   },
   {
    "id": "helstrom.74BRDR7G71970VP71SNFA60T7F",
@@ -3210,7 +3504,14 @@
     }
    ],
    "age_band_why": "a grandparent (a parent of a parent)",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she seals sap jars at the Pottery",
+    "attitude": "civil",
+    "cares": "jars and seals, the sap trade",
+    "register": "plain",
+    "why": "an elder jar-sealer"
+   }
   },
   {
    "id": "helstrom.8MD2K0ANCPP0G310Z34MEHHEBM",
@@ -3254,7 +3555,14 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she gathers sap in the morning and learns the Sap House's work",
+    "attitude": "warm",
+    "cares": "sap, the gatherers, what she is learning",
+    "register": "plain",
+    "why": "an apprentice gatherer, keen and talkative"
+   }
   },
   {
    "id": "helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1",
@@ -3497,7 +3805,14 @@
     }
    ],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she carries eggs to the market",
+    "attitude": "civil",
+    "cares": "eggs, the market, the nest-finders",
+    "register": "salesman",
+    "why": "an egg-carrier who sells as she goes"
+   }
   },
   {
    "id": "helstrom.C96468PJHSE2DMV1HV8BR6P8D1",
@@ -3593,7 +3908,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she finds nests in the marsh around the city",
+    "attitude": "civil",
+    "cares": "nests, the marsh, the birds",
+    "register": "plain",
+    "why": "a nest-finder of an egg household"
+   }
   },
   {
    "id": "helstrom.XJKEWR69HF9X5F38J2NPJ0629N",
@@ -3624,7 +3946,14 @@
    ],
    "relations": [],
    "age_band_why": "a child of the household",
-   "age_band": "child"
+   "age_band": "child",
+   "personality": {
+    "situation": "she minds the nest baskets",
+    "attitude": "warm",
+    "cares": "the baskets, the eggs, her household",
+    "register": "plain",
+    "why": "a child who minds the nest baskets"
+   }
   },
   {
    "id": "helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8",
@@ -3725,7 +4054,14 @@
     }
    ],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she twists rope at the Raftwrights' Tower",
+    "attitude": "civil",
+    "cares": "rope, the rafts, the raftwrights",
+    "register": "plain",
+    "why": "a rope-twister of the raftwrights"
+   }
   },
   {
    "id": "helstrom.2291A6BWF2GAS93ES68NRXP33Y",
@@ -3761,7 +4097,14 @@
     }
    ],
    "age_band_why": "the household's elder",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "he whittles poles at the Raftwrights' Tower",
+    "attitude": "civil",
+    "cares": "poles, the river's depth, the raft crews",
+    "register": "plain",
+    "why": "an elder pole-whittler"
+   }
   },
   {
    "id": "helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD",
@@ -3792,7 +4135,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she works the raft yard and quarrels with the child apprentice Teexu-Ri",
+    "attitude": "curt",
+    "cares": "rafts, her place in the yard, Teexu-Ri",
+    "register": "brisk",
+    "why": "a raft-hand jealous of her place"
+   }
   },
   {
    "id": "helstrom.QY05QVJ1PT6FY6VJ6Z8NSQH3AZ",
@@ -3823,7 +4173,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she boils pitch in the raft yard",
+    "attitude": "civil",
+    "cares": "pitch, seams, the raft yard",
+    "register": "plain",
+    "why": "a pitch-boiler of the raftwrights"
+   }
   },
   {
    "id": "helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD",
@@ -3975,7 +4332,14 @@
     }
    ],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she bakes lumberry cakes at the Stew Pot by day",
+    "attitude": "warm",
+    "cares": "cakes, lumberries, the Stew Pot's eaters",
+    "register": "plain",
+    "why": "a cook who likes feeding people"
+   }
   },
   {
    "id": "helstrom.9KTJXVEC98AQMA102H36RAZ4NC",
@@ -4062,7 +4426,14 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he picks fruit and carries it to the Stew Pot in the evenings",
+    "attitude": "civil",
+    "cares": "fruit, the trees round the city, the Stew Pot",
+    "register": "plain",
+    "why": "a picker of a cooking household"
+   }
   },
   {
    "id": "helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D",
@@ -4093,7 +4464,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she minds a stall in the market",
+    "attitude": "civil",
+    "cares": "the stall, the market's prices, the buyers",
+    "register": "salesman",
+    "why": "a stall-hand who calls her wares"
+   }
   },
   {
    "id": "helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55",
@@ -4318,7 +4696,14 @@
     }
    ],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she scrapes hides at the Hide House",
+    "attitude": "civil",
+    "cares": "hides, scraping, the tanners",
+    "register": "plain",
+    "why": "a hide-scraper of the tanners"
+   }
   },
   {
    "id": "helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX",
@@ -4349,7 +4734,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "he laces leather at the Hide House",
+    "attitude": "civil",
+    "cares": "leather, lacing, his father's hides",
+    "register": "plain",
+    "why": "a leather-lacer in the hide-curer's household"
+   }
   },
   {
    "id": "helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R",
@@ -4393,7 +4785,14 @@
     }
    ],
    "age_band_why": "a child of the household",
-   "age_band": "child"
+   "age_band": "child",
+   "personality": {
+    "situation": "she minds the curing frames",
+    "attitude": "warm",
+    "cares": "the frames, the hides, her household",
+    "register": "plain",
+    "why": "a child of the tanners"
+   }
   },
   {
    "id": "helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q",
@@ -4486,7 +4885,14 @@
     }
    ],
    "age_band_why": "the household's partner",
-   "age_band": "grown"
+   "age_band": "grown",
+   "personality": {
+    "situation": "she dyes reed mats at the Weavers' Hall",
+    "attitude": "civil",
+    "cares": "dyes, colours, the mats",
+    "register": "careful",
+    "why": "a dyer who measures her words as her dyes"
+   }
   },
   {
    "id": "helstrom.1X5VCA76VVSKZ77C7XSYFY05YG",
@@ -4522,7 +4928,14 @@
     }
    ],
    "age_band_why": "a grandparent (a parent of a parent)",
-   "age_band": "old"
+   "age_band": "old",
+   "personality": {
+    "situation": "she weaves baskets at the Offering House in the mornings",
+    "attitude": "civil",
+    "cares": "baskets, reeds, the offerings for the Hist",
+    "register": "plain",
+    "why": "an elder basket-weaver"
+   }
   },
   {
    "id": "helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K",
@@ -4553,7 +4966,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she cuts reeds for the weavers",
+    "attitude": "civil",
+    "cares": "reeds, the marsh, the weavers",
+    "register": "plain",
+    "why": "a reed-cutter of the weavers"
+   }
   },
   {
    "id": "helstrom.YD6YW29MAAE8H5YPGGTD6JKJ1J",
@@ -4584,7 +5004,14 @@
    ],
    "relations": [],
    "age_band_why": "a grown child of the household",
-   "age_band": "young"
+   "age_band": "young",
+   "personality": {
+    "situation": "she lays thatch and works at the Weavers' Hall in the afternoons",
+    "attitude": "civil",
+    "cares": "thatch, roofs, the weavers",
+    "register": "plain",
+    "why": "a thatch-layer of the weavers"
+   }
   },
   {
    "id": "helstrom.YZJDRDTCVBY1H416H6H5M1WW9T",

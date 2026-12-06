@@ -26,7 +26,7 @@ Each quarter has one character, so that a player learns the city as a few places
 | The East Causeway | 36, 39, 40, 42 | The watch on the causeway, the raftwrights, the trappers and the egg house |
 | The Heights and the Seat | 33, 35, 37, 38, 43, 44, 46, and the Xanmeer (45) | Better homes and the weavers, and at the head of the main street the Xanmeer, the city's seat |
 
-The main street is the West Road. It runs from the South Gate past the lodge, the Hist Square with the tree, the Council House and the market, then along Market Street and the Heights to the Xanmeer. As in Skyrim's cities, the seat of power stands at the far end from the gate.
+Three streets meet by the South Gate. The Hist Road runs from the gate east past the Pilgrims' Rest to the Hist Square with the tree; the Council House and the market stand beyond the square, at the east end of the city. The West Road, the main street, leaves the Hist Road at the Xanmeer's banner and runs north up the west side of the city to the Xanmeer Way, passing below the Xanmeer at its head. Market Street leaves the Hist Road thirty paces east of the banner and climbs the terraces past the Stew Pot and the Market Cave Square, through the Heights, to the Xanmeer's great door. From the Hist Square the way to the Xanmeer is Market Street; from the west quarter's lanes it is the West Road, whose head meets the last of Market Street below the door. As in Skyrim's cities, the seat of power stands at the far end from the gate.
 
 ## First sights
 
