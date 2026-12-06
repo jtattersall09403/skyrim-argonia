@@ -48,3 +48,10 @@
 {"t": "phase", "at": 1796550966.53, "name": "film captions read cold", "note": "", "pass": "p1796549302"}
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796551034.44, "end": 1796551165.88, "secs": 131.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796549302", "args": "check helstrom --no-build", "counts": {}}
 {"t": "pass", "at": 1796551174.2, "edge": "end", "what": "Market Cave door through its arch; false caption; cave or not", "pass": "p1796549302"}
+{"t": "pass", "at": 1796558864.82, "edge": "start", "what": "city identity plan recorded with the place and on the Atlas", "id": "p1796558864", "tree": "/home/ubuntu/.argonia/wt/helstrom-identity", "branch": "lane/helstrom-identity"}
+{"t": "cmd", "place": "helstrom", "verb": "promises", "sub": "", "kind": "checking", "start": 1796559024.16, "end": 1796559025.73, "secs": 1.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796558864", "args": "helstrom --check", "counts": {}}
+{"t": "cmd", "place": "helstrom", "verb": "promises", "sub": "", "kind": "checking", "start": 1796559084.93, "end": 1796559086.33, "secs": 1.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796558864", "args": "helstrom --check", "counts": {}}
+{"t": "phase", "at": 1796559535.57, "name": "check: draft check and tests", "note": "", "pass": "p1796558864"}
+{"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796559535.69, "end": 1796559667.15, "secs": 131.5, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796558864", "args": "check helstrom --no-build", "counts": {}}
+{"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796559683.89, "end": 1796559812.34, "secs": 128.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796558864", "args": "check helstrom --no-build", "counts": {}}
+{"t": "pass", "at": 1796559839.27, "edge": "end", "what": "city identity plan recorded with the place and on the Atlas", "pass": "p1796558864"}
