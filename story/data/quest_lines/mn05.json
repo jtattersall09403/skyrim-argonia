@@ -41,7 +41,7 @@
     "lines": [
      "I think so too. As the old songs tell it, her draught is to make her strong enough to kill that beast. Now I want proof of you.",
      "Keel-Raa, an Unbound go-between, lodges at the Boatmen's Lodge, the inn by the raft landing. He has a jar of stolen sap in his pack. Bring it to me.",
-     "He sits at the far end of the hold with two hired men. He is not looking for a fight, and he will talk. Buy the jar, or lift it from his pack.",
+     "He sits at the far end of the hold with two hired blades. He is not looking for a fight, and he will talk. Buy the jar, or lift it from his pack.",
      "If they catch you at the pack, all three will fight. Taking it by force is no crime either, because his band pays the levy to look away from them."
     ],
     "facts": [
@@ -290,9 +290,9 @@
     "prompt": "Where do I find Nesh-Deeka?",
     "lines": [
      "I am Cheeval-Xu. I take the fares for the rootworm, and I show the riders where to go down to it.",
-     "Nesh-Deeka keeps the city's runners. She works in the Xanmeer, the great stone hall at the far end of the main street.",
-     "Follow the main street until you reach it. Go in through the Lamp Walk and cross the hall.",
-     "Her room is through the east door behind the empty throne. Runners' Room is the name on that door."
+     "Nesh-Deeka keeps the city's runners. She works in the Xanmeer, the great stone hall at the head of the West Road.",
+     "Leave the Hist Square by the Hist Road and go west. Before the South Gate, the Xanmeer's banner stands where the West Road turns off to the north. If you pass under the great root over the gate, you have gone too far.",
+     "Follow the West Road north to its end, and the Xanmeer stands there. Go in through the Lamp Walk and cross the hall. Her room is through the east door behind the empty throne. Runners' Room is the name on that door."
     ],
     "facts": []
    }
@@ -650,7 +650,7 @@
     "prompt": "Keel-Raa",
     "lines": [
      "Keel-Raa sits in the Boatmen's Lodge, in the ship's hold out at the pier's end. Look for the lodging disc at the pier head.",
-     "He keeps to the far end of the hold with his two hired men. Keep your hands on your own things around him."
+     "He keeps to the far end of the hold with his two hired blades. Keep your hands on your own things around him."
     ],
     "facts": []
    }
@@ -681,7 +681,7 @@
     "lines": [
      "Keel-Raa is a boatman with quick hands, and the levy keeps an eye on him.",
      "Look for him in the Boatmen's Lodge. It is the inn below deck on the ship tied up at the landing, off the Hist Square.",
-     "He does not drink alone. Two hired men sit with him."
+     "He does not drink alone. Two hired blades sit with him."
     ],
     "facts": []
    }

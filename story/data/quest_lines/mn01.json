@@ -438,8 +438,8 @@
     "lines": [
      "Jal-Veesa is the town of the Veesa-Teeleel, the Sedge-Wardens. Stilt houses stand on mud banks round the town's Hist. A lane runs down from them to the jetty on the creek.",
      "Nets hang everywhere in the town, and fish dry on racks. That is where I buy the gang's dried fish.",
-     "Follow the road east from the camp. Reed-Sill Weir comes first, where the road meets the creek, and a signpost points you in to it.",
-     "From the weir, go back up its lane and on past the signpost for Jal-Veesa. The town's Hist will show above the walks before you see the houses."
+     "Walk north-east from the camp until the road meets the creek. Lantern posts stand down a lane there. That is Reed-Sill Weir, not the town.",
+     "Do not turn down that lane. A little further along the road there is a signpost with an arm for Jal-Veesa. Go the way that arm points."
     ],
     "facts": []
    }
@@ -500,7 +500,7 @@
     "variant": "main",
     "prompt": "What is Jal-Veesa?",
     "lines": [
-     "Jal-Veesa is the town up the road to the east. You pass Reed-Sill Weir first, where the signpost sends you off the road, and the town lies beyond it.",
+     "Jal-Veesa lies north-east of this landing, on the same road as Reed-Sill Weir and a little beyond it. Its signpost is the next one after the weir's lane.",
      "Its houses are up on stilts, with their Hist at the heart of them.",
      "Its elders answer to nobody in Stormhold. Vosh-Leera speaks for them to outsiders, and her house is in the town.",
      "Anyone there will point you to it."
@@ -519,8 +519,8 @@
     "prompt": null,
     "lines": [
      "You, off the barge. I am Dralin Uveran, gang-master. I struck you from my roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa.",
-     "She will have work for you if you bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir. Keep east on the road out of the landing, take the signpost's arm for the weir and watch for the lantern posts on its trap line.",
-     "Her house is in Jal-Veesa. From the weir, go back out to the road and on past the town's signpost. She speaks for its elders and its Hist, the great tree it is built round, so I could not refuse.",
+     "She will have work for you if you bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir. Take the road north-east out of the landing. Nothing branches off at the first signpost, so keep on past it. Where the road meets the creek, a lane turns off for the weir. You will see the weir's lantern posts from the road. Mind the crocodiles under it.",
+     "Her house is in Jal-Veesa. Go back to the road from the weir and on to the signpost for Jal-Veesa, a short way past the lane. Look out for the town's Hist, the great tree at its heart. It shows above the walks before any house does. She speaks for the town's elders and its Hist, so I could not refuse her.",
      "Dead cutters left a flint warhammer for two hands, a flint sword for one, a bow and knife and a tome of Sparks, a lightning spell. Take one, or none."
     ],
     "facts": [

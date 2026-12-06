@@ -353,8 +353,8 @@
     "variant": "main",
     "prompt": "Vosh-Leera",
     "lines": [
-     "Vosh-Leera is our root-herald. When Stormhold's buyers or anyone else from outside want the elders, she speaks for them.",
-     "She lives in the elders' hut, a little east of the town's Hist. The door bears her name."
+     "If you came in by the north walks, you have nearly passed her. Close to where they reach the town, a hut has the elders' hide banner on its south wall.",
+     "That is the elders' hut, and Vosh-Leera lives there. She is our root-herald. When Stormhold's buyers or anyone else from outside want the elders, she speaks for them."
     ],
     "facts": []
    }
@@ -369,7 +369,7 @@
     "lines": [
      "Vosh-Leera is the root-herald. The elders give her their word, and she carries it to outsiders.",
      "I walk past her house every night, on my round of the mud banks about the Hist.",
-     "Go to the tree first. The elders' hut stands just east of it, and the door is marked with her name."
+     "Stand by the tree and go east a short way. The door there is marked with her name."
     ],
     "facts": []
    }
@@ -382,9 +382,9 @@
     "variant": "main",
     "prompt": "Vosh-Leera",
     "lines": [
-     "The root-herald? She is the voice of our elders. When they have something to say to Stormhold, it is Vosh-Leera who says it.",
-     "Walk to the middle of Jal-Veesa, where the Hist stands on its mound. From there, look east.",
-     "Her house is close by on that side. It is the elders' hut, and \"Vosh-Leera's House\" is on the door."
+     "Her hut and mine share a deck. I live in the fishers' hut, and the elders' hut is joined on to its deck at the same height.",
+     "From the Hist on its mound, go east a short way until you are on the fishers' deck. Cross it to the elders' hut, and you have found Vosh-Leera.",
+     "She is the voice of our elders. When they have something to say to Stormhold, it is Vosh-Leera who says it."
     ],
     "facts": []
    }
@@ -397,8 +397,8 @@
     "variant": "main",
     "prompt": "Vosh-Leera",
     "lines": [
-     "Vosh-Leera speaks for the elders. Ask her, not me.",
-     "Her hut is east of the Hist, with her name on the door. Go and knock. I have fish on the racks."
+     "Go east from the Hist. Her hut has a hide banner hanging on its south wall.",
+     "Vosh-Leera speaks for the elders. Ask her, not me. I have fish on the racks."
     ],
     "facts": []
    }
@@ -413,7 +413,7 @@
     "lines": [
      "Vosh-Leera! Every buyer from Stormhold meets her sooner or later, because she is the one who speaks for our elders.",
      "Walk up from the jetty market and you will see the Hist above the walks before anything else.",
-     "Hers is the elders' hut, near the tree on its east side. Then come back to me for a mat or a coil of rope."
+     "From the tree, go a short way east. Her name is on the door of the elders' hut. Then come back to me for a mat or a coil of rope."
     ],
     "facts": []
    }
@@ -427,7 +427,7 @@
     "prompt": "Vosh-Leera",
     "lines": [
      "I build boats, so I have had little to say to the root-herald. But everybody here knows where she lives.",
-     "Look for the Hist on its mound. Vosh-Leera has the elders' hut, a short way to the east of it."
+     "Go back toward the north walks. Near where they come into town, the elders' hut is joined on to the fishers' deck. Vosh-Leera has that hut."
     ],
     "facts": []
    }
@@ -440,8 +440,8 @@
     "variant": "main",
     "prompt": "Vosh-Leera",
     "lines": [
-     "Vosh-Leera is root-herald of Jal-Veesa. Strangers who want a word with the elders all go to her.",
-     "Read the doors on the east side of the Hist. Her name is on the door of the elders' hut, and that is where she is."
+     "East of the Hist, a short walk from its mound, there is a stilt hut joined to the fishers' deck. It is the elders' hut.",
+     "Vosh-Leera lives in it. She is root-herald of Jal-Veesa, and strangers who want a word with the elders all go to her."
     ],
     "facts": []
    }
