@@ -83,3 +83,23 @@
 {"item": "ask:directions-checked-by-agents:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
 {"item": "ask:undrafted-landmarks:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
 {"item": "ask:places-in-main-quest-order:landed", "state": "done", "evidence": "origin/main 0258a0ca8", "at": "2026-12-06T17:30:00Z"}
+{"item": "ask:jarring-creatures:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:mn01-creatures:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:core-exchange-first:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:first-speaker-leads:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:opening-spells:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:ashgate-dralin:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:helstrom-market-cave:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:captive-and-regard:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:guards-no-jarl:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:setting-quest-markers:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:setting-fast-travel:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:setting-cities-on-map:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:compass-off-minimal-heading:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:directions-in-quests:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:ask-around-for-places:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:directions-varied-shapes:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:directions-walked-landmarks:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:35Z"}
+{"item": "ask:helstrom-first-by-rootworm:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:36Z"}
+{"item": "ask:named-person-topic:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:36Z"}
+{"item": "ask:mixed-routes-and-ask-there:deployed", "state": "done", "evidence": "the play machine updated with main at 325dce3d7", "at": "2026-12-06T20:25:36Z"}
