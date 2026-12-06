@@ -68,7 +68,9 @@ By hand: `tools/ingame/hand.sh`.
    (the door and its prompt; inside on arriving; turned round; the room's door back out; outside again). A door
    inside a room is stood at from `look <place> in <room> stand <door>`, square on to its leaf and within the game's
    reach of it; a door's leaf can stand hundreds of units off its origin, so a stand by its coordinates proves
-   nothing about its prompt.
+   nothing about its prompt. A locked door is unlocked by the console before E (the door tool does this and says
+   the lock); E on a lock opens the lockpicking screen, and leaving it leaves the game without its HUD or a working
+   E. A caption's pointer marked "the console's pick" is what `prid` selected, not what the crosshair rests on.
 4. **Each room**: the cold look from three views (the door, the far corner, the hearth or counter close up), as
    `place-look` (The cold look) says.
 
