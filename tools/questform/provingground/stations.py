@@ -53,6 +53,7 @@ def centre() -> tuple[float, float]:
     return SOURCE_CENTRE[0] + frame.SHIFT_UNITS[0], SOURCE_CENTRE[1] + frame.SHIFT_UNITS[1]
 PERSON = "01412F:Skyrim.esm"                   # an Argonian base (Neetrenaza), templated under each keeper's own name
 CREATURE = "0E4011:Skyrim.esm"                 # a mudcrab
+DEER = "0CF89D:Skyrim.esm"                     # a deer (EncDeer), the marsh's own prey: it flees, and nothing fights it
 CHEST = "06B30E:Skyrim.esm"                    # a chest (NobleChest01); the builder gives each its own exact contents
 TRAPDOOR = "0E9E07:Skyrim.esm"                 # a trapdoor (FarmBTrapdoor01): station 5's own door to unlock
 LEVER = "0F13AC:Skyrim.esm"                    # a lever (defaultPuzzleLever01NoFurn)
@@ -1218,22 +1219,22 @@ def _pg24(st):
     kb = b.ref(f"person.{b.sid}.keeper", "person", "template_person", PERSON, name="Keeper 27", side="beside")
     t = a.ref(f"thing.{a.sid}.note", "thing", "item", ITEMS["note"], dx=200,
               text="Station 27: whoever finds this, tell the keeper by the post.")
-    # the crab lives from the new game on: 1,800 units north of the path, out of reach of every keeper's 512 sandbox,
-    # so no keeper fights it before the player comes
-    crab = b.ref(f"creature.{b.sid}.crab", "person", "template_person", CREATURE, dy=1800, hostile=True)
-    for f, how, who in ((a, "took the book by post 27", k), (b, "killed the mudcrab north of post 27", kb)):
+    # the quest is found by the death of a creature alive from the new game on: a deer, which flees and which no
+    # keeper fights (a mudcrab here fought the keepers in reach and died before anyone came)
+    deer = b.ref(f"creature.{b.sid}.deer", "person", "template_person", DEER, dy=900)
+    for f, how, who in ((a, "took the book by post 27", k), (b, "killed the deer north of post 27", kb)):
         f.stage(0, "", shown=False)
         f.stage(10, f"I {how}. Keeper 27 should hear of it.")
         f.stage(20, "Keeper 27 heard of it.", ending="completed")
         f.objective(10, "Tell Keeper 27.", [10], [20], [who])
         f.line(f"{f.sid}.tell", who, "About what I found.", "So you found it. Station 27.", 10, 10,
                [{"do": "set_stage", "stage": 20}])
-    a.trigger("take", t, 0, 10); b.trigger("death", crab, 0, 10)
+    a.trigger("take", t, 0, 10); b.trigger("death", deer, 0, 10, choice=True)  # the player chooses to hunt it
     a.form["stages"][0]["results"].append(_held(ITEMS["note"], 10))
     a.step("take the book by post 27: a quest starts with no giver", [f"stage {a.edid} >= 10"],
            [f"objective {a.edid} 10 shown"])
     a.step("tell Keeper 27", [f"stage {a.edid} >= 20"], [f"quest {a.edid} completed"])
-    b.step("kill the mudcrab in the reeds north of post 27: a second quest starts", [f"stage {b.edid} >= 10"],
+    b.step("kill the deer in the reeds north of post 27: a second quest starts", [f"stage {b.edid} >= 10"],
            [f"objective {b.edid} 10 shown"])
     b.step("tell Keeper 27 (the second one, just east)", [f"stage {b.edid} >= 20"], [f"quest {b.edid} completed"])
     return [a, b]

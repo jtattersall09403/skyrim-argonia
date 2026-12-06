@@ -24,7 +24,7 @@
    "shown": true,
    "ending": "none",
    "results": [],
-   "journal": "I killed the mudcrab north of post 27. Keeper 27 should hear of it."
+   "journal": "I killed the deer north of post 27. Keeper 27 should hear of it."
   },
   {
    "number": 20,
@@ -75,13 +75,13 @@
    "name": "Keeper 27"
   },
   {
-   "id": "creature.pg24b.crab",
+   "id": "creature.pg24b.deer",
    "kind": "person",
    "enabled": true,
    "placement": {
     "base": {
      "kind": "template_person",
-     "id": "0E4011:Skyrim.esm"
+     "id": "0CF89D:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",
@@ -92,11 +92,10 @@
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
     "x": -22768.0,
-    "y": 210936.0,
+    "y": 210036.0,
     "z": 248.0,
     "rz": 0.0
-   },
-   "hostile": true
+   }
   }
  ],
  "lines": [
@@ -121,11 +120,12 @@
  ],
  "triggers": [
   {
-   "id": "death.creature.pg24b.crab.0-10",
+   "id": "death.creature.pg24b.deer.0-10",
    "kind": "death",
-   "ref": "creature.pg24b.crab",
+   "ref": "creature.pg24b.deer",
    "prerequisite": 0,
-   "sets": 10
+   "sets": 10,
+   "choice": true
   }
  ],
  "must_live": []
