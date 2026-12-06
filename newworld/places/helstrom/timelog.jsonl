@@ -1330,3 +1330,5 @@
 {"t": "pass", "at": 1796533012.8, "edge": "end", "what": "level Helstrom over the rebuilt world; measure the 171 reds' cause; three in-game tool fixes", "pass": "p1796525320"}
 {"t": "pass", "at": 1796533307.12, "edge": "start", "what": "record the ruling: tower units at an absolute 1.02", "id": "p1796533307", "tree": "/home/ubuntu/.argonia/wt/helstrom-state", "branch": "lane/helstrom-state"}
 {"t": "pass", "at": 1796533312.72, "edge": "end", "what": "record the ruling: tower units at an absolute 1.02", "pass": "p1796533307"}
+{"t": "pass", "at": 1796534041.06, "edge": "start", "what": "add the Xanmeer hearing check to the next slot's owed list", "id": "p1796534041", "tree": "/home/ubuntu/.argonia/wt/helstrom-owed", "branch": "lane/helstrom-owed"}
+{"t": "pass", "at": 1796534049.94, "edge": "end", "what": "add the Xanmeer hearing check to the next slot's owed list", "pass": "p1796534041"}
