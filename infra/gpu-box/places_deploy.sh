@@ -168,7 +168,7 @@ quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=o
 [ -f "$scenes_seq" ] || { echo "no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)" >&2; exit 1; }
 quests_key=$(input_key "$esp" "$esm" "$argonia" "$scenes" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
 if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"; else
-  ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
+  FORMIDS_FROZEN=1 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
     || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
   key_mark quests "$(input_key "$esp" "$esm" "$argonia" "$scenes" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
 fi

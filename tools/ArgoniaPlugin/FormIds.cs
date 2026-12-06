@@ -130,6 +130,14 @@ sealed class FormIds
     public int Save()
     {
         if (path is null || (Added.Count == 0 && File.Exists(path))) return 0;
+        // the shared game-files test never gives ids: a change that needs new ones gives and commits them in its own
+        // tree (tooling/check_my_quests.sh); here a missing id stops the build, naming each
+        if (Environment.GetEnvironmentVariable("FORMIDS_FROZEN") == "1" && Added.Count > 0)
+        {
+            foreach (var n in Added.Take(20)) Console.WriteLine($"form ids: NOT GIVEN {n}");
+            throw new InvalidOperationException($"form ids: {Added.Count} new name(s) need ids in {path}: the change that " +
+                "needs them gives and commits them in its own tree (tooling/check_my_quests.sh)");
+        }
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         File.WriteAllText(path + ".tmp", Text(), new UTF8Encoding(false));
         File.Move(path + ".tmp", path, true);
@@ -183,7 +191,12 @@ sealed class FormIds
         var seed = Load(p1);                                                    // two.json: the same entries, asked for in another order
         foreach (var n in basesA.Reverse()) f2.Put("base", n, seed.Take("base", n));
         foreach (var n in ground.Reverse()) f2.Put("ground", n, seed.Take("ground", n));
-        f2.Added.Add("x"); f2.Save();
+        f2.Added.Add("x");
+        Environment.SetEnvironmentVariable("FORMIDS_FROZEN", "1");
+        var frozen = false; try { f2.Save(); } catch (InvalidOperationException) { frozen = true; }
+        Environment.SetEnvironmentVariable("FORMIDS_FROZEN", null);
+        Ok(frozen && !File.Exists(p2), "a frozen registry gave ids");
+        f2.Save();
         Ok(File.ReadAllText(p1) == File.ReadAllText(p2), "the file's bytes follow the order names were asked in");
         var stamp = File.GetLastWriteTimeUtc(p1);
         var back = Load(p1);

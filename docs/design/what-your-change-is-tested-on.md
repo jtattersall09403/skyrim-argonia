@@ -47,6 +47,9 @@ A change to any of these is finished only when you have made the quest files in 
 checks on them: `tooling/check_my_quests.sh` (under tooling/job_guard.sh). It prints one row a quest (read back from
 the built files, matching its design) and one for the whole set (seed, talk, quest records, placements, every quest
 starts, core holds, speaks first), the same rows as the table the game files are judged on. Every row must read ok.
+- A change that adds a quest's topic, line, branch, package or ref needs new form ids. `check_my_quests.sh` gives them
+  in your tree's newworld/story/quests/formids.json: commit that file with your change. The shared test never gives
+  ids; a missing one is a red "form ids" row that says which change owes it.
 
 
 - Every placement of a quest or station has the words its promise row quotes: a placement whose name is left empty

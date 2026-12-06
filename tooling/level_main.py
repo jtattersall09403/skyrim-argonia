@@ -330,6 +330,11 @@ def _held_by(tree: Path, commit: str, target: str) -> bool:
             return False
     return True
 
+
+# the files a game-files check writes for itself (infra/gpu-box/deploy_keys.sh SEAL_GENERATED)
+GENERATED = re.compile(r"^(newworld/places/[^/]+/formids[^/]*\.json|newworld/story/(quests|scenes)/formids\.json"
+                       r"|newworld/sources/world_formids\.json)$")
+
 def drop_landed(tree: Path, target: str) -> list[str]:
     """Local commits whose change is already on origin (git cherry marks each "-": lane_commit.sh landed it through a
     scratch worktree) are dropped: the branch moves back past them, the files stay as they are (copies of origin's,
@@ -349,6 +354,14 @@ def drop_landed(tree: Path, target: str) -> list[str]:
                 p.write_bytes(theirs.stdout)
                 git(tree, "reset", "-q", "--", f)
         done.append(f"dropped {len(cherry)} local commit(s) already on origin")
+    # form ids a game-files check gave and never committed (its run failed or stopped): the next run gives them again
+    # from what is committed, so they never stand in the way of what landed
+    if not ready_hold(tree) or os.environ.get("READY_HOLD_OK"):
+        for f in out(tree, "diff", "--name-only", "HEAD").splitlines():
+            if GENERATED.match(f) and git(tree, "rev-parse", f"HEAD:{f}", check=False).returncode == 0:
+                (tree / f).write_bytes(git(tree, "show", f"HEAD:{f}", binary=True).stdout)
+                git(tree, "reset", "-q", "--", f)
+                done.append(f"set back {f} (form ids a game-files check gave and did not commit)")
     for p in out(tree, "diff", "--cached", "--name-only").splitlines():
         idx = git(tree, "rev-parse", f":{p}", check=False).stdout.strip()
         org = git(tree, "rev-parse", f"{target}:{p}", check=False).stdout.strip()

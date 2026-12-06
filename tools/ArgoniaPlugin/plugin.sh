@@ -184,8 +184,15 @@ case "${1:-}" in
     "$py" -m tools.questform check --set out/questform-nw | grep -v ": passes$" || true
     # every quest's refusal named in one pass before anything is written, then the seed in the same load (SEED_DRY:
     # SeedForms.cs)
-    SEED_DRY=1 QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | grep -E "^questform|^wrote|^mortality|^empty script"
-    [ "${PIPESTATUS[0]}" = 0 ] || { mark "" seed false; echo "quests: the seed failed or refused forms (above): fix each in its record"; exit 1; }
+    set +e
+    SEED_DRY=1 QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | tee "$tmp/seed.txt" | grep -E "^questform|^wrote|^mortality|^empty script|^form ids"; seedrc=${PIPESTATUS[0]}
+    set -e
+    if grep -q "NOT GIVEN" "$tmp/seed.txt"; then
+      owes=$(git log -1 --format='%h %s' "$(git log -1 --format=%H -- newworld/story/quests/formids.json)..HEAD" -- newworld/story/quests story/data/quest_lines tools/questform | cut -c1-80)
+      mark "" "form ids" false; echo "quests: form ids missing from newworld/story/quests/formids.json, owed by ${owes:-a change since its last commit}"; exit 1
+    fi
+    mark "" "form ids" true
+    [ "$seedrc" = 0 ] || { mark "" seed false; echo "quests: the seed failed or refused forms (above): fix each in its record"; exit 1; }
     mark "" seed true
     tool seq out/ArgoniaQuests.esp out/SEQ/ArgoniaQuests.seq
     tool talkreach out/ArgoniaQuests.esp --seq out/SEQ/ArgoniaQuests.seq | grep -E "^(FAIL|talkreach)"

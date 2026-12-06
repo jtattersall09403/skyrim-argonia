@@ -266,3 +266,15 @@ def test_a_ledger_append_landed_elsewhere_at_another_line_is_dropped(scene):
     r = level(env, main)
     assert r.returncode in (0, 3), r.stdout + r.stderr
     assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
+
+
+def test_form_ids_a_failed_check_gave_never_block_what_landed(scene):
+    env, main, other, tmp = scene
+    f = "newworld/story/quests/formids.json"
+    commit_in(env, other, {f: "{\"a\": \"0x1\"}\n"}, "form ids")
+    g(env, main, "pull", "-q", "origin", "main")
+    commit_in(env, other, {f: "{\"a\": \"0x1\", \"b\": \"0x2\"}\n"}, "more form ids")
+    (main / f).write_text("{\"a\": \"0x1\", \"b\": \"0x9\"}\n")   # the same key given another id, never committed
+    r = level(env, main)
+    assert r.returncode in (0, 3), r.stdout + r.stderr
+    assert (main / f).read_text() == "{\"a\": \"0x1\", \"b\": \"0x2\"}\n"
