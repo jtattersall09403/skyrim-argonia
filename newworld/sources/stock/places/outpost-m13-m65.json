@@ -279,7 +279,7 @@
  ],
  "deliveries": [
   {
-   "give_seq": 5,
+   "give_seq": 4,
    "by": "container",
    "ref": "outpost-m13-m65.LOOK034PLACE",
    "status": "delivered",
@@ -298,12 +298,6 @@
    "ref": "outpost-m13-m65.LOOK026PLACE",
    "status": "delivered",
    "why": "the reed beds on the river bank: three marshmerrow sedge and three swamp fungus along the bank below the camp and by the landing"
-  },
-  {
-   "give_seq": 4,
-   "by": "record",
-   "status": "delivered",
-   "why": "combat-creature 'mudcrabs on the river bank and one young crocodile in the reed beds': the quest's own placements at a fixed level (main quest 1: two mudcrabs at level 2, one young crocodile at level 3), each standing at its spot in the studio's Quests layer: quest.main.mn01/npc.mn01.mudcrab-1, quest.main.mn01/npc.mn01.mudcrab-2, quest.main.mn01/npc.mn01.young-crocodile"
   }
  ],
  "taken_out": [
