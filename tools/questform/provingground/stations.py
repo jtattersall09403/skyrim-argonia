@@ -529,9 +529,11 @@ class Form:
         self.form["refs"].append(r)
         return rid
 
-    def keeper(self, inside=False):
+    def keeper(self, inside=False, held=False):
+        """The station's keeper, sandboxing at his post; held (standing on his spot) where a door is within his
+        sandbox's reach, which a sandbox would take him through."""
         return self.ref(f"person.{self.sid}.keeper", "person", "template_person", PERSON, inside,
-                        name=f"Keeper {self.st['post']}")
+                        name=f"Keeper {self.st['post']}", **({"held": True} if held else {}))
 
     def stage(self, n, journal, results=(), ending="none", shown=True):
         self.form["stages"].append({"number": n, "shown": shown, "ending": ending, "results": list(results),
@@ -863,7 +865,7 @@ def _pg08(st):
 
 
 def _pg09(st):
-    f = Form(st); k = f.keeper()
+    f = Form(st); k = f.keeper(held=True)
     lv = f.ref(f"thing.{f.sid}.lever", "thing", "existing_base", LEVER, True, dx=-150)
     # the thief turns on the player by his own words once the lever is pulled: a person made hostile by his base fights
     # everyone in the hall, and the hall's keepers kill him before the player's step
@@ -1216,8 +1218,10 @@ def _pg24(st):
     kb = b.ref(f"person.{b.sid}.keeper", "person", "template_person", PERSON, name="Keeper 27", side="beside")
     t = a.ref(f"thing.{a.sid}.note", "thing", "item", ITEMS["note"], dx=200,
               text="Station 27: whoever finds this, tell the keeper by the post.")
-    crab = b.ref(f"creature.{b.sid}.crab", "person", "template_person", CREATURE, dx=-300, hostile=True)
-    for f, how, who in ((a, "took the book by post 27", k), (b, "killed the mudcrab by post 27", kb)):
+    # the crab lives from the new game on: 900 units north of the path, out of reach of every keeper's 512 sandbox,
+    # so no keeper fights it before the player comes
+    crab = b.ref(f"creature.{b.sid}.crab", "person", "template_person", CREATURE, dy=900, hostile=True)
+    for f, how, who in ((a, "took the book by post 27", k), (b, "killed the mudcrab north of post 27", kb)):
         f.stage(0, "", shown=False)
         f.stage(10, f"I {how}. Keeper 27 should hear of it.")
         f.stage(20, "Keeper 27 heard of it.", ending="completed")
@@ -1229,7 +1233,7 @@ def _pg24(st):
     a.step("take the book by post 27: a quest starts with no giver", [f"stage {a.edid} >= 10"],
            [f"objective {a.edid} 10 shown"])
     a.step("tell Keeper 27", [f"stage {a.edid} >= 20"], [f"quest {a.edid} completed"])
-    b.step("kill the mudcrab by post 27: a second quest starts", [f"stage {b.edid} >= 10"],
+    b.step("kill the mudcrab in the reeds north of post 27: a second quest starts", [f"stage {b.edid} >= 10"],
            [f"objective {b.edid} 10 shown"])
     b.step("tell Keeper 27 (the second one, just east)", [f"stage {b.edid} >= 20"], [f"quest {b.edid} completed"])
     return [a, b]
@@ -1522,7 +1526,7 @@ def _pg35(st):
 
 
 def _pg36(st):
-    f = Form(st); k = f.keeper()
+    f = Form(st); k = f.keeper(held=True)
     h = f.ref(f"door.{f.sid}.trapdoor", "door", "existing_base", TRAPDOOR, dx=150, lock={"level": "novice"})
     z = f.ref(f"zone.{f.sid}.post", "marker", "existing_base", ZONE_BASE, side="things")
     item = ITEMS["lockpick"]

@@ -109,7 +109,8 @@
     "z": 230.0,
     "rz": 0.0
    },
-   "name": "Keeper 39"
+   "name": "Keeper 39",
+   "held": true
   },
   {
    "id": "door.pg36.trapdoor",
