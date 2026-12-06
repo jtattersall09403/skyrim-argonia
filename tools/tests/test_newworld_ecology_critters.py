@@ -136,3 +136,15 @@ def test_every_hist_gets_a_group_unless_one_stands_by_it():
 def test_flora_marks_living_hists_only():
     assert place.living_hist("ArgoniaTreeHist01") and place.living_hist("HistTrunk01")
     assert not place.living_hist("HistGland03Dead") and not place.living_hist("HistRoot04")
+
+
+def test_torchbugs_never_take_a_cell_past_the_critter_cap_and_tally_still_water():
+    hist = (16 * place.SAMPLE, -24 * place.SAMPLE)
+    for seed in range(200):
+        for k in range(place.CRITTER_CAP + 1):
+            have = [{"base": "Skyrim.esm:critterSpawnPond_Shallow", "x": 0, "y": 0}] * k
+            tally = Counter()
+            cv = real_cell("lake", 16, {"hist": [hist]})
+            got = place.torchbugs(cv, have, np.random.default_rng(seed), tally)
+            assert k + len(got) <= place.CRITTER_CAP
+            assert tally["still_km2"] > 0

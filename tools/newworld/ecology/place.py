@@ -122,6 +122,7 @@ TORCHBUG_BASES = frozenset({"critterSpawnInsects_ManyNocturnalOnly", "critterSpa
                             "critterSpawnInsects_Single", "critterSpawnInsects_Few"})   # Skyrim's spawners that start torchbugs
 STILL = ("pond", "lake", "green-marsh", "blackwater-swamp")   # inland still water; rivers, streams and the sea take none
 STILL_PER_KM2 = 500.0    # torchbug spawners per km2 of inland still water: Skyrim's 436, a little above
+SKYRIM_STILL_PER_KM2 = 436.0   # Skyrim.esm's measured torchbug spawners per km2 of inland still water: the check's measure
 STILL_BAND_M = 20.0      # a spawner stands over the still water or on dry ground this near it
 TREE_M = 6.0             # a spot this near a tree is four times as likely (Skyrim's stand by a tree)
 HIST_RING_M = (4.0, 12.0)  # each Hist has a spot this far from its trunk
@@ -345,10 +346,11 @@ def grow(m: np.ndarray, n: int) -> np.ndarray:
     return m
 
 
-def torchbugs(cv, have: list, rng) -> list[dict]:
+def torchbugs(cv, have: list, rng, tally: Counter | None = None) -> list[dict]:
     """Night torchbug spawners the cell adds to its critters: over and beside its inland still water to STILL_PER_KM2
     of it (less the torchbug spawners the cell's draw already holds), near a tree where one stands; and a spot round each Hist without one within the
-    ring; every spot SPOT spawners together. Never over the sea, a river or a stream, and in a held cell clear of
+    ring; every spot SPOT spawners together, and never past the cell's CRITTER_CAP with what it holds; the cell's
+    km2 of still water is added to tally["still_km2"]. Never over the sea, a river or a stream, and in a held cell clear of
     what the place built (the cell's masks)."""
     out: list[dict] = []
     still = cv.water[:32, :32] & np.isin(cv.kind[:32, :32], STILL)
@@ -370,13 +372,16 @@ def torchbugs(cv, have: list, rng) -> list[dict]:
             add(min(31.95, max(0.05, ry + r * math.sin(a))), min(31.95, max(0.05, rx + r * math.cos(a))), why)
 
     km2 = float(still.sum()) * (SAMPLE / 70.0) ** 2 / 1e6
+    if tally is not None:
+        tally["still_km2"] += km2
+    room = min(TORCHBUG_CAP, CRITTER_CAP - len(have))
     owed = km2 * STILL_PER_KM2 - sum(1 for p in have if p["base"].split(":")[-1] in TORCHBUG_BASES)
     if owed > 0:
         cand = fresh | (dry & grow(still, int(STILL_BAND_M * 70 / SAMPLE)))
         ys, xs = np.nonzero(cand)
         if len(ys):
             w = np.where(cv._near(cv.flora["tree"], TREE_M)[:32, :32][ys, xs], 4.0, 1.0)
-            for _ in range(min(int(rng.poisson(owed / SPOT)), TORCHBUG_CAP // SPOT)):
+            for _ in range(min(int(rng.poisson(owed / SPOT)), max(0, room) // SPOT)):
                 k = int(rng.choice(len(ys), p=w / w.sum()))
                 spot_at(ys[k] + 0.05 + 0.9 * rng.random(), xs[k] + 0.05 + 0.9 * rng.random(), "still")
     ok = dry | (cv.surface["water-fresh"][:32, :32])
@@ -385,7 +390,7 @@ def torchbugs(cv, have: list, rng) -> list[dict]:
                if p["base"].split(":")[-1] in TORCHBUG_BASES):
             continue
         for _ in range(16):
-            if len(out) + SPOT > TORCHBUG_CAP:
+            if len(out) + SPOT > room:
                 break
             r, a = rng.uniform(*HIST_RING_M) * 70, rng.uniform(0, 2 * math.pi)
             x, y = hx + r * math.cos(a), hy + r * math.sin(a)
@@ -546,6 +551,7 @@ def build(out: Path) -> dict:
     for old in cdir.glob("cy*.jsonl"):
         old.unlink()
     ctally, cexpect, ckind_expect = Counter(), Counter(), Counter()
+    tb_still = Counter()   # km2 of inland still water the torchbugs were owed over
     groups = {}
     for reg, e in enc["regions"].items():
         groups[reg] = [dict(b, key=f"{reg}|{gr['group']}") for gr in e.get("groups", []) if gr.get("support") != "none"
@@ -669,7 +675,7 @@ def build(out: Path) -> dict:
             laid[(cx, cy)] = [{"x": q["x"], "y": q["y"], "hostile": q["hostile"]} for q in placed[:CAP[band]]]
             got = critters(cv, cl, crow.get(reg, []), crate, bind, np.random.default_rng((0xEC1, *_frame.seed_cell(cx, cy))),
                            g["water"], cexpect, ckind_expect, reg)
-            got += torchbugs(cv, got, np.random.default_rng((0xEC3, *_frame.seed_cell(cx, cy))))
+            got += torchbugs(cv, got, np.random.default_rng((0xEC3, *_frame.seed_cell(cx, cy))), tb_still)
             for p in got:
                 p.update(region=reg, cell=[cx, cy], cls=cl, id=f"{_frame.source_key(cx, cy)}/critter/{p['kind']}/{len(clines)}")
                 clines.append(json.dumps(p, sort_keys=True))
@@ -712,6 +718,7 @@ def build(out: Path) -> dict:
     (d / "actors.json").write_text(json.dumps({"build_id": man["build_id"], "actors": sorted(actors.values(), key=lambda a: a["name"])}, indent=1))
     res = summary(tally, expect, man["build_id"])
     res["critters"] = critter_summary(ctally, cexpect, ckind_expect)
+    res["critters"]["still_km2"] = round(tb_still["still_km2"], 4)
     res["place_benign_expected"] = {n: round(sum(benign_expect[c] for c in cs), 1) for n, cs in sorted(by_place.items())}
     h = hashlib.sha256()
     for f in sorted([*d.glob("cy*.jsonl"), *cdir.glob("cy*.jsonl")], key=_frame.source_path_key):
@@ -1121,7 +1128,7 @@ def check_critters(d: Path, res: dict, bind: dict, seen: set, held: set, cells: 
     """Every critter spawner on the ground or water of its kind, outside held and landing cells, of the base its kind
     binds (a night kind on a night-only spawner), its id in the ecology range and given once, at most CRITTER_CAP a
     cell, no class over 1.6 times Skyrim's spawners per cell, and every region expected to hold critters holding some."""
-    n, per_cell, per_kind = 0, Counter(), Counter()
+    n, per_cell, per_kind, torch = 0, Counter(), Counter(), Counter()
     by_region, by_class = Counter(), Counter()
     for f in sorted((d / "critters").glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
@@ -1132,7 +1139,10 @@ def check_critters(d: Path, res: dict, bind: dict, seen: set, held: set, cells: 
             cx, cy = o["cell"]
             per_cell[(cx, cy)] += 1
             by_region[o["region"]] += 1
-            by_class[o["cls"]] += 1
+            if o["kind"] == "torchbug" and o.get("why") in ("still", "hist"):
+                torch[o["why"]] += 1   # measured by still water's km2 and by Hist, not by the class's cells
+            else:
+                by_class[o["cls"]] += 1
             per_kind[(o["region"], o["kind"])] += 1
             fid = int(o["fid"], 16)
             if not ECO_FIRST <= fid <= ECO_LAST or fid in seen:
@@ -1160,6 +1170,9 @@ def check_critters(d: Path, res: dict, bind: dict, seen: set, held: set, cells: 
     for cl, e in cr["expected_by_class"].items():
         if e >= 20 and by_class.get(cl, 0) > TOLERANCE[1] * e:
             faults.append(f"critters of {cl}: {by_class.get(cl, 0)} placed against {e} by Skyrim's measure, over {TOLERANCE[1]} times")
+    e = SKYRIM_STILL_PER_KM2 * cr.get("still_km2", 0.0)
+    if e >= 20 and torch["still"] > TOLERANCE[1] * e:
+        faults.append(f"torchbugs of still water: {torch['still']} placed against {e:.1f} by Skyrim's measure, over {TOLERANCE[1]} times")
     for reg, e in cr["expected_by_region"].items():
         if e >= CRITTER_MIN_EXPECT and not by_region.get(reg):
             faults.append(f"{reg}: expected {e} critters, none placed")
