@@ -41,6 +41,7 @@ COUNTRY_KM = 2.0
 COUNTRY_N = 300
 CRITTER_CEILING = 3.0   # critter spawners a cell at most this times Skyrim's
 LIFE_CEILING = 2.0      # calm life within SPOT_M: our upper quartile at most this times Skyrim's
+TORCH_SPOT_UNITS = 3.5 * 70   # a torchbug spot's spawners stand within place.SPOT_M (3 m) of its first
 SPOT_M = 80.0       # the in-game proof's reading range (tools.ingame.wildlife --range)
 ROAD_TEX = re.compile(r"road|path|cobble", re.I)   # Skyrim paints its roads LDirtPath01, LDirtSnowPath01, LSnowCobble01
 
@@ -186,9 +187,19 @@ def benign_pts(plugin: Path) -> np.ndarray:
 
 
 def life_pts(plugin: Path) -> np.ndarray:
-    """Benign animals and critter spawners of the ecology build: the calm life a walker meets."""
-    c = [(o["x"], o["y"]) for f in sorted((plugin / "ecology" / "critters").glob("cy*.jsonl"))
-         for ln in f.read_text().splitlines() if ln for o in [json.loads(ln)]]
+    """Benign animals and critter spawners of the ecology build: the calm life a walker meets. A torchbug spot is one
+    life however many spawners make it, as Skyrim's spot is one spawner (tools.newworld.ecology.place SPOT)."""
+    c, bugs = [], []
+    for f in sorted((plugin / "ecology" / "critters").glob("cy*.jsonl")):
+        for ln in f.read_text().splitlines():
+            if not ln:
+                continue
+            o = json.loads(ln)
+            if o["kind"] == "torchbug" and o.get("why") in ("still", "hist"):
+                if any(math.dist(q, (o["x"], o["y"])) <= TORCH_SPOT_UNITS for q in bugs[-8:]):
+                    continue
+                bugs.append((o["x"], o["y"]))
+            c.append((o["x"], o["y"]))
     return np.concatenate([benign_pts(plugin), np.array(c).reshape(-1, 2)])
 
 

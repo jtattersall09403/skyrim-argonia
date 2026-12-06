@@ -62,3 +62,13 @@ def test_the_small_world_is_no_sample_of_the_walked_country():
     assert C.small_world(small.ROOT / "plugin")
     assert not C.small_world(small.REPO / "out" / "newworld" / "plugin")
     assert C.country_faults(small.ROOT / "plugin") == []
+
+
+def test_a_torchbug_spot_is_one_life_as_skyrims_spot_is_one_spawner(tmp_path, monkeypatch):
+    monkeypatch.setattr(C, "benign_pts", lambda plugin: C.np.zeros((0, 2)))
+    (tmp_path / "ecology" / "critters").mkdir(parents=True)
+    rows = [{"kind": "torchbug", "why": "still", "x": 0, "y": 0}, {"kind": "torchbug", "why": "still", "x": 150, "y": 0},
+            {"kind": "torchbug", "why": "hist", "x": 5000, "y": 0}, {"kind": "torchbug", "why": "hist", "x": 5100, "y": 50},
+            {"kind": "mudskipper", "x": 10, "y": 0}, {"kind": "mudskipper", "x": 20, "y": 0}]
+    (tmp_path / "ecology" / "critters" / "cy+000.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    assert len(C.life_pts(tmp_path)) == 4
