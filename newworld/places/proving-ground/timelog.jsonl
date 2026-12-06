@@ -630,3 +630,8 @@
 {"t": "phase", "at": 1796533705.52, "name": "walk: Ashgate (outpost-m13-m65)", "note": "", "pass": "p1796532940"}
 {"t": "phase", "at": 1796535324.73, "name": "waiting on lead", "note": "", "pass": "p1796532940"}
 {"t": "pass", "at": 1796535324.79, "edge": "end", "what": "pg08 on d1c38015d718; outposts' owed walks", "pass": "p1796532940"}
+{"t": "pass", "at": 1796538069.29, "edge": "start", "what": "outposts' owed walks: Teel-Fen, Reed-Sill, the camp on 4747a337944d", "id": "p1796538069", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796538069.37, "name": "walk: Teel-Fen (outpost-m6-m66)", "note": "", "pass": "p1796538069"}
+{"t": "phase", "at": 1796539072.73, "name": "walk: Reed-Sill (outpost-m11-m63)", "note": "", "pass": "p1796538069"}
+{"t": "phase", "at": 1796539611.63, "name": "waiting on lead", "note": "", "pass": "p1796538069"}
+{"t": "pass", "at": 1796539611.68, "edge": "end", "what": "outposts' owed walks: Teel-Fen, Reed-Sill, the camp on 4747a337944d", "pass": "p1796538069"}
