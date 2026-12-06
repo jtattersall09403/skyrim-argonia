@@ -4965,7 +4965,8 @@
      "https://creativecommons.org/licenses/by/2.0/"
     ],
     "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
-   }
+   },
+   "sha256": "18b906eb4af8d441837363b5907731c234fd2dc25aeab2ce8afdf231216f7ad7"
   },
   {
    "id": "blue-whales",
