@@ -1157,13 +1157,14 @@ static class QuestForm
     {
         if (r.Kind == "door" && Frame(c, b, r) is { } frame && frame.Base != r.Base)
             return Seat(c, b, frame.r, cell, world, interior, at, frame.Base);
-        // an editor marker (an auto load door's marker, an X marker) is never seen: it stays where the form puts it
-        if (Marker(c, baseKey)) return at;
-        var feet = Feet(c, baseKey, Heading(r));
+        // an editor marker (an X marker, a zone, an auto load door's marker) or a base with no mesh to read is seated as
+        // it always was: its origin settled on the surface under it, then its bounds' floor rested there (scene spots and
+        // markers the walked places stand on keep their built heights)
+        var feet = Marker(c, baseKey) ? [] : Feet(c, baseKey, Heading(r));
         if (feet.Count == 0)
         {
             var hits = Surfaces(c, cell, world, interior, at, everyCrossing: true);
-            return new P3Float(at.X, at.Y, MathF.Round(Settle(hits.Select(h => (h.Top, h.Kind == "mesh")), at.Z)));
+            return BoundsRest(c, cell, world, interior, new P3Float(at.X, at.Y, MathF.Round(Settle(hits.Select(h => (h.Top, h.Kind == "mesh")), at.Z))), baseKey);
         }
         var reach = new List<float>(); var seated = true;
         foreach (var f in feet)
@@ -1181,6 +1182,20 @@ static class QuestForm
         var z0 = reach.Where(z => z >= mid - 2 * SettleDrop).Min();
         Console.WriteLine($"questform {c.Q}: {r.Id} seated by its mesh's {feet.Count} feet at z {z0:F0} (form {at.Z:F0}; reaches {reach.Min():F0} to {reach.Max():F0})");
         return new P3Float(at.X, at.Y, MathF.Round(z0));
+    }
+
+    /// A marker's or a meshless base's rest: its bounds' floor on the highest surface under its bounds' corners within 40.
+    static P3Float BoundsRest(Ctx c, FormKey cell, FormKey world, bool interior, P3Float at, FormKey baseKey)
+    {
+        var ob = BaseRec(c, baseKey) is IObjectBoundedGetter bd ? bd.ObjectBounds : null;
+        if (ob == null) return at;
+        var below = MathF.Min(0, ob.First.Z);
+        var z = at.Z;
+        foreach (var x in new[] { ob.First.X + 4f, 0f, ob.Second.X - 4f })
+            foreach (var y in new[] { ob.First.Y + 4f, 0f, ob.Second.Y - 4f })
+                foreach (var h in Surfaces(c, cell, world, interior, new P3Float(at.X + x, at.Y + y, at.Z)))
+                    if (MathF.Abs(h.Top - (at.Z + below)) <= 40) z = MathF.Max(z, MathF.Ceiling(h.Top - below));
+        return new P3Float(at.X, at.Y, z);
     }
 
     /// The form's surface thing a door hangs on: another non-door thing placed by a surface anchor at the door's very spot.

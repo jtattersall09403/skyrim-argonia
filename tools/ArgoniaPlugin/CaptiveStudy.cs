@@ -12,6 +12,7 @@ static class CaptiveStudy
         if (a[0] == "pos")
         {
             using var m = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);
+            if (a.Length == 2) { foreach (var o in m.EnumerateMajorRecords<IPlacedObjectGetter>()) Console.WriteLine($"{o.FormKey} {o.EditorID} {o.Base.FormKey} {o.Placement?.Position.Z:F1}"); return 0; }
             var want = a[2..].Select(x => FormKey.Factory(x)).ToHashSet();
             foreach (var r in m.EnumerateMajorRecords<IPlacedObjectGetter>().Where(r => want.Contains(r.FormKey)))
                 Console.WriteLine($"{r.FormKey} base {r.Base.FormKey} at {r.Placement?.Position} rot {r.Placement?.Rotation}");

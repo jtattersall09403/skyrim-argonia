@@ -188,7 +188,8 @@ persistent placed reference (flagged disabled when it starts off) at the spot it
   mesh's lowest vertices in its heading; a spot whose every foot is on a surface or sunk into one by no more than 24
   units was seated by hand and keeps its origin exactly; otherwise it sinks until every foot of the surface most feet
   stand on reaches it; a door at the very spot of another surface thing of the form (a cage's door) takes that
-  frame's seat; an editor marker (an auto load door's) stays at its spot;
+  frame's seat; an editor marker (an X marker, a zone, an auto load door's) or a base with no mesh settles its origin
+  on the surface under it and rests its bounds' floor there;
 - by a load door, the navmesh must lie within 150 units (`DoorStand`) of that spot at the player's height; where none
   does, the person stands on the surface there (a deck, a floor), a step from the player, and will not walk (the build
   log says so); no surface at that height is refused;
