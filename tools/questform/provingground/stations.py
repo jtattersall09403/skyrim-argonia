@@ -1947,28 +1947,14 @@ def spot_faults() -> list[str]:
     return out
 
 
-ZONE_HALF, TALK_REACH = 600, 200   # the builder's arrival box (half its side) and how far a talking player stands
 
 
 def arrival_faults(forms=None) -> list[str]:
     """An arrival the player must walk into after a line: the box (the builder's, 1,200 units square) must not hold the
     speaker of the line that opens it, or the player talking there is already inside when it opens and never enters."""
-    out = []
-    for f in forms if forms is not None else [f for st in STATIONS for f in build(st)]:
-        at = {r["id"]: r.get("at") for r in f.form["refs"]}
-        for t in f.form.get("triggers", []):
-            z = at.get(t["ref"]) if t["kind"] == "arrive" and t["prerequisite"] > 0 else None
-            if not z:
-                continue
-            for ln in f.form["lines"]:
-                if not any(r.get("do") == "set_stage" and r.get("stage") == t["prerequisite"] for r in ln["results"]):
-                    continue
-                sp = at.get(ln["speaker"])
-                if sp and not sp.get("interior") and abs(sp["x"] - z["x"]) < ZONE_HALF + TALK_REACH \
-                        and abs(sp["y"] - z["y"]) < ZONE_HALF + TALK_REACH:
-                    out.append(f"{f.sid}: {ln['speaker']} opens the arrival {t['ref']} standing inside its box (or "
-                               f"within {TALK_REACH} of it): a player talking there never enters it")
-    return out
+    from tools.questform.rules import arrival_inside
+    return [f"{f.sid}: {m}" for f in (forms if forms is not None else [f for st in STATIONS for f in build(st)])
+            for m in arrival_inside(f.form)]
 
 
 def faults() -> list[str]:

@@ -142,7 +142,8 @@ general.md's table of dramatic jobs, never scripted.
    brought before, a guard who stops them, one reacting to what the player carries or did: their line opens the
    exchange and the player's first prompt answers it, never a prompt that starts the matter. Go through the stages
    and write down who leads at each; every one of them gets a row, a speaks-first topic or a leading greeting, since
-   a person with neither waits silently for the player. One person may speak first (the quest's one force-greet),
+   a person with neither waits silently for the player; mark the first topic of each such exchange `leads: true`,
+   and the form check refuses it while no speaks-first line or greeting of his is open at its stage (`leads`). One person may speak first (the quest's one force-greet),
    with a marker on them: a person the quest places stands a step from the door the player arrives through; a
    place's own person (`<place>:<formids key>`) greets from where his routine has him, across his space; a held
    person (a captive in a cage) speaks first where she stands, on the player coming near, since the cage's bars block

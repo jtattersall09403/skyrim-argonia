@@ -1158,6 +1158,7 @@ GLOSS = {
     "main-message": "a minor quest's death shows no message",
     "death-hostile": "a death moves the quest, but the person is neither hostile nor marked the player's choice",
     "result-limits": "the quest holds more results than the engine allows",
+    "leads": "a person who leads an exchange has no speaks-first line or greeting to open it",
     "speaks-first-leads": "the person who speaks first is copied as a topic the player starts: they lead, the player answers",
     "stage-order": "stages out of order: every stage moves only to a higher one",
     "trigger": "one thing or person carries two triggers of a kind: let one move the quest",

@@ -243,6 +243,7 @@
           "last_stage": {"$ref": "#/$defs/stage"},
           "answers": {"type": "array", "items": {"$ref": "#/$defs/id"}},
           "core": {"const": true},
+          "leads": {"const": true},
           "passing": {"const": true}
         }
       }

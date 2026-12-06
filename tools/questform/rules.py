@@ -37,7 +37,7 @@ RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "pl
          "item-id", "journal-text", "text-ascii",
          "way-out", "reachable", "objective-target-on", "asked-is-target", "completes-on-target", "hand-in", "held-take",
          "line-window", "switch-cause", "away", "must-live-fails", "must-live-window", "main-message", "death-hostile",
-         "result-limits", "speaks-first-leads", "stage-order", "trigger", "speaks-first", "answer", "prompt",
+         "result-limits", "speaks-first-leads", "leads", "arrival", "stage-order", "trigger", "speaks-first", "answer", "prompt",
          "speaker", "hostile", "created", "line-said", "regard-range", "objective-left", "late-trigger", "check-label",
          "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue")
 
@@ -343,6 +343,8 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
     out += _death_hostile(fm)
     out += _limits(fm)
     out += _speaks_first(fm)
+    out += _leads(fm)
+    out += [("arrival", m) for m in arrival_inside(fm.f)]
     out += _stage_order(fm)
     out += _builder(fm)
     out += _said(fm)
@@ -1080,6 +1082,45 @@ def _speaks_first(fm: Form):
         if ln["answers"] and any(r.get("do") == "set_stage" for r in ln["results"]):
             out.append(("speaks-first-leads", f"line {ln['id']} speaks first and moves the stage itself: its answers "
                         "move the stage, never the opening (Bethesda's openings set no stage; the reply does)"))
+    return out
+
+
+ZONE_HALF, TALK_REACH = 600, 200   # the builder's arrival box (half its side) and how far a talking player stands
+
+
+def arrival_inside(f: dict) -> list[str]:
+    """An arrival the player must walk into after a line: the box (the builder's, 1,200 units square) must not hold the
+    speaker of the line that opens it, or the player talking there is already inside when it opens and never enters."""
+    out = []
+    at = {r["id"]: r.get("at") for r in f["refs"]}
+    for t in f.get("triggers", []):
+        z = at.get(t.get("ref")) if t["kind"] == "arrive" and t.get("prerequisite", 0) > 0 else None
+        if not z or z.get("interior"):
+            continue
+        for ln in f["lines"]:
+            if not any(r.get("do") == "set_stage" and r.get("stage") == t["prerequisite"] for r in ln["results"]):
+                continue
+            sp = at.get(ln["speaker"])
+            if sp and not sp.get("interior") and abs(sp["x"] - z["x"]) < ZONE_HALF + TALK_REACH \
+                    and abs(sp["y"] - z["y"]) < ZONE_HALF + TALK_REACH:
+                out.append(f"{ln['speaker']} opens the arrival {t['ref']} standing inside its box (or within "
+                           f"{TALK_REACH} of it): a player talking there never enters it; move the box across his way")
+    return out
+
+
+def _leads(fm: Form):
+    """A line marked `leads` opens an exchange the person starts (one who sent for the player, stops him or has him
+    brought before them): its speaker must have a speaks-first line or a greeting open at its first stage, or he waits
+    silently for the player to begin."""
+    out = []
+    for ln in fm.lines:
+        if not ln.get("leads"):
+            continue
+        s = ln["first_stage"]
+        if not any(m["speaker"] == ln["speaker"] and m["kind"] in ("speaks_first", "greeting")
+                   and m["first_stage"] <= s <= m["last_stage"] for m in fm.lines):
+            out.append(("leads", f"line {ln['id']} leads at stage {s}, but {ln['speaker']} has no speaks-first line or "
+                        "greeting open there: give him one, which this line answers"))
     return out
 
 

@@ -68,6 +68,25 @@ def speaks_first_unmarked_passing(f):
     next(ln for ln in f["lines"] if ln["id"] == "roll-man.first").pop("passing")
 
 
+def arrival_round_its_opener(f):
+    door = next(r for r in f["refs"] if r["id"] == "door.example.hold")
+    f["refs"].append({**door, "id": "zone.here", "at": {**door["at"], "x": 1300.0}})
+    f["triggers"].append({"id": "arrive.here", "kind": "arrive", "ref": "zone.here", "prerequisite": 20, "sets": 30})
+
+
+def leads_with_no_opening(f):
+    line(f, "contact.work")["leads"] = True
+
+
+def test_leads_answered_by_a_greeting():
+    f = example()
+    work = line(f, "contact.work")
+    work["leads"] = True
+    f["lines"].append({**work, "id": "contact.hello", "kind": "greeting", "prompt": None, "answers": [], "results": []})
+    f["lines"][-1].pop("leads")
+    assert "leads" not in failed_rules(f)
+
+
 def speaks_first_copied(f):
     first = next(ln for ln in f["lines"] if ln["id"] == "roll-man.first")
     f["lines"].append({**first, "id": "roll-man.copy", "kind": "topic", "prompt": "You wanted me?"})
@@ -97,6 +116,8 @@ def curly_quote_in_a_line(f):
     (ungated_hand_in, "hand-in"),
     (offer_outlives_ending, "line-window"),
     (speaks_first_copied, "speaks-first-leads"),
+    (leads_with_no_opening, "leads"),
+    (arrival_round_its_opener, "arrival"),
     (speaks_first_moves_with_answers, "speaks-first-leads"),
     (speaks_first_unmarked_passing, "speaks-first-leads"),
 ])

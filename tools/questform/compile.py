@@ -864,6 +864,8 @@ class Compiler:
                     "written": ok, "answers": answers}
             if t.get("core"):     # a line of the person's core exchange (blocks.md: core exchange first)
                 base["core"] = True
+            if t.get("leads"):    # the person takes the initiative here: a speaks-first line or a greeting opens it
+                base["leads"] = True
             if t.get("passing"):  # a speaks-first line with nothing to follow: said in passing (a threat before a fight)
                 base["passing"] = True
             made, fall = [], []
@@ -943,7 +945,7 @@ class Compiler:
                             or any(a["first_stage"] <= g <= a["last_stage"] for g in goes))]
         return [{k: m[k] for k in ("id", "speaker", "kind", "prompt", "text", "written", "conditions", "results",
                                    "first_stage", "last_stage", "answers")} | ({"core": True} if m.get("core") else {})
-                | ({"passing": True} if m.get("passing") else {})
+                | ({"passing": True} if m.get("passing") else {}) | ({"leads": True} if m.get("leads") else {})
                 for m in out]
 
     def _text(self, written, t, fail: bool = False):
