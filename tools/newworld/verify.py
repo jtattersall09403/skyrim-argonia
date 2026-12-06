@@ -838,6 +838,26 @@ def read_tsv(p: Path) -> list[dict]:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
+def landing_rows(rep: Report, eco: Path, rows_all: dict) -> None:
+    """The critter landing markers (ecology/landing/cy*.jsonl, the ecology patch's `landing` rows) read back: each
+    stands under its own form id within 1 unit of its place."""
+    n = bad = 0
+    ex: list[str] = []
+    for f in sorted((eco / "landing").glob("cy*.jsonl")):
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if not ln:
+                continue
+            o = json.loads(ln)
+            n += 1
+            r = rows_all.get(o["fid"].upper())
+            if r is None or max(abs(float(r["x"]) - o["x"]), abs(float(r["y"]) - o["y"]), abs(float(r["z"]) - o["z"])) > 1.0:
+                bad += 1
+                ex.append(f"{o['fid']} {'absent' if r is None else 'moved'}")
+    if n:
+        rep.row("ecology", "every landing marker stands under its own form id, within 1 unit of its place", f"{n - bad}/{n}",
+                not bad, "; ".join(ex[:4]))
+
+
 def ecology_rows(rep: Report, plugin: Path, d: Path) -> None:
     """The placed actors (tools/newworld/ecology/place.py's shards) read back from the ESM: each stands as an ACHR under
     its own form id, in its cell, where the shard put it, on a base NPC_ of a fixed level (the shard's, no player-level
@@ -853,7 +873,10 @@ def ecology_rows(rep: Report, plugin: Path, d: Path) -> None:
     level = {a["name"]: int(a["level"]) for a in actors}
     rows_all = {r["fid"].upper(): r for r in read_tsv(d / "ecology.tsv")}
     harvest_rows(rep, eco, rows_all)
-    got = {k: r for k, r in rows_all.items() if r["sig"] != "Activator"}
+    landing_rows(rep, eco, rows_all)
+    marks = {json.loads(ln)["fid"].upper() for f in sorted((eco / "landing").glob("cy*.jsonl"))
+             for ln in f.read_text(encoding="utf-8").splitlines() if ln}
+    got = {k: r for k, r in rows_all.items() if r["sig"] != "Activator" and k not in marks}
     crit = {k: r for k, r in rows_all.items() if r["sig"] == "Activator"}
     npcs = {r["edid"]: r for r in read_tsv(d / "eco_npcs.tsv")}
     base_level = {r["key"]: r for r in npcs.values()}

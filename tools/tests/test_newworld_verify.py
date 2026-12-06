@@ -235,3 +235,22 @@ def test_a_mended_row_moves_its_own_groups_key_alone(tmp_path):
     after = V.group_keys(groups, "build", "dump", me, tmp_path)
     assert [g for g in groups if before[g] != after[g]] == ["plugin"]
     assert V.group_keys(groups, "another build", "dump", me, tmp_path)["plugin"] != after["plugin"]
+
+
+def test_landing_markers_read_back_apart_from_the_actors(tmp_path):
+    eco, d = tmp_path / "plugin/ecology", tmp_path / "dump"
+    (eco / "landing").mkdir(parents=True)
+    d.mkdir()
+    (eco / "actors.json").write_text('{"actors":[]}')
+    (eco / "landing/cy+000.jsonl").write_text('{"base":"M","fid":"F00004","x":10.0,"y":10.0,"z":45.0}\n')
+    head = "cx\tcy\tfid\tx\ty\tz\trz\tbase\tbase_edid\tsig\n"
+    (d / "eco_npcs.tsv").write_text("edid\tkey\tlevel_kind\tlevel\tstats_template\tautocalc\n")
+    (d / "ecology.tsv").write_text(head + "0\t0\tF00004\t10\t10\t45.5\t0\tK\tCritterLandingMarker_Small\tStatic\n")
+    rep = v.Report()
+    v.ecology_rows(rep, tmp_path / "plugin", d)
+    assert all(r["result"] == "PASS" for r in rep.rows if "ACHR in the ESM" in r["requirement"] or "landing" in r["requirement"]), rep.md()
+    assert any("landing marker" in r["requirement"] for r in rep.rows)
+    (d / "ecology.tsv").write_text(head)
+    rep = v.Report()
+    v.ecology_rows(rep, tmp_path / "plugin", d)
+    assert any(r["result"] != "PASS" for r in rep.rows if "landing marker" in r["requirement"]), rep.md()
