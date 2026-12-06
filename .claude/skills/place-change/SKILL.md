@@ -173,3 +173,7 @@ In the studio the owner paints the ground with **Paint ground**: a texture from 
 the most used here first), a brush (soft round, hard round, scatter, eraser) with its size, softness and strength,
 pen pressure widening and strengthening the mark. Each stroke is a `paint.add` op, undone and saved like every edit;
 the land in the studio and in `look` captures shows it as the build will lay it.
+
+## Finishing a change
+
+A change to a place's people, work stops, walks or outdoor pieces is finished only when the place has been made in your own worktree and its checks run on it: `tooling/job_guard.sh run <name> -- tooling/check_my_place.sh <place>`. Every row of the table it prints must read ok; a red row is mended before the change goes to main. The tests are listed by kind of change in docs/design/what-your-change-is-tested-on.md.

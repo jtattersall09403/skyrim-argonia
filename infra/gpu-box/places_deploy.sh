@@ -180,7 +180,7 @@ if ! key_fresh proven "$proven_key"; then
   key_mark proven "$proven_key"
 fi
 step "quests held to the proven set"
-VERDICTS_OUT="$stg/verdicts.json" python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || exit 1
+VERDICTS_OUT="$stg/verdicts.json" VERDICTS_COMMIT="${built_from:-}" python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || exit 1
 import json, os, sys
 sys.path.insert(0, "")
 from pathlib import Path
@@ -194,7 +194,6 @@ bad += [f"{pid}: not in the plugin (its plan reads world records that moved): py
         for pid in sorted(set(variant.game_places(Path("newworld/places"))) - set(all_places(b)))]
 # every place the plugin holds (all_places), never only those remade in this run: a place carried over keeps its
 # records and its check, and both must be green against these game files
-table = []
 for pid in all_places(b):
     bad += [f"{pid}: {w}" for w in worldparts.stale(pid, esm.resolve())]
     c = Path("out/places/shards") / pid / "check.json"
@@ -208,11 +207,10 @@ for pid in all_places(b):
             bad.append(f"{pid}: its checks failed: {', '.join(red)} (python -m tools.places check {pid})")
     else:
         bad.append(f"{pid}: not checked against these game files (python -m tools.places refresh {pid})")
-    table.append({"place": pid, "checked_against": (r.get("esp_sha256") or "")[:16],
-                  "checks": {k: ("green" if v["ok"] else f"red {v['n']}") for k, v in sorted((r.get("results") or {}).items())}})
 # the table this verdict was judged from, kept with the game files so anyone can check "ready" in one look
+from tools.places import verdicts
 Path(os.environ.get("VERDICTS_OUT", "/dev/null")).write_text(json.dumps(
-    {"game_files": (b.get("esp_sha256") or "")[:16], "places": table}, indent=1) + "\n")
+    verdicts.table(esp.parent.parent, os.environ.get("VERDICTS_COMMIT", "")), indent=1) + "\n")
 if bad:
     print("\n".join(bad))
 sys.exit(1 if bad else 0)

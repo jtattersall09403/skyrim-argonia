@@ -14,7 +14,7 @@ GREEN = ('d="$ARGONIA_STATE/seals/a900000000000000"; mkdir -p "$d/places/plugin"
          'echo "PLACES GAME FILES CHECK OK: build a900000000000000 checked at $d (built from main $(git rev-parse --short HEAD))"')
 
 
-def run(tmp_path, ok, helstrom="green"):
+def run(tmp_path, ok, helstrom="green", extra=""):
     repo, state = tmp_path / "repo", tmp_path / "state"
     (repo / "infra/gpu-box").mkdir(parents=True)
     (repo / "newworld/places/helstrom").mkdir(parents=True)
@@ -22,10 +22,20 @@ def run(tmp_path, ok, helstrom="green"):
     fake = (GREEN.replace("HELSTROM", helstrom)
             if ok else 'echo "FAIL people (2)"; echo "     helstrom.P1 stop off the walking mesh"; '
                        'echo "  helstrom: its checks failed: people (2)" >&2; exit 1')
-    (repo / "infra/gpu-box/places_deploy.sh").write_text(fake + "\n")
+    (repo / "infra/gpu-box/places_deploy.sh").write_text(extra + fake + "\n")
+    (repo / "out/places/plugin").mkdir(parents=True)
+    (repo / "out/places/plugin/build.json").write_text('{"esp_sha256": "e1e1", "all_places": ["helstrom"]}')
+    (repo / "out/places/shards/helstrom").mkdir(parents=True)
+    (repo / "out/places/shards/helstrom/check.json").write_text(
+        '{"esp_sha256": "e1e1", "results": {"people": {"ok": false, "n": 2}, "streets": {"ok": true, "n": 0}}}')
+    (repo / ".gitignore").write_text("out/\n__pycache__/\n")
     (repo / "tooling").mkdir()
     for f in ("ready_build.sh", "ready_table.py"):
         (repo / "tooling" / f).write_text((SH.parent / f).read_text())
+    (repo / "tools/places").mkdir(parents=True)
+    (repo / "tools/__init__.py").write_text(""); (repo / "tools/places/__init__.py").write_text("")
+    for f in ("verdicts.py", "plugin_places.py"):
+        (repo / "tools/places" / f).write_text((SH.parents[1] / "tools/places" / f).read_text())
     env = ENV(tmp_path, state, repo)
     subprocess.run("git init -q -b main && git add -A && git -c user.email=a@b -c user.name=a commit -qm one && "
                    "git init -q --bare ../origin.git && git remote add origin ../origin.git && git push -q origin main "
@@ -98,3 +108,25 @@ def test_a_script_older_than_origin_s_runs_origin_s(tmp_path):
                    cwd=repo, env=env, check=True)
     r2 = subprocess.run(["bash", str(old)], cwd=repo, env=env, capture_output=True, text=True)
     assert "older than origin's: running origin's" in r2.stdout and "is ready" in r2.stdout
+
+
+def test_a_red_run_still_shows_its_table(tmp_path):
+    r, state = run(tmp_path, False)
+    n = json.loads((state / "notices.jsonl").read_text().splitlines()[-1])["what"]
+    assert "the table it was judged on" in n and "helstrom" in n and "people red 2" in n
+    t = json.loads((state / "ready-build-last-table.json").read_text())
+    assert t["commit"] and t["places"][0]["checks"]["people"] == "red 2"
+
+
+def test_a_tree_that_moves_under_the_run_is_not_judged(tmp_path):
+    """The run said it judged one commit while the tree it read held later files (pg42's rows)."""
+    move = 'git -c user.email=a@b -c user.name=a commit -q --allow-empty -m "a later change" >/dev/null; '
+    r, state = run(tmp_path, True, extra=move)
+    assert r.returncode == 1 and "moved under the run" in r.stdout and not (state / "ready.json").exists()
+
+
+def test_the_agents_command_parses_and_prints_its_use():
+    s = SH.parent / "check_my_place.sh"
+    assert subprocess.run(["bash", "-n", str(s)]).returncode == 0
+    r = subprocess.run(["bash", str(s)], capture_output=True, text=True)
+    assert r.returncode == 2 and "check_my_place.sh <place>" in r.stdout

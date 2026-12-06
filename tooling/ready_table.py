@@ -22,24 +22,18 @@ def judge(folder: Path) -> tuple[bool, list[str], dict]:
     t = json.loads(v.read_text())
     esp = folder / "places/plugin/ArgoniaNWPlaces.esp"
     real = hashlib.sha256(esp.read_bytes()).hexdigest()[:16] if esp.exists() else ""
-    lines, ok = [], bool(t.get("places"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from tools.places.verdicts import lines as rows
+    ok, lines = rows(t, real)
     if t.get("game_files") != real:
         ok = False
         lines.append(f"the table names game files {t.get('game_files')!r}, these are {real!r}")
-    held = sorted(json.loads((folder / "places/plugin/build.json").read_text()).get("all_places")
-                  or json.loads((folder / "places/plugin/build.json").read_text()).get("held") or [])
-    seen = [r["place"] for r in t.get("places", [])]
-    if held and sorted(seen) != held:
+    b = json.loads((folder / "places/plugin/build.json").read_text())
+    held = sorted(b.get("all_places") or b.get("held") or [])
+    seen = sorted(r["place"] for r in t.get("places", []))
+    if held and seen != held:
         ok = False
         lines.append(f"the table names {', '.join(seen)}; the plugin holds {', '.join(held)}")
-    for r in t.get("places", []):
-        same = r["checked_against"] == real
-        red = [f"{k} {v}" for k, v in r["checks"].items() if v != "green"]
-        good = same and bool(r["checks"]) and not red
-        ok &= good
-        why = "green" if good else ("; ".join(red) if same and r["checks"] else
-                                    f"checked against other game files ({r['checked_against'] or 'never'})")
-        lines.append(f"  {'ok ' if good else 'NO '} {r['place']:<22} {len(r['checks'])} checks  {why}")
     return ok, lines, t
 
 

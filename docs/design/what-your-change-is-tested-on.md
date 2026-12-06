@@ -10,10 +10,18 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 - Every place's promise list must still agree with what the quests, stations and places say. `make land` runs it on
   every change (about 4 seconds), whatever kind of file you touched.
 
+## A place's people, work stops, walks or outdoor pieces
+
+A change to any of these is finished only when you have made that place's game files in your own tree and run its
+checks on them, as part of the work, like a walk: `tooling/check_my_place.sh <place>` (run it under
+tooling/job_guard.sh). It makes the place, runs all its checks and prints the same table the game files are judged
+on after the change reaches main, one row a place, ok or its red checks. Your tree shares main's heavy caches by
+itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5 minutes to check.
+
 ## A person, a household or a work stop
 
 - Every person's schedule stop (**people**) must stand on the walking mesh, in a room that exists, at an hour the
-  person is not elsewhere. One command: `python -m tools.places check <place> --only people,streets` (about 2 minutes).
+  person is not elsewhere. The command above shows it.
 - The number of people (**population**) stays within the place's kind, at most four to a room.
 - Every person has a face and clothes the player's files hold, and no two people of a place share one (**faces**).
 - A trader, smith or innkeeper has their service, stock and hours (**services**, **stock**).
@@ -21,7 +29,7 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 ## A walk, a street, an outdoor piece or the ground
 
 - Every street, path and patrol point (**streets**) lies on the walkable network at its own level, never along water.
-  Same command as people.
+  The command above shows it.
 - Every outdoor piece sits on the built ground (**seat**, **land**), is cleared of world plants where it stands
   (**clear**), and does not sink into another piece (**overlap**).
 - The walking mesh joins across the place (**navmesh**); every door leads somewhere and back (**doors**).
@@ -55,7 +63,7 @@ Each became a sentence above the same day.
 
 | Time | Red | Sentence above | Could you have seen it first? |
 |---|---|---|---|
-| 14:49 | Helstrom still out of date after remaking: its plan had problems | A place change: run `check <place>` | yes, `python -m tools.places check helstrom` |
+| 14:49 | Helstrom still out of date after remaking: its plan had problems | A place change | yes, `tooling/check_my_place.sh helstrom` |
 | 14:56 | Helstrom **people** (2): work stops off the walking mesh | A person or work stop | yes, about 2 minutes |
 | 15:20 | Helstrom **streets** (5): street points off the walkable network | A walk or street | yes, about 2 minutes |
 | 15:35 | the game files' own form-id commit not pushed | (a tool fault, fixed) | no |

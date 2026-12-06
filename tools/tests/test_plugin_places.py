@@ -36,6 +36,7 @@ def _judge(tmp_path, checks):
     (t / "tools/__init__.py").write_text("")
     (t / "tools/places/__init__.py").write_text("")
     (t / "tools/places/plugin_places.py").write_text((ROOT / "tools/places/plugin_places.py").read_text())
+    (t / "tools/places/verdicts.py").write_text((ROOT / "tools/places/verdicts.py").read_text())
     (t / "tools/places/refresh.py").write_text("def deploy_faults(out): return []\n")
     (t / "tools/places/worldparts.py").write_text("def stale(pid, esm): return []\n")
     (t / "tools/places/variant.py").write_text("def game_places(p): return ['camp', 'helstrom']\n")
