@@ -79,7 +79,9 @@ if mods_moved; then
   if [ $dry = 1 ]; then say "Mods: the mod list changed since the play machine's last update; the changed mods and the game profile would be copied."
   else
     echo "== Mods and the game profile"
-    "$gpu/run.sh" up >/dev/null && python3 "$gpu/stack.py" fetch && python3 "$gpu/stack.py" stage && python3 "$gpu/stack.py" push \
+    "$gpu/run.sh" up >/dev/null && python3 "$gpu/stack.py" fetch \
+      && { git diff --quiet -- mods/dependencies.json || tooling/lane_commit.sh -m "mod fetch: the hashes its fetch gave" -- mods/dependencies.json; } \
+      && python3 "$gpu/stack.py" stage && python3 "$gpu/stack.py" push \
       || { say "The mods could not be copied (above); nothing else was copied, so the machine is as it was."; finish 1; }
     mods_key > "$state/play-machine-mods.key"; say "Mods: the changed mods and the game profile were copied."
   fi
