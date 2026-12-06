@@ -58,7 +58,21 @@ PY
 cd "$repo" || exit 1
 while :; do
   rm -f "$again"
-  "${READY_LEVEL:-$here/level_main.sh}" >/dev/null 2>&1 || true
+  # only from a main tree level with origin, and only with origin's own copy of this script
+  git fetch -q origin 2>/dev/null || true
+  if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2>/dev/null)" ]; then
+    echo "ready-build: the main tree is not level with origin ($(git rev-parse --short HEAD) against $(git rev-parse --short origin/main 2>/dev/null)): levelling it first"
+    "${READY_LEVEL:-$here/level_main.sh}" >/dev/null 2>&1 || true
+  fi
+  if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2>/dev/null)" ]; then
+    note "unlevel:$(git rev-parse --short HEAD)" "ready-build refused: the main tree ($(git rev-parse --short HEAD)) could not be levelled with origin ($(git rev-parse --short origin/main)); nothing was judged. Level it with tooling/level_main.sh."
+    echo "ready-build: refused: the main tree is not level with origin"; exit 1
+  fi
+  if ! git show origin/main:tooling/ready_build.sh 2>/dev/null | cmp -s - "${BASH_SOURCE[0]}"; then
+    [ -z "${READY_REEXEC:-}" ] || { echo "ready-build: refused: this script is not origin's and could not be replaced"; exit 1; }
+    echo "ready-build: this script is older than origin's: running origin's"
+    exec env READY_REEXEC=1 bash "$repo/tooling/ready_build.sh"
+  fi
   head=$(git rev-parse HEAD)
   last=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
   if [ "$head" = "$last" ]; then echo "ready-build: main at ${head:0:9} is already ready"

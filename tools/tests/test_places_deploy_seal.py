@@ -298,3 +298,9 @@ def test_every_red_place_check_holds_the_game_files_back():
     s = (GPU / "places_deploy.sh").read_text()
     assert 'REFUSE = ("faces",)' not in s and "its checks failed: {', '.join(red)}" in s
     assert "not checked against these game files" in s
+
+
+def test_the_form_ids_commit_must_reach_origin_in_the_same_step():
+    s = (GPU / "places_deploy.sh").read_text()
+    i = s.index('-m "places preflight: the form ids its build gave"')
+    assert "git diff --quiet origin/main -- $gen" in s[i:i + 600] and "not on origin/main" in s[i:i + 600]

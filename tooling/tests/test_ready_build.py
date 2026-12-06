@@ -23,12 +23,20 @@ def run(tmp_path, ok, helstrom="green"):
             if ok else 'echo "FAIL people (2)"; echo "     helstrom.P1 stop off the walking mesh"; '
                        'echo "  helstrom: its checks failed: people (2)" >&2; exit 1')
     (repo / "infra/gpu-box/places_deploy.sh").write_text(fake + "\n")
-    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(state), "ARGONIA_MAIN": str(repo),
-           "READY_LEVEL": "true"}
-    subprocess.run("git init -q && git add -A && git -c user.email=a@b -c user.name=a commit -qm one", shell=True,
-                   cwd=repo, env=env, check=True)
-    r = subprocess.run(["bash", str(SH)], cwd=repo, env=env, capture_output=True, text=True)
+    (repo / "tooling").mkdir()
+    for f in ("ready_build.sh", "ready_table.py"):
+        (repo / "tooling" / f).write_text((SH.parent / f).read_text())
+    env = ENV(tmp_path, state, repo)
+    subprocess.run("git init -q -b main && git add -A && git -c user.email=a@b -c user.name=a commit -qm one && "
+                   "git init -q --bare ../origin.git && git remote add origin ../origin.git && git push -q origin main "
+                   "&& git fetch -q origin", shell=True, cwd=repo, env=env, check=True)
+    r = subprocess.run(["bash", "tooling/ready_build.sh"], cwd=repo, env=env, capture_output=True, text=True)
     return r, state
+
+
+def ENV(tmp_path, state, repo):
+    return {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(state), "ARGONIA_MAIN": str(repo),
+            "READY_LEVEL": "true"}
 
 
 def test_a_pass_marks_main_ready(tmp_path):
@@ -48,10 +56,10 @@ def test_a_failure_wakes_with_the_faults_and_keeps_the_last_ready(tmp_path):
 def test_the_same_fault_wakes_once(tmp_path):
     r, state = run(tmp_path, False)
     repo = tmp_path / "repo"
-    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(state), "ARGONIA_MAIN": str(repo),
-           "READY_LEVEL": "true"}
-    subprocess.run("git -c user.email=a@b -c user.name=a commit -qm two --allow-empty", shell=True, cwd=repo, env=env)
-    r2 = subprocess.run(["bash", str(SH)], cwd=repo, env=env, capture_output=True, text=True)
+    env = ENV(tmp_path, state, repo)
+    subprocess.run("git -c user.email=a@b -c user.name=a commit -qm two --allow-empty && git push -q origin main",
+                   shell=True, cwd=repo, env=env)
+    r2 = subprocess.run(["bash", "tooling/ready_build.sh"], cwd=repo, env=env, capture_output=True, text=True)
     assert "no new notice" in r2.stdout
     assert len((state / "agent-wake-pending").read_text().splitlines()) == 1
 
@@ -68,3 +76,25 @@ def test_a_passed_run_with_a_red_carried_over_place_is_not_ready(tmp_path):
     r, state = run(tmp_path, True, helstrom="red 5")
     assert not (state / "ready.json").exists() and "NOT ready" in r.stdout
     assert "streets red 5" in r.stdout
+
+
+def test_a_main_tree_not_level_with_origin_is_refused(tmp_path):
+    """The form-ids commit stayed in the main tree, unpushed, and every later run judged a stale tree."""
+    r, state = run(tmp_path, True)
+    repo = tmp_path / "repo"; env = ENV(tmp_path, state, repo)
+    (state / "ready.json").unlink()
+    subprocess.run("git -c user.email=a@b -c user.name=a commit -qm local --allow-empty", shell=True, cwd=repo, env=env)
+    r2 = subprocess.run(["bash", "tooling/ready_build.sh"], cwd=repo, env=env, capture_output=True, text=True)
+    assert r2.returncode == 1 and "not level with origin" in r2.stdout and not (state / "ready.json").exists()
+    assert "could not be levelled" in (state / "notices.jsonl").read_text()
+
+
+def test_a_script_older_than_origin_s_runs_origin_s(tmp_path):
+    r, state = run(tmp_path, True)
+    repo = tmp_path / "repo"; env = ENV(tmp_path, state, repo)
+    old = tmp_path / "old_ready_build.sh"; old.write_text((repo / "tooling/ready_build.sh").read_text())
+    (repo / "tooling/ready_build.sh").write_text(old.read_text() + "# newer\n")
+    subprocess.run("git -c user.email=a@b -c user.name=a commit -qam newer && git push -q origin main", shell=True,
+                   cwd=repo, env=env, check=True)
+    r2 = subprocess.run(["bash", str(old)], cwd=repo, env=env, capture_output=True, text=True)
+    assert "older than origin's: running origin's" in r2.stdout and "is ready" in r2.stdout

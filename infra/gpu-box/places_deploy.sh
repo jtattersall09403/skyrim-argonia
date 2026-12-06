@@ -295,6 +295,10 @@ if [ $preflight = 1 ]; then
     # shellcheck disable=SC2086
     tooling/lane_commit.sh -m "places preflight: the form ids its build gave" -- $gen \
       || { echo "places game-files check: its form ids could not be committed" >&2; exit 1; }
+    # the form ids must be on origin by the end of this step, or the main tree drifts from origin and every later
+    # check runs from a stale tree
+    git fetch -q origin && git diff --quiet origin/main -- $gen \
+      || { echo "places game-files check: its form ids were committed here but are not on origin/main" >&2; exit 1; }
   fi
   [ "$(git rev-parse HEAD)" = "$built_from" ] || [ -n "$gen" ] \
     || { echo "places game-files check refused: the tree moved under the game files ($built_from to $(git rev-parse --short HEAD)): run again" >&2; exit 1; }
