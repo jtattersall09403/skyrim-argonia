@@ -217,3 +217,12 @@ def test_the_zero_set_carries_no_grassy_weight_at_all_and_its_twins_keep_the_loo
             assert not z.any() or q["base"] not in grassy
             twin_held += sum(float(v[z].sum()) for k, v in w.items() if k.endswith(tuple(t["fk"][-6:] for t in twins)))
     assert seen and twin_held > 0
+
+
+def test_a_clear_row_whose_target_the_world_no_longer_lays_is_satisfied(monkeypatch):
+    # an owner's clearing outlives the plant it cleared: nothing to clear, no fault, and the row is kept by the place
+    facts = {"by_cell": {build.cell_of(10.0, 10.0): {"refs": []}}}
+    probs = []
+    monkeypatch.setattr(build, "problem", probs.append)
+    out = build.plan_clear([{"base": "W:000001", "pos": [10.0, 10.0, 0.0], "by": "owner"}], facts)
+    assert out == [] and probs == []

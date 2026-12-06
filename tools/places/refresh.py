@@ -60,8 +60,16 @@ def ground_behind(pid: str) -> bool:
     """Whether the world under the place's ground bundle moved since it was extracted (a world rebuild re-placed its
     plants, patched its cells or restitched its walking mesh), or the bundle names no world records at all."""
     from tools.places import worldparts as WP
+    if owed_mark(pid).exists():     # extracted, but its clearance stage never finished
+        return True
     st = WP.ground_stamp(pid)
     return st is None or bool(WP.changed(st))
+
+
+def owed_mark(pid: str) -> Path:
+    """Set by bring_level once a place's ground bundle is extracted, cleared when its clearance stage finishes: an
+    interrupt between the two leaves the place still behind, never level with stale clear rows."""
+    return Path(B.OUT) / "refresh-owed" / pid
 
 
 def bring_level(ids: list[str]) -> tuple[int, list[str]]:
@@ -75,7 +83,12 @@ def bring_level(ids: list[str]) -> tuple[int, list[str]]:
             continue
         print(f"refresh {pid}: the world under its ground moved: its ground bundle extracted again, then the "
               "clearance stage", flush=True)
+        mark = owed_mark(pid)
+        mark.parent.mkdir(parents=True, exist_ok=True)
+        mark.write_text("clearance owed\n")
         rc = extract.main(["--ground", pid]) or draft.main(["clearance", pid, "--whole"])
+        if not rc:
+            mark.unlink()
         if rc:
             print(f"refresh {pid}: bringing it level failed (rc {rc}); nothing built", file=sys.stderr)
             return rc, done

@@ -134,3 +134,21 @@ def test_consistency_owes_a_code_only_stale_check_and_fails_a_file_change():
     hard["check_owed"] = False
     assert "the built check is stale against the draft" in causes(ctx(drafts={"a": hard}), "draft")[0]
     assert CO.code_only_stale is handover.code_only_stale
+
+
+def test_an_interrupt_between_extract_and_clearance_leaves_the_place_behind(tmp_path, monkeypatch):
+    """The ground extract moves the place's stamp level at once: until its clearance stage finishes the place stays
+    owed, so a rerun after a crash between the two runs the clearance, never builds on stale clear rows."""
+    from tools.places import draft, extract
+    from tools.places import worldparts as WP
+    monkeypatch.setattr(B, "OUT", tmp_path)
+    monkeypatch.setattr(WP, "ground_stamp", lambda pid: {"s": 1})
+    monkeypatch.setattr(WP, "changed", lambda st: [])
+    monkeypatch.setattr(extract, "main", lambda argv: 0)
+    monkeypatch.setattr(draft, "main", lambda argv: 1)
+    R.owed_mark("b").parent.mkdir(parents=True)
+    R.owed_mark("b").write_text("x")
+    assert R.ground_behind("b") and not R.ground_behind("a")
+    assert R.bring_level(["b"])[0] == 1 and R.ground_behind("b")
+    monkeypatch.setattr(draft, "main", lambda argv: 0)
+    assert R.bring_level(["b"]) == (0, ["b"]) and not R.ground_behind("b")
