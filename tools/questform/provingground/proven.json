@@ -5,133 +5,109 @@
    "hash": "405fb2c9726a5b48",
    "station": "pg11",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "ending.failed": {
    "hash": "82689d6c3bb4290b",
    "station": "pg13",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3747-3774: Keeper 10 Begin (10); witness Vouch for me (I vouch, 20); keeper and witness getinfaction crimefactioneastmarch 0; witness killed, Is the witness dead? She is (dead holds); Keeper 10 killed: the root-cut message, on-screen PASS Station 10 (recorder), getstagedone 90 = 1; player.getcrimegold 0, getpcfactionmurder crimefactioneastmarch: did not murder; no bounty notice",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "gate.alive": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "gate.dead": {
    "hash": "82689d6c3bb4290b",
    "station": "pg13",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3747-3774: Keeper 10 Begin (10); witness Vouch for me (I vouch, 20); keeper and witness getinfaction crimefactioneastmarch 0; witness killed, Is the witness dead? She is (dead holds); Keeper 10 killed: the root-cut message, on-screen PASS Station 10 (recorder), getstagedone 90 = 1; player.getcrimegold 0, getpcfactionmurder crimefactioneastmarch: did not murder; no bounty notice",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "gate.gold": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "gate.item": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "gate.number": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "gate.skill": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "gate.stage": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "line.results": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "must_live.fail": {
    "hash": "82689d6c3bb4290b",
    "station": "pg13",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3747-3774: Keeper 10 Begin (10); witness Vouch for me (I vouch, 20); keeper and witness getinfaction crimefactioneastmarch 0; witness killed, Is the witness dead? She is (dead holds); Keeper 10 killed: the root-cut message, on-screen PASS Station 10 (recorder), getstagedone 90 = 1; player.getcrimegold 0, getpcfactionmurder crimefactioneastmarch: did not murder; no bounty notice",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "must_live.until": {
    "hash": "82689d6c3bb4290b",
    "station": "pg13",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3747-3774: Keeper 10 Begin (10); witness Vouch for me (I vouch, 20); keeper and witness getinfaction crimefactioneastmarch 0; witness killed, Is the witness dead? She is (dead holds); Keeper 10 killed: the root-cut message, on-screen PASS Station 10 (recorder), getstagedone 90 = 1; player.getcrimegold 0, getpcfactionmurder crimefactioneastmarch: did not murder; no bounty notice",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "objective.marker:activator": {
    "hash": "4aa340dd423fead4",
@@ -157,12 +133,10 @@
    "hash": "86dd8b400261721c",
    "station": "pg04",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "objective.marker:door": {
    "hash": "722b6cc934031025",
@@ -179,23 +153,19 @@
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "objective.marker:person": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "objective.marker:thing": {
    "hash": "51025fc7a65c178f",
@@ -212,12 +182,10 @@
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.bring_to_player": {
    "hash": "6e184a39bfaf6e0b",
@@ -237,23 +205,19 @@
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.character_menu": {
    "hash": "c10f8910e389c277",
    "station": "pg18",
    "log": "hand: Plugin e28251179a6d, film mn01c. E on Keeper 21: 'Begin station 21.' -> stage 10. 'I will give my name.' -> stage 20: the character menu opened (Race, Body, Head; name Prover). Done (R), 'Finish and name your character?' Ok, typed the name, Enter -> back in the world, stage 20, quest completed. Stills 2518, 2521, 2523, 2524, 2525, 2528.",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.choice": {
    "hash": "6182934773f07aab",
@@ -292,34 +256,28 @@
    "hash": "77f50d55a9d750d9",
    "station": "pg16",
    "log": "hand: re-walk on a2e420200cfd, new game, by hand: Keeper 16 began it, the guest stood in the hall; leaving by the hall door went to black, held through the load, and came back outside with the screen fully lit; PASS box (stills 3359-3370)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.give_gold": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.give_item": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.give_ownership:activator@inside": {
    "hash": "dab1d11ea9fac4cf",
@@ -380,56 +338,46 @@
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.leave_faction": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.make_enemy": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.make_peace": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.mark_on_map:marker@outside": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.open_recipe": {
    "hash": "dab1d11ea9fac4cf",
@@ -468,85 +416,73 @@
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.set_bounty": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.set_number": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.set_rank": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.set_stage": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.show_message": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.speaker_hostile": {
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "result.start_quest": {
    "hash": "405fb2c9726a5b48",
    "station": "pg11",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.switch_off:activator@inside": {
    "hash": "4aa340dd423fead4",
@@ -561,8 +497,10 @@
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "result.switch_on:person@inside": {
    "hash": "4aa340dd423fead4",
@@ -586,51 +524,55 @@
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "result.switch_on:person@outside + trigger.line:speaks_first:person@outside": {
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "result.take_gold": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.take_item": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "result.teach_spell:load_order_spell": {
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "result.teach_spell:load_order_spell + trigger.death:person@outside": {
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "result.unlock_door:door@outside": {
    "hash": "722b6cc934031025",
@@ -658,67 +600,55 @@
    "hash": "405fb2c9726a5b48",
    "station": "pg11",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "start.line": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "start.line > trigger.line:topic:person@outside": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "start.quest_stage": {
    "hash": "405fb2c9726a5b48",
    "station": "pg11",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.arrive:marker@outside": {
    "hash": "bd4e850baf399327",
    "station": "pg20",
    "log": "hand: re-walk on a2e420200cfd, new game, by hand: Keeper 23 began it; walking east past post 24 moved the quest at x -25338 (the arrival box now at post 24); told Hall Keeper 23 I went east; PASS box (stills 3372-3385)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.arrive:marker@outside > trigger.line:topic:person@inside": {
    "hash": "bd4e850baf399327",
    "station": "pg20",
    "log": "hand: re-walk on a2e420200cfd, new game, by hand: Keeper 23 began it; walking east past post 24 moved the quest at x -25338 (the arrival box now at post 24); told Hall Keeper 23 I went east; PASS box (stills 3372-3385)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.arrive:marker@outside > trigger.line:topic:person@outside": {
    "hash": "b2aa9cc662e31f37",
@@ -742,8 +672,10 @@
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "trigger.death:person@inside": {
    "hash": "4aa340dd423fead4",
@@ -758,29 +690,37 @@
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "trigger.death:person@outside > trigger.take:thing@outside": {
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:answer:person@outside": {
    "hash": "2d5015892ab8d39c",
    "station": "pg02",
    "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:answer:person@outside > trigger.death:person@outside": {
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:speaks_first:person@inside": {
    "hash": "4aa340dd423fead4",
@@ -795,22 +735,28 @@
    "hash": "2d5015892ab8d39c",
    "station": "pg02",
    "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:speaks_first:person@outside > trigger.line:answer:person@outside": {
    "hash": "2d5015892ab8d39c",
    "station": "pg02",
    "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:speaks_first:person@outside > trigger.line:topic:person@outside": {
    "hash": "2d5015892ab8d39c",
    "station": "pg02",
    "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:topic:person@inside": {
    "hash": "dab1d11ea9fac4cf",
@@ -827,8 +773,10 @@
    "hash": "2d5015892ab8d39c",
    "station": "pg02",
    "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:topic:person@inside > trigger.line:topic:person@inside": {
    "hash": "dab1d11ea9fac4cf",
@@ -845,12 +793,10 @@
    "hash": "86dd8b400261721c",
    "station": "pg04",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:topic:person@inside > trigger.take:container@outside": {
    "hash": "dab1d11ea9fac4cf",
@@ -878,48 +824,46 @@
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.death:person@outside": {
    "hash": "005f440cbec7ef2e",
    "station": "pg08",
    "log": "hand: walked on stations 5d10f407a2bd with seal a1c4's Argonia.esp (places da8d22a716ce): Keeper 6 by walk-up and E, Begin set 10 and taught all four (Sludge 1A900000, Lesser Swift Swim 1A900060, Proving Frost 1A900028, Conjure Mudcrab 1D80005F: hasspell 1 each); the bandit spoke first and his menu opened offering Never., which set 20 and he attacked (combat state 1); killed by console (stand-in) 30; lockpicks taken from his body by Take All 40; crab killed by console 50, completed; stills 5748-5779",
-   "esp": "ArgoniaProvingGround-5d10f407a2bd.esp",
-   "esp_sha": "9776013de88409fc"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-5d10f407a2bd.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.line:speaks_first:person@outside": {
    "hash": "2d5015892ab8d39c",
    "station": "pg02",
    "log": "hand: walked on 7c1b1ece263f by walk-up and E: Hall Keeper 2 began it (stage 5); outside Keeper 2 walked up on ARG_PG_PG02_ForceGreet (1D800080) and opened the dialogue menu on his line with only Yes and No; left unanswered he opened the same line again with stage 5; Yes set 20 and offered Anything else? and A last word; A last word completed at 30; stills 5299-5321",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028"
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.line:topic:person@inside": {
    "hash": "86dd8b400261721c",
    "station": "pg04",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.line:topic:person@outside": {
    "hash": "22489b60f38836a7",
    "station": "pg01",
    "log": "hand: film pg-rekey-3d4e on plugin 3d4e0aae0a27; stills 3716-3723: Keeper 1 Begin (the line ran its results), Count me in (a line ran its own rows), Test what I hold (Persuade) (10 gold): Gold (10) Removed; on-screen PASS Station 1; the keeper's factions on its own record, topics and their conditions held",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.open:door@outside": {
    "hash": "b2aa9cc662e31f37",
@@ -936,12 +880,10 @@
    "hash": "86dd8b400261721c",
    "station": "pg04",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.line:topic:person@outside > trigger.take:thing@outside": {
    "hash": "51025fc7a65c178f",
@@ -987,34 +929,28 @@
    "hash": "405fb2c9726a5b48",
    "station": "pg11",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.quest_stage > trigger.line:topic:person@outside": {
    "hash": "405fb2c9726a5b48",
    "station": "pg11",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.quest_stage > trigger.quest_stage": {
    "hash": "405fb2c9726a5b48",
    "station": "pg11",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.take:container@inside": {
    "hash": "dab1d11ea9fac4cf",
@@ -1031,45 +967,37 @@
    "hash": "86dd8b400261721c",
    "station": "pg04",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.take:container@outside > trigger.line:topic:person@inside": {
    "hash": "86dd8b400261721c",
    "station": "pg04",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.take:container@outside > trigger.line:topic:person@outside": {
    "hash": "86dd8b400261721c",
    "station": "pg04",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.take:container@outside > trigger.take:container@outside": {
    "hash": "86dd8b400261721c",
    "station": "pg04",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.take:thing@inside": {
    "hash": "722b6cc934031025",
@@ -1225,12 +1153,10 @@
    "hash": "86dd8b400261721c",
    "station": "pg04",
    "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2914-2923; begin 10, chest opened (Completed: Open the chest), letter taken (Completed: Take the letter), I have the letter to Hall Keeper 4 in the hall: on-screen PASS Station 4",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.use:door@inside": {
    "hash": "722b6cc934031025",
@@ -1247,12 +1173,10 @@
    "hash": "77f50d55a9d750d9",
    "station": "pg16",
    "log": "hand: re-walk on a2e420200cfd, new game, by hand: Keeper 16 began it, the guest stood in the hall; leaving by the hall door went to black, held through the load, and came back outside with the screen fully lit; PASS box (stills 3359-3370)",
-   "esp": "ArgoniaProvingGround-7c1b1ece263f.esp",
-   "esp_sha": "1049aae89d050028",
-   "rekeyed_from": "ArgoniaProvingGround-d1c38015d718.esp",
-   "rekeyed_fields": [
-    "DIAL.PNAM"
-   ]
+   "esp": "ArgoniaProvingGround-a8abf843620d.esp",
+   "esp_sha": "77b9477ee1ec8bfe",
+   "rekeyed_from": "ArgoniaProvingGround-7c1b1ece263f.esp",
+   "rekeyed_fields": []
   },
   "trigger.use:door@inside > trigger.take:thing@inside": {
    "hash": "722b6cc934031025",

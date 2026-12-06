@@ -1,0 +1,13 @@
+station pg39 ARG_PG_PG39 Station 42: Ask around: the way told at once
+step 1 ask Keeper 42 to begin
+when stage ARG_PG_PG39 >= 10
+expect objective ARG_PG_PG39 10 shown
+step 2 walk up to Teller 42 and press E: What do you know of the reed pool? is offered; ask it: the way south-east
+when stage ARG_PG_PG39 >= 10
+expect objective ARG_PG_PG39 10 shown
+step 3 walk up to Watcher 42 and press E: only Who are you? is offered, not the reed pool; ask it; then the reed pool is offered
+when stage ARG_PG_PG39 >= 12
+expect objective ARG_PG_PG39 12 shown
+step 4 walk south-east to the reed pool; then talk to Teller 42 again: the reed pool is no longer offered
+when stage ARG_PG_PG39 >= 20
+expect quest ARG_PG_PG39 completed

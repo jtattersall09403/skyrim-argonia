@@ -113,6 +113,11 @@
     "MN18"
    ]
   },
+  "line.tells": {
+   "used_by": [
+    "MN04"
+   ]
+  },
   "must_live.fail": {
    "used_by": [
     "MN01",
@@ -587,6 +592,12 @@
    ],
    "planned_by": [
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "stage.told": {
+   "used_by": [],
+   "planned_by": [
+    "docs/design/blocks.md \"Ask around\": hint, then tell (persuade, bribe or leave; the telling's `told` stage)"
    ]
   },
   "start.actor_dialogue": {

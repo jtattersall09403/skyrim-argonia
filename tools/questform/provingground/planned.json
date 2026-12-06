@@ -323,6 +323,10 @@
   {
    "shape": "start.actor_dialogue",
    "by": "newworld/story/scenes/*.yaml: every place's town and arrival scenes, built by tools.questform.scenes"
+  },
+  {
+   "shape": "stage.told",
+   "by": "docs/design/blocks.md \"Ask around\": hint, then tell (persuade, bribe or leave; the telling's `told` stage)"
   }
  ],
  "adjacencies": [

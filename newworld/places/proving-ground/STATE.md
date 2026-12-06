@@ -20,14 +20,10 @@ Posts (posts.json holds every post as the quest form's `at`, for the stations):
   16 (7620,-4380)+(7560,-4240), 17 (7320,-4400)+(7480,-4380).
 Hist: young HistTree04 + dead twin on LOOK013 by post 9; states hist-living / hist-dead.
 
-Checks (last, after the second row): draft check fast phase PASS; build; check 17/17 green, built check current;
-promises PASS (46); probe --mesh: row 2, trigger and brawl ground on the main mesh.
-
+Checks (after the second row): draft check PASS; check 17/17; promises PASS; probe --mesh: rows on the main mesh.
 
 ## Block proof (2026-12-05)
 - Walk by hand on a new game (walk_ready --new-game --proof, film per sitting); `proven --hand <st> [--shapes a,b] "..."`.
-- Older plugins (e28251179a6d, 0fca567cdc5f) walked and superseded; their proofs carried or re-walked since.
-- Walked on 0fca567cdc5f (film pgproof-0fca, stills 2764-3037): PASS and recorded pg11 pg05 pg09 pg03 pg04 pg06 pg36 (106 proven).
 - Fix batch landed (plugin 754d8a6b4c7b, all 39 forms incl. pg35): pg13 witness window to 10 (station data); the
   recorder reads a failed ending (kFailed); pg08 crab 5,000 beyond the bandit (it came down and killed him), spell
   asked by our copy 80005F; pg15 Keeper 15; pg20 arrival box 900 east of post 23 (it held the talker) + arrival_faults
@@ -45,6 +41,10 @@ promises PASS (46); probe --mesh: row 2, trigger and brawl ground on the main me
   pick (Flames, Oakflesh, Conjure Familiar, a skill raised before each; hasspell per spell on the builder's copies):
   plugin d1c38015d718: pg08 walked (film pg08-d1c3; all four spells held, Flames/Oakflesh as copies) and proven.
   F016 seen. Outposts: camp F019, Teel-Fen F003 cured; Ashgate Dralin first out of the hold (owner). Core exchange
-  first (f8eddbbdf); b2c1: pg02 failed (fixed 0f0655bb8). pg37 (held captive, post 40: hall keeper, cage outside)
-  and pg38 (regard indoors, post 41) added; plugin 7c1b1ece263f: pg02 PASS, 13 rekeyed; pg09 in walk; then pg28
-  pg37 pg38 pg36 (lock seen), seal 13dea2b11056077a, pg08, places list.
+  first (f8eddbbdf). 7c1b: pg02, pg36 (lock seen), pg38 PASS. 5d10 (with a1c4's Argonia.esp): pg28 (wake, visitor;
+  stage 10 by console: theft trigger F017 open) and pg08 (four spells, Never., attack) PASS; pg09 thief attacks, line
+  not caught. a8abf843620d (main 2b+ seating fix): pg28 bedroll owned by PlayerFaction (Keeper 31 slept in it);
+  pg09 thief beside the lever (line in view); pg37 cage and door both at 398 (seated together); pg39 Ask around
+  direct (post 42, goal -20600,206500) and pg40 hint then tell (post 43, goal -22400,207600) added; tally reads
+  `tells` and `told`. Rekeyed 9; to walk: pg03 05 06 09 15 28 35 36 37 38 39 40, then the places list and the
+  settings check (cde65469d) on the next seal (a1c4 bad: empty faces). Keeper 13 sandboxes through the hall door.

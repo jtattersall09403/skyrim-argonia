@@ -735,6 +735,74 @@
     "z": 5868.0,
     "rz": 0.0
    }
+  },
+  "42": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22500.0,
+    "y": 208100.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "teller": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22300.0,
+    "y": 208100.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "teller2": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22100.0,
+    "y": 208100.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "goal": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -20600.0,
+    "y": 206500.0,
+    "z": 208.0,
+    "rz": 0.0
+   }
+  },
+  "43": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -24900.0,
+    "y": 208300.0,
+    "z": 224.0,
+    "rz": 0.0
+   },
+   "teller": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -24700.0,
+    "y": 208300.0,
+    "z": 224.0,
+    "rz": 0.0
+   },
+   "teller2": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -24500.0,
+    "y": 208300.0,
+    "z": 224.0,
+    "rz": 0.0
+   },
+   "goal": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22400.0,
+    "y": 207600.0,
+    "z": 216.0,
+    "rz": 0.0
+   }
   }
  },
  "trigger_ground": {

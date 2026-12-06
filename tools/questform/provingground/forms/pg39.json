@@ -1,0 +1,277 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg39",
+  "editor_id": "ARG_PG_PG39",
+  "name": "Proving Ground 42: Ask around: the way told at once",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 42 sent me to the reed pool. The people by his post would know the way."
+  },
+  {
+   "number": 12,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Watcher 42 had his word with me first. Now he would tell me the way to the reed pool too."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I found the reed pool."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Go to the reed pool. The people by post 42 know the way.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    12,
+    20
+   ],
+   "targets": [
+    "zone.pg39.pool",
+    "person.pg39.teller-a",
+    "person.pg39.teller-b"
+   ]
+  },
+  {
+   "number": 12,
+   "text": "Go to the reed pool.",
+   "shown_at": [
+    12
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "zone.pg39.pool"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg39.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22500.0,
+    "y": 208100.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 42"
+  },
+  {
+   "id": "person.pg39.teller-a",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22300.0,
+    "y": 208100.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "name": "Teller 42"
+  },
+  {
+   "id": "person.pg39.teller-b",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22100.0,
+    "y": 208100.0,
+    "z": 220.0,
+    "rz": 0.0
+   },
+   "name": "Watcher 42"
+  },
+  {
+   "id": "zone.pg39.pool",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "033F50:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -20600.0,
+    "y": 206500.0,
+    "z": 208.0,
+    "rz": 0.0
+   }
+  },
+  {
+   "id": "zone.pg39.pool-12",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "033F50:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -20600.0,
+    "y": 206500.0,
+    "z": 208.0,
+    "rz": 0.0
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg39.begin",
+   "speaker": "person.pg39.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 42.",
+   "text": "Station 42: Ask around: the way told at once.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg39.ask-a",
+   "speaker": "person.pg39.teller-a",
+   "kind": "topic",
+   "prompt": "What do you know of the reed pool?",
+   "text": "South-east of here, a fair walk through the reeds. Station 42: the way, told at once.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 12,
+   "answers": []
+  },
+  {
+   "id": "pg39.word",
+   "speaker": "person.pg39.teller-b",
+   "kind": "topic",
+   "prompt": "Who are you?",
+   "text": "One who watches the posts. Station 42: my word comes first.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 12
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [],
+   "core": true
+  },
+  {
+   "id": "pg39.ask-b",
+   "speaker": "person.pg39.teller-b",
+   "kind": "topic",
+   "prompt": "What do you know of the reed pool?",
+   "text": "South-east of here, a fair walk through the reeds. Station 42: the way, told at once.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 12,
+   "last_stage": 12,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "arrive.zone.pg39.pool.10-20",
+   "kind": "arrive",
+   "ref": "zone.pg39.pool",
+   "prerequisite": 10,
+   "sets": 20
+  },
+  {
+   "id": "arrive.zone.pg39.pool-12.12-20",
+   "kind": "arrive",
+   "ref": "zone.pg39.pool-12",
+   "prerequisite": 12,
+   "sets": 20
+  }
+ ],
+ "must_live": []
+}

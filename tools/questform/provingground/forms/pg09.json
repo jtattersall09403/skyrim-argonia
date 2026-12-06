@@ -164,10 +164,10 @@
    "at": {
     "cell": "0400B0:ArgoniaNWPlaces.esp",
     "interior": true,
-    "x": 7320.0,
-    "y": -4120.0,
+    "x": 7230.0,
+    "y": -4000.0,
     "z": 5868.0,
-    "rz": 0.0
+    "rz": -1.5708
    },
    "name": "Proving Thief"
   }

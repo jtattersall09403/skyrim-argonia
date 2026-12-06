@@ -1,0 +1,16 @@
+station pg40 ARG_PG_PG40 Station 43: Ask around: a hint, then the telling
+step 1 ask Keeper 43 to begin: the journal says only to ask around by his post
+when stage ARG_PG_PG40 >= 10
+expect objective ARG_PG_PG40 10 shown
+step 2 ask Hinter 43 about the still pool: a hint, and (Persuade), (25 gold) and Never mind offered; leave
+when stage ARG_PG_PG40 >= 10
+expect stage ARG_PG_PG40 = 10
+step 3 with Speech under 50, persuade Hinter 43: the fallback; with under 25 gold, bribe him: the fallback
+when stage ARG_PG_PG40 >= 10
+expect stage ARG_PG_PG40 = 10
+step 4 with 25 gold, bribe Second Hinter 43: the gold is taken, the way is told and the journal writes it down
+when stage ARG_PG_PG40 >= 15
+expect objective ARG_PG_PG40 15 shown
+step 5 walk south-east to the still pool
+when stage ARG_PG_PG40 >= 20
+expect quest ARG_PG_PG40 completed

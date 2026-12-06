@@ -1,0 +1,460 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg40",
+  "editor_id": "ARG_PG_PG40",
+  "name": "Proving Ground 43: Ask around: a hint, then the telling",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 43 wants me at the still pool but would not say where it is. Ask around by his post, he said; I may need to grease a palm."
+  },
+  {
+   "number": 15,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Someone by post 43 told me the way to the still pool: south-east of the posts, a fair walk, past the reeds."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I found the still pool."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Ask around by post 43 for the way to the still pool.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    15,
+    20
+   ],
+   "targets": [
+    "zone.pg40.pool",
+    "person.pg40.hinter-a",
+    "person.pg40.hinter-b"
+   ]
+  },
+  {
+   "number": 15,
+   "text": "Go to the still pool.",
+   "shown_at": [
+    15
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "zone.pg40.pool"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg40.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -24900.0,
+    "y": 208300.0,
+    "z": 224.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 43"
+  },
+  {
+   "id": "person.pg40.hinter-a",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -24700.0,
+    "y": 208300.0,
+    "z": 224.0,
+    "rz": 0.0
+   },
+   "name": "Hinter 43"
+  },
+  {
+   "id": "person.pg40.hinter-b",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -24500.0,
+    "y": 208300.0,
+    "z": 224.0,
+    "rz": 0.0
+   },
+   "name": "Second Hinter 43"
+  },
+  {
+   "id": "zone.pg40.pool",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "033F50:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22400.0,
+    "y": 207600.0,
+    "z": 216.0,
+    "rz": 0.0
+   }
+  },
+  {
+   "id": "zone.pg40.pool-15",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "033F50:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22400.0,
+    "y": 207600.0,
+    "z": 216.0,
+    "rz": 0.0
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg40.begin",
+   "speaker": "person.pg40.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 43.",
+   "text": "Station 43: Ask around: a hint, then the telling.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg40.ask-a",
+   "speaker": "person.pg40.hinter-a",
+   "kind": "topic",
+   "prompt": "What do you know of the still pool?",
+   "text": "I might know. Station 43: what is it worth to you?",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [
+    "pg40.persuade-a",
+    "pg40.persuade-a-no",
+    "pg40.persuade-b",
+    "pg40.persuade-b-no",
+    "pg40.bribe-a",
+    "pg40.bribe-a-no",
+    "pg40.bribe-b",
+    "pg40.bribe-b-no",
+    "pg40.leave-a",
+    "pg40.leave-b"
+   ]
+  },
+  {
+   "id": "pg40.persuade-a",
+   "speaker": "person.pg40.hinter-a",
+   "kind": "answer",
+   "prompt": "Tell me, as a friend would. (Persuade)",
+   "text": "As a friend, then. South-east of the posts, a fair walk, the still pool past the reeds.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "skill_at_least",
+     "skill": "Speech",
+     "value": 50
+    }
+   ],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 15
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg40.persuade-a-no",
+   "speaker": "person.pg40.hinter-a",
+   "kind": "answer",
+   "prompt": "Tell me, as a friend would. (Persuade)",
+   "text": "Friends? We have only just met. Station 43: the persuasion failed.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg40.bribe-a",
+   "speaker": "person.pg40.hinter-a",
+   "kind": "answer",
+   "prompt": "Here is something for your trouble. (25 gold)",
+   "text": "That will do. South-east of the posts, a fair walk, the still pool past the reeds.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "gold_at_least",
+     "gold": 25
+    }
+   ],
+   "results": [
+    {
+     "do": "take_gold",
+     "amount": 25
+    },
+    {
+     "do": "set_stage",
+     "stage": 15
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg40.bribe-a-no",
+   "speaker": "person.pg40.hinter-a",
+   "kind": "answer",
+   "prompt": "Here is something for your trouble. (25 gold)",
+   "text": "That is not twenty-five. Station 43: the bribe fell short.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg40.leave-a",
+   "speaker": "person.pg40.hinter-a",
+   "kind": "answer",
+   "prompt": "Never mind.",
+   "text": "Suit yourself.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg40.ask-b",
+   "speaker": "person.pg40.hinter-b",
+   "kind": "topic",
+   "prompt": "What do you know of the still pool?",
+   "text": "I might know. Station 43: what is it worth to you?",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [
+    "pg40.persuade-a",
+    "pg40.persuade-a-no",
+    "pg40.persuade-b",
+    "pg40.persuade-b-no",
+    "pg40.bribe-a",
+    "pg40.bribe-a-no",
+    "pg40.bribe-b",
+    "pg40.bribe-b-no",
+    "pg40.leave-a",
+    "pg40.leave-b"
+   ]
+  },
+  {
+   "id": "pg40.persuade-b",
+   "speaker": "person.pg40.hinter-b",
+   "kind": "answer",
+   "prompt": "Tell me, as a friend would. (Persuade)",
+   "text": "As a friend, then. South-east of the posts, a fair walk, the still pool past the reeds.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "skill_at_least",
+     "skill": "Speech",
+     "value": 50
+    }
+   ],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 15
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg40.persuade-b-no",
+   "speaker": "person.pg40.hinter-b",
+   "kind": "answer",
+   "prompt": "Tell me, as a friend would. (Persuade)",
+   "text": "Friends? We have only just met. Station 43: the persuasion failed.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg40.bribe-b",
+   "speaker": "person.pg40.hinter-b",
+   "kind": "answer",
+   "prompt": "Here is something for your trouble. (25 gold)",
+   "text": "That will do. South-east of the posts, a fair walk, the still pool past the reeds.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "gold_at_least",
+     "gold": 25
+    }
+   ],
+   "results": [
+    {
+     "do": "take_gold",
+     "amount": 25
+    },
+    {
+     "do": "set_stage",
+     "stage": 15
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg40.bribe-b-no",
+   "speaker": "person.pg40.hinter-b",
+   "kind": "answer",
+   "prompt": "Here is something for your trouble. (25 gold)",
+   "text": "That is not twenty-five. Station 43: the bribe fell short.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg40.leave-b",
+   "speaker": "person.pg40.hinter-b",
+   "kind": "answer",
+   "prompt": "Never mind.",
+   "text": "Suit yourself.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "arrive.zone.pg40.pool.10-20",
+   "kind": "arrive",
+   "ref": "zone.pg40.pool",
+   "prerequisite": 10,
+   "sets": 20
+  },
+  {
+   "id": "arrive.zone.pg40.pool-15.15-20",
+   "kind": "arrive",
+   "ref": "zone.pg40.pool-15",
+   "prerequisite": 15,
+   "sets": 20
+  }
+ ],
+ "must_live": []
+}

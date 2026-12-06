@@ -300,6 +300,16 @@ STATIONS = [
     {"id": "pg38", "post": 41, "title": "Regard raised indoors",
      "why": "a person in the hall whose stage raises her regard of the player by one: a stranger before, a friend after",
      "covers": ["result.change_regard:person@inside"]},
+    {"id": "pg39", "post": 42, "title": "Ask around: the way told at once",
+     "why": "while a stage sends the player to a place, two people by the post hold a topic named for it and tell the way "
+            "at once; it is gone once the player arrives; a teller with a core line open offers only that line until it "
+            "is said (blocks.md \"Ask around\": direct)",
+     "covers": ["line.tells"]},
+    {"id": "pg40", "post": 43, "title": "Ask around: a hint, then the telling",
+     "why": "the giver names only where to ask; two people there hint and offer a (Persuade) answer at Speech 50 with its "
+            "fallback, a (25 gold) answer that takes the gold, and a way to leave; the telling sets the told stage whose "
+            "journal writes the way down (blocks.md \"Ask around\": hint, then tell)",
+     "covers": ["stage.told"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
      "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
@@ -1582,6 +1592,85 @@ def _pg38(st):
     f.step("step away and come back: she greets you as a friend; getrelationshiprank player on her reads 1", [], [])
     return [f]
 
+
+
+def _pg39(st):
+    f = Form(st); k = f.keeper()
+    a = f.ref(f"person.{f.sid}.teller-a", "person", "template_person", PERSON, side="teller", name="Teller 42")
+    b = f.ref(f"person.{f.sid}.teller-b", "person", "template_person", PERSON, side="teller2", name="Watcher 42")
+    z = f.ref(f"zone.{f.sid}.pool", "marker", "existing_base", ZONE_BASE, ground="post:42.goal")
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 42 sent me to the reed pool. The people by his post would know the way.")
+    f.stage(12, "Watcher 42 had his word with me first. Now he would tell me the way to the reed pool too.")
+    f.stage(20, "I found the reed pool.", ending="completed")
+    f.objective(10, "Go to the reed pool. The people by post 42 know the way.", [10], [12, 20], [z, a, b])
+    f.objective(12, "Go to the reed pool.", [12], [20], [z])
+    f.begin(k)
+    ask, way = "What do you know of the reed pool?", "South-east of here, a fair walk through the reeds. Station 42: the way, told at once."
+    f.line(f"{f.sid}.ask-a", a, ask, way, 10, 12)
+    # core exchange first: his own word is all he offers while it is open; the way comes once it is said
+    f.line(f"{f.sid}.word", b, "Who are you?", "One who watches the posts. Station 42: my word comes first.", 10, 10,
+           [{"do": "set_stage", "stage": 12}], core=True)
+    f.line(f"{f.sid}.ask-b", b, ask, way, 12, 12)
+    # one box a trigger: the stage the telling or the word moved to arrives by a second box on the same ground
+    z2 = f.ref(f"zone.{f.sid}.pool-12", "marker", "existing_base", ZONE_BASE, ground="post:42.goal")
+    f.trigger("arrive", z, 10, 20); f.trigger("arrive", z2, 12, 20)
+    f.step("ask Keeper 42 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("walk up to Teller 42 and press E: What do you know of the reed pool? is offered; ask it: the way south-east",
+           [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("walk up to Watcher 42 and press E: only Who are you? is offered, not the reed pool; ask it; then the reed "
+           "pool is offered", [f"stage {f.edid} >= 12"], [f"objective {f.edid} 12 shown"])
+    f.step("walk south-east to the reed pool; then talk to Teller 42 again: the reed pool is no longer offered",
+           [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg40(st):
+    f = Form(st); k = f.keeper()
+    a = f.ref(f"person.{f.sid}.hinter-a", "person", "template_person", PERSON, side="teller", name="Hinter 43")
+    b = f.ref(f"person.{f.sid}.hinter-b", "person", "template_person", PERSON, side="teller2", name="Second Hinter 43")
+    z = f.ref(f"zone.{f.sid}.pool", "marker", "existing_base", ZONE_BASE, ground="post:43.goal")
+    way = "South-east of the posts, a fair walk, the still pool past the reeds."
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 43 wants me at the still pool but would not say where it is. Ask around by his post, he said; "
+                "I may need to grease a palm.")
+    f.stage(15, "Someone by post 43 told me the way to the still pool: south-east of the posts, a fair walk, past the "
+                "reeds.")
+    f.stage(20, "I found the still pool.", ending="completed")
+    f.objective(10, "Ask around by post 43 for the way to the still pool.", [10], [15, 20], [z, a, b])
+    f.objective(15, "Go to the still pool.", [15], [20], [z])
+    f.begin(k)
+    ask = "What do you know of the still pool?"
+    # the two hinters share each answer's topic (one prompt, an info for each speaker), so each hint links to them all
+    links = [f"{f.sid}.{w}-{n}{no}" for w in ("persuade", "bribe") for n in ("a", "b") for no in ("", "-no")]
+    links = sorted(links, key=lambda x: (x.split(".")[1].split("-")[0] != "persuade", x)) + [f"{f.sid}.leave-a", f"{f.sid}.leave-b"]
+    for h in (a, b):
+        n = h.rsplit("-", 1)[-1]
+        f.line(f"{f.sid}.ask-{n}", h, ask, "I might know. Station 43: what is it worth to you?", 10, 10, answers=links)
+        f.line(f"{f.sid}.persuade-{n}", h, "Tell me, as a friend would. (Persuade)", f"As a friend, then. {way}", 10, 10,
+               [{"do": "set_stage", "stage": 15}], [{"is": "skill_at_least", "skill": "Speech", "value": 50}],
+               kind="answer")
+        f.line(f"{f.sid}.persuade-{n}-no", h, "Tell me, as a friend would. (Persuade)",
+               "Friends? We have only just met. Station 43: the persuasion failed.", 10, 10, kind="answer")
+        f.line(f"{f.sid}.bribe-{n}", h, "Here is something for your trouble. (25 gold)", f"That will do. {way}", 10, 10,
+               [{"do": "take_gold", "amount": 25}, {"do": "set_stage", "stage": 15}],
+               [{"is": "gold_at_least", "gold": 25}], kind="answer")
+        f.line(f"{f.sid}.bribe-{n}-no", h, "Here is something for your trouble. (25 gold)",
+               "That is not twenty-five. Station 43: the bribe fell short.", 10, 10, kind="answer")
+        f.line(f"{f.sid}.leave-{n}", h, "Never mind.", "Suit yourself.", 10, 10, kind="answer")
+    # one box a trigger: the stage the telling or the word moved to arrives by a second box on the same ground
+    z2 = f.ref(f"zone.{f.sid}.pool-15", "marker", "existing_base", ZONE_BASE, ground="post:43.goal")
+    f.trigger("arrive", z, 10, 20); f.trigger("arrive", z2, 15, 20)
+    f.step("ask Keeper 43 to begin: the journal says only to ask around by his post", [f"stage {f.edid} >= 10"],
+           [f"objective {f.edid} 10 shown"])
+    f.step("ask Hinter 43 about the still pool: a hint, and (Persuade), (25 gold) and Never mind offered; leave",
+           [f"stage {f.edid} >= 10"], [f"stage {f.edid} = 10"])
+    f.step("with Speech under 50, persuade Hinter 43: the fallback; with under 25 gold, bribe him: the fallback",
+           [f"stage {f.edid} >= 10"], [f"stage {f.edid} = 10"])
+    f.step("with 25 gold, bribe Second Hinter 43: the gold is taken, the way is told and the journal writes it down",
+           [f"stage {f.edid} >= 15"], [f"objective {f.edid} 15 shown"])
+    f.step("walk south-east to the still pool", [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
+    return [f]
 
 
 def records() -> list[dict]:

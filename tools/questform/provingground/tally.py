@@ -213,7 +213,11 @@ def from_records(records: Path = RECORDS) -> tuple[dict, dict]:
                     shapes["objective.marker:" + q.of((o.get("target") or "").split(",")[0].strip() or None)].add(code)
             if s.get("ending"):
                 shapes["ending." + ("failed" if s["id"] >= 90 else "completed")].add(code)
+            if s.get("told") is not None:      # the stage a hint's telling sets, its journal writing down the way
+                shapes["stage.told"].add(code)
         for t in rec.get("topics") or []:
+            if t.get("tells"):                # a teller asked the way while a stage sends the player (blocks.md "Ask around")
+                shapes["line.tells"].add(code)
             if t.get("grants"):               # a line that runs rows of its own (compile.py: the topic's results)
                 shapes["line.results"].add(code)
                 for r in (q.result(g) for g in t["grants"] if isinstance(g, dict)):
