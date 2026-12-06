@@ -1,7 +1,7 @@
 # Helstrom: state (current truth)
 
-- The Root-Folk's capital, BMV Helstrom carried whole, built as a city to docs/design/places/helstrom-city.md (#118).
-  Lane: worktree ~/.argonia/wt/helstrom-walk3, branch lane/helstrom-walk3 (the walk after the places deploy 7f0d780c4).
+- Helstrom is the capital of the Root-Folk, the Argonian tribes of Black Marsh's interior, and it is built round the Hist, their sacred tree. The place is the Helstrom of the earlier Black Marsh & Valenwood mod, carried over whole and built as a city to the design in docs/design/places/helstrom-city.md (issue #118).
+  The walk after the places deploy 7f0d780c4 is being done in the worktree ~/.argonia/wt/helstrom-walk3, on the branch lane/helstrom-walk3.
 ## Walk (2026-12-05)
 - Part one: film walkfilm/helstrom-3 (46 shots). Seen cured: F001 F005 F013 F002 F022. Open: F014 (rock gloss),
   F007 (mossy posts), F019 (not judged). Location read Helstrom 1 / Murkwood 1 at three spots.

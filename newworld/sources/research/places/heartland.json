@@ -27,7 +27,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Helstrom is one of Black Marsh's great cities, in the reputedly inhospitable middle of the province and many call it the immortal capital of the Argonians. It meets the Root Talk and is run by its own people, not by any distant government.",
+     "text": "Helstrom is one of the great cities of Black Marsh. It stands in the middle of the province, which has a reputation for being inhospitable, and many people call it the immortal capital of the Argonians. The Root Talk, the great gathering of the tribes, meets in the city, and its own people run it. No distant government does.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -46,7 +46,7 @@
     },
     {
      "aspect": "history",
-     "text": "Helstrom was already active in the late First Era, during the Blackwater War. After the defeat at the Battle of Argonia in 1E 2811 the native armies retreated here. The Empire refused to follow and never besieged the city. In 1E 2836 the Argonians simply stopped fighting. In the Third Era it became an incorporated city-state, and villages were built around it. During the Imperial Simulacrum the Empire dealt with a king here whom it called Germanus. Umbriel's path in 4E 48 passed it by.",
+     "text": "Helstrom was already active in the late First Era, during the Blackwater War. After the defeat at the Battle of Argonia in 1E 2811 the native armies retreated to the city. The Empire refused to follow them and never besieged the city. In 1E 2836 the Argonians simply stopped fighting. In the Third Era the city became an incorporated city-state, and villages were built round it. During the Imperial Simulacrum the Empire dealt with a king in the city whom it called Germanus. The path of Umbriel in 4E 48 passed the city by.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -66,7 +66,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 Helstrom is intact and the least Imperialised city in the province. The state's formal seat is lodged here and largely ignored. The assembly of naheesh and tree-minders decides by consensus. It sits each morning in the hall of the old Xanmeer, the city's seat, which stands open to anyone from eight until eight. The elders sit on the stone benches in the hall and the throne is left empty. At ten each morning and at four each afternoon someone of the city stands on the speaker's mat before the benches with a matter for the elders, and anyone may listen. A courier waits on the sitting for its messages, a guide keeps an offering stand in the Lamp Walk, the room on the hall's south side is where the city's young wait to be given their adult names, and the locked room behind the throne is the Runners' Room, where the city's runners take their loads and bring back word from the towns. The Xeech-Leel's council holds its open sittings on the same benches.",
+     "text": "In 4E 201 Helstrom is intact, and it is the least Imperialised city in the province. The ruling party's formal seat is in the city, and the city largely ignores it. The assembly of naheesh (elders who carry the tribes' songs) and tree-minders decides by consensus. It sits each morning in the hall of the old Xanmeer, a stone hall that is the city's seat, and the hall is open to anyone from eight until eight. The elders sit on the stone benches in the hall, and the throne is left empty. At ten each morning and at four each afternoon, a person of the city stands on the speaker's mat before the benches with a matter for the elders, and anyone may listen. A courier waits at the sitting to carry its messages. A guide keeps an offering stand in the Lamp Walk. The room on the hall's south side is where the city's young people wait to be given their adult names. The locked room behind the throne is the Runners' Room, where the city's runners take their loads and from which they bring back word from the towns. The Xeech-Leel's council holds its open sittings on the same benches.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -90,7 +90,7 @@
     },
     {
      "aspect": "people",
-     "text": "Overwhelmingly Argonian, drawn from the interior's exclusive breeds: Agaceph on tail-poled rafts, with Paatru and Naga visitors and a very small outsider presence of perhaps a handful, each there on a naheesh's word. The guard is a tribal levy answerable to the assembly, not to strangers.",
+     "text": "The people are overwhelmingly Argonian, and they belong to the interior's exclusive breeds. Agaceph travel on tail-poled rafts, and Paatru and Naga visit the city. A very small number of outsiders, perhaps a handful, are in the city, and each is there on a naheesh's word. The guard is a tribal levy, and it answers to the assembly and not to strangers.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -109,7 +109,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Helstrom does not trade outward; it receives and redistributes, because the rivers all drain to it. Rootworm and raft traffic, the Panther River fork and pilgrimage to the Root Talk bring it goods. Its market traders sell Murkwood feathers, sap, eggs and river fish.",
+     "text": "Helstrom does not trade outward. It receives goods and shares them out, because all the rivers drain to it. Rootworm and raft traffic, the fork of the Panther River and pilgrimage to the Root Talk bring goods to the city. Its market traders sell Murkwood feathers, sap, eggs and river fish.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -128,7 +128,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Hist, above all. Helstrom's city tree and its tree-minders matter more than any office, and the Root Talk, the occasion at which the Hist's alignment becomes audible to all the tribes, is held here in the holy month Hist-Tsoko. Sithis is honoured openly, as everywhere in the marsh, and a hut by the water at a lane's end is left unlocked for whichever Nisswo is passing through. The Nine have no temple.",
+     "text": "The Hist matters above all. Helstrom's city tree and its tree-minders matter more than any office. The Root Talk is the occasion at which the Hist's alignment becomes audible to all the tribes, and it is held in the city in the holy month of Hist-Tsoko. Sithis is honoured openly, as everywhere in the marsh. A hut by the water at the end of a lane is left unlocked for whichever Nisswo, a travelling preacher of Sithis, is passing through. The Nine, the gods of the Empire, have no temple in the city.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -147,7 +147,7 @@
     },
     {
      "aspect": "look",
-     "text": "Reed huts, mud domes and stilt houses of reed, mud and wood stand among the roots with no new stone and no outward wall, because the marsh is the wall. Only the old Xanmeer on the city's north-western edge, left by the ancients, stands in stone. Pools of black Heart-Mud lie between the roots, the air is thick and warm, boats tie up at the city landing and plank walks thread the districts.",
+     "text": "Reed huts, mud domes and stilt houses of reed, mud and wood stand among the roots. There is no new stone and no outward wall, because the marsh is the wall. The only stone building is the old Xanmeer on the city's north-western edge, which the ancients left. Pools of black Heart-Mud lie between the roots, the air is thick and warm, boats tie up at the city landing, and plank walks run through the districts.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -166,7 +166,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The city's alleys are as dangerous as they are fine, and its guard has a bad name. The danger is social. The levy answers to no outsider and the assembly's politics run deep. Past the city every approach is deep swamp.",
+     "text": "The alleys of the city are as dangerous as they are fine, and its guard has a bad name. The danger comes from the city itself. The levy answers to no outsider, and the politics of the assembly run deep. Beyond the city, every approach is deep swamp.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -185,7 +185,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A stranger stranded on the approaches is pulled out by an Agaceph raftsman. The keeper of runners in the back room of the Xanmeer sees some visitors who come only by word of mouth, and nobody will say what they talk about. Every naheesh in the interior travels to the Root Talk.",
+     "text": "A stranger stranded on the approaches is pulled out by an Agaceph raftsman. The keeper of runners in the back room of the Xanmeer sees some visitors who come only by word of mouth. The people of the city do not say what they talk about. Every naheesh in the interior travels to the Root Talk.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -208,7 +208,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Helstrom in Black Marsh & Valenwood (Black Marsh.esm), is a town of 308 buildings built in Nordic and Dunmer style with two interiors, one of them an Argonian house. Its Nordic and Dunmer pieces are replaced or dropped, and its Argonian houses, landing and moored ship are kept; the ship's hold is the boatmen's lodge. Lilmoth (King of the Murkmire) supplies a city's interiors. Its ironworks is set here as the market smithy, its guardhouse as the levy's post, and Dragonthorn Manor as the council house, with its barracks for the wardens and a strongroom behind an added iron door. The city tree is King of the Murkmire's Hist in its sap pool, and the root landing is the rootworm's mud mouth among its roots. The old Xanmeer is Black Marsh & Valenwood's stepped temple on the city's north-western edge; its hall is the throne wing of King of the Murkmire's Teeth of Sithis Halls, copied alone and stripped of its king, guards, traps and treasure; it is lit and has benches for the council's open sittings, while Teku-Sul keeps the whole of that hall, dark, hostile and gated. Still to add: Lilmoth's healer's hut and apothecary as rooms of the tree-minders and the sap-seller, and a tree-minders' hall of living roots in place of the borrowed cave.",
+     "text": "The main source of the city is Helstrom in Black Marsh & Valenwood (Black Marsh.esm), a town of 308 buildings built in Nordic and Dunmer style with two interiors, one of them an Argonian house. Its Nordic and Dunmer pieces are replaced or dropped, and its Argonian houses, landing and moored ship are kept. The ship's hold is the boatmen's lodge. Lilmoth, from King of the Murkmire, supplies the interiors of a city. Its ironworks is set here as the market smithy, its guardhouse as the levy's post, and Dragonthorn Manor as the council house, with its barracks as the wardens' quarters and a strongroom behind an added iron door. The city tree is King of the Murkmire's Hist in its sap pool, and the root landing is the mud mouth of the rootworm among the tree's roots. The old Xanmeer is the stepped temple of Black Marsh & Valenwood on the city's north-western edge. Its hall is the throne wing of King of the Murkmire's Teeth of Sithis Halls, copied alone and stripped of its king, guards, traps and treasure. The hall is lit and has benches for the council's open sittings, while Teku-Sul has the whole of that hall, dark, hostile and gated. Lilmoth's healer's hut and apothecary are to be added as rooms of the tree-minders and the sap-seller, and a tree-minders' hall of living roots is to replace the borrowed cave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -219,7 +219,7 @@
     },
     {
      "aspect": "idea",
-     "text": "Helstrom has never needed a wall, because the marsh keeps every army out, so its dangers are its own: a levy that answers to no outsider, an assembly whose quarrels run deep, and a whole city watching to learn whose word let the stranger in.",
+     "text": "Helstrom has never needed a wall, because no army can cross the marsh to reach it. Its dangers therefore come from within. The levy answers to no outsider, the assembly's quarrels run deep, and everyone in the city watches to learn whose word let a stranger in.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -231,7 +231,7 @@
     },
     {
      "aspect": "conflict",
-     "text": "The city quarrels over outsiders. Hixee-Ra, a naheesh of the assembly, would let in any stranger a naheesh vouches for before the Root Talk, and the traders, the lodge and the pilgrim trade stand with her. Ooxa-Leet, the other naheesh the player meets, would close the landing to every stranger until the tribes have gone home, and the levy and the old families stand with her.",
+     "text": "The city quarrels over outsiders. Hixee-Ra, a naheesh of the assembly, would let in any stranger for whom a naheesh vouches before the Root Talk. The traders, the lodge and the pilgrim trade side with her. Ooxa-Leet, the other naheesh whom the player meets, would close the landing to every stranger until the tribes have gone home. The levy and the old families side with her.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -243,7 +243,7 @@
     },
     {
      "aspect": "arrival",
-     "text": "At the city landing from eight in the morning until nine, before the elders sit in the Xanmeer, Ooxa-Leet stands with the levy's day guard and asks every raft who vouches for the strangers aboard. Hixee-Ra comes down with her to vouch for a feather trader from upriver, and the two of them argue in front of the porters Deetsa-Hul and Shuxeeta, who are racing each other for the raft's loads. By the road, at the South Gate in the morning, Kuxeesh and Meeja-Tsoi wait for the pilgrims coming up from Hutan-Ketu, each offering a place to sleep and running the other down.",
+     "text": "At the city landing, from eight in the morning until nine and before the elders sit in the Xanmeer, Ooxa-Leet stands with the levy's day guard and asks every raft who vouches for the strangers aboard. Hixee-Ra comes down with her to vouch for a feather trader from upriver, and the two of them argue in front of the porters Deetsa-Hul and Shuxeeta, who are racing each other for the raft's loads. By the road at the South Gate in the morning, Kuxeesh and Meeja-Tsoi wait for the pilgrims coming up from Hutan-Ketu. Each of them offers a place to sleep and runs the other down.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
