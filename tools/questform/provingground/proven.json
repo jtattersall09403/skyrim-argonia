@@ -91,6 +91,13 @@
    "rekeyed_from": "ArgoniaProvingGround-a8abf843620d.esp",
    "rekeyed_fields": []
   },
+  "line.tells": {
+   "hash": "53559871f9eac5ef",
+   "station": "pg39",
+   "log": "hand: a3254a4e2d0c, stills 6472-6521 (timescale 1; people brought by console moveto as stand-in for walking up, they sandbox 512): Keeper 42 began it; Teller 42 asked the reed pool told the way at once; Watcher 42 offered only Who are you? (core first), said it: stage 12, journal Go to the reed pool, then the reed pool offered and told; walking to the pool: recorder PASS (stage 20)",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
+  },
   "must_live.fail": {
    "hash": "82689d6c3bb4290b",
    "station": "pg13",
@@ -110,13 +117,11 @@
    "rekeyed_fields": []
   },
   "objective.marker:activator": {
-   "hash": "4aa340dd423fead4",
+   "hash": "53559871f9eac5ef",
    "station": "pg09",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478",
-   "rekeyed_from": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "rekeyed_fields": []
+   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "objective.marker:book": {
    "hash": "6fd82993a967505a",
@@ -487,13 +492,11 @@
    "rekeyed_fields": []
   },
   "result.switch_off:activator@inside": {
-   "hash": "4aa340dd423fead4",
+   "hash": "53559871f9eac5ef",
    "station": "pg09",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478",
-   "rekeyed_from": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "rekeyed_fields": []
+   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "result.switch_on:creature@outside": {
    "hash": "4cd1f71fb7e5bd60",
@@ -505,22 +508,18 @@
    "rekeyed_fields": []
   },
   "result.switch_on:person@inside": {
-   "hash": "4aa340dd423fead4",
+   "hash": "53559871f9eac5ef",
    "station": "pg09",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478",
-   "rekeyed_from": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "rekeyed_fields": []
+   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "result.switch_on:person@inside + trigger.death:person@inside": {
-   "hash": "4aa340dd423fead4",
+   "hash": "53559871f9eac5ef",
    "station": "pg09",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478",
-   "rekeyed_from": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "rekeyed_fields": []
+   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "result.switch_on:person@outside": {
    "hash": "4cd1f71fb7e5bd60",
@@ -597,6 +596,13 @@
    "rekeyed_fields": [
     "REFR.DATA"
    ]
+  },
+  "stage.told": {
+   "hash": "53559871f9eac5ef",
+   "station": "pg40",
+   "log": "hand: a3254a4e2d0c, stills 6598-6662 (people brought by console moveto as stand-in for walking up; 30 gold by console): Keeper 43 began it (stage 10, both hinters marked); Hinter 43: hint, then (Persuade), (25 gold), Never mind offered; Speech 15 persuade said its fallback, 0 gold bribe its fallback, stage stays 10; Second Hinter 43 bribed with 30 gold: 25 taken (5 left), the way told, stage 15; walked to the still pool: recorder PASS (stage 20)",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "start.game": {
    "hash": "405fb2c9726a5b48",
@@ -676,13 +682,11 @@
    "rekeyed_fields": []
   },
   "trigger.death:person@inside": {
-   "hash": "4aa340dd423fead4",
+   "hash": "53559871f9eac5ef",
    "station": "pg09",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478",
-   "rekeyed_from": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "rekeyed_fields": []
+   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "trigger.death:person@outside": {
    "hash": "4cd1f71fb7e5bd60",
@@ -721,13 +725,11 @@
    "rekeyed_fields": []
   },
   "trigger.line:speaks_first:person@inside": {
-   "hash": "4aa340dd423fead4",
+   "hash": "53559871f9eac5ef",
    "station": "pg09",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478",
-   "rekeyed_from": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "rekeyed_fields": []
+   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "trigger.line:speaks_first:person@outside": {
    "hash": "2d5015892ab8d39c",
@@ -1089,22 +1091,18 @@
    ]
   },
   "trigger.use:activator@inside": {
-   "hash": "4aa340dd423fead4",
+   "hash": "53559871f9eac5ef",
    "station": "pg09",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478",
-   "rekeyed_from": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "rekeyed_fields": []
+   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "trigger.use:activator@inside > trigger.death:person@inside": {
-   "hash": "4aa340dd423fead4",
+   "hash": "53559871f9eac5ef",
    "station": "pg09",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2860-2898; begin 10, lever 20 (Completed: Pull the lever), the thief walked to the player and attacked (combat 1 at 101), kill 30, The thief is dead to Keeper 13: on-screen PASS Station 13",
-   "esp": "ArgoniaProvingGround-d1c38015d718.esp",
-   "esp_sha": "55a8745c5f555478",
-   "rekeyed_from": "ArgoniaProvingGround-3d4e0aae0a27.esp",
-   "rekeyed_fields": []
+   "log": "hand: a3254a4e2d0c, stills 6394-6676: Keeper 13 began it (thief enabled); lever pulled: Completed Pull the lever, objective Kill the thief, stage 20; the thief turned hostile and fought (his passing line spoken over by the hall's others: caught only Hsssss); killed by console kill (stand-in for the fight, tgm); stage 30; Keeper 13 outside (brought by moveto, stand-in for walking up): The thief is dead. -> Then the lever goes. Station 13 is done.; stage 40",
+   "esp": "ArgoniaProvingGround-dcde9df09cd6.esp",
+   "esp_sha": "92f813560a385dee"
   },
   "trigger.use:activator@outside > trigger.use:door@outside": {
    "hash": "4f1ac85823395d8c",
