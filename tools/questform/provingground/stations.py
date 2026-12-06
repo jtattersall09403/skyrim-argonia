@@ -299,8 +299,9 @@ STATIONS = [
     {"id": "pg37", "post": 40, "title": "A captive who stays in her cage",
      "why": "a held person (a captive of ours who does not fight) stands inside Skyrim's metal cage with its door Novice-"
             "locked; a mudcrab switched on beside it fights, hours pass, and she stays on her spot as Skyrim's caged "
-            "captives do; her talk opens through the bars; the cage opened, the ending switches her away",
-     "covers": ["ref.held"]},
+            "captives do; her talk opens through the bars; the cage opened, she walks out by its door and away to a "
+            "marker; the ending switches her away",
+     "covers": ["ref.held", "ref.held.freed"]},
     {"id": "pg38", "post": 41, "title": "Regard raised indoors",
      "why": "a person in the hall whose stage raises her regard of the player by one: a stranger before, a friend after",
      "covers": ["result.change_regard:person@inside"]},
@@ -1570,11 +1571,13 @@ def _pg37(st):
     f = Form(st); k = f.keeper(inside=True)   # in the hall: the crab is switched on and the captive off away from the player
     f.ref(f"thing.{f.sid}.cage", "thing", "existing_base", CAGE, side="things")
     d = f.ref(f"door.{f.sid}.cage", "door", "existing_base", CAGE_DOOR, side="things", lock={"level": "novice"})
+    # freed: once the cage is open she walks out of its door and away to a marker, as Bethesda's freed captives do
+    away = f.ref(f"marker.{f.sid}.away", "marker", "existing_base", MARKER, dx=600)
     c = f.ref(f"person.{f.sid}.captive", "person", "template_person", PERSON, side="beside", held=True,
-              name="Proving Captive")
+              freed={"stage": 40, "to": away}, name="Proving Captive")
     cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, side="loose", enabled=False, hostile=True)
     for r in f.form["refs"]:      # the cage, its door and the captive keep the post's turn: the door in its doorway
-        if r["id"] != k and r["id"] != cr and "at" in r:
+        if r["id"] not in (k, cr, away) and "at" in r:
             r["at"]["rz"] = _posts()["40"]["things"]["rz"]
     item = ITEMS["lockpick"]
     f.stage(0, "", shown=False)
@@ -1587,7 +1590,7 @@ def _pg37(st):
     f.stage(20, "I killed the mudcrab. The captive is still in her cage.")
     f.stage(30, "The captive spoke to me through the bars. Keeper 40 gave me lockpicks for the cage.",
             [{"do": "give_item", "item": item, "count": 3}])
-    f.stage(40, "I opened the cage. Keeper 40 should hear of it.")
+    f.stage(40, "I opened the cage and the captive walked out. Keeper 40 should hear of it.")
     f.stage(50, "Keeper 40 heard that the cage is open. The captive is gone.", [{"do": "switch_off", "ref": c}],
             ending="completed")
     f.objective(10, "Go out to the cage at post 40.", [10], [15], [d])
@@ -1614,6 +1617,7 @@ def _pg37(st):
     f.step("walk up to the bars and press E on her: her talk opens; ask her", [f"stage {f.edid} >= 30"],
            [f"items player {item} >= 3"])
     f.step("pick the cage's lock and open it", [f"stage {f.edid} >= 40"], [f"objective {f.edid} 40 shown"])
+    f.step("watch her: she walks out of the cage by its door and on to the marker 600 units away, and stands there", [], [])   # by eye
     f.step("tell Keeper 40 in the hall", [f"stage {f.edid} >= 50"], [f"enabled {f.a(c)} no", f"quest {f.edid} completed"])
     return [f]
 

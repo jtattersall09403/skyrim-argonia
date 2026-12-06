@@ -65,7 +65,7 @@
    "shown": true,
    "ending": "none",
    "results": [],
-   "journal": "I opened the cage. Keeper 40 should hear of it."
+   "journal": "I opened the cage and the captive walked out. Keeper 40 should hear of it."
   },
   {
    "number": 50,
@@ -221,6 +221,29 @@
    }
   },
   {
+   "id": "marker.pg37.away",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "00003B:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21300.0,
+    "y": 208950.0,
+    "z": 390.0,
+    "rz": 0.0
+   }
+  },
+  {
    "id": "person.pg37.captive",
    "kind": "person",
    "enabled": true,
@@ -243,6 +266,10 @@
     "rz": 1.5708
    },
    "held": true,
+   "freed": {
+    "stage": 40,
+    "to": "marker.pg37.away"
+   },
    "name": "Proving Captive"
   },
   {

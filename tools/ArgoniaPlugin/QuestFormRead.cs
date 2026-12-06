@@ -149,6 +149,7 @@ static class QuestFormRead
         // ---- refs: one per alias, the alias's name is the ref id
         var aliases = q.Aliases.OrderBy(a => a.ID).ToList();
         var refOf = new Dictionary<FormKey, string>();
+        var freedOf = new Dictionary<JsonObject, (int stage, FormKey to)>();
         var refs = new JsonArray();
         var aliasName = aliases.ToDictionary(a => a.ID, a => a.Name ?? throw No($"alias {a.ID} has no name"));
         var persons = aliases.Where(x => !x.ForcedReference.IsNull && Placed(c, x.ForcedReference.FormKey) is IPlacedNpcGetter).ToList();
@@ -209,12 +210,22 @@ static class QuestFormRead
                         || b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.DefPackList))
                         throw No($"{a.Name} takes its template's packages: it would walk to the template's home");
                     var pks = b.Packages.Select(p => (c.Recs.GetValueOrDefault(p.FormKey) as IPackageGetter)?.EditorID).ToList();
+                    // a held person freed: her walk out and away first, on a stage of this quest (QuestForm.Freed)
+                    if (pks.Count == 2 && pks[1] == QuestForm.HeldStayId && c.Mod.Packages.FirstOrDefault(x => x.FormKey == b.Packages[0].FormKey) is { } fp)
+                    {
+                        if (fp.OwnerQuest.FormKey != q.FormKey || fp.Conditions.Count != 1 || fp.Conditions[0].Data is not IGetStageConditionDataGetter gs
+                            || gs.Quest.Link.FormKey != q.FormKey || fp.Conditions[0].CompareOperator != CompareOperator.GreaterThanOrEqualTo
+                            || ((IPackageDataLocationGetter)fp.Data[0]).Location.Target is not ILocationTargetGetter ft)
+                            throw No($"{a.Name}'s package {fp.EditorID} is not a freed walk on one stage of this quest");
+                        freedOf[j] = ((int)((IConditionFloatGetter)fp.Conditions[0]).ComparisonValue, ft.Link.FormKey);
+                        pks.RemoveAt(0);
+                    }
                     if (pks.Count != 1 || pks[0] is not (QuestForm.StayPackage or QuestForm.HeldStayId))
                         throw No($"{a.Name} has packages {string.Join(", ", pks)}, not {QuestForm.StayPackage} or {QuestForm.HeldStayId}: it would leave the place it stands in");
                     if (pks[0] == QuestForm.HeldStayId)
                     {
                         // a held person ignores a fight nearby (Bethesda's caged prisoner's flag), else she walks out to watch it
-                        if (c.Recs.GetValueOrDefault(b.Packages[0].FormKey) is not IPackageGetter hp || !hp.Flags.HasFlag(Package.Flag.IgnoreCombat))
+                        if (c.Recs.GetValueOrDefault(b.Packages[^1].FormKey) is not IPackageGetter hp || !hp.Flags.HasFlag(Package.Flag.IgnoreCombat))
                             throw No($"{a.Name}'s held stay package has no Ignore Combat: a fight nearby would take her out of her cage to watch");
                         j["held"] = true;
                     }
@@ -324,6 +335,7 @@ static class QuestFormRead
             refs.Add(j);
         }
         string RefName(FormKey k, string what) => refOf.TryGetValue(k, out var n) ? n : throw No($"{what} names {k}, which no alias holds");
+        foreach (var (fj, (fs, ft)) in freedOf) fj["freed"] = new JsonObject { ["stage"] = fs, ["to"] = RefName(ft, $"{fj["id"]}'s freed walk") };
         // a place that changes: a ref of ours hanging on a marker of the form (its enable parent)
         foreach (var j in refs.Cast<JsonObject>())
         {

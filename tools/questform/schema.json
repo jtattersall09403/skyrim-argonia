@@ -197,6 +197,12 @@
           "weapons": {"type": "array", "items": {"$ref": "#/$defs/id"}},
           "held": {"type": "boolean"},
           "falls": {"type": "boolean"},
+          "freed": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["stage", "to"],
+            "properties": {"stage": {"$ref": "#/$defs/stage"}, "to": {"$ref": "#/$defs/id"}}
+          },
           "name": {"$ref": "#/$defs/text"},
           "destination": {"$ref": "#/$defs/text"},
           "text": {"$ref": "#/$defs/text"},

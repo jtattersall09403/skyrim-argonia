@@ -1042,6 +1042,12 @@ class Compiler:
                 if r["kind"] != "thing" or r["form_key"] or r["container"] or r["carried_by"]:
                     self.refuse("placement", where, f"{ref}: falls is for a loose thing the quest places in the world")
                 o["falls"] = True
+            if r.get("freed_stage") is not None:
+                if not r.get("held"):
+                    self.refuse("placement", where, f"{ref}: freed is the second half of a held person; add held")
+                if r["freed_to"] not in self.rows:
+                    self.refuse("placement", where, f"{r['freed_to']}: add a placements row for where {ref} walks when freed")
+                o["freed"] = {"stage": r["freed_stage"], "to": r["freed_to"]}
             at = self._at(r)
             if at:
                 o["at"] = at

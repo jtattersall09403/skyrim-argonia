@@ -285,11 +285,24 @@ placements:
   name: Sesk
   level: 5
   held: true
+  freed:
+    stage: 30
+    to: marker.mn04.sesk-away
   anchor:
     place: tribal-camp-m2-m68
     rule: navmesh
     need: inside Sesk's Cage at the camp's west edge, the side farthest from the fire; the cage faces the creek
   enabled: true
+- ref: marker.mn04.sesk-away
+  kind: marker
+  base:
+    kind: existing_base
+    id: '00003B:Skyrim.esm'
+    about: an XMarker
+  anchor:
+    place: tribal-camp-m2-m68
+    rule: navmesh
+    need: past the camp's south edge on its own path out, where Sesk walks once she has told what she knows
 - ref: thing.mn04.cage
   kind: door
   formKey: tribal-camp-m2-m68:ref:tribal-camp-m2-m68.LOOK036PLACE

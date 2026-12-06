@@ -75,6 +75,8 @@ static class QuestForm
     // a held person's (a captive in a cage or bonds): the package of Skyrim's caged captives (Helgen's cage-room
     // prisoners, Ansilvund's; measured by captivestudy), standing on the spot until a quest package moves them
     public const string HeldPackage = "DefaultStayAtEditorLocation", HeldStayId = "ARG_HeldStayAtEditorLocation";
+    // a held person freed walks out and away on a copy of Bethesda's freed captives' travel package
+    public static readonly FormKey FreedCopy = FormKey.Factory("0CA34D:Skyrim.esm");   // dunFellglow_PrisonersFlee
     public const string StagesScript = "ARG_QuestStages", LineScript = "ARG_LineEffects", AliasScript = "ARG_AliasEffects";
     public static readonly string FormIdsPath = Environment.GetEnvironmentVariable("QUESTFORM_IDS") ?? "plugin/questform-formids.json";
     public const string Kind = "questform";
@@ -309,6 +311,7 @@ static class QuestForm
             Add(o.From, I(start, "quest_stage"), new Row(Op.StartOnStage, q.FormKey, b.Start));
         }
         Refs(c, b);
+        Freed(c, b);
         if (byEvent) EventAliases(c, b, start);
         foreach (var o in A(f, "objectives"))
         {
@@ -1450,6 +1453,31 @@ static class QuestForm
     // order's actors with the ring on). Its aggression is the template's when that is Aggressive or more (it fights by
     // its factions, as Skyrim's crab does, never a camp for being people); a template not aggressive at all is raised
     // to Very Aggressive inside its ring; brave at least, so it fights on.
+    // A held person freed: from her stage on she walks out of her cage and away to a ref of the form, as Bethesda's freed
+    // captives do (dunFellglow_PrisonersFlee 0CA34D: a travel package to a marker, on GetStage at least the release's;
+    // captivestudy freed). It stands first among her base's packages, so it wins over her stay from that stage on.
+    static void Freed(Ctx c, Built b)
+    {
+        foreach (var r in b.Refs.Values)
+        {
+            if (!r.Json.TryGetProperty("freed", out var fr)) continue;
+            var held = r.Json.TryGetProperty("held", out var hj) && hj.ValueKind == JsonValueKind.True;
+            if (!held) throw c.No("freed", $"{r.Id}: freed is the second half of a held person, and {r.Id} is not held");
+            var to = PlacedRef(c, b, S(fr, "to"), $"{r.Id}'s freed");
+            var src = c.Mods[0].Packages.FirstOrDefault(p => p.FormKey == FreedCopy) ?? throw c.No("freed", "vanilla dunFellglow_PrisonersFlee is not in the load order");
+            var p = src.Duplicate(c.Key($"pack:{b.Qid}:freed:{r.Id}"));
+            p.EditorID = $"{b.Edid}_Freed_{Slug(r.Id)}";
+            p.OwnerQuest.SetTo(b.Q.FormKey);
+            p.Conditions.Clear();
+            p.Conditions.Add(Cond(StageData(b.Q.FormKey), CompareOperator.GreaterThanOrEqualTo, I(fr, "stage")));
+            var target = new LocationTarget(); target.Link.SetTo(to);
+            ((PackageDataLocation)p.Data[0]).Location = new LocationTargetRadius { Target = target, Radius = 128 };
+            c.Mod.Packages.Add(p);
+            var n = c.Mod.Npcs.FirstOrDefault(x => x.FormKey == c.Key($"npc:{r.Id}")) ?? throw c.No("freed", $"{r.Id}: freed is for a new person of ours");
+            n.Packages.Insert(0, p.ToLink());
+        }
+    }
+
     // the one held stay package of the plugin: DefaultStayAtEditorLocation duplicated with Ignore Combat (captivestudy flags)
     static FormKey HeldStay(Ctx c, IPackageGetter stay)
     {

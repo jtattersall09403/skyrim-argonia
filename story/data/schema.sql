@@ -1675,6 +1675,8 @@ CREATE TABLE "quest_placement" (
   "outfit" TEXT,
   "weapons" TEXT,
   "held" BOOLEAN CHECK ("held" IN (0, 1)),
+  "freed_stage" INTEGER,                 -- a held person walks out of her cage and away from this stage on
+  "freed_to" TEXT,                       -- ... to this ref of the record (a marker past the place's edge)
   "count" INTEGER CHECK ("count" >= 1),
   "lock_level" TEXT CHECK ("lock_level" IN ('novice', 'apprentice', 'adept', 'expert', 'master', 'key')),
   "lock_key" TEXT,
@@ -1685,6 +1687,7 @@ CREATE TABLE "quest_placement" (
   UNIQUE ("quest_id", "ref"),
   CHECK (("lock_key" IS NULL) OR ("lock_level" IS NOT NULL)),
   CHECK (("container" IS NULL) OR ("carried_by" IS NULL)),
+  CHECK (("freed_stage" IS NULL) = ("freed_to" IS NULL)),
   CHECK (("form_key" IS NULL) <> ("base" IS NULL)),
   CHECK (("base" IS NULL) = ("base_kind" IS NULL)),
   FOREIGN KEY ("quest_id") REFERENCES "quest" ("id") ON DELETE CASCADE

@@ -52,6 +52,24 @@ static class CaptiveStudy
                 Console.WriteLine($"{d.EditorID} name null={d.Name == null} str={d.Name?.String ?? "(null)"} type={d.Name?.GetType().Name}");
             return 0;
         }
+        // captivestudy freed <Skyrim.esm> <word>...: packages whose editor id holds a word (Prisoner, Freed, Flee): template,
+        // flags, location targets and conditions - how Bethesda walks a freed captive out and away
+        if (a[0] == "freed")
+        {
+            using var fm = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);
+            foreach (var p in fm.Packages.Where(p => a.Skip(2).Any(w => (p.EditorID ?? "").Contains(w, StringComparison.OrdinalIgnoreCase))))
+            {
+                var data = string.Join(" ", p.Data.Select(kv => kv.Value switch
+                {
+                    IPackageDataLocationGetter l => $"{kv.Key}:loc={l.Location.Target.GetType().Name.Replace("Getter", "")}" + (l.Location.Target is ILocationTargetGetter t ? $"({t.Link.FormKey})" : "") + $"r{l.Location.Radius}",
+                    IPackageDataTargetGetter tg => $"{kv.Key}:target={tg.Target.GetType().Name}",
+                    _ => $"{kv.Key}:{kv.Value.GetType().Name.Replace("PackageData", "").Replace("Getter", "")}",
+                }));
+                var conds = string.Join("; ", p.Conditions.Select(c => $"{c.Data.GetType().Name.Replace("ConditionData", "")} {c.CompareOperator} {(c is IConditionFloatGetter f ? f.ComparisonValue : 0)}"));
+                Console.WriteLine($"{p.FormKey} {p.EditorID} tmpl={p.PackageTemplate.FormKey} flags={p.Flags} | {data} | {conds}");
+            }
+            return 0;
+        }
         if (a[0] == "ref")
         {
             using var rm = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);
