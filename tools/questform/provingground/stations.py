@@ -1225,17 +1225,22 @@ def _pg24(st):
     kb = b.ref(f"person.{b.sid}.keeper", "person", "template_person", PERSON, name="Keeper 27", side="beside")
     t = a.ref(f"thing.{a.sid}.note", "thing", "item", ITEMS["note"], dx=200,
               text="Station 27: whoever finds this, tell the keeper by the post.")
-    # the quest is found by the death of a creature alive from the new game on: a deer, which flees and which no
-    # keeper fights (a mudcrab here fought the keepers in reach and died before anyone came)
-    deer = b.ref(f"creature.{b.sid}.deer", "person", "template_person", DEER, dy=900)
+    # the quest is found by the death of a creature: a deer, which flees and which no keeper fights, switched on when
+    # the player reaches the post, as Bethesda enables an ambush at its stage (on from the new game on, it ran from the
+    # ground's fights and was thousands of units off by the time anyone came)
+    deer = b.ref(f"creature.{b.sid}.deer", "person", "template_person", DEER, dy=900, enabled=False)
+    z = b.ref(f"zone.{b.sid}.post", "marker", "existing_base", ZONE_BASE, side="things")
     for f, how, who in ((a, "took the book by post 27", k), (b, "killed the deer north of post 27", kb)):
         f.stage(0, "", shown=False)
+        if f is b:
+            f.stage(5, "", [{"do": "switch_on", "ref": deer}], shown=False)
         f.stage(10, f"I {how}. Keeper 27 should hear of it.")
         f.stage(20, "Keeper 27 heard of it.", ending="completed")
         f.objective(10, "Tell Keeper 27.", [10], [20], [who])
         f.line(f"{f.sid}.tell", who, "About what I found.", "So you found it. Station 27.", 10, 10,
                [{"do": "set_stage", "stage": 20}])
-    a.trigger("take", t, 0, 10); b.trigger("death", deer, 0, 10, choice=True)  # the player chooses to hunt it
+    a.trigger("take", t, 0, 10)
+    b.trigger("arrive", z, 0, 5); b.trigger("death", deer, 5, 10, choice=True)  # the player chooses to hunt it
     a.form["stages"][0]["results"].append(_held(ITEMS["note"], 10))
     a.step("take the book by post 27: a quest starts with no giver", [f"stage {a.edid} >= 10"],
            [f"objective {a.edid} 10 shown"])
@@ -1565,12 +1570,16 @@ def _pg36(st):
 
 CAGE = "0AA041:Skyrim.esm"                     # MetalCage01: Skyrim's long metal cage (bars), as Karsh-Naal Camp's
 CAGE_DOOR = "0AA043:Skyrim.esm"                # MetalCageDoor01 (named, so it shows "Open"; 10AA96 is the unnamed ruin prop MetalCageDoor01NoName), hung at the cage's own origin and turn as Bethesda pairs them
+CAGE_KEY = "044E78:Skyrim.esm"                 # the key of Fellglow's caged prisoner's door (044E69), which no one in Black Marsh holds
 
 
 def _pg37(st):
     f = Form(st); k = f.keeper(inside=True)   # in the hall: the crab is switched on and the captive off away from the player
     f.ref(f"thing.{f.sid}.cage", "thing", "existing_base", CAGE, side="things")
-    d = f.ref(f"door.{f.sid}.cage", "door", "existing_base", CAGE_DOOR, side="things", lock={"level": "novice"})
+    # its lock has a key nobody holds, as Bethesda's keyed cage doors do (Fellglow's 044E69): an actor may unlock a
+    # door with no key and no owner, and a captive whom a fight reaches opens her own cage; the player still picks it
+    d = f.ref(f"door.{f.sid}.cage", "door", "existing_base", CAGE_DOOR, side="things",
+              lock={"level": "novice", "key": CAGE_KEY})
     # freed: once the cage is open she walks out of its door and away to a marker, as Bethesda's freed captives do
     away = f.ref(f"marker.{f.sid}.away", "marker", "existing_base", MARKER, dx=600)
     c = f.ref(f"person.{f.sid}.captive", "person", "template_person", PERSON, side="beside", held=True,
