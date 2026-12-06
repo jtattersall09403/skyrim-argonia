@@ -1038,6 +1038,10 @@ class Compiler:
                 if r["kind"] != "person" or r["form_key"] or r["hostile"]:
                     self.refuse("placement", where, f"{ref}: held is for a new person of ours who does not fight (a captive)")
                 o["held"] = True
+            if r.get("falls"):
+                if r["kind"] != "thing" or r["form_key"] or r["container"] or r["carried_by"]:
+                    self.refuse("placement", where, f"{ref}: falls is for a loose thing the quest places in the world")
+                o["falls"] = True
             at = self._at(r)
             if at:
                 o["at"] = at

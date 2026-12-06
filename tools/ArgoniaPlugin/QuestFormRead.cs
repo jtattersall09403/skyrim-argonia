@@ -259,6 +259,9 @@ static class QuestFormRead
                 j["placement"] = new JsonObject { ["base"] = bas, ["anchor"] = anchor };
             }
             j["enabled"] = (rec.MajorRecordFlagsRaw & 0x800) == 0;
+            // a loose thing of ours stays where it is seated (Don't Havok Settle) unless its form says it falls
+            if (isNew && !npc && c.Recs.GetValueOrDefault(baseKey) is IItemGetter && (rec.MajorRecordFlagsRaw & QuestForm.DontHavokSettle) == 0)
+                j["falls"] = true;
             if (rec is IPlacedObjectGetter pc && pc.ItemCount is int cnt) j["count"] = cnt;
             // a second take of a placed thing rides on the reference (QuestForm.Triggers)
             foreach (var s in (rec as IPlacedObjectGetter)?.VirtualMachineAdapter?.Scripts ?? [])

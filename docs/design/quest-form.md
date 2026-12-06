@@ -202,6 +202,10 @@ persistent placed reference (flagged disabled when it starts off) at the spot it
   stand on reaches it; a door at the very spot of another surface thing of the form (a cage's door) takes that
   frame's seat; an editor marker (an X marker, a zone, an auto load door's) or a base with no mesh settles its origin
   on the surface under it and rests its bounds' floor there;
+- a loose thing (an item the form places in the world) stays exactly where it is seated: its reference carries Don't
+  Havok Settle, as Bethesda's placed quest pieces do (DA01's broken Azura's Star, C01's blade piece); a thing meant to
+  fall or roll says `falls: true` and is left to the game's physics. It still lies across what holds it (two logs, a
+  board), never along one round crest;
 - by a load door, the navmesh must lie within 150 units (`DoorStand`) of that spot at the player's height; where none
   does, the person stands on the surface there (a deck, a floor), a step from the player, and will not walk (the build
   log says so); no surface at that height is refused;

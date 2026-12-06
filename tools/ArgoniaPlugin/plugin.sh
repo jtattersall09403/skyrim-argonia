@@ -98,6 +98,7 @@ case "${1:-}" in
     tool list "$esp" docs/research/skyrim/argonia-esp-records.md "${lo[@]}" ;;
   magicstudy) loadorder; [ -f "$esp" ] && lo+=("$esp"); tool magicstudy "$2" "${lo[@]}" ;;  # the spells, effects, quests, books and people the magic patch reads (MagicStudy.cs)
   surface) loadorder; tool surface "$2" "$3" "${lo[@]}" ;;
+  havokstudy) loadorder; tool havokstudy "${lo[0]}" "${lo[1]}" ;;  # how Bethesda places the loose things a quest names (HavokStudy.cs): Skyrim.esm and Update.esm
   inspect) loadorder; [ -f "$esp" ] && lo+=("$esp"); tool inspect "$2" "${lo[@]}" ;;  # the load order, our built ESP last
   questcheck) build; tool questcheck "$esp" papyrus "${lo[@]}"
     "$py" -m tools.questform proven out/questform ;;  # each quest's shapes against the proven set (block-test.md)

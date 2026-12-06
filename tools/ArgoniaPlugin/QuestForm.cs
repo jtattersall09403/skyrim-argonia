@@ -815,6 +815,9 @@ static class QuestForm
     }
 
     // ---- the refs
+    public const int DontHavokSettle = 0x20000000;
+    /// A base the game drops into the world as a loose, havok-driven thing: an item of any kind.
+    static bool IsLoose(Ctx c, FormKey baseKey) => BaseRec(c, baseKey) is IItemGetter;
     // The game fills a quest's aliases in their order, and a thing created in a container or on a person needs that
     // alias filled first: a created thing that the form lists before its holder moves to just after it; every other
     // alias keeps its place.
@@ -977,6 +980,9 @@ static class QuestForm
             if (r.Kind == "door" && c.Mods.SelectMany(m => m.Doors).Where(d => d.FormKey == r.Base).ToList() is { Count: > 0 } dns && dns.All(d => d.Name == null))
                 throw c.No("placement", $"{r.Id}: door base {bid} ({dns[0].EditorID}) has no name, so the game shows no prompt on it");
             if (S(anchor, "rule") == "surface") at = Seat(c, b, r, cell, world, interior, at, r.Base);
+            // a loose thing stays exactly where it is seated, as Bethesda's placed quest pieces do (DA01's broken Azura's
+            // Star, C01's blade piece: the ref flag Don't Havok Settle); a thing meant to fall says `falls`
+            if (r.Kind == "thing" && IsLoose(c, r.Base) && !B(j0, "falls")) flags |= DontHavokSettle;
             var o = new PlacedObject(key, SkyrimRelease.SkyrimSE) { EditorID = edid, MajorRecordFlagsRaw = flags, Placement = new Placement { Position = at, Rotation = new P3Float(0, 0, Heading(r)) } };
             o.Base.SetTo(r.Base); placed = o;
             if (j0.TryGetProperty("count", out var cnt)) o.ItemCount = cnt.GetInt32();

@@ -97,6 +97,9 @@ as any change to the method; the quest skills carry it step by step, and their m
   player by his own line, because a person whose base is made hostile fights everyone near him.
 - **Things of ours** only where no world or base-game item serves, each on an item whose model reads as what it is
   called; no new art, never a Nordic-specific model.
+- **A loose thing** stays where it is seated (Don't Havok Settle on its reference, as Bethesda's placed quest pieces);
+  a thing meant to fall says `falls: true`. It lies across what holds it (two logs, a board), never along one round
+  crest, and clear of grass that would hide it.
 - **Traders:** a trader whose stock does not fit gets a vendor faction and chest of their own with a fixed stock.
 - **Moving a quest spot** within its place is a studio edit of its spot (below), not a redesign.
 - **Where a quest's thing stands:** a placement anchored at a place of the new world (`anchor: {place, rule, need,
