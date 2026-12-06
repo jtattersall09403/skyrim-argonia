@@ -2588,7 +2588,8 @@ def recheck(place_id: str, out: Path, places_dir: Path, names: tuple[str, ...], 
     ctx["place_dir"] = places_dir / place_id
     NOTES.clear()
     res = {n: CHECKS[n](ctx) for n in names}
-    res, acc = apply_accepted(res, accepted_checks(ctx))
+    # only the rows of the checks run again: a row of a check not run has no findings here to match, and is not stale
+    res, acc = apply_accepted(res, [r for r in accepted_checks(ctx) if r.get("check") in res])
     for k, v in res.items():
         report["results"][k] = {"ok": not v, "failures": v[:REPORT_MAX], "n": len(v), "accepted": acc.get(k, []),
                                 "n_accepted": len(acc.get(k, []))}

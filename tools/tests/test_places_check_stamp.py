@@ -164,3 +164,17 @@ def test_a_quest_spot_or_post_change_stales_no_plan_and_reruns_the_promises_chec
     (pdir / "quests.jsonl").write_text('{"id": "q2"}\n')
     assert B.key_stands(B.place_key(pdir, "w"), pdir, "w", shard=shard) is not None
     assert "quests.jsonl" in B.CHECK_READS and not B.built_name("posts.json")
+
+
+def test_a_recheck_never_calls_the_accepted_rows_of_checks_it_did_not_run_stale(tmp_path, monkeypatch):
+    root, pdir = setup(tmp_path, monkeypatch)
+    out = root / "out/places"
+    shard = out / "shards/fen"
+    rep = json.loads((shard / "check.json").read_text()) | {"results": {}}
+    (shard / "check.json").write_text(json.dumps(rep))
+    rows = [{"check": "overlap", "ids": ["fen.a", "fen.b"], "why": "the two pieces are one carried unit and meet as built."}]
+    monkeypatch.setattr(C, "load", lambda pid, out, shared: {})
+    monkeypatch.setattr(C, "accepted_checks", lambda ctx: rows)
+    monkeypatch.setattr(C, "CHECKS", {**C.CHECKS, "promises": lambda ctx: []})
+    assert C.recheck("fen", out, pdir.parent, ("promises",)) == 0
+    assert "draft" not in json.loads((shard / "check.json").read_text())["results"]
