@@ -447,7 +447,7 @@ stages:
   place: outpost-m11-m63
   journal: text.journal.mn02.10
   sends: {"from": "outpost-m13-m65", "to": "outpost-m11-m63", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m13-m65:road", "sign:signs0001"]}]]}
-  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard, a grey moss hanging on the woven weir at Reed-Sill Weir, The road leaves the landing heading east; at the signpost I take the arm for Reed-Sill Weir, and the lantern posts of the weir's trap line are the first thing I will see of it. Crocodiles lie under the weir; they will come for me if they see me. First I need to pick the moss."
+  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard, a grey moss hanging on the woven weir at Reed-Sill Weir, I take the road north-east out of the landing and keep on past the first signpost; where the road meets the creek, a lane turns off for the weir, and its lantern posts show from the road. Crocodiles lie under the weir; they will come for me if they see me. First I need to pick the moss."
   objectives:
   - id: moss
     text: text.objective.mn02.moss
@@ -514,7 +514,7 @@ stages:
   place: jal-veesa
   journal: text.journal.mn02.20
   sends: {"from": "outpost-m11-m63", "to": "jal-veesa", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m11-m63:road", "sign:signs0002"]}]]}
-  journalText: "I picked Sithis' beard at Reed-Sill Weir. I should bring it to Vosh-Leera at her house in Jal-Veesa. I go back out by the lane to the north road and keep east past the signpost for Jal-Veesa; the town's Hist shows above the walks before the houses do."
+  journalText: "I picked Sithis' beard at Reed-Sill Weir. I should bring it to Vosh-Leera at her house in Jal-Veesa. I go back up the lane to the road and on to the signpost for Jal-Veesa, a short way past it; the town's Hist shows above the walks before any house does."
   objectives:
   - id: vosh-moss
     text: text.objective.mn02.vosh-moss

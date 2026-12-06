@@ -444,8 +444,8 @@ stages:
 - id: 10
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.10
-  sends: {"from": "outpost-m6-m66", "to": "tribal-camp-m2-m68", "lines": ["mn03:topic.mn03-heem-karsh"], "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["way:outpost-m6-m66:road", "water:wb-1437-712", "place:nenria", "water:wb-1571-767"]}]]}
-  journalText: "The note from the reed hide sends the sap-takers' jars to Karsh-Naal Camp, a Naga camp south-east of Teel-Fen Weir, with no road to it. I leave the weir by the Ushaan Camp road, wade the stream just outside it and keep south-east over open marsh, with the Ayleid ruin of Nenria off to the north about halfway, until a second, wider stream; the camp's timber longhouse stands on its knoll beyond it. I should go there and find out who takes them."
+  sends: {"from": "outpost-m6-m66", "to": "tribal-camp-m2-m68", "lines": ["mn03:topic.mn03-heem-karsh"], "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "place:nenria", "water:wb-1571-767"]}]]}
+  journalText: "The note from the reed hide sends the sap-takers' jars to Karsh-Naal Camp, a Naga camp south-east of Teel-Fen Weir, with no road to it. I step down from the weir platform's south-east side, wade the stream just outside it and keep south-east over open marsh, past the Ayleid ruin of Nenria, off to the north-east about halfway, to a second, wider stream; the camp's timber longhouse stands on a knoll beyond it. I should go there and find out who takes them."
   onEnter:
   - grantMapMarker: marker.mn04.karsh-naal
   objectives:
@@ -467,7 +467,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.sesk
-  directions: Karsh-Naal Camp lies south-east of Teel-Fen Weir with no road to it; out by the Ushaan Camp road, over the stream outside the weir, across open marsh to a second, wider stream, and the longhouse on its knoll beyond. The cage
+  directions: Karsh-Naal Camp lies south-east of Teel-Fen Weir with no road to it; off the weir platform's south-east side, over the stream outside the weir, across open marsh to a second, wider stream, and the longhouse on its knoll beyond. The cage
     stands at the camp's west edge on the creek side, past the old stone ruin. The guards stand at the fire by the longhouse.
   information:
     going: The sap goes to Karsh-Naal Camp, a camp of Naga.
@@ -927,8 +927,8 @@ topics:
   stages:
   - 10
   essential: false
-  intent: "Paa-shei, the cook at the pot by the drying rack at Teel-Fen Weir, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: Karsh-Naal Camp lies south-east of the weir with no road to it: out by the Ushaan Camp road, over the stream outside the weir, south-east across open marsh to a second, wider stream, and the camp's longhouse on its knoll beyond; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
-  tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["way:outpost-m6-m66:road", "water:wb-1437-712", "water:wb-1571-767"]}]]}
+  intent: "Paa-shei, the cook at the pot by the drying rack at Teel-Fen Weir, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: Karsh-Naal Camp lies south-east of the weir with no road to it: off the weir platform's south-east side, over the stream outside the weir, south-east across open marsh to a second, wider stream, and the camp's longhouse on its knoll beyond; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "water:wb-1571-767"]}]]}
   new: true
 - id: topic.mn04-ask-karsh
   label: What do you know of Karsh-Naal Camp?
@@ -936,8 +936,8 @@ topics:
   stages:
   - 10
   essential: false
-  intent: "Hulzeeth, the guard of Teel-Fen Weir, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: Karsh-Naal Camp lies south-east of the weir with no road to it: out by the Ushaan Camp road, over the stream outside the weir, south-east across open marsh to a second, wider stream, and the camp's longhouse on its knoll beyond; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
-  tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["way:outpost-m6-m66:road", "water:wb-1437-712", "water:wb-1571-767"]}]]}
+  intent: "Hulzeeth, the guard of Teel-Fen Weir, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: Karsh-Naal Camp lies south-east of the weir with no road to it: off the weir platform's south-east side, over the stream outside the weir, south-east across open marsh to a second, wider stream, and the camp's longhouse on its knoll beyond; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "water:wb-1571-767"]}]]}
   new: true
 - id: topic.mn04-ask-karsh
   label: What do you know of Karsh-Naal Camp?
@@ -945,8 +945,8 @@ topics:
   stages:
   - 10
   essential: false
-  intent: "Mizeera, a merchant of Jal-Veesa, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: leave by the walks off the north road and follow the road south, keeping to the arm for Teel-Fen Weir at both signposts; from the weir go south-east across open marsh, over one stream and then a second, wider one, to the camp's longhouse on its knoll; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
-  tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "road", "to": "outpost-m6-m66", "heading": "south", "past": ["way:jal-veesa:north", "sign:16", "sign:36"]}, {"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "water:wb-1571-767"]}]]}
+  intent: "Mizeera, a merchant of Jal-Veesa, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: go down the market lane past the smokers' racks to the south road, keeping to the arm for Teel-Fen Weir at both signposts; from the weir go south-east across open marsh, over one stream and then a second, wider one, to the camp's longhouse on its knoll; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "road", "to": "outpost-m6-m66", "heading": "south", "past": ["way:jal-veesa:south", "sign:16", "sign:36"]}, {"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "water:wb-1571-767"]}]]}
   new: true
 - id: topic.mn04-ask-karsh
   label: What do you know of Karsh-Naal Camp?
@@ -954,8 +954,8 @@ topics:
   stages:
   - 10
   essential: false
-  intent: "Sells-Dry-Fish, a fish merchant of Jal-Veesa, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: leave by the walks off the north road and follow the road south, keeping to the arm for Teel-Fen Weir at both signposts; from the weir go south-east across open marsh, over one stream and then a second, wider one, to the camp's longhouse on its knoll; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
-  tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "road", "to": "outpost-m6-m66", "heading": "south", "past": ["way:jal-veesa:north", "sign:16", "sign:36"]}, {"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "water:wb-1571-767"]}]]}
+  intent: "Sells-Dry-Fish, a fish merchant of Jal-Veesa, asked about Karsh-Naal Camp while the player is sent there. Tells, in their own words and stake: the way from here: go down the market lane past the smokers' racks to the south road, keeping to the arm for Teel-Fen Weir at both signposts; from the weir go south-east across open marsh, over one stream and then a second, wider one, to the camp's longhouse on its knoll; tribeless Naga camp there who rob travellers and sell their blades, and nobody sensible goes near. Ask around topic (blocks.md, Ask around): their own directions, nothing of the sap or the quest. Checks: nothing. Does: nothing."
+  tells: {"to": "tribal-camp-m2-m68", "routes": [[{"by": "foot", "way": "road", "to": "outpost-m6-m66", "heading": "south", "past": ["way:jal-veesa:south", "sign:16", "sign:36"]}, {"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "water:wb-1571-767"]}]]}
   new: true
 - id: topic.mn04-sesk-opens
   label: (speaks first) Keep your voice low.

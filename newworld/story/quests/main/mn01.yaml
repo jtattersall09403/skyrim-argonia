@@ -1187,7 +1187,7 @@ stages:
 - id: 90
   place: outpost-m13-m65
   journal: text.journal.mn01.90
-  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning he struck my name from his roll, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. She will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir. I need to gather Sithis' beard at Reed-Sill Weir first: the road leaves the landing heading east, and a signpost points the way to the weir. Then I must take it to Vosh-Leera's house in Jal-Veesa, on east past the weir where the next signpost points."
+  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning he struck my name from his roll, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. She will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir. I need to gather Sithis' beard at Reed-Sill Weir first: I take the road north-east out of the landing, keep on past the first signpost, and turn down the lane where the road meets the creek, by the weir's lantern posts. Crocodiles lie under it. Then I must take it to Vosh-Leera's house in Jal-Veesa: back to the road and on to the signpost for Jal-Veesa, watching for the town's Hist above the walks."
   learns:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh
@@ -1195,7 +1195,7 @@ stages:
   - fact.mn01.gear
   ending: complete
   endingId: e-freed
-  directions: "Reed-Sill Weir is the first camp on the road east from the landing, where a signpost points to it and the road meets the creek; Jal-Veesa is on east past the weir, at the next signpost's arm."
+  directions: "Reed-Sill Weir is the first camp on the road north-east from the landing, where the road meets the creek and a lane goes down to the weir's lantern posts; Jal-Veesa is on past the weir, at the next signpost's arm."
   information:
     going: 'I am free of the Owing: Vosh-Leera, root-herald of Jal-Veesa, had my name struck from the roll. I do not know
       why. She will have work for me if I bring her Sithis'' beard.'
@@ -1311,7 +1311,7 @@ terms:
   told: 'the pick lines: what the dead cutter who carried each piece called it'
 - term: Reed-Sill Weir
   meets: 40, topic.mn01-dralin-free
-  told: '"east along the road, where the signpost points"'
+  told: '"north-east along the road to where it meets the creek"'
   ask: topic.mn01-moss
 topics:
 - id: topic.mn01-where
@@ -2038,7 +2038,7 @@ topics:
   essential: true
   intent: "Dralin Uveran, a step from the hold's door as the player comes out. Tells: he is Dralin Uveran, gang-master.
     He struck the player from his roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa. She will have
-    work for the player if they bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir, east along the road where the signpost points. Her house is in Jal-Veesa, on east past the weir. She speaks for the town's elders and its Hist, the great
+    work for the player if they bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir, north-east along the road where it meets the creek. Her house is in Jal-Veesa, on east past the weir. She speaks for the town's elders and its Hist, the great
     tree it is built round, so he could not refuse. Then he offers one piece of what dead cutters left: a flint warhammer
     for two hands, a flint sword for one, a bow and knife, or a tome of Sparks, a lightning spell; or none. His lost days
     are told in his topic.mn-owing, the crocodiles in topic.mn01-moss, that she never said why in topic.mn01-root-herald,
@@ -2131,7 +2131,7 @@ topics:
   - 36
   - 40
   essential: true
-  intent: "Dralin. Says: \"Suit yourself. I'll put it all away. Follow the road east and you will reach the weir.\" Does: sets stage 90, which gives nothing. Checks: nothing."
+  intent: "Dralin. Says: \"Suit yourself. I'll put it all away. Follow the road north-east and you will reach the weir.\" Does: sets stage 90, which gives nothing. Checks: nothing."
   uses:
   - fact.mn01.gear
   new: true
@@ -2163,7 +2163,7 @@ topics:
   - 90
   essential: false
   intent: "Dralin. Tells: a long grey moss that hangs on the woven weir at Reed-Sill Weir, the first
-    camp on the road east. Tree-minders use it for something; why Vosh-Leera wants it he does not know. There are
+    camp on the road north-east. Tree-minders use it for something; why Vosh-Leera wants it he does not know. There are
     crocodiles under the weir where the wardens throw their offal; kill them, shoot them from the log walk on top of
     the weir, or keep out of their sight. Checks: nothing. Does: nothing."
   uses:
