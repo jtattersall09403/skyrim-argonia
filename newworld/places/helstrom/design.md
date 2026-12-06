@@ -83,7 +83,7 @@ Outside the Xanmeer's door hang the clawed hide banner, the sign of a house wher
 | Tsaxi-Rei, rootworm courier | the courier's mat by the north door | 9 to 12 and 16 to 19 | news from the villages |
 | Xilsa-Jee, the tree-minders' learner | the back bench | 9 to 11 | what the tree-minders allow; she sends the sick and the curious to the Tree-Minders' Hall |
 | Meeja-Tsoi, pilgrim guide | the offering stand in the Lamp Walk | 8 to 11 | offerings for the Hist and the lore book on the Root Talk |
-| Nesh-Deeka, keeper of runners | the Runners' Room | 9 to 11 and 13 to 18 | the main quest's handler |
+| Nesh-Deeka, in charge of the runners | the Runners' Room | 9 to 11 and 13 to 18 | the main quest's handler |
 | Never-Writes-Twice, known in the city as a raft-pilot | the back of the Runners' Room | 9 to 18 | takes the main quest's reports from quest 10 |
 
 Two elders stand in the place of Skyrim's jarl and a guard in the place of the housecarl. The courier and the keeper of runners stand in the steward's place, and the hall has one trainer and one trader. An elder is in the hall for ten of its twelve open hours.
