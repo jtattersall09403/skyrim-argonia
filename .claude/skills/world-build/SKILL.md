@@ -1,6 +1,6 @@
 ---
 name: world-build
-description: Change the new world and rebuild it with one command that runs only the stages a change made stale, each check straight after its stage. The province's ground (relief, water, land, landcover, paint) is a fixed base that is never regenerated; every change of ground is a local patch over it. Holds the rules that keep a change from breaking what stands on the ground, what goes stale on the other machines, and how lanes work beside a build. Use for any change to the new world's generated content or world file, for any change of ground, and whenever the world is rebuilt.
+description: Change the new world and rebuild it with one command that runs only the stages a change made stale, each check straight after its stage. The province's ground (relief, water, land, landcover, paint) and the world's plants are a fixed base that is never regenerated; every change of either is a local patch over it. Holds the rules that keep a change from breaking what stands on the ground, what goes stale on the other machines, and how lanes work beside a build. Use for any change to the new world's generated content or world file, for any change of ground, and whenever the world is rebuilt.
 ---
 
 # Change and rebuild the new world
@@ -9,10 +9,11 @@ The new world is built by stages under `out/newworld/` into one world file, `Arg
 knows the stages, their order and what each reads: `tools/newworld/rebuild.sh`. A stage runs only when something it
 reads has changed. Nothing that is current is built again, here or on the other machines.
 
-The province's ground is a **fixed base**: the stages that make it (`scope`, `regions`, `terrain`, `water`, `land`,
-`landcover`, `cells`, `paint`) are never run. Their outputs are held to the identity recorded in
-`newworld/sources/ground_base.json`, and the rebuild refuses to run while any of them differs. Every change of
-ground after the base is a **local patch** laid over it in a bounded area:
+The province's ground and the world's plants are a **fixed base**: the stages that make them (`scope`, `regions`,
+`terrain`, `water`, `land`, `landcover`, `cells`, `paint`, and `place` for the trees, plants, rocks and road dressing)
+are never run. Their outputs are held to the identity recorded in `newworld/sources/ground_base.json`, and the
+rebuild refuses to run while any of them differs. Every change after the base is a **local patch** laid over it in a
+bounded area:
 
 - a place's own ground (its carried ground, `land.jsonl`, `paint.jsonl`, its paths) is patched by its place build
   (the skills `place-site` and `place-change`), in the place layer, over the cells the place covers;
@@ -24,6 +25,18 @@ ground after the base is a **local patch** laid over it in a bounded area:
   `tri_ring`), to the water's edge, its weight moved to the texture set's grassless twin (`twins.json`), in rows
   of quadrants of its own beside the base's; its check holds every other quadrant to the base and reads every such
   vertex to the byte (`roadclear paint`).
+
+- the world's plants follow a changed placement rule only where a row of `newworld/sources/flora_patches.jsonl`
+  names the cells (`{"cells": [[cx, cy], ...], "why": ..., "by": ...}`): the `flora-patch` stage
+  (`tools/newworld/place/patch.py`) places those cells' natural things again by today's rules, keeps their road
+  dressing, keeps the identity and form id of every thing that lands where the base had it, and copies every other
+  row of the base to the byte into `out/newworld/plugin/patch/flora`, which the `edits` stage reads. Before it
+  writes, it prints each patched cell's count of things kept, added and removed;
+  `python -m tools.newworld.place patch plan` prints the same without writing. Each stratum of a cell (region,
+  habitat, shore, verge or open ground) and each candidate thing draws from a random stream of its own
+  (`place.stream`), so a rule that changes one kind in one cell moves nothing else. With no rows the patched
+  placement is the base byte for byte, and so is every output after it: a change to the placer's code alone
+  moves no plant.
 
 A patch is re-run alone, and its staleness never reaches the base. The base is made again only when the owner asks
 for it in so many words (section 11).
@@ -54,8 +67,8 @@ pos}` naming where the world had it). A rebuild of the world keeps placing the t
 clearing it, so the move is never undone. A depth the owner corrects on trees of one type becomes that type's rule:
 `python -m tools.places tree_rules` lists his sent tree notes by tree type with the sink window each would set and how
 many placed trees the next rebuild reseats; `--apply` sets `flora_base` `sink_lo_m`, `sink_hi_m` and `sink_m` from his
-depths and answers each note with the old and new window. The world is not rebuilt for it: `rebuild.sh plan` shows the
-`place` and `edits` stages stale from `db:flora_base` until the owner asks for a rebuild.
+depths and answers each note with the old and new window. The world's plants are not placed again for it: the new
+window reaches the world only in the cells a `flora_patches.jsonl` row names.
 
 ## 1. Measure first
 
@@ -75,7 +88,7 @@ it is not ready to build.
 
 ## 2. What a change may not break
 
-- **The base stands.** No change regenerates the province's ground: the base stages are never stale, whatever a
+- **The base stands.** No change regenerates the province's ground or the world's plants: the base stages are never stale, whatever a
   place, a road, a person or a note says, and `rebuild.sh plan` says so on its first line ("the province's ground:
   fixed base, never regenerated"). A base output that differs from its pin is shown as `broken` and the run
   refuses: it is restored (from the bucket or a copy), never rebuilt.

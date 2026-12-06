@@ -9,6 +9,9 @@ def main(argv=None) -> int:
     if argv[:1] and argv[0] in ("refs", "edit", "edits"):
         from tools.newworld.place import edits
         return edits.main(argv)
+    if argv[:1] == ["patch"]:
+        from tools.newworld.place import patch
+        return patch.main(argv[1:])
     ap = argparse.ArgumentParser(prog="python -m tools.newworld.place")
     ap.add_argument("cmd", choices=("run", "check", "render", "cell", "current"))
     ap.add_argument("--force", action="store_true")

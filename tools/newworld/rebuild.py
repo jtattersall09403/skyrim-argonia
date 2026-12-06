@@ -118,7 +118,7 @@ class Stage:
     lock: str | None = None
     alone: bool = False
     adds: tuple = ()        # those of its reads its own commands may add to: read again after them, so the run that added is current
-    base: bool = False      # the province's ground: a fixed base, pinned by identity (BASE_PIN), never regenerated
+    base: bool = False      # the province's ground and the world's plants: a fixed base, pinned by identity (BASE_PIN), never regenerated
     patch: bool = False     # laid over its output as it stands: `run --patch` runs it, its waits and what reads it, alone
     check_code: tuple = ()  # the Python modules its checks run: each read by everything of ours it executes (`code:`)
     owns: bool | tuple = False   # its outputs are its alone (True: all of them; or the named ones): their digests are kept
@@ -130,6 +130,7 @@ BUILD = "out:newworld/terrain/build.json#id,sha256"       # the terrain build: i
 LAND = "out:newworld/plugin/land/manifest.json#key"
 LANDCOVER = "out:newworld/landcover/key.txt"
 PLACED = "out:newworld/plugin/placed/flora/manifest.json#key,shard_sha256"   # the placement as the rules made it
+PATCHED = "out:newworld/plugin/patch/flora/manifest.json#key,shard_sha256"  # the base placement with its local patches
 FLORA = "out:newworld/plugin/refs/flora/manifest.json#key,shard_sha256"      # the same with the edits of single things applied
 EDITS_FILE = "newworld/sources/placed_edits.jsonl"                           # those edits, one row each
 GROUND_PATCHES = "newworld/sources/ground_patches.jsonl"   # the world's own local patches of ground, one row each
@@ -141,7 +142,8 @@ PATCH_LAND = "out:newworld/plugin/patch/land/manifest.json"  # the patched rows'
 # the world's own in GROUND_PATCHES).
 BASE_PIN = "newworld/sources/ground_base.json"
 OVERRIDE = "--regenerate-the-provinces-ground-because-the-owner-asked"
-BASE_DIRS = ("out:newworld/plugin/land", "out:newworld/plugin/tex", "out:newworld/landcover")
+BASE_DIRS = ("out:newworld/plugin/land", "out:newworld/plugin/tex", "out:newworld/landcover", "out:newworld/plugin/placed/flora")
+FLORA_PATCHES = "newworld/sources/flora_patches.jsonl"     # the world's plants' local patches: the cells each re-places
 CELLS = "out:newworld/plugin/cells.json"
 # The compiled tools are read by their sources: the same sources compile to different bytes from one build to the next.
 DLL = "out:tools/ArgoniaPlugin/ArgoniaPlugin.dll"
@@ -328,7 +330,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, LAND, CELLS, PLACE_MAP, *BUILT_PLACES, "src:tools/newworld/teleports.py",
                  "src:tools/newworld/world/units.py"),
           gb=1.0, minutes=0.3),
-    Stage("place", "trees, plants, rocks, cliffs and road dressing placed and seated, and the placement check",
+    Stage("place", "trees, plants, rocks, cliffs and road dressing placed and seated, and the placement check: the world's plants' fixed base",
           cmds=((PY, "-m", "tools.newworld.keyed", "place", "run"),), proof=(PY, "-m", "tools.newworld.place", "current"),
           checks=((PY, "-m", "tools.newworld.place", "check"),),
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "out:newworld/margin_cells.json",
@@ -344,12 +346,28 @@ STAGES: tuple[Stage, ...] = (
           check_reads=("src:tools/newworld/place/checks.py",),
           writes=("out:newworld/plugin/placed/flora/manifest.json", "out:newworld/plugin/placed/flora/bases.json"),
           agree=(("out:newworld/plugin/placed/flora/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
-          gb=3.4, minutes=3.5),
+          base=True, gb=3.4, minutes=3.5),
+    Stage("flora-patch", "the world's plants' local patches over their fixed base: each row of flora_patches.jsonl "
+                         "re-places its cells by today's rules, every other row the base's to the byte (tools/newworld/place/patch.py)",
+          cmds=((PY, "-m", "tools.newworld.place", "patch", "apply"),),
+          checks=((PY, "-m", "tools.newworld.place", "patch", "check"),),
+          reads=(PLACED, "out:newworld/plugin/placed/flora/bases.json", f"src:{FLORA_PATCHES}", *ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "out:newworld/margin_cells.json",
+                 "out:newworld/research/flora_catalogue.json", "out:newworld/research/hollow_extra.json", LAID,
+                 "src:tools/navmesh/esm.py", "src:tools/navmesh/meshes.py", "src:tools/navmesh/placed.py",
+                 "src:tools/navmesh/bsa.py", "src:tools/navmesh/nif.py", "src:tools/navmesh/solid.py",
+                 "src:tools/navmesh/params.py", "src:tools/navmesh/inputs.py",
+                 "db:flora_base", "db:flora_class", "db:flora_family", "db:flora_guild", "db:flora_guild_member",
+                 "db:region_flora", "db:habitat", "db:road", "db:road_class", "db:road_node", "db:road_vertex", PLACE_MAP,
+                 "db:water_kind", "db:region", "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/__main__.py",
+                 "src:tools/newworld/place/place.py", "src:tools/newworld/place/audit.py",
+                 "src:tools/newworld/place/texsets.py", IDSPACE_PLACE),
+          writes=("out:newworld/plugin/patch/flora/manifest.json", "out:newworld/plugin/patch/flora/bases.json"),
+          patch=True, gb=1.0, minutes=0.2),
     Stage("edits", "the edits of single placed things applied over the placement (nothing is placed again), the edited things judged",
-          cmds=((PY, "-m", "tools.newworld.place", "edits", "apply", "--edits", EDITS_FILE),),
-          checks=((PY, "-m", "tools.newworld.place", "edits", "check", "--edits", EDITS_FILE),
+          cmds=((PY, "-m", "tools.newworld.place", "edits", "apply", "--edits", EDITS_FILE, "--placed", "out/newworld/plugin/patch/flora"),),
+          checks=((PY, "-m", "tools.newworld.place", "edits", "check", "--edits", EDITS_FILE, "--placed", "out/newworld/plugin/patch/flora"),
                   (PY, "-m", "tools.newworld.world.roadclear", "refs", "--plugin", PLUGIN)),
-          reads=(*ORIGIN, PLACED, "out:newworld/plugin/placed/flora/bases.json", f"src:{EDITS_FILE}", LAID, "db:flora_base", "db:flora_family",
+          reads=(*ORIGIN, PATCHED, "out:newworld/plugin/patch/flora/bases.json", f"src:{EDITS_FILE}", LAID, "db:flora_base", "db:flora_family",
                  "src:newworld/sources/key.json", "src:tools/newworld/place/edits.py", "src:tools/newworld/place/__main__.py",
                  "src:tools/newworld/place/__init__.py", IDSPACE_EDITS),
           check_reads=("src:tools/newworld/world/roadclear.py", "src:tools/newworld/world/roadpatch.py",

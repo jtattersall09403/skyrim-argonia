@@ -908,6 +908,7 @@ def main(argv: list[str]) -> int:
     ls.add_argument("--cell", type=int, nargs=2, metavar=("CX", "CY"))
     for p in (ls, ed, st):
         p.add_argument("--edits", type=Path, help="the edits' source file (default: newworld/sources/placed_edits.jsonl)")
+    st.add_argument("--placed", type=Path, help="the placement the edits apply over (default: the base, place.PLACED)")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "refs":
@@ -930,11 +931,11 @@ def main(argv: list[str]) -> int:
                 return 3
             return 0
         if a.step == "apply":
-            apply(a.edits)
+            apply(a.edits, a.placed)
             return 0
         if a.step == "check":
-            return check(a.edits)
-        print_pending(pending(a.edits))
+            return check(a.edits, a.placed)
+        print_pending(pending(a.edits, a.placed))
         return 0
     except EditError as e:
         print(f"refused: {e}", file=sys.stderr)

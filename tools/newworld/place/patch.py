@@ -1,0 +1,231 @@
+"""The world's plants as a fixed base with local patches (the skill world-build, section "The fixed base").
+
+The placement the `place` stage made (out/newworld/plugin/placed/flora) is pinned with the ground and never placed
+again unless the owner asks. A change of the placement rules reaches the world only through a row of
+newworld/sources/flora_patches.jsonl naming the cells it re-places; this stage writes the patched placement
+(out/newworld/plugin/patch/flora), which the edits stage reads:
+
+- every file of the base copied byte for byte, except the shard rows that hold a patched cell;
+- in a patched cell, the base's road dressing kept and its natural things placed again by today's rules (each
+  stratum and thing on a stream of its own, place.stream), seated as the place stage seats them, with the base's
+  density factors; a thing the rules put where the base had it keeps its identity and form id, a new one takes the
+  first free form id its identity names, outside every id the base or the patch holds.
+
+    python3 -m tools.newworld.place patch plan     # per cell: kept, added, removed; nothing written
+    python3 -m tools.newworld.place patch apply    # prints the plan, then writes the patched placement
+    python3 -m tools.newworld.place patch check    # unpatched rows byte for byte the base's; ids given once
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+from collections import defaultdict
+from pathlib import Path
+
+from tools.newworld.place import place as P
+
+PATCHES = P.REPO / "newworld/sources/flora_patches.jsonl"
+PATCHED = P.OUT / "plugin/patch/flora"
+
+
+def rows(path: Path | None = None) -> list[dict]:
+    p = Path(path or PATCHES)
+    if not p.exists():
+        return []
+    out = []
+    for n, ln in enumerate(p.read_text().splitlines(), 1):
+        if not ln.strip():
+            continue
+        r = json.loads(ln)
+        if not r.get("cells") or not r.get("why") or not r.get("by"):
+            raise SystemExit(f"{p.name} row {n}: a patch names its cells, why and by whom")
+        out.append(r)
+    return out
+
+
+def cells(path: Path | None = None) -> set[tuple[int, int]]:
+    return {(int(c[0]), int(c[1])) for r in rows(path) for c in r["cells"]}
+
+
+def shard(cy: int) -> str:
+    return f"cy{cy:+04d}.jsonl"
+
+
+def base_rows(base: Path, cy: int) -> list[str]:
+    f = base / shard(cy)
+    return [ln for ln in f.read_text().splitlines() if ln] if f.exists() else []
+
+
+def internal(o: dict) -> dict:
+    """A shard row as the placer's own record (the road dressing a cell's natural things are placed after)."""
+    return {"base": o["key"], "pos": list(o["pos"]), "rot": list(o["rot"]), "scale": o["scale"], "cls": o["cls"],
+            "db": o["db"], "cell": list(o["cell"]), "id": o["id"], "fid": o["fid"],
+            "_r": 0.0, **({"seated": True} if o.get("seated") else {})}
+
+
+def replace(cx: int, cy: int, pre: list[dict], factor: dict) -> list[dict]:
+    """The natural things of one cell placed by today's rules and seated (None-free)."""
+    P._FACTOR = factor
+    P._init()
+    refs, _ = P.place_cell(cx, cy, pre)
+    for r in refs:
+        r["id"] = P.ident(r["base"], r["pos"][0], r["pos"][1], r["cell"])
+    _, out, _ = P._seat_row((cy, [(cx, refs)]))
+    return [r for r in out[0][1] if r is not None]
+
+
+def free_fid(ident: str, taken: set[int]) -> int:
+    """The first free form id the identity's digest names (place.form_ids' slot), outside the navmesh's hole."""
+    n = P.FID_LAST - P.FID_FIRST + 1
+    h0, h1 = P.FID_HOLE[0] - P.FID_FIRST, P.FID_HOLE[1] - P.FID_FIRST
+    s = int.from_bytes(hashlib.sha256(ident.encode()).digest()[:8], "big") % n
+    while P.FID_FIRST + s in taken or h0 <= s <= h1:
+        s = (s + 1) % n
+    taken.add(P.FID_FIRST + s)
+    return P.FID_FIRST + s
+
+
+def plan(base: Path | None = None, patches: Path | None = None, log=print) -> dict:
+    """Per patched cell, the base's natural things against today's rules: kept (same identity), added, removed."""
+    base = Path(base or P.PLACED)
+    want = sorted(cells(patches), key=lambda c: (-c[1], c[0]))
+    if not want:
+        log("flora patch: no patched cells; the patched placement is the base, byte for byte")
+        return {"cells": {}, "new": {}}
+    man = json.loads((base / "manifest.json").read_text())
+    factor = {i: d["factor"] for i, d in enumerate_habitats(man)}
+    per, new = {}, {}
+    for cx, cy in want:
+        here = [json.loads(ln) for ln in base_rows(base, cy)]
+        here = [o for o in here if tuple(o["cell"]) == (cx, cy)]
+        pre = [internal(o) for o in here if o["cls"].startswith("road_")]
+        old = {o["id"] for o in here if not o["cls"].startswith("road_")}
+        got = replace(cx, cy, pre, factor)
+        ids = {r["id"] for r in got}
+        per[(cx, cy)] = {"base": len(old), "patched": len(got), "kept": len(old & ids), "added": len(ids - old),
+                         "removed": len(old - ids)}
+        new[(cx, cy)] = (pre, got)
+        d = per[(cx, cy)]
+        log(f"flora patch: cell {cx},{cy}: {d['base']} things -> {d['patched']}: {d['kept']} kept, "
+            f"{d['added']} added, {d['removed']} removed")
+    log(f"flora patch: {len(per)} cells re-placed; every other cell is the base's")
+    return {"cells": per, "new": new}
+
+
+def enumerate_habitats(man: dict):
+    """(habitat index, its density record) from the base's manifest: the factors the base was placed with."""
+    names = json.loads((P.OUT / "landcover/legend.json").read_text())["habitats"]
+    for name, d in man.get("density_by_habitat", {}).items():
+        if name in names:
+            yield names.index(name), d
+
+
+def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print) -> dict:
+    base, out = Path(base or P.PLACED), Path(out or PATCHED)
+    pl = plan(base, patches, log)
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.iterdir():
+        if old.is_file():
+            old.unlink()
+    for f in sorted(base.iterdir()):
+        if f.is_file() and not f.name.startswith("."):
+            shutil.copyfile(f, out / f.name)
+    if not pl["cells"]:
+        return {"cells": 0}
+    taken = set()
+    for f in base.glob("cy*.jsonl"):
+        taken |= {int(json.loads(ln)["fid"], 16) for ln in f.read_text().splitlines() if ln}
+    by_row = defaultdict(dict)
+    for (cx, cy), v in pl["new"].items():
+        by_row[cy][cx] = v
+    bases = json.loads((base / "bases.json").read_text())
+    have = {b["key"] for b in bases["bases"]}
+    old_fid = {}
+    for cy in by_row:
+        for ln in base_rows(base, cy):
+            o = json.loads(ln)
+            old_fid[o["id"]] = o["fid"]
+    h = hashlib.sha256()
+    for f in sorted(base.glob("cy*.jsonl"), key=lambda p: -int(p.stem[2:])):
+        cy = int(f.stem[2:])
+        if cy not in by_row:
+            h.update(f.read_bytes())
+            continue
+        lines = []
+        for ln in base_rows(base, cy):
+            o = json.loads(ln)
+            if o["cell"][0] in by_row[cy] and not o["cls"].startswith("road_"):
+                continue    # the patched cell's natural things come from today's rules, below
+            lines.append(ln)
+        for cx, (pre, got) in sorted(by_row[cy].items()):
+            for r in got:
+                r.pop("_r", None); r.pop("_h", None)
+                r["fid"] = old_fid.get(r["id"]) or f"{free_fid(r['id'], taken):06X}"
+                if r["base"] not in have:
+                    rec = P._P.rec[r["base"]]
+                    db_of = {v: k for k, v in P._P.key_of.items()}
+                    bases["bases"].append(P.base_row(r["base"], rec, P._P.tex_audit(rec["model"]), db_of.get(r["base"]),
+                                                     P._P.class_of.get(db_of.get(r["base"]))))
+                    have.add(r["base"])
+                lines.append(P.shard_line(r, P._P.rec[r["base"]]))
+        txt = "\n".join(lines) + ("\n" if lines else "")
+        h.update(txt.encode())
+        (out / f.name).write_text(txt, encoding="utf-8")
+    (out / "bases.json").write_text(json.dumps(bases, indent=1))
+    man = json.loads((base / "manifest.json").read_text())
+    man.update(shard_sha256=h.hexdigest()[:16], patched_cells=sorted([list(c) for c in pl["cells"]]),
+               patches_sha256=hashlib.sha256(Path(patches or PATCHES).read_bytes()).hexdigest()[:16])
+    (out / "manifest.json").write_text(json.dumps(man, indent=1))
+    return {"cells": len(pl["cells"])}
+
+
+def check(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print) -> int:
+    """Every row outside a patched cell the base's to the byte, every file but the shards and records the base's,
+    and every form id given once."""
+    base, out = Path(base or P.PLACED), Path(out or PATCHED)
+    want = cells(patches)
+    faults = []
+    for f in sorted(base.iterdir()):
+        if not f.is_file() or f.name.startswith("."):
+            continue
+        g = out / f.name
+        if not g.exists():
+            faults.append(f"{f.name}: missing from the patched placement")
+            continue
+        if not f.name.startswith("cy"):
+            if f.name not in ("manifest.json", "bases.json") or not want:
+                if f.read_bytes() != g.read_bytes():
+                    faults.append(f"{f.name}: not the base's")
+            continue
+        keep = lambda ln: not (tuple(json.loads(ln)["cell"]) in want and not json.loads(ln)["cls"].startswith("road_"))  # noqa: E731
+        a = [ln for ln in f.read_text().splitlines() if ln and keep(ln)]
+        b = [ln for ln in g.read_text().splitlines() if ln and keep(ln)]
+        if a != b:
+            faults.append(f"{f.name}: rows outside the patched cells differ from the base's")
+    seen = set()
+    for g in out.glob("cy*.jsonl"):
+        for ln in g.read_text().splitlines():
+            if ln:
+                fid = json.loads(ln)["fid"]
+                if fid in seen:
+                    faults.append(f"form id {fid} given twice")
+                seen.add(fid)
+    for x in faults[:20]:
+        log(f"FAIL {x}")
+    log(f"flora patch check: {len(want)} patched cells, {len(seen)} things: {'FAIL' if faults else 'PASS'}")
+    return 1 if faults else 0
+
+
+def main(argv: list[str]) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(prog="tools.newworld.place patch")
+    ap.add_argument("step", choices=("plan", "apply", "check"))
+    a = ap.parse_args(argv)
+    if a.step == "plan":
+        plan()
+        return 0
+    if a.step == "apply":
+        apply()
+        return 0
+    return check()

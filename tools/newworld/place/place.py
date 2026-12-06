@@ -653,11 +653,21 @@ def _init():
         _MARGIN = margin_skyrim_cells(json.loads((OUT / "margin_cells.json").read_text()))
 
 
+def stream(*parts) -> np.random.Generator:
+    """A random stream of its own for one cell's stratum or one candidate thing: a change to one kind's draws in a
+    cell moves no other stratum's things, and no other cell's."""
+    h = hashlib.sha256("|".join(str(p) for p in (SEED, *parts)).encode()).digest()
+    return np.random.default_rng(int.from_bytes(h[:16], "big"))
+
+
 def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
-    """The natural refs of one cell (after the road dressing `pre` already in it)."""
+    """The natural refs of one cell (after the road dressing `pre` already in it). Each stratum (region, habitat,
+    part) draws from its own stream, and each candidate thing's tests and pose from its own, keyed by its spot and
+    base (stream)."""
     W, P, R = _W, _P, _R
     g = W.grid
-    rng = np.random.default_rng([SEED, *_frame.seed_cell(cx, cy)])
+    sc_ = _frame.seed_cell(cx, cy)
+    rng = stream(*sc_)
     r0 = (g["cy_top"] - cy) * 32; c0 = (cx - g["cx0"]) * 32
     hab = np.asarray(W.habitat[r0:r0 + 32, c0:c0 + 32]); reg = np.asarray(W.region[r0:r0 + 32, c0:c0 + 32])
     shore = np.asarray(W.shore[r0:r0 + 32, c0:c0 + 32])
@@ -691,6 +701,7 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
         for part in ("shore", "verge", "rest"):
             mm = m & (sh if part == "shore" else verge_s & ~sh if part == "verge" else ~sh & ~verge_s)
             edge_part = part == "shore"
+            rng = stream(*sc_, ri, hi, part)
             idx = np.flatnonzero(mm)
             if not len(idx):
                 continue
@@ -756,7 +767,7 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
     canopy = W.at("canopy", xs, ys).astype(float) / 255
     run = W.at("run", xs, ys)
     road = W.at("road", xs, ys)
-    u = rng.random(len(cand))
+    u = np.array([stream(*sc_, "u", float(x), float(y), b).random() for x, y, b in zip(xs, ys, bids)])
     rd_m = road.astype(float) / 10
     near = road < ROAD_NEAR_DM  # the landcover's distance to a road, decimetres
     clear = np.full(len(cand), 1e9)
@@ -814,6 +825,7 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
             tally["refused: budget"] += 1
             continue
         b = bids[i]; c = classes[i]; rec = P.rec[P.key_of[b]]
+        rng = stream(*sc_, "thing", float(xs[i]), float(ys[i]), b)
         ob = rec["obnd"]
         sc = (P.base[b].get("scale_med") or 1.0) * rng.uniform(0.85, 1.15)
         rad = max(abs(ob[0]), abs(ob[1]), abs(ob[3]), abs(ob[4])) * sc
