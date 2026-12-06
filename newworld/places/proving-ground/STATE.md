@@ -24,7 +24,6 @@ Checks (last, after the second row): draft check fast phase PASS; build; check 1
 promises PASS (46); probe --mesh: row 2, trigger and brawl ground on the main mesh.
 Looked: from the arrival and the second walk's west end (two rows of one ground), from above (canopy cut).
 
-
 ## Walk 1 and benches (2026-12-04): every row seen or not-a-fault on plugin b244b10f; doors named; wildlife 3/3.
 
 ## Block proof (2026-12-05)
@@ -46,4 +45,5 @@ Looked: from the arrival and the second walk's west end (two rows of one ground)
   3d4e0aae0a27 (--fields NPC_.SNAM, NPC_.ACBS.template); `proven --rekey-by-diff` carried 11 stations (lead's
   decision 2026-12-06); pg03 walked (film pg03-3d4e): MN01-MN05 fully proven. pg08's stage 10 now also teaches a battlemage's
   pick (Flames, Oakflesh, Conjure Familiar, a skill raised before each; hasspell per spell on the builder's copies):
-  plugin d1c38015d718, pg08 to walk. F016 seen: a still stamped with a proof plugin holding 1fc332369.
+  plugin d1c38015d718: pg08 walked (film pg08-d1c3; all four spells held, Flames/Oakflesh as copies) and proven.
+  F016 seen (stills 4095, 4098 on d1c38015d718). Next: the outposts' owed walks (Ashgate, Teel-Fen, Reed-Sill, camp).
