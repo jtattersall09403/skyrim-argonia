@@ -365,7 +365,7 @@
     "lines": [
      "The keeper of the runners lives along Mud Lane, as I do. You will not find her at home by day, though.",
      "By day she works up at the Xanmeer. Leave the lane by the West Road and climb the main street to its very head.",
-     "The old stone hall at the top is the Xanmeer. Walk through the Lamp Walk and across the hall. The Runners' Room is behind the throne."
+     "Near the top, the road runs below the old stone hall that is the Xanmeer. Climb the last of Market Street to its great door and go in under the clawed hide banner. Follow the Lamp Walk across the hall. Her room is the east door behind the empty throne."
     ],
     "facts": []
    }
@@ -379,8 +379,8 @@
     "prompt": "Keel-Raa",
     "lines": [
      "Keel-Raa is a boatman and a thief. An old frog-catcher learns whose hands go into other people's baskets.",
-     "He drinks in the Boatmen's Lodge. Follow the West Road down to the Hist Square, then cross to the landing.",
-     "Walk out along the pier to the ship. Keep your purse close while you are below its deck."
+     "He drinks in the Boatmen's Lodge. Take the West Road south the whole way to the South Gate, then follow the Hist Road east past the Pilgrims' Rest to the Hist Square.",
+     "From the square, go down the Landing Walk to the pier. The lodge is inside the ship at the pier's end, so keep your purse close while you are aboard."
     ],
     "facts": []
    }
@@ -469,8 +469,8 @@
     "lines": [
      "The levy has an eye on Keel-Raa. We watch any boatman whose hands are light.",
      "His drinking is done at the Boatmen's Lodge, at the far end of the city from my post.",
-     "Take the West Road down past the market and the Council House to the Hist Square.",
-     "Look for the lodge banner at the landing. The inn is below deck in the ship that lies at the pier's end."
+     "Go south down the West Road to the South Gate, where the Xanmeer's banner stands. Turn east on the Hist Road. It passes the Pilgrims' Rest and ends in the Hist Square.",
+     "From the square the Landing Walk drops to the pier. The lodge is in the ship at the far end."
     ],
     "facts": []
    }
@@ -512,8 +512,8 @@
     "prompt": "Nesh-Deeka",
     "lines": [
      "Nesh-Deeka looks after the runners who carry loads for the city. I fish the river, so I have little to do with her.",
-     "Her room is in the Xanmeer, up where the main street ends, as far from the water as Helstrom goes.",
-     "Walk up the West Road through the market and the Heights until the stone hall stands over you.",
+     "Her room is in the Xanmeer, at the top of the city and as far from the water as Helstrom goes.",
+     "I would get up onto the Hist Road and walk it west towards the South Gate. Just short of the Xanmeer's banner, Market Street leaves the road and climbs the terraces. Follow it past the Stew Pot and the Market Cave Square and up through the Heights to the great door.",
      "Ask in the great hall for the Runners' Room. Its door is behind the throne."
     ],
     "facts": []
@@ -528,7 +528,7 @@
     "prompt": "Keel-Raa",
     "lines": [
      "I do not leave a catch unwatched when Keel-Raa is about. He owns a boat, but he lives by stealing.",
-     "You will find him in the Boatmen's Lodge, close by. Go south-east across the Hist Square to the landing and out along the pier.",
+     "You will find him in the Boatmen's Lodge, not far from the water. Follow the Hist Road east to the Hist Square, where the city tree stands. From there the Landing Walk goes down to the ship moored at the end of the pier.",
      "The lodge is in the ship's hold. Go below and look for him by the crates at the back."
     ],
     "facts": []
@@ -819,7 +819,7 @@
     "prompt": "Nesh-Deeka",
     "lines": [
      "Nesh-Deeka keeps the city's runners. She works in the Runners' Room of the Xanmeer, the great stone hall at the head of the main street.",
-     "The hall is shut at night, so go when the sun is up. From the Hist Square, follow Market Street up past the Market Cave and on through the Heights.",
+     "The hall is shut at night, so go when the sun is up. Take the Hist Road west from the square. Turn north up Market Street before the South Gate and climb through the Heights.",
      "Inside, walk the Lamp Walk to the hall. Her door is the east one, behind the empty throne."
     ],
     "facts": []
@@ -865,7 +865,7 @@
     "lines": [
      "We of the levy know Keel-Raa's face well. He is a boatman with quick hands.",
      "Of an evening he is at the Boatmen's Lodge, the inn by the water. It is a long way from the Xanmeer, at the bottom of the city.",
-     "Go down through the Heights and along Market Street until the city tree stands before you in the Hist Square.",
+     "Go out by the great door and down Market Street through the Heights to the Hist Road. Turn east on the road to the Hist Square, where the city tree stands.",
      "From there, the Landing Walk leads to the pier.",
      "The lodge is in the ship moored where the pier stops. Look to the far end of its hold, and do not turn your back on him."
     ],
@@ -944,8 +944,8 @@
     "prompt": "Nesh-Deeka",
     "lines": [
      "She is the keeper of the runners, and her runners are always going in and out of the Xanmeer.",
-     "Leave the Feather Exchange and go down Mound Lane, then turn up the West Road at the bend. Keep on past the Hist Square and the market.",
-     "At the top of the city you reach the Xanmeer. Its Lamp Walk leads into the hall.",
+     "Leave the Feather Exchange and go down Mound Lane to the West Road at its bend. Turn north there and keep to the West Road until you come to its head.",
+     "The head of the road passes below the Xanmeer. The last steps of Market Street take you up to its great door. Go in under the clawed hide banner and along the Lamp Walk.",
      "The Runners' Room is behind the empty throne, through the east door."
     ],
     "facts": []
@@ -960,8 +960,8 @@
     "prompt": "Keel-Raa",
     "lines": [
      "I know Keel-Raa by sight. People say the boatman is a thief, so I keep my best plumes out of his reach.",
-     "Go down Mound Lane to the Hist Road and follow it to the square with the city tree. The landing is on the far side of the square.",
-     "The Boatmen's Lodge is an old ship tied up at the pier, under the boatmen's banner. He drinks at the back."
+     "Go down Mound Lane to the West Road and follow it south to the South Gate, where the Xanmeer's banner stands. From the gate, the Hist Road goes east past the Pilgrims' Rest to the square with the city tree.",
+     "The Landing Walk goes down from that square to the pier. The Boatmen's Lodge is inside the ship moored there. He drinks at the back."
     ],
     "facts": []
    }
@@ -975,7 +975,7 @@
     "prompt": "Nesh-Deeka",
     "lines": [
      "I am a porter, and I carry what I am given. The runners carry the city's loads, and Nesh-Deeka is the one who keeps them.",
-     "Her room is in the Xanmeer. Go up Market Street from the Hist Square. You pass the Market Cave, then the better homes of the Heights.",
+     "Her room is in the Xanmeer. From the Hist Square, go west on the Hist Road and turn up Market Street before the South Gate. You pass the Market Cave, then the better homes of the Heights.",
      "The great stone hall is at the top.",
      "Go along the Lamp Walk and across the hall, past the empty throne. The east door behind it is the Runners' Room."
     ],
@@ -1038,7 +1038,7 @@
     "lines": [
      "The keeper of the runners has a room in the Xanmeer. It is called the Runners' Room, and Nesh-Deeka works there.",
      "From the Carvers' Hall, Root Lane brings you down to the Hist Square.",
-     "Market Street goes up from the square, past the Market Cave Square and through the Heights to the great stone hall.",
+     "From there, I would go west along the Hist Road, towards the South Gate. Market Street leaves the road a little before the Xanmeer's banner. I believe it climbs past the Market Cave Square and through the Heights to the great stone hall.",
      "Past the lamps of the Lamp Walk, cross the hall and go behind the empty throne. She works through the east door there."
     ],
     "facts": []
@@ -1054,8 +1054,8 @@
     "lines": [
      "People here call Keel-Raa a thief, and I believe them. He is a boatman.",
      "He spends his evenings in the Boatmen's Lodge.",
-     "Leave the Carvers' Hall, go down Root Lane to the Hist Road, then turn into the Hist Square.",
-     "The landing is past the market's stalls. Follow the Landing Walk down and go aboard the ship where the pier ends.",
+     "Leave the Carvers' Hall and follow Root Lane down until it ends in the Hist Square.",
+     "The Landing Walk goes down from the square to the landing, if I remember it rightly. Follow it to the pier and go aboard the ship where the pier ends.",
      "He will be at the back of the hold, among the boatmen."
     ],
     "facts": []
@@ -1132,8 +1132,8 @@
     "prompt": "Nesh-Deeka",
     "lines": [
      "The keeper of the runners? Every runner in Helstrom collects a load and pay from her, at the Runners' Room in the Xanmeer.",
-     "From the Pilgrims' Rest, go back to the Hist Road and look for the Xanmeer's banner. It stands where the West Road leaves the Hist Road.",
-     "Follow the West Road past the market and up through the Heights. The Xanmeer is the old stone hall at its very end, far from the gate.",
+     "From the Pilgrims' Rest, go back to the Hist Road and walk towards the gate. Before you reach the Xanmeer's banner, Market Street leaves the road and climbs the terraces.",
+     "Follow Market Street up past the Stew Pot and the Market Cave Square, then through the Heights. It ends at the great door of the Xanmeer, the old stone hall at the top of the city.",
      "Meeja-Tsoi will tell you that you need a guide for it. You do not. The road is plain."
     ],
     "facts": []
@@ -1148,8 +1148,8 @@
     "prompt": "Keel-Raa",
     "lines": [
      "He lodges at the Boatmen's Lodge, and he pays more for it than a mat at the Pilgrims' Rest would cost him. That is his own business.",
-     "Follow the Hist Road away from the gate to the Hist Square, where the city tree stands. Cross the square past the market stalls to the Landing Walk.",
-     "The walk takes you down to the landing. A ship lies tied up at the end of the pier, and the lodge is inside its hold. He sits at the back of it."
+     "Follow the Hist Road away from the gate to the Hist Square, where the city tree stands. Take the Landing Walk down from the square to the pier.",
+     "A ship lies moored at the end of the pier with the lodge inside it. He sits at the back."
     ],
     "facts": []
    }
@@ -1646,8 +1646,8 @@
     "prompt": "Nesh-Deeka",
     "lines": [
      "Nesh-Deeka gives the city's runners their loads and their pay. Every runner in Helstrom answers to her.",
-     "She works in the Runners' Room of the Xanmeer. That is the great stone hall at the head of the main street.",
-     "From my lodge, climb the Landing Walk to the Hist Square. Go past the tree and the market stalls, and take Market Street up through the Heights.",
+     "She works in the Runners' Room of the Xanmeer. That is the great stone hall at the top of Market Street.",
+     "From my lodge, climb the Landing Walk to the Hist Square and follow the Hist Road west. Market Street leaves the road just before the banner at the South Gate. If you reach the banner, you have gone too far. Take the street up past the Market Cave Square and through the Heights.",
      "Walk in by the Lamp Walk and cross the hall. Her door is the east one, behind the empty throne."
     ],
     "facts": []
@@ -1662,7 +1662,7 @@
     "prompt": "Keel-Raa",
     "lines": [
      "Keel-Raa is one of my own guests, and he drinks in my lodge. He poles a raft, but the boatmen say that his hands are light.",
-     "The Boatmen's Lodge is the ship moored at the end of the pier, below the Hist Square. Come down the Landing Walk under my banner and go aboard.",
+     "The Boatmen's Lodge is the ship moored at the end of the pier, below the Hist Square. Come down the Landing Walk, follow the pier to its end and come aboard.",
      "He sits at the far end of my hold with two hired hands. If there is trouble with him, it will be trouble with all three."
     ],
     "facts": []
@@ -1772,7 +1772,7 @@
     "prompt": "Nesh-Deeka",
     "lines": [
      "Nesh-Deeka keeps the runners of Helstrom, and she works out of the Runners' Room in the Xanmeer.",
-     "I mend the walks of this city, so I will give you the way by them. From the Hist Square, take Market Street past the Market Cave Square.",
+     "I mend the walks of this city, so I will give you the way by them. From the Hist Square, walk west on the Hist Road. Market Street branches north from it just short of the South Gate, so take it up past the Market Cave Square.",
      "The street climbs the terraces over the rock and goes on through the Heights. The Xanmeer stands at its top.",
      "Walk the Lamp Walk, cross the hall and go through the east door behind the throne. That door opens into her room."
     ],
@@ -1958,8 +1958,8 @@
     "prompt": "Nesh-Deeka",
     "lines": [
      "Nesh-Deeka is the keeper of runners. She sends them out with their loads and pays them in the Runners' Room.",
-     "Take the West Road on from the Hist Square, past the Council House and the market, and climb Market Street through the Heights.",
-     "The Xanmeer stands at the head of the road. Enter by the Lamp Walk, pass through the hall and take the door that lies behind the throne."
+     "From the Levy's Post, go down to the Hist Square and west along the Hist Road. Turn north up Market Street short of the Xanmeer's banner.",
+     "Climb it through the Heights to the great door and follow the Lamp Walk. The Runners' Room is the east door behind the empty throne."
     ],
     "facts": []
    }
@@ -1988,7 +1988,7 @@
     "prompt": "Nesh-Deeka",
     "lines": [
      "I stand at the Council House through the night, so I know the day people mostly by their names. Nesh-Deeka keeps the runners, I am told.",
-     "Her Runners' Room is in the Xanmeer. Follow the West Road on from the Council House, past the market, and up Market Street through the Heights.",
+     "Her Runners' Room is in the Xanmeer. From the Council House, cross the Hist Square and keep west along the Hist Road. Turn up Market Street before the banner at the South Gate and climb through the Heights.",
      "The hall is at the top. Go through the Lamp Walk and across the hall to the door behind the throne."
     ],
     "facts": []
@@ -2109,7 +2109,7 @@
     "lines": [
      "Nesh-Deeka has her house in Mud Lane, as the Singing House is. You will not find her at home by day.",
      "By day she keeps the city's runners, in the Runners' Room of the Xanmeer.",
-     "Go up the lane to the West Road and follow it away from the South Gate. The road ends at the Xanmeer.",
+     "From the Singing House, follow Mud Lane to the West Road and turn away from the South Gate. I believe the road runs north until it passes below the Xanmeer. From there you climb the last steps of Market Street to the great door.",
      "Inside, walk the Lamp Walk and cross the hall. Her door is the one behind the empty throne."
     ],
     "facts": []
@@ -2124,7 +2124,7 @@
     "prompt": "Keel-Raa",
     "lines": [
      "Keel-Raa is a boatman, and people call him a thief. I would not sit near him.",
-     "He drinks in the Boatmen's Lodge. Follow the West Road to the Hist Square, then go down the Landing Walk.",
+     "He drinks in the Boatmen's Lodge. Follow Mud Lane to the West Road and go south to the banner by the South Gate. Then take the Hist Road east past the Pilgrims' Rest to the Hist Square, where the Landing Walk goes down to the pier.",
      "At the pier's end a ship lies moored, and that is the lodge. He takes the far end of its hold."
     ],
     "facts": []
@@ -2169,8 +2169,8 @@
     "prompt": "Nesh-Deeka",
     "lines": [
      "Nesh-Deeka keeps the city's runners. When a load must go somewhere, it goes out from her room in the Xanmeer.",
-     "That is a long walk from the Smokehouse. Leave Mud Lane by the West Road and stay on it past the Hist Square, the Council House and the market.",
-     "Market Street then climbs through the Heights to the hall.",
+     "Follow Mud Lane from the Smokehouse to the West Road and turn up it, away from the South Gate. Stay on that road as it runs north up the west side of the city.",
+     "Where the road passes below the Xanmeer, Market Street climbs the last short way to the great door.",
      "The Runners' Room is the door behind the throne, once you have crossed the hall from the Lamp Walk."
     ],
     "facts": []

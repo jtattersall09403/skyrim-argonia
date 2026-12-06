@@ -35,7 +35,7 @@
 ## City design on the Atlas (2026-12-06)
 - The city's design lives in design.md here (moved from docs/design/places/helstrom-city.md), current as built, story
   parked; the Atlas shows any place's design.md. Owed by it: staffing of 20 trade buildings, 10 traders, 3 trainers.
-- 13 town scenes whose pairs never met at the spot cured by routine stops; scenes check now tests nearness.
+- Way to the Xanmeer as built: Market Street from the Hist Road; the West Road from the west lanes (design, streets, mn05 lines agree). Every talker has a sheet; Levy's Post is by the Hist Square, not the gate.
 ## Decisions
 - Every tower unit is at an absolute 1.02, not 0.72 x 1.02: at 0.72 a door mouth is about 133 against a person's 128 (lead, 2026-12-06); where a street clashes, the street gives way.
 - The 2 Dec shrink answered owner item 118.36 (doors two or three times the player's height), F056: no return to 1.3.
