@@ -125,12 +125,28 @@ def record_fault(rec: dict) -> str | None:
 
 
 # ---- a drafted place ----------------------------------------------------------------------------------------------
+_QUEST_FILES: dict[Path, tuple[tuple[int, int], dict]] = {}
+
+
+def _quest_file(f: Path) -> dict:
+    """One quest record, parsed once per process while its size and time stand (the C loader where it is built):
+    every draft check read all the quest records afresh, 10 s of a 13 s check."""
+    import yaml
+    st = f.stat()
+    key = (st.st_mtime_ns, st.st_size)
+    hit = _QUEST_FILES.get(f)
+    if hit and hit[0] == key:
+        return hit[1]
+    d = yaml.load(f.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+    _QUEST_FILES[f] = (key, d)
+    return d
+
+
 def _quest_people(place_id: str, quests: Path = QUESTS) -> list[dict]:
     """The quest people placed at the place when the game starts (enabled), people not creatures, each once."""
-    import yaml
     seen: dict[str, dict] = {}
     for f in sorted(quests.rglob("*.yaml")):
-        d = yaml.safe_load(f.read_text()) or {}
+        d = _quest_file(f)
         names = {c.get("id"): c.get("name") for c in d.get("cast") or []}
         for p in d.get("placements") or []:
             a = p.get("anchor") or {}

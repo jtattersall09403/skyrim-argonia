@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""The play machine's walk queue: who walks next, what walk, which build it needs, and about how long.
+
+One file (~/.argonia/state/walk-queue.json), read and written only by this tool, shared by the lead and every lane.
+The machine is never idle while a walk is owed: when a walker finishes it runs `done`, which marks its walk done and
+names who is next and the build that walk needs, so no walker waits on the lead's turn to be told.
+
+  walk_queue.py add --who LANE --walk "what is walked" --build KEY|"proof plugin X"|any --minutes N [--source S]
+  walk_queue.py next          # the walk at the head starts: marked walking, printed
+  walk_queue.py done [ID]     # the walking walk (or ID) is done; prints who is next and what build it needs
+  walk_queue.py list          # the queue, in order, with the minutes owed
+  walk_queue.py drop ID       # a walk no longer owed
+
+The minutes are measured from the places' time logs (median of a place's walk passes), never guessed; the source
+says where each number came from. A seal is made when a walk that needs a new build reaches the head of the queue,
+not after each landing (docs/design/process-history.md).
+"""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import json
+import os
+import sys
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+QUEUE = Path(os.environ.get("WALK_QUEUE", Path.home() / ".argonia" / "state" / "walk-queue.json"))
+
+
+@contextmanager
+def _held():
+    QUEUE.parent.mkdir(parents=True, exist_ok=True)
+    with open(QUEUE.with_suffix(".lock"), "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        q = json.loads(QUEUE.read_text()) if QUEUE.exists() and QUEUE.read_text().strip() else {"next_id": 1, "walks": []}
+        yield q
+        tmp = QUEUE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(q, indent=1) + "\n")
+        tmp.replace(QUEUE)
+
+
+def _line(w: dict) -> str:
+    return (f"#{w['id']} [{w['state']}] {w['who']}: {w['walk']} (build: {w['build']}; about {w['minutes']} min"
+            f"{', ' + w['source'] if w.get('source') else ''})")
+
+
+def _owed(q: dict) -> list[dict]:
+    return [w for w in q["walks"] if w["state"] in ("walking", "queued")]
+
+
+def _next_line(q: dict) -> str:
+    owed = [w for w in q["walks"] if w["state"] == "queued"]
+    if not owed:
+        return "next: nobody; the queue is empty (stop the play machine when idle)"
+    w = owed[0]
+    return f"next: {_line(w)}"
+
+
+def add(q, who, walk, build, minutes, source="") -> dict:
+    w = {"id": q["next_id"], "who": who, "walk": walk, "build": build, "minutes": int(minutes), "source": source,
+         "state": "queued", "added": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    q["next_id"] += 1
+    q["walks"].append(w)
+    return w
+
+
+def start_next(q) -> dict | None:
+    if any(w["state"] == "walking" for w in q["walks"]):
+        return next(w for w in q["walks"] if w["state"] == "walking")
+    for w in q["walks"]:
+        if w["state"] == "queued":
+            w["state"], w["started"] = "walking", time.time()
+            return w
+    return None
+
+
+def finish(q, wid: int | None = None) -> dict | None:
+    for w in q["walks"]:
+        if (wid is None and w["state"] == "walking") or w["id"] == wid:
+            w["state"] = "done"
+            if w.get("started"):
+                w["took"] = round((time.time() - w["started"]) / 60)
+            return w
+    return None
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("add")
+    a.add_argument("--who", required=True)
+    a.add_argument("--walk", required=True)
+    a.add_argument("--build", required=True, help='a seal key, "proof plugin X", or "any"')
+    a.add_argument("--minutes", required=True, type=int)
+    a.add_argument("--source", default="", help="where the minutes were measured")
+    sub.add_parser("next")
+    d = sub.add_parser("done")
+    d.add_argument("id", nargs="?", type=int)
+    sub.add_parser("list")
+    r = sub.add_parser("drop")
+    r.add_argument("id", type=int)
+    o = ap.parse_args(argv)
+    with _held() as q:
+        if o.cmd == "add":
+            print("queued", _line(add(q, o.who, o.walk, o.build, o.minutes, o.source)))
+        elif o.cmd == "next":
+            w = start_next(q)
+            print(f"walking: {_line(w)}" if w else _next_line(q))
+        elif o.cmd == "done":
+            w = finish(q, o.id)
+            if not w:
+                print("nothing walking to mark done", file=sys.stderr)
+                return 1
+            print(f"done: #{w['id']} {w['who']}" + (f" in {w['took']} min" if "took" in w else ""))
+            print(_next_line(q))
+        elif o.cmd == "drop":
+            q["walks"] = [w for w in q["walks"] if w["id"] != o.id]
+        else:
+            owed = _owed(q)
+            for w in owed:
+                print(_line(w))
+            print(f"{len(owed)} walk(s) owed, about {sum(w['minutes'] for w in owed)} min")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
