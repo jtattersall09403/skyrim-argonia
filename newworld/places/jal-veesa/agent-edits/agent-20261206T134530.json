@@ -1,0 +1,94 @@
+{
+ "save_id": "agent-20261206T134530",
+ "place_id": "jal-veesa",
+ "name": "the bunk-walk lantern post and its light raised 11 to the seat the ground gives at its new spot (z 452.9 at no seat offset, as the seat check gives)",
+ "at": "2026-12-06T13:45:30Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK1740000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87499.0,
+     172198.0,
+     441.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87499.0,
+     172198.0,
+     452.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T13:45:30Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK1750000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87499.0,
+     172198.0,
+     668.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -87499.0,
+     172198.0,
+     679.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-06T13:45:30Z"
+  }
+ ]
+}

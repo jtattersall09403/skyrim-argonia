@@ -19,19 +19,23 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   door wall, outside and inside (KotM house window 010642).
 - Arrival jal-veesa.ARRIVAL at the roads' meeting north of town, facing 189. Approaches in approaches.json.
 
-## Population cut (2026-12-04), landed
-- 22 to 13 by the owner's ruling; gone with beds, stock, talk and scenes: Jaxeel-Ra, Ixheela, Hokaxu, Tsemeena,
-  Sheeluxa, Taxhu-Neel, Okazhu, Tikaasi, Luxeela. No house left empty; SmithyHut is Walks-To-Stormhold's House.
-- The guest mat and elders' hut are Vosh-Leera's (promise p07); the old-days talk went (no give needs it); rope
-  directions go to Sells-Dry-Fish. Scenes: arrival and 13 town scenes (Riverwood: 22 in Skyrim.esm, 9 in its
-  inn), every stayer in one or more; evening spots set so each scene's pair meets (fire, pool, east walk).
-- Azhuuk-Ma indoors by day (5.2 outdoors of 5.9); Dazhul-Tei and Walks-To-Stormhold sleep 22 to 6 (R31);
-  Vaxu-Teel's 17-19 round stands at the south way in (A7, Jaxeel-Ra's old post).
-- Tool fix: voices native share capped by the check (test). items.json is main's; main merged (2c9645e05).
-- Checks: draft check PASS (build), promises PASS, identities 2 old backstory-length notes, talk_check 0.
-- Walk 3 retake (walks retake4, retake5, own bench, hash proved): F007 F008 F015 F024 seen; F005 not-a-fault
-  (decided sick look). F010 not-a-fault (1415-1417): built LAND = studio ground along the line (<15 u);
-  4W48AB's west posts (54-112 over the slope) taken by a mud bank levelled at 630. Draft check PASS, 20/20 green.
+## Population cut (2026-12-04), landed: 22 to 13 by the owner's ruling, no house empty; arrival + 13 town scenes.
+
+## #118 people and talk (2026-12-06)
+- Scenes check (both speakers within reach of the spot): 14 scenes, 0 never. Sells-Dry-Fish cries her fish at the
+  cooking fire by Mizeera's racks 9-12 (arrival note), the Jetty Market 8-9 and 12-20 (work_windows by hand) and
+  she says so (talk.work); Pezuul-Ja at Mizeera's stall 13-15, town-08 moved to her stall (its lines are there);
+  Jeshun-Tal at the guard post 23-01 for town-12, sleeps 1-8, his hut 9-20.
+- Audit: 13 of 13 have talk (talk_check 0, echoes 0, gimmicks 0); 3 traders with lists (26 items); every give has
+  its person (promises PASS); life check 0. Built: Weeltul's rootworm detail to the record's words (services).
+  Kept: "Dockmaster's House" names the building as the record's source note does; nobody is its dockmaster.
+- Streets: three lantern posts (LOOK094, LOOK1700000, LOOK1740000) and their lights stood off the walks they
+  stood in. Homes locked and guards' talk: doors, people, jail, stock checks green (build 21/21).
+- Re-walk after the next lay (in game): 9-11 at the cooking fire, the arrival quarrel plays (Sells-Dry-Fish,
+  Mizeera) and the Jetty Market's door is locked until noon, open 12-20; 13-15 and 20-22 Pezuul-Ja at Mizeera's
+  stall (town-08); 23-01 Jeshun-Tal and the night guard at the guard post by the Hist (town-12); each home door
+  locked (Novice), the Jetty Market's Adept, the Levy Bunkhouse open; a guard's arrest stop speaks of the Owing,
+  never a Jarl; the three moved lantern posts stand beside their walks, none in a walker's way.
 
 ## Deploy walk 1 (2026-12-05, walk 2026-12-05-jal-veesa-deploy1, stills 1555-1704, film jal-veesa-1 23.4 MiB)
 - Seen cured: F001 F002 F004 F006 F009 F011 F012 F016 F018 F020 F021 F027 F028 F030 F031.
@@ -43,6 +47,4 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   1.05, lean-to 1.3, frames 0.95, doors 1.0); market house moved whole, dockmaster sunk 22; doorfit at 1.3 all pass
   (window 1.25-1.35). Dock spur ends on the bunk walk; bunk walk round its east side; edge rocks; lamps 170-175.
   Next: filmed re-walk at the next deploy that holds it (F022 steps, F025 three doors, the sign) closes F025.
-## Earlier (walk 1, two landings: a01fe2f3f, 80480cce4) — all 21 walk-1 rows closed; ledger walk-faults.jsonl
-- Decisions: Foul pool right (default sick); mud bank, not longer posts; eggs in sap and in the west nest accepted;
-  a ramp, not a flight, where a walk's end stands 70 over the ground (no Murkmire flight that short walks).
+## Earlier: walk 1's 21 rows closed (a01fe2f3f, 80480cce4); foul pool by default; mud bank, ramp not flight.
