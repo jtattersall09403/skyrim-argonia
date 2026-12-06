@@ -678,7 +678,8 @@ static class QuestFormRead
                     sceneId = Name("scene", sc.FormKey);
                 }
                 else if (t.Subtype == DialogTopic.SubtypeEnum.Hello) lkind = "greeting";
-                else if (br != null && ((br.Flags ?? 0) & DialogBranch.Flag.Blocking) != 0) lkind = "speaks_first";
+                // a speaks-first line starts its Blocking branch; its answers are the branch's other topics
+                else if (br != null && ((br.Flags ?? 0) & DialogBranch.Flag.Blocking) != 0 && br.StartingTopic.FormKey == t.FormKey) lkind = "speaks_first";
                 else if (br != null && br.StartingTopic.FormKey == t.FormKey && ((br.Flags ?? 0) & DialogBranch.Flag.TopLevel) != 0) { lkind = "topic"; prompt = t.Name?.String; }
                 else if (br != null && br.StartingTopic.FormKey != t.FormKey) { lkind = "answer"; prompt = t.Name?.String; }
                 else throw No($"line {id}: topic {t.EditorID} is neither a greeting, a topic, an answer nor a force-greet");

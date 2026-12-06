@@ -639,7 +639,7 @@ def _pg02(st):
         f.line(f"{f.sid}.{a}", k, a.capitalize() + ".", f"{a.capitalize()} it is. Station 2: an answer moved the stage.",
                10, 10, [{"do": "set_stage", "stage": 20}], kind="answer", core=True)
     # core exchange first: his general topic waits until the core exchange (stages 5 and 10) has closed
-    f.line(f"{f.sid}.general", k, "Anything else?", "Station 2: my general talk opens only after my question.", 20, 30)
+    f.line(f"{f.sid}.general", k, "Anything else?", "Station 2: my general talk opens only after my question.", 20, 20)
     f.line(f"{f.sid}.last", k, "A last word.", "That is all. Station 2 is done.", 20, 20, [{"do": "set_stage", "stage": 30}])
     f.step("ask Hall Keeper 2 in the hall to begin", [f"stage {f.edid} >= 5"], [f"objective {f.edid} 5 shown"])
     f.step("walk out to Keeper 2: he walks up and leads with his own line (no greeting of his voice before it); "

@@ -46,5 +46,5 @@ Looked: from the arrival and the second walk's west end (two rows of one ground)
   decision 2026-12-06); pg03 walked (film pg03-3d4e): MN01-MN05 fully proven. pg08's stage 10 now also teaches a battlemage's
   pick (Flames, Oakflesh, Conjure Familiar, a skill raised before each; hasspell per spell on the builder's copies):
   plugin d1c38015d718: pg08 walked (film pg08-d1c3; all four spells held, Flames/Oakflesh as copies) and proven.
-  F016 seen. Outposts: camp F019, Teel-Fen F003 cured; Ashgate: Dralin at the landing 9-15 (first met out of the hold),
-  Hara-Jeel's day at the bow (owner). Next slot: F017 (tdetect); camp/Ashgate talk by E; F019/F003/Ashgate first sight.
+  F016 seen. Outposts: camp F019, Teel-Fen F003 cured; Ashgate Dralin first out of the hold (owner). Core exchange
+  first (f8eddbbdf): pg-test green, plugin b2c1f32d6027; walk pg02 (--fields DIAL.PNAM) pg08 pg09 pg28, then rekey.

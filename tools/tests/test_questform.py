@@ -538,3 +538,15 @@ def test_a_recipe_has_one_to_six_needs_at_a_known_bench_and_opens_from_a_stage()
     line = next(ln for ln in f["lines"] if ln["results"])
     line["results"].append(ok)
     assert "vocabulary" in failed_rules(f)                              # a recipe opens when a stage is done
+
+
+def test_a_speaks_first_line_holds_its_answers():
+    """A speaker who leads asks the question himself: his speaks-first line's answers are answers of a line."""
+    import json
+    from pathlib import Path
+    f = json.loads(Path("tools/questform/provingground/forms/pg02.json").read_text())
+    assert not [m for k, m in rules._builder(rules.Form(f)) if k == "answer"]
+    for ln in f["lines"]:
+        if ln["kind"] == "speaks_first":
+            ln["answers"] = []
+    assert [m for k, m in rules._builder(rules.Form(f)) if k == "answer"]

@@ -532,7 +532,8 @@ def _builder(fm: Form):
     first = [ln["id"] for ln in fm.lines if ln["kind"] == "speaks_first"]
     if len(first) > 1:
         out.append(("speaks-first", f"{len(first)} speaks-first lines ({', '.join(first)}): a quest has one"))
-    asked = {a for ln in fm.lines if ln["kind"] == "topic" for a in ln["answers"]}
+    asked = {a for ln in fm.lines if ln["kind"] in ("topic", "speaks_first") for a in ln["answers"]}   # a speaker
+    # who leads asks the question himself: his speaks-first line holds its answers as a topic does
     by_id = {ln["id"]: ln for ln in fm.lines}
     out += [("answer", f"answer line {ln['id']} is no topic's answer") for ln in fm.lines
             if ln["kind"] == "answer" and ln["id"] not in asked]
