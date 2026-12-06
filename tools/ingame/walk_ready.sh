@@ -5,17 +5,36 @@
 #   walk_ready.sh --new-game --proof      the proving ground's block proof: the stations plugin and the recorder laid
 #                                         too (proof_plugin.sh; the recorder records only on a new game), then the
 #                                         new game taken to the proving ground (coc anwprovingground)
+#   walk_ready.sh --keep ...              opt in: when the game is already running on the very build this tree asks for
+#                                         (tools/ingame/keep_check.py: the game's stamped plugin sha against out/places/plugin),
+#                                         skip the kill and the new game and only refresh the state read, printing "kept: ...".
+#                                         Refused with --new-game --proof, or when the build differs or no game runs: it then
+#                                         starts as usual and says why. A kept game has been loaded: never use it for a walk
+#                                         that needs an engine save (ArgoniaCore blocks saves after a load).
 # Refuses unless `run.sh streaming` says idle or stopped. It chains existing hand actions only: start the machine, stage
 # the hand plugin (hand_plugin.sh), start the New World card with the hand plugin laid (stack.py menu --hand, the game
 # kept running), into the world, then one still whose caption (tools/ingame/state.py) is printed. It drives no route
 # and judges nothing. The machine stops itself when idle; stop it yourself when the walk is done (run.sh stop).
 set -euo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd); gpu="$here/infra/gpu-box"; run="${HAND_RUN:-$gpu/run.sh}"
-coc=ANWHelstrom; new=0; name=Walker; proof=
+coc=ANWHelstrom; new=0; name=Walker; proof=; keep=0
 while [ $# -gt 0 ]; do case "$1" in
-  --coc) coc=$2; shift 2 ;; --new-game) new=1; shift ;; --name) name=$2; shift 2 ;; --proof) proof=--proof; shift ;;
+  --coc) coc=$2; shift 2 ;; --new-game) new=1; shift ;; --name) name=$2; shift 2 ;; --proof) proof=--proof; shift ;; --keep) keep=1; shift ;;
   *) sed -n '2,4p' "$0"; exit 2 ;; esac; done
 s=$("$run" streaming)
+if [ $keep = 1 ]; then
+  case "$s" in idle) ;; *) keep=0; echo "walk_ready: --keep not used: the machine is $s, not idle with a game" >&2 ;; esac
+fi
+if [ $keep = 1 ]; then
+  running=0; [ -n "$("$run" ps 'if (Get-Process SkyrimSE -EA SilentlyContinue) { "yes" }' | tr -d '\r')" ] && running=1
+  side=$("$here/tools/ingame/hand.sh" clear -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/') || side=
+  if why=$(python3 "$here/tools/ingame/keep_check.py" $running "${side:-/nonexistent}" "$here/out/places/plugin/ArgoniaNWPlaces.esp" $new $([ -n "$proof" ] && echo 1 || echo 0)); then
+    echo "kept: the running game on build $why (no new game)"
+    "$here/tools/ingame/hand.sh" ready -Cmd 'view=first' -Wait
+    exit 0
+  fi
+  echo "walk_ready: --keep not used: ${why#NO: }; starting as usual" >&2
+fi
 case "$s" in idle|stopped) ;; *) echo "walk_ready: the play machine is $s: refused (only idle or stopped)" >&2; exit 3 ;; esac
 "$run" up >/dev/null
 # a running game holds the staged plugin (laid by hard link): it is closed first; the start below restarts it anyway

@@ -427,10 +427,13 @@ public static class Wins {
     if ($Bench) { $sh.Bench = $Bench }
     if ($BenchWorld) { $sh.BenchWorld = $BenchWorld }
     & $PSCommandPath $card -World $World -Hand:$Hand -Proof:$Proof @sh | Out-Null
-    $ok = $false; $popup = @()
+    $ok = $false; $popup = @(); $seenAt = -1
+    $procWait = 90   # s the card command gets to start a SkyrimSE process; the time it took is printed so the figure can be re-measured
     for ($i = 0; $i -lt 420; $i++) {
       Start-Sleep 1
       $pids = @(Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % Id)
+      if ($seenAt -lt 0 -and (Get-Process SkyrimSE -EA SilentlyContinue)) { $seenAt = $i + 1 }
+      if ($seenAt -lt 0 -and $i -ge $procWait) { break }
       if ($pids) { $popup = @([Wins]::Of($pids) | ? { $_ -notmatch '^Skyrim Special Edition \|' }) }
       if ($popup) { Start-Sleep 2; $popup = @([Wins]::Of(@(Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % Id)) | ? { $_ -notmatch '^Skyrim Special Edition \|' }); if ($popup) { break } }
       if ((Test-Path "$skse\skse64.log") -and (Select-String -Path "$skse\skse64.log" -Pattern 'dispatch message \(8\)' -Quiet)) { $ok = $true; break }
@@ -439,6 +442,13 @@ public static class Wins {
     if ($ok) { Start-Sleep 5 }   # a popup raised just after the data-loaded message (a plugin's kDataLoaded handler)
     $more = @([Wins]::Of(@(Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % Id)) | ? { $_ -notmatch '^Skyrim Special Edition \|' })
     if ($more) { $popup = $more }
+    if ($seenAt -lt 0) {
+      "START FAILED: the game process never started (no SkyrimSE after $procWait s)"
+      foreach ($f in @(Get-ChildItem "$Root\logs\desktop-*.log" -EA SilentlyContinue | Sort LastWriteTime | Select -Last 2) + @(Get-Item "$skse\skse64_loader.log" -EA SilentlyContinue)) {
+        "--- $($f.FullName)"; Get-Content $f.FullName -Tail 15 -EA SilentlyContinue }
+      return
+    }
+    "game process appeared after $seenAt s"
     $alive = [bool](Get-Process SkyrimSE -EA SilentlyContinue)
     "card $card; data loaded after $([int]((Get-Date) - $t0).TotalSeconds) s: $ok; running: $alive"
     $log = @(Get-Content "$skse\skse64.log" -EA SilentlyContinue)

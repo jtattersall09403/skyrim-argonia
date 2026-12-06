@@ -1410,6 +1410,15 @@ def cmd_pscheck(a):
     check_laid_scripts(a.files)
 
 
+def check_start_output(out):
+    """Fail at once on what stack.ps1 menu says of a start that never began: empty output or its START FAILED line."""
+    if not out.strip():
+        raise SystemExit("START FAILED: the start script wrote nothing back (desktop session not running?)")
+    failed = [l for l in out.splitlines() if l.startswith("START FAILED:")]
+    if failed:
+        raise SystemExit(failed[0] + "\n" + out)
+
+
 def cmd_menu(a):
     check_laid_scripts(["stack.ps1"])
     """The start proof: the owner's card command in the desktop session (stack.ps1 menu), standing, never walking (walks
@@ -1423,6 +1432,7 @@ def cmd_menu(a):
     world += " -Proof" if getattr(a, "proof", False) else ""  # and the proving ground's stations (walk_ready.sh --proof)
     out = run("desktop", keep + r"& C:\argonia\infra\stack.ps1 menu" + world, capture=True)
     print(out)
+    check_start_output(out)
     popups = [l for l in out.splitlines() if l.startswith("POPUP: ")]
     if popups:
         raise SystemExit("START FAILED: a window other than the game's is open:\n" + "\n".join(popups))
