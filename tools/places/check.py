@@ -1003,7 +1003,7 @@ def hostility_problems(n: dict, got: dict) -> list[str]:
         if got.get("ai_from_template"):
             bad.append(f"{who}: takes their AI data from a template, so their aggression is the template's, not ours")
     cf = str(got.get("crime_faction") or "")
-    if cf not in ("", "Null") and not cf.split(":")[-1].lower().startswith("argonia"):
+    if cf not in ("", "Null") and not any(x.lower().startswith("argonia") for x in cf.split(":")):   # Plugin:ID or ID:Plugin
         bad.append(f"{who}: crime faction {cf} is not ours: a crime against them is charged to a Skyrim hold, not the "
                    f"place's own law")
     src = str(n.get("from") or "").split(":")[0]

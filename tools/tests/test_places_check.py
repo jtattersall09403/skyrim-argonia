@@ -915,3 +915,10 @@ def test_a_person_charged_to_a_skyrim_hold_fails():
     calm = {"aggression": "Unaggressive"}
     assert hostility_problems({"id": "p"}, calm | {"crime_faction": "000D01:ArgoniaNWPlaces.esp"}) == []
     assert any("Skyrim hold" in b for b in hostility_problems({"id": "p"}, calm | {"crime_faction": "0267E3:Skyrim.esm"}))
+
+
+def test_our_crime_faction_is_ours_whichever_way_its_key_is_written():
+    n = {"id": "p.1"}
+    for cf in ("ArgoniaNWPlaces.esp:011897", "011897:ArgoniaNWPlaces.esp"):
+        assert not [b for b in C.hostility_problems(n, {"crime_faction": cf}) if "crime faction" in b]
+    assert [b for b in C.hostility_problems(n, {"crime_faction": "Skyrim.esm:028113"}) if "crime faction" in b]
