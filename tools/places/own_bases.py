@@ -47,8 +47,9 @@ WATER = {
     },
 }
 
-# A sick Hist's fouled pool: the same water, its sap gone black and scummed a sickly yellow-green at the rim, fully
-# opaque (no amber glow through it) and nearly still.
+# A sick Hist's fouled pool: the same water, its sap gone black and scummed a sickly yellow-green at the rim, with no
+# amber glow through it, slow and thick. It still reads as a liquid, never a flat plate: the bank shows faintly through
+# the rim, its surface keeps a dark oily sheen that moves, and its fog runs out over the bowl's depth.
 FOUL_POOL = f"{PLUGIN}:000A0E"
 FOUL_WATER = f"{PLUGIN}:000A0D"
 WATER[FOUL_WATER] = {
@@ -58,10 +59,10 @@ WATER[FOUL_WATER] = {
             "ShallowColor": [88, 92, 30],        # yellow-green scum at the rim
             "DeepColor": [10, 10, 6],            # black in the middle
             "ReflectionColor": [44, 46, 26],     # a dark sheen: grey sky in it read as plain water in the game
-            "Opacity": 100,
-            "FogAboveWaterDistanceFarPlane": 24.0, "FogUnderWaterDistanceFarPlane": 24.0,
-            "WaterReflectivity": 0.2, "WaterReflectionMagnitude": 0.15,
-            "NoiseLayerOneWindSpeed": 0.002, "NoiseLayerTwoWindSpeed": 0.004, "NoiseLayerThreeWindSpeed": 0.006},
+            "Opacity": 85,
+            "FogAboveWaterDistanceFarPlane": 40.0, "FogUnderWaterDistanceFarPlane": 40.0,
+            "WaterReflectivity": 0.5, "WaterReflectionMagnitude": 0.3,
+            "NoiseLayerOneWindSpeed": 0.004, "NoiseLayerTwoWindSpeed": 0.008, "NoiseLayerThreeWindSpeed": 0.012},
 }
 
 ACTIVATORS = {
