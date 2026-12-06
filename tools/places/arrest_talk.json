@@ -1,0 +1,100 @@
+{
+ "native": {
+  "forcegreet": [
+   "Stop there. You broke the law here, so pay in gold or work off the Owing in days of labour.",
+   "Wait. The elders want what you owe this place, paid in gold or worked off as the Owing, in days of labour.",
+   "Stand where you are. Your crimes are known here, and the Owing is days of work given to this place."
+  ],
+  "wanted_petty": [
+   "It is a small matter, but it is still owed. Pay it in gold, or give this place a few days of work."
+  ],
+  "wanted": [
+   "You did real harm here, and the elders will not let it pass. Pay in gold, or work off a long Owing."
+  ],
+  "blocking_hello": [
+   "Wait. I know your face. You are the one the elders want.",
+   "I have seen you before. You broke the law here, and you have not paid for it."
+  ],
+  "pay_prompt": "I'll pay what I owe in gold.",
+  "pay": [
+   "The gold goes to those who were wronged, and what you stole goes back to its owners. The matter is closed.",
+   "That is paid. We take back what you stole, and nobody here will speak of it again."
+  ],
+  "resist_prompt": "You'll get nothing from me but a fight.",
+  "never_mind_prompt": "It was a small thing. Let me go on my way.",
+  "never_mind": [
+   "I will let it pass this once. Do not give the elders a reason to hear of you again."
+  ],
+  "persuade_prompt": "It was a misunderstanding. I'll make it right with whoever I wronged.",
+  "persuade": [
+   "Then make it right, and soon. I will tell the elders that the matter is settled."
+  ],
+  "bribe_prompt": "Maybe this gold could go to you, and we forget the rest.",
+  "bribe": [
+   "Give it here. I did not see you, and the elders will not hear of you from me."
+  ],
+  "pursuit": [
+   "Stop! You owe this place!",
+   "Stand still, lawbreaker!",
+   "Do not run from the levy!",
+   "Seize them!"
+  ],
+  "knock_over": [
+   "Careful with that. It is not yours.",
+   "Leave other people's things where they are."
+  ]
+ },
+ "foreign": {
+  "forcegreet": [
+   "Halt. You've broken the law here. Pay the fine, or serve your sentence in the cells.",
+   "Stop there. The Archwardens have a charge against you, so pay the fine or go to the cell.",
+   "In the name of the Xeech-Leel, stop. You'll pay your fine or serve your time in a cell."
+  ],
+  "wanted_petty": [
+   "It's a small matter, but the fine still has to be paid. Pay it, or sit a short while in the cell."
+  ],
+  "wanted": [
+   "You've done serious harm here, and the bounty on you is large. Pay it in full, or spend a long while in the cell."
+  ],
+  "blocking_hello": [
+   "Wait. I know your face. You're the one the garrison was told to watch for.",
+   "Oh... it's you. I've heard of your crimes, so don't think I've forgotten them."
+  ],
+  "pay_prompt": "I'll pay the fine.",
+  "pay": [
+   "The fine's paid. We'll take back anything you stole, and then you're free to go.",
+   "Paid in full. Hand over what you took, stay out of trouble and you'll have none from us."
+  ],
+  "jail_prompt": "I'll go to the cell quietly.",
+  "jail": [
+   "Sensible. Come along, and keep your hands where I can see them."
+  ],
+  "resist_prompt": "You'll have to take me by force.",
+  "resist": [
+   "Then we'll take you by force.",
+   "Have it your way. Throw down your weapon when you've had enough."
+  ],
+  "never_mind_prompt": "It was a small thing. Surely you can let it go.",
+  "never_mind": [
+   "Fine. I'll let it pass this time, but keep out of trouble while you're here."
+  ],
+  "persuade_prompt": "There's been a misunderstanding. I'll put it right myself.",
+  "persuade": [
+   "Very well. I'll take your word for it this once, so see that you do."
+  ],
+  "bribe_prompt": "What if I gave you some gold to forget this?",
+  "bribe": [
+   "I'll take that. As far as I'm concerned, I never saw you."
+  ],
+  "pursuit": [
+   "Halt!",
+   "Stop, in the Xeech-Leel's name!",
+   "You won't get far!",
+   "After them!"
+  ],
+  "knock_over": [
+   "Careful with that.",
+   "Watch what you're touching."
+  ]
+ }
+}

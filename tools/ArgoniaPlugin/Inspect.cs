@@ -63,6 +63,29 @@ static class Inspect
                 Console.WriteLine($"DIAL {t.FormKey} in {m.ModKey} {t.EditorID} '{t.Name?.String}' {t.Subtype} infos={t.Responses.Count} conds={string.Join(",", t.Responses.SelectMany(r => r.Conditions).Select(c => c.Data.GetType().Name.Replace("ConditionData", "")).Distinct())}");
             return;
         }
+        if (what.StartsWith("questcond:"))  // questcond:<quest editor id>[,...]: each plugin's quest dialogue conditions (who its lines reach)
+        {
+            var want = what[10..].Split(',').ToHashSet();
+            foreach (var m in mods) foreach (var q in m.Quests.Where(q => want.Contains(q.EditorID ?? "")))
+            {
+                Console.WriteLine($"QUEST {q.EditorID} {q.FormKey} in {m.ModKey} flags={q.Flags}");
+                foreach (var c in q.DialogConditions)
+                {
+                    var d = c.Data;
+                    var args = string.Join(",", d.GetType().GetProperties().Where(p => p.Name is not ("RunOnType" or "Reference" or "Function")).Select(p => p.GetValue(d)).OfType<Mutagen.Bethesda.Plugins.Records.IFormLinkContainerGetter>().SelectMany(x => x.EnumerateFormLinks()).Select(l => l.FormKey.ToString()));
+                    Console.WriteLine($"  {d.GetType().Name.Replace("ConditionData", "")}({args}) {c.CompareOperator} {(c as IConditionFloatGetter)?.ComparisonValue} {(c.Flags.HasFlag(Condition.Flag.OR) ? "OR" : "AND")} on={d.RunOnType}");
+                }
+            }
+            return;
+        }
+        if (what.StartsWith("flst:"))  // flst:<form list formkey>: its entries by editor id, from each plugin
+        {
+            var fk = FormKey.Factory(what[5..]);
+            var all = mods.SelectMany(m => m.EnumerateMajorRecords()).GroupBy(r => r.FormKey).ToDictionary(g => g.Key, g => g.Last().EditorID);
+            foreach (var m in mods) foreach (var l in m.FormLists.Where(l => l.FormKey == fk))
+                Console.WriteLine($"FLST {l.EditorID} in {m.ModKey}: {string.Join(" ", l.Items.Select(i => all.GetValueOrDefault(i.FormKey) ?? i.FormKey.ToString()))}");
+            return;
+        }
         if (what.StartsWith("npc:"))  // npc:<base formkey>[,...]: height, weight, race and its heights, template chain, from each plugin
         {
             var races = Survey.Winners<IRaceGetter>(mods);

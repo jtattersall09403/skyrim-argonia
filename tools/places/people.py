@@ -11,9 +11,10 @@ level, no levelled lists: decision 0035) placed once as a persistent actor, with
   - the bed: a FURN bed ref of the place, owned by the person (XOWN on the bed), as vanilla residents' beds;
   - the town's crime faction (our CrimeFaction<place>: vanilla's hold flags and crime values; the actor's CRIF and a
     rank in it) and, for guards, IsGuardFaction, and where the place has a sentence (a jail, or native law's Owing)
-    GuardDialogueFaction (vanilla's DialogueCrimeGuards quest speaks the arrest lines, pay, resist and "go to jail", to
-    an actor that IsGuard and is in GuardDialogueFaction; a faction with no sentence has guards who are not, as
-    Skyrim's Orc and Skaal ones); place.json's crime faction row (written by `draft jail`, tools/places/draft/jail.py)
+    our guard dialogue faction of the place's law (GUARD_TALK: our arrest quest, CrimeTalk.cs, speaks the arrest lines,
+    pay, resist and the Owing or the cell, to an actor that IsGuard and is in it, as Dragonborn's Raven Rock guards are
+    spoken to; never Skyrim's GuardDialogueFaction, whose lines name the Jarl and the hold; a faction with no sentence
+    has guards in neither, as Skyrim's Orc and Skaal ones); place.json's crime faction row (written by `draft jail`, tools/places/draft/jail.py)
     gives it: a jail names its exterior prison marker (JAIL, and WAIT), its two evidence chests (STOL, PLCN) and the
     jail outfit (JOUT); the Owing names its return spot's prison marker (JAIL, and WAIT) and its stolen goods chest
     (STOL), with the Owing's line and the resist line that takes no surrender in the arrest dialogue (People.cs);
@@ -39,6 +40,7 @@ level, no levelled lists: decision 0035) placed once as a persistent actor, with
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 TEMPLATE = {  # routine kind -> the vanilla package copied (Skyrim.esm)
     "sleep": "Skyrim.esm:10F979",   # WhiterunBraithSleep21x12 (Sleep)
@@ -56,7 +58,12 @@ LINK_CUSTOM = ["Skyrim.esm:05D5E6", "Skyrim.esm:05D5E7", "Skyrim.esm:05D5E8", "S
 WAY_UNITS_PER_MINUTE = 240.0   # a walker covers about 80 units a real second; a game minute is 3 real seconds
 CHEST_CELL_LIGHT = "Skyrim.esm:0300E2"
 IS_GUARD = "Skyrim.esm:086EEE"
-GUARD_DIALOGUE = "Skyrim.esm:02BE3B"  # GuardDialogueFaction: DialogueCrimeGuards' quest condition, with IsGuard
+STOCK_GUARD_DIALOGUE = "Skyrim.esm:02BE3B"  # GuardDialogueFaction: Skyrim's DialogueCrimeGuards speaks to it (the Jarl, the hold): never ours
+# our guards' arrest dialogue (ArgoniaPlaces/Build/CrimeTalk.cs, as Dragonborn's DLC2DialogueCrimeGuards): one guard
+# dialogue faction per law, our quest's speakers; our "go to jail" and resist topics; the words, arrest_talk.json
+GUARD_TALK = {"native": "ArgoniaNWPlaces.esp:000E00", "foreign": "ArgoniaNWPlaces.esp:000E01"}
+OUR_GO_TO_JAIL, OUR_RESIST = "ArgoniaNWPlaces.esp:000E0A", "ArgoniaNWPlaces.esp:000E0B"
+ARREST_TALK = Path(__file__).with_name("arrest_talk.json")
 JAIL_OUTFIT = "Skyrim.esm:028B60"  # BeggarOutfit: every vanilla hold crime faction's JOUT
 JOB_TRAINER = "Skyrim.esm:0E3A49"
 TRAINER_SKILL = {  # skill -> JobTrainer<Skill>Faction (Skyrim.esm)
@@ -146,6 +153,8 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
     if jail and jail.get("owing"):
         jail["owing"]["info"] = ids("info:owing")   # the Owing's line, an INFO of ours in vanilla's "go to jail" topic
     if jail:
+        law = "native" if jail.get("owing") else "foreign"
+        jail["talk"] = {"law": law, "words": json.loads(ARREST_TALK.read_text())[law]}
         out["crime_faction"]["jail"] = jail
     crime_row = next((f for f in (P["place"].get("factions") or []) if f.get("kind") == "crime"), None) or {}
     for k in ("law", "law_why"):
@@ -402,9 +411,9 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
             town["relations"] = [{"faction": town["fk"], "reaction": "Ally"}]
             factions.append({"faction": town["fk"], "rank": 0})
         if p.get("role") == "guard" and not hostile:
-            # vanilla's arrest lines (pay, resist, go to jail) only where there is a sentence to serve (a jail, or the
-            # Owing): a faction with none has guards not in GuardDialogueFaction, as Skyrim's Orc strongholds and the Skaal village
-            factions += [{"faction": IS_GUARD, "rank": 0}] + ([{"faction": GUARD_DIALOGUE, "rank": 0}] if jail else [])
+            # our arrest lines (pay, resist, the Owing or the cell) only where there is a sentence to serve: the law's
+            # guard dialogue faction; a place with none has guards in no dialogue faction, as Skyrim's Orc strongholds
+            factions += [{"faction": IS_GUARD, "rank": 0}] + ([{"faction": GUARD_TALK[jail["talk"]["law"]], "rank": 0}] if jail else [])
         cls = None
         gives = []
         scripts, voice_list, travel = [], None, {}

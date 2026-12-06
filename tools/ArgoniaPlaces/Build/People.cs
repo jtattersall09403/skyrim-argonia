@@ -34,14 +34,14 @@ static class People
         return (T)ctx.Fc.Plugin(fk.ModKey.FileName).EnumerateMajorRecords<T>().First(x => x.FormKey == fk);
     }
 
-    /// Native law's Owing in the guards' arrest dialogue: an INFO of ours in vanilla's "go to jail" topic
-    /// (DGCrimeGoToJail), first in it and said only by a guard of this crime faction, whose prompt names the Owing and
+    /// Native law's Owing in the guards' arrest dialogue: an INFO of ours in our "go to jail" topic (CrimeTalk's twin
+    /// of vanilla's DGCrimeGoToJail), first in it and said only by a guard of this crime faction, whose prompt names the Owing and
     /// which runs vanilla's own compiled fragment of the line it stands for (Winterhold's: the guard's crime faction's
     /// SendPlayerToJail(false, true), the player keeping their belongings). Records only: no script of ours.
     static void OwingLine(Write.Ctx ctx, FormKey crime, JsonElement ow)
     {
         var mod = ctx.Mod;
-        var topicKey = C.Fk(S(ow, "topic")!);
+        var topicKey = CrimeTalk.Topic(ctx, C.Fk(S(ow, "topic")!));
         if (!mod.DialogTopics.TryGetValue(topicKey, out var topic))
         {
             topic = Cache.Resolve<IDialogTopicGetter>(topicKey).DeepCopy();
@@ -61,14 +61,14 @@ static class People
         topic.Responses.Insert(0, info);
     }
 
-    /// Native law's resist: an INFO of ours first in vanilla's resist topic (DGCrimeResistArrest), said only by a guard
+    /// Native law's resist: an INFO of ours first in our resist topic (CrimeTalk's twin of DGCrimeResistArrest), said only by a guard
     /// of this crime faction, Goodbye as vanilla's resist lines, running TIF_ARG_NoSurrender at its start (as vanilla's
     /// run theirs) with Guards the place's guard faction: the guard's SetPlayerResistingArrest(), and that faction made
     /// the player's enemy, so the guards take no surrender.
     static void ResistLine(Write.Ctx ctx, FormKey crime, JsonElement rs)
     {
         var mod = ctx.Mod;
-        var topicKey = C.Fk(S(rs, "topic")!);
+        var topicKey = CrimeTalk.Topic(ctx, C.Fk(S(rs, "topic")!));
         if (!mod.DialogTopics.TryGetValue(topicKey, out var topic))
         {
             topic = Cache.Resolve<IDialogTopicGetter>(topicKey).DeepCopy();
@@ -144,6 +144,8 @@ static class People
             crime.StolenGoodsContainer.SetTo(C.Fk(jail.GetProperty("stolen").GetString()!));
             if (S(jail, "inventory") is { } inv) crime.PlayerInventoryContainer.SetTo(C.Fk(inv));
             if (S(jail, "outfit") is { } jo) crime.JailOutfit.SetTo(C.Fk(jo));
+            if (jail.TryGetProperty("talk", out var tk) && tk.ValueKind == JsonValueKind.Object)
+                CrimeTalk.Law(ctx, tk.GetProperty("law").GetString()!, tk.GetProperty("words"));
             if (jail.TryGetProperty("owing", out var ow) && ow.ValueKind == JsonValueKind.Object) OwingLine(ctx, crime.FormKey, ow);
             if (jail.TryGetProperty("resist", out var rs) && rs.ValueKind == JsonValueKind.Object) ResistLine(ctx, crime.FormKey, rs);
         }

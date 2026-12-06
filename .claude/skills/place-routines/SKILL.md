@@ -237,6 +237,11 @@ of the mod their base came from.
 
 The sentence follows `place_law` (`docs/design/law.md`); the `jail` stage builds it (`draft jail <place_id>`) once the walks and doors stand.
 
+- Guards hear only our arrest talk: in IsGuardFaction and, where the place has a sentence, our guard talk faction of
+  its law (`GUARD_TALK` in `tools/places/people.py`), whose quest says our challenge, shouts, pay, the Owing or the
+  cell, and resist in the place's law (`tools/places/arrest_talk.json`, written by dialogue-write); never Skyrim's
+  GuardDialogueFaction (its lines name the Jarl and the hold) nor a GuardVoiceTypes voice (MaleGuard,
+  MaleNordCommander, FemaleNord: Skyrim's guard chatter). The build's `jail` check fails a guard either way.
 - No law: no sentence; guards speak no arrest lines.
 - A foreign law jails, in the copied room holding the jail kit; the tools place the prisoner's bed, the jail marker,
   the release point and the two evidence chests. Look at the cell (`look at`).

@@ -38,17 +38,18 @@ static class Study
         }
         return 0;
     }
-    /// crime <Data dir>: the guards' arrest dialogue (the evidence for a native law's Owing and its resist): every topic of
+    /// crime <Data dir> [quest] [plugin]: the guards' arrest dialogue (default DialogueCrimeGuards in Skyrim.esm;
+    /// DLC2DialogueCrimeGuards Dragonborn.esm is Solstheim's) (the evidence for a native law's Owing and its resist): every topic of
     /// the quest DialogueCrimeGuards with its INFOs (prompt, first line, the topics a choice leads to, conditions, fragment
     /// script), and the game settings whose names speak of surrender, yield or arrest.
-    public static int Crime(string data)
+    public static int Crime(string data, string quest = "DialogueCrimeGuards", string plugin = "Skyrim.esm")
     {
-        var mods = new[] { "Skyrim.esm", "Update.esm" }.Select(f => SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, f), SkyrimRelease.SkyrimSE)).ToList();
+        var mods = new[] { plugin, "Skyrim.esm", "Update.esm" }.Distinct().Select(f => SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, f), SkyrimRelease.SkyrimSE)).ToList();
         var cache = mods.ToImmutableLinkCache();
         var sky = mods[0];
         string Name(FormKey k) => cache.TryResolve<IMajorRecordGetter>(k, out var r) ? $"{r.EditorID ?? ""}[{k.ID:X6}]" : $"?{k.ID:X6}";
         string Txt(Func<string?> f) { try { return f() ?? ""; } catch { return "?"; } }
-        var q = sky.Quests.First(x => x.EditorID == "DialogueCrimeGuards");
+        var q = sky.Quests.First(x => x.EditorID == quest);
         Console.WriteLine($"quest {q.EditorID} {q.FormKey.ID:X6} scripts [{string.Join(",", q.VirtualMachineAdapter?.Scripts.Select(s => s.Name) ?? [])}]");
         foreach (var t in sky.DialogTopics.Where(t => t.Quest.FormKey == q.FormKey))
         {

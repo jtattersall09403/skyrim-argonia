@@ -37,7 +37,7 @@ Of the 258 places, 144 keep native law, 15 foreign law and 99 none.
 
 ## What the player meets when caught
 
-The guard's challenge is vanilla Skyrim's arrest dialogue, with the answers changed by the law:
+The guard's challenge is our own arrest dialogue (ArgoniaPlaces/Build/CrimeTalk.cs; words in tools/places/arrest_talk.json), built as Dragonborn built Solstheim's: a quest of its own with the same topics and fragments as Skyrim's DialogueCrimeGuards, spoken only to guards in our guard talk faction of the place's law, never Skyrim's GuardDialogueFaction (whose lines name the Jarl and the hold). The answers by law:
 
 | | Native law | Foreign law |
 |---|---|---|

@@ -212,7 +212,7 @@ def with_owing(c):
     """The fixture's town keeping native law: the crime faction names the return spot's prison marker (JAIL, WAIT)
     and the stolen goods chest under the ground (STOL); the return and work markers lead to each other outside; the
     worker's mat by the work spot; the Owing's line first in vanilla's go-to-jail topic."""
-    from tools.places.people import GO_TO_JAIL, OWING_PROMPT
+    from tools.places.people import OUR_GO_TO_JAIL as GO_TO_JAIL, OWING_PROMPT
     d, p = c["dump"], c["plan"]
     crime = k(30)
     owing = {"topic": GO_TO_JAIL, "info": k(0x80), "prompt": OWING_PROMPT}
@@ -237,7 +237,7 @@ def with_owing(c):
             "scripts": [{"name": "TIF__00020F99", "props": []}], "fragment": {"file": "TIF__00020F99", "on_end": "Fragment_0"}}
     d.setdefault("topics", []).append({"fk": GO_TO_JAIL, "edid": "DGCrimeGoToJail", "infos": [info]})
     # the resist line: the guards take no surrender
-    from tools.places.people import RESIST_SCRIPT, RESIST_TOPIC
+    from tools.places.people import OUR_RESIST as RESIST_TOPIC, RESIST_SCRIPT
     guards = k(31)
     jail["resist"] = {"topic": RESIST_TOPIC, "info": k(0x81), "script": RESIST_SCRIPT, "guards": guards}
     rinfo = {"fk": k(0x81), "prompt": "", "previous": "", "text": ["..."], "link_to": [],
@@ -293,6 +293,25 @@ def test_a_native_resist_that_takes_a_surrender_fails(what):
         rinfo["scripts"][0]["props"] = []
     probs = C.check_jail(c)
     assert any("resist" in p for p in probs), (what, probs)
+
+
+@pytest.mark.parametrize("what", ["ours", "stock", "voice", "none", "foreign"])
+def test_a_guard_hears_only_our_arrest_talk(what):
+    """A native law's guard is in IsGuardFaction and our native guard talk faction; one in Skyrim's GuardDialogueFaction
+    ("by order of the Jarl") or of a GuardVoiceTypes voice (the Jarl, an arrow in the knee) fails, as one in no talk
+    faction or the other law's does."""
+    from tools.places.people import GUARD_TALK
+    c = with_owing(ctx())
+    c["plan"]["people"]["npcs"][0]["role"] = "guard"
+    got = c["dump"]["npcs"][0]
+    got["faction_keys"] += {"ours": [C.IS_GUARD_FACTION, GUARD_TALK["native"]],
+                            "stock": [C.IS_GUARD_FACTION, GUARD_TALK["native"], C.STOCK_GUARD_FACTION],
+                            "voice": [C.IS_GUARD_FACTION, GUARD_TALK["native"]],
+                            "none": [C.IS_GUARD_FACTION], "foreign": [C.IS_GUARD_FACTION, GUARD_TALK["foreign"]]}[what]
+    if what == "voice":
+        got["voice_edid"] = "MaleGuard"
+    probs = C.guard_talk_problems(c, "native")
+    assert (probs == []) == (what == "ours"), (what, probs)
 
 
 def test_a_foreign_law_keeps_vanillas_yield():

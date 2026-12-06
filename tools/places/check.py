@@ -1887,15 +1887,20 @@ def island_report(ctx, person: str | None = None) -> list[str]:
 
 
 JAIL_FLAGS = ("TrackCrime", "CanBeOwner")
-GUARD_FACTIONS = ("Skyrim.esm:086EEE", "Skyrim.esm:02BE3B")  # IsGuardFaction, GuardDialogueFaction: the arrest lines' speakers
+IS_GUARD_FACTION = "Skyrim.esm:086EEE"
+# Skyrim's guard talk reaches an actor by these routes (measured on the quests' dialogue conditions): DialogueCrimeGuards
+# (its arrest lines: the Jarl, the hold, the Thane) an IsGuard actor in GuardDialogueFaction; DialogueGuardsGeneral (its
+# chatter: an arrow in the knee, the Jarl, Skyrim) an actor of a GuardVoiceTypes voice (Skyrim.esm 0B3E4E)
+STOCK_GUARD_FACTION = "Skyrim.esm:02BE3B"
+STOCK_GUARD_VOICES = ("MaleGuard", "MaleNordCommander", "FemaleNord")
 NOTES: list[str] = []  # what a passing check says plainly; main prints them
 
 
 def resist_problems(ctx, cf: dict, jail: dict, native: bool) -> list[str]:
-    """Native law: the resist line first in vanilla's resist topic, said only by this faction's guards, Goodbye,
+    """Native law: the resist line first in our resist topic, said only by this faction's guards, Goodbye,
     running TIF_ARG_NoSurrender at its start with Guards the place's guard faction (the guards then take no
     surrender). Foreign law: no line of ours there for this faction, so vanilla's resist and its yield stand."""
-    from tools.places.people import RESIST_SCRIPT, RESIST_TOPIC
+    from tools.places.people import OUR_RESIST as RESIST_TOPIC, RESIST_SCRIPT
     topic = next((t for t in ctx["dump"].get("topics") or [] if t["fk"] == RESIST_TOPIC), None)
     ours = [i for i in (topic or {}).get("infos") or []
             if any(c.get("fn") == "GetInFaction" and c.get("faction") == cf["fk"] for c in i.get("conditions") or [])]
@@ -1904,7 +1909,7 @@ def resist_problems(ctx, cf: dict, jail: dict, native: bool) -> list[str]:
     rs = jail.get("resist") or {}
     info = next((i for i in ours if i["fk"] == rs.get("info")), None)
     if info is None:
-        return [f"the native resist line {rs.get('info') or '(none planned)'} is not in vanilla's resist topic {RESIST_TOPIC} "
+        return [f"the native resist line {rs.get('info') or '(none planned)'} is not in our resist topic {RESIST_TOPIC} "
                 f"for the guards of {cf['edid']}: the guards would take a surrender"]
     bad = []
     if info.get("previous"):
@@ -1931,9 +1936,10 @@ def check_jail(ctx) -> list[str]:
     goods chest, out of reach under the ground, empty, never respawning, owned by the faction; no PLCN; the Owing's
     line first in vanilla's "go to jail" topic, said only by this faction's guards, running vanilla's fragment that
     keeps the player's belongings; and the resist line that takes no surrender (`resist_problems`), which a foreign
-    law's faction never has. Either way every guard is in IsGuardFaction and GuardDialogueFaction. A place with
-    no sentence fines only, which is said, not failed, unless its law is native (the Owing is then missing)."""
-    from tools.places.people import GO_TO_JAIL, OWING_LINE, OWING_PROMPT
+    law's faction never has. Either way every guard is in IsGuardFaction and our guard dialogue faction of its law
+    (`guard_talk_problems`). A place with no sentence fines only, which is said, not failed, unless its law is native
+    (the Owing is then missing)."""
+    from tools.places.people import OUR_GO_TO_JAIL as GO_TO_JAIL, OWING_LINE, OWING_PROMPT
     ppl = ctx["plan"].get("people") or {}
     cf = ppl.get("crime_faction") or {}
     pid = ctx.get("place_id") or ctx["plan"].get("place_id")
@@ -1945,10 +1951,8 @@ def check_jail(ctx) -> list[str]:
         if cf.get("law") == "native":
             return [f"{pid}: native law with no Owing: run `draft jail {pid}`"]
         NOTES.append(f"jail: {pid} has no sentence ({cf.get('law_why') or cf.get('law') or 'no jail room'}): its crime faction fines only")
-        # with no sentence, vanilla's "go to jail" line must never be offered: no guard speaks the arrest lines
-        return [f"{n['id']}: a guard in GuardDialogueFaction, whose arrest lines offer a sentence {pid} does not have"
-                for n in ppl.get("npcs", []) if n.get("role") == "guard" and m["npcs"].get(n["fk"]) is not None
-                and GUARD_FACTIONS[1] in (m["npcs"][n["fk"]].get("faction_keys") or [])]
+        # with no sentence, no "go to jail" line may be offered: no guard speaks the arrest lines
+        return guard_talk_problems(ctx, None)
     owing = jail.get("owing")
     bad = []
     # the space where the sentence is served as the read-back names it: the jail's cell's editor id, or outside
@@ -2021,7 +2025,7 @@ def check_jail(ctx) -> list[str]:
         topic = next((t for t in ctx["dump"].get("topics") or [] if t["fk"] == GO_TO_JAIL), None)
         info = next((i for i in (topic or {}).get("infos") or [] if i["fk"] == owing.get("info")), None)
         if info is None:
-            bad.append(f"the Owing's line {owing.get('info')} is not in vanilla's go-to-jail topic {GO_TO_JAIL}")
+            bad.append(f"the Owing's line {owing.get('info')} is not in our go-to-jail topic {GO_TO_JAIL}")
         else:
             if info.get("prompt") != OWING_PROMPT:
                 bad.append(f"the Owing's line reads {info.get('prompt')!r}, not {OWING_PROMPT!r}")
@@ -2033,12 +2037,34 @@ def check_jail(ctx) -> list[str]:
             if ((info.get("fragment") or {}).get("file") or "").upper() != want.upper():
                 bad.append(f"the Owing's line runs {(info.get('fragment') or {}).get('file')}, not vanilla's {want} (the sentence that keeps the player's belongings)")
     bad += resist_problems(ctx, cf, jail, bool(owing))
+    return bad + guard_talk_problems(ctx, "native" if owing else "foreign")
+
+
+def guard_talk_problems(ctx, law: str | None) -> list[str]:
+    """No guard of ours is reached by Skyrim's guard talk: none in GuardDialogueFaction (DialogueCrimeGuards: "by order
+    of the Jarl"), none of a GuardVoiceTypes voice (DialogueGuardsGeneral: the Jarl, the hold, an arrow in the knee).
+    With a sentence (`law`), each guard is in IsGuardFaction and our guard dialogue faction of that law, so our arrest
+    quest (CrimeTalk.cs) speaks to them; with none, in no guard dialogue faction at all."""
+    from tools.places.people import GUARD_TALK
+    ppl = ctx["plan"].get("people") or {}
+    m = mine(ctx)
+    bad = []
     for n in ppl.get("npcs", []):
         got = m["npcs"].get(n["fk"])
-        if n.get("role") == "guard" and got is not None:
-            gone = [f for f in GUARD_FACTIONS if f not in (got.get("faction_keys") or [])]
+        if n.get("role") != "guard" or got is None:
+            continue
+        fks = got.get("faction_keys") or []
+        if STOCK_GUARD_FACTION in fks:
+            bad.append(f"{n['id']}: a guard in Skyrim's GuardDialogueFaction, whose arrest lines name the Jarl and the hold")
+        if (got.get("voice_edid") or "") in STOCK_GUARD_VOICES:
+            bad.append(f"{n['id']}: a guard of voice {got['voice_edid']}, which Skyrim's guard chatter (DialogueGuardsGeneral) reaches")
+        if law is None:
+            bad += [f"{n['id']}: a guard in our {k} guard talk faction, whose arrest lines offer a sentence the place does not have"
+                    for k, f in GUARD_TALK.items() if f in fks]
+        else:
+            gone = [f for f in (IS_GUARD_FACTION, GUARD_TALK[law]) if f not in fks]
             if gone:
-                bad.append(f"{n['id']}: a guard not in {', '.join(gone)} (vanilla's arrest lines need both)")
+                bad.append(f"{n['id']}: a guard not in {', '.join(gone)} (our arrest lines of {law} law need both)")
     return bad
 
 
