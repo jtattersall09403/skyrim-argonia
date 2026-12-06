@@ -304,3 +304,11 @@ def test_the_form_ids_commit_must_reach_origin_in_the_same_step():
     s = (GPU / "places_deploy.sh").read_text()
     i = s.index('-m "places preflight: the form ids its build gave"')
     assert "git diff --quiet origin/main -- $gen" in s[i:i + 600] and "not on origin/main" in s[i:i + 600]
+
+
+def test_the_world_form_ids_the_check_gives_are_its_own_files():
+    """A sign's texture set given a world form id by the places plugin's write refused every later run as foreign."""
+    import re
+    s = (GPU / "deploy_keys.sh").read_text()
+    rx = re.search(r"SEAL_GENERATED='([^']+)'", s).group(1)
+    assert re.match(rx, "newworld/sources/world_formids.json") and not re.match(rx, "newworld/sources/other.json")
