@@ -460,6 +460,44 @@ world entries they name, the walk's settings and the walker's code, so only what
 (`--no-cache` keeps nothing; the folder is safe to delete). Each quest's walk stops at a time limit (180 s,
 `--time-limit`) with a `reach-time` fault naming what it had not reached and how many states it searched.
 
+## Directions
+
+Every quest can be finished by following what people say and what the world shows (road signs, the boats, coaches and
+rootworms of the [travel network](travel-network.md)), without the marker; the marker stays as well. A stage that sends
+the player to another place (its `place` differs from the stage before it, in its quest or in the quest that starts
+it) carries `sends` in its record, and the giver's line and the stage's journal entry say every part of it:
+
+    sends:
+      from: jal-veesa                      # where the player stands when told
+      to: helstrom                         # where they go
+      lines: [mn04:topic.mn04-ride]        # the topics that tell the way (`<code>:` for another record's)
+      routes:
+      - - {by: rootworm, to: helstrom, fare: 25}
+      - - {by: foot, way: road, to: outpost-m6-m66, heading: south, distance: a fair walk}
+        - {by: foot, way: marsh, heading: south, distance: a long walk}
+
+- A **leg** runs from the end of the one before (the first from `from`) to its `to` (the last leg's is `sends.to`).
+  On foot: `way` is `road` (a road joins its ends, no more than a third longer than the straight line), `marsh` or
+  `water`; `heading` is an eight-point compass word for the leg's bearing, or for the way its road leaves ("follow
+  the road east"); `distance` is a phrase of the distance table for the length walked (`a short walk` under 200 m,
+  `a fair walk` under 600 m, `a long walk` under 2 km, `far off` beyond: dialogue-write's bands); `past` names
+  drafted places on the way. By `boat`, `coach` or `rootworm`: a route of the travel network, with its fare if told.
+- A place 1 km or more away (straight) is far: it gets a route on foot and, where the network serves it, the
+  network's route.
+- `lines` name who tells it; a way back the player already came may instead be `back: true`, told by the journal.
+- The journal entry and the lines between them say every place, heading, road, distance word, landmark and
+  service; the journal records only what the line said (the giver tells the way, the entry writes it down).
+- A riddle side quest's place is the one exception: no directions and no marker until it is found.
+
+`python3 -m tools.questform.directions check <record>` measures each claim against the world's tables (place
+positions, the road graph, the travel network, the signposts the world's signposts stage plants) and prints each
+fault beside the measured fact. It also reads every written line of the record that names one other place with a
+distance phrase, against the way from where its speaker stands. A road leg with no signpost naming its end is printed
+as a world patch owed (a sign), never a fault of the quest. `sends` lists the stages that send, and `facts FROM TO`
+gives a writer the measured route. Records written before the rule are listed in `story/data/directions_owed.json`
+and leave it when their directions are written. The lane check runs it for every changed record and the record of
+every changed line file.
+
 ## The gate
 
 `make check` runs the form's unit tests and `python3 -m tools.questform gate`: the example

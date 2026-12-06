@@ -173,6 +173,16 @@ TALLY = "tools/questform/provingground/tally.json"
 TALLY_SOURCES = ("newworld/story/quests/main/", "tools/questform/provingground/planned.json", "tools/questform/provingground/tally.py")
 
 
+def directions_records(paths: list[str]) -> list[str]:
+    """The quest records whose directions a change reaches: a changed record, or the record of changed lines."""
+    views = REPO / "newworld/story/quests"
+    out = {p for p in paths if p.startswith("newworld/story/quests/") and p.endswith(".yaml") and (REPO / p).exists()}
+    for p in paths:
+        if p.startswith("story/data/quest_lines/") and p.endswith(".json"):
+            out |= {str(v.relative_to(REPO)) for v in views.glob(f"*/{Path(p).stem}.yaml")}
+    return sorted(out)
+
+
 def tables_made(stdout: str) -> list[str]:
     """The committed table files the refresh changed: the last line it prints (the tools it runs print their own
     progress lines above it, which are not files)."""
@@ -317,6 +327,11 @@ def main(argv=None) -> int:
         elif _git("status", "--porcelain", "--", TALLY):
             print(f"land gate: the block-shape tally was remade from the lane's records: commit {TALLY} by path, then make land again")
             ok = False
+    recs = directions_records(paths) if ok else []
+    if recs:
+        ok = step(f"directions ({len(recs)} quests)", [_py(), "-m", "tools.questform.directions", "check", *recs],
+                  "python -m tools.questform.directions check <record> names each claim with the measured fact: fix "
+                  "the stage's `sends`, its journal or its line (docs/design/quest-form.md, Directions)")
     for pid in places_of(paths) if ok else []:   # its place rows kept by what they read (tools/places/draft/rowcache.py)
         ok = draft_check(pid, a.base) and ok
     if ok and any(p.startswith("story/data/sick-hist-") or p.endswith("/states.jsonl") for p in paths):

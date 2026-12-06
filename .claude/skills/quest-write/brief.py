@@ -404,6 +404,12 @@ def main() -> int:
             dirs = [s_["directions"] for s_ in q["stages"] if s_["id"] in t["stages"] and s_.get("directions")]
             L += [f"- Directions to give (landmarks, the way, compass points and a word for how far; never a count): "
                   f"{talk_route.in_words(d)}" for d in dirs]
+            from tools.questform import directions as qd
+            for s_ in q["stages"]:
+                sd = s_.get("sends") or {}
+                if any(r.rpartition(":")[2] == t["id"] for r in sd.get("lines") or []):
+                    L.append(f"- The way to tell, every leg in order (the journal of stage {s_['id']} writes it down; "
+                             f"the directions check reads both): {qd.route_words(sd)}")
             L += [f"- {p['name']}'s knowledge at stage {first}:"] + [f"  - `{f}`: {v_}" for f, v_ in column(c, first).items()]
             L += [f"- The player already knows at stage {first} (anything else is explained when first named):"]
             L += [f"  - `{f}`: {claims.get(f, f)}" for f in knows_at(first)]

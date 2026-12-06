@@ -189,7 +189,10 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   short way" or "not far" (under 200 m), "a fair way" (under 600 m), "a long walk" (under 2 km), "far" beyond; or
   it is the landmark itself ("until you reach the wreck", "just past the burnt-out house"). Most often a place is
   placed beside another the player knows ("it is just north of the dock"); a route is two to four steps in order,
-  each ending at its landmark and its side, and a longer way names the place to ask at next. A speaker may hedge
+  each ending at its landmark and its side, and a longer way names the place to ask at next. A quest giver who sends
+  the player somewhere tells the brief's whole route, every leg in order: the road or water, the compass word, the
+  distance word, the landmark, and for a far place the boat, coach or rootworm and where to take it as well as the
+  way on foot; the journal writes down exactly this, and the directions check reads both. A speaker may hedge
   ("I think", "they say") or warn of a miss ("if you reach the water, you have gone too far") as their personality
   would. Never add a landmark, change a heading, skip a turn or make a way longer or shorter than its word;
   `talk_check` reads compass points, landmark order and distance words back against the measured route.

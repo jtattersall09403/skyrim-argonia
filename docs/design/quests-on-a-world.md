@@ -185,7 +185,9 @@ each line beside its speaker's measured surroundings and lists every claim the f
 the writer checks each topic's lines against its intent and the facts its stage's plan needs told there (the paper
 player played the record with those intents, so the written quest is not played again). Lines live in the story data (`story/data/quest_lines/<code>.json` beside the record) and nowhere else. A line tells; a question is a
 choice with a topic per reply; a line offers only what its result delivers, and a line that moves a stage never
-refuses. A prompt is a sentence the player would say with what they know. Journal entries tell one step each, in the
+refuses. A prompt is a sentence the player would say with what they know. A stage that sends the player elsewhere has its `sends` (quest-form.md, "Directions"): the giver tells the way on
+foot and, for a far place, by the travel network, and the journal writes it down; `python3 -m
+tools.questform.directions check` measures every claim. Journal entries tell one step each, in the
 first person and the past tense, only what the player has done; objectives are imperatives with a target. Every
 word the player reads is plain ASCII (straight quotes, "-" for a dash, "..." for a trailing-off): the game's fonts
 draw the typographer's marks as a box or nothing.

@@ -99,7 +99,9 @@ Play
 7. Is each thing to do next its own stage, with an entry that records only what the player was just told, saw or
    overheard (each fact with a carrier in the world) and tells that step only (first person, past tense, a varied call
    to action), an objective in the imperative and a target switched on at it? Can the step also be followed from the
-   entry's words (landmark, direction, a word for how far)? Does the entry name the thing to get or do, the place
+   entry's words (landmark, direction, a word for how far)? Does every stage that sends the player to another place
+   carry `sends`, with a way on foot and, for a far place, the travel network's way, said by the giver and written in
+   the entry, and does `python3 -m tools.questform.directions check` pass? Does the entry name the thing to get or do, the place
    and what stands in the way, without a menu of ways through (lint B22), and without being so vague that a new
    player could not say what to get, where, and what is in the way? Does any mention of another route say only that
    there is one, with its carrier at or before that stage?

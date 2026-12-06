@@ -353,6 +353,14 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   OR 2026-11-10). A lore fact said by two or three people is fine (OR 2026-11-08).
 - Directions are Morrowind's: a route by real landmarks from the world, in words, never a count of paces
   (walk 3, OR 2026-11-08, 2026-11-12).
+- Every quest can be finished "by following people's directions (which should get recorded in the journal), plus
+  standard wayfinding things like road signs and in-game fast travel network, rather than just blindly following the
+  quest markers". A giver who sends the player somewhere tells "how to get there (if it's far away this should
+  include fast travel option - like boat from X to y then to z then follow the road north etc - and an on-foot
+  option)", the journal records it, and it is "correct against the actual game/world". The place sent to can be a
+  topic of people who would know it, for further directions from where they stand; a giver may only name a town to
+  ask in ("You may need to grease some palms"), where several people hint and tell on Speech or a bribe. Markers
+  stay (OR 2026-12-06).
 - A speaker never describes their own doings in an accuser's words (a robber does not say "robbery"). No
   closing question that does not follow from the line. The player does not know a speaker's trade until told. No
   two people share a sentence word for word. Talk of trade or of danger is true of what the player will then meet

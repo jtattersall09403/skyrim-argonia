@@ -72,7 +72,9 @@ stage: their death fails the quest below it and, from it on, moves the quest on 
 
 **Every objective has a marker**, save a riddle side quest's place before it is found. Every shown stage has an
 objective with a target switched on; the quest becomes the tracked one with its first objective. Directions in words
-are given as well, never instead.
+are given as well, never instead, and are enough alone: every stage that sends the player to another place carries
+`sends` (quest-form.md, "Directions"), told by the giver, written in the journal and measured by `python3 -m
+tools.questform.directions check`.
 
 **Everything said is true of the built world, by how it is made.** A quest never describes a world; it is written
 onto one. Each step takes its facts from what exists at that step and passes on only what the next can keep:

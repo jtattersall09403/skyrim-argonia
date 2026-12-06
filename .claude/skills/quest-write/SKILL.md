@@ -275,13 +275,18 @@ The sections are those of [quest-record.md](quest-record.md) §2.
 7. **`shapeData`** for each shape.
 8. **Stages**: journal, objectives with targets, `successors` and `failForward` with their gates, `onEnter`,
    `ending`, `actions` or `approaches`, `learns`, `directions`, `hidden` for the stage the quest waits at before its
-   opening line. Conditions and actions only in the terms the compiler accepts (quest-record.md §intro; a use or a
+   opening line. A stage that sends the player to another place carries `sends` (quest-form.md, "Directions"): from
+   `python3 -m tools.questform.directions facts FROM TO` take the road, the heading, the distance word, a drafted
+   landmark on the way and, for a place 1 km or more away, the travel network's route as well as a way on foot; name
+   the giver's topics in `lines`. Its journal entry writes down that way as the giver told it, and the giver's line
+   brief carries it. Conditions and actions only in the terms the compiler accepts (quest-record.md §intro; a use or a
    read is a `thing_hook` row there); a term the compiler refuses is outside the ceiling.
 9. **Endings**: two or more, each with its outcome table ([principles/choices.md](principles/choices.md)): what the
    player gains and loses in play, who pays and where the player sees it, and the record's `world` and `rewards`
    actions that build each row; fixed rewards.
 10. **Journal text** is each stage's `journalText` in the record, its one home; a rewrite from the journal brief is
-    written back there. With it, each shown stage's `information` (§3a).
+    written back there. With it, each shown stage's `information` (§3a). `python3 -m tools.questform.directions check
+    <record>` passes: every `sends` claim true of the world, and said in the entry and the giver's line.
 10b. **Terms**: the quest's `terms` (§3a step 5).
 11. **Topics**, per person and stage window, in the order the player meets them:
     - the prompt is a sentence the player would say with only the names and facts they have then, never a bare label;

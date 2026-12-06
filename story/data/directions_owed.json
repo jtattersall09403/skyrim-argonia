@@ -1,0 +1,17 @@
+{
+ "why": "Quest records written before directions became a rule of the quest form (owner, 2026-12-06): each gets its `sends` and journal directions when its record is next written or changed, and leaves this list then (tools/questform/directions.py).",
+ "quests": [
+  "quest.main.mn06",
+  "quest.main.mn07",
+  "quest.main.mn08",
+  "quest.main.mn09",
+  "quest.main.mn10",
+  "quest.main.mn11",
+  "quest.main.mn12",
+  "quest.main.mn13",
+  "quest.main.mn14",
+  "quest.main.mn15",
+  "quest.main.mn16",
+  "quest.main.mn17"
+ ]
+}

@@ -22,10 +22,12 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 2. `python3 -m tools.questform.scenes check`: every place's scenes keep their rules, and each one's two speakers
    share an hour outdoors and awake (a scene that never could is named and left out of the build; its cure is in
    place-routines).
-3. `make questform reach`: the gate's form check against `story/data/questform_owed.json` and every compiled quest
+3. `python3 -m tools.questform.directions check`: every sending stage's directions true of the built world and said
+   in its line and journal; each world patch owed it prints (a missing signpost) goes to the world-build lane.
+4. `make questform reach`: the gate's form check against `story/data/questform_owed.json` and every compiled quest
    walked to a completed ending. A quest that now fits leaves the owed list with `python3 -m tools.questform owed
    --write`.
-4. Read each form's enemies (a creature, or a person the player fights) before it is built. An enemy is switched on at
+5. Read each form's enemies (a creature, or a person the player fights) before it is built. An enemy is switched on at
    the stage that needs it, never earlier, and it stands where nothing friendly is within its reach. A person made
    hostile by the form fights everyone near him. In a place full of friendly people, he starts unhostile and turns on
    the player by his own line (`speaker_hostile`). An enemy switched on early fights whoever is near: the place's
