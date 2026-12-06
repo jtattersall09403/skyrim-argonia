@@ -62,6 +62,7 @@ if [ $preflight = 1 ]; then
   # a seal is of a commit: refused while the tree holds edits not committed (the preflight's own files excepted)
   foreign=$(tree_foreign)
   [ -z "$foreign" ] || { echo "places preflight refused: the tree is not its commit; commit or clear these first:" >&2; echo "$foreign" >&2; exit 1; }
+  built_from=$(git rev-parse HEAD)   # the commit the build reads; the seal names it, whatever lands meanwhile
 fi
 if [ $from_seal = 0 ]; then
 if [ $quests_only = 1 ]; then
@@ -237,11 +238,13 @@ if [ $preflight = 1 ]; then
     tooling/lane_commit.sh -m "places preflight: the form ids its build gave" -- $gen \
       || { echo "places preflight: its form ids could not be committed" >&2; exit 1; }
   fi
-  seal_make "$lay_key" "$(git rev-parse HEAD)" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
+  [ "$(git rev-parse HEAD)" = "$built_from" ] || [ -n "$gen" ] \
+    || { echo "places preflight refused: the tree moved under the build ($built_from to $(git rev-parse --short HEAD)): run again" >&2; exit 1; }
+  seal_make "$lay_key" "$built_from" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
     Argonia.esp="$argonia" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
     "${ps[@]}" "${ds[@]}" "world@$esm" || { echo "places preflight: the seal could not be written" >&2; exit 1; }
-  echo "PLACES PREFLIGHT OK: build $lay_key sealed at $SEAL_DIR/$lay_key (main $(git rev-parse --short HEAD)); nothing sent"; exit 0
+  echo "PLACES PREFLIGHT OK: build $lay_key sealed at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after}); nothing sent"; exit 0
 fi
 fi   # the build-VM part: a lay ships a seal and builds nothing
 hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"

@@ -121,3 +121,5 @@ def test_a_preflight_seals_only_a_commit(tmp_path):
     s = (GPU / "places_deploy.sh").read_text()
     assert s.index("foreign=$(tree_foreign)") < s.index("refresh --dry-run")
     assert s.index("tooling/lane_commit.sh") < s.index('seal_make "$lay_key"')
+    assert s.index("built_from=$(git rev-parse HEAD)") < s.index("refresh --dry-run")
+    assert 'seal_make "$lay_key" "$built_from"' in s
