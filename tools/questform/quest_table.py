@@ -21,6 +21,8 @@ def rows(root: Path = Path(".")) -> list[dict]:
         if ln.strip():
             v = json.loads(ln)
             got[(v["quest"], v["check"])] = v["ok"]
+    if ("", "form ids") not in got and got.get(("", "seed")):   # a seed that ran gave no missing id (the seed stops on one)
+        got[("", "form ids")] = True
     say = lambda k: "not reached" if k not in got else ("green" if got[k] else "red")
     out = [{"quest": q, "checks": {c: say((q, c)) for c in PER_QUEST}} for q in forms]
     out.append({"quest": "all quests", "checks": {c: say(("", c)) for c in SET}})

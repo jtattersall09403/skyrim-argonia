@@ -78,3 +78,10 @@ def test_every_place_green_passes_with_its_table(tmp_path):
     r, table = _judge(tmp_path, {"camp": GREEN, "helstrom": GREEN})
     assert r.returncode == 0, r.stdout + r.stderr
     assert all(v == "green" for p in table["places"] for v in p["checks"].values())
+
+
+def test_quest_rows_written_before_the_form_ids_row_read_green_when_the_seed_ran(tmp_path):
+    from tools.questform.quest_table import rows
+    (tmp_path / "out/questform-nw").mkdir(parents=True)
+    (tmp_path / "out/questform-nw-verdicts.jsonl").write_text('{"quest": "", "check": "seed", "ok": true}\n')
+    assert rows(tmp_path)[-1]["checks"]["form ids"] == "green"
