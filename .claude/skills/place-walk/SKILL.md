@@ -41,7 +41,9 @@ first move (`--place <place-id>` when the walk id is not of that form); it recor
 sound when the play machine has a capture device that hears the game. Every `hand.sh` move is logged by itself. At
 each stand and each verdict the walker runs `python3 -m tools.ingame.walkfilm note "<text>"`: one or two plain
 sentences for a viewer who knows nothing of the project, saying what is being checked, what is seen and what is
-concluded (no ids, file names or tool names). `walkfilm status` reads the recording's size and length on the play
+concluded (no ids, file names or tool names). A note is written after its stills are read cold and says only what
+those frames show: the cure that was meant, a record or a check's pass is never a caption, and a frame that shows
+a fault has the fault said, whatever the walk set out to confirm. `walkfilm status` reads the recording's size and length on the play
 machine while it runs, and says whether sound is being captured. `python3 -m tools.ingame.walkfilm stop` ends it,
 fetches the recording and cuts the film: a few seconds of each move with its still stretches dropped, each note held
 long enough to read, everything between them dropped, captions at the bottom, about 8 MiB. The film replaces the
