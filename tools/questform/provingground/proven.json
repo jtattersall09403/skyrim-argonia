@@ -202,6 +202,13 @@
    "rekeyed_from": "ArgoniaProvingGround-05e1d2588e04.esp",
    "rekeyed_fields": []
   },
+  "ref.created:container": {
+   "hash": "58bc3110395613c2",
+   "station": "pg43",
+   "log": "hand: walked on 1e3a188dd7c2 on a new game: Begin station 46 with Keeper 46 by play; the recorder said PASS; sqv ARG_PG_PG43B: running at stage 10, aliases in order pack 1E800293, jar FF00089A (created in the pack), owner 1E800296, all filled (stills 7795, 7802; post 46 reached by a console move)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
+  },
   "ref.held": {
    "hash": "931365afd21e42c0",
    "station": "pg37",
@@ -642,13 +649,11 @@
    "rekeyed_fields": []
   },
   "start.quest_stage": {
-   "hash": "405fb2c9726a5b48",
-   "station": "pg11",
-   "log": "hand: film pgproof-0fca on plugin 0fca567cdc5f; stills 2764-2777; console: A 10 then 30 completed, B 10, 30, closed by Keeper 8B, C 10; on-screen PASS Station 8",
-   "esp": "ArgoniaProvingGround-0f2d64426aae.esp",
-   "esp_sha": "87d5268598d1d27a",
-   "rekeyed_from": "ArgoniaProvingGround-05e1d2588e04.esp",
-   "rekeyed_fields": []
+   "hash": "58bc3110395613c2",
+   "station": "pg43",
+   "log": "hand: walked on 1e3a188dd7c2 on a new game: Begin station 46 with Keeper 46 by play; the recorder said PASS; sqv ARG_PG_PG43B: running at stage 10, aliases in order pack 1E800293, jar FF00089A (created in the pack), owner 1E800296, all filled (stills 7795, 7802; post 46 reached by a console move)",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "trigger.arrive:marker@outside": {
    "hash": "bd4e850baf399327",
