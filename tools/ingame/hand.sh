@@ -13,7 +13,7 @@ if [ "${1:-}" = inv ] && [ $# -eq 3 ]; then
 fi
 # hand.sh aerial <place>...: each place seen whole from the air (tools/ingame/aerial.py)
 [ "${1:-}" = aerial ] && [ $# -ge 2 ] && { shift; cd "$(dirname "$0")/../.." && exec "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.aerial "$@"; }
-[ "${1:-}" = door ] && [ $# -ge 3 ] && [ "${2#-}" = "$2" ] && { shift; exec "$(dirname "$0")/door.sh" "$@"; }   # hand.sh door: a door used as a player does
+[ "${1:-}" = door ] && [ $# -ge 3 ] && { [ "$2" = --by-play ] || [ "${2#-}" = "$2" ]; } && { shift; exec "$(dirname "$0")/door.sh" "$@"; }   # hand.sh door: a door used as a player does
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
 label=$1; shift
 # a walk being filmed (tools/ingame/walkfilm.py) gets this move in its log, so the cut keeps it

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# A door used as a player uses it, five stills: hand.sh door <place> <door id or its tail> [places dir] [label]
+# A door used as a player uses it, five stills: hand.sh door [--by-play] <place> <door id or its tail> [places dir] [label]
+#   --by-play   the door must be picked by play: a locked door is never unlocked by the console, the walk stops there
 #   1door       standing at the door's outside arrival, looking at the door (its prompt and the name it shows)
 #   2inside     E pressed: the room on arriving, facing in
 #   3turn       turned round in the room
@@ -8,6 +9,7 @@
 # The arrival, the room and the room's door are read from the place files (this tree's newworld/places unless a
 # places dir is given); nothing is written but the stills.
 set -euo pipefail
+by_play=0; [ "${1:-}" = --by-play ] && { by_play=1; shift; }
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd)
 place=$1; id=$2; P=${3:-$repo/newworld/places}; L=${4:-door-$place-${id: -6}}
 py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
@@ -22,9 +24,12 @@ w=$(at_ "$p"); echo "  at the door: $w"
 ptr=$("$py" "$here/door_points.py" --pointed "${p%.jpg}.json")
 if [ -n "$ptr" ]; then
   q=$(shot "$H" "$L-lock" -Cmd "ref=$ptr" -Wait); lk=$("$py" "$here/door_points.py" --lock "${q%.jpg}.json")
-  rm -f "${q%.jpg}".*
-  case $lk in locked*) echo "  the door is $lk: unlocked by the console for this walk (the session is not saved)"
-    shot "$H" "$L-unlock" -Console "prid $ptr|unlock" -Wait | { read -r u; rm -f "${u%.jpg}".*; } ;; esac
+  echo "  lock: $lk ($q)"
+  case $lk in locked*)
+    if [ $by_play = 1 ]; then echo "DOOR $ptr IS $lk AND MUST BE PICKED BY PLAY: not unlocked" >&2; exit 6; fi
+    u=$(shot "$H" "$L-unlock" -Console "prid $ptr|unlock" -Wait)
+    echo "  UNLOCKED BY THE CONSOLE: door $ptr was $lk; a console stand-in for this walk (the session is not saved): $u" ;;
+  esac
 fi
 p=$(shot "$H" "$L-2inside" -Keys E -Wait); echo "$p"
 w=$(at_ "$p")

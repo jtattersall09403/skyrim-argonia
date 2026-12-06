@@ -72,8 +72,9 @@ By hand: `tools/ingame/hand.sh`.
    (the door and its prompt; inside on arriving; turned round; the room's door back out; outside again). A door
    inside a room is stood at from `look <place> in <room> stand <door>`, square on to its leaf and within the game's
    reach of it; a door's leaf can stand hundreds of units off its origin, so a stand by its coordinates proves
-   nothing about its prompt. A locked door is unlocked by the console before E (the door tool does this and says
-   the lock); E on a lock opens the lockpicking screen, and leaving it leaves the game without its HUD or a working
+   nothing about its prompt. A locked door is unlocked by the console before E (the door tool does this, says each
+   unlock in its output and keeps the unlock's still, which the walk's tally counts as a console stand-in); a door a
+   quest needs picked by play is walked with `hand.sh door --by-play`, which stops at the lock instead. E on a lock opens the lockpicking screen, and leaving it leaves the game without its HUD or a working
    E. A caption's pointer marked "the console's pick" is what `prid` selected, not what the crosshair rests on.
    A person whose AI is stopped by the console (`tai`) stays put but cannot speak a reply (his topic greys, a generic
    line comes back and nothing the line does happens): turn his AI on before talking to him.
