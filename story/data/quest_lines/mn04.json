@@ -138,9 +138,7 @@
      "You found the Unbound and Cuts-the-Old-Knot, a draught for \"the Eye\" and a grey paste that they call the seal. I have heard all of it.",
      "This is more than a root-herald can judge. It must go to Nesh-Deeka, who hears the order's people in the south and sends them where they are needed.",
      "In Helstrom she is known as the keeper of the city's runners, in the Runners' Room of the Xanmeer. That is where she sees the order's people.",
-     "Helstrom is the oldest city, a long way to the south, and the Xeech-Leel's council sits there.",
-     "On foot, take the road south to Teel-Fen Weir, which is a good walk. From the weir, go on south across the marsh to Helstrom.",
-     "That is a long walk through deadly country, so you would do better to ride the rootworm. Take these hundred gold for your work."
+     "Helstrom is the oldest city, a long way to the south, and the Xeech-Leel's council sits there. You will go by the rootworm and no other way, because the country between here and Helstrom is too dangerous for you yet. Take these hundred gold for your work."
     ],
     "facts": [
      "fact.mn04.handler"
@@ -155,7 +153,7 @@
     "variant": "main",
     "prompt": "How do I get to Helstrom?",
     "lines": [
-     "Do not go by the road, because it runs through deadly country. Ride the rootworm instead.",
+     "Ride the rootworm; I will send you no other way. No road runs on past Teel-Fen Weir, and you are not ready for the country beyond it.",
      "The rootworm is a worm about eight feet long, with clear flesh. It races through the tunnels of the Hist roots, under the mud.",
      "It swallows its rider whole. It digests so slowly that a rider could live in its belly for months.",
      "Watch through its clear flesh for bubbles, because where you see them there is an air pocket. Push up through its soft skin there to get off."
@@ -279,7 +277,8 @@
     "variant": "main",
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
-     "Karsh-Naal Camp is east of the weir. Go out across the marsh that way, and it is a good walk before you reach it.",
+     "Karsh-Naal Camp is south-east of the weir, and no road goes there. Take the Ushaan Camp road out and wade the stream. Then it is open marsh.",
+     "About halfway over, the old Ayleid ruin of Nenria stands off to the north. A wider stream comes after it, and their longhouse sits on a knoll past that.",
      "Naga live there, and they have no tribe of their own. They take whatever a traveller carries, and they fight for anyone who pays them.",
      "Nobody with any sense goes near them. If you must go, take care."
     ],
@@ -294,7 +293,8 @@
     "variant": "main",
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
-     "From the weir, Karsh-Naal Camp lies a good walk to the east, over open marsh.",
+     "Look for a timber longhouse up on a knoll, past a broad stream. That is Karsh-Naal Camp, out in the open marsh with no road to it.",
+     "To get there, leave by the Ushaan Camp road, wade the stream outside the weir and head south-east. Cross the second stream, and you are under their knoll.",
      "The tribeless Naga there rob travellers and sell their blades to whoever has the coin.",
      "I watch the creek by night for their kind. Nobody sensible goes near that camp."
     ],
@@ -323,8 +323,8 @@
     "variant": "main",
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
-     "Karsh-Naal? Take the road south to Teel-Fen Weir. That is a good walk.",
-     "From the weir, go east across the marsh, another good walk, and you come to Karsh-Naal.",
+     "Karsh-Naal? Leave the town by the north road, where the walks come off it, and follow the road south. At both signposts, keep to the arm for Teel-Fen Weir.",
+     "The road is no use after the weir. Strike south-east over the open marsh, through one stream and then a wider one, and the camp's longhouse stands on its knoll.",
      "The Naga in that camp answer to no tribe. They rob whoever passes, and they hire themselves out as swords.",
      "I would not send one basket of smoked fish that way."
     ],
@@ -339,8 +339,9 @@
     "variant": "main",
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
-     "I would not send one coil of rope to Karsh-Naal Camp. If you must go, follow the road south as far as Teel-Fen Weir, a good walk.",
-     "At the weir, turn east into the marsh, and the camp is some way on.",
+     "I would not send one coil of rope to Karsh-Naal Camp. If you must go, leave where the walks meet the north road and take the road south to Teel-Fen Weir.",
+     "Twice it divides, and each time one arm of the signpost reads Teel-Fen Weir. Past the weir you are wading.",
+     "Two streams lie across your way to the south-east, the second broader. On a knoll beyond it, the Naga keep a timber longhouse.",
      "Those Naga belong to no tribe. They strip travellers bare, and anyone with gold can hire their swords."
     ],
     "facts": []

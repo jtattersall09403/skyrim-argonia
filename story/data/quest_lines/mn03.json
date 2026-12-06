@@ -7,7 +7,8 @@
     "prompt": "Who are you?",
     "lines": [
      "I am Heem-Jasa, and I mind the young Hist. A Hist is one of the sacred trees of my people.",
-     "Teel-Fen Weir is the camp of tents on the platform round the young tree, beside the woven weir. Jal-Veesa is a good walk north of it, up the road.",
+     "Teel-Fen Weir is the camp of tents on the platform round the young tree, beside the woven weir. Jal-Veesa lies north, up the road.",
+     "The road forks twice on the way. Both times, a signpost has an arm for the town.",
      "I make remedies from the fungus on the tree's roots, never from its sap, and sell them to the wardens."
     ],
     "facts": []
@@ -113,9 +114,9 @@
     "variant": "main",
     "prompt": "What is Karsh-Naal Camp?",
     "lines": [
-     "Karsh-Naal is where Naga with no tribe make their camp. It lies a good walk east of the weir, across the marsh.",
-     "That is about as far from here as Jal-Veesa is.",
-     "They rob people on the road. They also fight for anyone who pays them.",
+     "Karsh-Naal is where Naga with no tribe make their camp. There is no road to it.",
+     "Leave by the Ushaan Camp road and wade the stream just outside the weir. After that it is open marsh, south-east, until a second stream, wider than the first.",
+     "Their camp is across that water. They rob people on the road. They also fight for anyone who pays them.",
      "None of us at the weir goes near it."
     ],
     "facts": []
@@ -201,10 +202,10 @@
     "variant": "main",
     "prompt": "West of the weir there was a reed hide by a lone dead tree, with jars stacked in its shade.",
     "lines": [
-     "Then the place is Teel-Fen Weir, a camp of the Sedge-Wardens. It lies a good walk south of the town, by the road down the creek.",
+     "Then the place is Teel-Fen Weir, a camp of the Sedge-Wardens, south of the town. Leave by the walks off the north road and follow the road south.",
+     "It forks twice, and at each fork the signpost's arm for Teel-Fen Weir shows the way. You will see a young Hist there before anything else.",
      "Their young Hist grew from the roots of our own tree. Its minder is Heem-Jasa, and you will find her on the platform round the tree.",
-     "You saw clay jars stacked at that hide. It looks to me as if someone may be keeping stolen sap in them.",
-     "Hear what Heem-Jasa knows before you go near the hide. When you do go there, go carefully."
+     "You saw clay jars stacked at that hide. It looks to me as if someone may be keeping stolen sap in them. Hear what Heem-Jasa knows before you go near the hide. When you do go there, go carefully."
     ],
     "facts": [
      "fact.mn03.teel-fen"
@@ -220,7 +221,7 @@
     "prompt": "Tell me about Teel-Fen Weir.",
     "lines": [
      "The weir-wardens have a few tents there, raised on platforms, and they work eel traps in the creek. They are wary of strangers.",
-     "Their Hist sprang from our tree's roots within living memory. To reach the camp, take the road south from the town, down the creek. It is a good walk.",
+     "Their Hist sprang from our tree's roots within living memory. To reach the camp, keep to the road south and let the signposts decide for you. Where the road divides, twice, one arm points to Teel-Fen Weir.",
      "The tents stand on a platform round that tree, beside the woven weir. The reed hide is a short way west, by a lone dead tree at a pool's edge.",
      "Climb the low rise west of the camp and go down its far side to the pool. You cannot see the platform from there, so go with care."
     ],
