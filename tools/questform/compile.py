@@ -821,7 +821,10 @@ class Compiler:
         self.people = {}
         for t in rows:
             self.people.setdefault(t["id"], set()).add(t["person"])
-        replies = {r for v in written.values() for info in v["infos"] for r in info.get("replies", [])}
+        # an exchange in order (blocks.md: core exchange first): a topic the record or its written line names as a
+        # reply is offered only as an answer to that line, never as a topic of its own
+        replies = {r for v in written.values() for info in v["infos"] for r in info.get("replies", [])} | \
+            {r for t in rows for r in t.get("replies") or []}
         order = sorted(set(self.stage_ids) | {0})
         out, ids_of = [], {}
         for t in rows:
@@ -829,6 +832,7 @@ class Compiler:
             where = f"topic {topic} ({npc})"
             when = self.gate(t["when"], where) if t.get("when") else []
             text, prompt, ok, answers = self._text(written, t)
+            answers = answers + [r for r in t.get("replies") or [] if r not in answers]
             kind = "answer" if topic in replies else {"greeting": "greeting", "speaks-first": "topic"}.get(
                 t.get("kind"), "topic")
             base = {"speaker": npc, "kind": kind, "prompt": None if kind == "greeting" else prompt, "text": text,

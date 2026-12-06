@@ -37,8 +37,15 @@ public static class SpeaksFirstCheck
                     fails.Add($"{name} {i.FormKey}: links to {l.FormKey}, no topic of the quest");
             }
         }
+        // an exchange in order: a step a line links to (its reply) is never also offered on its own as a top-level
+        // topic, so it comes only after the line before it; a force-greet's continuation is the one exception
+        var starts = m.DialogBranches.Where(b => (b.Flags & DialogBranch.Flag.TopLevel) != 0).Select(b => b.StartingTopic.FormKey).ToHashSet();
+        var openings = blocking.Select(b => b.StartingTopic.FormKey).ToHashSet();
+        foreach (var t in m.DialogTopics.Where(t => !openings.Contains(t.FormKey)))
+            foreach (var l in t.Responses.SelectMany(i => i.LinkTo).Select(l => l.FormKey).Distinct().Where(starts.Contains))
+                fails.Add($"{t.EditorID}: its reply {(topics.TryGetValue(l, out var lt) ? lt.EditorID : l.ToString())} is also a top-level topic, offered before the line it follows");
         foreach (var f in fails) Console.WriteLine($"FAIL speaks-first-leads {f}");
-        Console.WriteLine($"speaks-first-leads: {n} opening(s), {fails.Count} fault(s)");
+        Console.WriteLine($"speaks-first-leads: {n} opening(s), {fails.Count} fault(s) (openings and exchanges in order)");
         return fails.Count == 0 ? 0 : 1;
     }
 }

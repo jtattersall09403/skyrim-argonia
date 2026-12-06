@@ -150,8 +150,10 @@ general.md's table of dramatic jobs, never scripted.
    finish for the quest to make sense: a first meeting the quest stages, the naming, the offer, the choice, the report
    back (a question that only leads into the hand-in is part of it). At those stages give that person no other topic:
    their general topics (who they are, the place, the lore) open at the stages after, and at the quest's endings
-   where they still make sense. Inside a core exchange, one step opens the next: each core topic's stages are the
-   stage its step reaches, so the player meets them in order. A person with no open core exchange is unaffected; the
+   where they still make sense. Inside a core exchange, one step opens the next: a step that reaches a new stage
+   opens the next by that stage; steps that share a stage are a chain, each the `replies` of the step before (the
+   hand-in, then the question about it; the report, then the jar, then the choice), so the player is offered only the
+   step after the line just said. A reply that follows a line which moves the stage carries the stage it lands on. A person with no open core exchange is unaffected; the
    build holds their place talk and other quests' topics while it is open.
 9. **Every check is its own line with its fallback**: the line that passes, then the line said when the check fails,
    gated on everything but the check; a refusal names what would change it. The compiler adds the check's label to

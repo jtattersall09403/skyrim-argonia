@@ -855,6 +855,8 @@ topics:
 - id: topic.mn02-give-moss
   label: I brought Sithis' beard from the weir.
   person: npc.mn.jal-veesa-minder
+  replies:
+  - topic.mn02-moss-what
   core: true
   stages: [25]
   essential: true

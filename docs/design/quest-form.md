@@ -40,7 +40,11 @@ units of his spot (farther when the door the player comes out of is farther), a 
 post. A person in a core exchange offers no other player-chosen topic while it is open: the quests' seed adds
 GetStage != n to his other quests' topics and overrides the places' talk and rumours (ArgoniaScenes.esp, loaded before
 it) with the same holds. `plugin.sh quests` reads the built plugin back for both: `coreholds --check` and
-`speaksfirst`.
+`speaksfirst`. An exchange in order is a chain, as Bethesda builds a report then a decision (MQ104
+05DD45, MS05 0534DF): a topic's `replies` (on the record, or on its written line) are offered only as linked replies to
+its line, in its branch and never as top-level topics, and a reply may have replies of its own; the last step sets the
+stage, and a reply open after the stage its line moves to keeps the stage it lands on in its window. `speaksfirst`
+fails a reply that is also a top-level topic.
 
 **Core exchange first.** A line may carry `core: true`: it belongs to its speaker's core exchange (a first meeting the
 quest stages, the naming, the offer, the choice, the report back: what the player must finish for the quest to make

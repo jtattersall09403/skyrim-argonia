@@ -969,12 +969,16 @@ topics:
   intent: "Heem-Jasa. Tells: she sees the note the player took from the hide. She asks whether her tree will live (a
     question; its answers are topic.mn03-truth and topic.mn03-comfort). Checks: nothing. Does: nothing."
   replies:
+  - topic.mn03-heem-jar
   - topic.mn03-truth
   - topic.mn03-comfort
   new: true
 - id: topic.mn03-heem-jar
   label: I brought a jar of sap from the hide.
   person: npc.mn.heem-jasa
+  replies:
+  - topic.mn03-truth
+  - topic.mn03-comfort
   core: true
   stages: [60]
   essential: false

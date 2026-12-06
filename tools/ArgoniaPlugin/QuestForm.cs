@@ -1741,6 +1741,15 @@ static class QuestForm
                     if (!answerBranch.ContainsKey(a.GetString()!)) answerBranch[a.GetString()!] = (null, owner);
             }
         }
+        // an exchange in order: an answer's own answers follow it in the same branch (Bethesda's chains of linked
+        // topics), each offered only as a reply to the line before it
+        for (var grew = true; grew;)
+        {
+            grew = false;
+            foreach (var l in lines.Where(l => S(l, "kind") == "answer" && answerBranch.ContainsKey(S(l, "id"))))
+                foreach (var a in A(l, "answers"))
+                    if (!answerBranch.ContainsKey(a.GetString()!)) { answerBranch[a.GetString()!] = answerBranch[S(l, "id")]; grew = true; }
+        }
         foreach (var l in lines)
         {
             var id = S(l, "id"); var kind = S(l, "kind"); var owner = Owner(l);
