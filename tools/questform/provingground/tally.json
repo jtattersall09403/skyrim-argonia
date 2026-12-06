@@ -242,8 +242,16 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
+  "result.change_regard:person@inside": {
+   "used_by": [
+    "MN02",
+    "MN05"
+   ]
+  },
   "result.change_regard:person@outside": {
-   "used_by": [],
+   "used_by": [
+    "MN03"
+   ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
    ]
