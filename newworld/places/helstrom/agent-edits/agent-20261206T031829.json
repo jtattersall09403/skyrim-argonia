@@ -1,0 +1,354 @@
+{
+ "save_id": "agent-20261206T031829",
+ "place_id": "helstrom",
+ "name": "helstrom: eight far-west source plants seated on the ground (the re-laid world flora left them hanging 70 to 345 units over it)",
+ "at": "2026-12-06T03:18:29Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2Y9BCV2YAXB6JH27B2HZMN80MH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92319.95,
+     81725.64,
+     925.45
+    ],
+    "rot": [
+     0.10101,
+     0.17291,
+     5.14475
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92319.95,
+     81725.64,
+     572.45
+    ],
+    "rot": [
+     0.10101,
+     0.17291,
+     5.14475
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T03:18:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5K57YASH2R0CK7XVNM8EVZSCX7",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -98000.14,
+     77269.57,
+     462.14
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -98000.14,
+     77269.57,
+     294.14
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-06T03:18:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5STXPZBQTRM8DG28JY766MJ4BS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88536.18,
+     86957.6,
+     454.64
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88536.18,
+     86957.6,
+     376.64
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-06T03:18:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.74RH0F2T879QD01A6K6YK65ZY5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88248.51,
+     87075.3,
+     457.36
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88248.51,
+     87075.3,
+     275.36
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-06T03:18:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.FX66M4Y0F8B339PRAQBWP51MZP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -89452.4,
+     88196.14,
+     503.94
+    ],
+    "rot": [
+     0,
+     0,
+     10.61918
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -89452.4,
+     88196.14,
+     307.94
+    ],
+    "rot": [
+     0,
+     0,
+     10.61918
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-06T03:18:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.G0SDWFA4QFHHFZ0K8X4BHA4CAB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -89164.04,
+     87659.91,
+     492.69
+    ],
+    "rot": [
+     0,
+     0,
+     10.61918
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -89164.04,
+     87659.91,
+     400.69
+    ],
+    "rot": [
+     0,
+     0,
+     10.61918
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-06T03:18:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GBES90ZBP3C9PP21GAWPJNXKAW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88799.02,
+     87594.22,
+     485.87
+    ],
+    "rot": [
+     0,
+     0,
+     10.61918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88799.02,
+     87594.22,
+     368.87
+    ],
+    "rot": [
+     0,
+     0,
+     10.61918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-06T03:18:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.NDR3N65XAMQR207CH705WCXGGJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -89665.45,
+     88126.51,
+     492.93
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 1.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -89665.45,
+     88126.51,
+     361.93
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 1.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-06T03:18:29Z"
+  }
+ ]
+}

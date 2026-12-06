@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261206T033531",
+ "place_id": "helstrom",
+ "name": "helstrom: the west road's lamp post and its lantern together at the street's south edge",
+ "at": "2026-12-06T03:35:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMPXYPB06",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -79248.251,
+     74380.946,
+     150.772
+    ],
+    "rot": [
+     0,
+     0,
+     0.1456
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -79258.451,
+     74311.646,
+     150.772
+    ],
+    "rot": [
+     0,
+     0,
+     0.1456
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T03:35:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMPXYPB06LANTERN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -79218.5,
+     74585.6,
+     424.9
+    ],
+    "rot": [
+     0,
+     0,
+     0.1456
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -79246.9,
+     74392.2,
+     424.9
+    ],
+    "rot": [
+     0,
+     0,
+     0.1456
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-06T03:35:31Z"
+  }
+ ]
+}

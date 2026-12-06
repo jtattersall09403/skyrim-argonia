@@ -3624,14 +3624,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.LOOK754PLACE",
-     "helstrom.LOOK150PLACE"
-    ],
-    "why": "the watchmen's chest stands on the ground among the lookout's poles, under its lowest deck, as a store is kept under a raised watchtower; the poles stand round it, none through it"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.LOOK8120000",
      "helstrom.LOOK8130000"
     ],
@@ -4515,7 +4507,18 @@
   "agent-20261205T212751",
   "agent-20261205T212850",
   "agent-20261205T213511",
-  "agent-20261205T214351"
+  "agent-20261205T214351",
+  "agent-20261206T031829",
+  "agent-20261206T032305",
+  "agent-20261206T032631",
+  "agent-20261206T033531",
+  "agent-20261206T034005",
+  "agent-20261206T034237",
+  "agent-20261206T034755",
+  "agent-20261206T035000",
+  "agent-20261206T035132",
+  "agent-20261206T040351",
+  "agent-20261206T040649"
  ],
  "wholesale": {
   "offset": 180.0,

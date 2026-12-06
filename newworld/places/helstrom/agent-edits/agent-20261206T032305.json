@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261206T032305",
+ "place_id": "helstrom",
+ "name": "helstrom: the Causeway Watch banner's two rope ties hung on its rod's ends (they hung 12 past them, in the air)",
+ "at": "2026-12-06T03:23:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNWATCHTIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66292.894,
+     73976.85,
+     451.708
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66302.494,
+     73958.85,
+     448.508
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T03:23:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNWATCHTIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66282.962,
+     73834.739,
+     446.469
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66294.962,
+     73851.139,
+     448.469
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     9.35496
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-06T03:23:05Z"
+  }
+ ]
+}

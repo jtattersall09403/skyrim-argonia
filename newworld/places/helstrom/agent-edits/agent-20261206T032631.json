@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261206T032631",
+ "place_id": "helstrom",
+ "name": "helstrom: the street lamp by the west road moved to the street's south edge, out of the walk",
+ "at": "2026-12-06T03:26:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMPXYPB06",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -79230.051,
+     74505.046,
+     150.772
+    ],
+    "rot": [
+     0,
+     0,
+     0.1456
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -79248.251,
+     74380.946,
+     150.772
+    ],
+    "rot": [
+     0,
+     0,
+     0.1456
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T03:26:31Z"
+  }
+ ]
+}

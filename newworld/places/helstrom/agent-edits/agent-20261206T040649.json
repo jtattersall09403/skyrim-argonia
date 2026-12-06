@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261206T040649",
+ "place_id": "helstrom",
+ "name": "helstrom: the source's great tree south-west of the South Gate road moved 500 further north out of the line from 100 m out to the Hist's crown (A4)",
+ "at": "2026-12-06T04:06:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.X0HQK8VJN8ZP37TG9SJGJ7S9VY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77677.9,
+     52855.73,
+     -256.7
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77677.9,
+     53355.73,
+     -256.7
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T04:06:49Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZKG0JC4H0WD76MF1Z234H4BA3B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74875.941,
+     69118.433,
+     427.433
+    ],
+    "rot": [
+     0,
+     0,
+     7.03599
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74875.941,
+     69118.433,
+     427.433
+    ],
+    "rot": [
+     0,
+     0,
+     7.03599
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-06T04:06:49Z"
+  }
+ ]
+}

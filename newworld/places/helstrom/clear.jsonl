@@ -977,6 +977,7 @@
 {"base":"ArgoniaNewWorld.esm:00250E","pos":[-88547.5,82175.8,636.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3BCA27"}
 {"base":"ArgoniaNewWorld.esm:00250E","pos":[-86637.6,90390.1,652.1],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:480DEB"}
 {"base":"ArgoniaNewWorld.esm:00250E","pos":[-85629.3,70038.9,585.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:307E28"}
+{"base":"ArgoniaNewWorld.esm:00250E","pos":[-84806.3,89582.2,638.2],"by":"agent","why":"sightline: a world tree the re-laid world flora stood in the line of the Xanmeer gate's view from 40 m out to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:582717"}
 {"base":"ArgoniaNewWorld.esm:00250E","pos":[-83770.3,90465.8,544.2],"by":"agent","why":"a world tree standing in the line from the Xanmeer gate to the Xanmeer (F050): thinned so the Xanmeer is seen from its gate","ref":"ArgoniaNewWorld.esm:2AABBB"}
 {"base":"ArgoniaNewWorld.esm:00250E","pos":[-79490.3,88527.3,515.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:40EE0E"}
 {"base":"ArgoniaNewWorld.esm:00250E","pos":[-79458.4,89576.7,573.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:557DE4"}
@@ -1099,6 +1100,7 @@
 {"base":"ArgoniaNewWorld.esm:002516","pos":[-81302.4,61370.2,261.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6203DC"}
 {"base":"ArgoniaNewWorld.esm:002516","pos":[-80171.9,58699,248.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:3FAE91"}
 {"base":"ArgoniaNewWorld.esm:002516","pos":[-79566.9,62773.8,254.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:28FB74"}
+{"base":"ArgoniaNewWorld.esm:002516","pos":[-78260.5,51853.8,229.3],"by":"agent","why":"sightline: a world tree the re-laid world flora stood in the line of the South Gate's view from 100 m out to the Hist's crown (A4)","ref":"ArgoniaNewWorld.esm:6BED23"}
 {"base":"ArgoniaNewWorld.esm:002516","pos":[-77579.6,61746.4,249.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:6DF5BC"}
 {"base":"ArgoniaNewWorld.esm:002516","pos":[-77141.9,59283.7,243.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:210895"}
 {"base":"ArgoniaNewWorld.esm:002516","pos":[-76382.9,60180.1,246.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:32AB4B"}
@@ -1316,6 +1318,7 @@
 {"base":"Black Marsh.esm:1B32DC","pos":[-83509.4,64603,344.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:587EAD"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-83373.6,63769.8,348.4],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:3635E6"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-83232.8,78748.5,103.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:28332E"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-82885.2,89763.5,319],"by":"agent","why":"sightline: a world tree the re-laid world flora stood in the line of the Xanmeer gate's view from 40 m out to the Xanmeer (A4)","ref":"ArgoniaNewWorld.esm:46CFA4"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-82658.4,59887,323.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:315F96"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-82470.5,74168.1,316.1],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5FC9AB"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-82253.8,73852.6,308.5],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2DDE9B"}
@@ -1332,11 +1335,13 @@
 {"base":"Black Marsh.esm:1B32DC","pos":[-78672.6,61046.6,315.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:391890"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-78603.2,54548.2,97.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:49B09C"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-78398.4,59997.5,321.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:5FC728"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-78013.5,52041,278.9],"by":"agent","why":"sightline: a world tree the re-laid world flora stood in the line of the South Gate's view from 100 m out to the Hist's crown (A4)","ref":"ArgoniaNewWorld.esm:222FCB"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-77652.3,52367.7,298.6],"by":"agent","why":"a great cypress that filled the left half of the South Gate's 60 m view and hid the gate","ref":"ArgoniaNewWorld.esm:6F46D5"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-77246.7,54710.6,191.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2A8052"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-77240,52791.4,284.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:516957"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-76546.7,59724.6,299.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:68C872"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-75696.9,59390.1,305.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:550817"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-75514.3,52556.1,298.9],"by":"agent","why":"sightline: a world tree the re-laid world flora stood in the line of the South Gate's view from 100 m out to the Hist's crown (A4)","ref":"ArgoniaNewWorld.esm:28333A"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-75060.2,61680.3,291.7],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2283D2"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-74180.1,52999.6,329.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:699190"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-74132.8,60030.7,281],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:338467"}
@@ -1344,6 +1349,7 @@
 {"base":"Black Marsh.esm:1B32DC","pos":[-72931.9,58300.3,286.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:3D79DE"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-72903.6,57045.6,281.7],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:610A73"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-72869.6,58538.6,298.6],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6850F3"}
+{"base":"Black Marsh.esm:1B32DC","pos":[-72499,50955.5,309.2],"by":"agent","why":"sightline: a world tree the re-laid world flora stood in the line of the South Gate's view from 100 m out to the Hist's crown (A4)","ref":"ArgoniaNewWorld.esm:6B25C8"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-72474.6,59818.4,283.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:684DDB"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-71940.9,53418.1,338.3],"by":"agent","why":"sightline: it stood in the line from the South Gate's road to the Hist's crown (helstrom-approaches way 1; A4 by the sight field)","ref":"ArgoniaNewWorld.esm:55F317"}
 {"base":"Black Marsh.esm:1B32DC","pos":[-71614.1,53202.4,317.3],"by":"agent","why":"sightline: it stood in the line from the South Gate's road, 40 m out, to the Hist's crown (A4)","ref":"ArgoniaNewWorld.esm:6A3FEB"}

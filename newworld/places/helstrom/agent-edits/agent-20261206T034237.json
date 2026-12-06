@@ -1,0 +1,397 @@
+{
+ "save_id": "agent-20261206T034237",
+ "place_id": "helstrom",
+ "name": "helstrom: the Causeway Watch's entrance arch moved back with the rest of the Watch; its planting reseated on the ground where it now stands; the west road lamp's light with its lantern",
+ "at": "2026-12-06T03:42:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LAMPXYPB06LIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -79202.0,
+     74596.0,
+     357.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.1456
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -79230.4,
+     74402.6,
+     357.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.1456
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T03:42:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YM57V05MN4ETB01SFX3RPVZ2S1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66630.371,
+     73095.789,
+     438.021
+    ],
+    "rot": [
+     0,
+     0,
+     1.31821
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66698.071,
+     72884.789,
+     438.021
+    ],
+    "rot": [
+     0,
+     0,
+     1.31821
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-06T03:42:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK061PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66078.95,
+     73403.416,
+     133.706
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10865
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66078.95,
+     73403.416,
+     137.906
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10865
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 4.2
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-06T03:42:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK743PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66818.553,
+     73569.189,
+     155.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66818.553,
+     73569.189,
+     159.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 4.2
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-06T03:42:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK744PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66511.093,
+     73584.775,
+     152.604
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.8326
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66511.093,
+     73584.775,
+     156.904
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.8326
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 4.3
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-06T03:42:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK746PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66875.227,
+     73546.519,
+     157.348
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66875.227,
+     73546.519,
+     160.048
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "above",
+     "dz": 2.7
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-06T03:42:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK747PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66451.585,
+     73563.522,
+     152.017
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66451.585,
+     73563.522,
+     153.217
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "above",
+     "dz": 1.2
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-06T03:42:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK748PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66114.372,
+     73468.592,
+     135.917
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66114.372,
+     73468.592,
+     140.117
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 4.2
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-06T03:42:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK749PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66016.608,
+     73360.91,
+     129.809
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.53073
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66016.608,
+     73360.91,
+     134.009
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.53073
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 4.2
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-06T03:42:37Z"
+  }
+ ]
+}
