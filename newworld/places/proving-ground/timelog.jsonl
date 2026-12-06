@@ -700,3 +700,4 @@
 {"t": "phase", "at": 1796573175.65, "name": "walk on 7146", "note": "", "pass": "p1796573059"}
 {"t": "phase", "at": 1796573791.54, "name": "walk pg42", "note": "", "pass": "p1796573059"}
 {"t": "cmd", "place": "proving-ground", "verb": "promises", "sub": "", "kind": "checking", "start": 1796574383.45, "end": 1796574384.92, "secs": 1.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796573059", "args": "proving-ground --check", "counts": {}}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796574412.21, "end": 1796574428.38, "secs": 16.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796573059", "args": "check proving-ground --no-build", "counts": {}}
