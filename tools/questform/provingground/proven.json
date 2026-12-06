@@ -82,6 +82,13 @@
    "rekeyed_from": "ArgoniaProvingGround-a3254a4e2d0c.esp",
    "rekeyed_fields": []
   },
+  "line.leads:existing": {
+   "hash": "1abf941f09ee404d",
+   "station": "pg41",
+   "log": "hand: 7146c1cecb23 (greeting reach fix), stills 6744-6763, 10:00 real play: took the Flawless Amethyst at Ashgate's way in (stage 10) with Naa-wulm 1,071 units off at his post; within 8 s he had walked the gap to 296 and opened his menu himself: both answers, none of his place talk; stage 10 held until I chose I will give it back: Leave it on his step. Station 44: the second answer.; stage 20. (Walk-away re-greet and returning place talk were seen on a3254a4e2d0c, still 6600s)",
+   "esp": "ArgoniaProvingGround-7146c1cecb23.esp",
+   "esp_sha": "1e3e5b088aa54cf4"
+  },
   "line.results": {
    "hash": "22489b60f38836a7",
    "station": "pg01",

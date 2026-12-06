@@ -2016,6 +2016,7 @@ def _promise_rows(forms: list) -> int:
     rows = promises.load(d)
     said = {s.get("key") for r in rows for s in r.get("said") or []}
     spots = {r["id"] for r in quest_spots.read(d)}
+    gathered = {c["key"]: c for c in promises.gather(PLACE)}
     n = max((int(r["id"][1:]) for r in rows if str(r.get("id", "")).startswith("p") and r["id"][1:].isdigit()), default=0)
     new = []
     for st, f in forms:
@@ -2024,13 +2025,16 @@ def _promise_rows(forms: list) -> int:
                 continue
             where = f"{f.sid.upper()} placement {r['id']}"
             k = promises.key(where, "")
+            words = gathered.get(k, {}).get("words")
             if k in said:
                 continue
             said.add(k)
             n += 1
             sid = quest_spots.spot_id(f.qid, r["id"])
             name = r.get("name") or r["id"]
-            row = {"id": f"p{n:02d}", "said": [{"key": k, "where": where}], "show": "quest"}
+            # the sentence the row says, as every place's rows carry it (said_faults prints it when it goes)
+            row = {"id": f"p{n:02d}", "said": [{"key": k, "where": where} | ({"words": words} if words else {})],
+                   "show": "quest"}
             if "existing" in r["placement"]:
                 row = {"id": row["id"], "what": f"{name} ({r['id']}): station {st['post']} ({st['title']}) uses the "
                        f"place's own piece", **{k2: v for k2, v in row.items() if k2 != "id"}, "verdict": "accepted",

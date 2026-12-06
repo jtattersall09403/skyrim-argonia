@@ -697,3 +697,6 @@
 {"t": "pass", "at": 1796573054.37, "edge": "end", "what": "walk pg28 pg36 pg41 pg09 pg37 pg38 pg39 pg40 on a3254a4e2d0c", "pass": "p1796567917"}
 {"t": "pass", "at": 1796573059.21, "edge": "start", "what": "walk on 7146: pg41 far greet, pg42, pg28 theft, then pg09 36 38 39 40 by pex hash, pg13 last", "id": "p1796573059", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
 {"t": "phase", "at": 1796573172.61, "name": "tool fix: proven --hand plugin", "note": "", "pass": "p1796573059"}
+{"t": "phase", "at": 1796573175.65, "name": "walk on 7146", "note": "", "pass": "p1796573059"}
+{"t": "phase", "at": 1796573791.54, "name": "walk pg42", "note": "", "pass": "p1796573059"}
+{"t": "cmd", "place": "proving-ground", "verb": "promises", "sub": "", "kind": "checking", "start": 1796574383.45, "end": 1796574384.92, "secs": 1.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796573059", "args": "proving-ground --check", "counts": {}}
