@@ -611,3 +611,5 @@
 {"t": "phase", "at": 1796525669.22, "name": "walk: pg02 pg01 pg08 pg13 on 3d4e0aae0a27", "note": "", "pass": "p1796525226"}
 {"t": "phase", "at": 1796526704.63, "name": "rekey by diff", "note": "", "pass": "p1796525226"}
 {"t": "phase", "at": 1796526760.6, "name": "land", "note": "", "pass": "p1796525226"}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796526772.12, "end": 1796526783.75, "secs": 11.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796525226", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "pass", "at": 1796526795.23, "edge": "end", "what": "rekey-by-diff tool; walk pg13 pg01 pg08 pg02 on 3d4e0aae0a27; rekey the rest", "pass": "p1796525226"}
