@@ -386,6 +386,131 @@ def rekey(doc: dict, proof_dir: Path | None = None, repo: Path = REPO) -> list[s
     return done
 
 
+def _fields(data: bytes) -> dict[str, list[bytes]]:
+    """A record's fields by signature, each in its order (a repeated field, as a person's factions, is a list)."""
+    import struct
+    out: dict[str, list[bytes]] = {}
+    o = 0
+    while o + 6 <= len(data):
+        t, n = data[o:o + 4].decode("latin-1"), struct.unpack_from("<H", data, o + 4)[0]
+        out.setdefault(t, []).append(data[o + 6:o + 6 + n])
+        o += 6 + n
+    return out
+
+
+# a field whose parts are told apart: a person's ACBS, its template flags (which parts it takes from its template:
+# its factions among them) at bytes 18-19 apart from its level, stats and other flags
+_PARTS = {("NPC_", "ACBS"): {"template": (18, 20)}}
+
+
+def _part(typ: str, f: str, a: list[bytes] | None, b: list[bytes] | None) -> str:
+    parts = _PARTS.get((typ, f))
+    if parts and a and b and len(a) == len(b) == 1 and len(a[0]) == len(b[0]):
+        x, y = a[0], b[0]
+        diff = [i for i in range(len(x)) if x[i] != y[i]]
+        for name, (lo, hi) in parts.items():
+            if all(lo <= i < hi for i in diff):
+                return f"{typ}.{f}.{name}"
+    return f"{typ}.{f}"
+
+
+def station_diff(old: bytes, new: bytes, station: str) -> set[str]:
+    """The (record type, field) pairs that differ between a station's records in two plugins, as `NPC_.SNAM`; a record
+    on one side only is `<type>.+record` or `<type>.-record`."""
+    want = _station_re(station)
+
+    def by(esp):
+        got: dict[tuple, list[bytes]] = {}
+        for typ, ed, data in _records(esp):
+            if typ != "TES4" and ed and want.search(ed):
+                got.setdefault((typ, ed), []).append(data)
+        return got
+    a, b = by(old), by(new)
+    out: set[str] = set()
+    for k in set(a) | set(b):
+        typ = k[0]
+        if k not in a:
+            out.add(f"{typ}.+record")
+        elif k not in b:
+            out.add(f"{typ}.-record")
+        elif sorted(a[k]) != sorted(b[k]):
+            if len(a[k]) != len(b[k]):
+                out.add(f"{typ}.+record" if len(b[k]) > len(a[k]) else f"{typ}.-record")
+                continue
+            for x, y in zip(sorted(a[k]), sorted(b[k])):
+                fx, fy = _fields(x), _fields(y)
+                for f in set(fx) | set(fy):
+                    if fx.get(f) != fy.get(f):
+                        out.add(_part(typ, f, fx.get(f), fy.get(f)))
+    return out
+
+
+def note_exercised(doc: dict, esp: Path, station: str, fields: list[str]) -> None:
+    """A hand walk on `esp` names the record fields it exercised in the game (`NPC_.SNAM`: a person's factions)."""
+    sha = hashlib.sha256(esp.read_bytes()).hexdigest()[:16]
+    row = doc.setdefault("exercised", {}).setdefault(sha, {"esp": esp.name, "fields": {}})
+    for f in fields:
+        if not re.fullmatch(r"[A-Z0-9_]{4}\.(?:[A-Z0-9_]{4}(?:\.[a-z]+)?|[+-]record)", f):
+            raise SystemExit(f"proven: field {f} is no <record type>.<field signature> (NPC_.SNAM, NPC_.CRIF)")
+        row["fields"].setdefault(f, [])
+        if station not in row["fields"][f]:
+            row["fields"][f].append(station)
+
+
+def rekey_by_diff(doc: dict, new: Path, proof_dir: Path | None = None, repo: Path = REPO,
+                  write: bool = True) -> list[tuple[str, list[str], str]]:
+    """Each proven station carried to the plugin `new` when its records there differ from those it was walked on only
+    in fields a station hand-walked on `new` exercised, and its generic scripts are the same: (station, changed fields,
+    verdict) per station. A station with any other change keeps its old key and is walked."""
+    proof_dir = proof_dir or keys_path().parent / "proof"
+    nd = new.read_bytes()
+    sha = hashlib.sha256(nd).hexdigest()[:16]
+    ex = set((doc.get("exercised", {}).get(sha) or {}).get("fields", {}))
+    rows: dict[str, list[str]] = {}
+    for s, row in doc["shapes"].items():
+        rows.setdefault(row.get("station", ""), []).append(s)
+    out = []
+    for st, shapes in sorted(rows.items()):
+        olds = {doc["shapes"][s].get("esp") for s in shapes}
+        if any(doc["shapes"][s].get("esp_sha") == sha for s in shapes) and len(olds) == 1:
+            out.append((st, [], "walked on it"))
+            continue
+        verdicts = []
+        for s in shapes:
+            row = doc["shapes"][s]
+            if row.get("esp_sha") == sha:
+                continue
+            f = proof_dir / (row.get("esp") or "-")
+            od = f.read_bytes() if f.exists() else None
+            if od is None or hashlib.sha256(od).hexdigest()[:16] != row.get("esp_sha"):
+                verdicts.append((s, None, "walk: the plugin it was walked on is not kept"))
+                continue
+            oh, osc = station_records(od, st)
+            nh, nsc = station_records(nd, st)
+            if station_key(oh, osc, repo) != row["hash"]:
+                verdicts.append((s, None, "walk: its generic scripts changed since it was walked"))
+                continue
+            if osc != nsc:
+                verdicts.append((s, None, "walk: it attaches other generic scripts"))
+                continue
+            d = sorted(station_diff(od, nd, st))
+            rest = [x for x in d if x not in ex]
+            verdicts.append((s, d, f"walk: {', '.join(rest)} changed and no walk on it exercised them" if rest
+                             else "rekeyed"))
+        fields = sorted({x for _, d, _ in verdicts if d for x in d})
+        bad = [v for _, _, v in verdicts if v != "rekeyed"]
+        if bad:
+            out.append((st, fields, bad[0]))
+            continue
+        out.append((st, fields, "rekeyed"))
+        if write:
+            for s, _, _ in verdicts:
+                old = doc["shapes"][s]
+                doc["shapes"][s] = walked_row(st, new, old.get("log", ""), repo) | {
+                    "rekeyed_from": old.get("esp"), "rekeyed_fields": fields}
+    return out
+
+
 def record(logs: list[Path], doc: dict, repo: Path = REPO, esp: Path | None = None) -> list[str]:
     """Each station a log passes: its covered shapes proven at today's hashes, with the log that proved them."""
     from tools.questform.provingground import stations
@@ -466,11 +591,29 @@ def main(argv: list[str]) -> int:
         if len(argv) > 3 and argv[2] == "--shapes":
             only = argv[3].split(",")
             argv = argv[:2] + argv[4:]
+        fields = None
+        if len(argv) > 3 and argv[2] == "--fields":
+            fields = argv[3].split(",")
+            argv = argv[:2] + argv[4:]
         if len(argv) < 3:
-            raise SystemExit("proven --hand <station> [--shapes a,b] <evidence>")
+            raise SystemExit("proven --hand <station> [--shapes a,b] [--fields NPC_.SNAM,..] <evidence>")
         n = record_hand(argv[1], " ".join(argv[2:]), doc, only=only)
+        if fields:
+            note_exercised(doc, walked_plugin(), argv[1], fields)
         save(doc)
         print(f"proven: {argv[1]} recorded by hand ({len(n)} shapes and joints); {len(doc['shapes'])} proven")
+        return 0
+    if argv and argv[0] == "--rekey-by-diff":
+        dry = "--dry" in argv
+        rest = [a for a in argv[1:] if a != "--dry"]
+        got = rekey_by_diff(doc, Path(rest[0]) if rest else walked_plugin(), write=not dry)
+        if not dry:
+            save(doc)
+        print("| station | changed fields | verdict |\n|---|---|---|")
+        for st, fields, v in got:
+            print(f"| {st} | {' '.join(fields) or '-'} | {v} |")
+        n = sum(v == "rekeyed" for _, _, v in got)
+        print(f"proven: {n} of {len(got)} stations rekeyed by diff{' (dry run: nothing written)' if dry else ''}")
         return 0
     if argv and argv[0] == "--rekey":
         n = rekey(doc)

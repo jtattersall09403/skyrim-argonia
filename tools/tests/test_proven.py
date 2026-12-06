@@ -237,3 +237,72 @@ def test_a_mat_and_a_chest_read_the_same_in_the_proof_and_the_tally(monkeypatch)
     assert [refs.kind(f"t{i}") for i in (1, 2, 3)] == ["thing", "container", "activator"]
     assert [tally.thing_kind(w) for w in ("furniture", "item", "container", "activator")] == \
         ["thing", "thing", "container", "activator"]
+
+
+def _sub(sig: str, b: bytes) -> bytes:
+    return sig.encode() + struct.pack("<H", len(b)) + b
+
+
+def _by_diff(snam=b"a", data=b"1"):
+    return [("QUST", "ARG_PG_PG01", _sub("VMAD", b"ARG_LineEffects")),
+            ("CONT", "ARG_R_thing_pg03_chest_Cont", _sub("SNAM", snam) + _sub("DATA", data))]
+
+
+def test_a_proof_is_rekeyed_by_diff_only_over_fields_a_walk_on_the_new_build_exercised(state):
+    st, repo, esp = state
+    esp.write_bytes(_esp(_by_diff()))
+    doc = {"strict": False, "shapes": {}}
+    proven.record_hand("pg01", "stills 1", doc, repo)
+    proven.record_hand("pg03", "stills 3", doc, repo)
+    new = st / "proof/ArgoniaProvingGround-bbbbbbbbbbbb.esp"
+    new.write_bytes(_esp(_by_diff(snam=b"b")))
+    assert proven.station_diff(esp.read_bytes(), new.read_bytes(), "pg03") == {"CONT.SNAM"}
+    assert proven.station_diff(esp.read_bytes(), new.read_bytes(), "pg01") == set()
+    got = dict((s, (f, v)) for s, f, v in proven.rekey_by_diff(doc, new, st / "proof", repo, write=False))
+    assert got["pg03"][0] == ["CONT.SNAM"] and got["pg03"][1].startswith("walk: CONT.SNAM")
+    assert got["pg01"] == ([], "rekeyed")                     # its records the same: carried over
+    (st / "proof/latest.json").write_text(json.dumps({"esp": str(new)}))
+    proven.note_exercised(doc, new, "pg01", ["CONT.SNAM"])  # a hand walk on the new build exercised the field
+    proven.rekey_by_diff(doc, new, st / "proof", repo)
+    s3 = stations_first("pg03")
+    assert doc["shapes"][s3]["esp"] == new.name and doc["shapes"][s3]["rekeyed_from"] == esp.name
+    assert doc["shapes"][s3]["log"] == "hand: stills 3"
+    with pytest.raises(SystemExit):
+        proven.note_exercised(doc, new, "pg01", ["factions"])
+
+
+def test_a_field_no_walk_exercised_or_a_changed_script_sends_the_station_to_be_walked(state):
+    st, repo, esp = state
+    esp.write_bytes(_esp(_by_diff()))
+    doc = {"strict": False, "shapes": {}}
+    proven.record_hand("pg03", "stills 3", doc, repo)
+    new = st / "proof/ArgoniaProvingGround-cccccccccccc.esp"
+    new.write_bytes(_esp(_by_diff(snam=b"b", data=b"2")))
+    proven.note_exercised(doc, new, "pg01", ["CONT.SNAM"])
+    s3 = stations_first("pg03")
+    before = dict(doc["shapes"][s3])
+    [(st3, fields, v)] = proven.rekey_by_diff(doc, new, st / "proof", repo)
+    assert fields == ["CONT.DATA", "CONT.SNAM"] and v.startswith("walk: CONT.DATA") and doc["shapes"][s3] == before
+    new.write_bytes(_esp(_by_diff(snam=b"b")))
+    doc["exercised"] = {}
+    proven.note_exercised(doc, new, "pg01", ["CONT.SNAM"])
+    (repo / "papyrus/ARG_AliasEffects.psc").write_text("alias 2")
+    esp.write_bytes(_esp(_by_diff() + [("QUST", "ARG_PG_PG03", _sub("VMAD", b"ARG_AliasEffects"))]))
+    doc2 = {"strict": False, "shapes": {}}
+    (repo / "papyrus/ARG_AliasEffects.psc").write_text("alias 1")
+    proven.record_hand("pg03", "stills 3", doc2, repo)
+    (repo / "papyrus/ARG_AliasEffects.psc").write_text("alias 2")
+    new.write_bytes(_esp(_by_diff(snam=b"b") + [("QUST", "ARG_PG_PG03", _sub("VMAD", b"ARG_AliasEffects"))]))
+    doc2["exercised"] = {}
+    proven.note_exercised(doc2, new, "pg01", ["CONT.SNAM"])
+    [(_, _, v2)] = proven.rekey_by_diff(doc2, new, st / "proof", repo)
+    assert v2 == "walk: its generic scripts changed since it was walked"
+
+
+def test_a_persons_template_flags_are_told_apart_from_the_rest_of_its_acbs():
+    a = bytearray(24)
+    b = bytearray(a)
+    b[18] = 0x10
+    assert proven._part("NPC_", "ACBS", [bytes(a)], [bytes(b)]) == "NPC_.ACBS.template"
+    b[8] = 5
+    assert proven._part("NPC_", "ACBS", [bytes(a)], [bytes(b)]) == "NPC_.ACBS"
