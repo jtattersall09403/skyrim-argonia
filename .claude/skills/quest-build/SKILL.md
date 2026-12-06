@@ -151,3 +151,9 @@ The rest rests on the read-back, the comparison and the paper runs.
 `tooling/job_guard.sh run deploy -- make deploy`, then `tooling/job_guard.sh wait deploy`. It sends the plugin, its
 ini, its SEQ file (the start-game quests, which a new game starts only when a SEQ names them) and the compiled scripts to the play machine, and refuses while a stream is live: wait for
 the stream to end and deploy then. Stop the machines when done (`tooling/agent_stop.sh`).
+
+The new world's scenes and quests go with the places layer in two runs. `infra/gpu-box/places_deploy.sh --preflight`
+builds and checks everything on the build VM and seals the green build (its files copied with their hashes, the main
+commit and the checks' results, under `~/.argonia/state/seals/<key>/`). `infra/gpu-box/places_deploy.sh` then ships
+the newest seal as it is (`--seal=<key>` names another), whatever main has done since, checking only the hashes. To
+lay newer work, run a new preflight first.

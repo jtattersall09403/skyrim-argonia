@@ -189,13 +189,14 @@ def stage_from_machine(dest: Path, get=None) -> Path:
     return dest
 
 
-def record_deploy(out: Path | None = None, repo: Path = REPO, deploys: Path | None = None) -> dict:
+def record_deploy(out: Path | None = None, repo: Path = REPO, deploys: Path | None = None, commit: str | None = None) -> dict:
     """Append the deploy of out/places/plugin: its hashes (build.json), every place it holds (build.json's "held", the
-    places it was written from, not only those that build rebuilt) and this tree's commit."""
+    places it was written from, not only those that build rebuilt) and the commit it was built from: a sealed build's
+    own (places_deploy.sh passes it), else this tree's."""
     out = OUT if out is None else out
     deploys = DEPLOYS if deploys is None else deploys
     b = json.loads((out / "places" / "plugin" / "build.json").read_text())
-    commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    commit = commit or subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     row = {"at": today(), "esp_sha256": b["esp_sha256"], "world_sha256": b.get("world_sha256"),
            "places": sorted(b.get("held") or b.get("places") or {}), "commit": commit}
     if not b.get("esp_sha256") or sha256(out / "places" / "plugin" / "ArgoniaNWPlaces.esp") != b["esp_sha256"]:
@@ -856,6 +857,7 @@ def main(argv: list[str]) -> int:
         "--out", help="the folder whose places/plugin was laid (places_deploy.sh's staged copy)")
     sub.choices["deployed"].add_argument("--from-machine", action="store_true",
                                          help="record the plugin the game machine holds, fetched back (read only)")
+    sub.choices["deployed"].add_argument("--commit", help="the commit the laid build was made from (a sealed build's)")
     li = sub.add_parser("list")
     li.add_argument("place"); li.add_argument("--state", choices=STATES)
     s = sub.add_parser("state")
@@ -898,7 +900,7 @@ def main(argv: list[str]) -> int:
         if o.from_machine:
             import tempfile
             o.out = str(stage_from_machine(Path(tempfile.mkdtemp())))
-        r = record_deploy(Path(o.out) if o.out else None)
+        r = record_deploy(Path(o.out) if o.out else None, commit=o.commit)
         print(f"places deploy recorded: plugin {r['esp_sha256'][:12]}, world {(r['world_sha256'] or '')[:12]}, {len(r['places'])} places, {r['commit'][:9]}")
     elif o.verb == "list":
         print(table([x for x in read(o.place) if not o.state or x["state"] == o.state]))

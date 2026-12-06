@@ -32,7 +32,7 @@ if [ "$stage" = facegen ]; then
   "$run" put "$tmp/bake.txt" C:/argonia/records/in/facegen/ >/dev/null
   # the kit bakes from a faces-only copy of the plugin (Faces.cs: why), sent beside the list
   "$py" -c 'import sys; from tools.places import build; build._build_tool(); build.tool("faces", *sys.argv[1:])' \
-    "$repo/out/places/plugin/ArgoniaNWPlaces.esp" "$tmp/ArgoniaNWPlaces.esp"
+    "${FACES_ESP:-$repo/out/places/plugin/ArgoniaNWPlaces.esp}" "$tmp/ArgoniaNWPlaces.esp"   # FACES_ESP: a sealed build's plugin
   "$run" put "$tmp/ArgoniaNWPlaces.esp" C:/argonia/records/in/facegen/ >/dev/null
   # the kit needs the desktop session; the job's exit code comes back in facegen.rc
   "$run" ps 'Remove-Item C:\argonia\records\out\facegen.rc -EA SilentlyContinue' >/dev/null

@@ -43,7 +43,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    owed, not failed; `refresh` clears it before a deploy. For one place:
    `python3 -m tools.places build <place_id> --plan` (lists every problem), then the build: the place layer plugin
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
-   it stands on; a stale place is refused by `infra/gpu-box/places_deploy.sh`. A `plugin` failure naming records of
+   it stands on; a stale place is refused by the deploy's preflight (`infra/gpu-box/places_deploy.sh --preflight`), which seals only a green build for the lay to ship. A `plugin` failure naming records of
    our own plugin means it was written by an older build: build again with this tree's tool. Then
    `python3 -m tools.places.faces plan <place_id>` lists every person's face (their own look, baked; a copy of an
    unchanged source face; or a template's). The place's check `faces` (step 5, and the draft check's build phase)

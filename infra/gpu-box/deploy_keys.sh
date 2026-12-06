@@ -90,6 +90,63 @@ sync_dir() {
   echo "sync $name: $(grep -c . <<<"$puts") sent, $(grep -c . <<<"$dels") removed${whole:+ (whole)}"
 }
 
+# A sealed build: what a green preflight leaves for a lay, copied where no later build writes, with each file's hash
+#   seal_make <key> <commit> <checks file> <name>=<path>... [<name>@<path>...]  copies each <path> (file or folder) to
+#                       $SEAL_DIR/<key>/<name>; a <name>@<path> is hashed in place, not copied (the world file, which lod.sh
+#                       lays); writes manifest.json (key, commit, at, each file's sha256, the checks' lines) last, so a
+#                       seal without a manifest is never shipped; keeps the newest SEAL_KEEP seals and deletes the rest
+#   seal_pick [<key>]   prints the named seal's folder, or the newest whole one's; fails when there is none
+#   seal_verify <seal folder>  0 when every file the manifest names still has its hash (and nothing is missing);
+#                       SEAL_SKIP=<prefix> leaves out the files a machine step of this lay remade (the bake's faces)
+SEAL_DIR="${ARGONIA_STATE:-$HOME/.argonia/state}/seals"
+# one seal measured 2026-12-06 at about 400 MB (faces 157, signs 109, banners 97, hist 27 MB, the plugins 25 MB); two
+# keep the one on the machine and the one about to replace it (0.8 GB of the 82 GB free); older ones are deleted
+SEAL_KEEP=${SEAL_KEEP:-2}
+
+seal_make() {
+  local key=$1 commit=$2 checks=$3; shift 3; local d="$SEAL_DIR/$key" a name src
+  rm -rf "$d.part"; mkdir -p "$d.part"
+  for a in "$@"; do
+    case "$a" in *=*) name=${a%%=*}; src=${a#*=}
+      [ -e "$src" ] || continue; mkdir -p "$(dirname "$d.part/$name")"; cp -a "$src" "$d.part/$name" || return 1 ;; esac
+  done
+  python3 - "$d.part" "$key" "$commit" "$checks" "$@" <<'PY' || return 1
+import hashlib, json, sys, time
+from pathlib import Path
+d, key, commit, checks, args = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]
+h = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+files = {str(p.relative_to(d)): h(p) for p in sorted(d.rglob("*")) if p.is_file()}
+outside = {a.split("@", 1)[0]: {"path": str(Path(a.split("@", 1)[1]).resolve()), "sha256": h(Path(a.split("@", 1)[1]))}
+           for a in args if "@" in a and "=" not in a}
+lines = Path(checks).read_text().splitlines() if Path(checks).is_file() else []
+(d / "manifest.json").write_text(json.dumps({"key": key, "commit": commit, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                             "files": files, "outside": outside, "checks": lines}, indent=1))
+PY
+  rm -rf "$d"; mv "$d.part" "$d"
+  ls -1dt "$SEAL_DIR"/*/ 2>/dev/null | grep -v '\.part/$' | tail -n +$(( SEAL_KEEP + 1 )) | xargs -r rm -rf
+}
+
+seal_pick() {
+  local d
+  if [ -n "${1:-}" ]; then d="$SEAL_DIR/$1"; else d=$(ls -1dt "$SEAL_DIR"/*/ 2>/dev/null | grep -v '\.part/$' | head -1); d=${d%/}; fi
+  [ -n "$d" ] && [ -f "$d/manifest.json" ] && echo "$d"
+}
+
+seal_verify() {
+  python3 - "$1" <<'PY'
+import hashlib, json, os, sys
+from pathlib import Path
+d = Path(sys.argv[1]); m = json.loads((d / "manifest.json").read_text())
+h = lambda p: hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "missing"
+skip = os.environ.get("SEAL_SKIP") or "\0"   # files a machine step of this lay remade (the bake's faces)
+bad = [r for r, s in m["files"].items() if not r.startswith(skip) and h(d / r) != s]
+bad += [f"{n} ({o['path']})" for n, o in m.get("outside", {}).items() if h(Path(o["path"])) != o["sha256"]]
+for b in bad:
+    print(f"seal {m['key']}: {b} is not the file sealed", file=sys.stderr)
+sys.exit(1 if bad else 0)
+PY
+}
+
 # A machine step of a deploy, resumable and loud (places_deploy.sh):
 #   lay_step <name> <key> <command...>  skipped when <name> last finished green with <key>; otherwise prints its name,
 #                       runs the command with its output shown, prints its return code, and on a failure stops the deploy

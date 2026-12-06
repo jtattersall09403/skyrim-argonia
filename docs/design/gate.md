@@ -62,7 +62,8 @@ The lane's own agent lands it, in seconds. There is no queue and no runner.
    branch, and starts the main check if none runs.
 
 Nothing of the lane's `out/` is copied into the main tree's. Main's built outputs are made where they are needed: by
-the deploy's preflight, which builds only stale places, and by the studio.
+the deploy's preflight, which builds only stale places and seals the green build for the lay to ship unchanged
+(`infra/gpu-box/places_deploy.sh`), and by the studio.
 
 ## The main check: `tooling/main_check.sh`
 

@@ -1948,8 +1948,12 @@ their own cell (interior), as vanilla files them.
    its links opened for `join_seams`. The seventeen checks judge the result as usual.
 8. Assemble every shard into the plugin (`ArgoniaPlacesBuild write`); the world ESM is read, never written.
 
-**Deploy** (run by the lead after the owner's walk; the build never deploys): `infra/gpu-box/places_deploy.sh`
-(`--dry-run` checks and stages only). It refuses a place whose world records (tools/places/worldparts.py) are no longer those of
+**Deploy** (run by the lead after the owner's walk; the build never deploys): two runs of
+`infra/gpu-box/places_deploy.sh`. `--preflight` does every build-VM step and seals the green build: the files the lay
+sends are copied to `~/.argonia/state/seals/<key>/` with `manifest.json` (each file's sha256, the main commit, the
+checks' lines; the newest two kept). The plain run (the lay) ships the newest seal, or `--seal=<key>`, as it is: it
+builds nothing, checks every hash in seconds, refuses a changed file, and records the seal's commit as the deploy's.
+The preflight (`--dry-run` checks and stages only) refuses a place whose world records (tools/places/worldparts.py) are no longer those of
 `out/newworld/plugin/ArgoniaNewWorld.esm` or a place whose check read another build, prints each place's checks,
 builds the plugin's SEQ file (`ArgoniaPlugin seq`: the travel dialogue quest is Start Game Enabled, and the
 engine starts a SEQ's quests before a new game's first frame, as `Argonia.seq` does for Argonia.esp), then sends
