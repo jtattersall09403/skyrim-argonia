@@ -115,9 +115,12 @@ def test_a_given_load_order_item_takes_its_name_from_the_records_things(world):
     assert form["names"]["065A64:Skyrim.esm"] == "Potion of Cure Poison"
 
 
-def test_a_speaks_first_line_holds_the_unbroken_run_of_its_topics_stages(world):
-    # Dralin's topic is open at 31 to 36 (one stage per trade pick) and 40; his package checks one range, so the line
-    # holds 31 to 36, never 31 alone (every pick but the first skipped it) nor across stage 37, which the topic skips
+def test_a_speaks_first_line_opens_at_every_stage_its_topic_holds(world):
+    # Dralin's topic is open at 31 to 36 (one stage per trade pick) and 40, never at 37: the line's window runs 31 to
+    # 40 less 37 (GetStage != 37), so he greets on the five-skills way (37, then 40) as on the trade way
     form, refused = qc.compile_quest(world, "quest.main.mn01")
     assert form is not None, refused
-    assert [(ln["first_stage"], ln["last_stage"]) for ln in form["lines"] if ln["kind"] == "speaks_first"] == [(31, 36)]
+    sf = [ln for ln in form["lines"] if ln["kind"] == "speaks_first"]
+    assert [(ln["first_stage"], ln["last_stage"]) for ln in sf] == [(31, 40)]
+    assert [c for c in sf[0]["conditions"] if c["is"] == "stage_is"] == [
+        {"is": "stage_is", "quest": "quest.main.mn01", "stage": 37, "not": True}]

@@ -1848,6 +1848,8 @@ static class QuestForm
         p.Conditions.Clear();
         p.Conditions.Add(Cond(StageData(b.Q.FormKey), CompareOperator.GreaterThanOrEqualTo, I(l, "first_stage")));
         p.Conditions.Add(Cond(StageData(b.Q.FormKey), CompareOperator.LessThanOrEqualTo, I(l, "last_stage")));
+        // the stages of the window the line skips (GetStage != n): the package greets only where the line opens
+        foreach (var cd in A(l, "conditions").Where(cd => S(cd, "is") == "stage_is")) p.Conditions.Add(Condition(c, b, cd));
         p.Conditions.Add(Cond(new IsInCombatConditionData(), CompareOperator.EqualTo, 0));
         p.Conditions.Add(Cond(new IsPlayerMovingIntoNewSpaceConditionData(), CompareOperator.EqualTo, 0));
         ((PackageDataTopic)p.Data[7]).Topics.Clear();

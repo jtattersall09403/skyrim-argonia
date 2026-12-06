@@ -153,8 +153,14 @@ class Form:
         self.endings = [n for n, s in self.stages.items() if s["ending"] != "none"]
         self.first_end = min(self.endings) if self.endings else None
 
+    def opens(self, ln, n):
+        """A line is open at stage n inside its window unless it gates itself off n (GetStage != n)."""
+        return ln["first_stage"] <= n <= ln["last_stage"] and not any(
+            c["is"] == "stage_is" and c.get("not") and c["quest"] == self.f["quest"]["id"] and c["stage"] == n
+            for c in ln["conditions"])
+
     def open_lines(self, n):
-        return [ln for ln in self.lines if ln["first_stage"] <= n <= ln["last_stage"]]
+        return [ln for ln in self.lines if self.opens(ln, n)]
 
     def open_triggers(self, n):
         return [t for t in self.triggers if t["prerequisite"] <= n and t["sets"] != n and n < t.get("until", 256)]
@@ -915,7 +921,7 @@ def _asked(fm: Form):
         if not _stage_sets(ln["results"]):
             continue
         for n in fm.numbers:
-            if ln["first_stage"] <= n <= ln["last_stage"] and asking(n) and not targeted(ln["speaker"], n):
+            if fm.opens(ln, n) and asking(n) and not targeted(ln["speaker"], n):
                 out.append(("asked-is-target", f"line {ln['id']} moves the quest at stage {n} and no objective "
                             f"active there targets its speaker {ln['speaker']}"))
     return out
