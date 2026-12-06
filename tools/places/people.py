@@ -97,6 +97,16 @@ DEFAULT_RADIUS = 512
 SLEEP_RADIUS = 256
 
 
+
+def trainer_of(detail: str) -> tuple[str, str | None]:
+    """A trainer give's level and skill from its words ("Journeyman One-handed (the levy's leader)"): the level its
+    first word or Journeyman; the skill as people write it, "One-handed" or "Light Armour" as well as "OneHanded"."""
+    words = detail.split()
+    level = words[0] if words and words[0] in TRAINER_LEVEL else "Journeyman"
+    norm = {k.lower(): k for k in TRAINER_SKILL}
+    flat = [w.strip("(),.").replace("-", "").lower().replace("armour", "armor") for w in words]
+    return level, next((norm[w] for w in flat + [a + b for a, b in zip(flat, flat[1:])] if w in norm), None)
+
 def sk(local: str) -> str:
     return f"Skyrim.esm:{local}"
 
@@ -441,9 +451,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
             elif g == "trainer":
                 skill, level = sv.get("skill"), sv.get("level")
                 if not skill:  # "Expert Restoration (a tree-minder)"
-                    words = (sv.get("detail") or "").split()
-                    level = words[0] if words and words[0] in TRAINER_LEVEL else "Journeyman"
-                    skill = next((w for w in words if w in TRAINER_SKILL), None)
+                    level, skill = trainer_of(sv.get("detail") or "")
                 level = level or "Journeyman"
                 if skill not in TRAINER_SKILL:
                     raise Bad(f"people.jsonl: {who}: trainer skill {skill!r} (known: {sorted(TRAINER_SKILL)})")

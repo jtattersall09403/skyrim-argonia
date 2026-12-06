@@ -96,3 +96,6 @@
 {"t": "cmd", "place": "helstrom", "verb": "promises", "sub": "", "kind": "checking", "start": 1796562981.8, "end": 1796562983.28, "secs": 1.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796562445", "args": "helstrom --check", "counts": {}}
 {"t": "phase", "at": 1796562989.79, "name": "talk-write: reader pass", "note": "", "pass": "p1796562445"}
 {"t": "pass", "at": 1796563059.54, "edge": "end", "what": "talk for the people whose work changed, and the balm hearing", "pass": "p1796562445"}
+{"t": "pass", "at": 1796566005.82, "edge": "start", "what": "the deploy preflight's plan refusals: a trainer with no skill, possessions for a non-person", "id": "p1796566005", "tree": "/home/ubuntu/.argonia/wt/helstrom-pf", "branch": "lane/helstrom-preflight"}
+{"t": "cmd", "place": "helstrom", "verb": "build", "sub": "", "kind": "building", "start": 1796566078.26, "end": 1796566132.03, "secs": 53.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796566005", "args": "helstrom --plan", "counts": {"dotnet_s": 3}}
+{"t": "pass", "at": 1796566141.61, "edge": "end", "what": "the deploy preflight's plan refusals: a trainer with no skill, possessions for a non-person", "pass": "p1796566005"}

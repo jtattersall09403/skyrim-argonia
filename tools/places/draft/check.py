@@ -36,6 +36,15 @@ summary: dict = {}       # the last check's measures (patches, streets, aligned 
 DOOR_REACH = 160.0
 
 
+def trainer_faults(folk: list[dict]) -> list[str]:
+    """Each trainer give read as the build reads it (tools.places.people.trainer_of): a skill it cannot read stops the
+    place's plan in the deploy, so the draft check names it first."""
+    from tools.places.people import TRAINER_SKILL, trainer_of
+    return [f"{p['id']} trains {g.get('detail')!r}: the build reads no skill in it (known: {sorted(TRAINER_SKILL)})"
+            for p in folk for g in p.get("services") or []
+            if (g.get("give_kind_id") or g.get("kind")) == "trainer"
+            and (g.get("skill") or trainer_of(g.get("detail") or "")[1]) not in TRAINER_SKILL]
+
 def patch_bound(row: dict, place: dict, pmax: float) -> float:
     """How far one land row may move the ground: the place's carried ground (`by` "ground", draft/ground.py) up to its
     own cap (`draft.ground_cap`, else the stage's CAP), every other row (the fit's patches, the sap bowl) `pmax`."""
@@ -472,6 +481,7 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
     for g in gives:
         if g["give_kind_id"] in people.PERSON_GIVES and g["seq"] not in given:
             bad.append(f"promised {g['give_kind_id']} ({g.get('detail')}) has nobody giving it")
+    bad += trainer_faults(folk)
     sleepers = [p for p in folk if p["role"] not in people.NO_BED]   # innkeepers keep the inn all night (Skyrim)
     if beds_total < len(sleepers):
         bad.append(f"{len(sleepers)} sleepers for {beds_total} beds")
