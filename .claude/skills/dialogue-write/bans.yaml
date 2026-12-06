@@ -426,19 +426,38 @@
     - Take the north road past the first signpost. Go on past the old ferry stage to the creek lane. The gang cuts reeds there.
   detect: (?:^|(?<=[.!?]\s))[^.!?]{151,}[.!?]
   severity: warn
-- id: B31-keeps-a-charge
+- id: B31-keep-only-literal
   rule: >-
-    "Keep", "keeper" and "minds" for a person's charge or trade are capped as "hold" and "keep" for a place are (B14):
-    say what the person does there. Nesh-Deeka's cover title, keeper of the city's runners, stands, used sparingly.
+    Keep, keeps, kept, keeping and keeper only for literally storing or holding a thing somewhere ("he keeps his wine
+    in the cellar", "she keeps her dagger close by"). Never a charge or trade, a watch, a way or a state. The lint
+    flags every use; the writer or reader passes only the literal ones.
   bad:
     - Nesh-Deeka keeps the city's runners.
-    - Sleeps-Last keeps the beds at the lodge.
-    - Heem-Jasa minds the young Hist.
-    - The estate's keeper set her a hundred days.
+    - She is the keeper of the city's runners.
+    - Zee-nassa keeps her watch by that fire.
+    - Keep on past the first signpost.
+    - He keeps to his room.
   good:
     - Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns.
-    - Sleeps-Last runs the Boatmen's Lodge and lets its beds.
-    - Heem-Jasa tends the young Hist.
-    - Hulm-Tei, who keeps the estate's count, set her a hundred days.
-  detect: (?i)\b(?:keeps|kept|keeping|keep|minds)\s+(?:the|a|an|her|his|their|our|my)\s+(?!(?:word|voice|hands?|distance|feet|head|mouth|eyes|purse|edge|key|bucket|own)\b)[a-z'-]+|\bkeeper\b(?!\s+of\s+the\s+city's\s+runners)
+    - Zee-nassa stands watch by that fire.
+    - Go on past the first signpost.
+    - He stays in his room.
+    - He keeps the key to the cage on his belt.
+  detect: (?i)\b(?:keep|keeps|kept|keeping|keeper|keepers)\b
+  severity: warn
+- id: B32-hold-only-literal
+  rule: >-
+    Hold, holds, held and holding as a verb only for holding a thing in the hand or a container, or a set idiom used
+    rarely ("hold the line", "hold your tongue"). Never occupying, ruling, believing, containing in the abstract or
+    lasting. The lint flags every use; the writer or reader passes only the literal ones and the set idioms.
+  bad:
+    - A crocodile holds the eastern shore.
+    - The elders hold that the tree is asleep.
+    - The truce has held for a year.
+  good:
+    - A crocodile lies on the eastern shore.
+    - The elders believe the tree is asleep.
+    - The truce has lasted a year.
+    - Hold the jar steady while I pour.
+  detect: (?i)\b(?:hold|holds|held|holding)\b
   severity: warn

@@ -12,7 +12,7 @@ reads this first; a new ruling is added here the day it is made, as well as to o
 - It should "flow like a really nicely written exciting story throughout that any elder scrolls fan would fall in
   love with and have a lot of fun playing through" (OR 2026-11-12).
 - The story is not "patched or shoehorned" into its world but "really naturally and deeply integrated with it",
-  keeping the factions and the spirit of the original; there is creative licence to rewrite and re-author
+  retaining the factions and the spirit of the original; there is creative licence to rewrite and re-author
   (OR 2026-11-12).
 - The old main quest, factions and quest designs are the foundation, improved not replaced (OR 2026-10-28). Keep
   the treasure hunt, the spies and the main quest's spirit; make it "more Black Marsh, more exciting, less
@@ -31,7 +31,7 @@ reads this first; a new ruling is added here the day it is made, as well as to o
   for example. Use your imagination, make them fun" (OR 2026-11-13, of the Chainbreakers and "all the factions").
 - A new player with no context must be able to tell what is going on as it happens: the walked quests were
   "incredibly confusing" and "super impenetrable" (walk 6, OR 2026-11-12).
-- A mystery keeps its question open. The player finds how a thing is done by gathering clues in quests, and is
+- A mystery leaves its question open. The player finds how a thing is done by gathering clues in quests, and is
   left asking why it is done that way; the twist answers. The player works it out, never their employer (OR 2026-11-16, story explorer notes).
 - The owner likes a side that does "something fundamentally bad but for a good reason", an enemy it "legitimately
   wronged", and someone on the player's side tied to that enemy by what they did to her, who lies about it (OR 2026-11-16, story explorer notes).
@@ -148,7 +148,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - It is the theme as well as the word: "Black Marsh is not a bureaucratic place, and the player's play should not
   revolve round ledgers and documents." Concepts built on records, registers, counts and papers are reworked into
   Argonian life (the Hist, eggs, trade by water, raiding, ruins, beasts, kin, memory carried in speech and carving),
-  keeping a few where a document is natural (an outsider's papers), faithful to canon and the one extrapolation
+  with a few where a document is natural (an outsider's papers), faithful to canon and the one extrapolation
   spine (OR 2026-11-09).
 - Law and custom only as background (OR 2026-11-06).
 - A cover or a trade is never an office: of Nesh-Deeka as "the assembly's tally-keeper in the Tally Room", "AI agents seem to be obsessed with bureaucracy and tallies and roles… It is not at all black marsh in vibe" (2026-12-05). Covers are what Black Marsh does by hand (runners, boatmen, net-makers), never a keeper of counts, rolls or dues.
@@ -211,7 +211,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   that starts a quest; a fade after which a person is gone; a spell cast before a person as a test; a potion the
   player made handed in; a defence with an hour to prepare; a hearing after a fade; a place that changes after a
   line ends (#73, OR 2026-11-16: "I'm happy with all 11 ceiling things on that issue").
-- A branching budget keeps quests simple, with some branching for interest. Within a questline, earlier choices
+- A branching budget makes quests simple, with some branching for interest. Within a questline, earlier choices
   and endings do not change later quests' stages (no multiplying branches); only planned finale choices carry
   forward (OR 2026-11-06).
 - Every stage makes plain what to do (#50). The opening needs a quest stage and a journal entry for each thing to
@@ -226,18 +226,18 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - Anyone can die. A person the main quest or a faction's line cannot go on without gets our version of
   Morrowind's "thread of prophecy" message; a minor side quest just fails with a journal entry (OR 2026-11-12).
 - Killing a person the main quest cannot go on without shows that message; the journal never tells the player
-  where to go instead. A person may be needed only until a stage: Heem-Jasa in quest 3 until the player holds the
+  where to go instead. A person may be needed only until a stage: Heem-Jasa in quest 3 until the player has the
   note, after which her death is harmless (OR 2026-11-20, #80).
 - A place or a quest promises only what Skyrim's own systems can deliver (OR 2026-11-09).
 - "Everything described in all parts of the story need to be known to be deliverable": while writing, the writer
   refers to the known deliverable set (the world's places as the data gives them, the meshes, creatures and items
-  our mods hold, and the quest ceiling) and chooses only from it, so no burnt huts without a burnt hut to show, no
+  our mods contain, and the quest ceiling) and chooses only from it, so no burnt huts without a burnt hut to show, no
   knotted cords without a cord to hold, no diving sphere without a sphere (OR 2026-11-13, story explorer notes).
 - Nothing is levelled against the player; rewards are fixed (decision 0035).
 - A detectives' faction, rival to the assassins and the thieves (decision 0025). Its cases are solved by evidence the
   player must have found (who, means, motive, opportunity), judged right or wrong; later cases break the pattern
   (OR 2026-11-16, story explorer notes).
-- A story is written from the source place: the writer first looks at what the place's source holds (rough layout,
+- A story is written from the source place: the writer first looks at what the place's source contains (rough layout,
   each building, interiors, caves and mines, rooms, containers, where new things could go) and writes from that,
   "using what is already available where possible and only requiring minimal changes/additions". A cellar, a
   flooded vault or a great door is written only where the source has one (OR 2026-11-16, story explorer notes).
@@ -275,7 +275,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   point of doing either of these?" (OR 2026-11-17, story explorer notes).
 - A vision is a black screen with the scene described in text, and the player then tells it in dialogue: "Visions
   are hard for us to create" (OR 2026-11-17, story explorer notes).
-- Joining a faction the story needs is the player's choice, offered and never assumed; a refusal keeps the offer
+- Joining a faction the story needs is the player's choice, offered and never assumed; a refusal leaves the offer
   open to take up later (OR 2026-11-19, story explorer notes).
 - What the player plainly sees on reaching a place is learnt: the journal records it ("someone is in the cage") and
   the marker moves to it. Nobody calls out in a way that breaks a sneaking player's cover (OR 2026-11-19, story
@@ -449,8 +449,8 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   months sounds silly, it's not granular enough." The Owing, and any debt of work, is counted in days, in every line,
   record and document: "a hundred days", "seven days more", "the days they still owe"; a nushmeeko is one
   day of owed work. A number is said the way a person would say it, rounded (a hundred days), exact only where the
-  exactness matters to the speaker, and given at all only where it is needed; people's debts keep their sizes
-  against each other, and Black Marsh keeps few tallies. How long ago something happened, or
+  exactness matters to the speaker, and given at all only where it is needed; people's debts stay in
+  proportion to each other, and Black Marsh counts few things. How long ago something happened, or
   how long a person has worked, may still be told in years. The prose linter's B26 fails a line that counts a debt in
   months, weeks or years.
 - **An answer comes a line or two at a time** (owner, session, 2026-12-05): "the Morrowind dialogue UI was very
@@ -464,11 +464,20 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   way' is sort of annoying here for some reason, and I think I would find that shape of followup annoying everywhere".
   Never add "and no other way", "and nothing else", "and no one else", "and not before" after a statement: say the
   thing once (lint B29).
-- **Keep stays capped for a person's charge or trade** (owner, chat, 2026-12-06): "'Nesh-Deeka keeps the city's
-  runners' - breaks the 'overuse of keeps' rule"; "'Keeps' overuse should have already been in the rules". The cap
-  on "keep" for holding a place (OR 2026-11-18) covers keeps, keeper and minds for what a person runs or works: say
-  what the person does there ("is in charge of the city's runners", "runs the lodge", "tends the young Hist"); her
-  cover title, keeper of the city's runners, is used sparingly (lint B31).
+- **Keep only for literally storing a thing** (owner, chat, 2026-12-06): "That 'keeps' rule is too narrow then. It
+  should ban any figurative use of 'keeps' like that. For me, I'd only really ever use it for things like 'he keeps his
+  wine in the cellar', like that quite literal use of it. Or 'she keeps her dagger close by'. That meaning. No
+  others." Keep, keeps, kept, keeping and keeper are used only for storing or holding a thing somewhere; never a
+  charge or trade ("keeps the runners", "keeps the lodge", "keeper of"), "keeps watch", "keeps to", "keep on past",
+  "keep east", "keeps its question open". Nesh-Deeka is "in charge of the city's runners". The lint flags every use
+  (B31); the writer or reader passes only the literal ones. The same goes for our own documents' prose.
+- **Hold only literally, or in a set idiom used rarely** (owner, chat, 2026-12-06): "Same for the 'holds'/'hold'
+  rule, as a verb only use 'hold' in literal contexts. Perhaps very occasionally things like 'hold the line' are ok,
+  or established idioms like 'hold your tongue' or 'hold yourself back' or whatever, but never as a general purpose
+  figurative use like 'a crocodile holds the eastern shore' or any of that nonsense." Hold, holds, held and holding
+  as a verb only for holding a thing in the hand or a container, or a set idiom used rarely; never for occupying,
+  ruling, believing, containing in the abstract or lasting ("holds the shore", "holds that", "the ruling holds").
+  The lint flags every use (B32); the writer or reader passes only the literal ones and the set idioms.
 - **A term an outsider would not know is explained the first time** (owner, chat, 2026-12-06, approving "Nesh-Deeka
   is in charge of the city's runners, who carry the elders' word out to the towns"): the first telling of a term the
   player cannot know ("the city's runners", "the Owing", "root-herald", "Sedge-Wardens") explains it in a clause.
