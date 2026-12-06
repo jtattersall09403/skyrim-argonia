@@ -155,6 +155,21 @@ tree_generated() {
   git status --porcelain --untracked-files=all -- "${SEAL_TREE[@]}" | cut -c4- | sed 's/.* -> //' | grep -E "$SEAL_GENERATED" || true
 }
 
+# inputs_moved <from> [<to>]: the commits between two that change a file the makers read (SEAL_TREE less KEY_NOISE and
+# KEY_BUILD_NOISE: ledgers, documents, walk records never count), one "<sha> <subject>" a line; the game-files check's
+# own form-ids commits never count; "history rewritten" when <from> is not an ancestor. The one rule every "the tree
+# moved under the run" test asks (places_deploy.sh, tooling/ready_build.sh).
+inputs_moved() {
+  local from=$1 to=${2:-HEAD} c
+  git merge-base --is-ancestor "$from" "$to" 2>/dev/null || { echo "history rewritten"; return 0; }
+  for c in $(git rev-list "$from..$to"); do
+    git log -1 --format='%s' "$c" | grep -q 'places preflight: the form ids its build gave' && continue
+    [ -n "$(git diff-tree --no-commit-id --name-only -r "$c" -- "${SEAL_TREE[@]}" "${KEY_NOISE[@]}" "${KEY_BUILD_NOISE[@]}")" ] \
+      && git log -1 --format='%h %s' "$c"
+  done
+  return 0
+}
+
 seal_make() {
   local key=$1 commit=$2 checks=$3; shift 3; local d="$SEAL_DIR/$key" a name src
   rm -rf "$d.part"; mkdir -p "$d.part"

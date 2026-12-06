@@ -200,3 +200,11 @@ def test_a_walk_record_under_the_run_does_not_throw_it_away(tmp_path):
 def test_the_quests_command_ends_red_on_uncommitted_form_ids():
     s = (SH.parent / "check_my_quests.sh").read_text()
     assert "newworld/story/quests/formids.json" in s and "exit $rc" in s and "not committed" in s
+
+
+def test_a_work_status_commit_mid_run_never_voids_it(tmp_path):
+    """The run on 318d91491 was voided by `work_status.py done` committing docs/work-status.jsonl in the tree."""
+    move = ('mkdir -p docs; echo "{}" >> docs/work-status.jsonl; git add docs; '
+            'git -c user.email=a@b -c user.name=a commit -qm "work status: x done" >/dev/null; ')
+    r, state = run(tmp_path, True, extra=move)
+    assert "moved under the run" not in r.stdout and (state / "ready.json").exists(), r.stdout

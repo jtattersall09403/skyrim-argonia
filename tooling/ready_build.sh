@@ -88,14 +88,9 @@ while :; do
     echo "ready-build: making main at ${head:0:9} ready (only what changed since ${last:0:9})"
     bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=$?
     # the run judged exactly $head: the tree may move only by the game files' own form-ids commit
-    # a commit that touches none of the files the game files read (a ledger, a document, a walk's record: the makers'
-    # own list of what they do not read, deploy_keys.sh KEY_NOISE and KEY_BUILD_NOISE) changes nothing judged
-    mapfile -t noise < <(bash -c 'source infra/gpu-box/deploy_keys.sh >/dev/null 2>&1; printf "%s\n" "${KEY_NOISE[@]}" "${KEY_BUILD_NOISE[@]}"' 2>/dev/null)
-    moved=$(for c in $(git rev-list "$head..HEAD" 2>/dev/null); do
-      git log -1 --format='%s' "$c" | grep -q 'places preflight: the form ids its build gave' && continue
-      [ -n "$(git diff-tree --no-commit-id --name-only -r "$c" -- newworld story tools plugin papyrus infra mods "${noise[@]}")" ] \
-        && git log -1 --format='%h %s' "$c"; done)
-    if [ "$(git merge-base --is-ancestor "$head" HEAD 2>/dev/null; echo $?)" != 0 ] || [ -n "$moved" ]; then
+    # one rule for a move, the makers' own (infra/gpu-box/deploy_keys.sh inputs_moved): a ledger never counts
+    moved=$(bash -c 'source infra/gpu-box/deploy_keys.sh >/dev/null 2>&1; inputs_moved "$1"' _ "$head")
+    if [ -n "$moved" ]; then
       note "moved:$head" "main at ${head:0:9} was not judged: the tree moved under the run (to $(git rev-parse --short HEAD)): ${moved:-history rewritten}; log $log"
       echo "ready-build: FAILED: the tree moved under the run from ${head:0:9} to $(git rev-parse --short HEAD); nothing is ready"
       [ -f "$again" ] || exit 1; continue

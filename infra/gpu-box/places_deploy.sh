@@ -298,8 +298,10 @@ if [ $preflight = 1 ]; then
     git fetch -q origin && git diff --quiet origin/main -- $gen \
       || { echo "places game-files check: its form ids were committed here but are not on origin/main" >&2; exit 1; }
   fi
-  [ "$(git rev-parse HEAD)" = "$built_from" ] || [ -n "$gen" ] \
-    || { echo "places game-files check refused: the tree moved under the game files ($built_from to $(git rev-parse --short HEAD)): run again" >&2; exit 1; }
+  # a ledger, document or walk record committed meanwhile changes nothing the game files read (deploy_keys.sh inputs_moved)
+  moved=$(inputs_moved "$built_from")
+  [ -z "$moved" ] \
+    || { echo "places game-files check refused: the tree moved under the game files ($built_from to $(git rev-parse --short HEAD)): $moved: run again" >&2; exit 1; }
   seal_make "$lay_key" "$built_from" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
     Argonia.esp="$argonia" faces.json="$stg/faces.json" verdicts.json="$stg/verdicts.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
