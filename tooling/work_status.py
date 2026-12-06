@@ -10,6 +10,9 @@
                                                     an owner ask enters the pile (docs/asks.jsonl) when it is
                                                     acknowledged; steps default to all three, `landed` alone where
                                                     there is nothing to see; then `done ask:<slug>:<step>` as each happens
+    python3 tooling/work_status.py deployed <commit>   after the play machine was updated with main at <commit>
+                                                    (tooling/update_play_machine.sh runs it): every item landed at a
+                                                    commit at or before it gets `deployed` done
     python3 tooling/work_status.py list [category]      each item of the pile with its state
     python3 tooling/work_status.py quests <built|deployed> <quest id...> --evidence "<the job>"
                                                     what the tools mark themselves: each quest's step done (plugin.sh
@@ -81,6 +84,40 @@ def mark_quests(step: str, quests: list[str], evidence: str, repo: Path = P.ROOT
     return items
 
 
+def mark_deployed(commit: str, repo: Path = P.ROOT) -> tuple[list[str], list[str]]:
+    """After the play machine was updated with main at `commit`: every item whose `landed` step is done with a commit
+    on main at or before `commit` gets its `deployed` step done. Returns (marked, landed items whose evidence holds no
+    commit: listed, never guessed)."""
+    import re
+    import subprocess
+    pile = P.load_pile(repo)
+    ids = {i["id"] for i in pile["items"]}
+    done = P.pile_done(repo, pile)
+    last: dict[str, dict] = {}
+    for ln in (repo / "docs" / "work-status.jsonl").read_text().splitlines():
+        if ln.strip():
+            r = json.loads(ln)
+            last[r["item"]] = r
+    marked, unknown = [], []
+    for item, r in last.items():
+        if not item.endswith(":landed") or r.get("state") != "done":
+            continue
+        dep = item[: -len("landed")] + "deployed"
+        if dep not in ids or dep in done:
+            continue
+        shas = [s for s in re.findall(r"\b[0-9a-f]{7,40}\b", r.get("evidence", ""))
+                if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{s}^{{commit}}"],
+                                  capture_output=True).returncode == 0]
+        if not shas:
+            unknown.append(item)
+            continue
+        if all(subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", s, commit],
+                              capture_output=True).returncode == 0 for s in shas):
+            mark(dep, "done", f"the play machine updated with main at {commit[:9]}", repo)
+            marked.append(dep)
+    return marked, unknown
+
+
 def commit_mark(label: str, paths: list[str], repo: Path = P.ROOT) -> bool:
     """A mark made in the main tree is committed by path at once (lane_commit.sh); in a worktree the lane commits it.
     The mark is already written: a failed commit prints its cure and never fails the mark."""
@@ -98,7 +135,7 @@ def commit_mark(label: str, paths: list[str], repo: Path = P.ROOT) -> bool:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("start", "done", "open", "list", "quests", "add"))
+    ap.add_argument("verb", choices=("start", "done", "open", "list", "quests", "add", "deployed"))
     ap.add_argument("item", nargs="?")
     ap.add_argument("quests", nargs="*")
     ap.add_argument("--evidence", default="")
@@ -117,6 +154,16 @@ def main(argv=None) -> int:
         if a.item not in ("built", "deployed") or not a.quests:
             ap.error("quests <built|deployed> <quest id...>")
         print("marked:", ", ".join(mark_quests(a.item, a.quests, a.evidence or "the tool's run")) or "nothing new")
+        return 0
+    if a.verb == "deployed":
+        if not a.item:
+            ap.error("deployed <commit copied onto the play machine>")
+        marked, unknown = mark_deployed(a.item)
+        print("deployed:", ", ".join(marked) or "nothing new")
+        if unknown:
+            print("landed with no commit as evidence (not marked; mark each by hand):", ", ".join(unknown))
+        if marked:
+            commit_mark(f"deployed with main at {a.item[:9]}", ["docs/work-status.jsonl"])
         return 0
     if not a.item:
         ap.error("name the item")
