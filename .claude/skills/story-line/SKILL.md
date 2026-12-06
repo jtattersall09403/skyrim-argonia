@@ -5,8 +5,7 @@ description: Write the overall story of Argonia's main quest or of one faction's
 
 # Writing a story line
 
-The story of a whole line is written and read before any of its quests becomes a record, so a line that does not
-hold together is caught while changing it costs a page. A minor quest (one place's people, no line) skips this skill
+The story of a whole line is written and read before any of its quests becomes a record, so a line that does not cohere is caught while changing it costs a page. A minor quest (one place's people, no line) skips this skill
 and starts at quest-write. Before this: [quest-system](../quest-system/SKILL.md) (the
 ceiling and the order of work). After this: [quest-write](../quest-write/SKILL.md), one quest at a time, from the
 outlines this skill leaves. The worked example is the Chainbreakers' line,
@@ -17,7 +16,7 @@ outlines; the plot page's shape is [main-plot](../../../story/design/quests/line
 
 - [owner-bar](../../../story/design/owner-bar.md), whole; [province-vibe](../../../story/design/province-vibe.md),
   whole (§9 says where ledgers, papers and officials belong, §10 what sings).
-- [principles/questlines.md](../quest-write/principles/questlines.md) (how a line holds together, what carries
+- [principles/questlines.md](../quest-write/principles/questlines.md) (how a line coheres, what carries
   between quests, the line record's fields) and [principles/general.md](../quest-write/principles/general.md)
   (what a quest may use, the owner's bar as craft, the trail, choices and rewards), and
   [principles/choices.md](../quest-write/principles/choices.md) (what each outcome of a choice or ending gives and
@@ -78,10 +77,10 @@ the document's own extrapolation, derived from cited lore and never from nothing
   The twist calls back to things the player saw; the journal marks each oddity when it happens.
 - *Every place is written from its source place.* Before a quest is set anywhere, read the place's record and its
   source place: the rough layout, each building and interior, its rooms, doors, water and containers, who and what
-  already stands there (`newworld/places/`, the census, the digest). Use what it holds. Ask only for small
+  already stands there (`newworld/places/`, the census, the digest). Use what it has. Ask only for small
   additions: a thing placed, a person, a lock, a name. Every major thing asked of a place (a cellar, a flooded
   passage, a second way in, a great door) and every named item and creature carries its check in brackets, written
-  for the owner as one plain sentence naming the source and the evidence ("the source is Icerunner, a Skyrim ship
+  for the owner as one plain sentence giving the source and the evidence ("the source is Icerunner, a Skyrim ship
   whose hull interior has a hold below decks"), or the named addition or stand-in; never a command or an id. Read
   the evidence with `python3 -m tools.newworld.place_card "<place>" --mined` and the base objects the source
   places. What cannot be enabled is not written.
@@ -96,10 +95,10 @@ the document's own extrapolation, derived from cited lore and never from nothing
 - *A choice point is written as the player meets it,* step by step: who sends them where, what they see in order
   and what each answer does next. An optional act gives or costs something stated.
 - *Every branch is walked to its end.* For each way in, write the state it leaves (who is alive, who is friendly,
-  what the player holds) and what the next step is in that state. The thing the line needs next can be got in
+  what the player has) and what the next step is in that state. The thing the line needs next can be got in
   every state.
 - *Everyone stands somewhere for a reason.* Enemies do not stand among the people they wrong. Say where each
-  person is, and why there. The journal and the marker name an area or a room to search, never the exact spot.
+  person is, and why there. The journal and the marker point to an area or a room to search, never the exact spot.
 - *The player gets there.* The line says how they reach each far place (boat, rootworm or a short walk) and pays
   fixed gold early, enough for the fares.
 - *Each quest is a different kind of job* (a locked box under a household's eyes, an errand into a swamp of
@@ -107,8 +106,7 @@ the document's own extrapolation, derived from cited lore and never from nothing
   a hard choice or a hard place. A title is true of its quest.
 - *A faction's line* has about as many quests as a guild of Skyrim's or Morrowind's. Its early quests teach a
   pattern (a spell or recipe taught, then used as one step among several in the job it was taught for; a case
-  solved by evidence the player must have found) and its late quests break that pattern. It names a rival, the
-  point at which the rival's door shuts, and a late choice the player's skills can sometimes avoid. Its joining
+  solved by evidence the player must have found) and its late quests break that pattern. It has a rival, the point at which the rival's door shuts, and a late choice the player's skills can sometimes avoid. Its joining
   test is easy; after it the player can ask a member about the faction's history and name, and its own hostile
   places turn friendly. It can be played at any point of the main quest and never uses what the main quest needs.
 
@@ -119,19 +117,19 @@ be built. Places are those the game loads, with their form keys.
 
 1. **The arc.** The hidden spine (the line's truth in order, and what its leader does not tell), with a table of each
    hidden truth, where it is seeded and where it is found. Say what each quest carries on (a rank, stored numbers,
-   who is alive, what is held, what the player knows); earlier choices change greetings and single lines, never a
+   who is alive, what the player has, what the player knows); earlier choices change greetings and single lines, never a
    later quest's stages.
-2. **Each quest as an outline**, full for the quests about to be built, at arc level for the rest. An outline holds:
+2. **Each quest as an outline**, full for the quests about to be built, at arc level for the rest. An outline contains:
    - *what a new player is told, and when*: the optional lines before any job (what it is, whom it serves, what it
      wants of them and why them, what it pays, one true reason to hesitate; local words glossed), and the job in a
      few sentences;
    - *the hidden truth*, as physical events;
    - *the people*: who, where they stand (cell and form key), what they want, what happens if they die;
-   - *the things*: where each is, its lock, key and owner, what it holds or says;
+   - *the things*: where each is, its lock, key and owner, what it contains or says;
    - *the ways through*, each by named skills, each able to go wrong as Skyrim's own systems make it go wrong (a theft
      seen, a pickpocket bungled, a fight lost, a check failed with its own refusal and another way left open);
    - *the stages*: what moves each, its journal gist, its objective and the marker's target; one working stage where
-     the ways can be done in any order, each way's result a thing held, a person dead or the stage that finishes
+     the ways can be done in any order, each way's result a thing taken, a person dead or the stage that finishes
      the step; the order in which ending lines are tried where two results are true at once
      ([buildable.md](buildable.md) §3);
    - *the choice*, each side argued by the person it concerns with a reason of their own, and what the other side
@@ -146,30 +144,29 @@ be built. Places are those the game loads, with their form keys.
    - *the moment a player retells*;
    - *a table of step, skill and ceiling block*: every step's mechanism named from quest-system's list, so the quest
      writer never has to invent one;
-   - *its sketch*: the stage table as the quest form will hold it, a fenced `sketch` block under the stage table
+   - *its sketch*: the stage table as the quest form will carry it, a fenced `sketch` block under the stage table
      ([buildable.md](buildable.md) §4), passing `python3 -m tools.questform sketch <the line's file>`, and then checked by its writer against
      [buildable.md](buildable.md) §3 and §7, line by line, before the document is read on paper.
 3. **What each quest needs of its places.** A table per place: every physical thing an outline relies on that the
-   world's data does not already hold (a house with a door that locks, a chest in it, a shrine, a pen, a wreck, a
+   world's data does not already have (a house with a door that locks, a chest in it, a shrine, a pen, a wreck, a
    person's post), named plainly by what a player would call it on sight, with the quest that needs it and what the
-   quest does there. Each row is a promise the place's record will carry and its build must keep, so write only what
-   a place of that culture and source could hold, in words its buildings can read as (a "stilt hut", not a
+   quest does there. Each row is a promise the place's record will carry and its build must fulfil, so write only what
+   a place of that culture and source could have, in words its buildings can read as (a "stilt hut", not a
    "hatching shed", unless a building that reads as a hatching shed exists to build with). Each row also says
    **how the player will know what it is**, from the player's side and nobody else's: a player has never read the
    record, so a house we have decided is the hatching shed is only a house to them. One or more of: its look on
    sight (the building or thing itself reads as that to someone who knows nothing); the game's own label (the name
    on its door when the player looks at it, the name of the room on entering, a map marker's name, the name shown
    on the thing); what visibly stands in or by it (nests and eggs, nets, a forge); a named person who tells the
-   player, placing it by something fixed, before the player needs it. A need with no such answer is not a need a
-   place can keep: change the story. The outlines themselves
-   place people and things only by the place and by these needs, never by description of surroundings: where things
+   player, placing it by something fixed, before the player needs it. A need with no such answer is not a need a place can meet: change the story. The outlines themselves
+   place people and things only by the place and by these needs: where things
    stand, what is beside what, and every spoken word about the place are written later, on the built place.
 4. **Read on paper**: each round's readers, what they said, what changed as one set, and what the next round checks.
 
 ## 4. The bar
 
 - **Drama and tension of the line's own kind**: what it fights, who it fights, what it costs. Each quest is something
-  daring the player does, never a chore, and names the skills it uses.
+  daring the player does, and lists the skills it uses.
 - **Moral ambiguity**: each side of a conflict arguable, a patron with something to hide, nobody who gets out free.
 - **Paperwork is rare and never the play**: where a document truly belongs (an outsider's papers, an ex-Imperial
   household's count) it is a thing to steal, swap or burn; no step is won by reading, counting or filing.
@@ -198,7 +195,7 @@ converge" says.
    nothing about whether real players would split. For each choice meant to divide players, give the readers
    different people to be, each a real kind of Elder Scrolls player with reasons of their own (one who plays to
    grow powerful and takes what is offered; one who sides with their own tribe or faction against outsiders,
-   whatever it costs others; one who keeps their word to whoever hired them; one who distrusts every institution;
+   whatever it costs others; one who honours their word to whoever hired them; one who distrusts every institution;
    one who wants the province left as it is), and run them on Sonnet 5.5 at medium effort (`model: sonnet`, `effort: medium`), which is fast and cheap enough to
    run several. Then ask
    every reader, after their own choice, to make the strongest honest case for each option they did not take, and
@@ -214,7 +211,7 @@ converge" says.
    made away from the player, a refusal for every check, nobody unnamed whom the quest cannot lose, takes and deaths
    early answered, and every stage and ending reached by an able and a new character after each ending before it.
    It reads for what `sketch` cannot see (buildable.md §7): that the sketch says what the outline says, journal
-   entries true of every way, the needs of places, a hostile band kept from the speaker at its edge, and one story
+   entries true of every way, the needs of places, a hostile band away from the speaker at its edge, and one story
    told by stand-ins, choices and switches.
 4. **Gather every finding**, then make one set of changes that answers them together, written into the document, and
    record the round in "Read on paper". A change for one reader's taste alone is not made; readers splitting on a conflict
@@ -223,22 +220,22 @@ converge" says.
 
 **Stop** when a round can retell the story, wants the next chapter, `sketch` passes, the deliverability reader finds
 every step buildable, and nothing new is raised that the author agrees with. Whether readers split on a choice is
-something to weigh, never a bar to pass: readers all choosing alike is a prompt to check that each option has an
+something to weigh and not a bar to pass: readers all choosing alike is a prompt to check that each option has an
 honest case and something of its own to give in play, and once that is so the choice stands however they chose.
 
 ## 6. Hand on
 
-When the story lands, its needs reach each place it names by themselves: the place studio's story panel reads the
-needs tables each time it opens (so keep each one a regular table under a "What each quest needs of its places"
+When the story lands, its needs reach each place it lists by themselves: the place studio's story panel reads the
+needs tables each time it opens (so write each one as a regular table under a "What each quest needs of its places"
 heading, under its place's bold name or with a Place column, with the columns "The thing", "Quest", "What happens
-there" and "How the player knows it", the place named as the world's data names it). Each new row is then judged
+there" and "How the player knows it", the place under the name the world's data gives it). Each new row is then judged
 from the player's side (`python3 -m tools.places needs open <place>`; `place-story`). Where a place is
 already built, a need it does not meet is answered by changing the story to what the place has.
 
-A story that no longer holds is marked at its head, as its first paragraph: `**Status: to be rewritten.**` with what
-in it is untrue by section, or `**Status: replaced by ...**` when another story holds its work. The explorer and the
+A story that no longer stands is marked at its head, as its first paragraph: `**Status: to be rewritten.**` with what
+in it is untrue by section, or `**Status: replaced by ...**` when another story carries its work. The explorer and the
 studio both read it: a story to be rewritten has its rows marked, and a replaced one is not read for needs.
 
 Each full outline goes to [quest-write](../quest-write/SKILL.md) with its sketch, which the record follows; the
-record's `foundation` names the line document and the quest's section. A quest writer who finds a gap asks the
+record's `foundation` gives the line document and the quest's section. A quest writer who finds a gap asks the
 story's author, who answers in the document; the quest writer never invents a person, place, truth or way through the outline does not give.

@@ -21,7 +21,7 @@ true of the built world and buildable inside the ceiling, while changing it is c
   compiled form.
 - **(c) Lore**: against canon or the extrapolation, or resting on an unsourced claim (checklist 19).
 - **(d) A Nordic element** we add, or anything levelled against the player.
-- **(e) The skill rule**: a step that asks something of the player and names no skill, or whose only way cannot go
+- **(e) The skill rule**: a step that asks something of the player and lists no skill, or whose only way cannot go
   wrong; a main quest without two ways through on different skills; a faction quest that ignores its faction's
   skills; a step whose entry, objective and target do not say what to do and where.
 - **(f) Outside the ceiling**: anything [quest-system](../quest-system/SKILL.md) does not list, even where the form
@@ -30,11 +30,11 @@ true of the built world and buildable inside the ceiling, while changing it is c
   speaking first.
 - **(g) Untrue of the built world**: a place, person or thing that is neither a placement row nor in the census; a
   spot not measured; a line, prompt or journal entry that describes what is not there, work the person is not seen
-  to do, or something the game's systems do not do; a place named for what nothing built reads as.
+  to do, or something the game's systems do not do; a place called by a name that no built thing reads as.
 - **(h) A procedure as the play**: a climax or resolution that is a hearing, ruling, trial, witnessed release or
   negotiation at a table; a central action of delivering, filing, counting or reading a record.
 - **(i) A new player cannot tell what is going on**: a name or local word used before it is given; a choice whose
-  options are not named before it is made; a join with nothing said of what it is, whom it serves, what it wants,
+  options are not listed before it is made; a join with nothing said of what it is, whom it serves, what it wants,
   what it pays and why to hesitate.
 - **(j) An outcome that is only words**: an ending or a choice's outcome that differs from another only in what is
   said or in a standing (a stored number, regard, rank) with nothing it opens or shuts that the player can use; one
@@ -96,9 +96,8 @@ The trail
 6. Does the player find out or decide something, rather than being told?
 
 Play
-7. Is each thing to do next its own stage, with an entry that records only what the player was just told, saw or
-   overheard (each fact with a carrier in the world) and tells that step only (first person, past tense, a varied call
-   to action), an objective in the imperative and a target switched on at it? Follow every sent journey as the
+7. Is each thing to do next its own stage, with its entry, objective and target as quest-write rule 10 and §3a.2
+   give them? Follow every sent journey as the
    player would, from the giver's line and the journal alone: walk it leg by leg on the world's data (`python3 -m
    tools.questform.directions facts FROM TO`, `python3 -m tools.questform.routes walk FROM TO --way road|marsh|water`)
    and at every road, gate or street ask: could I pick this one out of the others at this spot from what I was
@@ -106,27 +105,24 @@ Play
    which way to turn? Is each leg one way, with no second road given by compass name, and does every sign and road
    stay still while the player acts? Is every thing the giver mentions that I could not know (a travel, a group)
    something I can ask her about, and is the fare given for a paid travel? Say where you would leave by the wrong way, take the wrong arm at a fork, miss a turn or walk past the place.
-   Is every landmark named there, in that order and on that side, and is the arrival recognisable? Is a compass word
+   Is every landmark given there, in that order and on that side, and is the arrival recognisable? Is a compass word
    the whole of the directions only for something close, and no count of paces anywhere? Does a far place have the
    network's way and a way on foot, or the network alone with its reason said? Is a minor place told by its major
    place and "ask there", with tellers there? Read the quest line's directions whole: do any two share one shape
    (the same distance phrase, the same frame), and are ask-around, Speech and bribe varied across the line? Does
-   every person the quest names at a place have the ask for a person rows, true to the place's design? Does
-   `python3 -m tools.questform.directions check` (bookkeeping) pass? Does the entry name the thing to get or do, the place
-   and what stands in the way, without a menu of ways through (lint B22), and without being so vague that a new
-   player could not say what to get, where, and what is in the way? Does any mention of another route say only that
+   every person the quest sends the player to at a place have the ask for a person rows, true to the place's design? Does
+   `python3 -m tools.questform.directions check` (bookkeeping) pass? Does the entry follow §3a.4 (the thing, the place and the obstacle; no menu of ways, lint B22; not too vague)? Does any mention of another route say only that
    there is one, with its carrier at or before that stage?
 8. Can the player say each prompt with what they know at that stage, and is each a sentence? Does every question a
    speaker asks have reply topics, and every offer the result that delivers it? Does any line refuse while it moves
-   the quest? Stage by stage, who leads, and do they: does everyone who sent for the player, stops him or has him
-   brought before them have a speaks-first topic or a leading greeting at that stage? Is each core exchange marked
-   `core`, its steps chained so only the step after the line just said is offered, and is a step the player may be
-   unable to say gated on what it needs?
-8b. Is every enemy off until its stage or the player's arrival, every captive `held`, every freed one given `freed`,
-   and every container whose contents are given carrying `giveOwnership`? Can every thing and person a stage needs be
+   the quest? Stage by stage, who leads, and do they (quest-write rule 8)? Is each core exchange marked `core` and chained
+   as rule 8a says?
+8b. Placements (quest-write rule 11): is every enemy off until its stage or the player's arrival, every captive
+   `held`, every freed one given `freed`, and every container whose contents are given carrying `giveOwnership`? Can every thing and person a stage needs be
    found and reached on foot by a player who follows only the journal, the marker and the lines?
 9. Is every hand-in gated on the thing held, however it was got, and does a thing held early still move the quest?
-10. Does each check have its own fallback line naming what would change it, and is no threshold written in a prompt?
+10. Does each check have its own fallback line (quest-write rule 9) that says what would change it, with no threshold
+    written in a prompt?
 11. Is any task still offered or described after the quest has ended? Does each ending leave its people a greeting
     true of that ending, and does a line shared by several endings say only what is true of all?
 12. Is any fact given to two speakers in one place and stage window?
@@ -164,7 +160,7 @@ Lore and vibe (blocking, c)
 
 Fit
 21. Do the actions follow from the truth and the place, lean to the line's profile, and vary from the quests around
-    it? Is each `shapeData` section real (what the drama turns on, never a register of records)?
+    it? Is each `shapeData` section real (what the drama turns on, not a register of records)?
 22. Is the quest built on its foundation or its outline, and is each change an improvement?
 23. Do the cast match their `npc` rows (race, sex, role) and the roster, with any difference marked `invented`?
 24. Will the player understand every name and thing when first met?

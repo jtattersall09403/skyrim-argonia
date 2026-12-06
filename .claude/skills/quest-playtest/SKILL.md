@@ -28,7 +28,7 @@ Each shown stage of the record has an **information plan** (quest-write §3a; `i
 [quest-record](../quest-write/quest-record.md)): `going`, `next`, `ways`, written by the writer before any run. The
 grade sets the player's answers beside it:
 
-- **Pass** at a milestone: the answers to 1 to 3 hold every point of `going`, `next` and `ways` in substance (their
+- **Pass** at a milestone: the answers to 1 to 3 cover every point of `going`, `next` and `ways` in substance (their
   own words; a detail they could look up in the journal is not required by heart), and nothing they believe is
   false. Every term they name under 4 is either explained on the path, or offered as a topic they saw and could
   pick.
@@ -44,8 +44,8 @@ route is learnt is a miss.
 A player who cannot say what the line's central things are (in the main quest, the Eye of Argonia and the Root)
 or whom they work for misses, whatever the stage's plan says, unless the line told them before this quest (it is in
 what they already know, `--know`) and a topic to ask again is open: a quest's first entry does not say again what
-was told before, so its absence from this quest's journal is no miss. A question the plot keeps open on purpose (why the
-Unbound seal the trees, what the Eye truly does) is no miss when the player names it as open.
+was told before, so its absence from this quest's journal is no miss. A question the plot leaves open on purpose (why the
+Unbound seal the trees, what the Eye truly does) is no miss when the player states it as open.
 
 A run **passes** when every milestone on the way it played passes; a run that only completes has not passed until
 each milestone is graded. The quest passes when a run passes on each way
@@ -55,7 +55,7 @@ through and at each choice (section 3).
 
 1. **The designed record**: `python3 -m tools.playtest record <record.yaml>`. The game plays the record's YAML view
    directly. Each topic's `intent` stands for its words, so `intent` says in plain words every fact the line will
-   give; the written lines are later held to it (dialogue-write, section 6), never played again.
+   give; the written lines are later checked against it (dialogue-write, section 6).
 2. **The built plugin**: the form read back (`bash tools/ArgoniaPlugin/plugin.sh questform-read <dir>`) after
    `python3 -m tools.questform diff <designed> <built>` shows no difference, played with `run --source built`.
 
@@ -78,8 +78,7 @@ characters (one able in every skill, one new); an unreached stage is a finding b
   later quest takes `--after` the records before it so their state carries, as the form game does. A
   form-based run of a later quest also takes `--after` the quests before it, so its state and things are loaded.
 - **Ways and choices.** The player chooses freely. Where a stage has several ways through or the quest has a choice,
-  one passing run per way and per ending is owed: a later run steers with `--way` or `--choose`, which tells the
-  player which way the game expects of their build, never what to think of it.
+  one passing run per way and per ending is owed: a later run steers with `--way` or `--choose`, which tells the player only which way the game expects of their build.
 - **Names.** A ref, item or place the player would see must have a name in the record or the world; the run stops
   on a thing without one, and the fix is in the record.
 - **A harness error** (an unknown word, a quest not loaded, a thing without a name) stops the run: fix its cause in
@@ -104,8 +103,8 @@ player knew at the end), `run.json`.
 | The player | It belongs to | Change |
 |---|---|---|
 | did not know what to do next, where, or how | the record (quest-write) | the journal entry, the objective's words or target, or a line on the path that gives the step |
-| did not see a way through that the stage offers | the record's world and lines | what stands there shows it (the guards, the lock, the trapdoor, a named thing) or a person's line names it; a way the player could not guess is one fact in the entry ("the key is on Jeeta-Sakka"), never a menu of ways |
-| could not say what to get or do, where, or what stands in the way | the record's journal | the entry names the thing, the place and the obstacle |
+| did not see a way through that the stage offers | the record's world and lines | what stands there shows it (the guards, the lock, the trapdoor, a named thing) or a person's line says it; a way the player could not guess is one fact in the entry ("the key is on Jeeta-Sakka"), never a menu of ways |
+| could not say what to get or do, where, or what stands in the way | the record's journal | the entry gives the thing, the place and the obstacle |
 | did not know why they were doing it, or for whom | the record's lines on the path | the line on the path that gives the fact; never only an optional topic |
 | met a word, name or person with nothing to explain it | the record's `terms` and topics | a plain gloss on the path at first use, and a topic the player can pick for more |
 | believed something false | the line, entry or name that misled | its words (the record at moment 1, dialogue-write after) |
@@ -127,10 +126,10 @@ above) for the lead to fold into the recipe that produced it ([quest-system](../
 skills learn"). When a quest's passing run changes what its player knew at the end, the next quest's run is made
 again with the new `notes.md`.
 
-## 7. Keep and report
+## 7. Record and report
 
 - Commit every run folder; never delete one.
 - Write in the lane's review notes (`story/design/quests/review/<lane>.md`) which runs passed and what each round
   changed.
 - `python3 -m tools.playtest page` rebuilds the owner's page (`out/playtest/index.html`, every quest's milestones
-  with each run's answers beside the plan) from the kept runs; republish it to its artifact after new runs.
+  with each run's answers beside the plan) from the committed runs; republish it to its artifact after new runs.

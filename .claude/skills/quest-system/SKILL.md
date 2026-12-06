@@ -5,8 +5,8 @@ description: The map of Argonia's quest skills. What a quest of ours is (the cei
 
 # The quest system
 
-Every quest skill is one step of one path. This page is the path; each step's skill holds the recipe for that step
-and names the step before and after it. An agent entering at any step reads this page first.
+Every quest skill is one step of one path. This page is the path; each step's skill has the recipe for that step
+and points to the step before and after it. An agent entering at any step reads this page first.
 
 ## What a quest of ours is
 
@@ -25,9 +25,9 @@ It is a closed list, and the form has no field for anything outside it:
 |---|---|
 | What moves a stage | a line the player picks (a topic, or an answer to a question); taking a named thing; using or reading a named thing (a door, a container, a book, a body); a named person or creature dying; another quest reaching a stage |
 | What gates a line or a stage | a quest's stage; a stored number; faction and rank; a thing held, or gold; a skill; a person alive or dead; a person's regard for the player; the player's race or sex; who is speaking; whether they have spoken before |
-| What a line or a stage does | the next stage, its journal entry and its objectives with markers; give or take things and gold; change a stored number, a faction or rank, a regard; switch a named person or thing on or off away from the player (in an interior other than the line's speaker's or the thing's, across the line between inside and outside, or 18,000 units from it outdoors); lock or unlock a door; give the player a container's contents; show a message box; start a quest; (a line only) turn its speaker hostile |
-| A person speaking first | one person per quest, with a marker on them, who greets the player as he comes near (where he stands is quest-write rule 8); the line is their own opening, which the player's choices answer |
-| Who leads, and core exchange first | whoever the player expects to take the initiative opens the exchange (speaking first, or a greeting at that stage); while a person's core exchange is open (`core: true`) they offer only its topics, in order, and their general topics, place talk and other quests' topics come back when it closes (quest-write rules 8 and 8a) |
+| What a line or a stage does | the next stage, its journal entry and its objectives with markers; give or take things and gold; change a stored number, a faction or rank, a regard; switch a named person or thing on or off away from the player (quest-write rule 7 gives where: another interior, across the line between inside and outside, or 18,000 units off outdoors); lock or unlock a door; give the player a container's contents; show a message box; start a quest; (a line only) turn its speaker hostile |
+| A person speaking first | one person per quest, with a marker on them (quest-write rule 8) |
+| Who leads, and core exchange first | whoever the player expects to take the initiative opens the exchange, and a person's core exchange (`core: true`) comes before their general talk (quest-write rules 8 and 8a) |
 | The world per quest | people placed standing where they are needed, at fixed levels; things on a measured surface or in a container (with a lock, a key and an owner where the play needs them); doors locked or unlocked |
 
 In a quest's record a line only moves a stage, and the stage it moves to does everything else
@@ -65,21 +65,19 @@ to their station.
 **One added block for one use only**, the main quest's three ending visions and nothing else: one staged ending
 scene (a fade to black, the ending's music and the trees shown changing, then messages).
 
-**Anyone can die.** No person of our places, placed by us or carried from a source mod, is made unkillable. A quest names the people it
-cannot go on without; if one dies the quest fails with a journal entry, and a main or faction quest also shows its
-kind's message once (load an earlier save, or go on in the world as it now is). A person may be needed only until a
-stage: their death fails the quest below it and, from it on, moves the quest on by a stage of its own or does nothing.
+**Anyone can die.** No person of our places, placed by us or carried from a source mod, is made unkillable. A quest lists the people it
+cannot go on without; if one dies the quest fails with a journal entry. Quest-write rule 5 gives the windows, the
+message of a main or faction quest and the person needed only until a stage.
 
 **Every objective has a marker**, save a riddle side quest's place before it is found. Every shown stage has an
 objective with a target switched on; the quest becomes the tracked one with its first objective. Directions in words
-are given as well, never instead, and are enough alone: every stage that sends the player to another place carries
-`sends` (quest-form.md, "Directions"), told by the giver as the journey is walked, written in the journal, and followed on the
-world's data by the reviewer (quest-review).
+are given as well, and are enough alone: every stage that sends the player to another place carries `sends`
+(quest-form.md, "Directions"; quest-write §4 step 8), which the reviewer follows on the world's data (quest-review).
 
 **Everything said is true of the built world, by how it is made.** A quest never describes a world; it is written
 onto one. Each step takes its facts from what exists at that step and passes on only what the next can use:
 
-- *A story* names places by what the world's data says they are. Anything physical it needs that the data does not
+- *A story* refers to places by what the world's data says they are. Anything physical it needs that the data does not
   list (a locked house, a shrine, a wreck, a pen of beasts) is not written into the story as fact: it is listed as a
   **need of that place**, in words a place can be built to (story-line, "What each quest needs of its places").
 - *A place's record* takes those needs as promises, and the place is built to them; the build checks each promise
@@ -89,7 +87,7 @@ onto one. Each step takes its facts from what exists at that step and passes on 
   the names the game puts on doors, rooms, map markers and things, what stands there, and what people have told
   them. Deciding in a record that a house is the hatching shed tells the player nothing. So every promised place
   and thing carries how the player will know it, and it is tested by sight: a fresh reader given only what the
-  player would see and be told there (the surroundings sheet and the game's labels, never our own names for
+  player would see and be told there (the surroundings sheet and the game's labels, without our own names for
   things) is asked what the place is; if they do not say it, the promise is not met.
 - *A quest record* is written only for places that are built, with every person and thing placed at a spot measured
   from the built place.
@@ -113,18 +111,18 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
 | 5 | The quest's dialogue, then its review | [dialogue-write](../dialogue-write/SKILL.md), [text-review](../text-review/SKILL.md) (its style reader, and its truth reader against the speaker's measured surroundings) | lines in `story/data/quest_lines/`; review hits applied |
 | 6 | The written lines checked against their intents | dialogue-write, section 6 (a reader, not the writer) | a row per topic: intent, delivered yes or no; every no answered |
 | 7 | Records into the game | [quest-build](../quest-build/SKILL.md) | the plugin seeded, read back, compared to zero, checked |
-| 8 | The built quest played on paper | quest-playtest, moment 2 | runs kept |
+| 8 | The built quest played on paper | quest-playtest, moment 2 | runs recorded |
 | 9 | The owner's walk check, then deploy | quest-build, last steps | an owner check posted; deployed when no stream is live |
 
 - **A minor quest** (one place's people, no line) starts at step 2 from a premise; steps 3 to 9 are the same.
 - **A whole line** runs step 1 once, then steps 2 to 8 per quest in the line's order, so each later quest is played
   with what the player knew at the end of the one before (`--know` its passing run's notes) and its state
   (`--after`).
-- **Going back.** A finding goes to the step whose output holds the fault (quest-playtest says whose each finding
+- **Going back.** A finding goes to the step whose output contains the fault (quest-playtest says whose each finding
   is), and every step after it is run again only where what the player meets changed.
 - **A place's talk** (general dialogue for everyone a player can walk up to in a drafted place, not only a quest's
   people) is [talk-write](../talk-write/SKILL.md), per place; a quest's people get their lines in step 5, and
-  talk-write keeps a place person's own talk from contradicting them.
+  talk-write makes a place person's own talk agree with them.
 
 ## Who writes what
 
@@ -133,7 +131,7 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
 - **Lanes build quests from it** (steps 2 to 8), one quest or one line per lane, each in its own worktree. A quest
   writer turns an outline into a record without inventing; a gap in the outline goes back to the story's author.
 - **Readers and players are fresh agents** who see only what their step allows (quest-review: the record and the
-  world; paper players: the game; story readers: the story as a player meets it), never the author's reasoning.
+  world; paper players: the game; story readers: the story as a player meets it), without the author's reasoning.
 - **The owner judges look and fun in game**; agents never test in game.
 
 ## How rounds converge
@@ -175,13 +173,17 @@ quest-review for what a reader must ask, dialogue-write for a wording fault, pla
 build fault), by rewriting the section it belongs in so the skill still reads as one recipe, with a check that
 catches it before the game or a block proven at its station where one can exist. A walk's fault is closed only then,
 recorded by `python3 -m tools.ingame.faults teach` (quest-build, "The agent's walk"); `faults untaught` lists the
-rest. Every skill stays a clean recipe: the rule is stated once, in the skill that owns the step, never the story of
-how it was learnt.
+rest. Every skill stays a clean recipe: the rule is stated once, in the skill that owns the step, as a plain recipe.
+
+What no check can see yet, the walk looks at, by hand, at each step that has it: a quest enemy's distance from
+friendly people's reach; a cage's door hung in its own doorway; a thing seen at eye height with its prompt from the
+way the player comes; a step won by play rather than by a console line; the theft trigger firing; a giver's home
+open while he is there; the spell or item a step asks for being the copy the player was given.
 
 ## Working as lanes
 
 - One lane per quest, line or tool change, in its own worktree, landed by the lead.
-- A lane keeps its scratch in a folder of its own (under the worktree's `out/`) and deletes only that folder, since
+- A lane puts its scratch in a folder of its own (under the worktree's `out/`) and deletes only that folder, since
   lanes share the session's scratch space.
 - Long jobs (a seed, a set of paper runs) run under `tooling/job_guard.sh`.
 

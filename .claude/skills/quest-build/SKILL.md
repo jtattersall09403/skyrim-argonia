@@ -15,21 +15,18 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 ## 1. The forms, as one game
 
 1. `python3 -m tools.questform compile --all --world --out out/<lane>/questform` (`--all` is the story database's
-   staged quests, `--world` the new world's, MN01 onwards, by their YAML views; a world quest that does not fit yet is
-   named and not written), then
+   staged quests, `--world` the new world's, MN01 onwards, by their YAML views; a world quest that does not fit yet is reported and not written), then
    `python3 -m tools.questform check --set out/<lane>/questform`: each quest's own rules and the set's (each quest
-   started one way, every stage another form names exists).
+   started one way, every stage another form refers to exists).
 2. `python3 -m tools.questform.scenes check`: every place's scenes obey their rules, and each one's two speakers
-   share an hour outdoors and awake (a scene that never could is named and left out of the game files; its cure is in
+   share an hour outdoors and awake (a scene that never could is reported and left out of the game files; its cure is in
    place-routines).
 3. `python3 -m tools.questform.directions check`: every sending stage has its `sends`, journal entry and written
    lines, and every teller topic its line (bookkeeping; the ways themselves were followed by the reviewer).
 4. `make questform reach`: the gate's form check against `story/data/questform_owed.json` and every compiled quest
    walked to a completed ending. A quest that now fits leaves the owed list with `python3 -m tools.questform owed
    --write`.
-5. Read each form's enemies (a creature, or a person the player fights) before it is built, against quest-write rule
-   11: off until the stage or the arrival that needs it, out of reach of anything friendly, and among friendly people
-   unhostile until his own line turns him (`speaker_hostile`). The read-back's `away`, `switch-cause` and
+5. Read each form's enemies (a creature, or a person the player fights) against quest-write rule 11 (`speaker_hostile` among them) before it is built. The read-back's `away`, `switch-cause` and
    `death-hostile` rules refuse the rest.
 
 ## 2. Seed the plugin
@@ -39,28 +36,27 @@ The seed compiles every record that fits, builds every form into `plugin/Argonia
 makes every person of our places killable. The proving ground's stations are not in it: they
 are seeded alone into `ArgoniaProvingGround.esp` by `plugin.sh pg-test` and deployed only for a walk
 ([block-test](../../../docs/design/block-test.md)). The seed runs `python3 -m tools.questform proven` on every form:
-a shape no walk has proven is named with the station to walk, and once the proven set is strict the seed refuses it.
+a shape no walk has proven is listed with the station to walk, and once the proven set is strict the seed refuses it.
 
 - **The new world's quests are built apart**: `tooling/job_guard.sh run quests -- bash tools/ArgoniaPlugin/plugin.sh
-  quests [ids]` compiles each record of `newworld/story/quests/`, names every quest's refusal in one dry pass (fix
+  quests [ids]` compiles each record of `newworld/story/quests/`, lists every quest's refusal in one dry pass (fix
   them all, then run again), seeds `out/ArgoniaQuests.esp` over the new world's load order, reads it back, compares
   it with the forms to zero and runs the quest and placement checks and the proven set. A place's own ref (a cast
-  person, door, key, or a thing the place already holds, such as a Hist in a state) is named `<place>:<its formids
-  key>` and never placed again. An item or a creature is named by its form key in the new world's load order, found
+  person, door, key, or a thing the place already holds, such as a Hist in a state) is written `<place>:<its formids key>` and not placed again. An item or a creature is given by its form key in the new world's load order, found
   in the base index (`tools/questform/baseindex.py`): a mod's weapon or creature is the copy `ArgoniaNewWorld.esm`
   carries (an asset-only mod's own plugin is never in the load order), a creature the ecology's base for that kind and
-  level. A new person names as its template a base the load order holds (a Skyrim.esm or ArgoniaNewWorld.esm NPC whose
-  race, sex and kit fit), held at the form's fixed `level` and given the form's name; it takes no packages from its
+  level. A new person takes as its template a base the load order holds (a Skyrim.esm or ArgoniaNewWorld.esm NPC whose
+  race, sex and kit fit), set at the form's fixed `level` and given the form's name; it takes no packages from its
   template; a template described in words is refused by the dry seed. Where the template's kit is wrong for the person,
-  the placement names its own `outfit` (an outfit the load order holds; a place's people wear `<place>:otft:stock:<person
-  id>`, so a hired blade of Helstrom can wear what Helstrom's people wear) and `weapons`, set on the built NPC and read back. Where only the hands are wrong, `weapons` alone keeps the template's outfit and inventory and adds the named weapons (and a bow's arrows, named as ammunition) beside them. A key is written `ID:Plugin` or `Plugin:ID`; the compiler reads both. The quest that opens the game names its
-  start ref as `opening`. A cast person stands where the built places plugin holds them, indoors or out.
+  the placement gives its own `outfit` (an outfit the load order holds; a place's people wear `<place>:otft:stock:<person
+  id>`, so a hired blade of Helstrom can wear what Helstrom's people wear) and `weapons`, set on the built NPC and read back. Where only the hands are wrong, `weapons` alone leaves the template's outfit and inventory as they are and adds the weapons given (and a bow's arrows, given as ammunition) beside them. A key is written `ID:Plugin` or `Plugin:ID`; the compiler reads both. The quest that opens the game names its
+  start ref as `opening`. A cast person stands where the built places plugin has them, indoors or out.
 - **The places' scenes are built apart**: `bash tools/ArgoniaPlugin/plugin.sh scenes` seeds every place's town and
   arrival scenes into `out/ArgoniaScenes.esp` over the new world's load order (their speakers are
   `ArgoniaNWPlaces.esp`'s people, which loads after `Argonia.esp`), reads them back, compares them with their forms to
   zero and checks them; their form ids stay in `newworld/story/scenes/formids.json`.
 - **The seed builds the whole tree**, so a lane seeds in its own worktree (main's quests and its own) and a lead
-  seeds once more on the merged tree before deploy. Quests the lead has named as being rewritten whole (`rewriting`
+  seeds once more on the merged tree before deploy. Quests the lead has marked as being rewritten whole (`rewriting`
   in `plugin.sh`) are left out when refused; every other quest's refusal fails the seed.
 - **A refusal** is one line, `questform <quest>: <rule>: <what>`, and fails the seed (the
   [quest-form](../../../docs/design/quest-form.md) "refusals" list says what each rule means). Fix it in the record:
@@ -69,8 +65,7 @@ a shape no walk has proven is named with the station to walk, and once the prove
   the place's `quests.jsonl`, which the compiler reads as its `at`; an exterior spot on Aphon or Skeith Isle is
   written in the isle's worldspace at its numbers, by `tools/newworld/worldspaces.py`), a word that resolves to no record is corrected, then
   compile and seed again. `seed --refused-ok` only shows what else would build; nothing seeded that way ships.
-- **The game files log** says where each person who speaks first stands and how far from the door, and names each person
-  who stands with no navmesh near and will not walk. Read both.
+- **The game files log** says where each person who speaks first stands and how far from the door, and lists each person who stands with no navmesh near and will not walk. Read both.
 
 ## 3. Read the game files back
 
@@ -79,7 +74,7 @@ a shape no walk has proven is named with the station to walk, and once the prove
 2. `bash tools/ArgoniaPlugin/plugin.sh questform-read out/<lane>/built`: every form-built quest turned back into its
    form from the plugin alone.
 3. `python3 -m tools.questform diff out/<lane>/questform/<quest>.json out/<lane>/built/<quest>.json` for each quest,
-   to zero differences. A difference means the game files or the design is wrong: fix the one that is, never both.
+   to zero differences. A difference means the game files or the design is wrong: fix the one that is.
 4. `bash tools/ArgoniaPlugin/plugin.sh questcheck` and `bash tools/ArgoniaPlugin/plugin.sh placecheck`, and `plugin.sh quests`' start check (`queststarts`: every alias that is not
    Optional fills from the plugins the quest loads with, so the game can start the quest): 0 failures
    (every quest's stages, starts, endings, offers and doors; every person's alias filling alive or dead; every spell
@@ -100,7 +95,7 @@ an unchanged set; the compiler can exit 0 having written nothing, so the step fa
 non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save keeps its old
 code and property values. A changed script drops out of the proven set the shapes of every station whose built records
 attach it, and a builder change those whose built records it changed; `plugin.sh pg-test` rekeys the stations on the
-new game files, and the stations it names are walked again (below). A new operation gets its station in
+new game files, and the stations it lists are walked again (below). A new operation gets its station in
 `tools/questform/provingground/stations.py` (`stations write`, `stations check`, `plugin.sh pg-test`), and no quest
 uses it before the owner has walked that station. Never compile or deploy while the owner streams.
 
@@ -109,7 +104,7 @@ uses it before the owner has walked that station. Never compile or deploy while 
 A block is proved at the proving ground ([block-test](../../../docs/design/block-test.md)), never by a real quest's
 walk.
 
-1. **Before building a quest**, run `python3 -m tools.questform proven out/questform`. Each line names a shape the
+1. **Before building a quest**, run `python3 -m tools.questform proven out/questform`. Each line gives a shape the
    quest uses that is not proven and the station that proves it. Ask for those stations' walk before the quest's
    own walk.
 2. **When the owner has walked**, fetch the `ArgoniaProof-*.log` files from the saves pool and run
@@ -132,9 +127,9 @@ Before the owner sees a quest, an agent walks it in the deployed game by hand, a
 read-back form, one row per stage: the stage with its journal entry and objective text, the player's action, the
 stand-in command that makes the game see that action (then the action itself done by hand), what must be seen on
 screen, and what is read from the state. `setstage` is used only where no stand-in exists; that row says "untested:
-setstage" and names the trigger it skips. Where the step is itself the test (a person speaking first, a door or
+setstage" and gives the trigger it skips. Where the step is itself the test (a person speaking first, a door or
 cage's prompt, a theft, finding a thing by looking, an exchange's order), the walker does it as a player would, by
-hand, with no console line; the row says so. The plan also names the proving-ground stations that must be green first
+hand, with no console line; the row says so. The plan also lists the proving-ground stations that must be green first
 (`python3 -m tools.questform proven`). The lead orders the deploy and the walk; the lane never walks. The walker films
 the walk with `python3 -m tools.ingame.walkfilm start <walk id> --quest <quest code>` (a resumed walk with
 `--continue`, its parts joined into one film); the film reaches the progress dashboard's "Quest walks" group and the
@@ -163,20 +158,20 @@ journal entry, the marker on the compass and the map, every quoted word copied f
 reply. The walk is real quests only, the fewest that prove what was built: compute from the compiled forms which of
 the generic scripts' operations, triggers and conditions each step makes run, choose the shortest walk that runs
 every operation any quest uses at least once (a console `coc` to a cell or `setstage` to reach a far step), and end
-the section with a two-column table, operation and the step that proves it, naming the operations no quest uses.
+the section with a two-column table, operation and the step that proves it, listing the operations no quest uses.
 The rest rests on the read-back, the comparison and the paper runs.
 
 ## 8. Deploy
 
 `tooling/job_guard.sh run deploy -- make deploy`, then `tooling/job_guard.sh wait deploy`. It sends the plugin, its
-ini, its SEQ file (the start-game quests, which a new game starts only when a SEQ names them) and the compiled scripts to the play machine, and refuses while a stream is live: wait for
+ini, its SEQ file (the start-game quests, which a new game starts only when a SEQ lists them) and the compiled scripts to the play machine, and refuses while a stream is live: wait for
 the stream to end and deploy then. Stop the machines when done (`tooling/agent_stop.sh`).
 
 The new world's scenes and quests go with the places layer in two runs. The one command that puts work on the play machine is `tooling/update_play_machine.sh`. Its first run,
 `infra/gpu-box/places_deploy.sh --preflight`, is the game files check: it builds and checks everything on the build VM and
 keeps the green build as the checked game files (its files copied with their hashes, the main commit and the checks'
 results, under `~/.argonia/state/seals/<key>/`). `infra/gpu-box/places_deploy.sh` then copies the newest checked game files
-onto the play machine as it is (`--seal=<key>` names another), whatever main has done since, checking only the hashes.
+onto the play machine as it is (`--seal=<key>` picks another), whatever main has done since, checking only the hashes.
 To update the play machine with newer work, run new game files check first.
 
 ## Finishing a change

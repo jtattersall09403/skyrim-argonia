@@ -26,12 +26,12 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
 - **A quest of a line** starts from its outline in `story/design/quests/lines/<line>.md`: its people, places, things,
   ways through, stages, choice and endings are given. Build them; invent nothing the outline does not give. A gap goes
   back to the story's author (story-line §5).
-- **A minor quest with a row** (most places already hold quests as premises: `db query "SELECT id, code, premise
+- **A minor quest with a row** (most places already have quests as premises: `db query "SELECT id, code, premise
   FROM quest WHERE settlement = '<place id>'"`) starts from it: `python3 -m tools.argonia_world.quest_record export
   <quest id> -o <quest>.yaml`, its entry in `story/design/quests/50-side-quests.md`, its row in
-  Keep its premise, cast and beats.
+  Build on its premise, cast and beats.
 - **A communion deed** starts from its tree's row in `newworld/sources/magic/magic.json` (`communion`): the minder
-  gives it, the deed and its things are given, the blocks are named, and it ends with `learn_power` at the scar
+  gives it, the deed and its things are given, its blocks are listed, and it ends with `learn_power` at the scar
   teaching the row's power (the spell record of the magic patch). A deed marked "found at its site" starts on the
   take or the kill there and its journal points to the tree. Write it as a minor quest at the tree's place when that
   place is drafted; Aroxhu's waits for the potion hand-in block to be proven.
@@ -46,7 +46,7 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
 - **Shapes**: the primary shape is what the player's central act is (a cure to find is CONTAMINATION, a quarrel to
   settle is DISPUTE); up to two more are secondary, from the sixteen in `story/design/quests/index/README.md`.
 - **`foundation`** says in the present tense what the quest is built on (the outline, the old design, or the premise
-  alone) and what it keeps.
+  alone) and what it carries over.
 - **Read the world it stands on**: the place's facts (`fact` by `place_id`, in `ord` order), its people
   (`place_person`, `npc`, `npc_faction`), their stance (`stance*`), the culture sheets they chain (`culture_*`), the
   other quests at the place and its neighbours (`quest` by `settlement`), the lore in `story/lore/` and
@@ -65,14 +65,14 @@ Read [shapes.yaml](shapes.yaml): always [principles/general.md](principles/gener
 [principles/actions.md](principles/actions.md), the group's file, each shape's file (primary first), and
 [principles/choices.md](principles/choices.md) when the quest has a choice or more than one ending. The principle
 files are the quest design research (`docs/research/writing/`) and the owner's bar distilled at the ceiling; each
-principle ends with its source tag (general.md holds the key). Every principle binds this record; a minor quest
+principle ends with its source tag (the key to the tags is in general.md). Every principle binds this record; a minor quest
 reads only the "Local quests" bullet under "Line types" in questlines.md.
 
-| File | What it holds |
+| File | What it contains |
 |---|---|
 | `principles/general.md` | what a quest may use and how each dramatic job is done at the ceiling; the owner's bar as craft; truth, trail, world, choices and rewards |
 | `principles/actions.md` | the player's skills, patterns of uses, the action plan, the profiles |
-| `principles/questlines.md` | a whole line: how it holds together, what carries between quests |
+| `principles/questlines.md` | a whole line: how it hangs together, what carries between quests |
 | `principles/investigation.md` | MURDER, MISSING, RECKONING, and a THEFT or FRAUD to solve |
 | `principles/crime-and-deceit.md` | THEFT, FRAUD, SMUGGLING |
 | `principles/social.md` | DISPUTE, NEGOTIATION, SUCCESSION, BONDAGE |
@@ -80,7 +80,7 @@ reads only the "Local quests" bullet under "Line types" in questlines.md.
 | `principles/otherworldly.md` | HAUNTING, RITE, WONDER, Daedric and oddity quests |
 | `principles/choices.md` | a choice or several endings: what each outcome gives and costs in play, the outcome table, what builds each kind |
 
-Each shape names the `shapeData` sections the record holds (`shapes.yaml`), each described under "Record additions"
+Each shape lists the `shapeData` sections the record carries (`shapes.yaml`), each described under "Record additions"
 in its file (a THEFT first sets `theftMode`, `commit` when the player steals and `solve` when they find the thief,
 which picks its sections): what the drama turns on (a theft's prize, where it is kept and who carries the key, the ways in by
 skill, what goes wrong, who pays afterwards).
@@ -88,20 +88,20 @@ skill, what goes wrong, who pays afterwards).
 ## 3. Design at the ceiling
 
 Every step uses only what [quest-system](../quest-system/SKILL.md) lists; a step that needs more is rewritten with
-general.md's table of dramatic jobs, never scripted.
+general.md's table of dramatic jobs, not scripted.
 
-1. **Skills win the steps.** Each stage that asks something of the player names the skills it uses (the list is
+1. **Skills win the steps.** Each stage that asks something of the player lists the skills it uses (the list is
    general.md's principle 1); climbing and swimming are movement, not skills. A way
    through can go wrong as Skyrim's own systems make it go wrong: a check with a fixed threshold, a lock level, a
    theft or pickpocket the crime system sees, a fight that can be lost. A main quest has at least two ways through on
    different skills; a faction quest leans on its faction's skills (`profiles.yaml`). Hearing the task, handing over
    and reporting carry no check; every way forward a check guards has at least one other way on a different skill, a
-   price or a fight (general.md principle 20 aims at three), and the refusal line names it. A failed check may stay
+   price or a fight (general.md principle 20 aims at three), and the refusal line says so. A failed check may stay
    closed until the player returns stronger.
 1b. **How the quest begins.** One of three ways. *A giver*: the record's `start` is 0, stage 0 is `hidden`, and the
    giver's opening topic, open at stage 0 and gated on the giver alive, sets the first shown stage (the build makes
    the quest run from a new game, waiting at stage 0, and starts it with the game; nothing is listed by hand).
-   *Another quest*: `startWhen` names that quest's stage. *Speaking first*: the giver's opening line is the quest's
+   *Another quest*: `startWhen` is that quest's stage. *Speaking first*: the giver's opening line is the quest's
    one speaks-first line (rule 8). The place's talkers (talk-write) point at a quest that can start through their rumours:
    the record's `rumours` rows, one each (`place`, `person` by people-source id, `text`), which the build gates on the
    quest's start window. A rumour never tells how the quest ends.
@@ -112,15 +112,15 @@ general.md's table of dramatic jobs, never scripted.
 3. **A hand-in is gated on the thing held**, however it was got. Taking a thing writes only a journal note; a thing
    held before its step opens moves the quest as the step begins (`set_stage` `if_held`).
 4. **Several ways at once: one working stage.** Where the player may do a quest's parts in any order, the quest sits
-   at one working stage; each part's result is a stored number, a thing held or a person dead, never a stage of its
+   at one working stage; each part's result is a stored number, a thing held or a person dead, not a stage of its
    own; the lines that carry results to the person waiting for them set the stages, in a stated order where two
    results are true at once.
-5. **Who must live.** Name only the people the quest cannot go on without: their death fails it with its own journal
+5. **Who must live.** List only the people the quest cannot go on without: their death fails it with its own journal
    entry, over the window of stages where it matters (from the first shown stage at the earliest); a main or faction
    quest also shows its kind's message, a minor quest does not. A person needed only until a stage (until the player
-   holds what carries the quest on) has the failing `failForward` on each stage below it and, from it on, a
+   has what carries the quest on) has the failing `failForward` on each stage below it and, from it on, a
    `failForward` on their death to a stage of its own, or none; the two never share a stage (`death both ways`). A
-   window opens at a stage every way through passes, never at one pick of several. Every other line reads sensibly with any named person
+   window opens at a stage every way through passes, not at one pick of several. Every other line reads sensibly with any named person
    dead, gated on who is alive; where either of two people alive is enough, neither is a who-must-live row.
 6. **Deaths.** A death moves the quest only for a person the player is asked to fight (`hostile`, at a fixed level,
    with a reward in proportion), a who-must-live person, or a killing marked the player's choice. A confrontation is a
@@ -128,28 +128,32 @@ general.md's table of dramatic jobs, never scripted.
 7. **Switching a person or thing on or off** is the result of a line, a take or a use only, for a reference in
    an interior other than the speaker's or the thing's, or across the line between interior and exterior, or, both
    outdoors, at least 18,000 units from it (a town's streets are one exterior: a person who "went ahead" waits in an
-   interior); nothing appears or vanishes in view, except behind a fade to black (`fadeToBlack`, or an
+   interior). Nothing appears or vanishes in view, except behind a fade to black (`fadeToBlack`, or an
    `endingScene`'s `before`), where a person may go or come beside the player.
-   A place's arrival moment and its town scenes are not written as quest records: they are the place's scene data
+7a. **The other moments a stage can stage:**
+   - `killNpc`: a person is killed (their who-must-live row closes at the stage before).
+   - `showChoice`: a message box after the line has ended, one button per choice, each with its `when`.
+   - `setPlayerName`: the character menu.
+   - `placeEntered`: the player arriving at a place moves the quest; the arrival's trigger box gets its spot at the
+     place, across the way he comes in and clear of where he stands as it opens, so he walks into it.
+   - `spellCastNear` [school, person] on a topic's `when`: the line waits for a spell of that school cast at the
+     person; only spells that land on them count, not a self-cast.
+7b. **Scenes.** A place's arrival moment and its town scenes are the place's scene data
    (`newworld/story/scenes/<place>.yaml`), each built as its own small quest by `tools.questform.scenes`
-   (`docs/design/town-character.md`). A quest that needs a scene of its own writes it here, as `scene` lines.
-   The other moments a stage can stage: `killNpc` (their who-must-live row closes at the stage before), `showChoice`
-   (a message box after the line has ended, one button per choice, each with its `when`), `setPlayerName` (the
-   character menu), `placeEntered` (the player arriving at a place moves the quest: the arrival's trigger box gets
-   its spot at the place, across the way he comes in and clear of where he stands as it opens, so he walks into it), and `spellCastNear` [school, person] on a topic's `when` (the line waits for a spell of
-   that school cast at the person; only spells that land on them count, never a self-cast).
+   (`docs/design/town-character.md`); they are not quest records. A quest that needs a scene of its own writes it
+   here, as `scene` lines.
 8. **Whoever the player expects to take the initiative leads.** One who sent for the player, one the player is
    brought before, a guard who stops them, one reacting to what the player carries or did: their line opens the
-   exchange and the player's first prompt answers it, never a prompt that starts the matter. Go through the stages
+   exchange and the player's first prompt answers it. Go through the stages
    and write down who leads at each; every one of them gets a row, a speaks-first topic or a leading greeting, since
    a person with neither waits silently for the player; mark the first topic of each such exchange `leads: true`,
    and the form check refuses it while no speaks-first line or greeting of his is open at its stage (`leads`). One person may speak first (the quest's one force-greet),
    with a marker on them: a person the quest places stands a step from the door the player arrives through; a
    place's own person (`<place>:<formids key>`) greets from where his routine has him, across his space; a held
    person (a captive in a cage) speaks first where she stands, on the player coming near, since the cage's bars block
-   her sight of him. The speaks-first topic is their opening line alone, never copied as a topic, and it always leads
+   her sight of him. The speaks-first topic is their opening line alone, not copied as a topic, and it always leads
    into what follows: its `replies` are the exchange's next topics (the choice it puts), so the conversation stays
-   open; they move the stage, never the opening. Only a threat before a fight, with nothing to follow, is marked
+   open; they move the stage, and the opening does not. Only a threat before a fight, with nothing to follow, is marked
    `passing: true`. Anyone else who leads does it by a greeting gated to that stage, which their first topic answers.
 8a. **Core exchange first.** Mark `core: true` on each of a person's topics that make up an exchange the player must
    finish for the quest to make sense: a first meeting the quest stages, the naming, the offer, the choice, the report
@@ -166,45 +170,45 @@ general.md's table of dramatic jobs, never scripted.
    This place, rumours), the game's services and training, place greetings and other quests' topics. A person with no
    open core exchange is unaffected.
 9. **Every check is its own line with its fallback**: the line that passes, then the line said when the check fails,
-   gated on everything but the check; a refusal names what would change it. The compiler adds the check's label to
-   the prompt (`(Persuade)`, `(Alchemy)`, `(20 gold)`); a label written by hand must be that one, and never a
+   gated on everything but the check; a refusal says what would change it. The compiler adds the check's label to
+   the prompt (`(Persuade)`, `(Alchemy)`, `(20 gold)`); a label written by hand must be that one, with no
    threshold.
 10. **One stage, one step.** Every shown stage has an objective with one or more targets switched on at it, and the
     entry says, first person and past tense, what the player has just done, been told or seen, and a varied call to
     action for the one step owed ("I should", "she asked me to", "I need to"), with the place by a name the player can
-    see; never a later step, never an event that did not happen, never a fact the world has not told first. Objectives
-    are imperatives with a full stop ("Speak to Wuleen-Sei in the barge's hold.").
-11. **Placements are measured from the world.** Every person, thing, door and marker the quest names is a
+    see. The entry gives that step only, an event that happened, and facts the world has already told (§3a.2).
+    Objectives are imperatives with a full stop ("Speak to Wuleen-Sei in the barge's hold.").
+11. **Placements are measured from the world.** Every person, thing, door and marker the quest uses is a
     `placements` row: an existing reference by its form key from the census, or a new one with its base and its
     anchor. A new one at a place of the new world is anchored `{place, rule, need, room?}`: `need` says in words
     where it stands and what it stands by, and the record gives no position; the owner sets the exact spot in the
-    place studio's Quests layer, kept in the place's `quests.jsonl` (quests-on-a-world §4, "Where a quest's thing
+    place studio's Quests layer, stored in the place's `quests.jsonl` (quests-on-a-world §4, "Where a quest's thing
     stands"). Write `need` as a spot the place shows (a named room, a piece, a door, a person, "the far end"): the
     place's `draft quests <place_id>` stage drafts the first spot from those words, and is run after a placement at a
     drafted place is added or changed. A creature or foe the place's record promises is the quest's placement at a
-    fixed `level`, and the place's stock source marks that promise `by: record`, `delivered`, naming each
+    fixed `level`, and the place's stock source marks that promise `by: record`, `delivered`, listing each
     `<quest id>/<ref>` in its why. A new one anchored `near` an existing reference takes an `at` measured with
     `bash tools/ArgoniaPlugin/plugin.sh inspect navnear:<x>:<y>:<z>`, `near:...`, `cellrefs:<cell>`,
     `cellat:<cell>:<x>,<y>` or `cellgrid:...` (a person on navmesh, a thing on a modelled surface).
-    A body to be found is one the world already holds (an existing reference from the census's corpses) or a
+    A body to be found is one the world already contains (an existing reference from the census's corpses) or a
     person the quest places hostile and the player kills; a dead stranger the story needs is told, and what the
     player examines is a thing at the spot (a satchel, a cut net, a note) to take or read. A new thing is a
     `template_item` on an item whose model reads as what it is called (a lidded jar, a bucket, a
-    necklace; never a Nordic-specific model: `inspect items:<regex>` finds one). A container carries its lock level,
+    necklace; no Nordic-specific model: `inspect items:<regex>` finds one). A container carries its lock level,
     key and owner where the play needs them; a person carries a thing to be pickpocketed (`carriedBy`). Where an owner
     means to give a container's contents, the giving line's stage carries `giveOwnership` of it; without it, taking
     from an owned container is a theft the game punishes. A thing made inside a container or on a person belongs to
     this quest alone, and the build fills it after its holder. A loose thing stays exactly where it is seated (the
     build marks it so); write `falls: true` only for a thing meant to drop or roll.
     - **An enemy** the quest places is `enabled: false` until the stage that needs it, switched on by a line, a take
-      or the player's arrival in a zone at its spot, never present from the game's start among friendly people, who
+      or the player's arrival in a zone at its spot, so it is absent from the game's start among friendly people, who
       would fight it before the player comes. A person the player fights among friendly people starts unhostile and
       turns on the player by his own line (`speaker_hostile`).
     - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
-      named cage door with the cage's own frame, so the player sees an Open prompt; a door base with no name shows
+      named cage door with the cage's own frame, so the player sees an Open prompt; the cage stands with every leg on the ground and its door hangs in its own doorway at the cage's origin and turn; a door base with no name shows
       none. A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
       to `to`, a marker past the place's edge, and the ending switches her off.
-12. **True of the built world.** Every place, person and thing the record or a line names is a placement or stands
+12. **True of the built world.** Every place, person and thing the record or a line mentions is a placement or stands
     there in the census; a place is called what its building reads as; a person's work is work they are seen doing.
     When a host, prop or person is cut or moved, search the quest's rows and lines for its nouns and change every hit
     in the same commit.
@@ -220,14 +224,8 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
 1. **For each shown stage, say what the player must have from here on**: `going` (who they work for, what has
    happened, why it matters), `next` (the one step owed, and where), `ways` (each way through by skill, and any
    choice with what it gives and costs).
-2. **Give every point a channel on the path**, and list it in `carriers`:
-   - *the journal entry*, which only records what the player has just been told, seen or overheard in the world
-     (sometimes with a little more detail) and ends with a call to action for the step, varied ("I should", "she
-     asked me to", "I was told to"; "I'm to" at most once a record, lint B19), and *the objective* (the toast and
-     the quest list: an imperative naming the place or person as the game shows them). Nothing is learnt first from
-     the journal: every fact in it has another carrier at or before that stage. Journal, `claim` and plot prose say
-     who saw, heard or read what and what they made of it, in full sentences: a sign, jar, map, stone, vision or
-     tree never "means", "shows", "says", "tells" or "suggests" (lint B24), and a noun never butts against a noun with the joining word left out, with any verb (lint B25: "a wreck the fishers call cursed", "the temple people pray at"): choose the form the sentence needs, different from the last time: the doer leads ("Cats climb that tree"); the fact on the noun ("a sleeping Hist", "sacred ground"); who says it leads ("According to the people who live there, the Hist around which the town is built is asleep"); a passive where the doer does not matter ("ground that is left untouched"); two sentences for two facts; who says it as the verb ("Each crew swears by its ship's figurehead"); a full relative with "that", "which", "where" or "through which", sparingly. "That" every time is one way, not the way;
+2. **Give every point a channel on the path**, and list it in `carriers`. The channels are the journal entry with its
+   objective (written by the steps below) and:
    - *a marker* on every person, door, container or thing the step needs, and on the place when it is far;
    - *a line on the path* (a speaks-first line, or a topic the step moves through) for every fact the plot needs:
      who sent them and why, what the thing is, what the person wants;
@@ -235,23 +233,36 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
      Strongbox"), a person's name and a named thing ("Jar of Hist Sap") so the player can tell them on sight;
    - *a message box* for what happens off screen or in a vision, and *a note or book to read* where the fact is
      written in the world.
-   An optional topic is never the only channel for something the next step needs.
+   Writing the journal entry and its objective, in order:
+   1. The entry records what the player has just been told, seen or overheard in the world (sometimes with a little
+      more detail). Every fact in it has another carrier at or before that stage, so nothing is learnt first from
+      the journal.
+   2. Say who saw, heard or read what and what they made of it, in full sentences. A sign, jar, map, stone, vision or
+      tree does not "mean", "show", "say", "tell" or "suggest" (lint B24).
+   3. Do not butt a noun against a noun with the joining word left out, with any verb (lint B25: "a wreck the
+      fishers call cursed", "the temple people pray at"); the sentence forms that join them are in
+      [dialogue-write](../dialogue-write/SKILL.md) section 5 step 3, a different one from the last time. Steps 2
+      and 3 apply to `claim` and plot prose too.
+   4. End with a call to action for the step, varied ("I should", "she asked me to", "I was told to"; "I'm to" at
+      most once a record, lint B19).
+   5. The objective (the toast and the quest list) is an imperative that uses the place or person as the game shows
+      them.
+   An optional topic is not the only channel for something the next step needs.
 3. **Plan when each fact lands.** A fact comes at the step that needs it, told once in the world; the journal
-   records it there and never repeats it later. A reminder of a central fact is an optional topic the player can
-   ask whenever they like, never a forced line or a later entry. Where the plot leaves a question open on purpose (a mystery), the plan says the
-   player knows the question, and the journal writes it down.
-4. **Name the thing, the place and the obstacle; let the world show the ways.** A journal entry says what must be
-   got or done, where, and what stands in the way (guarded, locked, watched, deep water), never a menu of ways
+   records it there once. A reminder of a central fact is an optional topic the player can ask whenever they
+   like. Where the plot leaves a question open on purpose (a mystery), the plan says the player knows the question,
+   and the journal writes it down.
+4. **Give the thing, the place and the obstacle; let the world show the ways.** A journal entry says what must be
+   got or done, where, and what stands in the way (guarded, locked, watched, deep water) and lists no menu of ways
    ("fight them, shoot them from the bank, or sneak up"): the player chooses for their build, and lint B22 flags
    the menu. The ways are shown by what stands there (guards, a lock, a trapdoor) and by people's lines; a way the
    player could not guess (a back door, a key someone carries) is recorded once in the entry as a fact they learnt
    ("the key is on Jeeta-Sakka"); where the quest has another route (a back way in, a second entrance, a person who
-   could be asked), the entry may say once that there is one, without the how ("Ah-Zish spoke of an old adit"). The
-   journal only records: every fact and every such mention has its carrier (a line, a thing seen, a note read) at or
-   before the stage whose entry says it, so nothing is learnt first from the journal. The entry is never so vague that a new player cannot say what to get, where, and
-   what is in the way. The marker points at the obvious main route (the person with the key, the
+   could be asked), the entry may say once that there is one, without the how ("Ah-Zish spoke of an old adit"). Every such
+   mention has its carrier (a line, a thing seen, a note read) at or before the stage whose entry says it (step 2).
+   The entry is specific enough that a new player can say what to get, where, and what is in the way. The marker points at the obvious main route (the person with the key, the
    front door); a sneakier or side way is only mentioned, for the player to find. Every quest has a way for a player
-   with no stealth (a fight, Speech or gold, magic), named. Every sneak way says what happens if the player is
+   with no stealth (a fight, Speech or gold, magic), stated. Every sneak way says what happens if the player is
    caught (who sees, what they do: hostile, a fine, thrown out, a fight; how the quest still goes on) and whether
    its doors and hatches are locked (lock level, where the key is).
 5. **Give every new term a gloss and a topic.** Each Jel word, name, faction, rank or piece of lore met here is a
@@ -268,19 +279,18 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    the rulers' history) glosses it again where it is used.
 8. **Make every step reachable from what the player does there.**
    - A stage moves on any line the player could pick to do the step (every way to talk a guard round), and a report
-     line moves the stage itself; never on a reply the player may not choose.
+     line moves the stage itself; no stage waits on a reply the player may not choose.
    - A thing the player is to look at, not carry off, moves the stage by use or read; a thing to take is a thing,
      and a container is `kind: container`, so nobody walks off with the chest.
    - A person who stands in a room comes with the door to that room (its `placeName` the room's name), in every
      quest that sends the player there. A home is locked to strangers while its household is out or asleep: send
      the player into one only while someone of the household is there and awake, or give him its key.
    - Every thing and person a stage needs is found by play: a player following the journal, the marker and the lines
-     reaches it on foot, sees it from where he comes and gets its prompt, never under grass, behind a wall or out of
+     reaches it on foot, sees it from where he comes and gets its prompt, not under grass, behind a wall or out of
      reach. A spell or item a step asks for is the one the player is given, by its key in the base index.
-   - The journal names the person each objective marks, and before any choice says what each answer gives and
+   - The journal gives the name of the person each objective marks, and before any choice says what each answer gives and
      costs.
-9. **Out of sequence and too soon.** The opening sends the player to one place at a time, never two destinations at
-   once. For every person the player can reach early and every step that can be done out of order, the record says
+9. **Out of sequence and too soon.** The opening sends the player to one place at a time. For every person the player can reach early and every step that can be done out of order, the record says
    which applies: allowed to skip ahead (the quest jumps forward cleanly, the journal coherent) or refused in the world
    (the person says why and sends the player to the right step).
 
@@ -295,7 +305,7 @@ The sections are those of [quest-record.md](quest-record.md) §2.
    the uses the quest is built round
    ([skill-uses.yaml](skill-uses.yaml), weighted by [profiles.yaml](profiles.yaml)) and the `centrepiece` tag.
 2. **Premise** and **truth**: numbered physical events, written so the planned actions follow from them; then the
-   plausibility pass, person by person (change the truth, never the person).
+   plausibility pass, person by person (change the truth, not the person).
 3. **Facts** the truth creates, each `from` a truth event, a place fact or a culture-sheet entry.
 4. **Cast and knowledge** (registry ids; `persona` only for what the registry lacks).
 5. **Things** and **placements** (§3.11).
@@ -304,24 +314,24 @@ The sections are those of [quest-record.md](quest-record.md) §2.
 8. **Stages**: journal, objectives with targets, `successors` and `failForward` with their gates, `onEnter`,
    `ending`, `actions` or `approaches`, `learns`, `directions`, `hidden` for the stage the quest waits at before its
    opening line. A stage that sends the player to another place carries `sends` (quest-form.md, "Directions"),
-   naming the giver's topics in `lines`. Walk the journey first: `python3 -m tools.questform.directions facts FROM TO`
+   listing the giver's topics in `lines`. Walk the journey first: `python3 -m tools.questform.directions facts FROM TO`
    gives the usual way and the way with most walking, each leg with what a walker meets in order (where to leave,
    forks and their signposts, bridges, streams and which way they run, places in sight and their side of the way, the
    way in and its first sight); open the studio's look view where a leg needs seeing. Every road or way out the way relies on
    is told by the side of the place it leaves from or the landmark beside it and its signpost; a road relied on with
    no sign at that spot is a signpost owed (a world patch, listed for the world-build lane). Each leg is one way out
-   followed to what it reaches, never a second road named by its compass point; a street inside a place is pointed
-   out by what stands at its mouth, whether it climbs and which side the player turns to, never by its name alone
+   followed to what it reaches, with no second road given by its compass point; a street inside a place is pointed
+   out by what stands at its mouth, whether it climbs and which side the player turns to, not by its name alone
    (street name signs stand only where the place's design has them). A thing the giver mentions that the player
    cannot know (a travel such as the rootworm) gets a topic to ask what it is; a send by paid travel gives the fare
    as a result of the line. Choose the way a sensible
    traveller would take, write it into `sends.routes` as your notes, and write the journal entry and the giver's
    intent from it: landmarks and legs, a compass word only as a broad opening or for something close, a distance word
-   rarely, never paces. A far place gets the network's way and a way on foot; a travel way alone carries `why`, said
+   rarely, and no paces. A far place gets the network's way and a way on foot; a travel way alone carries `why`, said
    in the line. A minor place near a major one is sent to the major place with "ask there", and the major place's
    people get the ask-around topic (blocks.md "Ask around": tellers by `python3 -m tools.questform.askaround pick`);
    vary it across a quest line: some told at once, some only for Speech or a bribe (with a way round that is not
-   Speech), some by the giver naming only a town to ask in. Every person the quest names at a place gets the ask for
+   Speech), some by the giver giving only a town to ask in. Every person the quest sends the player to at a place gets the ask for
    a person block (`python3 -m tools.questform.findperson add <record> <stage> <person>`). A place not drafted yet
    that makes a good landmark may be named; promise it (`python3 -m tools.questform.routes promise PLACE CODE "<seen
    from>"`). Conditions and actions only in the terms the compiler accepts (quest-record.md §intro; a use or a
@@ -334,7 +344,7 @@ The sections are those of [quest-record.md](quest-record.md) §2.
     <record>` passes (its bookkeeping: `sends`, a journal entry and every teller's line written).
 10b. **Terms**: the quest's `terms` (§3a step 5).
 11. **Topics**, per person and stage window, in the order the player meets them:
-    - the prompt is a sentence the player would say with only the names and facts they have then, never a bare label;
+    - the prompt is a sentence the player would say with only the names and facts they have then, not a bare label;
     - the `intent` says in plain words every fact the line gives (quest-record.md, the topics section);
     - a line that sets a stage the journal relies on never refuses;
     - a question the speaker asks has one answer topic per reply; otherwise the speaker tells;
@@ -342,7 +352,7 @@ The sections are those of [quest-record.md](quest-record.md) §2.
       they stand then; everyone an ending leaves standing has a greeting for that ending;
     - within one place and stage window a fact has one speaker; warm and cool wordings only after a regard change.
 
-**A village's sick Hist.** A line that names a village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from; that village's tree is in `story/data/sick-hist-schedule.jsonl` and built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
+**A village's sick Hist.** A line that mentions a village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from; that village's tree is in `story/data/sick-hist-schedule.jsonl` and built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
 
 ## 5. Check it against the lore and the vibe
 
@@ -371,15 +381,15 @@ Run until all pass, before anyone else reads the quest:
    cast member's `name` and `persona`) and the terms the compiler reads from the view itself (`hooks`, `rumours`, a
    topic's `replies` and `grants`, an ending's `gives` and `costs`) are fields of the view (`VIEW_ONLY`).
 2. `python3 -m tools.questform compile <quest id> --out out/<lane>/questform`: each refused term is printed with
-   where it stands and a hint; re-author it, never work round it. A topic's `grants` actions (`raiseSkill`,
+   where it stands and a hint; re-author it rather than work round it. A topic's `grants` actions (`raiseSkill`,
    `setFlag`, `addCounter`, `takeGold` and the rest of the stage vocabulary) are what saying its line does besides
-   moving a stage: a choice the player makes several times over (naming skills one at a time) is lines with
-   `grants`, gated on flags and a counter, never a stage per choice.
+   moving a stage: a choice the player makes several times over (choosing skills one at a time) is lines with
+   `grants`, gated on flags and a counter, not a stage per choice.
 3. `python3 -m tools.questform check --set out/<lane>/questform/<quest id>.json` with the forms of the quests it
-   chains to (a quest another starts is judged with its starter's form): each failed rule is one line naming the rule ([quest-form](../../../docs/design/quest-form.md) "The
+   chains to (a quest another starts is judged with its starter's form): each failed rule is one line that gives the rule ([quest-form](../../../docs/design/quest-form.md) "The
    rules" says what each means). A `base-key` line means a load-order key is in no plugin or is the wrong kind of
    record, or an item's name is not the one the game shows (`python3 -m tools.questform.baseindex <key>` says
-   what the key is). Take the key and the name from the index, never from memory.
+   what the key is). Take the key and the name from the index, not from memory.
 4. `python3 -m tools.playtest reach out/<lane>/questform/<quest id>.json` (with the forms of the quests it waits on):
    every stage and ending reached.
 5. `python3 -m tools.argonia_world.adaptation_check | grep <quest id>` and `make questtext`: no line for this

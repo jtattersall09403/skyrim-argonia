@@ -19,7 +19,7 @@ never changed. Read its `unresolved` list and look at each spot (`look at <spot 
 words name (a guard at the fire, the key holder at the door) and commit it. Judge each spot as a player who comes by the way the quest sends
 him: he sees the thing from there at eye height, walks to it and gets its prompt; nothing hides it (reeds, a wall,
 a crowd of pieces) and nothing stands between (`look <place> at <spot> --stand x,y` from the way in). A quest thing with no spot
-after the stage names nothing the place holds: give the place the thing the words name, or fix the words.
+after the stage matches nothing in the place: give the place the thing the words describe, or fix the words.
 
 In the studio every quest thing and quest person is drawn on the Quests layer whatever the quest state (faint where
 the state shown has it out of the world), named in plain words with what it is for. The owner moves one by tapping it
@@ -27,7 +27,7 @@ and dragging it, or Place and a tap on the ground, and turns it with Turn left a
 of its row in `quests.jsonl`, the one spot the quest builder reads, applied by finalise; an agent moves one the same
 way in the look session (`look <place> op` with a `quest.edit`), never by editing a copy of the spot.
 
-A quest person who lives in the place is cast as the place's person in that role: one person, never two
+A quest person who lives in the place is cast as the place's person in that role: one person
 (`place-people`).
 
 ## Who sees what: hostiles and hidden things
@@ -40,8 +40,7 @@ not hostile, its outdoor doors, its landing and travel arrival, its map marker.
 **Distance, for every hostile and every hidden thing.** A hostile (a quest's creature or foe, a camp of enemies, a
 beast the story or the world puts by the place) stands at least **75 m** from every friendly stop of a city or town
 and **60 m** from those of a village, outpost, camp or farm. A hostile in water stands in open water at least 30 m
-off, never at a dock, landing, jetty or work spot. The distance keeps the fight away from the place's people and
-from the player as he arrives. Skyrim's measure is in `docs/research/skyrim/town-life.md`, sections 8 and 9.
+off, never at a dock, landing, jetty or work spot. The distance puts the fight well away from the place's people and from the player as he arrives. Skyrim's measure is in `docs/research/skyrim/town-life.md`, sections 8 and 9.
 
 **Out of sight, only where seeing it would change what the place's people do.** Ask of each thing: if the people
 here could see this from where they sleep and work, what would they do? Where the answer is "go and look, find what
@@ -53,20 +52,19 @@ a fallen trunk between, at any distance it could be made out. That is so for:
 
 Where the answer is "nothing: it is part of the marsh", sight does not matter and only the distance applies.
 Mudcrabs on a far bank, crocodiles along a creek, a beast's lair across the water: the people know they are there
-and keep off, as they would in life. Say which answer applies in the plan's `hostiles` row,
+and stay clear, as they would in life. Say which answer applies in the plan's `hostiles` row,
 `{id, what, where, unseen, reasoning}`, where `id` is the thing's id as the spacing check prints it (the quest row's
 id, or the world ecology row's). By default a hidden thing and a hostile person must be unseen and a creature or a
 beast need not; `unseen: true` or `false` overrides the default, with the reason in `reasoning`. The spacing check
 tests sight for what must be unseen alone and prints, for each thing, which rule applied and why.
 
-- The rule holds for everything at the place, whoever placed it: a hostile or hidden thing the owner's own hand put
+- The rule applies to everything at the place, whoever placed it: a hostile or hidden thing the owner's own hand put
   inside the distance is moved to meet it, the least distance that does, and the hand-over says what moved.
 - A thing the story needs unfound stands on ground the player can walk to and recognise, and never under it.
-- What a quest stage brings to the place (an attack, a hostile who walks in, a thing found inside the place) is
-  off until that stage: its placement has `enabled: false` and the stage's result switches it on. Only such a
+- What a quest stage brings to the place (an attack, a hostile who walks in, a thing found inside the place) is off until that stage (quest-write rule 11: `enabled: false`, switched on by the stage's result). Only such a
   placement may stand among the place's people; everything there from the start obeys the rule.
-- A hostile-held place (its record's disposition is `hostile`: a bandit camp, a hired guards' camp, a place whose
-  own people attack) keeps its quest hostiles and what they guard among its people, as Skyrim's bandit camps do;
+- A hostile place (its record's disposition is `hostile`: a bandit camp, a hired guards' camp, a place whose
+  own people attack) has its quest hostiles and what they guard among its people, as Skyrim's bandit camps do;
   `spacing` reads the disposition and judges there only its hidden things and the world's beasts. Its `hostiles`
   row says person by person who each of its people is to the hostiles (hired, captive, follower) and whether each
   fights the player, and the place's people and the quest's hostiles stand on one side in the game.
@@ -79,7 +77,7 @@ Before placing any such spot, reason it out in words and write the reasoning int
 and what they would do about what they saw, person by person. A spot that fails that reading moves: further along
 the water, behind a bank, into the reeds beyond the next bend. Then place it, sight-test what must be unseen from
 the nearest stops (`look <place> at <spot> --stand <stop x,y>`), and run `python -m tools.places spacing <place_id>`
-(`place-check`): it names any hostile or hidden spot nearer than the distance, and any unseen row in sight of a
+(`place-check`): it lists any hostile or hidden spot nearer than the distance, and any unseen row in sight of a
 stop, and by how much.
 
 ## A Hist's scar and its deed
@@ -93,16 +91,13 @@ deed says, off the place's own ground. A place in `communion_rules.no_communion`
 ## A thing a story needs, placed by hand
 
 A `draft.add` row: `space` (a room) or none (outside), `need` (the need's seq), `name` where the player must read
-it (a container), `tier`, `why`; owner, lock, key and contents are a stock row (`place-stock`). Choose a base the
-source or the marsh's mods hold that reads as the thing. A thing shown by several pieces (moss hung from a walk, a
+it (a container), `tier`, `why`; owner, lock, key and contents are a stock row (`place-stock`). Choose a base the source or the marsh's mods contain that reads as the thing. A thing shown by several pieces (moss hung from a walk, a
 heap of offal stones) stands at the spot its words name, laid as `place-adapt` lays loose things.
 Point the need's `rests` at it. Outside, it stands on ground that carries its whole footprint; the tools move one
-that does not, and `draft check` fails one with no ground under part of it. A thing set on another names that row's
-id in `on` with `dz`. A map marker a story names is a row on `Skyrim.esm:000010` with `map_marker` (the name the map
+that does not, and `draft check` fails one with no ground under part of it. A thing set on another gives that row's id in `on` with `dz`. A map marker a story mentions is a row on `Skyrim.esm:000010` with `map_marker` (the name the map
 shows).
 
-A faction's hall, camp, ship or hidden room that a story names may be told to the player by its banner, or kept
-untold by having none, as the story wants it known (`place-dressing`, Banners and signs).
+A faction's hall, camp, ship or hidden room that a story mentions may be told to the player by its banner, or left untold by having none, as the story wants it known (`place-dressing`, Banners and signs).
 
 ## Needs and the sight test
 
@@ -123,16 +118,16 @@ one row per state, exactly one `default` (the game's start):
 
 `{id, name, default?, set_by: {quest, stage | ending(s), flag}, parents: {<enable parent ref>: true|false}, hide: [people or quest refs switched off], moves: {<id>: [x, y, z]}, key: [refs], why}`
 
-A village whose Hist falls sick during the main quest has its sick state set by that stage and a row in `story/data/sick-hist-schedule.jsonl`; talk that names the sick tree is only said from that stage on (`python3 -m tools.places.sick_hist`).
+A village whose Hist falls sick during the main quest has its sick state set by that stage and a row in `story/data/sick-hist-schedule.jsonl`; talk that speaks of the sick tree is only said from that stage on (`python3 -m tools.places.sick_hist`).
 
 1. The promise list's `[state]` sentences say which states the quests need, and the quest record
-   says what each does to the people and their talk: who leaves, dies or arrives, what opens or closes. The quest record keeps what sets each.
+   says what each does to the people and their talk: who leaves, dies or arrives, what opens or closes. The quest record says what sets each.
 2. Show a state by enable parents, as the game does: the source's own living/dead parent where it has one (King of
    the Murkmire's villages carry one), else a marker added as the parent. Each ref of the state carries
    `enable_parent` `{ref, flags}`: `"0"` shows with the parent, `SetEnableStateToOppositeOfParent` shows without it.
-   Only a parent some state names in `parents` is built: any other parent a ref carries from its source (a Civil War
+   Only a parent some state lists in `parents` is built: any other parent a ref carries from its source (a Civil War
    garrison switch, a source quest's marker) is dropped by the build, so the ref shows at the game's start as the
-   studio shows it. To keep a carried parent as a state, name it in the states.
+   studio shows it. To use a carried parent as a state, list it in the states.
    A Hist's states are the Eldergleam's and the Gildergreen's: one model, a second static whose alternate textures
    swap its look, each on its own parent (tools/places/own_bases.py; the looks are made on the machine from the
    Hist's own textures by tools/places/hist_states.py). A place with a sick Hist has three parents: sick (enabled
@@ -147,7 +142,7 @@ A village whose Hist falls sick during the main quest has its sick state set by 
    amber pool on the healed parent. King of the Murkmire's dead roots and dead glands round it add to it. The sick
    look must read from across the place: capture it far, middle and close (`look ... --state`) beside the healed
    state, and judge whether a stranger would say the tree is sick.
-5. `key` names the refs that make the state recognisable; the promises check fails a state sentence with no state
+5. `key` lists the refs that make the state recognisable; the promises check fails a state sentence with no state
    row and a state with no key shown in it.
 6. Check each state as the player sees it: `python -m tools.places states <place_id>` lists them and what each hides;
    `look <place> at <key ref> --state <state>` for a capture per state (its people drawn as named stand-in figures where the state has them; `--people` draws them in any capture); the owner chooses it in the studio's Quest
