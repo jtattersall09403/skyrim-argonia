@@ -360,8 +360,21 @@ def cure_of(row: dict, repo: Path = REPO) -> str | None:
         for m in re.findall(r"\b[0-9a-f]{7,40}\b", ev.get("note") or ""):
             if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{m}^{{commit}}"],
                               capture_output=True).returncode == 0:
-                return m
+                return landed(m, repo)
     return None
+
+
+def landed(commit: str, repo: Path = REPO) -> str:
+    """The commit as it landed: itself where HEAD holds it, else the commit of HEAD with its subject (a lane's commit
+    rebased onto main lands under another id)."""
+    git = lambda *a: subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True)  # noqa: E731
+    if git("merge-base", "--is-ancestor", commit, "HEAD").returncode == 0:
+        return commit
+    subject = git("log", "-1", "--format=%s", commit).stdout.strip()
+    for h in git("log", "--format=%H", "-F", f"--grep={subject[:80]}", "HEAD").stdout.split():
+        if git("log", "-1", "--format=%s", h).stdout.strip() == subject:
+            return h[:12]
+    return commit
 
 
 def proof_of(plugin: str, kept: Path | None = None) -> dict | None:

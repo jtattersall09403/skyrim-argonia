@@ -508,3 +508,17 @@ def test_the_cure_is_read_from_a_cured_rows_note_where_it_names_a_commit():
     head = subprocess.run(["git", "rev-parse", "--short=9", "HEAD"], capture_output=True, text=True).stdout.strip()
     assert F.cure_of({"log": [{"state": "cured", "note": f"landed ({head}); shown"}]}) == head
     assert F.cure_of({"log": [{"state": "cured", "note": "no commit named"}]}) is None
+
+
+def test_a_lane_commit_named_in_a_note_is_found_as_it_landed(tmp_path):
+    import subprocess
+    env = {"HOME": str(tmp_path), "PATH": "/usr/bin:/bin", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+    git = lambda *a: subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True, text=True, env=env).stdout.strip()  # noqa: E731
+    git("init", "-q"); git("commit", "-q", "--allow-empty", "-m", "base")
+    git("checkout", "-q", "-b", "lane"); git("commit", "-q", "--allow-empty", "-m", "the cure")
+    lane = git("rev-parse", "HEAD")
+    git("checkout", "-q", "-"); git("commit", "-q", "--allow-empty", "-m", "other")
+    git("commit", "-q", "--allow-empty", "-m", "the cure")   # the cure as it landed, rebased
+    main = git("rev-parse", "HEAD")
+    assert F.landed(lane, tmp_path) == main[:12] and F.landed(main, tmp_path) == main
