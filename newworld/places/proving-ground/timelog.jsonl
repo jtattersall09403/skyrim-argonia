@@ -573,3 +573,7 @@
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796515169.09, "end": 1796515170.86, "secs": 1.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796514758", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "phase", "at": 1796515179.32, "name": "waiting on lead", "note": "", "pass": "p1796514758"}
 {"t": "pass", "at": 1796515185.53, "edge": "end", "what": "fade hold in ARG_Effects (approved), faults add takes an older build's still, one mat classifier for proven and tally, then re-walk six", "pass": "p1796514758"}
+{"t": "pass", "at": 1796518347.85, "edge": "start", "what": "builder: a hostile person keeps its template's AI, aggro radius on; read-back check; rebuild; re-walk", "id": "p1796518347", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796518347.93, "name": "tool fix: builder hostile AI", "note": "", "pass": "p1796518347"}
+{"t": "phase", "at": 1796518419.81, "name": "rebuild: pg-test", "note": "", "pass": "p1796518347"}
+{"t": "phase", "at": 1796518712.84, "name": "land", "note": "", "pass": "p1796518347"}

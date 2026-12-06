@@ -1319,8 +1319,44 @@ static class QuestForm
         return false;
     }
 
+    // A person the player fights keeps its template's AI data, as Skyrim's placed hostiles do, with the aggro radius on
+    // (Skyrim's way to keep a hostile from engaging or chasing beyond a ring round it: 161 of Skyrim.esm's actors): its
+    // template's radii, or where it has none Skyrim's commonest ring for actors of its race (measured from the load
+    // order's actors with the ring on). Its aggression is the template's when that is Aggressive or more (it fights by
+    // its factions, as Skyrim's crab does, never a camp for being people); a template not aggressive at all is raised
+    // to Very Aggressive inside its ring; brave at least, so it fights on.
+    static AIData HostileAI(Ctx c, INpcGetter t)
+    {
+        var seen = new HashSet<FormKey>();
+        while (!t.Template.IsNull && t.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData) && seen.Add(t.FormKey)
+               && c.Npcs.TryGetValue(t.Template.FormKey, out var up))
+            t = up.rec;
+        var a = t.AIData;
+        var ai = new AIData
+        {
+            Aggression = a.Aggression >= Aggression.Aggressive ? a.Aggression : Aggression.VeryAggressive,
+            Confidence = a.Confidence >= Confidence.Brave ? a.Confidence : Confidence.Brave,
+            EnergyLevel = a.EnergyLevel, Responsibility = Responsibility.NoCrime, Mood = a.Mood, Assistance = a.Assistance,
+            AggroRadiusBehavior = true, Warn = a.Warn, WarnOrAttack = a.WarnOrAttack, Attack = a.Attack,
+        };
+        if (ai.Warn == 0 && ai.WarnOrAttack == 0 && ai.Attack == 0)
+            (ai.Warn, ai.WarnOrAttack, ai.Attack) = CommonRing(c, t.Race.FormKey);
+        return ai;
+    }
+
+    static readonly Dictionary<FormKey, (uint, uint, uint)> Rings = [];
+    static (uint, uint, uint) CommonRing(Ctx c, FormKey race)
+    {
+        if (Rings.TryGetValue(race, out var hit)) return hit;
+        var ringed = c.Npcs.Values.Select(v => v.rec).Where(x => x.AIData.AggroRadiusBehavior && x.AIData.Attack > 0).ToList();
+        var pool = ringed.Where(x => x.Race.FormKey == race).ToList();
+        var top = (pool.Count > 0 ? pool : ringed).GroupBy(x => (x.AIData.Warn, x.AIData.WarnOrAttack, x.AIData.Attack))
+            .OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault();
+        return Rings[race] = top;
+    }
+
     // A new person's base of ours: everything from the template but the stats (a fixed level, decision 0035) and, for a
-    // person the player fights, the AI data (aggressive and brave, so they attack and fight on).
+    // person the player fights, the AI data (HostileAI).
     static FormKey Person(Ctx c, Built b, Ref r, string tpl)
     {
         var tk = Exists<INpcGetter>(c, tpl, "template");
@@ -1369,7 +1405,7 @@ static class QuestForm
             n.Items = [.. items.Select(e => new ContainerEntry { Item = new ContainerItem { Item = new FormLink<IItemGetter>(e.item), Count = e.count } }), .. arms];
         }
         if (r.Hostile)
-            n.AIData = new AIData { Aggression = Aggression.VeryAggressive, Confidence = Confidence.Brave, Responsibility = Responsibility.NoCrime, Assistance = Assistance.HelpsAllies };
+            n.AIData = HostileAI(c, t);
         var allies = A(r.Json, "allies").Select(x => x.GetString()!).ToList();
         if (allies.Count > 0)
         {

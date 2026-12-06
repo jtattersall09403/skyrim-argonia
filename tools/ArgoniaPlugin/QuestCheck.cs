@@ -578,6 +578,7 @@ static partial class QuestCheck
         var fails = All(m);
         Survey.Lap("checks");
         fails.AddRange(FormLoadAndRun(mods, out var forms));
+        fails.AddRange(HostileRings(mods[^1]));
         Survey.Lap("form checks");
         foreach (var f in fails) Console.WriteLine(f);
         var n = m.Checked.Count();
@@ -603,6 +604,14 @@ static partial class QuestCheck
         Console.WriteLine($"questcheck: {n} quests, {forms} form-built quests, {fails.Count} failed checks");
         return fails.Count == 0 ? 0 : 1;
     }
+
+    /// A person the player fights (a form-built base that does not take its template's AI data) keeps a ring: its aggro
+    /// radius on, with an attack radius, so it never engages or chases beyond it (QuestForm.HostileAI).
+    public static List<string> HostileRings(ISkyrimModGetter mod) =>
+        [.. mod.Npcs.Where(n => n.FormKey.ModKey == mod.ModKey && n.EditorID is { } e && e.StartsWith("ARG_R_") && e.EndsWith("_Base")
+                && !n.Template.IsNull && !n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData)
+                && (!n.AIData.AggroRadiusBehavior || n.AIData.Attack == 0))
+            .Select(n => $"FAIL hostile: {n.EditorID} fights the player with no aggro radius (it would engage or chase anyone it sees)")];
 
     /// A summon's actor: in our plugin, summonable, a fixed level equal to its source's, no player-level multiplier, no
     /// template, of its source's race.

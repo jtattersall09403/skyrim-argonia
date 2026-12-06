@@ -44,6 +44,7 @@ Next: nothing owed. The consistency report's floating piece is outpost-m11-m63's
   recorder reads a failed ending (kFailed); pg08 crab 5,000 beyond the bandit (it came down and killed him), spell
   asked by our copy 80005F; pg15 Keeper 15; pg20 arrival box 900 east of post 23 (it held the talker) + arrival_faults
   check; walk_ready --proof takes the new game to the proving ground.
-- Waiting on the lead's word: ARG_Effects Fade holds black by the vanilla imods (FadeOutGame fades back by itself).
-- Re-walk when the machine is free: pg13 pg08 pg15 pg20 pg36 (lid shove: stand south of it as at pg06) and pg35.
-- Draft check 0 (torchbugs placed; rowcache poison fixed). Ashgate frame looked at and kept. Station files parse (test_station_files).
+- Fade holds black by Skyrim's imods (ARG_Effects, approved); a hostile person keeps its template's AI with the aggro
+  radius on (builder HostileAI, approved; questcheck HostileRings fails a ringless one). Green plugin a2e420200cfd.
+- Re-walk on "machine free": pg13 pg08 (its 11 shapes returned) pg15 pg16 pg20 pg35, pg36 for F014 (lid push, stand
+  south as at pg06); faults F010-F013 cured, F014 open.
