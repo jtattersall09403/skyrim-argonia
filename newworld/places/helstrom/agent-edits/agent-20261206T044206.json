@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261206T044206",
+ "place_id": "helstrom",
+ "name": "helstrom: the crate by the Causeway Watch's door a pace north, off the street bent round the Watch",
+ "at": "2026-12-06T04:42:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK802PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66530.0,
+     74290.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66530.0,
+     74380.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T04:42:06Z"
+  }
+ ]
+}

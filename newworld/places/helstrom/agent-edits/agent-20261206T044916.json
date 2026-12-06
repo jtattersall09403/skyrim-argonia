@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261206T044916",
+ "place_id": "helstrom",
+ "name": "helstrom: the crate by the Causeway Watch a further pace north, clear of the street's shoulder",
+ "at": "2026-12-06T04:49:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK802PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66530.0,
+     74380.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66530.0,
+     74460.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-06T04:49:16Z"
+  }
+ ]
+}

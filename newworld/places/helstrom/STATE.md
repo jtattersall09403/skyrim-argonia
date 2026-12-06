@@ -30,7 +30,14 @@
 - F014: the glow sits by a scale-8 source mud rock (cave rock model, 1 of 19); a matte pile swap was tried and is
   the wrong shape; judged in game first. F007: the source's moss-post stockade; reads as built in the studio, judged
   in game. F019: a palm behind a roof, judged in game.
+## Level over the rebuilt world (2026-12-06)
+- Cause of the 171 reds: ground unchanged (land key 20261111T100156Z; old world plants sit on today's ground);
+  the rebuild re-laid the world flora and the first refresh died before the clearance. Proper refresh: 171 to 8.
+- Hand: 8 far-west source plants seated; 6 world trees and the source's great tree out of the A4 lines; the east
+  street bent north of the Causeway Watch (kept at 1.02) on the mesh; west road bent south round two mesh holes.
+- Owed: 19 other tower pieces at an absolute 1.02 from 0.72 (council among them), sent to the lead to rule.
 ## Decisions
+- The Causeway Watch stays at 1.02 (door headroom); its street gives way, not the house.
 - The 2 Dec shrink answered owner item 118.36 (doors two or three times the player's height), F056: no return to 1.3.
 - The load-order theory for F059 was measured wrong: foreign bases are copied into the places plugin.
 - End the time log pass before every landing: the landing's own build logs to it while a pass is open.
