@@ -124,7 +124,7 @@ quest-write rule 10.
   writer turns an outline into a record without inventing; a gap in the outline goes back to the story's author.
 - **Readers and players are fresh agents** who see only what their step allows (quest-review: the record and the
   world; paper players: the game; story readers: the story as a player meets it), without the author's reasoning.
-- **The owner judges look and fun in game**; an agent's hand walk (quest-build section 6) checks that the built quest works.
+- **The owner judges look and fun in game**; an agent's hand walk (quest-build section 7) checks that the built quest works.
 
 ## How rounds converge
 

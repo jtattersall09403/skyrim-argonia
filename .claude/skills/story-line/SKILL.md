@@ -149,7 +149,7 @@ be built. Places are those the game loads, with their form keys.
      [buildable.md](buildable.md) §3 and §7, line by line, before the document is read on paper.
 3. **What each quest needs of its places.** A table per place: every physical thing an outline relies on that the
    world's data does not already have (a house with a door that locks, a chest in it, a shrine, a pen, a wreck, a
-   person's post), named plainly by what a player would call it on sight, with the quest that needs it and what the
+   person's post), called plainly what a player would call it on sight, with the quest that needs it and what the
    quest does there. Each row is a promise the place's record will carry and its build must fulfil, so write only what
    a place of that culture and source could have, in words its buildings can read as (a "stilt hut", not a
    "hatching shed", unless a building that reads as a hatching shed exists to build with). Each row also says

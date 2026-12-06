@@ -234,9 +234,8 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
      written in the world.
    An optional topic is never the only channel for something the next step needs.
 2b. **Writing the journal entry and its objective**, in order:
-   1. The entry records what the player has just been told, seen or overheard in the world (sometimes with a little
-      more detail). Every fact in it has another carrier at or before that stage, so nothing is learnt first from
-      the journal.
+   1. Every fact in the entry has another carrier at or before that stage (rule 10), so nothing is learnt first
+      from the journal.
    2. Write the entry to [dialogue-write](../dialogue-write/SKILL.md) section 4 (Voice rules, B01, B24, B25); it applies to
       `claim` and plot prose too.
    3. End with the call to action of rule 10; "I'm to" at most once a record (lint B19).
@@ -319,7 +318,7 @@ The sections are those of [quest-record.md](quest-record.md) §2.
    vary it across a quest line: some told at once, some only for Speech or a bribe (with a way round that is not
    Speech), some by the giver giving only a town to ask in. Every person the quest sends the player to at a place gets the ask for
    a person block (`python3 -m tools.questform.findperson add <record> <stage> <person>`). A place not drafted yet
-   that makes a good landmark may be named; promise it (`python3 -m tools.questform.routes promise PLACE CODE "<seen
+   that makes a good landmark may be mentioned; promise it (`python3 -m tools.questform.routes promise PLACE CODE "<seen
    from>"`). Conditions and actions only in the terms the compiler accepts (quest-record.md, its opening paragraphs; a use or a
    read is a `thing_hook` row there); a term the compiler refuses is outside the ceiling.
 9. **Endings**: two or more, each with its outcome table ([principles/choices.md](principles/choices.md)): what the

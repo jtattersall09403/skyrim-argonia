@@ -52,7 +52,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    third, and pools the rest by quarter (household) and trade (the levy).
 6. **Rumours are retold.** A quest anchored at the place that none of its people is cast in is carried
    as a rumour by at most two people, each from where they stand, in their own words (quest-write 1b). A rumour line is the quest's: the writer puts it in its own file beside the lines (`<person>.rumours.tsv`), and
-   it goes into the quest record's `rumours` rows (`place`, `person`, `text`; quest-write); the place's talk store carries none. The build gates each to the quest's start window.
+   it goes into the quest record's `rumours` rows (quest-write 1b); the place's talk store carries none.
    A quest's ask-around topic (blocks.md "Ask around") is the quest's too: a newly drafted place within reach of a
    place a quest sends the player to gets the topic for the people the rule picks (`python3 -m
    tools.questform.askaround pick <record> <stage>`), written as that quest's lines.

@@ -112,14 +112,29 @@ walk.
    source: the builder, a generic script or the form's rules. Never fix it in the station. Then run
    `plugin.sh pg-test`, and the seed if quests use the block. Never run a world rebuild for this. Post the one
    station to walk again on a new game.
-4. Repeat until it passes. Then the quests built on that block are walked as usual (sections 6 and 7).
+4. Repeat until it passes. Then the quests built on that block are walked as usual (sections 7 and 8).
 
 ## 5. Play the built quest
 
 [quest-playtest](../quest-playtest/SKILL.md) moment 2: a fresh player on the read-back forms (`--source built`), graded milestone by milestone.
 Commit `plugin/Argonia`, the records and the runs together, by path.
 
-## 6. The agent's walk
+## 6. Deploy
+
+`tooling/job_guard.sh run deploy -- make deploy`, then `tooling/job_guard.sh wait deploy`. It sends the plugin, its
+ini, its SEQ file (the start-game quests, which a new game starts only when a SEQ lists them) and the compiled scripts to the play machine, and refuses while a stream is live: wait for
+the stream to end and deploy then. Stop the machines when done (`tooling/agent_stop.sh`).
+
+The new world's scenes and quests go onto the play machine in two steps (`tooling/update_play_machine.sh` runs both):
+
+1. `infra/gpu-box/places_deploy.sh --preflight` builds and checks the game files on the build VM and stores the green
+   set, with its files' hashes, the main commit and the checks' results, under `~/.argonia/state/seals/<key>/`.
+2. `infra/gpu-box/places_deploy.sh` copies the newest checked set onto the play machine as it is, whatever main has
+   done since, checking only the hashes (`--seal=<key>` picks another set).
+
+To put newer work on the play machine, run step 1 again first.
+
+## 7. The agent's walk
 
 Before the owner sees a quest, an agent walks it in the deployed game by hand, as
 [agent-walks](../../../docs/design/agent-walks.md) "A quest's walk" sets out. The lane writes the walk plan from the
@@ -158,7 +173,7 @@ What no check can see yet, the walker looks at by hand at each step that has it:
 - that a giver's home is open while he is there;
 - that the spell or item a step asks for is the copy the player was given.
 
-## 7. The owner's walk check
+## 8. The owner's walk check
 
 Add the check to the phase's walk file in [phases](../../../docs/phases/README.md) and hand its text to the lead, who
 posts it on the owner's issue it comes from (`tooling/owner_inbox.py --post check --on N`). In plain English, assuming no context: whether a new game is needed, where to
@@ -169,21 +184,6 @@ the generic scripts' operations, triggers and conditions each step makes run, ch
 every operation any quest uses at least once (a console `coc` to a cell or `setstage` to reach a far step), and end
 the section with a two-column table, operation and the step that proves it, listing the operations no quest uses.
 The rest rests on the read-back, the comparison and the paper runs.
-
-## 8. Deploy
-
-`tooling/job_guard.sh run deploy -- make deploy`, then `tooling/job_guard.sh wait deploy`. It sends the plugin, its
-ini, its SEQ file (the start-game quests, which a new game starts only when a SEQ lists them) and the compiled scripts to the play machine, and refuses while a stream is live: wait for
-the stream to end and deploy then. Stop the machines when done (`tooling/agent_stop.sh`).
-
-The new world's scenes and quests go onto the play machine in two steps (`tooling/update_play_machine.sh` runs both):
-
-1. `infra/gpu-box/places_deploy.sh --preflight` builds and checks the game files on the build VM and stores the green
-   set, with its files' hashes, the main commit and the checks' results, under `~/.argonia/state/seals/<key>/`.
-2. `infra/gpu-box/places_deploy.sh` copies the newest checked set onto the play machine as it is, whatever main has
-   done since, checking only the hashes (`--seal=<key>` picks another set).
-
-To put newer work on the play machine, run step 1 again first.
 
 ## Finishing a change
 

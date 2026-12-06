@@ -22,7 +22,7 @@ a crowd of pieces) and nothing stands between (`look <place> at <spot> --stand x
 after the stage matches nothing in the place: give the place the thing the words describe, or fix the words.
 
 In the studio every quest thing and quest person is drawn on the Quests layer whatever the quest state (faint where
-the state shown has it out of the world), named in plain words with what it is for. The owner moves one by tapping it
+the state shown has it out of the world), labelled in plain words with what it is for. The owner moves one by tapping it
 and dragging it, or Place and a tap on the ground, and turns it with Turn left and Turn right: each is a `quest.edit`
 of its row in `quests.jsonl`, the one spot the quest builder reads, applied by finalise; an agent moves one the same
 way in the look session (`look <place> op` with a `quest.edit`), never by editing a copy of the spot.
@@ -61,7 +61,7 @@ tests sight for what must be unseen alone and prints, for each thing, which rule
 - The rule applies to everything at the place, whoever placed it: a hostile or hidden thing the owner's own hand put
   inside the distance is moved to meet it, the least distance that does, and the hand-over says what moved.
 - A thing the story needs unfound stands on ground the player can walk to and recognise, and never under it.
-- What a quest stage brings to the place (an attack, a hostile who walks in, a thing found inside the place) is off until that stage (quest-write rule 11: `enabled: false`, switched on by the stage's result). Only such a
+- What a quest stage brings to the place (an attack, a hostile switched on by the stage, a thing found inside the place) is off until that stage (quest-write rule 11: `enabled: false`, switched on by the stage's result). Only such a
   placement may stand among the place's people; everything there from the start obeys the rule.
 - A hostile place (its record's disposition is `hostile`: a bandit camp, a hired guards' camp, a place whose
   own people attack) has its quest hostiles and what they guard among its people, as Skyrim's bandit camps do;

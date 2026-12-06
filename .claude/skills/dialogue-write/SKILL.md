@@ -242,7 +242,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 - **Evidence the player must read** is pointed to by the journal and the objective, is short, and is handed on to
   the person it concerns; the turn of a quest never rests on an optional line.
 - **A thing that was there from the start may already be taken**: "it was left there", never "it still lies there".
-- **The briefing is four short paragraphs at most**; the rest is told by the people on the spot.
+- **A giver's briefing of the task is four short paragraphs at most**; the rest is told by the people on the spot.
 - **One topic per speaker**: a line several people share is one topic each.
 
 ## 5. Process
