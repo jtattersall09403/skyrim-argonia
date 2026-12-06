@@ -233,6 +233,7 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
      Strongbox"), a person's name and a named thing ("Jar of Hist Sap") so the player can tell them on sight;
    - *a message box* for what happens off screen or in a vision, and *a note or book to read* where the fact is
      written in the world.
+   An optional topic is never the only channel for something the next step needs.
    Writing the journal entry and its objective, in order:
    1. The entry records what the player has just been told, seen or overheard in the world (sometimes with a little
       more detail). Every fact in it has another carrier at or before that stage, so nothing is learnt first from
@@ -242,7 +243,6 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    3. End with the call to action of rule 10; "I'm to" at most once a record (lint B19).
    4. The objective (the toast and the quest list) is an imperative that uses the place or person as the game shows
       them.
-   An optional topic is not the only channel for something the next step needs.
 3. **Plan when each fact lands.** A fact comes at the step that needs it, told once in the world; the journal
    records it there once. A reminder of a central fact is an optional topic the player can ask whenever they
    like. Where the plot leaves a question open on purpose (a mystery), the plan says the player knows the question,
@@ -336,8 +336,8 @@ The sections are those of [quest-record.md](quest-record.md) §2.
     - prompts follow dialogue-write section 4;
     - a line about a village's sick Hist follows place-story "Quest states";
     - the `intent` says in plain words every fact the line gives (quest-record.md, the topics section);
-    - a line that sets a stage the journal relies on never refuses;
-    - a question the speaker asks has one answer topic per reply; otherwise the speaker tells;
+    - lines follow dialogue-write section 4 (a line that moves a stage never refuses; a question has a reply topic
+      per answer);
     - every person the quest places answers "Who are you?" in each window the player can reach them, true of where
       they stand then; everyone an ending leaves standing has a greeting for that ending;
     - within one place and stage window a fact has one speaker; warm and cool wordings only after a regard change.

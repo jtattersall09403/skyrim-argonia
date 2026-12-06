@@ -1,6 +1,6 @@
 ---
 name: quest-build
-description: Take Argonia's quest records into the game - compile every form, check them as a set, seed the plugin with the one generic builder, round-trip it, read the built quests back and compare them with the designed forms to zero, run the quest and placement checks, recompile the generic scripts only when they changed, play the built quests on paper, post the owner's walk check and deploy when no stream is live. Use once a quest's dialogue has passed its paper playtest, and whenever a record that is already built changes.
+description: Take Argonia's quest records into the game - compile every form, check them as a set, seed the plugin with the one generic builder, round-trip it, read the built quests back and compare them with the designed forms to zero, run the quest and placement checks, recompile the generic scripts only when they changed, play the built quests on paper, post the owner's walk check and deploy when no stream is live. Use once a quest's lines have passed the intent check (dialogue-write section 6) and its designed record a paper playtest, and whenever a record that is already built changes.
 ---
 
 # Building quests into the game

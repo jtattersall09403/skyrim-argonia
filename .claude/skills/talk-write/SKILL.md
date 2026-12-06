@@ -8,7 +8,7 @@ description: General dialogue for everyone in one drafted place of the new world
 **When.** A place's general lines are written as soon as its people (place-people) and their spots (place-routines)
 are committed, so that no place stands silent while it waits on the owner; the finalise chain's `talk` step
 (`tools/places/finalise.py`) makes the briefs (loop step 3) and starts one headless `dialogue-writer` per person
-still without a lines file (loop step 4), at most eight at once; a writer that fails leaves its person without
+still without a lines file (loop step 4), eight at once (a headless chain shares the machine; by hand, the loop's 20); a writer that fails leaves its person without
 lines and the others have theirs; `python -m tools.places finalise <place> <save> --retalk` writes the rest. The
 echoes and reader passes (steps 5 and 6) follow by hand over the written lines. Quest lines are the quest's
 (quest-write, "Hand on", step 3).
@@ -51,8 +51,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    people a player deals with or hears of (traders, services, quest people, holders of news, the heads), about a
    third, and pools the rest by quarter (household) and trade (the levy).
 6. **Rumours are retold.** A quest anchored at the place that none of its people is cast in is carried
-   as a rumour by at most two people, each from where they stand, in their own words, and never tells how the quest
-   ends. A rumour line is the quest's: the writer puts it in its own file beside the lines (`<person>.rumours.tsv`), and
+   as a rumour by at most two people, each from where they stand, in their own words (quest-write 1b). A rumour line is the quest's: the writer puts it in its own file beside the lines (`<person>.rumours.tsv`), and
    it goes into the quest record's `rumours` rows (`place`, `person`, `text`; quest-write); the place's talk store carries none. The build gates each to the quest's start window.
    A quest's ask-around topic (blocks.md "Ask around") is the quest's too: a newly drafted place within reach of a
    place a quest sends the player to gets the topic for the people the rule picks (`python3 -m
