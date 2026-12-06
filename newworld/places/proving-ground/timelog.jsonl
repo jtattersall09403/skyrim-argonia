@@ -735,3 +735,4 @@
 {"t": "phase", "at": 1796590335.63, "name": "stage 1e3a and walk station 43", "note": "", "pass": "p1796590335"}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796596789.39, "end": 1796596799.43, "secs": 10.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796590335", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "phase", "at": 1796596991.21, "name": "waiting on lead", "note": "", "pass": "p1796590335"}
+{"t": "pass", "at": 1796598899.63, "edge": "end", "what": "machine turn: station 43, then the list", "pass": "p1796590335"}
