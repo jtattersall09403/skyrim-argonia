@@ -8,6 +8,15 @@ static class CaptiveStudy
 {
     public static int Run(string[] a)
     {
+        // captivestudy pos <plugin> <form key>...: where those placed refs stand (a cage and its door read back)
+        if (a[0] == "pos")
+        {
+            using var m = SkyrimMod.CreateFromBinaryOverlay(a[1], SkyrimRelease.SkyrimSE, Survey.NoStrings);
+            var want = a[2..].Select(x => FormKey.Factory(x)).ToHashSet();
+            foreach (var r in m.EnumerateMajorRecords<IPlacedObjectGetter>().Where(r => want.Contains(r.FormKey)))
+                Console.WriteLine($"{r.FormKey} base {r.Base.FormKey} at {r.Placement?.Position} rot {r.Placement?.Rotation}");
+            return 0;
+        }
         var mod = SkyrimMod.CreateFromBinaryOverlay(a[0], SkyrimRelease.SkyrimSE, Survey.NoStrings);
         var facs = mod.Factions.Where(f => (f.EditorID ?? "").Contains("Captive") || f.EditorID == "dunPrisonerFaction").ToDictionary(f => f.FormKey, f => f.EditorID);
         var packs = mod.Packages.ToDictionary(p => p.FormKey);

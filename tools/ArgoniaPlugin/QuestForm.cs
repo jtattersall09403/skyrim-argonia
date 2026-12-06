@@ -943,7 +943,7 @@ static class QuestForm
             if (j0.TryGetProperty("contents", out var contents)) r.Base = Contents(c, b, r, bk, bid, contents);
             else if (bk == "existing_base" && So(j0, "name") != null && IsContainer(c.Mods, r.Base)) r.Base = Contents(c, b, r, bk, bid, null);
             if (r.Kind == "door" && !c.Mods.Any(m => m.Doors.Any(d => d.FormKey == r.Base))) throw c.No("placement", $"{r.Id}: base {bid} is not a door");
-            if (S(anchor, "rule") == "surface") at = Footprint(c, cell, world, interior, at, r.Base);
+            if (S(anchor, "rule") == "surface") at = Seat(c, b, r, cell, world, interior, at, r.Base);
             var o = new PlacedObject(key, SkyrimRelease.SkyrimSE) { EditorID = edid, MajorRecordFlagsRaw = flags, Placement = new Placement { Position = at, Rotation = new P3Float(0, 0, Heading(r)) } };
             o.Base.SetTo(r.Base); placed = o;
             if (j0.TryGetProperty("count", out var cnt)) o.ItemCount = cnt.GetInt32();
@@ -1128,6 +1128,8 @@ static class QuestForm
         }
         var hits = Surfaces(c, cell, world, interior, p, everyCrossing: true);
         if (hits.Count == 0) throw c.No("placement", $"{r.Id}: no surface under {p.X:F0},{p.Y:F0}");
+        // a thing (not a person) is seated from its mesh by Seat, once its base is known
+        if (r.Kind != "person") return (cell, world, interior, new P3Float(MathF.Round(p.X), MathF.Round(p.Y), MathF.Round(p.Z)));
         return (cell, world, interior, new P3Float(MathF.Round(p.X), MathF.Round(p.Y), MathF.Round(Settle(hits.Select(h => (h.Top, h.Kind == "mesh")), p.Z))));
     }
 
@@ -1145,21 +1147,87 @@ static class QuestForm
         return below.Count > 0 ? below.Max() : l.MinBy(h => MathF.Abs(h.top - z)).top;
     }
 
-    /// A thing on a surface rests its bottom on the highest surface under its footprint (its bounds' corners, a few units
-    /// in, and its centre) within 40 of the spot, so no part of it sinks into an uneven floor or a bridge's logs.
-    static P3Float Footprint(Ctx c, FormKey cell, FormKey world, bool interior, P3Float at, FormKey baseKey)
+    /// A thing on a surface is seated by its mesh's real triangles, never its bounds (A-real-meshes-not-boxes): its feet
+    /// are the mesh's lowest vertices, turned to its heading. A spot whose every foot is on a surface or sunk into one
+    /// by no more than SettleDrop was seated by hand and keeps its origin exactly; otherwise it is sunk until every foot
+    /// reaches the surface under it (A-seat-by-sinking: the lowest reach among the surface most feet stand on wins, the rest sink in). A door hung on a
+    /// frame (another surface thing of the form at the very same spot) takes the frame's seat, as a cage's door
+    /// shares its cage's origin. A base with no mesh to read settles by its origin.
+    static P3Float Seat(Ctx c, Built b, Ref r, FormKey cell, FormKey world, bool interior, P3Float at, FormKey baseKey)
     {
-        var ob = c.Mod.EnumerateMajorRecords<IPlaceableObjectGetter>().Concat(Enumerable.Reverse(c.Mods).SelectMany(m => m.EnumerateMajorRecords<IPlaceableObjectGetter>()))
-            .FirstOrDefault(x => x.FormKey == baseKey) is IObjectBoundedGetter bd ? bd.ObjectBounds : null;
-        if (ob == null) return at;
-        // the thing's own bottom (its bounds' floor, below its origin for a model centred on it) rests on the surface
-        var below = MathF.Min(0, ob.First.Z);
-        var z = at.Z;
-        foreach (var x in new[] { ob.First.X + 4f, 0f, ob.Second.X - 4f })
-            foreach (var y in new[] { ob.First.Y + 4f, 0f, ob.Second.Y - 4f })
-                foreach (var h in Surfaces(c, cell, world, interior, new P3Float(at.X + x, at.Y + y, at.Z)))
-                    if (MathF.Abs(h.Top - (at.Z + below)) <= 40) z = MathF.Max(z, MathF.Ceiling(h.Top - below));
-        return new P3Float(at.X, at.Y, z);
+        if (r.Kind == "door" && Frame(c, b, r) is { } frame && frame.Base != r.Base)
+            return Seat(c, b, frame.r, cell, world, interior, at, frame.Base);
+        // an editor marker (an auto load door's marker, an X marker) is never seen: it stays where the form puts it
+        if (Marker(c, baseKey)) return at;
+        var feet = Feet(c, baseKey, Heading(r));
+        if (feet.Count == 0)
+        {
+            var hits = Surfaces(c, cell, world, interior, at, everyCrossing: true);
+            return new P3Float(at.X, at.Y, MathF.Round(Settle(hits.Select(h => (h.Top, h.Kind == "mesh")), at.Z)));
+        }
+        var reach = new List<float>(); var seated = true;
+        foreach (var f in feet)
+        {
+            var tops = Surfaces(c, cell, world, interior, new P3Float(at.X + f.X, at.Y + f.Y, at.Z + f.Z), everyCrossing: true).Select(h => h.Top).ToList();
+            if (tops.Count == 0) continue;
+            var fz = at.Z + f.Z;
+            if (!tops.Any(t => t >= fz - 1 && t <= fz + SettleDrop)) seated = false;
+            reach.Add(Settle(tops.Select(t => (t, true)), fz) - f.Z);
+        }
+        if (seated || reach.Count == 0) return at;
+        // the surface most feet reach: a foot that falls past an edge (off a deck, over a bank) to a surface far below
+        // the others' is not what the thing stands on
+        var mid = reach.OrderBy(z => z).ElementAt(reach.Count / 2);
+        var z0 = reach.Where(z => z >= mid - 2 * SettleDrop).Min();
+        Console.WriteLine($"questform {c.Q}: {r.Id} seated by its mesh's {feet.Count} feet at z {z0:F0} (form {at.Z:F0}; reaches {reach.Min():F0} to {reach.Max():F0})");
+        return new P3Float(at.X, at.Y, MathF.Round(z0));
+    }
+
+    /// The form's surface thing a door hangs on: another non-door thing placed by a surface anchor at the door's very spot.
+    static (Ref r, FormKey Base)? Frame(Ctx c, Built b, Ref door)
+    {
+        if (!door.Json.TryGetProperty("at", out var da)) return null;
+        foreach (var o in b.Refs.Values)
+        {
+            if (o == door || o.Kind != "thing" || !o.Json.TryGetProperty("at", out var oa)) continue;
+            if (!o.Json.TryGetProperty("placement", out var op) || !op.TryGetProperty("anchor", out var an) || S(an, "rule") != "surface") continue;
+            if (!op.TryGetProperty("base", out var ob) || S(ob, "kind") != "existing_base") continue;
+            bool same(string k) => Math.Abs(oa.GetProperty(k).GetDouble() - da.GetProperty(k).GetDouble()) < 0.5;
+            if (S(oa, "cell") == S(da, "cell") && same("x") && same("y") && same("z"))
+                return (o, Exists<IPlaceableObjectGetter>(c, S(ob, "id"), "base"));
+        }
+        return null;
+    }
+
+    static IPlaceableObjectGetter? BaseRec(Ctx c, FormKey baseKey) =>
+        c.Mod.EnumerateMajorRecords<IPlaceableObjectGetter>().Concat(Enumerable.Reverse(c.Mods).SelectMany(m => m.EnumerateMajorRecords<IPlaceableObjectGetter>()))
+            .FirstOrDefault(x => x.FormKey == baseKey);
+    static bool Marker(Ctx c, FormKey baseKey) =>
+        ((BaseRec(c, baseKey) as IModeledGetter)?.Model?.File.DataRelativePath.Path ?? "").Contains("Marker", StringComparison.OrdinalIgnoreCase);
+
+    /// A base's feet: its mesh's lowest vertices (within 2 units of the lowest), turned by its heading (radians,
+    /// clockwise from +y), at most 16 spread over its footprint; none when the base has no mesh the load order holds.
+    static readonly Dictionary<FormKey, List<P3Float>> feetOf = [];
+    static List<P3Float> Feet(Ctx c, FormKey baseKey, float heading)
+    {
+        if (!feetOf.TryGetValue(baseKey, out var low))
+        {
+            var rec = BaseRec(c, baseKey);
+            var model = (rec as IModeledGetter)?.Model?.File.DataRelativePath.Path;
+            var tris = (model == null ? null : Surface.Mesh(new Surface.Assets(Surface.Paths), model)) ?? [];
+            var vs = tris.SelectMany(t => new[] { t.a, t.b, t.c }).ToList();
+            low = [];
+            if (vs.Count > 0)
+            {
+                var min = vs.Min(v => v.Z);
+                var bottom = vs.Where(v => v.Z <= min + 2).DistinctBy(v => (MathF.Round(v.X / 8), MathF.Round(v.Y / 8))).ToList();
+                low = bottom.Count <= 16 ? bottom : [.. bottom.OrderBy(v => MathF.Atan2(v.Y, v.X)).Where((_, i) => i % (bottom.Count / 16 + 1) == 0)];
+            }
+            feetOf[baseKey] = low;
+        }
+        float cs = MathF.Cos(heading), sn = MathF.Sin(heading);
+        // a heading turns clockwise seen from above (0 faces +y)
+        return [.. low.Select(v => new P3Float(v.X * cs + v.Y * sn, -v.X * sn + v.Y * cs, v.Z))];
     }
 
     /// Every modelled surface (and the land, outdoors) under a spot.

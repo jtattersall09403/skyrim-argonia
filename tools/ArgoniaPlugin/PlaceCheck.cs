@@ -16,7 +16,8 @@ using Noggog;
 //   Models: every ref of ours, and every ref whose bounds hold one of ours (the host a quest uses as a place), fails
 //   when its base's model resolves in no archive or loose file of the load order (Models).
 //   Objects: the bottom of the bounds against the surface nearest it (the land, a static, furniture, a container; fail
-//   floating or sunk by more than 10); a structure (256 or more across) may stand sunk in the ground or the water as
+//   floating by more than 10 or sunk by more than 24, the bottom being the mesh's lowest point in its pose, the bounds' only
+//   for a base with no mesh); a structure (256 or more across) may stand sunk in the ground or the water as
 //   Bethesda sinks foundations, and fails only floating. Markers, zones, effects, lights and merchant chests are skipped.
 //   Inside: an object our plugin places (a new reference, not an override of another plugin's) fails when its bounds (the base's, under the ref's
 //   rotation and scale, shrunk by 4 units on every side so the floor it rests on and a wall it leans on never count) are
@@ -490,7 +491,12 @@ static class PlaceCheck
                 var ty = types[o.Base.FormKey];
                 var s = o.Scale ?? 1; var rot = Surface.RefRot(pl.Rotation); var bottom = p.Z;
                 var ob = bounds.GetValueOrDefault(o.Base.FormKey);
-                if (ob != null)
+                // the bottom is the mesh's own lowest point in the ref's pose (its real triangles, never its bounds);
+                // the bounds only where the base has no mesh to read
+                var feet = Surface.Base(o.Base.FormKey) is { Model: { } fm } ? Surface.Mesh(assets, fm) : null;
+                if (feet is { Count: > 0 })
+                    bottom = feet.SelectMany(t => new[] { t.a, t.b, t.c }).Min(v => Surface.Add(p, Surface.Mul(rot, v, s)).Z);
+                else if (ob != null)
                 {
                     bottom = float.MaxValue;
                     foreach (var cx in new[] { ob.First.X, ob.Second.X }) foreach (var cy in new[] { ob.First.Y, ob.Second.Y }) foreach (var cz in new[] { ob.First.Z, ob.Second.Z })
@@ -507,7 +513,8 @@ static class PlaceCheck
                 else near = hits.MinBy(h => MathF.Abs(bottom - h.Top));
                 var gap = near == null ? float.NaN : big ? MathF.Max(0, bottom - near.Top) : bottom - near.Top;
                 detail = near == null ? "no surface" : $"{ty}{(big ? " structure" : "")} bottom {gap:+0;-0;0} on {near.EditorId ?? near.Kind}";
-                if (near == null || gap > 10 || gap < -10) { fail = detail + List(hits); if (near != null) fixZ = p.Z - gap; }
+                // a piece may sink into its surface by as much as a hand seat does (QuestForm.SettleDrop), never float
+                if (near == null || gap > 10 || gap < -QuestForm.SettleDrop) { fail = detail + List(hits); if (near != null) fixZ = p.Z - gap; }
             }
             else continue;
             results.Add(new Result(key, where, r.EditorID, p, fail, warn == null ? detail : detail + "; WARN " + warn, fixZ, warn != null, moveTo));
