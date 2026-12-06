@@ -37,3 +37,15 @@ def test_a_locked_door_tried_moves_nothing_and_opened_moves_the_stage():
     g.s["locked"][door] = False
     g.use(door)
     assert g.stage(q) == 20
+
+
+def test_a_must_live_window_opens_at_a_stage_every_way_passes():
+    """A window's guard is "stage `from` done": a trade pick among several (31..36) is skipped by every other pick, so
+    the window opens at the last stage all of them pass (20)."""
+    from types import SimpleNamespace
+    from tools.questform.compile import Compiler
+    st = [{"id": 10, "successors": [{"to": 20}]}, {"id": 20, "successors": [{"to": n} for n in range(31, 37)]}]
+    st += [{"id": n, "successors": [{"to": 40}]} for n in range(31, 37)] + [{"id": 40, "successors": []}]
+    fake = SimpleNamespace(rec={"stages": st}, triggers=[])
+    dom = Compiler._dominators(fake, {"stage": 10}, [31, 32, 33, 34, 35, 36, 40])
+    assert max(c for c in dom if c <= 31) == 20

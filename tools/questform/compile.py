@@ -731,11 +731,36 @@ class Compiler:
             at = sorted(self.must_live_at.get(r, set()))
             row = {"ref": r, "fail_stage": n, "main_message": kind != "minor"}
             lo, hi = max(at[0], first), at[-1]
+            # the guard is "stage `from` done": open at the latest stage every way to the window passes, never at a
+            # stage one way skips (a trade pick among several)
+            lo = max(max((c for c in self._dominators(start, at) if c <= lo), default=first), first)
             if lo > start["stage"]:
                 row["from"] = lo
             if live and hi < live[-1]:
                 row["to"] = hi
             out.append(row)
+        return out
+
+    def _dominators(self, start, at) -> set:
+        """The stages every way from the start to each stage of `at` passes (the start counts as passed)."""
+        succ = {}
+        for s in self.rec["stages"]:
+            succ[s["id"]] = {x["to"] for x in (s.get("successors") or []) + (s.get("failForward") or [])}
+        if start["stage"] not in succ:
+            succ[start["stage"]] = {t["sets"] for t in self.triggers if t["prerequisite"] == start["stage"]}
+
+        def reach(skip) -> set:
+            seen, todo = {start["stage"]}, [start["stage"]]
+            while todo:
+                for m in succ.get(todo.pop(), ()):
+                    if m != skip and m not in seen:
+                        seen.add(m)
+                        todo.append(m)
+            return seen
+        out = {start["stage"]}
+        for c in set(succ) | {x for v in succ.values() for x in v}:
+            if c != start["stage"] and not (set(at) - {c}) & reach(c):
+                out.add(c)
         return out
 
     def _unable_to_start(self, lines, must_live, start, stages):
@@ -788,6 +813,9 @@ class Compiler:
             text, prompt, ok, answers = self._text(written, t)
             kind = "answer" if topic in replies else {"greeting": "greeting", "speaks-first": "topic"}.get(
                 t.get("kind"), "topic")
+            if ok and prompt and "(speaks first)" in prompt:     # a written line's prompt is the player's words
+                self.refuse("unwritten prompt", where, "the line's prompt is its record label \"(speaks first)…\": give "
+                            "the written line a prompt the player says, for when the person did not get to speak first")
             base = {"speaker": npc, "kind": kind, "prompt": None if kind == "greeting" else prompt, "text": text,
                     "written": ok, "answers": answers}
             made, fall = [], []
@@ -957,7 +985,7 @@ class Compiler:
         key = r["form_key"] or r["base"]
         # a place's own thing is named as the place names it: the place owns it, so a renaming there never fails a read-back
         placed = (place_ref_name(r["place"], r["form_key"])
-                  if r["place"] and str(r["form_key"] or "").endswith(NW_PLACES_PLUGIN) else None)
+                  if r.get("place") and str(r["form_key"] or "").endswith(NW_PLACES_PLUGIN) else None)
         own = placed or r.get("name") or (self.things.get(o["id"]) or {}).get("name") or self._thing_name(o["id"])
         got = [{"n": own}] if own else None
         if o["kind"] == "person" and not got:

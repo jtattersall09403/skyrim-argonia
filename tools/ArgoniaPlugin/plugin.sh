@@ -176,7 +176,10 @@ case "${1:-}" in
     tool questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)" || ok=1
     tool placecheck out/ArgoniaQuests.esp "${lo[@]}" | grep -E "^ *(FAIL|placecheck)" || ok=1
     "$py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)"
-    [ "$ok" = 0 ] || { echo "quests: questcheck or placecheck failed (above)" >&2; exit 1; } ;;
+    [ "$ok" = 0 ] || { echo "quests: questcheck or placecheck failed (above)" >&2; exit 1; }
+    # a clean seed and read-back: each quest built marks its step on the work dashboard
+    "$py" tooling/work_status.py quests built $(basename -s .json -a out/questform-nw/*.json) \
+      --evidence "plugin.sh quests: seeded, read back to zero, checked" || true ;;
   seed)
     forms; loadorder
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT

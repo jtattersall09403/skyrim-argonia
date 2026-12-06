@@ -258,4 +258,6 @@ lay_step start-proof "$lay_key" python3 "$here/stack.py" menu --world NewWorld -
 # the deploy's record (tools/ingame/faults.py DEPLOYS): the walks' stills of this game prove its build from any worktree
 mark "start proof"
 lay_step record "$lay_key" "$hs_py" -m tools.ingame.faults deployed --out "$stg"
+[ -z "${DEPLOY_QUESTS:-}" ] || python3 tooling/work_status.py quests deployed $DEPLOY_QUESTS \
+  --evidence "places_deploy.sh: PLACES DEPLOY OK" || true
 echo "PLACES DEPLOY OK"
