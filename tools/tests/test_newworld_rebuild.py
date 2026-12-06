@@ -112,6 +112,10 @@ def code_read(mod: str, no_lazy: set[str] = frozenset()) -> set[str]:
 # a file a stage's tool imports and the stage does not read, with the reason; `NO_LAZY`: a file whose imports inside
 # functions the stage does not run
 NOT_READ = {("place", "tools/newworld/verify.py"): "place calls verify.assets() alone: the laid stack's file listing, read as laid:NewWorld",
+            **{(n, f): "importing tools.places links a lane's out/ to the main tree's and admits heavy jobs: where files "
+                       "are found and when a job runs, never what the database holds"
+               for n in ("db", "db-water") for f in ("tools/places/__init__.py", "tools/places/heavy_lock.py",
+                                                    "tools/places/outlink.py")},
             ("terrain", "tools/newworld/rebuild.py"): "the terrain takes from it the list of what its stage reads, each digested itself",
             **{("readback", f): "the read-back's places group alone calls it, and the stage's read-back leaves that group out"
                for f in ("tools/places/__init__.py", "tools/places/worldparts.py")},
